@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemicals by cabinet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.sign { flex: none; display: block; color-scheme: light; }
+.sign__edge { fill: white; stroke: oklch(56% .22 27); stroke-width: 6; stroke-linejoin: round; }
+.sign__ink { fill: black; color: black; }
+.signs { display: flex; flex-wrap: wrap; gap: 2px; }
+.note { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.page { max-width: 1240px; margin-inline: auto; }
+.top { display: grid; grid-template-columns: auto minmax(0, 360px) minmax(0, 1fr); gap: var(--sp-3) var(--sp-6); align-items: center; }
+.top h1 { font-size: 24px; line-height: 32px; } .ans { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.room { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-5); align-items: start; }
+.cab { border: 2px solid var(--line-field); border-radius: var(--r-md); }
+.cab h2 { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-16); line-height: 24px; padding: var(--sp-2) var(--sp-3); }
+.shelf { min-height: 168px; box-sizing: border-box; padding: var(--sp-3) var(--sp-2) 0; border-bottom: 8px solid var(--surface-2); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: end; gap: var(--sp-3) 2px; }
+.shelf:last-child { border-bottom-width: 0; padding-bottom: var(--sp-2); } .shelf.is-over { background: var(--wash-accent); }
+.bot { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; height: 100%; display: grid; justify-items: center; align-content: end; gap: 4px; padding: 6px 2px 8px; border-radius: var(--r-md); text-align: center; font-size: var(--fs-13); line-height: 16px; overflow-wrap: anywhere; hyphens: auto; }
+.bot:hover { background: var(--wash-1); } .bot:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+.bot svg { height: 60px; width: 36px; } .bot .g { fill: var(--surface); stroke: var(--text-muted); stroke-width: 1.500; } .bot .c { fill: var(--text-muted); } .bot .l { fill: color-mix(in oklab, var(--text-muted) 30%, var(--surface)); }
+.bot small { font-size: 12px; } .bot .late { color: var(--bad); font-weight: var(--fw-strong); }
+.is-find .bot:not(.is-hit) { color: var(--text-muted); } .is-find .bot:not(.is-hit) svg { opacity: .35; }
+.bot.is-hit { background: var(--wash-accent); outline: 2px solid var(--accent); font-weight: var(--fw-strong); } .bot.is-hit .l { fill: var(--accent); }
+.bot.is-wrong { outline: 2px solid var(--bad); } .bot.is-wrong .l { fill: var(--bad); }
+.moves { display: grid; gap: 4px; } .moves button { all: unset; box-sizing: border-box; cursor: pointer; padding: 8px; border-radius: var(--r-md); display: grid; min-height: 40px; align-content: center; } .moves button:hover { background: var(--wash-1); } .moves button:focus-visible { outline: 2px solid var(--accent); } .moves small { color: var(--bad); font-size: var(--fs-13); }
+#pop { width: 300px; }
+@media (max-width: 1000px) { .room { grid-template-columns: repeat(2, minmax(0, 1fr)); } .top { grid-template-columns: auto minmax(0, 1fr); } .ans { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .room, .top { grid-template-columns: minmax(0, 1fr); } .shelf { min-height: 120px; } #pop { width: auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <div class="top"><h1>Store room</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Where is…" aria-label="Where is this chemical" autocomplete="off" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><p class="ans" id="ans" role="status"></p></div>
+  <div id="warn"></div>
+  <div class="room" id="room"></div>
+  <p class="note">Example data. Your own storage rules decide what stands together.</p>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-label="Bottle"></div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`, iso = s => D.fromIso(s), daysTo = d => Math.round((d - today) / 864e5);
+const nDays = n => `${n} day${n === 1 ? '' : 's'}`;
+/* chemicals */
+const H = { H225: 'Highly flammable liquid and vapour', H226: 'Flammable liquid and vapour', H272: 'May intensify fire; oxidiser', H301: 'Toxic if swallowed', H302: 'Harmful if swallowed', H311: 'Toxic in contact with skin', H314: 'Causes severe skin burns and eye damage', H319: 'Causes serious eye irritation', H331: 'Toxic if inhaled', H336: 'May cause drowsiness or dizziness', H361d: 'Suspected of damaging the unborn child', H370: 'Causes damage to organs', H400: 'Very toxic to aquatic life', H410: 'Very toxic to aquatic life with long lasting effects' };
+const PIC = { flame: 'Catches fire', ox: 'Feeds fire', corr: 'Burns skin and eyes', skull: 'Poisonous', excl: 'Irritates', health: 'Harms organs', env: 'Harms water life' };
+const CHEM = {
+  acetic: { name: 'Acetic acid, glacial', short: 'Acetic acid', aka: 'Ethanoic acid', cas: '64-19-7', pics: ['corr', 'flame'], h: ['H226', 'H314'], nfpa: [3, 2, 0], un: '2789', cls: '8 and 3', look: 'Clear liquid, pungent smell', group: 'acid', away: 'Oxidisers, strong bases, other strong acids' },
+  acetone: { name: 'Acetone', aka: 'Propanone, dimethyl ketone', cas: '67-64-1', pics: ['flame', 'excl'], h: ['H225', 'H319', 'H336'], nfpa: [1, 3, 0], un: '1090', cls: '3', look: 'Clear liquid, strong smell', group: 'flam', away: 'Oxidisers, flames and sparks' },
+  ammonia: { name: 'Ammonia solution, 25%', short: 'Ammonia solution', aka: 'Ammonium hydroxide', cas: '1336-21-6', pics: ['corr', 'env'], h: ['H314', 'H400'], un: '2672', cls: '8', look: 'Clear liquid, pungent smell', group: 'alk', away: 'Acids, heavy metals' },
+  ethanol: { name: 'Ethanol', aka: 'Ethyl alcohol', cas: '64-17-5', pics: ['flame'], h: ['H225'], nfpa: [2, 3, 0], un: '1170', cls: '3', look: 'Clear liquid', group: 'flam', away: 'Oxidisers, silver nitrate, flames and sparks' },
+  methanol: { name: 'Methanol', aka: 'Methyl alcohol, wood alcohol', cas: '67-56-1', pics: ['flame', 'skull', 'health'], h: ['H225', 'H301', 'H311', 'H331', 'H370'], nfpa: [1, 3, 0], un: '1230', cls: '3 and 6.1', look: 'Clear liquid', group: 'flam', away: 'Oxidisers, acids, flames and sparks' },
+  kmno4: { name: 'Potassium permanganate', aka: 'Permanganate of potash', cas: '7722-64-7', pics: ['ox', 'excl', 'health', 'env'], h: ['H272', 'H302', 'H361d', 'H410'], un: '1490', cls: '5.1', look: 'Dark purple crystals', group: 'ox', solid: 1, away: 'Anything that burns, powdered metals' },
+  ipa: { name: 'Propan-2-ol', aka: 'Isopropanol, rubbing alcohol, IPA', cas: '67-63-0', pics: ['flame', 'excl'], h: ['H225', 'H319', 'H336'], nfpa: [1, 3, 0], un: '1219', cls: '3', look: 'Clear liquid', group: 'flam', away: 'Oxidisers, flames and sparks' },
+  agno3: { name: 'Silver nitrate', aka: 'Lunar caustic', cas: '7761-88-8', pics: ['ox', 'corr', 'env'], h: ['H272', 'H314', 'H410'], un: '1493', cls: '5.1', look: 'White crystals, grey after light', group: 'ox', solid: 1, away: 'Anything that burns, alcohols' },
+  naoh: { name: 'Sodium hydroxide pellets', short: 'Sodium hydroxide', aka: 'Caustic soda, lye', cas: '1310-73-2', pics: ['corr'], h: ['H314'], nfpa: [3, 0, 1], un: '1823', cls: '8', look: 'White pellets', group: 'alk', solid: 1, away: 'Acids, water, aluminium and zinc' },
+  h2so4: { name: 'Sulfuric acid, 95%', short: 'Sulfuric acid', aka: 'Oil of vitriol, battery acid', cas: '7664-93-9', pics: ['corr'], h: ['H314'], nfpa: [3, 0, 2], un: '1830', cls: '8', look: 'Clear, oily liquid', group: 'acid', away: 'Bases, water, anything that burns' }
+};
+const GROUP = { flam: 'Flammables', acid: 'Acids', alk: 'Alkalis', ox: 'Oxidisers' };
+/* bottles: number, chemical, size, unit, left, lot, opened, use by, shelf */
+const STOCK = [
+  ['0107', 'acetone', 2.5, 'L', .4, 'A23-1180', '2025-12-12', '2026-12-12', 1], ['0104', 'ammonia', 1, 'L', .2, 'N41-077', '2026-06-20', '2026-12-20', 1],
+  ['0131', 'ipa', 1, 'L', .3, 'P90-3312', '2026-01-14', '2027-01-14', 1], ['0098', 'acetic', 1, 'L', .6, 'E12-4409', '2026-01-22', '2027-01-22', 2],
+  ['0115', 'naoh', 1, 'kg', .7, 'S08-2215', '2026-05-04', '2027-05-04', 2], ['0102', 'agno3', 100, 'g', 15, 'G55-018', '2026-06-15', '2027-06-15', 1],
+  ['0112', 'ethanol', 2.5, 'L', 1.2, 'E77-9021', '2026-08-03', '2027-08-03', 2], ['0110', 'kmno4', 500, 'g', 320, 'K31-640', '2026-09-09', '2027-09-09', 2],
+  ['0133', 'methanol', 2.5, 'L', 1.9, 'M20-5571', '2026-10-19', '2027-10-19', 2], ['0125', 'h2so4', 2.5, 'L', 1.8, 'S62-1107', '2026-11-02', '2027-11-02', 1],
+  ['0129', 'ammonia', 1, 'L', 1, 'N44-203', '', '2028-01-31', 1], ['0118', 'ethanol', 2.5, 'L', 2.5, 'E79-0068', '', '2028-03-31', 2],
+  ['0121', 'acetone', 2.5, 'L', 2.5, 'A25-2046', '', '2028-05-31', 1], ['0126', 'h2so4', 2.5, 'L', 2.5, 'S62-1107', '', '2028-11-30', 1]
+].map(([no, c, size, unit, left, lot, opened, exp, shelf]) => ({ no, c, size, unit, left, lot, opened, exp, shelf, cab: CHEM[c].group }));
+/* danger signs, drawn here in our own simple way */
+const SIGN = {
+  flame: '<path d="M51 23c2 11 15 16 15 30 0 9-7 16-16 16s-16-7-16-15c0-7 4-10 6-15 1 4 3 6 5 7 3-7 2-14 6-23z"/><path d="M33 73h34v4H33z"/>',
+  ox: '<path d="M51 20c1 7 10 11 10 20 0 3-1 5-2 7a15 15 0 0 0-18 0c-2-2-2-5-2-7 0-5 2-6 4-10 1 3 2 4 3 4 2-4 2-8 5-14z"/><circle cx="50" cy="60" r="11" fill="none" stroke="currentColor" stroke-width="5"/><path d="M34 75h32v4H34z"/>',
+  corr: '<path d="M22 35l22-11 4 8-22 11zM78 35L56 24l-4 8 22 11z"/><path d="M31 45c2 3 3 5 3 7a3 3 0 0 1-6 0c0-2 1-4 3-7zM69 45c2 3 3 5 3 7a3 3 0 0 1-6 0c0-2 1-4 3-7z"/><path d="M19 58h8l4 6 4-6h12v11H30zM53 58h12l4 6 4-6h8L70 69H53z"/>',
+  skull: '<path d="M50 22c-11 0-18 7-18 16 0 6 3 10 7 12v7h22v-7c4-2 7-6 7-12 0-9-7-16-18-16zm-7 21a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm14 0a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm-7 2 3 6h-6z" fill-rule="evenodd"/><path d="M32 60l38 15M68 60L30 75" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+  excl: '<path d="M43 25h14l-4 32h-6z"/><circle cx="50" cy="68" r="6"/>',
+  health: '<circle cx="50" cy="27" r="7"/><path d="M34 74V50c0-9 6-14 16-14s16 5 16 14v24H34zm17-31-3 8-8-2 5 7-6 5 8 1 1 9 5-7 8 3-4-7 6-5-8-1z" fill-rule="evenodd"/>',
+  env: '<path d="M37 24v34M37 40l-9-8M37 34l8-8M37 47l8-6" fill="none" stroke="currentColor" stroke-width="4"/><path d="M22 60h34v4H22z"/><path d="M50 71c5-7 14-8 20-3l6-4v13l-6-4c-6 4-14 4-20-2z"/>'
+};
+const sign = (k, size = 24, name) => `<svg class="sign" width="${size}" height="${size}" viewBox="0 0 100 100" ${name ? `role="img" aria-label="${PIC[k]}"` : 'aria-hidden="true"'}><path class="sign__edge" d="M50 5 95 50 50 95 5 50z"/><g class="sign__ink">${SIGN[k]}</g></svg>`;
+const HEADSIGN = { flam: 'flame', acid: 'corr', alk: 'corr', ox: 'ox' };
+const WHY = { 'acid-alk': 'Acids and alkalis react violently', 'flam-ox': 'An oxidiser can set a flammable liquid on fire', 'acid-ox': 'Acetic acid and oxidisers can start a fire', 'acid-flam': 'Methanol reacts violently with acids', 'alk-ox': 'Ammonia and silver nitrate can form explosives', 'alk-flam': 'House rule: keep alkalis and flammables apart' };
+const why = (a, b) => WHY[[a, b].sort().join('-')];
+let list = STOCK.map(b => ({ ...b }));
+const bad = b => b.cab !== CHEM[b.c].group, nm = b => CHEM[b.c].short || CHEM[b.c].name;
+const glass = b => { const f = b.left / b.size, h = 38 * f; return `<svg viewBox="0 0 36 60" aria-hidden="true"><path class="c" d="M12 1h12v7H12z"/><path class="g" d="M13 9h10v5c0 3 9 4 9 10v31a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V24c0-6 9-7 9-10z"/><path class="l" d="M5.500 ${57 - h - .5}h25V54.500a3 3 0 0 1-3 3h-19a3 3 0 0 1-3-3z"/></svg>`; };
+function draw() {
+  const q = $('#q').value.trim(), hit = b => q && ui.matches(`${CHEM[b.c].name} ${CHEM[b.c].aka} ${CHEM[b.c].cas} PW-${b.no}`, q), hits = list.filter(hit);
+  $('#room').className = 'room' + (hits.length ? ' is-find' : '');
+  $('#room').innerHTML = Object.keys(GROUP).map(g => `<section class="cab" aria-label="${GROUP[g]} cabinet"><h2>${sign(HEADSIGN[g], 32)}${GROUP[g]}</h2>${[1, 2].map(s => `<div class="shelf" data-g="${g}" data-s="${s}" role="group" aria-label="Shelf ${s}">${list.filter(b => b.cab === g && b.shelf === s).map(b => { const n = daysTo(iso(b.exp)); return `<div draggable="true" data-no="${b.no}"><button type="button" class="bot ${hit(b) ? 'is-hit' : ''} ${bad(b) ? 'is-wrong' : ''}" data-no="${b.no}">${glass(b)}<span lang="en">${nm(b)}</span>${bad(b) ? '<small class="late">Wrong place</small>' : n < 0 ? '<small class="late">Past date</small>' : ''}</button></div>`; }).join('')}</div>`).join('')}</section>`).join('');
+  const spots = [...new Set(hits.map(b => `${GROUP[b.cab]}, shelf ${b.shelf}`))], kinds = new Set(hits.map(b => b.c));
+  $('#ans').textContent = !q ? '' : !hits.length ? `No “${q}” in this room` : kinds.size > 1 ? `${kinds.size} chemicals match` : `${spots.join(' and ')}${hits.length > 1 ? `, ${hits.length} bottles` : ''}`;
+  const w = list.filter(bad); $('#warn').innerHTML = w.map(b => `<div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">${nm(b)} stands with the ${GROUP[b.cab].toLowerCase()}</p><p>${why(b.cab, CHEM[b.c].group)}.</p></div><button type="button" class="ui-btn ui-btn--sm" data-back="${b.no}">I put it back</button></div>`).join('');
+}
+function move(b, g, s) { if (b.cab === g && b.shelf === s) return; const o = { cab: b.cab, shelf: b.shelf }; b.cab = g; b.shelf = s; draw(); $(`.bot[data-no="${b.no}"]`).focus({ preventScroll: true }); if (!bad(b)) ui.toast(`${nm(b)} is now with the ${GROUP[g].toLowerCase()}, shelf ${s}`, { action: 'Undo', onAction() { Object.assign(b, o); draw(); } }); }
+let cur;
+function pop(btn) { const b = cur = list.find(x => x.no === btn.dataset.no), n = daysTo(iso(b.exp));
+  $('#pop').innerHTML = `<div><b>${CHEM[b.c].name}</b><p class="ui-muted">PW-${b.no}, ${b.left} of ${b.size} ${b.unit} left</p><p class="${n < 0 ? 'ui-strong' : 'ui-muted'}">Use by ${day(iso(b.exp))}${n < 0 ? `, ${nDays(-n)} over` : ''}</p></div><hr class="ui-divider"><p class="ui-label" id="ml">Move to</p><div class="moves" role="group" aria-labelledby="ml">${Object.keys(GROUP).flatMap(g => (g === CHEM[b.c].group ? [1, 2] : [1]).filter(s => !(g === b.cab && s === b.shelf)).map(s => `<button type="button" data-g="${g}" data-s="${s}"><span>${GROUP[g]}${g === CHEM[b.c].group ? `, shelf ${s}` : ''}</span>${g === CHEM[b.c].group ? '' : `<small>${why(g, CHEM[b.c].group)}</small>`}</button>`)).join('')}</div>`;
+  ui.show($('#pop'), btn, {}); }
+$('#room').addEventListener('click', e => { const b = e.target.closest('.bot'); if (b) pop(b); });
+$('#pop').addEventListener('click', e => { const t = e.target.closest('[data-g]'); if (!t) return; ui.hide($('#pop')); move(cur, t.dataset.g, +t.dataset.s); });
+$('#warn').addEventListener('click', e => { const t = e.target.closest('[data-back]'); if (t) { const b = list.find(x => x.no === t.dataset.back); move(b, CHEM[b.c].group, 1); } });
+let drag; const R = $('#room');
+R.addEventListener('dragstart', e => { const d = e.target.closest('[draggable]'); if (!d) return; drag = d.dataset.no; e.dataTransfer.setData('text/plain', drag); e.dataTransfer.effectAllowed = 'move'; });
+R.addEventListener('dragover', e => { const s = e.target.closest('.shelf'); if (!s || !drag) return; e.preventDefault(); $$('.is-over').forEach(x => x !== s && x.classList.remove('is-over')); s.classList.add('is-over'); });
+R.addEventListener('drop', e => { const s = e.target.closest('.shelf'); if (!s || !drag) return; e.preventDefault(); const b = list.find(x => x.no === drag); drag = ''; $$('.is-over').forEach(x => x.classList.remove('is-over')); move(b, s.dataset.g, +s.dataset.s); });
+R.addEventListener('dragend', () => { drag = ''; $$('.is-over').forEach(x => x.classList.remove('is-over')); });
+let t; $('#q').oninput = () => { draw(); clearTimeout(t); t = setTimeout(() => { const h = $('.is-hit'); if (h) { const r = h.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) h.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }, 400); };
+$('#q').onkeydown = e => { if (e.key === 'Enter' && $('.is-hit')) $('.is-hit').focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; list = STOCK.map(b => ({ ...b })); $('#q').value = { find: 'acetone', 'not-here': 'chloroform' }[s] || ''; if (s === 'wrong-place') { const b = list.find(x => x.no === '0115'); b.cab = 'acid'; b.shelf = 2; } draw(); });
+</script>
+</body>
+</html>

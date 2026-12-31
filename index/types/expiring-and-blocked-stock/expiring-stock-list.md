@@ -76,3 +76,4 @@ Each row becomes a card: product, days left, amount and price at the right, the 
 
 - [Markdown planner for expiring stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/markdown-planner.md): Choose a price and see how many packs would still be left on the last day.
 - [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md) in Stock and receiving: Every product shows what can be sold; open it to see where it is and what is promised.
+- Alternative to [Reagent inventory list](https://mj1618.github.io/handfeel-ux-atlas/index/types/chemicals-and-safety-sheets/reagent-inventory.md) in Chemicals: stock, labels and safety sheets: One line per bottle, past dates first, with place, lot, opening date and what is left.

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flame graph</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1280px; margin: 0 auto; padding: var(--sp-5) var(--sp-6) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+h1 { margin: 0 0 4px; font-size: var(--fs-24); line-height: var(--lh-24); text-wrap: balance; } .sub { margin: 0; color: var(--text-muted); }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .tools .ui-control { width: 260px; } .tools .ui-choice { margin-left: auto; }
+.graph { position: relative; overflow: hidden; border-radius: var(--r-md); } .fr { position: absolute; height: 30px; padding: 0 8px; border: 1px solid var(--surface); border-radius: 4px; background: color-mix(in oklab, var(--c1) 22%, var(--surface)); color: var(--text); font: 13px/28px var(--font-mono); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; transition: left var(--dur-3) var(--ease-out), width var(--dur-3) var(--ease-out); }
+.fr.is-lib { background: var(--surface-2); } .fr.is-hot { background: color-mix(in oklab, var(--bad) 26%, var(--surface)); box-shadow: inset 0 0 0 1.5px var(--bad); font-weight: var(--fw-strong); } .fr.is-less { background: color-mix(in oklab, var(--good) 20%, var(--surface)); } .fr.is-more { background: color-mix(in oklab, var(--bad) 24%, var(--surface)); }
+.fr:hover, .fr[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--text); } .fr:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; z-index: 2; } .fr.is-tiny { padding: 0; color: transparent; } .fr.is-found { background: var(--primary); color: var(--on-primary); } .fr.is-found.is-tiny { color: transparent; } .fr.is-over { border-bottom-style: dashed; border-bottom-color: var(--line-field); }
+.graph[data-dim=true] .fr:not(.is-found) { background: var(--surface-2); color: var(--text-muted); box-shadow: none; font-weight: var(--fw-regular); }
+.sel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; min-height: 84px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .sel h2 { flex: 1 1 260px; min-width: 0; margin: 0; font: var(--fw-strong) 15px/22px var(--font-mono); overflow-wrap: anywhere; } .sel h2 small { display: block; font: var(--fs-13)/20px var(--font-ui); color: var(--text-muted); } .sel dl { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; } .sel dt { font-size: var(--fs-13); color: var(--text-muted); } .sel dd { margin: 0; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.in { display: block; height: 8px; border-radius: 2px; background: var(--c1); min-width: 1px; } td .fnb { padding: 0; border: 0; background: none; color: inherit; font: 13px/20px var(--font-mono); text-align: left; cursor: pointer; } .fnb:hover { text-decoration: underline; } .fnb:focus-visible { outline: 2px solid var(--accent); }
+#table[hidden], .graph[hidden] { display: none; }
+@media (max-width: 640px) { .page { padding: var(--sp-4); } .tools .ui-control { width: 100%; } .tools .ui-choice { margin: 0; } .fr { height: 38px; line-height: 36px; font-size: 12px; padding: 0 5px; } .c-bar { display: none; } .ui-btn { min-width: 0; } }
+@media (prefers-reduced-motion: reduce) { .fr { transition: none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header><h1 id="head"></h1><p class="sub">Orders service, last hour. The wider a block, the more computing time it takes. What it calls stands below it.</p></header>
+  <div class="tools"><span class="ui-segment" role="group" aria-label="View" id="kind"><button aria-pressed="true" data-value="graph">Flame graph</button><button aria-pressed="false" data-value="table">Table</button></span>
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a function" placeholder="Find a function" data-ui-key="/" autocomplete="off"></div><span class="ui-num" id="sum" role="status"></span>
+    <button class="ui-btn" id="back" hidden><i data-ui-icon="arrow-left sm"></i>Whole graph</button>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="cmp"><span>Compare with yesterday</span></label></div>
+  <div class="graph" id="graph" role="group" aria-label="Flame graph. Arrow keys move, Enter zooms in, Escape zooms out"></div>
+  <div class="ui-tablewrap" id="table" hidden><table class="ui-table ui-table--compact" data-ui-sort><thead><tr><th aria-sort="none"><button class="ui-sort">Function<i data-ui-icon="arrow-down"></i></button></th><th class="is-num" aria-sort="descending"><button class="ui-sort">Itself<i data-ui-icon="arrow-down"></i></button></th><th class="c-bar" style="width:30%"></th><th class="is-num" aria-sort="none"><button class="ui-sort">With calls<i data-ui-icon="arrow-down"></i></button></th></tr></thead><tbody></tbody></table></div>
+  <section class="sel" id="sel" aria-live="polite"></section>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const WORDS = { js: 'import export from const let async await new return if else for of while function throw try catch null true false', sql: 'select from where and or order by group limit join left on as insert into values update set create index desc asc count sum in is null concurrently' };
+/** Colours for code: words of the language, strings and comments. Nothing else. */
+function paint(code, lang = 'js') {
+  const re = new RegExp(`(${lang === 'sql' ? '--' : '//'}[^\\n]*)|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`]*\`)|(?<![\\w$.])(${WORDS[lang].split(' ').join('|')})(?![\\w:])`, lang === 'sql' ? 'gi' : 'g');
+  let out = '', at = 0;
+  for (const m of code.matchAll(re)) { out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; }
+  return out + ui.escape(code.slice(at));
+}
+/* name, share of all time now, share yesterday, place in the code (none: not ours), what it calls */
+const T = ['all', 100, 100, 'the whole service', [
+  ['handleRequest', 93, 93, 'server/http.js:20', [
+    ['GET /api/orders', 58, 38, 'server/orders.js:8', [['buildRows', 36, 13, 'src/orders.js:44', [['formatMoney', 29, 4, 'src/money.js:7', [['new NumberFormat', 26, 1, '', []]]], ['sortOrders', 4, 5, 'src/orders.js:71', []]]], ['loadOrders', 14, 17, 'server/orders.js:12', [['db.query', 9, 11, '', [['readRows', 7, 9, '', []]]], ['mapCustomer', 4, 5, 'server/orders.js:30', []]]], ['toJson', 6, 6, '', []]]],
+    ['GET /api/products', 19, 30, 'server/products.js:5', [['resizePicture', 9, 14, 'server/pictures.js:11', [['decodeJpeg', 7, 11, '', []]]], ['loadProducts', 8, 13, 'server/products.js:14', [['db.query', 5, 8, '', []]]]]],
+    ['POST /api/orders/pack', 8, 13, 'server/pack.js:6', [['saveOrder', 5, 8, 'server/pack.js:19', [['db.query', 3, 5, '', []]]]]],
+    ['checkSession', 6, 9, 'server/session.js:9', [['verifyToken', 5, 8, '', []]]]]],
+  ['garbage collection', 5, 5, '', []]]];
+const N = []; (function walk([name, p, y, file, kids], up, d, x) { const o = { name, p, y, file, up, d, x, kids: [] }; N.push(o); up?.kids.push(o); let at = x; kids.forEach((k) => { walk(k, o, d + 1, at); at += k[1]; }); })(T, null, 0, 0);
+N.forEach((o) => { o.own = o.p - o.kids.reduce((s, k) => s + k.p, 0); }); const HOT = N.find((o) => o.name === 'formatMoney');
+let zoom = N[0], at = HOT; const G = $('#graph'), pct = (v) => `${v < 10 && v % 1 ? v.toFixed(1) : Math.round(v)}%`, rel = (o) => (o.p / o.y).toFixed(1);
+G.innerHTML = N.map((o, i) => `<button class="fr" data-i="${i}" tabindex="-1" aria-label="${o.name}, ${pct(o.p)}">${ui.escape(o.name)}</button>`).join(''); const el = (o) => G.children[N.indexOf(o)];
+const under = (o, z) => { for (let u = o; u; u = u.up) if (u === z) return true; return false; };
+function draw() {
+  const h = innerWidth <= 640 ? 40 : 32, w = G.clientWidth || 800, q = $('#find').value.trim(), cmp = $('#cmp').checked, found = q ? N.filter((o) => ui.matches(o.name, q)) : [];
+  N.forEach((o) => { const n = el(o), over = under(zoom, o) && o !== zoom, inn = under(o, zoom); n.hidden = !over && !inn; if (n.hidden) return; const l = over ? 0 : (o.x - zoom.x) / zoom.p * w, wd = over ? w : o.p / zoom.p * w; n.style.cssText = `left:${l}px;width:${Math.max(2, wd)}px;top:${o.d * h}px`; const diff = o.p - o.y; n.className = `fr${wd < 30 ? ' is-tiny' : ''}${over ? ' is-over' : ''}${found.includes(o) ? ' is-found' : cmp ? diff >= 3 ? ' is-more' : diff <= -3 ? ' is-less' : ' is-lib' : o === HOT ? ' is-hot' : o.file ? '' : ' is-lib'}`; n.textContent = wd > 150 ? `${o.name} ${cmp && o.p !== o.y ? `${pct(o.y)} → ` : ''}${pct(o.p)}` : o.name; n.setAttribute('aria-pressed', o === at); n.tabIndex = o === at ? 0 : -1; });
+  G.style.height = `${(Math.max(...N.filter((o) => under(o, zoom)).map((o) => o.d)) + 1) * h}px`; G.dataset.dim = !!q; $('#back').hidden = zoom === N[0];
+  $('#sum').textContent = q ? found.length ? `${pct(found.filter((o) => !found.some((u) => u !== o && under(o, u))).reduce((s, o) => s + o.p, 0))} in ${found.length} ${found.length === 1 ? 'place' : 'places'}` : 'Not found' : '';
+  $('#head').textContent = cmp ? 'formatMoney takes 7 times as much as yesterday' : 'formatMoney takes 29% of all computing time';
+}
+function show(o) { at = o; draw(); $('#sel').innerHTML = `<h2>${ui.escape(o.name)}<small>${o.file || 'Not your code'}</small></h2><dl><div><dt>Itself</dt><dd>${pct(o.own)}</dd></div><div><dt>With what it calls</dt><dd>${pct(o.p)}</dd></div><div><dt>Yesterday</dt><dd>${pct(o.y)}</dd></div></dl>${o.kids.length && o !== zoom ? '<button class="ui-btn" id="zin">Zoom in</button>' : ''}`; const z = $('#zin'); if (z) z.onclick = () => { go(o); el(o).focus(); }; }
+function go(o) { zoom = o; show(o); ui.say(o === N[0] ? 'Whole graph' : `Zoomed to ${o.name}`); }
+G.addEventListener('click', (e) => { const n = e.target.closest('.fr'); if (!n) return; const o = N[n.dataset.i]; if (o !== zoom && (under(zoom, o) || o === at && o.kids.length)) go(o); else show(o); n.focus(); });
+G.addEventListener('keydown', (e) => { const o = at, sib = N.filter((x) => x.d === o.d && !el(x).hidden).sort((x, y) => x.x - y.x), i = sib.indexOf(o); let t; if (e.key === 'ArrowUp') t = o.up; else if (e.key === 'ArrowDown') t = o.kids[0]; else if (e.key === 'ArrowRight') t = sib[i + 1]; else if (e.key === 'ArrowLeft') t = sib[i - 1]; else if (e.key === 'Enter') { e.preventDefault(); if (o.kids.length) go(o); return; } else if (e.key === 'Escape') { if (zoom !== N[0]) { const z = zoom; zoom = zoom.up; show(z); el(z).focus(); } return; } else return; e.preventDefault(); if (t) { if (!under(t, zoom) && !under(zoom, t)) return; show(t); el(t).focus(); } });
+$('#back').onclick = () => { const o = at; zoom = N[0]; show(o); el(o).focus(); };
+$('#find').oninput = draw; $('#find').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const o = N.find((x) => $('#find').value.trim() && ui.matches(x.name, $('#find').value)); if (o) { zoom = N[0]; show(o); el(o).focus(); } } });
+$('#cmp').onchange = () => show(at);
+/* The table adds up a function wherever it is called from. */
+const sum = {}; N.slice(1).forEach((o) => { const s = sum[o.name] ??= { own: 0, p: 0, o }; s.own += o.own; s.p += o.p; }); const rows = Object.entries(sum).sort((a, b) => b[1].own - a[1].own);
+$('#table tbody').innerHTML = rows.map(([n, s]) => `<tr><td data-value="${n}"><button class="fnb" data-n="${n}">${ui.escape(n)}</button></td><td class="is-num" data-value="${s.own}">${pct(s.own)}</td><td class="c-bar"><span class="in" style="width:${s.own / rows[0][1].own * 100}%"></span></td><td class="is-num" data-value="${s.p}">${pct(s.p)}</td></tr>`).join('');
+$('#table').addEventListener('click', (e) => { const b = e.target.closest('.fnb'); if (b) show(sum[b.dataset.n].o); });
+const kind = (k) => { $('#graph').hidden = k === 'table'; $('#table').hidden = k !== 'table'; $$('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === k)); if (k !== 'table') draw(); };
+$('#kind').addEventListener('ui:change', (e) => kind(e.detail.value));
+new ResizeObserver(draw).observe($('.page'));
+document.addEventListener('ui:state', () => { const s = ui.state; $('#find').value = s === 'search' ? 'db.query' : ''; $('#cmp').checked = s === 'compared-with-yesterday'; zoom = s === 'zoomed-in' ? N.find((o) => o.name === 'buildRows') : N[0]; kind(s === 'table' ? 'table' : 'graph'); show(HOT); });
+</script>
+</body>
+</html>

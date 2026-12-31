@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log a field job</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+.pg{max-width:960px;margin:0 auto;padding:var(--sp-6) var(--sp-8) var(--sp-12)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--sp-10);align-items:start;margin-top:var(--sp-6)}
+.two>*{min-width:0}
+fieldset{border:0;margin:0 0 var(--sp-8);padding:0;min-width:0}
+legend{font-size:var(--fs-16);font-weight:var(--fw-strong);padding:0;margin-bottom:var(--sp-3)}
+.kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-2)}
+.kind{position:relative;display:grid;justify-items:center;gap:var(--sp-2);padding:var(--sp-4) var(--sp-1);border:1px solid var(--line-press);border-radius:var(--r-lg);cursor:pointer;font-weight:var(--fw-medium);text-align:center}
+.kind input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.kind svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.kind:hover{background:var(--wash-1)}
+.kind:has(:checked){border-color:var(--accent);background:var(--wash-accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.kind:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.sum{position:sticky;top:var(--sp-6)}
+.sum h2{font-size:var(--fs-20);line-height:1.3;margin:0 0 var(--sp-4);text-wrap:balance}
+.sum .ui-dl{margin-bottom:var(--sp-5)}
+.no{color:var(--text-muted)}
+.amt{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:var(--sp-4)}
+.done{max-width:480px;padding:var(--sp-10) 0}
+.done h2{font-size:var(--fs-24);line-height:1.25;margin:0 0 var(--sp-2)}
+.off{margin:0;display:flex;gap:var(--sp-2);align-items:center}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:0}.sum{position:sticky;top:auto;bottom:0;background:var(--surface);border-top:1px solid var(--line);margin-inline:calc(-1*var(--sp-8));padding:var(--sp-3) var(--sp-8) var(--sp-4);z-index:3}.sum h2{font-size:var(--fs-14);margin-bottom:var(--sp-3)}.sum .ui-dl{display:none}}
+@media(max-width:860px){html{--bar-bottom:110px}}
+@media(max-width:640px){.pg{padding:var(--sp-4) var(--sp-4) 0}.kinds{grid-template-columns:repeat(6,minmax(0,1fr))}.kind{grid-column:span 2}.kind:nth-child(n+4){grid-column:span 3}.sum{margin-inline:calc(-1*var(--sp-4));padding-inline:var(--sp-4)}.amt{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="pg">
+  <div class="ui-spread"><h1 class="ui-title">Log a job</h1><p class="off ui-small" id="off" hidden><i data-ui-icon="offline sm"></i><span id="offt"></span></p></div>
+  <form class="two" id="form" novalidate>
+    <div>
+      <fieldset><legend>What did you do?</legend><div class="kinds" id="kinds"></div></fieldset>
+      <fieldset id="ff"><legend>Where?</legend><div class="ui-choices ui-choices--list" id="fields"></div></fieldset>
+      <fieldset id="fa"><legend id="al">How much?</legend><div class="amt"><div class="ui-field" id="pf"><label class="ui-label" for="prod">Product</label><span class="ui-select"><select id="prod"><option value="14">Brackenol</option><option value="7">Tilvane</option><option value="0">Soap spray</option></select></span></div>
+        <div class="ui-field"><label class="ui-label" for="amt" id="ul">Amount</label><div class="ui-control"><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off"><span class="ui-control__affix" id="unit"></span></div><p class="ui-error" id="ae" hidden><i data-ui-icon="alert sm"></i><span>Write a number</span></p></div></div></fieldset>
+      <p class="ui-small ui-muted" style="margin:0">Example data. Products, amounts and waiting days are invented.</p>
+    </div>
+    <div class="sum"><h2 id="say" aria-live="polite"></h2><dl class="ui-dl" id="facts"></dl><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="save">Save job</button></div>
+  </form>
+  <section class="done" id="done" hidden><h2 id="dh" tabindex="-1" style="outline:none"></h2><p id="dp" style="margin:0 0 var(--sp-6)"></p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="again">Same job, other field</button><button class="ui-btn" id="new">Log another job</button><button class="ui-btn ui-btn--ghost" id="undo">Undo</button></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),D=ui.date,q=n=>document.querySelector(`[name=${n}]:checked`);
+const I={Sowed:'<path d="M16 28V15M16 17C16 11 12 8 5 8c0 6 4 9 11 9ZM16 14c0-5 4-8 11-8 0 6-4 9-11 9"/>',Sprayed:'<path d="M11 13h8v15h-8zM12 13V8h6v5M18 9h3M25 6h.01M25 10h.01M28 8h.01M28 4h.01M28 12h.01"/>',Fertilised:'<path d="M8 11c-2 6-2 11 0 16h16c2-5 2-10 0-16M8 11c3 2 13 2 16 0M8 11 6 5h20l-2 6M16 17v6M13 20h6"/>',Watered:'<path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15ZM12 20a4 4 0 0 0 4 4"/>',Harvested:'<path d="M4 14h24l-3 13H7zM10 14l5-9M22 14l-5-9M12 18v5M16 18v5M20 18v5"/>'};
+const U={Sowed:['Seed used','kg','3'],Sprayed:['Per hectare','L/ha','0.8'],Fertilised:['Per hectare','kg/ha','120'],Watered:['Water','mm','25'],Harvested:['Weight picked','t','2']};
+const F=[['Creek Flat','Carrots',6.4,'2027-01-04','Brackenol'],['River Bend','Broccoli',7.2,'2027-01-02','Tilvane'],['House Paddock','Cos lettuce',4.1],['Top Hill','Potatoes',9.8],['Long Gate','Onions',5.5]];
+const short=d=>d.getDate()+' '+D.MONTHS[d.getMonth()];
+let off=false,waiting=0,last=null;
+$('kinds').innerHTML=Object.keys(I).map(k=>`<label class="kind"><input type="radio" name="kind" value="${k}"><svg viewBox="0 0 32 32" aria-hidden="true">${I[k]}</svg><span>${k}</span></label>`).join('');
+function fields(sel){const h=q('kind')?.value==='Harvested';$('fields').innerHTML=F.map((f,i)=>{const no=h&&f[3];return `<label class="ui-choice"><input class="ui-radio ui-radio--lg" type="radio" name="field" value="${i}" ${no?'disabled':''} ${sel===i&&!no?'checked':''}><span class="ui-choice__text ${no?'no':''}"><span>${f[0]}${i===0?' <span class="ui-small ui-muted">You are here</span>':''}</span><span class="ui-small ${no?'':'ui-muted'}">${no?`Not before ${short(D.fromIso(f[3]))}, sprayed with ${f[4]}`:`${f[1]}, ${f[2]} ha`}</span></span></label>`}).join('')}
+function sum(){const k=q('kind')?.value,fi=q('field'),f=fi&&F[fi.value],n=parseFloat($('amt').value.replace(',','.'));$('fa').hidden=!k;$('ff').hidden=false;
+  if(!k){$('say').textContent='Choose what you did';$('facts').innerHTML='';return}
+  const p=$('prod').selectedOptions[0];$('pf').hidden=k!=='Sprayed';
+  $('say').textContent=!f?`${k}. Now choose the field`:k==='Sprayed'?`Sprayed ${p.text} on ${f[0]}`:`${k} ${f[0]}`;
+  const rows=[['When','Today, 10:40 am']];if(f&&n>0){if(/ha/.test(U[k][1]))rows.push(['In all',(n*f[2]).toLocaleString('en-AU',{maximumFractionDigits:1})+' '+U[k][1].split('/')[0]]);else rows.push([U[k][0],n+' '+U[k][1]])}
+  if(k==='Sprayed')rows.push(['Pick from',+p.value?short(D.addDays(D.today(),+p.value)):'Any time']);if(k==='Harvested'&&f)rows.push(['Lot',f[0].split(' ').map(x=>x[0]).join('')+'-1228']);
+  $('facts').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd class="ui-num">${r[1]}</dd>`).join('')}
+function kind(){const k=q('kind').value,s=q('field')?+q('field').value:-1;fields(s);$('ul').textContent=U[k][0];$('unit').textContent=U[k][1];$('amt').value=U[k][2];bad(false);sum()}
+function bad(b){$('ae').hidden=!b;b?$('amt').setAttribute('aria-invalid','true'):$('amt').removeAttribute('aria-invalid')}
+$('kinds').onchange=kind;$('fields').onchange=sum;$('prod').onchange=()=>{$('amt').value={Brackenol:'0.8',Tilvane:'0.5','Soap spray':'5'}[$('prod').selectedOptions[0].text];sum()};$('amt').oninput=()=>{bad(false);sum()};
+function net(){$('off').hidden=!off;$('offt').textContent=waiting?`No signal. ${waiting} ${waiting===1?'job waits':'jobs wait'} on this phone`:'No signal. Jobs are kept on this phone'}
+$('form').onsubmit=e=>{e.preventDefault();const k=q('kind'),f=q('field');if(!k){document.querySelector('[name=kind]').focus();ui.say('Choose what you did');return}if(!f){document.querySelector('[name=field]:not(:disabled)').focus();ui.say('Choose the field');return}
+  if(!(parseFloat($('amt').value.replace(',','.'))>0)){bad(true);$('amt').focus();return}
+  last={k:k.value,f:+f.value};if(off)waiting++;net();$('form').hidden=true;$('done').hidden=false;$('dh').textContent=$('say').textContent;const facts=[...$('facts').querySelectorAll('dt')].filter(d=>/Lot|Pick/.test(d.textContent)).map(d=>d.textContent+' '+d.nextSibling.textContent+'. ').join('');
+  $('dp').textContent=facts+(off?'Kept on this phone. It is sent when there is signal.':'Saved to the field record.');ui.settle($('done'));$('dh').focus();scrollTo(0,0)};
+function back(){$('done').hidden=true;$('form').hidden=false}
+$('again').onclick=()=>{back();fields(-1);sum();document.querySelector('[name=field]:not(:disabled)').focus()};
+$('new').onclick=()=>{back();q('kind').checked=false;fields(-1);sum();document.querySelector('[name=kind]').focus()};
+$('undo').onclick=()=>{if(off)waiting--;net();back();fields(last.f);sum();$('save').focus();ui.toast('Not saved. Change it and save again.')};
+document.addEventListener('ui:state',()=>{const s=ui.state;off=s==='offline';waiting=off?2:0;net();back();fields(-1);document.querySelectorAll('[name=kind]').forEach(r=>r.checked=false);
+  const set=(k,f)=>{document.querySelector(`[value=${k}]`).checked=true;kind();if(f!=null){document.querySelector(`[name=field][value="${f}"]`).checked=true;sum()}};
+  if(s==='default'||s==='saved')set('Sprayed',0);if(s==='harvest')set('Harvested');if(s==='offline')set('Watered',2);sum();if(s==='saved')$('form').requestSubmit()});
+</script>
+</body>
+</html>

@@ -1,0 +1,893 @@
+{
+ "id": "performance-profiling",
+ "name": "Find what makes it slow",
+ "section": "data-display",
+ "job": "Find the part of a program or database that takes the most time.",
+ "summary": "Recording with lanes, ranked findings, flame graph, slow queries, load over the day, query plan.",
+ "usefulness": 19,
+ "aka": [
+  "profiler",
+  "performance profile",
+  "profile timeline",
+  "flame chart",
+  "flame graph",
+  "icicle graph",
+  "slow query report",
+  "slow query log",
+  "query insights",
+  "database monitoring",
+  "database performance page",
+  "explain plan",
+  "query plan",
+  "page speed report",
+  "performance trace"
+ ],
+ "tags": [
+  "performance",
+  "developers",
+  "database",
+  "timeline",
+  "profiling",
+  "monitoring"
+ ],
+ "decide": [
+  {
+   "if": "One page or action is slow, and you do not know why",
+   "use": "performance-recording",
+   "because": "Waiting, loading and computing stand under each other on one time line."
+  },
+  {
+   "if": "People who are no performance experts should fix it",
+   "use": "list-of-findings",
+   "because": "It says what to change and how much time each change brings."
+  },
+  {
+   "if": "The database is slow in general",
+   "use": "slow-queries-table",
+   "because": "Sorted by total time, so a quick query that runs a million times shows up too."
+  },
+  {
+   "if": "It became slow at a certain time",
+   "use": "database-load-over-the-day",
+   "because": "You see when it began, what was released then and which query grew."
+  },
+  {
+   "if": "You know which query is slow, and want to know why",
+   "use": "query-plan",
+   "because": "It shows the one step that takes the time, and tries an index."
+  },
+  {
+   "if": "A server works hard all day and costs too much",
+   "use": "flame-graph",
+   "because": "It adds up thousands of calls: the widest block is what to improve."
+  }
+ ],
+ "compare": {
+  "criteria": [
+   "Question it answers",
+   "What you see first",
+   "Knowledge needed",
+   "Shows the order of things",
+   "On a phone"
+  ],
+  "rows": {
+   "performance-recording": [
+    "Where did these 4 seconds go?",
+    "A red block, a long bar",
+    "Some",
+    "Yes",
+    "Fair: zoom with two fingers"
+   ],
+   "list-of-findings": [
+    "What should we fix first?",
+    "A sentence and three fixes",
+    "Little",
+    "A small strip each",
+    "Good"
+   ],
+   "slow-queries-table": [
+    "Which query costs most?",
+    "The longest bar",
+    "Some",
+    "No",
+    "Good: rows become cards"
+   ],
+   "database-load-over-the-day": [
+    "When did it begin, and why?",
+    "A hill above the line",
+    "Some",
+    "By half hour",
+    "Good"
+   ],
+   "query-plan": [
+    "Why is this query slow?",
+    "One red step",
+    "Much, words help",
+    "Inner steps first",
+    "Good: steps stay a list"
+   ],
+   "flame-graph": [
+    "Which function costs most?",
+    "The widest block",
+    "Much",
+    "No, only shares",
+    "Fair: small blocks lose names"
+   ]
+  }
+ },
+ "smallVariations": [
+  "Newest call at the bottom (flame) or at the top (icicle)",
+  "Colours by team, package or kind of work",
+  "Median or slowest 1% beside the average",
+  "The unit: time, processor, memory or rows read",
+  "A threshold line people set themselves",
+  "Saving a recording as a file and opening it elsewhere",
+  "A weekly email with the three slowest queries"
+ ],
+ "pitfalls": [
+  "Sorting queries by average only. A 38 second report that runs once a day hides the 2 second query behind every page.",
+  "A colourful picture without a sentence. Say first what is slow and by how much.",
+  "Colours without meaning. Red is for what makes people wait, nothing else.",
+  "Mixing up the time of a function itself and the time with everything it calls. Show both, with these words.",
+  "Reading a flame graph from left to right as if it were time.",
+  "Savings that are added up as if they were certain. They are estimates until it is measured again.",
+  "Showing real customer data inside queries. Replace values with $1 and $2.",
+  "Judging one single measurement. Measure a few times and take the middle one.",
+  "Zooming without a way back to the whole."
+ ],
+ "usedIn": [
+  "servers-and-services",
+  "browser-dev-tools"
+ ],
+ "goesWith": [
+  "log-explorers",
+  "releases",
+  "code-blocks",
+  "reliability-reports"
+ ],
+ "sources": [
+  {
+   "title": "Performance features reference",
+   "url": "https://developer.chrome.com/docs/devtools/performance/reference",
+   "publisher": "Google",
+   "howUsed": "A strip on top to choose a part, zooming and moving by keys or trackpad, lanes for network and main thread, breadcrumbs back, and tables of the heaviest work. Basis for performance-recording.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Optimize long tasks",
+   "url": "https://web.dev/articles/optimize-long-tasks",
+   "publisher": "Google",
+   "howUsed": "Work over 50 ms blocks clicks and is marked in red.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Lighthouse performance scoring",
+   "url": "https://developer.chrome.com/docs/lighthouse/performance/",
+   "publisher": "Google",
+   "howUsed": "A report of suggestions with help on how to fix each. Basis for list-of-findings.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Flame graphs",
+   "url": "https://www.brendangregg.com/flamegraphs.html",
+   "publisher": "Brendan Gregg",
+   "howUsed": "Width is share, not time order; press to zoom, search with the share found, and comparing two profiles. Basis for flame-graph.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "What is a flame graph?",
+   "url": "https://grafana.com/docs/pyroscope/latest/introduction/flamegraphs/",
+   "publisher": "Grafana Labs",
+   "howUsed": "The width of a block is the time spent in it, and levels show who called whom.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Query Insights",
+   "url": "https://planetscale.com/docs/postgres/monitoring/query-insights",
+   "publisher": "PlanetScale",
+   "howUsed": "Queries of the last 24 hours sorted by time and rows read, with graphs over time for each. Basis for slow-queries-table and database-load-over-the-day.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Monitoring Amazon RDS databases with Database Insights",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.UsingDashboard.html",
+   "publisher": "Amazon Web Services",
+   "howUsed": "Load as the level of activity in the database, filtered by waits, SQL statements, hosts or users. Basis for database-load-over-the-day.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "explain.dalibo.com",
+   "url": "https://explain.dalibo.com/about",
+   "publisher": "Dalibo",
+   "howUsed": "Paste a plan and see it drawn, with the important steps lit up. Basis for query-plan.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "PostgreSQL EXPLAIN glossary: Seq Scan",
+   "url": "https://www.pgmustard.com/docs/explain/sequential-scan",
+   "publisher": "pgMustard",
+   "howUsed": "When reading a whole table is right, and when an index is better. Informed the explanations of the steps.",
+   "accessed": "2026-12-31",
+   "verified": true
+  }
+ ],
+ "variants": [
+  {
+   "id": "performance-recording",
+   "name": "Performance recording",
+   "usefulness": 25,
+   "idea": "Loading and computing in lanes over time. Zoom in on the red block to see what it does.",
+   "bestFor": "One slow page or action, looked into by somebody who can change the code.",
+   "avoidWhen": "Nobody on the team can read code: use the list of findings.",
+   "tradeoffs": {
+    "gains": [
+     "Shows waiting and computing beside each other",
+     "You see what people saw at each moment",
+     "From a 4 second picture down to 1 ms"
+    ],
+    "costs": [
+     "Needs some practice",
+     "Shows one visit, not all of them"
+    ]
+   },
+   "seenIn": [
+    "Chrome DevTools"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title with the result: “The orders appear after 3.5 s”. Zoom out, zoom in, Whole recording, and Record again as the one filled button",
+     "A strip of the whole recording with the amount of work, and two handles around the part shown",
+     "Time marks, then three lanes: What people see (small pictures), Loading (one bar for each file or call), Work of the page (blocks, with what they call below them)",
+     "A black line through all lanes where the orders appear",
+     "Below: what took the most time in the part shown, as five bars. When a block is chosen: its facts instead"
+    ],
+    "flow": [
+     "Record, use the page, stop. The whole recording is shown",
+     "The red block stands out: press it to read how long it took, what it took itself and where it is in the code",
+     "Press Zoom to it, or press it twice: the block fills the width and the blocks below get names",
+     "Whole recording goes back. The list below follows the part shown at every step",
+     "Press a line of the list: its longest block is chosen and brought into view"
+    ],
+    "behaviour": [
+     "Work over 50 ms is red, because the page does not answer meanwhile. Everything else has one quiet colour",
+     "A bar in Loading has two parts: pale while waiting, darker while data arrives",
+     "Drag over the strip to show that part. A press in it moves the part there. The least is 20 ms",
+     "Drag the lanes to move in time; Control and the wheel, or two fingers, zoom at the pointer",
+     "A name is left out when its block is narrower than 34 px; from 150 px the time is added",
+     "The time marks change their step with the zoom: 500 ms, 200 ms, down to 1 ms",
+     "The list counts what each function takes itself, without what it calls"
+    ],
+    "states": [
+     "Default: the whole recording",
+     "Zoomed in on the red block, with its facts",
+     "Recording: the running time and Stop and show",
+     "No recording yet: what will happen, and Record"
+    ],
+    "keyboard": [
+     "W and S: zoom in and out. A and D: move",
+     "Arrows: to the block before, after, above or below",
+     "Escape: let go of the block, then the whole recording",
+     "On a handle: arrows 50 ms, Page keys 500 ms"
+    ],
+    "phone": "The same lanes with taller blocks. One finger moves, two zoom. The facts stand below.",
+    "a11y": [
+     "Every block is a button with its name and time",
+     "One block takes part in the Tab order, the arrows do the rest",
+     "The handles are sliders that say their time",
+     "What is chosen is read out from the facts below"
+    ],
+    "copy": [
+     "“While this runs, the page does not answer to clicks or typing.”",
+     "“Without what it calls”, instead of self time"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A panel of the browser or the code editor, docked below the page"
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Record on the phone, read it on a computer"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A table of the ten heaviest functions after a run"
+    }
+   ],
+   "alternatives": [
+    "log-explorers/trace-waterfall",
+    "flame-graph",
+    "browser-dev-tools/network-requests-list"
+   ],
+   "states": [
+    "default",
+    "zoomed-in",
+    "recording",
+    "no-recording"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "performance-profiling/list-of-findings",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/data-display/performance-profiling/performance-recording.html",
+   "preview": "web/data-display/performance-profiling/previews/performance-recording.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/data-display/performance-profiling/previews/performance-recording-phone.jpg"
+  },
+  {
+   "id": "slow-queries-table",
+   "name": "Slow queries by total time",
+   "usefulness": 24,
+   "idea": "Every query once, sorted by the time all its calls took together. Press one for the cure.",
+   "bestFor": "The regular look at a database: which query is worth the work.",
+   "avoidWhen": "It was fast yesterday: look at the load over the day first.",
+   "tradeoffs": {
+    "gains": [
+     "The longest bar is the best place to start",
+     "Finds quick queries that run too often",
+     "Each query comes with its reason and a cure"
+    ],
+    "costs": [
+     "Does not show when it happened",
+     "The figures have to be switched on in the database"
+    ]
+   },
+   "seenIn": [
+    "PlanetScale Insights"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, one line with the sum and the share of the first query, and the period: last hour, 24 hours, 7 days",
+     "A search over text, tables and pages",
+     "The table: query with the page that calls it, total time with a bar, calls, average, slowest 1%",
+     "A drawer for one query: the reason in bold, what helps with Copy, three figures, where one call spends its time, the average over 7 days, and the whole query"
+    ],
+    "flow": [
+     "The table opens sorted by total time. The first bar is filled, all others are grey",
+     "Press the first row: the drawer says “Reads all 1,204,880 orders to give back 50”",
+     "Below it: 1.8 of 1.9 seconds go into reading the whole table. Copy the index",
+     "Press Average in the head: the monthly report comes first, with its short bar beside it"
+    ],
+    "behaviour": [
+     "Queries that differ only in their values are one row, with $1 and $2 in their place",
+     "Total is calls times average, and is the order at the start",
+     "A second press on a head turns the order around",
+     "The bar always shows total time, whatever the order",
+     "Search needs all words; hits are marked",
+     "A query without a problem says so in its drawer instead of an invented tip",
+     "Times are written as 2.9 ms, 1.9 s, 58 min, 4 h 32 min"
+    ],
+    "states": [
+     "Default",
+     "By average",
+     "One query open",
+     "No match: what was searched, and Clear the search",
+     "Not switched on: the one line to run, and I have run it"
+    ],
+    "keyboard": [
+     "/ goes to the search",
+     "Tab moves from row to row, Enter opens it",
+     "Escape closes the drawer, back to the row"
+    ],
+    "phone": "Each row is a card: query in two lines, bar with total time, then calls and average. The slowest 1% is in the drawer only. Sorting stays by total time.",
+    "a11y": [
+     "A real table; the sorted head carries aria-sort",
+     "Each query is a button that opens a dialog",
+     "The bar is decoration, the time beside it is the value"
+    ],
+    "copy": [
+     "“Fast, but called 1.2 million times”",
+     "“Slow, but only 31 times a day”: also say what is not worth the work"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Cards, sorted by total time"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "The top ten as a plain table"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "The three costliest queries of the week"
+    }
+   ],
+   "alternatives": [
+    "database-load-over-the-day",
+    "query-plan",
+    "log-explorers/request-log"
+   ],
+   "states": [
+    "default",
+    "by-average",
+    "one-query",
+    "no-match",
+    "not-switched-on"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/performance-profiling/slow-queries-table.html",
+   "preview": "web/data-display/performance-profiling/previews/slow-queries-table.jpg",
+   "previewSize": [
+    1020,
+    612
+   ],
+   "previewPhone": "web/data-display/performance-profiling/previews/slow-queries-table-phone.jpg"
+  },
+  {
+   "id": "list-of-findings",
+   "name": "Report with findings",
+   "usefulness": 23,
+   "idea": "A short list of what to fix, each with the time it saves and the change to make.",
+   "bestFor": "Teams that look at speed now and then, and want to know what to do.",
+   "avoidWhen": "The cause is unknown to the rules: look at the recording itself.",
+   "tradeoffs": {
+    "gains": [
+     "Reads like a to-do list",
+     "Shows what each fix brings before the work",
+     "Can be passed on to somebody else"
+    ],
+    "costs": [
+     "Finds only what its rules know",
+     "Savings are estimates"
+    ]
+   },
+   "seenIn": [
+    "Lighthouse"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The result as the title: “The orders appear after 3.5 s”, with the aim below it. Measure again is the one filled button",
+     "Two bars: Now, and how long it would take with the ticked things fixed",
+     "The findings, most time first: tick box, name, time saved",
+     "Inside a finding: why in two sentences, a strip that shows when it happens, and the change with Copy",
+     "At the end, folded: what is fine"
+    ],
+    "flow": [
+     "The first finding is open. Read why, copy the change",
+     "Untick a finding you will not fix: the lower bar grows at once",
+     "Press Measure again: five runs with a bar, then the new result",
+     "What is fixed is gone from the list, and the bars say Before and Now"
+    ],
+    "behaviour": [
+     "Sorted by time saved, not by kind",
+     "Every name says the fault and its size: “The server takes 1.9 s to answer”",
+     "Two or three findings; those that save less than 100 ms are left out",
+     "Copy takes the new lines only, not the removed ones",
+     "The result is the middle one of five runs",
+     "All ticks are set at the start: the lower bar shows the best case"
+    ],
+    "states": [
+     "Default: three findings, the first open",
+     "One fixed: 3.5 s before, 1.7 s now",
+     "Nothing to fix: the result, and what is fine",
+     "Measuring: 3 of 5"
+    ],
+    "keyboard": [
+     "Tab: tick box, then the name; Enter opens it",
+     "Space on the tick box counts it in or out"
+    ],
+    "phone": "The same order in one column. The change scrolls sideways in its box.",
+    "a11y": [
+     "The tick box says “Count as fixed: …”",
+     "The estimate is announced when a tick changes",
+     "The strip has its times as text below it"
+    ],
+    "copy": [
+     "The name is the fault in plain words, not a rule: not “Reduce unused JavaScript”",
+     "“Aim for 1.5 s or less”: always give the aim beside the figure"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "A message when a release makes a page slower, with the first finding"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A check before a release that fails above the aim"
+    }
+   ],
+   "alternatives": [
+    "performance-recording",
+    "security-vulnerabilities",
+    "browser-dev-tools/developer-toolbar"
+   ],
+   "states": [
+    "default",
+    "one-fixed",
+    "nothing-to-fix",
+    "measuring"
+   ],
+   "height": 820,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/performance-profiling/list-of-findings.html",
+   "preview": "web/data-display/performance-profiling/previews/list-of-findings.jpg",
+   "previewSize": [
+    880,
+    736
+   ],
+   "previewPhone": "web/data-display/performance-profiling/previews/list-of-findings-phone.jpg"
+  },
+  {
+   "id": "database-load-over-the-day",
+   "name": "Database load over the day",
+   "usefulness": 22,
+   "idea": "A hill above the line shows when the database could not keep up. Drag over it to see why.",
+   "bestFor": "“It has been slow since this afternoon”: finding the moment and what changed.",
+   "avoidWhen": "You want the biggest saving in general: use the table by total time.",
+   "tradeoffs": {
+    "gains": [
+     "Shows the moment it began, and the release at that moment",
+     "One line says when it is too much",
+     "Compares with yesterday"
+    ],
+    "costs": [
+     "Only a handful of queries can have a colour",
+     "A fault that is spread over the day does not stand out"
+    ]
+   },
+   "seenIn": [
+    "Amazon RDS Database Insights",
+    "PlanetScale Insights"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title that says it: “Since 2 pm the database has more work than it can do”",
+     "The day in half-hour bars, stacked by query: four colours and grey for the rest",
+     "A dashed red line at 4, “Above this line queries wait”, and a mark for each release",
+     "A window with two handles around the chosen part",
+     "Below: the chosen time, and its queries with their share and the change from yesterday"
+    ],
+    "flow": [
+     "The page opens with the busy part chosen",
+     "Read the first row: 68% of the load, 14 times yesterday",
+     "Drag over the bump at 6 am: the list shows the monthly report instead",
+     "Whole day takes the whole width again"
+    ],
+    "behaviour": [
+     "The height is how many queries are being worked on at once, on average in the half hour",
+     "The line is the number of processor cores: above it something has to wait",
+     "What is not chosen turns pale, colours stay the same",
+     "Dragging snaps to half hours; a press takes one half hour",
+     "Red words only when a query has more than 1.5 times the load of yesterday",
+     "The list is sorted by share, with all other queries last",
+     "The part of the day still to come stays empty"
+    ],
+    "states": [
+     "Default: 2 pm until now chosen",
+     "Whole day",
+     "Early morning: 6 to 7 am, the report",
+     "Calm day: no hill, no release, and a title that says all is well"
+    ],
+    "keyboard": [
+     "Tab: start handle, end handle, Whole day",
+     "Arrows: half an hour. Page keys: two hours. Home and End: midnight"
+    ],
+    "phone": "The bars take the full width. Drag over them sideways, up and down still scrolls the page. Change from yesterday stands under each query.",
+    "a11y": [
+     "The handles are sliders that say the time",
+     "The bars are hidden from screen readers; the list below holds the same as text",
+     "The chosen time is announced"
+    ],
+    "copy": [
+     "“More work than it can do”, not “DB load exceeds max vCPU”",
+     "“14 times yesterday”: compare with something people know"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page, or a message when the line is crossed for 10 minutes"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "servers-and-services/service-overview",
+     "how": "The load of today on the wall, without the list"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Only the alarm: “Database over its limit since 2 pm”"
+    }
+   ],
+   "alternatives": [
+    "slow-queries-table",
+    "servers-and-services/service-overview",
+    "log-explorers/log-histogram"
+   ],
+   "states": [
+    "default",
+    "whole-day",
+    "early-morning",
+    "calm-day"
+   ],
+   "height": 780,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/performance-profiling/database-load-over-the-day.html",
+   "preview": "web/data-display/performance-profiling/previews/database-load-over-the-day.jpg",
+   "previewSize": [
+    1200,
+    780
+   ],
+   "previewPhone": "web/data-display/performance-profiling/previews/database-load-over-the-day-phone.jpg"
+  },
+  {
+   "id": "query-plan",
+   "name": "Plan of one query",
+   "usefulness": 21,
+   "idea": "The steps the database takes, in words, with the time of each. The slow step is red.",
+   "bestFor": "One known slow query, before and after an index.",
+   "avoidWhen": "You do not know yet which query it is: start with the table.",
+   "tradeoffs": {
+    "gains": [
+     "Points at one step instead of a page of figures",
+     "Shows the same query with the index before you create it",
+     "Reads plans pasted from anywhere"
+    ],
+    "costs": [
+     "Only explains, it does not find the query",
+     "Words for rare steps are missing: they keep their technical name"
+    ]
+   },
+   "seenIn": [
+    "explain.dalibo.com",
+    "pgMustard"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title: “1.9 s, and 94% of it is one step”, and below it what that step does",
+     "Switch: Now, With the index",
+     "The steps as an indented list: words, the technical name below, a bar with the time of this step alone, and the rows it gives",
+     "The slow step in red, with its explanation open",
+     "The index that helps, with Copy as the one filled button. The query, folded",
+     "Read another plan, and Copy the plan as text"
+    ],
+    "flow": [
+     "Read the title and the red row",
+     "Press any step for one or two sentences about it",
+     "Switch to With the index: the steps change, and the title says 0.98 ms instead of 1.9 s",
+     "Copy the index",
+     "Press Read another plan and paste the answer of EXPLAIN (ANALYZE): the same page shows that plan"
+    ],
+    "behaviour": [
+     "The time of a step is its own, without the steps inside it",
+     "A step that runs many times shows the time of all runs together, and says so",
+     "Red when one step takes half of the time or more",
+     "When ten times more or fewer rows came than expected, the step says so and what to do",
+     "Steps without words keep the name the database gives them",
+     "A pasted plan stays on the computer. Text without steps and times is refused, with what to do",
+     "With the index is tried on a copy; the page says that nothing has changed yet"
+    ],
+    "states": [
+     "Default: the slow plan",
+     "With the index",
+     "Paste a plan: the dialog"
+    ],
+    "keyboard": [
+     "Tab from step to step, Enter opens its explanation",
+     "Left and right in the switch"
+    ],
+    "phone": "Each step takes two rows: its name, then bar, time and rows. The indent is smaller.",
+    "a11y": [
+     "An ordered list, each step a button with aria-expanded",
+     "Red is always joined by the title and the open explanation",
+     "The error in the dialog is tied to its field"
+    ],
+    "copy": [
+     "“Read the whole table orders”, with “Seq Scan” below in grey",
+     "“It looks at 1,204,880 rows and throws 992,480 of them away.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "The plan as indented text, the slow step marked"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "code-editors/sql-editor",
+     "how": "A tab beside the result of the query"
+    }
+   ],
+   "alternatives": [
+    "slow-queries-table",
+    "code-editors/sql-editor",
+    "database-schema/indexes-and-rules"
+   ],
+   "states": [
+    "default",
+    "with-the-index",
+    "paste-a-plan"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/performance-profiling/query-plan.html",
+   "preview": "web/data-display/performance-profiling/previews/query-plan.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/data-display/performance-profiling/previews/query-plan-phone.jpg"
+  },
+  {
+   "id": "flame-graph",
+   "name": "Flame graph",
+   "usefulness": 20,
+   "idea": "Every function as a block, as wide as its share of the time. Press one to zoom into it.",
+   "bestFor": "A server that computes a lot: thousands of calls added up over an hour.",
+   "avoidWhen": "The time is spent waiting, or the order matters: use a recording.",
+   "tradeoffs": {
+    "gains": [
+     "One look at thousands of calls",
+     "Shows who called whom",
+     "Comparing with yesterday shows what grew"
+    ],
+    "costs": [
+     "People read it as time from left to right, which it is not",
+     "Small blocks have no room for names"
+    ]
+   },
+   "seenIn": [
+    "Grafana Pyroscope",
+    "Brendan Gregg’s FlameGraph"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title: “formatMoney takes 29% of all computing time”, and one sentence on how to read the picture",
+     "Flame graph or Table, a search, and the switch Compare with yesterday",
+     "The graph: the whole on top, what each function calls below it",
+     "Below: name and place of the chosen function, itself, with what it calls, yesterday, and Zoom in"
+    ],
+    "flow": [
+     "The function that grew most is red and chosen",
+     "Press a block: its figures. Press it again, or Zoom in: it takes the full width. The blocks above it stay, with a dashed edge",
+     "Press one of those, or Whole graph, to go back",
+     "Type db.query: its places are filled, the rest goes grey, and the sum stands beside the search: 17% in 3 places",
+     "Switch on Compare with yesterday: what grew by 3 points or more is red, what shrank is green"
+    ],
+    "behaviour": [
+     "Width is share, never time order. Blocks of one parent stand largest first",
+     "Your own code is blue, code of others grey",
+     "Names are cut with dots and left out under 30 px; from 150 px the share is added",
+     "Zooming moves the blocks in 320 ms, so that the eye can follow",
+     "Search counts nested hits once",
+     "The table adds a function up wherever it is called, sorted by the time it takes itself"
+    ],
+    "states": [
+     "Default",
+     "Zoomed in",
+     "Search",
+     "Compared with yesterday",
+     "Table"
+    ],
+    "keyboard": [
+     "Arrows: caller above, called below, neighbours left and right",
+     "Enter: zoom in. Escape: one level back",
+     "/ goes to the search, Enter there chooses the first hit"
+    ],
+    "phone": "The top stands above, so the page is read downwards. Blocks are 38 px high. The table is the better view for small functions.",
+    "a11y": [
+     "Every block is a button with name and share",
+     "The table holds the same figures as text",
+     "Growth is written as “4% → 29%”, not only red"
+    ],
+    "copy": [
+     "“Itself” and “With what it calls”, instead of self and total",
+     "“The wider a block, the more computing time it takes.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The table first, the graph one press away"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "The table of the heaviest functions"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The share beside each line of code in the editor"
+    }
+   ],
+   "alternatives": [
+    "performance-recording",
+    "hierarchy-charts",
+    "servers-and-services/service-overview"
+   ],
+   "states": [
+    "default",
+    "zoomed-in",
+    "search",
+    "compared-with-yesterday",
+    "table"
+   ],
+   "height": 620,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/performance-profiling/flame-graph.html",
+   "preview": "web/data-display/performance-profiling/previews/flame-graph.jpg",
+   "previewSize": [
+    1200,
+    620
+   ],
+   "previewPhone": "web/data-display/performance-profiling/previews/flame-graph-phone.jpg"
+  }
+ ],
+ "created": "2026-12-31",
+ "linkedFrom": [],
+ "path": "web/data-display/performance-profiling",
+ "doc": "index/types/performance-profiling.md",
+ "devices": [],
+ "review": null
+}

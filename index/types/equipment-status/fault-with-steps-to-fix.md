@@ -78,4 +78,6 @@ One column: title, call, steps, drawing. The two buttons stand side by side at t
 
 - [Charge point status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/charge-point-status.md): Bays by site: free, in use, broken or not reachable, with power, and restart beside the broken one.
 - [Machine status board](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/machine-status-board.md): A tile per machine: colour, state and how long. Stopped ones stand first.
+- Alternative to [Hardware test, all parts at once](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups/test-all-parts.md) in Check a slow or faulty device: One press tests every part. The title names the faulty one, with what to do about it.
+- Alternative to [Smoke or water leak alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices/smoke-or-leak-alert.md) in Smart home devices: The whole screen says what is wrong, where and how bad it is, with one thing to do.
 - Alternative to [3D print in progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/print-job-with-camera.md): One long print: camera picture, time left, layer and heat, with Pause and Stop when it goes wrong.

@@ -80,3 +80,4 @@ Made for it: one column, buttons in full width, forms and payment from the botto
 - [Report card with comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/report-card.md): One table for the term: mark, change, effort and a comment for each subject.
 - [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md): Sign in and get to today’s work, or back to what you had open.
 - [Student record with tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records/student-record-tabs.md) in Student lists and records: Name, photo and warnings stay on top; family, marks, fees and health are tabs below.
+- Alternative to [Lesson report for the family](https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records/lesson-report-for-families.md) in Lesson records for tutors and coaches: What parents open after a lesson: practise this, how it went, hours left.

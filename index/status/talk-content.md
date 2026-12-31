@@ -629,7 +629,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Highlights reel `match-highlights` | screen | 20 | built | `video-pages` | 1 of 1 | Go through the key moments of a match |
 | Review found details `metadata-match-review` | component | 20 | built | `music-libraries` | 1 of 3 | Shows details found online for a book or song beside your own, to take or keep field by field |
 | Moderator team and rights `moderator-team-list` | screen | 20 | built | `moderator-tools` | 1 of 2 | Who looks after a community, and what each of them may do |
-| Daily quote or card `mood-of-day-card` | component | 20 | mapped |  | 0 of 3 | One small thing a day |
+| Daily quote or card `mood-of-day-card` | component | 20 | built | `daily-quotes-and-advent-calendars` | 3 of 4 | One small thing a day |
 | Peer review `peer-review` | flow | 20 | built | `marking-with-rubrics` | 1 of 1 | Learners read and mark each other's work |
 | Pick your own roles `pick-your-own-roles` | component | 20 | built | `community-groups` | 1 of 2 | Members choose interests or topics and get the matching label and rooms |
 | Podcast episode manager `podcast-manager` | screen | 20 | built | `video-publishing` | 1 of 1 | Upload episodes, write notes, see plays |
@@ -642,7 +642,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Virtual office map `virtual-office` | screen | 20 | reviewed | `proximity-audio-floor` | 0 of 0 | Walk up to somebody to start talking |
 | Certificate and key manager `certificate-manager` | screen | 19 | built | `password-vaults` | 1 of 1 | Own and other people's keys for signed and secret mail, with trust and expiry |
 | Tracing letters `handwriting-practice` | component | 19 | built | `practice-exercises` | 1 of 1 | Learn to write a sign, stroke by stroke |
-| Readings of the day `lectionary` | component | 19 | mapped |  | 0 of 3 | Set texts for this date in the church, synagogue or mosque year, with colour and feast |
+| Readings of the day `lectionary` | component | 19 | built | `daily-quotes-and-advent-calendars` | 2 of 3 | Set texts for this date in the church, synagogue or mosque year, with colour and feast |
 | Screenshot beside the text to translate `screenshot-for-a-translated-text` | component | 19 | built | `app-and-website-translation` | 1 of 2 | Shows where a text stands on the real screen, so the translator gets it right |
 | Animated face mask `animated-face-mask` (for show) | element | 18 | mapped |  | 0 of 0 | Your face is replaced by a moving character |
 | Parts of a book `book-parts` | layout | 18 | mapped |  | 0 of 4 | Cover, opening pages, chapters and index in order |

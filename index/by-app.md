@@ -36,12 +36,12 @@ For somebody starting a product. These types have options made for that kind of 
 ## Banking: accounts, payments, cards
 
 - Screens: faq-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals, selling-forms, stock-screeners
-- Parts: send-money, savings-goals, scheduled-payments, bank-card-help, start-investing, loans-and-credit-scores, credit-limits-and-instalments, regular-investing
+- Parts: send-money, savings-goals, scheduled-payments, bank-card-help, start-investing, loans-and-credit-scores, credit-limits-and-instalments, mortgages
 
 ## HR: staff, leave, rosters, pay
 
 - Screens: pay-runs, hiring, hr-screen, job-board-pages, course-home-pages, candidate-pages, course-builders, attendance
-- Parts: leave, rosters, performance-reviews, staff-news, quizzes, staff-training, salary-bands-and-raises, timesheet-corrections
+- Parts: leave, rosters, performance-reviews, staff-news, staff-training, salary-bands-and-raises, timesheet-corrections, career-and-aptitude-tests
 
 ## Analytics: reports, charts, metrics
 

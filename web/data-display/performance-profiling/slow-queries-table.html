@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow queries by total time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1200px; margin: 0 auto; padding: var(--sp-6) var(--sp-6) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; } .top div { flex: 1 1 320px; } h1 { margin: 0 0 4px; font-size: var(--fs-24); line-height: var(--lh-24); } .top p { margin: 0; color: var(--text-muted); }
+.ui-table { table-layout: fixed; } .c-q { width: auto; } .c-s { width: 250px; } .c-n { width: 108px; } tbody tr { cursor: pointer; } tbody tr:hover { background: var(--wash-1); }
+.q { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .q code { display: block; padding: 0; background: none; font: 13px/20px var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .q small { color: var(--text-muted); font-size: var(--fs-13); } .q:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; } .q mark { color: inherit; }
+.sh { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 10px; align-items: center; } .sh i { height: 12px; border-radius: 2px; background: color-mix(in oklab, var(--text-muted) 50%, var(--surface)); min-width: 2px; } tr:first-child .is-top i { background: var(--primary); } .sh b { text-align: right; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+.code { padding: 8px 0; font: 13px/22px var(--font-mono); overflow-x: auto; } .code code { font: inherit; padding: 0; background: none; }
+.ln { display: grid; grid-template-columns: 48px minmax(max-content, 1fr); } .ln > code { padding-right: 20px; white-space: pre; }
+.no { width: 100%; padding: 0 12px 0 0; border: 0; background: none; color: var(--text-muted); font: 12px/22px var(--font-mono); text-align: right; user-select: none; } button.no { cursor: pointer; } button.no:hover { color: var(--accent); text-decoration: underline; } button.no:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+.sql { margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); font: 13px/21px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; } .sql code { font: inherit; background: none; padding: 0; }
+.det { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; } .det h3 { margin: 0 0 8px; font-size: var(--fs-14); } .det p { margin: 0; } .why { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); text-wrap: pretty; } .parts { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; } .parts li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 56px; gap: 12px; align-items: center; } .parts i { height: 12px; border-radius: 2px; background: var(--c1); } .parts b { text-align: right; font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; } .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; } .facts dt { font-size: var(--fs-13); color: var(--text-muted); } .facts dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); }
+@media (max-width: 760px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-12); } .ui-table thead { display: none; } .ui-table, .ui-table tbody { display: block; } .ui-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); } .ui-table td { display: block; height: auto; padding: 0; border: 0; } .c-1, .c-2 { grid-column: 1 / -1; } .c-q code { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } .ui-table td.is-num { text-align: left; color: var(--text-muted); } .ui-table td.is-num::before { content: attr(data-l) " "; } .c-5 { display: none !important; } .ui-segment { width: 100%; } .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><div><h1>Queries that cost the most time</h1><p id="sub"></p></div><span class="ui-segment" role="group" aria-label="Period" id="per"><button aria-pressed="false" data-value="1">Last hour</button><button aria-pressed="true" data-value="24">24 hours</button><button aria-pressed="false" data-value="168">7 days</button></span></header>
+  <div class="ui-control" id="fbox"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a query" placeholder="Find a table, a word or a page" data-ui-key="/" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+  <div id="list"><table class="ui-table"><thead><tr id="heads"></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="ui-empty" id="none" hidden></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one" aria-labelledby="one-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="det" id="det"></div></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const WORDS = { js: 'import export from const let async await new return if else for of while function throw try catch null true false', sql: 'select from where and or order by group limit join left on as insert into values update set create index desc asc count sum in is null concurrently' };
+/** Colours for code: words of the language, strings and comments. Nothing else. */
+function paint(code, lang = 'js') {
+  const re = new RegExp(`(${lang === 'sql' ? '--' : '//'}[^\\n]*)|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`]*\`)|(?<![\\w$.])(${WORDS[lang].split(' ').join('|')})(?![\\w:])`, lang === 'sql' ? 'gi' : 'g');
+  let out = '', at = 0;
+  for (const m of code.matchAll(re)) { out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; }
+  return out + ui.escape(code.slice(at));
+}
+/** Copies text and says honestly whether it worked. */
+async function toClipboard(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* try the old way */ }
+  const back = document.activeElement, t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;top:0;left:-99px'; document.body.append(t); t.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* not allowed */ } t.remove(); back?.focus({ preventScroll: true }); return ok;
+}
+async function copy(button, text, said = 'Copied') {
+  if (!await toClipboard(text)) return ui.toast('Your browser did not allow copying. Mark the text and copy it yourself.', { kind: 'warn' });
+  clearTimeout(button.timer); button.was ??= button.innerHTML; button.style.minWidth = `${button.offsetWidth}px`; button.innerHTML = `${ui.icon('check', 'sm')}Copied`; ui.say(said);
+  button.timer = setTimeout(() => { button.innerHTML = button.was; button.was = null; }, 2000);
+}
+/* Queries of a shop admin in 24 hours: text, where it is called, calls, average ms, slowest 1% ms, rows read, rows given */
+const Q = [
+  { id: 'orders', sql: 'SELECT * FROM orders WHERE shop_id = $1 AND status = $2 ORDER BY placed_at DESC LIMIT 50', from: 'GET /api/orders', n: 8640, avg: 1889, p99: 3420, read: 1204880, give: 50 },
+  { id: 'stock', sql: 'SELECT quantity FROM stock WHERE product_id = $1', from: 'GET /api/products', n: 1212000, avg: 2.9, p99: 11, read: 1, give: 1 },
+  { id: 'search', sql: "SELECT id, name, email FROM customers WHERE name ILIKE '%' || $1 || '%' LIMIT 20", from: 'GET /api/customers', n: 5210, avg: 412, p99: 890, read: 88140, give: 6 },
+  { id: 'report', sql: "SELECT date_trunc('month', placed_at), SUM(total) FROM orders WHERE shop_id = $1 GROUP BY 1", from: 'Monthly report', n: 31, avg: 38400, p99: 52100, read: 1204880, give: 24 },
+  { id: 'session', sql: 'UPDATE sessions SET seen_at = now() WHERE id = $1', from: 'Every request', n: 402000, avg: 1.6, p99: 6, read: 1, give: 0 },
+  { id: 'events', sql: 'INSERT INTO events (shop_id, kind, data) VALUES ($1, $2, $3)', from: 'Background jobs', n: 288000, avg: 1.9, p99: 8, read: 0, give: 0 },
+  { id: 'lines', sql: 'SELECT * FROM order_lines WHERE order_id = ANY($1)', from: 'GET /api/orders', n: 8640, avg: 41, p99: 96, read: 164, give: 164 },
+  { id: 'unread', sql: 'SELECT COUNT(*) FROM messages WHERE shop_id = $1 AND read_at IS NULL', from: 'GET /api/messages', n: 96000, avg: 2.8, p99: 14, read: 31, give: 1 }];
+const num = (n) => Math.round(n).toLocaleString('en-AU');
+const took = (ms) => ms >= 1000 ? `${(ms / 1000).toFixed(1)} s` : ms < 10 ? `${ms.toFixed(1)} ms` : `${Math.round(ms)} ms`;
+const spent = (s) => s >= 3600 ? `${Math.floor(s / 3600)} h ${String(Math.floor(s % 3600 / 60)).padStart(2, '0')} min` : s >= 60 ? `${Math.floor(s / 60)} min` : `${Math.round(s)} s`;
+const HEAD = [['Query', 'q'], ['Total time', 's', 'tot'], ['Calls', 'n', 'n'], ['Average', 'n', 'avg'], ['Slowest 1%', 'n', 'p99']];
+const WHY = {
+  orders: ['Reads all 1,204,880 orders to give back 50', 'No index fits this search, so the whole table is read every time.', 'CREATE INDEX CONCURRENTLY orders_shop_status_placed\n  ON orders (shop_id, status, placed_at DESC);'],
+  stock: ['Fast, but called 1.2 million times', 'The products page asks once for every product. Ask for all products of the page at once.', 'SELECT product_id, quantity\n  FROM stock WHERE product_id = ANY($1);'],
+  search: ['Reads every customer for each search', 'A search in the middle of a word cannot use an ordinary index. This kind can.', 'CREATE INDEX CONCURRENTLY customers_name_part\n  ON customers USING gin (name gin_trgm_ops);'],
+  report: ['Slow, but only 31 times a day', 'It costs less than it looks. Work it out once a night if people wait for it.', ''] };
+let hours = 24, by = 'tot', up = false; const f = () => hours / 24 * (hours === 1 ? 1.4 : 1), tot = (q) => q.n * f() * q.avg / 1000, val = (q) => by === 'tot' ? tot(q) : q[by];
+$('#heads').innerHTML = HEAD.map(([t, w, k]) => `<th class="c-${w}${k && k !== 'tot' ? ' is-num' : ''}" ${k ? `data-k="${k}" aria-sort="none"` : ''}>${k ? `<button class="ui-sort">${t}<i data-ui-icon="arrow-down"></i></button>` : t}</th>`).join('');
+function draw() {
+  const q = $('#find').value.trim(), all = Q.reduce((s, x) => s + tot(x), 0), list = Q.filter((x) => ui.matches(`${x.sql} ${x.from}`, q)).sort((a, b) => (val(b) - val(a)) * (up ? -1 : 1)), top = Math.max(...Q.map(tot));
+  $('#sub').textContent = `${spent(all)} of database work in ${{ 1: 'the last hour', 24: '24 hours', 168: '7 days' }[hours]}. The first query is ${Math.round(tot(Q[0]) / all * 100)}% of it.`;
+  $('#rows').innerHTML = list.map((x) => `<tr data-id="${x.id}"><td class="c-q c-1"><button class="q" aria-haspopup="dialog"><code>${ui.mark(x.sql, q)}</code><small>${ui.mark(x.from, q)}</small></button></td><td class="c-2"><div class="sh${by === 'tot' && !up && !q ? ' is-top' : ''}"><i style="width:${tot(x) / top * 100}%"></i><b>${spent(tot(x))}</b></div></td><td class="is-num c-3" data-l="Calls">${num(x.n * f())}</td><td class="is-num c-4" data-l="Average">${took(x.avg)}</td><td class="is-num c-5" data-l="Slowest 1%">${took(x.p99)}</td></tr>`).join('');
+  $$('#heads [data-k]').forEach((h) => h.setAttribute('aria-sort', h.dataset.k === by ? up ? 'ascending' : 'descending' : 'none')); $('#list').hidden = !list.length; $('#none').hidden = !!list.length;
+  if (!list.length) { $('#none').innerHTML = `<h3>No query has “${ui.escape(q)}”</h3><p>Only the queries that cost time in this period are listed.</p><div class="ui-empty__actions"><button class="ui-btn" id="clr">Clear the search</button></div>`; $('#clr').onclick = () => { ui.write($('#find'), ''); $('#find').value = ''; draw(); $('#find').focus(); }; }
+}
+function open(id) {
+  const x = Q.find((q) => q.id === id), [t, why, fix] = WHY[id] ?? ['Nothing wrong with this one', 'It is quick and does not read more rows than it needs.', '']; $('#one-t').textContent = x.from;
+  $('#det').innerHTML = `<div><p class="why">${t}</p><p>${why}</p></div>${fix ? `<div><div class="ui-spread"><h3>What helps</h3><button class="ui-btn ui-btn--sm" id="cp"><i data-ui-icon="copy sm"></i>Copy</button></div><pre class="sql"><code>${paint(fix, 'sql')}</code></pre></div>` : ''}<dl class="facts"><div><dt>Average</dt><dd>${took(x.avg)}</dd></div><div><dt>Calls</dt><dd>${num(x.n * f())}</dd></div><div><dt>Rows read</dt><dd>${num(x.read)}</dd></div></dl>${id === 'orders' ? `<div><h3>Where one call spends its time</h3><ul class="parts">${[['Read the whole table orders', 1773], ['Match with customers', 78], ['Sort by date', 37]].map(([n, t]) => `<li><span>${n}</span><i style="width:${t / 1773 * 100}%"></i><b>${took(t)}</b></li>`).join('')}</ul></div>` : ''}<figure class="ui-chart" id="ch"><figcaption>Average in ms, last 7 days</figcaption></figure><div><h3>The query</h3><pre class="sql"><code>${paint(x.sql.replace(/ (FROM|WHERE|ORDER BY|GROUP BY|LIMIT|SET|VALUES|AND) /g, '\n$1 '), 'sql')}</code></pre></div>`;
+  ui.open('one'); const g = id === 'orders' ? [.02, .02, .021, .02, .022, .021, 1] : [.97, 1.02, .99, 1, 1.03, .98, 1]; ui.chart($('#ch'), { type: 'line', height: 150, labels: ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon'], series: [{ name: 'Average', values: g.map((v) => +(v * x.avg).toFixed(1)) }] }); if (fix) $('#cp').onclick = (e) => copy(e.currentTarget, fix);
+}
+$('#rows').onclick = (e) => { const r = e.target.closest('tr'); if (r && !getSelection().toString()) { $('.q', r).focus(); open(r.dataset.id); } };
+$('#heads').onclick = (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; if (k === by) up = !up; else { by = k; up = false; } draw(); };
+$('#find').oninput = draw; $('#per').addEventListener('ui:change', (e) => { hours = +e.detail.value; draw(); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; by = s === 'by-average' ? 'avg' : 'tot'; up = false; $('#find').value = s === 'no-match' ? 'invoices' : ''; $('#fbox').hidden = $('#per').hidden = s === 'not-switched-on';
+  if (s === 'not-switched-on') { $('#sub').textContent = ''; $('#list').hidden = true; $('#none').hidden = false; $('#none').innerHTML = '<h3>The database does not keep these figures yet</h3><p>Run this once as the owner of the database. The list fills up from then on.</p><pre class="sql"><code>CREATE EXTENSION pg_stat_statements;</code></pre><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="on">I have run it</button></div>'; $('#on').onclick = () => ui.setState('default'); return; }
+  draw(); if (s === 'one-query') queueMicrotask(() => open('orders'));
+});
+</script>
+</body>
+</html>

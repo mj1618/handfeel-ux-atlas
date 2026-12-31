@@ -290,7 +290,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Log volume histogram `log-volume-histogram` | component | 20 | reviewed | `log-explorers` `log-histogram-time-hop` | 1 of 2 | Bars of log counts above the list of logs |
 | Mood calendar `mood-calendar` | component | 20 | built | `health-diaries` | 1 of 3 | Each day coloured by mood |
 | Packed bubble chart `packed-bubble-chart` | component | 20 | built | `bar-share-charts` | 1 of 2 | Loose circles sized by value |
-| Pension projection `pension-projection` | component | 20 | mapped |  | 0 of 2 | Income at each age against what is needed |
+| Pension projection `pension-projection` | component | 20 | built | `retirement-planning` | 3 of 3 | Income at each age against what is needed |
 | Population pyramid `population-pyramid` | component | 20 | built | `relationship-charts` | 1 of 4 | Age bands of two groups back to back |
 | Pyramid diagram `pyramid-diagram` | component | 20 | built | `cycle-and-pyramid-diagrams` | 2 of 2 | Levels stacked from base to top |
 | Rain in the next hour `rain-in-the-next-hour` | component | 20 | built | `weather-forecasts` | 1 of 2 | Minutes until rain starts or stops |
@@ -303,14 +303,14 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Table relations editor `table-relations-editor` | screen | 20 | built | `database-schema` | 1 of 3 | Say how tables join before you report on them |
 | Trusted report mark `trusted-report-mark` | element | 20 | built | `content-freshness` | 1 of 1 | Shows that a figure or report was checked, and by whom |
 | User growth accounting chart `user-growth-accounting-chart` | component | 20 | built | `product-usage-reports` | 1 of 1 | New, returning, revived and lost users per period |
-| Cheapest hours chart `cheapest-hours-chart` | component | 19 | mapped |  | 0 of 2 | When power is cheap or clean, now and tomorrow |
+| Cheapest hours chart `cheapest-hours-chart` | component | 19 | built | `home-energy` | 3 of 3 | When power is cheap or clean, now and tomorrow |
 | Consent statistics `consent-statistics` | screen | 19 | built | `privacy-choices` | 1 of 3 | Shows how many visitors said yes or no to cookies, by purpose, region and site over time |
 | Density plot `density-plot` | component | 19 | built | `pattern-charts` | 1 of 3 | Smooth curve of how values are spread |
-| Home energy balance `home-energy-balance` | screen | 19 | mapped |  | 0 of 2 | Over a day, month or year: power made, used at once, stored, bought and sold, and what was saved |
+| Home energy balance `home-energy-balance` | screen | 19 | built | `home-energy` | 3 of 3 | Over a day, month or year: power made, used at once, stored, bought and sold, and what was saved |
 | Host map `host-map` | component | 19 | mapped |  | 0 of 2 | Many machines as coloured cells |
 | Learning curve `learning-curve` | component | 19 | reviewed | `trend-charts` | 1 of 3 | A model's error by training step |
 | Live visitor map `live-visitor-map` | component | 19 | built | `live-charts` | 1 of 6 | Where people are right now on a map or globe |
-| Monte Carlo forecast chart `monte-carlo-forecast-chart` | component | 19 | mapped |  | 0 of 3 | Many possible futures, and in how many the money lasts |
+| Monte Carlo forecast chart `monte-carlo-forecast-chart` | component | 19 | built | `retirement-planning` | 3 of 3 | Many possible futures, and in how many the money lasts |
 | Multi-chart grid `multi-chart-grid` | layout | 19 | built | `trend-charts` | 1 of 2 | Several charts side by side that share symbol or period |
 | Sensor graph in step with video `sensor-graph-with-video` | component | 19 | built | `media-players` | 1 of 2 | Measured values as lines under a film, with one marker moving through both |
 | Arrival forecast `arrival-forecast` | component | 18 | mapped |  | 0 of 2 | When it will arrive, and how sure that is |

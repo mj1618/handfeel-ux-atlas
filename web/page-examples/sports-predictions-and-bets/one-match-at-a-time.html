@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bracket, one match at a time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .wrap { max-width: 720px; margin: 0 auto; min-height: 100vh; padding: var(--sp-4) var(--sp-5) var(--sp-6); display: grid; grid-template-rows: auto 1fr auto; gap: var(--sp-5); }
+.pg { display: grid; gap: 10px; } .pg .ui-spread { gap: 8px; } .pg h1 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-medium); }
+.duel { align-self: center; display: grid; gap: var(--sp-5); } .duel h2 { margin: 0; text-align: center; font-size: var(--fs-24); } .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+.tm { display: grid; justify-items: center; align-content: start; gap: 12px; padding: var(--sp-6) var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; text-align: center; min-width: 0; } .tm:hover { border-color: var(--text-muted); background: var(--wash-1); } .tm:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .tm[aria-pressed=true] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); background: var(--wash-accent); } .tm b { font-size: var(--fs-20); line-height: 1.2; overflow-wrap: anywhere; min-height: 2.4em; display: grid; align-items: center; } .tm small { font-size: var(--fs-13); color: var(--text-muted); } .tm svg { width: 88px; height: 100px; }
+.form { display: flex; gap: 4px; } .form i { font-style: normal; font-size: var(--fs-12); font-weight: var(--fw-strong); width: 24px; height: 24px; border-radius: var(--r-sm); display: grid; place-items: center; border: 1px solid var(--line-press); color: var(--text-muted); } .form .W { background: var(--text); color: var(--surface); border-color: var(--text); }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; } .foot p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); }
+.sum { display: grid; gap: var(--sp-5); align-content: start; } .champ { text-align: center; display: grid; justify-items: center; gap: 8px; } .champ svg { width: 96px; height: 110px; } .champ h2 { margin: 0; font-size: var(--fs-24); } .champ p { margin: 0; color: var(--text-muted); } .sum h3 { margin: 0 0 4px; font-size: var(--fs-14); } .sum ul { list-style: none; margin: 0; padding: 0; } .sum li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; border-top: 1px solid var(--line); } .sum li span { min-width: 0; } .sum li s { text-decoration: none; color: var(--text-muted); }
+@media (prefers-reduced-motion: no-preference) { .duel.in { animation: in .22s var(--ease-out); } @keyframes in { from { opacity: 0; transform: translateX(var(--from, 24px)); } } }
+@media (max-width: 640px) { .wrap { padding: var(--sp-4); } .two { gap: var(--sp-3); } .tm { padding: var(--sp-5) 10px; } .tm b { font-size: var(--fs-16); } .form i { width: 22px; } .foot p { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="w"></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example teams and odds, no real bets.</footer>
+<script>
+{
+const $ = id => document.getElementById(id), W = $('w'), st = ui.state;
+// Sixteen teams in the order of the draw, with their place in the league and their last five matches
+const TEAM = [['Northgate United', 1, 'WWWDW'], ['Port Ellery', 16, 'LLDLL'], ['Riverton', 8, 'WDLWD'], ['Fairview', 9, 'LWDWL'], ['Kingsmere', 4, 'WWDLW'], ['Saltwood', 13, 'LDLWL'], ['Westbourne', 5, 'WLWWD'], ['Highgate Athletic', 12, 'DLLWD'], ['Harbour City', 2, 'WWWWL'], ['Elmsworth', 15, 'LLWLD'], ['Redfern Rovers', 7, 'DWWLL'], ['Lakeside', 10, 'WLLDW'], ['Stonefield Wanderers', 3, 'WDWWW'], ['Oakhurst', 14, 'LDLLW'], ['Ashby Town', 6, 'LWWDW'], ['Millbrook', 11, 'DDLWL']].map(([n, s, f], id) => ({ id, n, s, f }));
+const ROUND = ['Round of 16', 'Quarter-finals', 'Semi-finals', 'Final'], POINTS = [1, 2, 4, 8];
+// picks[r][i] is the winner of match i in round r. The two teams of a match are the winners of the two before it
+const empty = () => [8, 4, 2, 1].map(n => Array(n).fill(null));
+const sides = (p, r, i) => r ? [p[r - 1][i * 2], p[r - 1][i * 2 + 1]] : [i * 2, i * 2 + 1];
+const picked = p => p.flat().filter(x => x !== null).length;
+// A changed pick takes the beaten team out of every later round
+function choose(p, r, i, t) { const old = p[r][i], gone = []; if (old === t) return gone; p[r][i] = t; if (old !== null) for (let q = r + 1, j = i >> 1; q < 4; q++, j >>= 1) if (p[q][j] === old) { p[q][j] = null; gone.push(q); } return gone; }
+const fill = p => { for (let r = 0; r < 4; r++) p[r].forEach((x, i) => { if (x === null) { const [a, b] = sides(p, r, i); p[r][i] = TEAM[a].s < TEAM[b].s ? a : b; } }); };
+let p = empty(), at = 0, back = 0, done = false, one = false, lock = 0; const ORDER = p.flatMap((r, i) => r.map((_, j) => [i, j]));
+if (st === 'default' || st === 'final') { ORDER.slice(0, st === 'final' ? 14 : 2).forEach(([r, i]) => { const [a, b] = sides(p, r, i); p[r][i] = TEAM[a].s < TEAM[b].s ? a : b; }); at = st === 'final' ? 14 : 2; } if (st === 'finished') { fill(p); done = true; }
+// A shirt in the colours of the team
+const kit = t => { const c = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)'][t.id * 5 % 6], d = ['var(--surface)', 'var(--text)'][t.id >> 1 & 1], k = t.id % 3; return `<svg viewBox="0 0 88 100" aria-hidden="true"><path d="M28 8L6 22l9 22 9-5v53h40V39l9 5 9-22L60 8c-4 9-28 9-32 0z" fill="${c}"/>${k === 1 ? `<path d="M34 14h7v78h-7zM47 14h7v78h-7z" fill="${d}" opacity=".75"/>` : k === 2 ? `<path d="M24 44h40v14H24z" fill="${d}" opacity=".75"/>` : ''}<path d="M28 8L6 22l9 22 9-5v53h40V39l9 5 9-22L60 8c-4 9-28 9-32 0z" fill="none" stroke="var(--text)" stroke-opacity=".35"/></svg>`; };
+const FORM = { W: 'won', D: 'drew', L: 'lost' };
+const card = (t, r, i, key) => { const T = TEAM[t]; return `<button class="tm" data-t="${t}" aria-pressed="${p[r][i] === t}" aria-keyshortcuts="${key}" aria-label="${T.n}. Number ${T.s} in the league. Last five: ${[...T.f].map(f => FORM[f]).join(', ')}">${kit(T)}<b>${T.n}</b><small>Number ${T.s} in the league</small><span class="form" aria-hidden="true">${[...T.f].map(f => `<i class="${f}">${f}</i>`).join('')}</span></button>`; };
+function draw(dir = 0, focus) {
+  if (done) return finish(focus); const [r, i] = ORDER[at], [a, b] = sides(p, r, i), n = p[r].length, c = picked(p);
+  W.innerHTML = `<div class="pg"><div class="ui-spread"><h1>${ROUND[r]}${n > 1 ? `, match ${i + 1} of ${n}` : ''}</h1><span class="ui-num ui-muted">${at + 1} of 15</span></div><progress class="ui-progress" max="15" value="${c}" aria-label="${c} of 15 picked"></progress></div>
+  <section class="duel${dir ? ' in' : ''}" style="--from:${dir * 24}px"><h2>${r === 3 ? 'Who wins the cup?' : 'Who wins?'}</h2><div class="two">${card(a, r, i, 'ArrowLeft')}${card(b, r, i, 'ArrowRight')}</div></section>
+  <footer class="foot"><button class="ui-btn" id="back"${at || one ? '' : ' disabled'}>${ui.icon('arrow-left')}Back</button><p>Arrow keys pick too</p>${p[r][i] !== null && !one ? `<button class="ui-btn" id="fwd">Next${ui.icon('arrow-right')}</button>` : '<button class="ui-btn ui-btn--ghost" id="rest">Fill in the rest</button>'}</footer>`;
+  if (one) W.querySelector('#rest')?.remove(); if (dir) ui.say(`${ROUND[r]}: ${TEAM[a].n} or ${TEAM[b].n}`); if (focus) (W.querySelector(focus) || W.querySelector('.tm')).focus({ preventScroll: true });
+}
+function finish(focus) {
+  const c = TEAM[p[3][0]]; W.innerHTML = `<div class="sum" style="grid-row:1 / span 2"><div class="champ">${kit(c)}<h2 tabindex="-1" id="ch">${c.n} win your cup</h2><p>${entered ? 'Your bracket is in. You can change it until Saturday 2 January, 3:00 pm.' : 'Check your picks, then enter them before Saturday 2 January, 3:00 pm.'}</p></div>${[3, 2, 1, 0].map(r => `<section><h3>${ROUND[r]}</h3><ul>${p[r].map((t, i) => { const [a, b] = sides(p, r, i), l = t === a ? b : a; return `<li><span><b>${TEAM[t].n}</b> <s>beat ${TEAM[l].n}</s></span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ch="${ORDER.findIndex(o => o[0] === r && o[1] === i)}" aria-label="Change ${TEAM[t].n} against ${TEAM[l].n}">Change</button></li>`; }).join('')}</ul></section>`).join('')}</div><footer class="foot" style="position:sticky;bottom:0;background:var(--surface);padding:12px 0">${entered ? '' : '<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="enter">Enter bracket</button>'}</footer>`; if (focus) $('ch').focus();
+}
+let entered = false; const nextOpen = () => ORDER.findIndex(([r, i]) => p[r][i] === null);
+function pick(t) {
+  if (lock) return; const [r, i] = ORDER[at], old = p[r][i], gone = choose(p, r, i, t); W.querySelectorAll('.tm').forEach(b => b.setAttribute('aria-pressed', +b.dataset.t === t));
+  // The choice stays in sight for a moment, then the next match comes
+  lock = setTimeout(() => { lock = 0; const n = nextOpen(); entered = entered && !gone.length && old === t; if (n < 0) { done = true; one = false; draw(1, 1); scrollTo(0, 0); return; } if (one || gone.length) { one = false; at = n; if (gone.length) ui.toast(`${TEAM[old].n} was your pick later on. Choose again there.`, { replace: true }); } else at = Math.min(at + 1, n); draw(1, '.tm'); }, 380);
+}
+W.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || lock) return; if (b.dataset.t) return pick(+b.dataset.t);
+  if (b.id === 'back') { if (one) { one = false; done = nextOpen() < 0; return draw(-1, 1); } at--; draw(-1, '#back'); } else if (b.id === 'fwd') { const n = nextOpen(); if (at === 14 && n < 0) { done = true; return draw(1, 1); } at++; draw(1, '#fwd'); } else if (b.dataset.ch) { done = false; one = true; at = +b.dataset.ch; draw(1, '.tm'); scrollTo(0, 0); }
+  else if (b.id === 'rest') { const old = JSON.stringify(p), a = at; fill(p); done = true; draw(1, 1); ui.toast('The higher-placed team was picked in the rest', { action: 'Undo', onAction() { p = JSON.parse(old); done = false; at = a; draw(-1, '.tm'); } }); } else if (b.id === 'enter') { entered = true; draw(0, 1); ui.toast('Your bracket is in', { kind: 'good' }); }
+});
+addEventListener('keydown', e => { if (done || lock || e.altKey || e.metaKey || e.ctrlKey) return; const t = W.querySelectorAll('.tm'); if (e.key === 'ArrowLeft') { e.preventDefault(); t[0].focus(); pick(+t[0].dataset.t); } else if (e.key === 'ArrowRight') { e.preventDefault(); t[1].focus(); pick(+t[1].dataset.t); } else if (e.key === 'Backspace') { e.preventDefault(); W.querySelector('#back:enabled')?.click(); } });
+draw();
+}
+</script>
+</body>
+</html>

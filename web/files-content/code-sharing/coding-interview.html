@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding interview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { background: var(--surface); }
+.room { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100dvh; min-height: 600px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 60px; padding: 8px 16px 8px 20px; border-bottom: 1px solid var(--line); } .bar h1 { flex: 1 1 200px; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .left-t { font-variant-numeric: tabular-nums; }
+.mid { grid-row: 2; } .mid[hidden] { display: none; } .tabs { display: none; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+.cols { grid-row: 3; display: grid; grid-template-columns: 280px minmax(0, 1fr) 320px; min-height: 0; } .is-candidate .cols { grid-template-columns: 320px minmax(0, 1fr); } .is-candidate #p-notes { display: none; }
+.part { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .part + .part { border-left: 1px solid var(--line); } .head { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 12px 0 20px; border-bottom: 1px solid var(--line); } .head h2 { flex: 1; margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); }
+.task { overflow: auto; padding: 16px 20px; } .task > * { margin: 0 0 12px; } .task table { width: 100%; border-collapse: collapse; } .task td, .task th { padding: 6px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); } .task th { color: var(--text-muted); font-size: var(--fs-13); } .task :is(td, th):last-child { text-align: right; }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+.ed { --lh: 22px; --fz: 13px; position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); min-width: 0; background: var(--surface); }
+.nums { padding: 12px 10px 12px 0; text-align: right; color: var(--text-muted); font: 12px/var(--lh) var(--font-mono); user-select: none; } .nums span { display: block; } .nums .is-bad { color: var(--bad); font-weight: var(--fw-strong); }
+.pane { min-width: 0; overflow-x: auto; overflow-y: hidden; } .grow { position: relative; min-width: 100%; width: max-content; min-height: 100%; }
+.grow pre, .grow textarea { box-sizing: border-box; margin: 0; padding: 12px 24px 12px 0; border: 0; font: var(--fz)/var(--lh) var(--font-mono); letter-spacing: 0; white-space: pre; tab-size: 2; } .grow pre { min-height: 100%; pointer-events: none; } .grow pre code { font: inherit; padding: 0; background: none; }
+.grow textarea { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; overflow: hidden; background: none; color: transparent; caret-color: var(--text); outline: 0; } .grow textarea::selection { background: color-mix(in oklab, var(--accent) 28%, transparent); }
+.under { position: absolute; inset: 12px 0 auto 0; } .ed:has(textarea:focus-visible) { box-shadow: inset 0 0 0 2px var(--accent); }
+@media (max-width: 640px) { .ed { --lh: 25px; --fz: 16px; grid-template-columns: 34px minmax(0, 1fr); } .nums { padding-right: 8px; } }
+.flag { position: absolute; left: 0; top: 0; z-index: 2; width: 2px; height: var(--lh); background: var(--c3); pointer-events: none; } .flag::after { content: attr(data-name); position: absolute; left: 0; bottom: 100%; padding: 0 6px; border-radius: 4px 4px 4px 0; background: var(--strong); color: var(--on-strong); font: 500 12px/18px var(--font-ui); white-space: nowrap; } .flag.is-top::after { bottom: auto; top: 100%; border-radius: 0 4px 4px 4px; } .flag.is-end::after { top: 2px; bottom: auto; left: 6px; border-radius: 4px; line-height: calc(var(--lh) - 4px); } .flag[hidden] { display: none; }
+.edwrap { flex: 1; overflow: auto; min-height: 0; } .ed { min-height: 100%; }
+.checks { border-top: 1px solid var(--line); padding: 12px 20px; } .checks ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; } .checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; } .checks .ui-icon { margin-top: 2px; } .checks .no-ok { color: var(--bad); } .checks li small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.play { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); } .play[hidden] { display: none; } .track { position: relative; padding-bottom: 6px; } .track input { width: 100%; display: block; } .track i { position: absolute; bottom: 0; width: 3px; height: 8px; margin-left: -1px; border-radius: 2px; background: var(--text-muted); }
+.secret { margin: 0; padding: 10px 20px; display: flex; gap: 8px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); border-bottom: 1px solid var(--line); }
+.notes { flex: 1; overflow: auto; margin: 0; padding: 8px 12px; list-style: none; } .notes button { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px; width: 100%; padding: 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; } .notes button:not(:disabled) { cursor: pointer; } .notes button:not(:disabled):hover { background: var(--wash-1); } .notes button:focus-visible { outline: 2px solid var(--accent); } .notes time { color: var(--text-muted); font-variant-numeric: tabular-nums; font-size: var(--fs-13); line-height: 22px; } .notes .is-now { background: var(--wash-accent); }
+.add { padding: 12px 16px; border-top: 1px solid var(--line); } .verdict { padding: 16px; border-top: 1px solid var(--line); display: grid; gap: 12px; } .verdict[hidden], .add[hidden] { display: none; }
+@media (max-width: 860px) { .tabs { display: grid; grid-row: auto; } .tabs .ui-segment { width: 100%; } .tabs .ui-segment button { flex: 1; } .room { grid-template-rows: auto auto minmax(0, 1fr); } .bar h1 { flex-basis: 100%; } .cols, .is-candidate .cols { display: block; min-height: 0; } .part { height: 100%; } .part + .part { border-left: 0; } .room[data-tab=task] .part:not(#p-task), .room[data-tab=code] .part:not(#p-code), .room[data-tab=notes] .part:not(#p-notes) { display: none; } .is-candidate [data-value=notes] { display: none; } }
+</style>
+</head>
+<body>
+<main class="room" id="room" data-tab="code">
+  <header class="bar"><h1 id="title">Interview with Priya Raghunathan</h1><span class="left-t ui-muted" id="left"></span><button class="ui-btn ui-btn--toggle" id="as" aria-pressed="false"><i data-ui-icon="eye"></i>Priya’s view</button><button class="ui-btn" id="end">End interview</button></header>
+  <div class="tabs mid"><span class="ui-segment" role="group" aria-label="Show" id="tabs"><button aria-pressed="false" data-value="task">Task</button><button aria-pressed="true" data-value="code">Code</button><button aria-pressed="false" data-value="notes">Notes</button></span></div>
+  <div class="cols">
+    <section class="part" id="p-task" aria-labelledby="h-task"><div class="head"><h2 id="h-task">Task</h2></div><div class="task"><p><b>Work out what a customer pays for shipping.</b></p><p>The price depends on the weight in grams. Orders from $150 ship free. Parcels over 22 kg cannot be sent: throw an error.</p><table><thead><tr><th>Weight up to</th><th>Price</th></tr></thead><tbody><tr><td>500 g</td><td class="ui-num">$8.50</td></tr><tr><td>3 kg</td><td class="ui-num">$12.90</td></tr><tr><td>22 kg</td><td class="ui-num">$24.00</td></tr></tbody></table></div></section>
+    <section class="part" id="p-code" aria-labelledby="h-code"><div class="head"><h2 id="h-code">shipping.js</h2><button class="ui-btn ui-btn--primary" id="run"><i data-ui-icon="play sm"></i>Run checks</button></div>
+      <div class="play" id="play" hidden><button class="ui-btn ui-btn--icon" id="go" aria-label="Play"><i data-ui-icon="play"></i></button><div class="track" id="track"><input type="range" class="ui-range" id="pos" min="0" max="280" value="280" aria-label="Moment in the interview"></div><span class="ui-num" id="at"></span></div>
+      <div class="edwrap"><div id="ed"></div></div><div class="checks" id="checks" role="status"></div></section>
+    <section class="part" id="p-notes" aria-labelledby="h-notes"><div class="head"><h2 id="h-notes">Your notes</h2></div><p class="secret"><i data-ui-icon="lock sm"></i>Priya cannot see these</p><ul class="notes" id="notes"></ul>
+      <form class="add" id="add"><div class="ui-field"><label class="ui-label" for="note">Add a note</label><input class="ui-input" id="note" placeholder="Enter saves it with the time" autocomplete="off"></div></form>
+      <form class="verdict" id="verdict" hidden><b id="q">Would you hire Priya?</b><span class="ui-segment" role="group" aria-labelledby="q" id="vote"><button type="button" aria-pressed="false" data-value="Yes">Yes</button><button type="button" aria-pressed="false" data-value="Not sure">Not sure</button><button type="button" aria-pressed="false" data-value="No">No</button></span><div class="ui-field"><label class="ui-label" for="why">Why</label><textarea class="ui-textarea" id="why" rows="3"></textarea></div><button class="ui-btn ui-btn--primary ui-btn--lg">Send to the team</button></form></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="sure"><div class="ui-dialog__head"><h2 class="ui-dialog__title">End the interview?</h2></div><div class="ui-dialog__body"><p>Priya can no longer type. You can then play back how the code was written.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go on</button><button class="ui-btn ui-btn--primary" data-ui-close="end">End it</button></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const WORDS = { js: 'import export from const let async await new return if else for of while function throw try catch null true false', sql: 'select from where and or order by group limit join left on as insert into values update set create index desc asc count sum in is null concurrently' };
+/** Colours for code: words of the language, strings and comments. Nothing else. */
+function paint(code, lang = 'js') {
+  const re = new RegExp(`(${lang === 'sql' ? '--' : '//'}[^\\n]*)|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`]*\`)|(?<![\\w$.])(${WORDS[lang].split(' ').join('|')})(?![\\w:])`, lang === 'sql' ? 'gi' : 'g');
+  let out = '', at = 0;
+  for (const m of code.matchAll(re)) { out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; }
+  return out + ui.escape(code.slice(at));
+}
+/** A code field: a real textarea on top of its coloured copy, so typing, undo and marking stay the browser's own. */
+function editor(host, value, { label = 'Code', lang = 'js', onInput } = {}) {
+  host.classList.add('ed');
+  host.innerHTML = `<div class="nums" aria-hidden="true"></div><div class="pane"><div class="grow"><div class="under" aria-hidden="true"></div><pre aria-hidden="true"><code></code></pre><textarea aria-label="${label}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div>`;
+  const box = $('textarea', host), nums = $('.nums', host), pane = $('.pane', host), pic = $('pre code', host); box.value = value;
+  const draw = () => { pic.innerHTML = `${paint(box.value, lang)}\n`; const n = box.value.split('\n').length; if (nums.children.length !== n) nums.innerHTML = Array.from({ length: n }, (_, i) => `<span>${i + 1}</span>`).join(''); };
+  const lh = () => parseFloat(getComputedStyle(box).lineHeight), cw = () => { const c = editor.c ??= document.createElement('canvas').getContext('2d'); c.font = getComputedStyle(box).font; return c.measureText('0'.repeat(50)).width / 50; };
+  box.addEventListener('input', (e) => { draw(); onInput?.(e); });
+  box.addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.shiftKey || e.isComposing || ui.isKey(e, 'mod+enter')) return; const line = box.value.slice(0, box.selectionStart).split('\n').at(-1), pad = line.match(/^\s*/)[0] + (/[{[(]\s*$/.test(line) ? '  ' : ''); if (pad) { e.preventDefault(); document.execCommand('insertText', false, `\n${pad}`); } });
+  document.addEventListener('selectionchange', () => { if (document.activeElement !== box) return; const x = box.value.slice(0, box.selectionEnd).split('\n').at(-1).length * cw(); if (x > pane.scrollLeft + pane.clientWidth - 40) pane.scrollLeft = x - pane.clientWidth + 60; else if (x < pane.scrollLeft) pane.scrollLeft = Math.max(0, x - 40); });
+  draw(); return { box, draw, lh, cw, pane, under: $('.under', host), bad: (n) => $$('span', nums).forEach((s, i) => s.classList.toggle('is-bad', i + 1 === n)) };
+}
+/** Runs code away from the page, in a worker, and stops it after 2 seconds. */
+function runCode(code, tail = '') {
+  return new Promise((done) => {
+    const url = URL.createObjectURL(new Blob([`const __o=[];console.log=(...a)=>__o.push(a.map((x)=>typeof x==="string"?x:JSON.stringify(x)).join(" "));try{${code.replace(/^export /gm, '')}\n;${tail}\npostMessage({out:__o})}catch(e){const m=/:(\\d+):\\d+/.exec(String(e.stack).split("\\n").find((l)=>/blob:/.test(l))||"");postMessage({out:__o,error:e.message,line:m?+m[1]:0})}`], { type: 'text/javascript' })), w = new Worker(url);
+    const end = (r) => { clearTimeout(t); w.terminate(); URL.revokeObjectURL(url); done(r); }, t = setTimeout(() => end({ out: [], error: 'Stopped after 2 seconds. Look for a loop that never ends.' }), 2000);
+    w.onmessage = (e) => end(e.data); w.onerror = (e) => { e.preventDefault(); end({ out: [], error: e.message.replace(/^Uncaught /, ''), line: Math.min(e.lineno, code.split('\n').length) }); };
+  });
+}
+/** Two people in one text. A change from the other side moves your cursor and your undo steps along, so undo only takes back your own typing. */
+function together(ed, { onMine } = {}) {
+  const box = ed.box; let last = box.value, mine = [], redo = [], when = 0; const them = { at: 0, name: '' };
+  const flag = document.createElement('span'); flag.className = 'flag'; ed.under.append(flag);
+  const spot = (p) => { const a = box.value.slice(0, p).split('\n'); return [a.length - 1, a.at(-1).length]; };
+  const show = () => { const [l, c] = spot(them.at); flag.hidden = !them.name; flag.dataset.name = them.name; flag.style.transform = `translate(${c * ed.cw()}px, ${l * ed.lh()}px)`; flag.classList.toggle('is-top', !l); flag.classList.toggle('is-end', (box.value[them.at] ?? '\n') === '\n'); };
+  const shift = (p, at, del, ins) => p <= at ? p : Math.max(at, p - del) + ins;
+  const put = (at, del, ins, own) => { const s = box.selectionStart, e = box.selectionEnd; box.value = last = last.slice(0, at) + ins + last.slice(at + del); if (own) box.setSelectionRange(at + ins.length, at + ins.length); else { box.setSelectionRange(shift(s, at, del, ins.length), shift(e, at, del, ins.length)); [...mine, ...redo].forEach((o) => { o.at = shift(o.at, at, del, ins.length); }); } if (own) them.at = shift(them.at, at, del, ins.length); ed.draw(); show(); };
+  box.addEventListener('input', () => { const v = box.value; let a = 0, z = 0; while (a < v.length && a < last.length && v[a] === last[a]) a++; while (z < v.length - a && z < last.length - a && v.at(-1 - z) === last.at(-1 - z)) z++; const op = { at: a, del: last.slice(a, last.length - z), ins: v.slice(a, v.length - z) }, p = mine.at(-1); if (!op.del && !op.ins) return; if (p && !op.del && !p.del && p.at + p.ins.length === op.at && Date.now() - when < 700) p.ins += op.ins; else mine.push(op); when = Date.now(); redo = []; them.at = shift(them.at, a, op.del.length, op.ins.length); last = v; show(); onMine?.(); });
+  const back = (from, to) => { const o = from.pop(); if (!o) return; if (last.slice(o.at, o.at + o.ins.length) !== o.ins) return back(from, to); put(o.at, o.ins.length, o.del, true); to.push({ at: o.at, del: o.ins, ins: o.del }); onMine?.(); };
+  box.addEventListener('beforeinput', (e) => { if (e.inputType === 'historyUndo') { e.preventDefault(); back(mine, redo); } if (e.inputType === 'historyRedo') { e.preventDefault(); back(redo, mine); } });
+  box.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z')) { e.preventDefault(); back(mine, redo); } else if (ui.isKey(e, 'mod+shift+z') || ui.isKey(e, 'mod+y')) { e.preventDefault(); back(redo, mine); } });
+  new ResizeObserver(show).observe(ed.pane); let timer;
+  return { them, show, set(v) { box.value = last = v; mine = []; redo = []; ed.draw(); show(); }, stop: () => clearTimeout(timer), goto(p) { them.at = p; show(); }, type(text, done) { clearTimeout(timer); let i = 0; const go = () => { if (window.hf?.paused) { timer = setTimeout(go, 300); return; } const at = them.at; put(at, 0, text[i], false); them.at = at + 1; show(); if (++i < text.length) timer = setTimeout(go, 45 + (i % 5) * 18); else done?.(); }; go(); } };
+}
+const F = (body, before = '') => `${before}export function shippingPrice(grams, total) {\n${body}\n}`, S = 'const STEPS = [\n  { upTo: 500, price: 8.5 },\n  { upTo: 3000, price: 12.9 },\n  { upTo: 22000, price: 24 },\n];\n\n';
+const IFS = '  if (grams <= 500) return 8.5;\n  if (grams <= 3000) return 12.9;\n  return 24;', FREE = '  if (total >= 150) return 0;\n', FIND = '  const step = STEPS.find((s) => grams <= s.upTo);\n', THROW = '  if (!step) throw new Error("Too heavy");\n';
+/* What was typed, minute by minute. Playing it back fills in the letters between two moments. */
+const STEPS_T = [[0, F('  ')], [3, F('  ')], [9, F(IFS)], [11, F(IFS)], [13, F(FREE + IFS)], [17, F(FREE + IFS)], [21, F(FREE + IFS, S)], [23, F(`${FREE}${FIND}  return step.price;`, S)], [26, F(`${FREE}${FIND}  return step.price;`, S)], [28, F(`${FREE}${FIND}${THROW}  return step.price;`, S)]];
+function codeAt(min) { let i = STEPS_T.findIndex((s) => s[0] >= min); if (i < 0) return STEPS_T.at(-1)[1]; if (!i) return STEPS_T[0][1]; const [t0, a] = STEPS_T[i - 1], [t1, b] = STEPS_T[i], f = (min - t0) / (t1 - t0); let p = 0, z = 0; while (p < a.length && p < b.length && a[p] === b[p]) p++; while (z < a.length - p && z < b.length - p && a.at(-1 - z) === b.at(-1 - z)) z++; if (f >= 1) return b; return a.slice(0, p) + b.slice(p, p + Math.round((b.length - z - p) * f)) + (f ? a.slice(a.length - z) : a.slice(p)); }
+const CHECKS = [['480 g costs $8.50', 'shippingPrice(480, 60)', 8.5], ['Exactly 500 g still costs $8.50', 'shippingPrice(500, 60)', 8.5], ['An order of $150 ships free', 'shippingPrice(2000, 150)', 0], ['25 kg is refused with an error', 'shippingPrice(25000, 60)', 'error']];
+const ed = editor($('#ed'), codeAt(26), { label: 'Code of shipping.js, shared with Priya' }), team = together(ed);
+let notes, live = true, playing, wait, clock;
+const mm = (m) => `${Math.floor(m)}:${String(Math.round(m % 1 * 60)).padStart(2, '0')}`;
+function list(now) { const n = live ? -1 : notes.findLastIndex((x) => x[0] <= now + .01); $('#notes').innerHTML = notes.map(([t, x], i) => `<li><button data-t="${t}" ${live ? 'disabled' : ''} class="${i === n ? 'is-now' : ''}"><time>${Math.floor(t)} min</time><span>${ui.escape(x)}</span></button></li>`).join(''); }
+async function check(quiet) {
+  const b = $('#run'); if (!quiet) b.setAttribute('aria-busy', 'true');
+  const r = await runCode(ed.box.value, `for (const f of [${CHECKS.map((c) => `()=>${c[1]}`).join(',')}]) { try { __o.push(["v", f()]) } catch (e) { __o.push(["e", e.name === "Error" ? "" : e.message]) } }`); b.removeAttribute('aria-busy'); ed.bad(r.line);
+  if (r.error && !r.out.length) { $('#checks').innerHTML = `<b class="no-ok">The code does not run${r.line ? `: line ${r.line}` : ''}</b><ul><li>${ui.icon('x', 'sm')}<span>${ui.escape(r.error)}</span></li></ul>`; return; }
+  const res = r.out.filter(Array.isArray).map(([k, v], i) => { const want = CHECKS[i][2], ok = want === 'error' ? k === 'e' && !v : k === 'v' && v === want; return [ok, want === 'error' ? k === 'v' ? `Got ${v}` : v && `Got another error: ${v}` : k === 'e' ? `Got an error${v ? `: ${v}` : ''}` : `Got ${v ?? 'nothing'}`]; }), good = res.filter((x) => x[0]).length;
+  $('#checks').innerHTML = `<b>${good} of ${CHECKS.length} checks pass</b><ul>${res.map(([ok, got], i) => `<li>${ok ? ui.icon('check', 'sm') : ui.icon('x', 'sm').replace('ui-icon', 'ui-icon no-ok')}<span>${CHECKS[i][0]}${ok ? '' : `<small>${ui.escape(got)}</small>`}</span></li>`).join('')}</ul>`;
+}
+const tab = (t) => { $('#room').dataset.tab = t; $$('#tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === t)); team.show(); };
+$('#tabs').addEventListener('ui:change', (e) => { $('#room').dataset.tab = e.detail.value; team.show(); });
+$('#run').onclick = () => check(); ed.box.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); check(); } if (e.key === 'Escape') $('#run').focus(); });
+function candidate(on) { $('#as').setAttribute('aria-pressed', on); $('#room').classList.toggle('is-candidate', on); $('#title').textContent = on ? 'This is what Priya sees' : live ? 'Interview with Priya Raghunathan' : 'Priya Raghunathan, 28 minutes'; if (on && $('#room').dataset.tab === 'notes') tab('code'); team.show(); }
+$('#as').onclick = (e) => candidate(e.currentTarget.getAttribute('aria-pressed') !== 'true');
+$('#add').onsubmit = (e) => { e.preventDefault(); const t = $('#note').value.trim(); if (!t) return; notes.push([Math.min(28, clock), t]); $('#note').value = ''; list(); $('#notes').scrollTop = 1e6; ui.say('Note saved'); };
+function seek(min, moved) { $('#at').textContent = `${mm(min)} of 28:00`; if (!moved) $('#pos').value = min * 10; $('#pos').setAttribute('aria-valuetext', `${Math.floor(min)} minutes`); $('#pos').dispatchEvent(new CustomEvent('paint')); team.set(codeAt(min)); list(min); clearTimeout(wait); wait = setTimeout(() => check(true), 250); }
+$('#pos').oninput = (e) => { pause(); seek(e.target.value / 10, true); };
+const pause = () => { clearInterval(playing); playing = 0; $('#go').innerHTML = ui.icon('play'); $('#go').setAttribute('aria-label', 'Play'); };
+$('#go').onclick = () => { if (playing) return pause(); let m = $('#pos').value / 10; if (m >= 28) m = 0; $('#go').innerHTML = ui.icon('pause'); $('#go').setAttribute('aria-label', 'Pause'); playing = setInterval(() => { m = Math.min(28, m + .1); seek(m); if (m >= 28) pause(); }, 60); };
+$('#notes').onclick = (e) => { const b = e.target.closest('button'); if (!b || live) return; const t = +b.dataset.t; pause(); seek(t); if (innerWidth <= 860) tab('code'); else $(`#notes [data-t="${t}"]`)?.focus(); };
+function finish() { live = false; team.stop(); team.them.name = ''; ed.box.readOnly = true; $('#end').hidden = $('#as').hidden = $('#left').hidden = $('#run').hidden = true; $('#play').hidden = false; $('#add').hidden = true; $('#verdict').hidden = false; $$('.track i').forEach((i) => i.remove()); notes.forEach(([t]) => $('#track').insertAdjacentHTML('beforeend', `<i style="left:${t / 28 * 100}%"></i>`)); candidate(false); seek(28); }
+$('#end').onclick = () => ui.open('sure'); $('#sure').addEventListener('close', () => { if ($('#sure').returnValue === 'end') finish(); });
+$('#verdict').onsubmit = (e) => { e.preventDefault(); const v = $('#vote [aria-pressed=true]'); if (!v) return ui.toast('Choose Yes, Not sure or No first'); ui.toast(`Sent to the team: ${v.dataset.value}`, { kind: 'good' }); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; pause(); team.stop(); clearTimeout(wait); live = true; clock = 26; ed.box.readOnly = false; notes = [[4, 'Asked what happens at exactly 500 g before typing'], [13, 'Free shipping right the first time'], [21, 'Moved the prices into a list on her own']]; ['end', 'as', 'left', 'run', 'add'].forEach((i) => { document.getElementById(i).hidden = false; }); $('#play').hidden = $('#verdict').hidden = true; tab('code'); $('#left').textContent = '19 min left'; list();
+  team.set(codeAt(26)); team.them.name = 'Priya'; team.goto(ed.box.value.indexOf('\n  return step.price;')); candidate(s === 'what-the-candidate-sees'); check(true);
+  if (s === 'play-back') { finish(); seek(13); } else if (s === 'code-does-not-run') { team.set(codeAt(26).replace('s.upTo);', 's.upTo;')); check(true); }
+  else wait = setTimeout(() => team.type(`\n${THROW.trimEnd()}`, () => { clock = 28; $('#left').textContent = '17 min left'; }), 1800);
+});
+</script>
+</body>
+</html>

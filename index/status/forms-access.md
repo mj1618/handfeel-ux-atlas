@@ -227,12 +227,12 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Extra check away from known places `known-places-check` | flow | 22 | built | `extra-checks` | 1 of 4 | Large payments need more proof unless you are at home or another saved place |
 | Best and worst question `best-worst-question` | component | 20 | built | `surveys` | 1 of 1 | Choose the most and least liked of a few |
 | Braille or screen reader route `braille-or-screen-reader-route` | layout | 20 | mapped |  | 0 of 0 | Page heard or felt in order |
-| Career interest test `career-interest-test` | flow | 20 | mapped |  | 0 of 3 | Like or dislike many tasks; shows your types and jobs that fit |
+| Career interest test `career-interest-test` | flow | 20 | built | `career-and-aptitude-tests` | 3 of 3 | Like or dislike many tasks; shows your types and jobs that fit |
 | Guest mode on a device `guest-mode-device` | flow | 20 | built | `entry-gates` | 1 of 2 | Let someone use a device for now and wipe it after |
 | Tree of forms `hierarchical-form` | section | 20 | built | `form-layouts` | 1 of 2 | Move through a tree of parts, each with its own form |
 | Browser login box `http-auth-box` | component | 20 | built | `sign-in` | 1 of 2 | Plain system box that asks for a name and password |
 | Rounding rule for results `result-rounding-rule` | element | 20 | built | `numbers-as-text` | 1 of 1 | Set how many decimals a result keeps and whether it goes half, up or down, with examples |
-| Aptitude test `aptitude-test` | flow | 19 | mapped |  | 0 of 3 | Timed puzzles with shapes, numbers and words, with a practice round first |
+| Aptitude test `aptitude-test` | flow | 19 | built | `career-and-aptitude-tests` | 3 of 3 | Timed puzzles with shapes, numbers and words, with a practice round first |
 | Card sorting `card-sort-question` | component | 18 | mapped |  | 0 of 3 | Let people put cards into groups to learn how they think |
 | Typed in twice by two people `double-data-entry` | flow | 18 | mapped |  | 0 of 2 | Catch typing mistakes in important records by entering them twice |
 | Emergency access `emergency-access` | flow | 18 | mapped |  | 0 of 3 | Get into a system or record in an emergency, with a reason and a trace |

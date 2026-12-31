@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App details page in the system settings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 720px; margin-inline: auto; width: 100%; display: grid; gap: 32px; }
+  .top { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: center; } .top .ui-avatar { width: 64px; height: 64px; font-size: 26px; border-radius: 16px; } .top h1 { margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -.02em; } .top p { margin: 2px 0 0; font-size: var(--fs-16); line-height: 24px; } .acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; }
+  .sec h2 { margin: 0 0 4px; font-size: var(--fs-16); line-height: 24px; } .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .rows > li { display: flex; align-items: center; gap: 16px; min-height: 52px; padding: 7px 0; border-bottom: 1px solid var(--line); } .rows .t { flex: 1; min-width: 0; } .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .rows .ui-select { width: 184px; flex: none; } .rows .ui-num { white-space: nowrap; }
+  @media (max-width: 640px) { .wrap { gap: 28px; } .acts { display: grid; grid-template-columns: 1fr 1fr; } .acts .ui-btn:last-child:nth-child(3) { grid-column: 1 / -1; } .rows .ui-select { width: 152px; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="wrap">
+  <header class="top"><span class="ui-avatar ui-avatar--square ui-avatar--2" aria-hidden="true">C</span><div><h1 id="name">Callroom</h1><p id="state" role="status"></p></div><div class="acts" id="acts"></div></header>
+  <section class="sec"><h2>Storage</h2><ul class="rows" id="store"></ul></section>
+  <section class="sec"><h2>May use</h2><ul class="rows" id="may"></ul></section>
+  <section class="sec"><h2>Notifications</h2><ul class="rows" id="notes"></ul></section>
+  <section class="sec"><h2>When you are not using it</h2><ul class="rows" id="back"></ul></section>
+</div></main>
+<dialog class="ui-dialog ui-dialog--sm" id="kill"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Force Callroom to stop?</h2></div><div class="ui-dialog__body"><p>A call that is running ends, and what is not saved is lost. The app opens as usual next time.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Leave it open</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Force stop</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="wipe"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Delete all data of Callroom?</h2></div><div class="ui-dialog__body"><p>2.1 GB of recordings and settings on this laptop go for good, and you have to sign in again.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Delete the data</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="gone"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Uninstall Callroom?</h2></div><div class="ui-dialog__body"><p>The app and 2.1 GB of recordings and settings on this laptop go for good.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Uninstall</button></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  let live = !['stopped', 'temporary-files-cleared'].includes(S), temp = S === 'temporary-files-cleared' ? 0 : 3.6, data = 2.1, notes = S !== 'notifications-off', off = false; const sys = S === 'part-of-the-system', firm = S === 'set-by-your-company';
+  if (sys) { $('name').textContent = 'Print Service'; document.querySelector('.top .ui-avatar').textContent = 'P'; data = .1; temp = .3; }
+  const gb = (n) => n >= 1 ? `${n.toFixed(1)} GB` : `${Math.round(n * 1000)} MB`, app = .4;
+  const li = (t, s, end) => `<li><span class="t">${t}${s ? `<small>${s}</small>` : ''}</span>${end}</li>`, sw = (id, name, on, dis) => `<input class="ui-switch" type="checkbox" role="switch" data-sw="${id}" aria-label="${name}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}>`;
+  function top() { $('state').textContent = off ? 'No longer on this laptop.' : live ? sys ? 'Open in the background. The laptop needs it to print.' : 'Open in the background. Uses 1.9 GB of memory.' : 'Closed.';
+    $('acts').innerHTML = off ? '<button class="ui-btn ui-btn--lg" data-a="back">Install again</button>' : `${live ? `<button class="ui-btn ui-btn--primary ui-btn--lg" data-a="kill" ${sys ? 'disabled' : ''}>Force stop</button>` : '<button class="ui-btn ui-btn--primary ui-btn--lg" data-a="open">Open</button>'}${sys || firm ? '' : '<button class="ui-btn ui-btn--lg" data-a="gone">Uninstall</button>'}`; }
+  function store() { $('store').innerHTML = li('Temporary files', 'Come back as you use the app', `<span class="ui-num">${temp ? gb(temp) : 'None'}</span><button class="ui-btn" data-a="temp" ${temp ? '' : 'disabled'}>Clear</button>`) + li(sys ? 'Settings' : 'Recordings and settings', '', `<span class="ui-num">${data ? gb(data) : 'None'}</span>${sys ? '' : `<button class="ui-btn ui-btn--danger-quiet" data-a="wipe" ${data ? '' : 'disabled'}>Delete</button>`}`) + li('The app itself', '', `<span class="ui-num">${gb(app)}</span>`); }
+  const perm = (n, last, v) => li(n, last, firm && n !== 'Contacts' ? `<span class="ui-muted">${v}, set by your company</span>` : `<span class="ui-select"><select aria-label="${n}" data-perm>${['Always', 'While open', 'Ask each time', 'Never'].map((o) => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select></span>`);
+  $('may').innerHTML = sys ? li('Local network', 'To find printers', '<span class="ui-muted">Always</span>') : perm('Camera', 'Last used today, 2:40 pm', 'While open') + perm('Microphone', 'Last used today, 2:40 pm', 'Always') + perm('Location', 'Never used', 'Never') + perm('Contacts', 'Last used 3 October', 'Ask each time');
+  function note() { $('notes').innerHTML = li('Allow notifications', '', sw('notes', 'Allow notifications', notes)) + (notes ? sys ? li('Printer problems', '', sw('x', 'Printer problems', true)) : li('Calls', '', sw('calls', 'Calls', true)) + li('News and offers', '14 in the last week', sw('news', 'News and offers', true)) : ''); }
+  $('back').innerHTML = li('Open when the laptop starts', sys ? 'Needed to print' : 'Makes signing in 14 seconds slower', sw('start', 'Open when the laptop starts', true, sys)) + li('Keep running after you close it', sys ? '' : 'Used 11% of the battery today', sw('run', 'Keep running after you close it', true, sys));
+  const all = () => { top(); store(); for (const s of document.querySelectorAll('.sec')) s.hidden = off; };
+  document.querySelector('.wrap').addEventListener('click', (e) => { const el = e.target.closest('[data-a]'), a = el?.dataset.a; if (!a) return; if (['kill', 'wipe', 'gone'].includes(a)) return ui.open(a, el); if (a === 'temp') { const n = temp; temp = 0; store(); $('store').querySelector('button:not(:disabled)')?.focus(); return ui.toast(`${gb(n)} cleared`); } if (a === 'open') live = true; if (a === 'back') { off = false; temp = data = 0; live = false; } all(); $('acts').firstElementChild.focus(); ui.settle($('acts')); });
+  $('kill').addEventListener('close', () => { if ($('kill').returnValue === 'yes') { live = false; top(); $('acts').firstElementChild.focus(); ui.settle($('acts')); ui.toast('Callroom has stopped'); } });
+  $('wipe').addEventListener('close', () => { if ($('wipe').returnValue === 'yes') { data = 0; store(); ui.toast('Data deleted'); } }); $('gone').addEventListener('close', () => { if ($('gone').returnValue === 'yes') { off = true; live = false; all(); $('acts').firstElementChild.focus(); ui.settle($('acts')); } });
+  document.addEventListener('change', (e) => { const el = e.target; if (el.dataset.sw === 'notes') { notes = el.checked; note(); $('notes').querySelector('input').focus(); } });
+  all(); note();
+});
+</script>
+</body>
+</html>

@@ -83,3 +83,4 @@ Same with a finger, with 44 px around each point. The kinds and the buttons stan
 - [Curvature pen](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/curvature-pen.md) in Pen and brush tools: Click along the edge and the line bends by itself. There are no handles.
 - [Boolean operations](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing/boolean-operations.md): Select two shapes and press Unite, Subtract, Intersect, Exclude or Divide.
 - Alternative to [Picture to shapes (image trace)](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing/picture-to-shapes.md): Turn a photo or scan into shapes: set colours and detail, and compare it with the picture.
+- Alternative to [Round corners (fillet and chamfer)](https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing/round-and-bevel-corners.md) in Exact drawing and geometry: Press a corner and drag its dot or type a radius: round, bevelled or sharp again.

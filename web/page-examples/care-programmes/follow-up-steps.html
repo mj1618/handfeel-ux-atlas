@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow-up steps after a hospital stay</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.step { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; gap: 4px 12px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.tick { width: 32px; height: 32px; margin: 6px; border-radius: 50%; border: 2px solid var(--line-field); background: var(--surface); color: transparent; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.tick:hover { background: var(--wash-1); }
+.tick[aria-pressed="true"] { background: var(--good); border-color: var(--good); color: var(--surface); }
+.step h3 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+.step p { margin: 2px 0 0; }
+.step.is-done h3 { font-weight: var(--fw-regular); color: var(--text-muted); }
+.late { color: var(--bad); font-weight: var(--fw-medium); }
+.weigh { display: flex; gap: 8px; align-items: center; }
+.weigh .ui-control { width: 116px; }
+.next { list-style: none; margin: 0; padding: 0; }
+.next summary { display: grid; grid-template-columns: 96px minmax(0,1fr) 20px; gap: 12px; align-items: center; padding: 12px 0; cursor: pointer; list-style: none; border-bottom: 1px solid var(--line); min-height: 44px; }
+.next summary::-webkit-details-marker { display: none; }
+.next summary:hover { background: var(--wash-1); }
+.next details[open] summary .ui-icon { transform: rotate(180deg); }
+.next .more { padding: 12px 0 16px 108px; border-bottom: 1px solid var(--line); }
+.past { margin: 0; padding: 8px 0 0; list-style: none; }
+.past li { display: grid; grid-template-columns: 96px minmax(0,1fr); gap: 12px; padding: 6px 0; }
+@media (max-width: 640px) {
+  .step { grid-template-columns: 44px minmax(0,1fr); }
+  .step .act { grid-column: 2; margin-top: 8px; }
+  .tick { width: 36px; height: 36px; margin: 4px; }
+  .next summary { grid-template-columns: 76px minmax(0,1fr) 20px; }
+  .next .more { padding-left: 0; } .ui-page { padding-bottom: 96px; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1 id="h1" tabindex="-1">2 things to do today</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--lg" data-ui-dialog="worse"><i data-ui-icon="heart"></i>I feel worse</button></div>
+    <p class="ui-pagehead__lead" id="lead">Monday 28 December, week 2 of 6 after your hospital stay</p>
+  </header>
+  <section aria-label="Today"><ol class="steps" id="today"></ol></section>
+  <section id="nextwrap"><div class="ui-heading"><h2>Coming up</h2></div><ul class="next" id="next"></ul></section>
+  <section><button class="ui-btn ui-btn--ghost ui-btn--fold" data-ui-toggle="past" aria-expanded="false" id="pastbtn"></button><ul class="past ui-muted" id="past" hidden></ul></section>
+  <p class="ui-small ui-muted">Example data, not medical advice.</p>
+</main>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="book"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Book your blood test</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Free times" id="slots"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" data-ui-close="book">Book this time</button></div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="worse"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">What is happening?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-stack ui-stack--sm"><p><b>You struggle to breathe, have chest pain that stays, or have fainted</b></p><button class="ui-btn ui-btn--danger ui-btn--xl ui-btn--block" data-call="000"><i data-ui-icon="phone"></i>Call 000 now</button></div>
+    <hr class="ui-divider">
+    <div class="ui-stack ui-stack--sm"><p><b>More short of breath, more swelling, or 1 kg heavier overnight</b></p><button class="ui-btn ui-btn--xl ui-btn--block" data-call="Grace Okafor"><i data-ui-icon="phone"></i>Call Grace, your heart nurse</button><p class="ui-small ui-muted">Weekdays 8 am to 6 pm. At other times the hospital answers.</p></div>
+  </div>
+</dialog>
+<script>
+const $ = id => document.getElementById(id), D = ui.date;
+const short = iso => { const d = D.fromIso(iso); return `${D.DAYS[d.getDay()].slice(0,3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0,3)}`; };
+const SLOTS = [['2026-12-30','8:20 am'],['2027-01-04','7:40 am'],['2027-01-05','8:40 am']];
+let today, next, past, focusNext;
+function start(state) {
+  today = [
+    { id: 'weigh', t: 'Weigh yourself before breakfast', why: 'Yesterday 71.4 kg. A quick rise is the first sign of extra water.', kind: 'weigh' },
+    { id: 'blood', t: 'Book your blood test', why: 'Dr Osei needs the result before your visit on 8 January.', kind: 'book' }];
+  next = [
+    { d: '2026-12-30', t: 'Grace calls you at 10:00 am', more: 'About 15 minutes. Have your medicine list and your weights beside you. She calls 0491 570 156.' },
+    { d: '2027-01-08', t: 'Visit Dr Osei at 2:30 pm', more: 'Heart clinic, level 2, 40 Alma Road. Bring all your medicines in their boxes.' },
+    { d: '2027-01-11', t: 'Walk 10 to 15 minutes, 5 days a week', more: 'You are at 5 to 10 minutes now. Stop and rest if you cannot talk while walking.' },
+    { d: '2027-01-29', t: 'Last check with your own doctor', more: 'Dr Lindqvist gets a letter from the hospital before you come.' }];
+  past = [
+    ['2026-12-18', 'Left hospital with a new medicine list'], ['2026-12-19', 'First weight at home, 71.9 kg'],
+    ['2026-12-21', 'Grace called: ankles better, no changes'], ['2026-12-23', 'Picked up the new tablets'], ['2026-12-24', 'Read: how much salt is in food']];
+  if (state === 'missed') today[1] = { id: 'blood', t: 'Book your blood test again', late: 'It was due on Tuesday 22 December.', why: 'Any day this week is still in time for Dr Osei.', kind: 'book' };
+  if (state === 'all-done') { finish(today[0], '71.3 kg, steady'); finish(today[1], 'Tue 5 Jan, 8:40 am'); addTest(SLOTS[2]); }
+  if (state === 'programme-ended') { past.push(['2026-12-30','Grace called'], ['2027-01-05','Blood test'], ['2027-01-08','Visited Dr Osei'], ['2027-01-29','Last check with Dr Lindqvist']); today = []; next = []; }
+  draw();
+}
+function finish(s, note) { s.done = true; s.note = note; }
+function addTest(slot) { next = next.filter(n => !n.test); next.push({ d: slot[0], t: `Blood test at ${slot[1]}`, more: 'Fairfield Pathology, 12 Station Street. You may eat and drink as usual.', test: true }); next.sort((a, b) => a.d < b.d ? -1 : 1); }
+function draw() {
+  const open = today.filter(s => !s.done), ended = !today.length;
+  $('h1').textContent = ended ? 'You have finished all the steps' : open.length ? `${open.length} thing${open.length > 1 ? 's' : ''} to do today` : 'All done for today';
+  $('lead').textContent = ended ? 'Six weeks after your hospital stay. From now on Dr Lindqvist looks after you.' : open.length ? 'Monday 28 December, week 2 of 6 after your hospital stay' : `Next: ${next[0].t.replace(/^Grace/, 'Grace')}, ${short(next[0].d)}`;
+  $('today').parentNode.hidden = ended; $('nextwrap').hidden = !next.length;
+  $('today').innerHTML = today.map(s => {
+    const first = open[0] === s ? ' ui-btn--primary' : '';
+    const act = s.done ? `<button class="ui-btn ui-btn--ghost" data-undo="${s.id}">Change</button>`
+      : s.kind === 'weigh' ? `<form class="weigh" novalidate><div class="ui-control"><input class="ui-input ui-input--num" id="kg" inputmode="decimal" aria-label="Weight today in kilograms" autocomplete="off"><span class="ui-control__affix">kg</span></div><button class="ui-btn ui-btn--lg${first}">Save</button></form>`
+      : `<button class="ui-btn ui-btn--lg${first}" data-ui-dialog="book" id="bookbtn">Choose a time</button>`;
+    return `<li class="step${s.done ? ' is-done' : ''}"><button class="tick" data-tick="${s.id}" aria-pressed="${!!s.done}" aria-label="${ui.escape(s.t)}, done">${ui.icon('check')}</button>
+      <div><h3>${ui.escape(s.t)}</h3><p class="ui-muted" id="why-${s.id}">${s.done ? ui.escape(s.note) : (s.late ? `<span class="late">${s.late}</span> ` : '') + ui.escape(s.why)}</p><p class="ui-error" id="err-${s.id}" hidden></p></div><div class="act">${act}</div></li>`; }).join('');
+  $('next').innerHTML = next.map(n => `<li><details><summary><span class="ui-muted ui-num">${short(n.d)}</span><span>${ui.escape(n.t)}</span>${ui.icon('chevron-down')}</summary><div class="more ui-stack ui-stack--sm"><p>${ui.escape(n.more)}</p>${/Visit|Blood|calls/.test(n.t) ? `<div><button class="ui-btn ui-btn--sm" data-move="${ui.escape(n.t)}">Ask for another time</button></div>` : ''}</div></details></li>`).join('');
+  $('pastbtn').textContent = `Show the ${past.length} steps behind you`;
+  $('past').innerHTML = past.map(p => `<li><span class="ui-num">${short(p[0])}</span><span>${ui.escape(p[1])}</span></li>`).join('');
+}
+$('pastbtn').addEventListener('click', () => setTimeout(() => $('pastbtn').textContent = $('past').hidden ? `Show the ${past.length} steps behind you` : 'Hide the steps behind you'));
+document.addEventListener('submit', e => {
+  if (!e.target.matches('.weigh')) return; e.preventDefault();
+  const box = $('kg'), v = parseFloat(box.value.replace(',', '.')), err = $('err-weigh');
+  if (!(v > 30 && v < 250)) { box.setAttribute('aria-invalid', 'true'); err.textContent = 'Write what the scales show, such as 71.4'; err.hidden = false; box.focus(); return; }
+  const up = v - 71.4, s = today[0];
+  finish(s, up >= 1 ? `${v.toFixed(1)} kg, ${up.toFixed(1)} kg more than yesterday` : `${v.toFixed(1)} kg, ${up > .04 ? up.toFixed(1) + ' kg more than' : up < -.04 ? (-up).toFixed(1) + ' kg less than' : 'the same as'} yesterday`);
+  draw(); $('h1').focus();
+  if (up >= 1) ui.toast(`${up.toFixed(1)} kg more in one day. Call Grace today.`, { kind: 'warn', ms: 0, action: 'Call Grace', onAction: () => call('Grace Okafor') });
+  else ui.toast('Weight saved. Grace can see it.');
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.tick) { const s = today.find(x => x.id === b.dataset.tick);
+    if (s.done) reopen(s); else if (s.kind === 'weigh') $('kg').focus(); else $('bookbtn').click(); }
+  if (b.dataset.undo) reopen(today.find(x => x.id === b.dataset.undo));
+  if (b.dataset.move) ui.toast('Asked for another time. The clinic calls you back today.');
+  if (b.dataset.call) { ui.close('worse'); call(b.dataset.call); }
+});
+function reopen(s) { s.done = false; if (s.kind === 'book') next = next.filter(n => !n.test); draw(); document.querySelector(`[data-tick="${s.id}"]`).focus(); }
+function call(who) { ui.toast(`Calling ${who}. This example makes no real call.`); }
+$('slots').innerHTML = SLOTS.map((s, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="slot" value="${i}"${i ? '' : ' checked'}><span class="ui-choice__text"><span>${short(s[0])}, ${s[1]}</span><span class="ui-small ui-muted">Fairfield Pathology, 1.2 km from home</span></span></label>`).join('');
+$('book').addEventListener('close', () => { if ($('book').returnValue !== 'book') return;
+  const s = SLOTS[+document.querySelector('[name=slot]:checked').value], b = today.find(x => x.kind === 'book');
+  finish(b, `Booked: ${short(s[0])}, ${s[1]}, Fairfield Pathology`); addTest(s); draw(); setTimeout(() => $('h1').focus()); ui.toast('Blood test booked'); });
+document.addEventListener('ui:state', () => start(ui.state));
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runs table with curves (experiment tracking)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 28px 32px 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+  h1:focus { outline: none; }
+  .lead { margin: 4px 0 20px; color: var(--text-muted); }
+  .foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line); }
+  .foot p { margin: 0; color: var(--text-muted); min-width: 0; }
+  .page { max-width: 1160px; padding-bottom: 48px; }
+  .cv { position: relative; margin: 8px 0 0; } .cv svg { display: block; width: 100%; height: 260px; overflow: visible; } .cv text { fill: var(--text-muted); font-size: 12px; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; } .cv path { fill: none; stroke-width: 2; stroke-linejoin: round; } .cv .hi { stroke-width: 4; } .cv .lo { stroke: var(--line-press) !important; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 20px 0 4px; } .bar h2 { margin: 0; font-size: var(--fs-16); flex: 1 1 160px; }
+  .eye { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: var(--r-md); background: none; cursor: pointer; } .eye:hover { background: var(--wash-2); } .eye i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line-field); } .eye[aria-pressed="true"] i { background: var(--k); border-color: var(--k); }
+  .c1 { --k: var(--c1); } .c2 { --k: var(--c2); } .c3 { --k: var(--c3); } .c4 { --k: var(--c4); } .c5 { --k: var(--c5); } .c6 { --k: var(--c6); }
+  td.dim { color: var(--text-muted); } tr.hot td { background: var(--wash-1); } td b { font-weight: var(--fw-strong); } .fail { color: var(--bad); }
+  .bests { display: none; }
+  @media (max-width: 900px) { #wrap th, #wrap td { padding-inline: 5px; } #wrap th, #wrap .ui-sort { white-space: normal; } }
+  @media (max-width: 640px) {
+    .page { padding: 20px 16px 0; }
+    .foot > .ui-btn { flex: 1 1 auto; }
+    .foot > p { flex: 1 1 100%; }
+    .cv svg { height: 200px; } .eye { width: 44px; height: 44px; } .bar .ui-choice { flex: 1 1 auto; }
+  }
+</style>
+</head>
+<body>
+<main class="page"><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead" style="margin-bottom:4px"></p>
+  <div id="full"><figure class="cv" id="cv" role="img"><svg></svg></figure>
+  <div class="bar"><h2 id="cnt"></h2><button class="ui-btn ui-btn--sm" data-ui-menu="sm"><span id="sl"></span><i data-ui-icon="chevron-down sm"></i></button><label class="ui-choice"><input class="ui-check" type="checkbox" id="only"><span>Only settings that differ</span></label></div>
+  <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow ui-table--compact"><thead id="th"></thead><tbody id="tb"></tbody></table></div></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="search"></i><h3>No training yet</h3><p>Each training you start adds a row here, with its settings and its curve.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first">Start a training</button></div></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="sm" popover aria-label="Sort by"></div>
+<script>
+/* ---- Twelve trainings of the message sorter of an online shop. ---- */
+const $ = (s) => document.querySelector(s), { icon } = ui, N = 24;
+const COL = [['model', 'Model'], ['rate', 'Learning rate', 1], ['ex', 'Examples', 1], ['ep', 'Epochs', 1], ['mix', 'Mix order'], ['right', 'Right answers', 1], ['min', 'Minutes', 1]], IS = (k) => COL.slice(0, 5).some((c) => c[0] === k);
+const RUNS = () => [[12, 'Small', 0.0005, 1223, 4, 91, 12], [11, 'Small', 0.0005, 1223, 3, 89, 9], [10, 'Large', 0.0005, 1223, 3, 92, 51], [9, 'Small', 0.005, 1223, 3, 0, 2, 'failed'], [8, 'Small', 0.002, 1223, 3, 84, 9], [7, 'Small', 0.0001, 1223, 3, 82, 9], [6, 'Small', 0.0005, 600, 3, 85, 5], [5, 'Large', 0.0001, 1223, 3, 87, 50], [4, 'Small', 0.0005, 300, 3, 79, 3], [3, 'Small', 0.002, 600, 3, 80, 5], [2, 'Small', 0.0001, 600, 3, 77, 5], [1, 'Small', 0.0001, 300, 1, 68, 1]].map(([id, model, rate, ex, ep, right, min, bad]) => ({ id, model, rate, ex, ep, mix: 'Shuffled', right, min, bad }));
+let S, t, W = 0, hot = 0;
+const val = (r, k) => k === 'rate' ? String(r.rate) : k === 'ex' ? r.ex.toLocaleString('en-AU') : k === 'right' ? (r.bad ? 'Failed' : r.live ? `${Math.round(f(r, r.at))}, learning` : r.right + '%') : String(r[k]);
+/* how the share of right answers grows: a higher rate is quicker, and shakier */
+const f = (r, i) => { const k = 0.09 + Math.log10(r.rate / 0.00005) * 0.13, s = r.rate > 0.001 ? 2.4 : 0.8; return r.right - (r.right - 48) * Math.exp(-k * i) * (N - i) / N + Math.sin(i * (1.7 + r.id * 0.13)) * s * (N - i) / N; };
+const best = () => S.runs.filter((r) => !r.bad && !r.live).reduce((a, b) => (b.right > a.right ? b : a)), end = (r) => (r.bad ? 5 : r.live ? r.at : N);
+function draw() { const none = !S.runs.length; $('#full').hidden = none; $('#none').hidden = !none; $('#h').textContent = none ? 'Message sorter, trainings' : `Run ${best().id} is best, ${best().right}% right`; $('#lead').textContent = none ? '' : 'Share of right answers on messages it has never seen.'; if (none) return; table(); curve(); }
+function cols() { return S.only ? COL.filter(([k]) => !IS(k) || new Set(S.runs.filter((r) => k in r && S.on.has(r.id)).map((r) => r[k])).size > 1) : COL; }
+function table() {
+  const c = cols(), b = best(), [k, d] = S.sort, m = { model: 'meta', rate: 'x', right: 'end', min: 'meta-end' };
+  $('#cnt').textContent = `${S.runs.length} runs, ${S.on.size} on the chart`; $('#sl').textContent = 'Sort: ' + (k === 'id' ? 'Newest' : COL.find((x) => x[0] === k)[1]);
+  $('#th').innerHTML = `<tr><th class="is-check"><span class="ui-sr">On the chart</span></th><th aria-sort="${k === 'id' ? (d < 0 ? 'descending' : 'ascending') : 'none'}"><button class="ui-sort" data-c="id">Run${icon('arrow-down')}</button></th>${c.map(([id, n, num]) => `<th class="${num ? 'is-num' : ''}" aria-sort="${k === id ? (d < 0 ? 'descending' : 'ascending') : 'none'}"><button class="ui-sort" data-c="${id}">${n}${icon('arrow-down')}</button></th>`).join('')}</tr>`;
+  const l = [...S.runs].sort((x, y) => (x[k] > y[k] ? 1 : x[k] < y[k] ? -1 : 0) * d || y.id - x.id);
+  $('#tb').innerHTML = l.map((r) => { const on = S.on.has(r.id); return `<tr data-id="${r.id}"><td class="is-check" data-m="check"><button class="eye c${S.on.get(r.id) || ''}" data-e="${r.id}" aria-pressed="${on}" aria-label="Run ${r.id} on the chart"><i></i></button></td><td data-m="title"><b>Run ${r.id}</b></td>${c.map(([id, , num]) => `<td class="${num ? 'is-num' : ''} ${IS(id) && String(r[id]) === String(b[id]) ? 'dim' : ''} ${id === 'right' && r.bad ? 'fail' : ''}" ${id === 'right' ? 'data-m="end"' : ''}>${id === 'right' && r.id === b.id ? `<b>${val(r, id)}</b>` : val(r, id)}</td>`).join('')}<td class="bests" data-m="meta">${r.model}, rate ${r.rate}, ${r.ex.toLocaleString('en-AU')} examples</td></tr>`; }).join('');
+}
+function curve() {
+  const svg = $('#cv svg'), w = W = $('#cv').clientWidth, h = svg.clientHeight || 260, L = 40, x = (i) => L + i / N * (w - L - 62), y = (v) => 10 + (100 - v) / 60 * (h - 34), l = S.runs.filter((r) => S.on.has(r.id)); let used = [];
+  svg.innerHTML = [40, 60, 80, 100].map((v) => `<line x1="${L}" x2="${w - 62}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--line)"/><text x="0" y="${y(v) + 4}">${v}%</text>`).join('') + `<text x="${L}" y="${h - 2}">Start of training</text><text x="${w - 62}" y="${h - 2}" text-anchor="end">End</text>` + [...l].sort((a, b) => (a.id === hot) - (b.id === hot)).map((r) => { let d = ''; for (let i = 0; i <= end(r); i++) d += `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(r.bad ? 48 - i * 1.4 + Math.sin(i * 3) * 5 : f(r, i)).toFixed(1)}`; return `<path class="c${S.on.get(r.id)} ${hot === r.id ? 'hi' : hot ? 'lo' : ''}" style="stroke:var(--k)" d="${d}" data-l="${r.id}"/>`; }).join('') + [...l].sort((a, b) => (b.right || 40) - (a.right || 40)).map((r) => { let yy = y(r.bad ? 41 : f(r, end(r))) + 4; while (used.some((u) => Math.abs(u - yy) < 14) && (end(r) === N)) yy += 1; if (end(r) === N) used.push(yy); return `<text x="${x(end(r)) + 6}" y="${yy}" style="fill:var(--text);font-weight:${hot === r.id ? 700 : 400}">Run ${r.id}</text>`; }).join('');
+  $('#cv').setAttribute('aria-label', 'Share of right answers during training. ' + l.map((r) => `Run ${r.id}: ${r.bad ? 'failed' : r.right + '%'}`).join(', '));
+}
+function heat(id) { if (hot === id) return; hot = S.on.has(id) ? id : 0; curve(); document.querySelectorAll('#tb tr').forEach((r) => r.classList.toggle('hot', +r.dataset.id === hot)); }
+function sortBy(k) { S.sort = S.sort[0] === k ? [k, -S.sort[1]] : [k, ['model', 'mix'].includes(k) ? 1 : -1]; table(); }
+document.addEventListener('click', (e) => {
+  const y = e.target.closest('[data-e]'), c = e.target.closest('[data-c]'); if (c) { sortBy(c.dataset.c); $(`[data-c="${c.dataset.c}"]`)?.focus(); }
+  if (y) { const id = +y.dataset.e; if (S.on.has(id)) S.on.delete(id); else { const free = [1, 2, 3, 4, 5, 6].find((n) => ![...S.on.values()].includes(n)); if (!free) return ui.toast('6 lines at most. Take one off first'); S.on.set(id, free); } hot = 0; if (S.only) table(); else { y.className = `eye c${S.on.get(id) || ''}`; y.setAttribute('aria-pressed', S.on.has(id)); $('#cnt').textContent = `${S.runs.length} runs, ${S.on.size} on the chart`; } curve(); $(`[data-e="${id}"]`).focus(); }
+});
+$('#tb').addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') heat(+e.target.closest('tr')?.dataset.id); }); $('#tb').addEventListener('pointerleave', () => heat(0)); $('#tb').addEventListener('focusin', (e) => heat(+e.target.closest('tr')?.dataset.id)); $('#tb').addEventListener('focusout', () => heat(0));
+$('#cv').addEventListener('pointermove', (e) => { const r = $('#cv').getBoundingClientRect(); let b = 0, m = 24; document.querySelectorAll('#cv path').forEach((p) => { const s = p.getAttribute('d').slice(1).split('L').map((q) => q.split(' ').map(Number)); s.forEach(([x, y]) => { const d = Math.hypot(x - (e.clientX - r.left), y - (e.clientY - r.top)); if (d < m) { m = d; b = +p.dataset.l; } }); }); heat(b); }); $('#cv').addEventListener('pointerleave', () => heat(0));
+$('#sm').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') $('#sm').innerHTML = [['id', 'Newest'], ...COL.filter((c) => c[0] !== 'mix')].map(([k, n]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${S.sort[0] === k}" data-k="${k}">${icon('check')}<span>${n}</span></button>`).join(''); });
+$('#sm').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; ui.hide($('#sm')); if (S.sort[0] !== b.dataset.k) sortBy(b.dataset.k); });
+$('#only').onchange = () => { S.only = $('#only').checked; table(); }; $('#first').onclick = () => ui.toast('Opens the training steps');
+new ResizeObserver(() => { if (S?.runs.length && $('#cv').clientWidth !== W) curve(); }).observe($('#cv'));
+document.addEventListener('ui:state', () => {
+  clearInterval(t); const s = ui.state; hot = 0; S = { runs: s === 'no-runs' ? [] : RUNS(), on: new Map([[12, 1], [10, 2], [8, 3], [4, 4]]), sort: ['right', -1], only: s === 'only-what-differs' }; $('#only').checked = S.only; if (s === 'failed-run') S.on.set(9, 5);
+  if (s === 'one-is-learning') { const r = { id: 13, model: 'Large', rate: 0.0005, ex: 1223, ep: 4, mix: 'Shuffled', right: 93, min: 66, live: true, at: 9 }; S.runs.unshift(r); S.on.set(13, 5); S.sort = ['id', -1]; t = setInterval(() => { if (hf.paused) return; if (++r.at >= N) { clearInterval(t); r.live = false; draw(); ui.say('Run 13 is ready'); } else { curve(); const c = document.querySelector('[data-id="13"] [data-m="end"]'); if (c) c.textContent = val(r, 'right'); } }, 1500); } draw();
+});
+</script>
+</body>
+</html>

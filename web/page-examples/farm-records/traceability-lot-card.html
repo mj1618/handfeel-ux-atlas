@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traceability lot card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--bg)}
+.pg{max-width:1040px;margin:0 auto;padding:var(--sp-8);display:grid;grid-template-columns:300px minmax(0,1fr);gap:var(--sp-10);align-items:start}
+.pg>*{min-width:0}
+.in{display:grid;gap:var(--sp-5);position:sticky;top:var(--sp-8)}
+.lab{display:grid;gap:var(--sp-3);list-style:none;margin:0;padding:0}
+.lab button{display:grid;grid-template-columns:64px minmax(0,1fr);gap:var(--sp-3);align-items:center;width:100%;padding:var(--sp-3);border:1px dashed var(--line-press);border-radius:var(--r-md);background:var(--surface);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.lab button:hover{background:var(--wash-1)}.lab button[aria-current=true]{border:1px solid var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.lab svg{width:64px;height:64px;display:block;background:oklch(1 0 0);border-radius:3px;padding:3px;box-sizing:border-box}
+.lab b{font-family:var(--font-mono);font-size:var(--fs-14)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-8);display:grid;gap:var(--sp-6)}
+.card h1{margin:0;font-size:var(--fs-32);line-height:1.15;letter-spacing:-.015em}
+.card h1+p{margin:var(--sp-2) 0 0}
+.code{font-family:var(--font-mono)}
+.way{list-style:none;margin:0;padding:0}
+.way li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:var(--sp-4);padding-bottom:var(--sp-5);position:relative;align-items:start}
+.way li:not(:last-child)::before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:var(--line)}
+.way li:last-child{padding-bottom:0}
+.way .dot{width:36px;height:36px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center}
+.way b{display:block;font-size:var(--fs-16)}.way p{margin:0}.way .d{text-align:right;font-weight:var(--fw-medium)}
+.facts{border-top:1px solid var(--line);padding-top:var(--sp-5)}
+.stop{display:flex;gap:var(--sp-3);align-items:flex-start;color:var(--bad)}.stop b{font-size:var(--fs-20);line-height:1.3;display:block}.stop p{margin:var(--sp-1) 0 0;color:var(--text)}.stop .ui-icon{margin-top:3px}
+.foot{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+@media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr);padding:var(--sp-4);gap:var(--sp-5)}.in{position:static}.lab,.try{display:none}.card{padding:var(--sp-5)}.card h1{font-size:var(--fs-24)}}
+@media(max-width:860px){[data-s=scan] .lab{display:grid}[data-s=scan] .try{display:block}}
+@media(max-width:460px){.way li{grid-template-columns:36px minmax(0,1fr);gap:0 var(--sp-3)}.way .d{grid-column:2;grid-row:1;text-align:left;font-weight:var(--fw-regular);color:var(--text-muted)}.way .t{grid-column:2}.way .dot{grid-row:1/3}}
+</style>
+</head>
+<body>
+<main class="pg" id="pg">
+  <section class="in" aria-label="Find a lot">
+    <form id="f" class="ui-field" novalidate><label class="ui-label" for="code">Lot code</label><div class="ui-row"><div class="ui-control" style="flex:1;min-width:0"><input class="ui-input code" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="HP-1227"></div><button class="ui-btn ui-btn--lg" id="go">Look up</button></div></form>
+    <button class="ui-btn ui-btn--lg" id="cam" type="button" hidden><i data-ui-icon="barcode"></i>Scan another code</button>
+    <p class="ui-small ui-muted try" style="margin:0 0 calc(-1*var(--sp-2))" id="tryt">Or press a crate label to scan it</p>
+    <ul class="lab" id="lab"></ul>
+  </section>
+  <article class="card" id="card" aria-live="polite" tabindex="-1" style="outline:none"></article>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="rep"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Report a problem with this lot</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form id="rf" novalidate style="display:contents"><div class="ui-dialog__body ui-stack"><p id="rl"></p><div class="ui-field"><label class="ui-label" for="rt">What is wrong?</label><textarea class="ui-textarea" id="rt" autofocus></textarea><p class="ui-error" id="re" hidden><i data-ui-icon="alert sm"></i><span>Write what you found, such as brown leaves in 3 crates</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send to the farm</button></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id),E=ui.escape;
+const L={
+ 'HP-1227':{n:'Cos lettuce',q:'12 heads per crate, 190 crates',way:[['map-pin','House Paddock','Marlow Creek Farm. Planted 2 November','4.1 ha'],['user','Picked by Priya Nair and 4 pickers','6:10 to 9:30 am','Sun 27 Dec'],['box','Packed by Ruth Okonjo','Packing shed, line 2. Cooled to 3 °C by 10:40 am','Sun 27 Dec'],['truck','Sent to Harvest Lane Grocers','Delivery D-4418, 60 crates','Mon 28 Dec']],sp:['Tilvane, 9 December','18 days before picking, 7 needed']},
+ 'RB-1224-M':{n:'Broccoli',q:'8 kg per crate, 310 crates',mix:'Packed together from two pickings',way:[['map-pin','River Bend','Marlow Creek Farm. Planted 19 October','7.2 ha'],['user','Picked by Priya Nair and 6 pickers','Two mornings, mixed in one packing run','23 and 24 Dec'],['box','Packed by Ruth Okonjo','Packing shed, line 1','Thu 24 Dec'],['store','In the cold room','2 °C, not sent yet','Now']],sp:['None on this crop before picking','Last checked with the field record today']},
+ 'LG-1211':{n:'Onions, brown',q:'20 kg per bag, 85 bags',stop:['Do not sell','Held by the farm on 26 December: neck rot found in 3 bags. Keep them apart, the farm collects them.'],way:[['map-pin','Long Gate','Marlow Creek Farm. Sown 6 July','5.5 ha'],['user','Picked by Tom Aldous','Dried in the field for 5 days','Fri 11 Dec'],['box','Packed by Ruth Okonjo','Packing shed, line 2','Fri 18 Dec'],['truck','Sent to Harvest Lane Grocers','Delivery D-4390, 40 bags','Mon 21 Dec']],sp:['None this season','']}};
+function qr(seed){let r=0;for(const c of seed)r=(r*31+c.charCodeAt(0))>>>0;const n=21;let s='';const fd=(x,y)=>[[0,0],[14,0],[0,14]].some(([a,b])=>x>=a-1&&x<a+8&&y>=b-1&&y<b+8);for(let y=0;y<n;y++)for(let x=0;x<n;x++){if(fd(x,y))continue;r=(r*1103515245+12345)>>>0;if((r>>>16)&1)s+=`M${x} ${y}h1v1h-1z`}for(const [a,b] of [[0,0],[14,0],[0,14]])s+=`M${a} ${b}h7v7h-7zM${a+1} ${b+1}v5h5v-5zM${a+2} ${b+2}h3v3h-3z`;return `<svg viewBox="0 0 21 21" aria-hidden="true" shape-rendering="crispEdges"><path fill="oklch(.2 0 0)" fill-rule="evenodd" d="${s}"/></svg>`}
+$('lab').innerHTML=Object.entries(L).map(([k,l])=>`<li><button type="button" data-l="${k}" aria-label="Scan ${k}, ${l.n}">${qr(k)}<span class="ui-two"><b>${k}</b><small>${l.n}</small></span></button></li>`).join('');
+const norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
+let now='';
+function show(k){const l=L[k];now=k;document.querySelectorAll('[data-l]').forEach(b=>b.dataset.l===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));$('pg').dataset.s='card';$('cam').hidden=innerWidth>860;
+  $('card').innerHTML=(l.stop?`<div class="stop">${ui.icon('x-circle')}<div><b>${l.stop[0]}</b><p>${l.stop[1]}</p></div></div>`:'')+`<header><h1>${l.n}</h1><p>Lot <span class="code">${k}</span> <span class="ui-muted">${l.q}</span></p></header><ol class="way">${l.way.map((w,i)=>`<li><span class="dot">${ui.icon(w[0])}</span><div class="t"><b>${w[1]}</b><p class="ui-muted">${w[2]}</p></div><span class="d ui-num">${w[3]}</span></li>`).join('')}</ol><dl class="ui-dl ui-dl--start facts">${l.mix?`<dt>Pickings</dt><dd>${l.mix}. A crate cannot be traced to one of the two days.</dd>`:''}<dt>Last spray</dt><dd>${l.sp[0]}${l.sp[1]?`<br><span class="ui-muted">${l.sp[1]}</span>`:''}</dd></dl><div class="foot ui-noprint"><button class="ui-btn" id="save">${ui.icon('printer')}Print or save</button><button class="ui-btn" data-ui-dialog="rep">Report a problem</button></div><p class="ui-small ui-muted" style="margin:0">Example data. Products and waiting days are invented.</p>`;
+  $('save').onclick=()=>window.print()}
+function miss(v){now='';document.querySelectorAll('[data-l]').forEach(b=>b.removeAttribute('aria-current'));$('pg').dataset.s='scan';$('cam').hidden=true;$('card').innerHTML=v===''?`<div class="ui-empty"><i data-ui-art="box"></i><h3>Scan the code on the crate</h3><p>Or type the lot code printed under it. You see the field, the day it was picked and who handled it.</p></div>`:`<div class="ui-empty"><h3>No lot ${E(v)}</h3><p>Check the letters and numbers on the label. A code looks like HP-1227: field, month and day.</p><div class="ui-empty__actions"><a class="ui-btn" href="tel:+61355501187">Call the farm, 03 5550 1187</a></div></div>`;ui.enhance?.($('card'))}
+function look(v,scan){const k=Object.keys(L).find(k=>norm(k)===norm(v));if(k){$('code').value=k;show(k);if(scan)ui.say(k+' found, '+L[k].n)}else miss(v.trim());if(innerWidth<=860){$('card').focus();$('card').scrollIntoView({block:'start'})}}
+$('f').onsubmit=e=>{e.preventDefault();const v=$('code').value.trim();if(!v){$('code').focus();return}look(v)};
+$('lab').onclick=e=>{const b=e.target.closest('[data-l]');if(b)look(b.dataset.l,true)};
+$('cam').onclick=()=>{$('code').value='';miss('');scrollTo(0,0);$('lab').querySelector('button').focus()};
+$('rep').addEventListener('ui:open',()=>{$('rl').textContent=`Lot ${now}, ${L[now].n}. The farm gets the code with your message.`;$('rt').value='';$('re').hidden=true});
+$('rf').onsubmit=e=>{e.preventDefault();if(!$('rt').value.trim()){$('re').hidden=false;$('rt').setAttribute('aria-invalid','true');$('rt').focus();return}ui.close('rep');ui.toast('Sent to Marlow Creek Farm. They answer today.',{kind:'good'})};
+$('rt').oninput=()=>{$('re').hidden=true;$('rt').removeAttribute('aria-invalid')};
+document.addEventListener('ui:state',()=>{const s=ui.state;if(s==='scan'){$('code').value='';miss('')}else if(s==='unknown'){$('code').value='HP-1299';miss('HP-1299')}else{const k={mixed:'RB-1224-M',held:'LG-1211'}[s]||'HP-1227';$('code').value=k;show(k)}});
+</script>
+</body>
+</html>

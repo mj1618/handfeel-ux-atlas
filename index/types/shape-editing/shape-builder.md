@@ -78,3 +78,4 @@ Drag with a finger. Join and Take away are buttons, as there is no Alt key. Piec
 
 - [Boolean operations](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing/boolean-operations.md): Select two shapes and press Unite, Subtract, Intersect, Exclude or Divide.
 - [Non-destructive boolean](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing/non-destructive-boolean.md): The parts stay in a list. Move, size or switch any of them and the shape follows.
+- Alternative to [Trim, extend and offset lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing/trim-extend-offset.md) in Exact drawing and geometry: Point at the piece that is too much and click it away, or let a short line grow to the next one.

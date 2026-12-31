@@ -79,3 +79,4 @@ A menu for the room replaces the list. Bars stay 44 px high. The first press cho
 - [List of times with copy day](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls/times-list.md): Days that share the same times are one card: a time, a temperature, next.
 - [Temperature points on a line](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls/temperature-points.md): One day as a stepped line; drag a point sideways for time, up for warmth.
 - [Modes painted on the week](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls/modes-on-a-week.md): Paint Open, Quiet or Closed over the hours; a table says how warm each is.
+- Alternative to [Delay end: ready at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices/ready-at-a-time.md) in Smart home devices: Say when it has to be ready. The app works out the start and shows it on a line of the night.

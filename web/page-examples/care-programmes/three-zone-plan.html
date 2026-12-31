@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green, yellow and red action plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.plan { display: grid; gap: 12px; }
+.zone { --z: var(--good); display: grid; grid-template-columns: 176px minmax(0,1fr) minmax(0,1fr); gap: 8px 32px; padding: 20px 24px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--z) 13%, var(--surface)); border: 1px solid color-mix(in oklab, var(--z) 45%, var(--surface)); }
+.zone--y { --z: oklch(from var(--warn) 0.86 0.17 95); background: color-mix(in oklab, var(--z) 32%, var(--surface)); } .zone--y .disc { color: oklch(from var(--warn) 0.25 0.05 95); } .zone--r { --z: var(--bad); }
+.zone__name { display: flex; flex-direction: column; gap: 8px; }
+.disc { width: 44px; height: 44px; border-radius: 50%; background: var(--z); color: var(--surface); display: grid; place-items: center; }
+.zone h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); }
+.zone h3 { margin: 0 0 6px; font-size: var(--fs-14); }
+.zone ul { margin: 0; padding-left: 18px; } .zone li { padding: 3px 0; } .zone .ui-btn { margin-top: 10px; }
+.zone p { margin: 0; }
+.own { display: flex; gap: 8px 16px; align-items: center; flex-wrap: wrap; }
+.own .ui-control { width: 124px; }
+.jump { display: none; } .zone h2 { scroll-margin-top: 24px; }
+@media (max-width: 860px) { .zone { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .zone__name { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 12px; } }
+@media (max-width: 640px) { .jump { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; } .jump a { min-height: 48px; display: grid; place-items: center; border-radius: var(--r-md); font-weight: var(--fw-strong); text-decoration: none; background: var(--good); color: var(--surface); } .jump .y { background: oklch(from var(--warn) 0.86 0.17 95); color: oklch(from var(--warn) 0.25 0.05 95); } .jump .r { background: var(--bad); } .zone { grid-template-columns: minmax(0,1fr); padding: 16px; gap: 12px; } .disc { width: 36px; height: 36px; } .zone .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1 id="title">Action plan for good and bad days</h1></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <nav class="jump" aria-label="Go to a zone"><a href="#zg" class="g">Green</a><a href="#zy" class="y">Yellow</a><a href="#zr" class="r">Red</a></nav>
+  <div class="own" id="own"><label for="base" class="ui-label" id="baselab"></label><div class="ui-control"><input class="ui-input ui-input--num" id="base" inputmode="decimal" autocomplete="off" aria-describedby="basehelp"><span class="ui-control__affix" id="unit"></span></div><span class="ui-small ui-muted" id="basehelp"></span></div>
+  <div class="plan">
+    <section class="zone" aria-labelledby="zg"><div class="zone__name"><span class="disc"><i data-ui-icon="check"></i></span><div><h2 id="zg">Green</h2><p>Doing well</p></div></div>
+      <div><h3>How it looks</h3><ul id="g1"></ul></div><div><h3>Do this</h3><ul id="g2"></ul></div></section>
+    <section class="zone zone--y" aria-labelledby="zy"><div class="zone__name"><span class="disc"><i data-ui-icon="alert"></i></span><div><h2 id="zy">Yellow</h2><p>Getting worse</p></div></div>
+      <div><h3>Any one of these</h3><ul id="y1"></ul></div><div><h3>Do this today</h3><ul id="y2"></ul><button class="ui-btn ui-btn--lg" data-call="nurse"><i data-ui-icon="phone"></i><span id="ybtn"></span></button></div></section>
+    <section class="zone zone--r" aria-labelledby="zr"><div class="zone__name"><span class="disc"><i data-ui-icon="phone"></i></span><div><h2 id="zr">Red</h2><p>Emergency</p></div></div>
+      <div><h3>Any one of these</h3><ul id="r1"></ul></div><div><h3>Do this now</h3><ul id="r2"></ul><button class="ui-btn ui-btn--danger ui-btn--lg" data-call="000"><i data-ui-icon="phone"></i>Call 000</button></div></section>
+  </div>
+  <div><button class="ui-btn" id="share"><i data-ui-icon="send"></i>Send to family</button></div>
+  <p class="ui-small ui-muted" id="foot"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const PLANS = {
+  heart: { lead: 'Helen Marsh, heart failure. Agreed with Dr Osei on 18 December 2026.', label: 'Your weight yesterday', unit: 'kg', base: '71.4', nurse: 'Grace, heart nurse',
+    help: 'The figures below follow it.', lo: 30, hi: 250, bad: 'Write what the scales showed, such as 71.4',
+    zones: b => ({
+      g1: ['You breathe easily and sleep flat', 'No new swelling', b ? `Scales show less than <b>${(b + 1).toFixed(1)} kg</b>` : 'Your weight is steady'],
+      g2: ['Take your medicines as usual', 'Weigh yourself every morning', 'Walk and do your usual things'],
+      y1: [b ? `Scales show <b>${(b + 1).toFixed(1)} kg or more</b> (up 1 kg overnight)` : '<b>1 kg or more</b> heavier overnight', '3 kg or more heavier in a week', 'More short of breath, or you need extra pillows', 'More swelling in feet, legs or tummy'],
+      y2: ['Take the extra water tablet, if Dr Osei agreed one with you', 'Call Grace today, also if you are unsure'],
+      r1: ['You struggle to breathe, also when sitting still', 'Chest pain that does not go away', 'You are confused, or have fainted'],
+      r2: ['Call an ambulance. Do not drive yourself', 'Sit up and unlock the door'] }),
+    foot: 'Example plan, not medical advice. Your own limits come from your doctor.' },
+  asthma: { lead: 'Tom Marsh, asthma. Agreed with Dr Lindqvist on 2 November 2026.', label: 'Your best peak flow', unit: 'L/min', base: '420', nurse: 'Dr Lindqvist',
+    help: 'Green is 80% of it or more, red is less than 50%.', lo: 60, hi: 900, bad: 'Write a number between 60 and 900',
+    zones: b => ({
+      g1: ['No cough, wheeze or tight chest, day or night', 'You can do your usual things', b ? `Peak flow <b>${Math.ceil(b * .8)} or more</b>` : 'Peak flow 80% of your best or more'],
+      g2: ['Take your daily inhaler, also when you feel well', 'Keep your quick-relief inhaler with you'],
+      y1: ['Cough, wheeze, tight chest or short of breath', 'You wake at night because of asthma', b ? `Peak flow <b>${Math.ceil(b * .5)} to ${Math.ceil(b * .8) - 1}</b>` : 'Peak flow 50 to 79% of your best'],
+      y2: ['Use your quick-relief inhaler, as many puffs as your plan says', 'Not back to green after 1 hour: call your doctor'],
+      r1: ['Very short of breath, or you cannot do usual things', 'Quick relief has not helped', b ? `Peak flow <b>less than ${Math.ceil(b * .5)}</b>` : 'Peak flow under 50% of your best'],
+      r2: ['Use your quick-relief inhaler now', 'Lips blue, or hard to walk and talk: call an ambulance at once'] }),
+    foot: 'Example plan, not medical advice. Your own limits and puffs come from your doctor.' } };
+let P;
+const lists = b => { for (const [k, v] of Object.entries(P.zones(b))) $(k).innerHTML = v.map(x => `<li>${x}</li>`).join(''); };
+function read(say) { const t = $('base').value.trim(), v = parseFloat(t.replace(',', '.')), ok = !t || (v >= P.lo && v <= P.hi);
+  $('basehelp').textContent = ok ? (t ? P.help : 'Not filled in yet. Ask at your next visit.') : (say ? P.bad : P.help);
+  $('basehelp').classList.toggle('ui-error', !ok && say);
+  if (!ok && say) $('base').setAttribute('aria-invalid', 'true'); else $('base').removeAttribute('aria-invalid');
+  lists(ok && t ? v : 0); }
+$('base').addEventListener('input', () => read(false)); $('base').addEventListener('change', () => read(true));
+document.addEventListener('click', e => { const b = e.target.closest('[data-call]'); if (b) ui.toast(`Calling ${b.dataset.call === '000' ? '000' : P.nurse}. This example makes no real call.`); });
+$('share').addEventListener('click', () => ui.toast('Sent to Tom Marsh and Ines Marsh', { action: 'Undo', onAction() { ui.toast('Not sent'); } }));
+document.addEventListener('ui:state', () => { P = PLANS[ui.state === 'asthma' ? 'asthma' : 'heart']; $('lead').textContent = P.lead; $('baselab').textContent = P.label; $('unit').textContent = P.unit; $('foot').textContent = P.foot; $('ybtn').textContent = `Call ${P.nurse}`; $('base').value = ui.state === 'no-own-number' ? '' : P.base; read(true); });
+</script>
+</body>
+</html>

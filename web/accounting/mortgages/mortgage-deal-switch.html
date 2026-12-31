@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch to a new mortgage deal</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.huge { font-size: 48px; line-height: 56px; letter-spacing: -.025em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.note { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+@media (max-width: 640px) { .huge { font-size: 36px; line-height: 44px; } }
+.page { max-width: 960px; margin-inline: auto; padding-bottom: 120px; }
+.now { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8); }
+.now > div { border-top: 3px solid var(--line-field); padding-top: var(--sp-3); } .now .up { border-color: var(--bad); } .now .fig { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .now .up .fig { color: var(--bad); }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3); align-items: center; }
+.deals { border: 0; padding: 0; min-width: 0; display: grid; gap: var(--sp-3); }
+.deal { display: grid; grid-template-columns: auto minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2px var(--sp-5); align-items: center; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-4) var(--sp-5); cursor: pointer; }
+.deal:hover { background: var(--wash-1); } .deal:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .deal:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.deal b { font-size: var(--fs-16); line-height: 24px; } .deal .r { text-align: right; } .deal .fig { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .deal small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.foot { position: fixed; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line); padding: var(--sp-4) var(--sp-8); z-index: 5; } .foot > div { max-width: 896px; margin-inline: auto; display: flex; justify-content: space-between; align-items: center; gap: var(--sp-4); }
+.done { max-width: 560px; }
+@media (max-width: 640px) { .now { gap: var(--sp-4); } .now .fig { font-size: 24px; line-height: 32px; } .deal { grid-template-columns: auto minmax(0, 1fr) auto; padding: var(--sp-3); gap: 2px var(--sp-3); } .deal .fee { grid-column: 2 / -1; text-align: left; } .foot { padding: var(--sp-3) var(--sp-4); } .foot > div { display: grid; gap: var(--sp-2); } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <div id="pick" class="ui-stack ui-stack--lg">
+    <header><h1 class="ui-title" style="font-size:24px;line-height:32px">Your deal ends on 31 March 2027</h1></header>
+    <div class="now" id="now"></div>
+    <div class="bar"><h2 style="font-size:var(--fs-16)">New deals you can have</h2><span class="ui-segment" role="group" aria-label="How long" id="seg"><button type="button" data-value="0" aria-pressed="true">All</button><button type="button" data-value="2" aria-pressed="false">2 years</button><button type="button" data-value="5" aria-pressed="false">5 years</button></span></div>
+    <fieldset class="deals" id="deals"></fieldset>
+    <p class="note">Sorted by what you pay with the fee spread over the deal. £234,600 left to pay, 28 years. Invented lender and rates, not financial advice.</p>
+  </div>
+  <section class="done ui-stack ui-stack--lg" id="done" hidden aria-live="polite"></section>
+</main>
+<div class="foot" id="foot" data-ui-foot><div><p id="ch" aria-live="polite"></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Check and switch</button></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="rev" aria-labelledby="rt"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="rf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rt" tabindex="-1">Is this right?</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="rb"></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Back</button><button class="ui-btn ui-btn--primary" id="ok">Switch my deal</button></div></form></dialog>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const gbp = (n, p = 0) => (n < 0 ? '−' : '') + '£' + Math.abs(n).toLocaleString('en-GB', { minimumFractionDigits: p, maximumFractionDigits: p });
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`, short = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, iso = s => D.fromIso(s), between = (a, b) => Math.round((b - a) / 864e5);
+const num = s => { const n = parseFloat(String(s).replace(/[£, ]/g, '')); return Number.isFinite(n) ? n : NaN; };
+/* the monthly payment that clears a loan in n months */
+const monthly = (loan, rate, n) => { const r = rate / 1200; return loan * r / (1 - (1 + r) ** -n); };
+const BAL = 234600, LEFT = 336, STD = 6.99;
+const DEALS = [{ id: 'f5', name: 'Fixed for 5 years', rate: 4.19, fee: 999, y: 5 }, { id: 'f2', name: 'Fixed for 2 years', rate: 4.09, fee: 999, y: 2 }, { id: 'f2n', name: 'Fixed for 2 years, no fee', rate: 4.34, fee: 0, y: 2 }, { id: 'f5n', name: 'Fixed for 5 years, no fee', rate: 4.44, fee: 0, y: 5 }, { id: 't2', name: 'Tracker for 2 years, no fee', rate: 4.39, fee: 0, y: 2, tr: 1 }].map(d => ({ ...d, m: monthly(BAL, d.rate, LEFT), real: monthly(BAL, d.rate, LEFT) + d.fee / (d.y * 12) }));
+let RATE = 4.39, len = 0, cho = 'f5';
+const old = () => monthly(BAL, RATE, LEFT), diff = d => Math.round(d.m) - Math.round(old()), say = n => n === 0 ? 'the same as now' : `${gbp(Math.abs(n))} ${n < 0 ? 'less' : 'more'} than now`;
+const get = () => DEALS.find(d => d.id === cho);
+function figures() { const s = monthly(BAL, STD, LEFT); $('#now').innerHTML = `<div><p>You pay now</p><p class="fig">${gbp(old())}</p><p class="ui-muted">a month at ${RATE}%</p></div><div class="up"><p>If you do nothing</p><p class="fig">${gbp(s)}</p><p class="ui-muted">a month at ${STD}% from 1 April</p></div>`; }
+function deals() { const L = DEALS.filter(d => !len || d.y === len).sort((a, b) => a.real - b.real); if (!L.some(d => d.id === cho)) cho = L[0].id;
+  $('#deals').innerHTML = '<legend class="ui-sr">New deals</legend>' + L.map(d => `<label class="deal"><input class="ui-radio" type="radio" name="deal" value="${d.id}" ${d.id === cho ? 'checked' : ''}><span><b>${d.name}</b><small>${d.rate}%${d.tr ? ', moves with the bank rate' : ''}</small></span><span class="r"><span class="fig">${gbp(d.m)}</span><small>${say(diff(d))}</small></span><span class="r fee">${d.fee ? `${gbp(d.fee)} fee` : 'No fee'}${d.fee ? `<small>${gbp(d.real)} a month with it</small>` : ''}</span></label>`).join(''); foot(); }
+function foot() { const d = get(); $('#ch').innerHTML = `<b>${d.name}</b><br>${gbp(d.m)} a month, ${say(diff(d))}`; }
+function done() { const d = get(); $('#pick').hidden = $('#foot').hidden = true; const e = $('#done'); e.hidden = false;
+  e.innerHTML = `<div><h1 class="ui-title" tabindex="-1" style="font-size:24px;line-height:32px">Done. Your new deal starts on 1 April 2027</h1><p class="ui-muted" style="margin-top:8px">Nothing to do until then. Your payment changes by itself.</p></div><dl class="ui-dl ui-dl--rows"><div><dt>Deal</dt><dd>${d.name}, ${d.rate}%</dd></div><div><dt>First new payment</dt><dd class="ui-num">${gbp(d.m, 2)}, 1 April</dd></div><div><dt>Fee</dt><dd>${d.fee ? `${gbp(d.fee)}, paid when it starts` : 'None'}</dd></div><div><dt>Change your mind</dt><dd>Until 17 March 2027</dd></div></dl><div class="ui-row ui-row--wrap"><button type="button" class="ui-btn" id="ed">Choose another deal</button><button type="button" class="ui-btn ui-btn--ghost" id="cn">Cancel this switch</button></div><p class="note">Invented lender and rates, not financial advice.</p>`; scrollTo(0, 0); }
+const back = () => { $('#done').hidden = true; $('#pick').hidden = $('#foot').hidden = false; deals(); $('#deals :checked').focus(); };
+function review() { const d = get(); $('#rb').innerHTML = `<dl class="ui-dl ui-dl--rows"><div><dt>New deal</dt><dd class="ui-strong">${d.name}</dd></div><div><dt>Rate</dt><dd>${d.rate}% from 1 April 2027 to 31 March ${2027 + d.y}</dd></div><div><dt>A month</dt><dd class="ui-num">${gbp(d.m, 2)}<br><span class="ui-small ui-muted">now ${gbp(old(), 2)}</span></dd></div><div><dt>Fee</dt><dd>${d.fee ? gbp(d.fee) + ', paid when it starts' : 'None'}</dd></div></dl><p class="ui-small ui-muted">${d.tr ? 'The rate can go up or down at any time.' : `Leaving before 31 March ${2027 + d.y} costs a charge.`} You can still change or cancel until 17 March 2027.</p><label class="ui-choice"><input class="ui-check" type="checkbox" id="ag" required><span>Joel Whitcombe, who shares this mortgage, agrees</span></label><p class="ui-error" id="ae" hidden>Ask him first, then tick this</p>`; }
+$('#deals').onchange = e => { cho = e.target.value; foot(); };
+$('#seg').addEventListener('ui:change', e => { len = +e.detail.value; deals(); });
+$('#next').onclick = e => { review(); ui.open('rev', e.currentTarget); };
+$('#rf').noValidate = true;
+$('#rf').onsubmit = e => { e.preventDefault(); const a = $('#ag'), b = $('#ok'); if (b.getAttribute('aria-busy')) return; if (!a.checked) { a.setAttribute('aria-invalid', 'true'); $('#ae').hidden = false; return a.focus(); } b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.close('rev'); done(); setTimeout(() => $('#done h1').focus({ preventScroll: true }), 50); }, 900); };
+$('#rb').addEventListener('change', () => { $('#ae').hidden = true; $('#ag').removeAttribute('aria-invalid'); });
+$('#done').onclick = e => { if (e.target.id === 'ed') back(); if (e.target.id === 'cn') { back(); ui.toast('Switch cancelled. Your deal still ends on 31 March.', { action: 'Undo', onAction: done }); } };
+document.addEventListener('ui:state', () => { const s = ui.state; RATE = s === 'old-low-rate' ? 1.89 : 4.39; figures(); deals(); if (s === 'review') queueMicrotask(() => { review(); ui.open('rev'); }); if (s === 'done') done(); });
+</script>
+</body>
+</html>

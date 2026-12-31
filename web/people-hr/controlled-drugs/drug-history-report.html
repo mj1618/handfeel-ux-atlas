@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drug history report (PDMP)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.late { color: var(--bad); font-weight: var(--fw-medium); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.plainlist { list-style: none; margin: 0; padding: 0; }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 1080px; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); } .facts div { padding: var(--sp-4) var(--sp-5); border-left: 1px solid var(--line); } .facts div:first-child { border: 0; padding-left: 0; }
+.facts dt { color: var(--text-muted); } .facts dd { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } .facts small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.sum { display: flex; gap: var(--sp-3); align-items: flex-start; } .sum .ui-icon { flex: none; margin-top: 6px; color: var(--warn); } .sum.is-ok .ui-icon { color: var(--good); }
+.find { max-width: 520px; display: grid; gap: var(--sp-5); } .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+.end { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; justify-content: space-between; }
+@media (max-width: 640px) { .facts { grid-template-columns: repeat(3, auto); } .facts div { padding: var(--sp-3) var(--sp-2) var(--sp-3) var(--sp-3); } .facts dt, .facts small { font-size: 12px; line-height: 16px; } .end .ui-btn { width: 100%; } td[data-m="meta"] small { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="look" hidden>
+  <header><h1 class="h1">Look up a patient’s drug history</h1><p class="p ui-muted">Every strong medicine a pharmacy handed out in the last 6 months.</p></header>
+  <form class="find" id="f" novalidate>
+    <div class="ui-field"><label class="ui-label" for="nm">Full name</label><input class="ui-input" id="nm" autocomplete="off" value="Grant Ellison"></div>
+    <div class="ui-field"><label class="ui-label" for="bd">Date of birth</label><input class="ui-input" id="bd" autocomplete="off" inputmode="numeric" placeholder="4/3/1968" value="4/3/1968" style="max-width:180px"><p class="ui-error" id="bd-e" hidden>Write it like 4/3/1968</p></div>
+    <div id="res" aria-live="polite"></div>
+    <div><button class="ui-btn ui-btn--primary" id="go">Look up</button></div>
+    <p class="quiet">Each look-up is logged with your name.</p>
+  </form>
+</main>
+<main class="wrap" id="rep">
+  <header class="head"><div><h1 class="h1" id="who" tabindex="-1">Grant Ellison</h1><p class="p ui-muted">Born 4 March 1968, 58 years. Checked today at 2:10 pm</p></div><div class="acts"><button class="ui-btn" id="other"><i data-ui-icon="search"></i>Look up another</button></div></header>
+  <div class="sum" id="sum"><i data-ui-icon="alert"></i><div><h2 class="h2" id="sum-t"></h2><p class="p" id="sum-p"></p></div></div>
+  <dl class="facts" id="facts" style="margin:0"></dl>
+  <section class="ui-stack"><div class="ui-spread"><h2 class="h2">Handed out, last 6 months</h2><span class="ui-segment" role="group" aria-label="Kind" id="kind"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="Opioid">Opioids</button><button aria-pressed="false" data-value="Sedative">Sedatives</button></span></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" data-ui-sort><thead><tr><th><button class="ui-sort">Medicine<i data-ui-icon="arrow-down"></i></button></th><th><button class="ui-sort">Handed out<i data-ui-icon="arrow-down"></i></button></th><th>Lasts until</th><th><button class="ui-sort">Prescriber<i data-ui-icon="arrow-down"></i></button></th><th><button class="ui-sort">Pharmacy<i data-ui-icon="arrow-down"></i></button></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+  <div class="end"><p class="quiet" id="note">Your check goes into the patient’s file with the time and your name.</p><button class="ui-btn ui-btn--primary" id="ok">Save the check</button></div>
+  <p class="quiet">Example data, not medical advice.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, days = (a, b) => Math.round((b - a) / 864e5), day = (iso) => D.fromIso(iso), short = (d) => D.text(d, false);
+// Grant Ellison, invented. date handed out, medicine, tablets, days it lasts, morphine equivalent a day (mg x factor), prescriber, clinic, pharmacy
+const SUP = [
+  ['2026-12-22', 'Diazepam 5 mg', 50, 25, 0, 'Dr Lucy Tran', 'Harbour Street Clinic', 'Riverbend Pharmacy'],
+  ['2026-12-19', 'Oxycodone 5 mg', 20, 5, 30, 'Dr Omar Haddad', 'Northside Emergency', 'Riverbend Pharmacy'],
+  ['2026-12-08', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-12-02', 'Codeine 30 mg with paracetamol', 20, 5, 18, 'Dr Lucy Tran', 'Harbour Street Clinic', 'Station Chemist'],
+  ['2026-11-10', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-10-13', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-09-15', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-09-04', 'Diazepam 5 mg', 20, 10, 0, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-08-18', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-07-21', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy']]
+  .map(([d, med, qty, len, mme, dr, clinic, pharm], i) => { const from = day(d); return { i, from, to: D.addDays(from, len - 1), med, qty, len, mme, dr, clinic, pharm, kind: med.startsWith('Diaz') ? 'Sedative' : 'Opioid' }; });
+const running = (s) => s.to >= TODAY, within = (s, n) => days(s.from, TODAY) <= n, uniq = (a) => [...new Set(a)];
+let data = ui.state === 'nothing-found' ? [] : ui.state === 'one-prescriber' ? SUP.filter((s) => s.dr.includes('Marsh') && s.kind === 'Opioid') : SUP, kind = 'all', matches = null;
+function report() { const ok0 = $('#ok'); ok0.className = 'ui-btn ui-btn--primary'; ok0.removeAttribute('aria-disabled'); ok0.textContent = 'Save the check'; $('#note').textContent = 'Your check goes into the patient’s file with the time and your name.';
+  const now = data.filter(running), q = data.filter((s) => within(s, 90)), drs = uniq(q.map((s) => s.dr)), ph = uniq(q.map((s) => s.pharm)), mme = now.reduce((a, s) => a + s.mme, 0), mix = uniq(now.map((s) => s.kind)).length > 1, ok = !mix && drs.length < 2;
+  $('#sum').classList.toggle('is-ok', ok); $('#sum').firstElementChild.outerHTML = ui.icon(ok ? 'check-circle' : 'alert');
+  $('#sum-t').textContent = !data.length ? 'No strong medicines in the last 6 months' : mix ? 'Has an opioid and a sedative at home now' : `${plural(now.length, 'strong medicine')} now, from one prescriber`;
+  $('#sum-p').textContent = !data.length ? 'Pharmacies report within a day. Medicines from other countries are missing.' : mix ? 'Together they can slow breathing. They come from two prescribers.' : 'Same medicine, same doctor, same pharmacy since July.';
+  $('#facts').hidden = !data.length; $('#facts').innerHTML = `<div><dt>Prescribers</dt><dd>${drs.length}<small>last 90 days</small></dd></div><div><dt>Pharmacies</dt><dd>${ph.length}<small>last 90 days</small></dd></div><div><dt>Opioids a day now</dt><dd>${mme} mg<small>as morphine</small></dd></div>`;
+  $('#rows').closest('section').hidden = !data.length; rows();
+}
+function rows() { $('#rows').innerHTML = data.filter((s) => kind === 'all' || s.kind === kind).map((s) => `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span>${s.med}</span><small>${s.qty} tablets for ${s.len} days</small></span></td><td data-m="end" data-value="${D.iso(s.from)}" class="ui-num">${short(s.from)}</td><td data-m="status" class="ui-num" data-value="${D.iso(s.to)}">${running(s) ? `<span class="ui-badge ui-badge--accent">Until ${short(s.to)}</span>` : `<span class="ui-muted">${short(s.to)}</span>`}</td><td data-m="meta"><span class="ui-two ui-two--wrap"><span>${s.dr}</span><small>${s.clinic}</small></span></td><td data-m="meta-end">${s.pharm}</td></tr>`).join(''); }
+$('#kind').addEventListener('ui:change', (e) => { kind = e.detail.value; rows(); });
+$('#ok').onclick = (e) => { const b = e.currentTarget; if (b.getAttribute('aria-disabled')) return; b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check')}Check saved`; $('#note').textContent = `Saved to the file of ${$('#who').textContent}, today at 2:10 pm.`; ui.say('Check saved'); };
+function look(on) { $('#look').hidden = !on; $('#rep').hidden = on; if (on) { $('#res').innerHTML = ''; $('#go').textContent = 'Look up'; } }
+$('#other').onclick = () => { look(true); $('#nm').value = ''; $('#bd').value = ''; $('#nm').focus(); };
+const born = (t) => { const m = /^(\d{1,2})[\/. -](\d{1,2})[\/. -](\d{4})$/.exec(t.trim()); return m && +m[2] < 13 && +m[1] < 32; };
+const errorBox = () => `<div class="ui-alert ui-alert--bad" role="alert"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The state register does not answer</p><p>Nothing is known yet, also not that it is empty. Try again, or phone the pharmacy.</p></div></div>`;
+const two = () => `<p class="ui-label" id="wl" style="margin:0 0 6px">Two people fit. Which one?</p><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="wl">${[['Grant Ellison', '12 Mill Lane, Eastgate'], ['Grant Elison', '8 Quarry Road, Westbrook']].map(([n, a], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${i}" ${i ? '' : 'checked'}><span class="ui-choice__text"><span>${n}</span><span class="ui-small ui-muted">${a}</span></span></label>`).join('')}</div>`;
+$('#f').onsubmit = (e) => { e.preventDefault(); const good = born($('#bd').value); $('#bd-e').hidden = good; $('#bd').setAttribute('aria-invalid', !good); if (!$('#nm').value.trim()) return $('#nm').focus(); if (!good) return $('#bd').focus();
+  if (!$('[name="w"]') && /^g/i.test($('#nm').value)) { $('#res').innerHTML = two(); $('#go').textContent = 'Open history'; return $('[name="w"]').focus(); }
+  const second = $('[name="w"]:checked')?.value === '1', other = !$('[name="w"]'); data = second || other ? [] : SUP; $('#who').textContent = second ? 'Grant Elison' : other ? $('#nm').value.trim() : 'Grant Ellison'; $('#who').nextElementSibling.textContent = `Born ${$('#bd').value.trim()}. Checked today at 2:10 pm`; look(false); report(); $('#who').focus(); };
+report(); if (['look-up', 'two-people-fit', 'no-answer'].includes(ui.state)) { look(true); if (ui.state === 'two-people-fit') { $('#res').innerHTML = two(); $('#go').textContent = 'Open history'; } if (ui.state === 'no-answer') { $('#res').innerHTML = errorBox(); $('#go').textContent = 'Try again'; } }
+</script>
+</body>
+</html>

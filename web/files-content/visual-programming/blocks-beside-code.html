@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blocks beside code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { margin: 0; }
+.app { height: 100%; min-height: 560px; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); background: var(--surface); }
+.bar { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--sp-2); min-height: 52px; padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); } .bar h1 { font-size: var(--fs-16); margin: 0 auto 0 0; }
+.half { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; } .half + .half { border-left: 1px solid var(--line); }
+.half > header { display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; padding: 6px var(--sp-5); border-bottom: 1px solid var(--line); } .half h2 { font-size: var(--fs-14); margin: 0 auto 0 0; }
+.work { --area: var(--surface); position: relative; overflow: auto; padding: var(--sp-5) var(--sp-5) 60px; }
+.is-old .blks { filter: grayscale(1); }
+.code { position: relative; overflow: auto; background: var(--bg); padding: var(--sp-5) 0 60px; }
+.sheet { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); font: 400 14px/26px var(--font-mono); min-height: 200px; }
+.nums { position: relative; text-align: right; padding-right: 14px; color: var(--text-muted); user-select: none; white-space: pre; }
+.sheet textarea { position: relative; display: block; width: 100%; border: 0; padding: 0 var(--sp-4) 0 6px; margin: 0; background: none; color: var(--text); font: inherit; white-space: pre; overflow: auto hidden; resize: none; tab-size: 2; } .sheet textarea:focus { outline: none; } .code:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
+.hl { position: absolute; left: 0; right: 0; height: 26px; pointer-events: none; background: color-mix(in oklab, var(--accent) 14%, var(--bg)); } .hl.is-bad { background: color-mix(in oklab, var(--bad) 16%, var(--bg)); } .hl.is-run { background: color-mix(in oklab, var(--accent) 26%, var(--bg)); }
+.foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 48px; margin: 0; padding: 8px var(--sp-5); border-top: 1px solid var(--line); font-weight: var(--fw-medium); } .foot.good { color: var(--good); } .foot.bad { color: var(--bad); } .foot.warn { color: var(--warn); }
+#which { display: none; }
+@media (max-width: 860px) { .app { grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr); height: 100dvh; } #which { display: flex; margin: var(--sp-3) var(--sp-4) 0; } #which button { flex: 1; } .half { display: none; grid-row: 3; } .half.is-shown { display: grid; } .half + .half { border: 0; } .sheet { font-size: 16px; } .half > header, .foot { padding-inline: var(--sp-4); } .work { padding-inline: var(--sp-4); } }
+.blks { display: grid; justify-items: start; align-content: start; }
+.blk { --k: var(--c1); position: relative; display: grid; min-width: 176px; max-width: 100%; border: 1.5px solid color-mix(in oklab, var(--k) 62%, var(--surface)); border-radius: 7px; background: color-mix(in oklab, var(--k) 16%, var(--surface)); color: var(--text); font: inherit; font-size: var(--fs-14); text-align: left; cursor: grab; user-select: none; margin-top: -1.5px; }
+.blk[data-cat=event] { --k: var(--c4); } .blk[data-cat=do] { --k: var(--c2); } .blk[data-cat=control] { --k: var(--c3); }
+.blk--note { border-style: dashed; border-color: var(--line-field); background: var(--surface); color: var(--text-muted); }
+.blk--hat { border-top-left-radius: 18px; border-top-right-radius: 18px; cursor: pointer; }
+.blk__row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 40px; padding: 5px 12px; }
+.blk::after { content: ""; position: absolute; z-index: 1; left: 18px; bottom: -6px; width: 20px; height: 6px; border: 1.5px solid color-mix(in oklab, var(--k) 62%, var(--surface)); border-top: 0; border-radius: 0 0 5px 5px; background: color-mix(in oklab, var(--k) 16%, var(--surface)); pointer-events: none; }
+.blk--note::after { display: none; }
+.blk__body { position: relative; display: grid; justify-items: start; margin: 0 0 0 14px; min-height: 34px; padding: 1.5px 0 7px; border: 1.5px solid color-mix(in oklab, var(--k) 62%, var(--surface)); border-right: 0; border-radius: 7px 0 0 7px; background: var(--area, var(--bg)); }
+.blk__body:empty::before { content: "Put blocks in here"; padding: 6px 12px; font-size: var(--fs-13); color: var(--text-muted); }
+.blk__foot { height: 14px; }
+.blk input, .blk select { height: 28px; border: 1px solid var(--line-field); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-14); }
+.blk input { width: 46px; text-align: center; font-variant-numeric: tabular-nums; appearance: textfield; } .blk input::-webkit-inner-spin-button { display: none; } .blk select { padding: 0 6px; max-width: 190px; }
+.blk:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 3; }
+.blk.is-on { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); z-index: 2; border-radius: 7px; }
+.blk.is-run > .blk__row { background: color-mix(in oklab, var(--k) 42%, var(--surface)); border-radius: 5px; }
+.blk.is-bad { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--bad); z-index: 2; }
+.blk.is-lifted { outline: 2px dashed var(--line-field); outline-offset: -2px; }
+.blk__grip { display: none; margin-left: auto; width: 40px; height: 32px; place-items: center; touch-action: none; color: var(--text-muted); }
+.drag { position: fixed; z-index: 50; pointer-events: none; left: 0; top: 0; filter: drop-shadow(0 6px 12px color-mix(in oklab, var(--text) 24%, transparent)); }
+.mark { position: absolute; z-index: 5; height: 6px; width: 176px; margin: -3px 0 0; border-radius: 3px; background: var(--accent); pointer-events: none; }
+@media (pointer: coarse), (max-width: 640px) { .blk__grip { display: grid; } .blk input, .blk select { height: 36px; font-size: var(--fs-16); } .blk__row { min-height: 46px; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="bar"><h1 class="ui-truncate">Parcel round</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo in the blocks"><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Do it again"><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--primary" id="run"><i data-ui-icon="play"></i><span>Run</span></button></header>
+  <span class="ui-segment" id="which" role="group" aria-label="Show"><button aria-pressed="true" data-value="blocks">Blocks</button><button aria-pressed="false" data-value="code">Code</button></span>
+  <section class="half is-shown" id="hb" aria-labelledby="t1"><header><h2 id="t1">Blocks</h2><span class="ui-btn-group" id="tools" role="group" aria-label="Chosen block" hidden><button class="ui-btn ui-btn--sm ui-btn--icon" data-do="up" data-ui-tip="Move up"><i data-ui-icon="arrow-up sm"></i></button><button class="ui-btn ui-btn--sm ui-btn--icon" data-do="down" data-ui-tip="Move down"><i data-ui-icon="arrow-down sm"></i></button><button class="ui-btn ui-btn--sm ui-btn--icon" data-do="del" data-ui-tip="Remove"><i data-ui-icon="trash sm"></i></button></span><button class="ui-btn ui-btn--sm" data-ui-menu="add"><i data-ui-icon="plus sm"></i>Add block</button></header>
+    <div class="work" id="work"><div class="blks" data-list=""></div></div></section>
+  <section class="half" id="hc" aria-labelledby="t2"><header><h2 id="t2">Code</h2><button class="ui-btn ui-btn--sm ui-btn--ghost" data-ui-copy="#ta"><i data-ui-icon="copy sm"></i>Copy</button></header>
+    <div class="code"><div class="sheet"><div class="hl" id="hl" hidden></div><div class="nums" id="nums" aria-hidden="true"></div><textarea id="ta" aria-label="Code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="out"></textarea></div></div></section>
+  <p class="foot" id="out" role="status"></p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="add" popover></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+// The program: a list of blocks, some with a list inside
+let uid = 1;
+const mk = (t, o = {}) => ({ id: 'b' + uid++, t, ...(t === 'move' ? { n: 1 } : t === 'repeat' ? { n: 2, body: [] } : t === 'if' ? { cond: 'parcel', body: [] } : t === 'turn' ? { dir: 'left' } : {}), ...o });
+const CONDS = { parcel: 'a parcel is here', shelf: 'a shelf is ahead' };
+const CAT = { move: 'move', turn: 'move', pick: 'do', drop: 'do', repeat: 'control', if: 'control', note: 'note' };
+const WORDS = { move: 'move forward', turn: 'turn', pick: 'pick up the parcel', drop: 'put the parcels down', repeat: 'repeat', if: 'if' };
+const say = b => ({ move: `move forward ${b.n}`, turn: `turn ${b.dir}`, pick: WORDS.pick, drop: WORDS.drop, repeat: `repeat ${b.n} times`, if: `if ${CONDS[b.cond]}`, note: `note: ${b.text}` })[b.t];
+const opts = (o, v) => Object.entries(o).map(([k, w]) => `<option value="${k}"${k === v ? ' selected' : ''}>${w}</option>`).join('');
+const inner = b => ({
+  move: () => `move forward <input type="number" min="1" max="20" data-f="n" value="${b.n}" aria-label="Squares">`,
+  turn: () => `turn <select data-f="dir" aria-label="Direction">${opts({ left: 'left', right: 'right' }, b.dir)}</select>`,
+  pick: () => WORDS.pick, drop: () => WORDS.drop, note: () => ui.escape(b.text),
+  repeat: () => `repeat <input type="number" min="1" max="20" data-f="n" value="${b.n}" aria-label="Times"> times`,
+  if: () => `if <select data-f="cond" aria-label="Condition">${opts(CONDS, b.cond)}</select>`,
+})[b.t]();
+const draw = b => `<div class="blk${b.t === 'note' ? ' blk--note' : ''}" data-b="${b.id}" data-cat="${CAT[b.t]}" tabindex="0" role="group" aria-label="${ui.escape(say(b))}"><div class="blk__row">${inner(b)}<span class="blk__grip" aria-hidden="true">${ui.icon('grip')}</span></div>${b.body ? `<div class="blk__body" data-list="${b.id}">${b.body.map(draw).join('')}</div><div class="blk__foot"></div>` : ''}</div>`;
+const find = (id, list) => { for (let i = 0; i < list.length; i++) { if (list[i].id === id) return { list, i, b: list[i] }; if (list[i].body) { const r = find(id, list[i].body); if (r) return { ...r, up: r.up || list[i] }; } } };
+const count = l => l.reduce((n, b) => n + 1 + (b.body ? count(b.body) : 0), 0);
+const good = () => [mk('repeat', { n: 3, body: [mk('move', { n: 2 }), mk('pick')] }), mk('turn'), mk('move', { n: 3 }), mk('drop')];
+
+// The stockroom: 7 by 4 squares, shelves in the middle
+const ROOM = { w: 7, h: 4, parcels: [[2, 3], [4, 3], [6, 3]], door: [6, 0], start: { x: 0, y: 3, d: 0 } };
+const shelf = (x, y) => x < 0 || y < 0 || x > 6 || y > 3 || (x > 0 && x < 6 && (y === 1 || y === 2));
+const DIR = [[1, 0], [0, -1], [-1, 0], [0, 1]];
+// Works through the program one act at a time
+function* steps(prog) {
+  const s = { ...ROOM.start, held: 0, left: ROOM.parcels.map(p => p + ''), done: 0, n: 0 };
+  function* go(list) {
+    for (const b of list) {
+      if (b.t === 'note') continue;
+      if (++s.n > 300) { yield { b, s, err: 'The program did not come to an end after 300 steps.' }; return true; }
+      const [dx, dy] = DIR[s.d];
+      if (b.t === 'move') { for (let i = 0; i < b.n; i++) { const [x, y] = DIR[s.d]; if (shelf(s.x + x, s.y + y)) { yield { b, s, err: s.x + x < 0 || s.y + y < 0 || s.x + x > 6 || s.y + y > 3 ? 'The cart ran into the wall here.' : 'The cart ran into a shelf here.' }; return true; } s.x += x; s.y += y; yield { b, s }; } }
+      else if (b.t === 'turn') { s.d = (s.d + (b.dir === 'left' ? 1 : 3)) % 4; yield { b, s }; }
+      else if (b.t === 'pick') { const i = s.left.indexOf([s.x, s.y] + ''); if (i < 0) { yield { b, s, err: 'There is no parcel to pick up here.' }; return true; } s.left.splice(i, 1); s.held++; yield { b, s }; }
+      else if (b.t === 'drop') { if ([s.x, s.y] + '' !== ROOM.door + '') { yield { b, s, err: 'The cart is not at the door yet.' }; return true; } s.done += s.held; s.held = 0; yield { b, s }; }
+      else if (b.t === 'repeat') { yield { b, s }; for (let i = 0; i < b.n; i++) if (yield* go(b.body)) return true; }
+      else if (b.t === 'if') { yield { b, s }; const yes = b.cond === 'parcel' ? s.left.includes([s.x, s.y] + '') : shelf(s.x + dx, s.y + dy); if (yes && (yield* go(b.body))) return true; }
+    }
+  }
+  yield* go(prog);
+}
+const verdict = s => s.done === 3 ? ['good', 'All 3 parcels are at the door.'] : ['warn', s.done ? `${s.done} of 3 parcels are at the door.` : s.held ? `The cart still holds ${s.held} ${s.held > 1 ? 'parcels' : 'parcel'}.` : 'No parcel is at the door yet.'];
+
+// Editing: press, drag, keys. `W` is the work area, `api` says what to do after a change
+function editor(W, api) {
+  const past = [], next = []; let prog = [], chosen = null;
+  const snap = () => { past.push(JSON.stringify(prog)); if (past.length > 100) past.shift(); next.length = 0; };
+  const mark = () => { W.querySelectorAll('.blk').forEach(e => e.classList.toggle('is-on', e.dataset.b === chosen)); api.chosen && api.chosen(chosen); };
+  const render = focus => { W.querySelector('.blks').innerHTML = prog.map(draw).join(''); mark(); if (focus) W.querySelector(`[data-b="${focus}"]`)?.focus({ preventScroll: false }); api.drawn && api.drawn(); };
+  const changed = focus => { render(focus); api.changed(prog); };
+  const E = {
+    get prog() { return prog; }, get chosen() { return chosen; },
+    set(p, quiet) { prog = p; if (!find(chosen, prog)) chosen = null; quiet ? render() : changed(); },
+    choose(id) { chosen = id; mark(); },
+    snap, render, canUndo: () => past.length, canRedo: () => next.length,
+    undo() { if (past.length) { next.push(JSON.stringify(prog)); prog = JSON.parse(past.pop()); if (!find(chosen, prog)) chosen = null; changed(); } },
+    redo() { if (next.length) { past.push(JSON.stringify(prog)); prog = JSON.parse(next.pop()); changed(); } },
+    add(t) { snap(); const b = mk(t), at = chosen && find(chosen, prog); if (!at) prog.push(b); else if (at.b.body) at.b.body.push(b); else at.list.splice(at.i + 1, 0, b); chosen = b.id; changed(); ui.say(`Added ${say(b)}`); W.querySelector(`[data-b="${b.id}"]`).scrollIntoView({ block: 'nearest' }); },
+    remove(id = chosen) { const at = find(id, prog); if (!at) return; snap(); at.list.splice(at.i, 1); const n = at.list[at.i] || at.list[at.i - 1] || at.up; chosen = n ? n.id : null; changed(chosen); ui.say(`Removed ${say(at.b)}`); },
+    move(d, id = chosen) {
+      const at = find(id, prog); if (!at) return; const side = at.list[at.i + d]; if (!side && !at.up) return;
+      snap(); at.list.splice(at.i, 1);
+      if (side && side.body) d < 0 ? side.body.push(at.b) : side.body.unshift(at.b);
+      else if (side) at.list.splice(at.i + d, 0, at.b);
+      else { const p = find(at.up.id, prog); p.list.splice(p.i + (d < 0 ? 0 : 1), 0, at.b); }
+      changed(id);
+    },
+  };
+  W.addEventListener('focusin', e => { const b = e.target.closest('.blk'); if (b && b.dataset.b !== chosen && b.dataset.b) E.choose(b.dataset.b); });
+  W.addEventListener('pointerdown', e => { if (e.target === W || e.target.classList.contains('blks')) E.choose(null); });
+  W.addEventListener('input', e => { const f = e.target.dataset.f; if (!f) return; const b = find(e.target.closest('.blk').dataset.b, prog).b; const v = f === 'n' ? Math.min(20, Math.max(1, Math.round(+e.target.value) || 0)) : e.target.value; if (!v || v === b[f]) return; snap(); b[f] = v; e.target.closest('.blk').setAttribute('aria-label', say(b)); api.changed(prog); });
+  W.addEventListener('change', e => { if (e.target.dataset.f === 'n') { const b = find(e.target.closest('.blk').dataset.b, prog).b; if (+e.target.value !== b.n) e.target.value = b.n; } });
+  W.addEventListener('keydown', e => {
+    if (!e.target.classList.contains('blk') || !e.target.dataset.b) return; const all = [...W.querySelectorAll('.blk[data-b]')], i = all.indexOf(e.target);
+    if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); E.move(e.key === 'ArrowUp' ? -1 : 1); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); all[i + (e.key === 'ArrowUp' ? -1 : 1)]?.focus(); }
+    else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); E.remove(); }
+    else if (e.key === 'Enter') { const f = e.target.querySelector(':scope > .blk__row [data-f]'); if (f) { e.preventDefault(); f.focus(); f.select && f.select(); } }
+  });
+  // Drag a block, or a new one from the list of blocks
+  E.drag = (e, id, type) => {
+    const src = e.target.closest('.blk'), r = src.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top, x0 = e.clientX, y0 = e.clientY; let ghost, line, slots, best;
+    const move = ev => {
+      if (!ghost) {
+        if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 5) return;
+        ghost = document.createElement('div'); ghost.className = 'drag'; ghost.setAttribute('aria-hidden', 'true'); const c = src.cloneNode(true); c.classList.remove('is-on'); c.removeAttribute('data-b'); ghost.append(c); document.body.append(ghost); if (id) src.classList.add('is-lifted');
+        line = document.createElement('div'); line.className = 'mark'; line.hidden = true; W.append(line);
+        const w = W.getBoundingClientRect(); slots = [];
+        W.querySelectorAll('[data-list]').forEach(l => { if (id && src.contains(l)) return; const kids = [...l.children].filter(k => k.classList.contains('blk')), lr = l.getBoundingClientRect(); const put = (i, y) => slots.push({ list: l.dataset.list, i, x: lr.left - w.left + W.scrollLeft + (l.dataset.list ? 2 : 0), y: y - w.top + W.scrollTop }); kids.forEach((k, i) => put(i, k.getBoundingClientRect().top)); put(kids.length, kids.length ? kids.at(-1).getBoundingClientRect().bottom : lr.top + 6); });
+      }
+      ghost.style.transform = `translate(${ev.clientX - dx}px, ${ev.clientY - dy}px)`;
+      const w = W.getBoundingClientRect(), over = ev.clientX > w.left - 20 && ev.clientX < w.right && ev.clientY > w.top && ev.clientY < w.bottom, gx = ev.clientX - dx - w.left + W.scrollLeft, gy = ev.clientY - dy - w.top + W.scrollTop;
+      best = over ? slots.reduce((a, s) => { const d = Math.abs(s.y - gy) + Math.abs(s.x - gx) * .4; return !a || d < a.d ? { ...s, d } : a; }, null) : null;
+      line.hidden = !best; if (best) { line.style.left = best.x + 'px'; line.style.top = best.y + 'px'; }
+    };
+    const end = ev => {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
+      if (!ghost) return; ghost.remove(); line.remove(); src.classList.remove('is-lifted'); const eat = x => { x.stopPropagation(); x.preventDefault(); }; addEventListener('click', eat, true); setTimeout(() => removeEventListener('click', eat, true), 30);
+      if (ev.type === 'pointercancel') return;
+      if (!best) { if (id && !W.contains(document.elementFromPoint(ev.clientX, ev.clientY))) E.remove(id); return; }
+      snap(); const to = best.list ? find(best.list, prog).b.body : prog; let b, i = best.i;
+      if (id) { const at = find(id, prog); b = at.b; if (at.list === to && at.i < i) i--; at.list.splice(at.i, 1); } else b = mk(type);
+      to.splice(i, 0, b); chosen = b.id; changed(b.id);
+    };
+    addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  };
+  W.addEventListener('pointerdown', e => { const b = e.target.closest('.blk[data-b]'); if (!b || e.button || e.target.closest('input, select')) return; if (e.pointerType === 'touch' && !e.target.closest('.blk__grip')) return; E.drag(e, b.dataset.b); });
+  return E;
+}
+// Blocks to code: one line per block, so every block knows its line
+const write = prog => { const out = [], at = []; const go = (l, n) => { for (const b of l) { const p = '  '.repeat(n); at.push([b.id, out.length]);
+  out.push(p + { move: `move(${b.n})`, turn: `turn("${b.dir}")`, pick: 'pickUp()', drop: 'putDown()', repeat: `repeat(${b.n}, () => {`, if: `if (${b.cond === 'parcel' ? 'parcelHere()' : 'shelfAhead()'}) {`, note: `// ${b.text}` }[b.t]);
+  if (b.body) { go(b.body, n + 1); out.push(p + (b.t === 'repeat' ? '})' : '}')); } } }; go(prog, 0); return { text: out.join('\n'), at }; };
+const NAMES = ['move', 'turn', 'pickUp', 'putDown', 'repeat', 'if', 'parcelHere', 'shelfAhead'];
+const near = w => { const d = (a, b) => { let r = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = r[0]; r[0] = i; for (let j = 1; j <= b.length; j++) { const t = r[j]; r[j] = Math.min(r[j] + 1, r[j - 1] + 1, p + (a[i - 1] !== b[j - 1])); p = t; } } return r[b.length]; }; const n = NAMES.map(x => [d(w.toLowerCase(), x.toLowerCase()), x]).sort((a, b) => a[0] - b[0])[0]; return n[0] <= 2 ? n[1] : ''; };
+// Code to blocks. The first line that cannot be read stops it, with a sentence that says how to mend it
+function read(text) {
+  const root = [], stack = [{ body: root }], at = []; const lines = text.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const s = lines[i].trim().replace(/;$/, ''); if (!s) continue; let m, b; const bad = msg => ({ line: i, msg: `Line ${i + 1}: ${msg}` });
+    if (/^\}\)?$/.test(s)) { const top = stack.at(-1); if (stack.length < 2) return { err: bad('there is a bracket too many.') }; const want = top.t === 'repeat' ? '})' : '}'; if (s !== want) return { err: bad(`this should be ${want}`) }; stack.pop(); continue; }
+    if (m = /^\/\/\s?(.*)$/.exec(s)) b = mk('note', { text: m[1] });
+    else if (m = /^move\((.*)\)$/.exec(s)) { if (!/^\d+$/.test(m[1]) || +m[1] < 1 || +m[1] > 20) return { err: bad('move needs a number from 1 to 20.') }; b = mk('move', { n: +m[1] }); }
+    else if (m = /^turn\((.*)\)$/.exec(s)) { const d = m[1].replace(/["']/g, ''); if (!/^["'](left|right)["']$/.test(m[1])) return { err: bad(`turn needs "left" or "right"${/^(left|right)$/.test(d) ? ', with quotes' : ''}.`) }; b = mk('turn', { dir: d }); }
+    else if (/^pickUp\(\)$/.test(s)) b = mk('pick'); else if (/^putDown\(\)$/.test(s)) b = mk('drop');
+    else if (m = /^repeat\((.*?),\s*\(\)\s*=>\s*\{$/.exec(s)) { if (!/^\d+$/.test(m[1]) || +m[1] < 1 || +m[1] > 20) return { err: bad('repeat needs a number from 1 to 20.') }; b = mk('repeat', { n: +m[1] }); }
+    else if (m = /^if\s*\((parcelHere|shelfAhead)\(\)\)\s*\{$/.exec(s)) b = mk('if', { cond: m[1] === 'parcelHere' ? 'parcel' : 'shelf' });
+    else { const w = (/^[A-Za-z]+/.exec(s) || [''])[0], n = near(w); return { err: bad(NAMES.includes(w) ? `${w} is not finished. Look at its brackets.` : n && w ? `there is no “${w}”. Did you mean ${n}?` : `“${s.slice(0, 24)}” cannot be read.`) }; }
+    stack.at(-1).body.push(b); at.push([b.id, i]); if (b.body) stack.push(b);
+  }
+  if (stack.length > 1) return { err: { line: lines.length - 1, msg: `The ${stack.at(-1).t} has no closing bracket yet.` } };
+  return { prog: root, at };
+}
+const ta = $('ta'), W = $('work'); let at = [], timer = 0, wait = 0, typing = false, bad = null;
+const out = (k, t) => { $('out').className = 'foot ' + k; $('out').innerHTML = (k === 'good' ? ui.icon('check-circle') : k === 'bad' ? ui.icon('alert') : '') + `<span>${ui.escape(t)}</span>`; };
+const size = () => { const n = ta.value.split('\n').length; ta.style.height = n * 26 + 20 + 'px'; $('nums').textContent = Array.from({ length: n }, (_, i) => i + 1).join('\n'); };
+const line = (n, k = '') => { const h = $('hl'); h.hidden = n == null; h.className = 'hl ' + k; h.style.top = n * 26 + 'px'; };
+const lineOf = id => at.find(a => a[0] === id)?.[1];
+const show = id => { if (bad) return line(bad.line, 'is-bad'); line(id ? lineOf(id) : null); };
+const same = 'Change either side. The other one follows.';
+const E = editor(W, {
+  chosen(id) { $('tools').hidden = !id; if (E) show(id); },
+  drawn() { if (E) { $('undo').disabled = !E.canUndo(); $('redo').disabled = !E.canRedo(); } },
+  changed(p) { stop(); bad = null; W.parentElement.classList.remove('is-old'); const r = write(p); at = r.at; if (ta.value !== r.text) typing || ui.write(ta, r.text); size(); show(E.chosen); out('', same); $('undo').disabled = !E.canUndo(); $('redo').disabled = !E.canRedo(); },
+});
+function fromCode() {
+  const r = read(ta.value);
+  if (r.err) { bad = r.err; line(bad.line, 'is-bad'); W.parentElement.classList.add('is-old'); $('t1').textContent = 'Blocks, from before the mistake'; out('bad', r.err.msg); return false; }
+  bad = null; W.parentElement.classList.remove('is-old'); $('t1').textContent = 'Blocks'; const now = write(E.prog).text; at = r.at;
+  if (write(r.prog).text !== now) { E.snap(); E.set(r.prog, true); } else at = write(E.prog).at.map(([id], i) => [id, r.at[i][1]]);
+  $('undo').disabled = !E.canUndo(); out('', same); caret(); return true;
+}
+ta.addEventListener('input', () => { if (!document.activeElement || document.activeElement !== ta) return; stop(); size(); clearTimeout(wait); wait = setTimeout(fromCode, 450); });
+const caret = () => { if (document.activeElement !== ta || bad) return; const n = ta.value.slice(0, ta.selectionStart).split('\n').length - 1, hit = at.find(a => a[1] === n); E.choose(hit ? hit[0] : null); if (hit) W.querySelector(`[data-b="${hit[0]}"]`)?.scrollIntoView({ block: 'nearest' }); };
+ta.addEventListener('keyup', e => /^(Arrow|Home|End|Page)/.test(e.key) && caret()); ta.addEventListener('click', caret);
+ta.addEventListener('keydown', e => { if (e.key === 'Enter') { const s = ta.value.slice(0, ta.selectionStart), l = s.split('\n').at(-1), pad = /^\s*/.exec(l)[0] + (/\{\s*$/.test(l) ? '  ' : ''); e.preventDefault(); document.execCommand('insertText', false, '\n' + pad); } });
+const light = id => { W.querySelectorAll('.is-run, .is-bad').forEach(e => e.classList.remove('is-run', 'is-bad')); };
+const label = on => { $('run').innerHTML = on ? `${ui.icon('stop')}<span>Stop</span>` : `${ui.icon('play')}<span>Run</span>`; };
+function stop() { if (timer) { clearTimeout(timer); timer = 0; label(false); } light(); }
+$('run').onclick = () => {
+  if (timer) { stop(); show(E.chosen); out('', 'Stopped.'); return; }
+  clearTimeout(wait); if (!fromCode()) { if (innerWidth <= 860) pick('code'); return; } if (!E.prog.length) return out('warn', 'There is nothing to run yet.');
+  E.choose(null); const it = steps(E.prog); let s, n = 0; label(true); out('', 'Running');
+  const go = () => { light(); const r = it.next(); if (r.done) { stop(); line(null); return out(...verdict(s)); } s = r.value.s; const { b, err } = r.value, el = W.querySelector(`[data-b="${b.id}"]`); el?.classList.add(err ? 'is-bad' : 'is-run'); line(lineOf(b.id), err ? 'is-bad' : 'is-run'); if (err) { timer = 0; label(false); return out('bad', `Line ${lineOf(b.id) + 1}: ${err}`); } timer = setTimeout(go, 280); }; go();
+};
+$('undo').onclick = () => { typing = false; E.undo(); $('t1').textContent = 'Blocks'; }; $('redo').onclick = E.redo;
+$('tools').onclick = e => { const d = e.target.closest('button')?.dataset.do; d === 'up' ? E.move(-1) : d === 'down' ? E.move(1) : d && E.remove(); };
+$('add').innerHTML = ['move', 'turn', 'pick', 'drop', 'repeat', 'if'].map((t, i) => `${i === 2 || i === 4 ? '<div class="ui-menu__sep"></div>' : ''}<button class="ui-menu__item" data-new="${t}"><span>${{ move: 'Move forward', turn: 'Turn', pick: 'Pick up the parcel', drop: 'Put the parcels down', repeat: 'Repeat', if: 'If' }[t]}</span></button>`).join('');
+$('add').onclick = e => { const t = e.target.closest('[data-new]')?.dataset.new; if (t) { ui.hide($('add')); E.add(t); } };
+const pick = v => { $('hb').classList.toggle('is-shown', v === 'blocks'); $('hc').classList.toggle('is-shown', v === 'code'); $('which').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v)); size(); };
+$('which').addEventListener('ui:change', e => pick(e.detail.value));
+const first = [mk('note', { text: 'Three parcels stand on the way' }), ...good()];
+E.set(first, true); const r = write(first); at = r.at; ta.value = r.text; size(); out('', same);
+if (ui.state === 'default') E.choose(first[1].body[0].id);
+if (ui.state === 'mistake') { ta.value = r.text.replace('pickUp()', 'pikUp()'); size(); fromCode(); if (innerWidth <= 860) pick('code'); }
+if (ui.state === 'code') { pick('code'); ta.value = r.text.replace('move(2)', 'move(2)\n  if (shelfAhead()) {\n    turn("right")\n  }'); size(); fromCode(); }
+}
+</script>
+</body>
+</html>

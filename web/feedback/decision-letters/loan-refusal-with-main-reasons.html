@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan declined: main reasons in order</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  p { text-wrap: pretty; } .mute { color: var(--text-muted); } [tabindex="-1"]:focus { outline: 0; }
+  .lead { font-size: var(--fs-16); line-height: 26px; }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: var(--sp-2) var(--sp-5); border-bottom: 1px solid var(--line); box-sizing: border-box; } .bar .end { margin-left: auto; }
+  .demo { margin-top: var(--sp-10); color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { h1 { font-size: 26px; line-height: 34px; } .bar { padding: var(--sp-2) var(--sp-4); } }
+/* this option */
+  .page { max-width: 800px; margin: 0 auto; padding: var(--sp-8) var(--sp-5); box-sizing: border-box; } h1 + .lead { margin-top: var(--sp-2); }
+  .rs { margin-top: var(--sp-6); } .rs > li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 0 var(--sp-3); padding: var(--sp-4) 0 var(--sp-2); border-top: 1px solid var(--line); align-items: start; }
+  .no { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .rs h2 { line-height: 32px; } .fig { text-align: right; } .fig b { display: block; font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; } .fig span { color: var(--text-muted); font-size: var(--fs-13); }
+  .rs .fold { grid-column: 2 / -1; justify-self: start; margin: var(--sp-1) 0 0 calc(var(--sp-3) * -1); } .rs .from { grid-column: 2 / -1; max-width: 420px; margin-top: var(--sp-1); } .from .ui-dl > div { display: flex; justify-content: space-between; gap: var(--sp-3); }
+  .src { margin-top: var(--sp-4); padding-top: var(--sp-6); border-top: 1px solid var(--line-press); } .src p { margin-top: var(--sp-2); max-width: 62ch; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
+  .need { margin-top: var(--sp-5); } .need li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-2) var(--sp-4); min-height: 60px; border-top: 1px solid var(--line); } .need b { display: block; }
+  @media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4); } .rs > li { grid-template-columns: 28px minmax(0, 1fr); } .no { font-size: var(--fs-20); line-height: 28px; } .rs h2 { line-height: 28px; } .fig { grid-column: 2; text-align: left; display: flex; gap: var(--sp-2); align-items: baseline; margin-top: var(--sp-1); } .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="bar"><b>Harbourline Credit</b><span class="mute end">HL-20416</span></header>
+<main class="page" id="page"></main>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same in every option of this type ---- */
+/* Priya Raghunathan asked Harbourline Credit for $18,000 over 4 years to buy a car. Decided 28 December 2026. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const usd = (n) => ui.money(Math.round(n)).replace(/\.00$/, '');
+  const A = { name: 'Priya Raghunathan', ref: 'HL-20416', asked: 18000, years: 4, income: 4050, debts: 1420, card: 9300, limit: 10000, months: 3, score: 588, by: 'Wednesday 27 January 2027' };
+  const RATE = .08 / 12, monthly = (sum, years) => sum * RATE / (1 - (1 + RATE) ** (-12 * years));
+  const share = (sum, years, off = 0, more = 0) => (A.debts - off + monthly(sum, years)) / (A.income + more);
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+/* ---- this option ---- */
+  const R = [
+    { t: 'Loan payments would take too much of your income', fig: '46%', max: 'our limit is 40%', p: 'We add up what you already pay each month and the new loan.', from: [['Car lease', 610], ['Personal loan', 430], ['Credit card, lowest payment', 380], ['This loan', 439]], sum: ['Each month, of $4,050', 1859], who: 'From your credit report and your payslip' },
+    { t: 'Your credit card is close to its limit', fig: '93%', max: 'we look for under 50%', p: 'This counts for loans above $10,000.', from: [['You owe', 9300], ['Card limit', 10000]], who: 'From your credit report of 21 December' },
+    { t: 'You started your job 3 months ago', fig: '3 months', max: 'we ask for 6', p: 'This counts for loans above $10,000.', from: [], who: 'From your application: you started on 27 September 2026' }];
+  let open;
+  const src = (rep) => rep ? `<section class="src"><h2>Where the facts come from</h2><p>Reasons 1 and 2 use your credit report from <b>Northgate Credit Bureau</b>. Your score there was <b>588</b> on 21 December, on a scale from 300 to 850. Northgate did not make this decision and cannot say why we made it.</p><div class="acts"><button class="ui-btn ui-btn--lg" data-say="Northgate sends the report to priya@raghunathan.example, free of charge">Get this report free</button><button class="ui-btn ui-btn--lg" data-say="Opens Northgate’s form for mistakes">Something in it is wrong</button></div></section>`
+    : `<section class="src"><h2>Where the facts come from</h2><p>Only from your application. We did not ask a credit bureau.</p></section>`;
+  function render() { const s = ui.state, one = s === 'one-reason', rs = one ? [R[2]] : R;
+    if (s === 'not-decided-yet') { draw($('#page'), `<h1>We need two more things to decide</h1><p class="lead">This is not a no. Send them by Monday 18 January 2027. After that we close the application.</p><ul class="need"><li><span><b>Payslip for November</b><span class="mute">The file you sent is empty</span></span><button class="ui-btn ui-btn--lg" data-say="Choose a file">Add payslip</button></li><li><span><b>Rent or mortgage each month</b><span class="mute">This field was blank</span></span><button class="ui-btn ui-btn--lg" data-say="Opens that question of your application">Fill in</button></li></ul><p class="demo">Example data, not credit advice.</p>`); return; }
+    draw($('#page'), `<h1>We cannot lend you $18,000</h1><p class="lead">${one ? 'There is one reason.' : 'There are three reasons. The first one counted most.'}</p><ol class="rs">${rs.map((r, i) => `<li><span class="no" aria-hidden="true">${i + 1}</span><h2>${r.t}</h2><div class="fig"><b>${r.fig}</b><span>${r.max}</span></div><button class="ui-btn ui-btn--ghost ui-btn--fold fold" data-open="${i}" data-k="o${i}" aria-expanded="${open === i}" aria-controls="f${i}">${open === i ? 'Hide' : 'How we got this'}${icon(open === i ? 'chevron-up' : 'chevron-down', 'sm')}</button><div class="from" id="f${i}"${open === i ? '' : ' hidden'}><p>${r.p}</p>${r.from.length ? `<dl class="ui-dl ui-dl--rows">${r.from.map(([a, b]) => `<div><dt>${a}</dt><dd class="ui-num">${usd(b)}</dd></div>`).join('')}${r.sum ? `<div><dt><b>${r.sum[0]}</b></dt><dd class="ui-num"><b>${usd(r.sum[1])}</b></dd></div>` : ''}</dl>` : ''}<p class="ui-small ui-muted">${r.who}</p></div></li>`).join('')}</ol><section class="src"><h2>What you can do</h2><p>Ask a person to look again by ${A.by}, or see what would help.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" data-say="Opens the request for a second look">Ask a person to look again</button><button class="ui-btn ui-btn--lg" data-say="Opens what would change the answer">See what would help</button></div></section>${src(!one)}<p class="demo">Example data, not credit advice.</p>`); }
+  document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.open) { open = open === +t.dataset.open ? null : +t.dataset.open; render(); } else if (t.dataset.say) toast(t.dataset.say); });
+  document.addEventListener('ui:state', () => { open = ui.state === 'reason-open' ? 0 : null; render(); }); open = ui.state === 'reason-open' ? 0 : null; render();
+}
+</script>
+</body>
+</html>

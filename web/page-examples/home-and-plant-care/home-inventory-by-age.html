@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home inventory by age</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.late { color: var(--bad); font-weight: var(--fw-medium); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.plainlist { list-style: none; margin: 0; padding: 0; }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.thing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 128px; gap: var(--sp-1) var(--sp-6); align-items: center; width: 100%; padding: var(--sp-4) var(--sp-2); border-top: 1px solid var(--line); min-height: 76px; }
+.things li:last-child .thing { border-bottom: 1px solid var(--line); } .thing:hover { background: var(--wash-1); }
+.thing b { display: block; font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; }
+.age { position: relative; height: 10px; border-radius: 5px; background: var(--surface-2); }
+.age i { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--text-muted); } .is-old .age i { background: var(--bad); } .is-soon .age i { background: var(--warn); }
+.age u { position: absolute; inset: -4px auto -4px; border-inline: 2px solid var(--text); opacity: .55; }
+.life { display: grid; gap: 7px; } .life span { font-size: var(--fs-13); color: var(--text-muted); }
+.say { text-align: right; font-weight: var(--fw-medium); } .is-old .say { color: var(--bad); }
+.hist li { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) 0; border-top: 1px solid var(--line); }
+@media (max-width: 640px) { .thing { grid-template-columns: minmax(0, 1fr) auto; padding-inline: 0; gap: var(--sp-2) var(--sp-3); } .life { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h" tabindex="-1"></h1><p class="p ui-muted" id="lead"></p></div><div class="acts"><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add a thing</button></div></header>
+  <ul class="plainlist things" id="list"></ul>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="box"></i><h3>Nothing listed yet</h3><p>Start with the hot water system. The year is on its label.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="add2">Add a thing</button></div></div>
+  <p class="quiet" id="foot">The marks on each bar show the age at which most wear out. That is an average, not a date.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="one" aria-labelledby="one-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><dl class="ui-dl ui-dl--rows" id="one-d"></dl><div><h3 class="ui-label">What was done</h3><ul class="plainlist hist" id="one-h"></ul></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" id="rep">Replaced it</button><button class="ui-btn ui-btn--primary" id="srv">Serviced today</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="new" aria-labelledby="new-t"><button class="ui-sheet__grip" type="button"></button><form id="nf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t">Add a thing</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="nk">What is it?</label><span class="ui-select"><select id="nk" autofocus></select></span><p class="ui-help" id="nk-h"></p></div>
+    <div class="ui-field"><label class="ui-label" for="ny">Year it was put in</label><input class="ui-input" id="ny" inputmode="numeric" maxlength="4" placeholder="2019" style="max-width:120px"><p class="ui-error" id="ny-e" hidden>Write a year from 1900 to 2026</p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, days = (a, b) => Math.round((b - a) / 864e5), day = (iso) => D.fromIso(iso);
+const short = (d) => D.text(d, d.getFullYear() !== TODAY.getFullYear());
+// lo and hi: the years after which most of them wear out
+const things = [
+  { name: 'Hot water system', where: 'Laundry, 250 litres', y: 2015, lo: 6, hi: 12, last: [['2026-06-27', 'Flushed, Sam'], ['2023-02-14', 'New valve, plumber, $180']] },
+  { name: 'Smoke alarms', where: 'Hall, bedroom, kitchen', y: 2017, lo: 10, hi: 10, last: [['2026-12-05', 'Tested, Sam']] },
+  { name: 'Dishwasher', where: 'Kitchen', y: 2020, lo: 9, hi: 9, last: [['2025-08-19', 'New pump, technician, $240']] },
+  { name: 'Fridge', where: 'Kitchen', y: 2018, lo: 9, hi: 13, last: [['2026-03-08', 'Coils cleaned, Jo']] },
+  { name: 'Reverse-cycle air conditioner', where: 'Living room', y: 2021, lo: 10, hi: 15, last: [['2025-12-18', 'Filters cleaned, Jo']] },
+  { name: 'Outside paint', where: 'Whole house, last coat', y: 2019, lo: 15, hi: 15, last: [['2024-03-30', 'Touched up the west side, Sam']] },
+  { name: 'Washing machine', where: 'Laundry', y: 2024, lo: 5, hi: 15, last: [] },
+  { name: 'Gutters', where: 'Aluminium', y: 2009, lo: 20, hi: 40, last: [['2025-10-26', 'Cleared, Sam']] },
+  { name: 'Metal roof', where: 'Whole house', y: 2009, lo: 40, hi: 80, last: [['2026-08-02', 'Looked at after a storm, Jo']] }].map((t, i) => ({ ...t, id: 't' + i, last: t.last.map(([d, x]) => ({ d: day(d), x })) }));
+const KINDS = [['Garage door opener', 10, 15], ['Clothes dryer', 13, 13], ['Heat pump', 10, 15], ['Carbon monoxide alarm', 5, 5], ['Deck boards', 15, 15], ['Skylight', 10, 20]];
+if (ui.state === 'empty') things.length = 0;
+const span = (lo, hi) => lo === hi ? `about ${hi}` : `${lo} to ${hi}`;
+const YEAR = TODAY.getFullYear(), age = (t) => YEAR - t.y; let open, nid = 90;
+const stage = (t) => age(t) >= t.hi - 1 ? 'old' : age(t) >= t.lo - 2 ? 'soon' : '';
+const say = (t) => age(t) >= t.hi - 1 ? 'Plan a new one' : age(t) >= t.lo - 2 ? 'Keep an eye on it' : `Fine to about ${t.y + t.lo}`;
+function draw() {
+  things.sort((a, b) => age(b) / b.hi - age(a) / a.hi); const old = things.filter((t) => stage(t) === 'old');
+  $('#h').textContent = !things.length ? 'Things in the house' : old.length === 1 ? `The ${old[0].name.toLowerCase()} is near its end` : old.length ? `${old.length} things are near their end` : 'Nothing in the house is worn out';
+  $('#lead').textContent = things.length ? `${plural(things.length, 'thing')}, most worn first` : ''; $('#none').hidden = !!things.length; $('#foot').hidden = !things.length; $('#add').hidden = !things.length;
+  $('#list').innerHTML = things.map((t) => { const full = t.hi * 1.15, pc = (y) => Math.min(100, y / full * 100).toFixed(1); return `<li><button class="press thing ${stage(t) ? `is-${stage(t)}` : ''}" data-id="${t.id}"><span><b>${esc(t.name)}</b><span class="ui-small ui-muted">${esc(t.where)}</span></span>
+    <span class="life"><span class="age"><i style="width:${pc(age(t))}%"></i><u style="left:${pc(t.lo)}%;width:${(pc(t.hi) - pc(t.lo)).toFixed(1)}%"></u></span><span>${age(t) ? plural(age(t), 'year') + ' old' : 'New this year'}, most last ${span(t.lo, t.hi)}</span></span><span class="say">${say(t)}</span></button></li>`; }).join('');
+}
+function show(t, by) { open = t; $('#one-t').textContent = t.name; $('#one-d').innerHTML = `<div><dt>Age</dt><dd>${age(t) ? plural(age(t), 'year') : 'New this year'}</dd></div><div><dt>Put in</dt><dd>${t.y}</dd></div><div><dt>Most last</dt><dd>${span(t.lo, t.hi)} years</dd></div>`; $('#one-h').innerHTML = t.last.map((l) => `<li><span>${esc(l.x)}</span><span class="ui-num ui-muted">${short(l.d)}</span></li>`).join('') || '<li class="ui-muted">Nothing noted yet</li>'; ui.open('one', by); }
+$('#list').onclick = (e) => { const b = e.target.closest('.thing'); if (b) show(things.find((t) => t.id === b.dataset.id), b); };
+$('#srv').onclick = () => { const t = open, e = { d: TODAY, x: 'Serviced, Sam' }; t.last.unshift(e); ui.close('one'); ui.toast(`${t.name}: serviced today`, { action: 'Undo', onAction() { t.last.splice(t.last.indexOf(e), 1); } }); };
+$('#rep').onclick = () => { const t = open, y = t.y, e = { d: TODAY, x: `Replaced, the old one was ${age(t)} years old` }; t.y = YEAR; t.last.unshift(e); ui.close('one'); draw(); ui.toast(`New ${t.name.toLowerCase()} from today`, { action: 'Undo', onAction() { t.y = y; t.last.splice(t.last.indexOf(e), 1); draw(); } }); };
+$('#nk').innerHTML = KINDS.map(([k], i) => `<option value="${i}">${k}</option>`).join('');
+const hint = () => { const k = KINDS[$('#nk').value]; $('#nk-h').textContent = `Most last ${span(k[1], k[2])} years.`; }; $('#nk').onchange = hint;
+$('#add').onclick = $('#add2').onclick = (e) => { $('#ny').value = ''; $('#ny-e').hidden = true; hint(); ui.open('new', e.currentTarget); };
+$('#nf').onsubmit = (e) => { e.preventDefault(); const y = +$('#ny').value, bad = !(y >= 1900 && y <= YEAR); $('#ny-e').hidden = !bad; $('#ny').setAttribute('aria-invalid', bad); if (bad) return $('#ny').focus(); const [name, lo, hi] = KINDS[$('#nk').value], t = { id: 't' + nid++, name, where: 'Added by you', y, lo, hi, last: [] }; things.push(t); ui.close('new'); draw(); ui.toast(`${name} added`, { action: 'Undo', onAction() { things.splice(things.indexOf(t), 1); draw(); } }); };
+draw(); if (ui.state === 'thing-open') addEventListener('load', () => show(things[0], $('.thing')));
+if (ui.state === 'all-fine') { things.forEach((t) => { if (stage(t)) t.y = 2025; }); draw(); }
+</script>
+</body>
+</html>

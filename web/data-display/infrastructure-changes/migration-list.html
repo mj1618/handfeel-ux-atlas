@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migration list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 28px 32px 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+  h1:focus { outline: none; }
+  .lead { margin: 4px 0 20px; color: var(--text-muted); }
+  .foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line); }
+  .foot p { margin: 0; color: var(--text-muted); min-width: 0; }
+  .page { max-width: 860px; padding-bottom: 64px; }
+  .env { margin: 16px 0 24px; }
+  h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .part { margin-top: 32px; } .part > p { margin: 2px 0 8px; color: var(--text-muted); }
+  ol { list-style: none; margin: 8px 0 0; padding: 0; }
+  .m { border-top: 1px solid var(--line); padding: 10px 0; } .m:last-child { border-bottom: 1px solid var(--line); }
+  .ln { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; }
+  .no { font: 13px/20px var(--font-mono); color: var(--text-muted); }
+  .nm b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .nm small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .nm small.bad { color: var(--bad); } .nm small.warn { color: var(--text); }
+  .st { white-space: nowrap; color: var(--text-muted); display: inline-flex; gap: 6px; align-items: center; } .st.bad { color: var(--bad); } 
+  .m .ui-code { margin: 10px 0 4px 68px; } .m pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .run { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; } .run p { margin: 0; color: var(--text-muted); }
+  @media (max-width: 640px) {
+    .page { padding: 20px 16px 0; }
+    .foot > .ui-btn { flex: 1 1 auto; }
+    .foot > p { flex: 1 1 100%; }
+    .ln { grid-template-columns: 44px minmax(0, 1fr) auto; } .ln .st { grid-area: 2 / 2; } .m .ui-code { margin-left: 0; } .run .ui-btn { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="page"><h1 id="h" tabindex="-1"></h1>
+  <span class="ui-segment env" role="group" aria-label="Database" id="env"></span>
+  <div id="note"></div>
+  <section id="wait" aria-labelledby="w-h"><h2 id="w-h">Waiting</h2><ol id="wl"></ol><div class="run" id="run"></div></section>
+  <section class="part" aria-labelledby="d-h"><h2 id="d-h">Applied</h2><ol id="dl"></ol><button class="ui-btn ui-btn--link" id="old"></button></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="mn" popover></div>
+<dialog class="ui-dialog" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="at"></h2></div><div class="ui-dialog__body"><p id="ab"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go back</button><button class="ui-btn ui-btn--danger" data-ui-close="yes" id="ay"></button></div></dialog>
+<script>
+/* ---- Changes to the database of an online shop, numbered in the order they were written. ---- */
+const $ = (s) => document.querySelector(s), { icon, escape: esc } = ui;
+/* number, what, by, SQL, SQL that takes it back ('' = cannot), minutes or note, when applied live, how long */
+const ALL = [
+  [51, 'Remove fax from customers', 'Malik Osei', 'alter table customers\n  drop column fax;', '', 'Deletes 1,904 fax numbers'],
+  [50, 'Add gift note to orders', 'Priya Raghunathan', 'alter table orders\n  add column gift_note text;', 'alter table orders\n  drop column gift_note;', 'Under a second'],
+  [49, 'Create gift cards', 'Priya Raghunathan', 'create table gift_cards (\n  id bigint primary key,\n  code text not null,\n  balance numeric(10,2) not null\n);', 'drop table gift_cards;', 'Under a second'],
+  [48, 'Make order search faster', 'Malik Osei', 'create index orders_by_day\n  on orders (placed_at);', 'drop index orders_by_day;', '', 'Mon 21 Dec, 6:02 am', '41 s'],
+  [47, 'Longer product names', 'Imogen Kaur', 'alter table products\n  alter column name type text;', '', '', 'Thu 17 Dec, 2:15 pm', '2 s'],
+  [46, 'Add postcode to addresses', 'Malik Osei', 'alter table addresses\n  add column postcode text;', 'alter table addresses\n  drop column postcode;', '', 'Mon 14 Dec, 9:30 am', '1 s'],
+  [45, 'Create refunds', 'Imogen Kaur', 'create table refunds (\n  id bigint primary key,\n  order_id bigint not null,\n  amount numeric(10,2) not null\n);', 'drop table refunds;', '', 'Tue 8 Dec, 11:48 am', '1 s'],
+  [44, 'Remember when a customer last ordered', 'Priya Raghunathan', 'alter table customers\n  add column last_order_at timestamptz;', 'alter table customers\n  drop column last_order_at;', '', 'Wed 2 Dec, 4:20 pm', '3 s']
+].map(([n, what, by, up, down, note, when, took]) => ({ n, what, by, up, down, note, when, took }));
+const NO = (n) => String(n).padStart(4, '0'), ENV = { test: 'Test', staging: 'Staging', live: 'Live' };
+let S, timers = [], pend, menuFor;
+const done = (m) => S.at[S.env].has(m.n), waiting = () => ALL.filter((m) => !done(m)).reverse(), applied = () => ALL.filter(done);
+function item(m) {
+  const d = done(m), last = d && applied()[0] === m, r = S.run[m.n], late = !d && applied().some((x) => x.n > m.n), edited = S.mode === 'file-changed' && m.n === 47 && S.env === 'live', failed = r === 'bad';
+  const sub = failed ? '<small class="bad">orders was in use for more than 30 seconds. Taken back, nothing was changed</small>' : edited ? '<small class="bad">The file was edited after it ran. The database still has the old version</small>' : d ? `<small>${m.when && S.env === 'live' ? m.when : `Today, 2:4${m.n - 44} pm`}, ${m.by}</small>` : late ? `<small class="warn">Written before ${NO(applied()[0].n)}, which has already run</small>` : `<small class="${m.down ? '' : 'bad'}">${m.note}${m.down ? '' : '. Cannot be undone'}</small>`;
+  const st = r === 'run' ? '<span class="st"><span class="ui-spinner ui-spinner--sm" role="img" aria-label="Running"></span>Running</span>' : failed ? `<span class="st bad">${icon('x-circle', 'sm')}Failed</span>` : d ? `<span class="st">${icon('check', 'sm')}${m.took || '1 s'}</span>` : '<span class="st"></span>';
+  return `<li class="m"><div class="ln"><span class="no">${NO(m.n)}</span><span class="nm"><b>${m.what}</b>${sub}</span>${st}<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="mn" data-ui-align="end" data-n="${m.n}" aria-label="More for ${NO(m.n)}">${icon('more')}</button></div><div class="ui-code" ${S.sql === m.n ? '' : 'hidden'}><div class="ui-code__head">${NO(m.n)}.sql<button class="ui-btn ui-btn--ghost ui-btn--sm" data-hide="${m.n}">Hide</button></div><pre tabindex="0">${esc(m.up)}</pre></div></li>`;
+}
+function draw() {
+  const w = waiting(), a = applied(), e = ENV[S.env], busy = S.mode === 'running', bad = Object.values(S.run).includes('bad');
+  $('#h').textContent = busy ? `Changing the ${e} database` : bad ? 'Stopped at 0050' : w.length ? `${w.length} change${w.length > 1 ? 's' : ''} waiting for ${e}` : `${e} is up to date`;
+  $('#env').innerHTML = Object.entries(ENV).map(([k, v]) => { const n = ALL.filter((m) => !S.at[k].has(m.n)).length; return `<button data-value="${k}" aria-pressed="${k === S.env}">${v}${n ? ` ${n}<span class="ui-sr"> waiting</span>` : ''}</button>`; }).join('');
+  $('#wait').hidden = !w.length; $('#wl').innerHTML = w.map(item).join('');
+  const lose = w.some((m) => !m.down);
+  $('#run').innerHTML = busy ? '<p>You can close this page. It goes on.</p>' : `<button class="ui-btn ui-btn--primary" data-run="${w.length ? w[w.length - 1].n : ''}">${bad ? 'Try again from ' + NO(w[0]?.n) : w.length > 1 ? `Run all ${w.length} on ${e}` : `Run it on ${e}`}</button><p>${bad ? '0049 has run and stays.' : `From top to bottom.${S.env === 'live' ? ' Last backup today, 2:00 am.' : ''}`}</p>`;
+  $('#dl').innerHTML = a.slice(0, S.all ? 99 : 5).map(item).join(''); $('#old').textContent = S.all ? '44 more ran before December' : 'Show all'; $('#old').hidden = a.length <= 5 || S.all;
+}
+function run(upTo) {
+  const l = waiting().filter((m) => m.n <= upTo); S.mode = 'running'; S.run = {}; S.sql = 0; draw(); $('#h').focus(); let i = 0;
+  const env = S.env; (function step() { const m = l[i]; if (!m) { S.mode = ''; S.run = {}; draw(); ui.settle($('#wait')); $('#h').focus(); ui.toast(`${l.length} change${l.length > 1 ? 's' : ''} ran on ${ENV[env]}`, { kind: 'good' }); return; } S.run[m.n] = 'run'; draw(); timers.push(setTimeout(() => { S.at[env].add(m.n); delete S.run[m.n]; i++; step(); }, 900)); })();
+}
+function ask(t, b, y, fn) { $('#at').textContent = t; $('#ab').textContent = b; $('#ay').textContent = y; pend = fn; $('#ask').returnValue = ''; ui.open('ask'); }
+function want(n) { const l = waiting().filter((m) => m.n <= n); if (S.env === 'live' && l.some((m) => !m.down)) ask('Run on Live, and delete data?', '0051 deletes 1,904 fax numbers. It cannot be undone, only taken from the backup of today, 2:00 am.', `Run ${l.length === 1 ? 'it' : 'all ' + l.length}`, () => run(n)); else run(n); }
+$('#ask').addEventListener('close', () => { if ($('#ask').returnValue === 'yes') { const f = pend; setTimeout(f); } });
+/* before the kit opens the menu: which row is it for? */
+addEventListener('click', (e) => { const b = e.target.closest?.('[data-n]'); if (b) menuFor = +b.dataset.n; }, true);
+document.addEventListener('click', (e) => { const r = e.target.closest('[data-run]'), h = e.target.closest('[data-hide]'); if (r) want(+r.dataset.run); if (h) { S.sql = 0; draw(); $(`[data-n="${h.dataset.hide}"]`).focus(); } });
+$('#mn').addEventListener('beforetoggle', (e) => {
+  if (e.newState !== 'open') return; const m = ALL.find((x) => x.n === menuFor); if (!m) return; const d = done(m), last = d && applied()[0] === m, w = waiting(), first = w[0] === m;
+  $('#mn').innerHTML = `<div class="ui-menu__label">${NO(m.n)}</div><button class="ui-menu__item" data-do="sql">${icon('code')}<span>${S.sql === m.n ? 'Hide' : 'Show'} the SQL</span></button>` + (d ? `<button class="ui-menu__item" data-do="undo" ${last && m.down ? '' : 'aria-disabled="true"'}>${icon('undo')}<span class="ui-two"><span>Undo on ${ENV[S.env]}</span>${last ? (m.down ? '' : '<small>There is no way back in the file</small>') : '<small>Only the newest one can be undone</small>'}</span></button>` : S.mode === 'running' ? '' : `<button class="ui-menu__item" data-do="upto">${icon('play')}<span>${first ? 'Run only this one' : 'Run up to here'}</span></button>`);
+});
+$('#mn').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const m = ALL.find((x) => x.n === menuFor); ui.hide($('#mn'));
+  if (b.dataset.do === 'sql') { S.sql = S.sql === m.n ? 0 : m.n; draw(); $(`[data-n="${m.n}"]`).focus(); }
+  if (b.dataset.do === 'upto') want(m.n);
+  if (b.dataset.do === 'undo') ask(`Undo ${NO(m.n)} on ${ENV[S.env]}?`, `This runs: ${m.down.replace(/\s+/g, ' ')} What was saved in it since is lost.`, 'Undo it', () => { S.at[S.env].delete(m.n); draw(); $('#h').focus(); ui.toast(`${NO(m.n)} is waiting again`); });
+});
+$('#env').addEventListener('ui:change', (e) => { if (S.mode === 'running') return draw(); S.env = e.detail.value; S.run = {}; S.sql = 0; draw(); $(`#env [data-value="${S.env}"]`).focus(); });
+$('#old').onclick = () => { S.all = true; draw(); $('#d-h').tabIndex = -1; $('#d-h').focus(); };
+document.addEventListener('ui:state', () => {
+  timers.forEach(clearTimeout); timers = []; const s = ui.state, all = ALL.map((m) => m.n), none = (...x) => new Set(all.filter((n) => !x.includes(n)));
+  S = { env: 'live', at: { test: none(), staging: none(51), live: none(51, 50, 49) }, run: {}, mode: '', sql: 0, all: false };
+  if (s === 'up-to-date') S.at.live = none(); if (s === 'failed') { S.at.live = none(51, 50); S.run[50] = 'bad'; } if (s === 'out-of-order') S.at.live = none(49); if (s === 'file-changed') { S.mode = 'file-changed'; } if (s === 'sql') S.sql = 49;
+  draw(); if (s === 'running') run(51);
+});
+</script>
+</body>
+</html>

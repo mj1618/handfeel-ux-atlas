@@ -507,7 +507,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Theme or template preview frame `theme-or-template-preview-frame` | component | 20 | built | `draft-previews` | 1 of 1 | Shows a site design with a device switch |
 | Translation agency website `translation-agency-website` | page | 20 | built | `services-pages` | 1 of 1 | Whole site: languages, papers, price by file |
 | Waste and recycling website `waste-recycling-website` | page | 20 | built | `council-websites` | 1 of 3 | Collection days, what goes where, skip hire |
-| Advent calendar `advent-calendar` | page | 19 | mapped |  | 0 of 2 | One door opens each day |
+| Advent calendar `advent-calendar` | page | 19 | built | `daily-quotes-and-advent-calendars` | 2 of 2 | One door opens each day |
 | Riding school and stable website `equestrian-website` | page | 19 | built | `boat-golf-and-riding-websites` | 2 of 2 | Whole site: lessons, stables, horses, events |
 | Esports team website `esports-website` | page | 19 | built | `music-and-game-websites` | 1 of 2 | Whole site: teams, matches, streams, merch |
 | Heating and cooking instructions finder `heating-instructions-finder` | page | 19 | mapped |  | 0 of 3 | Find how long and how hot to heat a ready product |

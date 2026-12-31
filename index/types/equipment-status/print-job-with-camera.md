@@ -83,3 +83,4 @@ Picture on top, then time left, bar and the two buttons side by side, then the f
 - [Fault with steps to fix it](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/fault-with-steps-to-fix.md): One stopped machine: what is wrong, what to try first, and who to call when it does not help.
 - [Machine status board](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/machine-status-board.md): A tile per machine: colour, state and how long. Stopped ones stand first.
 - [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
+- Alternative to [Appliance progress step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices/program-steps.md) in Smart home devices: The program as a list with clock times. Steps that need you are marked, and the next one is the title.

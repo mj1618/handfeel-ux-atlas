@@ -75,6 +75,6 @@ Somebody from a team says what work is like, with that team’s open jobs beside
 
 ## Often used with it
 
-[About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Job board and careers pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md), [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md)
+[About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md), [Job board and careers pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Text and content sections on marketing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-sections.md), [Feature sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/feature-sections.md), [Career and aptitude tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/career-and-aptitude-tests.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=careers-sections. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/careers-sections.json

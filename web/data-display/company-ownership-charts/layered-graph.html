@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layered ownership graph</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all options of this type ---- */
+  body { margin: 0; background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; } .bad { color: var(--bad); font-weight: var(--fw-medium); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .page { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); padding: var(--sp-6) var(--sp-8) var(--sp-8); max-width: 1280px; margin: 0 auto; box-sizing: border-box; } .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .top > .end { margin-left: auto; } .fine { color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; }
+  @media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-8); gap: var(--sp-4); } .h1 { font-size: 22px; line-height: 28px; } }
+  .rec { display: grid; gap: var(--sp-5); align-content: start; } .rec section { display: grid; gap: var(--sp-1); } .rec li { display: flex; align-items: center; gap: var(--sp-3); min-height: 32px; padding: 4px 0; border-top: 1px solid var(--line); } .rec li > :first-child { flex: 1; min-width: 0; } .rec li > .num { text-align: right; } .two { display: grid; } .two small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .rec .two .bad { color: var(--bad); } button.ui-link { padding: 3px 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+
+  /* ---- this option ---- */
+  .say { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-4); min-height: 48px; } .say p { flex: 1; min-width: 220px; } .say b { font-weight: var(--fw-strong); }
+  .view { overflow: auto; overscroll-behavior: contain; border-block: 1px solid var(--line); padding: var(--sp-5) 0; } .map { position: relative; width: 1180px; height: 548px; margin: 0 auto; } .map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .map path { fill: none; stroke: var(--line-press); stroke-width: 1.25; } .map path.on { stroke: var(--accent); stroke-width: 2.25; }
+  .n { position: absolute; box-sizing: border-box; width: 156px; height: 56px; transform: translate(-50%, 0); display: grid; align-content: center; padding: 4px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: var(--fw-medium) var(--fs-13)/17px var(--font-ui); text-align: center; cursor: pointer; overflow-wrap: anywhere; } .n:hover { background: color-mix(in oklab, var(--text) 5%, var(--surface)); } .n.is-person { border-radius: 28px; background: var(--surface-2); } .n.on { border-color: var(--accent); } .n[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .n small { font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .n.off { color: var(--text-muted); border-color: var(--line); font-weight: var(--fw-regular); } .n.is-unknown { border-style: dashed; }
+  .t { position: absolute; transform: translate(-50%, -50%); padding: 0 4px; background: var(--surface); color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; font-variant-numeric: tabular-nums; } .t.on { color: var(--text); font-weight: var(--fw-strong); }
+  @media (max-width: 1240px) { .view { margin-inline: calc(var(--sp-8) * -1); padding-inline: var(--sp-6); } .map { margin: 0; } } @media (max-width: 640px) { .view { margin-inline: calc(var(--sp-4) * -1); padding-inline: var(--sp-4); max-height: 62vh; } .n { min-height: 56px; } .say { align-items: flex-start; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><h1 class="h1">Ownership of the Pellrowe group</h1></header>
+  <div class="say" aria-live="polite"><p id="say"></p><button class="ui-btn" id="clear">Show everything</button></div>
+  <div class="view" id="view" tabindex="0" role="region" aria-label="Ownership graph, owners at the top"><div class="map" id="map"></div></div>
+  <p class="fine">Example companies. The figure in a box is the share through every line that leads there.</p>
+</main>
+<script>
+/* ---- the same data in every option of this type ---- */
+const T = ui.date.today(), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// people have no number; companies do. unknown = we do not know who owns it
+const N = {
+  dan: { name: 'Daniel Pellrowe' }, mar: { name: 'Marguerite Pellrowe' }, pri: { name: 'Priya Raghunathan' }, tom: { name: 'Tomás Arriaga' }, len: { name: 'Lena Arriaga' }, mgx: { name: 'Margaux Oyelaran' },
+  fam: { name: 'Pellrowe Family Ltd', no: '10388214', at: 'United Kingdom', dirs: [['dan', 'Director'], ['mar', 'Director']] },
+  arr: { name: 'Arriaga Investments Ltd', no: '09117650', at: 'United Kingdom', dirs: [['tom', 'Director']] },
+  oye: { name: 'Oyelaran Traders Ltd', no: '12640093', at: 'United Kingdom', dirs: [['mgx', 'Director']] },
+  coo: { name: 'Cooper Nominees Ltd', no: '08225117', at: 'United Kingdom', dirs: [], unknown: true },
+  hold: { name: 'Pellrowe Holdings Ltd', no: '11402738', at: 'United Kingdom', dirs: [['dan', 'Chair'], ['pri', 'Managing director'], ['tom', 'Director']] },
+  log: { name: 'Pellrowe Logistics Ltd', no: '11873306', at: 'United Kingdom', dirs: [['dan', 'Director'], ['pri', 'Director']] },
+  coop: { name: 'Cooper Lane Freight Ltd', no: '13020448', at: 'United Kingdom', dirs: [['dan', 'Director']] },
+  staff: { name: 'Pellrowe Staff Services Ltd', no: '12511907', at: 'United Kingdom', dirs: [['pri', 'Director']] },
+  ret: { name: 'Pellrowe Retail Ltd', no: '11402911', at: 'United Kingdom', dirs: [['pri', 'Director'], ['mar', 'Director']] },
+  nz: { name: 'Pellrowe Stores NZ Ltd', no: '8204417', at: 'New Zealand', dirs: [['pri', 'Director']] },
+  onl: { name: 'Pellrowe Online Ltd', no: '12077352', at: 'United Kingdom', dirs: [['pri', 'Director']] },
+  har: { name: 'Harbour Row Shop Ltd', no: '13390266', at: 'United Kingdom', dirs: [['mgx', 'Managing director'], ['pri', 'Director']] },
+  prop: { name: 'Pellrowe Property Ltd', no: '11403020', at: 'United Kingdom', dirs: [['dan', 'Director'], ['tom', 'Director']] },
+  wha: { name: '12 Wharf Road Ltd', no: '12958834', at: 'United Kingdom', dirs: [['dan', 'Director'], ['tom', 'Director']] }
+};
+const OWN = [['dan', 'fam', 60], ['mar', 'fam', 40], ['tom', 'arr', 80], ['len', 'arr', 20], ['mgx', 'oye', 100], ['fam', 'hold', 60], ['arr', 'hold', 25], ['pri', 'hold', 15],
+  ['hold', 'log', 70], ['dan', 'log', 30], ['hold', 'staff', 100], ['hold', 'ret', 100], ['hold', 'prop', 100], ['log', 'coop', 60], ['coo', 'coop', 40],
+  ['ret', 'onl', 100], ['ret', 'nz', 100], ['ret', 'har', 51], ['oye', 'har', 49], ['prop', 'wha', 75], ['arr', 'wha', 25]];
+const GROUP = ['hold', 'log', 'coop', 'staff', 'ret', 'onl', 'nz', 'har', 'prop', 'wha'];
+let FILES = [['log', 'Annual accounts', '2026-12-16', 'dan'], ['har', 'Confirmation statement', '2026-12-31', 'mgx'], ['wha', 'Confirmation statement', '2027-01-09', 'dan'], ['nz', 'Annual return', '2027-01-20', 'pri'], ['ret', 'Annual accounts', '2027-02-12', 'pri'], ['hold', 'Confirmation statement', '2027-02-24', 'dan'], ['log', 'Confirmation statement', '2027-03-05', 'dan'], ['hold', 'Annual accounts', '2027-03-31', 'pri'], ['onl', 'Annual accounts', '2027-03-31', 'pri'], ['prop', 'Annual accounts', '2027-03-31', 'dan'], ['staff', 'Confirmation statement', '2027-04-14', 'pri'], ['coop', 'Annual accounts', '2027-04-30', 'dan'], ['har', 'Annual accounts', '2027-05-14', 'mgx'], ['wha', 'Annual accounts', '2027-05-31', 'tom'], ['staff', 'Annual accounts', '2027-06-30', 'pri'], ['onl', 'Confirmation statement', '2027-07-08', 'pri'], ['nz', 'Annual accounts', '2027-07-30', 'pri'], ['ret', 'Confirmation statement', '2027-08-19', 'pri'], ['prop', 'Confirmation statement', '2027-09-02', 'dan'], ['coop', 'Confirmation statement', '2027-10-11', 'dan']]
+  .map(([co, what, due, who], i) => ({ id: i, co, what, due, who, done: false }));
+const up = (id) => OWN.filter((o) => o[1] === id), down = (id) => OWN.filter((o) => o[0] === id), nm = (id) => esc(N[id].name);
+const days = (iso) => Math.round((ui.date.fromIso(iso) - T) / 864e5), day = (iso, y) => { const [a, m, d] = iso.split('-').map(Number); return `${d} ${ui.date.MONTHS[m - 1].slice(0, 3)}${y ? ' ' + a : ''}`; };
+const pct = (n) => `${+n.toFixed(2)}%`, n1 = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`;
+// every way from an owner down to a company, as lists of ids; the share of one way is the product of its steps
+const ways = (from, to) => from === to ? [[to]] : down(from).flatMap((o) => ways(o[1], to).map((w) => [from, ...w]));
+const step = (a, b) => OWN.find((o) => o[0] === a && o[1] === b)[2], along = (w) => w.slice(1).reduce((s, id, i) => s * step(w[i], id) / 100, 100), share = (from, to) => ways(from, to).reduce((s, w) => s + along(w), 0);
+const todo = (co) => FILES.filter((f) => !f.done && (!co || f.co === co)).sort((a, b) => a.due < b.due ? -1 : 1), late = (f) => days(f.due) < 0;
+const when = (f) => late(f) ? `<span class="bad">${n1(-days(f.due), 'day')} late</span>` : `Due ${day(f.due, 1)}`;
+// filed: next year's date is there at once; Undo takes both back
+function markFiled(id, after) {
+  const f = FILES.find((x) => x.id === +id), before = FILES.map((x) => ({ ...x })); f.done = true; const [y, m, d] = f.due.split('-'); const next = { ...f, id: Date.now(), due: `${+y + 1}-${m}-${d}`, done: false }; FILES.push(next); after(); $('.rec [data-filed]')?.focus({ preventScroll: true });
+  ui.toast(`${f.what} filed for ${N[f.co].name}. Next one ${day(next.due, 1)}.`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { FILES = before; after(); } });
+}
+// one company on one page: what to file, who runs it, who owns it, what it owns
+function record(id, head = 'h2') {
+  const c = N[id], f = todo(id).slice(0, 3), row = ([a, b, p], other) => `<li><button class="ui-link" data-go="${other}">${nm(other)}</button><span class="num">${pct(p)}</span></li>`;
+  return `<div class="rec"><div><${head} class="h2" id="rec-h" tabindex="-1">${nm(id)}</${head}><p class="quiet">${c.no ? `Company ${c.no}, ${c.at}` : 'Person'}</p></div>
+  ${f.length ? `<section><h3 class="h3">Still to file</h3><ul>${f.map((x) => `<li><span class="two"><span>${x.what}</span><small>${when(x)}, ${esc(N[x.who].name.split(' ')[0])} signs</small></span><button class="ui-btn ui-btn--sm" data-filed="${x.id}" aria-label="Mark ${x.what} as filed">Mark as filed</button></li>`).join('')}</ul></section>` : ''}
+  ${c.dirs?.length ? `<section><h3 class="h3">Directors</h3><ul>${c.dirs.map(([p, r]) => `<li><span>${nm(p)}</span><span class="quiet">${r}</span></li>`).join('')}</ul></section>` : ''}
+  ${up(id).length ? `<section><h3 class="h3">Owned by</h3><ul>${up(id).map((o) => row(o, o[0])).join('')}</ul></section>` : c.unknown ? '<section><h3 class="h3">Owned by</h3><p class="quiet">Not known yet</p></section>' : ''}
+  ${down(id).length ? `<section><h3 class="h3">Owns</h3><ul>${down(id).map((o) => row(o, o[1])).join('')}</ul></section>` : ''}</div>`;
+}
+
+/* ---- this option ---- */
+// x of the middle, layer from the top. A layer is one above the highest thing it owns; via = where a long line goes past a layer
+const POS = { dan: [230, 0], mar: [420, 0], tom: [770, 0], len: [960, 0], fam: [350, 1], pri: [580, 1], arr: [865, 1], hold: [580, 2], mgx: [865, 2], coo: [90, 3], log: [276, 3], staff: [462, 3], ret: [648, 3], oye: [834, 3], prop: [1020, 3], coop: [183, 4], nz: [462, 4], onl: [648, 4], har: [834, 4], wha: [1060, 4] };
+const VIA = { 'dan-log': [[200, 1], [200, 2]], 'arr-wha': [[1140, 2], [1140, 3]] }, Y = (l) => l * 122, H = 56; let at = 'tom';
+const flow = (id, f, i) => { const set = new Set([id]), go = (x) => f(x).forEach((o) => { if (!set.has(o[i])) { set.add(o[i]); go(o[i]); } }); go(id); return set; };
+function draw() {
+  const dn = at ? flow(at, down, 1) : new Set(), upw = at ? flow(at, up, 0) : new Set(), on = (o) => at && ((dn.has(o[0]) && dn.has(o[1])) || (upw.has(o[0]) && upw.has(o[1])));
+  const tags = [], lines = [...OWN].sort((a, b) => !!on(a) - !!on(b)).map((o) => { const a = POS[o[0]], b = POS[o[1]], pts = [[a[0], Y(a[1]) + H], ...(VIA[`${o[0]}-${o[1]}`] || []).flatMap(([x, l]) => [[x, Y(l)], [x, Y(l) + H]]), [b[0], Y(b[1])]]; const n = up(o[1]).length, i = up(o[1]).sort((p, q) => (VIA[`${p[0]}-${p[1]}`]?.at(-1)[0] ?? POS[p[0]][0]) - (VIA[`${q[0]}-${q[1]}`]?.at(-1)[0] ?? POS[q[0]][0])).findIndex((p) => p[0] === o[0]); pts.at(-1)[0] += (i - (n - 1) / 2) * 48; let d = `M${pts[0]}`; for (let k = 1; k < pts.length; k++) { const [x0, y0] = pts[k - 1], [x1, y1] = pts[k], m = (y1 - y0) / 2; d += `C${x0} ${y0 + m} ${x1} ${y1 - m} ${x1} ${y1}`; } tags.push(`<span class="t ${on(o) ? 'on' : ''}" aria-hidden="true" style="left:${pts.at(-1)[0]}px;top:${pts.at(-1)[1] - 13}px">${pct(o[2])}</span>`); return `<path class="${on(o) ? 'on' : ''}" d="${d}"/>`; });
+  const ids = Object.keys(POS).sort((a, b) => POS[a][1] - POS[b][1] || POS[a][0] - POS[b][0]);
+  const html = `<svg aria-hidden="true">${lines.join('')}</svg>${tags.join('')}` + ids.map((id) => { const s = !at || id === at ? 0 : dn.has(id) ? share(at, id) : upw.has(id) ? share(id, at) : 0, c = !at ? '' : dn.has(id) || upw.has(id) ? 'on' : 'off'; return `<button class="n ${c} ${N[id].no ? '' : 'is-person'} ${N[id].unknown ? 'is-unknown' : ''}" aria-pressed="${id === at}" data-id="${id}" style="left:${POS[id][0]}px;top:${Y(POS[id][1])}px"><span>${nm(id)}</span>${s ? `<small>${pct(s)}</small>` : ''}</button>`; }).join('');
+  $('#map').innerHTML = html; $('#clear').hidden = !at; $('#say').innerHTML = at ? say(dn, upw) : 'Press a person or a company to see everything it owns and everybody behind it.';
+}
+function say(dn, upw) {
+  const list = [...dn].filter((i) => i !== at), many = list.filter((i) => ways(at, i).length > 1), ppl = [...upw].filter((i) => i !== at && !N[i].no), twice = ppl.filter((p) => ways(p, at).length > 1);
+  if (N[at].unknown) return `<b>${nm(at)}</b>: nobody has told you yet who owns it.`; const names = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+  return [ppl.length ? `${n1(ppl.length, 'person', 'people')} stand${ppl.length === 1 ? 's' : ''} behind <b>${nm(at)}</b>${twice.length ? `. ${names(twice.map(nm))} reach${twice.length === 1 ? 'es' : ''} it more than one way` : ''}.` : '', list.length ? `<b>${nm(at)}</b> has a part of ${n1(list.length, 'company', 'companies')}${many.length ? `, and reaches ${names(many.map(nm))} more than one way` : ''}.` : ''].filter(Boolean).join(' ');
+}
+const choose = (id, focus) => { at = id; draw(); if (focus) $(`#map [data-id="${id}"]`)?.focus({ preventScroll: true }); };
+const bring = (id) => { const v = $('#view'), p = POS[id]; v.scrollTo({ left: p[0] - v.clientWidth / 2, top: Y(p[1]) - v.clientHeight / 2 + 40 }); };
+$('#map').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) choose(b.dataset.id === at ? null : b.dataset.id, false), $(`#map [data-id="${b.dataset.id}"]`).focus({ preventScroll: true }); });
+$('#map').addEventListener('keydown', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; const id = b.dataset.id, [x, l] = POS[id], near = (t) => Object.keys(POS).filter((k) => POS[k][1] === l + t).sort((p, q) => Math.abs(POS[p][0] - x) - Math.abs(POS[q][0] - x))[0], row = Object.keys(POS).filter((k) => POS[k][1] === l).sort((p, q) => POS[p][0] - POS[q][0]), i = row.indexOf(id);
+  const own = down(id).map((o) => o[1]), by = up(id).map((o) => o[0]), to = { ArrowDown: own[0] || near(1), ArrowUp: by[0] || near(-1), ArrowRight: row[i + 1], ArrowLeft: row[i - 1] }[e.key]; if (e.key.startsWith('Arrow')) { e.preventDefault(); if (to) { const n = $(`#map [data-id="${to}"]`); n.focus(); n.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } } if (e.key === 'Escape' && at) { choose(null); $(`#map [data-id="${id}"]`).focus(); } });
+$('#clear').onclick = () => { choose(null); $('#view').focus(); };
+document.addEventListener('ui:state', () => { if (ui.state === 'who-is-behind') at = 'wha'; if (ui.state === 'everything') at = null; draw(); requestAnimationFrame(() => bring(at || 'hold')); });
+</script>
+</body>
+</html>

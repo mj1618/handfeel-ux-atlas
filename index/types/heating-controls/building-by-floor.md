@@ -75,4 +75,5 @@ One column. A room has two lines: its name, and below it how far off it is, or w
 - [Floor plan with temperatures](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls/floor-plan.md): Rooms drawn where they are, coloured only when too cold or too warm.
 - [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md): See which machines work, which stand still and since when, and get the broken one going again.
 - [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md): Hear about real problems early, and about nothing else.
+- Alternative to [Air quality monitor](https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices/air-quality-monitor.md) in Smart home devices: One word and a colour for the air in a room, then the cause and one thing to do.
 - Alternative to [Air unit diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls/air-unit-diagram.md): The air’s way through the unit, part by part, with the faulty part in red.

@@ -73,3 +73,4 @@ Dial first, then the causes in one column.
 - [Credit score history](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/credit-score-history.md): A line of monthly scores; pick a point or a cause to see what moved it.
 - [Gauge with zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/gauge-with-zones.md) in Meters and gauges: A needle points into a named zone such as fast, on target or slow.
 - [Credit score simulator](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/credit-score-simulator.md): Choose a step such as paying off a card, and see the likely new score on a bar.
+- Alternative to [Debt to income meter](https://mj1618.github.io/handfeel-ux-atlas/index/types/mortgages/debt-to-income-meter.md) in Mortgages: how much, which deal, when to switch: A bar shows which share of your pay goes to debts, with zones from low to too high.

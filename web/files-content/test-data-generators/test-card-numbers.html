@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test card numbers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } [hidden] { display: none !important; }
+main { max-width: 1080px; margin: 0 auto; padding: 40px 32px 48px; display: grid; gap: 32px; } main > * { min-width: 0; }
+.example { font-size: var(--fs-12); color: var(--text-muted); }
+@media (max-width: 860px) { main { padding: 20px 16px 32px; gap: 24px; } }
+main { max-width: 860px; gap: 20px; } .head { display: grid; gap: 4px; } .head h1 { font-size: var(--fs-24); line-height: var(--lh-24); } .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .bar .ui-control { flex: 1 1 220px; }
+.group h2 { font-size: var(--fs-14); font-weight: 600; padding: 0 8px 8px; } .group { margin-bottom: 24px; } .rows { list-style: none; padding: 0; border-top: 1px solid var(--line); } .item { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 92px; gap: 16px; align-items: center; min-height: 52px; padding: 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .item:hover { background: var(--wash-1); } .item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-md); } .item .what { font-weight: 500; } .item .val { font-family: var(--font-mono); font-size: 15px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .item .val small { display: block; font-family: var(--font-ui); color: var(--text-muted); font-size: var(--fs-13); } .item .cp { display: inline-flex; gap: 6px; align-items: center; justify-content: flex-end; font-weight: 500; font-size: var(--fs-13); } .item.is-done .cp { color: var(--good); }
+.any { display: flex; flex-wrap: wrap; gap: 4px 24px; color: var(--text-muted); } .any b { color: var(--text); font-weight: 600; }
+@media (max-width: 640px) { .item { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 0; } .item .what { grid-column: 1; } .item .val { grid-column: 1; grid-row: 2; } .item .cp { grid-column: 2; grid-row: 1 / 3; min-height: 44px; } .group h2 { padding-inline: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="head"><h1>Test data</h1><p class="ui-muted">Works in the test account only. No money moves.</p></div>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Kind" id="tab"><button data-value="cards" aria-pressed="true">Cards</button><button data-value="people" aria-pressed="false">People</button><button data-value="dates" aria-pressed="false">Dates</button></span><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" aria-label="Find test data" placeholder="Find, such as declined" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <p class="any" id="any"></p>
+  <div id="list"></div>
+  <p class="example">Example data. Use the test numbers of your own payment provider.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s), esc = ui.escape; let tab = 'cards', timer;
+const DATA = {
+  cards: [['Pays at once', [['Credit card', '4242 4242 4242 4242'], ['Debit card', '5555 5555 5555 4444'], ['Card with 15 digits', '3782 822463 10005', '4 digits as security code']]], ['Is declined', [['Declined, no reason given', '4000 0000 0000 0002'], ['Not enough money', '4000 0000 0000 9995'], ['Lost card', '4000 0000 0000 9987'], ['Expired card', '4000 0000 0000 0069'], ['Wrong security code', '4000 0000 0000 0127']]], ['Asks the customer first', [['Bank asks to confirm, every time', '4000 0027 6000 3184']]]],
+  people: [['Ordinary', [['New customer', 'amelia.walker@mail.example', 'Amelia Walker, 12 Station Street, Geelong 3220'], ['Customer with 40 orders', 'omar.haddad@mail.example', 'Omar Haddad, 8 Park Road, Hobart 7000']]], ['Awkward', [['Very long name', 'Wilhelmina Bartholomew-Featherstonehaugh', 'Runs over the edge of labels and cards'], ['One short name', 'Li', 'Has no last name'], ['Accents and apostrophes', 'Zoë O’Brien-Núñez', 'Breaks searches and old exports'], ['Address abroad', 'Rua do Sol 14, 3.º Esq, 1200-471 Lisboa', 'No state, and letters after the number']]]],
+  dates: [['Around today', [['Expires at the end of this month', '12/26', 'Card expiry'], ['Expired last month', '11/26', 'Card expiry'], ['Trial ends tomorrow', '29 Dec 2026', 'With a start on 15 Dec 2026']]], ['Easy to get wrong', [['Leap day', '29 Feb 2028', 'A yearly plan has no such day in 2029'], ['Last day of the month', '31 Jan 2027', 'The next month has 28 days'], ['Born on this day 18 years ago', '28 Dec 2008', 'Old enough since today']]]] };
+const ANY = { cards: '<span>Expiry <b>any later month</b></span><span>Security code <b>any 3 digits</b></span><span>Name and postcode <b>anything</b></span>', people: '', dates: '<span>Counted from <b>today, 28 Dec 2026</b></span>' };
+function draw() {
+  const q = $('#find').value.trim(), all = q ? Object.entries(DATA) : [[tab, DATA[tab]]]; let n = 0;
+  document.querySelectorAll('#tab button').forEach(b => b.setAttribute('aria-pressed', !q && b.dataset.value === tab)); $('#any').innerHTML = q ? '' : ANY[tab]; $('#any').hidden = !$('#any').innerHTML;
+  $('#list').innerHTML = all.flatMap(([, gs]) => gs).map(([g, rows]) => { const hit = rows.filter(r => ui.matches([g, ...r].join(' ') + ' ' + r[1].replace(/ /g, ''), q)); n += hit.length; return hit.length ? `<section class="group"><h2>${g}</h2><ul class="rows">${hit.map(([w, v, s]) => `<li><button class="item" data-v="${esc(v)}" aria-label="Copy ${esc(v)}, ${esc(w)}"><span class="what">${ui.mark(w, q)}</span><span class="val">${esc(v)}${s ? `<small>${esc(s)}</small>` : ''}</span><span class="cp">${ui.icon('copy', 'sm')}<span>Copy</span></span></button></li>`).join('')}</ul></section>` : ''; }).join('') || `<div class="ui-empty"><h3>Nothing for “${esc(q)}”</h3><p>Try declined, expired, long name or leap day.</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all</button></div></div>`;
+  if (q) ui.say(`${n} found`);
+}
+async function copy(b) {
+  const v = /^[\d ]+$/.test(b.dataset.v) ? b.dataset.v.replace(/ /g, '') : b.dataset.v; let ok = ui.state !== 'cannot-copy'; if (ok) try { await navigator.clipboard.writeText(v); } catch { const t = document.createElement('textarea'); t.value = v; document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); b.focus({ preventScroll: true }); }
+  document.querySelectorAll('.item.is-done').forEach(x => { x.classList.remove('is-done'); x.querySelector('.cp').innerHTML = `${ui.icon('copy', 'sm')}<span>Copy</span>`; });
+  if (!ok) { const r = document.createRange(); r.selectNodeContents(b.querySelector('.val').firstChild); getSelection().removeAllRanges(); getSelection().addRange(r); ui.toast('The browser did not allow copying. The number is marked: press Ctrl or Cmd and C.', { kind: 'bad' }); return; }
+  b.classList.add('is-done'); b.querySelector('.cp').innerHTML = `${ui.icon('check', 'sm')}<span>Copied</span>`; ui.say('Copied'); clearTimeout(timer); timer = setTimeout(() => { if (b.isConnected) { b.classList.remove('is-done'); b.querySelector('.cp').innerHTML = `${ui.icon('copy', 'sm')}<span>Copy</span>`; } }, 4000);
+}
+$('#list').onclick = e => { if (e.target.closest('#clear')) { $('#find').value = ''; draw(); $('#find').focus(); return; } const b = e.target.closest('.item'); if (b) copy(b); };
+$('#list').onkeydown = e => { const n = { ArrowDown: 1, ArrowUp: -1 }[e.key], all = [...document.querySelectorAll('.item')], i = all.indexOf(document.activeElement); if (!n || i < 0) return; e.preventDefault(); if (i + n < 0) $('#find').focus(); else all[Math.min(all.length - 1, i + n)].focus(); };
+$('#find').onkeydown = e => { if (e.key === 'ArrowDown') { e.preventDefault(); $('.item')?.focus(); } if (e.key === 'Enter') { const b = $('.item'); if (b && $('#find').value.trim()) copy(b); } if (e.key === 'Escape') { $('#find').value = ''; draw(); } };
+$('#find').oninput = draw; $('#tab').addEventListener('ui:change', e => { tab = e.detail.value; $('#find').value = ''; draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state; tab = s === 'people' || s === 'dates' ? s : 'cards'; $('#find').value = s === 'search' ? 'expired' : s === 'nothing-found' ? 'cheque' : ''; draw(); });
+</script>
+</body>
+</html>

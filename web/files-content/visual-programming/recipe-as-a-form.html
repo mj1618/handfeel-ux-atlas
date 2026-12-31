@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipe as a simple form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { margin: 0; }
+.app { min-height: 100%; display: grid; grid-template: auto minmax(0, 1fr) / minmax(300px, 380px) minmax(0, 1fr); background: var(--surface); }
+.bar { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-5); border-bottom: 1px solid var(--line); min-height: 52px; } .bar h1 { font-size: var(--fs-16); margin: 0 auto 0 0; min-width: 0; }
+form { display: grid; align-content: start; gap: var(--sp-5); padding: var(--sp-5); border-right: 1px solid var(--line); } .out { padding: var(--sp-5); background: var(--bg); display: grid; align-content: start; justify-items: center; gap: var(--sp-5); min-width: 0; } .out { grid-template-columns: minmax(0, 1fr); } .out > * { width: 100%; max-width: 720px; min-width: 0; }
+.pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); border: 0; margin: 0; padding: 0; } .pick legend { font-weight: var(--fw-medium); margin-bottom: 6px; padding: 0; } .pick label { position: relative; display: block; cursor: pointer; border-radius: var(--r-md); } .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .pick .pic { border: 1px solid var(--line-press); } .pick input:checked + .pic { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); } .pick input:focus-visible + .pic { outline: 2px solid var(--accent); outline-offset: 4px; }
+.pic { display: block; overflow: hidden; border-radius: var(--r-md); aspect-ratio: 4 / 3; background: var(--surface-2); } .pic svg { display: block; width: 100%; height: 100%; }
+.big { display: grid; gap: var(--sp-3); } .set { display: grid; gap: var(--sp-2); grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); } .set button { padding: 0; border: 0; background: none; border-radius: var(--r-md); cursor: pointer; } .set button[aria-pressed=true] .pic { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); } .set button:focus-visible, .old button:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.main > .pic { border-radius: var(--r-lg); max-height: calc(100vh - 330px); min-height: 220px; width: 100%; aspect-ratio: auto; height: min(calc(100vh - 330px), 540px); }
+.old { display: flex; gap: var(--sp-3); overflow-x: auto; margin: 0; padding: 6px; list-style: none; } .old button { display: grid; gap: 4px; width: 116px; padding: 0; border: 0; background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; border-radius: var(--r-md); } .old button[aria-current] .pic { box-shadow: 0 0 0 2px var(--accent); }
+.wait { display: grid; place-content: center; justify-items: center; gap: 12px; } .wait .ui-progress { width: 220px; } .send { display: grid; gap: 6px; } .send p { margin: 0; text-align: center; }
+.chain { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; } .chain li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: center; padding: 8px 0; } .chain li + li { border-top: 1px solid var(--line); } .chain .pic { display: grid; place-items: center; }
+@media (max-width: 860px) { .app { grid-template: none / minmax(0, 1fr); } form { border: 0; border-bottom: 1px solid var(--line); padding: var(--sp-4); order: 1; } .is-new form { order: 0; } .is-new .out { order: 1; } .out { padding: var(--sp-4); } .main > .pic { height: auto; aspect-ratio: 4 / 3; min-height: 0; } .bar { padding-inline: var(--sp-4); } .bar .w { display: none; } }
+@media (max-width: 860px) { .send { position: sticky; bottom: 0; background: var(--surface); padding: 10px 0; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="bar"><h1 class="ui-truncate">Lamp in a room</h1><button class="ui-btn" data-ui-dialog="how" aria-label="How it is made"><i data-ui-icon="layers"></i><span class="w">How it is made</span></button><button class="ui-btn" data-ui-dialog="fields" aria-label="Choose fields"><i data-ui-icon="edit"></i><span class="w">Choose fields</span></button></header>
+  <form id="form" novalidate>
+    <fieldset class="pick" data-field="photo"><legend>Photo</legend></fieldset>
+    <div class="ui-field" data-field="words"><label class="ui-label" for="words">Room</label><textarea class="ui-textarea" id="words" rows="3"></textarea><p class="ui-error" id="words-e" hidden><i data-ui-icon="alert sm"></i><span>Write what the room looks like, such as “blue wall, evening”</span></p></div>
+    <div class="ui-field" data-field="model"><label class="ui-label" for="model">Model</label><span class="ui-select"><select id="model"><option value="rooms">Rooms 3</option><option value="quick">Quick sketch</option></select></span></div>
+    <div class="ui-field" data-field="seed"><label class="ui-label" for="seed">Version</label><input class="ui-input ui-input--num" id="seed" type="number" min="1" max="999" value="2" style="max-width:110px"></div>
+    <div class="ui-field" data-field="count"><span class="ui-label" id="cl">Pictures</span><span class="ui-segment" id="count" role="group" aria-labelledby="cl" style="justify-self:start"><button type="button" data-value="1" aria-pressed="false">1</button><button type="button" data-value="2" aria-pressed="true">2</button><button type="button" data-value="4" aria-pressed="false">4</button></span></div>
+    <div class="send"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="go"></button><p class="ui-small ui-muted" id="time"></p></div>
+  </form>
+  <section class="out" id="out" aria-label="Result" aria-live="polite"></section>
+</main>
+<dialog class="ui-dialog" id="how"><div class="ui-dialog__head"><h2 class="ui-dialog__title">How it is made</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ol class="chain" id="chain"></ol></div></dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="fields"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Fields people see</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-choices" id="sw"></div></div></dialog>
+<script>
+{
+const $ = id => document.getElementById(id);
+// The pictures: a drawn product, and a drawn room that follows the words of the prompt
+const mix = (c, n, on = 'white') => `color-mix(in oklab, ${c} ${n}%, ${on})`;
+let shade = 'var(--c2)', base = 'var(--c1)';
+const lamp = (x = 0, y = 0, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-22 -58h44l14 34h-72z" fill="${mix(shade, 72)}"/><path d="M-22 -58h14l-6 34h-22z" fill="${mix(shade, 92, 'black')}"/><rect x="-3" y="-24" width="6" height="18" fill="${mix('black', 62)}"/><path d="M-17 -8q17 -9 34 0q9 26 -4 34h-26q-13 -8 -4 -34z" fill="${mix(base, 62)}"/><path d="M-17 -8q-9 26 4 34h7q-9 -14 -4 -37z" fill="${mix(base, 88, 'black')}"/></g>`;
+const photo = () => `<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="150" fill="${mix('black', 22)}"/><rect y="112" width="200" height="38" fill="${mix('black', 32)}"/><path d="M0 112h200" stroke="${mix('black', 42)}"/><rect x="12" y="66" width="34" height="46" fill="${mix('black', 40)}"/><rect x="160" y="84" width="30" height="28" fill="${mix('black', 36)}"/>${lamp(100, 92, 1)}</svg>`;
+const cutout = () => { let q = ''; for (let y = 0; y < 10; y++) for (let x = y % 2; x < 14; x += 2) q += `<rect x="${x * 15}" y="${y * 15}" width="15" height="15"/>`; return `<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="150" fill="white"/><g fill="${mix('black', 9)}">${q}</g>${lamp(100, 92, 1)}</svg>`; };
+const room = (words, seed = 1, fast = false) => {
+  const t = words.toLowerCase(), has = (...w) => w.some(x => t.includes(x)), dark = has('evening', 'night', 'dark');
+  const wallC = has('green') ? 'var(--good)' : has('blue') ? 'var(--c1)' : has('pink', 'red') ? 'var(--c2)' : has('white', 'plain') ? 'black' : 'var(--c4)', wall = mix(wallC, wallC === 'black' ? 5 : 34, dark ? mix('black', 62) : 'white'), wood = mix('var(--c4)', 58, mix('black', 46)), s = seed * 37 % 61;
+  const win = has('window', 'sun', 'morning', 'light') || (!dark && seed % 3 === 0), wx = 18 + s % 24;
+  return `<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="150" fill="${wall}"/><g${seed % 2 ? ' transform="translate(200 0) scale(-1 1)"' : ''}>
+  ${win ? `<rect x="${wx}" y="14" width="46" height="58" fill="${dark ? mix('var(--c1)', 70, 'black') : mix('var(--c1)', 16)}" stroke="white" stroke-width="4"/><path d="M${wx + 23} 14v58M${wx} 43h46" stroke="white" stroke-width="2.5"/>${dark ? '' : `<path d="M${wx + 50} 20L200 96v34L${wx + 50} 76z" fill="white" opacity=".28"/>`}` : `<rect x="${wx}" y="22" width="34" height="42" fill="white" stroke="${wood}" stroke-width="3"/><path d="M${wx + 6} 56l9 -14l7 8l5 -6l4 12z" fill="${mix(wallC, 60)}"/>`}
+  ${has('shelf', 'books', 'desk', 'study') ? `<rect x="132" y="42" width="60" height="4" fill="${wood}"/><path d="M138 42v-18h6v18zM146 42v-22h5v22zM153 42v-16h7v16zM166 42l7 -17l5 2l-6 15z" fill="${mix('var(--c1)', 55)}"/>` : ''}
+  <rect y="118" width="200" height="32" fill="${wood}"/><rect y="118" width="200" height="4" fill="${mix('white', 26, wood)}"/>
+  ${has('plant', 'green', 'leaf') || seed % 2 === 0 ? `<g transform="translate(${156 - s % 9} 118)"><path d="M-9 0l3 -18h14l3 18z" fill="${mix('var(--c2)', 45)}"/><path d="M1 -18q-20 -8 -18 -30q16 4 18 30q-2 -30 10 -36q10 14 -10 36q8 -18 24 -16q-4 16 -24 16z" fill="${mix('var(--good)', 82, 'white')}"/></g>` : `<g transform="translate(150 118)"><rect x="-14" y="-7" width="30" height="7" fill="${mix('var(--c1)', 62)}"/><rect x="-11" y="-13" width="25" height="6" fill="${mix('var(--c2)', 52)}"/></g>`}</g>
+  <ellipse cx="100" cy="121" rx="26" ry="4" fill="black" opacity=".18"/>${dark || has('warm', 'glow') ? `<ellipse cx="100" cy="66" rx="62" ry="48" fill="${mix('var(--c4)', 42)}" opacity=".2"/>` : ''}${lamp(100, 94, 1)}${fast ? `<g stroke="white" stroke-width=".5" opacity=".34"><path d="M0 9h200M0 19h200M0 29h200M0 39h200M0 49h200M0 59h200M0 69h200M0 79h200M0 89h200M0 99h200M0 109h200M0 119h200M0 129h200M0 139h200"/></g>` : ''}</svg>`; };
+const LAMPS = { terra: ['var(--c2)', 'var(--c1)', 'Orange and blue'], sun: ['var(--c4)', 'var(--c3)', 'Yellow and violet'], leaf: ['var(--good)', 'var(--c2)', 'Green and orange'] };
+const as = (k, f) => { [shade, base] = LAMPS[k]; const r = f(); [shade, base] = LAMPS.terra; return r; };
+const pic = (j, seed) => as(j.photo, () => room(j.words, seed, j.model === 'quick'));
+const FIELDS = [['photo', 'Photo', 'Photo'], ['words', 'Room', 'Description'], ['model', 'Model', 'Model'], ['seed', 'Version', 'Make a picture'], ['count', 'Number of pictures', 'Make a picture']];
+const on = { photo: true, words: true, model: false, seed: false, count: true };
+const v = { photo: 'terra', words: 'On a wooden desk, green wall, morning sun', model: 'rooms', seed: 2, count: 2 };
+document.querySelector('.pick').insertAdjacentHTML('beforeend', Object.entries(LAMPS).map(([k, l]) => `<label><input type="radio" name="photo" value="${k}" aria-label="${l[2]}"${k === v.photo ? ' checked' : ''}><span class="pic">${as(k, photo)}</span></label>`).join(''));
+$('words').value = v.words;
+let jobs = [], cur = 0, main = 0, busy = 0, id = 3, bad = false;
+const J = (n, at, o) => ({ id: n, at, ...v, ...o }), seeds = j => Array.from({ length: j.count }, (_, i) => j.seed + i);
+if (ui.state !== 'first-time') jobs = [J(2, '2:41 pm'), J(1, '2:36 pm', { words: 'Evening, blue wall, books', count: 1, seed: 5 }), J(0, '2:30 pm', { photo: 'sun', words: 'Plain white wall, a plant', count: 1, seed: 4 })];
+const fit = () => { document.querySelectorAll('[data-field]').forEach(f => { f.hidden = !on[f.dataset.field]; }); const n = +v.count; $('go').innerHTML = busy ? 'Stop' : `Make ${n === 1 ? 'a picture' : n + ' pictures'}`; $('go').className = `ui-btn ui-btn--lg ui-btn--block${busy ? '' : ' ui-btn--primary'}`; $('time').textContent = `About ${v.model === 'quick' ? 2 * n : 9 * n} seconds`; };
+const paint = () => { document.querySelector('.app').classList.toggle('is-new', !jobs.length && !busy);
+  const j = jobs[cur];
+  if (busy) { $('out').innerHTML = `<div class="big main"><div class="pic wait"><b>Making ${v.count === 1 ? 'your picture' : v.count + ' pictures'}</b><progress class="ui-progress" max="100" value="8" aria-label="Making the pictures" id="bar"></progress></div></div>${strip()}`; return; }
+  if (bad) { $('out').innerHTML = `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The model did not answer</p><p>Nothing was charged. What you wrote is still there.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>${strip()}`; return; }
+  if (!j) { $('out').innerHTML = `<div class="ui-empty"><i class="ui-icon"></i><h3>Your pictures appear here</h3><p>Pick a photo, say what the room looks like, and press Make 2 pictures.</p></div>`; $('out').querySelector('i').outerHTML = ui.art('box'); return; }
+  const s = seeds(j); main = Math.min(main, s.length - 1);
+  $('out').innerHTML = `<div class="big main"><span class="pic" role="img" aria-label="Lamp: ${ui.escape(j.words)}">${pic(j, s[main])}</span>${s.length > 1 ? `<div class="set" style="--n:4" role="group" aria-label="Pictures">${s.map((q, i) => `<button type="button" data-i="${i}" aria-pressed="${i === main}" aria-label="Picture ${i + 1}"><span class="pic">${pic(j, q)}</span></button>`).join('')}</div>` : ''}<div class="ui-row ui-row--wrap"><button class="ui-btn" id="save">${ui.icon('download')}Save picture</button>${cur ? '<button class="ui-btn" id="use">Use these settings</button>' : ''}</div></div>${strip()}`;
+};
+const strip = () => jobs.length > 1 ? `<div><h2 class="ui-heading">Earlier</h2><ul class="old">${jobs.map((j, i) => `<li><button type="button" data-job="${i}"${i === cur && !busy ? ' aria-current="true"' : ''}><span class="pic">${pic(j, j.seed)}</span>${j.at}</button></li>`).join('')}</ul></div>` : '';
+let t = 0;
+const make = () => { if (!v.words.trim()) { $('words').setAttribute('aria-invalid', 'true'); $('words-e').hidden = false; $('words').focus(); return; } bad = false; let p = 8; busy = 1; fit(); paint(); if (innerWidth <= 860) $('out').scrollIntoView({ block: 'start' }); const go = () => { p += 14; const b = $('bar'); if (b) b.value = p; if (p < 100) { t = setTimeout(go, 220); return; } busy = 0; id++; jobs.unshift(J(id, '2:' + (41 + id) + ' pm')); cur = 0; main = 0; if (!on.seed) v.seed = v.seed % 990 + v.count; fit(); paint(); ui.say('The pictures are ready'); }; t = setTimeout(go, 220); };
+$('form').addEventListener('submit', e => { e.preventDefault(); if (busy) { clearTimeout(t); busy = 0; fit(); paint(); ui.toast('Stopped'); } else make(); });
+$('form').addEventListener('input', e => { const x = e.target; if (x.name === 'photo') v.photo = x.value; else if (x.id === 'seed') v.seed = Math.min(999, Math.max(1, Math.round(+x.value) || 1)); else if (x.id === 'words' || x.id === 'model') v[x.id] = x.value; if (x.id === 'words' && x.value.trim()) { x.removeAttribute('aria-invalid'); $('words-e').hidden = true; } if (!busy) fit(); });
+$('count').addEventListener('ui:change', e => { v.count = +e.detail.value; if (!busy) fit(); });
+$('out').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.i) { main = +b.dataset.i; paint(); $('out').querySelector(`[data-i="${main}"]`).focus(); } else if (b.dataset.job) { if (busy) return; cur = +b.dataset.job; main = 0; bad = false; paint(); $('out').querySelector(`[data-job="${cur}"]`).focus(); } else if (b.id === 'save') ui.toast('Saved as lamp-in-a-room.png', { kind: 'good' }); else if (b.id === 'again') make(); else if (b.id === 'use') { const { photo, words, model, seed, count } = jobs[cur]; Object.assign(v, { photo, words, model, seed, count }); load(); ui.toast('The form has the settings of this picture'); $('words').focus(); } });
+const load = () => { document.querySelector(`[name=photo][value=${v.photo}]`).checked = true; $('words').value = v.words; $('model').value = v.model; $('seed').value = v.seed; document.querySelectorAll('#count button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.value === v.count)); fit(); };
+$('sw').innerHTML = FIELDS.map(([k, n, box]) => `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-k="${k}"${on[k] ? ' checked' : ''}><span class="ui-choice__text"><span>${n}</span><span class="ui-small ui-muted">From the box “${box}”</span></span></label>`).join('');
+$('sw').addEventListener('change', e => { on[e.target.dataset.k] = e.target.checked; fit(); });
+$('chain').innerHTML = [['Photo', 'The one you pick', photo], ['Cut out the product', 'Takes the background away', cutout], ['Make a picture', 'Puts the lamp into the room you describe', () => room('green, morning sun', 2)]].map(([a, b, f]) => `<li><span class="pic">${f()}</span><span class="ui-two ui-two--wrap"><b>${a}</b><small>${b}</small></span></li>`).join('');
+bad = ui.state === 'failed'; if (ui.state === 'running') busy = 1; fit(); paint(); if (busy) $('bar').value = 45; if (ui.state === 'choose-fields') addEventListener('load', () => ui.open('fields'));
+}
+</script>
+</body>
+</html>

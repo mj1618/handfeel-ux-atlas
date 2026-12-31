@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocol runner, step by step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html,body{height:100%}body{background:var(--surface);margin:0}
+.run{min-height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+.top{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);align-items:center;padding:var(--sp-4) var(--sp-8) var(--sp-3)}
+.top b{flex:1;min-width:0}
+.run>.dock{grid-row:2}.run>.mid{grid-row:3}.run>.foot{grid-row:4}
+.bar{display:flex;gap:3px;padding:0 var(--sp-8)}.bar i{flex:1;height:4px;border-radius:2px;background:var(--surface-2)}.bar i.d{background:var(--primary)}.bar i.n{background:color-mix(in oklab,var(--primary) 45%,var(--surface))}
+.dock{display:flex;flex-wrap:wrap;gap:var(--sp-2);padding:var(--sp-4) var(--sp-8) 0}
+.dock button{font-variant-numeric:tabular-nums}
+.dock .up{color:var(--bad);border-color:var(--bad)}
+.mid{width:100%;max-width:820px;margin:0 auto;padding:var(--sp-8);box-sizing:border-box;display:grid;align-content:center;gap:var(--sp-6)}
+.mid>*{min-width:0}
+.mid h1{margin:0;font-size:clamp(28px,4.4vw,44px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance;outline:none}
+.mid h1 em{font-style:normal;color:var(--accent);white-space:nowrap}
+.mid .sub{margin:0;font-size:var(--fs-20);line-height:1.45;color:var(--text-muted);text-wrap:pretty}
+.tubes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-3);max-width:620px}
+.tube{display:grid;gap:var(--sp-1);justify-items:center;border:1.5px solid var(--line-press);border-radius:var(--r-lg);background:none;color:var(--text);font:inherit;font-size:var(--fs-20);font-weight:var(--fw-strong);min-height:88px;padding:var(--sp-3) 0;cursor:pointer;align-content:center}
+.tube:hover{background:var(--wash-1)}.tube[aria-pressed=true]{background:var(--wash-accent);border-color:var(--accent);color:var(--accent)}
+.tube .ui-icon{width:24px;height:24px}
+.clock{display:flex;flex-wrap:wrap;gap:var(--sp-4) var(--sp-6);align-items:center}
+.clock output{font-size:clamp(64px,12vw,112px);line-height:1;font-weight:var(--fw-strong);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.clock.up output{color:var(--bad)}
+.vals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-3);max-width:620px}
+.vals label{display:grid;gap:var(--sp-1);font-size:var(--fs-14);color:var(--text-muted)}
+.note{margin:0;padding:var(--sp-3) var(--sp-4);background:var(--surface-2);border-radius:var(--r-md)}
+.foot{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:var(--sp-4) var(--sp-8);display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:var(--sp-3);align-items:center}
+.foot .ui-btn{min-height:56px;font-size:var(--fs-16);padding-inline:var(--sp-5)}
+.foot #next{justify-self:end;min-width:220px}
+.open{grid-column:1/-1;margin:0;color:var(--warn);font-weight:var(--fw-medium)}
+.sumt{width:100%;border-collapse:collapse}.sumt td{padding:var(--sp-2) 0;border-bottom:1px solid var(--line);vertical-align:top}.sumt td:last-child{text-align:right;white-space:nowrap;padding-left:var(--sp-4)}.sumt p{margin:0;color:var(--warn)}
+@media(max-width:640px){.top{padding:var(--sp-3) var(--sp-4)}.bar,.dock{padding-inline:var(--sp-4)}.mid{padding:var(--sp-5) var(--sp-4)}.tubes,.vals{grid-template-columns:repeat(3,minmax(0,1fr))}.mid .sub{font-size:var(--fs-16)}.foot{padding:var(--sp-3) var(--sp-4);grid-template-columns:auto minmax(0,1fr);gap:var(--sp-2)}.foot #next{grid-column:1/-1;grid-row:2;justify-self:stretch}.foot .ui-btn{min-height:48px}.foot #next{min-height:60px}.foot #noteb{justify-self:end}.open{grid-row:1}.foot:has(.open:not([hidden])) #next{grid-row:3}}
+</style>
+</head>
+<body>
+<div class="run">
+  <div><div class="top"><b>DNA from yeast</b><button class="ui-btn ui-btn--ghost" data-ui-dialog="all" id="cnt"></button></div><div class="bar" id="bar" aria-hidden="true"></div></div>
+  <div class="dock" id="dock"></div>
+  <main class="mid" id="mid"></main>
+  <footer class="foot" data-ui-foot id="foot"><p class="open" id="open" hidden role="alert"></p><button class="ui-btn" id="prev"><i data-ui-icon="arrow-left"></i>Back</button><button class="ui-btn" id="noteb" data-ui-dialog="note"><i data-ui-icon="edit"></i>Note</button><button class="ui-btn ui-btn--primary" id="next"></button></footer>
+</div>
+<dialog class="ui-dialog ui-dialog--sheet" id="all"><div class="ui-dialog__head"><h2 class="ui-dialog__title">All steps</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-list ui-list--flush" id="allb"></ul></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="note"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What went differently?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form id="nf" style="display:contents"><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="nt" id="ntl"></label><textarea class="ui-textarea" id="nt" autofocus placeholder="Tube 5 stayed in 3 minutes longer"></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save note</button></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id),E=ui.escape;
+const S=[{h:'Label <em>6 tubes</em>',s:'1 to 6, on the lid and on the side.'},{h:'Set the heat block to <em>65 °C</em>',s:'It needs about 8 minutes to warm up.'},{h:'Add <em>200 µL</em> lysis buffer to each tube',s:'New tip for every tube.',tubes:1},{h:'Heat the tubes at <em>65 °C</em>',s:'Turn them over once, halfway.',min:10},{h:'Add <em>500 µL</em> cold wash buffer to each tube',s:'From the fridge, top shelf.',tubes:1},{h:'Spin at <em>12,000 g</em>',s:'Balance the rotor: tubes face each other.',min:2},{h:'Pour off the liquid',s:'Keep the white pellet at the bottom. The DNA is in it.'},{h:'Add <em>50 µL</em> water to each tube',s:'Pipette up and down until the pellet is gone.',tubes:1},{h:'Measure each tube',s:'DNA in ng/µL, from the plate reader.',vals:1}];
+let at=0,done=[],tick={},val={},notes={},tm={},warned=false,fin=false;
+const plain=h=>h.replace(/<[^>]+>/g,''),fmt=s=>{const a=Math.abs(Math.round(s));return Math.floor(a/60)+':'+String(a%60).padStart(2,'0')};
+const left=i=>{const t=tm[i];return t.end?(t.end-Date.now())/1000:t.left};
+function beep(){try{const c=new AudioContext();[0,.3,.6].forEach(d=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(c.destination);o.start(c.currentTime+d);o.stop(c.currentTime+d+.15)})}catch{}navigator.vibrate?.([200,100,200])}
+function open(i){const s=S[i];if(s.tubes)return [1,2,3,4,5,6].filter(t=>!(tick[i]||[]).includes(t));if(s.vals)return [1,2,3,4,5,6].filter(t=>!(val[t]||'').trim());return []}
+function draw(focus){
+  const s=S[at];$('foot').hidden=fin;$('cnt').textContent=fin?'All steps':`Step ${at+1} of ${S.length}`;$('bar').innerHTML=S.map((_,i)=>`<i class="${fin||done[i]?'d':i===at?'n':''}"></i>`).join('');$('open').hidden=true;warned=false;
+  if(fin){const nn=Object.keys(notes).length;$('mid').innerHTML=`<h1 tabindex="-1" id="h">Finished in 48 minutes</h1><p class="sub">${nn?nn+(nn===1?' note':' notes')+' on the way. ':'Everything as written. '}Put it in your notebook with times, readings and notes.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--xl" id="put">Put in notebook</button><button class="ui-btn ui-btn--xl" id="re">Go back in</button></div><table class="sumt"><caption class="ui-sr">Steps as they were done</caption><tbody>${S.map((x,i)=>`<tr><td>${plain(x.h)}${notes[i]?`<p>${E(notes[i])}</p>`:''}${done[i]?.miss?`<p>Not ticked: tube ${done[i].miss}</p>`:''}</td><td class="ui-num ui-muted">${done[i]?.at||''}</td></tr>`).join('')}</tbody></table><p class="ui-small ui-muted" style="margin:0">Example method with invented amounts. Not for use in a lab.</p>`;
+    $('put').onclick=e=>{const b=e.currentTarget;b.className='ui-btn ui-btn--done ui-btn--xl';b.setAttribute('aria-disabled','true');b.innerHTML=ui.icon('check')+'In EXP-0142'};$('re').onclick=()=>{fin=false;at=S.length-1;draw(1)};dock();if(focus)$('h').focus();return}
+  $('mid').innerHTML=`<h1 tabindex="-1" id="h">${s.h}</h1><p class="sub">${s.s}</p>`+(s.tubes?`<div class="tubes" role="group" aria-label="Tick each tube when it is done">${[1,2,3,4,5,6].map(t=>`<button class="tube" data-t="${t}" aria-label="Tube ${t}"></button>`).join('')}</div>`:'')+(s.min?`<div class="clock" id="clock"><output id="o" aria-live="off"></output><div class="ui-row ui-row--wrap" id="cb"></div></div>`:'')+(s.vals?`<div class="vals">${[1,2,3,4,5,6].map(t=>`<label>Tube ${t}<input class="ui-input ui-input--xl ui-input--num" inputmode="decimal" autocomplete="off" data-v="${t}" value="${E(val[t]||'')}"></label>`).join('')}</div>`:'')+(notes[at]?`<p class="note">${E(notes[at])}</p>`:'')+(at===0?'<p class="ui-small ui-muted" style="margin:0">Example method with invented amounts. Not for use in a lab.</p>':'');
+  if(s.tubes)tubes();if(s.min)clock(true);$('prev').disabled=at===0;nextText();dock();if(focus){$('h').focus();scrollTo(0,0)}}
+function tubes(){document.querySelectorAll('.tube').forEach(b=>{const on=(tick[at]||[]).includes(+b.dataset.t);b.setAttribute('aria-pressed',on);b.innerHTML=(on?ui.icon('check'):'')+`<span>${b.dataset.t}</span>`})}
+function nextText(){const s=S[at],r=s.min&&tm[at]?.end&&left(at)>0;$('next').innerHTML=at===S.length-1?'Finish':r?'Next, timer keeps running':'Done, next step'}
+function clock(btn){const o=$('o');if(!o)return;const t=tm[at],l=t?left(at):S[at].min*60,up=t&&l<=0;o.textContent=(up?'+':'')+fmt(up?l:Math.ceil(l));$('clock').classList.toggle('up',!!up);
+  const k=!t?'new':up?'up':t.end?'run':'pause';if(btn||$('cb').dataset.k!==k){$('cb').dataset.k=k;$('cb').innerHTML={new:`<button class="ui-btn ui-btn--xl" data-c="start">${ui.icon('play')}Start ${S[at].min} minutes</button>`,run:`<button class="ui-btn ui-btn--xl" data-c="pause">${ui.icon('pause')}Pause</button><button class="ui-btn ui-btn--xl" data-c="more">1 minute more</button>`,pause:`<button class="ui-btn ui-btn--xl" data-c="start">${ui.icon('play')}Go on</button><button class="ui-btn ui-btn--xl" data-c="reset">Start again</button>`,up:`<b style="font-size:var(--fs-20)">Time is up</b><button class="ui-btn ui-btn--xl" data-c="more">1 minute more</button>`}[k];nextText()}}
+function dock(){const L=Object.keys(tm).filter(i=>(tm[i].end)&&!tm[i].seen&&(+i!==at||fin));const key=L.map(i=>i+(left(i)<=0)).join();if($('dock').dataset.k!==key){$('dock').dataset.k=key;$('dock').innerHTML=L.map(i=>`<button class="ui-btn ${left(i)<=0?'up':''}" data-go="${i}">${ui.icon('clock')}<span></span></button>`).join('')}$('dock').hidden=!L.length;L.forEach((i,n)=>$('dock').children[n].querySelector('span').textContent=left(i)<=0?`Step ${+i+1}: time is up`:`Step ${+i+1}: ${fmt(Math.ceil(left(i)))} left`)}
+setInterval(()=>{for(const i in tm)if(tm[i].end&&left(i)<=0&&!tm[i].rang){tm[i].rang=1;beep();ui.say(`Step ${+i+1}: time is up`)}clock();dock()},250);
+$('mid').addEventListener('click',e=>{const t=e.target.closest('[data-t]'),c=e.target.closest('[data-c]');if(t)toggle(+t.dataset.t);if(c)act(c.dataset.c)});
+function act(c){const t=tm[at];if(c==='start')tm[at]={end:Date.now()+(t?t.left:S[at].min*60)*1000};if(c==='pause')tm[at]={left:left(at)};if(c==='more')tm[at]={end:Math.max(t.end,Date.now())+60000};if(c==='reset')delete tm[at];clock(true);$('cb').querySelector('button')?.focus();try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}}
+function toggle(n){const a=tick[at]||(tick[at]=[]);a.includes(n)?a.splice(a.indexOf(n),1):a.push(n);tubes();$('open').hidden=true;warned=false;$('next').textContent!=='Go on anyway'||nextText()}
+$('mid').addEventListener('input',e=>{if(e.target.dataset.v){val[e.target.dataset.v]=e.target.value;$('open').hidden=true;if(warned){warned=false;nextText()}}});
+function next(){const o=open(at);if(o.length&&!warned){warned=true;$('open').hidden=false;$('open').textContent=`${o.length>1?'Tubes':'Tube'} ${o.join(', ')} ${S[at].vals?(o.length>1?'have no reading yet':'has no reading yet'):o.length>1?'are not ticked yet':'is not ticked yet'}.`;$('next').textContent='Go on anyway';ui.settle($('next'));return}
+  done[at]={at:done[at]?.at||['9:04','9:06','9:15','9:27','9:33','9:37','9:39','9:44','9:52'][at]+' am',miss:o.join(', ')};if(tm[at]&&left(at)<=0)tm[at].seen=1;if(at===S.length-1)fin=true;else at++;draw(1);ui.settle($('foot'),350)}
+$('next').onclick=next;$('prev').onclick=()=>{if(at){at--;draw(1)}};
+$('dock').onclick=e=>{const b=e.target.closest('[data-go]');if(b){fin=false;at=+b.dataset.go;draw(1)}};
+document.addEventListener('keydown',e=>{if(fin||document.querySelector('dialog[open]')||e.target.matches('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowRight'){e.preventDefault();if(!e.repeat)next()}else if(e.key==='ArrowLeft'){e.preventDefault();$('prev').click()}else if(S[at].tubes&&/^[1-6]$/.test(e.key))toggle(+e.key)});
+$('all').addEventListener('ui:open',()=>{$('allb').innerHTML=S.map((s,i)=>`<li><button class="ui-list__row ui-list__row--link" style="width:100%;background:none;border-width:0 0 1px;font:inherit;text-align:left" data-j="${i}" ${i===at&&!fin?'aria-current="true"':''}><span class="ui-num ui-muted" style="width:20px">${i+1}</span><span class="ui-list__main">${plain(s.h)}</span>${done[i]?`<span class="ui-small ui-muted ui-num">${done[i].at}</span>${ui.icon('check','sm')}`:''}</button></li>`).join('')});
+$('allb').onclick=e=>{const b=e.target.closest('[data-j]');if(b){at=+b.dataset.j;fin=false;ui.close('all');draw();setTimeout(()=>$('h').focus(),50)}};
+$('note').addEventListener('ui:open',()=>{$('ntl').textContent='Step '+(at+1)+': '+plain(S[at].h);$('nt').value=notes[at]||''});
+$('nf').onsubmit=e=>{e.preventDefault();const v=$('nt').value.trim();if(v)notes[at]=v;else delete notes[at];ui.close('note');draw();ui.say('Note saved')};
+document.addEventListener('ui:state',()=>{const s=ui.state;tick={2:[1,2,3]};val={};notes={};tm={};fin=false;done=[];const to=n=>{at=n;for(let i=0;i<n;i++){done[i]={at:['9:04','9:06','9:15','9:27','9:33','9:37','9:39','9:44','9:52'][i]+' am'};if(S[i].tubes)tick[i]=[1,2,3,4,5,6]}};
+  if(s==='timer'){to(3);tm[3]={end:Date.now()+252e3}}else if(s==='time-up'){to(4);tm[3]={end:Date.now()-41e3,rang:1};notes[3]='Tube 5 stayed in 3 minutes longer'}else if(s==='finished'){to(9);at=8;done[8]={at:'9:52 am'};fin=true;val={1:'68.4',2:'64.9',3:'70.2',4:'55.1',5:'51.6',6:'56.3'};notes[3]='Tube 5 stayed in 3 minutes longer'}else if(s==='start')at=0;else to(2);if(s!=='timer'&&s!=='time-up'&&s!=='finished'&&s!=='start')tick[2]=[1,2,3];draw()});
+</script>
+</body>
+</html>

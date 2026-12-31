@@ -74,3 +74,4 @@ The bays come first, two in a row, then the goods. No dragging: Move in and Move
 
 - [Stock on hold: release, rework or destroy](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/stock-on-hold.md): Held goods with the reason and who decides. Split the amount between four outcomes.
 - [Scan to set a status](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/state-first-then-scan.md) in Stock and receiving: Choose a state or a place once; every scan then changes one item at once.
+- Alternative to [Chemicals by cabinet](https://mj1618.github.io/handfeel-ux-atlas/index/types/chemicals-and-safety-sheets/chemicals-by-cabinet.md) in Chemicals: stock, labels and safety sheets: The cabinets are drawn with their bottles; a search lights one up, a wrong place turns red.

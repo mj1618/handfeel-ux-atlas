@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote widget for the home screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px 16px 40px; background: var(--bg); } .set { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 48px; align-items: start; }
+  .phone { position: relative; height: 680px; border-radius: 44px; border: 10px solid var(--strong); overflow: hidden; padding: 20px 18px; color: var(--w); background: linear-gradient(160deg, var(--w1), var(--w2)); } .clock { text-align: center; font-weight: var(--fw-strong); font-size: var(--fs-14); font-variant-numeric: tabular-nums; margin: 0 0 18px; }
+  .home { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 14px; } .wid { position: relative; overflow: hidden; border-radius: 20px; background: var(--surface); color: var(--ink); padding: 14px; display: grid; align-content: center; grid-column: span 4; aspect-ratio: 2.1; } .wid.is-small { grid-column: span 2; aspect-ratio: 1; } .wid.is-large { aspect-ratio: 1; padding: 22px; }
+  .scene { position: absolute; inset: 0; width: 100%; height: 100%; } .wid div { position: relative; } .wid p { margin: 0; font: var(--fw-medium) 1.15rem/1.28 var(--font-display); text-wrap: balance; } .wid.is-small p { font-size: .95rem; line-height: 1.25; } .wid.is-large p { font-size: 1.7rem; } .wid small { display: block; margin-top: 6px; font-size: var(--fs-12); }
+  .app { display: grid; justify-items: center; gap: 4px; font-size: var(--fs-12); } .app i, .app svg { width: 24px; height: 24px; } .app span { display: grid; place-items: center; width: 100%; max-width: 58px; aspect-ratio: 1; border-radius: 15px; background: var(--glass); }
+  .lock { text-align: center; padding-top: 24px; } .lock .big { font: 600 4.6rem/1 var(--font-ui); font-variant-numeric: tabular-nums; margin: 4px 0 18px; } .lock .line { display: inline-block; max-width: 100%; border-radius: 14px; background: var(--glass); padding: 10px 14px; font: var(--fw-medium) var(--fs-14)/1.35 var(--font-ui); text-align: start; } .lock .line small { display: block; font-size: var(--fs-12); }
+  .form { display: grid; gap: 24px; } .form h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); margin: 0; } .swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .swatch { position: relative; height: 56px; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; background: var(--surface); cursor: pointer; padding: 0; color: var(--ink); font: var(--fw-medium) var(--fs-13)/1 var(--font-ui); } .swatch span { position: relative; } .swatch[aria-pressed="true"] { outline: 3px solid var(--primary); outline-offset: 1px; } .swatch:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .grp { border: 0; margin: 0; padding: 0; min-width: 0; } .grp > legend, .grp > .lg { font: var(--fw-medium) var(--fs-14)/1.4 var(--font-ui); margin: 0 0 8px; padding: 0; } .form .ui-segment { display: flex; } .form .ui-segment button { flex: 1; min-width: 0; padding-inline: 6px; } .when { display: flex; flex-wrap: wrap; gap: 8px; } .steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+  @media (max-width: 859px) { .set { grid-template-columns: minmax(0, 1fr); gap: 24px; max-width: 480px; } .phone { height: 430px; border-width: 0; border-radius: 24px; padding: 14px 18px; } .phone.is-tall { height: 480px; } body { padding: 16px; background: var(--surface); } }
+</style>
+</head>
+<body>
+<main class="set">
+  <div class="phone" id="phone" role="img" aria-live="off"></div>
+  <form class="form" id="form"><h1>Quote widget</h1>
+    <div class="grp" role="group" aria-labelledby="l1"><p class="lg" id="l1">Size</p><span class="ui-segment" id="size"><button type="button" data-value="small" aria-pressed="false">Small</button><button type="button" data-value="medium" aria-pressed="true">Medium</button><button type="button" data-value="large" aria-pressed="false">Large</button><button type="button" data-value="lock" aria-pressed="false">Lock screen</button></span></div>
+    <div class="grp" role="group" aria-labelledby="l2"><p class="lg" id="l2">Shows</p><span class="ui-segment" id="kind"><button type="button" data-value="quote" aria-pressed="true">Quotes</button><button type="button" data-value="line" aria-pressed="false">Affirmations</button></span></div>
+    <div class="grp" role="group" aria-labelledby="l3" id="bg"><p class="lg" id="l3">Background</p><div class="swatches" id="swatches"></div></div>
+    <div class="ui-field"><label class="ui-label" for="when">New one</label><span class="ui-select"><select id="when"><option value="7">Every day at 7:00</option><option value="9">Every day at 9:00</option><option value="3">Morning, noon and evening</option></select></span></div>
+    <div><button class="ui-btn ui-btn--primary ui-btn--lg" type="submit">Save widget</button></div>
+  </form>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="how"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Put it on your home screen</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ol class="steps" id="steps"></ol></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<script>
+/* Newest first: today, yesterday, and so on. Every quote was looked up in the book it names. */
+const QUOTES = [["Isn’t it nice to think that tomorrow is a new day with no mistakes in it yet?", 'L. M. Montgomery', 'Anne of Green Gables, 1908'], ["I’m not afraid of storms, for I’m learning how to sail my ship.", 'Louisa May Alcott', 'Little Women, 1868'], ['What do we live for, if it is not to make life less difficult to each other?', 'George Eliot', 'Middlemarch, 1871'], ['Things do not change; we change.', 'Henry David Thoreau', 'Walden, 1854'], ['There is nothing I would not do for those who are really my friends.', 'Jane Austen', 'Northanger Abbey, 1817'], ['Nothing great was ever achieved without enthusiasm.', 'Ralph Waldo Emerson', 'Circles, 1841'], ['I would always rather be happy than dignified.', 'Charlotte Brontë', 'Jane Eyre, 1847']];
+const LINES = ['I can do one thing at a time, and that is enough.', 'I am allowed to rest before I am tired.', 'I can ask for help and still be good at this.', 'I do not have to answer everything today.', 'I have got through hard days before.', 'I can change my mind when I learn something new.', 'What I did today counts, even if it was small.'];
+const pick = (kind, i) => kind === 'line' ? [LINES[i], '', ''] : QUOTES[i];
+/* Backgrounds are drawn. Each is light or dark all over, so the words can stand anywhere on it: ink says which. */
+const L = 'oklch(0.24 0.03 260)', W = 'oklch(0.99 0.005 90)', BACK = {
+  dawn: ['Dawn', L, [['r', 'oklch(0.93 0.05 70)'], ['c', 600, 330, 150, 'oklch(0.96 0.06 90)'], ['p', 'M0 360C160 310 300 350 460 340S700 300 800 330V500H0z', 'oklch(0.88 0.07 45)'], ['p', 'M0 420C200 380 360 430 540 405S720 390 800 400V500H0z', 'oklch(0.82 0.08 30)']]],
+  hills: ['Hills', L, [['r', 'oklch(0.95 0.03 210)'], ['p', 'M0 330C120 250 230 260 340 320S600 250 800 300V500H0z', 'oklch(0.88 0.05 170)'], ['p', 'M0 400C180 320 300 400 460 370S700 340 800 390V500H0z', 'oklch(0.82 0.08 155)'], ['p', 'M0 450C200 410 420 470 800 430V500H0z', 'oklch(0.76 0.1 150)']]],
+  sea: ['Sea', W, [['r', 'oklch(0.44 0.08 235)'], ['p', 'M0 330C70 310 130 310 200 330S330 350 400 330 530 310 600 330 730 350 800 330V500H0z', 'oklch(0.39 0.085 238)'], ['p', 'M0 390C70 370 130 370 200 390S330 410 400 390 530 370 600 390 730 410 800 390V500H0z', 'oklch(0.34 0.08 242)'], ['p', 'M0 445C70 425 130 425 200 445S330 465 400 445 530 425 600 445 730 465 800 445V500H0z', 'oklch(0.29 0.07 246)']]],
+  night: ['Night', W, [['r', 'oklch(0.27 0.05 275)'], ['c', 680, 90, 34, 'oklch(0.5 0.04 90)'], ['s', 'oklch(0.52 0.03 275)'], ['p', 'M0 440L120 370 230 430 360 350 520 440 640 390 800 450V500H0z', 'oklch(0.21 0.04 275)']]],
+  leaves: ['Leaves', L, [['r', 'oklch(0.94 0.035 130)'], ['p', 'M-20 520C10 390 90 330 220 320 200 440 110 510-20 520zM820 -20C800 100 720 160 590 170 610 60 690-10 820-20z', 'oklch(0.84 0.09 140)'], ['p', 'M90 540C100 450 170 390 290 390 270 480 190 540 90 540zM720 -30C710 40 650 90 540 90 560 10 630-30 720-30z', 'oklch(0.78 0.1 145)']]],
+  clay: ['Clay', W, [['r', 'oklch(0.43 0.09 38)'], ['c', 130, 470, 210, 'oklch(0.38 0.085 35)'], ['c', 720, 40, 170, 'oklch(0.47 0.095 42)']]],
+  plain: ['Plain', '', []] };
+const drawn = (id) => { const b = BACK[id]; return `<svg class="scene" viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${b[2].map(([k, ...a]) => k === 'r' ? `<rect width="800" height="500" fill="${a[0]}"/>` : k === 'c' ? `<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="${a[3]}"/>` : k === 's' ? `<g fill="${a[0]}">${[[90, 80], [210, 40], [330, 110], [470, 50], [560, 130], [150, 190], [740, 210], [420, 220], [60, 290], [640, 270]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 + 1.5}"/>`).join('')}</g>` : `<path d="${a[0]}" fill="${a[1]}"/>`).join('')}</svg>`; };
+const ink = (id) => BACK[id][1] || 'var(--text)';
+const $ = (s) => document.querySelector(s), today = ui.date.today(); let size = 'medium', kind = 'quote', back = 'hills';
+[['--w', 'oklch(0.99 0.005 90)'], ['--w1', 'oklch(0.42 0.07 250)'], ['--w2', 'oklch(0.3 0.06 285)'], ['--glass', 'oklch(0.52 0.05 260)']].forEach(([k, v]) => $('#phone').style.setProperty(k, v));
+/* A widget cannot scroll. The small one takes the newest entry that fits it in full, instead of cutting one off. */
+const FITS = { small: 60, medium: 110, large: 300, lock: 80 }, entry = () => { for (let i = 0; i < 7; i++) { const e = pick(kind, i); if (e[0].length <= FITS[size]) return e; } return pick(kind, 0); };
+const app = (i, n) => `<div class="app"><span><i data-ui-icon="${i}"></i></span>${n}</div>`, APPS = [['mail', 'Mail'], ['calendar', 'Calendar'], ['image', 'Photos'], ['map-pin', 'Maps'], ['clock', 'Clock'], ['chat', 'Chat'], ['list-check', 'Tasks'], ['settings', 'Settings']];
+function draw() {
+  const [q, who] = entry(), said = who ? `“${q}”` : q, p = $('#phone'), n = size === 'large' ? 4 : size === 'medium' ? 8 : 4; p.classList.toggle('is-tall', size === 'large');
+  p.innerHTML = size === 'lock' ? `<div class="lock"><div>${ui.date.DAYS[today.getDay()]} ${today.getDate()} ${ui.date.MONTHS[today.getMonth()]}</div><p class="big">7:24</p><div class="line">${said}${who ? `<small>${who}</small>` : ''}</div></div>` : `<p class="clock">7:24</p><div class="home"><div class="wid is-${size}" style="--ink:${ink(back)}">${drawn(back)}<div><p>${said}</p>${who ? `<small>${who}</small>` : ''}</div></div>${APPS.slice(0, n).map(([i, t]) => app(i, t)).join('')}</div>`;
+  p.setAttribute('aria-label', `Preview, ${size === 'lock' ? 'lock screen' : `${size} widget`}: ${said} ${who}`); $('#bg').hidden = size === 'lock';
+  $('#swatches').innerHTML = Object.entries(BACK).map(([id, [t]]) => `<button type="button" class="swatch" data-id="${id}" aria-pressed="${id === back}" style="--ink:${ink(id)}">${drawn(id)}<span>${t}</span></button>`).join('');
+}
+$('#size').addEventListener('ui:change', (e) => { size = e.detail.value; draw(); }); $('#kind').addEventListener('ui:change', (e) => { kind = e.detail.value; draw(); }); $('#swatches').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; back = b.dataset.id; draw(); $(`#swatches [data-id="${back}"]`).focus(); };
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); $('#steps').innerHTML = (size === 'lock' ? ['Hold the lock screen until Customise appears.', 'Press Add widgets and choose Daily quote.', 'Press Done.'] : ['Hold an empty place on your home screen until the icons shake.', 'Press Edit, then Add widget, and find Daily quote.', `Choose ${size[0].toUpperCase() + size.slice(1)} and press Add widget.`]).map((t) => `<li>${t}</li>`).join(''); ui.open('how', e.submitter); });
+const start = { small: 'small', large: 'large', 'lock-screen': 'lock' }[ui.state]; if (start) { size = start; back = start === 'large' ? 'dawn' : 'sea'; document.querySelectorAll('#size button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === size)); } draw(); if (ui.state === 'how-to-add') queueMicrotask(() => $('#form').requestSubmit());
+</script>
+</body>
+</html>

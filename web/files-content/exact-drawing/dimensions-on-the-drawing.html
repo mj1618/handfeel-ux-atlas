@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart dimension: type the size on the drawing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; }
+  .ed__top { border-bottom: 1px solid var(--line); } .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot { border-top: 1px solid var(--line); min-height: 64px; flex-wrap: wrap; column-gap: 16px; } .ed__foot > p { flex: 1 1 260px; margin: 0; min-width: 0; }
+  .ed__foot > p.is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .stage { position: relative; overflow: hidden; height: 560px; background: var(--surface); }
+  .art { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dotgrid { fill: var(--line-press); } .body { fill: color-mix(in oklab, var(--text) 6%, transparent); stroke: none; }
+  .edge { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; } .edge.is-on { stroke: var(--primary); stroke-width: 4.5; } .edge.is-near { stroke: var(--primary); }
+  .dim { fill: none; stroke: var(--text-muted); stroke-width: 1; } .dim.is-on { stroke: var(--primary); stroke-width: 1.5; } .guide { fill: none; stroke: var(--primary); stroke-width: 1.5; stroke-dasharray: 5 5; }
+  .grip { fill: var(--surface); stroke: var(--primary); stroke-width: 2; } .grip.is-on { fill: var(--primary); }
+  .num { position: absolute; transform: translate(-50%, -50%); border: 0; background: var(--surface); color: var(--text); font: var(--fw-medium) var(--fs-14)/1 var(--font-ui); font-variant-numeric: tabular-nums; padding: 6px 8px; border-radius: var(--r-sm); cursor: pointer; white-space: nowrap; }
+  .num:hover { background: var(--wash-2); } .num:focus-visible { outline: 2px solid var(--accent); }
+  .ask { position: absolute; transform: translate(-50%, -50%); z-index: 2; margin: 0; } .ask .ui-control { width: 124px; box-shadow: var(--shadow); background: var(--surface); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } }
+  @media (max-width: 639px) { .stage { height: 460px; } .ed__foot > p { flex-basis: 100%; min-height: 40px; } .num { min-width: 44px; min-height: 44px; background: transparent; padding: 0 4px; } .num span { background: var(--surface); padding: 4px; border-radius: var(--r-sm); } }
+  .hole { fill: var(--surface); stroke: var(--text); stroke-width: 2.5; } .hole.is-on { stroke: var(--primary); stroke-width: 4.5; } .hole.is-near { stroke: var(--primary); }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Kitchen worktop</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+  </header>
+  <div class="stage" id="stage"><svg class="art" id="art" role="img" aria-label="Outline of an L-shaped worktop with a round sink. Its sizes follow as buttons."></svg><div id="nums"></div>
+    <form class="ask" id="ask" hidden><div class="ui-control"><span class="ui-control__affix" id="mark" hidden>⌀</span><input class="ui-input ui-input--num" id="len" autocomplete="off" enterkeyhint="done" aria-label="Length" aria-describedby="hint"><span class="ui-control__affix">mm</span></div></form></div>
+  <footer class="ed__foot" data-ui-foot><p class="ui-small" id="hint"></p>
+    <span class="ui-row" id="which" hidden><span class="ui-small ui-muted">Change the</span><span class="ui-segment" role="group" aria-label="Which size gives way" id="give"></span></span></footer>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), art = $('#art'), stage = $('#stage'), hint = $('#hint'), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), pt = (x, y) => ({ x, y });
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, finger = matchMedia('(pointer: coarse)').matches, copy = (o) => JSON.parse(JSON.stringify(o));
+/* The view: millimetres to pixels. Lettering and line widths stay in pixels, so they never shrink with the drawing. */
+let V = { s: 1, ox: 0, oy: 0, w: 0, h: 0 }, hist = [], ahead = [];
+const X = (x) => Math.round((V.ox + x * V.s) * 10) / 10, Y = (y) => Math.round((V.oy + y * V.s) * 10) / 10, world = (e) => { const r = art.getBoundingClientRect(); return pt((e.clientX - r.left - V.ox) / V.s, (e.clientY - r.top - V.oy) / V.s); };
+const reach = (e, far = 1) => (e?.pointerType === 'touch' ? 24 : 12) * far / V.s, small = () => stage.clientWidth < 600;
+function fit(x0, y0, x1, y1, padX, padY) { const w = stage.clientWidth, h = stage.clientHeight; if (!w) return; const s = Math.min((w - 2 * padX) / (x1 - x0), (h - 2 * padY) / (y1 - y0)); V = { s, w, h, ox: (w - (x1 - x0) * s) / 2 - x0 * s, oy: (h - (y1 - y0) * s) / 2 - y0 * s }; art.setAttribute('viewBox', `0 0 ${w} ${h}`); }
+const seg = (a, b, c = 'edge') => `<line class="${c}" x1="${X(a.x)}" y1="${Y(a.y)}" x2="${X(b.x)}" y2="${Y(b.y)}"/>`, dots = () => `<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle class="dotgrid" cx="10" cy="10" r=".8"/></pattern></defs><rect width="${V.w}" height="${V.h}" fill="url(#dots)"/>`;
+const near = (q, a, b) => { const l = (b.x - a.x) ** 2 + (b.y - a.y) ** 2, t = l ? clamp(((q.x - a.x) * (b.x - a.x) + (q.y - a.y) * (b.y - a.y)) / l, 0, 1) : 0, at = pt(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t); return { d: dist(q, at), t, at }; };
+const say = (text, bad) => { hint.textContent = text; hint.classList.toggle('is-bad', !!bad); if (bad) ui.say(text); };
+const keep = () => { hist.push(snap()); ahead = []; }, travel = (from, to) => { if (!from.length) return; to.push(snap()); load(from.pop()); draw(); help(); };
+$('#undo').onclick = () => travel(hist, ahead); $('#redo').onclick = () => travel(ahead, hist); const bars = () => { $('#undo').disabled = !hist.length; $('#redo').disabled = !ahead.length; };
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, arrow = (e) => !e.metaKey && !e.ctrlKey && ARROWS[e.key];
+/* A size may be a sum, and may say its unit: 2400 / 2, 2.6 m, 62 cm. The answer is in millimetres. */
+function size(text) { const s = String(text).toLowerCase().replace(/,/g, '.').replace(/(\d+(?:\.\d+)?)\s*(mm|cm|m)\b/g, (_, n, u) => `(${n}*${{ mm: 1, cm: 10, m: 1000 }[u]})`).replace(/×/g, '*').replace(/÷/g, '/').replace(/\s/g, ''); let i = 0; const atom = () => { if (s[i] === '-') { i++; return -atom(); } if (s[i] === '(') { i++; const v = sum(); if (s[i++] !== ')') throw 0; return v; } const m = /^\d*\.?\d+/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return +m[0]; }, times = () => { let v = atom(); while (s[i] === '*' || s[i] === '/') v = s[i++] === '*' ? v * atom() : v / atom(); return v; }, sum = () => { let v = times(); while (s[i] === '+' || s[i] === '-') v = s[i++] === '+' ? v + times() : v - times(); return v; }; try { const v = sum(); return i === s.length && isFinite(v) ? Math.round(v * 10) / 10 : NaN; } catch { return NaN; } }
+
+/* All sizes that somebody set. Everything else on the drawing follows from them. */
+let p = { W: 2600, H: 1800, A: 620, B: 620, D: 420, sx: 1500, sy: 310 }, show = { ...p }, sel = 'W', open = true, nearId = null, give = 0, anim = 0;
+const snap = () => copy({ p, sel }), load = (s) => { ({ p, sel } = s); open = false; run(); };
+/* id: [name, from, to, across or down, where the size line stands: a place in mm and a shift in px] */
+const DIMS = () => { const q = show, f = small() ? 34 : 44; return {
+  W: ['Long side', 0, q.W, 'h', 0, -f], A: ['Depth at the right', 0, q.A, 'v', q.W, f], H: ['Short side', 0, q.H, 'v', 0, -f], B: ['Depth at the bottom', 0, q.B, 'h', q.H, f],
+  IW: ['Inner long side', q.B, q.W, 'h', q.A, f - 8], IH: ['Inner short side', q.A, q.H, 'v', q.B, f], D: ['Sink', 0, 0, 'd'], sx: ['Sink from the left', 0, q.sx, 'h', q.sy, 0], sy: ['Sink from the top', 0, q.sy, 'v', q.sx, 0] }; };
+const FOLLOWS = { IW: [['W', 'Long side'], ['B', 'Depth']], IH: [['H', 'Short side'], ['A', 'Depth']] }, value = (id) => id === 'IW' ? p.W - p.B : id === 'IH' ? p.H - p.A : p[id], sink = (id) => ['D', 'sx', 'sy'].includes(id);
+const shown = () => sink(sel) ? ['D', 'sx', 'sy'] : ['W', 'A', 'H', 'B', ...(FOLLOWS[sel] ? [sel] : [])];
+const EDGES = () => { const q = show; return { W: [pt(0, 0), pt(q.W, 0)], A: [pt(q.W, 0), pt(q.W, q.A)], IW: [pt(q.B, q.A), pt(q.W, q.A)], IH: [pt(q.B, q.A), pt(q.B, q.H)], B: [pt(0, q.H), pt(q.B, q.H)], H: [pt(0, 0), pt(0, q.H)] }; };
+/* What still has to fit after a change. Says the limit, not only that it is wrong. */
+function wrong(q) {
+  const r = q.D / 2; if (q.A < 300 || q.B < 300) return 'A worktop is at least 300 mm deep.'; if (q.D < 100) return 'The sink is at least 100 mm wide.';
+  if (q.W < q.B + 100) return `With a depth of ${q.B} mm the long side is at least ${q.B + 100} mm.`; if (q.H < q.A + 100) return `With a depth of ${q.A} mm the short side is at least ${q.A + 100} mm.`;
+  if (q.sx - r < 40) return `The sink needs 40 mm to the left edge: at least ${r + 40} mm.`; if (q.sy - r < 40) return `The sink needs 40 mm to the top edge: at least ${r + 40} mm.`;
+  if (q.sx + r + 40 > q.W) return `The sink ends at ${q.sx + r} mm. The long side is at least ${q.sx + r + 40} mm.`; if (q.sy + r + 40 > q.A) return `The sink no longer fits. The depth at the right is at least ${q.sy + r + 40} mm.`; if (q.W > 6000 || q.H > 6000) return 'The longest side can be 6000 mm.'; return ''; }
+function run() { cancelAnimationFrame(anim); const from = { ...show }, t0 = performance.now(); if (calm) { show = { ...p }; draw(); return; } (function tick(t) { const k = Math.min(1, Math.max(0, (t - t0) / 220)), e = 1 - (1 - k) ** 3; for (const i in p) show[i] = from[i] + (p[i] - from[i]) * e; draw(); if (k < 1) anim = requestAnimationFrame(tick); })(t0); }
+function draw() {
+  const q = show, pad = small() ? 62 : 96; fit(0, 0, Math.max(2600, q.W), Math.max(1800, q.H), pad, small() ? 56 : 72); const E = EDGES(), D = DIMS();
+  let h = dots() + `<path class="body" fill-rule="evenodd" d="M${X(0)} ${Y(0)}H${X(q.W)}V${Y(q.A)}H${X(q.B)}V${Y(q.H)}H${X(0)}Z"/>`;
+  for (const id of shown()) { if (id === 'D') continue; const [, a, b, way, base, off] = D[id], on = id === sel ? ' is-on' : ''; if (way === 'h') { const y = Y(base) + off; h += `<path class="dim${on}" d="M${X(a)} ${off ? Y(base) + Math.sign(off) * 6 : y - 7}V${y + 7 * Math.sign(off || 1)}M${X(b)} ${off ? Y(base) + Math.sign(off) * 6 : y - 7}V${y + 7 * Math.sign(off || 1)}M${X(a)} ${y}H${X(b)}"/>`; } else { const x = X(base) + off; h += `<path class="dim${on}" d="M${off ? X(base) + Math.sign(off) * 6 : x - 7} ${Y(a)}H${x + 7 * Math.sign(off || 1)}M${off ? X(base) + Math.sign(off) * 6 : x - 7} ${Y(b)}H${x + 7 * Math.sign(off || 1)}M${x} ${Y(a)}V${Y(b)}"/>`; } }
+  for (const id in E) h += seg(...E[id], `edge${id === sel ? ' is-on' : id === nearId ? ' is-near' : ''}`);
+  h += `<circle class="hole${sink(sel) ? ' is-on' : nearId === 'D' ? ' is-near' : ''}" cx="${X(q.sx)}" cy="${Y(q.sy)}" r="${q.D / 2 * V.s}"/>`; if (sink(sel)) h += `<path class="dim${sel === 'sx' ? ' is-on' : ''}" d="M${X(q.sx - q.D / 2)} ${Y(q.sy)}H${X(q.sx)}"/><path class="dim${sel === 'sy' ? ' is-on' : ''}" d="M${X(q.sx)} ${Y(q.sy - q.D / 2)}V${Y(q.sy)}M${X(q.sx)} ${Y(0)}V${Y(0) - 26}"/><path class="dim${sel === 'D' ? ' is-on' : ''}" d="M${X(q.sx)} ${Y(q.sy)}H${X(q.sx + q.D / 2) + 22}"/><circle class="grip is-on" r="3" cx="${X(q.sx)}" cy="${Y(q.sy)}"/>`; art.innerHTML = h;
+  place(D); bars();
+}
+function where(id, D) { const q = show; if (id === 'D') return [X(q.sx + q.D / 2) + (small() ? 46 : 62), Y(q.sy)]; const [, a, b, way, base, off] = D[id], m = id === 'sx' ? (a + b - q.D / 2) / 2 : (a + b) / 2; return way === 'h' ? [X(m), Y(base) + off] : id === 'sy' ? [X(base), Y(0) - (small() ? 34 : 44)] : [X(base) + off, Y(m)]; }
+function place(D) {
+  const box = $('#nums'), list = shown(); [...box.children].forEach((b) => { if (!list.includes(b.dataset.id)) b.remove(); });
+  for (const id of list) { let b = box.querySelector(`[data-id="${id}"]`); if (!b) { b = Object.assign(document.createElement('button'), { type: 'button', className: 'num' }); b.dataset.id = id; b.onclick = () => choose(id, true); box.append(b); } const [x, y] = where(id, D), v = value(id); b.innerHTML = `<span>${id === 'D' ? '⌀ ' : ''}${v}</span>`; b.setAttribute('aria-label', `${D[id][0]}: ${v} millimetres. Change`); b.style.left = `${clamp(x, 30, V.w - 30)}px`; b.style.top = `${y}px`; b.style.visibility = id === sel && open ? 'hidden' : ''; }
+  const ask = $('#ask'); ask.hidden = !(sel && open); if (!ask.hidden) { const below = sel === 'D' && V.w < 600, [x, y] = below ? [V.ox + p.sx * V.s, V.oy + (p.sy + p.D / 2) * V.s + 34] : where(sel, D); ask.style.left = `${clamp(x, 70, V.w - 70)}px`; ask.style.top = `${clamp(y, 28, V.h - 28)}px`; $('#mark').hidden = sel !== 'D'; }
+}
+function help() {
+  const f = FOLLOWS[sel], w = $('#which'); w.hidden = !(f && open); if (f) { $('#give').innerHTML = f.map(([, n], i) => `<button type="button" data-value="${i}" aria-pressed="${i === give}">${n}</button>`).join(''); }
+  say(!sel ? 'Press a line or a number to change its size.' : !open ? `${DIMS()[sel][0]}: ${value(sel)} mm.` : f ? `This size follows: ${p[f[0][0]]} − ${p[f[1][0]]}. Type a new one and choose what gives way.` : 'Type a new size and press Enter. The shape follows.');
+}
+function choose(id, focus) { sel = id; open = !!id; give = 0; const i = $('#len'); if (id) { i.value = value(id); i.setAttribute('aria-label', DIMS()[id][0]); } i.removeAttribute('aria-invalid'); draw(); help(); if (focus && id) { i.focus({ preventScroll: true }); i.select(); } }
+function apply() {
+  const i = $('#len'), v = size(i.value), bad = (t) => { i.setAttribute('aria-invalid', 'true'); say(t, true); return false; }; if (!open) return true; if (!(v > 0)) return bad('Type a length above 0, or a sum such as 2400 / 2.');
+  const q = { ...p }, f = FOLLOWS[sel]; if (f) { const [k] = f[give], [other] = f[1 - give]; q[k] = give ? p[other] - v : p[other] + v; } else q[sel] = v; const no = wrong(q); if (no) return bad(no);
+  if (JSON.stringify(q) !== JSON.stringify(p)) { const was = p; keep(); p = q; ui.say(`${DIMS()[sel][0]} is now ${value(sel)} millimetres`); if (f) ui.toast(`${f[give][1]} is now ${p[f[give][0]]} mm (was ${was[f[give][0]]})`); } i.removeAttribute('aria-invalid'); i.value = value(sel); return true;
+}
+$('#ask').addEventListener('submit', (e) => { e.preventDefault(); if (!apply()) return; open = false; run(); help(); const b = $(`#nums [data-id="${sel}"]`); b?.focus({ preventScroll: true }); });
+$('#len').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); open = false; draw(); help(); $(`#nums [data-id="${sel}"]`)?.focus({ preventScroll: true }); } if (e.key === 'Tab') { e.preventDefault(); if (!apply()) return; const o = sink(sel) ? ['D', 'sx', 'sy'] : ['W', 'A', 'B', 'H'], n = o[(o.indexOf(sel) + (e.shiftKey ? -1 : 1) + o.length) % o.length]; if (o.indexOf(sel) === (e.shiftKey ? 0 : o.length - 1)) { open = false; run(); help(); $(e.shiftKey ? '#undo' : `#nums [data-id="${sel}"]`).focus(); return; } run(); choose(n, true); } });
+$('#len').addEventListener('input', () => { if ($('#len').getAttribute('aria-invalid')) { $('#len').removeAttribute('aria-invalid'); help(); } });
+$('#give').addEventListener('ui:change', (e) => { give = +e.detail.value; $('#len').focus({ preventScroll: true }); });
+const hit = (e) => { const q = world(e), E = EDGES(); let best = null, d = reach(e, 1.2); if (dist(q, pt(show.sx, show.sy)) < show.D / 2 + reach(e, .4)) return 'D'; for (const id in E) { const n = near(q, ...E[id]).d; if (n < d) { d = n; best = id; } } return best; };
+art.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const n = hit(e); art.style.cursor = n ? 'pointer' : ''; if (n !== nearId) { nearId = n; draw(); } }); art.addEventListener('pointerleave', () => { nearId = null; draw(); });
+art.addEventListener('click', (e) => { if (open && document.activeElement === $('#len') && !apply()) return; const id = hit(e); show = { ...p }; choose(id, true); });
+if (ui.state === 'nothing-chosen') choose(null); else if (ui.state === 'follows') choose('IW'); else if (ui.state === 'sink') choose('D'); else if (ui.state === 'does-not-fit') { choose('W'); $('#len').value = '1600'; apply(); } else choose('W');
+new ResizeObserver(draw).observe(stage);
+</script>
+</body>
+</html>

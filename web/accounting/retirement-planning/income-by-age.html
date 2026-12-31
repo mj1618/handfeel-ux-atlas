@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retirement income by age</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; } .ans { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; text-wrap: balance; } .lead { margin-top: 6px; max-width: 64ch; } .what { margin-bottom: 4px; }
+.sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--sp-5) var(--sp-10); } .setlab { display: flex; justify-content: space-between; gap: var(--sp-3); } .setlab output { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .foot p { flex: 1 1 200px; min-width: 0; } .foot p:empty { display: none; } .foot p:last-child { flex-basis: 100%; }
+@media (max-width: 640px) { .page { gap: var(--sp-5); } .ans { font-size: 26px; line-height: 32px; } .sets { gap: var(--sp-2); } }
+.bars { position: relative; height: 260px; margin-top: 26px; touch-action: pan-y; cursor: pointer; border-radius: 2px; } .cols { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid var(--line-press); }
+.cols > span { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column-reverse; } .cols i { display: block; } .cols .st { background: var(--c1); } .cols .wo { background: var(--c2); } .cols .sa { background: var(--c3); } .cols .mi { background: repeating-linear-gradient(135deg, var(--bad) 0 1.5px, transparent 1.5px 6px), color-mix(in oklab, var(--bad) 10%, var(--surface)); }
+.cols > span.is-on { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); border-radius: 1px; z-index: 1; } .need { position: absolute; inset-inline: 0; border-top: 2px solid var(--text); pointer-events: none; } .need b { position: absolute; right: 0; bottom: 3px; font-size: var(--fs-13); line-height: 18px; }
+.axis { position: relative; height: 20px; margin-top: 6px; color: var(--text-muted); font-size: var(--fs-13); } .axis span { position: absolute; transform: translateX(-50%); } .read { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); align-items: baseline; margin-top: var(--sp-3); min-height: 24px; font-variant-numeric: tabular-nums; } .read span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; } .read i { width: 12px; height: 12px; border-radius: 2px; } .read .st { background: var(--c1); } .read .wo { background: var(--c2); } .read .sa { background: var(--c3); } .read .mi { background: repeating-linear-gradient(135deg, var(--bad) 0 1.5px, transparent 1.5px 5px), color-mix(in oklab, var(--bad) 10%, var(--surface)); }
+@media (max-width: 640px) { .bars { height: 200px; } .cols { gap: 1px; } .read { min-height: 72px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+<header><p class="ui-muted what">Retirement income</p><h1 class="ans" id="ans" aria-live="polite"></h1><p class="lead" id="sub"></p></header>
+<section aria-label="Income at each age">
+<div class="bars" id="bars" role="slider" tabindex="0" aria-label="Read an age" aria-valuemin="60" aria-valuemax="100"><div class="cols" id="cols"></div><div class="need" id="need"></div></div>
+<div class="axis" id="axis" aria-hidden="true"></div>
+<div class="read" id="read"></div>
+</section>
+<div class="sets" id="sets"></div>
+<div class="foot"><button class="ui-btn ui-btn--primary" id="save" hidden>Save this plan</button><button class="ui-btn" id="undo" hidden>Undo changes</button><p class="ui-small ui-muted" id="was"></p><p class="ui-small ui-muted">Example figures in today's money, not financial advice.</p></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const m = n => ui.money(Math.round(n)).replace(/\.00$/, ''), big = n => m(Math.round(n / 1000) * 1000), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+/* the plan: money per month, in today's money; growth is after inflation */
+const PLAN = { age: 46, pot: 120000, pay: 750, stop: 63, spend: 4200, state: 1900, stateAge: 67, work: 600, workAge: 65, up: .04, down: .03, until: 95 };
+/* one future, year by year: what is left, what comes in, what is missing */
+function run(p, opt = {}) {
+  let pot = p.pot, out = null; const rows = [], ev = opt.events || [];
+  for (let a = p.age; a <= 100; a++) {
+    const r = opt.growth ? opt.growth(a) : a < p.stop ? p.up : p.down, extra = ev.reduce((s, e) => s + (e.once ? (e.age === a ? e.amt : 0) : a >= e.age && a < e.age + e.years ? e.amt * 12 : 0), 0);
+    const row = { age: a, pot, working: a < p.stop, state: a >= p.stateAge ? p.state : 0, work: a >= p.workAge ? p.work : 0, draw: 0, short: 0 };
+    if (row.working) { pot = pot * (1 + r) + p.pay * 12 + extra; if (pot < 0) { row.short = -pot / 12; pot = 0; } }
+    else { const fixed = row.state + row.work, want = (p.spend - fixed) * 12 - extra, take = Math.min(want, pot); row.draw = clamp(take / 12, 0, p.spend); row.short = Math.max(0, (want - take) / 12); pot = Math.max(0, pot - take) * (1 + r); }
+    if (row.short > 1 && out === null) out = a; rows.push(row);
+  }
+  return { rows, out, lasts: out === null || out > p.until, at: a => rows[a - p.age] };
+}
+/* the smallest or largest value of one setting with which the money lasts */
+function solve(p, key, lo, hi, step, up, opt) { const list = []; for (let v = lo; v <= hi + 1e-9; v += step) list.push(v); if (!up) list.reverse(); return list.find(v => run({ ...p, [key]: v }, opt).lasts); }
+/* sliders for the plan: one row each, the value in the label */
+const SET = { stop: ['Stop work at', 60, 70, 1, v => v], pay: ['Pay in a month', 0, 2500, 50, m], spend: ['Spend a month', 2500, 6000, 50, m] };
+let saved = { ...PLAN }, plan = { ...PLAN };
+function controls(host, keys, live) {
+  host.innerHTML = keys.map(k => `<div class="ui-field"><label class="ui-label setlab" for="s-${k}"><span>${SET[k][0]}</span><output id="o-${k}"></output></label><input class="ui-range" type="range" id="s-${k}" min="${SET[k][1]}" max="${SET[k][2]}" step="${SET[k][3]}"></div>`).join('');
+  const show = () => { for (const k of keys) { const i = $('#s-' + k), t = String(SET[k][4](plan[k])); if (+i.value !== plan[k]) i.value = plan[k]; i.style.setProperty('--v', (plan[k] - SET[k][1]) / (SET[k][2] - SET[k][1]) * 100 + '%'); i.setAttribute('aria-valuetext', t); $('#o-' + k).textContent = t; } foot(keys); live(); };
+  for (const k of keys) $('#s-' + k).addEventListener('input', e => { plan[k] = +e.target.value; show(); });
+  $('#save').onclick = () => { const was = saved; saved = { ...plan }; show(); $('#s-' + keys[0]).focus(); ui.toast('Plan saved', { kind: 'good', action: 'Undo', onAction() { saved = was; plan = { ...was }; show(); } }); };
+  $('#undo').onclick = () => { plan = { ...saved }; show(); $('#s-' + keys[0]).focus(); };
+  return show;
+}
+function foot(keys) { const ch = keys.filter(k => plan[k] !== saved[k]); $('#save').hidden = $('#undo').hidden = !ch.length; const t = ch.length ? 'Saved plan: ' + ch.map(k => `${SET[k][0].toLowerCase()} ${SET[k][4](saved[k])}`).join(', ') : ''; if ($('#was').textContent !== t) $('#was').textContent = t; }
+const FROM = 60, TO = 100; let on = null, res;
+const cols = $('#cols'), bars = $('#bars');
+cols.innerHTML = Array.from({ length: TO - FROM + 1 }, () => '<span><i class="st"></i><i class="wo"></i><i class="sa"></i><i class="mi"></i></span>').join('');
+$('#axis').innerHTML = [60, 70, 80, 90, 100].map(a => `<span style="left:${(a - FROM + .5) / 41 * 100}%">${a}</span>`).join('');
+const age = () => on ?? clamp(res.out ?? plan.stop, FROM, TO);
+function live() {
+  res = run(plan); const top = Math.max(plan.spend, 3000) * 1.12, o = res.out, r = o && res.at(o + 1 > 100 ? 100 : o + 1);
+  $('#ans').textContent = !o ? 'Your money lasts past 100' : o <= plan.stop ? 'There are no savings to live on yet' : `Your money lasts until you are ${o}`;
+  $('#sub').textContent = !o ? `You have ${m(plan.spend)} a month at every age.` : o <= plan.stop ? `From ${plan.stateAge} your pensions pay ${m(plan.state + plan.work)} a month. You need ${m(plan.spend)}.` : `After that you have ${m(plan.spend - r.short)} a month. You need ${m(plan.spend)}.`;
+  [...cols.children].forEach((c, i) => { const x = res.at(FROM + i), v = x.working ? [0, 0, 0, 0] : [Math.min(x.state, plan.spend), Math.min(x.work, Math.max(0, plan.spend - x.state)), x.draw, x.short]; v.forEach((n, j) => c.children[j].style.height = n / top * 100 + '%'); });
+  $('#need').style.bottom = plan.spend / top * 100 + '%'; $('#need').innerHTML = `<b>You need ${m(plan.spend)}</b>`; read();
+}
+function read() {
+  const a = age(), x = res.at(a); [...cols.children].forEach((c, i) => c.classList.toggle('is-on', on !== null && FROM + i === a)); bars.setAttribute('aria-valuenow', a);
+  const part = [['st', 'State pension', x.state], ['wo', 'Work pension', x.work], ['sa', 'Your savings', x.draw], ['mi', 'Missing', x.short]].filter(p => p[2] > 20);
+  bars.setAttribute('aria-valuetext', x.working ? `Age ${a}, still working` : `Age ${a}: ` + part.map(p => p[1] + ' ' + m(p[2])).join(', '));
+  $('#read').innerHTML = `<b>Age ${a}</b>` + (x.working ? '<span>Still working</span>' : part.map(p => `<span><i class="${p[0]}"></i>${p[1]} <b>${m(p[2])}</b></span>`).join(''));
+}
+const pick = e => { const b = bars.getBoundingClientRect(); on = clamp(FROM + Math.floor((e.clientX - b.left) / b.width * 41), FROM, TO); read(); };
+bars.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) pick(e); }); bars.addEventListener('pointerdown', pick);
+bars.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && document.activeElement !== bars) { on = null; read(); } }); bars.addEventListener('blur', () => { on = null; read(); });
+bars.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key]; if (d) on = clamp(age() + d, FROM, TO); else if (e.key === 'Home') on = FROM; else if (e.key === 'End') on = TO; else if (e.key === 'Escape') on = null; else return; e.preventDefault(); read(); });
+const show = controls($('#sets'), ['stop', 'pay', 'spend'], live);
+if (ui.state === 'money-lasts') { saved = { ...PLAN, stop: 66, pay: 1000, spend: 3900 }; plan = { ...saved }; } if (ui.state === 'changed') plan.stop = 65; if (ui.state === 'nothing-saved-yet') { saved = { ...PLAN, pot: 0, pay: 0 }; plan = { ...saved }; }
+show();
+</script>
+</body>
+</html>

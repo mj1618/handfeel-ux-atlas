@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold and fire courses</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  p { text-wrap: pretty; } .mute { color: var(--text-muted); } [tabindex="-1"]:focus { outline: 0; }
+  .note { color: var(--text-muted); font-size: var(--fs-13); } .note.is-alert { color: var(--bad); font-weight: var(--fw-medium); }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: var(--sp-2) var(--sp-5); border-bottom: 1px solid var(--line); box-sizing: border-box; }
+  .bar .end { margin-left: auto; }
+  .seat { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; box-sizing: border-box; border: 1px solid var(--line-press); border-radius: 13px; font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: var(--sp-2); }
+  .tile { display: grid; align-content: space-between; gap: var(--sp-2); min-height: 84px; padding: var(--sp-3); border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; }
+  .tile:hover { background: var(--wash-1); } .tile:active { background: var(--wash-3); } .tile small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .bar { padding: var(--sp-2) var(--sp-4); } .tiles { grid-template-columns: 1fr 1fr; } .tile { min-height: 72px; } }
+/* this option */
+  .shell { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr; } .page { width: 100%; max-width: 760px; margin: 0 auto; padding: var(--sp-5); box-sizing: border-box; }
+  .course { padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); } .course > header { display: flex; align-items: center; gap: var(--sp-2) var(--sp-4); min-height: 48px; } .course header > div { flex: 1; min-width: 0; } .course h2 { font-size: var(--fs-20); line-height: 28px; }
+  .course.past { padding: var(--sp-2) 0; } .course.past h2 { font-size: var(--fs-16); font-weight: var(--fw-regular); }
+  .course.now { margin: var(--sp-4) calc(var(--sp-5) * -1); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .course.now h2 { font-size: 28px; line-height: 36px; } .course.now .st { font-size: var(--fs-16); line-height: 24px; }
+  .st { color: var(--text-muted); font-variant-numeric: tabular-nums; } .st.go { color: var(--text); font-weight: var(--fw-medium); }
+  .course ul { margin-top: var(--sp-2); } .course li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2); min-height: 48px; } .course li .note { display: block; } .course li .ui-btn--icon { width: 44px; height: 44px; }
+  .foot { position: sticky; bottom: 0; display: flex; padding: var(--sp-4) 0; background: var(--surface); } .foot .ui-btn { flex: 1; }
+  @media (max-width: 640px) { .page { padding: var(--sp-2) var(--sp-4) var(--sp-5); } .course.now { margin-inline: 0; padding: var(--sp-4); } .course.now > header { flex-wrap: wrap; } .course.now > header > div { flex-basis: 100%; } .course.now > header > .ui-btn { flex: 1; } .plan > header { flex-wrap: wrap; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="shell"><header class="bar"><h1>Table 5</h1><span class="mute">4 guests</span></header><div class="page" id="page"></div></main>
+<div class="ui-menu ui-menu--sheet" id="how" popover><button class="ui-menu__item" id="alone"><i data-ui-icon="bolt"></i><span>Fire this one now</span></button><button class="ui-menu__item" id="other"><i data-ui-icon="arrow-right"></i><span></span></button></div>
+<div class="ui-menu ui-menu--sheet" id="sweet" popover><button class="ui-menu__item" data-sweet="pav"><span>Pavlova</span></button><button class="ui-menu__item" data-sweet="tart"><span>Lemon tart</span></button><button class="ui-menu__item" data-sweet="affo"><span>Affogato</span></button><button class="ui-menu__item" data-sweet="cheese"><span>Cheese plate</span></button></div>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same in every option of this type ---- */
+/* Linden Street, table 5, 7:34 pm: four guests, their dishes, one allergy */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui;
+  const COURSES = ['Drinks', 'Starters', 'Mains', 'Desserts'];
+  const MENU = { ries: ['Riesling, bottle', 58, 0], water: ['Sparkling water', 9, 0], ale: ['Pale ale', 11, 0], red: ['Shiraz, glass', 13, 0],
+    bread: ['Garlic bread', 12, 1], oyster: ['Oysters, six', 30, 1], soup: ['Pumpkin soup', 16, 1], burrata: ['Burrata, tomato', 21, 1], prawn: ['Grilled prawns', 22, 1],
+    barra: ['Barramundi, lemon butter', 38, 2], rib: ['Rib eye 300 g', 52, 2], riso: ['Mushroom risotto', 29, 2], schnitz: ['Chicken schnitzel', 27, 2], lamb: ['Lamb shoulder to share', 74, 2], salad: ['Green salad', 13, 2], fries: ['Fries', 11, 2],
+    pav: ['Pavlova', 16, 3], tart: ['Lemon tart', 15, 3], affo: ['Affogato', 14, 3], cheese: ['Cheese plate', 24, 3] };
+  let uid = 0;
+  const dish = (seat, k, note = '', more) => ({ id: `d${++uid}`, seat, k, name: MENU[k][0], price: MENU[k][1], c: MENU[k][2], note, ...more });
+  /* seat 0 is the whole table */
+  const ORDER = () => [dish(0, 'ries'), dish(0, 'water'), dish(0, 'bread'), dish(1, 'oyster'), dish(1, 'barra'), dish(2, 'soup'), dish(2, 'rib', 'Medium rare'), dish(3, 'burrata'), dish(3, 'riso', 'Nut allergy'), dish(4, 'schnitz'), dish(0, 'salad')];
+  const noteOf = (d) => d.note ? `<span class="note${/allerg/i.test(d.note) ? ' is-alert' : ''}">${d.note}</span>` : '';
+  const seatName = (s) => s ? `Seat ${s}` : 'Table';
+  const n = (x, one, many = `${one}es`) => `${x} ${x === 1 ? one : many}`;
+  const at = (min) => { const m = 34 + min, h = 7 + Math.floor(m / 60); return `${h}:${String(((m % 60) + 60) % 60).padStart(2, '0')} pm`; };
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+/* ---- this option ---- */
+  let o, C, plan, cur, tick, clk = 0;
+  const low = (c) => COURSES[c].toLowerCase(), of = (c) => o.filter((d) => d.c === c);
+  const words = (c, i) => ({ held: of(i).length ? (i > 1 && C[i - 1].st === 'served' ? `On hold. ${COURSES[i - 1]} ${C[i - 1].ago ? `came ${C[i - 1].ago} min ago` : 'just came'}` : 'On hold') : 'Nothing ordered yet', firing: `Goes to the kitchen in ${c.left} s`, cooking: `${i ? 'Cooking' : 'At the bar'} since ${c.at}, ready about ${at(clk + [5, 9, 18, 6][i])}`, ready: 'Ready at the pass', served: `On the table, ${c.at}` })[c.st];
+  const row = (d, can) => `<li><span><span class="seat"${d.seat ? ` aria-label="Seat ${d.seat}"` : ''}>${d.seat || 'All'}</span></span><span>${d.name}${noteOf(d)}</span>${d.fired ? `<span class="mute">Fired ${d.fired}</span>` : can ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="how" data-d="${d.id}" data-k="${d.id}" aria-label="More for ${d.name}"><i data-ui-icon="more"></i></button>` : ''}</li>`;
+  function render() {
+    if (plan) { const go = [0, 1, 2, 3].filter((c) => !C[c].hold && of(c).length), g = go.reduce((s, c) => s + of(c).length, 0);
+      draw($('#page'), COURSES.map((name, c) => of(c).length ? `<section class="course plan"><header><div><h2>${name}</h2></div><span class="ui-segment" role="group" aria-label="${name}"><button aria-pressed="${!C[c].hold}" data-value="go" data-c="${c}" data-k="s${c}">Send now</button><button aria-pressed="${!!C[c].hold}" data-value="hold" data-c="${c}" data-k="h${c}">Hold</button></span></header><ul>${of(c).map((d) => row(d)).join('')}</ul></section>` : '').join('') + `<div class="foot" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--xl" id="first"${g ? '' : ' disabled'}>${g ? o.length - g ? `Send ${n(g, 'dish')}, hold ${o.length - g}` : `Send all ${o.length} dishes` : 'Everything is on hold'}</button></div>`); return; }
+    const now = C.findIndex((c, i) => c.st !== 'served' && of(i).length);
+    draw($('#page'), COURSES.map((name, i) => { const c = C[i], is = i === now, st = `<p class="st${['firing', 'ready'].includes(c.st) ? ' go' : ''}">${words(c, i)}</p>`;
+      const b = c.st === 'held' && !of(i).length ? (now < 0 || i === 3 ? `<button class="ui-btn ui-btn--lg" data-ui-menu="sweet" data-k="b${i}">Add ${low(i)}</button>` : '') : c.st === 'held' && is ? `<button class="ui-btn ui-btn--primary ui-btn--xl" data-fire="${i}" data-k="b${i}" data-next>Fire ${low(i)}</button>` : c.st === 'firing' ? `<button class="ui-btn ui-btn--xl" data-stop="${i}" data-k="b${i}">Stop</button>` : c.st === 'ready' ? `<button class="ui-btn ui-btn--primary ui-btn--xl" data-done="${i}" data-k="b${i}">Served</button>` : '';
+      return `<section class="course${c.st === 'served' ? ' past' : is ? ' now' : ''}"><header><div><h2>${name}</h2>${c.st === 'served' ? '' : st}</div>${c.st === 'served' ? st : b}</header>${c.st === 'served' ? '' : `<ul>${of(i).map((d) => row(d, c.st === 'held')).join('')}</ul>`}</section>`; }).join('')); }
+  const cook = (i) => { C[i].st = 'cooking'; C[i].at = at(clk); render(); ui.say(`${COURSES[i]} sent to the kitchen`); tick = setTimeout(() => { C[i].st = 'ready'; render(); ui.say(`${COURSES[i]} ready at the pass`); }, 9000); };
+  function fire(i) { clearInterval(tick); C[i].st = 'firing'; C[i].left = 5; render(); ui.settle($('#page')); tick = setInterval(() => { if (--C[i].left > 0) { const p = $('.now .st'); if (p) p.textContent = words(C[i], i); } else { clearInterval(tick); cook(i); } }, 1000); }
+  document.addEventListener('ui:change', (e) => { const b = e.target.closest('[data-c]'); if (b) { C[+b.dataset.c].hold = b.dataset.value === 'hold'; render(); } });
+  document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.d) { cur = o.find((d) => d.id === t.dataset.d); const to = cur.c === 2 ? 3 : 2; $('#other').hidden = cur.c === 2 ? false : C[2].st !== 'held'; $('#other span').textContent = `Move to ${low(to)}`; $('#other').dataset.to = to; }
+    else if (t.dataset.fire) fire(+t.dataset.fire);
+    else if (t.dataset.stop) { clearInterval(tick); C[+t.dataset.stop].st = 'held'; render(); ui.say('Stopped. Still on hold'); }
+    else if (t.dataset.done) { const i = +t.dataset.done; clk += i === 2 ? 18 : 6; Object.assign(C[i], { st: 'served', at: at(clk), ago: 0 }); render(); ui.say(`${COURSES[i]} served`); $('[data-k="b3"]')?.focus(); }
+    else if (t.id === 'alone') { const d = cur; ui.hide($('#how')); d.fired = at(clk); render(); toast(`${d.name} goes ahead of the others`, { action: 'Undo', onAction() { delete d.fired; render(); } }); }
+    else if (t.id === 'other') { const d = cur, was = d.c; ui.hide($('#how')); d.c = +t.dataset.to; render(); toast(`${d.name} comes with ${low(d.c)}`, { action: 'Undo', onAction() { d.c = was; render(); } }); }
+    else if (t.dataset.sweet) { ui.hide($('#sweet')); o.push(dish(0, t.dataset.sweet)); render(); }
+    else if (t.id === 'first') { plan = false; C.forEach((c, i) => { if (!c.hold && of(i).length) { c.st = 'cooking'; c.at = at(0); } else c.st = 'held'; }); render(); toast('Sent. Fire the rest when the table is ready'); setTimeout(() => { if (!plan) { clk = 9; C.forEach((c, i) => { if (c.st === 'cooking' && i < 2) { c.st = 'served'; c.at = at(9); c.ago = 0; } }); render(); } }, 7000); } });
+  function start() { const s = ui.state; clearInterval(tick); clearTimeout(tick); clk = 0; o = ORDER(); plan = s === 'first-send'; C = [{ st: 'served', at: '7:06 pm' }, { st: 'served', at: '7:20 pm', ago: 14 }, { st: 'held', hold: true }, { st: 'held', hold: true }];
+    if (s === 'cooking') Object.assign(C[2], { st: 'cooking', at: at(0) }); if (s === 'ready') { C[2].st = 'ready'; o.push(dish(1, 'pav'), dish(3, 'tart')); } if (s === 'all-served') { Object.assign(C[2], { st: 'served', at: '7:52 pm' }); o.push(dish(1, 'pav'), dish(3, 'tart')); Object.assign(C[3], { st: 'served', at: '8:31 pm' }); } render(); }
+  document.addEventListener('ui:state', start); start();
+}
+</script>
+</body>
+</html>

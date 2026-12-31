@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick'em with confidence points</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-5) var(--sp-5) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-5) var(--sp-10); } .top { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; } .top .ui-two { margin-right: auto; } .top h1 { margin: 0; font-size: var(--fs-20); }
+.cap { display: flex; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); padding: 0 0 6px; } .ls { list-style: none; margin: 0; padding: 0; position: relative; }
+.it { display: grid; grid-template-columns: 44px minmax(0, 1fr) 40px; gap: 12px; align-items: center; padding: 6px 0; background: var(--surface); border-top: 1px solid var(--line); } .it:last-child { border-bottom: 1px solid var(--line); } .n { display: grid; justify-items: center; font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .n small { font-size: var(--fs-12); font-weight: 400; color: var(--text-muted); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .pair small { grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-13); display: flex; gap: 5px; align-items: center; } .tm { min-height: 40px; padding: 4px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px; text-align: left; min-width: 0; line-height: 1.25; overflow-wrap: anywhere; } .tm:hover:enabled { background: var(--wash-1); border-color: var(--text-muted); } .tm:focus-visible, .gr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .tm[aria-pressed=true] { background: var(--wash-accent); border-color: var(--accent); font-weight: var(--fw-strong); } .tm:disabled { color: var(--text-muted); cursor: default; } .tm[aria-pressed=true]:disabled { background: var(--surface-2); border-color: var(--line-press); color: var(--text); } .tm.right:disabled { color: var(--good); } .tm.wrong:disabled { color: var(--bad); } .tm .ui-icon { flex: none; }
+.gr { width: 40px; height: 40px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); display: grid; place-items: center; cursor: grab; touch-action: none; } .gr:hover { background: var(--wash-1); } .end { justify-self: center; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; color: var(--text-muted); } .end.good { color: var(--good); } .lk { justify-self: center; color: var(--text-muted); }
+.it.is-up { position: relative; z-index: 3; border-radius: var(--r-md); border-color: transparent; box-shadow: var(--shadow); } .it { transition: transform .16s var(--ease-out); } .it.is-up { transition: none; } @media (prefers-reduced-motion: reduce) { .it { transition: none; } }
+.side h2 { margin: 0 0 4px; font-size: var(--fs-16); } .side .ui-table td, .side .ui-table th { padding-inline: 4px; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: var(--sp-4) var(--sp-4) var(--sp-10); } .top .ui-two { width: 100%; } } @media (max-width: 640px) { .it { grid-template-columns: 34px minmax(0, 1fr) 40px; gap: 8px; } .tm { padding: 4px 9px; min-height: 44px; font-size: var(--fs-13); } .top .ui-btn { flex: 1; } .gr { height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="top"><span class="ui-two ui-two--wrap"><h1>Pick the winners, surest first</h1><small id="sub" role="status"></small></span><button class="ui-btn" id="fav">Sort by the odds</button></header>
+  <section aria-label="Your picks"><p class="cap" style="margin:0"><span>Points if right</span></p><ol class="ls" id="ls"></ol></section>
+  <aside class="side" id="side"></aside></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example teams and odds, no real bets.</footer>
+<script>
+{
+const $ = id => document.getElementById(id), L = $('ls'), st = ui.state;
+// Matches with their prices: who wins, goals over or under 2.5, both teams score
+const M = [
+  { id: 1, day: 'Live', live: 63, score: [1, 0], h: 'Northgate United', a: 'Redfern Rovers', win: [1.42, 4.2, 8.5], goals: [2.05, 1.75], both: [2.3, 1.58] },
+  { id: 2, day: 'Live', live: 12, score: [0, 0], h: 'Westbourne', a: 'Port Ellery', win: [2.6, 3.1, 2.75], goals: [2.2, 1.65], both: [1.95, 1.82] },
+  { id: 3, day: 'Today', at: '7:30 pm', h: 'Harbour City', a: 'Ashby Town', win: [2.1, 3.4, 3.5], goals: [1.85, 1.95], both: [1.72, 2.08] },
+  { id: 4, day: 'Today', at: '7:45 pm', h: 'Kingsmere', a: 'Lakeside', win: [1.65, 3.9, 5.25], goals: [1.7, 2.12], both: [1.8, 1.98] },
+  { id: 5, day: 'Tomorrow', at: '6:00 pm', h: 'Fairview', a: 'Millbrook', win: [2.45, 3.25, 2.95], goals: [2.1, 1.72], both: [1.88, 1.9] },
+  { id: 6, day: 'Tomorrow', at: '8:15 pm', h: 'Stonefield Wanderers', a: 'Oakhurst', win: [1.3, 5.5, 9.0], goals: [1.6, 2.3], both: [2.15, 1.67] },
+  { id: 7, day: 'Saturday 2 January', at: '3:00 pm', h: 'Riverton', a: 'Highgate Athletic', win: [3.1, 3.3, 2.3], goals: [1.92, 1.88], both: [1.75, 2.05] },
+  { id: 8, day: 'Saturday 2 January', at: '3:00 pm', h: 'Saltwood', a: 'Elmsworth', win: [1.95, 3.45, 3.9], goals: [1.9, 1.9], both: [1.83, 1.95] },
+];
+const SHOW = { win: ['Who wins', ['Home', 'Draw', 'Away']], goals: ['Goals', ['Over 2.5', 'Under 2.5']], both: ['Both score', ['Yes', 'No']] };
+const match = id => M.find(m => m.id === id), names = m => `${m.h} v ${m.a}`;
+const pickText = (m, k, i) => k === 'win' ? [`${m.h} win`, 'Draw', `${m.a} win`][i] : k === 'goals' ? `${i ? 'Under' : 'Over'} 2.5 goals` : `Both teams score: ${i ? 'no' : 'yes'}`;
+const when = m => m.live ? `Live, ${m.live} min` : `${m.day.replace(' 2 January', '')}, ${m.at}`;
+const dec = n => n >= 100 ? Math.round(n).toLocaleString('en-AU') : n.toFixed(2);
+const cents = n => Math.floor(n * 100 + 1e-6) / 100;
+// Price 1.42 against 8.50 means a clear favourite: the lower price is the likelier winner
+let list = [6, 1, 4, 8, 3, 7, 5, 2].map(id => ({ id, pick: null, lock: false })); if (st !== 'empty') { list.forEach((x, i) => { x.pick = [0, 0, 0, 0, 0, 1, null, null][i]; }); } if (st === 'default' || st === 'results') { list[1].lock = true; }
+const res = st === 'results', WON = { 6: 0, 1: 0, 4: 1, 8: 0, 3: 0, 7: 0, 5: 0, 2: 1 }; if (res) { list[6].pick = 0; list[7].pick = 0; list.forEach(x => { x.lock = true; }); } if (st === 'all-picked') { list[6].pick = 1; list[7].pick = 0; }
+const pts = i => list.length - i, right = x => WON[x.id] === x.pick, got = () => list.reduce((s, x, i) => s + (right(x) ? pts(i) : 0), 0), day = m => res ? `Ended ${WON[m.id] ? `${m.id % 2}, ${m.id % 3 + 2}`.replace(', ', ' : ') : `${m.id % 3 + 2} : ${m.id % 2}`}` : m.live ? 'Tomorrow, 5:30 pm' : when(m);
+const row = (x, i) => { const m = match(x.id), nm = names(m); return `<li class="it" data-id="${x.id}"><span class="n">${pts(i)}<span class="ui-sr"> points</span></span><div class="pair" role="group" aria-label="${nm}">${[m.h, m.a].map((t, s) => { const on = x.pick === s, c = res && on ? right(x) ? 'right' : 'wrong' : ''; return `<button class="tm ${c}" data-s="${s}" aria-pressed="${on}"${x.lock ? ' disabled' : ''}><span>${t}</span>${on ? ui.icon(c === 'wrong' ? 'x' : 'check', 'sm') : ''}</button>`; }).join('')}<small>${x.lock && !res ? ui.icon('lock', 'sm') + 'Started, stays as it is' : day(m)}</small></div>${res ? `<span class="end${right(x) ? ' good' : ''}">${right(x) ? '+' + pts(i) : '0'}</span>` : x.lock ? '<span></span>' : `<button class="gr" aria-label="Move ${nm}, now ${pts(i)} points" aria-describedby="how">${ui.icon('grip')}</button>`}</li>`; };
+function draw(focus) {
+  L.innerHTML = list.map(row).join(''); const open = list.filter(x => x.pick === null).length;
+  $('sub').innerHTML = res ? `<b style="color:var(--text)">${got()} of 36 points</b>. All 8 matches are over.` : open ? `${open} ${open === 1 ? 'match has' : 'matches have'} no pick yet. Each closes when it starts.` : 'All picked and saved. Each match closes when it starts.'; $('fav').hidden = res; if (focus) L.querySelector(focus)?.focus();
+}
+// Matches that have started keep their place and points. The others move around them
+function move(id, to) { const free = list.filter(x => !x.lock), fixed = list.map((x, i) => x.lock ? [i, x] : null).filter(Boolean), slots = list.map((x, i) => x.lock ? -1 : i).filter(i => i >= 0); const from = free.findIndex(x => x.id === id), t = slots.reduce((b, s, k) => Math.abs(s - to) < Math.abs(slots[b] - to) ? k : b, 0); if (t === from) return false; free.splice(t, 0, free.splice(from, 1)[0]); list = [...free]; fixed.forEach(([i, x]) => list.splice(i, 0, x)); return true; }
+L.addEventListener('click', e => { const b = e.target.closest('.tm'); if (!b || b.disabled) return; const id = +b.closest('.it').dataset.id, x = list.find(q => q.id === id), s = +b.dataset.s; x.pick = x.pick === s ? null : s; draw(`[data-id="${id}"] [data-s="${s}"]`); });
+L.addEventListener('keydown', e => { const g = e.target.closest('.gr'); if (!g || !['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return; e.preventDefault(); const id = +g.closest('.it').dataset.id, i = list.findIndex(x => x.id === id), free = list.map((x, k) => x.lock ? -1 : k).filter(k => k >= 0), f = free.indexOf(i), t = { ArrowUp: free[f - 1], ArrowDown: free[f + 1], Home: free[0], End: free.at(-1) }[e.key]; if (t === undefined) return; if (move(id, t)) { draw(`[data-id="${id}"] .gr`); ui.say(`${pts(list.findIndex(x => x.id === id))} points`); } });
+L.addEventListener('pointerdown', e => {
+  const g = e.target.closest('.gr'); if (!g || e.button) return; e.preventDefault(); const it = g.closest('.it'), id = +it.dataset.id, old = JSON.stringify(list), els = [...L.children], tops = els.map(x => x.offsetTop), h = els.map(x => x.offsetHeight), i0 = els.indexOf(it), y0 = e.clientY + scrollY; g.focus(); it.classList.add('is-up'); let to = i0;
+  const go = ev => { const dy = ev.clientY + scrollY - y0, mid = tops[i0] + dy + h[i0] / 2; it.style.transform = `translateY(${dy}px)`; to = tops.reduce((b, t, k) => list[k].lock ? b : Math.abs(t + h[k] / 2 - mid) < Math.abs(tops[b] + h[b] / 2 - mid) ? k : b, i0); const keep = list; move(id, to); const now = list; list = keep; els.forEach((el, k) => { const j = now.findIndex(x => x.id === +el.dataset.id); el.querySelector('.n').firstChild.data = pts(j); if (el !== it) el.style.transform = j === k ? '' : `translateY(${tops[j] - tops[k]}px)`; }); if (ev.clientY < 60) scrollBy(0, -8); else if (ev.clientY > innerHeight - 60) scrollBy(0, 8); };
+  const end = ev => { g.removeEventListener('pointermove', go); g.removeEventListener('pointerup', end); g.removeEventListener('pointercancel', end); if (ev.type !== 'pointercancel' && to !== i0 && move(id, to)) ui.toast(`${names(match(id))}: ${pts(to)} points`, { action: 'Undo', replace: true, onAction() { list = JSON.parse(old); draw(); } }); draw(`[data-id="${id}"] .gr`); };
+  g.setPointerCapture(e.pointerId); g.addEventListener('pointermove', go); g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+});
+$('fav').onclick = () => { const old = JSON.stringify(list), low = x => Math.min(match(x.id).win[0], match(x.id).win[2]), free = list.filter(x => !x.lock).sort((a, b) => low(a) - low(b)); free.forEach(x => { if (x.pick === null) x.pick = match(x.id).win[0] <= match(x.id).win[2] ? 0 : 1; }); let k = 0; list = list.map(x => x.lock ? x : free[k++]); draw(); ui.toast('Clearest favourites on top, open matches picked', { action: 'Undo', onAction() { list = JSON.parse(old); draw(); } }); };
+const LEAGUE = [['Imogen Kerr', 214], ['Malik Osei', 209], ['You', 201], ['Priya Raghunathan', 188], ['Tom Alder', 175]].map(([n, s]) => [n, s + (res ? n === 'You' ? got() : { Imogen: 12, Malik: 21, Priya: 24, Tom: 15 }[n.split(' ')[0]] : 0)]).sort((a, b) => b[1] - a[1]);
+$('side').innerHTML = `<h2>Office league</h2><table class="ui-table ui-table--compact"><thead><tr><th>Place</th><th>Name</th><th class="is-num">Points</th></tr></thead><tbody>${LEAGUE.map(([n, s], i) => `<tr${n === 'You' ? ' aria-selected="true"' : ''}><td>${i + 1}</td><td>${n}</td><td class="is-num">${s}</td></tr>`).join('')}</tbody></table><p class="ui-sr" id="how">Drag, or use the up and down arrow keys</p>`; draw();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Readings to recheck after a failed calibration</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all options of this type ---- */
+  body { margin: 0; background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; } .bad { color: var(--bad); font-weight: var(--fw-medium); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .page { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); padding: var(--sp-6) var(--sp-8) var(--sp-8); max-width: 1280px; margin: 0 auto; box-sizing: border-box; } .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .top > .end { margin-left: auto; } .fine { color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; }
+  @media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-8); gap: var(--sp-4); } .h1 { font-size: 22px; line-height: 28px; } }
+  .lim { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .out { color: var(--bad); font-weight: var(--fw-strong); } button.ui-link { padding: 3px 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; overflow-wrap: anywhere; } .two { display: grid; min-width: 0; } .two small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+
+  /* ---- this option ---- */
+  .since { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .since > .ui-segment { max-width: 100%; } .lead { font-size: var(--fs-16); line-height: 24px; max-width: 70ch; } .strip { display: grid; gap: 6px; } .strip svg { display: block; width: 100%; height: 56px; overflow: visible; } .strip rect { fill: var(--line-field); } .strip .b { fill: var(--bad); } .strip .n { fill: var(--surface-2); } .strip div { display: flex; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); }
+  .c { display: grid; grid-template-columns: 140px minmax(0, 1fr) 110px 40px 110px minmax(200px, auto); gap: 0 var(--sp-3); align-items: center; min-height: 56px; border-top: 1px solid var(--line); } .c.head { min-height: 36px; border: 0; color: var(--text-muted); font-size: var(--fs-13); } .c .v { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .c .ar { text-align: center; color: var(--text-muted); } .c > .do { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: flex-end; align-items: center; } .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line); position: sticky; bottom: 0; background: var(--surface); } .foot p { flex: 1; min-width: 180px; } #more { justify-self: start; } #rest li { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: var(--sp-3); padding: 7px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .phone { display: none; } @media (max-width: 860px) { .c { grid-template-columns: auto 24px auto 1fr; padding: var(--sp-3) 0; gap: 4px var(--sp-1); } .c.head { display: none; } .c > :nth-child(1), .c > :nth-child(2), .c > .do { grid-column: 1 / -1; justify-content: flex-start; } .c > :nth-child(2) { font-weight: var(--fw-medium); } .c > :nth-child(1) { color: var(--text-muted); font-size: var(--fs-13); } .c .v { text-align: left; } .phone { display: inline; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); } #rest li { grid-template-columns: 92px minmax(0, 1fr) auto; } .since > .ui-segment { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><h1 class="h1" id="h" tabindex="-1"></h1></header>
+  <p class="lead">Thermometer TH-04 failed today: it reads about <b>1.4 °C too low</b>. What it measured was really that much warmer.</p>
+  <div class="since"><span id="sl">Wrong since</span><span class="ui-segment" role="group" aria-labelledby="sl" id="seg"><button aria-pressed="true" data-value="jun">Last calibration, 28 Jun</button><button aria-pressed="false" data-value="nov">Ice water check, 12 Nov</button></span></div>
+  <div class="strip" id="strip"></div><div id="list"></div>
+  <button class="ui-btn ui-btn--ghost ui-btn--fold" id="more" aria-expanded="false" aria-controls="rest"></button><ul id="rest" hidden></ul>
+  <div class="foot" data-ui-foot><p id="left" aria-live="polite"></p><button class="ui-btn ui-btn--primary" id="close">Close the check</button></div>
+  <p class="fine">Example limits, not official ones.</p>
+</main>
+<script>
+/* ---- the same data in every option of this type ---- */
+const T = ui.date.today(), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// Quillfern Holiday Park: what is measured, with its limits. lo or hi null = no limit on that side
+const PT = [
+  { id: 'walk', area: 'Kitchen', name: 'Walk-in fridge', unit: '°C', lo: 1, hi: 5, d: 1, mid: 3.4, by: 'TH-04' }, { id: 'milk', area: 'Kitchen', name: 'Milk fridge', unit: '°C', lo: 1, hi: 5, d: 1, mid: 3.1, by: 'TH-04' }, { id: 'frz', area: 'Kitchen', name: 'Freezer', unit: '°C', lo: null, hi: -18, d: 0, mid: -20, by: 'TH-04' },
+  { id: 'cl', area: 'Pool', name: 'Free chlorine', unit: 'mg/L', lo: 1.5, hi: 3, d: 1, mid: 2.2, by: 'PT-01' }, { id: 'ph', area: 'Pool', name: 'pH', unit: '', lo: 7.2, hi: 7.6, d: 1, mid: 7.4, by: 'PT-01' }, { id: 'water', area: 'Pool', name: 'Water temperature', unit: '°C', lo: 27, hi: 30, d: 1, mid: 28.4, by: 'TH-05' },
+  { id: 'barn', area: 'Barn', name: 'Barn temperature', unit: '°C', lo: 8, hi: 22, d: 0, mid: 14, by: 'HY-02' }, { id: 'hum', area: 'Barn', name: 'Barn humidity', unit: '%', lo: 50, hi: 75, d: 0, mid: 63, by: 'HY-02' },
+  { id: 'boil', area: 'Boiler room', name: 'Boiler pressure', unit: 'bar', lo: 1, hi: 2, d: 1, mid: 1.5, by: 'PG-07' }];
+const pt = (id) => PT.find((p) => p.id === id), f = (p, v) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(p.d), u = (p) => p.unit ? ' ' + p.unit : '', val = (p, v) => f(p, v) + (p.unit === '%' ? '%' : u(p));
+const lu = (p) => p.lo === null ? `${val(p, p.hi)} or colder` : limits(p) + (p.unit === '%' ? '%' : u(p));
+const limits = (p) => p.lo === null ? `${f(p, p.hi)} or colder` : `${f(p, p.lo)} to ${f(p, p.hi)}`, off = (p, v) => p.hi !== null && v > p.hi ? v - p.hi : p.lo !== null && v < p.lo ? v - p.lo : 0;
+const wrong = (p, v) => { const o = off(p, v), n = Math.abs(o).toFixed(1).replace('.0', ''); return !o ? '' : `${n}${p.unit === '%' ? '%' : u(p)} ${/°C/.test(p.unit) ? o > 0 ? 'too warm' : 'too cold' : o > 0 ? 'too high' : 'too low'}`; };
+// reads 3,4 and 3.4, -18 and −18; a freezer value typed without its minus is taken as minus
+const read = (p, t) => { const s = t.trim().replace(',', '.').replace(/[−–]/g, '-'); if (!/^-?\d*\.?\d+$|^-?\d+\.$/.test(s)) return NaN; let v = parseFloat(s); if (p.id === 'frz' && v > 5) v = -v; return v; };
+// a slip of the finger: 34 for 3.4
+const slip = (p, v) => p.d && p.id !== 'frz' && v > p.hi * 2 && !off(p, v / 10) ? v / 10 : null;
+const FIX = { Kitchen: ['Door was open, now shut', 'Moved the food to another fridge', 'Threw the food away', 'Called the repair service'], Pool: ['Added what was missing and tested again', 'Closed the pool', 'Called the pool service'], Barn: ['Opened or closed the vents', 'Switched the heater on', 'Called the vet or the electrician'], 'Boiler room': ['Topped up the water', 'Switched the boiler off', 'Called the repair service'] };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, usual = (p) => { const w = p.lo === null ? 3 : (p.hi - p.lo); return +(p.mid + (rnd() - .5) * w * .5).toFixed(p.d); };
+const day = (d, y) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${y ? ' ' + d.getFullYear() : ''}`, wday = (d) => ui.date.DAYS[d.getDay()], n1 = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`, iso = ui.date.iso, add = ui.date.addDays;
+// what is measured with; every = months between calibrations
+const TOOLS = [
+  { id: 'PG-07', name: 'Boiler pressure gauge', at: 'Boiler room', every: 12, due: '2026-12-11', last: 'Passed', acc: '±0.05 bar' }, { id: 'TH-04', name: 'Kitchen probe thermometer', at: 'Kitchen', every: 6, due: '2026-12-28', last: 'Passed', acc: '±0.5 °C' }, { id: 'PT-01', name: 'Pool water tester', at: 'Pool plant room', every: 3, due: '2027-01-08', last: 'Passed after adjusting', acc: '±0.1 pH' }, { id: 'TH-05', name: 'Pool thermometer', at: 'Pool plant room', every: 12, due: '2027-01-19', last: 'Passed', acc: '±0.3 °C' },
+  { id: 'HY-02', name: 'Barn humidity meter', at: 'Barn', every: 12, due: '2027-03-02', last: 'Passed', acc: '±3%' }, { id: 'SC-03', name: 'Kitchen scales, 15 kg', at: 'Kitchen', every: 12, due: '2027-04-21', last: 'Passed', acc: '±5 g' }, { id: 'SC-06', name: 'Feed scales, 60 kg', at: 'Barn', every: 12, due: '2027-06-10', last: 'Passed after adjusting', acc: '±50 g' }, { id: 'TW-02', name: 'Torque wrench', at: 'Workshop', every: 12, due: '2027-09-14', last: 'Passed', acc: '±4%' }, { id: 'MM-01', name: 'Multimeter', at: 'Workshop', every: 24, due: '2028-02-03', last: 'Passed', acc: '±0.5%' }];
+const toDue = (t) => Math.round((ui.date.fromIso(t.due) - T) / 864e5);
+// the sticker that goes on the instrument
+const label = (id, name, on, due, by, bad) => `<div class="ui-paper stick ${bad ? 'is-bad' : ''}"><b>${bad ? 'Do not use' : 'Calibrated'}</b><span class="sid">${id}</span><span>${esc(name)}</span><dl>${bad ? `<div><dt>Failed</dt><dd>${on}</dd></div>` : `<div><dt>Done</dt><dd>${on}</dd></div><div><dt>Next due</dt><dd class="big">${due}</dd></div>`}<div><dt>By</dt><dd>${esc(by)}</dd></div></dl></div>`;
+
+/* ---- this option ---- */
+const OFF = 1.4, WHO = ['Imogen Kerr', 'Malik Osei', 'Rosa Lindqvist'], A = [pt('walk'), pt('milk'), pt('frz')], dec = {}; let since = 'jun', open = false, closed = false;
+const ALL = [...Array(183)].map((_, i) => { const p = A[i % 3]; return { i, d: add(T, i - 183), p, v: +(p.mid + (rnd() - .6) * (p.id === 'frz' ? 1.6 : 1.4)).toFixed(p.d), who: WHO[i % 3] }; });
+ALL.forEach((r) => { const t = r.v + OFF; if (off(r.p, t)) r.v = r.p.id === 'frz' ? -20 : 3.3; }); [[21, 4.4], [58, 4.1], [94, 4.2], [140, 3.9], [157, 4.8], [175, 4.3]].forEach(([i, v]) => { ALL[i].p = i % 2 ? A[0] : A[1]; ALL[i].v = v; });
+const START = { jun: 0, nov: 137 }, used = () => ALL.filter((r) => r.i >= START[since]), real = (r) => +(r.v + OFF).toFixed(1), one = (p, x) => `${x < 0 ? '−' : ''}${Math.abs(x).toFixed(1)}${u(p)}`, hit = () => used().filter((r) => off(r.p, real(r)));
+const DO = ['No harm done', 'Food was thrown away', 'Needs action'];
+function draw(focus) {
+  const h = hit().reverse(), n = used().length, ok = n - h.length; $('#h').textContent = closed ? 'Check closed' : `${n1(h.length, 'reading')} of ${n} ${h.length === 1 ? 'was' : 'were'} really too warm`;
+  $('#strip').innerHTML = `<svg viewBox="0 0 183 56" preserveAspectRatio="none" role="img" aria-label="${n} readings since ${since === 'jun' ? '28 June' : '12 November'}, ${h.length} outside the limits"><rect class="n" width="183" y="24" height="32"/><rect x="${START[since]}" width="${183 - START[since]}" y="24" height="32"/>${h.map((r) => `<rect class="b" x="${r.i - .3}" width="1.6" height="56"/>`).join('')}</svg><div aria-hidden="true"><span>28 Jun</span><span>28 Dec</span></div>`;
+  $('#list').innerHTML = `<div class="c head"><span>When</span><span>What</span><span class="v">Written down</span><span></span><span class="v">Really about</span><span></span></div>` + h.map((r) => `<div class="c" data-i="${r.i}"><span>${wday(r.d).slice(0, 3)} ${day(r.d)}</span><span class="two"><span>${r.p.name}</span><small>${lu(r.p)}, ${r.who}</small></span><span class="v"><span class="phone">Written </span>${one(r.p, r.v)}</span><span class="ar" aria-hidden="true">→</span><b class="v out"><span class="phone">really </span>${one(r.p, real(r))}</b><span class="do">${dec[r.i] ? `<span><b>${dec[r.i]}</b></span>${closed ? '' : `<button class="ui-link" data-re="${r.i}">Change</button>`}` : `<button class="ui-btn ui-btn--sm" data-do="0" data-r="${r.i}">No harm done</button><button class="ui-btn ui-btn--sm" data-menu="${r.i}" data-ui-menu="mn" aria-label="Other decision for ${r.p.name}, ${day(r.d)}">Other<i data-ui-icon="chevron-down sm"></i></button>`}</span></div>`).join('');
+  $('#more').textContent = `${open ? 'Hide' : 'Show'} the ${ok} that are still fine`; $('#more').setAttribute('aria-expanded', open); $('#rest').hidden = !open; if (open) $('#rest').innerHTML = used().filter((r) => !off(r.p, real(r))).reverse().slice(0, 40).map((r) => `<li><span>${day(r.d)}</span><span>${r.p.name}</span><span>${f(r.p, r.v)} → ${one(r.p, real(r))}</span></li>`).join('') + (ok > 40 ? `<li><span></span><span class="quiet">and ${ok - 40} older ones</span></li>` : '');
+  const l = h.filter((r) => !dec[r.i]).length, act = h.filter((r) => dec[r.i] === DO[2]).length; $('#left').textContent = closed ? `${n1(h.length, 'reading')} decided${act ? `, ${act} sent to the kitchen manager` : ''}` : l ? `${l} still to decide` : 'All decided'; $('#close').hidden = closed; if (focus) focus();
+}
+let row = null; const decide = (i, w) => { const was = dec[i]; dec[i] = w; draw(() => ($('#list [data-do]') || $('#close')).focus()); ui.toast(`${w}: ${ALL[i].p.name}, ${day(ALL[i].d)}`, { action: 'Undo', onAction() { if (was) dec[i] = was; else delete dec[i]; draw(); } }); };
+document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu" id="mn" popover>${DO.slice(1).map((d) => `<button class="ui-menu__item" data-m="${d}"><span>${d}</span></button>`).join('')}</div>`);
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-do],[data-menu],[data-m],[data-re]'); if (!b) return; const d = b.dataset; if (d.do) decide(+d.r, DO[0]); if (d.menu) row = +d.menu; if (d.m) { ui.hide($('#mn')); decide(row, d.m); } if (d.re) { delete dec[d.re]; draw(() => $(`[data-i="${d.re}"] [data-do]`).focus()); } });
+$('#seg').addEventListener('ui:change', (e) => { since = e.detail.value; draw(); ui.say($('#h').textContent); }); $('#more').onclick = () => { open = !open; draw(); };
+$('#close').onclick = () => { const l = hit().filter((r) => !dec[r.i]); if (l.length) { $('#left').innerHTML = `<span class="out">${l.length} still to decide</span>`; $('#list [data-do]').focus(); return; } closed = true; draw(() => $('#h').focus()); ui.toast('Check closed and kept with the calibration record', { kind: 'good', action: 'Undo', ms: 10000, onAction() { closed = false; draw(); } }); };
+document.addEventListener('ui:state', () => { if (ui.state === 'shorter-time') { since = 'nov'; $$('#seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === since)); } if (ui.state === 'closed') { hit().forEach((r, i) => { dec[r.i] = i === 1 ? DO[2] : DO[0]; }); closed = true; } draw(); });
+</script>
+</body>
+</html>

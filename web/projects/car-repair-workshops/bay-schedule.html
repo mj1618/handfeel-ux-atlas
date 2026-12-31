@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bay and technician schedule</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.bs { padding: 24px 32px 40px; display: grid; gap: 24px; min-width: 0; }
+.tray { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .tray > h2 { margin: 0 8px 0 0; font-size: var(--fs-14); font-weight: 600; } .tray > p { margin: 0; }
+.job { display: grid; gap: 0; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: grab; user-select: none; touch-action: pan-y; min-width: 0; }
+.job:hover { background: var(--wash-1); } .job[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+.job b { font-weight: 600; } .job small { color: var(--text-muted); font-size: var(--fs-13); } .job b, .job small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.grid { display: grid; grid-template-columns: 128px minmax(0, 1fr); border-top: 1px solid var(--line); }
+.hours { position: relative; height: 32px; color: var(--text-muted); font-size: var(--fs-13); } .hours span { position: absolute; top: 6px; padding-left: 4px; white-space: nowrap; }
+.name { display: grid; align-content: center; padding-right: 12px; border-top: 1px solid var(--line); } .name b { font-weight: 600; } .name small { color: var(--text-muted); font-size: var(--fs-13); }
+.lane { position: relative; height: 84px; border-top: 1px solid var(--line); background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / 9)); }
+.lane.is-over { background-color: var(--wash-accent); }
+.lane .job { position: absolute; top: 8px; bottom: 8px; align-content: center; overflow: hidden; padding: 6px 10px; background: var(--surface-2); border-color: var(--line); }
+.lane .job.is-done { background: none; color: var(--text-muted); } .lane .job.is-late { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 8%, var(--surface)); } .is-late small.bad, small.bad { color: var(--bad); font-weight: 600; }
+.slot { position: absolute; top: 8px; bottom: 8px; padding: 4px 8px; border: 2px dashed var(--accent); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: 500 var(--fs-13)/18px var(--font-ui); cursor: pointer; overflow: hidden; } .slot.is-first { background: var(--primary); color: var(--on-primary); border-style: solid; border-color: var(--primary); }
+.now { position: absolute; z-index: 2; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; } .hours .now { top: 24px; } .hours .now::before { font-style: normal; content: "10:40"; position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); padding: 0 5px; border-radius: 4px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-12); line-height: 18px; }
+.ghost { position: fixed; z-index: 60; pointer-events: none; box-shadow: var(--shadow); width: 170px; }
+.phone { display: none; }
+#info .ui-dl { margin: 0; } #info { width: 300px; }
+@media (max-width: 859px) {
+  .bs { padding: 16px 16px 40px; gap: 16px; } .grid { display: none; } .phone { display: grid; gap: 12px; min-width: 0; } .tray > h2 { width: 100%; } .tray .job { flex: 1 1 140px; min-height: 44px; }
+  .day { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; } .day li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; align-items: start; } .day time { padding-top: 9px; color: var(--text-muted); font-size: var(--fs-13); }
+  .day .job { width: 100%; min-height: 56px; align-content: center; } .day .is-late { border-color: var(--bad); } .day .is-done { color: var(--text-muted); } .day b, .day small { white-space: normal; } .day .free { padding: 9px 12px; color: var(--text-muted); } .day .slot { position: static; min-height: 48px; width: 100%; text-align: left; }
+}
+</style>
+</head>
+<body>
+<main class="bs">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Workshop today</h1></div><div class="ui-pagehead__actions"><span class="ui-segment" role="group" aria-label="Rows" id="by"><button aria-pressed="true" data-value="bay">Bays</button><button aria-pressed="false" data-value="tech">Technicians</button></span></div></header>
+  <section class="tray" id="tray" aria-label="Cars without a time"></section>
+  <section class="grid" id="grid" aria-label="Schedule"></section>
+  <section class="phone"><div class="ui-tabs" role="tablist" aria-label="Row" id="tabs"></div><ol class="day" id="day"></ol></section>
+</main>
+<div class="ui-popover" id="info" popover></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const NOW = 640, A = 480, Z = 1020, BAYS = [['1', 'Bay 1', 'Hoist'], ['2', 'Bay 2', 'Hoist'], ['3', 'Bay 3', 'Heavy hoist'], ['4', 'Bay 4', 'Tyres']], TECHS = [['owen', 'Owen Hartley'], ['priya', 'Priya Nair'], ['tomasz', 'Tomasz Zielinski']];
+const START = () => [['Kia Sportage', 'TRV 039', 'Two new front tyres', 60, 690, '4', 'priya', 480, 1], ['Toyota Corolla', 'KRT 482', 'Brakes', 240, 720, '1', 'owen', 510], ['Mazda CX-5', 'BQN 107', 'Service', 90, 900, '2', 'priya', 570], ['Mitsubishi Outlander', 'EVA 902', 'Service', 120, 870, '3', 'tomasz', 600], ['Hyundai i30', 'WEM 551', 'Engine light', 60, 960, '2', 'priya', 690], ['Ford Ranger', 'FLT 276', 'Clutch', 240, 1020, '3', 'tomasz', 780],
+  ['Volkswagen Golf', 'HDS 814', 'Air conditioning', 60, 1020], ['Subaru Forester', 'JPL 660', 'Knocks over bumps', 90, 1020], ['Honda Jazz', 'CMB 225', 'Battery', 30, 930]].map((c, i) => ({ id: 'j' + i, name: c[0], plate: c[1], job: c[2], len: c[3], due: c[4], bay: c[5] || '', tech: c[6] || '', at: c[7] ?? null, done: !!c[8] }));
+let from, J, by = 'bay', pick = null, tab = '2', dragged = false, slots = {};
+const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, hrs = (m) => m % 60 ? (m < 60 ? m + ' min' : m / 60 + ' h') : m / 60 + ' h', get = (id) => J.find((j) => j.id === id), rows = () => by === 'bay' ? BAYS : TECHS;
+const end = (j) => j.at + j.len, late = (j) => j.at != null && end(j) > j.due, x = (m) => (m - A) / (Z - A) * 100, inRow = (k, v, not) => J.filter((j) => j !== not && j.at != null && j[k] === v).sort((a, b) => a.at - b.at);
+const free = (k, v, at, len, not) => at >= A && at + len <= Z && !inRow(k, v, not).some((j) => at < end(j) && at + len > j.at);
+const other = () => by === 'bay' ? 'tech' : 'bay', spare = (at, len, not) => (by === 'bay' ? TECHS : BAYS).map((r) => r[0]).filter((v) => free(other(), v, at, len, not));
+function first(row, j) { for (let t = Math.ceil(NOW / 30) * 30; t + j.len <= Z; t += 30) if (free(by, row, t, j.len, j) && spare(t, j.len, j).length) return t; return null; }
+const line = (j) => late(j) ? `<small class="bad">Done ${clock(end(j))}, promised ${clock(j.due)}</small>` : `<small>${j.done ? 'Finished' : j.job}</small>`;
+const block = (j, pos) => `<button class="job ${j.done ? 'is-done' : ''} ${late(j) ? 'is-late' : ''}" data-info="${j.id}" ${pos ? `style="left:calc(${x(j.at)}% + 2px);width:calc(${j.len / (Z - A) * 100}% - 3px)"` : ''} aria-label="${j.name}, ${clock(j.at)} to ${clock(end(j))}${late(j) ? ', later than promised' : ''}"><b>${j.name}</b>${line(j)}</button>`;
+const slot = (r, at, best, pos) => `<button class="slot ${best ? 'is-first' : ''}" data-slot="${r[0]}" data-at="${at}" ${pos ? `style="left:calc(${x(at)}% + 2px);width:max(74px, calc(${pick.len / (Z - A) * 100}% - 3px))"` : ''} aria-label="Put ${pick.name} in ${r[1]} at ${clock(at)}">${pos ? clock(at) : `Put it here at ${clock(at)}`}</button>`;
+function draw() {
+  const wait = J.filter((j) => j.at == null);
+  $('#tray').innerHTML = pick ? `<h2>Where does the ${esc(pick.name)} go?</h2><p class="ui-muted">Needs ${hrs(pick.len)}, promised for ${clock(pick.due)}.</p><button class="ui-btn ui-btn--sm" id="stop">Cancel</button>` : wait.length ? `<h2>Not placed yet</h2>${wait.map((j) => `<button class="job" data-pick="${j.id}"><b>${j.name}</b><small>${j.job}, ${hrs(j.len)}</small></button>`).join('')}` : `<p class="ui-muted">${J.length ? 'Every car has a place.' : 'No cars today.'}</p>`;
+  if (pick) { rows().forEach((r) => { slots[r[0]] ??= first(r[0], pick); }); }
+  const best = pick && Math.min(...rows().map((r) => slots[r[0]] ?? 9999)), br = pick && rows().find((r) => slots[r[0]] === best)?.[0];
+  $('#grid').innerHTML = `<span></span><div class="hours">${Array.from({ length: 9 }, (_, i) => `<span style="left:${i / 9 * 100}%">${clock(A + i * 60).replace(':00', '')}</span>`).join('')}<i class="now" style="left:${x(NOW)}%"></i></div>` + rows().map((r) => `<div class="name"><b>${r[1]}</b><small>${by === 'bay' ? r[2] : hrs(inRow(by, r[0]).reduce((a, j) => a + j.len, 0)) + ' of 8 h'}</small></div><div class="lane" data-lane="${r[0]}">${inRow(by, r[0], pick).map((j) => block(j, 1)).join('')}${pick && slots[r[0]] != null ? slot(r, slots[r[0]], r[0] === br, 1) : ''}<i class="now" style="left:${x(NOW)}%"></i></div>`).join('');
+  if (!rows().some((r) => r[0] === tab)) tab = rows()[1][0];
+  $('#tabs').innerHTML = rows().map((r) => `<button class="ui-tab" role="tab" data-value="${r[0]}" aria-selected="${r[0] === tab}">${r[1].split(' ')[0] === 'Bay' ? r[1] : r[1].split(' ')[0]}</button>`).join(''); day();
+}
+function day() {
+  const r = rows().find((q) => q[0] === tab), l = inRow(by, tab, pick), out = []; let t = A; const gap = (a, b) => { const from = Math.max(a, 660); if (b - from < 30) return; let s = null; if (pick) for (let q = Math.ceil(from / 30) * 30; q + pick.len <= b; q += 30) if (spare(q, pick.len, pick).length) { s = q; break; } out.push(`<li><time>${clock(s ?? from)}</time>${s != null ? slot(r, s, false, 0) : `<span class="free">Free until ${clock(b)}</span>`}</li>`); };
+  l.forEach((j) => { gap(t, j.at); out.push(`<li><time>${clock(j.at)}</time>${block(j)}</li>`); t = end(j); }); gap(t, Z); $('#day').innerHTML = out.join('');
+}
+const undo = () => { const w = JSON.stringify(J); return { action: 'Undo', ms: 10000, onAction: () => { J = JSON.parse(w); pick = null; draw(); } }; };
+function start(id) { pick = get(id); slots = {}; draw(); (matchMedia('(max-width: 859px)').matches ? $('#day .slot') : $('.lane .slot.is-first'))?.focus(); if (!Object.values(slots).some((v) => v != null)) ui.say('No free place today'); }
+function put(j, row, at) {
+  const s = spare(at, j.len, j), rn = rows().find((r) => r[0] === row)[1]; if (at < 630) return ui.toast('That time has passed', { kind: 'warn' }); if (!free(by, row, at, j.len, j)) { draw(); return ui.toast(at + j.len > Z ? `${j.name} would not be done by ${clock(Z)}` : `${rn} is taken then`, { kind: 'warn' }); } if (by === 'tech' && !s.length) return ui.toast('No bay is free then', { kind: 'warn' });
+  const u = undo(); j.at = at; j[by] = row; if (!s.includes(j[other()])) j[other()] = s[0] || ''; pick = null; draw(); const o = (by === 'bay' ? TECHS : BAYS).find((q) => q[0] === j[other()]); ui.toast(`${j.name}: ${by === 'bay' ? rn : o[1]} at ${clock(at)}, ${by === 'bay' ? (o ? o[1] : 'no technician yet') : rn}`, u); $(`.grid [data-info="${j.id}"]`)?.focus();
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || dragged) return;
+  if (b.dataset.pick) start(b.dataset.pick); if (b.id === 'stop') { const id = pick.id; pick = null; draw(); $(`[data-pick="${id}"], [data-info="${id}"]`)?.focus(); }
+  if (b.dataset.slot) put(pick, b.dataset.slot, +b.dataset.at);
+  if (b.dataset.info) { const j = get(b.dataset.info), t = TECHS.find((q) => q[0] === j.tech); $('#info').innerHTML = `<div class="ui-stack ui-stack--sm"><div class="ui-two ui-two--wrap"><b>${j.name}</b><small>${j.plate}, ${j.job.toLowerCase()}</small></div><dl class="ui-dl"><dt>Time</dt><dd>${clock(j.at)} to ${clock(end(j))}</dd><dt>Promised</dt><dd class="${late(j) ? 'bad' : ''}">${clock(j.due)}</dd><dt>${by === 'bay' ? 'Technician' : 'Bay'}</dt><dd>${by === 'bay' ? (t ? t[1] : 'Nobody yet') : j.bay}</dd></dl>${j.done ? '' : `<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" data-act="move" data-id="${j.id}">Move</button><button class="ui-btn ui-btn--sm" data-act="less" data-id="${j.id}">30 min less</button><button class="ui-btn ui-btn--sm" data-act="more" data-id="${j.id}">30 min more</button></div>`}</div>`; ui.show($('#info'), b); from = j.id; setTimeout(() => $('#info button')?.focus(), 0); }
+  if (b.dataset.act) { const j = get(b.dataset.id); ui.hide($('#info')); if (b.dataset.act === 'move') return start(j.id); const len = j.len + (b.dataset.act === 'more' ? 30 : -30); if (len < 30) return ui.toast('30 minutes is the shortest', { kind: 'warn' }); if (!free('bay', j.bay, j.at, len, j) || (j.tech && !free('tech', j.tech, j.at, len, j))) return ui.toast('The next car starts then. Move that one first.', { kind: 'warn' }); const u = undo(); j.len = len; draw(); ui.toast(`${j.name} is done at ${clock(end(j))}`, u); }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && pick && !$('.ui-popover:popover-open')) $('#stop')?.click(); const s = e.target.closest?.('.lane .slot'); if (!s || !/^Arrow/.test(e.key)) return; e.preventDefault(); const r = s.dataset.slot;
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { const l = $$('.lane .slot'), n = l[l.indexOf(s) + (e.key === 'ArrowDown' ? 1 : -1)]; n?.focus(); return; }
+  const d = e.key === 'ArrowRight' ? 30 : -30; for (let t = slots[r] + d; t >= 660 && t + pick.len <= Z; t += d) if (free(by, r, t, pick.len, pick) && spare(t, pick.len, pick).length) { slots[r] = t; draw(); $(`.lane [data-slot="${r}"]`).focus(); break; }
+});
+$('#info').addEventListener('toggle', (e) => { if (e.newState === 'closed' && (document.activeElement === document.body || $('#info').contains(document.activeElement))) $$(`[data-info="${from}"]`).find((x) => x.offsetParent)?.focus(); });
+document.addEventListener('pointerdown', (e) => {
+  dragged = false; const el = e.target.closest('.job'); if (!el || e.button || e.pointerType === 'touch') return; const j = get(el.dataset.pick || el.dataset.info); if (j.done) return; const r = el.getBoundingClientRect(), dx = Math.min(e.clientX - r.left, 160); let g, over;
+  const at = (v) => { const q = over.getBoundingClientRect(); return A + Math.round((v.clientX - dx - q.left) / q.width * (Z - A) / 30) * 30; };
+  const mv = (v) => { if (!g) { if (Math.hypot(v.clientX - e.clientX, v.clientY - e.clientY) < 6) return; dragged = true; g = document.createElement('div'); g.className = 'job ghost'; document.body.append(g); } g.style.left = v.clientX - dx + 'px'; g.style.top = v.clientY - 24 + 'px'; const o = document.elementFromPoint(v.clientX, v.clientY)?.closest('.lane'); if (o !== over) { over?.classList.remove('is-over'); o?.classList.add('is-over'); over = o; } g.innerHTML = `<b>${j.name}</b><small>${over ? `${clock(Math.max(A, at(v)))} to ${clock(Math.max(A, at(v)) + j.len)}` : hrs(j.len)}</small>`; };
+  const stop = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); g?.remove(); over?.classList.remove('is-over'); setTimeout(() => { dragged = false; }, 0); }, up = (v) => { const o = over, t = o && at(v); stop(); if (g && o) put(j, o.dataset.lane, t); }; addEventListener('pointermove', mv); addEventListener('pointerup', up);
+});
+$('#by').addEventListener('ui:change', (e) => { by = e.detail.value; slots = {}; draw(); });
+$('#tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; day(); });
+document.addEventListener('ui:state', () => { J = START(); by = 'bay'; pick = null; slots = {}; const s = ui.state; if (s === 'by-technician') by = 'tech'; if (s === 'all-placed') { J[6].bay = '4'; J[6].tech = 'priya'; J[6].at = 750; J[7].bay = '1'; J[7].tech = 'owen'; J[7].at = 780; J[8].bay = '2'; J[8].tech = 'priya'; J[8].at = 810; } if (s === 'empty') J = []; if (s === 'placing') { pick = J[7]; } $$('#by button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by)); draw(); });
+</script>
+</body>
+</html>

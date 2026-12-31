@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Environments side by side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 28px 32px 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+  h1:focus { outline: none; }
+  .lead { margin: 4px 0 20px; color: var(--text-muted); }
+  .foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line); }
+  .foot p { margin: 0; color: var(--text-muted); min-width: 0; }
+  .page { max-width: 1160px; padding-bottom: 80px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin: 0 0 8px; }
+  .bar .ui-control { flex: 1 1 220px; max-width: 320px; }
+  table { table-layout: fixed; }
+  td, th { overflow-wrap: anywhere; }
+  .n { font: 13px/20px var(--font-mono); font-weight: 600; }
+  .v { display: inline-flex; align-items: center; min-height: 28px; max-width: 100%; margin: 0 -8px; padding: 2px 8px; border: 0; border-radius: var(--r-sm); background: none; color: inherit; font: 13px/20px var(--font-mono); text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  .v:hover { background: var(--wash-2); }
+  .odd .v.o { font-weight: 700; background: color-mix(in oklab, var(--warn) 14%, transparent); }
+  .same .v, .meant .v { color: var(--text-muted); }
+  .gone { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--bad); font-weight: var(--fw-medium); }
+  .end { width: 52px; text-align: right; }
+  #pop .ui-btn--link { align-self: start; }
+  @media (max-width: 640px) {
+    .page { padding: 20px 16px 0; }
+    .foot > .ui-btn { flex: 1 1 auto; }
+    .foot > p { flex: 1 1 100%; }
+    table, tbody { display: block; } thead { display: none; }
+    tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) 44px; padding: 12px 0; border-top: 1px solid var(--line); }
+    tbody td { display: flex; gap: 12px; align-items: center; height: auto !important; padding: 2px 0 !important; border: 0 !important; grid-column: 1 / -1; }
+    tbody td.name { grid-column: 1; } tbody td.end { grid-area: 1 / 2; width: auto; }
+    tbody td[data-l]::before { content: attr(data-l); flex: 0 0 64px; color: var(--text-muted); font-size: 13px; }
+    .v { min-height: 44px; } .bar .ui-control { max-width: none; flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+<main class="page"><h1 id="h"></h1><p class="lead" id="lead"></p>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Show" id="seg"></span><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a setting" placeholder="Find a setting" data-ui-key="/"></div></div>
+  <table class="ui-table" id="tab"><thead><tr><th style="width:28%">Setting</th><th>Test</th><th>Staging</th><th>Live</th><th class="end"><span class="ui-sr">More</span></th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="ui-empty" id="none" hidden><h3 id="nh"></h3><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all settings</button></div></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover style="width:340px"><form class="ui-stack" id="f" autocomplete="off"><div class="ui-field"><label class="ui-label" for="val" id="fl"></label><input class="ui-input" id="val"><p class="ui-error" id="fe" hidden><i data-ui-icon="alert sm"></i><span>Type a value first</span></p></div><button class="ui-btn ui-btn--link" type="button" id="copy"></button><p class="ui-small ui-muted" id="fh" style="margin:0"></p><button class="ui-btn ui-btn--primary" id="save"></button></form></div>
+<div class="ui-menu ui-menu--sheet" id="m" popover></div>
+<script>
+/* ---- The settings of an online shop, in three places. ---- */
+const $ = (s) => document.querySelector(s), { icon, escape: esc } = ui;
+const ENV = ['Test', 'Staging', 'Live'];
+/* name, test, staging, live, flags: s = secret, m = meant to differ. null = missing */
+const DATA = () => [
+  ['PAYMENT_WEBHOOK_SECRET', 'whk_t_81fe', 'whk_s_20ca', null, 's'], ['GIFT_CARDS_ENABLED', 'true', 'true', null, ''], ['ERROR_REPORTS_TO', null, 'errors@harrow.example', 'errors@harrow.example', ''],
+  ['MAX_UPLOAD_MB', '50', '50', '20', ''], ['SESSION_HOURS', '24', '24', '8', ''],
+  ['SHOP_ADDRESS', 'test.harrow.example', 'staging.harrow.example', 'www.harrow.example', 'm'], ['DATABASE_PASSWORD', 'tst-4410', 'stg-9127', 'liv-3386', 'sm'], ['LOG_LEVEL', 'debug', 'debug', 'warning', 'm'], ['ORDER_PREFIX', 'T-', 'S-', 'HS-', 'm'],
+  ['CURRENCY', 'AUD', 'AUD', 'AUD', ''], ['IMAGE_QUALITY', '80', '80', '80', ''], ['MAIL_FROM', 'hello@harrow.example', 'hello@harrow.example', 'hello@harrow.example', ''], ['SEARCH_RESULTS_LIMIT', '40', '40', '40', ''], ['TIME_ZONE', 'Australia/Sydney', 'Australia/Sydney', 'Australia/Sydney', '']
+].map(([name, a, b, c, f]) => ({ name, v: [a, b, c], secret: f.includes('s'), meant: f.includes('m'), show: false }));
+let S, at;
+const kind = (r) => r.v.includes(null) ? 'missing' : new Set(r.v).size === 1 ? 'same' : r.meant ? 'meant' : 'odd';
+const RANK = { missing: 0, odd: 1, meant: 2, same: 3 };
+/* the value that stands alone is the one to look at */
+const lone = (r, i) => r.v.filter((x) => x === r.v[i]).length === 1;
+function cell(r, i) {
+  const v = r.v[i], id = `${r.name}|${i}`;
+  return v === null ? `<span class="gone">Missing <button class="ui-btn ui-btn--sm" data-edit="${id}" aria-label="Add ${r.name} to ${ENV[i]}">Add</button></span>` : `<button class="v ${lone(r, i) ? 'o' : ''}" data-edit="${id}" aria-label="${r.name} in ${ENV[i]}: ${r.secret && !r.show ? 'hidden' : esc(v)}. Change">${r.secret && !r.show ? '••••••••' : esc(v)}</button>`;
+}
+function draw() {
+  const c = { missing: 0, odd: 0, meant: 0, same: 0 }; S.rows.forEach((r) => { c[kind(r)]++; });
+  const by = ENV.map((e, i) => [e, S.rows.filter((r) => r.v[i] === null).length]).filter((x) => x[1]).sort((a, b) => ENV.indexOf(b[0]) - ENV.indexOf(a[0]));
+  $('#h').textContent = by.length ? `${by[0][0]} is missing ${by[0][1]} setting${by[0][1] > 1 ? 's' : ''}` : c.odd ? 'Nothing is missing' : 'Nothing needs a look';
+  $('#lead').textContent = [by[1] ? `${by[1][0]} is missing ${by[1][1]}.` : '', c.odd ? `${c.odd} differ${c.odd === 1 ? 's' : ''}, and nobody has said it should.` : 'Every difference is meant.'].join(' ').trim();
+  $('#seg').innerHTML = [['all', 'All', S.rows.length], ['missing', 'Missing', c.missing], ['odd', 'Different', c.odd]].map(([v, l, n]) => `<button aria-pressed="${S.f === v}" data-value="${v}">${l} ${n}</button>`).join('');
+  rows();
+}
+function rows() {
+  const l = S.rows.filter((r) => (S.f === 'all' || kind(r) === S.f) && ui.matches(r.name.replace(/_/g, ' ') + ' ' + r.name, S.q));
+  $('#rows').innerHTML = l.map((r) => `<tr class="${kind(r)}"><td class="name"><span class="n">${esc(r.name)}</span>${kind(r) === 'meant' ? '<br><span class="ui-small ui-muted">Meant to differ</span>' : ''}</td>${ENV.map((e, i) => `<td data-l="${e}">${cell(r, i)}</td>`).join('')}<td class="end"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-more="${r.name}" data-ui-menu="m" data-ui-align="end" aria-label="More for ${r.name}">${icon('more')}</button></td></tr>`).join('');
+  $('#tab').hidden = !l.length; $('#none').hidden = !!l.length; $('#nh').textContent = S.q ? `No setting called “${S.q}”` : S.f === 'missing' ? 'Nothing is missing' : 'Nothing differs without a reason';
+}
+const find = (n) => S.rows.find((r) => r.name === n);
+let menuFor;
+/* before the kit opens the menu: which row is it for? */
+addEventListener('click', (e) => { const b = e.target.closest?.('[data-more]'); if (b) menuFor = b.dataset.more; }, true);
+document.addEventListener('click', (e) => {
+  const ed = e.target.closest('[data-edit]');
+  if (ed) {
+    const [n, i] = ed.dataset.edit.split('|'), r = find(n); at = { r, i: +i, by: ed.dataset.edit }; const miss = r.v[i] === null, from = +i === 1 ? 2 : 1;
+    $('#fl').textContent = `${n} in ${ENV[i]}`; $('#val').value = miss ? '' : r.v[i]; $('#val').type = r.secret && !r.show ? 'password' : 'text'; $('#fe').hidden = true; $('#val').removeAttribute('aria-invalid');
+    $('#copy').hidden = r.v[from] === null || r.v[from] === r.v[i]; $('#copy').textContent = `Use the value of ${ENV[from]}`; $('#copy').onclick = () => { $('#val').value = r.v[from]; $('#val').focus(); };
+    $('#fh').textContent = r.secret ? `${ENV[i]} should have a secret of its own.` : `Used from the next release of ${ENV[i]}.`; $('#save').textContent = miss ? `Add to ${ENV[i]}` : `Save in ${ENV[i]}`;
+    ui.show($('#pop'), ed, { align: 'start' }); $('#val').focus();
+  }
+});
+$('#m').addEventListener('beforetoggle', (e) => {
+  if (e.newState !== 'open') return; const r = find(menuFor); if (!r) return;
+  $('#m').innerHTML = `<div class="ui-menu__label">${r.name}</div><button class="ui-menu__item" role="menuitemcheckbox" aria-checked="${r.meant}" data-do="meant">${icon('check')}<span>Meant to differ</span></button>${r.secret ? `<button class="ui-menu__item" data-do="show">${icon(r.show ? 'eye-off' : 'eye')}<span>${r.show ? 'Hide values' : 'Show values'}</span></button>` : ''}<button class="ui-menu__item" data-do="name">${icon('copy')}<span>Copy the name</span></button>`;
+});
+$('#m').addEventListener('click', (e) => {
+  const d = e.target.closest('[data-do]')?.dataset.do, r = find(menuFor); if (!d) return; ui.hide($('#m'));
+  if (d === 'meant') { r.meant = !r.meant; draw(); ui.toast(r.meant ? 'Marked as meant to differ' : 'Counts as a difference again', { action: 'Undo', onAction() { r.meant = !r.meant; draw(); } }); }
+  if (d === 'show') { r.show = !r.show; rows(); }
+  if (d === 'name') { navigator.clipboard?.writeText(r.name).catch(() => {}); ui.toast('Name copied'); }
+  document.querySelector(`[data-more="${r.name}"]`)?.focus();
+});
+$('#f').onsubmit = (e) => {
+  e.preventDefault(); const v = $('#val').value.trim(); if (!v) { $('#fe').hidden = false; $('#val').setAttribute('aria-invalid', 'true'); return $('#val').focus(); }
+  const { r, i, by } = at, old = r.v[i]; ui.hide($('#pop')); if (v === old) return; r.v[i] = v; draw();
+  (document.querySelector(`[data-edit="${by}"]`) || $('#seg button')).focus();
+  ui.toast(`${r.name} ${old === null ? 'added to' : 'saved in'} ${ENV[i]}`, { action: 'Undo', onAction() { r.v[i] = old; draw(); } });
+};
+$('#seg').addEventListener('ui:change', (e) => { S.f = e.detail.value; rows(); });
+$('#q').oninput = () => { S.q = $('#q').value; rows(); };
+$('#clear').onclick = () => { S.q = $('#q').value = ''; S.f = 'all'; draw(); $('#q').focus(); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; S = { rows: DATA(), f: 'all', q: '' }; $('#q').value = '';
+  if (s === 'missing') S.f = 'missing';
+  if (s === 'nothing-missing') S.rows.forEach((r) => { if (r.secret) r.meant = true; r.v = r.v.map((x) => x ?? (r.secret ? 'whk_l_77ab' : r.v[1])); if (kind(r) === 'odd') r.v[2] = r.v[1]; });
+  if (s === 'no-match') { S.q = 'refund'; $('#q').value = 'refund'; }
+  S.rows.sort((a, b) => RANK[kind(a)] - RANK[kind(b)] || 0); draw();
+});
+</script>
+</body>
+</html>

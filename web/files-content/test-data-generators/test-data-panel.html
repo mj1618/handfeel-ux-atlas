@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test data panel beside the form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } [hidden] { display: none !important; }
+main { max-width: 1080px; margin: 0 auto; padding: 40px 32px 48px; display: grid; gap: 32px; } main > * { min-width: 0; }
+.example { font-size: var(--fs-12); color: var(--text-muted); }
+@media (max-width: 860px) { main { padding: 20px 16px 32px; gap: 24px; } }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 100dvh; } .page { padding: 48px 32px 80px; display: grid; justify-content: center; grid-template-columns: minmax(0, 440px); align-content: start; gap: 20px; } .page h1 { font-size: var(--fs-24); line-height: var(--lh-24); } .page form { display: grid; gap: 16px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; } .was .ui-input { background: var(--wash-accent); }
+.panel { background: var(--surface-2); padding: 20px 16px; display: grid; gap: 16px; align-content: start; position: sticky; top: 0; height: 100dvh; overflow: auto; } .panel h2 { font-size: var(--fs-16); display: flex; justify-content: space-between; align-items: center; min-height: 32px; } .cases { display: grid; gap: 16px; } .cases h3 { font-size: var(--fs-13); color: var(--text-muted); font-weight: 500; margin-bottom: 4px; } .case { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 8px; justify-content: space-between; padding: 8px 12px; margin-bottom: 4px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-weight: 500; text-align: left; cursor: pointer; } .case:hover { background: color-mix(in oklab, var(--text) 4%, var(--surface)); } .case[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .case:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .case .ui-icon { color: var(--accent); }
+.want { display: grid; gap: 4px; border-top: 1px solid var(--line-press); padding-top: 16px; } .want .res { display: flex; gap: 6px; align-items: center; font-weight: 600; } .want .res.is-good { color: var(--good); } .want .res.is-bad { color: var(--bad); } #out { display: grid; gap: 12px; } .openit { position: fixed; right: 16px; bottom: 16px; z-index: 5; box-shadow: var(--shadow); } .work.is-shut { grid-template-columns: minmax(0, 1fr); } .work.is-shut .panel { display: none; } .thanks { display: grid; gap: 12px; justify-items: start; }
+@media (max-width: 860px) { .work { grid-template-columns: minmax(0, 1fr); } .page { padding: 24px 16px 96px; } .panel { position: fixed; inset: auto 0 0; height: auto; max-height: 78dvh; z-index: 10; border-radius: 16px 16px 0 0; box-shadow: var(--shadow); padding-bottom: 24px; } }
+</style>
+</head>
+<body>
+<div class="work" id="work">
+  <main class="page" style="margin:0;max-width:none"><h1 id="h">Pay $29.00</h1><div id="out" aria-live="polite"></div>
+    <form id="form" novalidate autocomplete="off">
+      <div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail"></div>
+      <div class="ui-field"><label class="ui-label" for="card">Card number</label><input class="ui-input" id="card" inputmode="numeric" placeholder="1234 1234 1234 1234"></div>
+      <div class="two"><div class="ui-field"><label class="ui-label" for="exp">Expiry</label><input class="ui-input" id="exp" placeholder="MM/YY"></div><div class="ui-field"><label class="ui-label" for="cvc">Security code</label><input class="ui-input" id="cvc" inputmode="numeric" placeholder="123"></div></div>
+      <div class="ui-field"><label class="ui-label" for="name">Name on card</label><input class="ui-input" id="name"></div>
+      <div class="ui-field"><label class="ui-label" for="addr">Address</label><input class="ui-input" id="addr"></div>
+      <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="pay">Pay $29.00</button>
+    </form>
+    <div class="thanks" id="thanks" hidden><p>The receipt is on its way to <b id="to"></b>.</p><button class="ui-btn" id="redo">Try another case</button></div>
+  </main>
+  <aside class="panel" id="panel" aria-label="Test data"><h2>Test data <button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" id="shut" aria-label="Close test data"><i data-ui-icon="x sm"></i></button></h2><div class="cases" id="cases"></div><div class="want" id="want" aria-live="polite"></div></aside>
+</div>
+<button class="ui-btn ui-btn--lg openit" id="openit" hidden><i data-ui-icon="edit"></i>Test data</button>
+<dialog class="ui-dialog ui-dialog--sm" id="bank" aria-labelledby="bt" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bt">Your bank asks: is this you?</h2></div><div class="ui-dialog__body"><p>Test bank. A payment of $29.00 is waiting.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close="no">Refuse</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" autofocus>Confirm</button></div></dialog>
+<script>
+const $ = s => document.querySelector(s), ME = { mail: 'amelia.walker@mail.example', exp: '12/29', cvc: '123', name: 'Amelia Walker', addr: '12 Station Street, Geelong 3220' }, F = ['mail', 'card', 'exp', 'cvc', 'name', 'addr'];
+const CASES = [
+  { g: 'Card', id: 'ok', n: 'Pays at once', card: '4242 4242 4242 4242', want: 'Paid, and a receipt by email', gives: 'paid' },
+  { g: 'Card', id: 'declined', n: 'Card declined', card: '4000 0000 0000 0002', want: 'Message: the card was declined', gives: 'declined' },
+  { g: 'Card', id: 'funds', n: 'Not enough money', card: '4000 0000 0000 9995', want: 'Message: not enough money on the card', gives: 'funds' },
+  { g: 'Card', id: 'bank', n: 'Bank asks to confirm', card: '4000 0027 6000 3184', want: 'The bank’s question, then paid', gives: 'paid' },
+  { g: 'Card', id: 'old', n: 'Expired card', card: '4242 4242 4242 4242', exp: '11/26', want: 'Message under Expiry', gives: 'expired' },
+  { g: 'Person', id: 'long', n: 'Very long name and address', card: '4242 4242 4242 4242', name: 'Wilhelmina Bartholomew-Featherstonehaugh', mail: 'wilhelmina.bartholomew-featherstonehaugh@mail.example', addr: 'Level 14, Suite 1402B, The Old Exchange Building, 1120 Upper Heidelberg Road, Ivanhoe East 3079', want: 'Paid. Nothing is cut off', gives: 'paid' },
+  { g: 'Person', id: 'abroad', n: 'Accents and an address abroad', card: '4242 4242 4242 4242', name: 'Zoë O’Brien-Núñez', mail: 'zoe.obrien@mail.example', addr: 'Rua do Sol 14, 3.º Esq, 1200-471 Lisboa', want: 'Paid. The accents are still there', gives: 'paid' }];
+let pick = null, got = null, before = null;
+const MSG = { declined: 'Your card was declined. Try another card.', funds: 'There is not enough money on this card. Try another card.' };
+$('#cases').innerHTML = ['Card', 'Person'].map(g => `<div><h3>${g}</h3>${CASES.filter(c => c.g === g).map(c => `<button class="case" data-id="${c.id}" aria-pressed="false">${c.n}</button>`).join('')}</div>`).join('');
+function want() {
+  document.querySelectorAll('.case').forEach(b => { const on = pick?.id === b.dataset.id; b.setAttribute('aria-pressed', on); b.innerHTML = CASES.find(c => c.id === b.dataset.id).n + (on ? ui.icon('check', 'sm') : ''); });
+  const same = got && got === pick?.gives; $('#want').innerHTML = !pick ? '<p class="ui-muted">Press a case. It fills the form, you press Pay.</p>' : `<span class="ui-small ui-muted">You should see</span><p>${pick.want}</p>` + (got ? `<p class="res ${same ? 'is-good' : 'is-bad'}">${ui.icon(same ? 'check-circle' : 'x-circle')}${same ? 'It did' : 'It did something else'}</p>` : '');
+}
+const clean = () => { $('#out').innerHTML = ''; $('#exp').removeAttribute('aria-invalid'); $('#exp-e')?.remove(); F.forEach(f => $('#' + f).removeAttribute('aria-invalid')); };
+function back() { $('#form').hidden = false; $('#thanks').hidden = true; $('#h').textContent = 'Pay $29.00'; clean(); }
+function fill(c) {
+  before ??= Object.fromEntries(F.map(f => [f, $('#' + f).value])); pick = c; got = null; back(); F.forEach(f => { ui.write($('#' + f), c[f] ?? ME[f]); $('#' + f).closest('.ui-field').classList.add('was'); }); want();
+  if (innerWidth <= 860) { shut(true); $('#pay').scrollIntoView({ block: 'nearest' }); $('#pay').focus({ preventScroll: true }); ui.settle($('#form')); ui.toast(`${c.n}: filled in. After Pay you should see: ${c.want[0].toLowerCase() + c.want.slice(1)}`, { action: 'Take out', onAction: empty }); }
+}
+function empty() { F.forEach(f => { ui.write($('#' + f), before?.[f] || ''); $('#' + f).closest('.ui-field').classList.remove('was'); }); before = null; pick = null; got = null; clean(); want(); }
+const tell = () => { if (innerWidth <= 860 && pick && document.readyState === 'complete' && got) ui.toast(got === pick.gives ? `${pick.n}: it did what it should` : `${pick.n}: it did something else`, { kind: got === pick.gives ? 'good' : 'bad', replace: true }); };
+function fail(k, t) { got = k; $('#out').innerHTML = `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p>${t}</p></div></div>`; want(); tell(); }
+function done() { got = 'paid'; $('#form').hidden = true; $('#thanks').hidden = false; $('#h').textContent = 'Paid $29.00'; $('#to').textContent = $('#mail').value; want(); ui.settle($('#thanks')); if (document.readyState === 'complete') $('#redo').focus({ preventScroll: true }); tell(); }
+$('#form').onsubmit = e => {
+  e.preventDefault(); clean(); const none = F.find(f => !$('#' + f).value.trim()); if (none) { $('#' + none).setAttribute('aria-invalid', 'true'); $('#' + none).focus(); $('#out').innerHTML = '<p class="ui-error">Fill in every field.</p>'; return; }
+  const n = $('#card').value.replace(/ /g, ''), [m, y] = $('#exp').value.split('/').map(Number); if (!m || !y || y * 12 + m < 26 * 12 + 12) { got = 'expired'; $('#exp').setAttribute('aria-invalid', 'true'); $('#exp').closest('.ui-field').insertAdjacentHTML('beforeend', '<p class="ui-error" id="exp-e">This card has expired</p>'); $('#exp').focus(); want(); tell(); return; }
+  if (!CASES.some(c => c.card.replace(/ /g, '') === n)) { fail('other', 'This is not a test card. Take one from the test data.'); $('#card').focus(); return; }
+  $('#pay').setAttribute('aria-busy', 'true'); setTimeout(() => { $('#pay').removeAttribute('aria-busy'); if (n.endsWith('0002')) fail('declined', MSG.declined); else if (n.endsWith('9995')) fail('funds', MSG.funds); else if (n.endsWith('3184')) ui.open('bank'); else done(); }, 700);
+};
+$('#bank').addEventListener('close', () => $('#bank').returnValue === 'yes' ? done() : fail('refused', 'The bank did not confirm this payment. Nothing was taken.'));
+F.forEach(f => $('#' + f).addEventListener('input', e => { if (e.isTrusted && !e.inputType?.startsWith('history')) $('#' + f).closest('.ui-field').classList.remove('was'); }));
+$('#cases').onclick = e => { const b = e.target.closest('.case'); if (b) fill(CASES.find(c => c.id === b.dataset.id)); };
+function shut(v, focus) { $('#work').classList.toggle('is-shut', v); $('#openit').hidden = !v; if (focus) (v ? $('#openit') : $('.case[aria-pressed=true]') || $('.case')).focus(); if (!v) ui.settle($('#panel'), 300); }
+$('#shut').onclick = () => shut(true, true); $('#openit').onclick = () => shut(false, true); $('#panel').onkeydown = e => { if (e.key === 'Escape') shut(true, true); };
+$('#redo').onclick = () => { back(); empty(); shut(false, true); };
+document.addEventListener('ui:state', () => { const s = ui.state, small = innerWidth <= 860; before = null; queueMicrotask(() => { back(); empty(); shut(small && s !== 'choosing' ); if (s === 'default' || s === 'choosing') return; const c = CASES.find(c => c.id === (s === 'declined' ? 'declined' : s === 'paid' ? 'long' : 'ok')); F.forEach(f => { $('#' + f).value = c[f] ?? ME[f]; $('#' + f).closest('.ui-field').classList.add('was'); }); before = {}; pick = c; want(); if (s === 'declined') fail('declined', MSG.declined); if (s === 'paid') done(); }); });
+</script>
+</body>
+</html>

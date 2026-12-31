@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock data generator</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } [hidden] { display: none !important; }
+main { max-width: 1080px; margin: 0 auto; padding: 40px 32px 48px; display: grid; gap: 32px; } main > * { min-width: 0; }
+.example { font-size: var(--fs-12); color: var(--text-muted); }
+@media (max-width: 860px) { main { padding: 20px 16px 32px; gap: 24px; } }
+main { max-width: 1280px; gap: 24px; } .head { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; } .head h1 { font-size: var(--fs-24); line-height: var(--h-lg); margin-right: auto; } .head .ui-field { width: 110px; }
+.work { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 40px; align-items: start; } .work h2 { font-size: var(--fs-16); min-height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.columns { list-style: none; padding: 0; border-top: 1px solid var(--line); margin-bottom: 12px; } .columns > li { border-bottom: 1px solid var(--line); } .open { width: 100%; min-height: 44px; padding: 8px; display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; gap: 8px; align-items: center; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .open:hover { background: var(--wash-1); } .open:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .open b { font-weight: 500; overflow-wrap: anywhere; } .open span { color: var(--text-muted); font-size: var(--fs-13); } .open[aria-expanded=true] .ui-icon { rotate: 180deg; } .open .ui-badge { grid-column: 1; }
+.rule { padding: 8px 8px 16px; display: grid; gap: 16px; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .acts { display: flex; gap: 4px; }
+th.is-on, td.is-on { background: var(--wash-accent); } .ui-table td, .ui-table th { white-space: nowrap; } td.is-blank { color: var(--text-muted); font-style: italic; } .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 12px; align-items: center; } #prob { margin-bottom: 12px; }
+@media (max-width: 860px) { .work { grid-template-columns: minmax(0, 1fr); gap: 28px; } .work .out { order: -1; } .head h1 { flex: 1 1 100%; } .head .ui-btn-group { margin-left: auto; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="head"><h1>Made-up customers</h1><div class="ui-field"><label class="ui-label" for="rows">Rows</label><input class="ui-input ui-input--num" id="rows" inputmode="numeric" value="200"></div>
+    <span class="ui-btn-group" id="dl"><button class="ui-btn ui-btn--primary ui-btn--lg" id="get">Download CSV</button><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--icon" data-ui-menu="fmt" data-ui-align="end" data-ui-anchor="dl" aria-label="Other formats"><i data-ui-icon="chevron-down sm"></i></button></span>
+    <div class="ui-menu" id="fmt" popover><button class="ui-menu__item" data-f="csv"><span>CSV for spreadsheets</span></button><button class="ui-menu__item" data-f="json"><span>JSON</span></button><button class="ui-menu__item" data-f="sql"><span>SQL inserts</span></button></div></header>
+  <div class="work">
+    <section aria-labelledby="ch"><h2 id="ch">Columns</h2><ul class="columns" id="columns"></ul><button class="ui-btn" data-ui-menu="add"><i data-ui-icon="plus sm"></i>Add a column</button><div class="ui-menu" id="add" popover></div></section>
+    <section class="out" aria-labelledby="ph"><h2 id="ph">Preview <button class="ui-btn ui-btn--sm" id="again"><i data-ui-icon="refresh sm"></i>Other values</button></h2><div class="ui-alert ui-alert--bad" id="prob" role="status" hidden></div><div id="table"></div><div class="foot"><span class="ui-small ui-muted" id="shown"></span><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="hard"><span>Include awkward values</span></label></div></section>
+  </div>
+</main>
+<script>
+// Invented people. The same number always gives the same person, so a row can be made again.
+const rnd = n => { let x = Math.imul(n + 7919, 0x9e3779b1); x ^= x >>> 15; x = Math.imul(x, 0x85ebca77); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae3d); return ((x ^ x >>> 16) >>> 0) / 4294967296; };
+const FIRST = 'Amelia Noah Priya Lucas Hana Omar Grace Mateo Ines Tomasz Chloe Kwame Yuki Daniel Leila Oscar Maeve Ravi Elena Jonas Aisha Hugo Freya Samuel Mei Callum Nadia Isaac Zoe Andre'.split(' '), LAST = 'Walker Nguyen Okafor Rossi Tanaka Haddad Murphy Silva Kowalski Bennett Mensah Sato Larsen Farouk Reid Costa Doyle Iyer Petrov Lindgren Hassan Marchetti Olsen Clarke Zhang Fraser Moreau Stein Barrett Lopes'.split(' ');
+const HARD = ["Zoë O’Brien-Castellanos", 'Li', 'Wilhelmina Bartholomew-Featherstonehaugh', 'José Ángel Núñez de la Vega', 'Þóra Guðmundsdóttir', "D’Arcy N’Diaye", '山田 花子', 'Null'];
+const COMPANY = ['Bright Lane Studio', 'Northgate Supplies', 'Harbour Foods', 'Pine and Post', 'Kestrel Freight', 'Marlow Dental', 'Openfield Legal', 'Tidy Desk', 'Copperline Electric', 'Westbrook Cycles', 'Juniper Travel', 'Fernhill School'], CITY = ['Melbourne', 'Sydney', 'Brisbane', 'Perth', 'Adelaide', 'Hobart', 'Canberra', 'Geelong', 'Newcastle', 'Cairns'], STREET = ['Station Street', 'Park Road', 'High Street', 'Victoria Avenue', 'Mill Lane', 'Church Street'];
+const one = (list, r) => list[Math.floor(r * list.length)], plain = s => s.normalize('NFD').replace(/[^\x20-\x7e]/g, '').toLowerCase().replace(/[^a-z ]/g, '').trim().replace(/ +/g, '.');
+const $ = (s, r = document) => r.querySelector(s), esc = ui.escape, today = ui.date.today();
+const KIND = { name: 'Full name', email: 'Email', company: 'Company', phone: 'Phone', city: 'City', list: 'From a list', number: 'Number', money: 'Amount', date: 'Date', yes: 'Yes or no', id: 'Running number' };
+const START = () => [{ id: 1, n: 'Name', k: 'name', b: 0 }, { id: 2, n: 'Email', k: 'email', b: 0 }, { id: 3, n: 'City', k: 'city', b: 0 }, { id: 4, n: 'Plan', k: 'list', b: 0, list: 'Free, Free, Team, Business' }, { id: 5, n: 'Spent', k: 'money', b: 0, lo: 0, hi: 900 }, { id: 6, n: 'Signed up', k: 'date', b: 0, from: '2026-01-01', to: '2026-12-28' }];
+const PHONE = '0 006,0 156,0 157,0 158,0 159,0 110,0 313,0 737,1 266,1 491,1 804,2 549,2 665,2 983,3 770,3 087,4 118,4 632,5 254,5 789,6 398,6 801,7 426,7 644,8 957,8 148,8 888,9 212,9 760,9 455'.split(','); // kept free for made-up people
+let cols, open, seed, next, hard;
+const isBlank = v => v === null, dt = s => ui.date.fromIso(s), tries = c => (c.lo !== undefined && +c.lo > +c.hi) ? 'The lowest is above the highest' : (c.k === 'date' && c.from > c.to) ? 'The first day is after the last' : c.k === 'list' && !c.list.split(',').some(x => x.trim()) ? 'Write at least one value' : !c.n.trim() ? 'Give the column a name' : cols.some(d => d !== c && d.n.trim().toLowerCase() === c.n.trim().toLowerCase()) ? 'Another column has this name' : '';
+function person(r) { const s = seed * 1e5 + r * 97; if (hard && r % 3 === 1) return HARD[Math.floor(r / 3) % HARD.length]; return one(FIRST, rnd(s)) + ' ' + one(LAST, rnd(s + 1)); }
+function value(c, r) {
+  const s = seed * 1e5 + r * 97 + c.id * 13 + 5, x = rnd(s); if (rnd(s + 50) * 100 < c.b) return null; const lo = +c.lo, hi = +c.hi;
+  if (c.k === 'name') return person(r); if (c.k === 'email') return `${plain(person(r)) || 'customer'}${r + 1}@mail.example`; if (c.k === 'company') return one(COMPANY, x); if (c.k === 'city') return one(CITY, x); if (c.k === 'phone') return '0491 57' + one(PHONE, x);
+  if (c.k === 'list') return one(c.list.split(',').map(v => v.trim()).filter(Boolean), x); if (c.k === 'number') return Math.floor(lo + x * (hi - lo + 1)); if (c.k === 'money') return hard && r === 4 ? hi : hard && r === 2 ? lo : Math.round((lo + x * x * (hi - lo)) * 100) / 100;
+  if (c.k === 'date') { const a = dt(c.from), n = Math.round((dt(c.to) - a) / 864e5); return ui.date.iso(ui.date.addDays(a, Math.floor(x * (n + 1)))); } if (c.k === 'yes') return x < .5 ? 'Yes' : 'No'; return r + 1;
+}
+const num = c => ['number', 'money', 'id'].includes(c.k), look = (c, v) => c.k === 'money' ? ui.money(v) : c.k === 'date' ? ui.date.text(dt(v)) : String(v), count = () => Math.floor(+$('#rows').value.replace(/[ ,]/g, ''));
+const note = c => c.k === 'money' ? `${ui.money(+c.lo).replace('.00', '')} to ${ui.money(+c.hi).replace('.00', '')}` : c.k === 'number' ? `${c.lo} to ${c.hi}` : c.k === 'list' ? `${new Set(c.list.split(',').map(x => x.trim()).filter(Boolean)).size} values` : KIND[c.k];
+function columns() {
+  $('#columns').innerHTML = cols.map((c, i) => `<li><button class="open" data-id="${c.id}" aria-expanded="${open === c.id}"><b>${esc(c.n || 'No name')}</b><span>${esc(note(c))}</span>${ui.icon('chevron-down', 'sm')}</button>${open === c.id ? form(c, i) : ''}</li>`).join('');
+}
+function form(c, i) {
+  const f = (key, label, type = 'text', cls = '') => `<div class="ui-field"><label class="ui-label" for="f-${key}">${label}</label><input class="ui-input ${cls}" id="f-${key}" data-key="${key}" type="${type}" value="${esc(String(c[key]))}"></div>`;
+  return `<div class="rule">${f('n', 'Column name')}<div class="ui-field"><label class="ui-label" for="f-k">Fill with</label><span class="ui-select"><select id="f-k" data-key="k">${Object.entries(KIND).map(([k, t]) => `<option value="${k}" ${k === c.k ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div>${c.k === 'list' ? f('list', 'Values, with commas') + '<p class="ui-help">Write a value twice and it comes up twice as often.</p>' : ''}${'lo' in c && num(c) && c.k !== 'id' ? `<div class="pair">${f('lo', 'Lowest', 'number')}${f('hi', 'Highest', 'number')}</div>` : ''}${c.k === 'date' ? `<div class="pair">${f('from', 'From', 'date')}${f('to', 'To', 'date')}</div>` : ''}
+    <div class="ui-field"><label class="ui-label" for="f-b">Left empty <span class="ui-label__hint" id="bl">${c.b}%</span></label><input class="ui-range" type="range" id="f-b" data-key="b" max="50" step="5" value="${c.b}"></div>
+    <div class="acts"><button class="ui-btn ui-btn--sm ui-btn--icon" data-do="up" aria-label="Move up" ${i ? '' : 'disabled'}><i data-ui-icon="arrow-up sm"></i></button><button class="ui-btn ui-btn--sm ui-btn--icon" data-do="down" aria-label="Move down" ${i < cols.length - 1 ? '' : 'disabled'}><i data-ui-icon="arrow-down sm"></i></button><button class="ui-btn ui-btn--sm ui-btn--danger-quiet" data-do="del">Remove</button></div></div>`;
+}
+function preview() {
+  const n = count(), bad = cols.map(c => [c, tries(c)]).find(x => x[1]), rowsBad = !(n >= 1 && n <= 10000) ? 'Rows: write a number from 1 to 10,000' : ''; $('#prob').hidden = !bad && !rowsBad;
+  if (bad || rowsBad) { $('#prob').innerHTML = `${ui.icon('alert')}<div class="ui-alert__body"><p>${rowsBad || `${esc(bad[0].n || 'A column')}: ${bad[1].toLowerCase()}.`}</p></div>`; } document.querySelectorAll('.rule .ui-input').forEach(i => i.toggleAttribute('aria-invalid', false)); if (bad && bad[0].id === open) { const i = $(`#f-${/lowest/.test(bad[1]) ? 'lo' : /first day/.test(bad[1]) ? 'from' : /value/.test(bad[1]) ? 'list' : 'n'}`); i?.setAttribute('aria-invalid', 'true'); } $('#get').disabled = !!(bad || rowsBad || !cols.length); $('#dl .ui-btn--icon').disabled = $('#get').disabled;
+  $('#again').hidden = !cols.length; if (!cols.length) { $('#table').innerHTML = '<div class="ui-empty"><h3>No columns yet</h3><p>Add a column and the first rows appear here.</p></div>'; $('#shown').textContent = ''; return; } if (bad || rowsBad) return;
+  const show = Math.min(n, 10); $('#table').innerHTML = `<div class="ui-tablewrap ui-tablewrap--scroll" tabindex="0" role="region" aria-label="First rows"><table class="ui-table ui-table--compact"><thead><tr>${cols.map(c => `<th class="${num(c) ? 'is-num' : ''} ${c.id === open ? 'is-on' : ''}">${esc(c.n)}</th>`).join('')}</tr></thead><tbody>${[...Array(show)].map((_, r) => `<tr>${cols.map(c => { const v = value(c, r); return `<td class="${num(c) ? 'is-num' : ''} ${isBlank(v) ? 'is-blank' : ''} ${c.id === open ? 'is-on' : ''}">${isBlank(v) ? 'empty' : esc(look(c, v))}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+  $('#shown').textContent = n > show ? `First ${show} of ${n.toLocaleString('en-AU')} rows` : `All ${n} rows`;
+}
+const draw = () => { columns(); preview(); };
+$('#columns').onclick = e => { const b = e.target.closest('.open'), a = e.target.closest('[data-do]'); if (b) { const id = +b.dataset.id; open = open === id ? 0 : id; draw(); $(`.open[data-id="${id}"]`).focus(); return; } if (!a) return; const i = cols.findIndex(c => c.id === open), c = cols[i];
+  if (a.dataset.do === 'del') { cols.splice(i, 1); open = 0; draw(); ($('.open') || $('[data-ui-menu=add]')).focus(); ui.toast(`${c.n} removed`, { action: 'Undo', onAction() { cols.splice(i, 0, c); draw(); } }); return; } const j = i + (a.dataset.do === 'up' ? -1 : 1); cols.splice(i, 1); cols.splice(j, 0, c); draw(); const again = $(`[data-do=${a.dataset.do}]`); (again.disabled ? $('[data-do]:not(:disabled)') : again).focus(); };
+$('#columns').oninput = e => { const k = e.target.dataset.key, c = cols.find(x => x.id === open); if (!k || k === 'k') return; c[k] = k === 'b' ? +e.target.value : e.target.value; if (k === 'b') $('#bl').textContent = c.b + '%'; const o = $(`.open[data-id="${c.id}"]`); $('b', o).textContent = c.n || 'No name'; $('span', o).textContent = note(c); preview(); };
+$('#columns').onchange = e => { if (e.target.dataset.key !== 'k') return; const c = cols.find(x => x.id === open); set(c, e.target.value); draw(); $('#f-k').focus(); };
+function set(c, k) { c.k = k; if (k === 'money' || k === 'number') { c.lo ??= 1; c.hi ??= 100; } if (k === 'list') c.list ??= 'New, Active, Closed'; if (k === 'date') { c.from ??= '2026-01-01'; c.to ??= '2026-12-28'; } }
+$('#add').innerHTML = Object.entries(KIND).map(([k, t]) => `<button class="ui-menu__item" data-k="${k}"><span>${t}</span></button>`).join('');
+$('#add').onclick = e => { const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; let n = KIND[k], t = 2; while (cols.some(c => c.n === n)) n = KIND[k] + ' ' + t++; const c = { id: next++, n, b: 0 }; set(c, k); cols.push(c); open = c.id; ui.hide($('#add')); draw(); setTimeout(() => { $('#f-n').focus(); $('#f-n').select(); }, 60); };
+$('#rows').oninput = preview; $('#again').onclick = () => { seed++; preview(); }; $('#hard').onchange = e => { hard = e.target.checked; preview(); };
+function file(f) {
+  const n = count(), rows = [...Array(n)].map((_, r) => cols.map(c => value(c, r))), q = v => isBlank(v) ? '' : /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v, s = v => isBlank(v) ? 'NULL' : typeof v === 'number' ? v : `'${v.replace(/'/g, "''")}'`;
+  const text = f === 'csv' ? [cols.map(c => q(c.n)), ...rows.map(r => r.map(q))].map(r => r.join(',')).join('\n') : f === 'json' ? JSON.stringify(rows.map(r => Object.fromEntries(cols.map((c, i) => [c.n, r[i]]))), null, 1) : rows.map(r => `INSERT INTO customers (${cols.map(c => `"${c.n.replace(/"/g, '""')}"`).join(', ')}) VALUES (${r.map(s).join(', ')});`).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text])); a.download = 'customers.' + f; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); ui.toast(`customers.${f} saved, ${n.toLocaleString('en-AU')} rows`);
+}
+$('#get').onclick = () => file('csv'); $('#fmt').onclick = e => { const f = e.target.closest('[data-f]')?.dataset.f; if (f) { ui.hide($('#fmt')); file(f); } };
+document.addEventListener('ui:state', () => { const s = ui.state; cols = s === 'no-columns' ? [] : START(); next = 7; seed = 1; hard = s === 'awkward-values'; $('#hard').checked = hard; open = s === 'column-open' ? 5 : s === 'wrong-rule' ? 5 : 0; $('#rows').value = '200'; draw(); if (s === 'wrong-rule') { cols[4].lo = 1200; draw(); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Destructive changes first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 28px 32px 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+  h1:focus { outline: none; }
+  .lead { margin: 4px 0 20px; color: var(--text-muted); }
+  .foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line); }
+  .foot p { margin: 0; color: var(--text-muted); min-width: 0; }
+  .page { max-width: 760px; }
+  .d { padding: 20px 0; border-top: 1px solid var(--line); }
+  .d h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; }
+  .d h2 span { font-weight: 400; color: var(--text-muted); }
+  .d .lost { margin: 2px 0 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); }
+  .d .why { margin: 4px 0 0; color: var(--text-muted); }
+  .d .lost { color: var(--bad); } .d.kept .lost { color: inherit; }
+  .ways { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .type { margin-top: 14px; max-width: 360px; }
+  details { border-top: 1px solid var(--line); padding: 14px 0; }
+  summary { cursor: pointer; font-weight: var(--fw-medium); min-height: 28px; }
+  details ul { margin: 8px 0 0; padding-left: 20px; }
+  details li { margin: 4px 0; }
+  @media (max-width: 640px) {
+    .page { padding: 20px 16px 0; }
+    .foot > .ui-btn { flex: 1 1 auto; }
+    .foot > p { flex: 1 1 100%; }
+
+  }
+</style>
+</head>
+<body>
+<main class="page"><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p><div id="list"></div>
+  <details id="rest"><summary id="rs"></summary><ul id="rl"></ul></details>
+  <div class="foot" id="foot" data-ui-foot><button class="ui-btn ui-btn--primary" id="go" aria-describedby="left"></button><button class="ui-btn" id="undo" hidden>Show the plan again</button><p id="left" role="status"></p></div></main>
+<script>
+/* ---- The same ten changes as in "Infrastructure plan with counts". ---- */
+const $ = (s) => document.querySelector(s), { escape: esc } = ui;
+const LOSE = [
+  { id: 'orders-db', kind: 'Database', lost: '48,210 orders and 8,940 customers', why: 'It moves from Sydney to Melbourne, and a database cannot move. An empty one is made instead. Last backup: today, 2:00 am.', keep: 'It stays in Sydney.', type: true },
+  { id: 'old-reports', kind: 'Storage', lost: '212 files, 3.4 GB', why: 'It was taken out of the plan. Last opened 14 March 2025. No backup.', keep: 'It stays, for $1 a month.' },
+  { id: 'staff-address', kind: 'Fixed address', lost: 'The address 203.0.113.24', why: 'Nothing uses it. Somebody else can get it afterwards.', keep: 'It stays, for $4 a month.' }];
+const REST = ['web-1: memory 4 GB to 8 GB, restarts for about 2 minutes', 'web-2: memory 4 GB to 8 GB, restarts for about 2 minutes', 'shop-balancer: 2 servers to 3', 'nightly-backup: kept for 7 days to 30 days', 'web-3: new server, $48 a month', 'web-3-to-orders-db: new network rule', 'product-images-archive: new storage, empty'];
+let S, t;
+const items = () => ui.state === 'nothing-destroyed' ? [] : LOSE;
+const sure = (d) => S.say[d.id] === 'keep' || (S.say[d.id] === 'destroy' && (!d.type || S.typed.trim() === d.id));
+function draw() {
+  const l = items(), n = l.length, m = S.mode;
+  const gone = l.filter((d) => S.say[d.id] === 'destroy').length;
+  $('#h').textContent = m === 'done' ? (gone ? `Applied. ${gone} destroyed, ${n - gone} kept` : 'Applied. Nothing was destroyed') : m === 'busy' ? 'Applying' : n ? `${n} things will be destroyed` : 'Nothing will be destroyed';
+  $('#lead').textContent = m === 'done' ? 'Finished at 2:49 pm.' : m === 'busy' ? 'You can close this page. It goes on.' : n ? 'Decide each one. You cannot get them back.' : 'This plan only adds and changes things.';
+  $('#list').innerHTML = m ? '' : l.map((d) => `<section class="d ${S.say[d.id] === 'keep' ? 'kept' : ''}" aria-labelledby="t-${d.id}"><h2 id="t-${d.id}">${d.id} <span>${d.kind}</span></h2><p class="lost">${d.lost}</p><p class="why" id="w-${d.id}">${S.say[d.id] === 'keep' ? d.keep : d.why}</p>
+    <span class="ways" role="group" aria-label="${d.id}" data-id="${d.id}"><button class="ui-btn ui-btn--toggle" aria-pressed="${S.say[d.id] === 'keep'}" data-value="keep">Keep it</button><button class="ui-btn ui-btn--toggle" aria-pressed="${S.say[d.id] === 'destroy'}" data-value="destroy">Destroy it</button></span>
+    ${d.type ? `<div class="ui-field type" id="tf" ${S.say[d.id] === 'destroy' ? '' : 'hidden'}><label class="ui-label" for="tn">Type ${d.id} to be sure</label><input class="ui-input" id="tn" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(S.typed)}"></div>` : ''}</section>`).join('');
+  $('#rs').textContent = `${REST.length} ${n ? 'other changes lose' : 'changes. They lose'} nothing`; $('#rl').innerHTML = REST.map((r) => `<li>${r}</li>`).join('');
+  $('#rest').hidden = !!m; if (!n) $('#rest').open = true;
+  foot();
+}
+function foot() {
+  const l = items(), open = l.filter((d) => !sure(d)), go = $('#go'), gone = l.filter((d) => S.say[d.id] === 'destroy').length;
+  go.hidden = S.mode === 'done'; $('#undo').hidden = S.mode !== 'done';
+  go.setAttribute('aria-busy', S.mode === 'busy'); go.classList.toggle('ui-btn--primary', !open.length); go.setAttribute('aria-disabled', !!open.length);
+  go.textContent = open.length || !gone ? `Apply ${REST.length + gone} changes` : `Apply, and destroy ${gone}`;
+  $('#left').textContent = S.mode ? '' : !open.length ? 'Takes about 6 minutes.' : S.say[open[0].id] === 'destroy' ? `Type ${open[0].id} first.` : open.length === 1 ? `Decide about ${open[0].id} first.` : `${open.length} things to decide first.`;
+}
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-id] button'); if (!b) return; const w = b.parentNode, id = w.dataset.id, v = b.dataset.value; S.say[id] = v; w.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); w.closest('.d').classList.toggle('kept', v === 'keep'); const d = LOSE.find((x) => x.id === id); $('#w-' + id).textContent = v === 'keep' ? d.keep : d.why; if (d.type) { $('#tf').hidden = v !== 'destroy'; if (v === 'destroy') $('#tn').focus(); } foot(); });
+document.addEventListener('input', (e) => { if (e.target.id === 'tn') { S.typed = e.target.value; foot(); } });
+$('#go').onclick = () => {
+  const open = items().find((d) => !sure(d));
+  if (open) { (S.say[open.id] ? $('#tn') : $(`[data-id="${open.id}"] button`)).focus(); return ui.say($('#left').textContent); }
+  S.mode = 'busy'; draw(); scrollTo(0, 0); t = setTimeout(() => { S.mode = 'done'; draw(); ui.settle($('#foot')); $('#h').focus(); }, 1600);
+};
+$('#undo').onclick = () => { S = { say: {}, typed: '', mode: '' }; draw(); $('#h').focus(); };
+document.addEventListener('ui:state', () => { clearTimeout(t); const s = ui.state, dec = s === 'decided' || s === 'done'; S = { say: dec ? { 'orders-db': 'keep', 'old-reports': 'destroy', 'staff-address': 'destroy' } : {}, typed: '', mode: s === 'done' ? 'done' : '' }; $('#rest').open = false; draw(); });
+</script>
+</body>
+</html>

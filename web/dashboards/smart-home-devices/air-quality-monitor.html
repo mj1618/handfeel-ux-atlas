@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air quality monitor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 880px; margin-inline: auto; width: 100%; display: grid; gap: 28px; }
+  .main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; } .main > * { min-width: 0; }
+  .word { display: flex; align-items: center; gap: 16px; } .word i { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--c); } .word b { font-size: 64px; line-height: 68px; letter-spacing: -.035em; }
+  .now { --c: var(--good); } .now[data-l="1"] { --c: var(--warn); } .now[data-l="2"] { --c: var(--bad); } .now[data-l="none"] { --c: var(--line-press); }
+  .now h2 { margin: 16px 0 0; font-size: var(--fs-20); line-height: 28px; text-wrap: balance; } .now p { margin: 4px 0 20px; font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; }
+  .vals { border-top: 1px solid var(--line); margin: 0; } .vals > div { display: grid; grid-template-columns: minmax(0, 1fr) auto 64px; gap: 16px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line); } .vals dt { font-size: var(--fs-16); } .vals dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; } .vals dd:last-child { text-align: right; color: var(--text-muted); } .vals .is-1 dd:last-child { color: var(--warn); font-weight: var(--fw-strong); } .vals .is-2 dd:last-child { color: var(--bad); font-weight: var(--fw-strong); }
+  @media (max-width: 760px) { .main { grid-template-columns: minmax(0, 1fr); gap: 24px; } .word b { font-size: 52px; line-height: 56px; } .word i { width: 36px; height: 36px; } #act .ui-btn { width: 100%; } .rooms { display: flex; } .rooms button { flex: 1; padding-inline: 6px; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="wrap"><h1 class="ui-sr">Air at home</h1>
+  <div class="ui-segment rooms" id="rooms" role="group" aria-label="Room" style="justify-self:start"></div>
+  <div class="main"><section class="now" id="now"><div role="status"><div class="word"><i aria-hidden="true"></i><b id="word"></b></div><h2 id="what"></h2></div><p id="todo"></p><div id="act"></div></section><dl class="vals" id="vals"></dl></div>
+  <figure class="ui-chart" id="chart"></figure><p class="ui-small ui-muted" style="margin:0">Example data, not medical advice.</p>
+</div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const W = ['Good', 'Fair', 'Poor'], band = (v, a, c) => v < a ? 0 : v <= c ? 1 : 2;
+  const ROOMS = { Bedroom: { co2: 1480, pm: 6, hum: 48, day: [820, 1180, 1420, 1510, 640, 560, 540, 600, 780, 1040, 1290, 1480] }, Kitchen: { co2: 690, pm: 38, hum: 52, day: [5, 4, 4, 6, 12, 7, 5, 5, 9, 14, 29, 38] }, Lounge: { co2: 610, pm: 5, hum: 46, day: [520, 500, 490, 510, 560, 540, 530, 560, 600, 640, 620, 610] } };
+  let room = { good: 'Lounge', 'fine-dust': 'Kitchen' }[S] || 'Bedroom', doing = null, timer; const none = S === 'warming-up' ? 'warm' : S === 'no-reading' ? 'lost' : null;
+  if (S === 'getting-better') { doing = 'window'; ROOMS.Bedroom.co2 = 1180; }
+  $('rooms').innerHTML = Object.keys(ROOMS).map((n) => `<button aria-pressed="${n === room}" data-value="${n}">${n}</button>`).join('');
+  function draw() {
+    const r = ROOMS[room], bad = none && room === 'Bedroom', c = band(r.co2, 800, 1000), d = band(r.pm, 10, 25), l = Math.max(c, d), dust = d > c, n = r.co2.toLocaleString('en-AU');
+    $('now').dataset.l = bad ? 'none' : l; $('word').textContent = bad ? 'No reading' : W[l];
+    const T = bad ? none === 'warm' ? ['The sensor is warming up', 'It is new here. The first reading comes at about 7:30 pm.', ''] : ['The sensor has been silent since 3:40 pm', 'The last reading then was Fair. Check that it is plugged in.', '<button class="ui-btn ui-btn--lg" data-a="again">Look again</button>']
+      : !l ? [doing ? 'The air is fresh again' : 'Nothing to do', doing === 'window' ? 'You can close the window.' : doing ? 'The purifier can go back to quiet.' : 'Fresh air, little dust.', doing ? `<button class="ui-btn ui-btn--lg" data-a="end">${doing === 'window' ? 'I closed it' : 'Set it to quiet'}</button>` : '']
+      : dust ? ['Fine dust, probably from cooking', doing ? 'The purifier runs on high. The dust is going down.' : 'Turn the purifier up and the cooker hood on.', doing ? '<button class="ui-btn ui-btn--lg" data-a="stop">Set it to quiet</button>' : '<button class="ui-btn ui-btn--primary ui-btn--lg" data-a="purifier">Run the purifier on high</button>']
+      : ['Used-up air: too much CO2', doing ? 'The window is open. The air is getting better.' : 'Open a window for about 10 minutes.', doing ? '<button class="ui-btn ui-btn--lg" data-a="stop">I closed it again</button>' : '<button class="ui-btn ui-btn--primary ui-btn--lg" data-a="window">I opened a window</button>'];
+    $('what').textContent = T[0]; $('todo').textContent = T[1]; if ($('act').innerHTML !== T[2]) $('act').innerHTML = T[2];
+    const rows = [['CO2', `${n} ppm`, c], ['Fine dust (PM2.5)', `${r.pm} µg/m³`, d], ['Humidity', `${r.hum}%`, 0]].sort((a, b) => b[2] - a[2]);
+    $('vals').innerHTML = rows.map((x) => bad ? `<div><dt>${x[0]}</dt><dd>–</dd><dd></dd></div>` : `<div class="is-${x[2]}"><dt>${x[0]}</dt><dd>${x[1]}</dd><dd>${W[x[2]]}</dd></div>`).join('');
+    chart(bad, dust, r);
+  }
+  let drawn = ''; function chart(bad, dust, r) { const key = room + bad; $('chart').hidden = bad; if (key === drawn || bad) return; drawn = key; const isDust = room === 'Kitchen', lim = isDust ? 25 : 1000;
+    $('chart').innerHTML = `<figcaption>${isDust ? 'Fine dust' : 'CO2'} since last night</figcaption>`; ui.chart($('chart'), { type: 'line', format: 'number', height: 170, labels: ['9 pm', '11 pm', '1 am', '3 am', '5 am', '7 am', '9 am', '11 am', '1 pm', '3 pm', '5 pm', '7 pm'], series: [{ name: isDust ? 'Fine dust' : 'CO2', values: r.day }, { name: 'Poor above', values: r.day.map(() => lim), colour: 2 }] }); }
+  $('rooms').addEventListener('ui:change', (e) => { clearInterval(timer); if (doing) { doing = null; } room = e.detail.value; draw(); });
+  $('act').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'again') return ui.toast('Still no reading'); clearInterval(timer);
+    if (a === 'stop' || a === 'end') { doing = null; draw(); $('act').querySelector('button')?.focus(); return; }
+    doing = a; draw(); $('act').querySelector('button').focus(); ui.settle($('act')); run(); });
+  function run() { timer = setInterval(() => { const r = ROOMS[room]; if (doing === 'window') r.co2 = Math.max(620, r.co2 - 60); else r.pm = Math.max(7, r.pm - 3); draw(); if ((doing === 'window' && r.co2 <= 620) || (doing !== 'window' && r.pm <= 7)) clearInterval(timer); }, 900); }
+  draw();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle check-in form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 1120px; margin: 0 auto; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+#plate { font-family: var(--font-mono); font-size: var(--fs-24); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; height: 56px; } #plate::placeholder { font-weight: 400; }
+.found { margin: 0; } .found b { font-weight: 600; }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; }
+.pic { position: relative; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); cursor: crosshair; touch-action: manipulation; } .pic svg { display: block; width: 100%; height: auto; }
+.pic .b { fill: var(--surface-2); stroke: var(--text-muted); stroke-width: 1.5; } .pic .g { fill: var(--surface); stroke: var(--text-muted); stroke-width: 1.2; } .pic .w { fill: var(--text-muted); } .pic text { fill: var(--text-muted); font: 12px var(--font-ui); }
+.dot { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; display: grid; place-items: center; border-radius: 50%; background: var(--bad); color: var(--surface); font-size: var(--fs-12); font-weight: 600; pointer-events: none; } .dot.old { background: var(--surface); color: var(--text-muted); border: 1.5px solid var(--text-muted); }
+.aim { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 2px solid var(--accent); border-radius: 50%; pointer-events: none; }
+.marks { margin: 0; padding: 0; list-style: none; } .marks li { display: flex; align-items: center; gap: 10px; min-height: 40px; border-bottom: 1px solid var(--line); } .marks .n { position: static; margin: 0; flex: none; } .marks .ui-btn { margin-left: auto; }
+.end { display: flex; justify-content: flex-end; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+.done:focus { outline: none; } .done { display: grid; justify-items: start; gap: 12px; max-width: 480px; } .tag { font-size: 56px; line-height: 64px; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 859px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .end { position: sticky; bottom: 0; margin-inline: -16px; padding: 12px 16px; background: var(--surface); } .end .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <form id="f" class="ui-stack ui-stack--lg" novalidate>
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Check in a car</h1></div></header>
+    <div class="two">
+      <div class="ui-stack" style="gap:20px">
+        <div class="ui-field"><label class="ui-label" for="plate">Number plate</label><input class="ui-input" id="plate" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="KRT 482" aria-describedby="found"><div id="found" aria-live="polite"></div></div>
+        <div id="fresh" class="ui-fields" hidden><div class="ui-field"><label class="ui-label" for="car">Car</label><input class="ui-input" id="car" placeholder="Mazda 3, 2019"></div><div class="ui-field is-half"><label class="ui-label" for="who">Customer</label><input class="ui-input" id="who"></div><div class="ui-field is-half"><label class="ui-label" for="tel">Mobile</label><input class="ui-input" id="tel" type="tel"></div></div>
+        <div class="ui-field"><label class="ui-label" for="km">Distance on the clock</label><div class="ui-control"><input class="ui-input ui-input--num" id="km" inputmode="numeric" autocomplete="off" aria-describedby="km-h"><span class="ui-control__affix">km</span></div><p class="ui-help" id="km-h"></p></div>
+        <div class="ui-field"><label class="ui-label" for="job">What is wrong, in the customer’s words</label><textarea class="ui-textarea" id="job" rows="3"></textarea><div class="quick" id="quick" role="group" aria-label="Usual jobs"></div></div>
+        <div class="ui-field"><label class="ui-label" for="due">Ready by</label><span class="ui-select"><select id="due"><option value="Today at 3:00 pm">Today, 3:00 pm</option><option value="Today at 5:00 pm" selected>Today, 5:00 pm</option><option value="Tomorrow at 12:00 pm">Tomorrow, 12:00 pm</option><option value="Tomorrow at 5:00 pm">Tomorrow, 5:00 pm</option></select></span></div>
+      </div>
+      <div class="ui-stack">
+        <div class="ui-heading"><h2 id="d-t">Damage it came with</h2><span class="ui-segment" role="group" aria-label="Kind of damage" id="kind"><button type="button" aria-pressed="true" data-value="Scratch">Scratch</button><button type="button" aria-pressed="false" data-value="Dent">Dent</button><button type="button" aria-pressed="false" data-value="Chip">Chip</button></span></div>
+        <div class="pic" id="pic" tabindex="0" role="application" aria-label="Car from above. Arrow keys move the ring, Enter adds a mark."><svg viewBox="0 0 440 232" aria-hidden="true"><g><rect class="w" x="84" y="22" width="52" height="16" rx="6"/><rect class="w" x="84" y="194" width="52" height="16" rx="6"/><rect class="w" x="306" y="22" width="52" height="16" rx="6"/><rect class="w" x="306" y="194" width="52" height="16" rx="6"/><path class="b" d="M62 34Q24 40 20 84V148Q24 192 62 198Q220 206 372 198Q414 194 420 152V80Q414 38 372 34Q220 26 62 34Z"/><path class="b" d="M150 34l-12-16h16l10 15zM150 198l-12 16h16l10-15z"/><path class="g" d="M172 58Q142 72 138 116Q142 160 172 174L200 162Q190 116 200 70Z"/><path class="g" d="M340 66Q360 80 362 116Q360 152 340 166L314 156Q322 116 314 76Z"/><path class="g" d="M184 50L206 62H250V46Q214 45 184 50ZM256 46V62H312L334 54Q300 47 256 46ZM184 182L206 170H250V186Q214 187 184 182ZM256 186V170H312L334 178Q300 185 256 186Z"/></g><text x="28" y="222">Front</text><text x="412" y="222" text-anchor="end">Back</text></svg><div id="dots"></div></div>
+        <ul class="marks" id="marks"></ul>
+      </div>
+    </div>
+    <div class="end"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Check in</button></div>
+  </form>
+  <section class="done" id="done" hidden tabindex="-1"></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const CARS = { KRT482: ['Toyota Corolla, 2018', 'Margaux Oyelaran', 84210, '4 March', [['Scratch', 372, 48]]], HDS814: ['Volkswagen Golf, 2020', 'Ravi Menon', 61780, '19 August', []], BQN107: ['Mazda CX-5, 2021', 'Harriet Lindqvist', 58940, '2 June', []] };
+const QUICK = ['Service', 'Brakes', 'Noise', 'Warning light', 'Tyres', 'Battery']; $('#quick').innerHTML = QUICK.map((q) => `<button type="button" class="ui-btn ui-btn--sm" data-q="${q}">${q}</button>`).join('');
+const n0 = (n) => n.toLocaleString('en-AU'), bare = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, ''), known = () => CARS[bare($('#plate').value)], num = () => +$('#km').value.replace(/\D/g, '');
+let marks, kind = 'Scratch', aim = [220, 116], checked = '';
+function area(x, y) { if (x < 44) return 'Front bumper'; if (x > 396) return 'Back bumper'; const s = y < 62 ? 'driver side' : y > 170 ? 'passenger side' : ''; if (s) return (x < 150 ? 'Front wing' : x < 253 ? 'Front door' : x < 322 ? 'Back door' : 'Back wing') + ', ' + s; return x < 140 ? 'Bonnet' : x < 198 ? 'Windscreen' : x < 316 ? 'Roof' : x < 362 ? 'Back window' : 'Boot'; }
+function car() {
+  const c = known(), p = bare($('#plate').value), isNew = !c && checked === p && p.length > 2; if (car.last !== p) { car.last = p; marks = marks.filter((m) => !m.old).concat(c ? c[4].map((m) => ({ k: m[0], x: m[1], y: m[2], old: c[3] })) : []); draw(); }
+  const h = c ? `<p class="found"><b>${c[0]}</b><br>${c[1]}</p>` : isNew ? '<p class="ui-help">New to us. Add the car and the customer.</p>' : ''; if ($('#found').innerHTML !== h) $('#found').innerHTML = h;
+  $('#fresh').hidden = !isNew; const t = c ? 'Check in ' + c[0].split(',')[0] : 'Check in'; if ($('#go').textContent !== t) $('#go').textContent = t; help();
+}
+function help(strict) { const c = known(), low = c && num() && num() < c[2], el = $('#km-h'), bad = low && (strict || $('#km').getAttribute('aria-invalid')); $('#km').toggleAttribute('aria-invalid', false); if (bad) $('#km').setAttribute('aria-invalid', 'true'); el.className = bad ? 'ui-error' : 'ui-help'; el.textContent = bad ? `Lower than ${n0(c[2])} km on ${c[3]}. Read it again.` : c ? `${n0(c[2])} km on ${c[3]}` : ''; return !bad; }
+function draw() {
+  const s = [...marks].sort((a, b) => !!a.old - !!b.old); let n = 0; s.forEach((m) => { m.n = m.old ? '' : ++n; });
+  $('#dots').innerHTML = s.map((m) => `<span class="dot ${m.old ? 'old' : ''}" style="left:${m.x / 4.4}%;top:${m.y / 2.32}%">${m.n}</span>`).join(''); $('#marks').innerHTML = s.map((m) => `<li><span class="dot n ${m.old ? 'old' : ''}">${m.n}</span><span>${m.k}, ${area(m.x, m.y).toLowerCase()}${m.old ? ` <span class="ui-muted">noted ${m.old}</span>` : ''}</span>${m.old ? '' : `<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del="${marks.indexOf(m)}" aria-label="Remove ${m.k.toLowerCase()}, ${area(m.x, m.y).toLowerCase()}">${ui.icon('x', 'sm')}</button>`}</li>`).join('') || '<li class="ui-muted">Press the car where it is damaged.</li>';
+}
+const add = (x, y) => { marks.push({ k: kind, x, y }); draw(); ui.say(`${kind}, ${area(x, y)}`); }, ring = (on) => { $('.aim')?.remove(); if (on) $('#pic').insertAdjacentHTML('beforeend', `<span class="aim" style="left:${aim[0] / 4.4}%;top:${aim[1] / 2.32}%"></span>`); };
+$('#pic').addEventListener('click', (e) => { const r = $('#pic svg').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 440, y = (e.clientY - r.top) / r.height * 232; if (x < 16 || x > 424 || y < 24 || y > 208) return; add(x, y); });
+$('#pic').addEventListener('keydown', (e) => { const d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key]; if (d) { e.preventDefault(); aim = [Math.min(416, Math.max(24, aim[0] + d[0])), Math.min(196, Math.max(36, aim[1] + d[1]))]; ring(true); ui.say(area(...aim)); } if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); add(...aim); } });
+$('#pic').addEventListener('focus', () => ring($('#pic').matches(':focus-visible'))); $('#pic').addEventListener('blur', () => ring(false));
+$('#kind').addEventListener('ui:change', (e) => { kind = e.detail.value; });
+$('#plate').addEventListener('input', () => { checked = ''; car(); }); $('#plate').addEventListener('change', () => { checked = bare($('#plate').value); setTimeout(car, 200); });
+$('#km').addEventListener('input', () => help()); $('#km').addEventListener('change', () => { if (num()) ui.write($('#km'), n0(num())); help(true); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.q) { const t = $('#job'), v = t.value.trim(); if (!v.toLowerCase().includes(b.dataset.q.toLowerCase())) ui.write(t, v ? v.replace(/\.?$/, '. ') + b.dataset.q : b.dataset.q); t.focus(); t.setSelectionRange(9999, 9999); } if (b.dataset.del != null) { const m = marks.splice(+b.dataset.del, 1)[0]; draw(); $('#pic').focus(); ui.toast(`${m.k} removed`, { action: 'Undo', onAction: () => { marks.push(m); draw(); } }); } if (b.id === 'again') { fill('blank'); $('#plate').focus(); } });
+$('#f').onsubmit = (e) => { e.preventDefault(); checked = bare($('#plate').value); car(); const miss = [['#plate', checked.length > 2], ['#car', known() || $('#car').value.trim()], ['#who', known() || $('#who').value.trim()], ['#tel', known() || $('#tel').value.trim()], ['#km', num() && help(true)], ['#job', $('#job').value.trim()]]; let f; miss.forEach(([s, ok]) => { const el = $(s); if (ok) el.removeAttribute('aria-invalid'); else { el.setAttribute('aria-invalid', 'true'); f ??= el; } }); if (f) { f.focus(); if (!(f.id === 'km' && num())) ui.toast({ plate: 'Type the number plate', car: 'Type the car', who: 'Type the customer’s name', tel: 'Type a mobile number', km: 'Read the distance on the clock', job: 'Write what is wrong' }[f.id], { kind: 'warn' }); return; } finish(); };
+function finish() { const c = known(), n = marks.filter((m) => !m.old).length; $('#f').hidden = true; $('#done').hidden = false; $('#done').innerHTML = `<h1 class="ui-title">${esc(c ? c[0].split(',')[0] : $('#car').value)} is checked in</h1><p style="margin:0">Hang the key on tag</p><div class="tag">14</div><p class="ui-muted" style="margin:0">${n ? `${n} new ${n > 1 ? 'marks' : 'mark'} noted. ` : ''}Promised for ${$('#due').value.toLowerCase()}. ${esc(c ? c[1] : $('#who').value)} gets a text when it is ready.</p><button class="ui-btn ui-btn--primary" id="again">Check in the next car</button>`; $('#done').focus({ preventScroll: true }); scrollTo(0, 0); }
+function fill(s) { $('#f').hidden = false; $('#done').hidden = true; $('#f').reset(); $$('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid')); marks = []; car.last = null; checked = ''; const p = s === 'blank' ? '' : s === 'new-car' ? 'ZQX 318' : 'KRT 482'; $('#plate').value = p; checked = bare(p); if (p) { $('#km').value = s === 'distance-too-low' ? '8,936' : s === 'new-car' ? '' : '89,360'; $('#job').value = s === 'new-car' ? '' : 'Brakes grind when stopping, worse in the morning.'; } car(); if (p && s !== 'new-car') marks.push({ k: 'Dent', x: 212, y: 44 }); draw(); help(true); if (s === 'checked-in') finish(); }
+document.addEventListener('ui:state', () => fill(ui.state));
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson report for the family</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 640px; margin: 0 auto; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: 600; } h2 { margin: 0 0 8px; font-size: var(--fs-16); font-weight: 600; } p { margin: 0; }
+.todo { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .todo li + li { border-top: 1px solid var(--line); } .todo label { padding: 14px 16px; align-items: center; } .todo b { font-weight: 600; font-size: var(--fs-16); line-height: 24px; } #t-h { font-size: var(--fs-20); line-height: 28px; } .todo input:checked + span b { font-weight: 400; color: var(--text-muted); text-decoration: line-through; }
+.txt { font-size: var(--fs-16); line-height: 26px; }
+.can { display: flex; gap: 10px; align-items: start; margin-top: 12px; } .can .ui-icon { flex: none; color: var(--good); margin-top: 3px; }
+.hrs { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--line); } .hrs b { font-size: var(--fs-20); line-height: 28px; font-weight: 600; } .hrs b.low { color: var(--bad); }
+main .ui-stack--lg { gap: 32px; }
+</style>
+</head>
+<body>
+<main class="ui-page"><header><h1>Ines, maths</h1><p class="ui-muted" id="sub"></p></header><div class="ui-stack ui-stack--lg" id="body"></div></main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="buy"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" style="margin:0">Buy more hours</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="How many"><label class="ui-choice"><input class="ui-radio" type="radio" name="n" value="5"><span class="ui-choice__text"><span>5 hours, $325</span><span class="ui-small ui-muted">$65 an hour</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="n" value="10" checked><span class="ui-choice__text"><span>10 hours, $600</span><span class="ui-small ui-muted">$60 an hour</span></span></label></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="pay">Buy 10 hours for $600</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="ask"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" style="margin:0">Ask Daniel</h2></div><form id="ask-f"><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="q">Your question about this lesson</label><textarea class="ui-textarea" id="q" rows="4" required autofocus></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+let T, bal, kind; const H = (n) => n < 1 ? 'No hours left' : n === 1 ? '1 hour left' : n + ' hours left';
+function draw() {
+  const miss = kind === 'missed-lesson', all = T.length && T.every((t) => t[2]); $('#sub').textContent = `${miss ? 'Missed lesson' : 'Lesson'} on Monday 28 December with Daniel Ashby`;
+  $('#body').innerHTML = `${miss ? '<section><p class="txt">Ines did not come. You told us the day before, so the hour is still yours.</p></section>' : ''}<section><h2 id="t-h">${T.length ? (all ? 'All practised' : 'Practise before Monday 4 January') : 'Nothing to practise this week'}</h2>${T.length ? `<ul class="todo">${T.map((t, i) => `<li><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" data-i="${i}" ${t[2] ? 'checked' : ''}><span class="ui-choice__text"><b>${t[0]}</b><span class="ui-small ui-muted">${t[1]}</span></span></label></li>`).join('')}</ul><p class="ui-small ui-muted" style="margin-top:8px">Daniel sees what you tick.</p>` : '<p class="ui-muted">Daniel set no homework.</p>'}</section>${miss ? '' : `<section><h2>How the lesson went</h2><p class="txt">We divided fractions: turn the second one over, then multiply. Ines did the last six on her own.</p><p class="can">${ui.icon('check')}<span>New: multiplies two fractions without help</span></p></section>`}<div><button class="ui-btn" id="q-b" data-ui-dialog="ask">Ask Daniel a question</button></div><section class="hrs"><div><b class="${bal < 1 ? 'low' : ''}">${H(bal)}</b><p class="ui-muted">${bal < 1 ? 'Buy more to keep Monday 4 January, 4:00 pm' : 'Next lesson Monday 4 January, 4:00 pm'}</p></div><button class="ui-btn ${bal < 1 ? 'ui-btn--primary' : ''}" data-ui-dialog="buy">Buy more hours</button></section>`;
+}
+document.addEventListener('change', (e) => { const i = e.target.dataset?.i; if (i != null) { T[i][2] = e.target.checked; $('#t-h').textContent = T.every((t) => t[2]) ? 'All practised' : 'Practise before Monday 4 January'; } if (e.target.name === 'n') $('#pay').textContent = e.target.value === '5' ? 'Buy 5 hours for $325' : 'Buy 10 hours for $600'; });
+$('#pay').onclick = () => { const n = +$('[name=n]:checked').value; bal += n; ui.close('buy'); draw(); ui.toast(`${n} hours bought. The receipt is in your email.`); };
+$('#ask-f').onsubmit = (e) => { e.preventDefault(); ui.close('ask'); e.target.reset(); ui.toast('Sent. Daniel answers by email.'); };
+document.addEventListener('ui:state', () => { const s = kind = ui.state; T = s === 'nothing-to-practise' ? [] : [['Worksheet 15, questions 1 to 10', 'About 20 minutes', 0], ['Times tables 7 and 8', '5 minutes a day', 0]]; if (s === 'all-practised') T.forEach((t) => { t[2] = 1; }); bal = s === 'no-hours-left' ? 0 : s === 'missed-lesson' ? 4 : 3; draw(); });
+</script>
+</body>
+</html>

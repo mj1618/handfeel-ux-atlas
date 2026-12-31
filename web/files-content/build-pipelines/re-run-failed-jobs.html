@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re-run failed jobs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 760px; margin: 0 auto; width: 100%; }
+.head { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px 24px; align-items: start; }
+.head h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); text-wrap: balance; } .head p { margin: 6px 0 0; }
+.jobs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.jobs li { border-bottom: 1px solid var(--line); }
+.job { display: grid; grid-template-columns: 24px 24px minmax(0,1fr) auto; gap: 12px; align-items: center; min-height: 56px; padding: 8px 4px; cursor: pointer; }
+.job:hover { background: var(--wash-1); } .job.is-off { cursor: default; } .job.is-off:hover { background: none; }
+.job b { font-weight: var(--fw-regular); } .is-bad b { font-weight: var(--fw-strong); }
+.is-bad .mk { color: var(--bad); } .is-ok .mk { color: var(--text-muted); } .is-new .mk { color: var(--good); } .mk { display: inline-flex; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: center; }
+@media (max-width: 640px) { .head { grid-template-columns: minmax(0,1fr); } .head .ui-btn { justify-self: start; } .bar .ui-btn-group { display: flex; width: 100%; } .bar .ui-btn-group .ui-btn:first-child { flex: 1; } .job { padding: 10px 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="wrap ui-stack ui-stack--lg">
+  <header class="head"><div><h1 id="h" tabindex="-1"></h1><p class="ui-muted" id="p"></p></div><button class="ui-btn" data-ui-menu="tries" id="trybtn"><span id="trylab">Attempt 1</span><i data-ui-icon="chevron-down sm"></i></button></header>
+  <div class="ui-menu" id="tries" popover aria-label="Attempts"></div>
+  <ul class="jobs" id="jobs"></ul>
+  <div class="bar" id="bar"><label class="ui-choice"><input class="ui-check" type="checkbox" id="debug"><span>Write more detail to the log</span></label>
+    <span class="ui-btn-group" id="split"><button class="ui-btn ui-btn--primary ui-btn--xl" id="go"></button><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--icon" data-ui-menu="ways" data-ui-align="end" data-ui-anchor="split" aria-label="Other ways to run again"><i data-ui-icon="chevron-down sm"></i></button></span></div>
+  <div class="ui-menu ui-menu--sheet" id="ways" popover><button class="ui-menu__item" data-way="failed"><span>Choose the failed jobs</span></button><button class="ui-menu__item" data-way="all"><span>Run all 7 jobs again</span></button><button class="ui-menu__item" data-way="new"><span>New run with other values</span></button></div>
+</div></main>
+<script>
+const $ = id => document.getElementById(id);
+const JOBS = [['install', 'Install', '48 s', []], ['lint', 'Lint', '22 s', ['install']], ['unit', 'Unit tests', '2 min 10 s', ['install']], ['e2e', 'Browser tests, Safari', '9 min 4 s', ['install'], 'Timed out waiting for the payment page'], ['e2ec', 'Browser tests, Chrome', '8 min 40 s', ['install']], ['build', 'Build', '1 min 32 s', ['install'], 'Not enough memory'], ['deploy', 'Deploy to staging', '', ['build', 'e2e', 'unit']]];
+const TRIES = [];
+let tryNo, view, st, pick, timers = [], again;
+const why = j => j[4];
+const after = id => JOBS.filter(j => j[3].some(n => n === id)).flatMap(j => [j[0], ...after(j[0])]);
+const chosen = () => { const s = new Set(pick); pick.forEach(p => after(p).forEach(x => { if (st[x] !== 'ok') s.add(x); })); return s; };
+function draw() {
+  const live = view === tryNo, S = live ? st : TRIES[view - 1], bad = JOBS.filter(j => S[j[0]] === 'bad'), run = JOBS.some(j => ['run', 'wait'].includes(S[j[0]]) ) && live && timers.length, set = chosen();
+  $('h').textContent = run ? 'Running the chosen jobs again' : bad.length ? `${bad.length} of 7 jobs failed` : 'All 7 jobs passed';
+  $('p').textContent = `Run #1842 on main, “Show delivery date on the order page”${live ? '' : `. Attempt ${view}, kept to compare`}`;
+  $('trylab').textContent = `Attempt ${view}`; $('trybtn').hidden = tryNo < 2;
+  $('tries').innerHTML = Array.from({ length: tryNo }, (_, i) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${i + 1 === view}" data-try="${i + 1}">${ui.icon('check')}<span>Attempt ${i + 1}${i + 1 === tryNo ? ', latest' : ''}</span></button>`).join('');
+  $('jobs').innerHTML = JOBS.map(j => { const s = S[j[0]], can = live && !run, auto = can && set.has(j[0]) && !pick.has(j[0]);
+    const words = { ok: j[2], new: `Passed now, ${j[2] || '35 s'}`, bad: j[2] || 'Failed', skip: 'Did not run', run: 'Running', wait: 'Waiting' }[s];
+    const small = s === 'bad' ? why(j) || 'The deploy was refused' : auto ? 'Runs too, because it waits for a job you chose' : '';
+    return `<li class="is-${s}"><label class="job${can && !auto ? '' : ' is-off'}">${can ? `<input class="ui-check" type="checkbox" data-j="${j[0]}"${set.has(j[0]) ? ' checked' : ''}${auto ? ' disabled' : ''}>` : '<span></span>'}<span class="mk">${s === 'run' ? '<span class="ui-spinner" role="img" aria-label="Running"></span>' : ui.icon({ ok: 'check', new: 'check-circle', bad: 'x-circle', skip: 'minus', wait: 'clock' }[s])}</span><span class="ui-two ui-two--wrap"><b>${j[1]}</b>${small ? `<small>${small}</small>` : ''}</span><span class="ui-small ui-muted ui-num">${words}</span></label></li>`; }).join('');
+  $('bar').hidden = !live || !!run; const n = pick.size, onlyBad = bad.length && n === bad.length && bad.every(j => pick.has(j[0]));
+  $('go').textContent = !n ? 'Choose a job' : onlyBad ? `Re-run ${n} failed job${n > 1 ? 's' : ''}` : set.size === 7 ? 'Re-run all jobs' : `Re-run ${set.size} job${set.size > 1 ? 's' : ''}`; $('go').disabled = !n;
+}
+function begin() { TRIES[tryNo - 1] = { ...st }; const set = chosen(), old = { ...st }; tryNo++; view = tryNo; timers = []; set.forEach(id => st[id] = 'wait');
+  const ready = id => JOBS.find(j => j[0] === id)[3].every(n => !['wait', 'run'].includes(st[n]));
+  const step = () => { let moved = false;
+    set.forEach(id => { if (st[id] === 'run') { st[id] = again && id === 'e2e' ? 'bad' : 'new'; moved = true; } });
+    set.forEach(id => { if (st[id] === 'wait' && ready(id)) { const blocked = JOBS.find(j => j[0] === id)[3].some(n => ['bad', 'skip'].includes(st[n])); st[id] = blocked ? 'skip' : 'run'; moved = true; } });
+    if (moved || [...set].some(id => ['run', 'wait'].includes(st[id]))) { timers = [setTimeout(step, 1500)]; draw(); }
+    else { timers = []; pick = new Set(JOBS.filter(j => st[j[0]] === 'bad').map(j => j[0])); draw(); ui.say($('h').textContent); } };
+  step(); $('h').focus(); }
+$('go').addEventListener('click', begin);
+$('jobs').addEventListener('change', e => { const id = e.target.dataset.j; e.target.checked ? pick.add(id) : pick.delete(id); draw(); document.querySelector(`[data-j="${id}"]`).focus(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-way],[data-try]'); if (!b) return;
+  if (b.dataset.try) { ui.hide($('tries')); view = +b.dataset.try; draw(); }
+  else { ui.hide($('ways')); if (b.dataset.way === 'new') return ui.toast('Opens the Run pipeline form'); pick = new Set(JOBS.filter(j => b.dataset.way === 'all' || st[j[0]] === 'bad').map(j => j[0])); draw(); $('go').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timers[0]); timers = []; tryNo = view = 1; again = s === 'fails-again'; st = { install: 'ok', lint: 'ok', unit: 'ok', e2e: 'bad', e2ec: 'ok', build: 'bad', deploy: 'skip' }; pick = new Set(['e2e', 'build']);
+  if (s === 'running') { TRIES[0] = { ...st }; tryNo = view = 2; Object.assign(st, { e2e: 'run', build: 'new', deploy: 'wait' }); timers = [0]; }
+  if (s === 'passed') { TRIES[0] = { ...st }; tryNo = view = 2; Object.assign(st, { e2e: 'new', build: 'new', deploy: 'new' }); pick = new Set(); }
+  if (s === 'fails-again') { TRIES[0] = { ...st }; tryNo = view = 2; Object.assign(st, { build: 'new' }); pick = new Set(['e2e']); }
+  draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometric constraints: lines that keep their rules</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; }
+  .ed__top { border-bottom: 1px solid var(--line); } .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot { border-top: 1px solid var(--line); min-height: 64px; flex-wrap: wrap; column-gap: 16px; } .ed__foot > p { flex: 1 1 260px; margin: 0; min-width: 0; }
+  .ed__foot > p.is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .stage { position: relative; overflow: hidden; height: 560px; background: var(--surface); }
+  .art { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dotgrid { fill: var(--line-press); } .body { fill: color-mix(in oklab, var(--text) 6%, transparent); stroke: none; }
+  .edge { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; } .edge.is-on { stroke: var(--primary); stroke-width: 4.5; } .edge.is-near { stroke: var(--primary); }
+  .dim { fill: none; stroke: var(--text-muted); stroke-width: 1; } .dim.is-on { stroke: var(--primary); stroke-width: 1.5; } .guide { fill: none; stroke: var(--primary); stroke-width: 1.5; stroke-dasharray: 5 5; }
+  .grip { fill: var(--surface); stroke: var(--primary); stroke-width: 2; } .grip.is-on { fill: var(--primary); }
+  .num { position: absolute; transform: translate(-50%, -50%); border: 0; background: var(--surface); color: var(--text); font: var(--fw-medium) var(--fs-14)/1 var(--font-ui); font-variant-numeric: tabular-nums; padding: 6px 8px; border-radius: var(--r-sm); cursor: pointer; white-space: nowrap; }
+  .num:hover { background: var(--wash-2); } .num:focus-visible { outline: 2px solid var(--accent); }
+  .ask { position: absolute; transform: translate(-50%, -50%); z-index: 2; margin: 0; } .ask .ui-control { width: 124px; box-shadow: var(--shadow); background: var(--surface); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } }
+  @media (max-width: 639px) { .stage { height: 460px; } .ed__foot > p { flex-basis: 100%; min-height: 40px; } .num { min-width: 44px; min-height: 44px; background: transparent; padding: 0 4px; } .num span { background: var(--surface); padding: 4px; border-radius: var(--r-sm); } }
+  @media (min-width: 640px) { .stage { height: 500px; } }
+  .edge.is-loose { stroke: var(--primary); } .edge.is-pick { stroke-width: 7; stroke: var(--primary); } .halo { stroke: color-mix(in oklab, var(--accent) 24%, transparent); stroke-width: 18; stroke-linecap: round; }
+  .rule { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 6px; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); color: var(--text); font: var(--fw-medium) var(--fs-13)/1 var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; }
+  .rule svg, .tool svg { width: 16px; height: 16px; } .rule:hover { background: var(--wash-2); } .rule[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in oklab, var(--accent) 14%, var(--surface)); } .rule:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .rule::after { content: ''; position: absolute; inset: -8px; }
+  .rules { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line); } .lenbox { width: 132px; }
+  @media (max-width: 639px) { .rules { display: grid; grid-template-columns: repeat(3, 1fr); } .rules .ui-btn { flex-direction: column; height: auto; padding: 8px 4px; gap: 4px; min-width: 0; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Worktop outline</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+  </header>
+  <div class="stage" id="stage"><svg class="art" id="art" tabindex="0" role="application" aria-label="Outline with four sides" aria-describedby="hint keys"></svg><div id="badges"></div></div>
+  <div class="rules" id="rules" role="group" aria-label="Rules for the chosen lines"></div>
+  <footer class="ed__foot" data-ui-foot><p class="ui-small" id="hint" aria-live="polite"></p><form id="lf" hidden><div class="ui-control lenbox"><input class="ui-input ui-input--num" id="len" autocomplete="off" enterkeyhint="done" aria-label="Length"><span class="ui-control__affix">mm</span></div></form><button class="ui-btn" id="swap" type="button" hidden></button><button class="ui-btn" id="drop" type="button" hidden><i data-ui-icon="trash"></i>Remove rule</button></footer>
+  <p class="ui-sr" id="keys">N goes to the next side, Shift and N adds it. H, V, P, L, E and D give a rule. Arrow keys move the corner at the start of the chosen side.</p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), art = $('#art'), stage = $('#stage'), hint = $('#hint'), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), pt = (x, y) => ({ x, y });
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, finger = matchMedia('(pointer: coarse)').matches, copy = (o) => JSON.parse(JSON.stringify(o));
+/* The view: millimetres to pixels. Lettering and line widths stay in pixels, so they never shrink with the drawing. */
+let V = { s: 1, ox: 0, oy: 0, w: 0, h: 0 }, hist = [], ahead = [];
+const X = (x) => Math.round((V.ox + x * V.s) * 10) / 10, Y = (y) => Math.round((V.oy + y * V.s) * 10) / 10, world = (e) => { const r = art.getBoundingClientRect(); return pt((e.clientX - r.left - V.ox) / V.s, (e.clientY - r.top - V.oy) / V.s); };
+const reach = (e, far = 1) => (e?.pointerType === 'touch' ? 24 : 12) * far / V.s, small = () => stage.clientWidth < 600;
+function fit(x0, y0, x1, y1, padX, padY) { const w = stage.clientWidth, h = stage.clientHeight; if (!w) return; const s = Math.min((w - 2 * padX) / (x1 - x0), (h - 2 * padY) / (y1 - y0)); V = { s, w, h, ox: (w - (x1 - x0) * s) / 2 - x0 * s, oy: (h - (y1 - y0) * s) / 2 - y0 * s }; art.setAttribute('viewBox', `0 0 ${w} ${h}`); }
+const seg = (a, b, c = 'edge') => `<line class="${c}" x1="${X(a.x)}" y1="${Y(a.y)}" x2="${X(b.x)}" y2="${Y(b.y)}"/>`, dots = () => `<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle class="dotgrid" cx="10" cy="10" r=".8"/></pattern></defs><rect width="${V.w}" height="${V.h}" fill="url(#dots)"/>`;
+const near = (q, a, b) => { const l = (b.x - a.x) ** 2 + (b.y - a.y) ** 2, t = l ? clamp(((q.x - a.x) * (b.x - a.x) + (q.y - a.y) * (b.y - a.y)) / l, 0, 1) : 0, at = pt(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t); return { d: dist(q, at), t, at }; };
+const say = (text, bad) => { hint.textContent = text; hint.classList.toggle('is-bad', !!bad); if (bad) ui.say(text); };
+const keep = () => { hist.push(snap()); ahead = []; }, travel = (from, to) => { if (!from.length) return; to.push(snap()); load(from.pop()); draw(); help(); };
+$('#undo').onclick = () => travel(hist, ahead); $('#redo').onclick = () => travel(ahead, hist); const bars = () => { $('#undo').disabled = !hist.length; $('#redo').disabled = !ahead.length; };
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, arrow = (e) => !e.metaKey && !e.ctrlKey && ARROWS[e.key];
+/* A size may be a sum, and may say its unit: 2400 / 2, 2.6 m, 62 cm. The answer is in millimetres. */
+function size(text) { const s = String(text).toLowerCase().replace(/,/g, '.').replace(/(\d+(?:\.\d+)?)\s*(mm|cm|m)\b/g, (_, n, u) => `(${n}*${{ mm: 1, cm: 10, m: 1000 }[u]})`).replace(/×/g, '*').replace(/÷/g, '/').replace(/\s/g, ''); let i = 0; const atom = () => { if (s[i] === '-') { i++; return -atom(); } if (s[i] === '(') { i++; const v = sum(); if (s[i++] !== ')') throw 0; return v; } const m = /^\d*\.?\d+/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return +m[0]; }, times = () => { let v = atom(); while (s[i] === '*' || s[i] === '/') v = s[i++] === '*' ? v * atom() : v / atom(); return v; }, sum = () => { let v = times(); while (s[i] === '+' || s[i] === '-') v = s[i++] === '+' ? v + times() : v - times(); return v; }; try { const v = sum(); return i === s.length && isFinite(v) ? Math.round(v * 10) / 10 : NaN; } catch { return NaN; } }
+
+const NAMES = ['Top', 'Right', 'Bottom', 'Left'], I = (d) => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const KIND = { hor: ['Horizontal', 1, 'M2 8h12', 'h'], ver: ['Vertical', 1, 'M8 2v12', 'v'], par: ['Parallel', 2, 'M3 13L8 3M8 13L13 3', 'p'], per: ['Perpendicular', 2, 'M2 13h12M8 13V3', 'l'], eq: ['Equal length', 2, 'M3 6h10M3 10h10', 'e'], len: ['Length', 1, 'M2 4v8M14 4v8M2 8h12', 'd'] };
+/* Corners in mm. Side i goes from corner i to the next. Corner 0 stays where it is. */
+let P = [pt(0, 0), pt(2560, -170), pt(2700, 1010), pt(190, 860)], rules = [{ k: 'hor', on: [0] }], pick = [0, 1], rule = null, drag = null, over = null;
+const snap = () => copy({ P, rules }), load = (s) => { ({ P, rules } = s); rule = null; }, B = (i) => P[(i + 1) % 4], L = 1000;
+const miss = (r, Q) => { const d = (i) => { const a = Q[i], b = Q[(i + 1) % 4]; return pt(b.x - a.x, b.y - a.y); }, a = d(r.on[0]), b = r.on.length > 1 ? d(r.on[1]) : null, m = (v) => Math.hypot(v.x, v.y) || 1; return r.k === 'hor' ? a.y : r.k === 'ver' ? a.x : r.k === 'len' ? m(a) - r.v : r.k === 'eq' ? m(a) - m(b) : r.k === 'par' ? (a.x * b.y - a.y * b.x) / m(a) / m(b) * L : (a.x * b.x + a.y * b.y) / m(a) / m(b) * L; };
+const flat = (Q) => Q.flatMap((a) => [a.x, a.y]), unflat = (v) => [0, 1, 2, 3].map((i) => pt(v[2 * i], v[2 * i + 1])), slope = (Q, rs) => { const v = flat(Q), h = .01; return rs.map((r) => v.map((_, j) => { const p = [...v], m = [...v]; p[j] += h; m[j] -= h; return (miss(r, unflat(p)) - miss(r, unflat(m))) / (2 * h); })); };
+function gauss(A, b) { const n = b.length, M = A.map((r, i) => [...r, b[i]]); for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r; if (Math.abs(M[p][c]) < 1e-12) continue; [M[c], M[p]] = [M[p], M[c]]; for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c] / M[c][c]; if (f) for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k]; } } return M.map((r, i) => Math.abs(r[i]) < 1e-12 ? 0 : r[n] / r[i]); }
+/* Moves the corners as little as possible until every rule holds (damped least squares). Gives null when no such drawing exists. */
+function solve(Q, rs, hold = [0]) { let v = flat(Q); for (let n = 0; n < 60; n++) { const now = unflat(v), e = rs.map((r) => miss(r, now)); if (!e.length || Math.max(...e.map(Math.abs)) < .02) { return now.some((a, i) => dist(a, now[(i + 1) % 4]) < 40) ? null : now; } const J = slope(now, rs).map((row) => row.map((x, j) => hold.includes(j >> 1) ? 0 : x)), A = J.map((a, i) => J.map((b, j) => a.reduce((s, x, k) => s + x * b[k], 0) + (i === j ? 1e-7 : 0))), y = gauss(A, e), d = v.map((_, j) => J.reduce((s, row, i) => s + row[j] * y[i], 0)), big = Math.max(...d.map(Math.abs)), f = big > 600 ? 600 / big : 1; v = v.map((x, j) => x - d[j] * f); if (v.some((x) => !isFinite(x) || Math.abs(x) > 1e5)) return null; } return null; }
+const rank = (M) => { M = M.map((r) => [...r]); let k = 0; for (let c = 0; c < 8 && k < M.length; c++) { let p = k; for (let r = k + 1; r < M.length; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r; if (Math.abs(M[p][c]) < 1e-3) continue; [M[k], M[p]] = [M[p], M[k]]; for (let r = k + 1; r < M.length; r++) { const f = M[r][c] / M[k][c]; for (let j = c; j < 8; j++) M[r][j] -= f * M[k][j]; } k++; } return k; };
+const unit = (j) => Array.from({ length: 8 }, (_, i) => i === j ? 1 : 0), base = () => [unit(0), unit(1), ...slope(P, rules)], open = () => 8 - rank(base()), firm = (i) => { const J = base(), k = rank(J); return rank([...J, unit(2 * i), unit(2 * i + 1)]) === k; };
+const inside = () => pt(P.reduce((s, a) => s + a.x, 0) / 4, P.reduce((s, a) => s + a.y, 0) / 4), said = (r) => `${KIND[r.k][0]}${r.k === 'len' ? ` ${r.v}` : ''}: ${r.on.map((i) => NAMES[i].toLowerCase()).join(' and ')}`;
+function draw(quiet) {
+  if (!drag) fit(-60, -200, 2760, 1300, small() ? 40 : 90, small() ? 30 : 50); const fixed = P.map((_, i) => firm(i)), lit = rule ? rule.on : [];
+  let h = dots() + `<path class="body" d="M${P.map((a) => `${X(a.x)} ${Y(a.y)}`).join('L')}Z"/>`; [...pick, ...lit].forEach((i) => { h += seg(P[i], B(i), 'halo'); }); P.forEach((a, i) => { h += seg(a, B(i), `edge${fixed[i] && fixed[(i + 1) % 4] ? '' : ' is-loose'}`); });
+  P.forEach((a, i) => { h += `<circle class="grip${fixed[i] ? ' is-on' : ''}" r="${over === i ? 9 : 7}" cx="${X(a.x)}" cy="${Y(a.y)}"/>`; }); art.innerHTML = h; bars();
+  const m = inside(), box = $('#badges'); let html = ''; for (let i = 0; i < 4; i++) { const mine = rules.filter((r) => r.on.includes(i)), a = P[i], b = B(i), l = dist(a, b) || 1, u = pt((b.x - a.x) / l, (b.y - a.y) / l); let n = pt(u.y, -u.x); if ((m.x - a.x) * n.x + (m.y - a.y) * n.y > 0) n = pt(-n.x, -n.y); const mid = pt((a.x + b.x) / 2, (a.y + b.y) / 2), flatWay = Math.abs(u.x) > .6; mine.forEach((r, j) => { const gap = (j - (mine.length - 1) / 2) * (flatWay ? 46 : 36), sx = flatWay ? gap : 0, sy = flatWay ? 0 : gap, off = r.k === 'len' && !flatWay ? 30 : 26; html += `<button type="button" class="rule" data-r="${rules.indexOf(r)}" aria-pressed="${rule === r}" aria-label="${said(r)}" style="left:${clamp(X(mid.x) + n.x * off + sx, 20, V.w - 26)}px;top:${Y(mid.y) + n.y * off + sy}px">${r.k === 'len' ? r.v : I(KIND[r.k][2])}</button>`; }); }
+  const was = document.activeElement?.closest?.('#badges') && document.activeElement.dataset.r; box.innerHTML = html; if (was) box.querySelector(`[data-r="${was}"]`)?.focus({ preventScroll: true });
+  document.querySelectorAll('#rules button').forEach((b) => { b.disabled = KIND[b.dataset.k][1] !== pick.length || !!rule; }); $('#drop').hidden = !rule; if (!quiet) { $('#swap').hidden = true; help(); } if (rule || pick.length !== 1) $('#lf').hidden = true;
+}
+function help() { const n = open(), left = n ? `Blue can still move, in ${n} ${n === 1 ? 'way' : 'ways'}.` : 'Everything is fixed.'; say(rule ? `${said(rule)}.` : pick.length === 2 ? `${NAMES[pick[0]]} and ${NAMES[pick[1]].toLowerCase()} chosen. Give them a rule.` : pick.length === 1 ? `${NAMES[pick[0]]} chosen. Give it a rule, or press a second line.` : `Press one line or two, then a rule. ${left}`); }
+/* A rule that is already true from the others is not added. One that cannot hold names the rule it fights. */
+function add(k, v) {
+  const r = { k, on: [...pick], ...(v ? { v } : {}) }, had = rules.find((o) => o.k === k && o.on.length === r.on.length && o.on.every((i) => r.on.includes(i))), rest = rules.filter((o) => o !== had); if (had && k !== 'len') { say(`${KIND[k][0]} is already set here.`); return; }
+  const all = [...rest, r], Q = solve(P, all) || solve(P.map((a, i) => pt(a.x + i * 7, a.y + i * i * 5)), all);
+  if (!Q) { const foe = rest.find((o) => solve(P, all.filter((x) => x !== o))); const t = `${KIND[k][0]} cannot hold together with ${foe ? said(foe).toLowerCase() : 'the other rules'}.`; draw(true); say(t, true); if (foe) { const b = $('#swap'); b.textContent = `Replace ${KIND[foe.k][0].toLowerCase()}`; b.hidden = false; b.onclick = () => { keep(); rules = rules.filter((o) => o !== foe); add2(r); art.focus({ preventScroll: true }); }; } return; }
+  const J = [unit(0), unit(1), ...slope(Q, rest)], true2 = rank([...J, slope(Q, [r])[0]]) === rank(J); if (true2) { draw(true); say(`Already true because of the other rules. Nothing was added.`); return; } keep(); rules = rest; add2(r);
+}
+function add2(r) { const Q = solve(P, [...rules, r]); if (!Q) return; rules.push(r); glide(Q, () => { pick = []; draw(); const n = open(); say(`${said(r)}. ${n ? `Blue can still move, in ${n} ${n === 1 ? 'way' : 'ways'}.` : 'Everything is fixed.'}`); }); }
+function glide(Q, done) { if (calm) { P = Q; done(); return; } const from = copy(P), t0 = performance.now(); (function tick(t) { const k = clamp((t - t0) / 260, 0, 1), e = 1 - (1 - k) ** 3; P = Q.map((q, i) => pt(from[i].x + (q.x - from[i].x) * e, from[i].y + (q.y - from[i].y) * e)); if (k < 1) { draw(true); requestAnimationFrame(tick); } else { P = Q; done(); } })(t0); }
+$('#rules').innerHTML = Object.entries(KIND).map(([k, [n, , d]]) => `<button class="ui-btn tool" type="button" data-k="${k}">${I(d)}${n}</button>`).join('');
+const give = (k) => { if (KIND[k][1] !== pick.length || rule) return; if (k !== 'len') return add(k); const f = $('#lf'), i = $('#len'); f.hidden = false; i.removeAttribute('aria-invalid'); i.value = Math.round(dist(P[pick[0]], B(pick[0]))); say(`Length of the ${NAMES[pick[0]].toLowerCase()} side. Press Enter to set it.`); i.focus({ preventScroll: true }); i.select(); };
+$('#rules').onclick = (e) => { const b = e.target.closest('button'); if (b) give(b.dataset.k); };
+$('#lf').addEventListener('submit', (e) => { e.preventDefault(); const v = size($('#len').value); if (!(v >= 100 && v <= 6000)) { $('#len').setAttribute('aria-invalid', 'true'); say('Type a length from 100 to 6000 mm.', true); return; } $('#lf').hidden = true; add('len', v); art.focus({ preventScroll: true }); }); $('#lf').addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('#lf').hidden = true; help(); art.focus({ preventScroll: true }); } });
+$('#badges').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const r = rules[b.dataset.r]; rule = rule === r ? null : r; pick = []; draw(); }; const drop = () => { if (!rule) return; keep(); const t = said(rule); rules = rules.filter((r) => r !== rule); rule = null; draw(); say(`Removed. ${t}.`); art.focus({ preventScroll: true }); }; $('#drop').onclick = drop;
+document.addEventListener('keydown', (e) => { if (rule && (e.key === 'Delete' || e.key === 'Backspace') && !e.target.closest('input')) { e.preventDefault(); drop(); } });
+const corner = (q, e) => P.findIndex((a) => dist(a, q) < reach(e, 1.2)), line = (q, e) => { let b = -1, d = reach(e, 1.2); P.forEach((a, i) => { const n = near(q, a, B(i)).d; if (n < d) { d = n; b = i; } }); return b; };
+/* The held corner follows the pointer as far as the rules allow. */
+function pull(i, to) { if (!i) return; const Q = P.map((a, j) => j === i ? to : a), R = solve(Q, rules, [0, i]) || solve(Q, rules); if (R && R.every((a) => Math.abs(a.x) < 4000 && Math.abs(a.y) < 3000)) P = R; }
+art.addEventListener('pointerdown', (e) => { if (e.button) return; const q = world(e), c = corner(q, e); art.setPointerCapture(e.pointerId); rule = null; if (c >= 0) { drag = { i: c, id: e.pointerId, q }; return; } const l = line(q, e); if (l < 0) pick = []; else if (pick.includes(l)) pick = pick.filter((x) => x !== l); else pick = pick.length >= 2 ? [l] : [...pick, l]; draw(); });
+art.addEventListener('pointermove', (e) => { const q = world(e); if (!drag) { if (e.pointerType === 'touch') return; const c = corner(q, e); art.style.cursor = c >= 0 ? 'grab' : line(q, e) >= 0 ? 'pointer' : ''; over = c; return; } if (drag.id !== e.pointerId) return; if (!drag.on) { if (dist(q, drag.q) * V.s < 4) return; drag.on = true; keep(); if (!drag.i) say('This corner is the fixed point. Drag another one.'); else if (firm(drag.i)) say('This corner is fixed by its rules. Remove one to move it.'); } pull(drag.i, q); draw(true); });
+const end = (e) => { if (drag?.id !== e.pointerId) return; const d = drag; drag = null; draw(true); if (d.on && d.i && !firm(d.i)) help(); }; art.addEventListener('pointerup', end); art.addEventListener('pointercancel', end);
+art.addEventListener('keydown', (e) => { const s = arrow(e), k = e.key.toLowerCase(); if (e.metaKey || e.ctrlKey) return; if (s && pick.length) { e.preventDefault(); const i = pick[0] || 1; keep(); pull(i, pt(P[i].x + s[0] * (e.shiftKey ? 100 : 10), P[i].y + s[1] * (e.shiftKey ? 100 : 10))); draw(true); } else if (k === 'n') { const n = ((pick.at(-1) ?? -1) + 1) % 4; rule = null; pick = e.shiftKey && pick.length === 1 ? [...pick, n] : [n]; draw(); } else if (e.key === 'Escape') { pick = []; rule = null; draw(); } else { const g = Object.keys(KIND).find((x) => KIND[x][3] === k); if (g) { e.preventDefault(); give(g); } } });
+if (ui.state === 'all-fixed') { rules = [{ k: 'hor', on: [0] }, { k: 'per', on: [0, 1] }, { k: 'par', on: [0, 2] }, { k: 'per', on: [0, 3] }, { k: 'len', on: [0], v: 2600 }, { k: 'len', on: [1], v: 900 }]; P = [pt(0, 0), pt(2600, 0), pt(2600, 900), pt(0, 900)]; pick = []; }
+if (ui.state === 'nothing-chosen') { pick = []; } if (ui.state === 'rule-chosen') { rules = [{ k: 'hor', on: [0] }, { k: 'per', on: [0, 1] }]; P = solve(P, rules) || P; rule = rules[1]; pick = []; }
+if (!['all-fixed', 'rule-chosen'].includes(ui.state)) P = solve(P, rules) || P;
+if (ui.state === 'rules-in-conflict') { rules = [{ k: 'hor', on: [0] }, { k: 'per', on: [0, 1] }]; P = solve(P, rules) || P; pick = [0, 1]; queueMicrotask(() => { new ResizeObserver(() => draw(true)).observe(stage); draw(); add('par'); }); } else new ResizeObserver(() => draw()).observe(stage);
+</script>
+</body>
+</html>

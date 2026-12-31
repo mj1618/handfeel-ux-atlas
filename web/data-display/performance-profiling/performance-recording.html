@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance recording</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { padding: var(--sp-5) var(--sp-6) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .top h1 { flex: 1 1 280px; margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+.rec { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.over { position: relative; height: 56px; background: var(--bg); border-bottom: 1px solid var(--line); touch-action: none; cursor: crosshair; } .over svg { display: block; width: 100%; height: 100%; } .over path { fill: color-mix(in oklab, var(--text-muted) 55%, var(--surface)); }
+.shade { position: absolute; top: 0; bottom: 0; background: color-mix(in oklab, var(--bg) 72%, transparent); pointer-events: none; } .grab { position: absolute; top: 0; bottom: 0; width: 24px; margin-left: -12px; padding: 0; border: 0; background: none; cursor: ew-resize; touch-action: none; } .grab::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 2px; background: var(--accent); } .grab::after { content: ""; position: absolute; left: 7px; top: 18px; width: 10px; height: 20px; border-radius: 4px; background: var(--accent); } .grab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.lanes { position: relative; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; } .lanes:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.lane { position: relative; border-top: 1px solid var(--line); padding-top: 28px; } .lane h2 { position: absolute; left: 12px; top: 6px; z-index: 2; margin: 0; padding: 0 4px; background: var(--surface); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); } .lane__in { position: relative; }
+.ruler { position: relative; height: 26px; } .tick { position: absolute; top: 0; height: 2000px; border-left: 1px solid var(--line); padding: 5px 0 0 5px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; }
+.bl { position: absolute; height: 24px; min-width: 2px; padding: 0 6px; border: 0; border-radius: 3px; background: color-mix(in oklab, var(--c1) 24%, var(--surface)); color: var(--text); font: 12px/24px var(--font-ui); text-align: left; white-space: nowrap; overflow: hidden; cursor: pointer; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c1) 34%, var(--surface)); } .bl:hover { box-shadow: inset 0 0 0 1px var(--text); } .bl[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--text); } .bl:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; z-index: 3; }
+.bl.is-tiny { padding: 0; color: transparent; } .bl.is-quiet { background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); } .bl.is-long { background: linear-gradient(color-mix(in oklab, var(--bad) 20%, var(--surface)), color-mix(in oklab, var(--bad) 20%, var(--surface))); box-shadow: inset 0 0 0 1.5px var(--bad); font-weight: var(--fw-strong); } .bl.is-long[aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--bad); } .bl i { position: absolute; top: 0; bottom: 0; right: 0; background: color-mix(in oklab, var(--c1) 15%, transparent); } .bl span { position: relative; }
+.film { position: absolute; width: 64px; height: 44px; border: 1px solid var(--line-press); border-radius: 4px; background: var(--surface); } .film svg { display: block; width: 100%; height: 100%; }
+.mark { position: absolute; top: 0; height: 2000px; border-left: 2px solid var(--text); pointer-events: none; }
+.info { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-height: 190px; } .info h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); overflow-wrap: anywhere; } .info p { margin: 0; } .facts { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; } .facts dt { color: var(--text-muted); font-size: var(--fs-13); } .facts dd { margin: 0; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.own { display: grid; gap: 2px; max-width: 760px; margin: 0; padding: 0; list-style: none; } .own button { display: grid; grid-template-columns: minmax(130px, 220px) minmax(0, 1fr) 64px; gap: 12px; align-items: center; width: 100%; min-height: 32px; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .own button:hover { background: var(--wash-1); } .own button:focus-visible { outline: 2px solid var(--accent); } .own i { height: 10px; border-radius: 2px; background: var(--c1); } .own b { text-align: right; font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; } .own .is-wait i { background: color-mix(in oklab, var(--text-muted) 55%, var(--surface)); }
+.live { display: grid; place-items: center; gap: 12px; padding: 18vh 24px 0; text-align: center; } .live[hidden] { display: none; } .live p { margin: 0; color: var(--text-muted); } .live b { font-size: var(--fs-32); line-height: var(--lh-32); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .page { padding: var(--sp-4); } .bl { height: 32px; line-height: 32px; } .top h1 { flex-basis: 100%; } .top .ui-btn--primary { flex: 1; } .own button { min-height: 44px; grid-template-columns: minmax(0, 1fr) 80px 56px; } .film { width: 48px; } }
+</style>
+</head>
+<body>
+<main class="page" id="there">
+  <header class="top"><h1>The orders appear after 3.5 s</h1><button class="ui-btn ui-btn--icon" id="out" data-ui-tip="Zoom out" data-ui-tip-key="s"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--icon" id="in" data-ui-tip="Zoom in" data-ui-tip-key="w"><i data-ui-icon="plus"></i></button><button class="ui-btn" id="all" disabled>Whole recording</button><button class="ui-btn ui-btn--primary" id="again"><i data-ui-icon="circle"></i>Record again</button></header>
+  <section class="rec" aria-label="Recording">
+    <div class="over" id="over"><svg viewBox="0 0 4200 56" preserveAspectRatio="none" aria-hidden="true"><path id="cpu"/></svg><div class="shade" id="sa"></div><div class="shade" id="sb"></div><button class="grab" id="ga" role="slider" aria-label="Start of the part shown" aria-valuemin="0" aria-valuemax="4200"></button><button class="grab" id="gb" role="slider" aria-label="End of the part shown" aria-valuemin="0" aria-valuemax="4200"></button></div>
+    <div class="lanes" id="lanes" tabindex="0" role="group" aria-label="Lanes. W and S zoom, A and D move"><div class="ruler" id="ruler"></div>
+      <section class="lane" id="l-film"><h2>What people see</h2><div class="lane__in" style="height:54px"></div></section>
+      <section class="lane" id="l-net"><h2>Loading</h2><div class="lane__in"></div></section>
+      <section class="lane" id="l-main"><h2>Work of the page</h2><div class="lane__in"></div></section></div>
+  </section>
+  <section class="info" id="info" aria-live="polite"></section>
+</main>
+<main class="live" id="live" hidden><b id="count">0.0 s</b><h1 class="ui-title">Recording</h1><p>Use the page as you normally would, then stop.</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="stop"><i data-ui-icon="stop"></i>Stop and show</button></main>
+<main class="live" id="none" hidden><h1 class="ui-title">See what makes the orders page slow</h1><p>The page is opened again and everything it does is written down.</p><button class="ui-btn ui-btn--primary ui-btn--lg" id="first"><i data-ui-icon="circle"></i>Record</button></main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const WORDS = { js: 'import export from const let async await new return if else for of while function throw try catch null true false', sql: 'select from where and or order by group limit join left on as insert into values update set create index desc asc count sum in is null concurrently' };
+/** Colours for code: words of the language, strings and comments. Nothing else. */
+function paint(code, lang = 'js') {
+  const re = new RegExp(`(${lang === 'sql' ? '--' : '//'}[^\\n]*)|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`]*\`)|(?<![\\w$.])(${WORDS[lang].split(' ').join('|')})(?![\\w:])`, lang === 'sql' ? 'gi' : 'g');
+  let out = '', at = 0;
+  for (const m of code.matchAll(re)) { out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; }
+  return out + ui.escape(code.slice(at));
+}
+/* One recording of the orders page of a shop admin being opened. Times in milliseconds. */
+const NET = [['orders (page)', 0, 140, 180, '6 KB', 'page'], ['styles.css', 185, 230, 300, '48 KB', 'style'], ['app.js', 185, 260, 640, '420 KB', 'script'], ['GET /api/orders', 820, 2710, 2740, '96 KB', 'data'], ['12 product pictures', 3480, 3540, 3980, '1.4 MB', 'picture']];
+const MAIN = [
+  ['Read the page', 180, 226, 'orders.html', []],
+  ['Start the app', 640, 818, 'app.js:1', [['Compile app.js', 640, 702, 'app.js:1', []], ['startApp', 702, 812, 'src/app.js:14', [['loadReports', 706, 774, 'src/reports.js:3', []], ['showFrame', 774, 808, 'src/frame.js:22', []]]]]],
+  ['Draw the frame', 822, 858, '', []],
+  ['Show the orders', 2744, 3364, 'src/orders.js:31', [['JSON.parse', 2746, 2786, 'src/api.js:18', []], ['buildRows', 2786, 3286, 'src/orders.js:44', [...Array.from({ length: 10 }, (_, i) => ['formatMoney', 2792 + i * 40, 2792 + i * 40 + 38, 'src/money.js:7', [['new NumberFormat', 2793 + i * 40, 2792 + i * 40 + 35, 'built in', []]]]), ['sortOrders', 3198, 3280, 'src/orders.js:71', []]]], ['Put the rows in the page', 3288, 3362, 'src/orders.js:39', []]]],
+  ['Work out the layout', 3366, 3438, '', []], ['Draw the rows', 3440, 3470, '', []],
+  ...[3560, 3650, 3730, 3820, 3910, 3985].map((t) => ['Draw a picture', t, t + 22, '', []])];
+const secs = (ms) => ms >= 1000 ? `${(ms / 1000).toFixed(1)} s` : `${ms < 10 && ms % 1 ? ms.toFixed(1) : Math.round(ms)} ms`;
+const END = 4200, SEEN = 3470, W = () => $('#lanes').clientWidth, all = []; let a = 0, b = END, chosen = null, tm;
+const H = () => innerWidth <= 640 ? 34 : 26;
+NET.forEach(([name, s, w, e, size, kind], i) => all.push({ id: `n${i}`, lane: 'net', name, s, e, w, size, kind, row: name === 'GET /api/orders' || kind === 'picture' || kind === 'page' ? 0 : i - 1, kids: [] }));
+(function walk(list, row, up) { list.forEach(([name, s, e, file, kids]) => { const o = { id: `m${all.length}`, lane: 'main', name, s, e, file, row, up, kids: [] }; all.push(o); up?.kids.push(o); walk(kids, row + 1, o); }); })(MAIN, 0, null);
+const own = (o) => o.e - o.s - o.kids.reduce((n, k) => n + k.e - k.s, 0), long = (o) => o.lane === 'main' && !o.row && o.e - o.s > 50 && o.name !== 'Read the page';
+const PICS = [[0, '', 'nothing yet'], [830, '<path d="M4 6h56" stroke="currentColor" stroke-width="4"/>', 'the frame, without orders'], [SEEN, '<path d="M4 6h56" stroke="currentColor" stroke-width="4"/><path d="M14 17h46M14 25h46M14 33h46" stroke="currentColor" stroke-width="2"/>', 'the orders'], [3985, '<path d="M4 6h56" stroke="currentColor" stroke-width="4"/><path d="M14 17h46M14 25h46M14 33h46" stroke="currentColor" stroke-width="2"/><path d="M5 17h5M5 25h5M5 33h5" stroke="currentColor" stroke-width="5"/>', 'the orders with pictures']];
+$('#cpu').setAttribute('d', `M0 56${MAIN.map(([, s, e]) => `V56H${s}V${e - s > 50 ? 8 : 26}H${e}`).join('')}V56H${END}Z`);
+$('#l-film .lane__in').innerHTML = PICS.map(([t, d, say], i) => `<div class="film" data-i="${i}" role="img" aria-label="After ${secs(t)}: ${say}"><svg viewBox="0 0 64 44" fill="none">${d}</svg></div>`).join('');
+['net', 'main'].forEach((l) => { $(`#l-${l} .lane__in`).innerHTML = all.filter((o) => o.lane === l).map((o) => `<button class="bl${long(o) ? ' is-long' : ''}${l === 'net' ? ' is-quiet' : ''}" data-id="${o.id}" aria-pressed="false" tabindex="-1" aria-label="${ui.escape(o.name)}, ${secs(o.e - o.s)}">${o.w ? '<i></i>' : ''}<span>${ui.escape(o.name)}</span></button>`).join(''); });
+const el = (o) => $(`[data-id="${o.id}"]`);
+/** Puts every block where the shown part of the time says. The elements stay, so the focus stays. */
+function draw() {
+  const w = W(), x = (t) => (t - a) / (b - a) * w, h = H();
+  all.forEach((o) => { const n = el(o), l = Math.max(-4, x(o.s)), r = Math.min(w + 4, x(o.e)); n.hidden = r < 0 || l > w; if (n.hidden) return; const wd = Math.max(2, r - l - 1); n.style.cssText = `left:${l}px;top:${o.row * h}px;width:${wd}px`; n.classList.toggle('is-tiny', wd < 34); n.lastChild.textContent = wd > 150 || o === chosen && wd > 90 ? `${o.name}  ${secs(o.e - o.s)}` : o.name; if (o.w) n.firstChild.style.width = `${Math.max(0, (Math.min(b, o.e) - Math.max(a, o.w)) / (b - a) * w)}px`; n.setAttribute('aria-pressed', o === chosen); });
+  $('#l-net .lane__in').style.height = `${2 * h + 8}px`; $('#l-main .lane__in').style.height = `${4 * h + 12}px`;
+  let last = -99; $$('.film').forEach((f, i) => { const at = Math.max(i && PICS[i][0] < a && (PICS[i + 1]?.[0] ?? 1e9) > a ? 0 : -1e4, x(PICS[i][0])); f.style.left = `${at}px`; const show = at >= 0 && at < w && at - last > f.offsetWidth; f.style.visibility = show ? '' : 'hidden'; if (show) last = at; });
+  const step = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find((s) => s / (b - a) * w > 64) ?? 1000; let t = ''; for (let m = Math.ceil(a / step) * step; m < b; m += step) t += `<span class="tick" style="left:${x(m)}px">${b - a > 900 ? `${+(m / 1000).toFixed(1)} s` : `${m} ms`}</span>`;
+  $('#ruler').innerHTML = `${t}${SEEN >= a && SEEN <= b ? `<span class="mark" style="left:${x(SEEN)}px"></span>` : ''}`;
+  $('#sa').style.cssText = `left:0;width:${a / END * 100}%`; $('#sb').style.cssText = `right:0;width:${100 - b / END * 100}%`; [['#ga', a], ['#gb', b]].forEach(([g, v]) => { $(g).style.left = `clamp(8px, ${v / END * 100}%, calc(100% - 8px))`; $(g).setAttribute('aria-valuenow', Math.round(v)); $(g).setAttribute('aria-valuetext', secs(v)); });
+  $('#all').disabled = a <= 0 && b >= END; $('#out').disabled = $('#all').disabled; if (!chosen) info();
+}
+function view(s, e, still) { const wide = Math.min(END, Math.max(20, e - s)), mid = (s + e) / 2; a = Math.max(0, Math.min(END - wide, mid - wide / 2)); b = a + wide; draw(); if (!still) ui.say(`Showing ${secs(a)} to ${secs(b)}`); }
+const zoom = (k, at = chosen ? (chosen.s + chosen.e) / 2 : (a + b) / 2) => { at = Math.min(b, Math.max(a, at)); const w = (b - a) * k; if (w >= END) return view(0, END, true); const f = (at - a) / (b - a); a = Math.max(0, at - w * f); view(a, a + Math.max(20, w), true); };
+/** With nothing chosen: where the time of the part shown went. */
+function info() {
+  const box = $('#info');
+  if (chosen) { const o = chosen, d = o.e - o.s, n = all.filter((x) => x.name === o.name && x.lane === o.lane).length; box.innerHTML = `<div class="ui-row"><h2>${ui.escape(o.name)}</h2><button class="ui-btn ui-btn--sm" id="fit">Zoom to it</button><button class="ui-btn ui-btn--sm ui-btn--ghost" id="shut">Close</button></div><p>${o.lane === 'net' ? o.w - o.s > 400 ? `The page waited ${secs(o.w - o.s)} for the server to answer. The download itself took ${secs(o.e - o.w)}.` : `Waited ${secs(o.w - o.s)}, then loaded for ${secs(o.e - o.w)}.` : long(o) ? 'While this runs, the page does not answer to clicks or typing.' : n > 5 ? `Called again for each group of rows: ${n} blocks, ${secs(all.filter((x) => x.name === o.name).reduce((s, x) => s + x.e - x.s, 0))} together.` : o.up ? `Part of ${ui.escape(o.up.name)}.` : 'Too short to notice.'}</p><dl class="facts"><div><dt>Took</dt><dd>${secs(d)}</dd></div>${o.lane === 'main' ? `<div><dt>Without what it calls</dt><dd>${secs(own(o))}</dd></div>` : `<div><dt>Size</dt><dd>${o.size}</dd></div>`}<div><dt>Began at</dt><dd>${secs(o.s)}</dd></div>${o.file ? `<div><dt>Where</dt><dd class="ui-mono">${o.file}</dd></div>` : ''}</dl>`; $('#fit').onclick = () => { const p = Math.max(4, d * .08); view(o.s - p, o.e + p); }; $('#shut').onclick = () => { const n2 = el(o); choose(null); (n2.hidden ? $('#lanes') : n2).focus(); }; return; }
+  const sum = {}, add = (n, v, id, w) => { if (v > 0) { sum[n] ??= { v: 0, id, w, best: 0 }; sum[n].v += v; if (v > sum[n].best) { sum[n].best = v; sum[n].id = id; } } };
+  all.forEach((o) => { const part = Math.max(0, Math.min(b, o.e) - Math.max(a, o.s)); if (o.lane === 'main') add(o.name, part * own(o) / (o.e - o.s), o.id); else if (o.w - o.s > 400) add('Waiting for the server', Math.max(0, Math.min(b, o.w) - Math.max(a, o.s)), o.id, true); });
+  const top = Object.entries(sum).sort((x, y) => y[1].v - x[1].v).slice(0, 5), most = top[0]?.[1].v; box.innerHTML = `<h2>What took the most time${b - a < END ? ' in this part' : ''}</h2>${top.length ? `<ul class="own">${top.map(([n, o]) => `<li><button data-go="${o.id}" class="${o.w ? 'is-wait' : ''}"><span>${ui.escape(n)}</span><i style="width:${o.v / most * 100}%"></i><b>${secs(o.v)}</b></button></li>`).join('')}</ul>` : '<p class="ui-muted">Nothing ran here.</p>'}`;
+}
+function choose(o, go) { chosen = o; $$('.bl[tabindex="0"]').forEach((n) => { n.tabIndex = -1; }); if (o) { el(o).tabIndex = 0; if (o.e < a || o.s > b || go && (o.e - o.s) / (b - a) < .03) view(o.s - (o.e - o.s) * 2, o.e + (o.e - o.s) * 2, true); } draw(); info(); }
+$('#lanes').addEventListener('click', (e) => { if (moved) return; const n = e.target.closest('.bl'); choose(n ? all.find((o) => o.id === n.dataset.id) : null); n?.focus({ preventScroll: true }); });
+$('#lanes').addEventListener('dblclick', (e) => { if (e.target.closest('.bl')) $('#fit')?.click(); });
+$('#info').addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) { const o = all.find((x) => x.id === g.dataset.go); choose(o, true); el(o).focus(); } });
+$('#lanes').addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key.toLowerCase(), w = b - a;
+  if (k === 'w' || k === '+') zoom(.6); else if (k === 's' || k === '-') zoom(1.67); else if (k === 'a') view(a - w * .2, b - w * .2, true); else if (k === 'd') view(a + w * .2, b + w * .2, true);
+  else if (k === 'escape') chosen ? choose(null) : view(0, END);
+  else if (k.startsWith('arrow')) { const c = chosen; let o; if (!c) o = all.find((x) => long(x) && x.name === 'Show the orders'); else { const row = all.filter((x) => x.lane === c.lane && x.row === c.row).sort((x, y) => x.s - y.s), i = row.indexOf(c); o = k === 'arrowright' ? row[i + 1] : k === 'arrowleft' ? row[i - 1] : k === 'arrowdown' ? c.kids[0] : c.up; } if (o) { choose(o); el(o).focus(); } }
+  else return; e.preventDefault();
+});
+$('#info').addEventListener('keydown', (e) => { if (e.key === 'Escape' && chosen) $('#shut').click(); });
+$('#lanes').addEventListener('wheel', (e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .012), a + (e.clientX - $('#lanes').getBoundingClientRect().left) / W() * (b - a)); } else if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); const d = e.deltaX / W() * (b - a); view(a + d, b + d, true); } }, { passive: false });
+/* One finger or the mouse moves the time, two fingers zoom. */
+let moved = false; const fin = new Map(); let was;
+$('#lanes').addEventListener('pointerdown', (e) => { fin.set(e.pointerId, e.clientX); moved = false; was = { a, b, x: e.clientX, d: fin.size > 1 ? Math.abs([...fin.values()][0] - [...fin.values()][1]) : 0 }; });
+addEventListener('pointermove', (e) => { if (!fin.has(e.pointerId)) return; fin.set(e.pointerId, e.clientX); if (fin.size > 1) { const [p, q] = [...fin.values()], k = was.d / Math.max(20, Math.abs(p - q)), l = $('#lanes').getBoundingClientRect().left, at = was.a + ((p + q) / 2 - l) / W() * (was.b - was.a), w = (was.b - was.a) * k, f = (at - was.a) / (was.b - was.a); moved = true; view(at - w * f, at + w * (1 - f), true); return; } const d = (was.x - e.clientX); if (Math.abs(d) > 4) moved = true; if (moved && was.b - was.a < END) { const t = d / W() * (was.b - was.a); view(was.a + t, was.b + t, true); } });
+['pointerup', 'pointercancel'].forEach((t) => addEventListener(t, (e) => { fin.delete(e.pointerId); if (fin.size) was = { a, b, x: [...fin.values()][0], d: 0 }; }));
+/* The strip on top: drag over a part to show it, or drag its two ends. */
+$('#over').addEventListener('pointerdown', (e) => {
+  const r = $('#over').getBoundingClientRect(), at = (x) => Math.max(0, Math.min(END, (x - r.left) / r.width * END)), g = e.target.closest('.grab'), s = at(e.clientX), x0 = e.clientX; e.preventDefault(); g?.focus();
+  const mv = (v) => { const t = at(v.clientX); if (g) { if (g.id === 'ga') a = Math.min(t, b - 20); else b = Math.max(t, a + 20); draw(); } else if (Math.abs(v.clientX - x0) > 4) view(Math.min(s, t), Math.max(s, t), true); };
+  const up = (v) => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (!g && Math.abs(v.clientX - x0) <= 4) { const w = b - a < END ? b - a : 600; view(s - w / 2, s + w / 2); } }; addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+});
+$$('.grab').forEach((g) => g.addEventListener('keydown', (e) => { const d = { ArrowLeft: -50, ArrowRight: 50, PageDown: -500, PageUp: 500, Home: -END, End: END }[e.key]; if (!d) return; e.preventDefault(); if (g.id === 'ga') a = Math.max(0, Math.min(b - 20, a + d)); else b = Math.min(END, Math.max(a + 20, b + d)); draw(); }));
+$('#in').onclick = () => zoom(.5); $('#out').onclick = () => zoom(2); $('#all').onclick = () => { view(0, END); $('#lanes').focus({ preventScroll: true }); };
+const only = (id) => ['there', 'live', 'none'].forEach((x) => { document.getElementById(x).hidden = x !== id; });
+function record() { only('live'); ui.settle($('#live')); let n = 0; clearInterval(tm); $('#count').textContent = '0.0 s'; tm = setInterval(() => { $('#count').textContent = `${(n += .1).toFixed(1)} s`; }, 100); $('#stop').focus(); }
+$('#again').onclick = $('#first').onclick = record; $('#stop').onclick = () => { clearInterval(tm); only('there'); chosen = null; view(0, END, true); $('#lanes').focus(); ui.toast('Recorded', { kind: 'good' }); };
+new ResizeObserver(draw).observe($('#lanes'));
+document.addEventListener('ui:state', () => { const s = ui.state; clearInterval(tm); chosen = null; a = 0; b = END; only(s === 'no-recording' ? 'none' : 'there'); if (s === 'recording') record(); else { draw(); if (s === 'zoomed-in') { view(2700, 3500, true); choose(all.find((o) => o.name === 'Show the orders')); } info(); } });
+</script>
+</body>
+</html>

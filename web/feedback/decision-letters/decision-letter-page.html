@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision letter page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  p { text-wrap: pretty; } .mute { color: var(--text-muted); } [tabindex="-1"]:focus { outline: 0; }
+  .lead { font-size: var(--fs-16); line-height: 26px; }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: var(--sp-2) var(--sp-5); border-bottom: 1px solid var(--line); box-sizing: border-box; } .bar .end { margin-left: auto; }
+  .demo { margin-top: var(--sp-10); color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { h1 { font-size: 26px; line-height: 34px; } .bar { padding: var(--sp-2) var(--sp-4); } }
+/* this option */
+  body { background: var(--bg); } .bar { background: var(--surface); }
+  .sheet { max-width: 720px; margin: var(--sp-6) auto; padding: var(--sp-10) var(--sp-12) var(--sp-12); box-sizing: border-box; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-1) var(--sp-5); margin-bottom: var(--sp-8); color: var(--text-muted); font-size: var(--fs-13); }
+  .sheet h1 + .lead { margin-top: var(--sp-3); } .sheet section { margin-top: var(--sp-8); } .sheet h2 { margin-bottom: var(--sp-2); }
+  .why li { padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .why b { display: block; font-size: var(--fs-16); line-height: 24px; }
+  .ways li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-5); align-items: center; padding: var(--sp-4) 0; border-top: 1px solid var(--line); } .ways b { display: block; font-size: var(--fs-16); line-height: 24px; } .ways .ui-btn { min-width: 168px; }
+  .sent { display: flex; gap: var(--sp-2); align-items: flex-start; } .sent .ui-icon { flex: none; margin-top: 2px; }
+  @media (max-width: 760px) { body { background: var(--surface); } .sheet { margin: 0; padding: var(--sp-5) var(--sp-4) var(--sp-10); border: 0; border-radius: 0; } .ways li { grid-template-columns: minmax(0, 1fr); } .meta { margin-bottom: var(--sp-5); } }
+  @media print { .bar, .ways .ui-btn { display: none; } .sheet { border: 0; margin: 0; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="bar"><b>Harbourline Credit</b><button class="ui-btn end" id="print"><i data-ui-icon="printer"></i>Print or save</button></header>
+<main><article class="sheet" id="sheet"></article></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="askh"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="askf" novalidate><div class="ui-dialog__body"><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="why">What did we get wrong, or not know?</label><textarea class="ui-textarea" id="why" rows="4" aria-describedby="whye"></textarea><p class="ui-error" id="whye" hidden><i data-ui-icon="alert sm"></i><span>Write one sentence, so the person knows where to look</span></p></div><div class="ui-field" id="latef" hidden><label class="ui-label" for="late">Why is this late?</label><input class="ui-input" id="late"></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send request</button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same in every option of this type ---- */
+/* Priya Raghunathan asked Harbourline Credit for $18,000 over 4 years to buy a car. Decided 28 December 2026. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const usd = (n) => ui.money(Math.round(n)).replace(/\.00$/, '');
+  const A = { name: 'Priya Raghunathan', ref: 'HL-20416', asked: 18000, years: 4, income: 4050, debts: 1420, card: 9300, limit: 10000, months: 3, score: 588, by: 'Wednesday 27 January 2027' };
+  const RATE = .08 / 12, monthly = (sum, years) => sum * RATE / (1 - (1 + RATE) ** (-12 * years));
+  const share = (sum, years, off = 0, more = 0) => (A.debts - off + monthly(sum, years)) / (A.income + more);
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+/* ---- this option ---- */
+  const REASONS = [['Loan payments would take too much of your income', 'With this loan you would pay $1,859 a month. That is 46% of the $4,050 you take home. Our limit is 40%.'], ['Your credit card is close to its limit', 'You owe $9,300 of $10,000. For a loan above $10,000 we look for less than half.'], ['You started your job 3 months ago', 'For a loan above $10,000 we ask for 6 months in the same job.']];
+  const V = {
+    default: { t: 'We cannot lend you $18,000', l: 'You asked for a car loan over 4 years. We looked at your application and said no. Below is why, and what you can still do.', why: 'Why we said no', r: REASONS,
+      w: [['look', 'Ask us to look again', `If something is wrong or missing. Do this by ${A.by}. It is free.`, 'Ask to look again', 1], ['small', 'Borrow $8,000 instead', 'We can say yes to this today. You would pay $195 a month for 4 years.', 'See this offer']], end: ['If you do nothing', 'Your application closes. You owe nothing, and you can apply again at any time.'] },
+    'partly-approved': { t: 'We can lend you $8,000, not $18,000', l: 'You asked for a car loan over 4 years. We said yes to part of it: $8,000, for $195 a month.', why: 'Why not the full amount', r: REASONS,
+      w: [['small', 'Take the $8,000', 'The offer stands until Friday 15 January 2027. You can still ask us to look again.', 'See this offer', 1], ['look', 'Ask us to look again at the rest', `By ${A.by}. It is free, and you keep the offer.`, 'Ask to look again']], end: ['If you do nothing', 'The offer ends on 15 January. You owe nothing.'] },
+    approved: { t: 'Yes, we can lend you $18,000', l: 'You asked for a car loan over 4 years. You would pay $439 a month, 48 times.', why: '', r: [],
+      w: [['small', 'Sign the agreement', 'By Friday 15 January 2027. The money is in your account the next working day.', 'Read and sign', 1]], end: ['If you change your mind', 'Do nothing. The offer ends on 15 January and you owe nothing.'] },
+    'changed-after-review': { t: 'We changed our decision: yes to $18,000', l: 'You asked us to look again. Tomas Lindqvist read your payslips and your card statement, and decided differently.', why: 'What was different', r: [['Your card is paid down', 'You owe $2,100 now, not $9,300. The statement of 4 January shows it.'], ['You earn more than we counted', 'We had missed your second job. You take home $4,900 a month, so payments take 38% of it.']],
+      w: [['small', 'Sign the agreement', 'By Friday 29 January 2027.', 'Read and sign', 1]], end: ['If you change your mind', 'Do nothing. The offer ends on 29 January and you owe nothing.'] },
+    'deadline-passed': { t: 'We cannot lend you $18,000', l: 'We wrote this on 28 December 2026. The time to ask us to look again ended on 27 January 2027.', why: 'Why we said no', r: REASONS,
+      w: [['look', 'Ask late', 'Tell us why you could not ask in time. A person decides within 5 working days if we still look at it.', 'Ask late', 1], ['new', 'Apply again', 'You can, at any time. It starts from new.', 'Start an application']], end: null } };
+  let asked;
+  function render() { const v = V[ui.state] || V.default, done = ui.state === 'request-sent' || asked;
+    draw($('#sheet'), `<div class="meta"><span>${A.name}</span><span>${ui.state === 'changed-after-review' ? '7 January 2027' : '28 December 2026'}</span><span>Reference ${A.ref}</span></div><h1>${v.t}</h1><p class="lead">${v.l}</p>${v.r.length ? `<section><h2>${v.why}</h2><ol class="why">${v.r.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></section>` : ''}<section><h2>${v.w.length > 1 ? 'What you can do now' : 'What to do now'}</h2><ul class="ways">${v.w.map(([id, a, b, c, p]) => id === 'look' && done ? `<li><div class="sent" role="status">${icon('check-circle')}<div><b>You asked us to look again</b><span>A person answers ${ui.state === 'deadline-passed' ? 'within 5 working days' : 'by Monday 11 January 2027'}. Until then you can add to it.</span></div></div><button class="ui-btn ui-btn--lg" data-go="look" data-k="look">Add something</button></li>` : `<li><div><b>${a}</b><span>${b}</span></div><button class="ui-btn ui-btn--lg${p ? ' ui-btn--primary' : ''}" data-go="${id}" data-k="${id}">${c}</button></li>`).join('')}</ul></section>${v.end ? `<section><h2>${v.end[0]}</h2><p>${v.end[1]}</p></section>` : ''}<section><h2>Questions</h2><p>Call 555 0142, Monday to Friday, 9 am to 5 pm, and say ${A.ref}. We can also send this letter in large print or read it to you.</p></section><p class="demo">Example data, not credit advice.</p>`); }
+  document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (!g) return; if (g.dataset.go === 'look') { $('#askh').textContent = asked || ui.state === 'request-sent' ? 'Add to your request' : ui.state === 'deadline-passed' ? 'Ask late' : 'Ask us to look again'; $('#latef').hidden = ui.state !== 'deadline-passed'; ui.open('ask', g); $('#why').focus(); } else toast(`${g.textContent}: opens the next page`); });
+  $('#askf').onsubmit = (e) => { e.preventDefault(); const bad = !$('#why').value.trim(); $('#whye').hidden = !bad; $('#why').setAttribute('aria-invalid', bad); if (bad) return $('#why').focus(); const more = asked; asked = true; ui.close('ask'); $('#why').value = ''; render(); toast(more ? 'Added to your request' : ui.state === 'deadline-passed' ? 'Sent. We answer within 5 working days' : 'Sent. We answer by 11 January'); };
+  $('#why').oninput = () => { if ($('#why').value.trim()) { $('#whye').hidden = true; $('#why').removeAttribute('aria-invalid'); } };
+  $('#print').onclick = () => print();
+  document.addEventListener('ui:state', () => { asked = false; render(); }); render();
+}
+</script>
+</body>
+</html>

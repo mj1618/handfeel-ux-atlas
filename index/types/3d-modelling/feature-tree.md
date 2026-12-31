@@ -88,3 +88,4 @@ The model stays at the top while the list scrolls below it. The numbers of the c
 - [Design history timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling/design-history-timeline.md): The steps stand in a strip under the model. Drag the marker or press Play to go through them.
 - [Scene tree with eye and lock](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors/scene-tree.md) in 3D scene editors: Everything in the scene as a tree. Hide, lock, rename, group, and find by name.
 - [Push and pull a face (extrude)](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling/push-pull.md): Click a face and drag its arrow. Out adds material, in cuts it away.
+- Alternative to [Geometric constraints](https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing/geometric-constraints.md) in Exact drawing and geometry: Choose two lines and press Parallel, Perpendicular or Equal. They keep that rule for good.

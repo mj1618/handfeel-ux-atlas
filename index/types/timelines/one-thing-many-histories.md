@@ -85,6 +85,7 @@ The row of links uses the full width beside the marks and wraps, with Change at 
 - [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
 - [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
 - Alternative to [Multi-parcel tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/parts-travel-apart.md) in Progress and status trackers: One order in several parcels: each has its own date, progress and contents.
+- Alternative to [Drug history timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/controlled-drugs/drug-history-timeline.md) in Controlled drugs: register and history check: Each prescription is a bar as long as it lasts. Shading shows opioid and sedative at the same time.
 
 ## Tested by agents, not by people
 

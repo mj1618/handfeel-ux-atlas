@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a health programme: check cover first, account later</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 560px; margin: 0 auto; width: 100%; }
+.wrap h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); text-wrap: balance; }
+.answer { display: grid; grid-template-columns: 32px minmax(0,1fr); gap: 12px; align-items: start; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+.answer b { font-size: var(--fs-16); } .answer p { margin: 2px 0 0; }
+.answer .ui-icon { width: 24px; height: 24px; } .ok > .ui-icon { color: var(--good); } .no > .ui-icon { color: var(--warn); }
+.yn { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); border-top: 0; margin: 0; border-inline: 0; }
+.yn > span:first-child { font-weight: var(--fw-medium); }
+.yn .ui-segment { justify-self: end; }
+.yn .ui-error { grid-column: 1 / -1; margin: 0; }
+.foot { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 480px) { .yn { grid-template-columns: minmax(0,1fr); } .yn .ui-segment { justify-self: start; } .foot .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="wrap ui-stack ui-stack--lg">
+  <ol class="ui-steps" id="steps"><li>Cover</li><li>Health</li><li>Contact</li><li>Answer</li></ol>
+  <section id="s0" class="ui-stack ui-stack--lg" hidden>
+    <div><h1 tabindex="-1">Does your health plan pay for the heart programme?</h1><p class="ui-muted" style="margin:8px 0 0">A coach, a kit for your home and a group, for 16 weeks. No account needed to find out.</p></div>
+    <form id="f0" novalidate class="ui-stack">
+      <div class="ui-field"><label class="ui-label" for="plan">Health plan</label><span class="ui-select"><select id="plan"><option value="">Choose your plan</option><option value="full">Northbank Health, Silver</option><option value="part">Alder Mutual, Basic</option><option value="none">Coastline Cover, Hospital only</option><option value="none">I have no health plan</option></select></span><p class="ui-error" id="e0" hidden>Choose your plan, or “I have no health plan”</p></div>
+      <div id="cover" aria-live="polite"></div>
+      <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--xl" id="b0">Check my cover</button></div>
+    </form></section>
+  <section id="s1" class="ui-stack" hidden>
+    <div><h1 tabindex="-1">Four questions about your health</h1><p class="ui-muted" style="margin:8px 0 0">They show if the programme is safe and useful for you.</p></div>
+    <form id="f1" novalidate><div id="qs"></div><div class="foot" style="margin-top:24px"><button class="ui-btn ui-btn--primary ui-btn--xl">Continue</button><button class="ui-btn ui-btn--ghost ui-btn--xl" type="button" data-back>Back</button></div></form></section>
+  <section id="s2" class="ui-stack ui-stack--lg" hidden>
+    <h1 tabindex="-1">Where do we send the answer?</h1>
+    <form id="f2" novalidate class="ui-stack"><div class="ui-field"><label class="ui-label" for="nm">Your name</label><input class="ui-input ui-input--xl" id="nm" autocomplete="name"><p class="ui-error" id="enm" hidden>Write your name</p></div>
+      <div class="ui-field"><label class="ui-label" for="em">Email</label><input class="ui-input ui-input--xl" id="em" type="email" autocomplete="email" aria-describedby="emh"><p class="ui-help" id="emh">You get a yes or no within 2 working days.</p><p class="ui-error" id="eem" hidden>Write the whole address, such as helen@marsh.example</p></div>
+      <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--xl">Send application</button><button class="ui-btn ui-btn--ghost ui-btn--xl" type="button" data-back>Back</button></div></form></section>
+  <section id="s3" class="ui-stack ui-stack--lg" hidden><div id="ans"></div></section>
+  <p class="ui-small ui-muted">Example data, not medical advice.</p>
+</div></main>
+<script>
+const $ = id => document.getElementById(id), D = ui.date;
+const COVER = { full: ['ok', 'check-circle', 'Yes. You pay $0', 'Northbank Health pays the whole programme, with the kit.'], part: ['ok', 'check-circle', 'Partly. You pay $15 a month', 'Alder Mutual pays the rest. You can stop at the end of any month.'], none: ['no', 'info', 'No, but you can pay yourself', '$49 a month with the kit. Or ask your clinic about the free walking group.'] };
+const QS = [['hf', 'Has a doctor told you that you have heart failure or high blood pressure?'], ['stand', 'Can you stand on scales by yourself?'], ['phone', 'Do you use a phone or tablet with internet?'], ['recent', 'Were you in hospital in the last 7 days?']];
+let step = 0, checked = '', ans = {}, mail = '';
+$('qs').innerHTML = QS.map(q => `<fieldset class="yn"><span id="l-${q[0]}">${q[1]}</span><span class="ui-segment" role="group" aria-labelledby="l-${q[0]}" data-q="${q[0]}"><button type="button" aria-pressed="false" data-value="yes">Yes</button><button type="button" aria-pressed="false" data-value="no">No</button></span><p class="ui-error" hidden>Choose yes or no</p></fieldset>`).join('');
+function show(n, focus) { step = n; [0, 1, 2, 3].forEach(i => { $('s' + i).hidden = i !== n; const li = $('steps').children[i]; li.classList.toggle('is-done', i < n); i === n ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); });
+  if (focus) { $('s' + n).querySelector('h1').focus(); ui.settle($('s' + n)); scrollTo(0, 0); } }
+function cover(k) { checked = k; const c = COVER[k]; $('cover').innerHTML = k ? `<div class="answer ${c[0]}">${ui.icon(c[1])}<div><b>${c[2]}</b><p class="ui-muted">${c[3]}</p></div></div>` : ''; $('b0').textContent = !k ? 'Check my cover' : k === 'none' ? 'Continue and pay myself' : 'Continue'; }
+$('plan').addEventListener('change', () => { $('e0').hidden = true; $('plan').removeAttribute('aria-invalid'); if (checked) cover(''); });
+$('f0').addEventListener('submit', e => { e.preventDefault(); const v = $('plan').value;
+  if (!v) { $('e0').hidden = false; $('plan').setAttribute('aria-invalid', 'true'); $('plan').focus(); return; }
+  if (checked) return show(1, true); $('b0').setAttribute('aria-busy', 'true'); setTimeout(() => { $('b0').removeAttribute('aria-busy'); cover(v); ui.settle($('b0')); }, 700); });
+$('qs').addEventListener('ui:change', e => { const s = e.target.closest('[data-q]'); ans[s.dataset.q] = e.detail.value; s.nextElementSibling.hidden = true; });
+$('f1').addEventListener('submit', e => { e.preventDefault(); const miss = [...$('qs').querySelectorAll('[data-q]')].filter(s => { const m = !ans[s.dataset.q]; s.nextElementSibling.hidden = !m; return m; });
+  if (miss[0]) return miss[0].querySelector('button').focus();
+  if (ans.hf === 'no' || ans.recent === 'yes') { answer(ans.hf === 'no' ? 'not-suitable' : 'too-soon'); return show(3, true); } show(2, true); });
+$('f2').addEventListener('submit', e => { e.preventDefault(); const n = $('nm').value.trim(), m = $('em').value.trim(), mk = /^\S+@\S+\.\S+$/.test(m);
+  $('enm').hidden = !!n; $('eem').hidden = mk; $('nm').toggleAttribute('aria-invalid', !n); $('em').toggleAttribute('aria-invalid', !mk); if (!n) $('nm').setAttribute('aria-invalid', 'true'); if (!mk) $('em').setAttribute('aria-invalid', 'true');
+  if (!n || !mk) return (n ? $('em') : $('nm')).focus(); mail = m; answer('waiting'); show(3, true); });
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('data-back')) show(step === 3 ? 1 : step - 1, true);
+  if (b.dataset.go === 'start') { ans = {}; $('qs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false')); show(1, true); }
+  if (b.dataset.say) ui.toast(b.dataset.say); });
+function answer(k) { const h = (t, p) => `<h1 tabindex="-1">${t}</h1><p style="margin:8px 0 0">${p}</p>`;
+  $('ans').innerHTML = { waiting: h('Application sent', `A nurse reads it. You get a yes or no at <b>${ui.escape(mail || 'helen@marsh.example')}</b> by Wednesday 30 December.`) + '<p class="ui-muted">Nothing is paid and no account exists until you are accepted.</p>',
+    accepted: h('You are in, Helen', `Northbank Health pays. Choose a password and we post your kit today.`) + `<form id="acc" novalidate class="ui-stack" style="margin-top:24px"><div class="ui-field"><label class="ui-label" for="pw">Password for ${ui.escape('helen@marsh.example')}</label><div class="ui-control ui-control--xl"><input class="ui-input" id="pw" type="password" autocomplete="new-password" aria-describedby="pwh"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="pw" aria-label="Show password"><i data-ui-icon="eye"></i></button></div><p class="ui-help" id="pwh">At least 10 characters.</p><p class="ui-error" id="pwe" hidden>Add a few more characters: at least 10</p></div><button class="ui-btn ui-btn--primary ui-btn--xl">Create account</button></form>`,
+    created: h('Your account is ready', 'Your kit leaves today. Your group starts on Monday 11 January 2027.'),
+    'too-soon': h('A little too soon', 'After a hospital stay we wait 7 days, so your own team sees you first. We can write to you when the week is over.') + '<div class="foot" style="margin-top:20px"><button class="ui-btn ui-btn--primary ui-btn--xl" data-say="We will write to you on Monday 4 January">Write to me on 4 January</button><button class="ui-btn ui-btn--ghost ui-btn--xl" data-back>Change my answers</button></div>',
+    'not-suitable': h('This programme is not the right one for you', 'It is made for people with heart failure or high blood pressure. Ask your doctor, or look at the walking group, free for everybody.') + '<div class="foot" style="margin-top:20px"><button class="ui-btn ui-btn--xl" data-say="Opens the walking group">See the walking group</button><button class="ui-btn ui-btn--ghost ui-btn--xl" data-back>Change my answers</button></div>' }[k];
+  const f = $('acc'); if (f) f.addEventListener('submit', e => { e.preventDefault(); if ($('pw').value.length < 10) { $('pwe').hidden = false; $('pw').setAttribute('aria-invalid', 'true'); return $('pw').focus(); } answer('created'); $('ans').querySelector('h1').focus(); }); }
+document.addEventListener('ui:state', () => { const s = ui.state; cover('');
+  if (s === 'covered' || s === 'not-covered') { queueMicrotask(() => $('plan').selectedIndex = s === 'covered' ? 1 : 3); cover(s === 'covered' ? 'full' : 'none'); show(0); }
+  else if (s === 'health-questions') show(1); else if (['waiting', 'accepted', 'not-suitable'].includes(s)) { answer(s); show(3); } else show(0); });
+</script>
+</body>
+</html>

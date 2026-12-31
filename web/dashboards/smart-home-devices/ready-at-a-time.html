@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delay end: ready at a time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.box { max-width: 720px; margin-inline: auto; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .box h1 { margin: 0; font-size: var(--fs-16); font-weight: var(--fw-medium); color: var(--text-muted); } .head h2 { margin: 4px 0 0; font-size: 36px; line-height: 44px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .head p { margin: 4px 0 0; font-size: var(--fs-16); line-height: 24px; }
+  .set { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; } .set .ui-field { width: 170px; } .set .ui-btn[aria-pressed="true"] { border-color: var(--accent); }
+  .line { position: relative; padding-top: 30px; } .bar { position: relative; height: 64px; border-radius: var(--r-md); background: var(--surface-2); touch-action: none; } .cheap { position: absolute; inset-block: 0; border-radius: var(--r-md); background: color-mix(in oklab, var(--good) 16%, var(--surface)); } .cheap span { position: absolute; left: 0; top: -26px; font-size: var(--fs-13); line-height: 20px; white-space: nowrap; }
+  .run { position: absolute; z-index: 1; inset-block: 6px; min-width: 44px; padding: 0 6px; border: 0; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); font: inherit; font-weight: var(--fw-strong); cursor: grab; touch-action: none; overflow: hidden; white-space: nowrap; } .run:active { cursor: grabbing; }
+  .hours { position: relative; height: 24px; margin-top: 6px; font-size: var(--fs-12); color: var(--text-muted); } .hours span { position: absolute; translate: -50% 0; white-space: nowrap; } .hours span:first-child { translate: 0 0; }
+  @media (max-width: 640px) { .box { gap: 24px; } .head h2 { font-size: 30px; line-height: 38px; } .set .ui-field { width: 100%; } .set .ui-btn { flex: 1 1 auto; } .end .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="box">
+  <header class="head"><h1>Washing machine, Cottons 40°</h1><h2 id="big" role="status"></h2><p id="sub"></p></header>
+  <div class="set" id="set"><div class="ui-field"><label class="ui-label" for="t">Ready at</label><div class="ui-combo" data-ui-time="15" id="time"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="t" data-value="7:00 am" aria-describedby="err"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+    <button class="ui-btn ui-btn--lg" data-r="720">When I get up, 7:00 am</button><button class="ui-btn ui-btn--lg" data-r="0">As soon as possible</button></div>
+  <div class="ui-alert ui-alert--warn" id="err" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p id="errt"></p></div></div>
+  <div class="line"><div class="bar" id="bar"><div class="cheap" id="cheap"><span>Cheaper power</span></div><button class="run" id="run" role="slider" aria-label="When it washes">Washes</button></div><div class="hours" id="hours" aria-hidden="true"></div></div>
+  <div class="ui-row ui-row--wrap end" id="end"></div>
+</div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const clock = (m) => { m = ((Math.round(m) % 1440) + 1440) % 1440; return m === 0 ? 'midnight' : `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+  const span = (m) => { const h = Math.floor(m / 60), r = Math.round(m % 60); return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; };
+
+  // minutes from now (7:12 pm); the line shows the next 14 hours
+  const NOW = 1152, RUN = 142, LONG = 840, CH = [168, 648]; let end = 708, set = false; // 7:00 am is 708 minutes away
+  if (S === 'as-soon-as-possible') end = RUN; if (S === 'in-cheap-hours') end = CH[1]; if (S === 'planned') set = true;
+  document.querySelector('[data-r="720"]').dataset.r = 708; document.querySelector('[data-r="0"]').dataset.r = RUN;
+  const pc = (m) => m / LONG * 100, day = (m) => NOW + m >= 1440 ? 'tomorrow' : 'today', cost = () => { const a = end - RUN, c = Math.max(0, Math.min(end, CH[1]) - Math.max(a, CH[0])); return .62 - .3 * c / RUN; };
+  $('cheap').style.cssText = `left:${pc(CH[0])}%;width:${pc(CH[1] - CH[0])}%`;
+  $('hours').innerHTML = `<span style="left:0">Now</span>` + (matchMedia('(max-width: 640px)').matches ? [288, 468, 648] : [168, 288, 408, 528, 648, 768]).map((m) => `<span style="left:${pc(m)}%">${clock(NOW + m).replace(':00', '')}</span>`).join('');
+  function draw(field = true) {
+    $('big').textContent = `Ready ${day(end)} at ${clock(NOW + end)}`; $('sub').textContent = `${end === RUN ? 'Starts now' : `Starts ${end - RUN < 288 ? 'tonight' : 'by itself'} at ${clock(NOW + end - RUN)}`}, washes for ${span(RUN)}. Power about ${ui.money(cost())}.`;
+    const r = $('run'); r.style.left = `${pc(end - RUN)}%`; r.style.width = `${pc(RUN)}%`; r.disabled = set; r.setAttribute('aria-valuemin', RUN); r.setAttribute('aria-valuemax', LONG); r.setAttribute('aria-valuenow', end); r.setAttribute('aria-valuetext', `Starts ${clock(NOW + end - RUN)}, ready ${clock(NOW + end)}`);
+    for (const b of document.querySelectorAll('[data-r]')) b.setAttribute('aria-pressed', +b.dataset.r === end);
+    $('set').hidden = set; $('set').style.display = set ? 'none' : '';
+    if (field) $('time').uiSet?.(clock(NOW + end).replace('midnight', '12:00 am'));
+    $('end').innerHTML = set ? '<button class="ui-btn ui-btn--lg" data-a="change">Change the time</button><button class="ui-btn ui-btn--lg" data-a="cancel">Do not start</button>' : `<button class="ui-btn ui-btn--primary ui-btn--lg" data-a="set">${end === RUN ? 'Start now' : `Have it ready at ${clock(NOW + end)}`}</button>`;
+  }
+  const say = (t) => { $('err').hidden = !t; $('errt').textContent = t || ''; };
+  const move = (m) => { say(''); end = Math.max(RUN, Math.min(LONG, m)); draw(); };
+  const snap = (m) => Math.round((m - 3) / 15) * 15 + 3; // quarter hours on the clock
+  $('time').addEventListener('ui:change', (e) => { if (e.detail.bad || !e.detail.value) return; const m = /(\d+):(\d+)\s*(am|pm)?/i.exec(e.detail.value); if (!m) return; let h = +m[1]; if (m[3]) h = h % 12 + (/pm/i.test(m[3]) ? 12 : 0); let d = h * 60 + +m[2] - NOW; if (d < 0) d += 1440;
+    if (d < RUN) { say(`That is too soon. The wash takes ${span(RUN)}, so it is set to the earliest: ${clock(NOW + RUN)}.`); end = RUN; return draw(); } if (d > LONG) { say('That is more than 14 hours away. Wet clothes would wait too long, so it is set to the latest: 9:12 am.'); end = LONG; return draw(); } say(''); end = d; draw(false); });
+  $('set').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) move(+b.dataset.r); });
+  const r = $('run'); let from = null;
+  r.addEventListener('pointerdown', (e) => { from = { x: e.clientX, end }; r.setPointerCapture(e.pointerId); }); r.addEventListener('pointermove', (e) => { if (from) move(snap(from.end + (e.clientX - from.x) / $('bar').clientWidth * LONG)); }); for (const n of ['pointerup', 'pointercancel']) r.addEventListener(n, () => { from = null; });
+  $('bar').addEventListener('click', (e) => { if (set || e.target === r) return; move(snap((e.clientX - $('bar').getBoundingClientRect().left) / $('bar').clientWidth * LONG + RUN / 2)); });
+  r.addEventListener('keydown', (e) => { if (e.key === 'Escape' && from) { const w = from.end; from = null; return move(w); } const d = { ArrowRight: 15, ArrowUp: 15, ArrowLeft: -15, ArrowDown: -15, PageUp: 60, PageDown: -60 }[e.key]; if (d) { e.preventDefault(); move(snap(end + d)); } if (e.key === 'Home') { e.preventDefault(); move(RUN); } if (e.key === 'End') { e.preventDefault(); move(LONG); } });
+  $('end').addEventListener('click', (e) => { const a = e.target.closest('button')?.dataset.a; if (!a) return; if (a === 'set') { say(''); set = true; draw(); $('end').firstElementChild.focus(); ui.settle($('end')); return ui.toast(end === RUN ? 'Started' : `Set. It starts by itself at ${clock(NOW + end - RUN)}`); } set = false; draw(); if (a === 'cancel') ui.toast('It will not start by itself'); $('run').focus(); ui.settle($('end')); });
+  draw(false); addEventListener('load', () => { if (end !== 708) $('time').uiSet(clock(NOW + end)); if (S === 'too-early') { $('time').uiSet('9:34 pm'); end = RUN; draw(false); say(`8:30 pm is too soon. The wash takes ${span(RUN)}, so it is set to the earliest: ${clock(NOW + RUN)}.`); } });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New startup app notice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 520px; margin: 48px auto 0; width: 100%; } .note { padding: 28px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 12px 32px color-mix(in srgb, var(--text) 12%, transparent); display: grid; gap: 20px; } .note h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; text-wrap: balance; } .note h1 + p, .note .p { margin: 6px 0 0; font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; }
+  .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .acts .ui-btn { min-width: 0; } .acts .ui-btn:only-child { grid-column: 1 / -1; } .set { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .set label { display: flex; gap: 12px; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid var(--line); font-size: var(--fs-16); cursor: pointer; } .set small { color: var(--text-muted); font-size: var(--fs-13); margin-left: auto; white-space: nowrap; }
+  .done { text-align: center; display: grid; gap: 12px; justify-items: center; font-size: var(--fs-16); } .done p { margin: 0; }
+  @media (max-width: 640px) { .wrap { margin-top: 0; } .note { padding: 20px; } .acts { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="wrap" id="wrap"></div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  let v = S === 'default' ? 'one' : S, was = v; const more = [['Callroom', 14, 0], ['Printer Helper', 9, 0], ['Clipboard History', 1, 1]];
+  const box = (h, p, mid, acts) => `<section class="note" role="alertdialog" aria-labelledby="h" aria-describedby="d"><div><h1 id="h">${h}</h1><p id="d">${p}</p></div>${mid}<div class="acts">${acts}</div></section>`, B = (a, t, k = '') => `<button class="ui-btn ui-btn--xl ${k}" data-a="${a}">${t}</button>`, P = 'ui-btn--primary';
+  function draw(focus) {
+    const done = (t) => `<div class="done" role="status"><p>${t}</p><div class="ui-row"><button class="ui-btn" data-a="undo">Undo</button><button class="ui-btn" data-a="list">See all startup apps</button></div></div>`;
+    $('wrap').innerHTML = v === 'several' ? box('3 apps want to open by themselves', 'They came with the updates today. Leave on what you need as soon as you sign in.', `<ul class="set">${more.map(([n, s, on], i) => `<li><label><span>${n}</span><small>${s} s slower</small><input class="ui-switch" type="checkbox" role="switch" data-i="${i}" ${on ? 'checked' : ''} aria-label="${n} opens by itself"></label></li>`).join('')}</ul>`, B('save', 'Done', P))
+      : v === 'by-your-company' ? box('Office Guard now opens by itself', 'Your company added it to keep this laptop safe. It cannot be switched off. Signing in takes about 6 seconds longer.', '', B('fine', 'Close', P))
+      : v === 'no' ? done('Callroom stays closed until you open it.') : v === 'yes' ? done('Callroom opens every time you sign in.') : v === 'saved' ? done(`${more.filter((m) => m[2]).length || 'None'} of 3 ${more.filter((m) => m[2]).length === 1 ? 'opens' : 'open'} by ${more.filter((m) => m[2]).length === 1 ? 'itself' : 'themselves'}.`) : v === 'gone' ? '<div class="done" role="status"><p>You find it under Startup apps.</p></div>'
+      : box('Callroom wants to open by itself', 'Every time you sign in, which then takes about 14 seconds longer. Calls ring only while it is open.', '', B('no', 'Only when I open it') + B('yes', 'Every time'));
+    if (focus) { $('wrap').querySelector('button')?.focus({ preventScroll: true }); ui.settle($('wrap')); }
+  }
+  $('wrap').addEventListener('change', (e) => { more[e.target.dataset.i][2] = +e.target.checked; });
+  $('wrap').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'list') return ui.toast('Opens the list of startup apps'); if (a === 'undo') v = was; else { was = v; v = { save: 'saved', fine: 'gone' }[a] || a; } draw(true); });
+  draw();
+});
+</script>
+</body>
+</html>

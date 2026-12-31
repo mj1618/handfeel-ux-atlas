@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compliance calendar by company</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all options of this type ---- */
+  body { margin: 0; background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; } .bad { color: var(--bad); font-weight: var(--fw-medium); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .page { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); padding: var(--sp-6) var(--sp-8) var(--sp-8); max-width: 1280px; margin: 0 auto; box-sizing: border-box; } .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .top > .end { margin-left: auto; } .fine { color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; }
+  @media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-8); gap: var(--sp-4); } .h1 { font-size: 22px; line-height: 28px; } }
+  .rec { display: grid; gap: var(--sp-5); align-content: start; } .rec section { display: grid; gap: var(--sp-1); } .rec li { display: flex; align-items: center; gap: var(--sp-3); min-height: 32px; padding: 4px 0; border-top: 1px solid var(--line); } .rec li > :first-child { flex: 1; min-width: 0; } .rec li > .num { text-align: right; } .two { display: grid; } .two small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .rec .two .bad { color: var(--bad); } button.ui-link { padding: 3px 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+
+  /* ---- this option ---- */
+  .cal { width: 100%; border-collapse: collapse; table-layout: fixed; } .cal th, .cal td { padding: 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; } .cal thead th { padding: 8px; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .cal thead .now { color: var(--text); font-weight: var(--fw-strong); } .cal tbody th { padding: 8px 12px 8px 0; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .cal td { height: 48px; border-left: 1px solid var(--line); padding: 4px; } .cal .now { background: var(--wash-1); } .cal col:first-child { width: 21%; }
+  .f { width: 100%; min-height: 36px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; padding: 7px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 19px; text-align: left; cursor: pointer; } .f + .f { margin-top: 4px; } .f:hover { background: var(--surface-2); } .f b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .f.is-late { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 10%, var(--surface)); } .f.is-late b { color: var(--bad); } .f.is-done { border-color: transparent; background: none; color: var(--text-muted); } .f svg { align-self: center; }
+  .agenda { display: none; } .agenda li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 var(--sp-2); align-items: center; border-top: 1px solid var(--line); } .agenda .f { border: 0; background: none; grid-column: 1 / -1; display: grid; grid-template-columns: 56px minmax(0, 1fr); min-height: 56px; font-size: var(--fs-14); } .agenda .f b { font-size: var(--fs-16); } .agenda h2 { padding: var(--sp-4) 0 var(--sp-2); }
+  .ui-popover { width: 300px; max-width: calc(100vw - 24px); box-sizing: border-box; } .pop { display: grid; gap: var(--sp-3); } .move { display: flex; gap: var(--sp-1); }
+  @media (max-width: 860px) { .cal { display: none; } .agenda { display: block; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><h1 class="h1">Filings due</h1><p id="sum"></p><div class="move end"><button class="ui-btn" id="today">Today</button><button class="ui-btn ui-btn--icon" id="prev" aria-label="Three months earlier"><i data-ui-icon="chevron-left sm"></i></button><button class="ui-btn ui-btn--icon" id="next" aria-label="Three months later"><i data-ui-icon="chevron-right sm"></i></button></div></header>
+  <table class="cal" id="cal"></table><div class="agenda" id="agenda"></div>
+  <p class="fine">Example companies and filing dates, not legal advice.</p>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover tabindex="-1" autofocus aria-label="Filing"></div>
+<script>
+/* ---- the same data in every option of this type ---- */
+const T = ui.date.today(), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// people have no number; companies do. unknown = we do not know who owns it
+const N = {
+  dan: { name: 'Daniel Pellrowe' }, mar: { name: 'Marguerite Pellrowe' }, pri: { name: 'Priya Raghunathan' }, tom: { name: 'Tomás Arriaga' }, len: { name: 'Lena Arriaga' }, mgx: { name: 'Margaux Oyelaran' },
+  fam: { name: 'Pellrowe Family Ltd', no: '10388214', at: 'United Kingdom', dirs: [['dan', 'Director'], ['mar', 'Director']] },
+  arr: { name: 'Arriaga Investments Ltd', no: '09117650', at: 'United Kingdom', dirs: [['tom', 'Director']] },
+  oye: { name: 'Oyelaran Traders Ltd', no: '12640093', at: 'United Kingdom', dirs: [['mgx', 'Director']] },
+  coo: { name: 'Cooper Nominees Ltd', no: '08225117', at: 'United Kingdom', dirs: [], unknown: true },
+  hold: { name: 'Pellrowe Holdings Ltd', no: '11402738', at: 'United Kingdom', dirs: [['dan', 'Chair'], ['pri', 'Managing director'], ['tom', 'Director']] },
+  log: { name: 'Pellrowe Logistics Ltd', no: '11873306', at: 'United Kingdom', dirs: [['dan', 'Director'], ['pri', 'Director']] },
+  coop: { name: 'Cooper Lane Freight Ltd', no: '13020448', at: 'United Kingdom', dirs: [['dan', 'Director']] },
+  staff: { name: 'Pellrowe Staff Services Ltd', no: '12511907', at: 'United Kingdom', dirs: [['pri', 'Director']] },
+  ret: { name: 'Pellrowe Retail Ltd', no: '11402911', at: 'United Kingdom', dirs: [['pri', 'Director'], ['mar', 'Director']] },
+  nz: { name: 'Pellrowe Stores NZ Ltd', no: '8204417', at: 'New Zealand', dirs: [['pri', 'Director']] },
+  onl: { name: 'Pellrowe Online Ltd', no: '12077352', at: 'United Kingdom', dirs: [['pri', 'Director']] },
+  har: { name: 'Harbour Row Shop Ltd', no: '13390266', at: 'United Kingdom', dirs: [['mgx', 'Managing director'], ['pri', 'Director']] },
+  prop: { name: 'Pellrowe Property Ltd', no: '11403020', at: 'United Kingdom', dirs: [['dan', 'Director'], ['tom', 'Director']] },
+  wha: { name: '12 Wharf Road Ltd', no: '12958834', at: 'United Kingdom', dirs: [['dan', 'Director'], ['tom', 'Director']] }
+};
+const OWN = [['dan', 'fam', 60], ['mar', 'fam', 40], ['tom', 'arr', 80], ['len', 'arr', 20], ['mgx', 'oye', 100], ['fam', 'hold', 60], ['arr', 'hold', 25], ['pri', 'hold', 15],
+  ['hold', 'log', 70], ['dan', 'log', 30], ['hold', 'staff', 100], ['hold', 'ret', 100], ['hold', 'prop', 100], ['log', 'coop', 60], ['coo', 'coop', 40],
+  ['ret', 'onl', 100], ['ret', 'nz', 100], ['ret', 'har', 51], ['oye', 'har', 49], ['prop', 'wha', 75], ['arr', 'wha', 25]];
+const GROUP = ['hold', 'log', 'coop', 'staff', 'ret', 'onl', 'nz', 'har', 'prop', 'wha'];
+let FILES = [['log', 'Annual accounts', '2026-12-16', 'dan'], ['har', 'Confirmation statement', '2026-12-31', 'mgx'], ['wha', 'Confirmation statement', '2027-01-09', 'dan'], ['nz', 'Annual return', '2027-01-20', 'pri'], ['ret', 'Annual accounts', '2027-02-12', 'pri'], ['hold', 'Confirmation statement', '2027-02-24', 'dan'], ['log', 'Confirmation statement', '2027-03-05', 'dan'], ['hold', 'Annual accounts', '2027-03-31', 'pri'], ['onl', 'Annual accounts', '2027-03-31', 'pri'], ['prop', 'Annual accounts', '2027-03-31', 'dan'], ['staff', 'Confirmation statement', '2027-04-14', 'pri'], ['coop', 'Annual accounts', '2027-04-30', 'dan'], ['har', 'Annual accounts', '2027-05-14', 'mgx'], ['wha', 'Annual accounts', '2027-05-31', 'tom'], ['staff', 'Annual accounts', '2027-06-30', 'pri'], ['onl', 'Confirmation statement', '2027-07-08', 'pri'], ['nz', 'Annual accounts', '2027-07-30', 'pri'], ['ret', 'Confirmation statement', '2027-08-19', 'pri'], ['prop', 'Confirmation statement', '2027-09-02', 'dan'], ['coop', 'Confirmation statement', '2027-10-11', 'dan']]
+  .map(([co, what, due, who], i) => ({ id: i, co, what, due, who, done: false }));
+const up = (id) => OWN.filter((o) => o[1] === id), down = (id) => OWN.filter((o) => o[0] === id), nm = (id) => esc(N[id].name);
+const days = (iso) => Math.round((ui.date.fromIso(iso) - T) / 864e5), day = (iso, y) => { const [a, m, d] = iso.split('-').map(Number); return `${d} ${ui.date.MONTHS[m - 1].slice(0, 3)}${y ? ' ' + a : ''}`; };
+const pct = (n) => `${+n.toFixed(2)}%`, n1 = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`;
+// every way from an owner down to a company, as lists of ids; the share of one way is the product of its steps
+const ways = (from, to) => from === to ? [[to]] : down(from).flatMap((o) => ways(o[1], to).map((w) => [from, ...w]));
+const step = (a, b) => OWN.find((o) => o[0] === a && o[1] === b)[2], along = (w) => w.slice(1).reduce((s, id, i) => s * step(w[i], id) / 100, 100), share = (from, to) => ways(from, to).reduce((s, w) => s + along(w), 0);
+const todo = (co) => FILES.filter((f) => !f.done && (!co || f.co === co)).sort((a, b) => a.due < b.due ? -1 : 1), late = (f) => days(f.due) < 0;
+const when = (f) => late(f) ? `<span class="bad">${n1(-days(f.due), 'day')} late</span>` : `Due ${day(f.due, 1)}`;
+// filed: next year's date is there at once; Undo takes both back
+function markFiled(id, after) {
+  const f = FILES.find((x) => x.id === +id), before = FILES.map((x) => ({ ...x })); f.done = true; const [y, m, d] = f.due.split('-'); const next = { ...f, id: Date.now(), due: `${+y + 1}-${m}-${d}`, done: false }; FILES.push(next); after(); $('.rec [data-filed]')?.focus({ preventScroll: true });
+  ui.toast(`${f.what} filed for ${N[f.co].name}. Next one ${day(next.due, 1)}.`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { FILES = before; after(); } });
+}
+// one company on one page: what to file, who runs it, who owns it, what it owns
+function record(id, head = 'h2') {
+  const c = N[id], f = todo(id).slice(0, 3), row = ([a, b, p], other) => `<li><button class="ui-link" data-go="${other}">${nm(other)}</button><span class="num">${pct(p)}</span></li>`;
+  return `<div class="rec"><div><${head} class="h2" id="rec-h" tabindex="-1">${nm(id)}</${head}><p class="quiet">${c.no ? `Company ${c.no}, ${c.at}` : 'Person'}</p></div>
+  ${f.length ? `<section><h3 class="h3">Still to file</h3><ul>${f.map((x) => `<li><span class="two"><span>${x.what}</span><small>${when(x)}, ${esc(N[x.who].name.split(' ')[0])} signs</small></span><button class="ui-btn ui-btn--sm" data-filed="${x.id}" aria-label="Mark ${x.what} as filed">Mark as filed</button></li>`).join('')}</ul></section>` : ''}
+  ${c.dirs?.length ? `<section><h3 class="h3">Directors</h3><ul>${c.dirs.map(([p, r]) => `<li><span>${nm(p)}</span><span class="quiet">${r}</span></li>`).join('')}</ul></section>` : ''}
+  ${up(id).length ? `<section><h3 class="h3">Owned by</h3><ul>${up(id).map((o) => row(o, o[0])).join('')}</ul></section>` : c.unknown ? '<section><h3 class="h3">Owned by</h3><p class="quiet">Not known yet</p></section>' : ''}
+  ${down(id).length ? `<section><h3 class="h3">Owns</h3><ul>${down(id).map((o) => row(o, o[1])).join('')}</ul></section>` : ''}</div>`;
+}
+
+/* ---- this option ---- */
+let from = 0; const base = new Date(T.getFullYear(), T.getMonth(), 1), months = () => [...Array(6)].map((_, i) => ui.date.iso(ui.date.addMonths(base, from + i)).slice(0, 7)), short = (w) => ({ 'Annual accounts': 'Accounts', 'Confirmation statement': 'Statement', 'Annual return': 'Return' })[w];
+const btn = (f, long) => `<button class="f ${f.done ? 'is-done' : late(f) ? 'is-late' : ''}" data-f="${f.id}" aria-label="${f.what}, ${nm(f.co)}, ${f.done ? 'filed' : late(f) ? n1(-days(f.due), 'day') + ' late' : 'due ' + day(f.due, 1)}">${f.done && !long ? ui.icon('check', 'sm') : `<b>${+f.due.slice(8)}</b>`}${long ? `<span class="two"><span>${nm(f.co)}</span><small>${f.what}${f.done ? ', filed' : late(f) ? `, <span class="bad">${n1(-days(f.due), 'day')} late</span>` : ''}</small></span>` : `<span>${short(f.what)}</span>`}</button>`;
+function draw() {
+  const ms = months(), now = ui.date.iso(T).slice(0, 7), label = (m, l) => `${l ? ui.date.MONTHS[+m.slice(5) - 1] : ui.date.MONTHS[+m.slice(5) - 1].slice(0, 3)}${m.slice(5) === '01' || l ? ' ' + m.slice(0, 4) : ''}`, inM = (m) => FILES.filter((f) => f.due.startsWith(m)).sort((a, b) => a.due < b.due ? -1 : 1);
+  $('#cal').innerHTML = `<colgroup><col>${ms.map(() => '<col>').join('')}</colgroup><thead><tr><th scope="col">Company</th>${ms.map((m) => `<th scope="col" class="${m === now ? 'now' : ''}">${label(m)}</th>`).join('')}</tr></thead><tbody>${GROUP.map((c) => `<tr><th scope="row">${nm(c)}</th>${ms.map((m) => `<td class="${m === now ? 'now' : ''}">${inM(m).filter((f) => f.co === c).map((f) => btn(f)).join('')}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('#agenda').innerHTML = ms.map((m) => `<h2 class="h2">${label(m, 1)}</h2>${inM(m).length ? `<ul>${inM(m).map((f) => `<li>${btn(f, 1)}</li>`).join('')}</ul>` : '<p class="quiet">Nothing to file</p>'}`).join('');
+  const l = todo().filter(late), s = todo().filter((f) => !late(f) && days(f.due) <= 30); $('#sum').innerHTML = `${l.length ? `<span class="bad">${l.length} late</span>, ` : ''}${s.length} due in the next 30 days`; $('#today').disabled = !from;
+}
+function show(id, by) { const f = FILES.find((x) => x.id === id); $('#pop').innerHTML = `<div class="pop"><div><h2 class="h2">${f.what}</h2><p>${nm(f.co)}</p></div><dl class="ui-dl"><dt>Due</dt><dd>${day(f.due, 1)}${late(f) && !f.done ? `, <span class="bad">${n1(-days(f.due), 'day')} late</span>` : ''}</dd><dt>Signs</dt><dd>${nm(f.who)}</dd></dl>${f.done ? '<p class="quiet">Filed today</p>' : '<button class="ui-btn ui-btn--primary ui-btn--block" id="done">Mark as filed</button>'}</div>`; ui.show($('#pop'), by, { align: 'start' }); const d = $('#done'); if (d) d.onclick = () => { ui.hide($('#pop')); markFiled(id, draw); $$(`[data-f="${id}"]`).find((b) => b.offsetParent)?.focus(); }; }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) show(+b.dataset.f, b); }); const shift = (n) => { from += n; draw(); ui.say(months()[0]); }; $('#prev').onclick = () => shift(-3); $('#next').onclick = () => shift(3); $('#today').onclick = () => { from = 0; draw(); $('#next').focus(); };
+$('#cal').addEventListener('keydown', (e) => { if (!e.key.startsWith('Arrow')) return; const b = e.target.closest('[data-f]'); if (!b) return; e.preventDefault(); const r = b.getBoundingClientRect(), mid = (q) => [q.left + q.width / 2, q.top + q.height / 2], [x, y] = mid(r), t = $$('#cal [data-f]').filter((o) => o !== b).map((o) => { const [a, c] = mid(o.getBoundingClientRect()); return { o, dx: a - x, dy: c - y }; }).filter((o) => ({ ArrowRight: o.dx > 4 && Math.abs(o.dy) < 30, ArrowLeft: o.dx < -4 && Math.abs(o.dy) < 30, ArrowDown: o.dy > 4, ArrowUp: o.dy < -4 })[e.key]).sort((p, q) => /Up|Down/.test(e.key) ? Math.abs(p.dy) - Math.abs(q.dy) || Math.abs(p.dx) - Math.abs(q.dx) : Math.abs(p.dx) - Math.abs(q.dx))[0]; t?.o.focus(); });
+document.addEventListener('ui:state', () => { if (ui.state === 'nothing-late') FILES.filter(late).forEach((f) => { f.done = true; }); draw(); if (ui.state === 'one-filing') setTimeout(() => show(0, $$('[data-f="0"]').find((b) => b.offsetParent)), 60); });
+</script>
+</body>
+</html>

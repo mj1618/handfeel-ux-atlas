@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill checklist by level</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 960px; margin: 0 auto; }
+.cols { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; align-items: start; }
+.levels { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; } .levels button { display: grid; grid-template-columns: 20px 1fr auto; gap: 10px; align-items: center; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .levels button:hover { background: var(--wash-1); } .levels button[aria-current] { background: var(--wash-2); font-weight: 600; } .levels small { color: var(--text-muted); font-size: var(--fs-13); font-weight: 400; font-variant-numeric: tabular-nums; } .levels .ui-icon { color: var(--good); }
+.sum { display: flex; justify-content: space-between; align-items: end; gap: 8px 16px; flex-wrap: wrap; } .sum h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: 600; } .sum b { font-size: var(--fs-20); font-weight: 600; font-variant-numeric: tabular-nums; }
+.skills { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .skills li { display: flex; align-items: center; gap: 12px; min-height: 56px; border-bottom: 1px solid var(--line); } .skills label { flex: 1; min-width: 0; padding: 8px 0; align-items: center; } .skills time { flex: none; color: var(--text-muted); font-size: var(--fs-13); } .skills .ui-btn { flex: none; }
+.pass { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } #pass:empty { display: none; } .pass p { margin: 0; font-weight: 600; }
+@media (max-width: 859px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 20px; } .levels { display: flex; gap: 6px; } .levels li { flex: 1; min-width: 0; } .levels button { grid-template-columns: 1fr; justify-items: center; gap: 0; padding: 6px 4px; border: 1px solid var(--line); } .levels .w { display: none; } .levels .none { display: none; } .levels button .n::before { content: "Level "; } .levels .ui-icon { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Ines Moreau</h1></div><p class="ui-pagehead__lead">Swimming, Wednesdays 4:30 pm</p></header>
+  <div class="cols"><nav aria-label="Levels"><ul class="levels" id="levels"></ul></nav><section class="ui-stack" id="part"></section></div>
+  <p class="ui-small ui-muted" style="margin:0">Example levels, not an official swimming scheme.</p>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const LV = [['Floating', ['Put your face in and blow bubbles', 'Float on your front, 5 seconds', 'Float on your back, 5 seconds', 'Kick with a board, 5 m', 'Climb out without the steps']], ['Gliding', ['Glide on your front, 3 m', 'Glide on your back, 3 m', 'Roll from front to back', 'Kick on your front, 10 m', 'Pick up a ring from the floor', 'Jump in from the side']], ['Strokes', ['Glide on your front, 5 m', 'Glide on your back, 5 m', 'Kick with a board, 15 m', 'Kick on your back, 10 m', 'Front crawl with breathing to the side, 10 m', 'Backstroke, 10 m', 'Tread water, 30 seconds', 'Jump in, turn and swim back to the edge']], ['Distance', ['Front crawl, 25 m', 'Backstroke, 25 m', 'Breaststroke, 10 m', 'Tumble turn at the wall', 'Swim 5 m under water', 'Tread water, 2 minutes', 'Dive in from the side']]];
+const D = ['4 Nov', '4 Nov', '11 Nov', '25 Nov', '', '9 Dec', '16 Dec', '9 Dec'], TODAY = '28 Dec';
+let done, near, passed, cur; const n = (l) => done[l].filter(Boolean).length, all = (l) => n(l) === LV[l][1].length;
+function side() { const h = LV.map((l, i) => `<li><button data-l="${i}" ${i === cur ? 'aria-current="true"' : ''}>${passed[i] ? ui.icon('check') : '<span class="none"></span>'}<span><span class="n">${i + 1}</span> <span class="w">${l[0]}</span></span><small>${passed[i] ? 'Passed' : `${n(i)} of ${l[1].length}`}</small></button></li>`).join(''); $('#levels').innerHTML = h; }
+function draw() {
+  side(); const l = cur, lock = passed[l]; $('#part').innerHTML = `<div class="sum"><h2>Level ${l + 1}, ${LV[l][0].toLowerCase()}</h2><b id="count"></b></div><div id="pass" aria-live="polite"></div><ul class="skills">${LV[l][1].map((s, i) => `<li><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" data-i="${i}" ${done[l][i] ? 'checked' : ''} ${lock ? 'disabled' : ''}><span>${s}</span></label><span class="end" id="e${i}"></span></li>`).join('')}</ul>${lock ? '<div><button class="ui-btn ui-btn--sm" id="open">Change this level</button></div>' : ''}`; LV[l][1].forEach((_, i) => tail(i)); sum();
+}
+function tail(i) { const d = done[cur][i]; $('#e' + i).innerHTML = d ? `<time>${d}</time>` : passed[cur] ? '' : `<button class="ui-btn ui-btn--sm ui-btn--toggle" data-near="${i}" aria-pressed="${!!near[cur][i]}" aria-label="Nearly: ${LV[cur][1][i]}">Nearly</button>`; }
+function sum() { const l = cur; $('#count').textContent = passed[l] ? 'Passed ' + passed[l] : `${n(l)} of ${LV[l][1].length}`; const h = !passed[l] && all(l) ? `<div class="pass"><p>${$('h1').textContent.split(' ')[0]} can do everything in level ${l + 1}.</p><button class="ui-btn ui-btn--primary" id="up">${l < 3 ? `Move up to level ${l + 2}` : 'Mark the last level as passed'}</button></div>` : ''; if ($('#pass').innerHTML !== h) $('#pass').innerHTML = h; }
+document.addEventListener('change', (e) => { const i = e.target.dataset.i; if (i == null) return; done[cur][i] = e.target.checked ? TODAY : ''; if (e.target.checked) near[cur][i] = 0; tail(i); side(); sum(); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.l) { cur = +b.dataset.l; draw(); $(`[data-l="${cur}"]`).focus(); }
+  if (b.dataset.near) { near[cur][b.dataset.near] = !near[cur][b.dataset.near]; b.setAttribute('aria-pressed', near[cur][b.dataset.near]); }
+  if (b.id === 'open') { const w = passed[cur], l = cur; passed[cur] = ''; draw(); $('.skills input').focus(); ui.toast(`Level ${l + 1} is open again`, { action: 'Undo', onAction: () => { passed[l] = w; draw(); } }); }
+  if (b.id === 'up') { const l = cur; passed[l] = TODAY; if (l < 3) cur++; draw(); ui.settle($('#part')); $(`[data-l="${cur}"]`).focus(); ui.toast(`Level ${l + 1} passed. Claire hears about it tonight.`, { action: 'Undo', ms: 10000, onAction: () => { passed[l] = ''; cur = l; draw(); } }); }
+});
+document.addEventListener('ui:state', () => { const s = ui.state; done = LV.map((l, i) => l[1].map((_, k) => i === 0 ? '10 Jun' : i === 1 ? '14 Oct' : i === 2 && s !== 'new-student' ? D[k] : '')); done[2][6] = ''; near = LV.map(() => []); near[2][4] = s !== 'new-student'; passed = ['17 Jun', '21 Oct', '', '']; cur = 2; if (s === 'new-student') { done[0] = done[0].map(() => ''); done[1] = done[1].map(() => ''); passed = ['', '', '', '']; near = LV.map(() => []); cur = 0; $('h1').textContent = 'Theo Lindqvist'; } else $('h1').textContent = 'Ines Moreau'; if (s === 'all-done') { done[2][4] = done[2][6] = TODAY; } if (s === 'moved-up') { done[2][4] = done[2][6] = TODAY; passed[2] = TODAY; cur = 3; } if (s === 'passed-level') cur = 1; draw(); });
+</script>
+</body>
+</html>

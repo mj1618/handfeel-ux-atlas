@@ -84,3 +84,4 @@ The same list, with the head of the place on two lines. On the map, the chosen p
 - [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/type-and-tick.md): Type a task with its date in one line, press Enter, tick it when done.
 - [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md): Choose a place to rent, visit or collect from, by where it is and what it offers.
 - Alternative to [Packing list made from the trip](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/packing-list.md): Say where, when and with whom. The list is made from the days and the weather, sorted by bag or person.
+- Alternative to [Plants by room](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care/plants-by-room.md) in Home upkeep and plant care: Plants stand in their rooms, thirsty ones have a frame, and one press waters the whole room.

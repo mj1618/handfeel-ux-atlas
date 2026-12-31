@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trim, extend and offset lines</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; }
+  .ed__top { border-bottom: 1px solid var(--line); } .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot { border-top: 1px solid var(--line); min-height: 64px; flex-wrap: wrap; column-gap: 16px; } .ed__foot > p { flex: 1 1 260px; margin: 0; min-width: 0; }
+  .ed__foot > p.is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .stage { position: relative; overflow: hidden; height: 560px; background: var(--surface); }
+  .art { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dotgrid { fill: var(--line-press); } .body { fill: color-mix(in oklab, var(--text) 6%, transparent); stroke: none; }
+  .edge { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; } .edge.is-on { stroke: var(--primary); stroke-width: 4.5; } .edge.is-near { stroke: var(--primary); }
+  .dim { fill: none; stroke: var(--text-muted); stroke-width: 1; } .dim.is-on { stroke: var(--primary); stroke-width: 1.5; } .guide { fill: none; stroke: var(--primary); stroke-width: 1.5; stroke-dasharray: 5 5; }
+  .grip { fill: var(--surface); stroke: var(--primary); stroke-width: 2; } .grip.is-on { fill: var(--primary); }
+  .num { position: absolute; transform: translate(-50%, -50%); border: 0; background: var(--surface); color: var(--text); font: var(--fw-medium) var(--fs-14)/1 var(--font-ui); font-variant-numeric: tabular-nums; padding: 6px 8px; border-radius: var(--r-sm); cursor: pointer; white-space: nowrap; }
+  .num:hover { background: var(--wash-2); } .num:focus-visible { outline: 2px solid var(--accent); }
+  .ask { position: absolute; transform: translate(-50%, -50%); z-index: 2; margin: 0; } .ask .ui-control { width: 124px; box-shadow: var(--shadow); background: var(--surface); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } }
+  @media (max-width: 639px) { .stage { height: 460px; } .ed__foot > p { flex-basis: 100%; min-height: 40px; } .num { min-width: 44px; min-height: 44px; background: transparent; padding: 0 4px; } .num span { background: var(--surface); padding: 4px; border-radius: var(--r-sm); } }
+  .cut { stroke: var(--bad); stroke-width: 5; stroke-dasharray: 9 6; } .mark { fill: var(--surface); stroke: var(--bad); stroke-width: 2; } .plus { stroke: var(--primary); stroke-width: 4; stroke-dasharray: 9 6; } .mark.is-plus { stroke: var(--primary); }
+  .art { cursor: crosshair; } .far { width: 132px; }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Kitchen worktop</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+  </header>
+  <div class="stage" id="stage"><svg class="art" id="art" tabindex="0" role="application" aria-label="Sheet with straight lines that cross" aria-describedby="hint keys"></svg></div>
+  <footer class="ed__foot" data-ui-foot><p class="ui-small" id="hint" aria-live="polite"></p><div class="ui-control far" id="far" hidden><input class="ui-input ui-input--num" id="gap" value="620" autocomplete="off" aria-label="Distance"><span class="ui-control__affix">mm</span></div>
+    <span class="ui-segment" role="group" aria-label="Tool" id="tools"><button type="button" data-value="trim" aria-pressed="true">Trim</button><button type="button" data-value="extend" aria-pressed="false">Extend</button><button type="button" data-value="offset" aria-pressed="false">Offset</button></span></footer>
+  <p class="ui-sr" id="keys">T trims, X extends, O makes a copy at a distance. Arrow keys go through the pieces, Enter does it.</p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), art = $('#art'), stage = $('#stage'), hint = $('#hint'), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), pt = (x, y) => ({ x, y });
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, finger = matchMedia('(pointer: coarse)').matches, copy = (o) => JSON.parse(JSON.stringify(o));
+/* The view: millimetres to pixels. Lettering and line widths stay in pixels, so they never shrink with the drawing. */
+let V = { s: 1, ox: 0, oy: 0, w: 0, h: 0 }, hist = [], ahead = [];
+const X = (x) => Math.round((V.ox + x * V.s) * 10) / 10, Y = (y) => Math.round((V.oy + y * V.s) * 10) / 10, world = (e) => { const r = art.getBoundingClientRect(); return pt((e.clientX - r.left - V.ox) / V.s, (e.clientY - r.top - V.oy) / V.s); };
+const reach = (e, far = 1) => (e?.pointerType === 'touch' ? 24 : 12) * far / V.s, small = () => stage.clientWidth < 600;
+function fit(x0, y0, x1, y1, padX, padY) { const w = stage.clientWidth, h = stage.clientHeight; if (!w) return; const s = Math.min((w - 2 * padX) / (x1 - x0), (h - 2 * padY) / (y1 - y0)); V = { s, w, h, ox: (w - (x1 - x0) * s) / 2 - x0 * s, oy: (h - (y1 - y0) * s) / 2 - y0 * s }; art.setAttribute('viewBox', `0 0 ${w} ${h}`); }
+const seg = (a, b, c = 'edge') => `<line class="${c}" x1="${X(a.x)}" y1="${Y(a.y)}" x2="${X(b.x)}" y2="${Y(b.y)}"/>`, dots = () => `<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle class="dotgrid" cx="10" cy="10" r=".8"/></pattern></defs><rect width="${V.w}" height="${V.h}" fill="url(#dots)"/>`;
+const near = (q, a, b) => { const l = (b.x - a.x) ** 2 + (b.y - a.y) ** 2, t = l ? clamp(((q.x - a.x) * (b.x - a.x) + (q.y - a.y) * (b.y - a.y)) / l, 0, 1) : 0, at = pt(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t); return { d: dist(q, at), t, at }; };
+const say = (text, bad) => { hint.textContent = text; hint.classList.toggle('is-bad', !!bad); if (bad) ui.say(text); };
+const keep = () => { hist.push(snap()); ahead = []; }, travel = (from, to) => { if (!from.length) return; to.push(snap()); load(from.pop()); draw(); help(); };
+$('#undo').onclick = () => travel(hist, ahead); $('#redo').onclick = () => travel(ahead, hist); const bars = () => { $('#undo').disabled = !hist.length; $('#redo').disabled = !ahead.length; };
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, arrow = (e) => !e.metaKey && !e.ctrlKey && ARROWS[e.key];
+/* A size may be a sum, and may say its unit: 2400 / 2, 2.6 m, 62 cm. The answer is in millimetres. */
+function size(text) { const s = String(text).toLowerCase().replace(/,/g, '.').replace(/(\d+(?:\.\d+)?)\s*(mm|cm|m)\b/g, (_, n, u) => `(${n}*${{ mm: 1, cm: 10, m: 1000 }[u]})`).replace(/×/g, '*').replace(/÷/g, '/').replace(/\s/g, ''); let i = 0; const atom = () => { if (s[i] === '-') { i++; return -atom(); } if (s[i] === '(') { i++; const v = sum(); if (s[i++] !== ')') throw 0; return v; } const m = /^\d*\.?\d+/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return +m[0]; }, times = () => { let v = atom(); while (s[i] === '*' || s[i] === '/') v = s[i++] === '*' ? v * atom() : v / atom(); return v; }, sum = () => { let v = times(); while (s[i] === '+' || s[i] === '-') v = s[i++] === '+' ? v + times() : v - times(); return v; }; try { const v = sum(); return i === s.length && isFinite(v) ? Math.round(v * 10) / 10 : NaN; } catch { return NaN; } }
+
+/* Every line is a straight piece from a to b, in mm. */
+const ln = (x1, y1, x2, y2) => ({ a: pt(x1, y1), b: pt(x2, y2) }), WORK = () => [ln(-220, 0, 2820, 0), ln(-220, 620, 2820, 620), ln(0, -190, 0, 1990), ln(620, -190, 620, 1990), ln(2600, -190, 2600, 380), ln(180, 1800, 460, 1800)], DONE = () => [ln(0, 0, 2600, 0), ln(620, 620, 2600, 620), ln(0, 0, 0, 1800), ln(620, 620, 620, 1800), ln(2600, 0, 2600, 620), ln(0, 1800, 620, 1800)];
+let lines = WORK(), tool = 'trim', ghost = null, drag = null, turn = 0; const snap = () => copy(lines), load = (s) => { lines = s; ghost = null; }, at = (l, t) => pt(l.a.x + (l.b.x - l.a.x) * t, l.a.y + (l.b.y - l.a.y) * t), len = (l) => dist(l.a, l.b);
+/* Where line l meets line m: t along l, u along m. */
+function meet(l, m) { const p = pt(l.b.x - l.a.x, l.b.y - l.a.y), q = pt(m.b.x - m.a.x, m.b.y - m.a.y), d = p.x * q.y - p.y * q.x; if (Math.abs(d) < 1e-6) return null; const w = pt(m.a.x - l.a.x, m.a.y - l.a.y); return { t: (w.x * q.y - w.y * q.x) / d, u: (w.x * p.y - w.y * p.x) / d }; }
+const E = 1e-4, cuts = (i) => [0, ...lines.flatMap((m, j) => { const r = j !== i && meet(lines[i], m); return r && r.u > -E && r.u < 1 + E && r.t > E && r.t < 1 - E ? [r.t] : []; }).sort((a, b) => a - b).filter((t, k, l) => !k || t - l[k - 1] > E), 1];
+const pieces = () => lines.flatMap((_, i) => { const c = cuts(i); return c.slice(1).map((t, k) => ({ i, from: c[k], to: t })); }), piece = (i, t) => { const c = cuts(i), k = Math.max(0, c.findIndex((x) => x >= t) - 1); return { i, from: c[k], to: c[k + 1] }; };
+/* The nearest line ahead of an end that this end does not touch already. */
+function ahead2(i, end) { const l = lines[i], ts = lines.flatMap((m, j) => { const r = j !== i && meet(l, m); return r && r.u > -E && r.u < 1 + E ? [end ? r.t - 1 : -r.t] : []; }).filter((t) => t > E).sort((a, b) => a - b); return ts.length ? { i, end, to: at(l, end ? 1 + ts[0] : -ts[0]) } : { i, end, none: true }; }
+const shift = (l, side, d) => { const n = pt(-(l.b.y - l.a.y) / len(l) * side * d, (l.b.x - l.a.x) / len(l) * side * d); return { a: pt(l.a.x + n.x, l.a.y + n.y), b: pt(l.b.x + n.x, l.b.y + n.y) }; };
+const nearest = (q, far) => { let b = null, d = far; lines.forEach((l, i) => { const n = near(q, l.a, l.b); if (n.d < d) { d = n.d; b = { i, t: n.t }; } }); return b; }, gap = () => size($('#gap').value);
+function find(q, e) { if (tool === 'offset') { const n = nearest(q, Infinity), d = gap(); if (!n || !(d > 0)) return null; const l = lines[n.i], side = Math.sign((l.b.x - l.a.x) * (q.y - l.a.y) - (l.b.y - l.a.y) * (q.x - l.a.x)) || 1; return { i: n.i, side, copy: shift(l, side, d) }; } const n = nearest(q, reach(e, 1.4)); return n && (tool === 'trim' ? piece(n.i, n.t) : ahead2(n.i, n.t > .5)); }
+function use(g) {
+  if (!g || g.none) return false; if (tool === 'trim') { const l = lines[g.i], left = []; if (g.from > E) left.push({ a: l.a, b: at(l, g.from) }); if (g.to < 1 - E) left.push({ a: at(l, g.to), b: l.b }); lines.splice(g.i, 1, ...left); ui.say(left.length ? 'Piece cut off' : 'Line deleted'); }
+  else if (tool === 'extend') { lines[g.i][g.end ? 'b' : 'a'] = g.to; ui.say('Line extended'); } else { lines.push(g.copy); ui.say(`Copy added at ${gap()} millimetres`); } ghost = null; return true; }
+function draw() {
+  fit(-240, -200, 2840, 2010, small() ? 14 : 60, small() ? 20 : 30); let h = dots() + lines.map((l) => seg(l.a, l.b)).join(''); const dot = (p, c = '') => `<circle class="mark ${c}" r="5" cx="${X(p.x)}" cy="${Y(p.y)}"/>`;
+  if (ghost && tool === 'trim' && lines[ghost.i]) { const l = lines[ghost.i], a = at(l, ghost.from), b = at(l, ghost.to); h += `<line x1="${X(a.x)}" y1="${Y(a.y)}" x2="${X(b.x)}" y2="${Y(b.y)}" stroke="var(--surface)" stroke-width="6"/>` + seg(a, b, 'cut') + (ghost.from > E ? dot(a) : '') + (ghost.to < 1 - E ? dot(b) : ''); }
+  if (ghost && tool === 'extend') { const l = lines[ghost.i], p = ghost.end ? l.b : l.a; h += seg(l.a, l.b, 'edge is-near') + (ghost.none ? dot(p) : seg(p, ghost.to, 'plus') + dot(ghost.to, 'is-plus')); } if (ghost && tool === 'offset') h += seg(lines[ghost.i].a, lines[ghost.i].b, 'edge is-near') + seg(ghost.copy.a, ghost.copy.b, 'plus');
+  art.innerHTML = h; bars(); $('#far').hidden = tool !== 'offset'; document.querySelectorAll('#tools button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === tool));
+}
+const help = () => { const g = ghost; say(tool === 'trim' ? g ? g.from < E && g.to > 1 - E ? 'Nothing crosses it here, so the whole line goes.' : 'The red piece goes. It ends where other lines cross it.' : finger ? 'Hold a piece to see what goes. Lift to cut, slide off to keep it.' : 'Point at a piece to see what goes, and click. Drag across several to cut them all.' : tool === 'extend' ? g?.none ? 'No line lies ahead of this end.' : g ? `It grows by ${Math.round(dist(g.end ? lines[g.i].b : lines[g.i].a, g.to))} mm to the next line.` : `Press a line near the end that is too short.` : !(gap() > 0) ? 'Type the distance first, such as 620.' : 'Type the distance, then press on the side where the copy goes.'); };
+const pickTool = (t) => { tool = t; ghost = null; turn = -1; draw(); help(); }; $('#tools').addEventListener('ui:change', (e) => pickTool(e.detail.value)); $('#gap').addEventListener('input', () => { ghost = null; draw(); help(); });
+art.addEventListener('pointerdown', (e) => { if (e.button) return; art.setPointerCapture(e.pointerId); const q = world(e); drag = { id: e.pointerId, q, last: q, n: 0, touch: e.pointerType === 'touch' }; const back = e.shiftKey && tool !== 'offset' ? tool : null; if (back) { drag.back = back; tool = tool === 'trim' ? 'extend' : 'trim'; } ghost = find(q, e); draw(); help(); });
+art.addEventListener('pointermove', (e) => { const q = world(e); if (!drag) { if (e.pointerType === 'touch') return; ghost = find(q, e); draw(); help(); return; } if (drag.id !== e.pointerId) return;
+  if (drag.touch || tool !== 'trim') { ghost = find(q, e); draw(); help(); return; } if (dist(q, drag.q) * V.s < 6 && !drag.n) return; /* Dragging with a mouse cuts whatever the path crosses. */
+  const path = { a: drag.last, b: q }; if (len(path) * V.s < 2) return; const i = lines.findIndex((l) => { const r = meet(path, l); return r && r.t >= 0 && r.t <= 1 && r.u >= 0 && r.u <= 1; }); if (i >= 0) { if (!drag.n++) keep(); use(piece(i, meet(lines[i], path).t)); } drag.last = q; if (!drag.n) drag.n = 0; ghost = null; drag.swept = true; draw(); });
+art.addEventListener('pointerup', (e) => { if (drag?.id !== e.pointerId) return; const d = drag; drag = null; if (!d.swept && ghost && !ghost.none) { keep(); use(ghost); } else if (d.n) say(`${d.n} ${d.n === 1 ? 'piece' : 'pieces'} cut. Undo brings them back together.`); const none = ghost?.none; if (d.back) tool = d.back; if (!none) ghost = null; draw(); if (none) say('No line lies ahead of this end.'); else if (!d.n) help(); if (none) ghost = null; });
+art.addEventListener('pointercancel', () => { drag = null; ghost = null; draw(); }); art.addEventListener('pointerleave', () => { if (!drag) { ghost = null; draw(); help(); } });
+art.addEventListener('keydown', (e) => { const s = arrow(e), k = e.key.toLowerCase(); if (e.metaKey || e.ctrlKey) return; if (s) { e.preventDefault(); const all = tool === 'trim' ? pieces() : tool === 'extend' ? lines.flatMap((_, i) => [ahead2(i, false), ahead2(i, true)]).filter((g) => !g.none) : gap() > 0 ? lines.flatMap((l, i) => [-1, 1].map((side) => ({ i, side, copy: shift(l, side, gap()) }))) : []; if (!all.length) return; turn = (turn + (s[0] + s[1] > 0 ? 1 : -1) + all.length) % all.length; ghost = all[turn]; draw(); help(); } else if (e.key === 'Enter' && ghost) { e.preventDefault(); keep(); use(ghost); turn--; draw(); } else if (e.key === 'Escape') { ghost = null; draw(); help(); } });
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input')) return; const t = { t: 'trim', x: 'extend', o: 'offset' }[e.key.toLowerCase()]; if (t) pickTool(t); });
+if (ui.state === 'extend') { tool = 'extend'; ghost = ahead2(4, true); } else if (ui.state === 'offset') { tool = 'offset'; lines = [ln(0, 0, 2600, 0), ln(0, 0, 0, 1800)]; ghost = { i: 0, side: 1, copy: shift(lines[0], 1, 620) }; } else if (ui.state === 'finished') lines = DONE(); else ghost = piece(3, .3);
+new ResizeObserver(draw).observe(stage); help();
+</script>
+</body>
+</html>

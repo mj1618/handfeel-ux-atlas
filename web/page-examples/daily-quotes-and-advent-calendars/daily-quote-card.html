@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily quote card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px 16px 40px; background: var(--bg); } .day { max-width: 800px; margin: 0 auto; }
+  .day__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; } .day__top h1 { font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); margin: 0; }
+  .card { position: relative; display: grid; align-content: center; gap: 20px; min-height: 460px; padding: 48px 64px; border-radius: 16px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); touch-action: pan-y; }
+  .scene { position: absolute; inset: 0; width: 100%; height: 100%; } .card > figure { position: relative; margin: 0; color: var(--ink); } .card blockquote { margin: 0; font: var(--fw-medium) clamp(1.6rem, 4.6vw, 2.6rem)/1.25 var(--font-display); letter-spacing: -.01em; text-wrap: balance; }
+  .card figcaption { margin-top: 20px; font-size: var(--fs-16); line-height: var(--lh-16); } .card figcaption b { font-weight: var(--fw-strong); display: block; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .acts [aria-pressed="true"] svg { fill: currentColor; }
+  .swatches { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; padding: 4px; } .swatch { position: relative; flex: 1 0 72px; height: 64px; border: 1px solid var(--line-press); border-radius: var(--r-md); overflow: hidden; background: var(--surface); cursor: pointer; padding: 0; color: var(--ink); font: var(--fw-medium) var(--fs-13)/1 var(--font-ui); } .swatch span { position: relative; }
+  .swatch[aria-pressed="true"] { outline: 3px solid var(--primary); outline-offset: 1px; } .swatch:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .week { display: flex; align-items: center; gap: 4px; margin-top: 28px; } .week ol { display: flex; flex: 1; justify-content: space-between; gap: 2px; list-style: none; margin: 0; padding: 0; max-width: 440px; } .week button { display: grid; justify-items: center; gap: 4px; min-width: 44px; padding: 6px 4px; border: 0; border-radius: var(--r-md); background: transparent; color: var(--text-muted); font: var(--fs-13)/1.2 var(--font-ui); cursor: pointer; } .week button b { color: var(--text); font-size: var(--fs-16); font-weight: var(--fw-medium); }
+  .week button:hover { background: var(--wash-2); } .week button[aria-current] { background: var(--primary); color: var(--on-primary); } .week button[aria-current] b { color: inherit; } .week button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .saved { list-style: none; margin: 0; padding: 0; } .saved li { display: flex; gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); } .saved li:first-child { border: 0; } .saved p { flex: 1; margin: 0; }
+  @media (max-width: 639px) { body { padding: 16px 16px 32px; background: var(--surface); } .card { padding: 32px 24px; min-height: 400px; } .week ol { gap: 0; } .week button { min-width: 0; width: 44px; } }
+</style>
+</head>
+<body>
+<main class="day">
+  <header class="day__top"><h1 id="date"></h1><span class="ui-segment" role="group" aria-label="What to show" id="kind"><button type="button" data-value="quote" aria-pressed="true">Quote</button><button type="button" data-value="line" aria-pressed="false">Affirmation</button></span></header>
+  <section class="card" id="card" aria-live="polite"></section>
+  <div class="acts"><button class="ui-btn" id="save" type="button" aria-pressed="false"><i data-ui-icon="heart"></i><span>Save</span></button><button class="ui-btn" id="copy" type="button"><i data-ui-icon="copy"></i>Copy</button><button class="ui-btn" id="pic" type="button"><i data-ui-icon="download"></i>Save as picture</button><button class="ui-btn" id="look" type="button" aria-expanded="false" aria-controls="swatches"><i data-ui-icon="image"></i>Background</button></div>
+  <div class="swatches" id="swatches" role="group" aria-label="Background" hidden></div>
+  <nav class="week" aria-label="The last seven days"><ol id="week"></ol></nav>
+  <p class="ui-small ui-muted" id="next"></p>
+  <button class="ui-btn ui-btn--link" id="mine" type="button" data-ui-dialog="list"></button>
+</main>
+<dialog class="ui-dialog" id="list"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Saved</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="saved" id="saved"></ul></div></dialog>
+<script>
+/* Newest first: today, yesterday, and so on. Every quote was looked up in the book it names. */
+const QUOTES = [["Isn’t it nice to think that tomorrow is a new day with no mistakes in it yet?", 'L. M. Montgomery', 'Anne of Green Gables, 1908'], ["I’m not afraid of storms, for I’m learning how to sail my ship.", 'Louisa May Alcott', 'Little Women, 1868'], ['What do we live for, if it is not to make life less difficult to each other?', 'George Eliot', 'Middlemarch, 1871'], ['Things do not change; we change.', 'Henry David Thoreau', 'Walden, 1854'], ['There is nothing I would not do for those who are really my friends.', 'Jane Austen', 'Northanger Abbey, 1817'], ['Nothing great was ever achieved without enthusiasm.', 'Ralph Waldo Emerson', 'Circles, 1841'], ['I would always rather be happy than dignified.', 'Charlotte Brontë', 'Jane Eyre, 1847']];
+const LINES = ['I can do one thing at a time, and that is enough.', 'I am allowed to rest before I am tired.', 'I can ask for help and still be good at this.', 'I do not have to answer everything today.', 'I have got through hard days before.', 'I can change my mind when I learn something new.', 'What I did today counts, even if it was small.'];
+const pick = (kind, i) => kind === 'line' ? [LINES[i], '', ''] : QUOTES[i];
+/* Backgrounds are drawn. Each is light or dark all over, so the words can stand anywhere on it: ink says which. */
+const L = 'oklch(0.24 0.03 260)', W = 'oklch(0.99 0.005 90)', BACK = {
+  dawn: ['Dawn', L, [['r', 'oklch(0.93 0.05 70)'], ['c', 600, 330, 150, 'oklch(0.96 0.06 90)'], ['p', 'M0 360C160 310 300 350 460 340S700 300 800 330V500H0z', 'oklch(0.88 0.07 45)'], ['p', 'M0 420C200 380 360 430 540 405S720 390 800 400V500H0z', 'oklch(0.82 0.08 30)']]],
+  hills: ['Hills', L, [['r', 'oklch(0.95 0.03 210)'], ['p', 'M0 330C120 250 230 260 340 320S600 250 800 300V500H0z', 'oklch(0.88 0.05 170)'], ['p', 'M0 400C180 320 300 400 460 370S700 340 800 390V500H0z', 'oklch(0.82 0.08 155)'], ['p', 'M0 450C200 410 420 470 800 430V500H0z', 'oklch(0.76 0.1 150)']]],
+  sea: ['Sea', W, [['r', 'oklch(0.44 0.08 235)'], ['p', 'M0 330C70 310 130 310 200 330S330 350 400 330 530 310 600 330 730 350 800 330V500H0z', 'oklch(0.39 0.085 238)'], ['p', 'M0 390C70 370 130 370 200 390S330 410 400 390 530 370 600 390 730 410 800 390V500H0z', 'oklch(0.34 0.08 242)'], ['p', 'M0 445C70 425 130 425 200 445S330 465 400 445 530 425 600 445 730 465 800 445V500H0z', 'oklch(0.29 0.07 246)']]],
+  night: ['Night', W, [['r', 'oklch(0.27 0.05 275)'], ['c', 680, 90, 34, 'oklch(0.5 0.04 90)'], ['s', 'oklch(0.52 0.03 275)'], ['p', 'M0 440L120 370 230 430 360 350 520 440 640 390 800 450V500H0z', 'oklch(0.21 0.04 275)']]],
+  leaves: ['Leaves', L, [['r', 'oklch(0.94 0.035 130)'], ['p', 'M-20 520C10 390 90 330 220 320 200 440 110 510-20 520zM820 -20C800 100 720 160 590 170 610 60 690-10 820-20z', 'oklch(0.84 0.09 140)'], ['p', 'M90 540C100 450 170 390 290 390 270 480 190 540 90 540zM720 -30C710 40 650 90 540 90 560 10 630-30 720-30z', 'oklch(0.78 0.1 145)']]],
+  clay: ['Clay', W, [['r', 'oklch(0.43 0.09 38)'], ['c', 130, 470, 210, 'oklch(0.38 0.085 35)'], ['c', 720, 40, 170, 'oklch(0.47 0.095 42)']]],
+  plain: ['Plain', '', []] };
+const drawn = (id) => { const b = BACK[id]; return `<svg class="scene" viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${b[2].map(([k, ...a]) => k === 'r' ? `<rect width="800" height="500" fill="${a[0]}"/>` : k === 'c' ? `<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" fill="${a[3]}"/>` : k === 's' ? `<g fill="${a[0]}">${[[90, 80], [210, 40], [330, 110], [470, 50], [560, 130], [150, 190], [740, 210], [420, 220], [60, 290], [640, 270]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 + 1.5}"/>`).join('')}</g>` : `<path d="${a[0]}" fill="${a[1]}"/>`).join('')}</svg>`; };
+const ink = (id) => BACK[id][1] || 'var(--text)';
+const $ = (s) => document.querySelector(s), today = ui.date.today(), DAY = ui.date.DAYS, long = (d) => `${DAY[d.getDay()]} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()]}`; let at = 0, kind = 'quote', back = 'dawn', kept = ['quote2', 'quote4'];
+const key = () => kind + at, words = () => pick(kind, at), text = () => { const [q, who, where] = words(); return who ? `“${q}” ${who}, ${where}` : q; };
+function draw() {
+  const d = ui.date.addDays(today, -at), [q, who, where] = words(); $('#date').textContent = at ? long(d) : `Today, ${long(d)}`; const c = $('#card'); c.style.setProperty('--ink', ink(back)); c.innerHTML = `${drawn(back)}<figure><blockquote>${who ? `“${q}”` : q}</blockquote>${who ? `<figcaption><b>${who}</b>${where}</figcaption>` : ''}</figure>`;
+  const on = kept.includes(key()); $('#save').setAttribute('aria-pressed', on); $('#save span').textContent = on ? 'Saved' : 'Save'; $('#mine').textContent = `Saved (${kept.length})`; $('#mine').hidden = !kept.length; $('#next').textContent = at ? '' : 'The next one comes tomorrow at 7:00.';
+  $('#week').innerHTML = [6, 5, 4, 3, 2, 1, 0].map((n) => { const x = ui.date.addDays(today, -n); return `<li><button type="button" data-n="${n}" ${n === at ? 'aria-current="date"' : ''} aria-label="${n ? long(x) : `Today, ${long(x)}`}">${DAY[x.getDay()].slice(0, 3)}<b>${x.getDate()}</b></button></li>`; }).join('');
+  $('#swatches').innerHTML = Object.entries(BACK).map(([id, [n]]) => `<button type="button" class="swatch" data-id="${id}" aria-pressed="${id === back}" style="--ink:${ink(id)}">${drawn(id)}<span>${n}</span></button>`).join('');
+}
+const go = (n) => { if (n < 0) { ui.toast('Tomorrow’s comes at 7:00'); return; } if (n > 6) return; at = n; draw(); };
+$('#week').onclick = (e) => { const b = e.target.closest('button'); if (b) { go(+b.dataset.n); $(`#week [data-n="${at}"]`).focus(); } }; $('#kind').addEventListener('ui:change', (e) => { kind = e.detail.value; draw(); });
+$('#save').onclick = () => { const k = key(); kept = kept.includes(k) ? kept.filter((x) => x !== k) : [k, ...kept]; draw(); }; $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(text()); ui.toast('Copied, with the author'); } catch { ui.toast('Your browser does not allow copying here', { kind: 'warn' }); } };
+const looks = (on) => { $('#swatches').hidden = !on; $('#look').setAttribute('aria-expanded', on); }; $('#look').onclick = () => looks($('#swatches').hidden); $('#swatches').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; back = b.dataset.id; draw(); $(`#swatches [data-id="${back}"]`).focus(); };
+/* The picture is 1600 by 1000, the same drawing with the words on it. */
+$('#pic').onclick = () => { const c = document.createElement('canvas'); c.width = 1600; c.height = 1000; const g = c.getContext('2d'), css = getComputedStyle($('#card')), svg = $('#card svg').cloneNode(true); svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); svg.setAttribute('width', 1600); svg.setAttribute('height', 1000); const im = new Image(); im.onload = () => { g.fillStyle = css.backgroundColor; g.fillRect(0, 0, 1600, 1000); g.drawImage(im, 0, 0, 1600, 1000); g.fillStyle = getComputedStyle($('#card figure')).color; const fam = getComputedStyle($('#card blockquote')).fontFamily, [q, who, where] = words(); g.font = `500 84px ${fam}`; const rows = []; let row = ''; for (const w of (who ? `“${q}”` : q).split(' ')) { const t = row ? `${row} ${w}` : w; if (g.measureText(t).width > 1340) { rows.push(row); row = w; } else row = t; } rows.push(row); let y = 500 - rows.length * 52 + 40; rows.forEach((r) => { g.fillText(r, 130, y); y += 104; }); if (who) { g.font = `600 36px ${fam}`; g.fillText(who, 130, y + 10); g.font = `400 36px ${fam}`; g.fillText(where, 130, y + 60); } c.toBlob((b) => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: 'quote-of-the-day.png' }); a.click(); URL.revokeObjectURL(a.href); ui.toast('Picture saved'); }); }; im.src = `data:image/svg+xml,${encodeURIComponent(svg.outerHTML)}`; };
+const list = () => { $('#saved').innerHTML = kept.map((k) => { const kd = k.replace(/\d/, ''), n = +k.match(/\d/)[0], [q, who] = pick(kd, n); return `<li><p>${q}${who ? `<br><span class="ui-small ui-muted">${who}</span>` : ''}</p><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-k="${k}" aria-label="Remove from saved"><i data-ui-icon="x sm"></i></button></li>`; }).join('') || '<li><p>Nothing saved yet.</p></li>'; }; $('#mine').addEventListener('click', list, true); $('#saved').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; kept = kept.filter((k) => k !== b.dataset.k); list(); draw(); };
+let from = null; $('#card').addEventListener('pointerdown', (e) => { from = { x: e.clientX, y: e.clientY }; }); $('#card').addEventListener('pointerup', (e) => { if (!from) return; const dx = e.clientX - from.x, dy = e.clientY - from.y; from = null; if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy) && !String(getSelection())) go(at + (dx > 0 ? 1 : -1)); }); $('#card').addEventListener('pointercancel', () => { from = null; });
+document.addEventListener('keydown', (e) => { if (e.target.closest('input, dialog, .ui-segment') || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'ArrowLeft') go(at + 1); if (e.key === 'ArrowRight') go(at - 1); });
+if (ui.state === 'choose-background') { back = 'sea'; looks(true); } if (ui.state === 'affirmation') { kind = 'line'; back = 'leaves'; document.querySelectorAll('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'line')); } if (ui.state === 'earlier-day') { at = 2; back = 'hills'; } draw();
+</script>
+</body>
+</html>

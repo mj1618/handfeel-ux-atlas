@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entity table with next filing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all options of this type ---- */
+  body { margin: 0; background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; } .bad { color: var(--bad); font-weight: var(--fw-medium); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .page { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); padding: var(--sp-6) var(--sp-8) var(--sp-8); max-width: 1280px; margin: 0 auto; box-sizing: border-box; } .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .top > .end { margin-left: auto; } .fine { color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; }
+  @media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-8); gap: var(--sp-4); } .h1 { font-size: 22px; line-height: 28px; } }
+  .rec { display: grid; gap: var(--sp-5); align-content: start; } .rec section { display: grid; gap: var(--sp-1); } .rec li { display: flex; align-items: center; gap: var(--sp-3); min-height: 32px; padding: 4px 0; border-top: 1px solid var(--line); } .rec li > :first-child { flex: 1; min-width: 0; } .rec li > .num { text-align: right; } .two { display: grid; } .two small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .rec .two .bad { color: var(--bad); } button.ui-link { padding: 3px 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+
+  /* ---- this option ---- */
+  .ui-figs { margin-bottom: 0; } .find { width: 300px; max-width: 100%; } tbody tr { cursor: pointer; } .dirs { overflow-wrap: anywhere; } td .ui-link { font-weight: var(--fw-medium); color: inherit; line-height: 18px; } #none { padding: var(--sp-8) 0; }
+  @media (max-width: 640px) { .find { width: 100%; } .top .find { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><h1 class="h1">Companies</h1><div class="ui-control find end"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a company, director or owner" placeholder="Company, director or owner"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></header>
+  <div class="ui-figs" role="tablist" aria-label="Filings" id="figs"></div>
+  <div class="ui-tablewrap" id="list"><table class="ui-table ui-table--reflow" data-ui-sort><thead><tr><th aria-sort="none"><button class="ui-sort">Company<i data-ui-icon="arrow-down"></i></button></th><th>Owned by</th><th>Directors</th><th>Next to file</th><th aria-sort="ascending"><button class="ui-sort">Due<i data-ui-icon="arrow-down"></i></button></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="ui-empty" id="none" hidden><h2 class="h2" id="none-h"></h2><div class="ui-empty__actions"><button class="ui-btn" id="all">Show all companies</button></div></div>
+  <p class="fine">Example companies and filing dates, not legal advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="rec" aria-label="Company"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Company</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="body"></div></dialog>
+<script>
+/* ---- the same data in every option of this type ---- */
+const T = ui.date.today(), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// people have no number; companies do. unknown = we do not know who owns it
+const N = {
+  dan: { name: 'Daniel Pellrowe' }, mar: { name: 'Marguerite Pellrowe' }, pri: { name: 'Priya Raghunathan' }, tom: { name: 'Tomás Arriaga' }, len: { name: 'Lena Arriaga' }, mgx: { name: 'Margaux Oyelaran' },
+  fam: { name: 'Pellrowe Family Ltd', no: '10388214', at: 'United Kingdom', dirs: [['dan', 'Director'], ['mar', 'Director']] },
+  arr: { name: 'Arriaga Investments Ltd', no: '09117650', at: 'United Kingdom', dirs: [['tom', 'Director']] },
+  oye: { name: 'Oyelaran Traders Ltd', no: '12640093', at: 'United Kingdom', dirs: [['mgx', 'Director']] },
+  coo: { name: 'Cooper Nominees Ltd', no: '08225117', at: 'United Kingdom', dirs: [], unknown: true },
+  hold: { name: 'Pellrowe Holdings Ltd', no: '11402738', at: 'United Kingdom', dirs: [['dan', 'Chair'], ['pri', 'Managing director'], ['tom', 'Director']] },
+  log: { name: 'Pellrowe Logistics Ltd', no: '11873306', at: 'United Kingdom', dirs: [['dan', 'Director'], ['pri', 'Director']] },
+  coop: { name: 'Cooper Lane Freight Ltd', no: '13020448', at: 'United Kingdom', dirs: [['dan', 'Director']] },
+  staff: { name: 'Pellrowe Staff Services Ltd', no: '12511907', at: 'United Kingdom', dirs: [['pri', 'Director']] },
+  ret: { name: 'Pellrowe Retail Ltd', no: '11402911', at: 'United Kingdom', dirs: [['pri', 'Director'], ['mar', 'Director']] },
+  nz: { name: 'Pellrowe Stores NZ Ltd', no: '8204417', at: 'New Zealand', dirs: [['pri', 'Director']] },
+  onl: { name: 'Pellrowe Online Ltd', no: '12077352', at: 'United Kingdom', dirs: [['pri', 'Director']] },
+  har: { name: 'Harbour Row Shop Ltd', no: '13390266', at: 'United Kingdom', dirs: [['mgx', 'Managing director'], ['pri', 'Director']] },
+  prop: { name: 'Pellrowe Property Ltd', no: '11403020', at: 'United Kingdom', dirs: [['dan', 'Director'], ['tom', 'Director']] },
+  wha: { name: '12 Wharf Road Ltd', no: '12958834', at: 'United Kingdom', dirs: [['dan', 'Director'], ['tom', 'Director']] }
+};
+const OWN = [['dan', 'fam', 60], ['mar', 'fam', 40], ['tom', 'arr', 80], ['len', 'arr', 20], ['mgx', 'oye', 100], ['fam', 'hold', 60], ['arr', 'hold', 25], ['pri', 'hold', 15],
+  ['hold', 'log', 70], ['dan', 'log', 30], ['hold', 'staff', 100], ['hold', 'ret', 100], ['hold', 'prop', 100], ['log', 'coop', 60], ['coo', 'coop', 40],
+  ['ret', 'onl', 100], ['ret', 'nz', 100], ['ret', 'har', 51], ['oye', 'har', 49], ['prop', 'wha', 75], ['arr', 'wha', 25]];
+const GROUP = ['hold', 'log', 'coop', 'staff', 'ret', 'onl', 'nz', 'har', 'prop', 'wha'];
+let FILES = [['log', 'Annual accounts', '2026-12-16', 'dan'], ['har', 'Confirmation statement', '2026-12-31', 'mgx'], ['wha', 'Confirmation statement', '2027-01-09', 'dan'], ['nz', 'Annual return', '2027-01-20', 'pri'], ['ret', 'Annual accounts', '2027-02-12', 'pri'], ['hold', 'Confirmation statement', '2027-02-24', 'dan'], ['log', 'Confirmation statement', '2027-03-05', 'dan'], ['hold', 'Annual accounts', '2027-03-31', 'pri'], ['onl', 'Annual accounts', '2027-03-31', 'pri'], ['prop', 'Annual accounts', '2027-03-31', 'dan'], ['staff', 'Confirmation statement', '2027-04-14', 'pri'], ['coop', 'Annual accounts', '2027-04-30', 'dan'], ['har', 'Annual accounts', '2027-05-14', 'mgx'], ['wha', 'Annual accounts', '2027-05-31', 'tom'], ['staff', 'Annual accounts', '2027-06-30', 'pri'], ['onl', 'Confirmation statement', '2027-07-08', 'pri'], ['nz', 'Annual accounts', '2027-07-30', 'pri'], ['ret', 'Confirmation statement', '2027-08-19', 'pri'], ['prop', 'Confirmation statement', '2027-09-02', 'dan'], ['coop', 'Confirmation statement', '2027-10-11', 'dan']]
+  .map(([co, what, due, who], i) => ({ id: i, co, what, due, who, done: false }));
+const up = (id) => OWN.filter((o) => o[1] === id), down = (id) => OWN.filter((o) => o[0] === id), nm = (id) => esc(N[id].name);
+const days = (iso) => Math.round((ui.date.fromIso(iso) - T) / 864e5), day = (iso, y) => { const [a, m, d] = iso.split('-').map(Number); return `${d} ${ui.date.MONTHS[m - 1].slice(0, 3)}${y ? ' ' + a : ''}`; };
+const pct = (n) => `${+n.toFixed(2)}%`, n1 = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`;
+// every way from an owner down to a company, as lists of ids; the share of one way is the product of its steps
+const ways = (from, to) => from === to ? [[to]] : down(from).flatMap((o) => ways(o[1], to).map((w) => [from, ...w]));
+const step = (a, b) => OWN.find((o) => o[0] === a && o[1] === b)[2], along = (w) => w.slice(1).reduce((s, id, i) => s * step(w[i], id) / 100, 100), share = (from, to) => ways(from, to).reduce((s, w) => s + along(w), 0);
+const todo = (co) => FILES.filter((f) => !f.done && (!co || f.co === co)).sort((a, b) => a.due < b.due ? -1 : 1), late = (f) => days(f.due) < 0;
+const when = (f) => late(f) ? `<span class="bad">${n1(-days(f.due), 'day')} late</span>` : `Due ${day(f.due, 1)}`;
+// filed: next year's date is there at once; Undo takes both back
+function markFiled(id, after) {
+  const f = FILES.find((x) => x.id === +id), before = FILES.map((x) => ({ ...x })); f.done = true; const [y, m, d] = f.due.split('-'); const next = { ...f, id: Date.now(), due: `${+y + 1}-${m}-${d}`, done: false }; FILES.push(next); after(); $('.rec [data-filed]')?.focus({ preventScroll: true });
+  ui.toast(`${f.what} filed for ${N[f.co].name}. Next one ${day(next.due, 1)}.`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { FILES = before; after(); } });
+}
+// one company on one page: what to file, who runs it, who owns it, what it owns
+function record(id, head = 'h2') {
+  const c = N[id], f = todo(id).slice(0, 3), row = ([a, b, p], other) => `<li><button class="ui-link" data-go="${other}">${nm(other)}</button><span class="num">${pct(p)}</span></li>`;
+  return `<div class="rec"><div><${head} class="h2" id="rec-h" tabindex="-1">${nm(id)}</${head}><p class="quiet">${c.no ? `Company ${c.no}, ${c.at}` : 'Person'}</p></div>
+  ${f.length ? `<section><h3 class="h3">Still to file</h3><ul>${f.map((x) => `<li><span class="two"><span>${x.what}</span><small>${when(x)}, ${esc(N[x.who].name.split(' ')[0])} signs</small></span><button class="ui-btn ui-btn--sm" data-filed="${x.id}" aria-label="Mark ${x.what} as filed">Mark as filed</button></li>`).join('')}</ul></section>` : ''}
+  ${c.dirs?.length ? `<section><h3 class="h3">Directors</h3><ul>${c.dirs.map(([p, r]) => `<li><span>${nm(p)}</span><span class="quiet">${r}</span></li>`).join('')}</ul></section>` : ''}
+  ${up(id).length ? `<section><h3 class="h3">Owned by</h3><ul>${up(id).map((o) => row(o, o[0])).join('')}</ul></section>` : c.unknown ? '<section><h3 class="h3">Owned by</h3><p class="quiet">Not known yet</p></section>' : ''}
+  ${down(id).length ? `<section><h3 class="h3">Owns</h3><ul>${down(id).map((o) => row(o, o[1])).join('')}</ul></section>` : ''}</div>`;
+}
+
+/* ---- this option ---- */
+let tab = 'all', at = null; const inTab = { all: () => true, late: (f) => f && late(f), soon: (f) => f && !late(f) && days(f.due) <= 30 };
+const words = (id) => [N[id].name, N[id].no, ...N[id].dirs.map((d) => N[d[0]].name), ...up(id).map((o) => N[o[0]].name)].join(' ');
+function draw() {
+  const q = $('#q').value.trim(), first = (id) => todo(id)[0], ids = [...GROUP].sort((a, b) => first(a).due < first(b).due ? -1 : 1), list = ids.filter((id) => inTab[tab](first(id)) && ui.matches(words(id), q)), m = (t) => q ? ui.mark(t, q) : esc(t);
+  $('#figs').innerHTML = [['all', 'All companies'], ['late', 'Late'], ['soon', 'Due in 30 days']].map(([k, t]) => { const n = ids.filter((id) => inTab[k](first(id))).length; return `<button class="ui-fig ${k === 'late' && n ? 'ui-fig--bad' : ''}" role="tab" aria-selected="${tab === k}" tabindex="${tab === k ? 0 : -1}" aria-controls="list" data-value="${k}"><b>${n}</b><span>${t}</span></button>`; }).join('');
+  $('#rows').innerHTML = list.map((id) => { const f = first(id), o = up(id).sort((a, b) => b[2] - a[2]); return `<tr data-id="${id}"><td data-m="title" data-value="${nm(id)}"><span class="ui-two ui-two--wrap"><button class="ui-link" data-open="${id}">${m(N[id].name)}</button><small>${m(N[id].no)}</small></span></td><td data-m="meta"><span class="ui-two ui-two--wrap"><span>${m(N[o[0][0]].name)} ${pct(o[0][2])}</span>${o[1] ? `<small>${o.slice(1).map((x) => `${m(N[x[0]].name)} ${pct(x[2])}`).join(', ')}</small>` : ''}</span></td><td class="dirs">${N[id].dirs.map((d) => m(N[d[0]].name)).join(', ')}</td><td data-m="status">${f.what}</td><td data-m="end" class="num" data-value="${f.due}">${late(f) ? `<span class="ui-badge ui-badge--bad">${n1(-days(f.due), 'day')} late</span>` : day(f.due, 1)}</td></tr>`; }).join('');
+  $('#list').hidden = !list.length; $('#none').hidden = !!list.length; $('#none-h').textContent = q ? `No company, director or owner with “${q}”` : tab === 'late' ? 'Nothing is late' : 'Nothing is due in the next 30 days';
+}
+const openRec = (id) => { at = id; $('#body').innerHTML = record(id, 'h3'); if (!$('#rec').open) ui.open('rec'); else $('#rec-h').focus(); };
+const again = () => { draw(); if (at) $('#body').innerHTML = record(at, 'h3'); };
+document.addEventListener('click', (e) => { const t = e.target.closest('[data-filed],[data-go],[data-value][role=tab],[data-open],tr[data-id]'); if (!t) return; const d = t.dataset; if (d.filed) return markFiled(d.filed, again); if (d.go) return openRec(d.go); if (t.role === 'tab' || t.getAttribute('role') === 'tab') { tab = d.value; draw(); $(`#figs [data-value="${tab}"]`).focus(); return; } if (getSelection().toString()) return; openRec(d.open || d.id); });
+$('#figs').addEventListener('keydown', (e) => { const k = ['all', 'late', 'soon'], i = k.indexOf(tab), n = { ArrowRight: k[(i + 1) % 3], ArrowLeft: k[(i + 2) % 3] }[e.key]; if (n) { e.preventDefault(); e.stopPropagation(); tab = n; draw(); $(`#figs [data-value="${n}"]`).focus(); } }, true);
+let wait; $('#q').addEventListener('input', () => { draw(); clearTimeout(wait); wait = setTimeout(() => ui.say(n1($$('#rows tr').length, 'company', 'companies')), 500); }); $('#all').onclick = () => { $('#q').value = ''; tab = 'all'; draw(); $('#q').focus(); };
+document.addEventListener('ui:state', () => { if (ui.state === 'by-director') $('#q').value = 'Tomás'; if (ui.state === 'none') $('#q').value = 'Kestrel'; draw(); if (ui.state === 'record') queueMicrotask(() => openRec('log')); });
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discrepancy investigation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.late { color: var(--bad); font-weight: var(--fw-medium); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.plainlist { list-style: none; margin: 0; padding: 0; }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 1040px; }
+.cmp { display: grid; } .ln { display: grid; grid-template-columns: 90px minmax(0, 1.1fr) minmax(0, 1fr) 150px; gap: 2px var(--sp-5); align-items: center; padding: var(--sp-3); border-top: 1px solid var(--line); min-height: 60px; } .ln:last-child { border-bottom: 1px solid var(--line); }
+.ln.top { min-height: 0; border: 0; color: var(--text-muted); font-size: var(--fs-13); } .ln.is-bad { background: color-mix(in oklab, var(--bad) 7%, var(--surface)); border-radius: var(--r-md); border-color: transparent; } .ln.is-bad + .ln { border-top-color: transparent; }
+.fit { display: inline-flex; gap: 6px; align-items: center; color: var(--text-muted); justify-self: end; } .ln .ui-btn { justify-self: end; }
+.facts { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); } .facts b { font-variant-numeric: tabular-nums; } .sig { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: var(--sp-4); }
+.todo { display: grid; gap: var(--sp-3); } .todo[hidden] { display: none; } .lab { display: none; }
+@media (max-width: 760px) { .ln.top { display: none; } .ln { grid-template-columns: minmax(0, 1fr) auto; padding-inline: 0; } .ln.is-bad { padding-inline: var(--sp-3); } .ln > * { grid-column: 1; } .ln .fit, .ln .ui-btn { grid-column: 2; grid-row: 1 / 4; } .lab { display: inline; color: var(--text-muted); } #act .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 class="h1" id="h" tabindex="-1"></h1><p class="p ui-muted" id="lead"></p></header>
+  <p class="p facts" id="facts"><span>Register says <b>14</b></span><span>Counted twice <b>13</b></span></p>
+  <section class="ui-stack ui-stack--sm"><h2 class="h2" id="ch">Everything since the last right count</h2><div class="cmp" id="cmp"></div></section>
+  <section class="todo" id="todo"><h2 class="h2">Look here too</h2><div class="ui-choices"><label class="ui-choice"><input class="ui-check" type="checkbox"><span>Other shelves of the cabinet</span></label><label class="ui-choice"><input class="ui-check" type="checkbox"><span>Pages of the other morphine strengths</span></label><label class="ui-choice"><input class="ui-check" type="checkbox"><span>Asked everybody who worked since 7:00 am</span></label></div></section>
+  <div id="act"><button class="ui-btn" id="rep"></button></div>
+  <p class="quiet">Example data, not medical advice. Any 4 digits work as a PIN here.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dt" data-ui-strict><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p class="p" id="dp"></p><div class="ui-field"><label class="ui-label" for="why" id="wl"></label><input class="ui-input" id="why"><p class="ui-error" id="whye" hidden>Write one line</p></div><div id="sig"></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go"></button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, days = (a, b) => Math.round((b - a) / 864e5), day = (iso) => D.fromIso(iso), short = (d) => D.text(d, false);
+// Ward 3, invented. You are Priya Nair. b is what the register says is in the cabinet.
+const ME = 'Priya Nair', TEAM = ['Tom Becker', 'Aisha Rahman', 'Lena Fischer'];
+const DRUGS = [{ id: 'mor', name: 'Morphine 10 mg', unit: 'ampoule', mg: 10, b: 14 }, { id: 'oxy', name: 'Oxycodone 5 mg', unit: 'tablet', mg: 5, b: 23 }, { id: 'oxs', name: 'Oxycodone 10 mg slow release', unit: 'tablet', mg: 10, b: 40 }, { id: 'fen', name: 'Fentanyl 25 micrograms an hour', unit: 'patch', many: 'patches', b: 6 }, { id: 'hyd', name: 'Hydromorphone 2 mg', unit: 'tablet', mg: 2, b: 18 }, { id: 'mid', name: 'Midazolam 5 mg', unit: 'ampoule', mg: 5, b: 9 }];
+const amt = (d, n) => plural(n, d.unit, d.many);
+const witness = (id = 'w') => `<div class="sig"><div class="ui-field"><label class="ui-label" for="${id}">Witness</label><span class="ui-select"><select id="${id}"><option value="">Choose a colleague</option>${TEAM.map((t) => `<option>${t}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="${id}p">Witness’s PIN</label><input class="ui-input" id="${id}p" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div></div><p class="ui-error" id="${id}e" role="alert" hidden></p>`;
+function signed(id = 'w') { const w = document.getElementById(id), p = document.getElementById(id + 'p'), e = document.getElementById(id + 'e'), bad = !w.value ? 'Choose who watched' : !/^\d{4}$/.test(p.value) ? 'The witness types their own 4 digits' : ''; e.hidden = !bad; e.textContent = bad; if (bad) { (w.value ? p : w).focus(); return ''; } return w.value; }
+let S = ui.state === 'default' ? 'found' : ui.state, by = 'Tom Becker', mode; $('#sig').innerHTML = witness();
+const lines = () => [['7:00 am', 'Counted: 12', 'Signed by two', 1], ['8:20 am', '1 out, Margaret Hollis', 'Chart: 10 mg, that is 1', 1], ['9:10 am', '5 in, from the pharmacy', 'Delivery note: 5', 1], ['11:20 am', S === 'corrected' ? '1 out, corrected to 2, David Okonkwo' : '1 out, David Okonkwo', S === 'nothing-found' || S === 'reported' ? 'Chart: 10 mg, that is 1' : 'Chart: 20 mg, that is 2', S !== 'found'], ['12:45 pm', '1 out, Elena Petrova', 'Chart: 5 mg given, 5 mg thrown away', 1]];
+function draw() { const ok = S === 'corrected', rep = S === 'reported';
+  $('#h').textContent = ok ? 'Solved: the register was wrong' : rep ? 'Reported: 1 ampoule of Morphine 10 mg' : '1 ampoule of Morphine 10 mg is missing'; $('#lead').textContent = ok ? `Corrected today at 2:25 pm by ${ME} and ${by}.` : rep ? `Sent today at 2:25 pm by ${ME} and ${by}. The nurse in charge and the pharmacy have it.` : S === 'found' ? 'One entry does not fit the patient’s chart.' : 'All 5 entries fit the charts, so it is not a writing mistake.';
+  $('#facts').innerHTML = ok ? '<span>Register says <b>13</b></span><span>Counted twice <b>13</b></span>' : '<span>Register says <b>14</b></span><span>Counted twice <b>13</b></span>';
+  $('#cmp').innerHTML = '<div class="ln top"><span>Today</span><span>Register</span><span>Patient’s chart or delivery note</span><span></span></div>' + lines().map(([t, r, c, fit]) => `<div class="ln ${fit ? '' : 'is-bad'}"><span class="ui-num">${t}</span><b>${r}</b><span>${c}</span>${fit ? `<span class="fit">${ui.icon('check', 'sm')}Fits</span>` : '<button class="ui-btn ui-btn--primary" id="fix">Correct it</button>'}</div>`).join('');
+  $('#todo').hidden = S !== 'nothing-found'; $('#rep').hidden = ok || rep; $('#rep').className = S === 'found' ? 'ui-btn ui-btn--link' : 'ui-btn ui-btn--primary'; $('#rep').textContent = S === 'found' ? 'That is not the reason' : 'Report it as missing'; }
+function openD(m, b) { mode = m; $('#dt').textContent = m === 'fix' ? 'Correct the 11:20 am entry' : 'Report 1 missing ampoule'; $('#dp').textContent = m === 'fix' ? 'David Okonkwo got 2 ampoules, not 1. The old line stays, and a new one brings the balance to 13.' : 'It goes to the nurse in charge and the pharmacy now, with the five entries and both counts.'; $('#wl').textContent = m === 'fix' ? 'Reason' : 'What did you check?'; $('#why').value = m === 'fix' ? 'Wrote 1 instead of 2' : ''; $('#whye').hidden = true; $('#go').textContent = m === 'fix' ? 'Correct and sign' : 'Report and sign'; ui.open('dlg', b); }
+$('#cmp').onclick = (e) => { const b = e.target.closest('#fix'); if (b) openD('fix', b); };
+$('#rep').onclick = (e) => { if (S === 'found') { S = 'nothing-found'; draw(); $('#h').focus(); ui.settle($('#act')); $('#lead').textContent = 'Then look further, before you report it.'; } else openD('rep', e.currentTarget); };
+$('#f').onsubmit = (e) => { e.preventDefault(); const v = $('#why').value.trim(); $('#whye').hidden = !!v; if (!v) return $('#why').focus(); const w = signed(); if (!w) return; by = w; S = mode === 'fix' ? 'corrected' : 'reported'; ui.close('dlg'); draw(); $('#h').focus(); };
+draw(); if (ui.state === 'correcting') addEventListener('load', () => { S = 'found'; draw(); openD('fix', $('#fix')); });
+</script>
+</body>
+</html>

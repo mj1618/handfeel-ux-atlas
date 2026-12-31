@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seats on a drawing of the table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  p { text-wrap: pretty; } .mute { color: var(--text-muted); } [tabindex="-1"]:focus { outline: 0; }
+  .note { color: var(--text-muted); font-size: var(--fs-13); } .note.is-alert { color: var(--bad); font-weight: var(--fw-medium); }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: var(--sp-2) var(--sp-5); border-bottom: 1px solid var(--line); box-sizing: border-box; }
+  .bar .end { margin-left: auto; }
+  .seat { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; box-sizing: border-box; border: 1px solid var(--line-press); border-radius: 13px; font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: var(--sp-2); }
+  .tile { display: grid; align-content: space-between; gap: var(--sp-2); min-height: 84px; padding: var(--sp-3); border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; }
+  .tile:hover { background: var(--wash-1); } .tile:active { background: var(--wash-3); } .tile small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .bar { padding: var(--sp-2) var(--sp-4); } .tiles { grid-template-columns: 1fr 1fr; } .tile { min-height: 72px; } }
+/* this option */
+  .shell { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); } .work { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: 0; }
+  .room { position: relative; display: grid; place-items: center; padding: var(--sp-5); background: var(--bg); border-right: 1px solid var(--line); } .room > .side { position: absolute; left: 0; right: 0; text-align: center; color: var(--text-muted); font-size: var(--fs-13); } .side.up { top: var(--sp-3); } .side.dn { bottom: var(--sp-3); }
+  .plan { position: relative; width: 100%; max-width: 560px; height: min(440px, 100%); }
+  .top { position: absolute; inset: 27% 12%; display: grid; place-content: center; gap: 2px; padding: var(--sp-2); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; text-align: center; cursor: pointer; } .top b { font-size: var(--fs-16); } .top[aria-pressed="true"], .chair[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: -1px; background: color-mix(in oklab, var(--accent) 10%, var(--surface)); }
+  .chair { position: absolute; transform: translate(-50%, -50%); display: grid; align-content: center; gap: 1px; width: 168px; min-height: 84px; padding: var(--sp-2) var(--sp-3); box-sizing: border-box; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; line-height: 19px; text-align: center; cursor: pointer; } .chair > b { font-size: var(--fs-24); line-height: 30px; font-variant-numeric: tabular-nums; } .chair .d { font-size: var(--fs-13); } .chair:hover, .top:hover { background: var(--wash-1); }
+  .many .chair { width: 122px; min-height: 70px; } .many .chair .d + .d { display: none; } .many .top { inset: 28% 25%; }
+  .carry .chair .d { font-size: var(--fs-16); font-weight: var(--fw-strong); line-height: 21px; } .carry .chair > b { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .carry [aria-pressed="true"] { outline: 0; background: none; border-style: dashed; } .chair.down .d { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .side-r { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; } .hd { padding: var(--sp-4) var(--sp-5) 0; } .hd > div { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 40px; } .hd h2 { font-size: var(--fs-24); line-height: 32px; } .mine { margin: var(--sp-2) 0; } .mine li { display: flex; align-items: center; gap: var(--sp-2); min-height: 40px; } .mine li > span:first-child { flex: 1; min-width: 0; } .mine .note { display: block; } .mine .none { color: var(--text-muted); }
+  .menu { overflow: auto; padding: 0 var(--sp-5) var(--sp-5); } .menu .ui-tabs { position: sticky; top: 0; background: var(--surface); margin-bottom: var(--sp-3); z-index: 1; } .foot { padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); display: grid; }
+  .plates li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: var(--sp-2); align-items: center; min-height: 56px; border-bottom: 1px solid var(--line); } .plates .note { display: block; } .plates .seat { justify-self: start; } .foot { grid-row: 3; } .cnt { display: none; font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 860px) { .shell { height: auto; min-height: 100dvh; grid-template-rows: auto auto; } .work { grid-template-columns: minmax(0, 1fr); } .room { border: 0; padding: 36px var(--sp-4); height: 400px; box-sizing: border-box; } .chair { width: 44%; max-width: 168px; min-height: 76px; padding: 6px var(--sp-2); } .top { inset: 31% 4%; } .many .chair { width: 28%; } .many:not(.carry) .chair .d { display: none; } .many:not(.carry) .cnt { display: block; } .many.carry .chair { padding: 4px; } .many.carry .chair .d { font-size: var(--fs-13); line-height: 17px; } .many .top { inset: 30% 33%; } .hd, .menu, .foot { padding-inline: var(--sp-4); } .side-r { grid-template-rows: auto auto auto; } .menu { overflow: visible; } .foot { position: sticky; bottom: 0; background: var(--surface); z-index: 2; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="shell"><header class="bar"><h1>Table 5</h1><span class="ui-segment end" role="group" aria-label="What are you doing" id="mode"><button aria-pressed="true" data-value="order">Take order</button><button aria-pressed="false" data-value="carry">Carry plates</button></span></header>
+  <div class="work"><section class="room" aria-label="The table seen from above"><span class="side up">Window</span><div class="plan" id="plan"></div><span class="side dn">Entrance</span></section>
+  <section class="side-r" id="side"><div class="hd" id="hd"></div><div class="menu" id="menu"><div class="ui-tabs" role="tablist" aria-label="Course" id="tabs"><button class="ui-tab" role="tab" aria-controls="tiles" data-value="0">Drinks</button><button class="ui-tab" role="tab" aria-controls="tiles" data-value="1">Starters</button><button class="ui-tab" role="tab" aria-controls="tiles" data-value="2" aria-selected="true">Mains</button><button class="ui-tab" role="tab" aria-controls="tiles" data-value="3">Desserts</button></div><div class="tiles" id="tiles"></div></div><div class="foot" id="foot" data-ui-foot></div></section></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="swap" popover></div>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same in every option of this type ---- */
+/* Linden Street, table 5, 7:34 pm: four guests, their dishes, one allergy */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui;
+  const COURSES = ['Drinks', 'Starters', 'Mains', 'Desserts'];
+  const MENU = { ries: ['Riesling, bottle', 58, 0], water: ['Sparkling water', 9, 0], ale: ['Pale ale', 11, 0], red: ['Shiraz, glass', 13, 0],
+    bread: ['Garlic bread', 12, 1], oyster: ['Oysters, six', 30, 1], soup: ['Pumpkin soup', 16, 1], burrata: ['Burrata, tomato', 21, 1], prawn: ['Grilled prawns', 22, 1],
+    barra: ['Barramundi, lemon butter', 38, 2], rib: ['Rib eye 300 g', 52, 2], riso: ['Mushroom risotto', 29, 2], schnitz: ['Chicken schnitzel', 27, 2], lamb: ['Lamb shoulder to share', 74, 2], salad: ['Green salad', 13, 2], fries: ['Fries', 11, 2],
+    pav: ['Pavlova', 16, 3], tart: ['Lemon tart', 15, 3], affo: ['Affogato', 14, 3], cheese: ['Cheese plate', 24, 3] };
+  let uid = 0;
+  const dish = (seat, k, note = '', more) => ({ id: `d${++uid}`, seat, k, name: MENU[k][0], price: MENU[k][1], c: MENU[k][2], note, ...more });
+  /* seat 0 is the whole table */
+  const ORDER = () => [dish(0, 'ries'), dish(0, 'water'), dish(0, 'bread'), dish(1, 'oyster'), dish(1, 'barra'), dish(2, 'soup'), dish(2, 'rib', 'Medium rare'), dish(3, 'burrata'), dish(3, 'riso', 'Nut allergy'), dish(4, 'schnitz'), dish(0, 'salad')];
+  const noteOf = (d) => d.note ? `<span class="note${/allerg/i.test(d.note) ? ' is-alert' : ''}">${d.note}</span>` : '';
+  const seatName = (s) => s ? `Seat ${s}` : 'Table';
+  const n = (x, one, many = `${one}es`) => `${x} ${x === 1 ? one : many}`;
+  const at = (min) => { const m = 34 + min, h = 7 + Math.floor(m / 60); return `${h}:${String(((m % 60) + 60) % 60).padStart(2, '0')} pm`; };
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+/* ---- this option ---- */
+  let o, guests, seat, mode, down, sent, course = 2;
+  const POS = { 4: [[25, 13], [75, 13], [75, 87], [25, 87]], 8: [[17, 13], [50, 13], [83, 13], [86, 50], [83, 87], [50, 87], [17, 87], [14, 50]] };
+  const mine = (s) => o.filter((d) => d.seat === s).sort((a, b) => a.c - b.c), plates = () => o.filter((d) => d.c === 2);
+  function chair(s) { const [x, y] = POS[guests][s - 1], ds = mode === 'carry' ? mine(s).filter((d) => d.c === 2) : mine(s), dn = mode === 'carry' && ds.length && ds.every((d) => down.has(d.id));
+    return `<button class="chair${dn ? ' down' : ''}" style="left:${x}%;top:${y}%" data-seat="${s}" data-k="c${s}" aria-pressed="${mode === 'carry' ? !!dn : s === seat}" aria-label="Seat ${s}${ds.map((d) => `, ${d.name}`).join('')}${dn ? ', put down' : ''}"><b>${mode === 'carry' ? (dn ? 'Put down' : `Seat ${s}`) : s}</b>${ds.map((d) => `<span class="d">${d.name.split(',')[0]}</span>${mode === 'carry' ? noteOf(d) : ''}`).join('')}<span class="cnt">${ds.length ? n(ds.length, 'dish') : 'Nothing yet'}</span></button>`; }
+  function render() { const carry = mode === 'carry', left = plates().filter((d) => !down.has(d.id)); $$('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mode));
+    const share = mine(0).filter((d) => !carry || d.c === 2), sd = carry && share.every((d) => down.has(d.id));
+    $('#plan').className = `plan${guests > 4 ? ' many' : ''}${carry ? ' carry' : ''}`;
+    draw($('#plan'), `<button class="top" data-seat="0" data-k="c0" aria-pressed="${carry ? !!sd : seat === 0}"><b>${carry ? (sd && share.length ? 'Put down' : 'Middle of the table') : 'To share'}</b><span class="mute">${share.map((d) => d.name.split(',')[0]).join(', ') || 'Nothing yet'}</span></button>` + POS[guests].map((_, i) => chair(i + 1)).join(''));
+    $('#menu').hidden = carry; const fresh = o.filter((d) => !d.sent).length;
+    if (carry) { draw($('#hd'), `<div><h2>${left.length ? `Mains, ${left.length} to put down` : 'All mains are on the table'}</h2></div><ul class="plates">${plates().sort((a, b) => a.seat - b.seat || 0).map((d) => `<li><span class="seat">${d.seat || 'All'}</span><span>${d.name}${noteOf(d)}</span>${down.has(d.id) ? `<span class="mute">Put down</span>` : ''}</li>`).join('')}</ul>`); draw($('#foot'), left.length ? `<button class="ui-btn ui-btn--xl" id="every" data-k="f">All put down</button>` : `<button class="ui-btn ui-btn--xl" id="again" data-k="f">Undo</button>`); }
+    else { draw($('#hd'), `<div><h2>${seat ? `Seat ${seat}` : 'To share'}</h2>${seat ? `<button class="ui-btn" data-ui-menu="swap" data-ui-align="end" id="sw">Guest changed seat</button>` : ''}</div><ul class="mine">${mine(seat).map((d) => `<li><span>${d.name}${noteOf(d)}</span>${d.sent ? '<span class="mute">Sent</span>' : `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-rm="${d.id}" data-k="${d.id}" aria-label="Remove ${d.name}">${icon('x', 'sm')}</button>`}</li>`).join('') || '<li class="none">Nothing yet. Press a dish below.</li>'}</ul>`);
+      $('#swap').innerHTML = `<div class="ui-menu__label">Swap seat ${seat} with</div>` + POS[guests].map((_, i) => i + 1).filter((s) => s !== seat).map((s) => `<button class="ui-menu__item" data-with="${s}"><span>Seat ${s}</span></button>`).join('');
+      draw($('#foot'), `<button class="ui-btn ui-btn--primary ui-btn--xl" id="send" data-k="f"${fresh ? '' : ' disabled'}>${fresh ? `Send ${n(fresh, 'dish')}` : 'All sent'}</button>`); } }
+  const tiles = () => { $('#tiles').innerHTML = Object.entries(MENU).filter(([, m]) => m[2] === course).map(([k, m]) => `<button class="tile" data-add="${k}">${m[0]}<small>${money(m[1])}</small></button>`).join(''); };
+  document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.seat) { const s = +t.dataset.seat; if (mode === 'carry') { const ds = mine(s).filter((d) => d.c === 2), all = ds.every((d) => down.has(d.id)); ds.forEach((d) => all ? down.delete(d.id) : down.add(d.id)); ui.say(all ? `${seatName(s)} still to do` : `${seatName(s)} put down`); } else seat = s; render(); }
+    else if (t.dataset.add) { o.push(dish(seat, t.dataset.add)); render(); ui.say(`${MENU[t.dataset.add][0]} for ${seatName(seat)}`); }
+    else if (t.dataset.rm) { const i = o.findIndex((d) => d.id === t.dataset.rm), [d] = o.splice(i, 1); render(); toast(`${d.name} removed`, { action: 'Undo', onAction() { o.splice(i, 0, d); render(); } }); }
+    else if (t.dataset.with) { const a = seat, b = +t.dataset.with, go = () => o.forEach((d) => { if (d.seat === a) d.seat = b; else if (d.seat === b) d.seat = a; }); ui.hide($('#swap')); go(); seat = b; render(); toast(`Seats ${a} and ${b} swapped, with their dishes`, { action: 'Undo', onAction() { go(); seat = a; render(); } }); }
+    else if (t.id === 'send') { const k = o.filter((d) => !d.sent); k.forEach((d) => d.sent = true); render(); toast(`${n(k.length, 'dish')} sent to the kitchen`); }
+    else if (t.id === 'every') { plates().forEach((d) => down.add(d.id)); render(); } else if (t.id === 'again') { down.clear(); render(); } });
+  $('#mode').addEventListener('ui:change', (e) => { mode = e.detail.value; render(); }); $('#tabs').addEventListener('ui:change', (e) => { course = +e.detail.value; tiles(); });
+  function start() { const s = ui.state; o = ORDER(); guests = 4; seat = 3; mode = 'order'; down = new Set(); if (s === 'start') { o = []; seat = 1; } if (s === 'carry-plates') { mode = 'carry'; o.forEach((d) => d.sent = true); down.add(o.find((d) => d.seat === 1 && d.c === 2).id); } if (s === 'eight-guests') { guests = 8; o.push(dish(5, 'rib', 'Well done'), dish(6, 'lamb'), dish(7, 'barra'), dish(8, 'riso')); seat = 6; } render(); }
+  document.addEventListener('ui:state', start); tiles(); start();
+}
+</script>
+</body>
+</html>

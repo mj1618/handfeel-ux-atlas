@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill a design with sample content</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } [hidden] { display: none !important; }
+main { max-width: 1080px; margin: 0 auto; padding: 40px 32px 48px; display: grid; gap: 32px; } main > * { min-width: 0; }
+.example { font-size: var(--fs-12); color: var(--text-muted); }
+@media (max-width: 860px) { main { padding: 20px 16px 32px; gap: 24px; } }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 300px; min-height: 100dvh; } .canvas { background: var(--surface-2); padding: 40px; display: grid; align-content: center; justify-items: center; min-width: 0; } .frame { width: 100%; max-width: 780px; background: var(--surface); border-radius: var(--r-lg); padding: 28px; display: grid; gap: 20px; box-shadow: 0 0 0 1px var(--line); } .frame > h2 { font-size: var(--fs-20); }
+.team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .tile { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; display: grid; gap: 6px; align-content: start; min-width: 0; } .layer { border: 0; background: none; font: inherit; color: var(--text); padding: 2px; margin: -2px; text-align: left; border-radius: 3px; cursor: pointer; min-width: 0; overflow-wrap: anywhere; justify-self: start; } .layer:hover { outline: 1px solid var(--accent); } .layer[aria-pressed=true] { outline: 2px solid var(--accent); } .layer:focus-visible { outline: 3px solid var(--accent); } .layer.is-photo { width: 60px; height: 60px; border-radius: 50%; padding: 0; margin: 0 0 6px; overflow: hidden; } .layer.is-photo svg { width: 100%; height: 100%; display: block; } .layer.is-name { font-weight: 600; font-size: var(--fs-16); } .layer.is-mail { color: var(--text-muted); font-size: var(--fs-13); } .layer.is-text { font-size: var(--fs-13); line-height: 20px; }
+.panel { border-left: 1px solid var(--line); padding: 24px 20px; display: grid; gap: 24px; align-content: start; } .panel h1 { font-size: var(--fs-16); } .panel h2 { font-size: var(--fs-13); font-weight: 500; color: var(--text-muted); margin-bottom: 8px; } .kinds { display: grid; gap: 6px; } .kinds .ui-btn { justify-content: flex-start; } .pick { display: grid; gap: 4px; }
+@media (max-width: 860px) { .app { grid-template-columns: minmax(0, 1fr); } .canvas { padding: 16px; order: 1; } .frame { padding: 16px; } .team { grid-template-columns: 1fr 1fr; gap: 8px; } .tile { padding: 12px; } .tile:nth-child(n + 5) { display: none; } .panel { order: 2; border: 0; padding: 16px; gap: 16px; position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line-press); } .kinds { grid-template-columns: 1fr 1fr; } .panel { padding: 12px 16px; gap: 8px; } .pick p, .panel h2 { display: none; } .kinds { grid-template-columns: repeat(3, minmax(0, 1fr)); } .try .kinds { grid-template-columns: 1fr 1fr; } .kinds .ui-btn { justify-content: center; padding-inline: 4px; } .kinds .ui-btn .ui-icon { display: none; } .is-none #ks { display: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="canvas"><div class="frame"><h2>Our team</h2><div class="team" id="team"></div></div></div>
+  <aside class="panel" data-ui-foot><div class="pick"><h1 id="sel" aria-live="polite"></h1><p class="ui-small ui-muted" id="hint"></p></div>
+    <button class="ui-btn ui-btn--primary ui-btn--block" id="all">Fill everything</button>
+    <section id="ks"><h2 id="kh">Fill the selected layers with</h2><div class="kinds" id="kinds" role="group" aria-labelledby="kh"></div></section>
+    <section class="try"><h2>Try</h2><div class="kinds"><button class="ui-btn" id="again"><i data-ui-icon="refresh sm"></i>Others</button><button class="ui-btn" id="long"><i data-ui-icon="maximize sm"></i>The longest</button></div></section></aside>
+</div>
+<script>
+// Invented people. The same number always gives the same person, so a row can be made again.
+const rnd = n => { let x = Math.imul(n + 7919, 0x9e3779b1); x ^= x >>> 15; x = Math.imul(x, 0x85ebca77); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae3d); return ((x ^ x >>> 16) >>> 0) / 4294967296; };
+const FIRST = 'Amelia Noah Priya Lucas Hana Omar Grace Mateo Ines Tomasz Chloe Kwame Yuki Daniel Leila Oscar Maeve Ravi Elena Jonas Aisha Hugo Freya Samuel Mei Callum Nadia Isaac Zoe Andre'.split(' '), LAST = 'Walker Nguyen Okafor Rossi Tanaka Haddad Murphy Silva Kowalski Bennett Mensah Sato Larsen Farouk Reid Costa Doyle Iyer Petrov Lindgren Hassan Marchetti Olsen Clarke Zhang Fraser Moreau Stein Barrett Lopes'.split(' ');
+const HARD = ["Zoë O’Brien-Castellanos", 'Li', 'Wilhelmina Bartholomew-Featherstonehaugh', 'José Ángel Núñez de la Vega', 'Þóra Guðmundsdóttir', "D’Arcy N’Diaye", '山田 花子', 'Null'];
+const COMPANY = ['Bright Lane Studio', 'Northgate Supplies', 'Harbour Foods', 'Pine and Post', 'Kestrel Freight', 'Marlow Dental', 'Openfield Legal', 'Tidy Desk', 'Copperline Electric', 'Westbrook Cycles', 'Juniper Travel', 'Fernhill School'], CITY = ['Melbourne', 'Sydney', 'Brisbane', 'Perth', 'Adelaide', 'Hobart', 'Canberra', 'Geelong', 'Newcastle', 'Cairns'], STREET = ['Station Street', 'Park Road', 'High Street', 'Victoria Avenue', 'Mill Lane', 'Church Street'];
+const one = (list, r) => list[Math.floor(r * list.length)], plain = s => s.normalize('NFD').replace(/[^\x20-\x7e]/g, '').toLowerCase().replace(/[^a-z ]/g, '').trim().replace(/ +/g, '.');
+const $ = s => document.querySelector(s), esc = ui.escape, N = 6, KEYS = ['photo', 'name', 'mail', 'text'], NAMES = { photo: 'faces', name: 'names', mail: 'emails', text: 'texts' }, DULL = { name: 'Name', mail: 'Email', text: 'Short text about this person goes here' };
+const TEXTS = ['Runs the front desk and knows every customer by name.', 'Looks after suppliers and stock.', 'Keeps the books, and the team calm at tax time.', 'Plans the week and drives the van on Fridays.', 'Answers the phone from 8 am.', 'Builds the website and fixes the printer.', 'New since October. Learning the workshop.', 'Writes the newsletter and takes the photos.'];
+const LONG = [HARD[2], 'Alexandria Montgomery-Vandenberghe', 'Maximiliano Fernández de Córdoba'], LTEXT = 'Has been with the company since it opened, trained half of the people on this page, and still insists on checking every delivery herself before it leaves the building.';
+let cells, sel, seed, past;
+const who = (i, s) => { const f = FIRST[(i * 7 + s * 11) % 30], l = LAST[(i * 11 + s * 7 + 3) % 30]; return `${f} ${l}`; };
+function face(n) { const r = k => rnd(n * 31 + k), skin = ['#f3d3bd', '#e5b793', '#c98f66', '#9a6442', '#6f4530'][Math.floor(r(1) * 5)], hair = ['#2b2320', '#5a3a26', '#a9713a', '#d9b26a', '#8d8d92'][Math.floor(r(2) * 5)], top = ['#4b7f9e', '#b9674a', '#5f8f63', '#7a6aa6', '#c29a3b'][Math.floor(r(3) * 5)], bg = ['#dbe7ee', '#f1e3d6', '#dfeadd', '#e6e1f0'][Math.floor(r(4) * 4)], h = Math.floor(r(5) * 3);
+  return `<svg viewBox="0 0 60 60" aria-hidden="true"><path fill="${bg}" d="M0 0h60v60H0z"/>${h === 1 ? `<path fill="${hair}" d="M14 27c0-24 32-24 32 0v18H14z"/>` : ''}<path fill="${top}" d="M8 62c0-24 44-24 44 0z"/><path fill="${skin}" d="M25 34h10v10c0 5-10 5-10 0z"/><ellipse cx="30" cy="27" rx="11" ry="13" fill="${skin}"/><path fill="${hair}" d="${h === 2 ? 'M18 24c-2-16 26-16 24 0-3-7-21-7-24 0z' : 'M18 27c-3-20 27-20 24 0-1-7-5-9-10-10-5 3-12 3-14 10z'}"/><path d="M26 32q4 4 8 0" fill="none" stroke="#3a2a22" stroke-width="1.4" stroke-linecap="round"/><circle cx="26" cy="26.500" r="1.200" fill="#3a2a22"/><circle cx="34" cy="26.500" r="1.200" fill="#3a2a22"/></svg>`; }
+const blank = '<svg viewBox="0 0 60 60" aria-hidden="true"><path fill="var(--surface-2)" d="M0 0h60v60H0z"/><path fill="none" stroke="var(--text-muted)" d="M12 12l36 36M48 12L12 48"/></svg>';
+function draw() {
+  $('#team').innerHTML = cells.map((c, i) => `<div class="tile">${KEYS.map(k => `<button class="layer is-${k}" data-i="${i}" data-k="${k}" aria-pressed="${sel.has(i + k)}" aria-label="${k === 'photo' ? `Photo ${i + 1}${c.photo ? ', filled' : ', empty'}` : esc(c[k] || DULL[k])}">${k === 'photo' ? (c.photo ? face(c.photo) : blank) : esc(c[k] || DULL[k])}</button>`).join('')}</div>`).join(''); panel();
+}
+function kinds() { return [...new Set([...sel].map(x => x.slice(1)))]; }
+function panel() {
+  const ks = kinds(), one = ks.length === 1; $('.panel').classList.toggle('is-none', !sel.size); $('#sel').textContent = !sel.size ? 'Nothing selected' : one ? `${sel.size} ${sel.size === 1 ? NAMES[ks[0]].slice(0, -1) + ' layer' : NAMES[ks[0]].replace('faces', 'photo').replace(/s$/, '') + ' layers'}` : `${sel.size} layers`; $('#hint').textContent = sel.size ? 'Press one again to take only that one.' : 'Press a layer. All like it are selected too.';
+  document.querySelectorAll('#kinds .ui-btn').forEach(b => { const fits = sel.size && (b.dataset.k === 'photo') === ks.includes('photo') && (one || b.dataset.k !== 'photo'); b.disabled = !fits; }); $('#again').disabled = $('#long').disabled = !cells.some(c => KEYS.some(k => c[k]));
+}
+function change(label, fn) { past = JSON.stringify(cells); const keep = past; fn(); refill(); ui.toast(label, { action: 'Undo', onAction() { cells = JSON.parse(keep); refill(); } }); }
+function refill() { document.querySelectorAll('.layer').forEach(b => { const v = cells[+b.dataset.i][b.dataset.k], k = b.dataset.k; if (k === 'photo') { b.innerHTML = v ? face(v) : blank; b.setAttribute('aria-label', `Photo ${+b.dataset.i + 1}${v ? ', filled' : ', empty'}`); } else { b.textContent = v || DULL[k]; b.setAttribute('aria-label', v || DULL[k]); } }); panel(); }
+const make = (as, i) => as === 'photo' ? i * 13 + seed * 17 + 1 : as === 'name' ? who(i, seed) : as === 'mail' ? plain(who(i, seed)) + '@mail.example' : as === 'company' ? COMPANY[(i * 5 + seed) % 12] : as === 'city' ? CITY[(i * 3 + seed) % 10] : TEXTS[(i * 3 + seed) % 8];
+const put = as => sel.forEach(x => { const i = +x[0], k = x.slice(1); cells[i][k] = make(as, i); cells[i]['as' + k] = as; });
+$('#kinds').innerHTML = [['name', 'Names', 'user'], ['photo', 'Faces', 'smile'], ['mail', 'Emails', 'mail'], ['company', 'Companies', 'building'], ['city', 'Cities', 'map-pin'], ['text', 'Short texts', 'list']].map(([k, t, i]) => `<button class="ui-btn" data-k="${k}">${ui.icon(i, 'sm')}${t}</button>`).join('');
+$('#kinds').onclick = e => { const b = e.target.closest('[data-k]'); if (b) change(`${sel.size} filled with ${b.textContent.toLowerCase()}`, () => put(b.dataset.k)); };
+$('#all').onclick = () => { change('Everything filled by layer name', () => cells.forEach((c, i) => KEYS.forEach(k => { c[k] = make(k, i); c['as' + k] = k; }))); };
+$('#again').onclick = () => change('Filled with others', () => { seed++; cells.forEach((c, i) => KEYS.forEach(k => { if (c[k]) c[k] = make(c['as' + k], i); })); });
+$('#long').onclick = () => change('Filled with the longest', () => cells.forEach((c, i) => { if (c.name) c.name = LONG[i % 3]; if (c.mail) c.mail = plain(LONG[i % 3]) + '@mail.example'; if (c.text) c.text = LTEXT; }));
+const like = k => { sel = new Set(cells.map((_, i) => i + k)); };
+$('#team').onclick = e => { const b = e.target.closest('.layer'); if (!b) return; const id = b.dataset.i + b.dataset.k; if (e.shiftKey) sel.has(id) ? sel.delete(id) : sel.add(id); else if (sel.has(id) && sel.size > 1) sel = new Set([id]); else if (sel.has(id)) sel.clear(); else like(b.dataset.k); document.querySelectorAll('.layer').forEach(l => l.setAttribute('aria-pressed', sel.has(l.dataset.i + l.dataset.k))); panel(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel.size) { sel.clear(); document.querySelectorAll('.layer').forEach(l => l.setAttribute('aria-pressed', 'false')); panel(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; seed = 1; cells = [...Array(N)].map(() => ({})); sel = new Set(); const all = () => cells.forEach((c, i) => KEYS.forEach(k => { c[k] = make(k, i); c['as' + k] = k; })); if (s === 'default') { cells.forEach((c, i) => { c.photo = make('photo', i); c.asphoto = 'photo'; }); like('name'); } if (s === 'filled') all(); if (s === 'longest') { all(); cells.forEach((c, i) => { c.name = LONG[i % 3]; c.mail = plain(LONG[i % 3]) + '@mail.example'; c.text = LTEXT; }); } draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appliance status with progress ring</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.one { max-width: 860px; margin-inline: auto; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 56px; align-items: center; min-height: min(640px, 100vh); }
+  .ring { position: relative; width: 100%; max-width: 340px; aspect-ratio: 1; margin-inline: auto; }
+  .ring > svg { width: 100%; height: 100%; rotate: -90deg; } .ring circle { fill: none; stroke-width: 14; } .ring .rest { stroke: var(--surface-2); } .ring .run { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .5s var(--ease-out); }
+  .ring[data-s="paused"] .run, .ring[data-s="lost"] .run { stroke: var(--text-muted); } .ring[data-s="fault"] .run { stroke: var(--bad); } .ring[data-s="done"] .run { stroke: var(--good); } .ring[data-s="off"] .run { visibility: hidden; }
+  .mid { position: absolute; inset: 15%; display: grid; place-content: center; justify-items: center; text-align: center; gap: 4px; } .mid b { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .mid b.is-words { font-size: 30px; line-height: 36px; } .mid span { font-size: var(--fs-16); color: var(--text-muted); }
+  .side { display: grid; gap: 20px; min-width: 0; } .side h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .side p { margin: 4px 0 0; font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .side .ui-row { flex-wrap: wrap; } .side .bad { color: var(--bad); font-weight: var(--fw-strong); }
+  .facts { border-top: 1px solid var(--line); }
+  @media (max-width: 760px) { .one { grid-template-columns: minmax(0, 1fr); gap: 24px; min-height: 0; } .ring { max-width: 270px; } .side { text-align: center; } .facts { text-align: left; } .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .acts .ui-btn { min-width: 0; } .acts .ui-btn:only-child, .acts .is-wide { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><section class="one" aria-label="Washing machine">
+  <div class="ring" id="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="rest" cx="100" cy="100" r="91"/><circle class="run" id="run" cx="100" cy="100" r="91" pathLength="100" stroke-dasharray="100"/></svg><div class="mid"><b id="big"></b><span id="under"></span></div></div>
+  <div class="side"><div><h1>Washing machine</h1><p id="say" role="status"></p></div>
+    <div class="ui-field" id="pick" hidden><label class="ui-label" for="prog">Program</label><span class="ui-select"><select id="prog"></select></span></div>
+    <div class="ui-row acts" id="acts"></div>
+    <dl class="ui-dl ui-dl--rows facts" id="facts"></dl></div>
+</section></main>
+<dialog class="ui-dialog ui-dialog--sm" id="stop"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Stop this wash?</h2></div><div class="ui-dialog__body"><p>The water is pumped out, which takes 2 minutes. The clothes stay wet and may still have soap in them.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep washing</button><button class="ui-btn ui-btn--danger" data-ui-close="stop">Stop the wash</button></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const clock = (m) => { m = ((Math.round(m) % 1440) + 1440) % 1440; return m === 0 ? 'midnight' : `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+  const span = (m) => { const h = Math.floor(m / 60), r = Math.round(m % 60); return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; };
+
+  const PROGS = [['Cottons 40°', 142], ['Everyday 30°', 75], ['Quick 30°', 30], ['Wool, cold', 48], ['Towels 60°', 165]];
+  let now = 1152, prog = 0, left = 42, total = 142, mode = { paused: 'paused', finished: 'done', 'needs-help': 'fault', 'not-connected': 'lost', off: 'off', 'remote-start-off': 'locked' }[S] || 'run', doneAt = 1149, until = null;
+  if (mode === 'off' || mode === 'locked') { left = 0; prog = 1; } if (mode === 'fault') left = 18;
+  const stage = () => left > total * .55 ? 'Washing' : left > total * .14 ? 'Rinsing' : 'Spinning', name = () => PROGS[prog][0];
+  $('prog').innerHTML = PROGS.map((p, i) => `<option value="${i}" ${i === prog ? 'selected' : ''}>${p[0]}, ${span(p[1])}</option>`).join('');
+  const b = (act, text, kind = '') => `<button class="ui-btn ui-btn--lg ${kind}" data-act="${act}">${text}</button>`, P = 'ui-btn--primary';
+  function draw(focus) {
+    const V = {
+      run: ['', `${left} min`, `Ready at ${clock(now + left)}`, left > 60 ? `${stage()}. You can add something you forgot until ${clock(now + left - 60)}.` : `${stage()}. The door opens when it is finished.`, b('pause', 'Pause') + b('stop', 'Stop')],
+      paused: ['', `${left} min`, 'still to go', until ? 'Paused. The door is open: add what you forgot, close it and go on.' : 'Paused. Nothing happens until you go on.', b('go', 'Go on', P) + b('stop', 'Stop')],
+      done: [' is-words', 'Ready', `since ${clock(doneAt)}`, 'The wash is finished. Take it out soon so it does not crease.', b('empty', 'I took it out', P) + b('fresh', 'Keep it turning')],
+      fault: [' is-words', 'Stopped', `${left} min to go`, '<span class="bad">The water does not drain.</span> Clean the filter behind the small door at the bottom, then try again.', b('retry', 'Try again', P) + b('stop', 'Stop')],
+      lost: [' is-words', 'No connection', 'since 6:50 pm', 'It was washing then, and should be ready at about 7:54 pm. It goes on by itself.', b('again', 'Look again', P)],
+      off: [' is-words', span(PROGS[prog][1]), `Ready at ${clock(now + PROGS[prog][1])}`, 'Off. Loaded and closed, ready to start.', b('start', 'Start', P)],
+      locked: [' is-words', 'Off', '', 'Press “Remote start” on the machine first. Then you can start it from here.', b('again2', 'I pressed it', P)] }[mode];
+    $('ring').dataset.s = mode === 'locked' ? 'off' : mode; $('big').className = V[0].trim(); $('big').textContent = V[1]; $('under').textContent = V[2]; $('say').innerHTML = V[3]; $('acts').innerHTML = V[4];
+    $('run').style.strokeDashoffset = mode === 'done' ? 0 : 100 - Math.max(2, (1 - left / total) * 100);
+    $('pick').hidden = mode !== 'off'; $('facts').hidden = mode === 'off' || mode === 'locked' || mode === 'lost'; $('facts').innerHTML = `<div><dt>Program</dt><dd>${name()}</dd></div><div><dt>Started</dt><dd>${clock(mode === 'done' ? doneAt - total : now + left - total)}</dd></div>`;
+    if (focus) { $('acts').firstElementChild?.focus({ preventScroll: true }); ui.settle($('acts')); }
+  }
+  const ACT = { pause() { mode = 'paused'; until = left > 60; }, go() { mode = 'run'; until = null; }, retry() { mode = 'run'; }, again() { ui.toast('Still no connection. Is the Wi-Fi on?'); }, again2() { mode = 'off'; }, start() { total = left = PROGS[prog][1]; mode = 'run'; }, empty() { mode = 'off'; }, fresh() { ui.toast('It turns the clothes now and then until 8:15 pm'); } };
+  $('acts').addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return; if (a === 'stop') return ui.open('stop'); ACT[a](); if (!['again', 'fresh'].includes(a)) draw(true); });
+  $('stop').addEventListener('close', () => { if ($('stop').returnValue === 'stop') { mode = 'off'; draw(true); ui.toast('Stopped. The door opens in 2 minutes'); } });
+  $('prog').addEventListener('change', (e) => { prog = +e.target.value; draw(); });
+  setInterval(() => { now++; if (mode === 'run' && --left <= 0) { mode = 'done'; doneAt = now; } draw(); }, 60000);
+  draw();
+});
+</script>
+</body>
+</html>

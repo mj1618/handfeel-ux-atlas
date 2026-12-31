@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheapest start time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } [hidden] { display: none !important; }
+main { max-width: 1080px; margin: 0 auto; padding: 40px 32px 48px; display: grid; gap: 32px; } main > * { min-width: 0; }
+.example { font-size: var(--fs-12); color: var(--text-muted); }
+@media (max-width: 860px) { main { padding: 20px 16px 32px; gap: 24px; } }
+main { max-width: 720px; } .pick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .pick .ui-choice { padding: 12px; } .pick .ui-choice__text { display: grid; } .q { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; } .q .ui-field { flex: 1 1 200px; } h1 { font-size: var(--fs-20); }
+.ans { display: grid; gap: 4px; } .ans b { font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; } .ans span { font-size: var(--fs-16); color: var(--text-muted); } .ans span strong { color: var(--text); }
+.strip { display: grid; gap: 6px; } .hrs { display: flex; align-items: flex-end; height: 96px; gap: 2px; border-bottom: 1px solid var(--line-field); position: relative; } .hrs i { flex: 1 1 0; min-width: 0; background: color-mix(in oklab, var(--text-muted) 35%, var(--surface)); border-radius: 2px 2px 0 0; } .hrs i.is-run { background: var(--good); } .hrs i.is-late { background: none; border: 1px solid var(--line-press); border-bottom: 0; } .ax { position: relative; height: 18px; font-size: var(--fs-12); color: var(--text-muted); } .ax span { position: absolute; translate: -50% 0; white-space: nowrap; } .ax span.is-first { translate: 0 0; } .ax span.is-last { translate: -100% 0; }
+.go { display: flex; flex-wrap: wrap; gap: 8px; } .other { list-style: none; padding: 0; border-top: 1px solid var(--line); } .other li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); } .set { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+@media (max-width: 640px) { .pick { grid-template-columns: 1fr 1fr; } .ans b { font-size: 32px; line-height: 38px; } .go .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>When should it run?</h1>
+  <div class="pick" role="radiogroup" aria-label="Device" id="pick"></div>
+  <div class="q"><div class="ui-field"><label class="ui-label" for="by">Done by</label><span class="ui-select"><select id="by"></select></span></div><label class="ui-choice" id="splitw"><input class="ui-switch" type="checkbox" role="switch" id="split"><span>May stop and start again</span></label></div>
+  <section class="ans" aria-live="polite" id="ans"></section>
+  <div class="strip"><div class="hrs" id="hrs" role="img"></div><div class="ax" id="ax" aria-hidden="true"></div></div>
+  <div id="act"></div>
+  <ul class="other" id="other"></ul>
+</main>
+<script>
+// One invented house for all options: 6.6 kW of panels, a 10 kWh battery, prices by the hour. Worked out in steps of 10 minutes for 2026.
+const H = (() => {
+  const rnd = n => { let x = Math.imul(n + 7919, 0x9e3779b1); x ^= x >>> 15; x = Math.imul(x, 0x85ebca77); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae3d); return ((x ^ x >>> 16) >>> 0) / 4294967296; };
+  const DAYS = 363, PER = 144, N = DAYS * PER, TODAY = 361, NOW = TODAY * PER + 97, CAP = 10;
+  const BASE = [19, 17, 15, 14, 15, 18, 26, 31, 27, 19, 12, 9, 8, 8, 9, 13, 22, 38, 46, 44, 36, 29, 25, 22];
+  const CARBON = [610, 600, 595, 590, 600, 610, 560, 430, 300, 210, 160, 130, 120, 125, 150, 220, 340, 510, 640, 680, 670, 650, 635, 620];
+  const price = (d, h) => Math.round(BASE[h] * (.88 + rnd(d * 3) * .24) + (rnd(d * 31 + h) - .5) * 2.4), carbon = (d, h) => Math.round(CARBON[h] * (.92 + rnd(d * 5 + 1) * .16) / 5) * 5, SELL = 5;
+  const DEV = ['Electric car', 'Heating and cooling', 'Hot water', 'Washing machine and dryer', 'Fridge and freezer', 'Dishwasher', 'Computers and TV', 'Not measured'];
+  const f = () => new Float32Array(N), made = f(), used = f(), direct = f(), stored = f(), sold = f(), batt = f(), bought = f(), cost = f(), would = f(), soc = f(), dev = DEV.map(f);
+  let level = 3;
+  for (let i = 0; i < N; i++) {
+    const d = Math.floor(i / PER), t = (i % PER + .5) / 6, s = Math.cos(2 * Math.PI * (d - 5) / 365), len = 12 + 2.6 * s, up = 12.9 - len / 2, wd = (d + 4) % 7;
+    const sky = d >= TODAY ? .93 : .3 + .7 * Math.sqrt(rnd(d * 7 + 2)), puff = sky > .85 ? 1 - .06 * rnd(i) : 1 - .5 * rnd(Math.floor(i / 3));
+    const a = (t - up) / len, sun = a > 0 && a < 1 ? Math.pow(Math.sin(Math.PI * a), 1.3) * (4.5 + 1.1 * s) * sky * puff : 0, warm = .5 + .8 * rnd(d * 13);
+    const on = (x, y) => t >= x && t < y, k = [
+      d % 3 === 1 && on(1, 4) ? 3.6 : 0,
+      s > .3 ? (on(14, 21) ? 1.1 * s * warm : 0) : s < -.2 ? (on(6, 9) || on(16, 22) ? 1.5 * -s * warm : 0) : 0,
+      on(11, 13.5) ? 1 - .25 * s : 0,
+      d % 2 && on(10, 11.5) ? 1.3 : 0,
+      .07 + .03 * rnd(Math.floor(i / 4)),
+      rnd(d * 17) > .2 && on(20.5, 21.8) ? .85 : 0,
+      wd < 5 && on(9, 17) ? .16 : on(18, 23) ? .19 : .02,
+      .21 + (on(17, 22) ? .42 + .5 * rnd(Math.floor(i / 2)) : on(6.5, 8.5) ? .38 : 0) + .05 * rnd(i + 3)];
+    let u = 0; k.forEach((v, n) => { dev[n][i] = v / 6; u += v / 6; });
+    const m = sun / 6, home = u - k[0] / 6, now = Math.min(m, u), left = m - now, put = Math.min(left, CAP - level, 4 / 6), need = u - now, take = Math.min(Math.max(0, home - Math.min(m, home)), Math.max(0, level - 1), 4 / 6);
+    level += put - take; const p = price(d, Math.floor(t)) / 100;
+    made[i] = m; used[i] = u; direct[i] = now; stored[i] = put; sold[i] = left - put; batt[i] = take; bought[i] = Math.max(0, need - take); soc[i] = level; cost[i] = bought[i] * p - sold[i] * SELL / 100; would[i] = u * p;
+  }
+  const add = (arr, a, b) => { let s = 0; for (let i = a; i < b; i++) s += arr[i]; return s; };
+  const sum = (a, b) => { const o = { made: add(made, a, b), used: add(used, a, b), direct: add(direct, a, b), stored: add(stored, a, b), sold: add(sold, a, b), batt: add(batt, a, b), bought: add(bought, a, b), cost: add(cost, a, b), would: add(would, a, b) }; o.earned = o.sold * SELL / 100; o.paid = o.cost + o.earned; o.saved = o.would - o.cost; o.own = o.used ? 1 - o.bought / o.used : 0; return o; };
+  const day0 = ui.date.parse('2026-01-01') || new Date(2026, 0, 1);
+  return { DAYS, PER, N, TODAY, NOW, CAP, SELL, DEV, price, carbon, dev, soc, add, sum, date: d => ui.date.addDays(day0, d), at: i => ({ made: made[i] * 6, used: used[i] * 6, direct: direct[i] * 6, stored: stored[i] * 6, sold: sold[i] * 6, batt: batt[i] * 6, bought: bought[i] * 6, soc: soc[i] / CAP }) };
+})();
+const kwh = v => (v >= 1000 ? Math.round(v).toLocaleString('en-AU') : v >= 100 ? Math.round(v) : v.toFixed(1)) + ' kWh', kw = v => v.toFixed(1) + ' kW', pct = v => Math.round(v * 100) + '%', cents = v => v + 'c';
+const clock = h => { h = ((h % 24) + 24) % 24; const m = Math.round(h % 1 * 60), k = Math.floor(h); return !m && k === 0 ? 'midnight' : !m && k === 12 ? 'noon' : (k % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (k < 12 ? ' am' : ' pm'); };
+const T = H.TODAY, HOUR = Math.floor(H.NOW % H.PER / 6), MIN = 10, avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+const WORDS = { cheap: 'Cheap', mid: 'Normal', dear: 'Dear' }, level = (v, all) => { const m = avg(all); return v <= m * .73 ? 'cheap' : v >= m * 1.34 ? 'dear' : 'mid'; };
+const $ = s => document.querySelector(s), DEVS = [{ id: 'dish', n: 'Dishwasher', h: 2, k: 1.1 }, { id: 'wash', n: 'Washing machine', h: 2, k: .9 }, { id: 'dry', n: 'Dryer', h: 3, k: 2.4 }, { id: 'car', n: 'Electric car', h: 6, k: 21.6, split: true }];
+let dev = 'dish', by = 31, set = null; // hours are counted from midnight today, so 31 is 7 am tomorrow
+const st = () => ui.state, now = () => (st() === 'now-is-best' ? 12 : HOUR) + MIN / 60, X = () => DEVS.find(d => d.id === dev), last = () => st() === 'no-tomorrow' ? 24 : 48;
+const P = h => H.price(T + Math.floor(h / 24), h % 24), day = h => h < 18 ? 'today' : h < 29 ? 'tonight' : 'tomorrow', when = h => h === 24 ? 'midnight' : `${clock(h)} ${day(h)}`;
+function cost(s, d) { let c = 0, t = s, end = s + d.h; while (t < end - 1e-6) { const e = Math.min(end, Math.floor(t + 1e-6) + 1); c += (e - t) * d.k / d.h * P(Math.floor(t + 1e-6)); t = e; } return c / 100; }
+function plan() {
+  const d = X(), n = now(), lim = Math.min(by, last()), out = { d, n, lim, nowCost: cost(n, d) }; if (n + d.h > lim + 1e-6) return { ...out, none: true };
+  if (d.split && $('#split').checked) { const hs = []; for (let h = Math.ceil(n); h < lim; h++) hs.push(h); if (hs.length < d.h) return { ...out, none: true }; const run = hs.sort((a, b) => P(a) - P(b) || a - b).slice(0, d.h).sort((a, b) => a - b); return { ...out, run, s: run[0], c: run.reduce((x, h) => x + d.k / d.h * P(h), 0) / 100 }; }
+  let best = { s: n, c: out.nowCost }; for (let h = Math.ceil(n); h + d.h <= lim; h++) { const c = cost(h, d); if (c < best.c - .004) best = { s: h, c }; } return { ...out, ...best, run: [...Array(Math.ceil(d.h))].map((_, k) => Math.floor(best.s) + k) };
+}
+function pickers() { $('#pick').innerHTML = DEVS.map(d => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="d" value="${d.id}" ${d.id === dev ? 'checked' : ''}><span class="ui-choice__text"><b>${d.n}</b><span class="ui-small ui-muted">${d.h} hours</span></span></label>`).join('');
+  const a = Math.ceil(now()) + 1, opts = []; for (let h = a; h <= last(); h++) if (h < 24 ? h % 2 === 0 || h === by : h % 1 === 0 && (h >= 29 || h === 24)) opts.push(h); if (!opts.includes(by)) by = opts.at(-1); $('#by').innerHTML = opts.map(h => `<option value="${h}" ${h === by ? 'selected' : ''}>${h === 24 ? 'Today, midnight' : `${h < 24 ? 'Today' : 'Tomorrow'}, ${clock(h)}`}</option>`).join(''); }
+function draw() {
+  const p = plan(), { d, n } = p, isNow = p.s === n, save = p.nowCost - p.c, runs = p.run && p.run.filter((h, k) => !k || h !== p.run[k - 1] + 1).map(a => { let b = a; while (p.run.includes(b)) b++; return [a, b]; });
+  $('#splitw').hidden = !d.split;
+  $('#ans').innerHTML = p.none ? `<b>Not enough time</b><span>${d.n} needs ${d.h} hours. Choose a later time.</span>` : isNow ? `<b>Start now</b><span>It does not get cheaper before ${when(p.lim)}. This run costs <strong>${ui.money(p.c)}</strong>.</span>` : `<b>${runs.length > 1 ? `Run it ${runs.map(([a, b]) => `${clock(a)} to ${clock(b)}`).join(', and ')}` : `Start at ${when(p.s)}`}</b><span>Costs <strong>${ui.money(p.c)}</strong> instead of ${ui.money(p.nowCost)} now. Done at ${clock(runs.at(-1)[1])}.</span>`;
+  const a = Math.floor(n), z = Math.min(last(), Math.max(by, a + 12)), hs = []; for (let h = a; h < z; h++) hs.push(h); const mx = Math.max(...hs.map(P)); $('#hrs').innerHTML = hs.map(h => `<i class="${p.run?.includes(h) ? 'is-run' : h >= p.lim ? 'is-late' : ''}" style="height:${P(h) / mx * 100}%"></i>`).join(''); $('#hrs').setAttribute('aria-label', `Prices from now until ${when(z)}, with the chosen hours marked`);
+  $('#ax').innerHTML = `<span class="is-first" style="left:0">Now</span>` + hs.filter(h => h % 6 === 0 && h - a > 2 && z - h > 1).map(h => `<span style="left:${(h - a) / hs.length * 100}%">${h % 24 ? clock(h) : 'Midnight'}</span>`).join('');
+  if (st() === 'no-tomorrow') $('#ax').innerHTML += '<span class="is-last" style="left:100%">Midnight</span>';
+  $('#act').innerHTML = p.none ? '' : set ? `<div class="set"><span class="ui-badge ui-badge--good">Planned</span><span>${d.n} starts by itself at ${when(set)}.</span><button class="ui-btn ui-btn--sm" id="undo">Cancel</button></div>` : `<div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="do">${isNow ? 'Start now' : `Start by itself at ${clock(p.s)}`}</button>${isNow ? '' : '<button class="ui-btn ui-btn--lg" id="remind">Remind me instead</button>'}</div>`;
+  const alt = []; if (!p.none && !isNow) { alt.push(['Now', p.nowCost]); const late = p.lim - d.h; if (late > p.s && !p.d.split) alt.push([`As late as possible, ${when(late)}`, cost(late, d)]); if (p.lim < 34 && last() === 48) { let b = null; for (let h = 24; h <= 48 - d.h; h++) { const c = cost(h, d); if (!b || c < b[1]) b = [h, c]; } if (b[1] < p.c - .004) alt.push([`If it can wait: ${when(b[0])}`, b[1]]); } }
+  $('#other').innerHTML = (st() === 'no-tomorrow' ? '<li><span class="ui-muted">Tomorrow’s prices come at about 5 pm. It may get cheaper then.</span></li>' : '') + alt.map(([t, c]) => `<li><span>${t}</span><span class="ui-num">${ui.money(c)}</span></li>`).join(''); $('#other').hidden = !$('#other').innerHTML;
+  $('#undo')?.addEventListener('click', () => { set = null; draw(); $('#do').focus(); }); $('#do')?.addEventListener('click', () => { set = p.s; draw(); if (isNow) { $('.set span + span').textContent = `${d.n} is running. Done at ${clock(Math.round((p.s + d.h) * 6) / 6)}.`; $('.set .ui-badge').textContent = 'Started'; } ui.settle($('#act')); $('#undo').focus(); }); $('#remind')?.addEventListener('click', () => ui.toast(`You get a message at ${clock(p.s - 1 / 12)}`));
+}
+$('#pick').onchange = e => { dev = e.target.value; set = null; draw(); }; $('#by').onchange = e => { by = +e.target.value; set = null; draw(); }; $('#split').onchange = () => { set = null; draw(); };
+document.addEventListener('ui:state', () => { const s = st(); dev = s === 'car' ? 'car' : 'dish'; by = s === 'now-is-best' ? 20 : s === 'no-tomorrow' ? 24 : s === 'no-time' ? 18 : 31; set = null; $('#split').checked = s === 'car'; if (s === 'no-time') dev = 'dry'; pickers(); if (s === 'planned') set = plan().s; draw(); });
+</script>
+</body>
+</html>

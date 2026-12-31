@@ -82,3 +82,4 @@ One column. Run and number stand in the head of the cell, adding is one button b
 - [SQL editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/sql-editor.md): Write a query, see the rows under it, and look at any change before it happens.
 - [Code editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/code-editor.md): A script in your product, with suggestions, marked problems and a safe test run beside it.
 - [Script that changes the open document](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/script-for-the-open-document.md): A few lines of code change the document beside them. Every change is listed before it is made.
+- Alternative to [Shared coding room](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-sharing/shared-coding-room.md) in Share code with others: Two people type in one file, talk, and see the same result when either presses Run.

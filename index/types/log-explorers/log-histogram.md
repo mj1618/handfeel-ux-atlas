@@ -88,6 +88,7 @@ The bars keep the full width with fewer labels. A tap chooses a minute, and hand
 - [Line chart with range zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/zoom-into-a-stretch.md) in Line charts and trends: A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
 - [Annotated line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/with-what-happened.md) in Line charts and trends: Notes above the line mark what happened; press one to compare before and after.
 - Alternative to [Log patterns: alike lines counted together](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/alike-lines-counted.md): Lines that differ only in a number or name become one row with a count. New patterns stand on top.
+- Alternative to [Database load over the day](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-profiling/database-load-over-the-day.md) in Find what makes it slow: A hill above the line shows when the database could not keep up. Drag over it to see why.
 
 ## Tested by agents, not by people
 

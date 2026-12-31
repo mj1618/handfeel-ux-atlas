@@ -88,6 +88,7 @@ Name and duration on one line, the bar under it over the full width. The details
 - [What failures have in common](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/failure-comparison.md): Choose the bad requests, and see which facts they share that the others do not.
 - Alternative to [Trace tree with step details](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/trace-tree.md) in AI run traces: All steps as a tree on the left. Choose one to read what went in, what came out and what it cost.
 - Alternative to [Trace waterfall for an AI run](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-run-traces/trace-waterfall.md) in AI run traces: Each step is a bar on one time axis, so waiting and overlap are visible at once.
+- Alternative to [Performance recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-profiling/performance-recording.md) in Find what makes it slow: Loading and computing in lanes over time. Zoom in on the red block to see what it does.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-person stock count</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.late { color: var(--bad); font-weight: var(--fw-medium); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.plainlist { list-style: none; margin: 0; padding: 0; }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 760px; }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) 170px 150px; gap: 2px var(--sp-5); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); min-height: 72px; } .items li:last-child { border-bottom: 1px solid var(--line); }
+.item b { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .ans { display: flex; gap: 6px; align-items: center; } .ans .ui-icon { flex: none; } .ans.is-ok .ui-icon { color: var(--good); } .item .ui-error { margin: 0; }
+.sig { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: var(--sp-4); } .end { display: grid; gap: var(--sp-4); max-width: 520px; } .end[hidden] { display: none; }
+@media (max-width: 640px) { .item { grid-template-columns: minmax(0, 1fr) 140px; } .item .ans { grid-column: 1 / -1; } .item .ans:empty { display: none; } .end .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 class="h1" id="h" tabindex="-1"></h1><p class="p ui-muted" id="lead"></p></header>
+  <progress class="ui-progress" id="bar" max="6" value="0" aria-label="Medicines counted"></progress>
+  <ul class="plainlist items" id="items"></ul>
+  <section class="end" id="end" hidden><h2 class="h2" id="end-h">Both sign</h2><p class="p" id="end-p"></p><div id="sig"></div><div><button class="ui-btn ui-btn--primary" id="ok">Sign the count</button></div></section>
+  <p class="quiet">Example data. Any 4 digits work as a PIN here.</p>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, days = (a, b) => Math.round((b - a) / 864e5), day = (iso) => D.fromIso(iso), short = (d) => D.text(d, false);
+// Ward 3, invented. You are Priya Nair. b is what the register says is in the cabinet.
+const ME = 'Priya Nair', TEAM = ['Tom Becker', 'Aisha Rahman', 'Lena Fischer'];
+const DRUGS = [{ id: 'mor', name: 'Morphine 10 mg', unit: 'ampoule', mg: 10, b: 14 }, { id: 'oxy', name: 'Oxycodone 5 mg', unit: 'tablet', mg: 5, b: 23 }, { id: 'oxs', name: 'Oxycodone 10 mg slow release', unit: 'tablet', mg: 10, b: 40 }, { id: 'fen', name: 'Fentanyl 25 micrograms an hour', unit: 'patch', many: 'patches', b: 6 }, { id: 'hyd', name: 'Hydromorphone 2 mg', unit: 'tablet', mg: 2, b: 18 }, { id: 'mid', name: 'Midazolam 5 mg', unit: 'ampoule', mg: 5, b: 9 }];
+const amt = (d, n) => plural(n, d.unit, d.many);
+const witness = (id = 'w') => `<div class="sig"><div class="ui-field"><label class="ui-label" for="${id}">Witness</label><span class="ui-select"><select id="${id}"><option value="">Choose a colleague</option>${TEAM.map((t) => `<option>${t}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="${id}p">Witness’s PIN</label><input class="ui-input" id="${id}p" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div></div><p class="ui-error" id="${id}e" role="alert" hidden></p>`;
+function signed(id = 'w') { const w = document.getElementById(id), p = document.getElementById(id + 'p'), e = document.getElementById(id + 'e'), bad = !w.value ? 'Choose who watched' : !/^\d{4}$/.test(p.value) ? 'The witness types their own 4 digits' : ''; e.hidden = !bad; e.textContent = bad; if (bad) { (w.value ? p : w).focus(); return ''; } return w.value; }
+const REAL = { mor: 13, oxy: 23, oxs: 40, fen: 6, hyd: 18, mid: 9 }; let isSigned = '';
+DRUGS.forEach((d) => { d.tries = 0; d.got = ''; d.ok = false; d.off = false; });
+const S = ui.state, fill = (d, n) => { d.got = String(n); d.ok = n === d.b; };
+if (S === 'count-again') { fill(DRUGS[0], 13); DRUGS[0].tries = 1; } if (['difference', 'ready-to-sign', 'signed'].includes(S)) DRUGS.forEach((d) => fill(d, S === 'difference' ? REAL[d.id] : d.b)); if (S === 'difference') Object.assign(DRUGS[0], { tries: 2, off: true });
+if (S === 'signed') isSigned = 'Tom Becker';
+$('#items').innerHTML = DRUGS.map((d) => `<li class="item" data-id="${d.id}"><label for="n-${d.id}"><b>${d.name}</b></label><div class="ui-control"><input class="ui-input ui-input--num" id="n-${d.id}" inputmode="numeric" autocomplete="off" value="${d.got}"><span class="ui-control__affix">${d.many || d.unit + 's'}</span></div><div class="ans" aria-live="polite"></div></li>`).join('');
+$('#sig').innerHTML = witness();
+function state() {
+  const done = DRUGS.filter((d) => d.ok || d.off), off = DRUGS.filter((d) => d.off), all = done.length === 6;
+  DRUGS.forEach((d) => { const r = $(`[data-id="${d.id}"]`), a = $('.ans', r), t = d.ok ? `${ui.icon('check')}Right` : d.off ? `<span><span class="late">${d.got < d.b ? `${d.b - d.got} missing` : `${d.got - d.b} too many`}</span><br><span class="ui-small ui-muted">Register says ${d.b}</span></span>` : d.tries ? '<span class="late">Count again</span>' : ''; a.classList.toggle('is-ok', d.ok); if (a.innerHTML !== t) a.innerHTML = t; $('input', r).readOnly = d.off || !!isSigned; $('input', r).setAttribute('aria-invalid', !d.ok && !!d.tries); });
+  $('#bar').value = done.length; $('#bar').hidden = all; $('#h').textContent = isSigned ? 'The 2:00 pm count is signed' : off.length ? `${amt(off[0], Math.abs(off[0].b - off[0].got))} of ${off[0].name} ${off[0].got < off[0].b ? 'missing' : 'too many'}` : all ? 'Everything is there' : 'Count the cabinet together';
+  $('#lead').textContent = isSigned ? `By ${ME} and ${isSigned}. Next count at 9:00 pm.` : all ? (off.length ? 'You both counted twice. Sign, and it goes to the nurse in charge.' : 'Now you both sign.') : `One counts, one watches. ${done.length} of 6 done.`;
+  $('#end').hidden = !all || !!isSigned; $('#end-p').textContent = `${ME} counted. Who watched?`; $('#ok').textContent = off.length ? 'Sign and report the difference' : 'Sign the count';
+}
+function check(inp) { const d = DRUGS.find((x) => x.id === inp.closest('.item').dataset.id), v = inp.value.trim(); if (v === d.got || d.off) return; d.got = v; if (!/^\d+$/.test(v)) { d.ok = false; d.tries = 0; return state(); } d.ok = +v === d.b; if (!d.ok) { d.tries++; if (d.tries > 1) d.off = true; } else d.tries = 0; d.got = d.ok ? v : d.off ? +v : null; state(); }
+$('#items').addEventListener('focusout', (e) => { if (e.target.matches('input') && e.target.value.trim()) check(e.target); });
+$('#items').addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; const inp = e.target, d = DRUGS.find((x) => x.id === inp.closest('.item').dataset.id); if (!inp.value.trim()) return; check(inp); if (!d.ok && !d.off) return inp.select(); const next = DRUGS.find((x) => !x.ok && !x.off); (next ? $(`#n-${next.id}`) : $('#w')).focus(); });
+$('#ok').onclick = () => { const w = signed(); if (!w) return; isSigned = w; const off = DRUGS.some((d) => d.off); state(); $('#h').focus(); ui.toast(off ? 'Signed. The nurse in charge has been told' : 'Count signed', { kind: off ? 'warn' : 'good' }); };
+state(); if (S === 'default') addEventListener('load', () => { if (innerWidth > 640) $('#n-mor').focus({ preventScroll: true }); });
+</script>
+</body>
+</html>

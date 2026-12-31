@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine-tuning in guided steps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 28px 32px 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+  h1:focus { outline: none; }
+  .lead { margin: 4px 0 20px; color: var(--text-muted); }
+  .foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line); }
+  .foot p { margin: 0; color: var(--text-muted); min-width: 0; }
+  .page { max-width: 760px; }
+  .ui-steps { margin: 0 0 28px; }
+  h2 { font-size: var(--fs-16); margin: 28px 0 8px; } h1 + p { margin: 4px 0 20px; color: var(--text-muted); }
+  .ex { border-top: 1px solid var(--line); padding: 10px 0; display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 4px 16px; } .ex b { font-weight: var(--fw-strong); }
+  .ck { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); } .ck p { margin: 0; } .ck p + p { color: var(--text-muted); } .ck .bad { color: var(--bad); } .ck .warn { color: var(--warn); } .ck .good { color: var(--good); }
+  .bars { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 6px 12px; align-items: center; margin-top: 8px; } .bars i { height: 10px; border-radius: 3px; background: var(--c1); min-width: 2px; } .bars .few { background: var(--warn); }
+  .price { margin-left: auto; text-align: right; white-space: nowrap; } .ui-choice__text { min-width: 0; flex: 1; }
+  @media (max-width: 640px) {
+    .page { padding: 20px 16px 0; }
+    .foot > .ui-btn { flex: 1 1 auto; }
+    .foot > p { flex: 1 1 100%; }
+    .ex { grid-template-columns: minmax(0, 1fr); } .ck { grid-template-columns: 24px minmax(0, 1fr); } .ck > .ui-btn { grid-column: 2; justify-self: start; }
+  }
+</style>
+</head>
+<body>
+<main class="page"><ol class="ui-steps" id="steps"></ol><div id="body"></div><div class="foot" id="foot" data-ui-foot><button class="ui-btn ui-btn--primary" id="next"></button><button class="ui-btn" id="back">Back</button><p id="why" role="status"></p></div></main>
+<script>
+/* ---- A model that sorts messages to the help desk of an online shop. ---- */
+const $ = (s) => document.querySelector(s), { icon, escape: esc } = ui;
+const NAMES = ['Examples', 'Check', 'Model', 'Start'], MODELS = { small: ['Small', 'Fast and cheap. Right for sorting and short answers', 'About 12 minutes', 6.2], large: ['Large', 'For long answers in your own tone', 'About 50 minutes', 41.8] };
+let S, t;
+const total = () => S.src === 'few' ? 8 : 1240 - (S.fixed ? 17 : 0), HEAD = () => {
+  if (S.step === 0) return ['What should it learn from?', 'Each example is a message and the right answer.'];
+  if (S.step === 1) return S.src === 'few' ? ['8 examples are not enough', 'It needs 10 at the very least. 50 good ones is a fair start.'] : S.fixed ? [`${ui.money(total(), '').replace('.00', '')} examples are ready`, 'One thing could be better, but you can go on.'] : ['17 of 1,240 examples need fixing', 'The other 1,223 are fine.'];
+  if (S.step === 2) return ['Which model should learn it?', 'You pay once for the training.']; if (S.step === 3) return ['Ready to start', 'Nothing in your help desk changes until you switch the new model on.'];
+  return ['Training has started', 'We email imogen@harrow.example when it is done, at about 2:55 pm.'];
+};
+const ck = (k, i, a, b, btn = '') => `<div class="ck"><span class="${k}">${icon(i)}</span><div><p>${a}</p>${b ? `<p>${b}</p>` : ''}</div>${btn}</div>`;
+const VIEW = [
+  () => `<div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Examples">${[['desk', 'Answered messages from the help desk', '1,240 from the last 12 months, sorted by your team'], ['file', 'A file', S.file ? esc(S.file) : 'A table with one column for the message and one for the answer'], ['few', 'Write them myself', '8 written so far']].map(([v, a, b]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="src" value="${v}" ${S.src === v ? 'checked' : ''}><span class="ui-choice__text"><span>${a}</span><span class="ui-small ui-muted">${b}</span></span></label>`).join('')}</div>${S.src === 'file' ? '<label class="ui-drop" style="margin-top:16px"><i data-ui-icon="upload"></i><b>Drop the file here</b><span>or choose it. CSV or JSONL</span><input type="file" id="file" aria-label="Choose a file of examples"></label>' : ''}<h2>Three of them</h2>${[['I was charged twice for order HS-4182', 'Payment'], ['Where is my parcel? The page says Sunday', 'Delivery'], ['Bowl arrived with a crack down one side', 'Damaged']].map(([a, b]) => `<div class="ex"><span>${a}</span><b>${b}</b></div>`).join('')}`,
+  () => S.src === 'few' ? ck('bad', 'x-circle', '8 examples, at least 10 needed', 'Write 2 more, or take the answered messages from the help desk.', '<button class="ui-btn" data-a="desk">Use the help desk</button>') : (S.fixed ? ck('good', 'check', '17 examples left out', '14 were there twice, 3 had no answer.', '<button class="ui-btn ui-btn--ghost" data-a="unfix">Undo</button>') : ck('bad', 'x-circle', '14 are there twice, 3 have no answer', 'It would learn the doubled ones too well.', '<button class="ui-btn ui-btn--primary" data-a="fix">Leave out these 17</button>')) + ck('warn', 'alert', 'Only 9 examples for Invoices', `It will often get these wrong. 50 is a good number.<span class="bars" aria-hidden="true"><span>Delivery</span><i style="width:100%"></i><span class="ui-num">${S.fixed ? 498 : 505}</span><span>Payment</span><i style="width:62%"></i><span class="ui-num">${S.fixed ? 312 : 316}</span><span>Damaged</span><i style="width:49%"></i><span class="ui-num">${S.fixed ? 245 : 248}</span><span>Question</span><i style="width:32%"></i><span class="ui-num">${S.fixed ? 159 : 162}</span><span>Invoices</span><i class="few" style="width:2%"></i><span class="ui-num">9</span></span>`) + ck('good', 'check', '1 in 10 is kept aside', 'It never sees these while learning. They show later whether it got better.'),
+  () => `<div class="ui-cards" role="radiogroup" aria-label="Model" style="grid-template-columns:minmax(0,1fr)">${Object.entries(MODELS).map(([k, [n, d, time, p]]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="model" value="${k}" ${S.model === k ? 'checked' : ''}><span class="ui-choice__text"><b>${n}${k === 'small' ? ' <span class="ui-badge">Fits your examples</span>' : ''}</b><span class="ui-small ui-muted">${d}</span></span><span class="price"><b>${ui.money(p)}</b><br><span class="ui-small ui-muted">${time}</span></span></label>`).join('')}</div><details style="margin-top:20px"><summary style="cursor:pointer;min-height:28px">Settings for experts</summary><div class="ui-fields" style="margin-top:12px"><div class="ui-field is-half"><label class="ui-label" for="ep">Epochs</label><input class="ui-input" id="ep" value="Automatic"><p class="ui-help">How often it goes through all examples</p></div><div class="ui-field is-half"><label class="ui-label" for="lr">Learning rate</label><input class="ui-input" id="lr" value="Automatic"><p class="ui-help">How much it changes each time</p></div></div></details>`,
+  () => `<dl class="ui-dl ui-dl--rows"><div><dt>Examples</dt><dd>1,223 answered messages</dd><button class="ui-btn ui-btn--link" data-go="0">Change</button></div><div><dt>Model</dt><dd>${MODELS[S.model][0]}</dd><button class="ui-btn ui-btn--link" data-go="2">Change</button></div><div><dt>Takes</dt><dd>${MODELS[S.model][2]}</dd></div><div><dt>Costs</dt><dd><b>${ui.money(MODELS[S.model][3])}</b>, once</dd></div></dl><div class="ui-field" style="margin-top:20px;max-width:360px"><label class="ui-label" for="nm">Name of the new model</label><input class="ui-input" id="nm" value="${esc(S.name)}"></div>`,
+  () => `<progress class="ui-progress" aria-label="Training" max="100" value="4"></progress><p class="ui-muted">${esc(S.name)}. You can close this page.</p>`];
+function draw(focus) {
+  const [h, p] = HEAD(), s = S.step; $('#steps').hidden = s > 3; $('#steps').innerHTML = NAMES.map((n, i) => `<li class="${i < s ? 'is-done' : ''}" ${i === s ? 'aria-current="step"' : ''}>${i < s ? `<a href="#${i}" data-go="${i}">${n}</a>` : n}</li>`).join('');
+  $('#body').innerHTML = `<h1 id="h" tabindex="-1">${h}</h1><p>${p}</p>${VIEW[s]()}`; foot(); if (focus) { $('#h').focus(); scrollTo(0, 0); }
+}
+function stop() { return S.step === 0 && S.src === 'file' && !S.file ? 'Choose a file first.' : S.step === 1 && S.src === 'few' ? '2 more examples needed.' : S.step === 1 && !S.fixed ? 'Fix the 17 first.' : S.step === 3 && !S.name.trim() ? 'Give it a name first.' : ''; }
+function foot() {
+  const s = S.step, w = stop(), n = $('#next'); $('#back').hidden = s === 0 || s > 3; $('#back').textContent = 'Back'; $('#foot').hidden = false;
+  n.textContent = s === 0 ? 'Check the examples' : s === 1 ? 'Choose a model' : s === 2 ? 'Continue' : s === 3 ? `Start training, ${ui.money(MODELS[S.model][3])}` : 'Watch it learn'; n.setAttribute('aria-disabled', !!w); n.classList.toggle('ui-btn--primary', !w); $('#why').textContent = w;
+}
+$('#next').onclick = () => {
+  const w = stop(); if (w) { ui.say(w); return ($('#file') || $('#nm') || $('[data-a]'))?.focus(); } if (S.step > 3) return ui.toast('Opens the job page with the curve'); if ($('#next').getAttribute('aria-busy') === 'true') return;
+  const go = () => { $('#next').setAttribute('aria-busy', 'false'); S.step++; draw(true); ui.settle($('#foot')); }; if (S.step === 0 || S.step === 3) { $('#next').setAttribute('aria-busy', 'true'); t = setTimeout(go, 800); } else go();
+};
+$('#back').onclick = () => { S.step--; draw(true); };
+document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'), a = e.target.closest('[data-a]')?.dataset.a; if (g) { e.preventDefault(); S.step = +g.dataset.go; draw(true); } if (a) { if (a === 'desk') { S.src = 'desk'; } else S.fixed = a === 'fix'; draw(true); ui.settle($('#foot')); } });
+document.addEventListener('change', (e) => { const x = e.target; if (x.name === 'src') { S.src = x.value; S.fixed = false; draw(); $(`[value="${x.value}"]`).focus(); } if (x.name === 'model') { S.model = x.value; foot(); } });
+document.addEventListener('ui:files', (e) => { S.file = e.detail.files[0]?.name || ''; draw(); $('#next').focus(); });
+document.addEventListener('input', (e) => { if (e.target.id === 'nm') { S.name = e.target.value; foot(); } });
+document.addEventListener('ui:state', () => { clearTimeout(t); $('#next').setAttribute('aria-busy', 'false'); const s = ui.state; S = { step: { check: 1, 'too-few': 1, model: 2, ready: 3, started: 4 }[s] || 0, src: s === 'too-few' ? 'few' : 'desk', fixed: ['model', 'ready', 'started'].includes(s), model: 'small', name: 'Message sorter 4', file: '' }; draw(); });
+</script>
+</body>
+</html>

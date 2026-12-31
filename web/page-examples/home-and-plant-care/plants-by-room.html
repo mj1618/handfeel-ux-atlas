@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plants by room</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.late { color: var(--bad); font-weight: var(--fw-medium); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.plainlist { list-style: none; margin: 0; padding: 0; }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.plant { width: 48px; height: 48px; flex: none; fill: color-mix(in oklab, var(--good) 14%, var(--surface)); stroke: color-mix(in oklab, var(--good) 75%, var(--text)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; } .plant .pot { fill: var(--surface-2); stroke: var(--text-muted); }
+.wrap { max-width: 1120px; gap: var(--sp-8); }
+.room { display: grid; gap: var(--sp-3); }
+.room header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); border-top: 2px solid var(--line-press); padding-top: var(--sp-3); min-height: 48px; } .room header h2 { font-size: var(--fs-20); line-height: 28px; }
+.pots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-3); }
+.potb { display: grid; justify-items: center; gap: 2px; width: 100%; height: 100%; padding: var(--sp-4) var(--sp-2); border-radius: var(--r-lg); text-align: center; align-content: start; border: 1px solid transparent; }
+.potb:hover { background: var(--wash-1); } .potb .plant { width: 84px; height: 84px; margin-bottom: var(--sp-2); } .potb b { overflow-wrap: anywhere; line-height: 20px; }
+.potb.is-due { border-color: var(--line-press); } .due { display: inline-flex; align-items: center; gap: 4px; font-weight: var(--fw-medium); }
+.rooms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-10); }
+.big { display: flex; gap: var(--sp-5); align-items: center; } .big .plant { width: 96px; height: 96px; }
+@media (max-width: 860px) { .rooms { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } } @media (max-width: 640px) { .pots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h" tabindex="-1"></h1></div></header>
+  <div class="rooms" id="rooms"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="one" aria-labelledby="one-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="one-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="big" id="one-p"></div><dl class="ui-dl ui-dl--rows" id="one-d"></dl><div class="ui-field"><label class="ui-label" for="mv">Room</label><span class="ui-select"><select id="mv"></select></span><p class="ui-help" id="mv-h"></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="one-w">Watered today</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, days = (a, b) => Math.round((b - a) / 864e5), day = (iso) => D.fromIso(iso);
+const short = (d) => D.text(d, d.getFullYear() !== TODAY.getFullYear());
+// Nine plants. Every option reads the same ones: days between waterings in summer and winter, and the last time.
+const PLANTS = [
+  { id: 'fern', name: 'Boston fern', room: 'Bathroom', ml: 300, last: '2026-12-24', sum: 3, win: 6, pic: 'fern' },
+  { id: 'lily', name: 'Peace lily', room: 'Bathroom', ml: 400, last: '2026-12-23', sum: 5, win: 9, pic: 'flower' },
+  { id: 'basil', name: 'Basil', room: 'Kitchen', ml: 150, last: '2026-12-26', sum: 2, win: 4, pic: 'herb' },
+  { id: 'aloe', name: 'Aloe vera', room: 'Kitchen', ml: 100, last: '2026-12-17', sum: 18, win: 40, pic: 'spike' },
+  { id: 'lemon', name: 'Lemon tree', room: 'Terrace', ml: 2000, last: '2026-12-25', sum: 3, win: 10, pic: 'tree' },
+  { id: 'monstera', name: 'Monstera', room: 'Living room', ml: 800, last: '2026-12-23', sum: 7, win: 14, pic: 'leaf' },
+  { id: 'fig', name: 'Fiddle-leaf fig', room: 'Living room', ml: 700, last: '2026-12-26', sum: 7, win: 12, pic: 'tree' },
+  { id: 'orchid', name: 'White moth orchid', room: 'Bedroom', ml: 120, last: '2026-12-22', sum: 8, win: 12, pic: 'flower' },
+  { id: 'snake', name: 'Snake plant', room: 'Bedroom', ml: 200, last: '2026-12-15', sum: 21, win: 42, pic: 'spike' }].map((p) => ({ ...p, last: D.fromIso(p.last) }));
+const DRAW = {
+  fern: 'M24 31C24 20 19 12 9 11M24 31C24 20 29 12 39 11M24 31C23 22 17 19 8 21M24 31C25 22 31 19 40 21M24 31V8',
+  flower: 'M24 31V15M24 15c-6-1-7-9-1-11 5 3 6 8 1 11ZM24 31C22 23 15 20 9 21c1 6 7 10 15 10ZM24 31c2-8 9-11 15-10-1 6-7 10-15 10Z',
+  herb: 'M24 31V12M24 13c-3-1-4-5-1-8 4 2 4 6 1 8ZM24 22c-3 1-8 0-9-5 5-1 8 1 9 5ZM24 22c3 1 8 0 9-5-5-1-8 1-9 5ZM24 30c-3 1-9 0-11-5 5-1 9 1 11 5ZM24 30c3 1 9 0 11-5-5-1-9 1-11 5Z',
+  spike: 'M20 31C19 22 15 15 10 11c0 8 2 15 7 20ZM21 31C20 21 22 11 25 5c3 7 3 17 2 26ZM28 31c0-8 4-15 10-19 0 8-3 15-7 19Z',
+  tree: 'M24 31V17M24 24l-6-5M24 21l6-5M24 17c-5 0-8-3-8-6 0-4 4-7 8-7s8 3 8 7c0 3-3 6-8 6ZM17 20c-4 0-6-2-6-4s2-4 5-4M31 17c4 0 6-1 6-4 0-2-2-3-5-3',
+  leaf: 'M24 31C24 24 20 20 16 18M24 31c0-9 4-13 8-15M16 18C8 20 6 14 7 8c7-1 12 3 9 10ZM16 18l-5-6M32 16c-3-7 2-12 9-11 1 7-2 12-9 11ZM32 16l5-6' };
+const plantPic = (p) => `<svg class="plant" viewBox="0 0 48 48" aria-hidden="true"><path d="${DRAW[p.pic]}"/><path class="pot" d="M14 31h20l-2 13H16Z"/></svg>`;
+const water = (ml) => ml >= 1000 ? `${ml / 1000} litres` : `${ml} ml`;
+// f: how much faster soil dries there than in a room with middling light
+const ROOMS = { Bathroom: ['Little light, damp', 1.2], Kitchen: ['Morning sun', 1], Terrace: ['Full sun', .75], 'Living room': ['Bright, no direct sun', 1], Bedroom: ['Half shade', 1.1], Hallway: ['Little light', 1.3] };
+PLANTS.forEach((p) => { p.home = p.room; }); let open;
+if (ui.state === 'all-watered') PLANTS.forEach((p) => { if (due(p) <= 0) p.last = TODAY; });
+function every(p) { return Math.max(1, Math.round(p.sum * ROOMS[p.room][1] / ROOMS[p.home][1])); }
+function due(p) { return days(TODAY, D.addDays(p.last, every(p))); }
+const when = (p) => { const n = due(p); return n < 0 ? `<span class="due late">${plural(-n, 'day')} late</span>` : n === 0 ? '<span class="due">Water today</span>' : `<span class="ui-muted">${p.last === TODAY ? 'Watered, next in' : 'In'} ${plural(n, 'day')}</span>`; };
+function draw() {
+  const thirsty = PLANTS.filter((p) => due(p) <= 0), rooms = Object.keys(ROOMS).map((r) => ({ r, list: PLANTS.filter((p) => p.room === r).sort((a, b) => due(a) - due(b)) })).filter((x) => x.list.length || x.r === 'Hallway' && ui.state === 'empty-room').sort((a, b) => (a.list[0] ? due(a.list[0]) : 99) - (b.list[0] ? due(b.list[0]) : 99));
+  const n = new Set(thirsty.map((p) => p.room)).size; $('#h').textContent = thirsty.length ? `Water plants in ${n === 1 ? thirsty[0].room.toLowerCase().replace(/^/, 'the ') : plural(n, 'room')} today` : 'No room needs water today';
+  $('#rooms').innerHTML = rooms.map(({ r, list }) => { const t = list.filter((p) => due(p) <= 0); return `<section class="room" aria-label="${r}"><header><div><h2 class="h2">${r}</h2><span class="ui-small ui-muted">${ROOMS[r][0]}</span></div>${t.length ? `<button class="ui-btn" data-room="${r}">${t.length === list.length ? list.length === 1 ? 'Watered' : `Watered both`.replace('both', list.length === 2 ? 'both' : `all ${list.length}`) : `Watered ${t.length} of ${list.length}`}</button>` : ''}</header>
+    ${list.length ? `<ul class="plainlist pots">${list.map((p) => `<li><button class="press potb ${due(p) <= 0 ? 'is-due' : ''}" data-id="${p.id}">${plantPic(p)}<b>${esc(p.name)}</b><span class="ui-small">${when(p)}</span></button></li>`).join('')}</ul>` : '<p class="p ui-muted">No plants here. Open a plant to move it to this room.</p>'}</section>`; }).join('');
+}
+function wet(list) { const was = list.map((p) => [p, p.last]); list.forEach((p) => { p.last = TODAY; }); draw(); $('#h').focus(); ui.toast(list.length === 1 ? `${list[0].name} watered` : `${list.map((p) => p.name).join(' and ')} watered`, { action: 'Undo', onAction() { was.forEach(([p, d]) => { p.last = d; }); draw(); } }); }
+function facts() { const p = open; $('#one-p').innerHTML = `${plantPic(p)}<div><b class="h2">${when(p)}</b><p class="quiet">${water(p.ml)} each time</p></div>`; $('#one-d').innerHTML = `<div><dt>Last watered</dt><dd>${p.last === TODAY ? 'Today' : short(p.last)}</dd></div><div><dt>In summer</dt><dd>Every ${plural(every(p), 'day')}</dd></div>`; $('#one-w').disabled = p.last === TODAY; }
+function show(p, by) { open = p; $('#one-t').textContent = p.name; $('#mv').innerHTML = Object.keys(ROOMS).map((r) => `<option ${r === p.room ? 'selected' : ''}>${r}</option>`).join(''); $('#mv-h').textContent = ROOMS[p.room][0]; facts(); ui.open('one', by); }
+$('#rooms').onclick = (e) => { const r = e.target.closest('[data-room]'), b = e.target.closest('.potb'); if (r) wet(PLANTS.filter((p) => p.room === r.dataset.room && due(p) <= 0)); else if (b) show(PLANTS.find((p) => p.id === b.dataset.id), b); };
+$('#mv').onchange = () => { const p = open, a = every(p); p.room = $('#mv').value; const b = every(p); $('#mv-h').textContent = `${ROOMS[p.room][0]}. ${a === b ? 'Same days as before.' : `Now every ${plural(b, 'day')} instead of ${a}.`}`; facts(); draw(); ui.say($('#mv-h').textContent); };
+$('#one-w').onclick = () => { ui.close('one'); wet([open]); };
+draw(); if (ui.state === 'plant-open') addEventListener('load', () => show(PLANTS[5], $('[data-id="monstera"]')));
+</script>
+</body>
+</html>

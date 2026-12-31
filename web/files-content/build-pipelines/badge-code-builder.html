@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badge code to copy</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.badge { display: inline-flex; border-radius: 8px; overflow: hidden; font-size: 24px; line-height: 44px; font-weight: var(--fw-medium); max-width: 100%; }
+.badge span { padding: 0 16px; min-width: 0; } .badge span:first-child { background: var(--strong); color: var(--on-strong); } .badge span:last-child { background: var(--v, var(--text-muted)); color: var(--surface); }
+.wrap { max-width: 640px; margin: 0 auto; width: 100%; }
+.stage { display: grid; gap: 14px; place-items: center; text-align: center; padding: 44px 16px 32px; background: var(--surface-2); border-radius: var(--r-lg); } .stage p { margin: 0; }
+.pick { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; } .pick .wide { grid-column: 1 / -1; } .ui-segment { justify-self: start; }
+.code pre { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 66px; margin: 0; }
+.code .ui-tabs { flex: 1; }
+@media (max-width: 480px) { .pick { grid-template-columns: minmax(0,1fr); } .badge { font-size: 19px; line-height: 38px; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="wrap ui-stack ui-stack--lg">
+  <div class="stage"><span class="badge" id="badge" role="img"><span id="bl"></span><span id="bv"></span></span><p class="ui-muted" id="does"></p></div>
+  <div id="priv"></div>
+  <div class="pick">
+    <div class="ui-field wide"><span class="ui-label" id="sl">Show</span><span class="ui-segment" role="group" aria-labelledby="sl" id="kind"><button type="button" aria-pressed="true" data-value="build">Build state</button><button type="button" aria-pressed="false" data-value="version">Version</button><button type="button" aria-pressed="false" data-value="coverage">Coverage</button></span></div>
+    <div class="ui-field" id="brf"><label class="ui-label" for="br">Branch</label><span class="ui-select"><select id="br"><option>main</option><option>checkout-discounts</option><option>release-4.12</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="to">A click opens</label><span class="ui-select"><select id="to"><option value="page">The page behind it</option><option value="home">The project</option><option value="">Nothing, only a picture</option></select></span></div>
+  </div>
+  <div class="ui-stack ui-stack--sm code">
+    <div class="ui-tabs" role="tablist" aria-label="Code for"><button class="ui-tab" role="tab" aria-controls="snip" data-value="md">Markdown</button><button class="ui-tab" role="tab" aria-controls="snip" data-value="html">HTML</button><button class="ui-tab" role="tab" aria-controls="snip" data-value="url">Address only</button></div>
+    <div class="ui-code" id="snip"><pre tabindex="0" aria-label="Code"><code id="code"></code></pre></div>
+    <div><button class="ui-btn ui-btn--primary ui-btn--xl" id="copy"><i data-ui-icon="copy"></i><span id="cl">Copy Markdown</span></button></div>
+  </div>
+</div></main>
+<script>
+const $ = id => document.getElementById(id), HOST = 'https://ci.harrow.example/shop-web';
+let kind = 'build', as = 'md', priv, t;
+const V = { build: { main: ['passing', 'good'], 'checkout-discounts': ['failing', 'bad'], 'release-4.12': ['passing', 'good'] }, version: { '*': ['4.12.1', ''] }, coverage: { main: ['87%', ''], 'checkout-discounts': ['84%', ''], 'release-4.12': ['86%', ''] } };
+function code() { const br = $('br').value, to = $('to').value, q = kind !== 'version' && br !== 'main' ? `?branch=${br}` : '', key = priv === 'key' ? `${q ? '&' : '?'}key=rb_7f2c` : '';
+  const img = `${HOST}/${kind}.svg${q}${key}`, link = !to ? '' : to === 'home' ? HOST : `${HOST}/${{ build: 'runs', version: 'releases', coverage: 'coverage' }[kind]}${q}`, alt = { build: 'Build status', version: 'Version', coverage: 'Test coverage' }[kind];
+  return as === 'url' ? img : as === 'html' ? (link ? `<a href="${link}"><img src="${img}" alt="${alt}"></a>` : `<img src="${img}" alt="${alt}">`) : link ? `[![${alt}](${img})](${link})` : `![${alt}](${img})`; }
+function draw() { const br = $('br').value, v = V[kind][br] || V[kind]['*'], to = $('to').value;
+  $('bl').textContent = kind; $('bv').textContent = v[0]; $('bv').style.setProperty('--v', v[1] ? `var(--${v[1]})` : 'var(--text-muted)'); $('badge').setAttribute('aria-label', `${kind}: ${v[0]}`);
+  $('does').textContent = `Changes by itself${kind === 'version' ? ' with each release' : ` after each run on ${br}`}. ${as === 'url' || !to ? 'It is only a picture.' : to === 'home' ? 'A click opens the project.' : `A click opens the ${{ build: 'runs', version: 'releases', coverage: 'coverage report' }[kind]}.`}`;
+  $('brf').hidden = kind === 'version'; $('code').textContent = code(); $('to').disabled = as === 'url'; label();
+  $('priv').innerHTML = priv === 'yes' ? `<div class="ui-alert ui-alert--warn">${ui.icon('lock')}<div class="ui-alert__body"><p class="ui-alert__title">This project is private</p><p>Outside your team the badge is a broken picture. A key in the address shows the badge, and nothing else.</p></div><button class="ui-btn ui-btn--sm" id="mk">Add a key</button></div>` : ''; }
+const label = () => { clearTimeout(t); $('cl').textContent = `Copy ${{ md: 'Markdown', html: 'HTML', url: 'address' }[as]}`; };
+$('kind').addEventListener('ui:change', e => { kind = e.detail.value; draw(); }); $('br').addEventListener('change', draw); $('to').addEventListener('change', draw);
+document.querySelector('[role=tablist]').addEventListener('ui:change', e => { as = e.detail.value; draw(); });
+document.addEventListener('click', e => { if (e.target.closest('#mk')) { priv = 'key'; draw(); $('copy').focus(); ui.toast('Key added to the address. You can take it back in the settings.'); } });
+$('copy').addEventListener('click', async () => { let ok = true; try { await navigator.clipboard.writeText(code()); } catch { ok = false; const r = document.createRange(); r.selectNodeContents($('code')); getSelection().removeAllRanges(); getSelection().addRange(r); }
+  $('cl').textContent = ok ? 'Copied' : `Selected. Press ${ui.keyText('mod+c')}`; ui.say($('cl').textContent); clearTimeout(t); t = setTimeout(label, 2500); });
+document.addEventListener('ui:state', () => { const s = ui.state; kind = s === 'version' ? 'version' : 'build'; priv = s === 'private-project' ? 'yes' : ''; $('to').value = s === 'only-a-picture' ? '' : 'page'; $('br').value = s === 'failing-branch' ? 'checkout-discounts' : 'main';
+  $('kind').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === kind)); draw(); });
+</script>
+</body>
+</html>

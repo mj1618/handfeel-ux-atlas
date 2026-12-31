@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paste code, get a link</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 860px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-12); }
+h1 { margin: 0 0 var(--sp-5); font-size: var(--fs-24); line-height: var(--lh-24); }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+.ed { --lh: 22px; --fz: 13px; position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); min-width: 0; background: var(--surface); }
+.nums { padding: 12px 10px 12px 0; text-align: right; color: var(--text-muted); font: 12px/var(--lh) var(--font-mono); user-select: none; } .nums span { display: block; } .nums .is-bad { color: var(--bad); font-weight: var(--fw-strong); }
+.pane { min-width: 0; overflow-x: auto; overflow-y: hidden; } .grow { position: relative; min-width: 100%; width: max-content; min-height: 100%; }
+.grow pre, .grow textarea { box-sizing: border-box; margin: 0; padding: 12px 24px 12px 0; border: 0; font: var(--fz)/var(--lh) var(--font-mono); letter-spacing: 0; white-space: pre; tab-size: 2; } .grow pre { min-height: 100%; pointer-events: none; } .grow pre code { font: inherit; padding: 0; background: none; }
+.grow textarea { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; overflow: hidden; background: none; color: transparent; caret-color: var(--text); outline: 0; } .grow textarea::selection { background: color-mix(in oklab, var(--accent) 28%, transparent); }
+.under { position: absolute; inset: 12px 0 auto 0; } .ed:has(textarea:focus-visible) { box-shadow: inset 0 0 0 2px var(--accent); }
+@media (max-width: 640px) { .ed { --lh: 25px; --fz: 16px; grid-template-columns: 34px minmax(0, 1fr); } .nums { padding-right: 8px; } }
+.box { border: 1px solid var(--line-field); border-radius: var(--r-lg); overflow: hidden; } .ed { min-height: 340px; } .ed textarea::placeholder { color: var(--text-muted); font-family: var(--font-ui); } .under i { position: absolute; left: 0; right: 0; height: var(--lh); background: color-mix(in oklab, var(--warn) 22%, transparent); }
+.set { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3) var(--sp-5); margin-top: var(--sp-5); } .set > .ui-btn { margin-left: auto; } .set .ui-choice { min-height: 36px; align-items: center; }
+.ui-alert { margin-top: var(--sp-4); }
+.done { max-width: 620px; margin: 10vh auto 0; } .done h1 { margin-bottom: var(--sp-2); } .done p { margin: 0 0 var(--sp-5); color: var(--text-muted); } .done__l { display: flex; gap: 8px; } .done__l input { flex: 1; min-width: 0; font-family: var(--font-mono); } .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--sp-5); }
+@media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4); } .ed { min-height: 300px; } .set { display: grid; } .set > .ui-btn { margin: 0; width: 100%; } .done { margin-top: var(--sp-6); } .done__l { display: grid; } }
+</style>
+</head>
+<body>
+<main class="page" id="write">
+  <h1>Paste code, get a link</h1>
+  <div class="box"><div id="ed"></div></div>
+  <div class="ui-alert ui-alert--warn" id="secret" role="status" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" id="sec-t"></p><p>Whoever has the link could use it.</p></div><button class="ui-btn ui-btn--sm" id="hide">Hide it</button></div>
+  <form class="set" id="set">
+    <div class="ui-field"><label class="ui-label" for="life">The link works for</label><span class="ui-select"><select id="life"><option value="1">1 day</option><option value="7" selected>1 week</option><option value="30">30 days</option><option value="0">Until I delete it</option></select></span></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="once"><span>Delete it after the first reading</span></label>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="make">Create link</button>
+  </form>
+</main>
+<main class="done page" id="done" hidden><h1 tabindex="-1" id="ready"></h1><p id="until"></p>
+  <div class="done__l"><input class="ui-input" id="addr" readonly aria-label="Link to your code"><button class="ui-btn ui-btn--primary ui-btn--lg" id="copy"><i data-ui-icon="copy"></i>Copy link</button></div>
+  <div class="acts"><button class="ui-btn" id="see"><i data-ui-icon="eye"></i>See what others see</button><button class="ui-btn" id="again"><i data-ui-icon="plus"></i>Paste something else</button><button class="ui-btn ui-btn--danger-quiet" id="del">Delete now</button></div></main>
+<main class="done page" id="over" hidden><h1>This link has ended</h1><p>It worked for 1 week, until 21 December, and the code has been deleted. Ask the person who sent it for a new one.</p><button class="ui-btn ui-btn--lg" id="own">Paste code of your own</button></main>
+<dialog class="ui-dialog ui-dialog--lg" id="view"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What others see</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-code"><div class="ui-code__head"><span id="v-until"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#v-code">Copy</button></div><pre tabindex="0" id="v-code"><code></code></pre></div></div></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const WORDS = { js: 'import export from const let async await new return if else for of while function throw try catch null true false', sql: 'select from where and or order by group limit join left on as insert into values update set create index desc asc count sum in is null concurrently' };
+/** Colours for code: words of the language, strings and comments. Nothing else. */
+function paint(code, lang = 'js') {
+  const re = new RegExp(`(${lang === 'sql' ? '--' : '//'}[^\\n]*)|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`]*\`)|(?<![\\w$.])(${WORDS[lang].split(' ').join('|')})(?![\\w:])`, lang === 'sql' ? 'gi' : 'g');
+  let out = '', at = 0;
+  for (const m of code.matchAll(re)) { out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; }
+  return out + ui.escape(code.slice(at));
+}
+/** Copies text and says honestly whether it worked. */
+async function toClipboard(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* try the old way */ }
+  const back = document.activeElement, t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;top:0;left:-99px'; document.body.append(t); t.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* not allowed */ } t.remove(); back?.focus({ preventScroll: true }); return ok;
+}
+async function copy(button, text, said = 'Copied') {
+  if (!await toClipboard(text)) return ui.toast('Your browser did not allow copying. Mark the text and copy it yourself.', { kind: 'warn' });
+  clearTimeout(button.timer); button.was ??= button.innerHTML; button.style.minWidth = `${button.offsetWidth}px`; button.innerHTML = `${ui.icon('check', 'sm')}Copied`; ui.say(said);
+  button.timer = setTimeout(() => { button.innerHTML = button.was; button.was = null; }, 2000);
+}
+/** A code field: a real textarea on top of its coloured copy, so typing, undo and marking stay the browser's own. */
+function editor(host, value, { label = 'Code', lang = 'js', onInput } = {}) {
+  host.classList.add('ed');
+  host.innerHTML = `<div class="nums" aria-hidden="true"></div><div class="pane"><div class="grow"><div class="under" aria-hidden="true"></div><pre aria-hidden="true"><code></code></pre><textarea aria-label="${label}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div>`;
+  const box = $('textarea', host), nums = $('.nums', host), pane = $('.pane', host), pic = $('pre code', host); box.value = value;
+  const draw = () => { pic.innerHTML = `${paint(box.value, lang)}\n`; const n = box.value.split('\n').length; if (nums.children.length !== n) nums.innerHTML = Array.from({ length: n }, (_, i) => `<span>${i + 1}</span>`).join(''); };
+  const lh = () => parseFloat(getComputedStyle(box).lineHeight), cw = () => { const c = editor.c ??= document.createElement('canvas').getContext('2d'); c.font = getComputedStyle(box).font; return c.measureText('0'.repeat(50)).width / 50; };
+  box.addEventListener('input', (e) => { draw(); onInput?.(e); });
+  box.addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.shiftKey || e.isComposing || ui.isKey(e, 'mod+enter')) return; const line = box.value.slice(0, box.selectionStart).split('\n').at(-1), pad = line.match(/^\s*/)[0] + (/[{[(]\s*$/.test(line) ? '  ' : ''); if (pad) { e.preventDefault(); document.execCommand('insertText', false, `\n${pad}`); } });
+  document.addEventListener('selectionchange', () => { if (document.activeElement !== box) return; const x = box.value.slice(0, box.selectionEnd).split('\n').at(-1).length * cw(); if (x > pane.scrollLeft + pane.clientWidth - 40) pane.scrollLeft = x - pane.clientWidth + 60; else if (x < pane.scrollLeft) pane.scrollLeft = Math.max(0, x - 40); });
+  draw(); return { box, draw, lh, cw, pane, under: $('.under', host), bad: (n) => $$('span', nums).forEach((s, i) => s.classList.toggle('is-bad', i + 1 === n)) };
+}
+const SHIP = `// What the customer pays for shipping, in dollars
+const STEPS = [
+  { upTo: 500, price: 8.5 },
+  { upTo: 3000, price: 12.9 },
+  { upTo: 22000, price: 24 },
+];
+
+export function shippingPrice(grams, total) {
+  if (total >= 150) return 0; // free from $150
+  const step = STEPS.find((s) => grams <= s.upTo);
+  if (!step) throw new Error("Too heavy for the post");
+  return step.price;
+}`;
+const KEY = /((?:key|token|secret|password)["']?\s*[:=]\s*["'])([^"'\n]{8,})(["'])/i;
+const SECRET = `import { post } from "./post.js";\n\nconst API_KEY = "hs_test_51Nq8vWc2Lm";\n\n${SHIP.split('\n').slice(7).join('\n')}`;
+const ed = editor($('#ed'), '', { label: 'Your code', onInput: look }), text = () => ed.box.value; ed.box.placeholder = 'Paste or type your code here';
+/** A line that looks like a password is pointed out, with one press to blank it. */
+function look() {
+  const m = KEY.exec(text()), n = m && !/^•+$/.test(m[2]) ? text().slice(0, m.index).split('\n').length : 0; $('#secret').hidden = !n; ed.under.innerHTML = n ? `<i style="top:calc(${n - 1} * var(--lh))"></i>` : ''; if (n) $('#sec-t').textContent = `Line ${n} looks like a password or key`; if (n && look.was !== n) ui.say(`Line ${n} looks like a password or key`); look.was = n;
+}
+$('#hide').onclick = () => { const m = KEY.exec(text()), at = m.index + m[1].length; ed.box.focus(); ed.box.setSelectionRange(at, at + m[2].length); document.execCommand('insertText', false, '•'.repeat(12)); ui.toast('Hidden. Undo brings it back.'); };
+const ends = () => { const d = +$('#life').value; return $('#once').checked ? `It works once${d ? `, until ${ui.date.text(ui.date.addDays(ui.date.today(), d))} at the latest` : ''}. Then the code is deleted.` : d ? `Anyone with the link can read it until ${ui.date.text(ui.date.addDays(ui.date.today(), d))}.` : 'Anyone with the link can read it until you delete it.'; };
+const only = (id) => ['write', 'done', 'over'].forEach((x) => { document.getElementById(x).hidden = x !== id; });
+async function made(quiet) { $('#addr').value = 'https://paste.example/m4x9tq'; $('#until').textContent = ends(); const ok = quiet || await toClipboard($('#addr').value); $('#ready').textContent = ok ? 'Your link is copied' : 'Your link is ready'; only('done'); ui.settle($('#done')); if (!quiet) $('#ready').focus(); }
+$('#set').onsubmit = (e) => { e.preventDefault(); if (!text().trim()) { ed.box.focus(); return ui.toast('Paste some code first'); } const b = $('#make'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); made(); }, 450); };
+$('#copy').onclick = (e) => copy(e.currentTarget, $('#addr').value, 'Link copied'); $('#addr').onfocus = (e) => e.target.select();
+$('#see').onclick = () => { $('#v-code code').innerHTML = paint(text()); $('#v-until').textContent = $('#once').checked ? 'Deleted after this reading' : +$('#life').value ? `Until ${ui.date.text(ui.date.addDays(ui.date.today(), +$('#life').value))}` : ''; ui.open('view'); };
+const fresh = (v = '') => { ed.box.value = v; ed.draw(); look(); only('write'); };
+$('#again').onclick = $('#own').onclick = () => { fresh(); ed.box.focus(); };
+$('#del').onclick = () => { const v = text(); fresh(); ed.box.focus(); ui.toast('Deleted. The link no longer works.', { action: 'Undo', ms: 10000, onAction() { fresh(v); made(true); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; fresh(s === 'empty' ? '' : s === 'secret-found' ? SECRET : SHIP); if (s === 'link-ready') made(true); if (s === 'link-ended') only('over'); });
+</script>
+</body>
+</html>

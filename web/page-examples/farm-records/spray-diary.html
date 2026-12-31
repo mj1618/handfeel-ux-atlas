@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm diary and spray records</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+.pg{max-width:1160px;margin:0 auto;padding:var(--sp-6) var(--sp-8) var(--sp-12);display:grid;gap:var(--sp-5)}
+.pg>*{min-width:0}
+.filters{display:flex;flex-wrap:wrap;gap:var(--sp-3)}.filters .ui-select{flex:0 1 200px;min-width:0}
+td .gap{color:var(--bad);border-color:color-mix(in oklab,var(--bad) 45%,var(--surface))}
+.ph{display:none}
+.ui-paper{max-width:none;overflow-x:auto}
+.ui-paper table{width:100%;border-collapse:collapse;font-size:var(--fs-13);margin-top:var(--sp-4)}
+.ui-paper th,.ui-paper td{text-align:left;vertical-align:top;padding:6px 10px 6px 0;border-bottom:1px solid currentColor;border-color:color-mix(in oklab,currentColor 22%,transparent)}
+.ui-paper p{margin:var(--sp-1) 0 0}
+@media(max-width:640px){.pg{padding:var(--sp-4) var(--sp-4) var(--sp-10)}.filters .ui-select{flex:1 1 140px}#print-t{min-width:640px}#figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}#figs .ui-fig{padding-inline:var(--sp-2);min-width:0}#figs .ui-fig span{white-space:normal}.ph{display:inline}}
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Farm diary</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" data-ui-dialog="paper"><i data-ui-icon="printer"></i>Print sprays</button></div></header>
+  <div class="ui-figs" role="tablist" aria-label="Kind of job" id="figs">
+    <button class="ui-fig" role="tab" data-value="all" aria-controls="out"><b id="n-all"></b><span>All jobs</span></button>
+    <button class="ui-fig" role="tab" data-value="Sprayed" aria-controls="out"><b id="n-Sprayed"></b><span>Sprayed</span></button>
+    <button class="ui-fig" role="tab" data-value="Harvested" aria-controls="out"><b id="n-Harvested"></b><span>Harvested</span></button>
+    <button class="ui-fig ui-fig--bad" role="tab" data-value="gaps" aria-controls="out"><b id="n-gaps"></b><span>Not complete</span></button></div>
+  <div class="filters"><span class="ui-select"><select id="field" aria-label="Field"></select></span><span class="ui-select"><select id="span" aria-label="Period"><option value="2026-12-01">December 2026</option><option value="2026-10-01" selected>Since 1 October</option><option value="2026-07-01">Since 1 July</option></select></span></div>
+  <div id="out"></div>
+  <p class="ui-small ui-muted" style="margin:0">Example data. Products, amounts and waiting days are invented.</p>
+</main>
+<div class="ui-popover ui-popover--sheet" id="fix" popover><form id="fixf" class="ui-stack" novalidate><div class="ui-field"><label class="ui-label" for="fixi" id="fixl"></label><div class="ui-control"><input class="ui-input" id="fixi" autocomplete="off"><span class="ui-control__affix" id="fixu"></span></div><p class="ui-error" id="fixe" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><button class="ui-btn ui-btn--primary">Save</button></form></div>
+<dialog class="ui-dialog ui-dialog--xl ui-dialog--full" id="paper"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Spray diary to print</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="pw" class="ui-error" hidden></p><article class="ui-paper" tabindex="0" aria-label="Spray diary" id="sheet"></article></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Close</button><button class="ui-btn ui-btn--primary" id="doprint">Print</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id),E=ui.escape,D=ui.date;
+const S=[
+ ['2026-12-28','Harvested','House Paddock','Cos lettuce, 1.9 t','Priya Nair',{lot:'HP-1228'}],
+ ['2026-12-27','Harvested','House Paddock','Cos lettuce, 2.3 t','Priya Nair',{lot:'HP-1227'}],
+ ['2026-12-26','Sprayed','River Bend','Tilvane','Dale Whitcombe',{rate:'0.5 L/ha',ha:7.2,wind:'',wait:7}],
+ ['2026-12-24','Harvested','River Bend','Broccoli, 6.8 t','Priya Nair',{lot:'RB-1224-M'}],
+ ['2026-12-23','Harvested','River Bend','Broccoli, 5.2 t','Priya Nair',{lot:'RB-1224-M'}],
+ ['2026-12-21','Sprayed','Creek Flat','Brackenol','Dale Whitcombe',{rate:'0.8 L/ha',ha:6.4,wind:'9 km/h SW',wait:14}],
+ ['2026-12-19','Watered','House Paddock','18 mm','Priya Nair',{}],
+ ['2026-12-12','Watered','Creek Flat','25 mm','Priya Nair',{}],
+ ['2026-12-09','Sprayed','House Paddock','Tilvane','Tom Aldous (contractor)',{rate:'0.5 L/ha',ha:4.1,wind:'6 km/h S',wait:7}],
+ ['2026-12-02','Weeded','Creek Flat','Tractor hoe between the rows','Dale Whitcombe',{}],
+ ['2026-11-30','Sprayed','Top Hill','Brackenol','Tom Aldous (contractor)',{rate:'',ha:9.8,wind:'11 km/h W',wait:14}],
+ ['2026-11-18','Fertilised','Creek Flat','Calcium nitrate, 768 kg','Dale Whitcombe',{}],
+ ['2026-11-02','Planted','House Paddock','Cos lettuce','Priya Nair',{}],
+ ['2026-10-19','Planted','River Bend','Broccoli','Priya Nair',{}],
+ ['2026-09-14','Sown','Creek Flat','Carrots, Nantes','Priya Nair',{}],
+ ['2026-08-28','Planted','Top Hill','Potatoes','Dale Whitcombe',{}]];
+let R=[],kind='all',target=null;
+const day=iso=>{const d=D.fromIso(iso);return d.getDate()+' '+D.MONTHS[d.getMonth()].slice(0,3)};
+const wd=iso=>{const d=D.fromIso(iso);return iso==='2026-12-28'?'Today':D.DAYS[d.getDay()].slice(0,3)+' '+d.getDate()+' '+D.MONTHS[d.getMonth()]};
+const gap=r=>r.t==='Sprayed'?(!r.wind?'wind':!r.rate?'rate':''):'';
+const picked=r=>D.addDays(D.fromIso(r.d),r.wait);
+const pick=r=>{const u=picked(r);return day(D.iso(u))};
+$('field').innerHTML='<option value="">All fields</option>'+['Creek Flat','House Paddock','River Bend','Top Hill','Long Gate'].map(f=>`<option>${f}</option>`).join('');
+const base=()=>R.filter(r=>(!$('field').value||r.f===$('field').value)&&r.d>=$('span').value);
+const fix=(r,k)=>`<button class="ui-btn ui-btn--sm gap" data-ui-popover="fix" data-id="${r.id}" data-k="${k}">Add ${k==='rate'?'amount':k}</button>`;
+function draw(){
+  const b=base(),cnt={all:b.length,Sprayed:b.filter(r=>r.t==='Sprayed').length,Harvested:b.filter(r=>r.t==='Harvested').length,gaps:b.filter(gap).length};
+  for(const k in cnt)$('n-'+k).textContent=cnt[k];
+  const L=b.filter(r=>kind==='all'||(kind==='gaps'?gap(r):r.t===kind));
+  if(!L.length){$('out').innerHTML=`<div class="ui-empty"><h3>${kind==='gaps'?'Every spray record is complete':'No jobs here'}</h3><p>${kind==='gaps'?'Wind, amount and person are written down for all of them.':'Nothing was written down for '+E($('field').value||'these fields')+' in this period.'}</p>${kind==='gaps'?'':'<div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all fields</button></div>'}</div>`;if($('clear'))$('clear').onclick=()=>{$('field').value='';$('span').value='2026-07-01';draw()};return}
+  if(kind==='Sprayed'||kind==='gaps'){
+    $('out').innerHTML=`<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Date</th><th>Field</th><th>Product</th><th class="is-num">Amount</th><th class="is-num">Area</th><th>Wind</th><th>Pick from</th><th>Done by</th></tr></thead><tbody>${L.map(r=>`<tr><td class="ui-num" data-m="end">${day(r.d)}</td><td data-m="title"><b>${r.f}</b></td><td data-m="meta">${r.x}</td><td class="is-num" ${gap(r)==='rate'?'data-m="status"':''}>${r.rate||fix(r,'rate')}</td><td class="is-num">${r.ha} ha</td><td ${gap(r)==='wind'?'data-m="status"':''}>${E(r.wind)||fix(r,'wind')}</td><td class="ui-num" data-m="meta-end"><span class="ph ui-muted">Pick from </span>${picked(r)>D.today()?'<b>'+pick(r)+'</b>':'<span class="ui-muted">'+pick(r)+'</span>'}</td><td>${r.w}</td></tr>`).join('')}</tbody></table></div>`}
+  else{let last='';$('out').innerHTML=`<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th style="width:130px">Job</th><th style="width:180px">Field</th><th>What</th><th>Done by</th></tr></thead><tbody>${L.map(r=>{const g=wd(r.d)!==last?`<tr class="ui-table__group"><td colspan="4"><b>${last=wd(r.d)}</b></td></tr>`:'';return g+`<tr><td data-m="meta">${r.t}</td><td data-m="title"><b>${r.f}</b></td><td data-m="status">${gap(r)?`<span class="ui-row ui-row--wrap">${r.x}${fix(r,gap(r))}</span>`:r.x+(r.lot?` <span class="ui-muted">Lot ${r.lot}</span>`:'')}</td><td>${r.w}</td></tr>`}).join('')}</tbody></table></div>`}
+}
+function paper(){const L=base().filter(r=>r.t==='Sprayed'),g=L.filter(gap).length;$('pw').hidden=!g;$('pw').textContent=g?`${g} ${g===1?'record is':'records are'} not complete. The gaps are printed as empty lines.`:'';
+  $('sheet').innerHTML=`<h1 class="ui-title">Spray diary</h1><p>Marlow Creek Farm. ${E($('field').value||'All fields')}, ${$('span').selectedOptions[0].text.toLowerCase().replace('december','December').replace('october','October').replace('july','July')}. Printed 28 December 2026.</p><table id="print-t"><thead><tr><th>Date</th><th>Field</th><th>Crop area</th><th>Product</th><th>Amount</th><th>Wind</th><th>Pick from</th><th>Done by</th></tr></thead><tbody>${L.map(r=>`<tr><td>${day(r.d)}</td><td>${r.f}</td><td>${r.ha} ha</td><td>${r.x}</td><td>${r.rate||'________'}</td><td>${E(r.wind)||'________'}</td><td>${pick(r)}</td><td>${r.w}</td></tr>`).join('')}</tbody></table>`}
+$('figs').addEventListener('ui:change',e=>{kind=e.detail.value;draw()});
+$('field').onchange=$('span').onchange=draw;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){target=R[b.dataset.id];target.k=b.dataset.k}},true);
+$('fix').addEventListener('beforetoggle',e=>{if(e.newState!=='open'||!target)return;const w=target.k==='wind';$('fixl').textContent=w?`Wind on ${target.f}, ${day(target.d)}`:`${target.x} per hectare, ${day(target.d)}`;$('fixu').textContent=w?'km/h':'L/ha';$('fixi').value='';$('fixi').inputMode=w?'text':'decimal';$('fixi').placeholder=w?'8 SW':'0.8';$('fixe').hidden=true});
+$('fixf').onsubmit=e=>{e.preventDefault();const w=target.k==='wind',m=$('fixi').value.trim().match(/^([0-9]+(?:[.,][0-9]+)?)\s*([nsew]{0,3})$/i);
+  if(!m){$('fixe').hidden=false;$('fixe').querySelector('span').textContent=w?'Write speed and direction, such as 8 SW':'Write a number, such as 0.8';$('fixi').focus();return}
+  const r=target;r[r.k]=w?`${m[1]} km/h${m[2]?' '+m[2].toUpperCase():''}`:m[1].replace(',','.')+' L/ha';ui.hide($('fix'));draw();const k=r.k;setTimeout(()=>(document.querySelector('#out [data-k]')||document.querySelector('#figs [aria-selected=true]')).focus(),30);ui.toast(`Added to ${r.f}, ${day(r.d)}`,{action:'Undo',onAction(){r[k]='';draw()}})};
+$('paper').addEventListener('ui:open',paper);$('doprint').onclick=()=>{paper();window.print()};
+document.addEventListener('ui:state',()=>{const s=ui.state;R=S.map((r,id)=>({id,d:r[0],t:r[1],f:r[2],x:r[3],w:r[4],...r[5]}));kind=s==='sprays'?'Sprayed':'all';$('field').value=s==='none'?'Long Gate':'';$('span').value='2026-10-01';
+  const go=()=>{if(s==='sprays')document.querySelector('[data-value=Sprayed]').click();if(s==='print')ui.open('paper');draw()};draw();setTimeout(go,60)});
+</script>
+</body>
+</html>

@@ -76,3 +76,4 @@ Time and minutes move under the name; the two buttons stay on the right. The min
 
 - [Watering schedule by week, with rain skip](https://mj1618.github.io/handfeel-ux-atlas/index/types/garden-watering-and-plant-health/watering-week-schedule.md): Zones down, days across. Rain crosses out a day and heat makes it longer.
 - [Garden map with watering zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/garden-watering-and-plant-health/garden-zone-map.md): A plan of the garden. Press a bed or lawn to water it and see where water runs.
+- Alternative to [Lawn care calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care/lawn-care-calendar.md) in Home upkeep and plant care: This week’s lawn jobs on top, and below them twelve months with a bar for each job’s window.

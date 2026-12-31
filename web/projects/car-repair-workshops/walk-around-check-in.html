@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk-around check-in, one side at a time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 1040px; margin: 0 auto; padding: 24px 32px 40px; display: grid; gap: 24px; min-width: 0; }
+.top { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; align-items: center; } .top p { margin: 0; } .top ol { width: 100%; } .step:focus { outline: none; } .top b { font-weight: 600; }
+.step { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: start; }
+.pic { position: relative; border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: crosshair; touch-action: manipulation; } .pic svg { display: block; width: 100%; height: auto; }
+.b { fill: var(--surface-2); stroke: var(--text-muted); stroke-width: 1.6; stroke-linejoin: round; } .g { fill: var(--surface); stroke: var(--text-muted); stroke-width: 1.3; stroke-linejoin: round; } .l { fill: none; stroke: var(--text-muted); stroke-width: 1.2; } .w { fill: var(--text-muted); } .r { fill: var(--surface-2); stroke: var(--surface); stroke-width: 3; }
+.dot { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; display: grid; place-items: center; border-radius: 50%; background: var(--bad); color: var(--surface); font-size: var(--fs-13); font-weight: 600; pointer-events: none; } .dot.old { background: var(--surface); border: 1.5px solid var(--text-muted); } .dot.is-wait { background: var(--accent); }
+.aim { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; border: 2px solid var(--accent); border-radius: 50%; pointer-events: none; }
+.side { display: grid; gap: 16px; align-content: start; } .side h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: 600; } .side p { margin: 0; }
+.marks { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .marks:empty { display: none; } .marks li { display: flex; align-items: center; gap: 10px; min-height: 44px; border-bottom: 1px solid var(--line); } .marks .dot { position: static; margin: 0; flex: none; width: 24px; height: 24px; } .marks .ui-btn { margin-left: auto; }
+.go { display: flex; gap: 8px; } .go .ui-btn--primary { flex: 1; }
+.pad { position: relative; border: 1px solid var(--line-field); border-radius: var(--r-md); height: 200px; touch-action: none; cursor: crosshair; } .pad svg { width: 100%; height: 100%; } .pad path { fill: none; stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } .pad::after { content: ""; position: absolute; left: 24px; right: 24px; bottom: 44px; border-bottom: 1px solid var(--line-press); pointer-events: none; }
+.tag { font-size: 56px; line-height: 64px; font-weight: 600; } .plain { max-width: 520px; }
+#km { font-size: var(--fs-24); height: 56px; }
+@media (max-width: 639px) { #steps li { font-size: 0; min-height: 0; padding-bottom: 0; } #steps li * { font-size: 0; } #steps li::before { display: none; } }
+@media (max-width: 859px) { main { padding: 16px 16px 112px; gap: 16px; } .step { grid-template-columns: minmax(0, 1fr); gap: 16px; } .step.is-pic .side { display: contents; } .step.is-pic h1 { order: -2; } .step.is-pic .say { order: -1; } .go { position: fixed; z-index: 5; inset: auto 0 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><p><b>Toyota Corolla</b> <span class="ui-muted">KRT 482, Margaux Oyelaran</span></p><ol class="ui-steps" id="steps" aria-label="Steps"></ol></div>
+  <section class="step" id="step" tabindex="-1"></section>
+</main>
+<div class="ui-popover" id="what" popover aria-label="What is it?"><div class="ui-stack ui-stack--sm"><div class="ui-row"><button class="ui-btn ui-btn--lg" data-k="Scratch">Scratch</button><button class="ui-btn ui-btn--lg" data-k="Dent">Dent</button><button class="ui-btn ui-btn--lg" data-k="Chip">Chip</button></div><label class="ui-choice"><input class="ui-check" type="checkbox" id="ph" checked><span>Take a photo of it</span></label></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const wheel = (x) => `<circle class="w" cx="${x}" cy="176" r="31"/><circle class="r" cx="${x}" cy="176" r="19"/>`;
+const SIDE = `<path class="b" d="M22 168Q18 134 40 124L128 110Q168 66 206 60H318Q360 62 398 104L446 116Q462 124 460 168Q458 176 446 176H34Q24 176 22 168Z"/><path class="g" d="M148 108Q180 76 208 72H250V108ZM260 72H314Q346 74 372 106L370 108H260Z"/><path class="l" d="M144 112Q140 150 150 174M255 66V174M374 110Q366 150 352 174"/><path class="l" d="M226 122h16M340 122h16"/><path class="g" d="M27 136l22-8 6 12-28 6zM440 120l18 4v14h-14z"/>` + wheel(104) + wheel(390);
+const END = (front) => `<path class="w" d="M122 176h34v26h-34zM324 176h34v26h-34z"/><path class="b" d="M112 110Q116 100 132 98L162 50Q168 42 180 41H300Q312 42 318 50L348 98Q364 100 368 110L372 172Q372 184 360 184H120Q108 184 108 172Z"/><path class="g" d="M148 98L172 56Q176 52 182 52H298Q304 52 308 56L332 98Z"/>${front ? '<path class="g" d="M120 118l44 6-4 18-38-2zM360 118l-44 6 4 18 38-2z"/><path class="l" d="M178 130H302M182 140H298M178 158H302V174H178Z"/>' : '<path class="g" d="M118 116h42v24h-40zM362 116h-42v24h40z"/><path class="l" d="M176 126H304M196 136H284V154H196ZM118 164H362"/>'}<path class="b" d="M104 92h22v14h-20zM376 92h-22v14h20z"/>`;
+const S = [['Front', 'front', END(1)], ['Driver side', 'driver side', `<g transform="translate(480 0) scale(-1 1)">${SIDE}</g>`], ['Back', 'back', END(0)], ['Passenger side', 'passenger side', SIDE], ['Clock', '', ''], ['Sign', '', '']];
+const LAST = 84210, n0 = (n) => n.toLocaleString('en-AU'); let at, marks, wait, aim, km, lights, sign, name;
+const here = () => marks.filter((m) => m.s === at), fresh = () => marks.filter((m) => !m.old), nm = (m) => `${m.k}${m.old ? '' : m.photo ? ', with photo' : ''}`;
+const number = () => { let n = 0; marks.forEach((m) => { m.n = m.old ? '' : ++n; }); };
+function draw(focus) {
+  number();   $('#steps').innerHTML = S.map((s, i) => `<li ${i < at ? 'class="is-done"' : i === at ? 'aria-current="step"' : ''}>${i < at && at < 6 ? `<a href="#${i}" data-go="${i}">${s[0]}</a>` : s[0]}</li>`).join(''); const el = $('#step'); el.classList.toggle('is-pic', at < 4);
+  const back = at ? '<button class="ui-btn ui-btn--lg" id="back">Back</button>' : '';
+  if (at < 4) { el.innerHTML = `<div class="pic" id="pic" tabindex="0" role="application" aria-label="${S[at][0]} of the car. Arrow keys move the ring, Enter marks damage."><svg viewBox="0 0 480 230" aria-hidden="true">${S[at][2]}</svg><div id="dots"></div></div><div class="side"><h1>${S[at][0]}</h1><p class="say">Press the picture where you see damage.</p><ul class="marks" id="marks"></ul><div class="go">${back}<button class="ui-btn ui-btn--primary ui-btn--lg" id="next"></button></div></div>`; dots(); }
+  else if (at === 4) el.innerHTML = `<div class="side plain" style="grid-column:1/-1"><h1>Read the clock</h1><div class="ui-field"><label class="ui-label" for="km">Distance</label><div class="ui-control"><input class="ui-input ui-input--num" id="km" inputmode="numeric" autocomplete="off" value="${km}" aria-describedby="km-h"><span class="ui-control__affix">km</span></div><p class="ui-help" id="km-h">${n0(LAST)} km on 4 March</p></div><fieldset class="ui-choices"><legend>Warning lights that are on</legend>${['Engine', 'Oil', 'Brakes', 'Tyre pressure'].map((l) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${l}" ${lights.includes(l) ? 'checked' : ''}><span>${l}</span></label>`).join('')}</fieldset><div class="go">${back}<button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Next: customer signs</button></div></div>`;
+  else if (at === 5) { const f = fresh(), o = marks.length - f.length; el.innerHTML = `<div class="side plain" style="grid-column:1/-1"><h1>Margaux, is this right?</h1><ul class="marks">${f.map((m) => `<li><span class="dot">${m.n}</span><span>${m.k}, ${S[m.s][1]}</span></li>`).join('')}<li>${f.length ? '' : 'No new damage. '}${o} mark from 4 March</li><li>${n0(+km.replace(/\D/g, ''))} km${lights.length ? `, light on: ${lights.join(', ').toLowerCase()}` : ''}</li></ul><div class="ui-field"><span class="ui-label">Sign here</span><div class="pad" id="pad"><svg aria-hidden="true"><path d="${sign}"/></svg></div></div><div class="ui-field"><label class="ui-label" for="nm">Or type your name</label><input class="ui-input" id="nm" autocomplete="off" value="${esc(name)}"></div><div class="go">${back}<button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Take the key</button></div></div>`; }
+  else el.innerHTML = `<div class="side plain" style="grid-column:1/-1;justify-items:start"><h1>Corolla is checked in</h1><p>Hang the key on tag</p><div class="tag">14</div><p class="ui-muted">Margaux has the signed list by text.</p><button class="ui-btn ui-btn--primary" id="again">Check in the next car</button></div>`;
+  if (focus) { el.focus({ preventScroll: true }); scrollTo(0, 0); ui.settle(el); }
+}
+function dots() {
+  number(); const l = here(); $('#dots').innerHTML = l.map((m) => `<span class="dot ${m.old ? 'old' : ''}" style="left:${m.x / 4.8}%;top:${m.y / 2.3}%">${m.n}</span>`).join('') + (wait ? `<span class="dot is-wait" id="wait" style="left:${wait[0] / 4.8}%;top:${wait[1] / 2.3}%"></span>` : '');
+  $('#marks').innerHTML = l.map((m) => `<li><span class="dot ${m.old ? 'old' : ''}">${m.n}</span><span>${nm(m)}${m.old ? ' <span class="ui-muted">noted 4 March</span>' : ''}</span>${m.old ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del="${marks.indexOf(m)}" aria-label="Remove ${m.k.toLowerCase()} ${m.n}">${ui.icon('x', 'sm')}</button>`}</li>`).join('');
+  const t = (l.some((m) => !m.old) ? 'Next: ' : 'Nothing new, next: ') + (S[at + 1][1] || 'clock'); if ($('#next').textContent !== t) $('#next').textContent = t;
+}
+const ask = (x, y) => { wait = [x, y]; dots(); ui.show($('#what'), $('#wait')); setTimeout(() => $('#what button').focus(), 0); };
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); keep(); at = +a.dataset.go; draw(true); return; }
+  if (e.target.closest('#pic')) { const r = $('#pic svg').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 480, y = (e.clientY - r.top) / r.height * 230, w = at % 2 ? 18 : 100; if (x > w && x < 480 - w && y > 36 && y < 208) ask(x, y); return; }
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.k) { const w = wait; ui.hide($('#what')); wait = null; if (w) { marks.push({ s: at, k: b.dataset.k, x: w[0], y: w[1], photo: $('#ph').checked }); dots(); ui.say(`${b.dataset.k} added`); $('#pic').focus({ preventScroll: true }); } }
+  if (b.dataset.del) { const m = marks.splice(+b.dataset.del, 1)[0]; dots(); $('#pic').focus(); ui.toast(`${m.k} removed`, { action: 'Undo', onAction: () => { marks.push(m); if (at < 4) dots(); } }); }
+  if (b.id === 'back') { keep(); at--; draw(true); } if (b.id === 'again') { begin('default'); draw(true); }
+  if (b.id === 'next') { keep(); if (at === 4) { const v = +km.replace(/\D/g, ''); if (!v || v < LAST) { $('#km').setAttribute('aria-invalid', 'true'); $('#km-h').className = 'ui-error'; $('#km-h').textContent = v ? `Lower than ${n0(LAST)} km on 4 March. Read it again.` : 'Read the distance on the clock.'; return $('#km').focus(); } km = n0(v); } if (at === 5 && !sign && !name.trim()) { ui.toast('Margaux has to sign or type her name', { kind: 'warn' }); return $('#nm').focus(); } at++; draw(true); }
+});
+const keep = () => { if (at === 4) { km = $('#km').value; lights = $$('.ui-check:checked', $('#step')).map((c) => c.value); } if (at === 5) name = $('#nm').value; };
+$('#what').addEventListener('beforetoggle', (e) => { if (e.newState === 'closed') setTimeout(() => { if (wait && !$('#what').matches(':popover-open')) { wait = null; if (at < 4) { dots(); $('#pic').focus({ preventScroll: true }); } } }, 60); });
+document.addEventListener('keydown', (e) => { if (e.target.id !== 'pic') return; const d = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key], w = at % 2 ? 24 : 112; if (d) { e.preventDefault(); aim = [Math.min(480 - w, Math.max(w, aim[0] + d[0])), Math.min(200, Math.max(44, aim[1] + d[1]))]; ring(); } if (e.key === 'Enter') { e.preventDefault(); ask(...aim); } });
+const ring = () => { $('.aim')?.remove(); $('#pic').insertAdjacentHTML('beforeend', `<span class="aim" style="left:${aim[0] / 4.8}%;top:${aim[1] / 2.3}%"></span>`); };
+document.addEventListener('focusin', (e) => { if (e.target.id === 'pic' && e.target.matches(':focus-visible')) ring(); else $('.aim')?.remove(); });
+document.addEventListener('pointerdown', (e) => { const p = e.target.closest('#pad'); if (!p) return; e.preventDefault(); const r = p.getBoundingClientRect(), pt = (v) => `${Math.round(v.clientX - r.left)} ${Math.round(v.clientY - r.top)}`; sign += `M${pt(e)}l0 0`; const show = () => { $('path', p).setAttribute('d', sign); }; show(); const mv = (v) => { sign += `L${pt(v)}`; show(); }, up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (!$('#clr')) { p.insertAdjacentHTML('afterend', '<button class="ui-btn ui-btn--sm" id="clr" style="justify-self:start">Sign again</button>'); $('#clr').onclick = () => { sign = ''; show(); $('#clr').remove(); }; } }; addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); });
+function begin(s) { at = { default: 1, 'no-damage': 0, clock: 4, 'customer-signs': 5, 'checked-in': 6 }[s]; marks = [{ s: 1, k: 'Scratch', x: 78, y: 128, old: 1 }]; if (s !== 'no-damage') marks.push({ s: 1, k: 'Dent', x: 292, y: 146, photo: true }); wait = null; aim = [240, 130]; km = at > 4 ? '89,360' : ''; lights = at > 4 ? ['Brakes'] : []; sign = name = ''; }
+document.addEventListener('ui:state', () => { begin(ui.state); draw(); });
+</script>
+</body>
+</html>

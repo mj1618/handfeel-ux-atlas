@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance report with findings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 880px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-16); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; } .top div { flex: 1 1 300px; } h1 { margin: 0 0 4px; font-size: var(--fs-32); line-height: var(--lh-32); text-wrap: balance; } .top p { margin: 0; color: var(--text-muted); }
+.hope { display: grid; gap: 10px; } .hope > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center; } .hope span { color: var(--text-muted); } .bar { position: relative; display: flex; align-items: center; gap: 8px; } .bar i { height: 22px; border-radius: 3px; background: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); transition: width var(--dur-3) var(--ease-out); } .bar.is-new i { background: var(--primary); } .bar b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.finds { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .finds > li { border-bottom: 1px solid var(--line); } .f { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 0; } .f h3 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .f h3 button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .f h3 .ui-icon { flex: none; color: var(--text-muted); transition: transform var(--dur-2); } .f [aria-expanded=true] .ui-icon { transform: rotate(90deg); } .f h3 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; } .save { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.more { padding: 0 0 20px 34px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; } .more[hidden] { display: none; } .more p { margin: 0; max-width: 64ch; }
+.strip { position: relative; height: 40px; border-radius: var(--r-md); background: var(--surface-2); overflow: hidden; } .strip i { position: absolute; top: 0; bottom: 0; background: color-mix(in oklab, var(--bad) 30%, var(--surface)); box-shadow: inset 0 0 0 1.5px var(--bad); border-radius: 3px; } .axis { display: flex; justify-content: space-between; margin-top: 4px; font-size: var(--fs-12); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+.code { padding: 8px 0; font: 13px/22px var(--font-mono); overflow-x: auto; } .code code { font: inherit; padding: 0; background: none; }
+.ln { display: grid; grid-template-columns: 48px minmax(max-content, 1fr); } .ln > code { padding-right: 20px; white-space: pre; }
+.no { width: 100%; padding: 0 12px 0 0; border: 0; background: none; color: var(--text-muted); font: 12px/22px var(--font-mono); text-align: right; user-select: none; } button.no { cursor: pointer; } button.no:hover { color: var(--accent); text-decoration: underline; } button.no:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+.ui-code code { font: inherit; padding: 0; background: none; }
+.live { display: grid; gap: 10px; justify-items: center; padding: 22vh 24px 0; text-align: center; } .live[hidden], .page[hidden] { display: none; } .live p { margin: 0; color: var(--text-muted); } .live progress { width: min(320px, 100%); }
+.ok { color: var(--text-muted); } summary { padding: 6px 0; cursor: pointer; } .ok ul { margin: 8px 0 0; padding-left: 20px; }
+@media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: var(--fs-24); line-height: var(--lh-24); } .top .ui-btn { width: 100%; } .hope > div { grid-template-columns: 72px minmax(0, 1fr); } .more { padding-left: 0; } .f { gap: 10px; } .f h3 { font-size: var(--fs-14); } .f h3 button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="page" id="report">
+  <header class="top"><div><h1 id="head"></h1><p id="sub"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="again"><i data-ui-icon="refresh"></i>Measure again</button></header>
+  <div class="hope" id="hope" role="status"><div><span id="b-now">Now</span><div class="bar"><i></i><b></b></div></div><div><span>After fixing</span><div class="bar is-new"><i></i><b></b></div></div></div>
+  <section aria-labelledby="h-f"><h2 class="ui-heading" id="h-f">What to fix, most time first</h2><ol class="finds" id="finds"></ol></section>
+  <details class="ok"><summary>9 things are fine</summary><ul><li>The page arrives after 0.2 s</li><li>Styles are small and load at once</li><li>Nothing jumps while the page loads</li><li>Files are kept by the browser for the next visit</li><li>And 5 more</li></ul></details>
+</main>
+<main class="live" id="busy" hidden><h1 class="ui-title">Opening the orders page five times</h1><p id="turn">1 of 5</p><progress class="ui-progress" max="5" value="0" id="prog" aria-label="Measuring"></progress></main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const WORDS = { js: 'import export from const let async await new return if else for of while function throw try catch null true false', sql: 'select from where and or order by group limit join left on as insert into values update set create index desc asc count sum in is null concurrently' };
+/** Colours for code: words of the language, strings and comments. Nothing else. */
+function paint(code, lang = 'js') {
+  const re = new RegExp(`(${lang === 'sql' ? '--' : '//'}[^\\n]*)|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`]*\`)|(?<![\\w$.])(${WORDS[lang].split(' ').join('|')})(?![\\w:])`, lang === 'sql' ? 'gi' : 'g');
+  let out = '', at = 0;
+  for (const m of code.matchAll(re)) { out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; }
+  return out + ui.escape(code.slice(at));
+}
+/* One recording of the orders page of a shop admin being opened. Times in milliseconds. */
+const NET = [['orders (page)', 0, 140, 180, '6 KB', 'page'], ['styles.css', 185, 230, 300, '48 KB', 'style'], ['app.js', 185, 260, 640, '420 KB', 'script'], ['GET /api/orders', 820, 2710, 2740, '96 KB', 'data'], ['12 product pictures', 3480, 3540, 3980, '1.4 MB', 'picture']];
+const MAIN = [
+  ['Read the page', 180, 226, 'orders.html', []],
+  ['Start the app', 640, 818, 'app.js:1', [['Compile app.js', 640, 702, 'app.js:1', []], ['startApp', 702, 812, 'src/app.js:14', [['loadReports', 706, 774, 'src/reports.js:3', []], ['showFrame', 774, 808, 'src/frame.js:22', []]]]]],
+  ['Draw the frame', 822, 858, '', []],
+  ['Show the orders', 2744, 3364, 'src/orders.js:31', [['JSON.parse', 2746, 2786, 'src/api.js:18', []], ['buildRows', 2786, 3286, 'src/orders.js:44', [...Array.from({ length: 10 }, (_, i) => ['formatMoney', 2792 + i * 40, 2792 + i * 40 + 38, 'src/money.js:7', [['new NumberFormat', 2793 + i * 40, 2792 + i * 40 + 35, 'built in', []]]]), ['sortOrders', 3198, 3280, 'src/orders.js:71', []]]], ['Put the rows in the page', 3288, 3362, 'src/orders.js:39', []]]],
+  ['Work out the layout', 3366, 3438, '', []], ['Draw the rows', 3440, 3470, '', []],
+  ...[3560, 3650, 3730, 3820, 3910, 3985].map((t) => ['Draw a picture', t, t + 22, '', []])];
+const secs = (ms) => ms >= 1000 ? `${(ms / 1000).toFixed(1)} s` : `${ms < 10 && ms % 1 ? ms.toFixed(1) : Math.round(ms)} ms`;
+const FINDS = [
+  { id: 'wait', name: 'The server takes 1.9 s to answer', save: 1800, at: [820, 2740], why: 'GET /api/orders waits for one database query. It reads all 1,204,880 orders to find the 50 on this page.', where: 'server/orders.js:12', lang: 'sql', fix: [['+', 'create index concurrently orders_shop_status_placed'], ['+', '  on orders (shop_id, status, placed_at desc);']] },
+  { id: 'money', name: 'Prices are formatted one by one', save: 370, at: [2792, 3190], why: 'formatMoney builds a new formatter for every one of the 200 prices. Build it once and use it again. Until it is done the page does not answer to clicks.', where: 'src/money.js:7', lang: 'js', fix: [['+', 'const aud = new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD" });'], [' ', 'export function formatMoney(n) {'], ['-', '  return new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD" }).format(n);'], ['+', '  return aud.format(n);'], [' ', '}']] },
+  { id: 'reports', name: 'The reports code loads here too', save: 260, at: [430, 774], why: '180 KB of app.js is only used on the reports page. Load it when somebody opens a report.', where: 'src/app.js:3', lang: 'js', fix: [['-', 'import { loadReports } from "./reports.js";'], ['+', 'const loadReports = () => import("./reports.js").then((m) => m.start());']] }];
+let list, now, was, on, timer; const s1 = (ms) => `${(ms / 1000).toFixed(1)} s`;
+function hope() { const after = now - list.filter((f) => on.has(f.id)).reduce((s, f) => s + f.save, 0), [x, y] = $$('.bar'), max = Math.max(was ?? 0, now); const first = was ? was : now, second = was ? now : after; [[x, first], [y, second]].forEach(([el, v]) => { $('i', el).style.width = `calc((100% - 56px) * ${v / max})`; $('b', el).textContent = s1(v); }); $('#b-now').textContent = was ? 'Before' : 'Now'; $$('.hope span')[1].textContent = was ? 'Now' : on.size === list.length ? 'All fixed' : on.size ? `${on.size} fixed` : 'Nothing fixed'; }
+function draw(openId) {
+  $('#head').textContent = `The orders appear after ${s1(now)}`; $('#sub').textContent = was ? `It was ${s1(was)} before. Aim for 1.5 s or less.` : `${list.length === 3 ? 'Three' : 'Two'} things cost most of it. Aim for 1.5 s or less.`; if (!list.length) $('#sub').textContent = 'Nothing here costs people time. Measured today, five times.';
+  $('#h-f').parentNode.hidden = $('#hope').hidden = !list.length;
+  $('#finds').innerHTML = list.map((f) => `<li><div class="f"><input class="ui-check" type="checkbox" data-f="${f.id}" ${on.has(f.id) ? 'checked' : ''} aria-label="Count as fixed: ${f.name}"><h3><button aria-expanded="${f.id === openId}" aria-controls="m-${f.id}">${ui.icon('chevron-right', 'sm')}<span>${f.name}</span></button></h3><span class="save">−${secs(f.save)}</span></div><div class="more" id="m-${f.id}" ${f.id === openId ? '' : 'hidden'}><p>${f.why}</p><div><div class="strip" role="img" aria-label="From ${s1(f.at[0])} to ${s1(f.at[1])} of the loading"><i style="left:${f.at[0] / 35}%;width:${(f.at[1] - f.at[0]) / 35}%"></i></div><div class="axis"><span>Opened</span><span>${s1(f.at[0])} to ${s1(f.at[1])}</span><span>Orders seen</span></div></div><div class="ui-code"><div class="ui-code__head"><span class="ui-truncate">${f.lang === 'sql' ? 'Run on the database' : f.where}</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-copy="${f.id}">Copy</button></div><pre tabindex="0" aria-label="Suggested change"><code>${f.fix.map(([k, l]) => `<span class="${k === '+' ? 'is-add' : k === '-' ? 'is-del' : ''}">${f.lang === 'js' && k !== ' ' ? k : f.lang === 'js' ? ' ' : ''} ${paint(l, f.lang)}</span>`).join('').replace(/<span class="">/g, '<span style="display:block">')}</code></pre></div></div></li>`).join(''); hope();
+}
+$('#finds').addEventListener('click', async (e) => { const h = e.target.closest('h3 button'); if (h) { const o = h.getAttribute('aria-expanded') !== 'true'; h.setAttribute('aria-expanded', o); document.getElementById(h.getAttribute('aria-controls')).hidden = !o; } const c = e.target.closest('[data-copy]'); if (c) copy(c, FINDS.find((f) => f.id === c.dataset.copy).fix.filter((l) => l[0] !== '-').map((l) => l[1]).join('\n')); });
+$('#finds').addEventListener('change', (e) => { const id = e.target.dataset.f; if (!id) return; e.target.checked ? on.add(id) : on.delete(id); was = null; hope(); });
+/** Copies text and says honestly whether it worked. */
+async function toClipboard(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* try the old way */ }
+  const back = document.activeElement, t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;top:0;left:-99px'; document.body.append(t); t.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* not allowed */ } t.remove(); back?.focus({ preventScroll: true }); return ok;
+}
+async function copy(button, text, said = 'Copied') {
+  if (!await toClipboard(text)) return ui.toast('Your browser did not allow copying. Mark the text and copy it yourself.', { kind: 'warn' });
+  clearTimeout(button.timer); button.was ??= button.innerHTML; button.style.minWidth = `${button.offsetWidth}px`; button.innerHTML = `${ui.icon('check', 'sm')}Copied`; ui.say(said);
+  button.timer = setTimeout(() => { button.innerHTML = button.was; button.was = null; }, 2000);
+}
+const only = (busy) => { $('#busy').hidden = !busy; $('#report').hidden = busy; };
+$('#again').onclick = () => { only(true); let n = 0; const go = () => { $('#prog').value = n; $('#turn').textContent = `${Math.min(5, n + 1)} of 5`; if (n++ < 5) { timer = setTimeout(go, 420); return; } only(false); if (list.length === 3) { was = now; now -= list[0].save; list = list.slice(1); on = new Set(list.map((f) => f.id)); draw(); ui.toast('The database answers faster: 1.8 s saved', { kind: 'good' }); } else ui.toast('Same result as before'); $('#again').focus(); }; go(); };
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); only(false); list = FINDS; now = SEEN_AT; was = null; if (s === 'one-fixed') { was = now; now -= FINDS[0].save; list = FINDS.slice(1); } if (s === 'nothing-to-fix') { now = 900; list = []; } on = new Set(list.map((f) => f.id)); draw(s === 'default' ? 'wait' : ''); $('details').open = s === 'nothing-to-fix'; if (s === 'measuring') { only(true); $('#prog').value = 2; $('#turn').textContent = '3 of 5'; } });
+const SEEN_AT = 3470;
+</script>
+</body>
+</html>

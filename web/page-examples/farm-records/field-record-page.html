@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field record page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+.pg{max-width:1120px;margin:0 auto;padding:var(--sp-6) var(--sp-8) var(--sp-12);display:grid;gap:var(--sp-6)}
+.pg>*{min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:var(--sp-10);align-items:start}
+.two>*{min-width:0}
+.pick p{margin:0}
+.pick__day{font-size:var(--fs-32);line-height:1.2;font-weight:var(--fw-strong);letter-spacing:-.01em;margin:var(--sp-1) 0 var(--sp-2)!important;text-wrap:balance}
+.pick .ui-progress{max-width:420px;margin-top:var(--sp-4)}
+.pick__ends{display:flex;justify-content:space-between;gap:var(--sp-3);max-width:420px;margin-top:var(--sp-1)!important}
+.jobs{list-style:none;margin:0;padding:0}
+.job{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:var(--sp-2) var(--sp-4);align-items:center;width:100%;padding:var(--sp-3) var(--sp-2);border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.job:hover{background:var(--wash-1)}
+.job:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.job .ui-two>*{white-space:normal}
+.plan{width:100%;height:auto;display:block}
+.plan path.f{fill:color-mix(in oklab,var(--good) 16%,var(--surface));stroke:var(--good);stroke-width:1.5}
+.plan path.r{fill:none;stroke:color-mix(in oklab,var(--good) 45%,var(--surface));stroke-width:1}
+.plan path.w{fill:none;stroke:var(--info);stroke-width:4;stroke-linecap:round}
+.plan text{fill:var(--text-muted);font-size:12px;font-family:var(--font-ui)}
+.past summary{display:flex;gap:var(--sp-4);align-items:center;min-height:48px;cursor:pointer;border-top:1px solid var(--line);padding:var(--sp-1) var(--sp-2);list-style:none}
+.past summary::-webkit-details-marker{display:none}
+.past summary:hover{background:var(--wash-1)}
+.past summary>span:first-child{width:64px;flex:none}
+.past summary .g{flex:1;min-width:0}
+.past summary .ui-icon{transition:rotate var(--dur-2)}
+.past details[open] summary .ui-icon{rotate:180deg}
+.past ul{margin:0;padding:0 var(--sp-2) var(--sp-4) calc(64px + var(--sp-6));list-style:none;display:grid;gap:var(--sp-1)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:var(--sp-8)}.plan{max-width:280px}}
+@media(max-width:640px){.pg{padding:var(--sp-4) var(--sp-4) var(--sp-10)}.pick__day{font-size:var(--fs-24)}.job{grid-template-columns:52px minmax(0,1fr);padding-inline:0}.job__who{display:none}.past summary{padding-inline:0;gap:var(--sp-4)}.past summary>span:first-child{width:52px}.past ul{padding-left:0}}
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#fields">Fields</a></li><li aria-current="page">Creek Flat</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Creek Flat</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="add"><i data-ui-icon="plus"></i>Add job</button></div>
+    <p class="ui-pagehead__lead" id="lead"></p>
+  </header>
+  <div class="two">
+    <div class="ui-stack" style="gap:var(--sp-8)">
+      <section class="pick" id="pick" aria-live="polite"></section>
+      <section><div class="ui-heading"><h2>This season</h2></div><ul class="jobs" id="jobs"></ul><div id="none" hidden></div></section>
+      <section class="past"><div class="ui-heading"><h2>Crops before</h2></div><div id="past"></div></section>
+    </div>
+    <aside class="ui-stack" aria-label="The field">
+      <svg class="plan" viewBox="0 0 280 170" role="img" aria-label="Plan of Creek Flat: a long field with the creek on its south side">
+        <path class="f" d="M22 30 L206 14 L262 52 L250 122 L150 136 L36 118 Z"/>
+        <path class="r" d="M46 42 L58 110 M76 38 L88 116 M106 36 L118 122 M136 33 L148 126 M166 31 L176 122 M196 28 L206 118 M226 38 L232 114"/>
+        <path class="w" d="M8 134 C60 126 96 152 150 150 S236 142 274 128"/><text x="118" y="168">Marlow Creek</text></svg>
+      <dl class="ui-dl"><dt>Area</dt><dd class="ui-num">6.4 ha</dd><dt>Soil</dt><dd>Sandy loam</dd><dt>pH</dt><dd class="ui-num">6.3</dd><dt>Soil test</dt><dd>12 Aug 2026</dd></dl>
+      <button class="ui-btn ui-btn--sm" data-ui-dialog="soil" style="justify-self:start">See soil test</button>
+    </aside>
+  </div>
+  <p class="ui-small ui-muted" style="margin:0">Example data. Products, amounts and waiting days are invented.</p>
+</main>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="add" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a job on Creek Flat</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form id="form" novalidate style="display:contents"><div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="what">What was done</label><span class="ui-select"><select id="what" autofocus><option>Sprayed</option><option>Fertilised</option><option>Watered</option><option>Weeded</option><option>Harvested</option><option>Sown</option></select></span></div>
+    <div class="ui-field" id="cropf" hidden><label class="ui-label" for="crop">Crop</label><input class="ui-input" id="crop" autocomplete="off" placeholder="Carrots, Nantes"><p class="ui-error" id="cre" hidden><i data-ui-icon="alert sm"></i><span>Write what was sown</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="when">Date</label><div class="ui-control" data-ui-date id="whenbox"><input class="ui-input" id="when" data-value="2026-12-28" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field" id="prodf"><label class="ui-label" for="prod">Product</label><span class="ui-select"><select id="prod"><option value="14">Brackenol, wait 14 days</option><option value="7">Tilvane, wait 7 days</option><option value="0">Soap spray, no wait</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="amt" id="amtl">Amount per hectare</label><div class="ui-control"><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" aria-describedby="amth"><span class="ui-control__affix" id="unit">L/ha</span></div><p class="ui-help" id="amth"></p><p class="ui-error" id="amte" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+  </div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save">Add job</button></div></form></dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="job"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="jt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows" id="jd"></dl></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="soil"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Soil test, 12 August 2026</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows"><div><dt>pH in water</dt><dd class="ui-num">6.3 <span class="ui-muted">6.1 in 2024</span></dd></div><div><dt>Phosphorus</dt><dd class="ui-num">38 mg/kg <span class="ui-muted">44 in 2024</span></dd></div><div><dt>Potassium</dt><dd class="ui-num">142 mg/kg <span class="ui-muted">139 in 2024</span></dd></div><div><dt>Organic matter</dt><dd class="ui-num">2.4% <span class="ui-muted">2.1% in 2024</span></dd></div></dl></div></dialog>
+
+<script>
+const $=id=>document.getElementById(id),E=ui.escape,D=ui.date,HA=6.4,TODAY='2026-12-28';
+const day=iso=>{const d=D.fromIso(iso);return d.getDate()+' '+D.MONTHS[d.getMonth()].slice(0,3)};
+const long=d=>D.DAYS[d.getDay()]+' '+d.getDate()+' '+D.MONTHS[d.getMonth()];
+const S=[
+ {d:'2026-12-21',t:'Sprayed',s:'Brackenol against leaf blight, 5.1 L',w:'Dale Whitcombe',wait:14,p:'Brackenol',m:[['Amount','0.8 L/ha, 5.1 L in all'],['Batch','B2291'],['Wind','9 km/h from the south-west'],['Time','6:20 to 7:45 am'],['Wait before picking','14 days']]},
+ {d:'2026-12-12',t:'Watered',s:'25 mm',w:'Priya Nair',m:[['Amount','25 mm'],['From','Marlow Creek, pump 2']]},
+ {d:'2026-12-02',t:'Weeded',s:'Tractor hoe between the rows',w:'Dale Whitcombe',m:[['Machine','Tractor hoe']]},
+ {d:'2026-11-18',t:'Fertilised',s:'Calcium nitrate, 768 kg',w:'Dale Whitcombe',m:[['Amount','120 kg/ha, 768 kg in all'],['Batch','CN-5510']]},
+ {d:'2026-09-14',t:'Sown',s:'Carrots, Nantes, seed lot 88-214',w:'Priya Nair',m:[['Variety','Nantes'],['Seed lot','88-214'],['Rows','60 cm apart']]},
+ {d:'2026-09-09',t:'Beds made',s:'After oats were ploughed in',w:'Dale Whitcombe',m:[['Machine','Bed former']]}];
+const PAST=[['2025–26','Broccoli','58 t',['4 Feb 2026: harvested, 31 t','21 Jan 2026: harvested, 27 t','9 Jan 2026: sprayed with Tilvane, 3.2 L','14 Oct 2025: planted']],['2024–25','Oats','Ploughed in',['20 Aug 2025: ploughed in to feed the soil','2 May 2025: sown']],['2023–24','Onions','288 t',['16 Feb 2024: harvested, 288 t','30 Nov 2023: sprayed with Brackenol, 5.1 L','5 Jul 2023: sown']],['2022–23','Carrots','384 t',['6 Mar 2023: harvested, 384 t','20 Sep 2022: sown']]];
+let jobs=[];
+function free(){let best=null;for(const j of jobs)if(j.wait){const u=D.addDays(D.fromIso(j.d),j.wait);if(!best||u>best.u)best={u,j}}return best&&best.u>D.today()?best:null}
+function draw(){
+  const f=free(),sown=jobs.find(j=>j.t==='Sown'),h=jobs.filter(j=>j.t==='Harvested');
+  $('lead').textContent=sown?`${sown.c||'Carrots, Nantes'}. Sown ${D.fromIso(sown.d).getDate()} ${D.MONTHS[D.fromIso(sown.d).getMonth()]}.`:'Nothing sown yet this season.';
+  if(!sown)$('pick').innerHTML='<p class="ui-muted">Now</p><p class="pick__day">No crop on this field</p><p>Add the sowing first. Sprays and harvests belong to it.</p>';
+  else if(f){const gone=Math.round((D.today()-D.fromIso(f.j.d))/864e5),left=f.j.wait-gone;$('pick').innerHTML=`<p class="ui-muted">Do not pick before</p><p class="pick__day">${long(f.u)}</p><p>Sprayed with ${E(f.j.p)} on ${day(f.j.d)}. It needs ${f.j.wait} days.</p><progress class="ui-progress" max="${f.j.wait}" value="${gone}" aria-label="Days waited"></progress><p class="pick__ends ui-small ui-muted"><span>Day ${gone} of ${f.j.wait}</span><span>${left} ${left===1?'day':'days'} left</span></p>`}
+  else if(sown.d>'2026-12-01')$('pick').innerHTML=`<p class="ui-muted">Now</p><p class="pick__day">Just sown</p><p>Nothing sprayed yet, so no waiting days.</p>`;
+  else $('pick').innerHTML=`<p class="ui-muted">Picking</p><p class="pick__day">Can be picked now</p><p>${h.length?'Harvested so far: '+h.reduce((a,j)=>a+(j.n||0),0)+' t.':'All waiting days after spraying are over.'}</p>`;
+  $('jobs').innerHTML=jobs.map((j,i)=>`<li><button class="job" data-i="${i}"><span class="ui-num ui-muted">${day(j.d)}</span><span class="ui-two"><span class="ui-strong">${E(j.t)}</span><small>${E(j.s)}</small></span><span class="job__who ui-small ui-muted">${E(j.w)}</span></button></li>`).join('');
+  $('none').hidden=!!jobs.length;$('none').innerHTML=jobs.length?'':'<p class="ui-muted" style="margin:0;border-top:1px solid var(--line);padding:var(--sp-3) var(--sp-2)">No jobs yet.</p>';
+}
+$('past').innerHTML=PAST.map(p=>`<details name="past"><summary><span class="ui-num ui-muted">${p[0]}</span><span class="g ui-strong">${p[1]}</span><span class="ui-num ui-muted">${p[2]}</span>${ui.icon('chevron-down','sm')}</summary><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
+$('jobs').onclick=e=>{const b=e.target.closest('.job');if(!b)return;const j=jobs[b.dataset.i];$('jt').textContent=j.t+', '+day(j.d);$('jd').innerHTML=[['What',j.s],...j.m,['Done by',j.w]].map(r=>`<div><dt>${E(r[0])}</dt><dd>${E(r[1])}</dd></div>`).join('');ui.open('job',b)};
+const U={Sprayed:['Amount per hectare','L/ha'],Fertilised:['Amount per hectare','kg/ha'],Watered:['Rain or irrigation','mm'],Weeded:['Hours worked','h'],Harvested:['Weight picked','t'],Sown:['Seed per hectare','kg/ha']};
+const num=()=>parseFloat($('amt').value.replace(',','.'));
+function total(){const n=num(),t=$('what').value;$('amth').textContent=n>0&&['Sprayed','Fertilised','Sown'].includes(t)?`${(n*HA).toLocaleString('en-AU',{maximumFractionDigits:1})} ${t==='Sprayed'?'L':'kg'} for the whole field, 6.4 ha`:['Sprayed','Fertilised','Sown'].includes(t)?'For the whole field: 6.4 ha':''}
+function kind(){const t=$('what').value;$('prodf').hidden=t!=='Sprayed';$('cropf').hidden=t!=='Sown';$('amtl').textContent=U[t][0];$('unit').textContent=U[t][1];err('');total()}
+function err(m){$('amte').hidden=!m;$('amte').querySelector('span').textContent=m;m?$('amt').setAttribute('aria-invalid','true'):$('amt').removeAttribute('aria-invalid')}
+$('what').onchange=kind;$('crop').oninput=()=>{$('cre').hidden=true;$('crop').removeAttribute('aria-invalid')};$('amt').oninput=()=>{err('');total()};
+$('add').addEventListener('ui:open',()=>{$('form').reset();$('whenbox').uiSet(TODAY);if(!jobs.some(j=>j.t==='Sown'))$('what').value='Sown';$('cre').hidden=true;$('crop').removeAttribute('aria-invalid');kind()});
+$('form').onsubmit=e=>{e.preventDefault();const t=$('what').value,n=num(),d=$('whenbox').uiValue,f=free();
+  if(!d){$('when').focus();return}
+  const cr=$('crop').value.trim();$('cre').hidden=!(t==='Sown'&&!cr);if(t==='Sown'&&!cr){$('crop').setAttribute('aria-invalid','true');$('crop').focus();return}
+  if(t==='Harvested'&&f&&D.fromIso(d)<f.u){err('Not before '+long(f.u)+', because of '+f.j.p+'.');$('amt').focus();return}
+  if(!(n>0)){err('Write the amount as a number, such as 0.8');$('amt').focus();return}
+  const p=$('prod').selectedOptions[0].text.split(',')[0],u=U[t][1].split('/')[0],all=/ha/.test(U[t][1])?Math.round(n*HA*10)/10:n;
+  const j={d,t,w:'You',n,s:t==='Sprayed'?`${p}, ${all} L`:`${all.toLocaleString('en-AU')} ${u}`,m:[['Amount',n+' '+U[t][1]]]};
+  if(t==='Sown'){j.c=cr;j.s=`${cr}, ${all.toLocaleString('en-AU')} kg seed`}
+  if(t==='Sprayed'){j.wait=+$('prod').value;j.p=p;j.m.push(['Wait before picking',j.wait?j.wait+' days':'None'])}
+  const old=jobs;jobs=[...jobs,j].sort((a,b)=>a.d<b.d?1:-1);ui.close('add');draw();
+  ui.toast(t+' on '+day(d)+' added',{action:'Undo',onAction(){jobs=old;draw()}})};
+document.addEventListener('ui:state',()=>{const s=ui.state;jobs=s==='empty'?[]:S.map(j=>({...j}));if(s==='ready')jobs[0]={...jobs[0],d:'2026-12-08'};if(s==='ready')jobs.sort((a,b)=>a.d<b.d?1:-1);draw();if(s==='too-early')setTimeout(()=>{ui.open('add');$('what').value='Harvested';kind();$('amt').value='40';$('form').requestSubmit()},60)});
+</script>
+</body>
+</html>

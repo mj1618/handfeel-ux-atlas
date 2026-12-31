@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit by post, then a first day with the group</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.big { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 24px; align-items: center; padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); }
+.cal { width: 96px; text-align: center; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+.cal span { display: block; padding: 4px; background: var(--primary); color: var(--on-primary); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+.cal b { display: block; font-size: 40px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.big h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); text-wrap: balance; } .big p { margin: 6px 0 0; }
+.track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); }
+.track li { position: relative; padding-top: 28px; }
+.track li::before { content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 4px; background: var(--border); }
+.track li.is-done::before { background: var(--good); }
+.track li::after { content: ""; position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line-field); box-sizing: border-box; }
+.track li.is-done::after { background: var(--good); border-color: var(--good); }
+.track li.is-now::after { border: 5px solid var(--good); }
+.track li:last-child::before { display: none; }
+.kit { list-style: none; margin: 0; padding: 0; }
+.kit li { display: grid; grid-template-columns: 24px minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); min-height: 60px; }
+.kit .ok { color: var(--good); display: inline-flex; gap: 6px; align-items: center; font-weight: var(--fw-medium); }
+@media (max-width: 640px) { .big { grid-template-columns: auto minmax(0,1fr); gap: 16px; padding: 16px; } .big .ui-btn { grid-column: 1 / -1; } .cal { width: 76px; } .cal b { font-size: 32px; }
+  .track { grid-template-columns: 1fr; gap: 0; } .track li { padding: 0 0 16px 28px; } .track li::before { top: 8px; bottom: -8px; left: 6px; right: auto; width: 4px; height: auto; } .track li::after { top: 3px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <section class="big"><div class="cal" aria-hidden="true"><span id="cm">January</span><b id="cd">11</b></div><div><h1 id="h" tabindex="-1"></h1><p class="ui-muted" id="p"></p></div><button class="ui-btn ui-btn--lg" id="addcal"><i data-ui-icon="calendar"></i><span id="addlab">Add to calendar</span></button></section>
+  <section class="ui-stack"><div class="ui-heading"><h2 id="kh"></h2></div><ol class="track" id="track"></ol><div id="late"></div></section>
+  <section><div class="ui-heading"><h2 id="kith">In the box</h2></div><ul class="kit" id="kit"></ul></section>
+  <section><div class="ui-heading"><h2>Who you start with</h2></div>
+    <div class="ui-spread"><span class="ui-person"><span class="ui-avatar ui-avatar--4 ui-avatar--lg">RL</span><span class="ui-two ui-two--wrap"><span>Ruth Lindgren, your coach</span><small>She writes to you on the first day</small></span></span><span class="ui-person"><span class="ui-avatars"><span class="ui-avatar ui-avatar--1">AB</span><span class="ui-avatar ui-avatar--2">JO</span><span class="ui-avatar">+12</span></span><span>14 people in your group</span></span></div></section>
+  <p class="ui-small ui-muted">Example data, not medical advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="pair"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack" id="pb" aria-live="polite"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" id="pskip" data-ui-close>Later</button><button class="ui-btn ui-btn--primary" id="pgo"></button></div></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const KIT = [['scales', 'heart', 'Scales', 'Step on them with bare feet', '71.4 kg'], ['cuff', 'gear', 'Blood pressure monitor', 'Put the cuff on your bare upper arm and press Start', '128 over 82']];
+let at, done, late, timer, cur, tries;
+function draw() {
+  const all = KIT.every(k => done[k[0]]), started = ui.state === 'first-day';
+  $('h').textContent = started ? 'Your group starts today' : 'Your group starts on Monday 11 January';
+  $('p').textContent = started ? 'Ruth has written the first message. The first lesson takes 8 minutes.' : at < 3 ? 'In 14 days. Everybody in your group begins together.' : all ? 'You are ready. Until then, weigh yourself each morning if you like.' : 'In 11 days. Connect your kit before then.';
+  $('addlab').textContent = started ? 'Open week 1' : 'Add to calendar';
+  $('addcal').classList.toggle('ui-btn--primary', started);
+  $('kh').textContent = late ? 'Your kit is late' : at < 3 ? 'Your kit arrives on Thursday 31 December' : 'Your kit has arrived';
+  $('track').innerHTML = [['Packed', 'Wed 23 Dec'], ['With the courier', 'Thu 24 Dec'], ['In your town', late ? 'Not yet' : 'Tue 29 Dec'], ['At your door', late ? 'New date to come' : 'Thu 31 Dec']].map((s, i) => `<li class="${i < at ? 'is-done' : i === at ? (at === 3 ? 'is-done' : 'is-done is-now') : ''}"${i === at ? ' aria-current="step"' : ''}><b>${s[0]}</b><div class="ui-small ui-muted">${s[1]}</div></li>`).join('');
+  if (at < 3) [...$('track').children].forEach((li, i) => { if (i === at) li.className = 'is-now'; });
+  $('late').innerHTML = late ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The courier has not moved it for 5 days</p><p>Your first day stays 11 January. We can post a second kit today, and it arrives by 5 January.</p></div><button class="ui-btn ui-btn--sm" id="again">Post a second kit</button></div>` : '';
+  $('kith').textContent = at < 3 ? 'In the box' : all ? 'Everything is connected' : 'Connect what was in the box';
+  const first = KIT.find(k => !done[k[0]]);
+  $('kit').innerHTML = KIT.map(k => `<li>${k[0] === 'scales' ? '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="14" height="14" rx="3"/><path d="M6.5 8.5a5 5 0 0 1 7 0L10 11z"/></svg>' : '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7.5" cy="8" r="5"/><path d="M7.5 8l2-2.5M12 10.5c3 .5 5 2 5 4.500a2 2 0 0 1-4 0"/></svg>'}<span class="ui-two ui-two--wrap"><span>${k[2]}</span><small>${done[k[0]] ? `First reading ${k[4]}` : 'Yours to keep. Sends its readings by itself'}</small></span>${at < 3 ? '' : done[k[0]] ? `<span class="ok">${ui.icon('check', 'sm')}Connected</span>` : `<button class="ui-btn ui-btn--lg${k === first ? ' ui-btn--primary' : ''}" data-pair="${k[0]}">Connect<span class="ui-sr"> ${k[2]}</span></button>`}</li>`).join('') + `<li>${ui.icon('receipt')}<span class="ui-two ui-two--wrap"><span>Letter with your group’s name and Ruth’s number</span><small>Keep it: the number works without the app</small></span></li>`;
+}
+function pair(id) { cur = KIT.find(k => k[0] === id); tries = 0; $('pt').textContent = `Connect the ${cur[2].toLowerCase()}`; stepPair('how'); ui.open('pair'); }
+function stepPair(s) { clearTimeout(timer); const b = $('pgo'); b.removeAttribute('aria-busy'); b.dataset.s = s; $('pskip').hidden = s === 'ok';
+  $('pb').innerHTML = { how: `<p>${cur[3]}. Keep your phone or computer within 3 metres.</p>`, wait: `<div class="ui-row"><span class="ui-spinner" role="img" aria-label="Waiting"></span><span>Waiting for the first reading</span></div>`, none: `<p><b>No reading came through.</b> Take out the battery tab at the back, then try again.</p>`, ok: `<p style="font-size:32px;line-height:1.2;margin:0"><b>${cur[4]}</b></p><p>Your first reading. From now on they arrive by themselves.</p>` }[s];
+  b.hidden = s === 'wait'; b.textContent = { how: 'I am ready', none: 'Try again', ok: 'Done', wait: '' }[s];
+  if (s === 'wait') timer = setTimeout(() => { const fail = cur[0] === 'cuff' && !tries++; stepPair(fail ? 'none' : 'ok'); if (!fail) { done[cur[0]] = true; draw(); } $('pgo').focus(); ui.settle($('pgo')); }, 1600); }
+$('pgo').addEventListener('click', e => { const s = e.currentTarget.dataset.s; s === 'ok' ? ui.close('pair') : stepPair('wait'); });
+$('pair').addEventListener('close', () => { clearTimeout(timer); draw(); (document.querySelector('[data-pair]') || $('h')).focus(); });
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.pair) pair(b.dataset.pair);
+  if (b.id === 'addcal') ui.toast(ui.state === 'first-day' ? 'Opens week 1' : 'Monday 11 January is in your calendar'); if (b.id === 'again') { late = false; at = 0; $('late').innerHTML = ''; drawAgain(); } });
+function drawAgain() { draw(); $('kh').textContent = 'A second kit arrives by Tuesday 5 January'; [...$('track').children].forEach((li, i) => li.querySelector('.ui-small').textContent = ['Today', 'Tomorrow', 'Mon 4 Jan', 'Tue 5 Jan'][i]); ui.toast('A second kit leaves today'); $('h').focus(); }
+document.addEventListener('ui:state', () => { const s = ui.state; done = {}; late = s === 'kit-late'; at = s === 'default' || late ? 1 : 3; if (s === 'connected' || s === 'first-day') done = { scales: true, cuff: true }; draw(); });
+</script>
+</body>
+</html>

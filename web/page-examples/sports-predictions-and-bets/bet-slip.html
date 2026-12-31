@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bet slip</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); } .wrap { display: grid; justify-items: center; padding: var(--sp-6) var(--sp-4) var(--sp-10); }
+.slip { width: 100%; max-width: 460px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); } .slip > * { padding-inline: var(--sp-5); } .hd { display: flex; align-items: center; gap: 8px; min-height: 56px; } .hd h1 { margin: 0 auto 0 0; font-size: var(--fs-20); } .kinds { padding-bottom: var(--sp-3); } .kinds .ui-segment { width: 100%; } .kinds .ui-segment button { flex: 1; }
+.pk { display: grid; grid-template-columns: minmax(0, 1fr) auto 40px; gap: 0 8px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); } .pk .ui-btn { margin: -6px -8px 0 0; } .pk .p { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; text-align: right; } .pk .p s { display: block; font-weight: 400; color: var(--text-muted); font-size: var(--fs-13); } .pk .p.is-new { color: var(--warn); }
+.pk .st { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; } .pk .st .ui-control { width: 120px; } .pk .bad { grid-column: 1 / -1; color: var(--bad); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+.sys { display: grid; gap: 6px; padding-block: var(--sp-3); border-top: 1px solid var(--line); } .amount { padding-block: var(--sp-4); border-top: 1px solid var(--line); display: grid; gap: var(--sp-3); } .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sum { padding-block: var(--sp-4); border-top: 1px solid var(--line); display: grid; gap: 4px; } .sum div { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-variant-numeric: tabular-nums; } .sum .get { font-size: var(--fs-20); font-weight: var(--fw-strong); } .sum .get span + span { font-size: var(--fs-24); }
+.end { padding-bottom: var(--sp-5); display: grid; gap: var(--sp-3); } .end > p { margin: 0; text-align: center; font-size: var(--fs-13); color: var(--text-muted); } .end > p.bad { color: var(--bad); } .ok { padding-block: var(--sp-6); display: grid; gap: var(--sp-4); } .ok h1 { margin: 0; font-size: var(--fs-20); display: flex; gap: 8px; align-items: center; } .ok h1 .ui-icon { color: var(--good); }
+@media (max-width: 640px) { .wrap { padding: 0; } .slip { border: 0; border-radius: 0; min-height: 100vh; } .slip > * { padding-inline: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="wrap"><section class="slip" id="slip" aria-label="Bet slip"></section></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example teams and odds, no real bets.</footer>
+<div class="ui-menu ui-menu--sheet" id="more" popover></div>
+<script>
+{
+const $ = id => document.getElementById(id), S = $('slip');
+// Matches with their prices: who wins, goals over or under 2.5, both teams score
+const M = [
+  { id: 1, day: 'Live', live: 63, score: [1, 0], h: 'Northgate United', a: 'Redfern Rovers', win: [1.42, 4.2, 8.5], goals: [2.05, 1.75], both: [2.3, 1.58] },
+  { id: 2, day: 'Live', live: 12, score: [0, 0], h: 'Westbourne', a: 'Port Ellery', win: [2.6, 3.1, 2.75], goals: [2.2, 1.65], both: [1.95, 1.82] },
+  { id: 3, day: 'Today', at: '7:30 pm', h: 'Harbour City', a: 'Ashby Town', win: [2.1, 3.4, 3.5], goals: [1.85, 1.95], both: [1.72, 2.08] },
+  { id: 4, day: 'Today', at: '7:45 pm', h: 'Kingsmere', a: 'Lakeside', win: [1.65, 3.9, 5.25], goals: [1.7, 2.12], both: [1.8, 1.98] },
+  { id: 5, day: 'Tomorrow', at: '6:00 pm', h: 'Fairview', a: 'Millbrook', win: [2.45, 3.25, 2.95], goals: [2.1, 1.72], both: [1.88, 1.9] },
+  { id: 6, day: 'Tomorrow', at: '8:15 pm', h: 'Stonefield Wanderers', a: 'Oakhurst', win: [1.3, 5.5, 9.0], goals: [1.6, 2.3], both: [2.15, 1.67] },
+  { id: 7, day: 'Saturday 2 January', at: '3:00 pm', h: 'Riverton', a: 'Highgate Athletic', win: [3.1, 3.3, 2.3], goals: [1.92, 1.88], both: [1.75, 2.05] },
+  { id: 8, day: 'Saturday 2 January', at: '3:00 pm', h: 'Saltwood', a: 'Elmsworth', win: [1.95, 3.45, 3.9], goals: [1.9, 1.9], both: [1.83, 1.95] },
+];
+const SHOW = { win: ['Who wins', ['Home', 'Draw', 'Away']], goals: ['Goals', ['Over 2.5', 'Under 2.5']], both: ['Both score', ['Yes', 'No']] };
+const match = id => M.find(m => m.id === id), names = m => `${m.h} v ${m.a}`;
+const pickText = (m, k, i) => k === 'win' ? [`${m.h} win`, 'Draw', `${m.a} win`][i] : k === 'goals' ? `${i ? 'Under' : 'Over'} 2.5 goals` : `Both teams score: ${i ? 'no' : 'yes'}`;
+const when = m => m.live ? `Live, ${m.live} min` : `${m.day.replace(' 2 January', '')}, ${m.at}`;
+const dec = n => n >= 100 ? Math.round(n).toLocaleString('en-AU') : n.toFixed(2);
+const cents = n => Math.floor(n * 100 + 1e-6) / 100;
+const st = ui.state, LIMIT = 100; let used = 40, mode = st === 'singles' ? 'one' : st === 'system' ? 'sys' : 'all', stake = '10.00', group = 2, busy = false, paid = null, better = true;
+const P = (m, k, i) => ({ m, k, i, p: match(m)[k][i], was: 0, stake: '5.00' });
+let picks = st === 'empty' ? [] : [P(3, 'win', 0), P(4, 'win', 0), st === 'same-match' ? P(4, 'goals', 0) : P(8, 'win', 0)]; if (st === 'price-changed') { picks[1].was = 1.65; picks[1].p = 1.5; } if (st === 'over-the-limit') stake = '80.00';
+const num = s => { const n = +String(s).replace(/[$,\s]/g, ''); return n > 0 ? cents(n) : 0; };
+const combos = (a, k) => k === 0 ? [[]] : a.length < k ? [] : [...combos(a.slice(1), k - 1).map(c => [a[0], ...c]), ...combos(a.slice(1), k)];
+const NAME = { 2: 'doubles', 3: 'trebles', 4: 'fours', 5: 'fives' }, prod = l => l.reduce((x, q) => x * q.p, 1);
+const clash = () => picks.filter(p => picks.some(q => q !== p && q.m === p.m));
+const kinds = () => { const n = picks.length, o = []; for (let k = 2; k < n; k++) o.push([k, `Any ${k} of ${n}`, combos(picks, k)]); if (n > 2) o.push([0, `Every double${n > 3 ? ', and so on up to all ' + n : ', and all ' + n + ' together'}`, Array.from({ length: n - 1 }, (_, i) => combos(picks, i + 2)).flat()]); return o; };
+// What is paid now, and what comes back if everything wins
+function sums() {
+  if (mode === 'one') return { pay: picks.reduce((s, p) => s + num(p.stake), 0), get: picks.reduce((s, p) => s + cents(num(p.stake) * p.p), 0), bets: picks.filter(p => num(p.stake)).length };
+  if (mode === 'all') return { pay: num(stake), get: cents(num(stake) * prod(picks)), bets: 1 };
+  const c = (kinds().find(k => k[0] === group) || kinds()[0])[2], one = combos(picks, 2).map(prod).sort((a, b) => a - b); return { pay: num(stake) * c.length, get: c.reduce((s, x) => s + cents(num(stake) * prod(x)), 0), bets: c.length, low: num(stake) * (c.some(x => x.length === 2) ? one[0] : 0), high: num(stake) * one.at(-1) };
+}
+const changed = () => picks.filter(p => p.was);
+function foot() { // only the figures are written while somebody types
+  const s = sums(), left = LIMIT - used, over = s.pay > left, cl = mode !== 'one' && clash().length; S.querySelectorAll('[data-one]').forEach(e => { const p = picks[+e.dataset.one]; e.textContent = num(p.stake) ? `Could get ${ui.money(cents(num(p.stake) * p.p))}` : 'No stake'; });
+  $('sum').innerHTML = `${mode === 'sys' ? `<div class="ui-muted"><span>${s.bets} bets of ${ui.money(num(stake))}</span></div>` : mode === 'all' ? `<div class="ui-muted"><span>All ${picks.length} must win</span><span>${dec(prod(picks))}</span></div>` : ''}<div><span>You pay</span><b>${ui.money(s.pay)}</b></div>${mode === 'sys' && s.low ? `<div><span>If 2 of ${picks.length} win</span><span>${ui.money(cents(s.low))} to ${ui.money(cents(s.high))}</span></div>` : ''}<div class="get"><span>${mode === 'all' ? 'You could get' : `If ${picks.length > 1 ? 'all ' + picks.length : 'it'} win${picks.length > 1 ? '' : 's'}`}</span><span>${cl ? '–' : ui.money(s.get)}</span></div>`;
+  const b = $('place'), ch = changed().length; b.textContent = ch ? `Accept ${ch === 1 ? 'the new price' : 'new prices'}: pay ${ui.money(s.pay)}` : `Place ${s.bets === 1 ? 'bet' : s.bets + ' bets'}: pay ${ui.money(s.pay)}`; b.disabled = !!(over || !s.pay || cl); $('lim').className = over ? 'bad' : ''; $('lim').textContent = over ? `Over your weekly limit. You can still spend ${ui.money(left)}.` : !s.pay ? 'Type a stake first.' : `${ui.money(left)} left of your ${ui.money(LIMIT).replace('.00', '')} weekly limit`;
+}
+function draw(focus) {
+  if (paid) { S.innerHTML = `<div class="ok" role="status"><h1 tabindex="-1" id="okh">${ui.icon('check-circle')}${paid.bets === 1 ? 'Bet placed' : paid.bets + ' bets placed'}</h1><dl class="ui-dl ui-dl--rows"><div><dt>Paid</dt><dd class="ui-num">${ui.money(paid.pay)}</dd></div><div><dt>You could get</dt><dd class="ui-num">${ui.money(paid.get)}</dd></div><div><dt>Number</dt><dd class="ui-num">B-20418</dd></div></dl><ul class="ui-list ui-list--flush">${picks.map(p => `<li class="ui-list__row"><span class="ui-two ui-two--wrap"><span>${pickText(match(p.m), p.k, p.i)}</span><small>${names(match(p.m))}</small></span><span class="ui-list__end ui-num">${dec(p.p)}</span></li>`).join('')}</ul><button class="ui-btn ui-btn--lg" id="again">Use the same picks again</button></div>`; $('okh').focus(); return; }
+  const n = picks.length; if (!n) { S.innerHTML = `<header class="hd"><h1>Bet slip</h1></header><div class="ui-empty"><h3>No picks yet</h3><p>Press a price on the odds board, and it lands here.</p><div class="ui-empty__actions"><button class="ui-btn" data-ui-menu="more">Add a pick</button></div></div>`; return; }
+  if (n < 3 && mode === 'sys') mode = 'all'; if (n < 2) mode = 'one'; const cl = mode === 'one' ? [] : clash(), ch = changed().length; if (mode === 'sys' && !kinds().some(k => k[0] === group)) group = 2;
+  S.innerHTML = `<header class="hd"><h1>Bet slip <span class="ui-count">${n}</span></h1><button class="ui-btn ui-btn--ghost" id="clear">Clear</button></header>
+  <div class="kinds"><span class="ui-segment" id="mode" role="group" aria-label="Kind of bet">${[['one', 'Singles', 0], ['all', 'Combined', 2], ['sys', 'System', 3]].map(([k, t, m]) => `<button data-value="${k}" aria-pressed="${mode === k}"${n < m ? ' disabled' : ''}>${t}</button>`).join('')}</span></div>
+  <div>${picks.map((p, i) => { const t = pickText(match(p.m), p.k, p.i); return `<div class="pk"><span class="ui-two ui-two--wrap"><b>${t}</b><small>${names(match(p.m))}<br>${when(match(p.m))}</small></span><span class="p${p.was ? ' is-new' : ''}">${p.was ? `<s><span class="ui-sr">was </span>${dec(p.was)}</s>` : ''}${dec(p.p)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-rm="${i}" aria-label="Remove ${t}">${ui.icon('x', 'sm')}</button>${cl.includes(p) ? '<span class="bad">Same match as another pick</span>' : ''}${mode === 'one' ? `<div class="st"><span class="ui-muted ui-small ui-num" data-one="${i}"></span><div class="ui-control ui-control--sm"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="decimal" data-s="${i}" value="${p.stake}" aria-label="Stake on ${t}"></div></div>` : ''}</div>`; }).join('')}<div class="pk"><button class="ui-btn ui-btn--ghost" data-ui-menu="more" style="justify-self:start;margin:0 0 0 -12px">${ui.icon('plus', 'sm')}Add a pick</button></div></div>
+  ${mode === 'sys' ? `<div class="sys" role="radiogroup" aria-label="Which bets">${kinds().map(([k, t, c]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="g" value="${k}"${k === group ? ' checked' : ''}><span class="ui-choice__text"><span>${t}${k ? ' must win' : ''}</span><span class="ui-small ui-muted">${c.length} bets${k ? ', ' + NAME[k] : ', from 2 right you get something back'}</span></span></label>`).join('')}</div>` : ''}
+  ${mode === 'one' ? '' : `<div class="amount"><div class="ui-field"><label class="ui-label" for="stake">${mode === 'sys' ? 'Stake for each bet' : 'Stake'}</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="stake" inputmode="decimal" value="${stake}"></div></div><div class="quick" role="group" aria-label="Usual stakes">${[5, 10, 20, 50].map(q => `<button class="ui-btn" data-q="${q}">$${q}</button>`).join('')}</div></div>`}
+  <div class="sum" id="sum"></div>
+  <div class="end">${ch ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${ch === 1 ? 'One price went down' : ch + ' prices changed'}</p><p>${changed().map(p => `${pickText(match(p.m), p.k, p.i)}: ${dec(p.p)} instead of ${dec(p.was)}`).join('. ')}.</p></div></div>` : cl.length ? `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Two picks from one match cannot be combined</p><p>Remove one of them, or bet on each with Singles.</p></div></div>` : ''}<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="place"></button><p id="lim"></p><label class="ui-choice" style="justify-self:center"><input class="ui-switch" type="checkbox" role="switch" id="better"${better ? ' checked' : ''}><span>Take a better price without asking</span></label></div>`;
+  foot(); if (focus) S.querySelector(focus)?.focus();
+}
+S.addEventListener('ui:change', e => { if (e.target.closest('#mode')) { mode = e.detail.value; draw(`#mode [data-value=${mode}]`); } });
+S.addEventListener('input', e => { if (e.target.id === 'stake') { stake = e.target.value; foot(); } else if (e.target.dataset.s) { picks[+e.target.dataset.s].stake = e.target.value; foot(); } });
+S.addEventListener('change', e => { const t = e.target; if (t.name === 'g') { group = +t.value; foot(); } else if (t.id === 'better') better = t.checked; else if (t.inputMode === 'decimal') { const v = num(t.value); ui.write(t, v ? v.toFixed(2) : ''); if (t.id === 'stake') stake = t.value; else picks[+t.dataset.s].stake = t.value; foot(); } });
+let tries = 0;
+S.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || busy) return;
+  if (b.dataset.rm) { const i = +b.dataset.rm, p = picks[i]; picks.splice(i, 1); draw(picks.length ? `[data-rm="${Math.min(i, picks.length - 1)}"]` : 'button'); ui.toast('Pick removed', { action: 'Undo', onAction() { picks.splice(i, 0, p); draw(); } }); }
+  else if (b.dataset.q) { stake = (+b.dataset.q).toFixed(2); $('stake').value = stake; foot(); ui.say(`Stake ${ui.money(+b.dataset.q)}`); }
+  else if (b.id === 'clear') { const old = picks; picks = []; draw('button'); ui.toast(`${old.length} picks removed`, { action: 'Undo', onAction() { picks = old; draw(); } }); }
+  else if (b.id === 'again') { paid = null; draw('#place'); }
+  else if (b.id === 'place') { const s = sums(), ok = changed().length; picks.forEach(p => { p.was = 0; }); busy = true; b.setAttribute('aria-busy', 'true'); S.inert = true;
+    setTimeout(() => { busy = false; S.inert = false; if (!ok && !tries++ && st === 'price-moves') { const p = picks[0]; p.was = p.p; p.p = +(p.p - .15).toFixed(2); draw('#place'); ui.settle($('place')); return ui.say('A price changed. Nothing was placed yet.'); } used += s.pay; paid = s; draw(); }, 900); }
+});
+const list = () => { $('more').innerHTML = [[7, 'win', 2], [6, 'win', 0], [5, 'goals', 0], [3, 'both', 0], [2, 'win', 1]].filter(([m, k, i]) => !picks.some(p => p.m === m && p.k === k)).map(([m, k, i]) => `<button class="ui-menu__item" data-a="${m},${k},${i}"><span class="ui-two"><span>${pickText(match(m), k, i)}</span><small>${names(match(m))}</small></span><span class="ui-menu__end ui-num">${dec(match(m)[k][i])}</span></button>`).join(''); };
+$('more').addEventListener('beforetoggle', e => e.newState === 'open' && list()); $('more').addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a.split(','); if (!a) return; ui.hide($('more')); picks.push(P(+a[0], a[1], +a[2])); if (picks.length === 2) mode = 'all'; draw(); }); list();
+if (st === 'placed') { paid = sums(); } draw();
+}
+</script>
+</body>
+</html>

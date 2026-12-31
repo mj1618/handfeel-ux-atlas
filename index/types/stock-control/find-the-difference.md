@@ -88,6 +88,7 @@ One card after the other, the sum in one row, date above each entry. Settled car
 - [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
 - Alternative to [Cash drawer closing](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/cash-drawer-closing.md) in Point of sale and till screens: Count notes and coins, then see if the drawer is short or over, and what goes to the bank.
 - Alternative to [Outside warehouse (3PL) orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/sent-by-an-outside-warehouse.md) in Shipments and transfers: Hand orders to a partner, see which they took, sent or refused, and compare stock counts.
+- Alternative to [Discrepancy investigation](https://mj1618.github.io/handfeel-ux-atlas/index/types/controlled-drugs/discrepancy-investigation.md) in Controlled drugs: register and history check: Every entry since the last right count beside the patient’s chart. The line that does not fit stands out.
 
 ## Tested by agents, not by people
 

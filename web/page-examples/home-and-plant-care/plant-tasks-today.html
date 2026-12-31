@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant care tasks for today</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.late { color: var(--bad); font-weight: var(--fw-medium); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.plainlist { list-style: none; margin: 0; padding: 0; }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.plant { width: 48px; height: 48px; flex: none; fill: color-mix(in oklab, var(--good) 14%, var(--surface)); stroke: color-mix(in oklab, var(--good) 75%, var(--text)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; } .plant .pot { fill: var(--surface-2); stroke: var(--text-muted); }
+.wrap { max-width: 720px; }
+.task { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto auto; gap: 2px var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); min-height: 84px; }
+.tasks li:last-child { border-bottom: 1px solid var(--line); }
+.task .plant { width: 56px; height: 56px; }
+.task b { display: block; font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; }
+.is-done .plant { filter: grayscale(1); } .is-done b { font-weight: var(--fw-regular); color: var(--text-muted); }
+.next { display: grid; } .next li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.part { display: grid; gap: var(--sp-2); } .part[hidden] { display: none; }
+@media (max-width: 640px) { .task { grid-template-columns: 48px minmax(0, 1fr) auto; } .task .plant { width: 48px; height: 48px; } .task .wet { grid-column: 2; grid-row: 2; justify-self: start; } .next li { grid-template-columns: 92px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h" tabindex="-1"></h1><p class="p ui-muted" id="lead"></p></div><div class="acts"><button class="ui-btn" id="all">Water all</button></div></header>
+  <ul class="plainlist tasks" id="tasks"></ul>
+  <div class="ui-empty" id="ok" hidden><i data-ui-art="done"></i><h3 id="ok-t"></h3><p id="ok-p"></p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="add" hidden>Add a plant</button></div></div>
+  <section class="part" id="soon"><h2 class="h2">Next days</h2><ul class="plainlist next" id="next"></ul></section>
+  <section class="part" id="donep" hidden><h2 class="h2">Done today</h2><ul class="plainlist tasks" id="done"></ul></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="new" aria-labelledby="new-t"><button class="ui-sheet__grip" type="button"></button><form id="nf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="new-t">Add a plant</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="nk">Plant</label><span class="ui-select"><select id="nk" autofocus></select></span></div><div class="ui-field"><label class="ui-label" for="nl">Last watered</label><span class="ui-select"><select id="nl"><option value="99">I do not know</option><option value="0">Today</option><option value="1">Yesterday</option><option value="4">A few days ago</option></select></span></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary">Add plant</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, days = (a, b) => Math.round((b - a) / 864e5), day = (iso) => D.fromIso(iso);
+const short = (d) => D.text(d, d.getFullYear() !== TODAY.getFullYear());
+// Nine plants. Every option reads the same ones: days between waterings in summer and winter, and the last time.
+const PLANTS = [
+  { id: 'fern', name: 'Boston fern', room: 'Bathroom', ml: 300, last: '2026-12-24', sum: 3, win: 6, pic: 'fern' },
+  { id: 'lily', name: 'Peace lily', room: 'Bathroom', ml: 400, last: '2026-12-23', sum: 5, win: 9, pic: 'flower' },
+  { id: 'basil', name: 'Basil', room: 'Kitchen', ml: 150, last: '2026-12-26', sum: 2, win: 4, pic: 'herb' },
+  { id: 'aloe', name: 'Aloe vera', room: 'Kitchen', ml: 100, last: '2026-12-17', sum: 18, win: 40, pic: 'spike' },
+  { id: 'lemon', name: 'Lemon tree', room: 'Terrace', ml: 2000, last: '2026-12-25', sum: 3, win: 10, pic: 'tree' },
+  { id: 'monstera', name: 'Monstera', room: 'Living room', ml: 800, last: '2026-12-23', sum: 7, win: 14, pic: 'leaf' },
+  { id: 'fig', name: 'Fiddle-leaf fig', room: 'Living room', ml: 700, last: '2026-12-26', sum: 7, win: 12, pic: 'tree' },
+  { id: 'orchid', name: 'White moth orchid', room: 'Bedroom', ml: 120, last: '2026-12-22', sum: 8, win: 12, pic: 'flower' },
+  { id: 'snake', name: 'Snake plant', room: 'Bedroom', ml: 200, last: '2026-12-15', sum: 21, win: 42, pic: 'spike' }].map((p) => ({ ...p, last: D.fromIso(p.last) }));
+const DRAW = {
+  fern: 'M24 31C24 20 19 12 9 11M24 31C24 20 29 12 39 11M24 31C23 22 17 19 8 21M24 31C25 22 31 19 40 21M24 31V8',
+  flower: 'M24 31V15M24 15c-6-1-7-9-1-11 5 3 6 8 1 11ZM24 31C22 23 15 20 9 21c1 6 7 10 15 10ZM24 31c2-8 9-11 15-10-1 6-7 10-15 10Z',
+  herb: 'M24 31V12M24 13c-3-1-4-5-1-8 4 2 4 6 1 8ZM24 22c-3 1-8 0-9-5 5-1 8 1 9 5ZM24 22c3 1 8 0 9-5-5-1-8 1-9 5ZM24 30c-3 1-9 0-11-5 5-1 9 1 11 5ZM24 30c3 1 9 0 11-5-5-1-9 1-11 5Z',
+  spike: 'M20 31C19 22 15 15 10 11c0 8 2 15 7 20ZM21 31C20 21 22 11 25 5c3 7 3 17 2 26ZM28 31c0-8 4-15 10-19 0 8-3 15-7 19Z',
+  tree: 'M24 31V17M24 24l-6-5M24 21l6-5M24 17c-5 0-8-3-8-6 0-4 4-7 8-7s8 3 8 7c0 3-3 6-8 6ZM17 20c-4 0-6-2-6-4s2-4 5-4M31 17c4 0 6-1 6-4 0-2-2-3-5-3',
+  leaf: 'M24 31C24 24 20 20 16 18M24 31c0-9 4-13 8-15M16 18C8 20 6 14 7 8c7-1 12 3 9 10ZM16 18l-5-6M32 16c-3-7 2-12 9-11 1 7-2 12-9 11ZM32 16l5-6' };
+const plantPic = (p) => `<svg class="plant" viewBox="0 0 48 48" aria-hidden="true"><path d="${DRAW[p.pic]}"/><path class="pot" d="M14 31h20l-2 13H16Z"/></svg>`;
+const water = (ml) => ml >= 1000 ? `${ml / 1000} litres` : `${ml} ml`;
+const tasks = PLANTS.map((p) => ({ p, due: D.addDays(p.last, p.sum), what: 'Water', much: water(p.ml) }));
+tasks.push({ p: PLANTS[5], due: TODAY, what: 'Feed', much: 'half a cap in 1 litre' });
+if (ui.state === 'nothing-today') tasks.forEach((t) => { if (t.due <= TODAY) { t.due = D.addDays(TODAY, t.p.sum); t.old = true; } });
+if (ui.state === 'no-plants') tasks.length = 0;
+if (ui.state === 'after-holiday') tasks.forEach((t, i) => { if (t.what === 'Water') t.due = D.addDays(TODAY, [-9, -6, -10, 2, -8, -5, -4, -3, 5][i]); });
+let done = []; const late = (t) => days(t.due, TODAY);
+const row = (t, i, fin) => `<li class="task ${fin ? 'is-done' : ''}">${plantPic(t.p)}<div><b>${t.what === 'Water' ? '' : t.what + ' the '}${esc(t.what === 'Water' ? t.p.name : t.p.name.replace('M', 'm'))}</b><span class="ui-small ui-muted">${fin ? (t.wet ? `Still wet, again ${name(t.due)}` : t.what === 'Water' ? 'Watered' : 'Fed') : `${t.much[0].toUpperCase() + t.much.slice(1)}, ${t.p.room.toLowerCase()}`}${!fin && late(t) > 0 ? `<span class="late"> · ${plural(late(t), 'day')} late</span>` : ''}</span></div>${fin ? `<button class="ui-btn ui-btn--ghost" data-undo="${i}">Undo</button>` : `${t.what === 'Water' ? `<button class="ui-btn ui-btn--link wet" data-wet="${i}">Still wet</button>` : '<span class="wet"></span>'}<button class="ui-btn" data-done="${i}"><i data-ui-icon="check"></i>${t.what === 'Water' ? 'Watered' : 'Fed'}</button>`}</li>`;
+const name = (d) => days(TODAY, d) === 1 ? 'tomorrow' : days(TODAY, d) < 7 ? D.DAYS[d.getDay()] : D.text(d, false);
+function draw() {
+  const now = tasks.filter((t) => t.due <= TODAY && !done.includes(t)).sort((a, b) => a.due - b.due), rooms = new Set(now.map((t) => t.p.room)), wet = now.filter((t) => t.what === 'Water');
+  $('#h').textContent = !tasks.length ? 'Plants' : now.length ? `${plural(new Set(now.map((t) => t.p)).size, 'plant needs', 'plants need')} you today` : 'Your plants are fine today'; $('#lead').textContent = now.length ? `Monday 28 December, in ${plural(rooms.size, 'room')}` : '';
+  $('#all').hidden = wet.length < 2; $('#all').textContent = `Water all ${wet.length}`; $('#tasks').hidden = !now.length; $('#tasks').innerHTML = now.map((t) => row(t, tasks.indexOf(t))).join('');
+  const by = {}; tasks.filter((t) => t.due > TODAY && !done.includes(t) || t.wet).sort((a, b) => a.due - b.due).forEach((t) => (by[D.iso(t.due)] ??= []).push(t.p.name)); const keys = Object.keys(by).slice(0, 4);
+  $('#ok').hidden = !!now.length; $('#add').hidden = !!tasks.length; $('#ok-t').textContent = tasks.length ? 'Nothing to water' : 'No plants yet'; $('#ok-p').textContent = !tasks.length ? 'Add your first plant and say when you last watered it.' : keys.length ? `Next is ${by[keys[0]][0]}, ${name(day(keys[0]))}.` : '';
+  $('#soon').hidden = !keys.length; $('#next').innerHTML = keys.map((k) => `<li><b>${name(day(k)).replace(/^./, (c) => c.toUpperCase())}</b><span>${by[k].map(esc).join(', ')}</span></li>`).join('');
+  $('#donep').hidden = !done.length; $('#done').innerHTML = done.map((t) => row(t, tasks.indexOf(t), true)).join('');
+}
+function finish(list, wet) { const was = list.map((t) => [t, t.due]); list.forEach((t) => { t.wet = wet; if (wet) t.due = D.addDays(TODAY, 2); done.unshift(t); }); draw(); ui.settle($('#tasks')); $('#h').focus();
+  ui.toast(list.length > 1 ? `${list.length} plants watered` : wet ? `${list[0].p.name}: asking again on Wednesday` : `${list[0].p.name} ${list[0].what === 'Water' ? 'watered' : 'fed'}`, { action: 'Undo', onAction() { was.forEach(([t, d]) => { t.due = d; t.wet = false; }); done = done.filter((t) => !list.includes(t)); draw(); } }); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-done],[data-wet],[data-undo]'); if (!b) return; const { done: d, wet: w, undo: u } = b.dataset;
+  if (u) { const t = tasks[u]; if (t.wet) t.due = TODAY; t.wet = false; done = done.filter((x) => x !== t); draw(); $('#h').focus(); } else finish([tasks[d ?? w]], !!w); });
+$('#all').onclick = () => finish(tasks.filter((t) => t.due <= TODAY && !done.includes(t) && t.what === 'Water'));
+$('#nk').innerHTML = PLANTS.map((p, i) => `<option value="${i}">${p.name}</option>`).join(''); $('#add').onclick = (e) => ui.open('new', e.currentTarget);
+$('#nf').onsubmit = (e) => { e.preventDefault(); const p = PLANTS[$('#nk').value], n = Math.min(p.sum, +$('#nl').value); tasks.push({ p, due: D.addDays(TODAY, p.sum - n), what: 'Water', much: water(p.ml) }); ui.close('new'); draw(); ui.toast(`${p.name} added`); };
+if (ui.state === 'some-done') { const t = tasks.filter((x) => ['fern', 'basil'].includes(x.p.id)); done = t; } draw();
+</script>
+</body>
+</html>

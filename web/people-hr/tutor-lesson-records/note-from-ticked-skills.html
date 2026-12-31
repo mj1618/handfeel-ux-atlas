@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson note from ticked skills</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 1120px; margin: 0 auto; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; } h2 { margin: 0 0 12px; font-size: var(--fs-16); font-weight: 600; }
+.sk { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .sk li { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; min-height: 56px; border-bottom: 1px solid var(--line); } .sk li > span:first-child { min-width: 0; } .sk .b { display: flex; gap: 6px; flex: none; }
+.mail { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px 20px 16px; display: grid; gap: 4px; } .mail p { margin: 0; padding: 4px 8px; } .mail h3 { margin: 12px 0 0; padding: 0 8px; font-size: var(--fs-14); font-weight: 600; }
+.ln { display: block; width: 100%; padding: 4px 8px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; line-height: 22px; resize: none; overflow: hidden; field-sizing: content; } .ln:hover { border-color: var(--line-press); } .ln:focus { outline: 2px solid var(--accent); outline-offset: -1px; } .ln::placeholder { color: var(--text-muted); opacity: 1; } .ln.is-own { border-color: var(--line-field); }
+.none { color: var(--text-muted); }
+.send { display: flex; justify-content: flex-end; margin-top: 16px; }
+@media (max-width: 859px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .send { position: sticky; bottom: 0; margin-inline: -16px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .send .ui-btn { flex: 1; } }
+@media (max-width: 480px) { .sk li { flex-wrap: wrap; padding: 10px 0; } .sk li > span:first-child { width: 100%; } .sk .b { width: 100%; } .sk .b .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Ines Moreau</h1></div><p class="ui-pagehead__lead">Maths, today 4:00 to 5:00 pm</p></header>
+  <div class="two"><section aria-labelledby="h1"><h2 id="h1">What did you work on?</h2><ul class="sk" id="sk"></ul></section>
+    <section aria-labelledby="h2"><h2 id="h2">Email to Claire</h2><div class="mail"><p>Hello Claire,</p><div id="lines"></div><textarea class="ln is-own" id="own" rows="1" aria-label="A line of your own" placeholder="Add a line of your own"></textarea><h3 id="hw-h">To practise until Monday</h3><div id="hw"></div><p>Daniel</p></div><div class="send"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send to Claire</button></div></section></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const SK = [['Compare fractions', 'say which of two fractions is larger', 'Put ten fractions in order, worksheet 11', 'comparing fractions'], ['Add with the same denominator', 'add fractions with the same denominator', 'Worksheet 12, questions 1 to 6', 'adding fractions with the same denominator'], ['Add with different denominators', 'add fractions with different denominators', 'Worksheet 13, questions 1 to 8', 'adding fractions with different denominators'], ['Multiply fractions', 'multiply two fractions', 'Worksheet 14, questions 5 to 10', 'multiplying two fractions'], ['Divide fractions', 'divide one fraction by another', 'Worksheet 15, questions 1 to 10', 'dividing one fraction by another'], ['Mixed numbers', 'turn mixed numbers into fractions and back', 'Worksheet 16, the first page', 'turning mixed numbers into fractions and back'], ['Word problems with fractions', 'solve word problems with fractions', 'Two problems from page 42, with a drawing', 'word problems with fractions']];
+let S, sent; const say = (i) => S[i].v === 'got' ? `Ines can now ${SK[i][1]} on her own.` : `Ines worked on ${SK[i][3]}. It needs a little more practice.`;
+const get = () => S.map((x, i) => ({ ...x, i })).filter((x) => x.v).sort((a, b) => a.at - b.at);
+function row(id, key, text) { const t = document.createElement('textarea'); t.className = 'ln'; t.rows = 1; t.dataset.key = key; t.setAttribute('aria-label', id === 'hw' ? 'Homework' : 'Sentence'); t.value = text; return t; }
+function sync(id, want) { const box = document.getElementById(id); $$('.ln', box).forEach((t) => { if (!want.some((w) => w.key === t.dataset.key)) t.remove(); }); want.forEach((w, k) => { let t = $(`[data-key="${w.key}"]`, box); if (!t) t = row(id, w.key, w.text); else if (t.value !== w.text) t.value = w.text; if (box.children[k] !== t) box.insertBefore(t, box.children[k] || null); grow(t); }); }
+const grow = (t) => { if (CSS.supports('field-sizing', 'content')) return; t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
+function draw() {
+  const l = get(); $('#lines .none')?.remove(); sync('lines', l.map((x) => ({ key: 'l' + x.i, text: x.line ?? say(x.i) }))); const h = l.filter((x) => x.v === 'more'); sync('hw', h.map((x) => ({ key: 'h' + x.i, text: x.hw ?? SK[x.i][2] }))); $('#hw-h').hidden = !h.length;
+  if (!l.length) $('#lines').innerHTML = '<p class="none">Press a skill and its sentence stands here.</p>'; $('#send').toggleAttribute('disabled', !l.length && !$('#own').value.trim());
+  $$('#sk .ui-btn').forEach((b) => b.setAttribute('aria-pressed', S[b.dataset.i].v === b.dataset.v));
+}
+let count = 0;
+$('#sk').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const x = S[b.dataset.i]; if (x.v === b.dataset.v) x.v = ''; else { if (!x.v) x.at = ++count; if (x.v && x.line != null) x.line = null; x.v = b.dataset.v; } draw(); if (sent) { sent = false; done(); } });
+document.addEventListener('input', (e) => { const k = e.target.dataset?.key; if (e.target.matches('.ln')) grow(e.target); if (k) S[k.slice(1)][k[0] === 'l' ? 'line' : 'hw'] = e.target.value; if (e.target.id === 'own') $('#send').toggleAttribute('disabled', !get().length && !e.target.value.trim()); if (sent && e.target.matches('.ln')) { sent = false; done(); } });
+function done() { const b = $('#send'); b.className = sent ? 'ui-btn ui-btn--done ui-btn--lg' : 'ui-btn ui-btn--primary ui-btn--lg'; b.innerHTML = sent ? ui.icon('check') + 'Sent to Claire' : 'Send to Claire'; if (sent) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); }
+$('#send').onclick = () => { if (sent) return; sent = true; done(); ui.say('Sent to Claire. The skills are saved.'); };
+document.addEventListener('ui:state', () => { const s = ui.state; S = SK.map(() => ({ v: '', at: 0 })); count = 0; sent = false; $('#own').value = ''; $('#lines').innerHTML = $('#hw').innerHTML = ''; $('#sk').innerHTML = SK.map((k, i) => `<li><span id="k${i}">${k[0]}</span><span class="b" role="group" aria-labelledby="k${i}"><button class="ui-btn ui-btn--toggle" data-i="${i}" data-v="more">More practice</button><button class="ui-btn ui-btn--toggle" data-i="${i}" data-v="got">Got it</button></span></li>`).join(''); if (s !== 'nothing-ticked') { S[3] = { v: 'got', at: 1 }; S[4] = { v: 'more', at: 2 }; count = 2; } if (s === 'line-changed') { S[3].line = 'Ines can now multiply two fractions, and she explained it to me at the board.'; $('#own').value = 'We start at 4:15 pm next Monday.'; } draw(); if (s === 'sent') sent = true; done(); });
+</script>
+</body>
+</html>

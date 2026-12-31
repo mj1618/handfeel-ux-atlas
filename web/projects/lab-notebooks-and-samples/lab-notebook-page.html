@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab notebook page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+.pg{max-width:1080px;margin:0 auto;padding:var(--sp-6) var(--sp-8) var(--sp-12);display:grid;gap:var(--sp-6)}
+.pg>*{min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:var(--sp-12);align-items:start}.two>*{min-width:0}
+.doc{display:grid;gap:var(--sp-6)}.doc>*{min-width:0}
+.doc h2{font-size:var(--fs-16);margin:0 0 var(--sp-1)}
+.t{display:block;width:calc(100% + 2*var(--sp-3));margin:0 calc(-1*var(--sp-3));padding:var(--sp-2) var(--sp-3);border:1px solid transparent;border-radius:var(--r-md);background:none;color:var(--text);font:inherit;font-size:var(--fs-16);line-height:1.55;resize:none;overflow:hidden;field-sizing:content;min-height:42px;box-sizing:border-box}
+.t:not([readonly]):hover{border-color:var(--line-press)}.t:not([readonly]):focus{border-color:var(--accent);outline:1px solid var(--accent)}
+.t[readonly]{cursor:text}
+.res{width:100%;max-width:560px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.res th,.res td{border-bottom:1px solid var(--line);padding:0 var(--sp-2);height:36px;text-align:right}
+.res th{font-size:var(--fs-13);font-weight:var(--fw-regular);color:var(--text-muted)}.res :is(th,td):first-child{text-align:left;padding-left:0}
+.res input{width:100%;min-width:0;border:1px solid transparent;background:none;color:inherit;font:inherit;text-align:right;height:32px;border-radius:var(--r-sm);padding:0 6px;box-sizing:border-box;font-variant-numeric:tabular-nums}
+.res input:not([readonly]):hover{border-color:var(--line-press)}.res input:not([readonly]):focus{border-color:var(--accent);outline:1px solid var(--accent)}.res input[aria-invalid]{border-color:var(--bad)}
+.res tfoot td{font-weight:var(--fw-strong)}.res tr>:first-child{width:40%}.res tfoot tr:last-child td{border-bottom:3px double var(--line-field)}
+.files{display:grid;gap:var(--sp-3)}
+.gel{margin:0;max-width:420px}.gel svg{width:100%;height:auto;display:block;border-radius:var(--r-md);background:oklch(.21 .01 250)}.gel figcaption{margin-top:var(--sp-2)}
+.add{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.sign ol{list-style:none;margin:0 0 var(--sp-5);padding:0;display:grid;gap:var(--sp-4)}
+.sign li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:var(--sp-3)}
+.sign .n{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line-field);display:grid;place-items:center;font-size:var(--fs-13);box-sizing:border-box}
+.sign li.ok .n{background:var(--good);border-color:var(--good);color:var(--surface)}
+.sign b,.sign small{display:block}.sign small{font-size:var(--fs-13);color:var(--text-muted)}
+.sign h2{font-size:var(--fs-16);margin:0 0 var(--sp-4)}
+.sign{position:sticky;top:var(--sp-6)}.sign .ui-stack{gap:var(--sp-2)}
+.notes{border-top:1px solid var(--line);padding-top:var(--sp-5)}.notes article{margin-bottom:var(--sp-4)}.notes p{margin:0}
+#saved{padding-block:4px}
+h1 .t{font-size:var(--fs-24);line-height:1.3;font-weight:var(--fw-strong);letter-spacing:-.018em;padding-block:var(--sp-1)}h1{margin:0;min-width:0;flex:1}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:var(--sp-8)}.sign{position:static;border-top:1px solid var(--line);padding-top:var(--sp-6)}}
+@media(max-width:640px){.pg{padding:var(--sp-4) var(--sp-4) var(--sp-10)}.res input{height:40px}.res th{white-space:normal;line-height:1.3;height:44px}}
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#nb">Yeast project</a></li><li aria-current="page">EXP-0142</li></ol></nav>
+    <h1><textarea class="t" id="title" rows="1" aria-label="Title" placeholder="Title of the experiment"></textarea></h1>
+    <p class="ui-pagehead__lead"><span id="meta"></span> <button class="ui-link" data-ui-dialog="hist" id="saved">Saved 10:41 am</button></p></header>
+  <div class="two">
+    <div class="doc" id="doc">
+      <section><h2 id="h1">Aim</h2><textarea class="t" id="aim" aria-labelledby="h1" rows="1" placeholder="What do you want to find out?"></textarea></section>
+      <section><h2 id="h2">What I did</h2><textarea class="t" id="did" aria-labelledby="h2" rows="1" placeholder="Write it down while you work, also what went differently"></textarea></section>
+      <section id="resb"><h2>Results</h2><table class="res"><caption class="ui-sr">DNA in each tube</caption><thead><tr><th scope="col">Tube</th><th scope="col">Washes</th><th scope="col">DNA, ng/µL</th><th scope="col">Purity 260/280</th></tr></thead><tbody id="rows"></tbody><tfoot id="foot"></tfoot></table><button class="ui-btn ui-btn--ghost ui-btn--sm ed" id="addrow" style="margin-top:var(--sp-2)"><i data-ui-icon="plus sm"></i>Add row</button></section>
+      <section id="filb"><h2>Files and samples</h2><div class="files" id="files"></div></section>
+      <section><h2 id="h5">Conclusion</h2><textarea class="t" id="con" aria-labelledby="h5" rows="1" placeholder="What did you learn?"></textarea></section>
+      <div class="add ed"><label class="ui-btn"><i data-ui-icon="paperclip"></i>Add file<input type="file" class="ui-sr" id="file"></label><button class="ui-btn" id="addsample"><i data-ui-icon="barcode"></i>Link samples</button></div>
+      <section class="notes" id="notes" hidden><h2>Added after locking</h2><div id="nl"></div><form id="nf" class="ui-stack ui-stack--sm"><textarea class="ui-textarea" id="nt" aria-label="Note to add" placeholder="Correction or later result"></textarea><button class="ui-btn" style="justify-self:start">Add note</button></form></section>
+    </div>
+    <aside class="sign" aria-label="Signatures"><h2 id="sh"></h2><ol id="steps"></ol><div class="ui-stack" id="act"></div></aside>
+  </div>
+  <p class="ui-small ui-muted" style="margin:0">Example method with invented amounts and results. Not for use in a lab.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sig" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="st"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form id="sf" novalidate style="display:contents"><div class="ui-dialog__body ui-stack"><p id="sp"></p><div class="ui-field" id="wf"><label class="ui-label" for="who">Witness</label><span class="ui-select"><select id="who"><option>Tobias Renner</option><option>Noor Haddad</option></select></span><p class="ui-help">Somebody who understands the work but did not do it.</p></div><div class="ui-field"><label class="ui-label" for="nm" id="nml"></label><input class="ui-input" id="nm" autocomplete="off"><p class="ui-error" id="ne" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="sb"></button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="back"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Send back to Ines</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form id="bf" novalidate style="display:contents"><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="bt">What should change?</label><textarea class="ui-textarea" id="bt" autofocus></textarea><p class="ui-error" id="be" hidden><i data-ui-icon="alert sm"></i><span>Say what should change</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send back</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="hist"><div class="ui-dialog__head"><h2 class="ui-dialog__title">History of this page</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ol class="ui-timeline" id="hl"></ol></div></dialog>
+<script>
+const $=id=>document.getElementById(id),E=ui.escape;
+const FULL={title:'Yeast DNA: does a second wash help?',aim:'Find out whether a second wash gives cleaner DNA from yeast, and how much DNA it costs.',did:'Followed “DNA from yeast”, version 4, with 6 tubes. Tubes 1 to 3 were washed once, 4 to 6 twice.\n\nTube 5 was left at 65 °C for 13 minutes instead of 10.',con:''};
+let mode='draft',by={},log=[],rows=[],files=[],notes=[],timer,wit='Tobias Renner';
+const grow=t=>{if(CSS.supports('field-sizing','content'))return;t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+const num=v=>parseFloat(String(v).replace(',','.'));
+function foot(){const m=(w,k)=>{const a=rows.filter(r=>r[1]==w&&!isNaN(num(r[k]))).map(r=>num(r[k]));return a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(k===2?1:2):'–'};$('foot').innerHTML=['1','2'].filter(w=>rows.some(r=>r[1]==w)).map(w=>`<tr><td>Mean, ${w==='1'?'one wash':'two washes'}</td><td></td><td>${m(w,2)}</td><td>${m(w,3)}</td></tr>`).join('')}
+function table(){const ro=mode==='draft'?'':'readonly';$('rows').innerHTML=rows.map((r,i)=>`<tr><td>Tube ${i+1}</td>${[1,2,3].map(k=>`<td><input inputmode="decimal" ${ro} value="${E(r[k])}" data-r="${i}" data-k="${k}" aria-label="Tube ${i+1}, ${['','washes','DNA','purity'][k]}"></td>`).join('')}</tr>`).join('');foot()}
+const GEL='<svg viewBox="0 0 420 150" role="img" aria-label="Gel picture with a ladder and six lanes. Every lane has one bright band at the top">'+[0,1,2,3,4,5,6].map(l=>{const x=24+l*56;return (l?[[34,.95,7],[52,l<4?.35:.12,16]]:[[22,.8,3],[36,.8,3],[50,.7,3],[66,.7,3],[84,.6,3],[104,.5,3],[124,.4,3]]).map(([y,o,h])=>`<rect x="${x}" y="${y}" width="36" height="${h}" rx="1.5" fill="oklch(.95 .01 230)" opacity="${o}"/>`).join('')+`<text x="${x+18}" y="14" fill="oklch(.88 .01 230)" font-size="12" text-anchor="middle">${l||'Size'}</text>`}).join('')+'</svg>';
+function fileList(){$('filb').hidden=!files.length;$('files').innerHTML=files.map((f,i)=>f.gel?`<figure class="gel">${GEL}<figcaption class="ui-small">Gel after 40 minutes, tubes 1 to 6 <span class="ui-muted">gel-0142.png</span></figcaption></figure>`:`<div class="ui-row" style="min-width:0">${ui.icon(f.s?'barcode':'file')}<span class="ui-two" style="flex:1"><span>${E(f.n)}</span><small>${E(f.d)}</small></span>${mode==='draft'?`<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-rm="${i}" aria-label="Remove ${E(f.n)}">${ui.icon('x','sm')}</button>`:''}</div>`).join('')}
+function draw(){
+  const ro=mode!=='draft';document.querySelectorAll('.t').forEach(t=>{t.readOnly=ro;grow(t)});document.querySelectorAll('.ed').forEach(e=>e.hidden=ro);table();fileList();
+  $('meta').textContent=mode==='witness'?'Ines Kowalczyk, 28 December 2026.':'You, 28 December 2026.';
+  const s2=mode==='locked',s1=mode!=='draft';
+  $('sh').textContent={draft:'Not signed yet',signed:'Waiting for the witness',witness:'Ines asks you to witness',locked:'Locked for good'}[mode];
+  $('steps').innerHTML=`<li class="${s1?'ok':''}"><span class="n">${s1?ui.icon('check','sm'):1}</span><span><b>Author</b><small>${s1?'Ines Kowalczyk, 28 Dec, '+by.a:'You sign: this is what I did'}</small></span></li><li class="${s2?'ok':''}"><span class="n">${s2?ui.icon('check','sm'):2}</span><span><b>Witness</b><small>${s2?wit+', 28 Dec, '+by.w:s1?(mode==='witness'?'You sign: I read and understood it':'Asked '+wit):'Somebody else reads it and signs'}</small></span></li>`;
+  $('act').innerHTML={draft:`<button class="ui-btn ui-btn--primary" id="b-sign">Sign page</button><p class="ui-small ui-muted" style="margin:0">After signing you cannot change it.</p>`,signed:`<button class="ui-btn" id="b-undo">Take back signature</button><button class="ui-btn ui-btn--ghost" id="b-see">See it as ${wit.split(' ')[0]}</button>`,witness:`<button class="ui-btn ui-btn--primary" id="b-wit">Witness and lock</button><button class="ui-btn" data-ui-dialog="back">Send back</button>`,locked:`<button class="ui-btn" id="b-pdf">${ui.icon('printer')}Print or save</button>`}[mode];
+  $('notes').hidden=mode!=='locked';$('nl').innerHTML=notes.map(n=>`<article><p class="ui-small ui-muted">${n[0]}</p><p>${E(n[1])}</p></article>`).join('');
+  $('hl').innerHTML=[...log].reverse().map((l,i)=>`<li class="${i?'is-done':'is-now'}"><span>${l[1]}</span><time>${l[0]}</time></li>`).join('')}
+function changed(what){clearTimeout(timer);$('saved').textContent='Saving';timer=setTimeout(()=>{$('saved').textContent='Saved 10:52 am';const x='Changed '+what;if(log[log.length-1][1]!==x)log.push(['28 Dec, 10:52 am, Ines Kowalczyk',x]);$('hl').innerHTML=[...log].reverse().map((l,i)=>`<li class="${i?'is-done':'is-now'}"><span>${l[1]}</span><time>${l[0]}</time></li>`).join('')},700)}
+document.querySelectorAll('.t').forEach(t=>t.addEventListener('input',()=>{grow(t);changed({title:'the title',aim:'Aim',did:'What I did',con:'Conclusion'}[t.id])}));
+$('rows').addEventListener('input',e=>{const i=e.target;rows[i.dataset.r][i.dataset.k]=i.value;i.value&&isNaN(num(i.value))?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid');foot();changed('Results')});
+$('rows').addEventListener('keydown',e=>{const d={Enter:1,ArrowDown:1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const t=$('rows').querySelector(`[data-r="${+e.target.dataset.r+d}"][data-k="${e.target.dataset.k}"]`);if(t){t.focus();t.select()}});
+$('addrow').onclick=()=>{rows.push(['','','','']);table();$('rows').querySelector(`[data-r="${rows.length-1}"]`).focus();changed('Results')};
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;files.push({n:f.name,d:Math.max(1,Math.round(f.size/1024))+' KB'});e.target.value='';fileList();changed('Files');ui.toast(f.name+' added')};
+$('addsample').onclick=()=>{if(files.some(f=>f.n.startsWith('Y-124'))){ui.toast('Y-124 to Y-129 are already linked');return}files.push({s:1,n:'Y-124 to Y-129, DNA left over',d:'Freezer 1, Shelf 2, Rack B, Box 3, places D4 to D9'});fileList();changed('Samples');ui.toast('6 samples of today linked',{action:'Undo',onAction(){files.pop();fileList()}})};
+$('files').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;const f=files.splice(b.dataset.rm,1)[0];fileList();changed('Files');$('addsample').focus();ui.toast(f.n+' removed',{action:'Undo',onAction(){files.push(f);fileList()}})};
+let role='a';
+function ask(r){role=r;$('st').textContent=r==='a'?'Sign this page':'Witness and lock';$('sp').textContent=r==='a'?'I did this work and wrote down what happened. The page can no longer be changed, until I take my signature back.':'I read this page and understood it. After this nobody can change it, only add notes below.';$('wf').hidden=r!=='a';$('nml').textContent='Type your full name: '+(r==='a'?'Ines Kowalczyk':wit);$('nm').value='';$('ne').hidden=true;$('nm').removeAttribute('aria-invalid');$('sb').textContent=r==='a'?'Sign and ask witness':'Witness and lock';ui.open('sig');$('nm').focus()}
+$('act').onclick=e=>{const id=e.target.closest('button')?.id;
+  if(id==='b-sign'){const empty=[['aim','Aim'],['did','What I did'],['con','Conclusion']].find(x=>!$(x[0]).value.trim());if(empty){ui.toast(empty[1]+' is still empty. Write a line there, then sign.',{kind:'warn'});$(empty[0]).focus();return}ask('a')}
+  if(id==='b-wit')ask('w');if(id==='b-undo'){mode='draft';log.push(['28 Dec, 10:58 am, Ines Kowalczyk','Took the signature back']);draw();$('b-sign').focus();ui.toast('You can change the page again. '+wit+' was told.')}
+  if(id==='b-see'){mode='witness';draw();$('b-wit').focus();ui.settle($('act'))}if(id==='b-pdf')window.print()};
+$('sf').onsubmit=e=>{e.preventDefault();const want=role==='a'?'Ines Kowalczyk':wit;if($('nm').value.trim().toLowerCase()!==want.toLowerCase()){$('ne').hidden=false;$('ne').querySelector('span').textContent='Write it exactly: '+want;$('nm').setAttribute('aria-invalid','true');$('nm').focus();return}
+  if(role==='a'){wit=$('who').value;mode='signed';by.a='10:55 am';log.push(['28 Dec, 10:55 am, Ines Kowalczyk','Signed'])}else{mode='locked';by.w='11:20 am';log.push(['28 Dec, 11:20 am, '+wit,'Witnessed and locked'])}ui.close('sig');draw();ui.toast(role==='a'?'Signed. '+wit+' was asked to witness.':'Witnessed. The page is locked.',{kind:'good'})};
+$('bf').onsubmit=e=>{e.preventDefault();if(!$('bt').value.trim()){$('be').hidden=false;$('bt').focus();return}ui.close('back');mode='draft';log.push(['28 Dec, 11:18 am, '+wit,'Sent back: '+E($('bt').value.trim())]);draw();ui.toast('Sent back to Ines. She can change the page and sign again.')};
+$('nf').onsubmit=e=>{e.preventDefault();const v=$('nt').value.trim();if(!v){$('nt').focus();return}notes.push(['Ines Kowalczyk, 28 December, 11:32 am',v]);log.push(['28 Dec, 11:32 am, Ines Kowalczyk','Added a note']);$('nt').value='';draw();ui.say('Note added')};
+document.addEventListener('ui:state',()=>{const s=ui.state;mode={signed:'signed',witness:'witness',locked:'locked'}[s]||'draft';by={a:'10:55 am',w:'11:20 am'};wit='Tobias Renner';notes=s==='locked'?[['Ines Kowalczyk, 28 December, 11:32 am','Tube 5 measured again: 52.1 ng/µL. Conclusion unchanged.']]:[];
+  const e=s==='empty';for(const k of ['title','aim','did','con'])$(k).value=e?'':FULL[k];if(mode!=='draft')$('con').value='The second wash gives cleaner DNA and costs about a fifth of it. Use two washes when the DNA goes to sequencing.';
+  rows=e?[]:[['','1','68.4','1.71'],['','1','64.9','1.68'],['','1','70.2','1.73'],['','2','55.1','1.86'],['','2','51.6','1.84'],['','2','56.3','1.88']];files=e?[]:[{gel:1},{n:'plate-reader-0142.csv',d:'12 KB, from the plate reader'},{s:1,n:'Y-118 to Y-123, yeast pellets',d:'Freezer 1, Shelf 2, Rack B, Box 3, places C5 to D1'}];
+  log=[['28 Dec, 9:04 am, Ines Kowalczyk','Started the page'+(e?'':' from “DNA from yeast”, version 4')]];if(!e)log.push(['28 Dec, 9:52 am, Ines Kowalczyk','Changed What I did'],['28 Dec, 10:41 am, Ines Kowalczyk','Changed Results']);if(mode!=='draft')log.push(['28 Dec, 10:55 am, Ines Kowalczyk','Signed']);if(mode==='locked')log.push(['28 Dec, 11:20 am, Tobias Renner','Witnessed and locked']);draw()});
+</script>
+</body>
+</html>

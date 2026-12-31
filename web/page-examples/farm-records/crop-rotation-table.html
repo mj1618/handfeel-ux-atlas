@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop rotation table</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+.pg{max-width:1160px;margin:0 auto;padding:var(--sp-6) var(--sp-8) var(--sp-12);display:grid;gap:var(--sp-5)}
+.pg>*{min-width:0}
+table{width:100%;border-collapse:separate;border-spacing:var(--sp-1);table-layout:fixed;margin:0 calc(-1*var(--sp-1))}
+th{text-align:left;font-weight:var(--fw-regular);color:var(--text-muted);font-size:var(--fs-13);padding:var(--sp-1) var(--sp-2)}
+thead th:first-child{width:170px}thead th:last-child{width:210px}
+thead th.now{color:var(--text);font-weight:var(--fw-strong)}thead th.next{color:var(--text);font-weight:var(--fw-strong)}
+tbody th{color:var(--text);font-size:var(--fs-14);padding-left:0}
+td{padding:0;height:52px}
+.c{width:100%;height:100%;min-height:52px;border:1px solid transparent;border-radius:var(--r-md);padding:var(--sp-1) var(--sp-3);font:inherit;color:var(--text);text-align:left;cursor:pointer;background:color-mix(in oklab,var(--f) 17%,var(--surface));display:block}
+.c:hover{background:color-mix(in oklab,var(--f) 27%,var(--surface))}
+.c.hit{border:2px solid var(--warn)}
+.c.dim{background:var(--surface-2);color:var(--text-muted)}
+.f1{--f:var(--c1)}.f2{--f:var(--c2)}.f3{--f:var(--c3)}.f4{--f:var(--c4)}.f5{--f:var(--c5)}.f6{--f:var(--c6)}
+.n{width:100%;min-height:52px;justify-content:flex-start;text-align:left;border-radius:var(--r-md);height:auto;padding:var(--sp-1) var(--sp-3);white-space:normal}
+.n .ui-two{flex:1;min-width:0}.n .ui-two>*{white-space:normal}
+.n.set{background:color-mix(in oklab,var(--f) 17%,var(--surface))}
+.n.set .ui-two>span{font-weight:var(--fw-medium)}
+.n .soon{color:color-mix(in oklab,var(--warn) 80%,var(--text))}
+.key{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.key button{display:inline-flex;align-items:center;gap:var(--sp-2);border:1px solid transparent;border-radius:var(--r-md);background:none;font:inherit;font-size:var(--fs-13);color:var(--text);padding:var(--sp-1) var(--sp-2);cursor:pointer;min-height:32px}
+.key button::before{content:"";width:14px;height:14px;border-radius:4px;background:color-mix(in oklab,var(--f) 45%,var(--surface))}
+.key button:hover{background:var(--wash-1)}.key button[aria-pressed=true]{border-color:var(--line-press);background:var(--wash-2)}
+.y{display:none}
+#cellp dl{min-width:240px}
+#sum{margin:0}
+@media(max-width:760px){
+ .pg{padding:var(--sp-4) var(--sp-4) var(--sp-10)}
+ table,tbody{display:block;margin:0}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-1);padding:var(--sp-4) 0;border-top:1px solid var(--line)}
+ tbody th{grid-column:1/3;padding:0;align-self:center}td{height:auto}td:last-child{grid-column:3/-1;grid-row:1}
+ .c{padding:var(--sp-1) 6px;font-size:var(--fs-12);overflow-wrap:anywhere;hyphens:auto;line-height:1.3;min-height:48px}
+ .y{display:block;color:var(--text-muted);font-size:var(--fs-12)}
+ .key button{min-height:44px}
+}
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Crop rotation</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="share"><i data-ui-icon="download"></i>Export</button></div><p class="ui-pagehead__lead" id="lead" aria-live="polite"></p></header>
+  <table><caption class="ui-sr">What grew on each field, by season</caption><thead><tr><th scope="col">Field</th><th scope="col">2022–23</th><th scope="col">2023–24</th><th scope="col">2024–25</th><th scope="col">2025–26</th><th scope="col" class="now">2026–27, now</th><th scope="col" class="next">2027–28, next</th></tr></thead><tbody id="tb"></tbody></table>
+  <div class="key" role="group" aria-label="Show one crop family" id="key"></div>
+  <p id="sum"></p>
+  <p class="ui-small ui-muted" style="margin:0">Example data. The farm and its yields are invented.</p>
+</main>
+<div class="ui-menu ui-menu--sheet" id="crops" popover aria-label="Crop for next season"></div>
+<div class="ui-popover ui-popover--sheet" id="cellp" popover></div>
+<script>
+const $=id=>document.getElementById(id),Y=['2022–23','2023–24','2024–25','2025–26','2026–27'],BREAK=3;
+const FAM={1:'Carrot family',2:'Cabbage family',3:'Onion family',4:'Potato family',5:'Lettuce family',6:'Grasses'};
+const C={Carrots:1,Broccoli:2,Cabbage:2,Onions:3,Leeks:3,Potatoes:4,'Cos lettuce':5,Oats:6,'Sweet corn':6};
+const F=[['Creek Flat',6.4,['Carrots','Onions','Oats','Broccoli','Carrots']],['House Paddock',4.1,['Leeks','Potatoes','Sweet corn','Cabbage','Cos lettuce']],['River Bend',7.2,['Potatoes','Oats','Cos lettuce','Onions','Broccoli']],['Top Hill',9.8,['Oats','Cabbage','Onions','Sweet corn','Potatoes']],['Long Gate',5.5,['Broccoli','Carrots','Potatoes','Cos lettuce','Onions']],['Shearing Shed Block, north half',3.0,['Cos lettuce','Leeks','Broccoli','Carrots','Sweet corn']],['Back Block',8.7,['Sweet corn','Broccoli','Carrots','Potatoes','Oats']]];
+const T={Carrots:60,Broccoli:9,Cabbage:38,Onions:45,Leeks:24,Potatoes:41,'Cos lettuce':26,'Sweet corn':16};
+let plan={},fam=0,cur=0;
+const clash=(i,c)=>{const g=F[i][2];for(let k=4;k>4-BREAK;k--)if(C[g[k]]===C[c])return k;return -1};
+const again=k=>{const y=2022+k+BREAK+1;return y+'\u2060–\u2060'+String(y+1).slice(2)};
+function draw(){
+  const n=Object.keys(plan).length,bad=Object.entries(plan).filter(([i,c])=>clash(+i,c)>=0).length;
+  $('lead').textContent=n===F.length?(bad?`All fields planned, ${bad} too soon.`:'All fields planned for next season.'):`${F.length-n} of ${F.length} fields still need a crop for next season.`;
+  $('tb').innerHTML=F.map((f,i)=>{const p=plan[i],k=p?clash(i,p):-1;return `<tr><th scope="row"><span class="ui-two ui-two--wrap"><span class="ui-strong">${f[0]}</span><small>${f[1].toFixed(1)} ha</small></span></th>${f[2].map((c,x)=>`<td><button class="c f${C[c]} ${k===x?'hit':''} ${fam&&fam!==C[c]?'dim':''}" data-ui-popover="cellp" data-c="${i},${x}"><span class="y">${Y[x].slice(2)}</span>${c}</button></td>`).join('')}<td><button class="ui-btn n ${p?'set f'+C[p]:''}" id="n${i}" data-ui-menu="crops" data-n="${i}" aria-label="${f[0]}, next season: ${p||'choose a crop'}${k>=0?', too soon':''}">${p?`<span class="ui-two"><span>${p}</span>${k>=0?`<small class="soon">Too soon, wait until ${again(k)}</small>`:''}</span>`:'<span class="ui-two"><span class="ui-muted">Choose a crop</span></span>'}${ui.icon('chevron-down','sm')}</button></td></tr>`}).join('');
+  const s={};for(const i in plan)s[plan[i]]=(s[plan[i]]||0)+F[i][1];
+  $('sum').innerHTML=n?'<b>Next season:</b> '+Object.entries(s).sort((a,b)=>b[1]-a[1]).map(([c,h])=>`${c} <span class="ui-num">${h.toFixed(1)} ha</span>`).join(', '):'';
+  $('key').innerHTML=Object.entries(FAM).map(([k,v])=>`<button class="f${k}" aria-pressed="${fam==k}" data-f="${k}">${v}</button>`).join('');
+}
+$('key').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;fam=fam==b.dataset.f?0:+b.dataset.f;draw();document.querySelector(`[data-f="${b.dataset.f}"]`).focus()};
+document.addEventListener('pointerdown',pre,true);document.addEventListener('click',pre,true);document.addEventListener('keydown',e=>{if(/Enter| |Arrow/.test(e.key))pre(e)},true);
+function pre(e){const b=e.target.closest?.('[data-n],[data-c]');if(!b)return;if(b.dataset.n!=null){cur=+b.dataset.n;const L=Object.keys(C).map(c=>[c,clash(cur,c)]),ok=L.filter(x=>x[1]<0),no=L.filter(x=>x[1]>=0),it=([c,k])=>`<button class="ui-menu__item" role="menuitemradio" aria-checked="${plan[cur]===c}" data-crop="${c}">${ui.icon('check')}<span>${c}</span>${k>=0?`<span class="ui-menu__end">Grown ${Y[k]}</span>`:''}</button>`;
+    $('crops').innerHTML=`<div class="ui-menu__label">Fits ${F[cur][0]}</div>${ok.map(it).join('')}<div class="ui-menu__sep"></div><div class="ui-menu__label">Too soon, same family</div>${no.map(it).join('')}${plan[cur]?'<div class="ui-menu__sep"></div><button class="ui-menu__item" data-crop=""><i></i><span>Leave open</span></button>':''}`}
+  else{const [i,x]=b.dataset.c.split(',').map(Number),c=F[i][2][x],t=T[c];$('cellp').innerHTML=`<h2 class="ui-title" style="margin:0 0 var(--sp-1);font-size:var(--fs-16)">${c}, ${Y[x]}</h2><p class="ui-muted ui-small" style="margin:0 0 var(--sp-3)">${F[i][0]}. ${FAM[C[c]]}</p><dl class="ui-dl"><dt>Harvest</dt><dd class="ui-num">${!t?'Ploughed in':x===4?'Still growing':Math.round(t*F[i][1])+' t'}</dd>${t&&x<4?`<dt>Per hectare</dt><dd class="ui-num">${t} t</dd>`:''}<dt>Family fits again</dt><dd class="ui-num">${again(x)}</dd></dl>`}}
+$('crops').addEventListener('click',e=>{const b=e.target.closest('[data-crop]');if(!b)return;const i=cur,old=plan[i],c=b.dataset.crop;ui.hide($('crops'));if(c)plan[i]=c;else delete plan[i];draw();setTimeout(()=>$('n'+i).focus(),30);
+  const k=c?clash(i,c):-1;ui.toast(c?`${c} on ${F[i][0]}${k>=0?'. Same family in '+Y[k]:''}`:`${F[i][0]} is open again`,{kind:k>=0?'warn':undefined,action:'Undo',onAction(){if(old)plan[i]=old;else delete plan[i];draw()}})});
+$('share').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['Field','Hectares',...Y,'2027–28'].join(',')+'\n'+F.map((f,i)=>['"'+f[0]+'"',f[1],...f[2],plan[i]||''].join(',')).join('\n')],{type:'text/csv'}));a.download='crop-rotation.csv';a.click();ui.toast('Table saved as crop-rotation.csv')};
+document.addEventListener('ui:state',()=>{const s=ui.state;fam=s==='one-family'?2:0;plan=s==='empty'?{}:s==='planned'?{0:'Potatoes',1:'Carrots',2:'Oats',3:'Broccoli',4:'Sweet corn',5:'Onions',6:'Cos lettuce'}:{0:'Potatoes',1:'Broccoli',3:'Cos lettuce'};draw()});
+</script>
+</body>
+</html>

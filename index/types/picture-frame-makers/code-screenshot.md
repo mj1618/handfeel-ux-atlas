@@ -70,6 +70,7 @@ The code scrolls sideways inside its window, but the picture holds the whole lin
 - desktop: A command in the code editor for the marked lines.
 - phone: Share marked code as a picture.
 - terminal: A command that turns a file into a picture.
+- Equivalent to [Picture of code](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-sharing/picture-of-code.md) in Share code with others: The picture on the left, its size and colours on the right. Copy it into a post or a slide.
 
 ## Also consider
 

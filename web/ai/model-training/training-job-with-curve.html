@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training job page with curve</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 28px 32px 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+  h1:focus { outline: none; }
+  .lead { margin: 4px 0 20px; color: var(--text-muted); }
+  .foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line); }
+  .foot p { margin: 0; color: var(--text-muted); min-width: 0; }
+  .page { max-width: 1000px; }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 4px; } .ui-progress { margin: 4px 0 24px; width: 100%; }
+  .big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; } .big b { font-size: var(--fs-32); line-height: 40px; font-variant-numeric: tabular-nums; }
+  h2 { margin: 28px 0 4px; font-size: var(--fs-16); }
+  .cv { position: relative; margin: 8px 0 0; } .cv svg { display: block; width: 100%; height: 240px; overflow: visible; } .cv .best { stroke: var(--text); stroke-dasharray: 3 3; } .cv text { fill: var(--text-muted); font-size: 12px; } .cv text.b { fill: var(--text); font-weight: 600; } .cv .ui-chart__line { fill: none; stroke-width: 2; } .cv .wait { fill: none; stroke: var(--line); }
+  .cv .hov { stroke: var(--line-field); } .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 4px; padding: 0; list-style: none; } .key li { display: flex; align-items: center; gap: 8px; } .key i { width: 16px; height: 3px; border-radius: 2px; } #read { min-height: 20px; margin: 4px 0 0; }
+  .t { width: 100%; border-collapse: collapse; } .t th { text-align: left; font-weight: 400; color: var(--text-muted); font-size: var(--fs-13); } .t th, .t td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; } .t .ok, .t .no { white-space: nowrap; } .t .no { color: var(--bad); } .t .ui-icon, .foot p .ui-icon { display: inline-block; vertical-align: -3px; margin-right: 4px; }
+  @media (max-width: 640px) {
+    .page { padding: 20px 16px 0; }
+    .foot > .ui-btn { flex: 1 1 auto; }
+    .foot > p { flex: 1 1 100%; }
+    .t th:first-child, .t td:first-child { width: 44%; } .cv svg { height: 200px; }
+  }
+</style>
+</head>
+<body>
+<main class="page"><div class="top"><h1 id="h" tabindex="-1"></h1></div><p class="lead" id="lead" style="margin-bottom:12px"></p><progress class="ui-progress" id="pg" max="24" value="0" aria-label="Training"></progress>
+  <div id="note"></div>
+  <div id="live"><p class="big"><b id="ac"></b><span id="ac2"></span></p>
+    <h2>Mistakes while learning (loss)</h2><ul class="key"><li><i style="background:var(--c1)"></i>On the 1,101 examples it learns from</li><li><i style="background:var(--c2)"></i>On the 122 kept aside</li></ul>
+    <figure class="cv" id="cv" tabindex="0" role="slider" aria-label="Point on the curve" aria-valuemin="1"><svg></svg></figure><p class="ui-small ui-muted" id="read"></p>
+    <h2>The same messages, before and now</h2><table class="t"><thead><tr><th>Message</th><th>Before</th><th>Now</th></tr></thead><tbody id="t"></tbody></table></div>
+  <div class="foot" id="foot" data-ui-foot></div></main>
+<dialog class="ui-dialog ui-dialog--sm" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title" style="margin:0">Stop the training?</h2></div><div class="ui-dialog__body"><p>You keep the best point so far, and pay for what has run.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go on training</button><button class="ui-btn ui-btn--danger" data-ui-close="stop">Stop</button></div></dialog>
+<script>
+/* ---- Message sorter 4 learns to sort messages to the help desk of an online shop. 24 points, one every 30 seconds. ---- */
+const $ = (s) => document.querySelector(s), { icon } = ui, N = 24;
+const wob = (i) => Math.sin(i * 2.7) * 0.03 + Math.sin(i * 5.1) * 0.02;
+const A = (i) => 0.18 + 1.35 * Math.exp(-i / 5) + wob(i), B = (i) => (S.kind === 'gets-worse' ? 0.42 + 1.1 * Math.exp(-i / 3.2) + Math.max(0, i - 8) * 0.035 : 0.34 + 1.15 * Math.exp(-i / 5.2)) + wob(i + 9) * 0.8;
+const right = (i) => Math.round(97 - B(i) * 21);
+const TRY = [['I was charged twice for order HS-4182', 'Delivery', 'Payment', 5], ['Two mugs broke on the way', 'Delivery', 'Damaged', 8], ['Where is my parcel? The page says Sunday', 'Delivery', 'Delivery', 0], ['Please send the invoice to our school', 'Question', 'Invoices', 20]];
+let S, t, W = 0;
+const best = () => { let b = 1; for (let i = 1; i <= S.n; i++) if (B(i) < B(b)) b = i; return b; }, clock = (i) => { const m = 43 + Math.floor(i / 2); return m < 60 ? `2:${m} pm` : `3:0${m - 60} pm`; };
+function draw() {
+  const m = S.mode, b = S.n ? best() : 0, worse = S.n - b > 5;
+  $('#h').textContent = m === 'waiting' ? 'Message sorter 4 is waiting for its turn' : m === 'failed' ? 'Message sorter 4 stopped by itself' : m === 'finished' ? 'Message sorter 4 is ready' : m === 'stopped' ? 'Message sorter 4 was stopped' : 'Message sorter 4 is learning';
+  $('#lead').textContent = m === 'waiting' ? '2 trainings are before yours. It starts at about 2:50 pm.' : m === 'failed' ? 'After 3 minutes. You pay nothing.' : m === 'finished' ? 'Took 12 minutes and cost $6.20.' : m === 'stopped' ? `After ${Math.ceil(S.n / 2)} minutes. It cost ${ui.money(S.n / N * 6.2)}.` : `About ${Math.max(1, Math.ceil((N - S.n) / 2))} minutes left. You can close this page.`;
+  $('#pg').hidden = m !== 'learning'; $('#pg').value = S.n; $('#live').hidden = !S.n || m === 'failed';
+  $('#note').innerHTML = m === 'failed' ? `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Example 612 is too long</p><p>It has 41 pages of text. Shorten it or leave it out, then start again.</p></div></div>` : worse ? `<div class="ui-alert ui-alert--warn" style="margin-bottom:20px">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">It has not got better since ${clock(b)}</p><p>It now learns the examples by heart. The best point is kept, so you can stop here.</p></div></div>` : '';
+  if (S.n) { const r = right(b); $('#ac').textContent = `${r} of 100 right`; $('#ac2').textContent = `on messages it has never seen. 74 before.`; $('#t').innerHTML = TRY.map(([q, a, g, at]) => { const now = S.n >= at ? g : a, c = (v) => v === g ? `<span class="ok">${icon('check', 'sm')}${v}</span>` : `<span class="no">${icon('x', 'sm')}${v}</span>`; return `<tr><td>${q}</td><td>${c(a)}</td><td>${c(now)}</td></tr>`; }).join(''); curve(); }
+  $('#foot').innerHTML = m === 'waiting' ? '<button class="ui-btn" data-a="cancel">Cancel the training</button>' : m === 'failed' ? '<button class="ui-btn ui-btn--primary" data-a="skip">Leave out 612 and start again</button><button class="ui-btn" data-a="open">Open example 612</button>' : m === 'finished' || m === 'stopped' ? (S.used ? `<button class="ui-btn" data-a="unuse">Go back to Message sorter 3</button><p>${icon('check', 'sm')} Sorts new messages since just now.</p>` : `<button class="ui-btn ui-btn--primary" data-a="use">Use it in the help desk</button><button class="ui-btn" data-a="more">Train again</button>`) : `<button class="ui-btn ${worse ? 'ui-btn--primary' : ''}" data-a="stop">Stop${worse ? ' and keep the best' : ' training'}</button><p>Cost so far ${ui.money(S.n / N * 6.2)}.</p>`;
+}
+/* one point more only redraws the picture and the figures, so a pressed button stays where it is */
+function curve() {
+  const svg = $('#cv svg'), w = W = $('#cv').clientWidth, h = svg.clientHeight || 240, L = 30, Bm = 22, x = (i) => L + (i - 1) / (N - 1) * (w - L - 8), y = (v) => 8 + (1 - Math.min(v, 1.6) / 1.6) * (h - Bm - 8), b = best(), at = S.at || 0;
+  const path = (f, c) => { let d = ''; for (let i = 1; i <= S.n; i++) d += `${i > 1 ? 'L' : 'M'}${x(i).toFixed(1)} ${y(f(i)).toFixed(1)}`; return `<path class="ui-chart__line" style="stroke:var(--c${c})" d="${d}"/><circle cx="${x(S.n)}" cy="${y(f(S.n))}" r="4" style="fill:var(--c${c})"/>`; };
+  svg.innerHTML = [0, 0.5, 1, 1.5].map((v) => `<line class="ui-chart__grid" x1="${L}" x2="${w}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--line)"/><text x="0" y="${y(v) + 4}">${v}</text>`).join('') + [1, 7, 13, 19].map((i) => `<text x="${x(i)}" y="${h - 4}">${clock(i)}</text>`).join('') + (S.n > 2 ? `<line class="best" x1="${x(b)}" x2="${x(b)}" y1="20" y2="${h - Bm}"/><text class="b" x="${x(b)}" y="14" text-anchor="${b > 19 ? 'end' : b < 4 ? 'start' : 'middle'}">${S.mode === 'learning' ? 'Best so far' : 'Best'}</text>` : '') + path(A, 1) + path(B, 2) + (at ? `<line class="hov" x1="${x(at)}" x2="${x(at)}" y1="8" y2="${h - Bm}"/>` : '');
+  const i = at || S.n; $('#read').textContent = `${at ? clock(i) : 'Now'}: ${A(i).toFixed(2)} on its examples, ${B(i).toFixed(2)} on the ones kept aside, ${right(i)} of 100 right.`; $('#cv').setAttribute('aria-valuemax', S.n); $('#cv').setAttribute('aria-valuenow', i); $('#cv').setAttribute('aria-valuetext', $('#read').textContent);
+}
+$('#cv').addEventListener('pointermove', (e) => { const r = $('#cv').getBoundingClientRect(); S.at = Math.max(1, Math.min(S.n, Math.round((e.clientX - r.left - 30) / (r.width - 38) * (N - 1)) + 1)); curve(); });
+$('#cv').addEventListener('pointerleave', () => { S.at = 0; if (S.n) curve(); });
+$('#cv').addEventListener('blur', () => { S.at = 0; if (S.n) curve(); });
+$('#cv').addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1, Home: -99, End: 99 }[e.key]; if (!d) return; e.preventDefault(); S.at = Math.max(1, Math.min(S.n, (S.at || S.n) + d)); curve(); });
+function tick() { clearInterval(t); t = setInterval(() => { if (hf.paused) return; S.n++; if (S.n >= N) { clearInterval(t); S.mode = 'finished'; ui.say('Message sorter 4 is ready'); } const f = document.activeElement?.dataset?.a; draw(); if (f) $('#foot button')?.focus({ preventScroll: true }); if (S.mode === 'finished') ui.settle($('#foot')); }, 1500); }
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'stop') ui.open('ask'); if (a === 'cancel') ui.toast('Cancelled. Nothing was paid', { action: 'Undo', onAction() {} }); if (a === 'open') ui.toast('Opens example 612');
+  if (a === 'use' || a === 'unuse') { S.used = a === 'use'; draw(); ui.settle($('#foot')); $('#foot button').focus({ preventScroll: true }); ui.toast(S.used ? 'Message sorter 4 sorts new messages now' : 'Message sorter 3 sorts new messages again'); } if (a === 'more' || a === 'skip') { S = { n: 1, mode: 'learning', kind: '', at: 0 }; draw(); tick(); $('#h').focus(); scrollTo(0, 0); }
+});
+$('#ask').addEventListener('close', () => { if ($('#ask').returnValue !== 'stop' || S.mode !== 'learning') return; clearInterval(t); S.mode = 'stopped'; draw(); ui.settle($('#foot')); $('#h').focus(); });
+new ResizeObserver(() => { if (S?.n && $('#cv').clientWidth !== W) curve(); }).observe($('#cv'));
+document.addEventListener('ui:state', () => { clearInterval(t); const s = ui.state; S = { n: s === 'finished' ? N : s === 'waiting' || s === 'failed' ? 0 : s === 'gets-worse' ? 18 : 14, mode: { waiting: 'waiting', finished: 'finished', failed: 'failed' }[s] || 'learning', kind: s, at: 0 }; draw(); if (s === 'default') tick(); });
+</script>
+</body>
+</html>

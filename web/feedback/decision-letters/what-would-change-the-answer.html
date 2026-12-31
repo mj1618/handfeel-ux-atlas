@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan declined: what would help</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  p { text-wrap: pretty; } .mute { color: var(--text-muted); } [tabindex="-1"]:focus { outline: 0; }
+  .lead { font-size: var(--fs-16); line-height: 26px; }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: var(--sp-2) var(--sp-5); border-bottom: 1px solid var(--line); box-sizing: border-box; } .bar .end { margin-left: auto; }
+  .demo { margin-top: var(--sp-10); color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { h1 { font-size: 26px; line-height: 34px; } .bar { padding: var(--sp-2) var(--sp-4); } }
+/* this option */
+  .page { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-5); box-sizing: border-box; } h1 + .lead { margin-top: var(--sp-2); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: var(--sp-10); margin-top: var(--sp-6); align-items: start; }
+  .two h2 { margin-bottom: var(--sp-3); } .ways { display: grid; gap: var(--sp-2); } .own { scroll-margin-top: var(--sp-5); margin-top: var(--sp-6); display: grid; gap: var(--sp-5); } .own .ui-label output { float: right; font-weight: var(--fw-strong); }
+  .res { position: sticky; top: var(--sp-5); padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .ans { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .ans.yes { color: var(--good); } .pay { margin-top: 2px; }
+  .chk { margin: var(--sp-5) 0; } .chk li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--sp-2); align-items: center; min-height: 48px; border-top: 1px solid var(--line); } .chk .ui-icon { color: var(--text-muted); } .chk .bad .ui-icon, .chk .bad .ui-num { color: var(--bad); }   .chk .bad .ui-num { font-weight: var(--fw-strong); } .chk small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .res .ui-btn { width: 100%; } .res .fine { margin-top: var(--sp-3); }
+  @media (max-width: 860px) { .page { padding: var(--sp-5) var(--sp-4) 0; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); margin-top: var(--sp-5); } .res { position: sticky; top: auto; bottom: 0; margin: 0 calc(var(--sp-4) * -1); padding: var(--sp-3) var(--sp-4) var(--sp-4); border-width: 1px 0 0; border-radius: 0; background: var(--surface); z-index: 1; } .res .ans { font-size: var(--fs-24); line-height: 32px; } .chk { margin: var(--sp-2) 0; } .chk li { min-height: 36px; } .chk small, .res .fine { display: none; } .demo { margin: var(--sp-6) 0; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="bar"><b>Harbourline Credit</b><span class="mute end">HL-20416</span></header>
+<main class="page"><h1 id="t"></h1><p class="lead" id="l"></p>
+  <div class="two"><div><h2 id="wt">What would help</h2><div class="ways" role="radiogroup" aria-labelledby="wt" id="ways">
+    <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="w" value="less"><span class="ui-choice__text"><b>Borrow $8,000 instead</b><span class="ui-small ui-muted">You can have it today</span></span></label>
+    <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="w" value="wait"><span class="ui-choice__text"><b>Clear your card and wait until 27 March</b><span class="ui-small ui-muted">Pay back $9,300, then you have 6 months in your job</span></span></label>
+    <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="w" value="two"><span class="ui-choice__text"><b>Apply with a second person</b><span class="ui-small ui-muted">Somebody who earns $2,000 a month or more and also signs</span></span></label>
+    <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="w" value="own"><span class="ui-choice__text"><b>Try your own</b><span class="ui-small ui-muted">Change the amount, the years and your card</span></span></label></div>
+    <div class="own" id="own" hidden><div class="ui-field"><label class="ui-label" for="sum">Amount <output id="sumo"></output></label><input class="ui-range" type="range" id="sum" min="1000" max="18000" step="500"></div><div class="ui-field"><label class="ui-label" for="yrs">Years to pay back <output id="yrso"></output></label><input class="ui-range" type="range" id="yrs" min="1" max="7"></div><div class="ui-field"><label class="ui-label" for="off">Pay off your card first <output id="offo"></output></label><input class="ui-range" type="range" id="off" min="0" max="9300" step="100"></div></div>
+    <p class="demo">Example data, not credit advice.</p></div>
+  <section class="res" aria-label="The likely answer"><p class="ans" id="ans" role="status"></p><p class="pay mute" id="pay"></p><ul class="chk" id="chk"></ul><button class="ui-btn ui-btn--primary ui-btn--xl" id="go"></button><p class="fine ui-small ui-muted">A check with your figures of 21 December. It leaves no mark on your credit report. The final answer comes after you apply.</p></section></div>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same in every option of this type ---- */
+/* Priya Raghunathan asked Harbourline Credit for $18,000 over 4 years to buy a car. Decided 28 December 2026. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const usd = (n) => ui.money(Math.round(n)).replace(/\.00$/, '');
+  const A = { name: 'Priya Raghunathan', ref: 'HL-20416', asked: 18000, years: 4, income: 4050, debts: 1420, card: 9300, limit: 10000, months: 3, score: 588, by: 'Wednesday 27 January 2027' };
+  const RATE = .08 / 12, monthly = (sum, years) => sum * RATE / (1 - (1 + RATE) ** (-12 * years));
+  const share = (sum, years, off = 0, more = 0) => (A.debts - off + monthly(sum, years)) / (A.income + more);
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+/* ---- this option ---- */
+  let way, x;
+  const PRE = { asked: { sum: 18000, yrs: 4, off: 0 }, less: { sum: 8000, yrs: 4, off: 0 }, wait: { sum: 18000, yrs: 4, off: 9300, months: 6 }, two: { sum: 18000, yrs: 4, off: 0, more: 2000 }, own: { sum: 12000, yrs: 5, off: 4500 } };
+  /* the lowest payment on the card falls with what is owed */
+  function rules() { const big = x.sum > 10000, s = share(x.sum, x.yrs, 380 * x.off / A.card, x.more || 0), c = (A.card - x.off) / A.limit, m = x.months || A.months, two = !!x.more;
+    return [{ t: 'Payments of your income', s: two ? 'Both incomes, limit 40%' : 'Limit 40%', v: `${(s * 100).toFixed(0)}%`, ok: s <= .4 }, { t: 'Used of your card', s: 'Under 50%, for loans above $10,000', v: big && !two ? `${(c * 100).toFixed(0)}%` : 'Not needed', ok: !big || two || c < .5 }, { t: 'Months in your job', s: '6 months, for loans above $10,000', v: big && !two ? `${m}` : 'Not needed', ok: !big || two || m >= 6 }]; }
+  function out() { const r = rules(), yes = r.every((q) => q.ok), left = r.filter((q) => !q.ok).length, a = $('#ans'), t = yes ? (way === 'wait' ? 'Likely yes, from 27 March' : 'Likely yes') : way ? 'Still no' : 'No';
+    if (a.textContent !== t) a.textContent = t; a.classList.toggle('yes', yes); $('#pay').textContent = `${usd(x.sum)} over ${x.yrs} ${x.yrs === 1 ? 'year' : 'years'}, ${usd(monthly(x.sum, x.yrs))} a month`;
+    $('#chk').innerHTML = r.map((q) => `<li class="${q.ok ? '' : 'bad'}">${icon(q.ok ? 'check' : 'x')}<span>${q.t}<small>${q.s}</small></span><span class="ui-num">${q.v}<span class="ui-sr">${q.ok ? ', fine' : ', not enough'}</span></span></li>`).join('');
+    const g = $('#go'); g.hidden = !yes; g.textContent = way === 'wait' ? 'Remind me on 27 March' : way === 'two' ? 'Invite the second person' : `Apply for ${usd(x.sum)}`; }
+  function set(w) { way = w; x = { ...PRE[w || 'asked'] }; $$('[name=w]').forEach((r) => r.checked = r.value === w); $('#own').hidden = w !== 'own'; for (const k of ['sum', 'yrs', 'off']) $(`#${k}`).value = x[k]; lab(); out(); }
+  const toOwn = () => $('#own').scrollIntoView({ block: innerWidth > 860 ? 'nearest' : 'start' });
+  const lab = () => { $('#sumo').textContent = usd(x.sum); $('#yrso').textContent = x.yrs; $('#offo').textContent = usd(x.off); };
+  $('#ways').addEventListener('change', (e) => { set(e.target.value); if (way === 'own') toOwn(); });
+  $('#own').addEventListener('input', () => { x = { sum: +$('#sum').value, yrs: +$('#yrs').value, off: +$('#off').value }; lab(); out(); });
+  $('#go').onclick = () => toast(way === 'wait' ? 'We write to you on 27 March 2027' : 'Opens the application, filled in with these figures');
+  function start() { const s = ui.state, none = s === 'nothing-helps-today'; $('#t').textContent = none ? 'We cannot lend you money now' : 'Not $18,000 now. $8,000 would work'; $('#l').textContent = none ? 'You have been in your job for 3 months and all your income is needed for what you pay already. Nothing you change today makes it a yes.' : 'Choose a way and see at once if the answer changes.';
+    $('.two').hidden = none; let p = $('#none'); if (none && !p) { p = document.createElement('section'); p.id = 'none'; p.innerHTML = `<h2 style="margin-top:var(--sp-8)">The first day that can change: 27 March 2027</h2><p class="lead">Then you have 6 months in your job. If your card is under $5,000 by then, apply again.</p><p style="margin-top:var(--sp-5)"><button class="ui-btn ui-btn--primary ui-btn--lg" id="rem">Remind me on 27 March</button></p><p class="demo">Example data, not credit advice.</p>`; $('.page').append(p); $('#rem').onclick = () => toast('We write to you on 27 March 2027'); } if (p) p.hidden = !none;
+    set(s === 'as-you-applied' ? '' : s === 'try-your-own' ? 'own' : s === 'wait-and-pay-down' ? 'wait' : 'less'); if (s === 'try-your-own') toOwn(); if (s === 'as-you-applied') { $('#t').textContent = 'We cannot lend you $18,000'; } }
+  document.addEventListener('ui:state', start); start();
+}
+</script>
+</body>
+</html>

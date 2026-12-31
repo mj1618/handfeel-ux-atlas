@@ -74,6 +74,6 @@ The whole footprint as one rectangle, cut into areas as large as their tonnes. P
 
 ## Often used with it
 
-[Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Radar, Sankey, Venn, diverging and state charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md)
+[Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md), [Radar, Sankey, Venn, diverging and state charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Report library pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages.md), [Home energy: solar, battery and cheap hours](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=carbon-footprint-calculators. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators.json

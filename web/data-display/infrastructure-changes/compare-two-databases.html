@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare two databases (schema compare)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 28px 32px 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+  h1:focus { outline: none; }
+  .lead { margin: 4px 0 20px; color: var(--text-muted); }
+  .foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line); }
+  .foot p { margin: 0; color: var(--text-muted); min-width: 0; }
+  .page { max-width: 1240px; padding-bottom: 48px; }
+  .pick { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; margin: 16px 0 20px; }
+  .pick .ui-field { flex: 0 1 200px; min-width: 0; }
+  .grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 32px; }
+  .o { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; border-radius: var(--r-md); }
+  .o:has([aria-current="true"]) { background: var(--wash-accent); }
+  .o .ui-check { margin-left: 6px; }
+  .o button { display: block; width: 100%; min-height: 48px; padding: 6px 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); }
+  .o:not(:has([aria-current="true"])):hover { background: var(--wash-1); }
+  .o small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .o small.lose { color: var(--bad); }
+  .df { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; font: 13px/20px var(--font-mono); }
+  .df > div { display: grid; grid-template-columns: 1fr 1fr; }
+  .df > div > * { padding: 5px 12px; min-width: 0; overflow-wrap: anywhere; }
+  .df > div > * + * { border-left: 1px solid var(--line); }
+  .df .t { background: var(--bg); font-family: var(--font-ui); font-weight: var(--fw-medium); }
+  .df .on { background: color-mix(in oklab, var(--good) 13%, transparent); }
+  .df .off { background: color-mix(in oklab, var(--bad) 11%, transparent); }
+  .df .same { color: var(--text-muted); }
+  .det h2 { margin: 0; font-size: var(--fs-16); } .det > p { margin: 2px 0 12px; }
+  .ui-tabs { margin-bottom: 16px; }
+  .ui-code pre { max-height: 460px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; align-items: center; }
+  .back { display: none; }
+  @media (max-width: 640px) {
+    .page { padding: 20px 16px 0; }
+    .foot > .ui-btn { flex: 1 1 auto; }
+    .foot > p { flex: 1 1 100%; }
+    .pick .ui-field { flex: 1 1 120px; } .df > div > * { padding: 5px 8px; }
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 0; } .grid.one .left { display: none; } .grid:not(.one) .det { display: none; } .back { display: inline-flex; margin: 0 0 8px -8px; }
+  }
+</style>
+</head>
+<body>
+<main class="page"><h1 id="h" tabindex="-1"></h1>
+  <div class="pick"><div class="ui-field"><label class="ui-label" for="a">Should look like</label><span class="ui-select"><select id="a"><option>Staging</option><option>Live</option><option>Reports</option></select></span></div>
+    <button class="ui-btn ui-btn--icon ui-btn--lg" id="swap" data-ui-tip="Swap the two"><i data-ui-icon="refresh"></i></button>
+    <div class="ui-field"><label class="ui-label" for="b">Will be changed</label><span class="ui-select"><select id="b"><option>Live</option><option>Staging</option><option>Reports</option></select></span></div></div>
+  <div id="note"></div>
+  <div id="body"><div class="ui-tabs" role="tablist" aria-label="View"><button class="ui-tab" role="tab" aria-controls="p1" data-value="diff">Differences <span class="ui-tab__n" id="n1"></span></button><button class="ui-tab" role="tab" aria-controls="p2" data-value="sql">Script <span class="ui-tab__n" id="n2"></span></button></div>
+    <div id="p1"><div class="grid" id="grid"><div class="left"><div id="objs"></div><button class="ui-btn ui-btn--link" id="same"></button></div><div class="det" id="det"></div></div></div>
+    <div id="p2"><p id="lose" hidden></p><div class="ui-code"><div class="ui-code__head"><span id="for"></span></div><pre id="sql" tabindex="0"></pre></div><div class="acts" id="acts"><button class="ui-btn ui-btn--primary" data-ui-copy="#sql">Copy script</button><button class="ui-btn" id="dl"><i data-ui-icon="download"></i>Download</button><span class="ui-muted">Nothing runs from here.</span></div></div></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-icon="check"></i><h3>No differences</h3><p id="np"></p></div>
+</main>
+<script>
+/* ---- The database of an online shop, in two places. ---- */
+const $ = (s) => document.querySelector(s), { icon, escape: esc } = ui;
+const C = (s) => s.trim().split('\n').map((l) => { const [n, ...d] = l.trim().split(' '); return [n, d.join(' ')]; });
+const SAME = { addresses: C('id bigint primary key\ncustomer_id bigint not null\nstreet text not null\npostcode text not null'), categories: C('id bigint primary key\nname text not null'), order_items: C('id bigint primary key\norder_id bigint not null\nproduct_id bigint not null\nquantity integer not null'), products: C('id bigint primary key\nname text not null\nsku text not null\nprice numeric(10,2) not null') };
+const DB = {
+  Staging: { ...SAME, gift_cards: C('id bigint primary key\ncode text not null\nbalance numeric(10,2) not null\nexpires_on date'), customers: C('id bigint primary key\nname text not null\nemail text not null\nphone text not null'), orders: C('id bigint primary key\ncustomer_id bigint not null\nstatus varchar(40) not null\ntotal numeric(12,2) not null\ngift_note text\nplaced_at timestamptz not null') },
+  Live: { ...SAME, customers: C('id bigint primary key\nname text not null\nemail text not null\nphone text\nfax text'), orders: C('id bigint primary key\ncustomer_id bigint not null\nstatus varchar(20) not null\ntotal numeric(10,2) not null\nplaced_at timestamptz not null'), old_coupons: C('id bigint primary key\ncode text not null\npercent_off integer') }
+};
+const ROWS = { Live: { old_coupons: '3,120', customers: '8,940', fax: '1,904' }, Staging: { gift_cards: '12', gift_note: '4' } };
+let S;
+const get = () => [S.same ? DB.Staging : DB[S.a] || {}, S.same ? DB.Staging : DB[S.b] || {}];
+/* what to do so that B becomes like A */
+function compare() {
+  const [A, B] = get(); return [...new Set([...Object.keys(A), ...Object.keys(B)])].map((n) => {
+    const a = A[n], b = B[n]; if (!b) return { n, st: 'new', lines: a.map((c) => [c, null]) }; if (!a) return { n, st: 'gone', lines: b.map((c) => [null, c]) };
+    const names = a.map((c) => c[0]); b.forEach((c, i) => { if (!names.includes(c[0])) names.splice(i, 0, c[0]); });
+    const lines = names.map((x) => [a.find((c) => c[0] === x) || null, b.find((c) => c[0] === x) || null]), d = lines.filter(([x, y]) => !x || !y || x[1] !== y[1]).length;
+    return { n, st: d ? 'diff' : 'same', d, lines };
+  }).sort((x, y) => 'diff new gone same'.indexOf(x.st) - 'diff new gone same'.indexOf(y.st));
+}
+const drops = (o) => o.st === 'gone' || o.lines.some(([a, b]) => o.st === 'diff' && !a && b);
+const label = (o) => o.st === 'new' ? `Only in ${S.a}` : o.st === 'gone' ? `Only in ${S.b}` : o.st === 'same' ? 'The same' : `${o.d} difference${o.d > 1 ? 's' : ''}`;
+function sql(o) {
+  const col = ([n, d]) => `${n} ${d}`, q = (n) => ROWS[S.b]?.[n];
+  if (o.st === 'new') return [[0, `create table ${o.n} (\n  ${o.lines.map(([a]) => col(a)).join(',\n  ')}\n);`]];
+  if (o.st === 'gone') return [[2, `-- deletes the table${q(o.n) ? ` and its ${q(o.n)} rows` : ''}\ndrop table ${o.n};`]];
+  return o.lines.flatMap(([a, b]) => {
+    if (a && !b) return [[1, `alter table ${o.n} add column ${col(a)};`]];
+    if (!a && b) return [[2, `-- deletes what is in it${q(b[0]) ? `: ${q(b[0])} values` : ''}\nalter table ${o.n} drop column ${b[0]};`]];
+    if (a[1] === b[1]) return []; const nn = / not null$/, out = [], ta = a[1].replace(nn, ''), tb = b[1].replace(nn, '');
+    if (ta !== tb) out.push([1, `alter table ${o.n} alter column ${a[0]} type ${ta};`]);
+    if (nn.test(a[1]) !== nn.test(b[1])) out.push([1, `${nn.test(a[1]) ? `-- stops if a row has no ${a[0]}\n` : ''}alter table ${o.n} alter column ${a[0]} ${nn.test(a[1]) ? 'set' : 'drop'} not null;`]);
+    return out;
+  });
+}
+function draw() {
+  const l = S.l = compare(), d = l.filter((o) => o.st !== 'same'), bad = S.mode === 'cannot-compare';
+  $('#h').textContent = bad ? 'These two cannot be compared' : d.length ? `${d.length} tables differ` : 'Both are the same'; $('#a').value = S.a; $('#b').value = S.b;
+  $('#note').innerHTML = bad ? `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Reports has an older version</p><p>${S.a === 'Reports' ? S.b : S.a} is version 16 and Reports is version 14. Both need the same one. Update Reports, or choose another database.</p></div></div>` : '';
+  $('#body').hidden = bad || !d.length; $('#none').hidden = bad || !!d.length; $('#np').textContent = `All ${l.length} tables of ${S.a} and ${S.b} were compared.`;
+  if (!l.some((o) => o.n === S.at)) S.at = d[0]?.n; $('#n1').textContent = d.length; objs(); det(); script();
+}
+function objs() {
+  const l = S.l.filter((o) => S.all || o.st !== 'same'), n = S.l.filter((o) => o.st === 'same').length;
+  $('#objs').innerHTML = l.map((o) => `<div class="o">${o.st === 'same' ? '<span></span>' : `<input class="ui-check" type="checkbox" data-t="${o.n}" ${S.on.has(o.n) ? 'checked' : ''} aria-label="Put ${o.n} in the script">`}<button data-o="${o.n}" aria-current="${o.n === S.at}">${o.n}<small class="${drops(o) ? 'lose' : ''}">${label(o)}${o.st === 'gone' ? ', would be deleted' : drops(o) ? ', one is a deletion' : ''}</small></button></div>`).join('');
+  $('#same').textContent = S.all ? 'Hide the tables that are the same' : `Show ${n} that are the same`;
+}
+function det() {
+  const o = S.l.find((x) => x.n === S.at); if (!o) return; const c = (x) => (x ? esc(x.join(' ')) : '');
+  $('#grid').classList.toggle('one', S.one);
+  $('#det').innerHTML = `<button class="ui-btn ui-btn--ghost back" id="back">${icon('chevron-left', 'sm')}All tables</button><h2>${o.n}</h2><p class="ui-muted">${label(o)}${o.st === 'gone' && ROWS[S.b]?.[o.n] ? `, with ${ROWS[S.b][o.n]} rows` : ''}</p><div class="df" role="table" aria-label="${o.n} in both"><div class="t" role="row"><span role="columnheader">${S.a}</span><span role="columnheader">${S.b}</span></div>${o.lines.map(([a, b]) => { const s = a && b && a[1] === b[1]; return `<div role="row"><span role="cell" class="${s ? 'same' : a ? 'on' : ''}">${a ? c(a) : '<span class="ui-sr">Not there</span>'}</span><span role="cell" class="${s ? 'same' : b ? 'off' : ''}">${b ? c(b) : '<span class="ui-sr">Not there</span>'}</span></div>`; }).join('')}</div>`;
+}
+function script() {
+  const l = S.l.filter((o) => o.st !== 'same' && S.on.has(o.n)), p = l.flatMap(sql).sort((x, y) => x[0] - y[0]), lose = p.filter((x) => x[0] === 2).length;
+  $('#n2').textContent = l.length; $('#for').textContent = `Makes ${S.b} like ${S.a}`; $('#lose').hidden = !lose; $('#lose').textContent = `${lose} line${lose > 1 ? 's' : ''} at the end delete${lose > 1 ? '' : 's'} data.`; $('#lose').style.color = 'var(--bad)';
+  $('#sql').textContent = l.length ? `begin;\n\n${p.map((x) => x[1]).join('\n\n')}\n\ncommit;` : '-- Tick a table under Differences'; $('#acts').hidden = !l.length;
+}
+/* a table that would be deleted starts without a tick */
+function fresh() { S.mode = S.a === 'Reports' || S.b === 'Reports' ? 'cannot-compare' : ''; S.on = new Set(compare().filter((o) => o.st === 'new' || o.st === 'diff').map((o) => o.n)); S.at = ''; S.one = false; draw(); }
+function choose(k, v) { const o = k === 'a' ? 'b' : 'a'; if (S[o] === v) S[o] = S[k]; S[k] = v; fresh(); ui.say($('#h').textContent); }
+$('#a').onchange = () => choose('a', $('#a').value); $('#b').onchange = () => choose('b', $('#b').value);
+$('#swap').onclick = () => { [S.a, S.b] = [S.b, S.a]; fresh(); ui.say(`${S.b} will be changed`); };
+$('#same').onclick = () => { S.all = !S.all; objs(); };
+$('#objs').addEventListener('click', (e) => { const b = e.target.closest('[data-o]'); if (!b) return; S.at = b.dataset.o; S.one = true; $('#objs').querySelectorAll('[data-o]').forEach((x) => x.setAttribute('aria-current', x === b)); det(); if (innerWidth <= 860) { ui.settle($('#det')); $('#back').focus(); } });
+$('#objs').addEventListener('change', (e) => { const n = e.target.dataset.t; if (!n) return; e.target.checked ? S.on.add(n) : S.on.delete(n); script(); });
+$('#det').addEventListener('click', (e) => { if (e.target.closest('#back')) { S.one = false; $('#grid').classList.remove('one'); $(`[data-o="${S.at}"]`).focus(); } });
+$('#dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([$('#sql').textContent], { type: 'text/plain' })); a.download = 'make-live-like-staging.sql'.replace('live', S.b.toLowerCase()).replace(/staging(?=\.sql)/, S.a.toLowerCase()); a.click(); ui.toast(`Saved ${a.download}`); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state; S = { a: 'Staging', b: s === 'cannot-compare' ? 'Reports' : 'Live', same: s === 'no-differences', all: s === 'with-the-same' }; fresh();
+  queueMicrotask(() => { if (s === 'script') setTimeout(() => $('[data-value="sql"]').click()); });
+});
+</script>
+</body>
+</html>

@@ -82,3 +82,4 @@ The code and Copy link come first, the letter below. The reader’s page is one 
 - [Proof of account or income letter](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers/proof-letter.md): Choose what the letter must prove, see it at once, and download it.
 - [Shared link and password pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-item-pages.md): Let someone open what was sent to them, and ask only for what is really needed.
 - [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md): Let someone prove who they are, know what happens to their data, and carry on.
+- Alternative to [Decision letter page](https://mj1618.github.io/handfeel-ux-atlas/index/types/decision-letters/decision-letter-page.md) in Decision letters and refusal notices: A letter on screen: the decision as heading, then why, then what you can do and by when.

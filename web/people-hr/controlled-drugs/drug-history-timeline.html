@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drug history timeline</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.late { color: var(--bad); font-weight: var(--fw-medium); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.plainlist { list-style: none; margin: 0; padding: 0; }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 1120px; }
+.tl { display: grid; gap: 0; position: relative; } .lane { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; border-top: 1px solid var(--line); min-height: 60px; } .lane:last-of-type { border-bottom: 1px solid var(--line); }
+.lane b { overflow-wrap: anywhere; } .nm { padding: var(--sp-2) var(--sp-3) var(--sp-2) 0; display: grid; } .tr { position: relative; height: 60px; } .months { height: 28px; font-size: var(--fs-13); color: var(--text-muted); } .lane.top { border: 0; min-height: 28px; }
+.months span { position: absolute; padding-left: 6px; border-left: 1px solid var(--line); height: 28px; } .grid { position: absolute; inset: 0 auto; border-left: 1px solid var(--line); }
+.bar { position: absolute; top: 14px; height: 32px; padding: 0; border: 2px solid var(--surface); border-radius: 7px; cursor: pointer; background: var(--c1); min-width: 24px; } .is-sed .bar { background: var(--c2); } .bar:hover, .bar[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--text); z-index: 1; } .bar::after { content: ''; position: absolute; inset: -8px 0; }
+.today { position: absolute; inset: 0 auto; border-left: 2px solid var(--text); z-index: 2; pointer-events: none; }
+.both { position: absolute; inset: 0 auto; background: color-mix(in oklab, var(--warn) 18%, transparent); pointer-events: none; }
+.dose { height: 96px; } .dose svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .dose .lim { position: absolute; right: 100%; } .limt { position: absolute; left: 6px; font-size: 12px; line-height: 16px; background: var(--surface); padding-inline: 2px; color: var(--text-muted); }
+.pop { display: grid; gap: var(--sp-2); width: 270px; max-width: 100%; }
+.say { display: flex; gap: 10px; } .say .ui-icon { flex: none; margin-top: 6px; color: var(--warn); }
+@media (max-width: 760px) { .lane { grid-template-columns: minmax(0, 1fr); } .nm { padding: var(--sp-2) 0 0; } .tr { height: 48px; } .bar { top: 6px; } .lane.top .nm { display: none; } .months { height: 28px; } .dose { height: 96px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div class="say"><i data-ui-icon="alert" id="ic"></i><div><h1 class="h1" id="h"></h1><p class="p ui-muted" id="lead"></p></div></div><span class="ui-segment" role="group" aria-label="Period" id="span"><button aria-pressed="false" data-value="90">90 days</button><button aria-pressed="true" data-value="180">6 months</button></span></header>
+  <div class="tl" id="tl"></div>
+  <p class="quiet"><span id="key"></span>Example data, not medical advice.</p>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-labelledby="pop-t"><div class="pop"><b id="pop-t"></b><dl class="ui-dl" id="pop-d"></dl></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, days = (a, b) => Math.round((b - a) / 864e5), day = (iso) => D.fromIso(iso), short = (d) => D.text(d, false);
+// Grant Ellison, invented. date handed out, medicine, tablets, days it lasts, morphine equivalent a day (mg x factor), prescriber, clinic, pharmacy
+const SUP = [
+  ['2026-12-22', 'Diazepam 5 mg', 50, 25, 0, 'Dr Lucy Tran', 'Harbour Street Clinic', 'Riverbend Pharmacy'],
+  ['2026-12-19', 'Oxycodone 5 mg', 20, 5, 30, 'Dr Omar Haddad', 'Northside Emergency', 'Riverbend Pharmacy'],
+  ['2026-12-08', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-12-02', 'Codeine 30 mg with paracetamol', 20, 5, 18, 'Dr Lucy Tran', 'Harbour Street Clinic', 'Station Chemist'],
+  ['2026-11-10', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-10-13', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-09-15', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-09-04', 'Diazepam 5 mg', 20, 10, 0, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-08-18', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-07-21', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy']]
+  .map(([d, med, qty, len, mme, dr, clinic, pharm], i) => { const from = day(d); return { i, from, to: D.addDays(from, len - 1), med, qty, len, mme, dr, clinic, pharm, kind: med.startsWith('Diaz') ? 'Sedative' : 'Opioid' }; });
+const running = (s) => s.to >= TODAY, within = (s, n) => days(s.from, TODAY) <= n, uniq = (a) => [...new Set(a)];
+const S = ui.state, data = S === 'nothing-found' ? [] : S === 'one-prescriber' ? SUP.filter((s) => s.dr.includes('Marsh') && s.kind === 'Opioid') : SUP; let len = S === 'last-90-days' || innerWidth < 640 && S === 'default' ? 90 : 180;
+$$('#span button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === len));
+function draw() {
+  const end = D.addDays(TODAY, Math.round(len / 8)), start = D.addDays(TODAY, -len), all = days(start, end), x = (d) => Math.max(0, Math.min(100, days(start, d) / all * 100)), now = data.filter(running), mix = uniq(now.map((s) => s.kind)).length > 1;
+  $('#ic')?.remove(); $('.say > .ui-icon')?.remove(); if (mix) $('.say').insertAdjacentHTML('afterbegin', ui.icon('alert'));
+  $('#h').textContent = !data.length ? 'No strong medicines in the last 6 months' : mix ? 'Opioid and sedative overlap now' : 'One opioid, no gaps and no overlaps'; const inn = data.filter((s) => s.from >= start || s.to >= start); $('#lead').textContent = `Grant Ellison, born 4 March 1968${mix ? '. Overlap since 22 December' : ''}${data.length ? `. ${plural(uniq(inn.map((s) => s.dr)).length, 'prescriber')} in ${len === 90 ? '90 days' : '6 months'}` : ''}`;
+  $('#span').hidden = $('#tl').hidden = !data.length; if (!data.length) return;
+  const ms = []; for (let d = D.addMonths(new Date(start.getFullYear(), start.getMonth(), 1, 12), 1); d < end; d = D.addMonths(d, 1)) ms.push(d); const grid = ms.map((d) => `<i class="grid" style="left:${x(d)}%"></i>`).join('') + `<i class="today" style="left:${x(TODAY)}%"></i>`;
+  const lanes = uniq(inn.map((s) => s.med)).sort((a, b) => data.filter((s) => s.med === b).length - data.filter((s) => s.med === a).length);
+  const daily = []; for (let i = 0; i <= all; i++) { const d = D.addDays(start, i); daily.push(data.filter((s) => s.from <= d && s.to >= d).reduce((a, s) => a + s.mme, 0)); }
+  const H = 96, y = (v) => H - 4 - v / 80 * (H - 12); let path = `M0 ${y(daily[0])}`; daily.forEach((v, i) => { path += ` H${i / all * 1000} V${y(v)}`; }); const max = Math.max(...daily.slice(0, len + 1));
+  let both = '', from = null; for (let i = 0; i <= len + 1; i++) { const d = D.addDays(start, i), on = i <= len && uniq(data.filter((s) => s.from <= d && s.to >= d).map((s) => s.kind)).length > 1; if (on && !from) from = d; if (!on && from) { both += `<i class="both" style="left:${x(from)}%;width:${x(d) - x(from)}%"></i>`; from = null; } }
+  $('#key').textContent = `${both ? 'Shaded: opioid and sedative at the same time. ' : ''}Press a bar for the prescriber and pharmacy. `;
+  $('#tl').innerHTML = `<div class="lane top"><span class="nm"></span><div class="tr months">${ms.map((d) => x(d) < 94 ? `<span style="left:${x(d)}%">${D.MONTHS[d.getMonth()].slice(0, 3)}</span>` : '').join('')}</div></div>` + lanes.map((m) => { const list = data.filter((s) => s.med === m && s.to >= start), sed = list[0].kind === 'Sedative'; return `<div class="lane ${sed ? 'is-sed' : ''}"><span class="nm"><b>${m}</b><span class="ui-small ui-muted">${sed ? 'Sedative' : 'Opioid'}</span></span><div class="tr">${grid}${both}${list.reverse().map((s) => `<button class="bar" data-i="${s.i}" style="left:${x(s.from)}%;width:${x(D.addDays(s.to, 1)) - x(s.from)}%" aria-label="${s.med}, ${short(s.from)} to ${short(s.to)}, ${s.dr}"></button>`).join('')}</div></div>`; }).join('') + `<div class="lane"><span class="nm"><b>Opioids a day</b><span class="ui-small ui-muted">As morphine, highest ${max} mg</span></span><div class="tr dose">${grid}${both}<svg viewBox="0 0 1000 ${H}" preserveAspectRatio="none" role="img" aria-label="Opioids a day as morphine: highest ${max} mg, today ${daily[len]} mg"><path d="${path} V${H - 4} H0Z" style="fill:color-mix(in oklab, var(--c1) 25%, transparent)"/><path d="${path}" style="fill:none;stroke:var(--c1);stroke-width:2" vector-effect="non-scaling-stroke"/><path d="M0 ${y(50)}H1000" style="stroke:var(--text-muted);stroke-dasharray:4 4" vector-effect="non-scaling-stroke"/></svg><span class="limt" style="top:${y(50) - 18}px">50 mg, extra care</span></div></div>`;
+}
+$('#span').addEventListener('ui:change', (e) => { len = +e.detail.value; draw(); });
+function show(b) { const s = data.find((v) => v.i === +b.dataset.i); $('#pop-t').textContent = s.med; $('#pop-d').innerHTML = [['Handed out', short(s.from)], ['Lasts until', short(s.to)], ['Amount', `${s.qty} tablets`], ['Prescriber', s.dr], ['Clinic', s.clinic], ['Pharmacy', s.pharm]].map(([a, v]) => `<dt>${a}</dt><dd>${v}</dd>`).join(''); ui.show($('#pop'), b); }
+$('#tl').onclick = (e) => { const b = e.target.closest('.bar'); if (b) show(b); };
+draw(); if (S === 'bar-open') addEventListener('load', () => show($('.bar[data-i="1"]')));
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask a person to look again</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  p { text-wrap: pretty; } .mute { color: var(--text-muted); } [tabindex="-1"]:focus { outline: 0; }
+  .lead { font-size: var(--fs-16); line-height: 26px; }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: var(--sp-2) var(--sp-5); border-bottom: 1px solid var(--line); box-sizing: border-box; } .bar .end { margin-left: auto; }
+  .demo { margin-top: var(--sp-10); color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { h1 { font-size: 26px; line-height: 34px; } .bar { padding: var(--sp-2) var(--sp-4); } }
+/* this option */
+  .page { max-width: 720px; margin: 0 auto; padding: var(--sp-8) var(--sp-5); box-sizing: border-box; } h1 + .lead { margin-top: var(--sp-2); }
+  form { margin-top: var(--sp-6); } .r { border-top: 1px solid var(--line); padding: var(--sp-2) 0; } .r > .ui-choice { min-height: 56px; align-items: flex-start; padding-block: var(--sp-2); } .r b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .fix { display: grid; gap: var(--sp-4); padding: var(--sp-2) 0 var(--sp-5) 28px; } .fix .ui-field { max-width: 420px; } .file { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); margin-top: var(--sp-5); }
+  .who { display: flex; align-items: center; gap: var(--sp-3); margin: var(--sp-6) 0; } .sec { margin-top: var(--sp-8); } .sec h2 { margin-bottom: var(--sp-3); } .said li { padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .said b { display: block; } .said s { color: var(--text-muted); }
+  @media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4); } .fix { padding-left: 0; } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="bar"><b>Harbourline Credit</b><span class="mute end">HL-20416</span></header>
+<main class="page" id="page" tabindex="-1"></main>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same in every option of this type ---- */
+/* Priya Raghunathan asked Harbourline Credit for $18,000 over 4 years to buy a car. Decided 28 December 2026. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const usd = (n) => ui.money(Math.round(n)).replace(/\.00$/, '');
+  const A = { name: 'Priya Raghunathan', ref: 'HL-20416', asked: 18000, years: 4, income: 4050, debts: 1420, card: 9300, limit: 10000, months: 3, score: 588, by: 'Wednesday 27 January 2027' };
+  const RATE = .08 / 12, monthly = (sum, years) => sum * RATE / (1 - (1 + RATE) ** (-12 * years));
+  const share = (sum, years, off = 0, more = 0) => (A.debts - off + monthly(sum, years)) / (A.income + more);
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+/* ---- this option ---- */
+  const F = [{ id: 'pay', t: 'Loan payments would take 46% of your income', used: 'We used: you take home $4,050 a month', l: 'What do you take home each month?', v: '4900', doc: 'A payslip or bank statement', fact: 'Income', was: '$4,050' }, { id: 'card', t: 'Your credit card is at 93% of its limit', used: 'We used: you owe $9,300, from your report of 21 December', l: 'What do you owe on it today?', v: '2100', doc: 'A card statement', fact: 'Card', was: '$9,300' }, { id: 'job', t: 'You started your job 3 months ago', used: 'We used: started on 27 September 2026', l: 'How many months in this job, or in the same work before?', v: '26', doc: 'A contract or a letter from your employer', fact: 'Job', was: '3 months', unit: 'months' }];
+  let on, val, files, sent, more;
+  const TL = (i) => `<ol class="ui-timeline">${[['You asked', 'Mon 28 Dec, 3:20 pm'], ['Tomas reads it', i > 1 ? 'Tue 5 Jan' : 'Starts by Tue 5 January'], ['Answer in writing', i > 1 ? 'Thu 7 Jan' : 'By Mon 11 January']].map(([a, b], k) => `<li class="${k < i || i > 1 ? 'is-done' : k === i ? 'is-now' : 'is-next'}"><span>${a}</span><time>${b}</time></li>`).join('')}</ol>`;
+  const who = '<div class="who"><span class="ui-avatar ui-avatar--lg ui-avatar--3">TL</span><span class="ui-two ui-two--wrap"><span><b>Tomas Lindqvist</b></span><small>Lending team. He did not take part in the first decision, and he can change it.</small></span></div>';
+  const show = (f, v) => f.unit ? `${v} months` : usd(+String(v).replace(/[^\d.]/g, ''));
+  function form() { const late = ui.state === 'deadline-passed';
+    $('#page').innerHTML = `<h1>${late ? 'Ask late' : 'Which part is wrong?'}</h1><p class="lead">${late ? 'The time to ask ended on 27 January 2027. Tell us why you are late, and we decide within 5 working days if we still look at it.' : `A person reads your case again. Tick what is not right or has changed. You can ask until ${A.by}.`}</p><form novalidate>${late ? '<div class="ui-field" style="margin-bottom:var(--sp-5)"><label class="ui-label" for="late">Why could you not ask in time?</label><input class="ui-input" id="late"></div>' : ''}<fieldset style="border:0;margin:0;padding:0"><legend class="ui-sr">Reasons</legend>${F.map((f) => `<div class="r"><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" value="${f.id}"${on.has(f.id) ? ' checked' : ''}><span class="ui-choice__text"><b>${f.t}</b><span class="mute">${f.used}</span></span></label><div class="fix" data-fix="${f.id}"${on.has(f.id) ? '' : ' hidden'}><div class="ui-field"><label class="ui-label" for="v-${f.id}">${f.l}</label><div class="ui-control">${f.unit ? '' : '<span class="ui-control__affix">$</span>'}<input class="ui-input" id="v-${f.id}" inputmode="decimal" value="${h(val[f.id] || '')}" aria-describedby="e-${f.id}">${f.unit ? '<span class="ui-control__affix">months</span>' : ''}</div><p class="ui-error" id="e-${f.id}" hidden><i data-ui-icon="alert sm"></i><span>Write a number, such as ${f.v}</span></p></div><div class="ui-field"><span class="ui-label">${f.doc} <span class="ui-label__hint">Optional, but it helps</span></span><div data-file="${f.id}"></div></div></div></div>`).join('')}<div class="r"><label class="ui-choice"><input class="ui-check ui-check--lg" type="checkbox" value="else"${on.has('else') ? ' checked' : ''}><span class="ui-choice__text"><b>Something else</b><span class="mute">You did not ask about it, or it does not fit above</span></span></label><div class="fix" data-fix="else"${on.has('else') ? '' : ' hidden'}><div class="ui-field"><label class="ui-label" for="v-else">What should we know?</label><textarea class="ui-textarea" id="v-else" rows="3">${h(more || '')}</textarea></div></div></div></fieldset><p class="ui-error" id="none" hidden><i data-ui-icon="alert sm"></i><span>Tick the part that is wrong</span></p><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--xl">Send to a person</button><span class="mute">Free. Answer in writing ${late ? 'within 5 working days' : 'by Monday 11 January'}.</span></div></form><p class="demo">Example data, not credit advice.</p>`;
+    F.forEach((f) => file(f.id));
+    const fm = $('form'); fm.addEventListener('change', (e) => { const t = e.target; if (t.type === 'checkbox') { t.checked ? on.add(t.value) : on.delete(t.value); const x = $(`[data-fix="${t.value}"]`); x.hidden = !t.checked; if (t.checked) $('input, textarea', x)?.focus(); $('#none').hidden = true; } });
+    fm.addEventListener('input', (e) => { const id = e.target.id?.replace('v-', ''); if (F.some((f) => f.id === id)) { val[id] = e.target.value; if (+val[id].replace(/[ ,$]/g, '') > 0) { $(`#e-${id}`).hidden = true; e.target.removeAttribute('aria-invalid'); } } });
+    fm.onsubmit = (e) => { e.preventDefault(); if (!on.size) { $('#none').hidden = false; $('.ui-check').focus(); return; } const bad = F.filter((f) => on.has(f.id) && !(+String(val[f.id] || '').replace(/[ ,$]/g, '') > 0)); bad.forEach((f) => { $(`#e-${f.id}`).hidden = false; $(`#v-${f.id}`).setAttribute('aria-invalid', 'true'); }); if (bad.length) { $(`#v-${bad[0].id}`).focus(); return; } more = $('#v-else').value.trim(); sent = true; done(); $('#page').focus(); scrollTo(0, 0); }; }
+  function file(id) { const f = F.find((q) => q.id === id), el = $(`[data-file="${id}"]`); el.innerHTML = files[id] ? `<div class="file"><i data-ui-icon="file"></i><span>${files[id]}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-rm="${id}" aria-label="Remove ${files[id]}"><i data-ui-icon="x sm"></i></button></div>` : `<button class="ui-btn ui-btn--lg" type="button" data-add="${id}" aria-label="Add file: ${f.doc}"><i data-ui-icon="paperclip"></i>Add file</button>`; }
+  function said() { return `<section class="sec"><h2>What you told us</h2><ul class="said">${F.filter((f) => on.has(f.id)).map((f) => `<li><b>${f.fact}: ${show(f, val[f.id])}</b><span class="mute">We had ${f.was}${files[f.id] ? `. File: ${files[f.id]}` : '. No file yet'}</span></li>`).join('')}${on.has('else') ? `<li><b>Something else</b><span class="mute">${h(more || 'No text')}</span></li>` : ''}</ul></section>`; }
+  function done() { const s = ui.state, end = s === 'decision-changed' || s === 'decision-stays';
+    $('#page').innerHTML = end ? (s === 'decision-changed' ? `<h1>We changed our decision: yes to $18,000</h1><p class="lead">With the right figures your payments take 38% of your income, and your card is at 21%.</p>${who}<p><button class="ui-btn ui-btn--primary ui-btn--xl" data-say="Opens the agreement">Read and sign</button></p>` : `<h1>The answer is still no</h1><p class="lead">We now count $4,900 a month, so the first reason is gone. Your card statement still shows $9,300 of $10,000.</p>${who}<section class="sec"><h2>If you do not agree</h2><p>The Lending Ombudsman is independent of us and free. Write to them by Friday 9 April 2027 and give the number HL-20416.</p><p style="margin-top:var(--sp-4)"><button class="ui-btn ui-btn--lg" data-say="Opens the ombudsman’s form">Go to the ombudsman</button></p></section>`) + `<section class="sec"><h2>How it went</h2>${TL(3)}</section><p class="demo">Example data, not credit advice.</p>`
+      : `${s === 'deadline-passed' ? '<h1>Tomas decides if we still look at it</h1><p class="lead">You get his answer in writing within <b>5 working days</b>.</p>' + who : `<h1>Tomas looks at it again</h1><p class="lead">You get his answer in writing by <b>Monday 11 January 2027</b>. Until he starts you can still add to it.</p>${who}${TL(1)}`}${said()}<div class="foot"><button class="ui-btn ui-btn--lg" id="edit">Change or add a file</button></div><p class="demo">Example data, not credit advice.</p>`; }
+  document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; const d = t.dataset; if (d.add) { files[d.add] = { pay: 'Payslip-December.pdf', card: 'Card-statement-28-Dec.pdf', job: 'Work-contract.pdf' }[d.add]; file(d.add); $(`[data-rm="${d.add}"]`).focus(); ui.say('File added'); } else if (d.rm) { delete files[d.rm]; file(d.rm); $(`[data-add="${d.rm}"]`).focus(); } else if (t.id === 'edit') { form(); $('.ui-check').focus(); scrollTo(0, 0); } else if (d.say) toast(d.say); });
+  function start() { const s = ui.state; on = new Set(['card']); val = { card: '2,100' }; files = { card: 'Card-statement-28-Dec.pdf' }; more = ''; if (s === 'nothing-ticked') { on = new Set(); val = {}; files = {}; } if (['sent', 'decision-changed', 'decision-stays'].includes(s)) done(); else form(); }
+  document.addEventListener('ui:state', start); start();
+}
+</script>
+</body>
+</html>

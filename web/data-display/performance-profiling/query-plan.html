@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan of one query</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--sp-6) var(--sp-12); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+.top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; } .top div { flex: 1 1 320px; } h1 { margin: 0 0 4px; font-size: var(--fs-24); line-height: var(--lh-24); text-wrap: balance; } .top p { margin: 0; color: var(--text-muted); }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+.code { padding: 8px 0; font: 13px/22px var(--font-mono); overflow-x: auto; } .code code { font: inherit; padding: 0; background: none; }
+.ln { display: grid; grid-template-columns: 48px minmax(max-content, 1fr); } .ln > code { padding-right: 20px; white-space: pre; }
+.no { width: 100%; padding: 0 12px 0 0; border: 0; background: none; color: var(--text-muted); font: 12px/22px var(--font-mono); text-align: right; user-select: none; } button.no { cursor: pointer; } button.no:hover { color: var(--accent); text-decoration: underline; } button.no:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+.sql { margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); font: 13px/21px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; } .sql code { font: inherit; background: none; padding: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 220px 110px; gap: 16px; } .hd { padding: 0 12px 6px; font-size: var(--fs-13); color: var(--text-muted); border-bottom: 1px solid var(--line); } .hd span:last-child { text-align: right; }
+.tree { margin: 0; padding: 0; list-style: none; } .tree li { border-bottom: 1px solid var(--line); } .st { width: 100%; min-height: 56px; padding: 8px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; align-items: center; cursor: pointer; } .st:hover { background: var(--wash-1); } .st:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .nm { position: relative; padding-left: calc(var(--d) * 24px); } .nm small { display: block; color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; } li:not(:first-child) .nm::before { content: ""; position: absolute; left: calc(var(--d) * 24px - 15px); top: -14px; width: 9px; height: 26px; border: solid var(--line-press); border-width: 0 0 1.5px 1.5px; border-radius: 0 0 0 5px; }
+.t { display: grid; grid-template-columns: minmax(0, 1fr) 64px; gap: 10px; align-items: center; } .t i { height: 12px; min-width: 2px; border-radius: 2px; background: color-mix(in oklab, var(--text-muted) 50%, var(--surface)); } .t b { text-align: right; font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; white-space: nowrap; } .r { text-align: right; font-variant-numeric: tabular-nums; }
+.is-hot .st { background: color-mix(in oklab, var(--bad) 9%, var(--surface)); } .is-hot .nm b, .is-hot .t b { color: var(--bad); font-weight: var(--fw-strong); } .is-hot .t i { background: var(--bad); } .nm b { font-weight: var(--fw-medium); }
+.why { padding: 4px 12px 16px calc(12px + var(--d) * 24px); max-width: 70ch; } .why[hidden] { display: none; } .why p { margin: 0 0 6px; } .why p:last-child { margin: 0; }
+summary { padding: 6px 0; cursor: pointer; } .fix { display: grid; gap: 10px; } .fix[hidden] { display: none; } .fix .ui-spread h2 { margin: 0; font-size: var(--fs-16); }
+@media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-12); } .hd { display: none; } .tree { border-top: 1px solid var(--line); } .st.cols { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 12px 4px; } .nm { grid-column: 1 / -1; padding-left: calc(var(--d) * 14px); } li:not(:first-child) .nm::before { left: calc(var(--d) * 14px - 10px); width: 6px; } .r::after { content: " rows"; color: var(--text-muted); } .why { padding-left: 4px; } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><div><h1 id="head"></h1><p id="sub"></p></div><span class="ui-segment" role="group" aria-label="Plan" id="which"><button aria-pressed="true" data-value="now">Now</button><button aria-pressed="false" data-value="index">With the index</button></span></header>
+  <section aria-labelledby="h-s"><h2 class="ui-sr" id="h-s">Steps of the plan</h2><div class="cols hd" aria-hidden="true"><span>Step. The inner ones run first</span><span>Time of this step alone</span><span>Rows it gives</span></div><ol class="tree" id="tree"></ol></section>
+  <section class="fix" id="fix"><div class="ui-spread"><h2 id="fix-t">This index would make it 1,900 times faster</h2><button class="ui-btn ui-btn--primary" id="cp"><i data-ui-icon="copy sm"></i>Copy</button></div><pre class="sql"><code id="fix-c"></code></pre></section>
+  <details id="qbox"><summary>The query</summary><pre class="sql" style="margin-top:10px"><code id="query"></code></pre></details>
+  <div class="ui-row ui-row--wrap"><button class="ui-btn" data-ui-dialog="paste">Read another plan</button><button class="ui-btn ui-btn--ghost" id="raw">Copy the plan as text</button></div>
+</main>
+<dialog class="ui-dialog ui-dialog--lg" id="paste" data-ui-strict><form id="pf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Read another plan</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="plan">Paste what the database answered</label><textarea class="ui-textarea ui-mono" id="plan" rows="10" wrap="off" spellcheck="false" aria-describedby="plan-h plan-e" autofocus></textarea><p class="ui-help" id="plan-h">Put EXPLAIN (ANALYZE) before your query to get it. It stays on this computer.</p><p class="ui-error" id="plan-e" hidden><i data-ui-icon="alert sm"></i><span>No steps with times found. Run it with ANALYZE, and paste the whole answer.</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Show the steps</button></div></form></dialog>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const WORDS = { js: 'import export from const let async await new return if else for of while function throw try catch null true false', sql: 'select from where and or order by group limit join left on as insert into values update set create index desc asc count sum in is null concurrently' };
+/** Colours for code: words of the language, strings and comments. Nothing else. */
+function paint(code, lang = 'js') {
+  const re = new RegExp(`(${lang === 'sql' ? '--' : '//'}[^\\n]*)|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`]*\`)|(?<![\\w$.])(${WORDS[lang].split(' ').join('|')})(?![\\w:])`, lang === 'sql' ? 'gi' : 'g');
+  let out = '', at = 0;
+  for (const m of code.matchAll(re)) { out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; }
+  return out + ui.escape(code.slice(at));
+}
+/** Copies text and says honestly whether it worked. */
+async function toClipboard(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* try the old way */ }
+  const back = document.activeElement, t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;top:0;left:-99px'; document.body.append(t); t.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* not allowed */ } t.remove(); back?.focus({ preventScroll: true }); return ok;
+}
+async function copy(button, text, said = 'Copied') {
+  if (!await toClipboard(text)) return ui.toast('Your browser did not allow copying. Mark the text and copy it yourself.', { kind: 'warn' });
+  clearTimeout(button.timer); button.was ??= button.innerHTML; button.style.minWidth = `${button.offsetWidth}px`; button.innerHTML = `${ui.icon('check', 'sm')}Copied`; ui.say(said);
+  button.timer = setTimeout(() => { button.innerHTML = button.was; button.was = null; }, 2000);
+}
+const QUERY = "SELECT o.*, c.name\nFROM orders o JOIN customers c ON c.id = o.customer_id\nWHERE o.shop_id = 41 AND o.status = 'open'\nORDER BY o.placed_at DESC\nLIMIT 50", INDEX = 'CREATE INDEX CONCURRENTLY orders_shop_status_placed\n  ON orders (shop_id, status, placed_at DESC);';
+const NOWP = `Limit  (cost=48211.30..48211.43 rows=50 width=212) (actual time=1888.412..1888.431 rows=50 loops=1)
+  ->  Sort  (cost=48211.30..48236.10 rows=9920 width=212) (actual time=1888.410..1888.420 rows=50 loops=1)
+        Sort Key: o.placed_at DESC
+        ->  Hash Join  (cost=61.40..47881.77 rows=9920 width=212) (actual time=0.412..1851.206 rows=212400 loops=1)
+              Hash Cond: (o.customer_id = c.id)
+              ->  Seq Scan on orders o  (cost=0.00..47794.20 rows=9920 width=190) (actual time=0.018..1772.604 rows=212400 loops=1)
+                    Filter: ((shop_id = 41) AND (status = 'open'))
+                    Rows Removed by Filter: 992480
+              ->  Hash  (cost=38.40..38.40 rows=1840 width=30) (actual time=0.380..0.381 rows=1840 loops=1)
+                    ->  Seq Scan on customers c  (cost=0.00..38.40 rows=1840 width=30) (actual time=0.008..0.210 rows=1840 loops=1)`;
+const IDXP = `Limit  (cost=0.71..38.20 rows=50 width=212) (actual time=0.052..0.982 rows=50 loops=1)
+  ->  Nested Loop  (cost=0.71..7438.10 rows=9920 width=212) (actual time=0.051..0.974 rows=50 loops=1)
+        ->  Index Scan using orders_shop_status_placed on orders o  (cost=0.43..4120.60 rows=9920 width=190) (actual time=0.031..0.610 rows=50 loops=1)
+              Index Cond: ((shop_id = 41) AND (status = 'open'))
+        ->  Index Scan using customers_pkey on customers c  (cost=0.28..0.33 rows=1 width=30) (actual time=0.005..0.005 rows=1 loops=50)
+              Index Cond: (id = o.customer_id)`;
+const n0 = (n) => Math.round(n).toLocaleString('en-AU'), ms = (v) => v >= 1000 ? `${(v / 1000).toFixed(1)} s` : v >= 10 ? `${Math.round(v)} ms` : `${v.toFixed(v < 1 ? 2 : 1)} ms`;
+/** Reads the text form of a plan: how far a step is indented says what belongs to it. */
+function read(text) {
+  const out = [], stack = [];
+  text.split('\n').forEach((l) => {
+    const m = /^(\s*"?\s*)(->\s+)?([A-Z][A-Za-z -]*?)(?: using (\S+))?(?: on (\S+)(?: \S+)?)?\s+\(cost=[^)]*?rows=(\d+)[^)]*\)\s+\(actual time=[\d.]+\.\.([\d.]+) rows=([\d.]+) loops=(\d+)\)/.exec(l);
+    if (m) { const ind = m[1].length + (m[2] ? 2 : 0); while (stack.length && stack.at(-1).ind >= ind) stack.pop(); const o = { ind, kind: m[3].trim(), idx: m[4], on: m[5], guess: +m[6] * +m[9], all: +m[7] * +m[9], rows: +m[8] * +m[9], loops: +m[9], up: stack.at(-1), d: stack.length, kids: [], thrown: 0 }; o.up?.kids.push(o); out.push(o); stack.push(o); }
+    else { const r = /Rows Removed by Filter: (\d+)/.exec(l); if (r && out.length) out.at(-1).thrown = +r[1] * out.at(-1).loops; }
+  });
+  out.forEach((o) => { o.own = Math.max(0, o.all - o.kids.reduce((s, k) => s + k.all, 0)); }); return out;
+}
+const words = (o) => /Seq Scan/.test(o.kind) ? `Read the whole table ${o.on ?? ''}` : /Index Only Scan|Index Scan|Bitmap/.test(o.kind) ? `Find rows${o.on ? ` in ${o.on}` : ''} with an index` : /Sort/.test(o.kind) ? 'Sort the rows' : /Limit/.test(o.kind) ? `Keep the first ${n0(o.rows)}` : /Hash Join|Merge Join/.test(o.kind) ? 'Match the rows of both lists' : /^Hash$/.test(o.kind) ? 'Keep them ready in memory' : /Nested Loop/.test(o.kind) ? 'Look up the other table for each row' : /Aggregate|Group/.test(o.kind) ? 'Add up in groups' : o.kind;
+function about(o) {
+  const p = []; if (/Seq Scan/.test(o.kind)) p.push(o.thrown ? `It looks at ${n0(o.rows + o.thrown)} rows and throws ${n0(o.thrown)} of them away.` : `The table is read from start to end: ${n0(o.rows)} rows. For a small table that is right.`); else if (/Index/.test(o.kind)) p.push(`It goes straight to the rows it needs${o.idx ? `, with the index ${o.idx}` : ''}.`); else if (/Sort/.test(o.kind)) p.push('All rows from the step below must be there before the first one can go on.'); else if (/Limit/.test(o.kind)) p.push('It stops as soon as it has enough. That only saves time when the steps below hand over rows one by one.'); else if (/Join|Nested/.test(o.kind)) p.push(`It puts together what the ${o.kids.length} steps below give.`); else p.push(`It works on what the step below gives.`);
+  if (o.loops > 1) p.push(`It runs ${n0(o.loops)} times. The time is for all of them together.`); const off = Math.max(o.rows, 1) / Math.max(o.guess, 1); if (off > 10 || off < .1 && !/Limit/.test(o.kind) && !o.under) p.push(`The database expected ${n0(o.guess)} rows and got ${n0(o.rows)}. A wrong guess leads to a wrong plan: run ANALYZE${o.on ? ` ${o.on}` : ''}.`); return p.map((t) => `<p>${ui.escape(t)}</p>`).join('');
+}
+let text = NOWP;
+function draw(kind) {
+  const list = read(text), total = list[0].all, hot = list.reduce((m, o) => o.own > m.own ? o : m), share = Math.round(hot.own / total * 100), lim = list.some((o) => /Limit/.test(o.kind)); list.forEach((o) => { o.under = lim; }); const bad = kind === 'now' || kind === 'own' && share >= 50;
+  $('#head').textContent = kind === 'index' ? `With the index it takes ${ms(total)}` : bad ? `${ms(total)}, and ${share}% of it is one step` : `The query takes ${ms(total)}`; $('#sub').textContent = kind === 'index' ? 'Instead of 1.9 s. Tried on a copy of the database, nothing has changed yet.' : bad ? hot.thrown ? `It reads ${n0(hot.rows + hot.thrown)} rows of ${hot.on} and throws ${n0(hot.thrown)} of them away.` : `The slow one: ${words(hot).toLowerCase()}.` : 'No single step stands out.';
+  $('#tree').innerHTML = list.map((o, i) => { const h = bad && o === hot; return `<li class="${h ? 'is-hot' : ''}" style="--d:${o.d}"><button class="st cols" aria-expanded="${h}" aria-controls="w${i}"><span class="nm"><b>${ui.escape(words(o))}</b><small>${ui.escape(o.kind)}</small></span><span class="t"><i style="width:${o.own / hot.own * 100}%"></i><b>${ms(o.own)}</b></span><span class="r">${n0(o.rows)}</span></button><div class="why" id="w${i}" ${h ? '' : 'hidden'}>${about(o)}</div></li>`; }).join('');
+  $('#fix').hidden = kind === 'own'; $('#qbox').hidden = $('#which').hidden = kind === 'own'; $$('#which button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === kind)); $('#fix-t').textContent = kind === 'index' ? 'The index to create' : 'This index would make it 1,900 times faster';
+}
+$('#tree').onclick = (e) => { const b = e.target.closest('.st'); if (!b) return; const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); b.nextElementSibling.hidden = !o; };
+$('#which').addEventListener('ui:change', (e) => { text = e.detail.value === 'now' ? NOWP : IDXP; draw(e.detail.value); });
+$('#cp').onclick = (e) => copy(e.currentTarget, INDEX); $('#raw').onclick = (e) => copy(e.currentTarget, text);
+$('#pf').onsubmit = (e) => { e.preventDefault(); const ok = read($('#plan').value).length; $('#plan-e').hidden = !!ok; $('#plan').setAttribute('aria-invalid', !ok); if (!ok) return $('#plan').focus(); const was = [text, $('#which [aria-pressed=true]').dataset.value]; text = $('#plan').value; draw('own'); ui.close('paste'); ui.toast('Your plan is shown', { action: 'Back to the example', onAction() { text = was[0]; draw(was[1]); } }); };
+$('#plan').oninput = () => { $('#plan-e').hidden = true; $('#plan').removeAttribute('aria-invalid'); };
+$('#query').innerHTML = paint(QUERY, 'sql'); $('#fix-c').innerHTML = paint(INDEX, 'sql');
+document.addEventListener('ui:state', () => { const s = ui.state; text = s === 'with-the-index' ? IDXP : NOWP; draw(s === 'with-the-index' ? 'index' : 'now'); if (s === 'paste-a-plan') queueMicrotask(() => ui.open('paste')); });
+</script>
+</body>
+</html>

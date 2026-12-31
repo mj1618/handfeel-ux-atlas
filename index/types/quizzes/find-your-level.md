@@ -81,6 +81,7 @@ The names under the scale go; the line below it says the same in words. Next and
 - voice: Works well for languages: the questions get longer until the answers get short.
 - tablet: With a pen for maths and writing.
 - chat: A few messages before the first lesson.
+- Equivalent to [Adaptive test that gets harder](https://mj1618.github.io/handfeel-ux-atlas/index/types/career-and-aptitude-tests/gets-harder-as-you-go.md) in Career and aptitude tests: A right answer brings a harder question, a wrong one an easier one, until your level is clear.
 
 ## Also consider
 

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reagent inventory</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.sign { flex: none; display: block; color-scheme: light; }
+.sign__edge { fill: white; stroke: oklch(56% .22 27); stroke-width: 6; stroke-linejoin: round; }
+.sign__ink { fill: black; color: black; }
+.signs { display: flex; flex-wrap: wrap; gap: 2px; }
+.note { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.tools { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.tools .ui-control { flex: 1 1 260px; max-width: 360px; }
+.left { display: grid; gap: 4px; justify-items: end; }
+.left i { display: block; width: 72px; height: 4px; border-radius: 2px; background: var(--wash-3); overflow: hidden; }
+.left i b { display: block; height: 100%; background: var(--text-muted); }
+.late { color: var(--bad); font-weight: var(--fw-strong); } .soon { color: var(--warn); font-weight: var(--fw-strong); }
+tbody tr { cursor: pointer; } tbody tr:hover { background: var(--wash-1); }
+.open { all: unset; cursor: pointer; font-weight: var(--fw-strong); min-height: 24px; line-height: 24px; } .open:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.amount { display: grid; gap: var(--sp-2); }
+.amount output { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .tools .ui-control { max-width: none; flex-basis: 100%; } .tools .ui-segment { width: 100%; } .tools .ui-segment button { flex: 1; padding-inline: 4px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide" style="max-width:1120px">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Chemicals</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="add"><i data-ui-icon="plus"></i>Add a bottle</button></div></header>
+  <div id="have" class="ui-stack">
+    <div class="tools">
+      <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Name, CAS, lot or bottle number" aria-label="Find a bottle" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+      <span class="ui-segment" role="group" aria-label="Show" id="seg"></span>
+    </div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow">
+      <thead><tr><th>Chemical</th><th>Use by</th><th>Place</th><th class="is-num">Left</th><th>Opened</th><th>Lot</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p id="none" class="ui-muted" hidden></p>
+  </div>
+  <div id="zero" class="ui-empty" hidden><i data-ui-art="box"></i><h3>No bottles yet</h3><p>Add the first one, or bring in the list you have.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="add">Add a bottle</button></div></div>
+  <p class="note">Example data. Use-by times come from your supplier and your own rules.</p>
+</main>
+
+<dialog class="ui-dialog ui-dialog--drawer" id="bottle" aria-labelledby="b-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="b-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg" id="b-b"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" id="b-gone">Empty or thrown away</button><button class="ui-btn" data-ui-close>Done</button></div>
+</dialog>
+<dialog class="ui-dialog" id="add" data-ui-strict aria-labelledby="a-t"><form id="af" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="a-t">Add a bottle</h2><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields">
+    <div class="ui-field"><label class="ui-label" for="a-c">Chemical</label><span class="ui-select"><select id="a-c" autofocus></select></span></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="a-s">Size</label><div class="ui-control"><input class="ui-input ui-input--num" id="a-s" inputmode="decimal" value="2.5"><span class="ui-control__affix" id="a-u">L</span></div></div>
+    <div class="ui-field is-half is-keep"><label class="ui-label" for="a-l">Lot</label><input class="ui-input" id="a-l" autocomplete="off" aria-describedby="a-le"><p class="ui-error" id="a-le" hidden>Copy it from the bottle</p></div>
+    <div class="ui-field"><label class="ui-label" for="a-e">Use by, as printed</label><div class="ui-control" data-ui-date id="a-eb"><input class="ui-input" id="a-e" data-value="2028-12-31" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+  </div><p class="ui-small ui-muted" id="a-p" style="margin-top:var(--sp-4)"></p></div>
+  <div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add bottle</button></div></form>
+</dialog>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`, iso = s => D.fromIso(s), daysTo = d => Math.round((d - today) / 864e5);
+const nDays = n => `${n} day${n === 1 ? '' : 's'}`;
+/* chemicals */
+const H = { H225: 'Highly flammable liquid and vapour', H226: 'Flammable liquid and vapour', H272: 'May intensify fire; oxidiser', H301: 'Toxic if swallowed', H302: 'Harmful if swallowed', H311: 'Toxic in contact with skin', H314: 'Causes severe skin burns and eye damage', H319: 'Causes serious eye irritation', H331: 'Toxic if inhaled', H336: 'May cause drowsiness or dizziness', H361d: 'Suspected of damaging the unborn child', H370: 'Causes damage to organs', H400: 'Very toxic to aquatic life', H410: 'Very toxic to aquatic life with long lasting effects' };
+const PIC = { flame: 'Catches fire', ox: 'Feeds fire', corr: 'Burns skin and eyes', skull: 'Poisonous', excl: 'Irritates', health: 'Harms organs', env: 'Harms water life' };
+const CHEM = {
+  acetic: { name: 'Acetic acid, glacial', short: 'Acetic acid', aka: 'Ethanoic acid', cas: '64-19-7', pics: ['corr', 'flame'], h: ['H226', 'H314'], nfpa: [3, 2, 0], un: '2789', cls: '8 and 3', look: 'Clear liquid, pungent smell', group: 'acid', away: 'Oxidisers, strong bases, other strong acids' },
+  acetone: { name: 'Acetone', aka: 'Propanone, dimethyl ketone', cas: '67-64-1', pics: ['flame', 'excl'], h: ['H225', 'H319', 'H336'], nfpa: [1, 3, 0], un: '1090', cls: '3', look: 'Clear liquid, strong smell', group: 'flam', away: 'Oxidisers, flames and sparks' },
+  ammonia: { name: 'Ammonia solution, 25%', short: 'Ammonia solution', aka: 'Ammonium hydroxide', cas: '1336-21-6', pics: ['corr', 'env'], h: ['H314', 'H400'], un: '2672', cls: '8', look: 'Clear liquid, pungent smell', group: 'alk', away: 'Acids, heavy metals' },
+  ethanol: { name: 'Ethanol', aka: 'Ethyl alcohol', cas: '64-17-5', pics: ['flame'], h: ['H225'], nfpa: [2, 3, 0], un: '1170', cls: '3', look: 'Clear liquid', group: 'flam', away: 'Oxidisers, silver nitrate, flames and sparks' },
+  methanol: { name: 'Methanol', aka: 'Methyl alcohol, wood alcohol', cas: '67-56-1', pics: ['flame', 'skull', 'health'], h: ['H225', 'H301', 'H311', 'H331', 'H370'], nfpa: [1, 3, 0], un: '1230', cls: '3 and 6.1', look: 'Clear liquid', group: 'flam', away: 'Oxidisers, acids, flames and sparks' },
+  kmno4: { name: 'Potassium permanganate', aka: 'Permanganate of potash', cas: '7722-64-7', pics: ['ox', 'excl', 'health', 'env'], h: ['H272', 'H302', 'H361d', 'H410'], un: '1490', cls: '5.1', look: 'Dark purple crystals', group: 'ox', solid: 1, away: 'Anything that burns, powdered metals' },
+  ipa: { name: 'Propan-2-ol', aka: 'Isopropanol, rubbing alcohol, IPA', cas: '67-63-0', pics: ['flame', 'excl'], h: ['H225', 'H319', 'H336'], nfpa: [1, 3, 0], un: '1219', cls: '3', look: 'Clear liquid', group: 'flam', away: 'Oxidisers, flames and sparks' },
+  agno3: { name: 'Silver nitrate', aka: 'Lunar caustic', cas: '7761-88-8', pics: ['ox', 'corr', 'env'], h: ['H272', 'H314', 'H410'], un: '1493', cls: '5.1', look: 'White crystals, grey after light', group: 'ox', solid: 1, away: 'Anything that burns, alcohols' },
+  naoh: { name: 'Sodium hydroxide pellets', short: 'Sodium hydroxide', aka: 'Caustic soda, lye', cas: '1310-73-2', pics: ['corr'], h: ['H314'], nfpa: [3, 0, 1], un: '1823', cls: '8', look: 'White pellets', group: 'alk', solid: 1, away: 'Acids, water, aluminium and zinc' },
+  h2so4: { name: 'Sulfuric acid, 95%', short: 'Sulfuric acid', aka: 'Oil of vitriol, battery acid', cas: '7664-93-9', pics: ['corr'], h: ['H314'], nfpa: [3, 0, 2], un: '1830', cls: '8', look: 'Clear, oily liquid', group: 'acid', away: 'Bases, water, anything that burns' }
+};
+const GROUP = { flam: 'Flammables', acid: 'Acids', alk: 'Alkalis', ox: 'Oxidisers' };
+/* bottles: number, chemical, size, unit, left, lot, opened, use by, shelf */
+const STOCK = [
+  ['0107', 'acetone', 2.5, 'L', .4, 'A23-1180', '2025-12-12', '2026-12-12', 1], ['0104', 'ammonia', 1, 'L', .2, 'N41-077', '2026-06-20', '2026-12-20', 1],
+  ['0131', 'ipa', 1, 'L', .3, 'P90-3312', '2026-01-14', '2027-01-14', 1], ['0098', 'acetic', 1, 'L', .6, 'E12-4409', '2026-01-22', '2027-01-22', 2],
+  ['0115', 'naoh', 1, 'kg', .7, 'S08-2215', '2026-05-04', '2027-05-04', 2], ['0102', 'agno3', 100, 'g', 15, 'G55-018', '2026-06-15', '2027-06-15', 1],
+  ['0112', 'ethanol', 2.5, 'L', 1.2, 'E77-9021', '2026-08-03', '2027-08-03', 2], ['0110', 'kmno4', 500, 'g', 320, 'K31-640', '2026-09-09', '2027-09-09', 2],
+  ['0133', 'methanol', 2.5, 'L', 1.9, 'M20-5571', '2026-10-19', '2027-10-19', 2], ['0125', 'h2so4', 2.5, 'L', 1.8, 'S62-1107', '2026-11-02', '2027-11-02', 1],
+  ['0129', 'ammonia', 1, 'L', 1, 'N44-203', '', '2028-01-31', 1], ['0118', 'ethanol', 2.5, 'L', 2.5, 'E79-0068', '', '2028-03-31', 2],
+  ['0121', 'acetone', 2.5, 'L', 2.5, 'A25-2046', '', '2028-05-31', 1], ['0126', 'h2so4', 2.5, 'L', 2.5, 'S62-1107', '', '2028-11-30', 1]
+].map(([no, c, size, unit, left, lot, opened, exp, shelf]) => ({ no, c, size, unit, left, lot, opened, exp, shelf, cab: CHEM[c].group }));
+/* danger signs, drawn here in our own simple way */
+const SIGN = {
+  flame: '<path d="M51 23c2 11 15 16 15 30 0 9-7 16-16 16s-16-7-16-15c0-7 4-10 6-15 1 4 3 6 5 7 3-7 2-14 6-23z"/><path d="M33 73h34v4H33z"/>',
+  ox: '<path d="M51 20c1 7 10 11 10 20 0 3-1 5-2 7a15 15 0 0 0-18 0c-2-2-2-5-2-7 0-5 2-6 4-10 1 3 2 4 3 4 2-4 2-8 5-14z"/><circle cx="50" cy="60" r="11" fill="none" stroke="currentColor" stroke-width="5"/><path d="M34 75h32v4H34z"/>',
+  corr: '<path d="M22 35l22-11 4 8-22 11zM78 35L56 24l-4 8 22 11z"/><path d="M31 45c2 3 3 5 3 7a3 3 0 0 1-6 0c0-2 1-4 3-7zM69 45c2 3 3 5 3 7a3 3 0 0 1-6 0c0-2 1-4 3-7z"/><path d="M19 58h8l4 6 4-6h12v11H30zM53 58h12l4 6 4-6h8L70 69H53z"/>',
+  skull: '<path d="M50 22c-11 0-18 7-18 16 0 6 3 10 7 12v7h22v-7c4-2 7-6 7-12 0-9-7-16-18-16zm-7 21a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm14 0a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm-7 2 3 6h-6z" fill-rule="evenodd"/><path d="M32 60l38 15M68 60L30 75" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+  excl: '<path d="M43 25h14l-4 32h-6z"/><circle cx="50" cy="68" r="6"/>',
+  health: '<circle cx="50" cy="27" r="7"/><path d="M34 74V50c0-9 6-14 16-14s16 5 16 14v24H34zm17-31-3 8-8-2 5 7-6 5 8 1 1 9 5-7 8 3-4-7 6-5-8-1z" fill-rule="evenodd"/>',
+  env: '<path d="M37 24v34M37 40l-9-8M37 34l8-8M37 47l8-6" fill="none" stroke="currentColor" stroke-width="4"/><path d="M22 60h34v4H22z"/><path d="M50 71c5-7 14-8 20-3l6-4v13l-6-4c-6 4-14 4-20-2z"/>'
+};
+const sign = (k, size = 24, name) => `<svg class="sign" width="${size}" height="${size}" viewBox="0 0 100 100" ${name ? `role="img" aria-label="${PIC[k]}"` : 'aria-hidden="true"'}><path class="sign__edge" d="M50 5 95 50 50 95 5 50z"/><g class="sign__ink">${SIGN[k]}</g></svg>`;
+const MONTHS = { ammonia: 6 }, place = b => `${GROUP[b.cab]} cabinet, shelf ${b.shelf}`;
+let list = STOCK.map(b => ({ ...b })), show = 'all', cur = null, next = 134;
+const amt = (n, b) => `${+n.toFixed(2)} ${b.unit}`, d2 = b => daysTo(iso(b.exp));
+const low = b => b.left / b.size <= .2 && !list.some(o => o !== b && o.c === b.c && o.left / o.size > .2);
+const test = { all: () => true, late: b => d2(b) < 0, soon: b => d2(b) >= 0 && d2(b) <= 30, low };
+const when = b => { const n = d2(b); return n < 0 ? `<span class="late">${nDays(-n)} over</span>` : n <= 30 ? `<span class="soon">${n ? `In ${nDays(n)}` : 'Today'}</span>` : ''; };
+const words = b => `${CHEM[b.c].name} ${CHEM[b.c].aka} ${CHEM[b.c].cas} ${b.lot} PW-${b.no}`;
+function seg() { $('#seg').innerHTML = [['all', 'All'], ['late', 'Past date'], ['soon', '30 days'], ['low', 'Low']].map(([k, t]) => `<button type="button" data-value="${k}" aria-pressed="${k === show}">${t} ${k === 'all' ? '' : `<span class="ui-num">${list.filter(test[k]).length}</span>`}</button>`).join(''); }
+function draw() {
+  const q = $('#q').value.trim(), hit = list.filter(b => test[show](b) && ui.matches(words(b), q)).sort((a, b) => a.exp < b.exp ? -1 : 1);
+  const first = {}; if (q) hit.forEach(b => { if (d2(b) >= 0 && !first[b.c] && hit.filter(o => o.c === b.c).length > 1) first[b.c] = b; });
+  $('#rows').innerHTML = hit.map(b => `<tr data-no="${b.no}"><td data-m="title"><span class="ui-two ui-two--wrap"><span><button class="open" type="button">${ui.mark(CHEM[b.c].name, q)}</button>${first[b.c] === b ? ' <span class="ui-badge ui-badge--accent">Use this first</span>' : ''}</span><small>${amt(b.size, b)}, PW-${b.no}</small></span></td>
+    <td data-m="status"><span class="ui-two"><span class="ui-num">${day(iso(b.exp))}</span>${when(b) && `<small>${when(b)}</small>`}</span></td><td data-m="meta">${place(b)}</td>
+    <td class="is-num" data-m="end"><span class="left">${amt(b.left, b)}<i aria-hidden="true"><b style="width:${b.left / b.size * 100}%"></b></i></span></td>
+    <td class="ui-num">${b.opened ? day(iso(b.opened)) : 'Not yet'}</td><td class="ui-num">${b.lot}</td></tr>`).join('');
+  $('.ui-tablewrap').hidden = !hit.length; const n = $('#none'); n.hidden = !!hit.length;
+  if (!hit.length) n.innerHTML = q ? `Nothing here is called “${esc(q)}”. <button class="ui-link" type="button" id="clr">Show all bottles</button>` : { late: 'Nothing is past its date.', soon: 'Nothing runs out in the next 30 days.', low: 'You have enough of everything.', all: '' }[show];
+  $('#have').hidden = !list.length; $('#zero').hidden = !!list.length;
+}
+const all = () => { seg(); draw(); };
+function bottle(b) {
+  cur = b; const c = CHEM[b.c]; $('#b-t').textContent = c.name;
+  $('#b-b').innerHTML = `<div class="ui-row ui-row--wrap">${c.pics.map(k => sign(k, 48, 1)).join('')}<span class="ui-muted">${c.pics.map(k => PIC[k]).join(', ').replace(/, (\w)/g, (m, x) => ', ' + x.toLowerCase())}</span></div>
+    <div class="amount"><label class="ui-label" for="lv">What is left</label><output id="lo">${amt(b.left, b)}</output><input class="ui-range" type="range" id="lv" min="0" max="${b.size}" step="${b.size / 50}" value="${b.left}"></div>
+    ${b.opened ? '' : `<div><button class="ui-btn ui-btn--block" id="b-open">I opened it today</button><p class="ui-help">Then it is good for ${MONTHS[b.c] || 12} months at most.</p></div>`}
+    <dl class="ui-dl ui-dl--rows"><div><dt>Use by</dt><dd>${day(iso(b.exp))} ${when(b)}</dd></div><div><dt>Opened</dt><dd>${b.opened ? day(iso(b.opened)) : 'Not yet'}</dd></div><div><dt>Lot</dt><dd class="ui-num">${b.lot}</dd></div><div><dt>Bottle</dt><dd class="ui-num">PW-${b.no}</dd></div></dl>
+    <div class="ui-field"><label class="ui-label" for="mv">Place</label><span class="ui-select"><select id="mv">${Object.keys(GROUP).flatMap(g => [1, 2].map(s => `<option value="${g}-${s}" ${g === b.cab && s === b.shelf ? 'selected' : ''}>${GROUP[g]} cabinet, shelf ${s}</option>`)).join('')}</select></span><p class="ui-help" id="mvh" ${b.cab === c.group ? 'hidden' : ''}>Belongs with the ${GROUP[c.group].toLowerCase()}. Keep away from: ${c.away.toLowerCase()}.</p></div>`;
+}
+const undo = (text, b, old) => ui.toast(text, { action: 'Undo', onAction() { if (!list.includes(b)) list.push(b); Object.assign(b, old); all(); if ($('#bottle').open && cur === b) bottle(b); } });
+$('#rows').addEventListener('click', e => { const r = e.target.closest('tr'); if (r) { bottle(list.find(b => b.no === r.dataset.no)); ui.open('bottle', $('.open', r)); } });
+let before = null;
+$('#b-b').addEventListener('input', e => { if (e.target.id !== 'lv') return; before ??= { ...cur }; cur.left = +(+e.target.value).toFixed(2); $('#lo').textContent = amt(cur.left, cur); });
+$('#b-b').addEventListener('change', e => {
+  if (e.target.id === 'lv') { const o = before || { ...cur }; before = null; all(); undo(`${amt(cur.left, cur)} left in PW-${cur.no}`, cur, o); }
+  if (e.target.id === 'mv') { const o = { ...cur }, [g, s] = e.target.value.split('-'); cur.cab = g; cur.shelf = +s; $('#mvh').hidden = g === CHEM[cur.c].group; all(); undo(`Moved to ${place(cur).toLowerCase()}`, cur, o); }
+});
+$('#b-b').addEventListener('click', e => { if (!e.target.closest('#b-open')) return; const o = { ...cur }, m = D.addMonths(today, MONTHS[cur.c] || 12); cur.opened = D.iso(today); if (D.iso(m) < cur.exp) cur.exp = D.iso(m); all(); bottle(cur); $('#lv').focus(); undo(`Opened today, use by ${day(iso(cur.exp))}`, cur, o); });
+$('#b-gone').onclick = () => { const b = cur, o = { ...b }; list = list.filter(x => x !== b); ui.close('bottle'); all(); undo(`${CHEM[b.c].name}, PW-${b.no}, taken off the list`, b, o); $('#q').focus(); };
+$('#q').addEventListener('input', draw);
+$('#seg').addEventListener('ui:change', e => { show = e.detail.value; draw(); });
+$('#none').onclick = e => { if (e.target.id === 'clr') { $('#q').value = ''; show = 'all'; all(); $('#q').focus(); } };
+$('#a-c').innerHTML = Object.keys(CHEM).map(k => `<option value="${k}">${CHEM[k].name}</option>`).join('');
+const addInfo = () => { const c = CHEM[$('#a-c').value]; $('#a-u').textContent = c.solid ? 'g' : 'L'; $('#a-s').value = c.solid ? '500' : '2.5'; $('#a-p').textContent = `Goes in the ${GROUP[c.group].toLowerCase()} cabinet, shelf 1. Number: PW-0${next}.`; };
+$('#a-c').onchange = addInfo; addInfo();
+$('#af').onsubmit = e => { e.preventDefault(); const l = $('#a-l'), bad = !l.value.trim(); $('#a-le').hidden = !bad; bad ? l.setAttribute('aria-invalid', 'true') : l.removeAttribute('aria-invalid'); if (bad) return l.focus();
+  const s = $('#a-s'), size = parseFloat(s.value); if (!(size > 0)) { s.setAttribute('aria-invalid', 'true'); return s.focus(); } s.removeAttribute('aria-invalid'); const ex = $('#a-eb').uiValue; if (!ex) return $('#a-e').focus();
+  const c = CHEM[$('#a-c').value], b = { no: '0' + next++, c: $('#a-c').value, size, unit: $('#a-u').textContent, left: size, lot: l.value.trim(), opened: '', exp: ex, shelf: 1, cab: c.group }; list.push(b); show = 'all'; $('#q').value = `PW-${b.no}`; $('#q').dispatchEvent(new Event('input', { bubbles: true })); all(); l.value = ''; addInfo(); ui.close('add'); ui.toast(`Write PW-${b.no} on the bottle`, { kind: 'good' }); };
+document.addEventListener('ui:state', () => { const s = ui.state; list = s === 'empty' ? [] : STOCK.map(b => ({ ...b })); show = s === 'past-date' ? 'late' : 'all'; $('#q').value = s === 'search' ? 'acetone' : ''; all(); if (s === 'bottle') queueMicrotask(() => { bottle(list.find(b => b.no === '0121')); ui.open('bottle'); }); });
+</script>
+</body>
+</html>

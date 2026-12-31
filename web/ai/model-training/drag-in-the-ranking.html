@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag in the ranking</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 28px 32px 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+  h1:focus { outline: none; }
+  .lead { margin: 4px 0 20px; color: var(--text-muted); }
+  .foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line); }
+  .foot p { margin: 0; color: var(--text-muted); min-width: 0; }
+  .page { max-width: 820px; padding-bottom: 64px; }
+  .learn { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 56px; padding: 8px 14px; border-radius: var(--r-md); background: var(--surface-2); margin-bottom: 8px; } .learn p { margin: 0; flex: 1 1 220px; }
+  ol { list-style: none; margin: 0; padding: 0; position: relative; }
+  .r { position: relative; display: grid; grid-template-columns: 36px 28px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; min-height: 56px; padding: 6px 0; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .r.up { z-index: 3; box-shadow: var(--shadow); border-radius: var(--r-md); border-color: transparent; }
+  .grab { width: 36px; height: 40px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); cursor: grab; touch-action: none; display: grid; place-items: center; } .grab:hover { background: var(--wash-2); color: var(--text); } .up .grab { cursor: grabbing; }
+  .pos { font-variant-numeric: tabular-nums; color: var(--text-muted); text-align: right; }
+  .tx { overflow-wrap: anywhere; } .tx small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+  .tag { white-space: nowrap; font-size: var(--fs-13); color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px; } .tag.mv { color: var(--text); font-weight: var(--fw-strong); }
+  @media (max-width: 640px) {
+    .page { padding: 20px 16px 0; }
+    .foot > .ui-btn { flex: 1 1 auto; }
+    .foot > p { flex: 1 1 100%; }
+    .r { grid-template-columns: 44px 22px minmax(0, 1fr); gap: 2px 8px; } .grab { width: 44px; height: 48px; } .tag { grid-column: 3; justify-self: start; } .tag:empty { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="page"><h1 id="h" tabindex="-1">Which message should be answered first?</h1><p class="lead">Drag one to where it belongs. The others follow.</p>
+  <div class="learn"><p id="say" role="status"></p><button class="ui-btn ui-btn--sm" id="undo" hidden><i data-ui-icon="undo"></i>Undo</button></div>
+  <ol id="list" aria-label="Messages, most urgent first"></ol></main>
+<script>
+/* ---- The same twelve messages as in "Correct a few scores". ---- */
+const $ = (s) => document.querySelector(s), { icon, escape: esc } = ui;
+const WHY = { money: 'money taken wrongly', event: 'needed by a certain day', broken: 'something is broken', waited: 'has waited long', late: 'the parcel is late', ask: 'only a question', thanks: 'a thank-you' };
+const START = { money: 0, event: 0.2, broken: 2, waited: 0.3, late: 1, ask: -1, thanks: -1.5 };
+const MSG = [['Bowl arrived with a crack down one side', 'Margaux Oyelaran', 'broken'], ['Two mugs broke on the way, and the party is tomorrow', 'Theo Lindqvist', 'broken event'], ['Where is my parcel? The page says Sunday', 'Ailsa McKinnon', 'late'], ['The cake stand is for a wedding on Saturday. Where is it?', 'Jonas Abara', 'late event'], ['Still nothing. I ordered on 2 December', 'Hana Petrov', 'late waited'], ['I was charged twice for order HS-4182', 'Ruben Castellanos', 'money'], ['My card was charged, but there is no order', 'Bellbird Primary School', 'money'], ['Third time I ask about my refund', 'Wen Li', 'money waited'], ['Can I still change the address? It is a gift for Friday', 'Odile Marchetti', 'event'], ['Does this come in green?', 'Sam Whitlock', 'ask'], ['How do I clean the brass tray?', 'Nadia Rahman', 'ask'], ['Thank you, the plates are lovely', 'Callum Byrne', 'thanks']].map(([t, who, f], id) => ({ id, t, who, f: f.split(' ') }));
+let S, past, drag = null;
+const raw = (id, w) => MSG[id].f.reduce((s, f) => s + w[f], 0) - id / 1000;
+/* what you placed keeps its place; the others are sorted by what was learned from it */
+function learn() {
+  const w = { ...START }, pins = Object.entries(S.pin); for (let k = 0; k < 800; k++) { const g = {}; for (const f in w) g[f] = 0.05 * (w[f] - START[f]); pins.forEach(([id, p]) => { const e = raw(+id, w) - p.goal; MSG[id].f.forEach((f) => { g[f] += e; }); }); for (const f in w) w[f] -= 0.12 * g[f]; }
+  return w;
+}
+function place(id, to) {
+  const from = S.order.indexOf(id); if (from === to) return draw(); past.push(JSON.stringify(S));
+  const rest = S.order.filter((x) => x !== id), a = rest[to - 1], b = rest[to], hi = a === undefined ? null : raw(a, S.w), lo = b === undefined ? null : raw(b, S.w), goal = hi === null ? lo + 0.6 : lo === null ? hi - 0.6 : (hi + lo) / 2;
+  const old = S.w, was = S.order.slice(); rest.splice(to, 0, id); for (const k in S.pin) S.pin[k].at = rest.indexOf(+k); S.pin[id] = { at: to, goal }; S.w = learn();
+  const free = MSG.map((m) => m.id).filter((x) => !(x in S.pin)).sort((x, y) => raw(y, S.w) - raw(x, S.w)); Object.entries(S.pin).sort((x, y) => x[1].at - y[1].at).forEach(([k, p]) => free.splice(p.at, 0, +k)); S.order = free;
+  /* only those that went the same way are news; the others just made room */
+  S.mv = {}; free.forEach((x, i) => { const j = rest.indexOf(x) - i; if (x !== id && !(x in S.pin) && j && (j > 0) === (from > to)) S.mv[x] = was.indexOf(x) - i; });
+  const f = [...MSG[id].f].sort((x, y) => Math.abs(S.w[y] - old[y]) - Math.abs(S.w[x] - old[x]))[0], n = Object.values(S.mv).filter(Boolean).length; S.msg = `<b>Learned:</b> “${WHY[f]}” counts ${S.w[f] > old[f] ? 'more' : 'less'}. ${n ? `${n} other${n > 1 ? 's' : ''} followed.` : 'No other followed.'}`; draw(true);
+}
+function draw(move) {
+  const L = $('#list'), y = {}; if (move) L.querySelectorAll('.r').forEach((r) => { y[r.dataset.id] = r.getBoundingClientRect().top; }); const foc = document.activeElement?.dataset?.g;
+  L.innerHTML = S.order.map((id, i) => { const m = MSG[id], mv = S.mv[id]; return `<li class="r" data-id="${id}"><button class="grab" data-g="${id}" aria-label="Move, place ${i + 1}: ${esc(m.t)}. Arrow keys move it">${icon('grip')}</button><span class="pos">${i + 1}</span><span class="tx">${esc(m.t)}<small>${m.who}</small></span>${id in S.pin ? `<button class="ui-btn ui-btn--ghost ui-btn--sm tag" data-free="${id}" aria-label="You placed it. Let it move again" data-ui-tip="Let it move again">${icon('pin', 'sm')}You</button>` : `<span class="tag ${mv ? 'mv' : ''}">${mv ? icon(mv > 0 ? 'arrow-up' : 'arrow-down', 'sm') + (mv > 0 ? 'Up ' : 'Down ') + Math.abs(mv) : ''}</span>`}</li>`; }).join('');
+  if (move && !matchMedia('(prefers-reduced-motion: reduce)').matches) L.querySelectorAll('.r').forEach((r) => { const d = y[r.dataset.id] - r.getBoundingClientRect().top; if (d) r.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
+  if (foc !== undefined) $(`[data-g="${foc}"]`)?.focus({ preventScroll: true }); $('#say').innerHTML = S.msg; $('#undo').hidden = !past.length;
+}
+$('#list').addEventListener('pointerdown', (e) => {
+  const g = e.target.closest('[data-g]'); if (!g || e.button) return; e.preventDefault(); g.focus({ preventScroll: true }); const r = g.closest('.r'), rows = [...$('#list').children]; drag = { id: +g.dataset.g, r, y: e.clientY + scrollY, from: rows.indexOf(r), to: rows.indexOf(r), rows, mid: rows.map((x) => x.offsetTop + x.offsetHeight / 2), h: r.offsetHeight, top: r.offsetTop, my: e.clientY }; r.classList.add('up'); g.setPointerCapture(e.pointerId); tick();
+});
+function follow() { const d = drag, dy = d.my + scrollY - d.y; d.r.style.transform = `translateY(${dy}px)`; const c = d.top + d.h / 2 + dy; let to = 0; d.mid.forEach((m, i) => { if (i !== d.from && (i < d.from ? c > m : c > m)) to++; }); d.to = to; d.rows.forEach((x, i) => { if (i === d.from) return; const s = i > d.from && i <= to ? -d.h : i < d.from && i >= to ? d.h : 0; x.style.transition = 'transform 140ms'; x.style.transform = s ? `translateY(${s}px)` : ''; }); }
+function tick() { if (!drag) return; const v = drag.my < 70 ? -8 : drag.my > innerHeight - 70 ? 8 : 0; if (v) { scrollBy(0, v); follow(); } requestAnimationFrame(tick); }
+addEventListener('pointermove', (e) => { if (drag) { drag.my = e.clientY; follow(); } });
+addEventListener('pointerup', () => { if (!drag) return; const { id, to } = drag; drag = null; place(id, to); });
+addEventListener('pointercancel', () => { if (drag) { drag = null; draw(); } });
+$('#list').addEventListener('keydown', (e) => { const g = e.target.closest('[data-g]'); if (e.key === 'Escape' && drag) { drag = null; return draw(); } if (!g || !['ArrowUp', 'ArrowDown'].includes(e.key)) return; e.preventDefault(); const id = +g.dataset.g, i = S.order.indexOf(id), to = i + (e.key === 'ArrowUp' ? -1 : 1); if (to >= 0 && to < S.order.length) { place(id, to); ui.say(`Place ${to + 1}`); $(`[data-g="${id}"]`).scrollIntoView({ block: 'nearest' }); } });
+$('#list').addEventListener('click', (e) => { const f = e.target.closest('[data-free]'); if (!f) return; past.push(JSON.stringify(S)); const id = +f.dataset.free; delete S.pin[id]; const o = S.order.slice(); S.w = learn(); const free = MSG.map((m) => m.id).filter((x) => !(x in S.pin)).sort((x, y) => raw(y, S.w) - raw(x, S.w)); Object.entries(S.pin).sort((x, y) => x[1].at - y[1].at).forEach(([k, p]) => free.splice(p.at, 0, +k)); S.order = free; S.mv = {}; free.forEach((x, i) => { if (!(x in S.pin) && o.indexOf(x) !== i) S.mv[x] = o.indexOf(x) - i; }); S.msg = 'Your example is taken back. The rest moved with it.'; draw(true); $(`[data-g="${id}"]`).focus(); });
+$('#undo').onclick = () => { S = JSON.parse(past.pop()); draw(true); ($('#undo').hidden ? $('#h') : $('#undo')).focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; past = []; drag = null; S = { w: { ...START }, order: MSG.map((m) => m.id).sort((a, b) => raw(b, START) - raw(a, START)), pin: {}, mv: {}, msg: 'Nothing learned yet.' }; draw(); if (s === 'one-moved' || s === 'several-moved') { place(5, 0); } if (s === 'several-moved') { place(8, 3); place(4, 2); } });
+</script>
+</body>
+</html>

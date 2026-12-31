@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controlled drug register</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.late { color: var(--bad); font-weight: var(--fw-medium); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.plainlist { list-style: none; margin: 0; padding: 0; }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 1160px; } .two { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+.drugs button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); width: 100%; padding: 10px var(--sp-3); border-radius: var(--r-md); min-height: 44px; align-items: center; } .drugs button:hover { background: var(--wash-1); } .drugs [aria-current] { background: var(--wash-accent); font-weight: var(--fw-strong); }
+.bal { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); justify-content: space-between; align-items: end; } .bal strong { display: block; font-size: 40px; line-height: 48px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; } .bal strong small { font-size: var(--fs-16); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+.sig { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: var(--sp-4); } .step[hidden] { display: none; } .step { display: grid; gap: var(--sp-5); } .left { font-size: var(--fs-16); line-height: 24px; margin: 0; }
+.wait { background: color-mix(in oklab, var(--warn) 9%, var(--surface)); } .pick, .ph { display: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .drugs { display: none; } .pick { display: grid; } } @media (max-width: 640px) { .ph { display: block; } .bal .acts { width: 100%; } .bal .acts .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="h1">Controlled drugs, Ward 3</h1>
+  <div class="two">
+    <nav class="drugs" aria-label="Medicines"><ul class="plainlist" id="list"></ul></nav>
+    <div class="ui-field pick"><label class="ui-label" for="pick">Medicine</label><span class="ui-select"><select id="pick"></select></span></div>
+    <div class="ui-stack ui-stack--lg">
+      <section class="bal"><div><h2 class="h2" id="dn"></h2><strong id="dbal"></strong></div><div class="acts"><button class="ui-btn" id="in">Receive stock</button><button class="ui-btn ui-btn--primary" id="give">Give a dose</button></div></section>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>When</th><th>What</th><th class="is-num">In</th><th class="is-num">Out</th><th class="is-num">Balance</th><th>Signed by both</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="quiet">Nothing can be changed or deleted. A mistake gets a second line. Example data, not medical advice. Any 4 digits work as a PIN here.</p>
+    </div>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dt" data-ui-strict><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="step" id="s1"></div><div class="step" id="s2" hidden></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" type="button" id="later" hidden>Witness signs later</button><button class="ui-btn ui-btn--primary" id="go"></button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, days = (a, b) => Math.round((b - a) / 864e5), day = (iso) => D.fromIso(iso), short = (d) => D.text(d, false);
+// Ward 3, invented. You are Priya Nair. b is what the register says is in the cabinet.
+const ME = 'Priya Nair', TEAM = ['Tom Becker', 'Aisha Rahman', 'Lena Fischer'];
+const DRUGS = [{ id: 'mor', name: 'Morphine 10 mg', unit: 'ampoule', mg: 10, b: 14 }, { id: 'oxy', name: 'Oxycodone 5 mg', unit: 'tablet', mg: 5, b: 23 }, { id: 'oxs', name: 'Oxycodone 10 mg slow release', unit: 'tablet', mg: 10, b: 40 }, { id: 'fen', name: 'Fentanyl 25 micrograms an hour', unit: 'patch', many: 'patches', b: 6 }, { id: 'hyd', name: 'Hydromorphone 2 mg', unit: 'tablet', mg: 2, b: 18 }, { id: 'mid', name: 'Midazolam 5 mg', unit: 'ampoule', mg: 5, b: 9 }];
+const amt = (d, n) => plural(n, d.unit, d.many);
+const witness = (id = 'w') => `<div class="sig"><div class="ui-field"><label class="ui-label" for="${id}">Witness</label><span class="ui-select"><select id="${id}"><option value="">Choose a colleague</option>${TEAM.map((t) => `<option>${t}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="${id}p">Witness’s PIN</label><input class="ui-input" id="${id}p" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div></div><p class="ui-error" id="${id}e" role="alert" hidden></p>`;
+function signed(id = 'w') { const w = document.getElementById(id), p = document.getElementById(id + 'p'), e = document.getElementById(id + 'e'), bad = !w.value ? 'Choose who watched' : !/^\d{4}$/.test(p.value) ? 'The witness types their own 4 digits' : ''; e.hidden = !bad; e.textContent = bad; if (bad) { (w.value ? p : w).focus(); return ''; } return w.value; }
+const PATIENTS = { oxy: [['Margaret Hollis, bed 12', 1], ['David Okonkwo, bed 7', 2]], mor: [['David Okonkwo, bed 7', 1], ['Elena Petrova, bed 3', 1]] };
+const L = (t, what, out, bal, a, b, inn = 0) => ({ t, what, out, in: inn, bal, a, b });
+const BOOK = { oxy: [L('28 Dec, 1:05 pm', 'Margaret Hollis, bed 12', 1, 23, ME, 'Tom Becker'), L('28 Dec, 9:10 am', 'From the pharmacy', 0, 24, 'Tom Becker', 'Aisha Rahman', 20), L('28 Dec, 7:00 am', 'Counted, right', 0, 4, 'Lena Fischer', ME), L('27 Dec, 9:05 pm', 'Margaret Hollis, bed 12', 1, 4, 'Lena Fischer', 'Aisha Rahman'), L('27 Dec, 6:30 pm', 'David Okonkwo, bed 7', 2, 5, 'Aisha Rahman', 'Lena Fischer'), L('27 Dec, 10:20 am', 'Margaret Hollis, bed 12', 1, 7, 'Tom Becker', ME), L('27 Dec, 7:00 am', 'Counted, right', 0, 8, ME, 'Lena Fischer')],
+  mor: [L('28 Dec, 12:45 pm', 'Elena Petrova, bed 3. Gave 5 mg, threw away 5 mg', 1, 14, 'Aisha Rahman', ME), L('28 Dec, 11:20 am', 'David Okonkwo, bed 7', 1, 15, 'Tom Becker', ME), L('28 Dec, 9:10 am', 'From the pharmacy', 0, 16, 'Tom Becker', 'Aisha Rahman', 5), L('28 Dec, 8:20 am', 'Margaret Hollis, bed 12', 1, 11, ME, 'Tom Becker'), L('28 Dec, 7:00 am', 'Counted, right', 0, 12, 'Lena Fischer', ME)] };
+DRUGS.forEach((d) => { BOOK[d.id] ??= [L('28 Dec, 7:00 am', 'Counted, right', 0, d.b, 'Lena Fischer', ME)]; });
+if (ui.state === 'waiting-for-witness') BOOK.oxy.unshift(L('28 Dec, 2:02 pm', 'David Okonkwo, bed 7', 2, 21, ME, ''));
+if (ui.state === 'none-left') { BOOK.oxy = [L('28 Dec, 1:05 pm', 'Margaret Hollis, bed 12', 1, 0, ME, 'Tom Becker'), L('28 Dec, 7:00 am', 'Counted, right', 0, 1, 'Lena Fischer', ME)]; }
+let cur = DRUGS[1], mode, draft, step; const bal = (d) => BOOK[d.id][0].bal;
+function draw() {
+  $('#list').innerHTML = DRUGS.map((d) => `<li><button class="press" data-id="${d.id}" ${d === cur ? 'aria-current="true"' : ''}><span>${d.name}</span><span class="ui-num">${bal(d)}</span></button></li>`).join(''); $('#pick').innerHTML = DRUGS.map((d) => `<option value="${d.id}" ${d === cur ? 'selected' : ''}>${d.name} (${bal(d)})</option>`).join('');
+  $('#dn').textContent = cur.name; $('#dbal').innerHTML = `${bal(cur)} <small>${bal(cur) === 1 ? cur.unit : cur.many || cur.unit + 's'} in the cabinet</small>`; $('#give').disabled = !bal(cur);
+  $('#rows').innerHTML = BOOK[cur.id].map((e, i) => `<tr class="${e.b ? '' : 'wait'}"><td data-m="meta" class="ui-num">${e.t}</td><td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(e.what)}</span>${e.fixed ? '<small>Corrected above</small>' : ''}${e.in || e.out ? `<small class="ph">${e.in ? amt(cur, e.in) + ' in' : amt(cur, e.out) + ' out'}</small>` : ''}</span></td><td class="is-num">${e.in ? `+${e.in}` : ''}</td><td class="is-num">${e.out || ''}</td><td class="is-num" data-m="end"><b>${e.bal}</b></td><td data-m="status">${e.b ? `<span class="ui-two ui-two--wrap"><span>${e.a}</span><small>and ${e.b}</small></span>` : `<button class="ui-btn ui-btn--sm" data-sign="${i}">Sign as witness</button>`}</td><td data-m="status-end">${(e.out || e.in) && e.b && !e.fixed && !e.what.startsWith('Correction') ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-fix="${i}" aria-label="Correct the entry of ${e.t}">Correct</button>` : ''}</td></tr>`).join('');
+}
+function openD(m, by, x) { mode = m; step = 1; draft = { x }; const d = cur, who = PATIENTS[d.id] || [['Margaret Hollis, bed 12', 1]]; $('#s1').hidden = false; $('#s2').hidden = true; $('#later').hidden = true; $('#go').textContent = 'Next: count';
+  if (m === 'give') { $('#dt').textContent = `Give ${d.name}`; $('#s1').innerHTML = `<div class="ui-field"><span class="ui-label" id="pl">Patient</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="pl">${who.map(([p, n], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="p" value="${i}" ${i ? '' : 'checked'}><span class="ui-choice__text"><span>${p}</span><span class="ui-small ui-muted">Prescribed: ${amt(d, n)}</span></span></label>`).join('')}</div></div><div class="ui-field"><label class="ui-label" for="q">Taken out</label><div class="ui-control" style="max-width:180px"><input class="ui-input ui-input--num" id="q" inputmode="numeric" value="${who[0][1]}"><span class="ui-control__affix">${d.many || d.unit + 's'}</span></div><p class="ui-error" id="qe" hidden></p></div>${d.unit === 'ampoule' ? `<div class="ui-field"><label class="ui-label" for="mg">Given to the patient</label><div class="ui-control" style="max-width:180px"><input class="ui-input ui-input--num" id="mg" inputmode="decimal" value="${d.mg}"><span class="ui-control__affix">mg</span></div><p class="ui-help" id="mgh">Nothing left over</p></div>` : ''}`; $$('[name="p"]').forEach((r) => { r.onchange = () => { $('#q').value = who[r.value][1]; }; }); if ($('#mg')) { const h = () => { const r = $('#q').value * d.mg - $('#mg').value; $('#mgh').textContent = r > 0 ? `Throw away ${r} mg while the witness watches` : 'Nothing left over'; }; $('#mg').oninput = $('#q').oninput = h; } }
+  if (m === 'in') { $('#dt').textContent = `Receive ${d.name}`; $('#s1').innerHTML = `<div class="ui-field"><label class="ui-label" for="q">Came from the pharmacy</label><div class="ui-control" style="max-width:180px"><input class="ui-input ui-input--num" id="q" inputmode="numeric" autofocus><span class="ui-control__affix">${d.many || d.unit + 's'}</span></div><p class="ui-error" id="qe" hidden></p></div>`; }
+  if (m === 'fix') { $('#dt').textContent = 'Correct an entry'; $('#s1').innerHTML = `<p class="p">${esc(x.what)}, ${x.t}. The register says ${x.out || x.in}.</p><div class="ui-field"><label class="ui-label" for="q">It was really</label><div class="ui-control" style="max-width:180px"><input class="ui-input ui-input--num" id="q" inputmode="numeric" autofocus><span class="ui-control__affix">${d.many || d.unit + 's'}</span></div><p class="ui-error" id="qe" hidden></p></div>`; }
+  if (m === 'sign') { $('#dt').textContent = 'Sign as witness'; draft = { x, line: x }; two(); $('#later').hidden = true; } ui.open('dlg', by); }
+function two() { step = 2; const after = mode === 'sign' ? draft.x.bal : draft.line.bal; $('#s1').hidden = true; $('#s2').hidden = false; $('#later').hidden = mode === 'sign'; $('#go').textContent = 'Sign the entry';
+  $('#s2').innerHTML = `<p class="left"><b>${esc(draft.line.what)}</b><br>${draft.line.in ? `${amt(cur, draft.line.in)} in` : `${amt(cur, draft.line.out)} out`}, signed by ${ME}</p><div class="ui-field"><label class="ui-label" for="c">Count what is in the cabinet now</label><div class="ui-control" style="max-width:180px"><input class="ui-input ui-input--num" id="c" inputmode="numeric"><span class="ui-control__affix">${cur.many || cur.unit + 's'}</span></div><p class="ui-error" id="ce" role="alert" hidden></p></div>${witness()}`; $('#c').focus(); draft.after = after; }
+$('#f').onsubmit = (e) => { e.preventDefault(); const d = cur;
+  if (step === 1) { const q = +$('#q').value, b = bal(d), x = draft.x, sign = mode === 'fix' ? (x.out ? x.out - q : q - x.in) : mode === 'in' ? q : -q, bad = !Number.isInteger(q) || $('#q').value.trim() === '' || q < (mode === 'fix' ? 0 : 1) ? 'Write a whole number' : b + sign < 0 ? `Only ${b} in the cabinet` : mode === 'fix' && !sign ? 'That is the same as before' : ''; $('#qe').hidden = !bad; $('#qe').textContent = bad; if (bad) return $('#q').focus();
+    const mg = $('#mg') ? q * d.mg - $('#mg').value : 0; if (mg < 0) { $('#mgh').textContent = `${amt(d, q)} hold only ${q * d.mg} mg`; return $('#mg').focus(); }
+    draft.line = L('28 Dec, 2:10 pm', mode === 'give' ? (PATIENTS[d.id] || [['Margaret Hollis, bed 12']])[$('[name="p"]:checked').value][0] + (mg ? `. Gave ${$('#mg').value} mg, threw away ${mg} mg` : '') : mode === 'in' ? 'From the pharmacy' : `Correction of ${x.t}: it was ${q}`, sign < 0 ? -sign : 0, b + sign, ME, '', sign > 0 ? sign : 0); return two(); }
+  const c = $('#c').value.trim(); if (+c !== draft.after || c === '') { $('#ce').hidden = false; $('#ce').textContent = c === '' ? 'Count first, together' : `It should be ${draft.after}. Count again, or close this and report a difference.`; return $('#c').focus(); } $('#ce').hidden = true;
+  const w = signed(); if (!w) return; save(w); };
+function save(w) { const l = draft.line; l.b = w; if (mode !== 'sign') { BOOK[cur.id].unshift(l); if (mode === 'fix') draft.x.fixed = true; } ui.close('dlg'); draw(); ui.toast(w ? `Signed by you and ${w}. ${amt(cur, l.bal)} left` : 'Saved. It counts once a witness has signed', { kind: w ? 'good' : 'warn' }); }
+$('#later').onclick = () => save('');
+$('#give').onclick = (e) => openD('give', e.currentTarget); $('#in').onclick = (e) => openD('in', e.currentTarget);
+$('#rows').onclick = (e) => { const f = e.target.closest('[data-fix]'), s = e.target.closest('[data-sign]'); if (f) openD('fix', f, BOOK[cur.id][f.dataset.fix]); if (s) openD('sign', s, BOOK[cur.id][s.dataset.sign]); };
+const go = (id) => { cur = DRUGS.find((d) => d.id === id); draw(); }; $('#list').onclick = (e) => { const b = e.target.closest('[data-id]'); if (b) { go(b.dataset.id); $(`#list [data-id="${cur.id}"]`).focus(); } }; $('#pick').onchange = (e) => go(e.target.value);
+draw(); addEventListener('load', () => { if (ui.state === 'giving-a-dose') openD('give', $('#give')); if (ui.state === 'witness-signs') { openD('give', $('#give')); $('#f').requestSubmit(); } if (ui.state === 'correcting') openD('fix', $('[data-fix="4"]'), BOOK.oxy[4]); });
+</script>
+</body>
+</html>

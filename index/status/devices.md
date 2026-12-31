@@ -478,7 +478,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Interview or form on a shared touch screen `interview-or-form-on-a-shared-touch-screen` | layout | 21 | built | `surveys` | 1 of 1 | Bigger targets and auto reset for public devices |
 | Intruder alarm keypad `intruder-alarm-keypad` | screen | 21 | mapped |  | 0 of 0 | Code, set, zones open, chime |
 | Key plays jump `key-plays-jump` | component | 21 | built | `video-pages` | 1 of 1 | Marks goals on the timeline so you can jump to them |
-| Leak or smoke alert `leak-or-smoke-alert` | screen | 21 | mapped |  | 0 of 0 | Where, how bad, silence, call |
+| Leak or smoke alert `leak-or-smoke-alert` | screen | 21 | built | `smart-home-devices` | 1 of 1 | Where, how bad, silence, call |
 | LED status language `led-status-language` | component | 21 | mapped |  | 0 of 4 | Colour and rhythm mean state |
 | Live sports hub on TV `live-sports-hub-on-tv` | screen | 21 | mapped |  | 0 of 0 | Games on now, soon and finished, with where to watch |
 | Login by badge at panel `login-by-badge-at-panel` | component | 21 | reviewed | `sign-in-on-panel` | 0 of 0 | Tap badge to unlock rights, auto sign-out |
@@ -515,7 +515,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Car health by plug `car-health-by-plug` | screen | 20 | mapped |  | 0 of 0 | Fault codes in plain words with urgency |
 | Conference room display mode `conference-room-display-mode` | screen | 20 | mapped |  | 0 of 0 | Tells guests how to show their screen |
 | Crash detected countdown `crash-detected` | screen | 20 | mapped |  | 0 of 2 | Asks if all right, then calls help |
-| Delay start `delay-start` | component | 20 | mapped |  | 0 of 2 | Start later or be ready at a time |
+| Delay start `delay-start` | component | 20 | built | `smart-home-devices` | 2 of 2 | Start later or be ready at a time |
 | Drive-through menu board `drive-through-menu-board` | screen | 20 | mapped |  | 0 of 0 | Menu, your order as you speak |
 | Edit rights to a file prompt `edit-rights-to-a-file-prompt` | component | 20 | built | `local-file-access` | 3 of 3 | The browser asks if a page may change a file |
 | Endless aisle kiosk `endless-aisle-kiosk` | page | 20 | mapped |  | 0 of 0 | Find sizes not on shelf and ship |
@@ -550,8 +550,8 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Watch setup by camera pairing `watch-setup-by-camera-pairing` | flow | 20 | mapped |  | 0 of 3 | Phone scans a pattern or code on the watch to pair |
 | Watch tile states `watch-tile-states` | screen | 20 | mapped |  | 0 of 0 | What a tile shows with no data, no sign-in or no permission |
 | Window ornament (orbiter) `window-ornament` | component | 20 | mapped |  | 0 of 6 | Controls that float at a window's edge, slightly forward |
-| Air quality monitor `air-quality-monitor` | screen | 19 | mapped |  | 0 of 0 | One word and colour for the air, with what is wrong and what to do |
-| Appliance status in an app `appliance-status-in-an-app` | screen | 19 | mapped |  | 0 of 2 | Program, time left, start later |
+| Air quality monitor `air-quality-monitor` | screen | 19 | built | `smart-home-devices` | 1 of 1 | One word and colour for the air, with what is wrong and what to do |
+| Appliance status in an app `appliance-status-in-an-app` | screen | 19 | built | `smart-home-devices` | 2 of 2 | Program, time left, start later |
 | AR step by step work guide `ar-step-by-step-work-guide` | flow | 19 | mapped |  | 0 of 0 | Arrows on the machine, next by voice |
 | Auto-start workout prompt `auto-start-workout-prompt` | component | 19 | built | `workout-tracking` | 1 of 1 | Asks to record an activity it has already noticed |
 | Automatic parking flow `automatic-parking-flow` | flow | 19 | mapped |  | 0 of 0 | Find a space, confirm, watch progress and take over |

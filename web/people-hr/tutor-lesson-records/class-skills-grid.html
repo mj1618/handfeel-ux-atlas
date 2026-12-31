@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class skills grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 1240px; margin: 0 auto; }
+.wrap { overflow-x: auto; margin: -4px; padding: 4px; } table { width: 100%; border-collapse: collapse; } th, td { padding: 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+thead th { vertical-align: bottom; } thead .ui-btn { width: 100%; height: auto; min-height: 52px; padding: 6px 4px; white-space: normal; line-height: 18px; font-size: var(--fs-13); align-items: end; justify-content: center; text-align: center; }
+tbody th { min-width: 150px; padding-right: 12px; } tbody th b { font-weight: 600; } tbody th small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.cell { display: grid; place-items: center; width: 100%; height: 52px; border: 0; border-left: 1px solid var(--line); background: none; color: inherit; cursor: pointer; } .cell:hover { background: var(--wash-1); } .cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .cell:disabled { cursor: default; background: none; }
+.m { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line-field); display: grid; place-items: center; color: var(--on-primary); } .m .ui-icon { display: none; } [data-v="1"] .m { background: linear-gradient(to right, var(--primary) 50%, transparent 50%); border-color: var(--primary); } [data-v="2"] .m { background: var(--primary); border-color: var(--primary); } [data-v="2"] .m .ui-icon { display: block; } .cell:disabled .m { border-style: dashed; }
+td.end { width: 132px; padding-left: 16px; border-left: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--fs-13); } .key li { display: flex; align-items: center; gap: 8px; } .key .m { width: 18px; height: 18px; }
+.phone { display: none; }
+@media (max-width: 859px) { .wrap, .key { display: none; } .phone { display: grid; gap: 16px; } .pick { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 8px; align-items: center; text-align: center; } .pick h2 { margin: 0; font-size: var(--fs-20); line-height: 26px; font-weight: 600; } .pick p { margin: 0; color: var(--text-muted); font-size: var(--fs-13); } .pick .ui-btn { width: 44px; height: 44px; } .kids { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .kids > li { display: grid; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--line); } .kids .r { display: flex; justify-content: space-between; gap: 12px; } .kids b { font-weight: 600; } .kids .ui-segment { display: flex; } .kids .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Swimming level 3</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="wrap"><table id="t"></table></div>
+  <ul class="key" id="key"><li data-v="0"><span class="m"></span>Not yet</li><li data-v="1"><span class="m"></span>Nearly</li><li data-v="2"><span class="m"><i data-ui-icon="check sm"></i></span>Can do it</li></ul>
+  <section class="phone" id="phone"></section>
+  <p class="ui-small ui-muted" style="margin:0">Example levels, not an official swimming scheme.</p>
+</main>
+<div class="ui-menu" id="col" popover></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const SK = ['Front glide, 5\u00a0m', 'Back glide, 5\u00a0m', 'Front kick, 15\u00a0m', 'Back kick, 10\u00a0m', 'Front crawl, 10\u00a0m', 'Backstroke, 10\u00a0m', 'Tread water, 30\u00a0s', 'Jump in and turn'], WORD = ['Not yet', 'Nearly', 'Can do it'];
+const START = () => [['Ines Moreau', '22221202'], ['Theo Lindqvist', '22100000'], ['Aisha Okafor', '22222212'], ['Constantin Papadopoulos-Whitlock', '22210100'], ['Ravi Menon', '22222222'], ['Lucia Ferraro', '21210000']].map(([name, v], i) => ({ id: 's' + i, name, v: [...v].map(Number), away: i === 5 }));
+let K, sk, pos = [0, 4]; const n = (k) => k.v.filter((x) => x === 2).length, first = (k) => k.name.split(' ')[0];
+const end = (k) => n(k) === SK.length ? `<button class="ui-btn ui-btn--sm" data-up="${k.id}">Move up<span class="ui-sr"> ${k.name}</span></button>` : `${n(k)} of ${SK.length}`;
+const label = (k, i) => `${k.name}, ${SK[i]}: ${WORD[k.v[i]]}`;
+function draw() {
+  $('#lead').textContent = `Wednesday 4:30 pm, ${K.length} ${K.length === 1 ? 'child' : 'children'}`; $('#key').hidden = !K.length; $('.phone').hidden = !K.length;
+  if (!K.length) { $('#t').innerHTML = ''; $('.wrap').style.display = 'block'; if (!$('.wrap .ui-empty')) $('.wrap').insertAdjacentHTML('beforeend', '<div class="ui-empty"><h3>Nobody is in this class yet</h3><p>Children you add to the class stand here with their skills.</p></div>'); return; } $('.wrap').style.display = ''; $('.wrap .ui-empty')?.remove();
+  $('#t').innerHTML = `<thead><tr><th><span class="ui-sr">Child</span></th>${SK.map((s, i) => `<th scope="col"><button class="ui-btn ui-btn--ghost" data-ui-menu="col" data-c="${i}">${s}</button></th>`).join('')}<th><span class="ui-sr">Skills done</span></th></tr></thead><tbody>${K.map((k, r) => `<tr><th scope="row"><b>${k.name}</b>${k.away ? '<small>Away today</small>' : ''}</th>${k.v.map((v, c) => `<td><button class="cell" data-v="${v}" data-r="${r}" data-k="${c}" tabindex="${r === pos[0] && c === pos[1] ? 0 : -1}" ${k.away ? 'disabled' : ''} aria-label="${label(k, c)}"><span class="m">${ui.icon('check', 'sm')}</span></button></td>`).join('')}<td class="end" id="n${k.id}">${end(k)}</td></tr>`).join('')}</tbody>`; phone();
+}
+function phone() {
+  $('#phone').innerHTML = `<div class="pick"><button class="ui-btn ui-btn--icon" data-sk="-1" aria-label="Skill before">${ui.icon('chevron-left')}</button><div aria-live="polite"><h2>${SK[sk]}</h2><p>Skill ${sk + 1} of ${SK.length}</p></div><button class="ui-btn ui-btn--icon" data-sk="1" aria-label="Next skill">${ui.icon('chevron-right')}</button></div><ul class="kids">${K.map((k, r) => `<li><div class="r"><b>${k.name}</b><span class="ui-small ui-muted ui-num" id="p${k.id}">${k.away ? 'Away today' : end(k)}</span></div>${k.away ? '' : `<span class="ui-segment" role="group" aria-label="${k.name}" data-r="${r}">${WORD.map((w, v) => `<button aria-pressed="${k.v[sk] === v}" data-value="${v}">${w}</button>`).join('')}</span>`}</li>`).join('')}</ul>`;
+}
+function set(r, c, v) { const k = K[r]; k.v[c] = v; const b = $(`.cell[data-r="${r}"][data-k="${c}"]`); b.dataset.v = v; b.setAttribute('aria-label', label(k, c)); $('#n' + k.id).innerHTML = end(k); const p = $('#p' + k.id); if (p) p.innerHTML = end(k); }
+const go = (r, c) => { const b = $(`.cell[data-r="${r}"][data-k="${c}"]`); if (!b || b.disabled) return; $(`.cell[tabindex="0"]`)?.setAttribute('tabindex', -1); b.tabIndex = 0; b.focus(); pos = [r, c]; };
+document.addEventListener('click', (e) => { const h = e.target.closest('[data-c]'); if (h) { const c = +h.dataset.c; $('#col').innerHTML = `<div class="ui-menu__label">Everybody here</div>${[2, 1, 0].map((v) => `<button class="ui-menu__item" data-all="${c}" data-to="${v}"><span>${WORD[v]}</span></button>`).join('')}`; } }, true);
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.matches('.cell')) { const r = +b.dataset.r, c = +b.dataset.k; set(r, c, (K[r].v[c] + 1) % 3); go(r, c); ui.say(WORD[K[r].v[c]]); phone(); }
+  if (b.dataset.all) { const w = JSON.stringify(K), c = +b.dataset.all; K.forEach((k, r) => { if (!k.away) set(r, c, +b.dataset.to); }); phone(); ui.toast(`${SK[c]}: ${WORD[b.dataset.to].toLowerCase()}, for ${K.filter((k) => !k.away).length} children`, { action: 'Undo', onAction: () => { K = JSON.parse(w); draw(); } }); }
+  if (b.dataset.sk) { sk = (sk + +b.dataset.sk + SK.length) % SK.length; phone(); $(`[data-sk="${b.dataset.sk}"]`).focus(); }
+  if (b.dataset.up) { const w = JSON.stringify(K), k = K.find((x) => x.id === b.dataset.up); K = K.filter((x) => x !== k); pos = [0, 4]; draw(); ui.settle($('main')); ui.toast(`${k.name} passed level 3 and moves to level 4`, { action: 'Undo', ms: 10000, onAction: () => { K = JSON.parse(w); draw(); } }); }
+});
+$('#phone').addEventListener('ui:change', (e) => { const s = e.target.closest('[data-r]'); if (s) set(+s.dataset.r, sk, +e.detail.value); });
+$('#t').addEventListener('keydown', (e) => { const b = e.target.closest('.cell'); if (!b) return; let r = +b.dataset.r, c = +b.dataset.k; const d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key]; if (d) { e.preventDefault(); do { r += d[0]; c += d[1]; } while (K[r]?.away); go(r, c); } if (/^[123]$/.test(e.key)) { set(r, c, e.key - 1); phone(); ui.say(WORD[e.key - 1]); } });
+document.addEventListener('ui:state', () => { K = START(); sk = 4; const s = ui.state; if (s === 'nobody-yet') K = []; if (s === 'first-lesson') K.forEach((k) => { k.v = k.v.map(() => 0); k.away = false; }); draw(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ways to close a retirement gap</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; } .ans { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; text-wrap: balance; } .lead { margin-top: 6px; max-width: 64ch; } .what { margin-bottom: 4px; }
+.sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--sp-5) var(--sp-10); } .setlab { display: flex; justify-content: space-between; gap: var(--sp-3); } .setlab output { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .foot p { flex: 1 1 200px; min-width: 0; } .foot p:empty { display: none; } .foot p:last-child { flex-basis: 100%; }
+@media (max-width: 640px) { .page { gap: var(--sp-5); } .ans { font-size: 26px; line-height: 32px; } .sets { gap: var(--sp-2); } }
+.page { max-width: 760px; } .bar { position: relative; height: 28px; margin-top: 30px; border-radius: var(--r-sm); background: repeating-linear-gradient(135deg, var(--bad) 0 1.5px, transparent 1.5px 7px), color-mix(in oklab, var(--bad) 8%, var(--surface)); } .bar i { position: absolute; inset: 0 auto 0 0; border-radius: var(--r-sm) 0 0 var(--r-sm); background: var(--primary); transition: width var(--dur-3) var(--ease-out); } .bar.is-full i { background: var(--good); border-radius: var(--r-sm); } .bar span { position: absolute; font-size: var(--fs-13); line-height: 18px; white-space: nowrap; } .bar .e { bottom: 100%; margin-bottom: 4px; } .bar .u { top: 100%; margin-top: 4px; color: var(--text-muted); }
+.ways { list-style: none; margin: 12px 0 0; padding: 0; } .ways li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-5); align-items: center; padding: 14px 0; border-top: 1px solid var(--line); } .ways p { font-size: var(--fs-13); color: var(--text-muted); } .step { display: inline-grid; grid-template-columns: auto 72px auto; align-items: center; } .step output { text-align: center; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .ways .alone { grid-column: 1 / -1; justify-self: start; } .ways h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .ways li { padding: 10px 0; } .step { grid-template-columns: auto 60px auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+<header><p class="ui-muted what">Retirement check</p><h1 class="ans" id="ans" aria-live="polite"></h1><p class="lead" id="sub"></p></header>
+<div class="bar" id="bar" role="img"><i></i><span class="e" id="be"></span><span class="u" style="left:0" id="b0"></span><span class="u" style="right:0">95</span></div>
+<section style="margin-top:20px"><h2 id="wh">Close the gap</h2><ul class="ways" id="ways"></ul></section>
+<div class="foot"><button class="ui-btn ui-btn--primary" id="save" hidden>Use this plan</button><button class="ui-btn" id="undo" hidden>Start again</button><p class="ui-small ui-muted" id="was"></p><p class="ui-small ui-muted">Example figures in today's money, not financial advice.</p></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const m = n => ui.money(Math.round(n)).replace(/\.00$/, ''), big = n => m(Math.round(n / 1000) * 1000), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+/* the plan: money per month, in today's money; growth is after inflation */
+const PLAN = { age: 46, pot: 120000, pay: 750, stop: 63, spend: 4200, state: 1900, stateAge: 67, work: 600, workAge: 65, up: .04, down: .03, until: 95 };
+/* one future, year by year: what is left, what comes in, what is missing */
+function run(p, opt = {}) {
+  let pot = p.pot, out = null; const rows = [], ev = opt.events || [];
+  for (let a = p.age; a <= 100; a++) {
+    const r = opt.growth ? opt.growth(a) : a < p.stop ? p.up : p.down, extra = ev.reduce((s, e) => s + (e.once ? (e.age === a ? e.amt : 0) : a >= e.age && a < e.age + e.years ? e.amt * 12 : 0), 0);
+    const row = { age: a, pot, working: a < p.stop, state: a >= p.stateAge ? p.state : 0, work: a >= p.workAge ? p.work : 0, draw: 0, short: 0 };
+    if (row.working) { pot = pot * (1 + r) + p.pay * 12 + extra; if (pot < 0) { row.short = -pot / 12; pot = 0; } }
+    else { const fixed = row.state + row.work, want = (p.spend - fixed) * 12 - extra, take = Math.min(want, pot); row.draw = clamp(take / 12, 0, p.spend); row.short = Math.max(0, (want - take) / 12); pot = Math.max(0, pot - take) * (1 + r); }
+    if (row.short > 1 && out === null) out = a; rows.push(row);
+  }
+  return { rows, out, lasts: out === null || out > p.until, at: a => rows[a - p.age] };
+}
+/* the smallest or largest value of one setting with which the money lasts */
+function solve(p, key, lo, hi, step, up, opt) { const list = []; for (let v = lo; v <= hi + 1e-9; v += step) list.push(v); if (!up) list.reverse(); return list.find(v => run({ ...p, [key]: v }, opt).lasts); }
+let saved = { ...PLAN, late: 0 }, plan = { ...saved };
+const WAYS = [['stop', 'Stop work later', 1, 60, 72, v => 'at ' + v, v => `Stop at ${v}`, 1], ['pay', 'Pay in more', 50, 0, 4000, m, v => `Pay in ${m(v)}`, 1], ['spend', 'Spend less in retirement', 50, 1500, 8000, m, v => `Spend ${m(v)}`, 0], ['late', 'Work a little after you stop', 1, 0, 10, v => v ? v + (v > 1 ? ' years' : ' year') : 'no', v => `Earn for ${v} year${v > 1 ? 's' : ''}`, 1]];
+const NOTE = { stop: v => `Now ${v}`, pay: v => `Now ${m(v)} a month`, spend: v => `Now ${m(v)} a month`, late: () => 'Two days a week, about $1,500 a month' };
+const ev = p => ({ events: p.late ? [{ age: p.stop, years: p.late, amt: 1500 }] : [] }), res = p => run(p, ev(p)), need = (p, w) => { for (let i = 0, v = p[w[0]]; i < 90; i++, v += w[7] ? w[2] : -w[2]) { if (v < w[3] || v > w[4]) return null; if (res({ ...p, [w[0]]: v }).lasts) return v; } return null; };
+$('#ways').innerHTML = WAYS.map(w => `<li data-k="${w[0]}"><div><h3 id="h-${w[0]}">${w[1]}</h3><p id="n-${w[0]}"></p></div><div class="step" role="group" aria-labelledby="h-${w[0]}"><button class="ui-btn ui-btn--icon" data-d="-1" aria-label="Less: ${w[1].toLowerCase()}">${ui.icon('minus')}</button><output id="v-${w[0]}" aria-live="polite"></output><button class="ui-btn ui-btn--icon" data-d="1" aria-label="More: ${w[1].toLowerCase()}">${ui.icon('plus')}</button></div><button class="ui-btn ui-btn--sm alone" data-all></button></li>`).join('');
+function live() {
+  const r = res(plan), last = r.lasts ? 95 : r.out, gap = 95 - last, was = res(saved), from = 60, pc = v => (v - from) / (95 - from) * 100;
+  $('#ans').textContent = r.lasts ? 'Your money lasts to 95' : `Your money runs out ${gap} year${gap > 1 ? 's' : ''} too early`; $('#sub').textContent = r.lasts ? (was.lasts ? 'Nothing to change. Check again in a year.' : 'The gap is closed. Use this plan, or try another mix.') : `It is gone when you are ${last}. Plan for 95.`;
+  $('#bar i').style.width = pc(clamp(last, from, 95)) + '%'; $('#bar').classList.toggle('is-full', r.lasts); $('#bar').setAttribute('aria-label', `Money lasts to ${last} of 95`); $('#b0').textContent = from; const e = $('#be'); e.textContent = r.lasts ? '' : `Gone at ${last}`; e.style.cssText = last > 72 ? `right:${100 - pc(last)}%` : `left:${pc(last)}%`;
+  for (const w of WAYS) { const k = w[0], li = $(`[data-k=${k}]`), b = $('[data-all]', li), n = r.lasts ? null : need(plan, w); $('#v-' + k).textContent = w[5](plan[k]); const t = plan[k] === saved[k] || k === 'late' ? NOTE[k](saved[k]) : k === 'stop' ? `Was ${saved[k]}` : `Was ${m(saved[k])} a month`; if ($('#n-' + k).textContent !== t) $('#n-' + k).textContent = t; $('[data-d="-1"]', li).setAttribute('aria-disabled', plan[k] <= w[3]); $('[data-d="1"]', li).setAttribute('aria-disabled', plan[k] >= w[4]); b.hidden = r.lasts; b.disabled = n === null; b.dataset.v = n ?? ''; b.textContent = n === null ? 'Not enough alone' : `${w[6](n)} closes the gap`; }
+  const ch = WAYS.filter(w => plan[w[0]] !== saved[w[0]]); $('#save').hidden = !ch.length || !r.lasts; $('#undo').hidden = !ch.length;
+}
+$('#ways').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.getAttribute('aria-disabled') === 'true') return; const li = b.closest('li'), w = WAYS.find(x => x[0] === li.dataset.k); if (b.dataset.d) plan[w[0]] = clamp(plan[w[0]] + b.dataset.d * w[2], w[3], w[4]); else { plan[w[0]] = +b.dataset.v; } live(); if (b.hidden) $('[data-d="1"]', li).focus(); });
+$('#undo').onclick = () => { plan = { ...saved }; live(); $('#ways button').focus(); }; $('#save').onclick = () => { const o = saved; saved = { ...plan }; live(); $('#ways button').focus(); ui.toast('This is your plan now', { kind: 'good', action: 'Undo', onAction() { saved = o; plan = { ...o }; live(); } }); };
+if (ui.state === 'a-bit-of-each') Object.assign(plan, { stop: 64, pay: 850, spend: 4100 }); if (ui.state === 'gap-closed') plan.stop = 65; if (ui.state === 'no-gap') { saved = { ...saved, stop: 66 }; plan = { ...saved }; } if (ui.state === 'large-gap') { saved = { ...saved, pot: 20000, pay: 200, spend: 5000 }; plan = { ...saved }; }
+live();
+</script>
+</body>
+</html>

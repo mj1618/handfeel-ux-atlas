@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career interest test, one task per screen</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } [hidden] { display: none !important; } [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 880px; margin-inline: auto; } .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; text-wrap: balance; } .lead { margin-top: 8px; max-width: 60ch; } .bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--sp-3); } .bar > :last-child { justify-self: end; } .bar > :first-child { justify-self: start; } .bar .ui-progress { grid-column: 1 / -1; } .bar p { font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .big { font-size: 26px; line-height: 32px; } }
+.page { min-height: min(100vh, 720px); grid-template-rows: auto 1fr; display: grid; } .ask { align-self: center; text-align: center; padding-bottom: 48px; } .ask .big { font-size: 40px; line-height: 48px; min-height: 96px; display: grid; place-items: center; margin-block: 12px 28px; } .ans { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-3); } .ans button { display: grid; justify-items: center; gap: 10px; padding: 18px 8px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-raised); color: var(--text); font: inherit; font-weight: var(--fw-medium); cursor: pointer; } .ans button:hover { border-color: var(--text); background: linear-gradient(var(--wash-1), var(--wash-1)) var(--surface); } .ans button[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)) var(--surface); } .ans svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ans .d { fill: currentColor; stroke: none; }
+.res { display: grid; gap: var(--sp-6); align-content: start; padding-top: var(--sp-8); } .kinds { display: grid; gap: var(--sp-4); margin: 0; } .kinds div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px var(--sp-4); align-items: center; } .kinds dd { margin: 0; height: 14px; background: var(--surface-2); border-radius: 2px; } .kinds i { display: block; height: 100%; border-radius: 2px; background: var(--text-muted); } .kinds .top i { background: var(--primary); } .kinds .top dt { font-weight: var(--fw-strong); }
+@media (max-width: 640px) { .page { min-height: min(100vh, 844px); } .ask { padding: 0; align-self: stretch; display: flex; flex-direction: column; } .ask .big { font-size: 30px; line-height: 38px; flex: 1; margin-block: 8px; min-height: 120px; } .ans { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .ans button { grid-template-columns: 32px 1fr; justify-items: start; align-items: center; padding: 10px 16px; min-height: 52px; } .ans svg { width: 28px; height: 28px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+<div class="bar" id="bar"><button class="ui-btn ui-btn--ghost" id="back"><i data-ui-icon="arrow-left"></i>Back</button><p id="pos" aria-live="polite"></p><button class="ui-btn ui-btn--ghost" id="later">Finish later</button><progress class="ui-progress" id="prog" max="30" aria-label="Tasks answered"></progress></div>
+<section class="ask" id="ask"><p class="ui-muted" id="q">Would you like to do this at work?</p><h1 class="big" id="task" tabindex="-1"></h1><div class="ans" id="ans" role="group" aria-labelledby="q task"></div></section>
+<section class="res" id="stop" hidden><div><h1 class="big" tabindex="-1">Your answers are kept</h1><p class="lead" id="stopt"></p></div><div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Continue</button></div></section>
+<section class="res" id="res" hidden><div><p class="ui-muted">Your result</p><h1 class="big" id="rh" tabindex="-1"></h1><p class="lead" id="rl"></p></div><dl class="kinds" id="kinds"></dl><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--lg" id="jobs">See jobs that fit</button><button class="ui-btn ui-btn--lg" id="change">Change an answer</button></div></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+/* six kinds of work, five tasks each */
+const TYPES = { R: ['Practical', 'Working with tools, machines and your hands'], I: ['Investigating', 'Finding out how and why things work'], A: ['Creative', 'Making things that did not exist before'], S: ['Helping', 'Teaching, caring for and advising people'], E: ['Leading', 'Selling, deciding and running things'], C: ['Organising', 'Keeping figures, files and plans in order'] };
+const TASKS = { R: ['Repair a bicycle', 'Drive a delivery truck', 'Build a wooden shelf', 'Set up machines in a factory', 'Plant and look after trees'], I: ['Find out why a machine keeps failing', 'Test water samples in a lab', 'Study what makes people buy', 'Write a computer program', 'Read about a new medicine'], A: ['Design a poster for a concert', 'Write a short story', 'Take photos for a magazine', 'Choose colours for a new shop', 'Play music for an audience'], S: ['Teach somebody to read', 'Look after a patient at home', 'Coach a youth team', 'Help a family find a flat', 'Show a new colleague the job'], E: ['Sell a new product to a shop', 'Lead a team of ten', 'Start your own business', 'Agree a price with a supplier', 'Speak at a large meeting'], C: ['Check invoices for mistakes', 'Plan the shifts for next week', 'Keep the stock list up to date', 'Sort and file contracts', 'Work out a monthly budget'] };
+const KEYS = Object.keys(TYPES);
+const face = m => `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><circle class="d" cx="14.5" cy="16.5" r="1.9"/><circle class="d" cx="25.5" cy="16.5" r="1.9"/><path d="${m}"/></svg>`;
+const SAY = [['Hate it', 'M12 29q8-10 16 0M10.5 10.500l5.500 2.500M29.500 10.500l-5.500 2.500'], ['Dislike it', 'M14.500 27q5.500-3 11 0'], ['Not sure', 'M14 26h12'], ['Like it', 'M13.5 24.500q6.500 5 13 0'], ['Love it', 'M12 23q8 11 16 0z']];
+/* one of each kind in turn, never two of a kind after each other */
+const LIST = [0, 1, 2, 3, 4].flatMap(i => KEYS.map(k => ({ k, t: TASKS[k][i] }))); let at = 0, ans = [], busy = false;
+$('#ans').innerHTML = SAY.map((s, i) => `<button type="button" data-v="${i}" aria-pressed="false">${face(s[1])}<span>${s[0]}</span></button>`).join('');
+const view = id => { for (const x of ['ask', 'stop', 'res']) $('#' + x).hidden = x !== id; $('#bar').hidden = id !== 'ask'; };
+function draw(focus) { view('ask'); $('#task').textContent = LIST[at].t; $('#pos').textContent = `${at + 1} of ${LIST.length}`; $('#prog').value = ans.filter(a => a !== undefined).length; $('#back').style.visibility = at ? '' : 'hidden'; $$('#ans button').forEach((b, i) => b.setAttribute('aria-pressed', ans[at] === i)); if (focus) $('#task').focus({ preventScroll: true }); }
+function say(v) { if (busy || $('#ask').hidden) return; busy = true; ans[at] = v; $$('#ans button').forEach((b, i) => b.setAttribute('aria-pressed', i === v)); setTimeout(() => { busy = false; const open = LIST.findIndex((_, i) => ans[i] === undefined); if (open < 0) return result(); at = at + 1 < LIST.length && at < open ? at + 1 : open; draw(true); }, 220); }
+$('#ans').onclick = e => { const b = e.target.closest('button'); if (b) say(+b.dataset.v); }; $('#back').onclick = () => { if (at && !busy) { at--; draw(true); } };
+document.addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || $('#ask').hidden) return; if (/^[1-5]$/.test(e.key)) say(+e.key - 1); else if (e.key === 'ArrowLeft') $('#back').click(); });
+$('#later').onclick = () => { const n = ans.filter(a => a !== undefined).length; view('stop'); $('#stopt').textContent = n ? `${n} of ${LIST.length} done. About ${Math.max(1, Math.round((LIST.length - n) / 8))} minute${LIST.length - n > 11 ? 's' : ''} to go.` : 'Nothing answered yet. It takes about 4 minutes.'; $('#go').focus(); }; $('#go').onclick = () => draw(true); $('#change').onclick = () => { at = LIST.length - 1; draw(true); };
+function result() { const sum = KEYS.map(k => [k, LIST.reduce((s, x, i) => s + (x.k === k ? ans[i] : 0), 0)]).sort((a, b) => b[1] - a[1]), flat = sum[0][1] - sum[5][1] < 4, low = sum[0][1] < 9; view('res'); $('#rh').textContent = flat ? 'No kind of work stands out' : `You like ${TYPES[sum[0][0]][0].toLowerCase()} and ${TYPES[sum[1][0]][0].toLowerCase()} work`; $('#rl').textContent = flat ? (low ? 'You liked few of these tasks. Look at jobs by subject instead, or change some answers.' : 'You like many things. Choose by place, hours or people instead.') : `${TYPES[sum[0][0]][1]}. ${TYPES[sum[1][0]][1]}.`;
+  $('#kinds').innerHTML = sum.map((s, i) => `<div class="${i < 2 && !flat ? 'top' : ''}"><dt>${TYPES[s[0]][0]}</dt><dd role="img" aria-label="${s[1]} of 20 points"><i style="width:${s[1] * 5}%"></i></dd></div>`).join(''); $('#rh').focus({ preventScroll: true }); scrollTo(0, 0); }
+$('#jobs').onclick = () => ui.toast('Opens the list of jobs for these two kinds of work');
+const DONE = LIST.map((x, i) => Math.min(4, { R: 1, I: 2, A: 1, S: 4, E: 2, C: 3 }[x.k] - (i % 5 === 2 ? 1 : 0) + (i % 7 === 3 ? 1 : 0)));
+const s = ui.state; if (s === 'halfway') { ans = DONE.slice(0, 14); at = 14; } if (s === 'finish-later') { ans = DONE.slice(0, 14); at = 14; } if (s === 'long-task') { LIST[0].t = 'Explain to customers on the phone why their delivery is late and what happens next'; }
+if (s === 'result') { ans = DONE; result(); } else if (s === 'nothing-stands-out') { ans = LIST.map((_, i) => 3 - (i % 11 === 0)); result(); } else draw(); if (s === 'finish-later') $('#later').click();
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ports and connecting lines</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { margin: 0; }
+.app { height: 100%; min-height: 520px; display: flex; flex-direction: column; background: var(--surface); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); min-height: 52px; }
+.kinds { display: flex; gap: var(--sp-5); margin: 0 auto 0 0; padding: 0; list-style: none; font-weight: var(--fw-medium); } .kinds li { display: flex; align-items: center; gap: 7px; } .kinds svg { width: 16px; height: 16px; fill: var(--k); stroke: var(--k); stroke-width: 2.5; }
+#view { flex: 1; min-height: 0; } .node { font-size: var(--fs-14); } .node__head { min-height: 40px; } .node__body { color: var(--text-muted); padding: 0 14px 12px; } .node__body:empty { padding: 0 0 4px; }
+.tag { position: absolute; z-index: 1; transform: translate(-50%, -50%); display: flex; align-items: center; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--k); min-height: 28px; font-size: var(--fs-13); } .tag button { border: 0; background: none; color: var(--text); font: inherit; min-height: 26px; padding: 0 11px; border-radius: 13px; cursor: pointer; white-space: nowrap; display: grid; place-items: center; }
+.tag button:hover { background: var(--wash-1); } .tag button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; } .tag.is-on { z-index: 4; border-width: 2px; } .tag.is-on .x { padding: 0 8px; border-left: 1px solid var(--line); border-radius: 0 13px 13px 0; } .tag .x { display: none; } .tag.is-on .x { display: grid; } .tag input { width: 130px; height: 28px; border: 0; background: none; color: var(--text); font: inherit; padding: 0 11px; border-radius: 14px; }
+.tag--bare:not(.is-on) { border-color: transparent; background: none; } .tag--bare:not(.is-on) button { width: 26px; padding: 0; color: transparent; } .tag--bare:not(.is-on):hover, .tag--bare:not(.is-on):focus-within { background: var(--surface); border-color: var(--k); } .tag--bare:not(.is-on) button:is(:hover, :focus-visible) { color: var(--text); }
+.now { position: absolute; z-index: 7; left: 50%; bottom: var(--sp-4); transform: translateX(-50%); margin: 0; padding: 9px 9px 9px 16px; border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); font-weight: var(--fw-medium); display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100% - 32px); } .now button { color: inherit; border: 1px solid currentColor; background: none; border-radius: var(--r-md); min-height: 32px; padding: 0 10px; font: inherit; cursor: pointer; }
+.why { position: fixed; z-index: 30; pointer-events: none; max-width: 230px; padding: 7px 11px; border-radius: var(--r-md); background: var(--bad); color: var(--surface); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+.tag input:focus { outline: none; }
+@media (max-width: 640px) { .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; } .kinds { gap: var(--sp-4); } .now { bottom: 72px; } }
+@media (pointer: coarse) { .tag { min-height: 40px; border-radius: 20px; } .tag button { min-height: 38px; padding: 0 14px; } .tag.is-on .x { padding: 0 13px; } }
+.view { position: relative; overflow: hidden; touch-action: none; background-color: var(--bg); background-image: radial-gradient(circle, color-mix(in oklab, var(--line-press) 60%, var(--bg)) 1px, transparent 1.2px); cursor: grab; }
+.view.is-pan { cursor: grabbing; } .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; } .wires { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+.wire { fill: none; stroke: var(--k); stroke-width: 2.5; pointer-events: none; } .wire.is-on { stroke-width: 4; } .wire.is-new { stroke-dasharray: 7 5; } .hit { fill: none; stroke: transparent; stroke-width: 18; cursor: pointer; pointer-events: stroke; } .hit:hover + .wire { stroke-width: 4; } .is-dim { stroke: var(--line); }
+.node { position: absolute; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); font-size: var(--fs-13); user-select: none; } .node:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.node.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .node__head { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; font-weight: var(--fw-strong); cursor: grab; } .node__head > span:first-of-type { flex: 1; min-width: 0; }
+.node__body { display: grid; gap: 8px; padding: 0 10px 10px; } .pin { position: relative; display: flex; align-items: center; min-height: 28px; padding: 0 14px; color: var(--text-muted); } .pin--out { justify-content: flex-end; } .pin b { color: var(--text); font-weight: var(--fw-medium); }
+.port { position: absolute; top: 50%; width: 28px; height: 28px; margin: -14px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: crosshair; touch-action: none; z-index: 2; border-radius: 50%; } .pin--in .port { left: 0; } .pin--out .port { right: 0; }
+.port svg { width: 16px; height: 16px; overflow: visible; fill: var(--surface); stroke: var(--k); stroke-width: 2.5; transition: transform .12s; } .port.is-used svg { fill: var(--k); } .port:hover svg { transform: scale(1.25); } .port:focus-visible { outline: 2px solid var(--accent); }
+.is-linking .port.is-fit svg { transform: scale(1.4); } .is-linking .port.is-fit { background: color-mix(in oklab, var(--k) 24%, var(--surface)); } .is-linking .port.is-no svg { stroke: var(--line-press); fill: var(--surface-2); } .is-linking .port.is-from svg { transform: scale(1.4); fill: var(--k); }
+[data-kind=Picture] { --k: var(--c1); } [data-kind=Text] { --k: var(--c2); } [data-kind=Number] { --k: var(--c3); } [data-kind=Model] { --k: var(--c5); }
+.zoom { position: absolute; left: var(--sp-4); bottom: var(--sp-4); z-index: 6; background: var(--surface); border-radius: var(--r-md); }
+@media (pointer: coarse) { .port { width: 44px; height: 44px; margin: -22px; } }
+@media (prefers-reduced-motion: reduce) { .port svg { transition: none; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <h1 class="ui-sr">Ports and connecting lines</h1>
+  <header class="bar"><ul class="kinds" id="kinds" aria-label="Kinds"></ul>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-key="mod+z" data-ui-tip="Undo"><i data-ui-icon="undo"></i></button>
+    <span class="ui-segment" id="shape" role="group" aria-label="Shape of the lines"><button aria-pressed="true" data-value="curved">Curved</button><button aria-pressed="false" data-value="stepped">Stepped</button><button aria-pressed="false" data-value="straight">Straight</button></span></header>
+  <div class="view" id="view" aria-label="Boxes and lines"></div>
+</main>
+<div class="ui-menu" id="more" popover></div>
+<div class="why" id="why" hidden></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+// Kinds have a colour and a shape, so colour is never the only sign
+const SHAPE = { Picture: '<circle cx="8" cy="8" r="6"/>', Text: '<rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/>', Number: '<path d="M8 1l7 7-7 7-7-7z"/>', Model: '<path d="M8 1.5l7 12.5h-14z"/>' };
+const mark = k => `<svg viewBox="0 0 16 16" aria-hidden="true">${SHAPE[k]}</svg>`;
+// Boxes, ports and lines. o.kinds(node) gives { title, ins: [[id, kind, label]], outs: [...] }, o.body(node) the inside
+function graph(view, o) {
+  view.innerHTML = '<div class="world"><svg class="wires" aria-hidden="true"></svg></div>'; const world = view.firstChild, wires = world.firstChild;
+  let nodes = [], edges = [], cam = { x: 0, y: 0, k: 1 }, on = [], edge = null, link = null, n = 1; const past = [], next = [];
+  const G = { view, world, get nodes() { return nodes; }, get edges() { return edges; }, get cam() { return cam; }, get on() { return on; }, get edge() { return edge; }, get linking() { return link; } };
+  const el = id => world.querySelector(`.node[data-n="${id}"]`), node = id => nodes.find(x => x.id === id);
+  const port = (id, p, side) => world.querySelector(`.port[data-n="${id}"][data-p="${p}"][data-side="${side}"]`);
+  const spot = b => { const r = b.getBoundingClientRect(), v = view.getBoundingClientRect(); return [(r.left + r.width / 2 - v.left - cam.x) / cam.k, (r.top + r.height / 2 - v.top - cam.y) / cam.k]; };
+  const path = ([a, b], [c, d]) => { const shape = o.shape || 'curved'; if (shape === 'straight') return `M${a} ${b}L${c} ${d}`; if (shape === 'stepped') { if (c > a + 24) { const m = (a + c) / 2; return `M${a} ${b}H${m}V${d}H${c}`; } const m = (b + d) / 2; return `M${a} ${b}h16V${m}H${c - 16}V${d}h16`; } const q = Math.max(36, Math.abs(c - a) / 2); return `M${a} ${b}C${a + q} ${b} ${c - q} ${d} ${c} ${d}`; };
+  const at = w => { const e = edges.find(x => x.id === w); return [spot(port(e.a, e.ap, 'out')), spot(port(e.b, e.bp, 'in'))]; };
+  G.el = el; G.node = node; G.port = port; G.middle = id => { const p = wires.querySelector(`[data-w="${id}"]`), m = p.getPointAtLength(p.getTotalLength() / 2); return [m.x, m.y]; };
+  const lines = () => { wires.innerHTML = edges.map(e => { const [a, b] = at(e.id), d = path(a, b); return `<g data-kind="${port(e.a, e.ap, 'out').dataset.kind}"><path class="hit" data-w="${e.id}" d="${d}"/><path class="wire${edge === e.id ? ' is-on' : ''}${link ? ' is-dim' : ''}" d="${d}"/></g>`; }).join('') + (link && link.to ? `<g data-kind="${link.kind}"><path class="wire is-new" d="${link.side === 'out' ? path(link.at, link.to) : path(link.to, link.at)}"/></g>` : ''); o.lines && o.lines(G); };
+  const pins = (nd, side) => o.kinds(nd)[side === 'in' ? 'ins' : 'outs'].map(([p, kind, label]) => { const used = edges.filter(e => side === 'in' ? e.b === nd.id && e.bp === p : e.a === nd.id && e.ap === p); return `<div class="pin pin--${side}"><button class="port${used.length ? ' is-used' : ''}" data-n="${nd.id}" data-p="${p}" data-side="${side}" data-kind="${kind}" aria-label="${side === 'in' ? 'Input' : 'Output'} ${label}, ${kind.toLowerCase()}, of ${ui.escape(o.kinds(nd).title)}. ${used.length ? 'Joined to ' + used.map(e => o.kinds(node(side === 'in' ? e.a : e.b)).title).join(', ') : 'Free'}">${mark(kind)}</button><span>${label}</span></div>`; }).join('');
+  const box = nd => { const k = o.kinds(nd); return `<section class="node ${o.cls ? o.cls(nd) : ''}${on.includes(nd.id) ? ' is-on' : ''}" data-n="${nd.id}" tabindex="0" aria-label="${ui.escape(k.title)}" style="left:${nd.x}px;top:${nd.y}px;width:${nd.w || 200}px"><div class="node__head"><span class="ui-truncate">${ui.escape(k.title)}</span>${o.head ? o.head(nd) : ''}</div>${pins(nd, 'out')}${pins(nd, 'in')}<div class="node__body">${o.body ? o.body(nd) : ''}</div></section>`; };
+  G.draw = () => { const f = document.activeElement, key = f && world.contains(f) ? f.classList.contains('node') ? `.node[data-n="${f.dataset.n}"]` : f.classList.contains('port') ? `.port[data-n="${f.dataset.n}"][data-p="${f.dataset.p}"][data-side="${f.dataset.side}"]` : null : null; world.querySelectorAll('.node').forEach(x => x.remove()); world.insertAdjacentHTML('beforeend', nodes.map(box).join('')); lines(); if (key) world.querySelector(key)?.focus({ preventScroll: true }); o.drawn && o.drawn(G); };
+  G.lines = lines;
+  const snap = () => JSON.stringify([nodes, edges]);
+  G.keep = () => { past.push(snap()); next.length = 0; if (past.length > 60) past.shift(); };
+  const back = (a, b) => { if (!a.length) return; b.push(snap()); [nodes, edges] = JSON.parse(a.pop()); on = on.filter(node); edge = null; G.draw(); o.changed && o.changed(G); };
+  G.undo = () => back(past, next); G.redo = () => back(next, past); G.canUndo = () => past.length; G.canRedo = () => next.length;
+  G.set = (a, b) => { nodes = a; edges = b.map(e => ({ id: 'e' + n++, a: e[0], ap: e[1], b: e[2], bp: e[3], label: e[4] })); on = []; edge = null; G.draw(); };
+  G.choose = (ids, more) => { on = more ? (on.includes(ids[0]) ? on.filter(i => i !== ids[0]) : [...on, ...ids]) : ids; edge = null; world.querySelectorAll('.node').forEach(x => x.classList.toggle('is-on', on.includes(x.dataset.n))); lines(); o.chosen && o.chosen(G); };
+  G.pickEdge = id => { edge = id; on = []; world.querySelectorAll('.node').forEach(x => x.classList.remove('is-on')); lines(); o.chosen && o.chosen(G); };
+  G.cut = id => { G.keep(); edges = edges.filter(e => e.id !== id); edge = null; G.draw(); o.changed && o.changed(G); };
+  G.remove = ids => { G.keep(); nodes = nodes.filter(x => !ids.includes(x.id)); edges = edges.filter(e => !ids.includes(e.a) && !ids.includes(e.b)); on = []; G.draw(); o.chosen && o.chosen(G); o.changed && o.changed(G); };
+  G.add = (nd, keep = true) => { if (keep) G.keep(); nd.id = nd.id || nd.type + n++; nodes.push(nd); on = [nd.id]; edge = null; G.draw(); o.chosen && o.chosen(G); o.changed && o.changed(G); return nd; };
+  // Why two ports do not fit, or '' when they do
+  const loops = (a, b) => a === b || edges.some(e => e.a === b && loops(a, e.b));
+  G.why = (f, p) => { const t = p.dataset; if (t.side === f.side) return f.side === 'out' ? 'Lines run from the right side of a box to the left side of another.' : 'This end goes to an output, on the right side of a box.'; if (t.n === f.n) return 'A box cannot feed itself.'; if (t.kind !== f.kind) return `This input takes a ${(f.side === 'out' ? t.kind : f.kind).toLowerCase()}, not a ${(f.side === 'out' ? f.kind : t.kind).toLowerCase()}.`; if (loops(...(f.side === 'out' ? [f.n, t.n] : [t.n, f.n]))) return 'That would make the boxes wait for each other.'; return ''; };
+  G.join = (f, t, keep = true) => { const [a, b] = f.side === 'out' ? [f, t] : [t, f]; if (keep) G.keep(); const old = edges.find(e => e.b === b.n && e.bp === b.p); edges = edges.filter(e => e !== old); const e = { id: 'e' + n++, a: a.n, ap: a.p, b: b.n, bp: b.p }; edges.push(e); G.draw(); ui.say(`Joined ${o.kinds(node(a.n)).title} to ${o.kinds(node(b.n)).title}`); o.changed && o.changed(G); o.joined && o.joined(G, e, old); return e; };
+  G.arm = p => { const d = p.dataset; link = { n: d.n, p: d.p, side: d.side, kind: d.kind, at: spot(p) }; view.classList.add('is-linking'); world.querySelectorAll('.port').forEach(q => { q.classList.toggle('is-fit', q !== p && !G.why(link, q)); q.classList.toggle('is-no', q !== p && !!G.why(link, q)); q.classList.toggle('is-from', q === p); }); lines(); o.arm && o.arm(G, link); };
+  G.disarm = () => { link = null; view.classList.remove('is-linking'); world.querySelectorAll('.port').forEach(q => q.classList.remove('is-fit', 'is-no', 'is-from')); lines(); o.arm && o.arm(G, null); };
+  const tryJoin = p => { const why = G.why(link, p); if (why) { ui.toast(why, { kind: 'warn', replace: true, ms: 4000 }); return false; } const f = link; G.disarm(); G.join(f, p.dataset); return true; };
+  // Camera
+  const cams = () => { world.style.transform = `translate(${cam.x}px, ${cam.y}px) scale(${cam.k})`; view.style.backgroundSize = `${22 * cam.k}px ${22 * cam.k}px`; view.style.backgroundPosition = `${cam.x}px ${cam.y}px`; view.style.setProperty('--inv', 1 / cam.k); o.moved && o.moved(G); };
+  G.zoom = (f, cx = view.clientWidth / 2, cy = view.clientHeight / 2) => { const k = Math.min(1.5, Math.max(.35, cam.k * f)); cam = { x: cx - (cx - cam.x) * k / cam.k, y: cy - (cy - cam.y) * k / cam.k, k }; cams(); };
+  G.fit = (min = .35, to) => { const l = nodes.filter(x => !to || to.includes(x.id)); if (!l.length) { cam = { x: 0, y: 0, k: 1 }; return cams(); } const b = nodes.map(x => [x.x, x.y, x.x + el(x.id).offsetWidth, x.y + el(x.id).offsetHeight]), x0 = Math.min(...b.map(q => q[0])), y0 = Math.min(...b.map(q => q[1])), x1 = Math.max(...b.map(q => q[2])), y1 = Math.max(...b.map(q => q[3])), pad = o.pad || [28, 28, 28, 64], W = view.clientWidth - pad[1] * 2, H = view.clientHeight - pad[0] - pad[3]; let k = Math.min(1, W / (x1 - x0), H / (y1 - y0)); if (k >= min) cam = { k, x: (view.clientWidth - (x1 - x0) * k) / 2 - x0 * k, y: pad[0] + (H - (y1 - y0) * k) / 2 - y0 * k }; else { const c = to ? node(to[0]) : nodes[0], e = el(c.id); k = min; cam = { k, x: view.clientWidth / 2 - (c.x + e.offsetWidth / 2) * k, y: view.clientHeight / 2 - (c.y + e.offsetHeight / 2) * k }; } cams(); };
+  view.addEventListener('wheel', e => { if (e.target.closest('textarea') && document.activeElement === e.target) return; e.preventDefault(); const r = view.getBoundingClientRect(); if (e.ctrlKey || e.metaKey) G.zoom(Math.exp(-e.deltaY / 160), e.clientX - r.left, e.clientY - r.top); else { cam.x -= e.deltaX; cam.y -= e.deltaY; cams(); } }, { passive: false });
+  const fingers = new Map(); let swallow = false;
+  view.addEventListener('pointerdown', e => {
+    if (e.button || e.target.closest('input, textarea, select, .node button:not(.port), .zoom, [data-float]')) return; fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    const p = e.target.closest('.port'), nd = e.target.closest('.node'), w = e.target.closest('.hit'), x0 = e.clientX, y0 = e.clientY; let moved = false, pre = null, pairs = null, c0 = { ...cam }, gap = 0; swallow = false;
+    const go = ev => {
+      if (fingers.has(ev.pointerId)) fingers.set(ev.pointerId, [ev.clientX, ev.clientY]);
+      if (fingers.size > 1) { if (p) return; const [a, b] = [...fingers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap && ev.pointerId === e.pointerId) { const r = view.getBoundingClientRect(); G.zoom(d / gap, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); } gap = d; c0 = { ...cam }; return; }
+      if (ev.pointerId !== e.pointerId) return; const dx = ev.clientX - x0, dy = ev.clientY - y0;
+      if (!moved) { if (Math.hypot(dx, dy) < 5) return; moved = swallow = true; if (p) { const d = p.dataset, old = d.side === 'in' && edges.find(x => x.b === d.n && x.bp === d.p); if (old) { G.keep(); edges = edges.filter(x => x !== old); p.classList.remove('is-used'); G.arm(port(old.a, old.ap, 'out')); link.old = old; } else G.arm(p); } else if (nd) { if (!on.includes(nd.dataset.n)) G.choose([nd.dataset.n]); pre = snap(); pairs = on.map(i => [node(i), node(i).x, node(i).y]); o.drag && o.drag(G, true); } else view.classList.add('is-pan'); }
+      if (p) { const r = view.getBoundingClientRect(); link.to = [(ev.clientX - r.left - cam.x) / cam.k, (ev.clientY - r.top - cam.y) / cam.k]; lines(); }
+      else if (nd) { pairs.forEach(([q, x, y]) => { q.x = Math.round(x + dx / cam.k); q.y = Math.round(y + dy / cam.k); const s = el(q.id).style; s.left = q.x + 'px'; s.top = q.y + 'px'; }); lines(); }
+      else { cam = { ...cam, x: c0.x + dx, y: c0.y + dy }; cams(); }
+    };
+    const end = ev => {
+      fingers.delete(ev.pointerId); if (ev.pointerId !== e.pointerId) return; removeEventListener('pointermove', go); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); view.classList.remove('is-pan'); if (moved) setTimeout(() => { swallow = false; }, 0);
+      if (moved && p && link) { const u = document.elementFromPoint(ev.clientX, ev.clientY); let t = u && u.closest('.port'); const into = u && u.closest('.node'); if (!t && into) { const fit = [...into.querySelectorAll('.port')].filter(q => !G.why(link, q)); t = fit.length ? fit.find(q => !q.classList.contains('is-used')) || fit[0] : into.querySelector(`.port[data-side="${link.side === 'out' ? 'in' : 'out'}"]`); } const f = link, old = f.old; if (t && !G.why(f, t)) { G.disarm(); G.join(f, t.dataset, !old); } else if (t) { tryJoin(t); if (old) { edges.push(old); past.pop(); } G.disarm(); G.draw(); } else { const to = f.to; if (old) { G.disarm(); G.draw(); o.changed && o.changed(G); ui.toast('Line taken away', { action: 'Undo', onAction: G.undo }); } else if (o.dropped) o.dropped(G, f, to, ev); else G.disarm(); } }
+      else if (moved && nd) { if (pre !== snap()) { past.push(pre); next.length = 0; } o.drag && o.drag(G, false); o.changed && o.changed(G, true); }
+      else if (!moved && ev.type === 'pointerup' && !p) { if (link) G.disarm(); if (w) G.pickEdge(w.dataset.w); else if (nd) G.choose([nd.dataset.n], ev.shiftKey); else G.choose([]); }
+    };
+    addEventListener('pointermove', go); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  });
+  view.addEventListener('click', e => { const p = e.target.closest('.port'); if (!p) return; if (swallow) { swallow = false; return; } if (!link) { G.arm(p); if (!e.detail) world.querySelector('.port.is-fit')?.focus(); } else if (p.classList.contains('is-from')) G.disarm(); else { const f = link; if (tryJoin(p) && !e.detail) port(f.n, f.p, f.side)?.focus(); } });
+  view.addEventListener('keydown', e => { const t = e.target; if (t.matches('input, textarea, select')) return;
+    if (e.key === 'Escape') { if (link) { const f = link; G.disarm(); port(f.n, f.p, f.side)?.focus(); e.stopPropagation(); } else if (on.length || edge) G.choose([]); }
+    else if (t.classList.contains('node')) { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; const q = node(t.dataset.n); if (d) { e.preventDefault(); G.keep(); q.x += d[0] * 10; q.y += d[1] * 10; t.style.left = q.x + 'px'; t.style.top = q.y + 'px'; lines(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); G.choose([q.id], e.shiftKey); } else if ((e.key === 'Delete' || e.key === 'Backspace') && !o.noDelete) { e.preventDefault(); G.remove(on.includes(q.id) ? on : [q.id]); } } });
+  addEventListener('keydown', e => { if ((e.key === 'Delete' || e.key === 'Backspace') && edge && !e.target.matches('input, textarea, select')) G.cut(edge); });
+  view.addEventListener('scroll', () => { view.scrollLeft = view.scrollTop = 0; });
+  view.addEventListener('focusin', e => { const q = e.target.closest('.node'); if (!q || !e.target.matches(':focus-visible')) return; const r = q.getBoundingClientRect(), v = view.getBoundingClientRect(); let dx = 0, dy = 0; if (r.right > v.right) dx = v.right - r.right - 20; if (r.left + dx < v.left) dx = v.left - r.left + 20; if (r.bottom > v.bottom) dy = v.bottom - r.bottom - 20; if (r.top + dy < v.top) dy = v.top - r.top + 20; if (dx || dy) { cam.x += dx; cam.y += dy; cams(); } });
+  document.fonts?.ready.then(() => lines());
+  return G;
+}
+const zoomBar = G => { const z = document.createElement('span'); z.className = 'ui-btn-group zoom'; z.setAttribute('role', 'group'); z.setAttribute('aria-label', 'Zoom'); z.innerHTML = `<button class="ui-btn ui-btn--sm ui-btn--icon" aria-label="Smaller">${ui.icon('minus', 'sm')}</button><button class="ui-btn ui-btn--sm" id="fit">Fit</button><button class="ui-btn ui-btn--sm ui-btn--icon" aria-label="Larger">${ui.icon('plus', 'sm')}</button>`; const [a, f, b] = z.children; a.onclick = () => G.zoom(.8); b.onclick = () => G.zoom(1.25); f.onclick = () => G.fit(); G.view.append(z); };
+const T = {
+  photo: { title: 'Photo', ins: [], outs: [['pic', 'Picture', 'Picture']], body: 'desk-lamp.jpg' },
+  words: { title: 'Description', ins: [], outs: [['text', 'Text', 'Text']], body: 'On a desk, morning sun' },
+  size: { title: 'Width', ins: [], outs: [['num', 'Number', 'Number']], body: '1600 px' },
+  make: { title: 'Make a picture', ins: [['pic', 'Picture', 'Product'], ['text', 'Text', 'Description'], ['num', 'Number', 'Width']], outs: [['pic', 'Picture', 'Picture']] },
+  caption: { title: 'Write a caption', ins: [['pic', 'Picture', 'Picture']], outs: [['text', 'Text', 'Text']] },
+  post: { title: 'Post in the shop', ins: [['pic', 'Picture', 'Picture'], ['text', 'Text', 'Caption']], outs: [] },
+  large: { title: 'Make it larger', ins: [['pic', 'Picture', 'Picture'], ['num', 'Number', 'Width']], outs: [['pic', 'Picture', 'Picture']] },
+};
+$('kinds').innerHTML = ['Picture', 'Text', 'Number'].map(k => `<li data-kind="${k}">${mark(k)}${k}</li>`).join('');
+const A = k => (k === 'Picture' ? 'a picture' : k === 'Text' ? 'a text' : 'a number');
+let shape = ui.state === 'stepped' ? 'stepped' : 'curved', editing = false;
+const o = { get shape() { return shape; }, kinds: n => T[n.type], body: n => T[n.type].body || '', pad: innerWidth < 640 ? [20, 14, 0, 70] : [36, 40, 0, 80],
+  // A label sits in the middle of its line; the chosen line has a cross as well
+  lines(G) { if (editing) return; const f = document.activeElement?.closest?.('.tag')?.dataset.e, cross = document.activeElement?.classList.contains('x'); G.world.querySelectorAll('.tag').forEach(x => x.remove()); if (G.linking) return;
+    G.world.insertAdjacentHTML('beforeend', G.edges.map(e => { const [x, y] = G.middle(e.id), on = G.edge === e.id, a = T[G.node(e.a).type].title, b = T[G.node(e.b).type].title, k = G.port(e.a, e.ap, 'out').dataset.kind; return `<span class="tag${on ? ' is-on' : ''}${e.label || on ? '' : ' tag--bare'}" data-kind="${k}" data-e="${e.id}" data-float style="left:${x}px;top:${y}px"><button type="button" class="l" aria-label="Line from ${a} to ${b}${e.label ? ': ' + ui.escape(e.label) : ''}${on ? '. Change its label' : ''}">${e.label ? ui.escape(e.label) : on ? 'Add a label' : ui.icon('more', 'sm')}</button><button type="button" class="x" aria-label="Remove the line from ${a} to ${b}">${ui.icon('x', 'sm')}</button></span>`; }).join(''));
+    if (f) G.world.querySelector(`.tag[data-e="${f}"] .${cross ? 'x' : 'l'}`)?.focus({ preventScroll: true }); },
+  arm(G, l) { $('now')?.remove(); $('why').hidden = true; if (l) G.view.insertAdjacentHTML('beforeend', `<p class="now" id="now" role="status" data-float><span>${l.side === 'out' ? `Pick an input that takes ${A(l.kind)}` : `Pick an output that gives ${A(l.kind)}`}</span><button type="button">Cancel</button></p>`); },
+  joined(G, e, old) { G.pickEdge(e.id); if (old) ui.toast('An input takes one line. The new one took its place.', { action: 'Undo', onAction: G.undo }); },
+  dropped(G, f, to, ev) {
+    const list = Object.entries(T).filter(([, t]) => t[f.side === 'out' ? 'ins' : 'outs'].some(p => p[1] === f.kind));
+    $('more').innerHTML = `<div class="ui-menu__label">${f.side === 'out' ? 'Takes ' : 'Gives '}${A(f.kind)}</div>` + list.map(([k, t]) => `<button class="ui-menu__item" data-t="${k}"><span>${t.title}</span></button>`).join('');
+    $('more').onclick = e => { const t = e.target.closest('[data-t]')?.dataset.t; if (!t) return; ui.hide($('more')); G.disarm(); const s = f.side === 'out' ? 'ins' : 'outs', p = T[t][s].find(q => q[1] === f.kind); const nd = G.add({ type: t, x: Math.round(to[0] - (s === 'ins' ? 0 : 200)), y: Math.round(to[1] - 54) }); G.join(f, { n: nd.id, p: p[0], side: s === 'ins' ? 'in' : 'out' }, false); };
+    setTimeout(() => ui.show($('more'), G.view, { at: { x: ev.clientX, y: ev.clientY } }), 0);
+  },
+  chosen(G) { $('undo').disabled = !G.canUndo(); }, changed(G) { $('undo').disabled = !G.canUndo(); }, drawn(G) { $('undo').disabled = !G.canUndo(); } };
+const G = graph($('view'), o); zoomBar(G); window.G = G;
+Object.defineProperty(G, 'shape', { set(v) { shape = v; } });
+$('more').addEventListener('toggle', e => { if (e.newState === 'closed' && G.linking) G.disarm(); });
+$('view').addEventListener('click', e => {
+  if (e.target.closest('#now button')) return G.disarm(); const t = e.target.closest('.tag'); if (!t) return; const id = t.dataset.e;
+  if (e.target.closest('.x')) { G.cut(id); return ui.toast('Line removed', { action: 'Undo', onAction: G.undo }); }
+  if (G.edge !== id) return G.pickEdge(id);
+  const ed = G.edges.find(q => q.id === id); editing = true; t.innerHTML = `<input aria-label="Label of the line" maxlength="24" value="${ui.escape(ed.label || '')}">`; const i = t.firstChild; i.focus(); i.select();
+  const done = keep => { if (!editing) return; editing = false; const v = i.value.trim(); if (keep && v !== (ed.label || '')) { G.keep(); ed.label = v; o.changed(G); } G.lines(); G.world.querySelector(`.tag[data-e="${id}"] .l`)?.focus(); };
+  i.onkeydown = k => { if (k.key === 'Enter') done(true); if (k.key === 'Escape') { k.stopPropagation(); done(false); } }; i.onblur = () => done(true);
+});
+// While a line is being drawn, an input that does not fit says why
+addEventListener('pointermove', e => { const w = $('why'); if (!G.linking) return; const p = document.elementFromPoint(e.clientX, e.clientY)?.closest('.port'), t = p && !p.classList.contains('is-from') ? G.why(G.linking, p) : ''; w.hidden = !t; if (t) { w.textContent = t; w.style.left = Math.min(innerWidth - 240, e.clientX + 16) + 'px'; w.style.top = Math.min(innerHeight - 60, e.clientY + 16) + 'px'; } });
+$('shape').addEventListener('ui:change', e => { G.shape = e.detail.value; G.lines(); });
+$('undo').onclick = G.undo;
+const slim = innerWidth < 640, N = (slim ? [['photo', 0, 0], ['words', 0, 112], ['size', 0, 240], ['make', 180, 56], ['caption', 180, 346], ['post', 180, 480]] : [['photo', 0, 0], ['words', 0, 150], ['size', 0, 300], ['make', 310, 90], ['caption', 620, 270], ['post', 990, 70]]).map(([t, x, y]) => ({ id: t, type: t, x, y, w: slim ? 142 : 200 }));
+G.set(N, [['photo', 'pic', 'make', 'pic'], ['words', 'text', 'make', 'text'], ['make', 'pic', 'post', 'pic', 'Main picture'], ['make', 'pic', 'caption', 'pic']]);
+const start = () => { G.fit(slim ? .9 : .7, ['make']); if (ui.state === 'connecting' || ui.state === 'does-not-fit') { G.arm(G.port('size', 'num', 'out')); } else G.pickEdge(G.edges[2].id);
+  if (ui.state === 'does-not-fit') { const w = $('why'), p = G.port('make', 'text', 'in'), r = p.getBoundingClientRect(); w.hidden = false; w.textContent = G.why(G.linking, p); w.style.left = Math.min(innerWidth - 240, r.right + 6) + 'px'; w.style.top = r.bottom + 'px'; } };
+if (ui.state === 'stepped') document.querySelectorAll('#shape button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'stepped'));
+start();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Readings log sheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all options of this type ---- */
+  body { margin: 0; background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; } .bad { color: var(--bad); font-weight: var(--fw-medium); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .page { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); padding: var(--sp-6) var(--sp-8) var(--sp-8); max-width: 1280px; margin: 0 auto; box-sizing: border-box; } .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .top > .end { margin-left: auto; } .fine { color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; }
+  @media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-8); gap: var(--sp-4); } .h1 { font-size: 22px; line-height: 28px; } }
+  .lim { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .out { color: var(--bad); font-weight: var(--fw-strong); } button.ui-link { padding: 3px 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; overflow-wrap: anywhere; } .two { display: grid; min-width: 0; } .two small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+
+  /* ---- this option ---- */
+  .g { display: grid; } .r { display: grid; grid-template-columns: minmax(150px, 1.5fr) minmax(120px, 1fr) 90px 90px 170px 90px; align-items: center; min-height: 44px; border-top: 1px solid var(--line); } .r > * { padding: 0 var(--sp-3); } .r > :first-child { padding-left: 0; font-weight: var(--fw-medium); } .head { border: 0; min-height: 36px; font-size: var(--fs-13); color: var(--text-muted); } .head > :first-child { font-weight: var(--fw-regular); } .area { padding: var(--sp-4) 0 var(--sp-2); font-weight: var(--fw-strong); } .area:first-of-type { padding-top: var(--sp-2); } .v { text-align: right; font-variant-numeric: tabular-nums; } .now { background: var(--wash-1); align-self: stretch; display: grid; align-items: center; } .head .now { color: var(--text); font-weight: var(--fw-strong); text-align: right; border-radius: var(--r-md) var(--r-md) 0 0; }
+  .now input { width: 100%; box-sizing: border-box; height: 34px; padding: 0 10px; border: 1px solid var(--line-field); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: var(--fw-strong) var(--fs-16)/1 var(--font-ui); font-variant-numeric: tabular-nums; text-align: right; } .now input:focus { outline: 2px solid var(--accent); outline-offset: 0; } .r.is-out { padding-top: 6px; } .is-out .now input { border-color: var(--bad); color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+  .why { grid-column: 1 / -1; padding: var(--sp-3) !important; margin-bottom: var(--sp-3); border-radius: var(--r-md); background: color-mix(in oklab, var(--bad) 7%, var(--surface)); font-weight: var(--fw-regular) !important; display: grid; gap: var(--sp-2); } .why[hidden] { display: none; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .is-out .why.is-ok { background: var(--surface-2); } .foot { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line); background: var(--surface); } .foot p { flex: 1; min-width: 180px; } .dayn { display: flex; gap: 4px; align-items: center; }
+  @media (max-width: 760px) { .r { grid-template-columns: minmax(0, 1fr) 116px; padding: 6px 0; } .r > * { padding: 0; } .r .lim { grid-column: 1; font-size: var(--fs-13); } .r > .v { display: none; } .r > .now { grid-column: 2; grid-row: 1 / span 2; background: none; } .now input { height: 44px; } .head { display: none; } body:not(.is-past) .r .lim::after { content: attr(data-last); } .is-past .r { grid-template-columns: repeat(4, 1fr); } .is-past .r > :first-child { grid-column: 1 / 3; } .is-past .r .lim { grid-column: 3 / 5; text-align: right; } .is-past .r > .v { display: block; grid-row: 2; grid-column: auto; text-align: left; } .is-past .r:not(.head) > .v::before { content: attr(data-t); display: block; color: var(--text-muted); font-size: var(--fs-12); font-weight: var(--fw-regular); } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><h1 class="h1" id="h"></h1><div class="dayn end"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Day before"><i data-ui-icon="chevron-left sm"></i></button><button class="ui-btn ui-btn--icon" id="next" aria-label="Day after"><i data-ui-icon="chevron-right sm"></i></button></div></header>
+  <div class="g" id="g"></div>
+  <div class="foot" id="foot" data-ui-foot><p id="left" aria-live="polite"></p><button class="ui-btn ui-btn--primary" id="finish">Finish 2 pm round</button></div>
+  <p class="fine">Example limits, not official ones. Use the limits that apply to you.</p>
+</main>
+<script>
+/* ---- the same data in every option of this type ---- */
+const T = ui.date.today(), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// Quillfern Holiday Park: what is measured, with its limits. lo or hi null = no limit on that side
+const PT = [
+  { id: 'walk', area: 'Kitchen', name: 'Walk-in fridge', unit: '°C', lo: 1, hi: 5, d: 1, mid: 3.4, by: 'TH-04' }, { id: 'milk', area: 'Kitchen', name: 'Milk fridge', unit: '°C', lo: 1, hi: 5, d: 1, mid: 3.1, by: 'TH-04' }, { id: 'frz', area: 'Kitchen', name: 'Freezer', unit: '°C', lo: null, hi: -18, d: 0, mid: -20, by: 'TH-04' },
+  { id: 'cl', area: 'Pool', name: 'Free chlorine', unit: 'mg/L', lo: 1.5, hi: 3, d: 1, mid: 2.2, by: 'PT-01' }, { id: 'ph', area: 'Pool', name: 'pH', unit: '', lo: 7.2, hi: 7.6, d: 1, mid: 7.4, by: 'PT-01' }, { id: 'water', area: 'Pool', name: 'Water temperature', unit: '°C', lo: 27, hi: 30, d: 1, mid: 28.4, by: 'TH-05' },
+  { id: 'barn', area: 'Barn', name: 'Barn temperature', unit: '°C', lo: 8, hi: 22, d: 0, mid: 14, by: 'HY-02' }, { id: 'hum', area: 'Barn', name: 'Barn humidity', unit: '%', lo: 50, hi: 75, d: 0, mid: 63, by: 'HY-02' },
+  { id: 'boil', area: 'Boiler room', name: 'Boiler pressure', unit: 'bar', lo: 1, hi: 2, d: 1, mid: 1.5, by: 'PG-07' }];
+const pt = (id) => PT.find((p) => p.id === id), f = (p, v) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(p.d), u = (p) => p.unit ? ' ' + p.unit : '', val = (p, v) => f(p, v) + (p.unit === '%' ? '%' : u(p));
+const lu = (p) => p.lo === null ? `${val(p, p.hi)} or colder` : limits(p) + (p.unit === '%' ? '%' : u(p));
+const limits = (p) => p.lo === null ? `${f(p, p.hi)} or colder` : `${f(p, p.lo)} to ${f(p, p.hi)}`, off = (p, v) => p.hi !== null && v > p.hi ? v - p.hi : p.lo !== null && v < p.lo ? v - p.lo : 0;
+const wrong = (p, v) => { const o = off(p, v), n = Math.abs(o).toFixed(1).replace('.0', ''); return !o ? '' : `${n}${p.unit === '%' ? '%' : u(p)} ${/°C/.test(p.unit) ? o > 0 ? 'too warm' : 'too cold' : o > 0 ? 'too high' : 'too low'}`; };
+// reads 3,4 and 3.4, -18 and −18; a freezer value typed without its minus is taken as minus
+const read = (p, t) => { const s = t.trim().replace(',', '.').replace(/[−–]/g, '-'); if (!/^-?\d*\.?\d+$|^-?\d+\.$/.test(s)) return NaN; let v = parseFloat(s); if (p.id === 'frz' && v > 5) v = -v; return v; };
+// a slip of the finger: 34 for 3.4
+const slip = (p, v) => p.d && p.id !== 'frz' && v > p.hi * 2 && !off(p, v / 10) ? v / 10 : null;
+const FIX = { Kitchen: ['Door was open, now shut', 'Moved the food to another fridge', 'Threw the food away', 'Called the repair service'], Pool: ['Added what was missing and tested again', 'Closed the pool', 'Called the pool service'], Barn: ['Opened or closed the vents', 'Switched the heater on', 'Called the vet or the electrician'], 'Boiler room': ['Topped up the water', 'Switched the boiler off', 'Called the repair service'] };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, usual = (p) => { const w = p.lo === null ? 3 : (p.hi - p.lo); return +(p.mid + (rnd() - .5) * w * .5).toFixed(p.d); };
+const day = (d, y) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${y ? ' ' + d.getFullYear() : ''}`, wday = (d) => ui.date.DAYS[d.getDay()], n1 = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`, iso = ui.date.iso, add = ui.date.addDays;
+// what is measured with; every = months between calibrations
+const TOOLS = [
+  { id: 'PG-07', name: 'Boiler pressure gauge', at: 'Boiler room', every: 12, due: '2026-12-11', last: 'Passed', acc: '±0.05 bar' }, { id: 'TH-04', name: 'Kitchen probe thermometer', at: 'Kitchen', every: 6, due: '2026-12-28', last: 'Passed', acc: '±0.5 °C' }, { id: 'PT-01', name: 'Pool water tester', at: 'Pool plant room', every: 3, due: '2027-01-08', last: 'Passed after adjusting', acc: '±0.1 pH' }, { id: 'TH-05', name: 'Pool thermometer', at: 'Pool plant room', every: 12, due: '2027-01-19', last: 'Passed', acc: '±0.3 °C' },
+  { id: 'HY-02', name: 'Barn humidity meter', at: 'Barn', every: 12, due: '2027-03-02', last: 'Passed', acc: '±3%' }, { id: 'SC-03', name: 'Kitchen scales, 15 kg', at: 'Kitchen', every: 12, due: '2027-04-21', last: 'Passed', acc: '±5 g' }, { id: 'SC-06', name: 'Feed scales, 60 kg', at: 'Barn', every: 12, due: '2027-06-10', last: 'Passed after adjusting', acc: '±50 g' }, { id: 'TW-02', name: 'Torque wrench', at: 'Workshop', every: 12, due: '2027-09-14', last: 'Passed', acc: '±4%' }, { id: 'MM-01', name: 'Multimeter', at: 'Workshop', every: 24, due: '2028-02-03', last: 'Passed', acc: '±0.5%' }];
+const toDue = (t) => Math.round((ui.date.fromIso(t.due) - T) / 864e5);
+// the sticker that goes on the instrument
+const label = (id, name, on, due, by, bad) => `<div class="ui-paper stick ${bad ? 'is-bad' : ''}"><b>${bad ? 'Do not use' : 'Calibrated'}</b><span class="sid">${id}</span><span>${esc(name)}</span><dl>${bad ? `<div><dt>Failed</dt><dd>${on}</dd></div>` : `<div><dt>Done</dt><dd>${on}</dd></div><div><dt>Next due</dt><dd class="big">${due}</dd></div>`}<div><dt>By</dt><dd>${esc(by)}</dd></div></dl></div>`;
+
+/* ---- this option ---- */
+const TIMES = ['6 am', '10 am', '2 pm', '6 pm'], past = {}, now = {}, done = {}; let back = 0, finished = false;
+const old = (b) => past[b] ??= Object.fromEntries(PT.map((p) => [p.id, [0, 1, 2, 3].map((i) => b === 2 && p.id === 'walk' && i === 2 ? 6.8 : usual(p))]));
+function draw() {
+  const d = add(T, -back), vals = old(back), today = !back; $('#h').textContent = `${today ? 'Today' : back === 1 ? 'Yesterday' : wday(d)}, ${day(d)}`; document.body.classList.toggle('is-past', !today || finished); $('#next').disabled = today; $('#foot').hidden = !today || finished;
+  let area = ''; $('#g').innerHTML = `<div class="r head"><span>Reading</span><span>Limits</span>${TIMES.map((t, i) => `<span class="v ${today && !finished && i === 2 ? 'now' : ''}">${t}${today && !finished && i === 2 ? ', now' : ''}</span>`).join('')}</div>` + PT.map((p) => { const a = p.area !== area ? `<h2 class="area">${area = p.area}</h2>` : '';
+    const cell = (i) => today && i === 3 ? '<span data-t="6 pm" class="v lim">–</span>' : today && i === 2 && !finished ? `<span class="now"><input id="i-${p.id}" inputmode="${p.id === 'frz' ? 'text' : 'decimal'}" autocomplete="off" enterkeyhint="next" aria-label="${p.name}, limits ${lu(p)}" aria-describedby="w-${p.id}"></span>` : (() => { const v = today && i === 2 ? now[p.id] : vals[p.id][i]; return `<span data-t="${TIMES[i]}" class="v ${v !== undefined && off(p, v) ? 'out' : ''}">${v === undefined ? 'Skipped' : f(p, v)}</span>`; })();
+    return `${a}<div class="r" id="r-${p.id}"><span>${p.name}</span><span class="lim" data-last="${today ? `, was ${f(p, vals[p.id][1])}` : ''}">${lu(p)}</span>${[0, 1, 2, 3].map(cell).join('')}<div class="why" id="w-${p.id}" hidden></div></div>`; }).join('');
+  if (today && finished) PT.filter((p) => done[p.id]).forEach((p) => note(p)); if (back === 2) { const w = $('#w-walk'); w.hidden = false; w.className = 'why is-ok'; w.textContent = '2 pm: 6.8 °C. Door was open, now shut. Malik measured 4.1 °C at 2:40 pm.'; $('#r-walk').classList.add('is-out'); } if (today && !finished) { PT.forEach((p) => { if (now[p.id] !== undefined) { $(`#i-${p.id}`).value = f(p, now[p.id]); check(p, true); } }); left(); }
+}
+const note = (p) => { const w = $(`#w-${p.id}`); w.hidden = false; w.className = 'why is-ok'; $(`#r-${p.id}`).classList.add('is-out'); w.innerHTML = `<p>${val(p, now[p.id])}, ${wrong(p, now[p.id])}. <b>${esc(done[p.id])}.</b> Measure again at 2:40 pm.${finished ? '' : ` <button class="ui-link" data-again="${p.id}">Change</button>`}</p>`; };
+// runs when the field is left, never at every key
+function check(p, quiet) {
+  const i = $(`#i-${p.id}`), t = i.value, w = $(`#w-${p.id}`), row = $(`#r-${p.id}`), v = read(p, t); row.classList.remove('is-out'); i.removeAttribute('aria-invalid'); w.className = 'why'; w.hidden = true;
+  if (!t.trim()) { delete now[p.id]; delete done[p.id]; return left(); }
+  if (isNaN(v)) { delete now[p.id]; i.setAttribute('aria-invalid', true); row.classList.add('is-out'); w.hidden = false; w.innerHTML = `<p>Write only the number, such as ${f(p, p.mid)}</p>`; return left(); }
+  if (now[p.id] !== v) delete done[p.id]; now[p.id] = v; const s = slip(p, v); if (t !== f(p, v)) ui.write(i, f(p, v));
+  if (off(p, v)) { row.classList.add('is-out'); w.hidden = false; if (done[p.id]) note(p); else { i.setAttribute('aria-invalid', true); w.innerHTML = `<p><b class="out">${val(p, v)} is ${wrong(p, v)}.</b> ${s !== null ? 'A slip of the finger?' : 'What did you do?'}</p><div class="acts">${s !== null ? `<button class="ui-btn ui-btn--sm" data-slip="${p.id}">Change to ${f(p, s)}</button>` : ''}${FIX[p.area].map((x) => `<button class="ui-btn ui-btn--sm" data-fix="${p.id}">${x}</button>`).join('')}<button class="ui-btn ui-btn--sm" data-own="${p.id}">Something else</button></div>`; if (!quiet) ui.say(`${val(p, v)} is ${wrong(p, v)}. What did you do?`); } }
+  left();
+}
+function left() { const miss = PT.filter((p) => now[p.id] === undefined), open = PT.filter((p) => now[p.id] !== undefined && off(p, now[p.id]) && !done[p.id]); const txt = open.length ? `Say what you did about: ${open.map((p) => p.name.toLowerCase()).join(', ')}` : miss.length ? miss.length === PT.length ? 'Nothing written down yet' : `${miss.length} still to measure` : 'All 9 written down'; if ($('#left').textContent !== txt) $('#left').textContent = txt; }
+const g = $('#g'), of = (i) => pt(i.id.slice(2)); g.addEventListener('focusout', (e) => { if (e.target.matches('input[id^=i-]')) { const p = of(e.target), to = e.relatedTarget; to?.closest('.why') ? 0 : check(p); } });
+g.addEventListener('keydown', (e) => { const i = e.target; if (e.target.matches('.own input')) { if (e.key === 'Enter') $('button', e.target.closest('.own')).click(); return; } if (!i.matches('input[id^=i-]')) return; const all = $$('input[id^=i-]'), n = all.indexOf(i), go = { Enter: 1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!go) return; e.preventDefault(); const p = of(i); check(p); if (e.key === 'Enter' && now[p.id] !== undefined && off(p, now[p.id]) && !done[p.id]) return $(`#w-${p.id} button`)?.focus(); if (e.key === 'Enter' && i.getAttribute('aria-invalid')) return; (all[n + go] || (go > 0 ? $('#finish') : i)).focus(); });
+g.addEventListener('click', (e) => { const b = e.target.closest('[data-fix],[data-slip],[data-again],[data-own],[data-put]'); if (!b) return; const d = b.dataset, id = d.fix || d.slip || d.again || d.own || d.put, p = pt(id), i = $(`#i-${id}`), on = () => { const all = $$('input[id^=i-]'); (all[all.indexOf(i) + 1] || $('#finish')).focus(); };
+  if (d.slip) { ui.write(i, f(p, slip(p, now[id]))); check(p); on(); } if (d.fix) { done[id] = b.textContent; note(p); left(); i.removeAttribute('aria-invalid'); on(); } if (d.again) { delete done[id]; check(p); $(`#w-${id} button`).focus(); }
+  if (d.own) { b.closest('.acts').innerHTML = `<div class="ui-row own" style="flex:1;max-width:480px"><input class="ui-input" aria-label="What did you do?" placeholder="What did you do?" style="flex:1;min-width:0"><button class="ui-btn" data-put="${id}">Save</button></div>`; $(`#w-${id} input`).focus(); } if (d.put) { const t = $(`#w-${id} input`).value.trim().replace(/\.$/, ''); if (!t) return $(`#w-${id} input`).focus(); done[id] = t; note(p); left(); i.removeAttribute('aria-invalid'); on(); } });
+$('#finish').onclick = () => { PT.forEach((p) => { if ($(`#i-${p.id}`).value) check(p, true); }); const bad = PT.find((p) => $(`#i-${p.id}`).value && (now[p.id] === undefined || (off(p, now[p.id]) && !done[p.id]))), miss = PT.filter((p) => now[p.id] === undefined); if (bad) { ($(`#w-${bad.id} button`) || $(`#i-${bad.id}`)).focus(); return; } if (miss.length === PT.length) { $('#i-walk').focus(); return; }
+  const fin = () => { finished = true; draw(); $('#h').tabIndex = -1; $('#h').focus(); ui.toast(`2 pm round finished${miss.length ? `, ${miss.length} skipped` : ''}`, { kind: 'good', action: 'Undo', ms: 10000, onAction() { finished = false; draw(); } }); }; fin(); };
+$('#prev').onclick = () => { back++; draw(); }; $('#next').onclick = () => { back--; draw(); };
+document.addEventListener('ui:state', () => { const fill = (ids) => ids.forEach((id) => { const p = pt(id); now[id] = +(p.mid + (p.d ? .1 : 1)).toFixed(p.d); }), s = ui.state; if (s === 'default') { fill(['walk']); } if (s === 'out-of-limits') { now.walk = 3.6; now.milk = 7.4; } if (s === 'finished') { fill(PT.map((p) => p.id)); now.milk = 7.4; done.milk = 'Door was open, now shut'; finished = true; } if (s === 'day-before') back = 2; draw(); });
+</script>
+</body>
+</html>

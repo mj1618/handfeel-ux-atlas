@@ -73,3 +73,4 @@ The result stays at the top while the steps scroll under it.
 
 - [Compare two scenarios](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/scenario-comparison.md) in Checkers and calculators: Keep one case, change something in the other, and read the difference between them.
 - [Credit score gauge with what affects it](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/credit-score-gauge.md): A dial with your score and its name, beside the causes in order of how much they hurt.
+- Alternative to [Loan declined: what would help](https://mj1618.github.io/handfeel-ux-atlas/index/types/decision-letters/what-would-change-the-answer.md) in Decision letters and refusal notices: Choose a way, such as a smaller sum or a second person, and see at once if it becomes a yes.

@@ -75,3 +75,4 @@ Day tabs instead of the grid. Below: the weather of that day, when it ends, and 
 ## Also consider
 
 - [Sprinkler zones with run times](https://mj1618.github.io/handfeel-ux-atlas/index/types/garden-watering-and-plant-health/sprinkler-zone-list.md): The next watering on top, then each zone with its time, minutes and a Water now button.
+- Alternative to [Watering schedule by season](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care/watering-schedule-by-season.md) in Home upkeep and plant care: Two weeks of waterings under the forecast. Heat moves a dot, and a ring shows the usual day.

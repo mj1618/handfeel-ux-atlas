@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retirement forecast with a good and a bad case</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; } .ans { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; text-wrap: balance; } .lead { margin-top: 6px; max-width: 64ch; } .what { margin-bottom: 4px; }
+.sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--sp-5) var(--sp-10); } .setlab { display: flex; justify-content: space-between; gap: var(--sp-3); } .setlab output { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .foot p { flex: 1 1 200px; min-width: 0; } .foot p:empty { display: none; } .foot p:last-child { flex-basis: 100%; }
+@media (max-width: 640px) { .page { gap: var(--sp-5); } .ans { font-size: 26px; line-height: 32px; } .sets { gap: var(--sp-2); } }
+.plot { height: 280px; } .plot svg { display: block; width: 100%; height: 100%; overflow: visible; } .plot path { fill: none; } .plot text { font-size: var(--fs-13); fill: var(--text-muted); } .plot .b { fill: var(--text); font-weight: var(--fw-strong); } .plot .grid { stroke: var(--line); } .plot .base { stroke: var(--line-press); } .plot .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+@media (max-width: 640px) { .plot { height: 220px; } }
+.cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); } .cases .ui-choice { align-items: flex-start; } .cases .amt { display: block; font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .cases .u { font-size: var(--fs-13); font-weight: var(--fw-regular); }
+.plot { height: 240px; margin-top: 32px; } .plot path.c { stroke: var(--text-muted); stroke-width: 2; stroke-linejoin: round; } .plot path.c.is-on { stroke: var(--accent); stroke-width: 3.5; } .plot .g { fill: var(--text-muted); } .plot .g.is-on { fill: var(--accent); } .plot .band { fill: var(--wash-1); } .plot text.t { fill: var(--text); }
+@media (max-width: 640px) { .cases { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .cases .ui-choice { padding-block: 8px; } .cases .ui-choice__text { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; align-items: center; } .cases .ui-choice--card { align-items: center; } .cases .amt { font-size: 20px; line-height: 26px; } .plot { height: 200px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+<header><p class="ui-muted what">What you can spend in retirement</p><h1 class="ans" id="ans" aria-live="polite"></h1><p class="lead" id="sub"></p></header>
+<div class="cases" id="cases" role="radiogroup" aria-label="How markets do"></div>
+<section><h2 id="ph"></h2><div class="plot" id="plot" role="img"></div></section>
+<div class="sets" id="sets"></div>
+<div class="foot"><button class="ui-btn ui-btn--primary" id="save" hidden>Save this plan</button><button class="ui-btn" id="undo" hidden>Undo changes</button><p class="ui-small ui-muted" id="was"></p><p class="ui-small ui-muted">Example figures in today's money, not financial advice.</p></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const m = n => ui.money(Math.round(n)).replace(/\.00$/, ''), big = n => m(Math.round(n / 1000) * 1000), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+/* the plan: money per month, in today's money; growth is after inflation */
+const PLAN = { age: 46, pot: 120000, pay: 750, stop: 63, spend: 4200, state: 1900, stateAge: 67, work: 600, workAge: 65, up: .04, down: .03, until: 95 };
+/* one future, year by year: what is left, what comes in, what is missing */
+function run(p, opt = {}) {
+  let pot = p.pot, out = null; const rows = [], ev = opt.events || [];
+  for (let a = p.age; a <= 100; a++) {
+    const r = opt.growth ? opt.growth(a) : a < p.stop ? p.up : p.down, extra = ev.reduce((s, e) => s + (e.once ? (e.age === a ? e.amt : 0) : a >= e.age && a < e.age + e.years ? e.amt * 12 : 0), 0);
+    const row = { age: a, pot, working: a < p.stop, state: a >= p.stateAge ? p.state : 0, work: a >= p.workAge ? p.work : 0, draw: 0, short: 0 };
+    if (row.working) { pot = pot * (1 + r) + p.pay * 12 + extra; if (pot < 0) { row.short = -pot / 12; pot = 0; } }
+    else { const fixed = row.state + row.work, want = (p.spend - fixed) * 12 - extra, take = Math.min(want, pot); row.draw = clamp(take / 12, 0, p.spend); row.short = Math.max(0, (want - take) / 12); pot = Math.max(0, pot - take) * (1 + r); }
+    if (row.short > 1 && out === null) out = a; rows.push(row);
+  }
+  return { rows, out, lasts: out === null || out > p.until, at: a => rows[a - p.age] };
+}
+/* the smallest or largest value of one setting with which the money lasts */
+function solve(p, key, lo, hi, step, up, opt) { const list = []; for (let v = lo; v <= hi + 1e-9; v += step) list.push(v); if (!up) list.reverse(); return list.find(v => run({ ...p, [key]: v }, opt).lasts); }
+/* sliders for the plan: one row each, the value in the label */
+const SET = { stop: ['Stop work at', 60, 70, 1, v => v], pay: ['Pay in a month', 0, 2500, 50, m], spend: ['Spend a month', 2500, 6000, 50, m] };
+let saved = { ...PLAN }, plan = { ...PLAN };
+function controls(host, keys, live) {
+  host.innerHTML = keys.map(k => `<div class="ui-field"><label class="ui-label setlab" for="s-${k}"><span>${SET[k][0]}</span><output id="o-${k}"></output></label><input class="ui-range" type="range" id="s-${k}" min="${SET[k][1]}" max="${SET[k][2]}" step="${SET[k][3]}"></div>`).join('');
+  const show = () => { for (const k of keys) { const i = $('#s-' + k), t = String(SET[k][4](plan[k])); if (+i.value !== plan[k]) i.value = plan[k]; i.style.setProperty('--v', (plan[k] - SET[k][1]) / (SET[k][2] - SET[k][1]) * 100 + '%'); i.setAttribute('aria-valuetext', t); $('#o-' + k).textContent = t; } foot(keys); live(); };
+  for (const k of keys) $('#s-' + k).addEventListener('input', e => { plan[k] = +e.target.value; show(); });
+  $('#save').onclick = () => { const was = saved; saved = { ...plan }; show(); $('#s-' + keys[0]).focus(); ui.toast('Plan saved', { kind: 'good', action: 'Undo', onAction() { saved = was; plan = { ...was }; show(); } }); };
+  $('#undo').onclick = () => { plan = { ...saved }; show(); $('#s-' + keys[0]).focus(); };
+  return show;
+}
+function foot(keys) { const ch = keys.filter(k => plan[k] !== saved[k]); $('#save').hidden = $('#undo').hidden = !ch.length; const t = ch.length ? 'Saved plan: ' + ch.map(k => `${SET[k][0].toLowerCase()} ${SET[k][4](saved[k])}`).join(', ') : ''; if ($('#was').textContent !== t) $('#was').textContent = t; }
+/* a chart in real pixels, drawn again when its box changes */
+function plot(box, draw) { const go = () => { const W = box.clientWidth, H = box.clientHeight; if (W) box.innerHTML = draw(W, H); }; new ResizeObserver(go).observe(box); return go; }
+const niceTop = v => { const s = [100, 200, 300, 400, 500, 600, 800, 1000, 1200, 1500, 2000, 3000, 5000].find(x => x * 1000 >= v); return (s || 8000) * 1000; }, short = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(1).replace('.0', '') + 'm' : '$' + Math.round(v / 1000) + 'k';
+const CASES = [['bad', 'Bad markets', -.02], ['mid', 'Average markets', 0], ['good', 'Good markets', .02]]; let on = 'bad', R = {}; const A0 = 46, A1 = 95;
+$('#cases').innerHTML = CASES.map(c => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="c" value="${c[0]}" ${c[0] === on ? 'checked' : ''}><span class="ui-choice__text"><span>${c[1]}</span><span class="amt"><span id="a-${c[0]}"></span> <span class="u">a month</span></span></span></label>`).join('');
+const go = plot($('#plot'), (W, H) => { const h = H - 24, x = a => (a - A0) / (A1 - A0) * W, top = niceTop(Math.max(...R.good.rows.slice(0, 50).map(r => r.pot))), y = v => h - v / top * h, pts = r => r.rows.slice(0, 50).map(q => [x(q.age), y(q.pot)]), line = p => p.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(''), order = CASES.slice().sort((a, b) => (a[0] === on) - (b[0] === on));
+  return `<svg aria-hidden="true">${[1, .5].map(k => `<path class="grid" d="M0 ${y(top * k)}H${W}"/><text x="0" y="${y(top * k) - 6}">${short(top * k)}</text>`).join('')}<path d="${line(pts(R.good))}${line(pts(R.bad).reverse()).replace('M', 'L')}Z" style="fill:var(--wash-1)"/>${order.map(c => `<path class="c${c[0] === on ? ' is-on' : ''}" d="${line(pts(R[c[0]]))}"/>`).join('')}<path class="base" d="M0 ${h}H${W}"/>${CASES.filter(c => R[c[0]].out && R[c[0]].out <= A1).map(c => `<circle class="g${c[0] === on ? ' is-on' : ''}" cx="${x(R[c[0]].out)}" cy="${h}" r="6"/>`).join('')}${(() => { const c = CASES.find(k => k[0] === on), r = R[on], o = r.out && r.out <= A1; return `<text class="b halo" text-anchor="${o && W - x(r.out) > 110 ? 'start' : 'end'}" x="${o ? W - x(r.out) > 110 ? x(r.out) + 4 : W : W}" y="${o ? h - 14 : Math.min(h - 14, y(r.at(95).pot) + (r.at(95).pot > top * .8 ? 22 : -12))}">${o ? `Runs out at ${r.out}` : `${big(r.at(95).pot)} left at 95`}</text>`; })()}${[50, 60, 70, 80, 90].map(a => `<text x="${x(a)}" y="${H - 4}" text-anchor="middle">${a}</text>`).join('')}</svg>`; });
+function live() { const can = {}; for (const [k, , d] of CASES) { const p = { ...plan, up: plan.up + d, down: plan.down + d }; R[k] = run(p); can[k] = solve(p, 'spend', 1000, 12000, 50, 0) || 1000; $('#a-' + k).textContent = m(can[k]); }
+  $('#ans').textContent = `You can spend ${m(can.bad)} to ${m(can.good)} a month`; $('#sub').textContent = plan.spend <= can.bad ? `The ${m(plan.spend)} you plan lasts to 95 even in bad markets.` : plan.spend <= can.mid ? `The ${m(plan.spend)} you plan lasts to 95 in average markets, not in bad ones.` : plan.spend <= can.good ? `The ${m(plan.spend)} you plan only lasts to 95 if markets do well.` : `The ${m(plan.spend)} you plan does not last to 95 in any of these.`;
+  const w = CASES.find(c => c[0] === on); $('#ph').textContent = `Your savings if you spend ${m(plan.spend)}, in ${w[1].toLowerCase()}`; $('#plot').setAttribute('aria-label', CASES.map(c => `${c[1]}: ${R[c[0]].out && R[c[0]].out <= 95 ? 'runs out at ' + R[c[0]].out : 'lasts to 95'}`).join('. ')); go(); }
+$('#cases').addEventListener('change', e => { on = e.target.value; live(); });
+if (ui.state === 'safe-in-all') { saved = { ...PLAN, stop: 66, spend: 3400 }; plan = { ...saved }; } if (ui.state === 'fails-in-all') { saved = { ...PLAN, stop: 60, spend: 5500 }; plan = { ...saved }; } if (ui.state === 'good-markets') { on = 'good'; $('[value=good]').checked = true; }
+controls($('#sets'), ['stop', 'spend'], live)();
+</script>
+</body>
+</html>

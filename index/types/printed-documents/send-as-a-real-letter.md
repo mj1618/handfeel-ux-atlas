@@ -77,6 +77,7 @@ The first page, then the choices below it. Send with its price stays at the bott
 
 - phone: Photograph or choose a letter, check the address, pay and send from a sheet at the bottom.
 - desktop: A printer in the print dialog called “Send as a letter”, which opens this page.
+- Equivalent to [Decision letter page](https://mj1618.github.io/handfeel-ux-atlas/index/types/decision-letters/decision-letter-page.md) in Decision letters and refusal notices: A letter on screen: the decision as heading, then why, then what you can do and by when.
 
 ## Also consider
 

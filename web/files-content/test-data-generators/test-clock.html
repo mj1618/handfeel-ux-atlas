@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test clock</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } [hidden] { display: none !important; }
+main { max-width: 1080px; margin: 0 auto; padding: 40px 32px 48px; display: grid; gap: 32px; } main > * { min-width: 0; }
+.example { font-size: var(--fs-12); color: var(--text-muted); }
+@media (max-width: 860px) { main { padding: 20px 16px 32px; gap: 24px; } }
+main { max-width: 860px; gap: 28px; } .clock { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; justify-content: space-between; } .clock h1 { font-size: 36px; line-height: 44px; letter-spacing: -.02em; } .clock .who { color: var(--text-muted); } .moves { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border-block: 1px solid var(--line); padding: 16px 0; align-items: start; } .cust dt { color: var(--text-muted); font-size: var(--fs-13); } .cust dd { font-weight: 600; } .cust .ui-select { max-width: 200px; font-weight: 400; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; } .cols h2 { font-size: var(--fs-16); margin-bottom: 8px; } .ev { list-style: none; padding: 0; } .ev li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); } .ev time { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .ev .is-new { background: var(--wash-accent); margin: 0 -8px; padding-inline: 8px; } .ev b { font-weight: 600; } .ev small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .ev .is-bad b { color: var(--bad); } .none { color: var(--text-muted); padding: 10px 0; }
+@media (max-width: 640px) { .clock h1 { font-size: 30px; line-height: 38px; } .moves { width: 100%; } .moves .ui-btn--primary { flex: 1 1 100%; } .moves .ui-btn { flex: 1; } .cust { grid-template-columns: 1fr 1fr; } .cust div:last-child { grid-column: 1 / -1; } .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="clock"><div><p class="who">For Amelia Walker, a test customer, today is</p><h1 id="now" aria-live="polite"></h1></div><div class="moves"><button class="ui-btn ui-btn--primary ui-btn--lg" id="next"></button><button class="ui-btn ui-btn--lg" id="week">1 week on</button><button class="ui-btn ui-btn--lg" data-ui-popover="to">To a day</button></div></div>
+  <div class="ui-popover" id="to" popover><div class="ui-field"><label class="ui-label" for="day">Move on to</label><div class="ui-control" data-ui-date><input class="ui-input" id="day" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="limit"></p></div><button class="ui-btn" id="jump">Move the clock</button></div>
+  <dl class="cust"><div><dt>Subscription</dt><dd id="sub"></dd></div><div><dt>Paid so far</dt><dd id="paid" class="ui-num"></dd></div><div><dt><label for="card">Card on file</label></dt><dd><span class="ui-select"><select id="card"><option value="ok">Pays</option><option value="funds">Not enough money</option></select></span></dd></div></dl>
+  <div class="cols"><section><h2>What happened</h2><ul class="ev" id="past"></ul></section><section><h2>Coming up</h2><ul class="ev" id="soon"></ul></section></div>
+  <div class="ui-row"><button class="ui-btn" id="reset"><i data-ui-icon="undo sm"></i>Start again</button></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), D = ui.date, day0 = D.today(), add = D.addDays, iso = D.iso, PRICE = 29, near = d => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + String(d.getFullYear()).slice(2)}`;
+let S, fresh = 0;
+const start = () => ({ now: day0, log: [{ d: day0, t: 'Trial started', s: '14 days, Team plan, $29.00 a month' }], q: [{ d: add(day0, 11), k: 'mind' }, { d: add(day0, 14), k: 'bill', n: 0 }], paid: 0, card: 'ok', sub: 'Trial until 11 Jan', from: add(day0, 14) });
+const NAME = { mind: ['Email: your trial ends in 3 days', 'To amelia.walker@mail.example'], bill: ['Invoice for $29.00', 'Charged to the card on file'], again: ['Card is tried again', '$29.00'], stop: ['Subscription ends', 'Last try, then access stops'] };
+function run(e) {
+  const log = (t, s, bad) => S.log.unshift({ d: e.d, t, s, bad, fresh });
+  if (e.k === 'mind') return log(...NAME.mind);
+  if (S.card === 'ok') { S.paid += PRICE; S.sub = 'Active'; S.q = S.q.filter(x => x.k === 'mind'); S.q.push({ d: D.addMonths(S.from, e.n + 1), k: 'bill', n: e.n + 1 }); return log('Paid $29.00', `Invoice ${e.n + 1}. Receipt sent`); }
+  if (e.k === 'stop') { S.sub = 'Ended'; S.q = []; return log('Subscription ended', 'Three payments failed. Email sent', true); }
+  S.sub = 'Payment overdue'; log('Payment of $29.00 failed', 'Not enough money. Email with a link to change the card', true); S.q.push(e.k === 'bill' ? { d: add(e.d, 3), k: 'again', n: e.n } : { d: add(e.d, 5), k: 'stop', n: e.n });
+}
+function go(to) { fresh++; let n = 0, e; while ((e = S.q.sort((a, b) => a.d - b.d)[0]) && e.d <= to) { S.q.shift(); run(e); n++; } S.now = to; draw(); ui.say(`${D.text(to)}. ${n ? n + ' new' : 'Nothing happened'}`); if (!n) ui.toast('Nothing happened in that time'); }
+const li = (e, soon) => `<li class="${e.bad ? 'is-bad' : ''} ${!soon && e.fresh === fresh && fresh ? 'is-new' : ''}"><time>${near(e.d)}</time><span><b>${e.t}</b><small>${e.s}</small></span></li>`;
+function draw() {
+  $('#now').textContent = `${D.DAYS[S.now.getDay()].slice(0, 3)} ${S.now.getDate()} ${D.MONTHS[S.now.getMonth()]} ${S.now.getFullYear()}`; $('#sub').textContent = S.sub; $('#sub').style.color = S.sub === 'Payment overdue' || S.sub === 'Ended' ? 'var(--bad)' : ''; $('#paid').textContent = ui.money(S.paid); $('#card').value = S.card; $('#card').disabled = S.sub === 'Ended';
+  const nx = [...S.q].sort((a, b) => a.d - b.d); $('#next').textContent = nx[0] ? `To the next event, ${near(nx[0].d)}` : 'Nothing more to come'; $('#next').disabled = !nx[0]; $('#past').innerHTML = S.log.map(e => li(e)).join('');
+  const list = nx.map(e => ({ d: e.d, t: NAME[e.k][0], s: NAME[e.k][1] })), b = nx.find(e => e.k === 'bill'); if (b) [1, 2].forEach(k => list.push({ d: D.addMonths(S.from, b.n + k), t: NAME.bill[0], s: 'If the one before is paid' })); $('#soon').innerHTML = list.slice(0, 4).map(e => li(e, 1)).join('') || '<li class="none" style="display:block">Nothing. Start again to try another way.</li>';
+  $('#limit').textContent = `At most 2 months at a time, until ${near(D.addMonths(S.now, 2))}. The clock cannot go back.`;
+}
+$('#next').onclick = () => go([...S.q].sort((a, b) => a.d - b.d)[0].d); $('#week').onclick = () => go(add(S.now, 7));
+$('#to').addEventListener('beforetoggle', e => { if (e.newState !== 'open') return; const i = $('#day'); i.dataset.min = iso(add(S.now, 1)); i.dataset.max = iso(D.addMonths(S.now, 2)); i.closest('[data-ui-date]').uiSet(iso(D.addMonths(S.now, 1))); });
+$('#jump').onclick = () => { const v = $('#day').closest('[data-ui-date]').uiValue, d = v && D.fromIso(v); if (!d || $('#day').getAttribute('aria-invalid') === 'true' || d <= S.now || d > D.addMonths(S.now, 2)) { $('#day').focus(); ui.say($('#limit').textContent); $('#limit').style.color = 'var(--bad)'; return; } $('#limit').style.color = ''; ui.hide($('#to')); go(d); };
+$('#card').onchange = e => { S.card = e.target.value; ui.toast(S.card === 'ok' ? 'The card pays from the next charge on' : 'The next charge will fail'); };
+$('#reset').onclick = () => { const old = S; S = start(); fresh = 0; draw(); ui.toast('Back to 28 December', { action: 'Undo', onAction() { S = old; draw(); } }); };
+document.addEventListener('ui:state', () => { S = start(); fresh = 0; const s = ui.state, to = (...k) => k.forEach(n => { fresh++; const t = add(day0, n); let e; while ((e = S.q.sort((a, b) => a.d - b.d)[0]) && e.d <= t) { S.q.shift(); run(e); } S.now = t; }); if (s === 'renewed') to(14, 45); if (s === 'payment-failed') { S.card = 'funds'; to(11, 14); } if (s === 'ended') { S.card = 'funds'; to(14, 22); } draw(); });
+</script>
+</body>
+</html>

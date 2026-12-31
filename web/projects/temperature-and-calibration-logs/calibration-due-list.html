@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibration due list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- shared by all options of this type ---- */
+  body { margin: 0; background: var(--surface); } h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; } .h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; } .h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; } .bad { color: var(--bad); font-weight: var(--fw-medium); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .page { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); padding: var(--sp-6) var(--sp-8) var(--sp-8); max-width: 1280px; margin: 0 auto; box-sizing: border-box; } .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .top > .end { margin-left: auto; } .fine { color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; }
+  @media (max-width: 640px) { .page { padding: var(--sp-4) var(--sp-4) var(--sp-8); gap: var(--sp-4); } .h1 { font-size: 22px; line-height: 28px; } }
+  .lim { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .out { color: var(--bad); font-weight: var(--fw-strong); } button.ui-link { padding: 3px 0; border: 0; background: none; font: inherit; cursor: pointer; text-align: left; overflow-wrap: anywhere; } .two { display: grid; min-width: 0; } .two small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+
+  /* ---- this option ---- */
+  .stick { box-sizing: border-box; display: grid; gap: 2px; padding: 12px 14px; width: 190px; font-size: 12px; line-height: 16px; border-radius: 6px; } .stick b { font-size: 14px; line-height: 18px; } .sid { font: 600 22px/28px var(--font-mono); } .stick dl { margin-top: 6px; } .stick dl div { display: flex; justify-content: space-between; } .stick dd { font-weight: 600; } .labels { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; background: var(--surface-2); padding: 16px; border-radius: var(--r-lg); }
+  td .ui-link { color: inherit; font-weight: var(--fw-medium); } .ui-bulk { flex-wrap: wrap; } .fields { display: grid; gap: var(--sp-5); } .ui-dialog .ui-choices { display: grid; gap: var(--sp-2); } #hist li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 8px 0; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { .ui-table__group td { padding-top: var(--sp-4); } } @media print { .page { display: none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><h1 class="h1">Calibration</h1><p id="sum"></p></header>
+  <div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="send">Send away</button><button class="ui-btn ui-btn--sm" id="lab">Print labels</button></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" data-ui-select="bulk"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th>Instrument</th><th>Where</th><th>Last result</th><th>Due</th><th><span class="ui-sr">Action</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="fine">Example instruments and dates.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="rec" aria-labelledby="rec-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rec-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form class="ui-dialog__body fields" id="form"></form><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save">Save result</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--lg" id="labels" aria-labelledby="lab-h"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="lab-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="labels" id="stk"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="pr">Print</button></div></dialog>
+<script>
+/* ---- the same data in every option of this type ---- */
+const T = ui.date.today(), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+// Quillfern Holiday Park: what is measured, with its limits. lo or hi null = no limit on that side
+const PT = [
+  { id: 'walk', area: 'Kitchen', name: 'Walk-in fridge', unit: '°C', lo: 1, hi: 5, d: 1, mid: 3.4, by: 'TH-04' }, { id: 'milk', area: 'Kitchen', name: 'Milk fridge', unit: '°C', lo: 1, hi: 5, d: 1, mid: 3.1, by: 'TH-04' }, { id: 'frz', area: 'Kitchen', name: 'Freezer', unit: '°C', lo: null, hi: -18, d: 0, mid: -20, by: 'TH-04' },
+  { id: 'cl', area: 'Pool', name: 'Free chlorine', unit: 'mg/L', lo: 1.5, hi: 3, d: 1, mid: 2.2, by: 'PT-01' }, { id: 'ph', area: 'Pool', name: 'pH', unit: '', lo: 7.2, hi: 7.6, d: 1, mid: 7.4, by: 'PT-01' }, { id: 'water', area: 'Pool', name: 'Water temperature', unit: '°C', lo: 27, hi: 30, d: 1, mid: 28.4, by: 'TH-05' },
+  { id: 'barn', area: 'Barn', name: 'Barn temperature', unit: '°C', lo: 8, hi: 22, d: 0, mid: 14, by: 'HY-02' }, { id: 'hum', area: 'Barn', name: 'Barn humidity', unit: '%', lo: 50, hi: 75, d: 0, mid: 63, by: 'HY-02' },
+  { id: 'boil', area: 'Boiler room', name: 'Boiler pressure', unit: 'bar', lo: 1, hi: 2, d: 1, mid: 1.5, by: 'PG-07' }];
+const pt = (id) => PT.find((p) => p.id === id), f = (p, v) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(p.d), u = (p) => p.unit ? ' ' + p.unit : '', val = (p, v) => f(p, v) + (p.unit === '%' ? '%' : u(p));
+const lu = (p) => p.lo === null ? `${val(p, p.hi)} or colder` : limits(p) + (p.unit === '%' ? '%' : u(p));
+const limits = (p) => p.lo === null ? `${f(p, p.hi)} or colder` : `${f(p, p.lo)} to ${f(p, p.hi)}`, off = (p, v) => p.hi !== null && v > p.hi ? v - p.hi : p.lo !== null && v < p.lo ? v - p.lo : 0;
+const wrong = (p, v) => { const o = off(p, v), n = Math.abs(o).toFixed(1).replace('.0', ''); return !o ? '' : `${n}${p.unit === '%' ? '%' : u(p)} ${/°C/.test(p.unit) ? o > 0 ? 'too warm' : 'too cold' : o > 0 ? 'too high' : 'too low'}`; };
+// reads 3,4 and 3.4, -18 and −18; a freezer value typed without its minus is taken as minus
+const read = (p, t) => { const s = t.trim().replace(',', '.').replace(/[−–]/g, '-'); if (!/^-?\d*\.?\d+$|^-?\d+\.$/.test(s)) return NaN; let v = parseFloat(s); if (p.id === 'frz' && v > 5) v = -v; return v; };
+// a slip of the finger: 34 for 3.4
+const slip = (p, v) => p.d && p.id !== 'frz' && v > p.hi * 2 && !off(p, v / 10) ? v / 10 : null;
+const FIX = { Kitchen: ['Door was open, now shut', 'Moved the food to another fridge', 'Threw the food away', 'Called the repair service'], Pool: ['Added what was missing and tested again', 'Closed the pool', 'Called the pool service'], Barn: ['Opened or closed the vents', 'Switched the heater on', 'Called the vet or the electrician'], 'Boiler room': ['Topped up the water', 'Switched the boiler off', 'Called the repair service'] };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, usual = (p) => { const w = p.lo === null ? 3 : (p.hi - p.lo); return +(p.mid + (rnd() - .5) * w * .5).toFixed(p.d); };
+const day = (d, y) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${y ? ' ' + d.getFullYear() : ''}`, wday = (d) => ui.date.DAYS[d.getDay()], n1 = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`, iso = ui.date.iso, add = ui.date.addDays;
+// what is measured with; every = months between calibrations
+const TOOLS = [
+  { id: 'PG-07', name: 'Boiler pressure gauge', at: 'Boiler room', every: 12, due: '2026-12-11', last: 'Passed', acc: '±0.05 bar' }, { id: 'TH-04', name: 'Kitchen probe thermometer', at: 'Kitchen', every: 6, due: '2026-12-28', last: 'Passed', acc: '±0.5 °C' }, { id: 'PT-01', name: 'Pool water tester', at: 'Pool plant room', every: 3, due: '2027-01-08', last: 'Passed after adjusting', acc: '±0.1 pH' }, { id: 'TH-05', name: 'Pool thermometer', at: 'Pool plant room', every: 12, due: '2027-01-19', last: 'Passed', acc: '±0.3 °C' },
+  { id: 'HY-02', name: 'Barn humidity meter', at: 'Barn', every: 12, due: '2027-03-02', last: 'Passed', acc: '±3%' }, { id: 'SC-03', name: 'Kitchen scales, 15 kg', at: 'Kitchen', every: 12, due: '2027-04-21', last: 'Passed', acc: '±5 g' }, { id: 'SC-06', name: 'Feed scales, 60 kg', at: 'Barn', every: 12, due: '2027-06-10', last: 'Passed after adjusting', acc: '±50 g' }, { id: 'TW-02', name: 'Torque wrench', at: 'Workshop', every: 12, due: '2027-09-14', last: 'Passed', acc: '±4%' }, { id: 'MM-01', name: 'Multimeter', at: 'Workshop', every: 24, due: '2028-02-03', last: 'Passed', acc: '±0.5%' }];
+const toDue = (t) => Math.round((ui.date.fromIso(t.due) - T) / 864e5);
+// the sticker that goes on the instrument
+const label = (id, name, on, due, by, bad) => `<div class="ui-paper stick ${bad ? 'is-bad' : ''}"><b>${bad ? 'Do not use' : 'Calibrated'}</b><span class="sid">${id}</span><span>${esc(name)}</span><dl>${bad ? `<div><dt>Failed</dt><dd>${on}</dd></div>` : `<div><dt>Done</dt><dd>${on}</dd></div><div><dt>Next due</dt><dd class="big">${due}</dd></div>`}<div><dt>By</dt><dd>${esc(by)}</dd></div></dl></div>`;
+
+/* ---- this option ---- */
+let L = TOOLS.map((t) => ({ ...t, away: null, fail: false })), cur = null; const nice = (s) => day(ui.date.fromIso(s), 1), doneOn = (t) => iso(ui.date.addMonths(ui.date.fromIso(t.due), -t.every)), ev = (m) => m % 12 ? `every ${m} months` : m === 12 ? 'every year' : `every ${m / 12} years`;
+const grp = (t) => t.fail || t.away ? t.away ? 1 : 0 : toDue(t) < 0 ? 0 : toDue(t) <= 30 ? 2 : 3, GN = ['Do not use', 'Away', 'Due in the next 30 days', 'Later'];
+const due = (t) => t.away ? `Since ${nice(t.away)}` : t.fail ? '<span class="ui-badge ui-badge--bad">Failed</span>' : toDue(t) < 0 ? `<span class="ui-badge ui-badge--bad">${n1(-toDue(t), 'day')} overdue</span>` : toDue(t) === 0 ? '<span class="ui-badge ui-badge--warn">Today</span>' : nice(t.due);
+function draw() { const s = [...L].sort((a, b) => grp(a) - grp(b) || (a.due < b.due ? -1 : 1)); let g = -1; $('#rows').innerHTML = s.map((t) => `${grp(t) !== g ? (g = grp(t), `<tr class="ui-table__group"><td colspan="6"><b>${GN[g]}</b> ${s.filter((x) => grp(x) === g).length}</td></tr>`) : ''}<tr data-id="${t.id}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${t.name}"></td><td data-m="title"><span class="ui-two ui-two--wrap"><button class="ui-link" data-rec="${t.id}">${t.name}</button><small>${t.id}, ${ev(t.every)}</small></span></td><td data-m="meta">${t.at}</td><td>${t.fail ? 'Failed' : t.last}, ${nice(doneOn(t))}</td><td data-m="end">${due(t)}</td><td data-m="status-end" class="is-num"><button class="ui-btn ui-btn--sm" data-rec="${t.id}">Enter result</button></td></tr>`).join('');
+  const o = L.filter((t) => grp(t) === 0).length, n = L.filter((t) => grp(t) === 2).length; $('#sum').innerHTML = `${o ? `<span class="out">${o} overdue or failed</span>, ` : ''}${n} due in the next 30 days`; $$('.ui-check[data-ui-all]').forEach((c) => { c.checked = false; c.indeterminate = false; }); $('#bulk').hidden = true; }
+const next = (t, d) => ui.date.addMonths(d, t.every);
+function open1(id) { cur = L.find((t) => t.id === id); $('#rec-h').textContent = cur.name; $('#form').innerHTML = `<div><h3 class="h3" id="rl" style="margin-bottom:8px">Result</h3><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="rl">${['Passed', 'Passed after adjusting', 'Failed'].map((r) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="r" value="${r}"><span>${r}</span></label>`).join('')}</div></div><p class="ui-error" id="re" hidden><i data-ui-icon="alert sm"></i><span>Choose a result</span></p><div class="ui-field"><label class="ui-label" for="on">Done on</label><div class="ui-control" data-ui-date id="ond"><input class="ui-input" id="on" data-value="${iso(T)}" data-max="${iso(T)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field"><label class="ui-label" for="cert">Certificate number <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="cert"></div><p id="nx" aria-live="polite"></p><section><h3 class="h3">Before</h3><ul id="hist">${[0, 1, 2].map((i) => `<li><span>${nice(iso(ui.date.addMonths(ui.date.fromIso(cur.due), -cur.every * (i + 1))))}</span><span>${i ? 'Passed' : cur.last}</span></li>`).join('')}</ul></section>`; ui.open('rec'); setTimeout(say, 30); $('input[name=r]').focus(); }
+const say = () => { const r = $('input[name=r]:checked')?.value, d = $('#ond').uiValue || iso(T); $('#nx').innerHTML = r === 'Failed' ? '<span class="out">It moves to “Do not use” until it passes.</span>' : `Next due <b>${day(next(cur, ui.date.fromIso(d)), 1)}</b>, ${ev(cur.every)}`; if (r) $('#re').hidden = true; };
+$('#form').addEventListener('change', say); $('#form').addEventListener('ui:change', say); $('#form').addEventListener('submit', (e) => { e.preventDefault(); save(); });
+function save() { const r = $('input[name=r]:checked')?.value; if (!r) { $('#re').hidden = false; $('input[name=r]').focus(); return; } if ($('#on').getAttribute('aria-invalid') === 'true' || !$('#ond').uiValue) return $('#on').focus(); const was = { ...cur }, d = $('#ond').uiValue, bad = r === 'Failed'; Object.assign(cur, { away: null, fail: bad, last: bad ? cur.last : r, due: bad ? cur.due : iso(next(cur, ui.date.fromIso(d))) }); const t = cur; ui.close('rec'); draw(); $(`tr[data-id="${t.id}"] .ui-link`)?.focus(); ui.toast(bad ? `${t.name} is marked “Do not use”` : `${t.name}: next due ${nice(t.due)}`, { kind: bad ? 'warn' : 'good', action: 'Undo', ms: 10000, onAction() { Object.assign(t, was); draw(); } }); }
+$('#save').onclick = save; $('#rows').addEventListener('click', (e) => { const b = e.target.closest('[data-rec]'); if (b) open1(b.dataset.rec); });
+const ticked = () => $$('#rows tr[data-id]').filter((r) => $('.ui-check', r).checked).map((r) => L.find((t) => t.id === r.dataset.id));
+$('#send').onclick = () => { const s = ticked(), was = s.map((t) => t.away); s.forEach((t) => { t.away = iso(T); }); draw(); ui.toast(`${n1(s.length, 'instrument')} marked as away`, { action: 'Undo', onAction() { s.forEach((t, i) => { t.away = was[i]; }); draw(); } }); };
+$('#lab').onclick = () => { const s = ticked(); $('#lab-h').textContent = n1(s.length, 'label'); $('#stk').innerHTML = s.map((t) => label(t.id, t.name, nice(doneOn(t)), nice(t.due), 'M. Osei', t.fail || toDue(t) < 0)).join(''); ui.open('labels'); }; $('#pr').onclick = () => { ui.close('labels'); print(); };
+document.addEventListener('ui:state', () => { if (ui.state === 'nothing-due') L.forEach((t) => { if (toDue(t) < 60) { t.due = iso(next(t, T)); } }); if (ui.state === 'away') { L[2].away = '2026-12-21'; L[3].away = '2026-12-21'; } draw(); if (ui.state === 'enter-result') setTimeout(() => open1('TH-04'), 60); });
+</script>
+</body>
+</html>

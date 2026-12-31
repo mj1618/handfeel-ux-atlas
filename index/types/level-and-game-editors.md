@@ -73,6 +73,6 @@ Choose the next piece and it snaps onto the end. One press finishes the loop. Be
 
 ## Often used with it
 
-[Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Touch controls and ability buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls.md), [Game maps and waypoints](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps.md), [3D scene editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md)
+[Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Touch controls and ability buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls.md), [Game maps and waypoints](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps.md), [3D scene editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md), [Visual programming: blocks and boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/visual-programming.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=level-and-game-editors. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/level-and-game-editors.json

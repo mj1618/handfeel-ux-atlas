@@ -79,3 +79,4 @@ Photo on top at full width, then the name, the check side by side, and the steps
 
 - [Plant symptom checker with pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/garden-watering-and-plant-health/plant-symptom-checker.md): Say where you see it, press the picture that looks like yours, read the cause and cure.
 - [Model demo page](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results/model-demo-page.md) in What a model found and why: Put something in on the left, press Run, read the answer on the right. Samples to try below.
+- Alternative to [Plant care tasks for today](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care/plant-tasks-today.md) in Home upkeep and plant care: Only the plants that need you today: press Watered, or Still wet to be asked again in two days.

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build artifacts list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 960px; margin: 0 auto; width: 100%; }
+.arts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.art { display: grid; grid-template-columns: 32px minmax(0,1fr) 84px 150px 190px; gap: 16px; align-items: center; min-height: 60px; padding: 8px 0; }
+.arts > li { border-bottom: 1px solid var(--line); }
+.art .size { text-align: right; } .soon { color: var(--bad); font-weight: var(--fw-medium); }
+.act { display: flex; gap: 8px; justify-content: flex-end; }
+.is-gone .nm { color: var(--text-muted); }
+.files { list-style: none; margin: 0 0 12px 48px; padding: 0; } .files li { display: grid; grid-template-columns: 20px minmax(0,1fr) auto; gap: 10px; align-items: center; min-height: 40px; } .files .ui-truncate { min-width: 0; }
+.ico { display: grid; place-items: center; color: var(--text-muted); }
+.nm { font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+@media (max-width: 720px) { .art { grid-template-columns: 40px minmax(0,1fr) auto; gap: 2px 8px; padding: 12px 0; } .art .size { grid-column: 3; grid-row: 1; } .art .ends { grid-column: 2 / -1; } .act { grid-column: 2 / -1; justify-content: flex-start; margin-top: 6px; } .files { margin-left: 48px; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="wrap ui-stack ui-stack--lg">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Files from this build</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--lg" id="all"></button></div>
+    <p class="ui-pagehead__lead" id="lead"></p></header>
+  <ul class="arts" id="list"></ul>
+  <div id="empty"></div>
+  <p class="ui-small ui-muted" id="rule">Files go away 14 days after the build, unless you keep them.</p>
+</div></main>
+<script>
+const $ = id => document.getElementById(id), D = ui.date;
+let A, run;
+const make = () => [
+  { n: 'shop-web-4.12.1.zip', by: 'Build', mb: 48.2, days: 14, files: [['index.html', '4 KB'], ['assets/app.js', '1.9 MB'], ['assets/product-photos/placeholder-landscape-large.webp', '320 KB'], ['licences.txt', '61 KB']] },
+  { n: 'browser-test-report', by: 'Browser tests, Safari', mb: 22.7, days: 14, files: [['report.html', '210 KB'], ['checkout-payment-page-timeout.png', '840 KB'], ['checkout-payment-page.webm', '21.6 MB']] },
+  { n: 'coverage', by: 'Unit tests', mb: 3.1, days: 14, files: [['index.html', '18 KB'], ['coverage.json', '3.1 MB']] },
+  { n: 'load-test-results-for-the-end-of-year-sale.csv', by: 'Load test', mb: 0.6, days: 14 }];
+const size = mb => mb < 1 ? `${Math.round(mb * 1000)} KB` : `${mb.toFixed(1)} MB`;
+const when = d => { const t = D.addDays(D.today(), d); return `${t.getDate()} ${D.MONTHS[t.getMonth()].slice(0, 3)}`; };
+function row(a, i) { const gone = a.days < 0 && !a.keep, soon = !a.keep && a.days >= 0 && a.days <= 2;
+  const ends = a.keep ? 'Kept, no end date' : gone ? `Deleted on ${when(a.days)}` : a.days === 0 ? 'Deleted tonight' : a.days === 1 ? 'Deleted tomorrow' : `Until ${when(a.days)}`;
+  return `<li class="${gone ? 'is-gone' : ''}" data-i="${i}"><div class="art">${a.files && !gone ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="open" aria-expanded="${!!a.open}" aria-label="Files in ${ui.escape(a.n)}">${ui.icon(a.open ? 'chevron-down' : 'chevron-right')}</button>` : `<span class="ico">${ui.icon(a.files ? 'folder' : 'file')}</span>`}<span class="ui-two ui-two--wrap"><span class="nm">${ui.escape(a.n)}</span><small>${a.by}</small></span><span class="size ui-num ui-muted">${gone ? '' : size(a.mb)}</span><span class="ends ${soon ? 'soon' : gone ? 'ui-muted' : ''}">${ends}</span><div class="act">${gone ? `<button class="ui-btn" data-do="rebuild">Build again</button>` :
+    `<button class="ui-btn ui-btn--toggle" data-do="keep" aria-pressed="${!!a.keep}" aria-label="Keep ${ui.escape(a.n)}">${a.keep ? 'Kept' : 'Keep'}</button><button class="ui-btn" data-do="get" aria-label="Download ${ui.escape(a.n)}">${ui.icon('download')}Download</button>`}</div></div>${a.open && !gone ? `<ul class="files">${a.files.map(f => `<li>${ui.icon('file', 'sm')}<button class="ui-link ui-truncate" style="text-align:left;justify-self:start;max-width:100%" data-do="file" data-f="${ui.escape(f[0])}">${ui.escape(f[0])}</button><span class="ui-small ui-muted ui-num">${f[1]}</span></li>`).join('')}</ul>` : ''}</li>`; }
+function draw() { const live = A.filter(a => a.keep || a.days >= 0), mb = live.reduce((s, a) => s + a.mb, 0);
+  $('list').innerHTML = A.map(row).join(''); $('list').hidden = !A.length;
+  $('all').innerHTML = `${ui.icon('download')}Download all, ${size(mb)}`; $('all').hidden = live.length < 2; $('rule').hidden = !A.length;
+  $('lead').innerHTML = run; $('empty').innerHTML = A.length ? '' : `<div class="ui-empty">${ui.art("box")}<h3>This build made no files</h3><p>Name the files a job should save under “artifacts” in the pipeline.</p><div class="ui-empty__actions"><button class="ui-btn" data-do="editor">Open the pipeline editor</button></div></div>`; }
+function redo(i, act) { draw(); const b = document.querySelector(`[data-i="${i}"] [data-do="${act}"]`); if (b) b.focus(); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const li = b.closest('[data-i]'), i = li && +li.dataset.i, a = li && A[i];
+  ({ keep() { a.keep = !a.keep; redo(i, 'keep'); ui.toast(a.keep ? `${a.n} is kept until you delete it` : `${a.n} goes away ${a.days < 1 ? 'tonight' : 'on ' + when(a.days)}`, { action: 'Undo', onAction() { a.keep = !a.keep; redo(i, 'keep'); } }); },
+    open() { a.open = !a.open; redo(i, 'open'); }, get() { fetchIt(b, `${a.n}${a.files && !/\./.test(a.n) ? '.zip' : ''}`); }, file() { ui.toast(`Opens ${b.dataset.f}`); },
+    rebuild() { b.setAttribute('aria-busy', 'true'); setTimeout(() => { a.days = 14; redo(i, 'get'); ui.toast(`${a.n} is back, built from the same commit`); }, 1400); }, editor() { ui.toast('Opens the pipeline editor'); } })[b.dataset.do](); });
+function fetchIt(b, n) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast(`Downloaded ${n}`); }, 900); }
+$('all').addEventListener('click', () => fetchIt($('all'), 'shop-web-run-1842.zip'));
+document.addEventListener('ui:state', () => { const s = ui.state; A = make(); run = 'Run #1842 on main, today at 2:14 pm';
+  if (s === 'look-inside') A[1].open = true; if (s === 'ending-soon') { run = 'Run #1797 on main, 15 December'; A.forEach(a => a.days = 1); A[0].keep = true; }
+  if (s === 'deleted') { run = 'Run #1731 on main, 7 December'; A.forEach(a => a.days = -7); A[0].keep = true; } if (s === 'no-files') A = []; draw(); });
+</script>
+</body>
+</html>

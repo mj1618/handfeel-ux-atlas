@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware test, all parts at once</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 720px; margin-inline: auto; width: 100%; display: grid; gap: 28px; }
+  .head h1 { margin: 0; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .head h2 { margin: 4px 0 0; font-size: 32px; line-height: 40px; letter-spacing: -.02em; text-wrap: balance; } .head p { margin: 6px 0 16px; font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .head .ui-progress { margin: 16px 0; }
+  .parts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .parts li { border-bottom: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 16px; gap: 12px; align-items: center; width: 100%; min-height: 52px; padding: 8px 4px; border: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-16); text-align: left; } button.row { cursor: pointer; } button.row:hover { background: var(--wash-1); } .row em { font-style: normal; font-size: var(--fs-14); color: var(--text-muted); text-align: right; } .row > .ui-icon { color: var(--text-muted); }
+  .is-bad .row > .ui-icon:first-child, .is-bad .row em { color: var(--bad); } .is-bad .row em, .is-bad .row b { font-weight: var(--fw-strong); } .row b { font-weight: var(--fw-regular); }
+  .more { padding: 0 4px 16px 36px; } .more .ui-dl { max-width: 440px; }
+  @media (max-width: 640px) { .wrap { gap: 20px; } .head h2 { font-size: 27px; line-height: 34px; } .head .ui-btn { flex: 1 1 auto; } .more { padding-left: 4px; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="wrap">
+  <header class="head"><h1>Front desk laptop</h1><div role="status"><h2 id="h"></h2><p id="p"></p></div><progress class="ui-progress ui-progress--thick" id="bar" max="100" value="0" aria-label="Testing" hidden></progress><div class="ui-row ui-row--wrap" id="acts"></div></header>
+  <ul class="parts" id="parts"></ul>
+</div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const PARTS = [['Battery', 'Holds 58% of what it did when new', [['Lasts now', 'about 2 h 10 min'], ['When new', 'about 7 h'], ['Charged', '812 times']]], ['Storage', 'Healthy', [['Free', '96 GB of 512 GB'], ['Wear', '14% used up']]], ['Memory', 'No errors', [['Size', '16 GB'], ['Tested', 'all of it, once']]], ['Processor', 'Full speed', [['Hottest', '81°'], ['Slowed down by heat', 'no']]], ['Fan', 'Turns', [['Speed', '3,200 turns a minute']]], ['Wi-Fi', 'Good signal', [['Network', 'Office'], ['Download', '184 Mbit/s']]], ['Camera and microphone', 'Answer', [['Picture and sound', 'try them by hand to be sure']]]];
+  const B = (a, t, k = '') => `<button class="ui-btn ui-btn--lg ${k}" data-a="${a}">${t}</button>`, P = 'ui-btn--primary';
+  let mode = { 'not-tested': 'new', testing: 'run', 'all-fine': 'fine', 'storage-failing': 'disk' }[S] || 'battery', at = S === 'testing' ? 3 : 0, open = null, timer, last = mode === 'fine' ? 'fine' : mode === 'disk' ? 'disk' : 'battery';
+  const badOf = () => mode === 'battery' ? 0 : mode === 'disk' ? 1 : -1, bads = () => mode === 'run' ? (last === 'battery' && at > 0 ? 0 : last === 'disk' && at > 1 ? 1 : -1) : badOf();
+  if (badOf() >= 0) open = PARTS[badOf()][0];
+  function draw() {
+    const T = { new: ['Is something broken in this laptop?', 'Tests 7 parts in about 2 minutes. You can go on working.', B('run', 'Test this laptop', P)],
+      run: [`Testing: ${PARTS[Math.min(at, 6)][0].toLowerCase()}`, `${at} of 7 parts done. You can go on working.`, B('stop', 'Stop')],
+      battery: ['The battery is worn out', 'It lasts about 2 hours instead of 7. The other 6 parts are fine.', B('fix', 'Get a new battery', P) + B('send', 'Copy the report') + B('run', 'Test again')],
+      disk: ['Copy your files now: the storage is failing', 'It could not read 212 places today. The other 6 parts are fine.', B('save', 'Copy files to a safe place', P) + B('send', 'Copy the report') + B('run', 'Test again')],
+      fine: ['Nothing is broken', 'All 7 parts passed. If it is still slow, look at what opens by itself.', B('startup', 'See startup apps', P) + B('send', 'Copy the report') + B('run', 'Test again')] }[mode];
+    $('h').textContent = T[0]; $('p').textContent = T[1]; if ($('acts').innerHTML !== T[2]) $('acts').innerHTML = T[2]; $('bar').hidden = mode !== 'run'; $('bar').value = at / 7 * 100;
+    const bad = bads(), order = PARTS.map((_, i) => i); if (mode !== 'run' && bad > 0) order.sort((a, b) => (b === bad) - (a === bad));
+    $('parts').hidden = mode === 'new';
+    $('parts').innerHTML = order.map((i) => { const [n, ok, d] = PARTS[i], isBad = i === bad, done = mode !== 'run' || i < at, busy = mode === 'run' && i === at, res = !done ? busy ? 'Testing' : 'Waiting' : i === 0 ? isBad ? 'Worn out' : 'Holds 91%' : isBad ? 'Failing' : ok, det = isBad && i === 1 ? [['Could not read', '212 places'], ['Yesterday', '3 places']] : i === 0 && !isBad ? [['Lasts now', 'about 6 h 20 min'], ['Charged', '240 times']] : d, ic = busy ? '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>' : done ? ui.icon(isBad ? 'x-circle' : 'check') : '<span></span>';
+      return `<li class="${isBad ? 'is-bad' : ''}">${done && mode !== 'run' ? `<button class="row" data-p="${n}" aria-expanded="${open === n}">${ic}<b>${n}</b><em>${res}</em>${ui.icon(open === n ? 'chevron-up' : 'chevron-down', 'sm')}</button>${open === n ? `<div class="more"><dl class="ui-dl ui-dl--rows">${det.map((x) => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div>` : ''}` : `<div class="row">${ic}<b>${n}</b><em>${res}</em></div>`}</li>`; }).join('');
+  }
+  const run = () => { clearInterval(timer); mode = 'run'; timer = setInterval(() => { at++; if (at >= 7) { clearInterval(timer); mode = last; const b = badOf(); open = b >= 0 ? PARTS[b][0] : null; draw(); $('acts').firstElementChild.focus({ preventScroll: true }); return ui.settle($('acts')); } draw(); }, 1100); };
+  $('parts').addEventListener('click', (e) => { const n = e.target.closest('[data-p]')?.dataset.p; if (!n) return; open = open === n ? null : n; draw(); $('parts').querySelector(`[data-p="${n}"]`).focus({ preventScroll: true }); });
+  $('acts').addEventListener('click', (e) => { const el = e.target.closest('[data-a]'), a = el?.dataset.a; if (a === 'run') { at = 0; run(); draw(); $('acts').firstElementChild.focus(); ui.settle($('acts')); } if (a === 'stop') { clearInterval(timer); mode = 'new'; draw(); $('acts').firstElementChild.focus(); ui.settle($('acts')); }
+    if (a === 'send') { navigator.clipboard?.writeText(`Front desk laptop, 28 December 2026. ${$('h').textContent}. ${$('p').textContent}`).catch(() => {}); ui.toast('Report copied. Paste it into a message to the help desk'); } if (a === 'fix') ui.toast('Opens the repair booking with the test filled in'); if (a === 'save') ui.toast('Opens Backup, with this laptop chosen'); if (a === 'startup') ui.toast('Opens the list of startup apps'); });
+  draw(); if (S === 'testing') run();
+});
+</script>
+</body>
+</html>

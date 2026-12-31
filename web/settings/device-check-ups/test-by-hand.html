@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided hardware test: try each part</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 1000px; margin-inline: auto; width: 100%; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; align-items: start; } .wrap > * { min-width: 0; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; } .list button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; width: 100%; min-height: 44px; align-items: center; padding: 6px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .list button:hover { background: var(--wash-1); } .list [aria-current] { background: var(--wash-2); font-weight: var(--fw-strong); } .list em { font-style: normal; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .list em.bad { color: var(--bad); font-weight: var(--fw-strong); }
+  .test { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; } .test h1 { margin: 0; font-size: 28px; line-height: 36px; letter-spacing: -.02em; text-wrap: balance; } .test h1 + p { margin: 4px 0 0; font-size: var(--fs-16); line-height: 24px; }
+  .kb { display: grid; gap: 6px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); } .kr { display: flex; gap: 6px; } .key { flex: var(--w, 1) 1 0; min-width: 0; height: 46px; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-sm); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); } .key.is-hit { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .pad { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; touch-action: none; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 6px; background: var(--surface); } .pad i { height: 52px; border-radius: 4px; background: var(--surface-2); } .pad i.is-hit { background: var(--accent); }
+  .ears { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .ears .ui-btn { --_h: 120px; font-size: var(--fs-16); } .shade { height: 260px; border: 1px solid var(--line-press); border-radius: var(--r-lg); display: grid; place-items: center; }
+  .full { position: fixed; inset: 0; z-index: 50; border: 0; width: 100%; font: inherit; font-size: var(--fs-16); cursor: pointer; display: grid; place-items: end center; padding: 32px; } .full span { padding: 8px 14px; border-radius: var(--r-md); background: var(--surface); color: var(--text); }
+  .ans { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .res { margin: 0; border-top: 1px solid var(--line); }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; } .list { display: none; } .test h1 { font-size: 24px; line-height: 32px; } .ans .ui-btn { flex: 1 1 130px; } .pad { grid-template-columns: repeat(6, 1fr); } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="wrap"><nav aria-label="Tests"><ol class="list" id="list"></ol></nav>
+  <section class="test" id="test"><div><p class="ui-small ui-muted" id="n" style="margin:0"></p><h1 id="h" tabindex="-1"></h1><p id="p" role="status"></p></div><div id="stage"></div><div class="ans" id="ans"></div></section></div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const phone = matchMedia('(max-width: 860px)').matches, T = [['screen', 'Screen'], phone ? ['touch', 'Touch'] : ['keyboard', 'Keyboard'], phone ? ['buzz', 'Vibration'] : ['touch', 'Touchpad'], ['sound', 'Speakers']];
+  const res = {}, KEYS = ['1234567890', 'QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'], hit = new Set(), cells = new Set(), ALL = KEYS.join('').length + 1; let at = 1, colour = -1, ac;
+  if (S === 'first-test') at = 0; if (S === 'speakers') at = 3; if (S !== 'first-test') res.screen = 'ok'; if (S === 'speakers') { res[T[1][0]] = 'bad'; res[T[2][0]] = 'ok'; } if (S === 'result' || S === 'all-fine') { at = 4; T.forEach(([k], i) => res[k] = S === 'result' && i === 1 ? 'bad' : 'ok'); }
+  if (S === 'default' && !phone) for (const k of 'QWERTYUIOPASDGHJKL') hit.add(k);
+  const B = (a, t, k = '') => `<button class="ui-btn ui-btn--lg ${k}" data-a="${a}">${t}</button>`, P = 'ui-btn--primary', dev = phone ? 'phone' : 'laptop';
+  const list = () => { $('list').innerHTML = T.map(([k, n], i) => `<li><button data-i="${i}" ${i === at ? 'aria-current="step"' : ''}>${n}${res[k] ? `<em class="${res[k]}">${{ ok: 'Works', bad: 'Faulty', skip: 'Skipped' }[res[k]]}</em>` : ''}</button></li>`).join(''); };
+  const silent = () => [...KEYS.join('')].filter((k) => !hit.has(k)).concat(hit.has(' ') ? [] : ['space']);
+  function count() { const k = T[at]?.[0]; if (k === 'keyboard') { const s = silent(); $('p').textContent = !s.length ? 'Every key answers.' : s.length < 14 ? `Still to press: ${s.join(', ')}` : `${hit.size} of ${ALL} keys answered.`; } if (k === 'touch') $('p').textContent = cells.size === 48 ? 'Every place answers.' : `${cells.size} of 48 places answered.`; if (k === 'keyboard' || k === 'touch') $('ans').firstElementChild?.classList.toggle(P, k === 'touch' ? cells.size === 48 : hit.size === ALL); }
+  function draw(focus) {
+    list(); const k = T[at]?.[0]; $('n').textContent = k ? `Test ${at + 1} of ${T.length}` : `Your ${dev}, 28 December 2026`;
+    if (!k) { const bad = T.filter(([x]) => res[x] === 'bad').map((x) => x[1]), sk = T.filter(([x]) => !res[x] || res[x] === 'skip').length; $('h').textContent = bad.length ? `${bad.join(' and ')}: something is wrong` : sk ? 'No fault found so far' : 'Everything works'; $('p').textContent = bad.length ? 'Send this to whoever repairs it. They then need not test again.' : sk ? `${sk} not tested.` : `All ${T.length} parts did what they should.`;
+      $('stage').innerHTML = `<dl class="ui-dl ui-dl--rows res">${T.map(([x, n]) => `<div><dt>${n}</dt><dd>${{ ok: 'Works', bad: `<b style="color:var(--bad)">Faulty</b>${x === 'keyboard' ? `, silent: ${hit.size ? silent().join(', ') : 'F'}` : ''}`, skip: 'Not tested' }[res[x] || 'skip']}</dd></div>`).join('')}</dl>`; $('ans').innerHTML = (bad.length ? B('repair', 'Book a repair', P) : '') + B('copy', 'Copy the result') + B('again', 'Test again'); }
+    else { $('h').textContent = { screen: 'Look for spots and lines', keyboard: 'Press every key once', touch: phone ? 'Wipe over the whole field' : 'Move over the whole field', sound: 'Do you hear both sides?', buzz: 'Do you feel it buzz?' }[k];
+      $('p').textContent = { screen: 'The whole screen turns white, black, red, green and blue. Press to go on.', sound: 'Play one side, then the other.', buzz: 'Hold the phone in your hand and press.' }[k] || '';
+      $('stage').innerHTML = k === 'keyboard' ? `<div class="kb" role="group" aria-label="Keys that answered">${KEYS.map((r, i) => `<div class="kr" style="padding-left:${i * 2.4}%;padding-right:${[0, 0, 4, 11][i]}%">${[...r].map((c) => `<span class="key ${hit.has(c) ? 'is-hit' : ''}" data-k="${c}" style="display:grid;place-items:center">${c}</span>`).join('')}</div>`).join('')}<div class="kr" style="padding-inline:20% 28%"><span class="key ${hit.has(' ') ? 'is-hit' : ''}" data-k=" " style="display:grid;place-items:center">space</span></div></div>` : k === 'touch' ? `<div class="pad" id="pad" tabindex="0" role="application" aria-label="Test field, arrow keys move over it">${Array.from({ length: 48 }, (_, i) => `<i class="${cells.has(i) ? 'is-hit' : ''}"></i>`).join('')}</div>` : k === 'sound' ? `<div class="ears"><button class="ui-btn" data-ear="-1">${ui.icon('play')}Left</button><button class="ui-btn" data-ear="1">${ui.icon('play')}Right</button></div>` : k === 'buzz' ? `<div class="ears" style="grid-template-columns:1fr"><button class="ui-btn" data-buzz>${ui.icon('mobile')}Buzz</button></div>` : `<div class="shade">${B('fill', 'Fill the screen', P)}</div>`;
+      $('ans').innerHTML = B('ok', { screen: 'No spots', keyboard: 'All keys work', touch: 'It answers everywhere', sound: 'I hear both', buzz: 'I feel it' }[k], ['sound', 'buzz'].includes(k) ? P : '') + B('bad', { keyboard: 'A key does not answer', sound: 'A side is silent' }[k] || 'Something is wrong') + B('skip', 'Skip', 'ui-btn--ghost'); count(); }
+    if (focus) { $('h').focus({ preventScroll: true }); ui.settle($('ans')); }
+  }
+  const next = (r) => { res[T[at][0]] = r; at++; while (T[at] && res[T[at][0]]) at++; if (at >= T.length) { const o = T.findIndex(([k]) => !res[k]); at = o < 0 ? T.length : o; } draw(true); };
+  const press = (k) => { const el = document.querySelector(`.key[data-k="${CSS.escape(k)}"]`); if (!el) return false; hit.add(k); el.classList.add('is-hit'); count(); if (hit.size === ALL) ui.say('Every key answers'); return true; };
+  addEventListener('keydown', (e) => { if (T[at]?.[0] !== 'keyboard' || e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key.length === 1 ? e.key.toUpperCase() : ''; if (k === ' ' && e.target.closest('button')) return; if (k && press(k)) e.preventDefault(); });
+  const mark = (i) => { if (i < 0 || i > 47) return; cells.add(i); $('pad').children[i].classList.add('is-hit'); count(); };
+  $('stage').addEventListener('pointermove', (e) => { if (!e.target.closest('#pad')) return; const el = document.elementFromPoint(e.clientX, e.clientY); if (el?.parentNode?.id === 'pad') mark([...$('pad').children].indexOf(el)); }); $('stage').addEventListener('pointerdown', (e) => { if (e.target.parentNode?.id === 'pad') { mark([...$('pad').children].indexOf(e.target)); e.target.releasePointerCapture?.(e.pointerId); } });
+  let cur = 0; $('stage').addEventListener('keydown', (e) => { if (e.target.id !== 'pad') return; const w = phone ? 6 : 8, d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: w, ArrowUp: -w }[e.key]; if (d) { e.preventDefault(); if (cur + d >= 0 && cur + d < 48) cur += d; mark(cur); } });
+  function tone(side) { try { ac ??= new AudioContext(); const o = ac.createOscillator(), g = ac.createGain(), p = ac.createStereoPanner(); p.pan.value = side; o.frequency.value = side < 0 ? 440 : 554; g.gain.setValueAtTime(.12, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .9); o.connect(g).connect(p).connect(ac.destination); o.start(); o.stop(ac.currentTime + .9); } catch { } }
+  $('stage').addEventListener('click', (e) => { const s = e.target.closest('[data-ear]'); if (s) { tone(+s.dataset.ear); $('p').textContent = `Playing on the ${+s.dataset.ear < 0 ? 'left' : 'right'}.`; } if (e.target.closest('[data-buzz]')) { navigator.vibrate?.(300); $('p').textContent = 'It should have buzzed just now.'; } if (e.target.closest('[data-a=fill]')) fill(); });
+  // the test picture itself: pure colours, the same in every theme
+  function fill() { const C = [[255, 255, 255], [0, 0, 0], [255, 0, 0], [0, 255, 0], [0, 0, 255]], f = document.createElement('button'); colour = 0; f.className = 'full'; f.innerHTML = '<span></span>'; const show = () => { f.style.background = `rgb(${C[colour]})`; f.firstChild.textContent = colour < 4 ? `Any spots? Press for the next, ${colour + 1} of 5` : 'Any spots? Press to finish'; }; const end = () => { f.remove(); const b = $('ans').firstElementChild; b.classList.add(P); $('stage').querySelector('[data-a=fill]').classList.remove(P); $('stage').querySelector('[data-a=fill]').textContent = 'Look again'; b.focus(); ui.settle($('ans')); }; f.onclick = () => { if (++colour > 4) return end(); show(); }; f.onkeydown = (e) => { if (e.key === 'Escape') end(); }; show(); document.body.append(f); f.focus(); }
+  $('ans').addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (['ok', 'bad', 'skip'].includes(a)) return next(a); if (a === 'again') { for (const k in res) delete res[k]; hit.clear(); cells.clear(); at = 0; draw(true); } if (a === 'copy') { navigator.clipboard?.writeText([...$('stage').querySelectorAll('.res div')].map((d) => `${d.children[0].textContent}: ${d.children[1].textContent}`).join('\n')).catch(() => {}); ui.toast('Result copied'); } if (a === 'repair') ui.toast('Opens the repair booking with the result filled in'); });
+  $('list').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { at = +b.dataset.i; draw(true); } });
+  draw();
+});
+</script>
+</body>
+</html>

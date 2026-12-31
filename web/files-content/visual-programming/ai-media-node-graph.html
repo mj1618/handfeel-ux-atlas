@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node graph for AI media</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { margin: 0; }
+.app { height: 100%; min-height: 560px; display: flex; flex-direction: column; background: var(--surface); }
+.bar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--line); min-height: 52px; } .bar h1 { font-size: var(--fs-16); margin: 0 auto 0 0; min-width: 0; } #todo { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+#view { flex: 1; min-height: 0; } .pic { display: block; overflow: hidden; border-radius: var(--r-md); aspect-ratio: 4 / 3; background: var(--surface-2); } .pic svg { display: block; width: 100%; height: 100%; } .pic:empty { display: grid; } .pic:empty::before { content: "No picture yet"; margin: auto; color: var(--text-muted); }
+.node small { font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; } .node.is-busy { border-color: var(--accent); } .node.is-bad { border-color: var(--bad); } .node .err { margin: 0; color: var(--bad); font-weight: var(--fw-medium); display: flex; gap: 6px; align-items: start; } .node .err .ui-icon { flex: none; }
+.node textarea { width: 100%; min-height: 76px; resize: none; } .node .ui-label { font-size: var(--fs-13); } .node .set { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .node .set input { width: 74px; } .node .ui-progress { width: 100%; }
+@media (max-width: 640px) { #todo { display: none; } .bar .w { display: none; } }
+.view { position: relative; overflow: hidden; touch-action: none; background-color: var(--bg); background-image: radial-gradient(circle, color-mix(in oklab, var(--line-press) 60%, var(--bg)) 1px, transparent 1.2px); cursor: grab; }
+.view.is-pan { cursor: grabbing; } .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; } .wires { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+.wire { fill: none; stroke: var(--k); stroke-width: 2.5; pointer-events: none; } .wire.is-on { stroke-width: 4; } .wire.is-new { stroke-dasharray: 7 5; } .hit { fill: none; stroke: transparent; stroke-width: 18; cursor: pointer; pointer-events: stroke; } .hit:hover + .wire { stroke-width: 4; } .is-dim { stroke: var(--line); }
+.node { position: absolute; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); font-size: var(--fs-13); user-select: none; } .node:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.node.is-on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .node__head { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; font-weight: var(--fw-strong); cursor: grab; } .node__head > span:first-of-type { flex: 1; min-width: 0; }
+.node__body { display: grid; gap: 8px; padding: 0 10px 10px; } .pin { position: relative; display: flex; align-items: center; min-height: 28px; padding: 0 14px; color: var(--text-muted); } .pin--out { justify-content: flex-end; } .pin b { color: var(--text); font-weight: var(--fw-medium); }
+.port { position: absolute; top: 50%; width: 28px; height: 28px; margin: -14px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: crosshair; touch-action: none; z-index: 2; border-radius: 50%; } .pin--in .port { left: 0; } .pin--out .port { right: 0; }
+.port svg { width: 16px; height: 16px; overflow: visible; fill: var(--surface); stroke: var(--k); stroke-width: 2.5; transition: transform .12s; } .port.is-used svg { fill: var(--k); } .port:hover svg { transform: scale(1.25); } .port:focus-visible { outline: 2px solid var(--accent); }
+.is-linking .port.is-fit svg { transform: scale(1.4); } .is-linking .port.is-fit { background: color-mix(in oklab, var(--k) 24%, var(--surface)); } .is-linking .port.is-no svg { stroke: var(--line-press); fill: var(--surface-2); } .is-linking .port.is-from svg { transform: scale(1.4); fill: var(--k); }
+[data-kind=Picture] { --k: var(--c1); } [data-kind=Text] { --k: var(--c2); } [data-kind=Number] { --k: var(--c3); } [data-kind=Model] { --k: var(--c5); }
+.zoom { position: absolute; left: var(--sp-4); bottom: var(--sp-4); z-index: 6; background: var(--surface); border-radius: var(--r-md); }
+@media (pointer: coarse) { .port { width: 44px; height: 44px; margin: -22px; } }
+@media (prefers-reduced-motion: reduce) { .port svg { transition: none; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="bar"><h1 class="ui-truncate">Lamp in a room</h1><span id="todo" role="status"></span>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo"><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn" data-ui-menu="add" data-ui-align="end" aria-label="Add a box"><i data-ui-icon="plus"></i><span class="w">Add box</span></button>
+    <button class="ui-btn ui-btn--primary" id="run" data-ui-key="mod+enter"><i data-ui-icon="play"></i><span>Run</span></button></header>
+  <div class="view" id="view" aria-label="Recipe"></div>
+</main>
+<div class="ui-menu" id="add" popover aria-label="Add a box"><label class="ui-menu__search"><i data-ui-icon="search sm"></i><input type="search" placeholder="Find a box" aria-label="Find a box"></label><div role="menu" aria-label="Boxes" id="kinds"></div><p class="ui-menu__none" hidden>No box by that name</p></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+// The pictures: a drawn product, and a drawn room that follows the words of the prompt
+const mix = (c, n, on = 'white') => `color-mix(in oklab, ${c} ${n}%, ${on})`;
+let shade = 'var(--c2)', base = 'var(--c1)';
+const lamp = (x = 0, y = 0, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-22 -58h44l14 34h-72z" fill="${mix(shade, 72)}"/><path d="M-22 -58h14l-6 34h-22z" fill="${mix(shade, 92, 'black')}"/><rect x="-3" y="-24" width="6" height="18" fill="${mix('black', 62)}"/><path d="M-17 -8q17 -9 34 0q9 26 -4 34h-26q-13 -8 -4 -34z" fill="${mix(base, 62)}"/><path d="M-17 -8q-9 26 4 34h7q-9 -14 -4 -37z" fill="${mix(base, 88, 'black')}"/></g>`;
+const photo = () => `<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="150" fill="${mix('black', 22)}"/><rect y="112" width="200" height="38" fill="${mix('black', 32)}"/><path d="M0 112h200" stroke="${mix('black', 42)}"/><rect x="12" y="66" width="34" height="46" fill="${mix('black', 40)}"/><rect x="160" y="84" width="30" height="28" fill="${mix('black', 36)}"/>${lamp(100, 92, 1)}</svg>`;
+const cutout = () => { let q = ''; for (let y = 0; y < 10; y++) for (let x = y % 2; x < 14; x += 2) q += `<rect x="${x * 15}" y="${y * 15}" width="15" height="15"/>`; return `<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="150" fill="white"/><g fill="${mix('black', 9)}">${q}</g>${lamp(100, 92, 1)}</svg>`; };
+const room = (words, seed = 1, fast = false) => {
+  const t = words.toLowerCase(), has = (...w) => w.some(x => t.includes(x)), dark = has('evening', 'night', 'dark');
+  const wallC = has('green') ? 'var(--good)' : has('blue') ? 'var(--c1)' : has('pink', 'red') ? 'var(--c2)' : has('white', 'plain') ? 'black' : 'var(--c4)', wall = mix(wallC, wallC === 'black' ? 5 : 34, dark ? mix('black', 62) : 'white'), wood = mix('var(--c4)', 58, mix('black', 46)), s = seed * 37 % 61;
+  const win = has('window', 'sun', 'morning', 'light') || (!dark && seed % 3 === 0), wx = 18 + s % 24;
+  return `<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="150" fill="${wall}"/><g${seed % 2 ? ' transform="translate(200 0) scale(-1 1)"' : ''}>
+  ${win ? `<rect x="${wx}" y="14" width="46" height="58" fill="${dark ? mix('var(--c1)', 70, 'black') : mix('var(--c1)', 16)}" stroke="white" stroke-width="4"/><path d="M${wx + 23} 14v58M${wx} 43h46" stroke="white" stroke-width="2.5"/>${dark ? '' : `<path d="M${wx + 50} 20L200 96v34L${wx + 50} 76z" fill="white" opacity=".28"/>`}` : `<rect x="${wx}" y="22" width="34" height="42" fill="white" stroke="${wood}" stroke-width="3"/><path d="M${wx + 6} 56l9 -14l7 8l5 -6l4 12z" fill="${mix(wallC, 60)}"/>`}
+  ${has('shelf', 'books', 'desk', 'study') ? `<rect x="132" y="42" width="60" height="4" fill="${wood}"/><path d="M138 42v-18h6v18zM146 42v-22h5v22zM153 42v-16h7v16zM166 42l7 -17l5 2l-6 15z" fill="${mix('var(--c1)', 55)}"/>` : ''}
+  <rect y="118" width="200" height="32" fill="${wood}"/><rect y="118" width="200" height="4" fill="${mix('white', 26, wood)}"/>
+  ${has('plant', 'green', 'leaf') || seed % 2 === 0 ? `<g transform="translate(${156 - s % 9} 118)"><path d="M-9 0l3 -18h14l3 18z" fill="${mix('var(--c2)', 45)}"/><path d="M1 -18q-20 -8 -18 -30q16 4 18 30q-2 -30 10 -36q10 14 -10 36q8 -18 24 -16q-4 16 -24 16z" fill="${mix('var(--good)', 82, 'white')}"/></g>` : `<g transform="translate(150 118)"><rect x="-14" y="-7" width="30" height="7" fill="${mix('var(--c1)', 62)}"/><rect x="-11" y="-13" width="25" height="6" fill="${mix('var(--c2)', 52)}"/></g>`}</g>
+  <ellipse cx="100" cy="121" rx="26" ry="4" fill="black" opacity=".18"/>${dark || has('warm', 'glow') ? `<ellipse cx="100" cy="66" rx="62" ry="48" fill="${mix('var(--c4)', 42)}" opacity=".2"/>` : ''}${lamp(100, 94, 1)}${fast ? `<g stroke="white" stroke-width=".5" opacity=".34"><path d="M0 9h200M0 19h200M0 29h200M0 39h200M0 49h200M0 59h200M0 69h200M0 79h200M0 89h200M0 99h200M0 109h200M0 119h200M0 129h200M0 139h200"/></g>` : ''}</svg>`; };
+// Kinds have a colour and a shape, so colour is never the only sign
+const SHAPE = { Picture: '<circle cx="8" cy="8" r="6"/>', Text: '<rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/>', Number: '<path d="M8 1l7 7-7 7-7-7z"/>', Model: '<path d="M8 1.5l7 12.5h-14z"/>' };
+const mark = k => `<svg viewBox="0 0 16 16" aria-hidden="true">${SHAPE[k]}</svg>`;
+// Boxes, ports and lines. o.kinds(node) gives { title, ins: [[id, kind, label]], outs: [...] }, o.body(node) the inside
+function graph(view, o) {
+  view.innerHTML = '<div class="world"><svg class="wires" aria-hidden="true"></svg></div>'; const world = view.firstChild, wires = world.firstChild;
+  let nodes = [], edges = [], cam = { x: 0, y: 0, k: 1 }, on = [], edge = null, link = null, n = 1; const past = [], next = [];
+  const G = { view, world, get nodes() { return nodes; }, get edges() { return edges; }, get cam() { return cam; }, get on() { return on; }, get edge() { return edge; }, get linking() { return link; } };
+  const el = id => world.querySelector(`.node[data-n="${id}"]`), node = id => nodes.find(x => x.id === id);
+  const port = (id, p, side) => world.querySelector(`.port[data-n="${id}"][data-p="${p}"][data-side="${side}"]`);
+  const spot = b => { const r = b.getBoundingClientRect(), v = view.getBoundingClientRect(); return [(r.left + r.width / 2 - v.left - cam.x) / cam.k, (r.top + r.height / 2 - v.top - cam.y) / cam.k]; };
+  const path = ([a, b], [c, d]) => { const shape = o.shape || 'curved'; if (shape === 'straight') return `M${a} ${b}L${c} ${d}`; if (shape === 'stepped') { if (c > a + 24) { const m = (a + c) / 2; return `M${a} ${b}H${m}V${d}H${c}`; } const m = (b + d) / 2; return `M${a} ${b}h16V${m}H${c - 16}V${d}h16`; } const q = Math.max(36, Math.abs(c - a) / 2); return `M${a} ${b}C${a + q} ${b} ${c - q} ${d} ${c} ${d}`; };
+  const at = w => { const e = edges.find(x => x.id === w); return [spot(port(e.a, e.ap, 'out')), spot(port(e.b, e.bp, 'in'))]; };
+  G.el = el; G.node = node; G.port = port; G.middle = id => { const p = wires.querySelector(`[data-w="${id}"]`), m = p.getPointAtLength(p.getTotalLength() / 2); return [m.x, m.y]; };
+  const lines = () => { wires.innerHTML = edges.map(e => { const [a, b] = at(e.id), d = path(a, b); return `<g data-kind="${port(e.a, e.ap, 'out').dataset.kind}"><path class="hit" data-w="${e.id}" d="${d}"/><path class="wire${edge === e.id ? ' is-on' : ''}${link ? ' is-dim' : ''}" d="${d}"/></g>`; }).join('') + (link && link.to ? `<g data-kind="${link.kind}"><path class="wire is-new" d="${link.side === 'out' ? path(link.at, link.to) : path(link.to, link.at)}"/></g>` : ''); o.lines && o.lines(G); };
+  const pins = (nd, side) => o.kinds(nd)[side === 'in' ? 'ins' : 'outs'].map(([p, kind, label]) => { const used = edges.filter(e => side === 'in' ? e.b === nd.id && e.bp === p : e.a === nd.id && e.ap === p); return `<div class="pin pin--${side}"><button class="port${used.length ? ' is-used' : ''}" data-n="${nd.id}" data-p="${p}" data-side="${side}" data-kind="${kind}" aria-label="${side === 'in' ? 'Input' : 'Output'} ${label}, ${kind.toLowerCase()}, of ${ui.escape(o.kinds(nd).title)}. ${used.length ? 'Joined to ' + used.map(e => o.kinds(node(side === 'in' ? e.a : e.b)).title).join(', ') : 'Free'}">${mark(kind)}</button><span>${label}</span></div>`; }).join('');
+  const box = nd => { const k = o.kinds(nd); return `<section class="node ${o.cls ? o.cls(nd) : ''}${on.includes(nd.id) ? ' is-on' : ''}" data-n="${nd.id}" tabindex="0" aria-label="${ui.escape(k.title)}" style="left:${nd.x}px;top:${nd.y}px;width:${nd.w || 200}px"><div class="node__head"><span class="ui-truncate">${ui.escape(k.title)}</span>${o.head ? o.head(nd) : ''}</div>${pins(nd, 'out')}${pins(nd, 'in')}<div class="node__body">${o.body ? o.body(nd) : ''}</div></section>`; };
+  G.draw = () => { const f = document.activeElement, key = f && world.contains(f) ? f.classList.contains('node') ? `.node[data-n="${f.dataset.n}"]` : f.classList.contains('port') ? `.port[data-n="${f.dataset.n}"][data-p="${f.dataset.p}"][data-side="${f.dataset.side}"]` : null : null; world.querySelectorAll('.node').forEach(x => x.remove()); world.insertAdjacentHTML('beforeend', nodes.map(box).join('')); lines(); if (key) world.querySelector(key)?.focus({ preventScroll: true }); o.drawn && o.drawn(G); };
+  G.lines = lines;
+  const snap = () => JSON.stringify([nodes, edges]);
+  G.keep = () => { past.push(snap()); next.length = 0; if (past.length > 60) past.shift(); };
+  const back = (a, b) => { if (!a.length) return; b.push(snap()); [nodes, edges] = JSON.parse(a.pop()); on = on.filter(node); edge = null; G.draw(); o.changed && o.changed(G); };
+  G.undo = () => back(past, next); G.redo = () => back(next, past); G.canUndo = () => past.length; G.canRedo = () => next.length;
+  G.set = (a, b) => { nodes = a; edges = b.map(e => ({ id: 'e' + n++, a: e[0], ap: e[1], b: e[2], bp: e[3], label: e[4] })); on = []; edge = null; G.draw(); };
+  G.choose = (ids, more) => { on = more ? (on.includes(ids[0]) ? on.filter(i => i !== ids[0]) : [...on, ...ids]) : ids; edge = null; world.querySelectorAll('.node').forEach(x => x.classList.toggle('is-on', on.includes(x.dataset.n))); lines(); o.chosen && o.chosen(G); };
+  G.pickEdge = id => { edge = id; on = []; world.querySelectorAll('.node').forEach(x => x.classList.remove('is-on')); lines(); o.chosen && o.chosen(G); };
+  G.cut = id => { G.keep(); edges = edges.filter(e => e.id !== id); edge = null; G.draw(); o.changed && o.changed(G); };
+  G.remove = ids => { G.keep(); nodes = nodes.filter(x => !ids.includes(x.id)); edges = edges.filter(e => !ids.includes(e.a) && !ids.includes(e.b)); on = []; G.draw(); o.chosen && o.chosen(G); o.changed && o.changed(G); };
+  G.add = (nd, keep = true) => { if (keep) G.keep(); nd.id = nd.id || nd.type + n++; nodes.push(nd); on = [nd.id]; edge = null; G.draw(); o.chosen && o.chosen(G); o.changed && o.changed(G); return nd; };
+  // Why two ports do not fit, or '' when they do
+  const loops = (a, b) => a === b || edges.some(e => e.a === b && loops(a, e.b));
+  G.why = (f, p) => { const t = p.dataset; if (t.side === f.side) return f.side === 'out' ? 'Lines run from the right side of a box to the left side of another.' : 'This end goes to an output, on the right side of a box.'; if (t.n === f.n) return 'A box cannot feed itself.'; if (t.kind !== f.kind) return `This input takes a ${(f.side === 'out' ? t.kind : f.kind).toLowerCase()}, not a ${(f.side === 'out' ? f.kind : t.kind).toLowerCase()}.`; if (loops(...(f.side === 'out' ? [f.n, t.n] : [t.n, f.n]))) return 'That would make the boxes wait for each other.'; return ''; };
+  G.join = (f, t, keep = true) => { const [a, b] = f.side === 'out' ? [f, t] : [t, f]; if (keep) G.keep(); const old = edges.find(e => e.b === b.n && e.bp === b.p); edges = edges.filter(e => e !== old); const e = { id: 'e' + n++, a: a.n, ap: a.p, b: b.n, bp: b.p }; edges.push(e); G.draw(); ui.say(`Joined ${o.kinds(node(a.n)).title} to ${o.kinds(node(b.n)).title}`); o.changed && o.changed(G); o.joined && o.joined(G, e, old); return e; };
+  G.arm = p => { const d = p.dataset; link = { n: d.n, p: d.p, side: d.side, kind: d.kind, at: spot(p) }; view.classList.add('is-linking'); world.querySelectorAll('.port').forEach(q => { q.classList.toggle('is-fit', q !== p && !G.why(link, q)); q.classList.toggle('is-no', q !== p && !!G.why(link, q)); q.classList.toggle('is-from', q === p); }); lines(); o.arm && o.arm(G, link); };
+  G.disarm = () => { link = null; view.classList.remove('is-linking'); world.querySelectorAll('.port').forEach(q => q.classList.remove('is-fit', 'is-no', 'is-from')); lines(); o.arm && o.arm(G, null); };
+  const tryJoin = p => { const why = G.why(link, p); if (why) { ui.toast(why, { kind: 'warn', replace: true, ms: 4000 }); return false; } const f = link; G.disarm(); G.join(f, p.dataset); return true; };
+  // Camera
+  const cams = () => { world.style.transform = `translate(${cam.x}px, ${cam.y}px) scale(${cam.k})`; view.style.backgroundSize = `${22 * cam.k}px ${22 * cam.k}px`; view.style.backgroundPosition = `${cam.x}px ${cam.y}px`; view.style.setProperty('--inv', 1 / cam.k); o.moved && o.moved(G); };
+  G.zoom = (f, cx = view.clientWidth / 2, cy = view.clientHeight / 2) => { const k = Math.min(1.5, Math.max(.35, cam.k * f)); cam = { x: cx - (cx - cam.x) * k / cam.k, y: cy - (cy - cam.y) * k / cam.k, k }; cams(); };
+  G.fit = (min = .35, to) => { const l = nodes.filter(x => !to || to.includes(x.id)); if (!l.length) { cam = { x: 0, y: 0, k: 1 }; return cams(); } const b = nodes.map(x => [x.x, x.y, x.x + el(x.id).offsetWidth, x.y + el(x.id).offsetHeight]), x0 = Math.min(...b.map(q => q[0])), y0 = Math.min(...b.map(q => q[1])), x1 = Math.max(...b.map(q => q[2])), y1 = Math.max(...b.map(q => q[3])), pad = o.pad || [28, 28, 28, 64], W = view.clientWidth - pad[1] * 2, H = view.clientHeight - pad[0] - pad[3]; let k = Math.min(1, W / (x1 - x0), H / (y1 - y0)); if (k >= min) cam = { k, x: (view.clientWidth - (x1 - x0) * k) / 2 - x0 * k, y: pad[0] + (H - (y1 - y0) * k) / 2 - y0 * k }; else { const c = to ? node(to[0]) : nodes[0], e = el(c.id); k = min; cam = { k, x: view.clientWidth / 2 - (c.x + e.offsetWidth / 2) * k, y: view.clientHeight / 2 - (c.y + e.offsetHeight / 2) * k }; } cams(); };
+  view.addEventListener('wheel', e => { if (e.target.closest('textarea') && document.activeElement === e.target) return; e.preventDefault(); const r = view.getBoundingClientRect(); if (e.ctrlKey || e.metaKey) G.zoom(Math.exp(-e.deltaY / 160), e.clientX - r.left, e.clientY - r.top); else { cam.x -= e.deltaX; cam.y -= e.deltaY; cams(); } }, { passive: false });
+  const fingers = new Map(); let swallow = false;
+  view.addEventListener('pointerdown', e => {
+    if (e.button || e.target.closest('input, textarea, select, .node button:not(.port), .zoom, [data-float]')) return; fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    const p = e.target.closest('.port'), nd = e.target.closest('.node'), w = e.target.closest('.hit'), x0 = e.clientX, y0 = e.clientY; let moved = false, pre = null, pairs = null, c0 = { ...cam }, gap = 0; swallow = false;
+    const go = ev => {
+      if (fingers.has(ev.pointerId)) fingers.set(ev.pointerId, [ev.clientX, ev.clientY]);
+      if (fingers.size > 1) { if (p) return; const [a, b] = [...fingers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap && ev.pointerId === e.pointerId) { const r = view.getBoundingClientRect(); G.zoom(d / gap, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); } gap = d; c0 = { ...cam }; return; }
+      if (ev.pointerId !== e.pointerId) return; const dx = ev.clientX - x0, dy = ev.clientY - y0;
+      if (!moved) { if (Math.hypot(dx, dy) < 5) return; moved = swallow = true; if (p) { const d = p.dataset, old = d.side === 'in' && edges.find(x => x.b === d.n && x.bp === d.p); if (old) { G.keep(); edges = edges.filter(x => x !== old); p.classList.remove('is-used'); G.arm(port(old.a, old.ap, 'out')); link.old = old; } else G.arm(p); } else if (nd) { if (!on.includes(nd.dataset.n)) G.choose([nd.dataset.n]); pre = snap(); pairs = on.map(i => [node(i), node(i).x, node(i).y]); o.drag && o.drag(G, true); } else view.classList.add('is-pan'); }
+      if (p) { const r = view.getBoundingClientRect(); link.to = [(ev.clientX - r.left - cam.x) / cam.k, (ev.clientY - r.top - cam.y) / cam.k]; lines(); }
+      else if (nd) { pairs.forEach(([q, x, y]) => { q.x = Math.round(x + dx / cam.k); q.y = Math.round(y + dy / cam.k); const s = el(q.id).style; s.left = q.x + 'px'; s.top = q.y + 'px'; }); lines(); }
+      else { cam = { ...cam, x: c0.x + dx, y: c0.y + dy }; cams(); }
+    };
+    const end = ev => {
+      fingers.delete(ev.pointerId); if (ev.pointerId !== e.pointerId) return; removeEventListener('pointermove', go); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); view.classList.remove('is-pan'); if (moved) setTimeout(() => { swallow = false; }, 0);
+      if (moved && p && link) { const u = document.elementFromPoint(ev.clientX, ev.clientY); let t = u && u.closest('.port'); const into = u && u.closest('.node'); if (!t && into) { const fit = [...into.querySelectorAll('.port')].filter(q => !G.why(link, q)); t = fit.length ? fit.find(q => !q.classList.contains('is-used')) || fit[0] : into.querySelector(`.port[data-side="${link.side === 'out' ? 'in' : 'out'}"]`); } const f = link, old = f.old; if (t && !G.why(f, t)) { G.disarm(); G.join(f, t.dataset, !old); } else if (t) { tryJoin(t); if (old) { edges.push(old); past.pop(); } G.disarm(); G.draw(); } else { const to = f.to; if (old) { G.disarm(); G.draw(); o.changed && o.changed(G); ui.toast('Line taken away', { action: 'Undo', onAction: G.undo }); } else if (o.dropped) o.dropped(G, f, to, ev); else G.disarm(); } }
+      else if (moved && nd) { if (pre !== snap()) { past.push(pre); next.length = 0; } o.drag && o.drag(G, false); o.changed && o.changed(G, true); }
+      else if (!moved && ev.type === 'pointerup' && !p) { if (link) G.disarm(); if (w) G.pickEdge(w.dataset.w); else if (nd) G.choose([nd.dataset.n], ev.shiftKey); else G.choose([]); }
+    };
+    addEventListener('pointermove', go); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  });
+  view.addEventListener('click', e => { const p = e.target.closest('.port'); if (!p) return; if (swallow) { swallow = false; return; } if (!link) { G.arm(p); if (!e.detail) world.querySelector('.port.is-fit')?.focus(); } else if (p.classList.contains('is-from')) G.disarm(); else { const f = link; if (tryJoin(p) && !e.detail) port(f.n, f.p, f.side)?.focus(); } });
+  view.addEventListener('keydown', e => { const t = e.target; if (t.matches('input, textarea, select')) return;
+    if (e.key === 'Escape') { if (link) { const f = link; G.disarm(); port(f.n, f.p, f.side)?.focus(); e.stopPropagation(); } else if (on.length || edge) G.choose([]); }
+    else if (t.classList.contains('node')) { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; const q = node(t.dataset.n); if (d) { e.preventDefault(); G.keep(); q.x += d[0] * 10; q.y += d[1] * 10; t.style.left = q.x + 'px'; t.style.top = q.y + 'px'; lines(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); G.choose([q.id], e.shiftKey); } else if ((e.key === 'Delete' || e.key === 'Backspace') && !o.noDelete) { e.preventDefault(); G.remove(on.includes(q.id) ? on : [q.id]); } } });
+  addEventListener('keydown', e => { if ((e.key === 'Delete' || e.key === 'Backspace') && edge && !e.target.matches('input, textarea, select')) G.cut(edge); });
+  view.addEventListener('scroll', () => { view.scrollLeft = view.scrollTop = 0; });
+  view.addEventListener('focusin', e => { const q = e.target.closest('.node'); if (!q || !e.target.matches(':focus-visible')) return; const r = q.getBoundingClientRect(), v = view.getBoundingClientRect(); let dx = 0, dy = 0; if (r.right > v.right) dx = v.right - r.right - 20; if (r.left + dx < v.left) dx = v.left - r.left + 20; if (r.bottom > v.bottom) dy = v.bottom - r.bottom - 20; if (r.top + dy < v.top) dy = v.top - r.top + 20; if (dx || dy) { cam.x += dx; cam.y += dy; cams(); } });
+  document.fonts?.ready.then(() => lines());
+  return G;
+}
+const zoomBar = G => { const z = document.createElement('span'); z.className = 'ui-btn-group zoom'; z.setAttribute('role', 'group'); z.setAttribute('aria-label', 'Zoom'); z.innerHTML = `<button class="ui-btn ui-btn--sm ui-btn--icon" aria-label="Smaller">${ui.icon('minus', 'sm')}</button><button class="ui-btn ui-btn--sm" id="fit">Fit</button><button class="ui-btn ui-btn--sm ui-btn--icon" aria-label="Larger">${ui.icon('plus', 'sm')}</button>`; const [a, f, b] = z.children; a.onclick = () => G.zoom(.8); b.onclick = () => G.zoom(1.25); f.onclick = () => G.fit(); G.view.append(z); };
+const P = ['pic', 'Picture', 'Picture'];
+const T = {
+  photo: { title: 'Photo', ins: [], outs: [P], secs: 0 },
+  model: { title: 'Model', ins: [], outs: [['model', 'Model', 'Model']], secs: 0 },
+  words: { title: 'Description', ins: [], outs: [['text', 'Text', 'Text']], secs: 0 },
+  cut: { title: 'Cut out the product', ins: [P], outs: [P], secs: 3 },
+  make: { title: 'Make a picture', ins: [['pic', 'Picture', 'Product'], ['model', 'Model', 'Model'], ['text', 'Text', 'Description']], outs: [P], secs: 9 },
+  large: { title: 'Make it larger', ins: [P], outs: [P], secs: 5 },
+  result: { title: 'Result', ins: [P], outs: [], secs: 0 },
+};
+const NEEDS = { pic: 'a picture', model: 'a model', text: 'a description' };
+const MODELS = { rooms: 'Rooms 3', quick: 'Quick sketch' };
+let busy = null, timer = 0, fail = ui.state === 'failed', G = null; const made = {}, shown = {}, errs = {}, state = {};
+const src = (id, p) => { const e = G.edges.find(e => e.b === id && e.bp === p); return e && G.node(e.a); };
+// What a box makes depends only on its settings and on what comes in, so an unchanged box can keep its picture
+const sign = (id, seen = []) => { const n = G.node(id); if (!n || seen.includes(id)) return '?'; return JSON.stringify([n.type, n.text, n.model, n.seed, ...T[n.type].ins.map(([p]) => { const s = src(id, p); return s ? sign(s.id, [...seen, id]) : null; })]); };
+const picture = id => { const n = G.node(id); if (!n) return ''; if (n.type === 'photo') return photo(); if (n.type === 'cut') return cutout(); if (n.type === 'make') { const w = src(id, 'text'), m = src(id, 'model'); return room(w?.text || '', n.seed, m?.model === 'quick'); } const s = src(id, 'pic'); return s ? made[s.id] || picture(s.id) : ''; };
+const order = () => { const out = []; const go = id => { if (out.includes(id)) return; T[G.node(id).type].ins.forEach(([p]) => { const s = src(id, p); if (s) go(s.id); }); out.push(id); }; G.nodes.filter(n => n.type === 'result').forEach(n => go(n.id)); return out; };
+const dirty = () => order().filter(id => T[G.node(id).type].ins.length && shown[id] !== sign(id));
+const missing = () => { for (const id of order()) for (const [p] of T[G.node(id).type].ins) { const s = src(id, p); if (!s) return [id, `Needs ${NEEDS[p]}. Draw a line to this box.`]; if (s.type === 'words' && !s.text.trim()) return [s.id, 'Write what the picture should show.']; } return null; };
+const cost = () => dirty().reduce((s, id) => s + T[G.node(id).type].secs, 0);
+const body = n => {
+  const e = errs[n.id] ? `<p class="err" role="alert">${ui.icon('alert', 'sm')}<span>${errs[n.id]}</span></p>${state[n.id] === 'failed' ? '<button class="ui-btn ui-btn--sm" data-again>Try again</button>' : ''}` : '';
+  if (n.type === 'words') return `<textarea class="ui-textarea" data-f="text" aria-label="Description">${ui.escape(n.text)}</textarea>${e}`;
+  if (n.type === 'model') return `<span class="ui-select ui-select--sm"><select data-f="model" aria-label="Model">${Object.entries(MODELS).map(([k, v]) => `<option value="${k}"${k === n.model ? ' selected' : ''}>${v}</option>`).join('')}</select></span>${e}`;
+  if (n.type === 'make') return `<div class="set"><label class="ui-label" for="s-${n.id}">Version</label><span class="ui-row"><input class="ui-input ui-input--sm ui-input--num" id="s-${n.id}" type="number" min="1" max="999" data-f="seed" value="${n.seed}"><button class="ui-btn ui-btn--sm ui-btn--icon" data-dice aria-label="Another version">${ui.icon('refresh', 'sm')}</button></span></div>${e}`;
+  return `<span class="pic">${n.type === 'photo' ? photo() : made[n.id] || ''}</span>${e}${n.type === 'result' && made[n.id] ? '<button class="ui-btn" data-save>' + ui.icon('download') + 'Save picture</button>' : ''}`;
+};
+const head = n => busy === n.id ? '<small><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>Working</small>' : errs[n.id] ? '' : !T[n.type].secs ? '' : state[n.id] === 'kept' ? '<small>Kept</small>' : state[n.id] === 'wait' ? '<small>Waits</small>' : made[n.id] && shown[n.id] === sign(n.id) ? `<small>${T[n.type].secs} s</small>` : '<small>Changed</small>';
+const cls = n => busy === n.id ? 'is-busy' : errs[n.id] ? 'is-bad' : '';
+const tell = () => { const s = cost(), n = dirty().filter(id => T[G.node(id).type].secs).length; $('todo').textContent = busy ? `${T[G.node(busy)?.type]?.title}…` : missing() ? '' : n ? `${n} ${n === 1 ? 'box' : 'boxes'} to run, about ${s} s` : 'Up to date'; $('run').innerHTML = busy ? `${ui.icon('stop')}<span>Stop</span>` : `${ui.icon('play')}<span>Run</span>`; $('undo').disabled = !G.canUndo(); };
+// Only the marks are changed while somebody may be typing in a box
+const patch = () => { G.nodes.forEach(n => { const el = G.el(n.id); if (!el) return; el.classList.toggle('is-busy', busy === n.id); el.classList.toggle('is-bad', !!errs[n.id]); const h = el.querySelector('.node__head'); h.querySelector('small')?.remove(); h.insertAdjacentHTML('beforeend', head(n)); if (!el.contains(document.activeElement) || !['words', 'make', 'model'].includes(n.type)) el.querySelector('.node__body').innerHTML = body(n); }); G.lines(); tell(); };
+const slim = innerWidth < 640;
+G = graph($('view'), { kinds: n => T[n.type], body, head: n => G ? head(n) : '', cls, pad: slim ? [16, 12, 0, 70] : [28, 28, 0, 28],
+  changed(g, moved) { if (moved) return tell(); halt(); for (const k in errs) delete errs[k]; patch(); }, drawn: () => G && tell(),
+  dropped(g, f) { g.disarm(); ui.toast(`Let go on ${f.side === 'out' ? 'an input' : 'an output'} of the same shape and colour`, { replace: true }); },
+  joined(g, e, old) { if (old) ui.toast('An input takes one line. The new one took its place.', { action: 'Undo', onAction: g.undo }); } });
+zoomBar(G);
+function halt() { clearTimeout(timer); if (busy) { busy = null; } for (const k in state) if (state[k] === 'wait') delete state[k]; }
+function run() {
+  if (busy) { halt(); patch(); return ui.toast('Stopped. Finished boxes keep their pictures.'); } for (const k in errs) delete errs[k];
+  const m = missing(); if (m) { errs[m[0]] = m[1]; patch(); G.choose([m[0]]); const el = G.el(m[0]); (el.querySelector('textarea') || el).focus(); return; }
+  const list = dirty(), all = order(); all.forEach(id => { state[id] = list.includes(id) ? 'wait' : 'kept'; }); if (!list.length) { patch(); return ui.toast('Nothing has changed. Ask “Make a picture” for another version.', { replace: true }); }
+  const go = i => { const id = list[i]; if (!id) { busy = null; patch(); ui.say('The picture is ready'); return; } const n = G.node(id); busy = id; delete state[id]; patch();
+    timer = setTimeout(() => { if (fail && n.type === 'make') { fail = false; busy = null; halt(); errs[id] = 'The model did not answer. Nothing was charged.'; state[id] = 'failed'; return patch(); } made[id] = picture(id); shown[id] = sign(id); go(i + 1); }, Math.max(120, T[n.type].secs * 190)); }; go(0);
+}
+$('run').onclick = run; $('undo').onclick = G.undo;
+let typing = null; const V = $('view');
+V.addEventListener('focusin', e => { if (e.target.dataset.f) typing = false; });
+V.addEventListener('input', e => { const f = e.target.dataset.f; if (!f) return; const n = G.node(e.target.closest('.node').dataset.n); if (!typing) { G.keep(); typing = true; } n[f] = f === 'seed' ? Math.max(1, Math.round(+e.target.value) || 1) : e.target.value; if (busy) halt(); delete errs[n.id]; patch(); });
+V.addEventListener('click', e => { const n = e.target.closest('.node')?.dataset.n; if (e.target.closest('[data-dice]')) { G.keep(); const q = G.node(n); q.seed = q.seed % 999 + 1; e.target.closest('.node').querySelector('input').value = q.seed; run(); } else if (e.target.closest('[data-again]')) run(); else if (e.target.closest('[data-save]')) ui.toast('Saved as lamp-in-a-room.png', { kind: 'good' }); });
+$('kinds').innerHTML = Object.entries(T).map(([k, t]) => `<button class="ui-menu__item" data-t="${k}"><span>${t.title}</span></button>`).join('');
+$('kinds').onclick = e => { const t = e.target.closest('[data-t]')?.dataset.t; if (!t) return; ui.hide($('add')); const c = G.cam, nd = G.add({ type: t, x: Math.round((V.clientWidth / 2 - c.x) / c.k - 100), y: Math.round((V.clientHeight - 230 - c.y) / c.k), w: 200, ...(t === 'words' ? { text: '' } : t === 'model' ? { model: 'rooms' } : t === 'make' ? { seed: 1 } : {}) }); G.el(nd.id).focus(); };
+const L = slim ? { photo: [0, 0, 158], cut: [184, 0, 158], model: [0, 226, 158], words: [184, 226, 158], make: [84, 420, 190], result: [6, 640, 330] } : { photo: [0, 0, 190], cut: [236, 0, 190], model: [236, 256, 190], words: [236, 380, 190], make: [506, 130, 210], result: [770, 0, 430] };
+const at = t => ({ id: t, type: t, x: L[t][0], y: L[t][1], w: L[t][2] });
+G.set([at('photo'), at('cut'), { ...at('model'), model: 'rooms' }, { ...at('words'), text: ui.state === 'something-missing' ? '' : 'On a wooden desk, green wall, morning sun, a plant' }, { ...at('make'), seed: 2 }, at('result')],
+  [['photo', 'pic', 'cut', 'pic'], ['cut', 'pic', 'make', 'pic'], ['model', 'model', 'make', 'model'], ['words', 'text', 'make', 'text'], ['make', 'pic', 'result', 'pic']].filter((e, i) => !(ui.state === 'something-missing' && i === 1)));
+if (ui.state !== 'something-missing') for (const id of order()) { made[id] = picture(id); shown[id] = sign(id); }
+if (ui.state === 'failed') { delete shown.make; delete made.result; delete made.make; errs.make = 'The model did not answer. Nothing was charged.'; state.make = 'failed'; fail = false; }
+if (ui.state === 'something-missing') errs.make = 'Needs a picture. Draw a line to this box.';
+if (ui.state === 'running') { delete shown.make; delete shown.result; busy = 'make'; state.result = 'wait'; }
+patch(); G.draw(); slim ? (G.fit(.99, ['result'])) : G.fit(.6, ['make']);
+if (slim) { G.cam.y = 16 - 0; G.cam.x = (V.clientWidth - 342) / 2; if (ui.state === 'default') G.cam.y = V.clientHeight - G.el('result').offsetTop - G.el('result').offsetHeight - 66; G.zoom(1); }
+window.G = G;
+}
+</script>
+</body>
+</html>

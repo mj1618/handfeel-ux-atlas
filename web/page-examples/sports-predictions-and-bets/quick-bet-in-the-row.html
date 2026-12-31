@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick bet in the row</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.board { max-width: 760px; margin: 0 auto; padding: var(--sp-5) var(--sp-5) var(--sp-12); } .board h1 { margin-bottom: var(--sp-3); } .board h2 { margin: var(--sp-6) 0 0; font-size: var(--fs-16); padding: 8px 0; } .board h1 + div h2:first-child { margin-top: 0; }
+.m { border-top: 1px solid var(--line); padding: 10px 0; } .r { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, minmax(76px, 96px)); gap: 8px; align-items: center; } .who { display: grid; line-height: 21px; min-width: 0; } .who b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .who small { font-size: var(--fs-13); color: var(--text-muted); }
+.price { min-height: 50px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: 600 var(--fs-16)/1 var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; display: grid; place-content: center; justify-items: center; gap: 4px; padding: 4px; min-width: 0; } .price small { font-weight: 400; font-size: var(--fs-12); color: var(--text-muted); } .price:hover { border-color: var(--text-muted); background: var(--wash-1); } .price:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .price[aria-expanded=true] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .price[aria-expanded=true] small { color: inherit; }
+.q { margin: 10px 0 6px; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); display: grid; gap: var(--sp-3); box-shadow: var(--shadow); } .q__top { display: flex; justify-content: space-between; gap: 12px; align-items: start; } .q__top b { font-size: var(--fs-16); } .q__top button { margin: -8px -8px 0 0; }
+.q__st { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(110px, 1.4fr); gap: 8px; align-items: center; } .q__go { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; } .q__go p { margin: 0; } .q__go p b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; } .q__go .ui-btn { flex: 0 1 auto; } .q__msg { margin: 0; color: var(--bad); font-weight: var(--fw-medium); } .q__msg.warn { color: var(--warn); }
+.done { margin: 8px 0 0; display: flex; align-items: center; gap: 8px; font-size: var(--fs-13); } .done .ui-icon { color: var(--good); flex: none; }
+@media (max-width: 640px) { .board { padding: var(--sp-4); } .r { grid-template-columns: repeat(3, minmax(0, 1fr)); } .who { grid-column: 1 / -1; } .q__st { grid-template-columns: repeat(4, minmax(0, 1fr)); } .q__st .ui-control { grid-column: 1 / -1; } .q__go .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="board"><h1 class="ui-title">Football odds</h1><div id="list"></div></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example teams and odds, no real bets.</footer>
+<script>
+{
+const $ = id => document.getElementById(id), L = $('list'), st = ui.state, LIMIT = 100;
+// Matches with their prices: who wins, goals over or under 2.5, both teams score
+const M = [
+  { id: 1, day: 'Live', live: 63, score: [1, 0], h: 'Northgate United', a: 'Redfern Rovers', win: [1.42, 4.2, 8.5], goals: [2.05, 1.75], both: [2.3, 1.58] },
+  { id: 2, day: 'Live', live: 12, score: [0, 0], h: 'Westbourne', a: 'Port Ellery', win: [2.6, 3.1, 2.75], goals: [2.2, 1.65], both: [1.95, 1.82] },
+  { id: 3, day: 'Today', at: '7:30 pm', h: 'Harbour City', a: 'Ashby Town', win: [2.1, 3.4, 3.5], goals: [1.85, 1.95], both: [1.72, 2.08] },
+  { id: 4, day: 'Today', at: '7:45 pm', h: 'Kingsmere', a: 'Lakeside', win: [1.65, 3.9, 5.25], goals: [1.7, 2.12], both: [1.8, 1.98] },
+  { id: 5, day: 'Tomorrow', at: '6:00 pm', h: 'Fairview', a: 'Millbrook', win: [2.45, 3.25, 2.95], goals: [2.1, 1.72], both: [1.88, 1.9] },
+  { id: 6, day: 'Tomorrow', at: '8:15 pm', h: 'Stonefield Wanderers', a: 'Oakhurst', win: [1.3, 5.5, 9.0], goals: [1.6, 2.3], both: [2.15, 1.67] },
+  { id: 7, day: 'Saturday 2 January', at: '3:00 pm', h: 'Riverton', a: 'Highgate Athletic', win: [3.1, 3.3, 2.3], goals: [1.92, 1.88], both: [1.75, 2.05] },
+  { id: 8, day: 'Saturday 2 January', at: '3:00 pm', h: 'Saltwood', a: 'Elmsworth', win: [1.95, 3.45, 3.9], goals: [1.9, 1.9], both: [1.83, 1.95] },
+];
+const SHOW = { win: ['Who wins', ['Home', 'Draw', 'Away']], goals: ['Goals', ['Over 2.5', 'Under 2.5']], both: ['Both score', ['Yes', 'No']] };
+const match = id => M.find(m => m.id === id), names = m => `${m.h} v ${m.a}`;
+const pickText = (m, k, i) => k === 'win' ? [`${m.h} win`, 'Draw', `${m.a} win`][i] : k === 'goals' ? `${i ? 'Under' : 'Over'} 2.5 goals` : `Both teams score: ${i ? 'no' : 'yes'}`;
+const when = m => m.live ? `Live, ${m.live} min` : `${m.day.replace(' 2 January', '')}, ${m.at}`;
+const dec = n => n >= 100 ? Math.round(n).toLocaleString('en-AU') : n.toFixed(2);
+const cents = n => Math.floor(n * 100 + 1e-6) / 100;
+let open = null, stake = '10.00', used = 40, bets = [], busy = false, was = 0;
+const num = s => { const n = +String(s).replace(/[$,\s]/g, ''); return n > 0 ? cents(n) : 0; };
+const panel = () => { const m = match(open[0]), i = open[1]; return `<div class="q" id="q" role="group" aria-label="Quick bet"><div class="q__top"><span class="ui-two ui-two--wrap"><b>${pickText(m, 'win', i)}</b><small>${names(m)}, price ${dec(m.win[i])}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-x aria-label="Close">${ui.icon('x', 'sm')}</button></div>
+  <div class="q__st">${[5, 10, 20, 50].map(q => `<button class="ui-btn" data-q="${q}" aria-pressed="${num(stake) === q}">$${q}</button>`).join('')}<div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="stake" inputmode="decimal" aria-label="Stake" value="${stake}"></div></div>
+  <p class="q__msg" id="msg" role="status" hidden></p><div class="q__go"><p>You could get <b id="get"></b></p><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div></div>`; };
+const row = m => `<div class="m" data-m="${m.id}"><div class="r"><div class="who"><b>${m.h}</b><b>${m.a}</b><small>${when(m)}</small></div>${m.win.map((p, i) => `<button class="price" data-i="${i}" aria-expanded="${!!open && open[0] === m.id && open[1] === i}" aria-label="${pickText(m, 'win', i)}, ${dec(p)}"><small aria-hidden="true">${SHOW.win[1][i]}</small>${dec(p)}</button>`).join('')}</div>${open && open[0] === m.id ? panel() : ''}${bets.filter(b => b.m === m.id).map(b => `<p class="done">${ui.icon('check-circle', 'sm')}<span>Bet placed: ${ui.money(b.s)} on ${b.t} at ${dec(b.p)}, could get ${ui.money(b.g)}</span></p>`).join('')}</div>`;
+function draw() { const l = M.filter(m => !m.live); L.innerHTML = [...new Set(l.map(m => m.day))].map(d => `<h2>${d}</h2>${l.filter(m => m.day === d).map(row).join('')}`).join(''); foot(); }
+function foot() {
+  if (!open) return; const s = num(stake), p = match(open[0]).win[open[1]], left = LIMIT - used, over = s > left; $('get').textContent = s ? ui.money(cents(s * p)) : '–'; const g = $('go'); g.textContent = was ? `Accept ${dec(p)}: pay ${ui.money(s)}` : `Place bet: pay ${ui.money(s)}`; g.disabled = !s || over;
+  const t = over ? `Over your weekly limit. You can still spend ${ui.money(left)}.` : was ? `The price is now ${dec(p)}, it was ${dec(was)}. Nothing was placed yet.` : ''; $('msg').hidden = !t; $('msg').textContent = t; $('msg').className = 'q__msg' + (over ? '' : ' warn'); L.querySelectorAll('[data-q]').forEach(b => { b.setAttribute('aria-pressed', +b.dataset.q === s); b.classList.toggle('ui-btn--toggle', true); });
+}
+const shut = () => { const o = open; open = null; was = 0; draw(); L.querySelector(`[data-m="${o[0]}"] [data-i="${o[1]}"]`)?.focus(); };
+let first = st === 'price-changed';
+L.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || busy) return; const id = +b.closest('.m').dataset.m;
+  if (b.classList.contains('price')) { const i = +b.dataset.i; if (open && open[0] === id && open[1] === i) return shut(); open = [id, i]; was = 0; draw(); $('q').scrollIntoView({ block: 'nearest' }); $('go').focus({ preventScroll: true }); ui.settle($('go')); }
+  else if ('x' in b.dataset) shut(); else if (b.dataset.q) { stake = (+b.dataset.q).toFixed(2); $('stake').value = stake; foot(); }
+  else if (b.id === 'go') { busy = true; b.setAttribute('aria-busy', 'true'); setTimeout(() => { busy = false; b.removeAttribute('aria-busy'); const m = match(open[0]), i = open[1], s = num(stake);
+    if (first) { first = false; was = m.win[i]; m.win[i] = +(was - .15).toFixed(2); draw(); $('go').focus(); ui.settle($('go')); return; } bets.push({ m: m.id, s, p: m.win[i], g: cents(s * m.win[i]), t: pickText(m, 'win', i).replace(' win', '') }); used += s; const o = open; open = null; was = 0; draw(); L.querySelector(`[data-m="${o[0]}"] [data-i="${o[1]}"]`).focus(); ui.say('Bet placed'); }, 800); }
+});
+L.addEventListener('input', e => { if (e.target.id === 'stake') { stake = e.target.value; foot(); } }); L.addEventListener('change', e => { if (e.target.id === 'stake') { const v = num(e.target.value); ui.write(e.target, v ? v.toFixed(2) : ''); stake = e.target.value; foot(); } });
+L.addEventListener('keydown', e => { if (e.key === 'Escape' && open) shut(); if (e.key === 'Enter' && e.target.id === 'stake') { e.preventDefault(); $('go').click(); } });
+if (st !== 'closed') open = [3, 0]; if (st === 'over-the-limit') stake = '80.00'; if (st === 'price-changed') { was = 2.1; match(3).win[0] = 1.95; first = false; }
+if (st === 'placed') { open = null; bets = [{ m: 3, s: 10, p: 2.1, g: 21, t: 'Harbour City' }]; } draw();
+}
+</script>
+</body>
+</html>

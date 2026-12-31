@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson notes form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 760px; margin: 0 auto; }
+.head { display: flex; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; align-items: end; } .head h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: 600; } .head p { margin: 0; }
+.left { text-align: right; } .left b { font-size: var(--fs-20); line-height: 28px; font-weight: 600; } .left.is-low b { color: var(--bad); }
+.set { margin: 0; padding: 0; list-style: none; } .set li { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); } .set li:first-child { border-top: 1px solid var(--line); } .set span { min-width: 0; overflow-wrap: anywhere; } .set .ui-segment { flex: none; }
+.add { display: flex; gap: 8px; } .add .ui-input { flex: 1; min-width: 0; }
+.end { display: flex; gap: 12px; align-items: center; justify-content: flex-end; padding-top: 16px; border-top: 1px solid var(--line); } .end p { margin: 0 auto 0 0; }
+#done:focus { outline: none; }
+@media (max-width: 640px) { .left { text-align: left; } .set--ask li { flex-wrap: wrap; padding: 10px 0; } .set--ask span:first-child { width: 100%; } .end { position: sticky; bottom: 0; flex-wrap: wrap; margin-inline: -16px; padding: 12px 16px; background: var(--surface); } .end p { width: 100%; } .end .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <form id="f" class="ui-stack ui-stack--lg">
+    <header class="head"><div><h1>Ines Moreau</h1><p class="ui-muted">Maths, today 4:00 to 5:00 pm</p></div><div class="left" id="left" aria-live="polite"></div></header>
+    <div class="ui-field"><span class="ui-label" id="c-l">Did Ines come?</span><span class="ui-segment" role="group" aria-labelledby="c-l" id="came" style="justify-self:start"><button type="button" aria-pressed="true" data-value="yes">Yes</button><button type="button" aria-pressed="false" data-value="late">Late</button><button type="button" aria-pressed="false" data-value="no">No</button></span></div>
+    <div id="here" class="ui-stack ui-stack--lg">
+      <div class="ui-field"><span class="ui-label">Homework from last time</span><ul class="set set--ask" id="old"></ul></div>
+      <div class="ui-field"><label class="ui-label" for="cov">What you covered</label><textarea class="ui-textarea" id="cov" rows="4" aria-describedby="cov-e"></textarea><p class="ui-error" id="cov-e" hidden>Write a line about the lesson.</p></div>
+      <div class="ui-field"><label class="ui-label" for="hw">Homework for Monday 4 January</label><ul class="set" id="new"></ul><div class="add"><input class="ui-input" id="hw" autocomplete="off" placeholder="Add a task"><button class="ui-btn ui-btn--lg" type="button" id="hw-add">Add</button></div></div>
+    </div>
+    <fieldset class="ui-choices" id="gone" hidden><legend>Take the hour off her balance?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="g" value="no" checked><span>No, she told us the day before</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="g" value="yes"><span>Yes, she did not tell us in time</span></label></fieldset>
+    <div class="ui-field"><label class="ui-label" for="own">Only for you <span class="ui-label__hint">Never sent</span></label><textarea class="ui-textarea" id="own" rows="2"></textarea></div>
+    <label class="ui-choice" id="more" hidden><input class="ui-check" type="checkbox" checked><span>Ask Claire to buy more hours in the same email</span></label>
+    <div class="end"><p class="ui-small ui-muted" id="to">Goes to Ines and her mother Claire by email</p><button class="ui-btn ui-btn--lg" type="button" id="keep">Save only</button><button class="ui-btn ui-btn--primary ui-btn--lg">Save and send</button></div>
+  </form>
+  <section id="done" class="ui-stack" hidden tabindex="-1"></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+let old, now, came, bal;
+const H = (n) => n + (n === 1 ? ' hour' : ' hours'), costs = () => came !== 'no' || $('[name=g]:checked').value === 'yes', after = () => bal - (costs() ? 1 : 0);
+function top1() { const a = after(); $('#left').className = 'left' + (a < 1 ? ' is-low' : ''); $('#left').innerHTML = `<b>${a < 1 ? 'No hours' : H(a)} left</b><p class="ui-muted">${costs() ? 'after this lesson' : 'this lesson is not counted'}</p>`; $('#more').hidden = a > 1; }
+function lists() {
+  $('#old').innerHTML = old.map((o, i) => `<li><span id="o${i}">${esc(o[0])}</span><span class="ui-segment" role="group" aria-labelledby="o${i}" data-old="${i}">${['Done', 'Partly', 'No'].map((v) => `<button type="button" aria-pressed="${o[1] === v}" data-value="${v}">${v}</button>`).join('')}</span></li>`).join('') || '<li class="ui-muted">Nothing was set.</li>';
+  $('#new').innerHTML = now.map((n, i) => `<li><span>${esc(n)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-del="${i}" aria-label="Remove ${esc(n)}">${ui.icon('x', 'sm')}</button></li>`).join('');
+}
+function come() { $('#here').hidden = came === 'no'; $('#gone').hidden = came !== 'no'; top1(); }
+const add = () => { const v = $('#hw').value.trim(); if (!v) return $('#hw').focus(); now.push(v); $('#hw').value = ''; lists(); $('#hw').focus(); };
+$('#hw-add').onclick = add; $('#hw').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } };
+document.addEventListener('ui:change', (e) => { const s = e.target.closest('.ui-segment'); if (!s) return; if (s.id === 'came') { came = e.detail.value; come(); } else if (s.dataset.old) old[s.dataset.old][1] = e.detail.value; });
+$('#gone').onchange = top1; $('#cov').oninput = () => { $('#cov-e').hidden = true; $('#cov').removeAttribute('aria-invalid'); };
+$('#new').onclick = (e) => { const b = e.target.closest('[data-del]'); if (!b) return; const i = +b.dataset.del, v = now.splice(i, 1)[0]; lists(); $('#hw').focus(); ui.toast('Homework removed', { action: 'Undo', onAction: () => { now.splice(i, 0, v); lists(); } }); };
+function save(sent) {
+  if ($('#hw').value.trim()) add(); if (came !== 'no' && !$('#cov').value.trim()) { $('#cov-e').hidden = false; $('#cov').setAttribute('aria-invalid', 'true'); return $('#cov').focus(); }
+  $('#f').hidden = true; const d = $('#done'); d.hidden = false; const a = after();
+  d.innerHTML = `<h1 class="ui-title">${sent ? 'Sent to Ines and Claire' : 'Saved, not sent'}</h1>${came === 'no' ? '<p style="margin:0">Ines missed the lesson on Monday 28 December.</p>' : `<div><b>Covered</b><p style="margin:4px 0 0;white-space:pre-line">${esc($('#cov').value)}</p></div>${now.length ? `<div><b>For Monday 4 January</b><ul style="margin:4px 0 0;padding-left:20px">${now.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}`}<p class="ui-muted" style="margin:0">${a < 1 ? 'No hours' : H(a)} left${sent && !$('#more').hidden && $('#more input').checked ? '. Claire was asked to buy more' : ''}.</p><div class="ui-row"><button class="ui-btn" id="edit">Change the notes</button></div>`;
+  $('#edit').onclick = () => { d.hidden = true; $('#f').hidden = false; $('#cov').focus(); }; d.focus({ preventScroll: true }); scrollTo(0, 0);
+}
+$('#f').onsubmit = (e) => { e.preventDefault(); save(true); }; $('#keep').onclick = () => save(false);
+document.addEventListener('ui:state', () => {
+  const s = ui.state; old = [['Worksheet 14, questions 1 to 10', 'Done'], ['Learn the 7 and 8 times tables', 'Partly']]; now = ['Worksheet 15, questions 1 to 10']; bal = s === 'last-hour' ? 1 : 4; came = s === 'missed-lesson' ? 'no' : 'yes';
+  $('#f').hidden = false; $('#done').hidden = true; $('#cov').value = s === 'nothing-written' ? '' : 'Dividing fractions: turn the second one over, then multiply. Ines did the last six on her own.'; $('#own').value = s === 'nothing-written' || s === 'missed-lesson' ? '' : 'Rushes when tired. Start with a word problem next time.'; if (s === 'nothing-written') now = [];
+  $$('#came button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === came)); lists(); come(); if (s === 'sent') save(true); if (s === 'nothing-written') save(true);
+});
+</script>
+</body>
+</html>

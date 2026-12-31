@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label words in a text (entity tagging)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 28px 32px 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+  h1:focus { outline: none; }
+  .lead { margin: 4px 0 20px; color: var(--text-muted); }
+  .foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line); }
+  .foot p { margin: 0; color: var(--text-muted); min-width: 0; }
+  .page { max-width: 820px; }
+  .kinds { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 6px; }
+  .kinds .ui-btn i, .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--k); flex: none; }
+  .hint { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 36px; margin: 0; color: var(--text-muted); }
+  .txt { position: relative; margin: 4px 0 0; padding: 20px 24px 28px; border: 1px solid var(--line); border-radius: var(--r-lg); font-size: var(--fs-20); line-height: 52px; user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: text; overflow-wrap: anywhere; }
+  .txt svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .txt path { fill: none; stroke: var(--text-muted); stroke-width: 1.5; }
+  .w { white-space: nowrap; }
+  .w.on { background: var(--wash-accent); box-shadow: 0 6px 0 var(--wash-accent), 0 -6px 0 var(--wash-accent); }
+  .mk { padding: 5px 4px 5px 6px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--k) 17%, var(--surface)); box-decoration-break: clone; -webkit-box-decoration-break: clone; cursor: pointer; }
+  .mk small { margin-left: 6px; font-size: var(--fs-12); font-weight: var(--fw-strong); white-space: nowrap; }
+  .mk.maybe { background: none; outline: 1.5px dashed color-mix(in oklab, var(--k) 70%, var(--text)); outline-offset: -1px; }
+  .mk:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .joining .mk { cursor: crosshair; }
+  .joins { list-style: none; margin: 16px 0 0; padding: 0; } .joins li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 4px 0; }
+  .k1 { --k: var(--c1); } .k2 { --k: var(--c2); } .k3 { --k: var(--c3); } .k4 { --k: var(--c4); } .k5 { --k: var(--c5); }
+  @media (max-width: 640px) {
+    .page { padding: 20px 16px 0; }
+    .foot > .ui-btn { flex: 1 1 auto; }
+    .foot > p { flex: 1 1 100%; }
+    .txt { padding: 12px 14px 20px; font-size: 18px; line-height: 50px; } .kinds .ui-kbd { display: none; }
+  }
+</style>
+</head>
+<body>
+<main class="page"><h1 id="h" tabindex="-1"></h1>
+  <div id="work"><div class="kinds" role="group" aria-label="Kinds of words" id="kinds"></div><p class="hint" id="hint" role="status"></p>
+    <div class="txt" id="txt" tabindex="0" role="application" aria-label="Message. Arrow keys go from word to word, Shift and an arrow select more, 1 to 5 give a kind"></div>
+    <ul class="joins" id="joins" aria-label="Joined"></ul></div>
+  <div class="ui-empty" id="end" hidden><i data-ui-art="done"></i><h3>That is enough to train with</h3><p>50 messages with 214 labels.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="train">Train a model</button><button class="ui-btn" id="backto">Back to the messages</button></div></div>
+  <div class="foot" id="foot" data-ui-foot><button class="ui-btn ui-btn--primary" id="next" data-ui-key="mod+enter">Done, next message</button><button class="ui-btn" id="skip">Skip</button><button class="ui-btn ui-btn--ghost" id="undo" data-ui-key="mod+z"><i data-ui-icon="undo"></i>Undo</button></div>
+</main>
+<div class="ui-menu" id="mm" popover></div>
+<script>
+/* ---- Messages to the help desk of an online shop. The same mailbox in every option. ---- */
+const $ = (s) => document.querySelector(s), { icon, escape: esc } = ui;
+const K = ['', 'Product', 'Order number', 'Problem', 'Date', 'Person'], REL = ['belongs to', 'happened on', 'replaces'];
+/* marks: [words, kind, 1 = suggested]; joins: [from, to, relation] by words */
+const MSG = [
+  { t: 'Hi, I ordered the large blue serving bowl on 14 December and it arrived with a crack down one side. My order number is HS-4182. Could you send a new one before New Year? Thanks, Margaux', m: [['large blue serving bowl', 1], ['a crack down one side', 3], ['HS-4182', 2]], j: [['a crack down one side', 'large blue serving bowl', 0]], s: [['14 December', 4], ['Margaux', 5]] },
+  { t: 'Order HS-4207 came today but two of the egg cups are missing. I paid for six. Can Priya call me on Tuesday?', m: [], j: [], s: [['HS-4207', 2], ['egg cups', 1], ['Tuesday', 4]] },
+  { t: 'The handle of the brass tray came off after one wash. I would like my money back.', m: [], j: [], s: [['brass tray', 1]] }];
+let S, past, arm = 0, joinFrom = null, menuAt = -1;
+const words = (t) => [...t.matchAll(/[\p{L}\p{N}][\p{L}\p{N}'’-]*|[^\s\p{L}\p{N}]/gu)].map((x) => ({ w: x[0], at: x.index, end: x.index + x[0].length }));
+const T = MSG.map((m) => words(m.t));
+const where = (i, s) => { const p = MSG[i].t.indexOf(s), a = T[i].findIndex((w) => w.at === p); return [a, T[i].findLastIndex((w) => w.end <= p + s.length)]; };
+const begin = (i, how) => { const m = MSG[i], mk = []; const add = (l, sug) => l.forEach(([s, k]) => { const [a, b] = where(i, s); mk.push({ a, b, k, sug }); }); if (how !== 'empty') add(m.m, false); if (how !== 'empty' && how !== 'plain') add(m.s, true); return { mk, jn: how === 'empty' ? [] : m.j.map(([x, y, r]) => ({ f: where(i, x)[0], t: where(i, y)[0], r })) }; };
+const cur = () => S.doc[S.i], text = (a, b) => MSG[S.i].t.slice(T[S.i][a].at, T[S.i][b].end), mark = (a) => cur().mk.find((m) => m.a === a), at = (i) => cur().mk.find((m) => i >= m.a && i <= m.b);
+const save = () => { past.push(JSON.stringify([S.i, S.doc])); };
+function draw() {
+  const end = S.i > 2; $('#work').hidden = $('#foot').hidden = end; $('#end').hidden = !end; $('#h').textContent = end ? '50 of 50 labelled' : `Message ${48 + S.i} of 50`; if (end) return;
+  const src = MSG[S.i].t, tk = T[S.i]; let h = '', p = 0;
+  for (let i = 0; i < tk.length;) {
+    const m = mark(i), last = m ? m.b : i; h += esc(src.slice(p, tk[i].at));
+    const inner = (a, b) => { let o = ''; for (let k = a; k <= b; k++) o += (k > a ? esc(src.slice(tk[k - 1].end, tk[k].at)) : '') + `<span class="w" data-w="${k}">${esc(tk[k].w)}</span>`; return o; };
+    h += m ? `<span class="mk k${m.k} ${m.sug ? 'maybe' : ''}" role="button" tabindex="0" data-mk="${i}" aria-label="${esc(text(m.a, m.b))}, ${K[m.k]}${m.sug ? ', suggested' : ''}">${inner(i, last)}<small>${K[m.k]}${m.sug ? '?' : ''}</small></span>` : inner(i, i); p = tk[last].end; i = last + 1;
+  }
+  $('#txt').innerHTML = h + '<svg aria-hidden="true"></svg>'; $('#txt').classList.toggle('joining', joinFrom !== null);
+  $('#joins').innerHTML = cur().jn.map((j, n) => `<li><b>${esc(text(j.f, mark(j.f).b))}</b><span class="ui-select ui-select--sm"><select data-r="${n}" aria-label="How they belong together">${REL.map((r, x) => `<option value="${x}" ${x === j.r ? 'selected' : ''}>${r}</option>`).join('')}</select></span><b>${esc(text(j.t, mark(j.t).b))}</b><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-cut="${n}" aria-label="Take the join away">${icon('x', 'sm')}</button></li>`).join('');
+  sel(); hint(); lines(); $('#undo').disabled = !past.length;
+}
+function sel() { document.querySelectorAll('.w').forEach((w) => w.classList.toggle('on', !!S.sel && +w.dataset.w >= Math.min(...S.sel) && +w.dataset.w <= Math.max(...S.sel))); kinds(); }
+function kinds() { $('#kinds').innerHTML = K.slice(1).map((n, i) => `<button class="ui-btn ui-btn--toggle k${i + 1}" data-k="${i + 1}" aria-pressed="${arm === i + 1}"><i></i>${n}<kbd class="ui-kbd">${i + 1}</kbd></button>`).join(''); }
+function hint() {
+  const n = cur().mk.filter((m) => m.sug).length;
+  $('#hint').innerHTML = joinFrom !== null ? 'Now press the label it belongs to. <button class="ui-btn ui-btn--link" data-a="nojoin">Cancel</button>' : S.sel ? 'Now press a kind.' : arm ? `Select the words that are a ${K[arm].toLowerCase()}. <button class="ui-btn ui-btn--link" data-a="noarm">Stop</button>` : n ? `The dashed ones are suggestions. <button class="ui-btn ui-btn--link" data-a="all">Accept all ${n}</button>` : 'Select some words, then press a kind.';
+}
+/* a join runs through the gap above the lines and along the left edge, never over a word */
+function lines() {
+  const svg = $('#txt svg'); if (!svg) return; const o = $('#txt').getBoundingClientRect(), L = 10;
+  svg.innerHTML = cur().jn.map((j, n) => { const a = $(`[data-mk="${j.f}"]`)?.getClientRects()[0], b = $(`[data-mk="${j.t}"]`)?.getClientRects()[0]; if (!a || !b) return ''; const x = (r) => r.left - o.left + 14, y = (r) => r.top - o.top, up = 7 + n * 3; const xa = x(a), ya = y(a), xb = x(b), yb = y(b), l = L - n * 3; return `<path d="${Math.abs(ya - yb) < 8 ? `M${xa} ${ya}V${ya - up}H${xb}V${yb}` : `M${xa} ${ya}V${ya - up}H${l}V${yb - up}H${xb}V${yb}`}"/><path d="M${xb - 4} ${yb - 5}l4 5 4 -5"/>`; }).join('');
+}
+function give(k) {
+  if (!S.sel) { arm = arm === k ? 0 : k; kinds(); hint(); return; }
+  save(); let a = Math.min(...S.sel), b = Math.max(...S.sel); const d = cur(), punct = (i) => !/[\p{L}\p{N}]/u.test(T[S.i][i].w); while (a < b && punct(a)) a++; while (b > a && punct(b)) b--;
+  const out = d.mk.filter((m) => m.a <= b && m.b >= a); d.mk = d.mk.filter((m) => !out.includes(m)); d.jn = d.jn.filter((j) => !out.some((m) => m.a === j.f || m.a === j.t)); d.mk.push({ a, b, k, sug: false }); S.sel = null; draw(); ui.say(`${text(a, b)} is a ${K[k]}`);
+}
+const drop = (a) => { save(); const d = cur(); d.mk = d.mk.filter((m) => m.a !== a); d.jn = d.jn.filter((j) => j.f !== a && j.t !== a); draw(); };
+function press(a, by) {
+  if (joinFrom !== null) { if (a !== joinFrom) { save(); const f = joinFrom; joinFrom = null; if (!cur().jn.some((j) => j.f === f && j.t === a)) cur().jn.push({ f, t: a, r: mark(f).k === 4 ? 1 : 0 }); draw(); ui.say('Joined'); } return; }
+  menuAt = a; const m = mark(a); $('#mm').innerHTML = (m.sug ? `<button class="ui-menu__item" data-do="ok">${icon('check')}<span>Yes, a ${K[m.k].toLowerCase()}</span></button><div class="ui-menu__sep"></div>` : '') + K.slice(1).map((n, i) => `<button class="ui-menu__item k${i + 1}" role="menuitemradio" aria-checked="${m.k === i + 1}" data-do="${i + 1}">${icon('check')}<span>${n}</span></button>`).join('') + `<div class="ui-menu__sep"></div><button class="ui-menu__item" data-do="join" ${cur().mk.length < 2 ? 'aria-disabled="true"' : ''}>${icon('link')}<span>Join to another label</span></button><button class="ui-menu__item ui-menu__item--danger" data-do="off">${icon('x')}<span>Remove the label</span></button>`; ui.show($('#mm'), by, { align: 'start' });
+}
+$('#mm').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b || b.getAttribute('aria-disabled')) return; const d = b.dataset.do, a = menuAt, m = mark(a); ui.hide($('#mm'));
+  if (d === 'off') { drop(a); return $('#txt').focus(); } if (d === 'join') { joinFrom = a; draw(); } else { save(); if (d !== 'ok') m.k = +d; m.sug = false; draw(); } $(`[data-mk="${a}"]`)?.focus();
+});
+/* drag over words, or press the first and then the last */
+let down = null, moved = false; const wordAt = (e) => { const w = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.w'); return w ? +w.dataset.w : null; };
+$('#txt').addEventListener('pointerdown', (e) => { if (e.button) return; const i = wordAt(e); moved = false; down = i; });
+addEventListener('pointermove', (e) => { if (down === null || joinFrom !== null) return; const i = wordAt(e); if (i === null || (i === down && !moved)) return; moved = true; S.sel = [down, i]; sel(); });
+addEventListener('pointerup', (e) => {
+  if (down === null) return; const d = down; down = null; if (moved) { if (arm) give(arm); else hint(); return; }
+  if (at(d) || joinFrom !== null) return;
+  S.sel = S.sel && S.sel[0] === S.sel[1] && S.sel[0] !== d ? [S.sel[0], d] : S.sel && S.sel[0] === d ? null : [d, d]; S.key = d; if (arm && S.sel) return give(arm); sel(); hint();
+});
+addEventListener('pointercancel', () => { down = null; });
+/* on click, not on release: a menu opened on release is closed again by the same press */
+$('#txt').addEventListener('click', (e) => { const m = e.target.closest('[data-mk]'); if (m && !moved) press(+m.dataset.mk, m); });
+$('#txt').addEventListener('keydown', (e) => {
+  const mk = e.target.closest('[data-mk]'), n = T[S.i].length; if (mk && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return press(+mk.dataset.mk, mk); } if (mk && (e.key === 'Delete' || e.key === 'Backspace')) { e.preventDefault(); drop(+mk.dataset.mk); return $('#txt').focus(); }
+  const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (by) { e.preventDefault(); const l = S.sel ? S.sel[1] : (S.key ?? -1), to = Math.max(0, Math.min(n - 1, l + by)); S.sel = e.shiftKey && S.sel ? [S.sel[0], to] : [to, to]; S.key = to; sel(); hint(); ui.say(text(Math.min(...S.sel), Math.max(...S.sel))); }
+});
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || S.i > 2 || document.querySelector('.ui-menu:popover-open') || e.target.closest('select')) return; if (/^[1-5]$/.test(e.key)) { e.preventDefault(); give(+e.key); } if (e.key === 'Escape') { S.sel = null; arm = 0; joinFrom = null; draw(); } });
+document.addEventListener('click', (e) => {
+  const k = e.target.closest('[data-k]'), c = e.target.closest('[data-cut]'), a = e.target.closest('[data-a]')?.dataset.a; if (k) { const n = +k.dataset.k; give(n); $(`[data-k="${n}"]`)?.focus(); }
+  if (c) { save(); cur().jn.splice(+c.dataset.cut, 1); draw(); $('#txt').focus(); } if (a === 'all') { save(); cur().mk.forEach((m) => { m.sug = false; }); draw(); $('#next').focus(); } if (a === 'noarm') { arm = 0; kinds(); hint(); } if (a === 'nojoin') { joinFrom = null; draw(); }
+});
+document.addEventListener('change', (e) => { if (e.target.dataset.r) { save(); cur().jn[+e.target.dataset.r].r = +e.target.value; $('#undo').disabled = false; } });
+function go(skip) { save(); S.i++; S.sel = null; joinFrom = null; draw(); scrollTo(0, 0); if (S.i > 2) $('#h').focus(); else $('#txt').focus({ preventScroll: true }); if (skip) ui.toast('Skipped. It comes back at the end'); }
+$('#next').onclick = () => { const n = cur().mk.filter((m) => m.sug).length; go(); if (n) ui.toast(`${n} suggestion${n > 1 ? 's were' : ' was'} not accepted and left out`, { action: 'Go back', onAction: undo }); }; $('#skip').onclick = () => go(true);
+function undo() { if (!past.length) return; const [i, d] = JSON.parse(past.pop()); S.i = i; S.doc = d; S.sel = null; joinFrom = null; draw(); }
+$('#undo').onclick = undo; $('#backto').onclick = () => { S.i = 0; draw(); $('#txt').focus(); }; $('#train').onclick = () => ui.toast('Opens the training steps');
+new ResizeObserver(() => S && S.i < 3 && lines()).observe($('#txt'));
+document.addEventListener('ui:state', () => { const s = ui.state; past = []; arm = s === 'kind-first' ? 3 : 0; joinFrom = null; S = { i: s === 'finished' ? 3 : s === 'suggested' ? 1 : 0, sel: null, doc: [begin(0, s === 'nothing-yet' ? 'empty' : 'plain'), begin(1), begin(2)] }; if (s === 'joining') joinFrom = cur().mk[2].a; if (s === 'kind-first') S.doc[0] = begin(0, 'empty'); draw(); });
+</script>
+</body>
+</html>

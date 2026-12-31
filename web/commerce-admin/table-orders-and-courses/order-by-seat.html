@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order by seat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  p { text-wrap: pretty; } .mute { color: var(--text-muted); } [tabindex="-1"]:focus { outline: 0; }
+  .note { color: var(--text-muted); font-size: var(--fs-13); } .note.is-alert { color: var(--bad); font-weight: var(--fw-medium); }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: var(--sp-2) var(--sp-5); border-bottom: 1px solid var(--line); box-sizing: border-box; }
+  .bar .end { margin-left: auto; }
+  .seat { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; box-sizing: border-box; border: 1px solid var(--line-press); border-radius: 13px; font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: var(--sp-2); }
+  .tile { display: grid; align-content: space-between; gap: var(--sp-2); min-height: 84px; padding: var(--sp-3); border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; }
+  .tile:hover { background: var(--wash-1); } .tile:active { background: var(--wash-3); } .tile small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .bar { padding: var(--sp-2) var(--sp-4); } .tiles { grid-template-columns: 1fr 1fr; } .tile { min-height: 72px; } }
+/* this option */
+  .shell { height: 100dvh; display: grid; grid-template-rows: auto auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); }
+  .bar { grid-column: 1 / -1; }
+  .who { display: flex; gap: var(--sp-2); padding: var(--sp-4) var(--sp-5); overflow-x: auto; scrollbar-width: none; }
+  .who button { flex: none; min-width: 56px; height: 56px; padding: 0 var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; cursor: pointer; }
+  .who button.word { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-16); font-weight: var(--fw-medium); } .who button:hover { background: var(--wash-1); }
+  .who button[aria-pressed="true"] { border: 2px solid var(--accent); background: var(--wash-accent); }
+  .menu { overflow: auto; padding: 0 var(--sp-5) var(--sp-5); min-width: 0; } .menu .ui-tabs { position: sticky; top: 0; z-index: 1; background: var(--surface); margin-bottom: var(--sp-4); }
+  .check { grid-column: 2; grid-row: 2 / 4; display: grid; grid-template-rows: minmax(0, 1fr) auto; border-left: 1px solid var(--line); min-height: 0; }
+  .list { overflow: auto; padding: var(--sp-2) 0; }
+  .grp { padding: var(--sp-2) var(--sp-3); } .grp > [data-seat] { width: 100%; min-height: 40px; padding: 0 var(--sp-2); border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; font-size: var(--fs-16); font-weight: var(--fw-strong); text-align: left; cursor: pointer; } .grp > [data-seat]:hover { background: var(--wash-1); }
+  .grp.on { background: var(--wash-accent); }
+  .ln { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); width: 100%; min-height: 40px; align-content: center; padding: 6px var(--sp-2); border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .ln:hover { background: var(--wash-1); } .ln .note { grid-column: 1; } .ln .ui-num { color: var(--text-muted); }
+  .none { padding: 6px var(--sp-2); color: var(--text-muted); }
+  .foot { display: flex; gap: var(--sp-2); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); background: var(--surface); } .foot > * { flex: 1; } #flip, .mine { display: none; }
+  .to { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-2) 0 var(--sp-4); } .to button { min-width: 44px; }
+  @media (max-width: 860px) {
+    .shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr) auto; } .mine { display: block; padding: 0 var(--sp-4) var(--sp-2); } .mine .note { display: inline; } .check { display: contents; } .list { grid-column: 1; grid-row: 2 / 5; display: none; } .foot { grid-column: 1; grid-row: 5; padding: var(--sp-3) var(--sp-4); } .who { padding: var(--sp-3) var(--sp-4); } .menu { padding: 0 var(--sp-4) var(--sp-4); } #flip { display: inline-flex; flex: none; }
+    .shell.all .list { display: block; } .shell.all .who, .shell.all .mine, .shell.all .menu, .shell.all #next { display: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="shell" id="shell">
+  <header class="bar"><h1>Table 5</h1><span class="mute" id="gu"></span><button class="ui-btn end" id="flip"></button></header>
+  <div class="who" id="who" role="group" aria-label="Who is ordering"></div>
+  <p class="mine" id="mine"></p>
+  <section class="menu" aria-label="Menu"><div class="ui-tabs" role="tablist" aria-label="Course" id="tabs"><button class="ui-tab" role="tab" aria-controls="tiles" data-value="0">Drinks</button><button class="ui-tab" role="tab" aria-controls="tiles" data-value="1">Starters</button><button class="ui-tab" role="tab" aria-controls="tiles" data-value="2" aria-selected="true">Mains</button><button class="ui-tab" role="tab" aria-controls="tiles" data-value="3">Desserts</button></div><div class="tiles" id="tiles"></div></section>
+  <section class="check" aria-label="Order"><div class="list" id="list"></div><div class="foot"><button class="ui-btn ui-btn--xl" id="next">Next seat</button><button class="ui-btn ui-btn--primary ui-btn--xl" id="send"></button></div></section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="mv" popover aria-label="Change this dish"><p class="ui-strong" id="mvn"></p><p class="ui-small ui-muted" id="mvh"></p><div class="to" id="to"></div><button class="ui-btn ui-btn--danger-quiet" id="rm">Remove</button></div>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same in every option of this type ---- */
+/* Linden Street, table 5, 7:34 pm: four guests, their dishes, one allergy */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui;
+  const COURSES = ['Drinks', 'Starters', 'Mains', 'Desserts'];
+  const MENU = { ries: ['Riesling, bottle', 58, 0], water: ['Sparkling water', 9, 0], ale: ['Pale ale', 11, 0], red: ['Shiraz, glass', 13, 0],
+    bread: ['Garlic bread', 12, 1], oyster: ['Oysters, six', 30, 1], soup: ['Pumpkin soup', 16, 1], burrata: ['Burrata, tomato', 21, 1], prawn: ['Grilled prawns', 22, 1],
+    barra: ['Barramundi, lemon butter', 38, 2], rib: ['Rib eye 300 g', 52, 2], riso: ['Mushroom risotto', 29, 2], schnitz: ['Chicken schnitzel', 27, 2], lamb: ['Lamb shoulder to share', 74, 2], salad: ['Green salad', 13, 2], fries: ['Fries', 11, 2],
+    pav: ['Pavlova', 16, 3], tart: ['Lemon tart', 15, 3], affo: ['Affogato', 14, 3], cheese: ['Cheese plate', 24, 3] };
+  let uid = 0;
+  const dish = (seat, k, note = '', more) => ({ id: `d${++uid}`, seat, k, name: MENU[k][0], price: MENU[k][1], c: MENU[k][2], note, ...more });
+  /* seat 0 is the whole table */
+  const ORDER = () => [dish(0, 'ries'), dish(0, 'water'), dish(0, 'bread'), dish(1, 'oyster'), dish(1, 'barra'), dish(2, 'soup'), dish(2, 'rib', 'Medium rare'), dish(3, 'burrata'), dish(3, 'riso', 'Nut allergy'), dish(4, 'schnitz'), dish(0, 'salad')];
+  const noteOf = (d) => d.note ? `<span class="note${/allerg/i.test(d.note) ? ' is-alert' : ''}">${d.note}</span>` : '';
+  const seatName = (s) => s ? `Seat ${s}` : 'Table';
+  const n = (x, one, many = `${one}es`) => `${x} ${x === 1 ? one : many}`;
+  const at = (min) => { const m = 34 + min, h = 7 + Math.floor(m / 60); return `${h}:${String(((m % 60) + 60) % 60).padStart(2, '0')} pm`; };
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+/* ---- this option ---- */
+  let o, guests, seat, course = 2, cur, all = false;
+  const seats = () => [0, ...Array.from({ length: guests }, (_, i) => i + 1)];
+  const fresh = () => o.filter((d) => !d.sent).length;
+  function render(jump) {
+    $('#gu').textContent = n(guests, 'guest', 'guests'); $('#shell').classList.toggle('all', all); $('#flip').textContent = all ? 'Back to menu' : `Whole order, ${o.length}`;
+    draw($('#who'), seats().slice(1).concat(0).map((s) => `<button data-seat="${s}" data-k="w${s}" class="${s ? '' : 'word'}" aria-pressed="${s === seat}"${s ? ` aria-label="Seat ${s}"` : ''}>${s || 'Table'}</button>`).join('') + `<button class="word" id="add" data-k="add">${icon('plus', 'sm')} Seat</button>`);
+    draw($('#list'), seats().slice(1).concat(0).map((s) => { const ds = o.filter((d) => d.seat === s).sort((a, b) => a.c - b.c); return `<div class="grp${s === seat ? ' on' : ''}" data-g="${s}"><button data-seat="${s}" data-k="g${s}"${s === seat ? ' aria-current="true"' : ''}>${s ? `Seat ${s}` : 'Table, to share'}</button>${ds.map((d) => `<button class="ln" data-line="${d.id}" data-k="${d.id}" data-ui-popover="mv" aria-label="${d.name}, ${seatName(s)}. Change"><span>${d.name}</span><span class="ui-num">${d.sent ? 'Sent' : money(d.price)}</span>${noteOf(d)}</button>`).join('') || (s ? '<p class="none">Nothing yet</p>' : '<p class="none">Dishes for everybody go here</p>')}</div>`; }).join(''));
+    const m = o.filter((d) => d.seat === seat); $('#mine').innerHTML = `<b>${seat ? `Seat ${seat}` : 'Table'}</b> ${m.map((d) => d.name + (d.note ? ` (${noteOf(d)})` : '')).join(', ') || 'Nothing yet'}`;
+    $('#send').textContent = fresh() ? `Send ${n(fresh(), 'dish')}` : o.length ? 'All sent' : 'Send'; $('#send').disabled = !fresh();
+    if (jump) { $(`#who [data-seat="${seat}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); $(`[data-g="${seat}"]`)?.scrollIntoView({ block: 'nearest' }); } }
+  const tiles = () => { $('#tiles').innerHTML = Object.entries(MENU).filter(([, m]) => m[2] === course).map(([k, m]) => `<button class="tile" data-add="${k}">${m[0]}<small>${money(m[1])}</small></button>`).join(''); };
+  const pick = (s) => { seat = s; render(true); };
+  /* first (capture), so that the box is filled before it opens and takes the focus */
+  document.addEventListener('click', (e) => { const t = e.target.closest('[data-line]'); if (t) { cur = o.find((d) => d.id === t.dataset.line); $('#mvn').textContent = cur.name; $('#mvh').textContent = cur.sent ? 'Already sent. The kitchen is told about the new seat.' : 'Who is it for?'; $('#rm').hidden = !!cur.sent; $('#to').innerHTML = seats().slice(1).concat(0).map((s) => `<button class="ui-btn ui-btn--toggle" aria-pressed="${s === cur.seat}" data-to="${s}"${s ? ` aria-label="Seat ${s}"` : ''}>${s || 'Table'}</button>`).join(''); } }, true);
+  document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.seat) { if (all) all = false; pick(+t.dataset.seat); ui.say(`Ordering for ${seatName(seat)}`); }
+    else if (t.dataset.add) { o.push(dish(seat, t.dataset.add)); render(true); ui.say(`${MENU[t.dataset.add][0]} for ${seatName(seat)}`); if (innerWidth <= 860) toast(`${MENU[t.dataset.add][0]}, ${seatName(seat)}`, { ms: 1600, replace: true }); }
+    else if (t.dataset.to) { const was = cur.seat, d = cur; d.seat = +t.dataset.to; ui.hide($('#mv')); render(); if (was !== d.seat) toast(`${d.name} is for ${d.seat ? `seat ${d.seat}` : 'the table'}`, { action: 'Undo', onAction() { d.seat = was; render(); } }); }
+    else if (t.id === 'rm') { const i = o.indexOf(cur), d = cur; o.splice(i, 1); ui.hide($('#mv')); render(); toast(`${d.name} removed`, { action: 'Undo', onAction() { o.splice(i, 0, d); render(); } }); }
+    else if (t.id === 'add') { guests++; pick(guests); }
+    else if (t.id === 'next') { pick(seat && seat < guests ? seat + 1 : seat ? 0 : 1); ui.say(`Ordering for ${seatName(seat)}`); }
+    else if (t.id === 'flip') { all = !all; render(); }
+    else if (t.id === 'send') { const now = o.filter((d) => !d.sent); now.forEach((d) => d.sent = true); render(); toast(`${n(now.length, 'dish')} sent to the kitchen, with seat numbers`); } });
+  $('#tabs').addEventListener('ui:change', (e) => { course = +e.detail.value; tiles(); });
+  function start() { const s = ui.state; o = ORDER(); guests = 4; seat = 4; all = false; if (s === 'start') { o = []; seat = 1; } if (s === 'sent') o.forEach((d) => d.sent = true); if (s === 'twelve-guests') { guests = 12; seat = 9; ['rib', 'barra', 'schnitz', 'riso', 'lamb'].forEach((k, i) => o.push(dish(5 + i, k))); } render(true); }
+  document.addEventListener('ui:state', start); tiles(); start();
+}
+</script>
+</body>
+</html>

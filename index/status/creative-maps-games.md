@@ -495,7 +495,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Daily missions list `daily-missions-list` | component | 20 | built | `badges-and-streaks` | 1 of 3 | Small goals with a reward |
 | Daily puzzle hub `daily-puzzle-hub` | screen | 20 | built | `puzzles-and-mini-games` | 1 of 1 | Today's puzzles with state and streak |
 | Daily reward `daily-reward` | component | 20 | built | `badges-and-streaks` | 1 of 6 | A gift for coming back |
-| Dimension entry on drawing `dimension-entry-on-drawing` | component | 20 | mapped |  | 0 of 0 | Press a line, type its size, the shape follows |
+| Dimension entry on drawing `dimension-entry-on-drawing` | component | 20 | built | `exact-drawing` | 3 of 3 | Press a line, type its size, the shape follows |
 | Ear training drill `ear-training-drill` | component | 20 | mapped |  | 0 of 0 | Hear a note, name it, see the score |
 | Editor script console `editor-script-console` | component | 20 | built | `code-editors` | 1 of 1 | Type code that acts on the open document |
 | Equipment screen `equipment-screen` | screen | 20 | built | `game-gear-and-crafting` | 3 of 3 | What is worn where |
@@ -534,7 +534,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Media import screen `media-import-screen` | screen | 20 | built | `photo-libraries` | 1 of 1 | Pick clips from a card, look, copy in |
 | Memory card game `memory-card-game` | component | 20 | built | `puzzles-and-mini-games` | 1 of 1 | Turn two cards to find a pair |
 | Mixing desk `mixing-desk` | component | 20 | built | `sound-levels` | 1 of 1 | Rows of level, tone and pan for each sound |
-| Odds board `odds-board` | screen | 20 | mapped |  | 0 of 0 | Matches with prices to press |
+| Odds board `odds-board` | screen | 20 | built | `sports-predictions-and-bets` | 1 of 1 | Matches with prices to press |
 | Off-route alert `off-route-alert` | component | 20 | mapped |  | 0 of 0 | Warns when you leave the way |
 | Onion skin `onion-skin` | component | 20 | built | `animation-editors` | 1 of 1 | Faint pictures of the frames before and after |
 | Orbit, pan and zoom buttons `orbit-pan-and-zoom-buttons` | component | 20 | built | `3d-editors` | 1 of 1 | Grips on screen for turning and moving a view |
@@ -603,17 +603,17 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Word tile board `word-tile-board` | screen | 20 | built | `word-games` | 1 of 1 | Lay letters from a rack onto a board |
 | World creation screen `world-creation-screen` | screen | 20 | mapped |  | 0 of 0 | Set up a new world |
 | 3D printer monitor `3d-printer-monitor` | screen | 19 | built | `equipment-status` | 1 of 1 | How far a print is, heat and camera |
-| Bet slip `bet-slip` | component | 19 | mapped |  | 0 of 6 | Chosen bets, stake and possible win |
-| Bracket predictor `bracket-predictor` | screen | 19 | mapped |  | 0 of 0 | Fill in who wins |
+| Bet slip `bet-slip` | component | 19 | built | `sports-predictions-and-bets` | 2 of 8 | Chosen bets, stake and possible win |
+| Bracket predictor `bracket-predictor` | screen | 19 | built | `sports-predictions-and-bets` | 3 of 3 | Fill in who wins |
 | Building model browser `building-model-browser` | screen | 19 | built | `model-and-plan-viewers` | 2 of 2 | Floors, views and sheets of a building |
 | Camera grid and level `camera-grid-and-level` | component | 19 | built | `camera-controls` | 1 of 4 | Lines over the live picture that help to hold straight and place the subject |
 | Dashcam recorder `dashcam-recorder` | component | 19 | built | `video-recording` | 1 of 1 | Records in a loop and saves on a bump |
-| Geometry board `geometry-board` | screen | 19 | mapped |  | 0 of 0 | Points and lines that keep their rules |
+| Geometry board `geometry-board` | screen | 19 | built | `exact-drawing` | 2 of 2 | Points and lines that keep their rules |
 | Haze removal `haze-removal` | component | 19 | built | `photo-light-and-colour` | 1 of 3 | Clears mist and dull air from a photo |
 | Photo format switch `photo-format-switch` | element | 19 | mapped |  | 0 of 2 | Choose raw, HEIF or JPEG while shooting, with the present one shown on the camera screen |
 | Prize wheel `prize-wheel` | component | 19 | built | `quiz-and-campaign-pages` | 2 of 6 | Spin for a discount in return for an address |
 | Theme park wait times `theme-park-wait-times` | page | 19 | built | `indoor-maps` | 1 of 1 | Queue minutes on a map |
-| Trim, extend and round corners `trim-extend-fillet` | component | 19 | mapped |  | 0 of 0 | Cut or lengthen lines to where they meet, or join them with a curve |
+| Trim, extend and round corners `trim-extend-fillet` | component | 19 | built | `exact-drawing` | 2 of 2 | Cut or lengthen lines to where they meet, or join them with a curve |
 | 3D capture guide `3d-capture-guide` | flow | 18 | mapped |  | 0 of 0 | Walk round a thing while the model builds |
 | Add or subtract mode `add-or-subtract-mode` | component | 18 | built | `selection-tools` | 1 of 1 | Choose if the next selection adds, removes or overlaps |
 | Adjustment clip `adjustment-clip` | component | 18 | mapped |  | 0 of 0 | An empty clip whose effects fall on all below |
@@ -628,7 +628,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Boss health bar `boss-health-bar` | component | 18 | built | `game-screens` | 1 of 1 | A large bar with name for the main enemy |
 | CAD command line `cad-command-line` | component | 18 | mapped |  | 0 of 0 | Type commands and numbers that steer drawing |
 | CAD drawing sheet `cad-drawing-sheet` | screen | 18 | mapped |  | 0 of 0 | Views of a part on a sheet with sizes and a title box |
-| CAD sketch mode `cad-sketch-mode` | component | 18 | mapped |  | 0 of 1 | Flat lines tied by rules and sizes |
+| CAD sketch mode `cad-sketch-mode` | component | 18 | built | `exact-drawing` | 1 of 1 | Flat lines tied by rules and sizes |
 | Camera settings panel `camera-settings-panel` | component | 18 | built | `3d-editors` | 1 of 1 | Lens and focus of a drawn camera |
 | Card deck builder `card-deck-builder` | screen | 18 | mapped |  | 0 of 0 | Choose cards and see what they cost |
 | Card detail view `card-detail-view` | component | 18 | mapped |  | 0 of 0 | Read one card large |

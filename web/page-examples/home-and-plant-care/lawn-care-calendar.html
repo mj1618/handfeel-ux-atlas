@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lawn care calendar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.late { color: var(--bad); font-weight: var(--fw-medium); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.plainlist { list-style: none; margin: 0; padding: 0; }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { max-width: 1120px; gap: var(--sp-8); }
+.now li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); min-height: 72px; } .now li:last-child { border-bottom: 1px solid var(--line); } .now b { font-size: var(--fs-16); line-height: 24px; display: block; } .now .ui-btn { min-width: 112px; }
+.year { display: grid; gap: 0; } .yr { display: grid; grid-template-columns: 132px repeat(12, minmax(0, 1fr)); align-items: center; min-height: 48px; border-top: 1px solid var(--line); position: relative; }
+.yr.top { border: 0; min-height: 32px; font-size: var(--fs-13); color: var(--text-muted); text-align: center; } .yr.top .is-now { color: var(--accent); font-weight: var(--fw-strong); } .yr:last-child { border-bottom: 1px solid var(--line); }
+.bar { grid-row: 1; min-width: 0; height: 32px; margin-inline: 2px; padding: 0 var(--sp-2); border: 1px solid transparent; border-radius: var(--r-md); background: color-mix(in oklab, var(--good) 20%, var(--surface)); color: var(--text); font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bar:hover { border-color: var(--good); } .bar.is-soil { background: var(--surface); border: 1px dashed var(--line-field); } .bar.is-rest { background: var(--surface-2); color: var(--text-muted); }
+.yr .nm { grid-row: 1; grid-column: 1; font-weight: var(--fw-medium); }
+.part { display: grid; gap: var(--sp-3); } .pop { display: grid; gap: var(--sp-2); width: 280px; max-width: 100%; }
+@media (max-width: 760px) { .yr { grid-template-columns: repeat(12, minmax(0, 1fr)); padding-bottom: var(--sp-2); } .yr .nm { grid-column: 1 / -1; padding: var(--sp-2) 0 4px; } .bar { font-size: 12px; } .bar.is-one { font-size: 0; } .bar { grid-row: 2; height: 40px; padding: 0 3px; margin-inline: 1px; } .yr.top { position: sticky; top: 0; background: var(--surface); z-index: 1; padding: 0; } .yr.top .nm { display: none; } .yr.top span { font-size: 12px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1" id="h" tabindex="-1"></h1><p class="p ui-muted" id="lead"></p></div></header>
+  <section aria-label="Now"><ul class="plainlist now" id="now"></ul></section>
+  <section class="part"><h2 class="h2">The next 12 months</h2><div class="year" id="year"></div><p class="quiet">Dashed: starts when the soil is warm enough, so the date can move. Example plan for warm-season grass.</p></section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-labelledby="pop-t"><div class="pop"><b id="pop-t"></b><p class="p" id="pop-p"></p><p class="quiet" id="pop-l"></p></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, days = (a, b) => Math.round((b - a) / 864e5), day = (iso) => D.fromIso(iso);
+const short = (d) => D.text(d, d.getFullYear() !== TODAY.getFullYear());
+const M = D.MONTHS, S = ui.state, NOW = S === 'winter-rest' ? day('2027-07-12') : S === 'soil-too-cold' ? day('2027-11-02') : TODAY, SOIL = S === 'winter-rest' ? 9 : S === 'soil-too-cold' ? 16 : 23, m0 = NOW.getMonth();
+// months 0 to 11; soil: the bar only starts once the soil has that many degrees
+const JOBS = [
+  { n: 'Mow', b: [[[9, 10, 11, 0, 1, 2], 'Weekly', 'Cut to 4 cm and never more than a third of the blade.'], [[3], '2 weeks', 'It grows slowly now, so every two weeks is enough.'], [[4], 'Last', 'One last cut before winter.'], [[5, 6, 7], 'Rest', 'The grass sleeps. Keep off it when it is wet.']], last: 'Mowed 27 times last year' },
+  { n: 'Water', b: [[[10, 11, 0, 1], 'Soak', '25 to 38 mm a week. One long soak early in the morning is better than a little every day.'], [[2, 3], 'Less', 'Water less as it gets cooler.']], last: 'Last watered 23 December' },
+  { n: 'Feed', b: [[[9], '1st', 'The first feed, when the grass is green again.'], [[11, 0], 'Monthly', 'Lawn food with plenty of nitrogen. Water it in.'], [[2], 'Last', 'The last feed, six to eight weeks before the first frost.']], last: 'Last fed 24 November' },
+  { n: 'Rake out thatch', b: [[[10], '18°', 'Rake the dead layer out, as soon as the soil has 18 degrees.', 18]], last: 'Done 15 November last time' },
+  { n: 'Make holes', b: [[[0, 1], 'Once', 'Push a fork in every 10 cm, so that air and water reach the roots.']], last: 'Done 31 January 2026' },
+  { n: 'Stop weeds', b: [[[8], '10°', 'Before the weeds sprout, as soon as the soil has 10 degrees.', 10], [[10], 'Pull', 'Pull or spray what has come up.']], last: 'Done 12 September 2026' },
+  { n: 'Look for pests', b: [[[0, 1], 'Weekly look', 'Brown patches that lift like a carpet mean grubs.']], last: 'Nothing found last summer' },
+  { n: 'Sow bare spots', b: [[[3], 'Sow', 'Rake, sow and keep damp for two weeks.']], last: 'Not done last year' }];
+const todo = S === 'winter-rest' ? [] : S === 'soil-too-cold' ? [
+  { t: 'Rake out thatch', why: 'Soil has 16°, wait for 18°. Probably next week.', wait: true }, { t: 'Mow the lawn', why: 'Last cut 26 October, 7 days ago', b: 'Mowed' }] : [
+  { t: 'Mow the lawn', why: 'Last cut 19 December, <span class="late">9 days ago</span>', b: 'Mowed' }, { t: 'Feed the lawn', why: 'By Thursday. Last fed 24 November', b: 'Fed' }, { t: 'Water the lawn well', why: 'By Wednesday. Last watered 23 December', b: 'Watered' }];
+let finished = S === 'week-done' ? todo.slice() : [];
+function draw() {
+  const left = todo.filter((t) => !finished.includes(t) && !t.wait);
+  $('#h').textContent = S === 'winter-rest' ? 'The lawn is resting until September' : left.length ? `${left[0].t} this week` : 'Nothing left for the lawn this week';
+  $('#lead').textContent = `${D.DAYS[NOW.getDay()]} ${NOW.getDate()} ${M[m0]}, soil ${SOIL}°`;
+  $('#now').innerHTML = todo.map((t, i) => { const d = finished.includes(t); return `<li><div><b class="${d ? 'ui-muted' : ''}">${t.t}</b><span class="ui-muted">${d ? 'Done today' : t.why}</span></div>${t.wait ? '<span class="ui-status">Waiting for warmth</span>' : `<button class="ui-btn ${d ? 'ui-btn--ghost' : ''}" data-i="${i}">${d ? 'Undo' : t.b}</button>`}</li>`; }).join(''); $('#now').parentElement.hidden = !todo.length;
+}
+$('#now').onclick = (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const t = todo[b.dataset.i], had = finished.includes(t); finished = had ? finished.filter((x) => x !== t) : [...finished, t]; draw(); ui.settle($('#now')); $(`[data-i="${b.dataset.i}"]`).focus(); ui.say(had ? `${t.t}: to do again` : `${t.t}: done today`); };
+const order = M.map((_, i) => (m0 + i) % 12);
+$('#year').innerHTML = `<div class="yr top"><span class="nm"></span>${order.map((m, i) => `<span class="${i ? '' : 'is-now'}">${M[m].slice(0, 3)}</span>`).join('')}</div>` + JOBS.map((j, ji) => { let bars = ''; j.b.forEach(([ms, text, , soil], bi) => { for (let i = 0; i < 12; i++) { if (!ms.includes(order[i]) || i && ms.includes(order[i - 1])) continue; let e = i; while (e < 11 && ms.includes(order[e + 1])) e++; const span = i === e ? M[order[i]] : `${M[order[i]]} to ${M[order[e]]}`; bars += `<button class="bar ${soil ? 'is-soil' : ''} ${text === 'Rest' ? 'is-rest' : ''} ${e === i ? 'is-one' : ''}" style="--i:${i};--e:${e + 1}" data-j="${ji}" data-b="${bi}" data-w="${span}" aria-label="${j.n}, ${span}: ${text}">${text}</button>`; } }); return `<div class="yr"><span class="nm">${j.n}</span>${bars}</div>`; }).join('');
+const wide = matchMedia('(min-width: 761px)'); const lay = () => $$('.bar').forEach((b) => { const o = wide.matches ? 2 : 1, s = getComputedStyle(b); b.style.gridColumn = `${+s.getPropertyValue('--i') + o} / ${+s.getPropertyValue('--e') + o}`; }); wide.addEventListener('change', lay); lay();
+function show(b) { const j = JOBS[b.dataset.j], x = j.b[b.dataset.b]; $('#pop-t').textContent = `${j.n}, ${b.dataset.w}`; $('#pop-p').textContent = x[2]; $('#pop-l').textContent = `${x[3] ? `Soil now ${SOIL}°. ` : ''}${j.last}.`; ui.show($('#pop'), b); }
+$('#year').onclick = (e) => { const b = e.target.closest('.bar'); if (b) show(b); };
+draw(); if (S === 'why-this-month') addEventListener('load', () => show($$('.bar').find((b) => b.textContent === '18°')));
+</script>
+</body>
+</html>

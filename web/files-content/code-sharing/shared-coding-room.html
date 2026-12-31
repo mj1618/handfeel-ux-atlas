@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared coding room</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { background: var(--surface); }
+.room { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100dvh; min-height: 560px; }
+.bar { display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 8px 16px; border-bottom: 1px solid var(--line); } .bar h1 { flex: 1; min-width: 0; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who { display: flex; gap: 6px; margin-right: 8px; } .who button { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 10px 4px 5px; border: 1px solid transparent; border-radius: 999px; background: none; color: inherit; font: inherit; cursor: pointer; } .who button:hover { background: var(--wash-1); } .who button[aria-pressed=true] { border-color: var(--accent); } .who button:focus-visible { outline: 2px solid var(--accent); } .who small { display: block; color: var(--text-muted); font-size: var(--fs-12); line-height: 16px; } .who b { display: block; font-size: var(--fs-13); line-height: 16px; font-weight: var(--fw-medium); text-align: left; } .who button > span:last-child { text-align: left; }
+.ui-avatar.talks { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--good); }
+.cols { grid-row: 3; display: grid; grid-template-columns: minmax(0, 1fr) 380px; min-height: 0; } .part { display: flex; flex-direction: column; min-width: 0; min-height: 0; } .right { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1.1fr); min-height: 0; border-left: 1px solid var(--line); } .right .part + .part { border-top: 1px solid var(--line); }
+.head { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--line); } .head h2 { flex: 1; margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+.ed { --lh: 22px; --fz: 13px; position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); min-width: 0; background: var(--surface); }
+.nums { padding: 12px 10px 12px 0; text-align: right; color: var(--text-muted); font: 12px/var(--lh) var(--font-mono); user-select: none; } .nums span { display: block; } .nums .is-bad { color: var(--bad); font-weight: var(--fw-strong); }
+.pane { min-width: 0; overflow-x: auto; overflow-y: hidden; } .grow { position: relative; min-width: 100%; width: max-content; min-height: 100%; }
+.grow pre, .grow textarea { box-sizing: border-box; margin: 0; padding: 12px 24px 12px 0; border: 0; font: var(--fz)/var(--lh) var(--font-mono); letter-spacing: 0; white-space: pre; tab-size: 2; } .grow pre { min-height: 100%; pointer-events: none; } .grow pre code { font: inherit; padding: 0; background: none; }
+.grow textarea { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; overflow: hidden; background: none; color: transparent; caret-color: var(--text); outline: 0; } .grow textarea::selection { background: color-mix(in oklab, var(--accent) 28%, transparent); }
+.under { position: absolute; inset: 12px 0 auto 0; } .ed:has(textarea:focus-visible) { box-shadow: inset 0 0 0 2px var(--accent); }
+@media (max-width: 640px) { .ed { --lh: 25px; --fz: 16px; grid-template-columns: 34px minmax(0, 1fr); } .nums { padding-right: 8px; } }
+.flag { position: absolute; left: 0; top: 0; z-index: 2; width: 2px; height: var(--lh); background: var(--c3); pointer-events: none; } .flag::after { content: attr(data-name); position: absolute; left: 0; bottom: 100%; padding: 0 6px; border-radius: 4px 4px 4px 0; background: var(--strong); color: var(--on-strong); font: 500 12px/18px var(--font-ui); white-space: nowrap; } .flag.is-top::after { bottom: auto; top: 100%; border-radius: 0 4px 4px 4px; } .flag.is-end::after { top: 2px; bottom: auto; left: 6px; border-radius: 4px; line-height: calc(var(--lh) - 4px); } .flag[hidden] { display: none; }
+.edwrap { flex: 1; overflow: auto; } .ed { min-height: 100%; }
+.out { flex: 1; overflow: auto; margin: 0; padding: 12px 16px; font: 14px/22px var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; } .out p { margin: 0 0 6px; font: var(--fs-13)/20px var(--font-ui); color: var(--text-muted); } .out .oops { color: var(--bad); }
+.talk { flex: 1; overflow: auto; padding: 12px 16px; } .send { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); } .send input { flex: 1; min-width: 0; }
+.tabs { grid-row: 2; display: none; padding: 8px 16px; border-bottom: 1px solid var(--line); } .wait { max-width: 440px; margin: 0 auto; }
+@media (max-width: 860px) { .room { height: 100dvh; } .bar { flex-wrap: wrap; padding: 8px 12px; } .bar h1 { flex-basis: calc(100% - 150px); } .who { order: 3; width: 100%; margin: 0; } .cols, .right { display: block; border: 0; } .part { height: 100%; } .tabs { display: grid; } .tabs .ui-segment { width: 100%; } .tabs .ui-segment button { flex: 1; } .cols, .right { height: 100%; min-height: 0; } .room[data-tab=code] .right, .room[data-tab=result] .left, .room[data-tab=result] #p-talk, .room[data-tab=chat] .left, .room[data-tab=chat] #p-out { display: none; } .right .part + .part { border-top: 0; } }
+</style>
+</head>
+<body>
+<main class="room" id="room" data-tab="code">
+  <header class="bar"><h1>Shipping prices</h1>
+    <div class="who" id="who" role="group" aria-label="In this room"></div>
+    <button class="ui-btn ui-btn--icon" id="mic" aria-pressed="true" aria-label="Microphone"><i data-ui-icon="mic"></i></button>
+    <button class="ui-btn" data-ui-popover="invite" data-ui-align="end"><i data-ui-icon="user-plus"></i>Invite</button></header>
+  <div class="tabs"><span class="ui-segment" role="group" aria-label="Show" id="tabs"><button aria-pressed="true" data-value="code">Code</button><button aria-pressed="false" data-value="result">Result</button><button aria-pressed="false" data-value="chat">Chat</button></span></div>
+  <div class="cols">
+    <section class="part left" aria-labelledby="h-code"><div class="head"><h2 id="h-code">shipping.js</h2><span class="ui-small ui-muted" id="net" role="status"></span><button class="ui-btn ui-btn--primary" id="run" data-ui-tip="Run for everybody" data-ui-tip-key="mod+enter"><i data-ui-icon="play sm"></i>Run</button></div><div class="edwrap" id="scroll"><div id="ed"></div></div></section>
+    <div class="right"><section class="part" id="p-out" aria-labelledby="h-out"><div class="head"><h2 id="h-out">Result</h2></div><div class="out" id="out" tabindex="0" role="region" aria-label="Result of the last run"></div></section>
+      <section class="part" id="p-talk" aria-labelledby="h-talk"><div class="head"><h2 id="h-talk">Chat</h2></div><div class="talk" id="talk" tabindex="0" role="log" aria-label="Messages"></div><form class="send" id="send"><input class="ui-input" id="msg" aria-label="Write to the room" placeholder="Write to the room" autocomplete="off"><button class="ui-btn ui-btn--icon ui-btn--lg" aria-label="Send"><i data-ui-icon="send"></i></button></form></section></div>
+  </div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="invite" popover><div class="ui-stack"><b>Anyone with this link can type here</b><div class="ui-row"><input class="ui-input" id="addr" readonly value="https://code.harrowstreet.example/room/7kq2" aria-label="Link to the room"><button class="ui-btn ui-btn--lg" id="copy">Copy</button></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="look"><span>New people may only look</span></label></div></div>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const WORDS = { js: 'import export from const let async await new return if else for of while function throw try catch null true false', sql: 'select from where and or order by group limit join left on as insert into values update set create index desc asc count sum in is null concurrently' };
+/** Colours for code: words of the language, strings and comments. Nothing else. */
+function paint(code, lang = 'js') {
+  const re = new RegExp(`(${lang === 'sql' ? '--' : '//'}[^\\n]*)|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`]*\`)|(?<![\\w$.])(${WORDS[lang].split(' ').join('|')})(?![\\w:])`, lang === 'sql' ? 'gi' : 'g');
+  let out = '', at = 0;
+  for (const m of code.matchAll(re)) { out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; }
+  return out + ui.escape(code.slice(at));
+}
+/** Copies text and says honestly whether it worked. */
+async function toClipboard(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* try the old way */ }
+  const back = document.activeElement, t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;top:0;left:-99px'; document.body.append(t); t.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* not allowed */ } t.remove(); back?.focus({ preventScroll: true }); return ok;
+}
+async function copy(button, text, said = 'Copied') {
+  if (!await toClipboard(text)) return ui.toast('Your browser did not allow copying. Mark the text and copy it yourself.', { kind: 'warn' });
+  clearTimeout(button.timer); button.was ??= button.innerHTML; button.style.minWidth = `${button.offsetWidth}px`; button.innerHTML = `${ui.icon('check', 'sm')}Copied`; ui.say(said);
+  button.timer = setTimeout(() => { button.innerHTML = button.was; button.was = null; }, 2000);
+}
+/** A code field: a real textarea on top of its coloured copy, so typing, undo and marking stay the browser's own. */
+function editor(host, value, { label = 'Code', lang = 'js', onInput } = {}) {
+  host.classList.add('ed');
+  host.innerHTML = `<div class="nums" aria-hidden="true"></div><div class="pane"><div class="grow"><div class="under" aria-hidden="true"></div><pre aria-hidden="true"><code></code></pre><textarea aria-label="${label}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div>`;
+  const box = $('textarea', host), nums = $('.nums', host), pane = $('.pane', host), pic = $('pre code', host); box.value = value;
+  const draw = () => { pic.innerHTML = `${paint(box.value, lang)}\n`; const n = box.value.split('\n').length; if (nums.children.length !== n) nums.innerHTML = Array.from({ length: n }, (_, i) => `<span>${i + 1}</span>`).join(''); };
+  const lh = () => parseFloat(getComputedStyle(box).lineHeight), cw = () => { const c = editor.c ??= document.createElement('canvas').getContext('2d'); c.font = getComputedStyle(box).font; return c.measureText('0'.repeat(50)).width / 50; };
+  box.addEventListener('input', (e) => { draw(); onInput?.(e); });
+  box.addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.shiftKey || e.isComposing || ui.isKey(e, 'mod+enter')) return; const line = box.value.slice(0, box.selectionStart).split('\n').at(-1), pad = line.match(/^\s*/)[0] + (/[{[(]\s*$/.test(line) ? '  ' : ''); if (pad) { e.preventDefault(); document.execCommand('insertText', false, `\n${pad}`); } });
+  document.addEventListener('selectionchange', () => { if (document.activeElement !== box) return; const x = box.value.slice(0, box.selectionEnd).split('\n').at(-1).length * cw(); if (x > pane.scrollLeft + pane.clientWidth - 40) pane.scrollLeft = x - pane.clientWidth + 60; else if (x < pane.scrollLeft) pane.scrollLeft = Math.max(0, x - 40); });
+  draw(); return { box, draw, lh, cw, pane, under: $('.under', host), bad: (n) => $$('span', nums).forEach((s, i) => s.classList.toggle('is-bad', i + 1 === n)) };
+}
+/** Runs code away from the page, in a worker, and stops it after 2 seconds. */
+function runCode(code, tail = '') {
+  return new Promise((done) => {
+    const url = URL.createObjectURL(new Blob([`const __o=[];console.log=(...a)=>__o.push(a.map((x)=>typeof x==="string"?x:JSON.stringify(x)).join(" "));try{${code.replace(/^export /gm, '')}\n;${tail}\npostMessage({out:__o})}catch(e){const m=/:(\\d+):\\d+/.exec(String(e.stack).split("\\n").find((l)=>/blob:/.test(l))||"");postMessage({out:__o,error:e.message,line:m?+m[1]:0})}`], { type: 'text/javascript' })), w = new Worker(url);
+    const end = (r) => { clearTimeout(t); w.terminate(); URL.revokeObjectURL(url); done(r); }, t = setTimeout(() => end({ out: [], error: 'Stopped after 2 seconds. Look for a loop that never ends.' }), 2000);
+    w.onmessage = (e) => end(e.data); w.onerror = (e) => { e.preventDefault(); end({ out: [], error: e.message.replace(/^Uncaught /, ''), line: Math.min(e.lineno, code.split('\n').length) }); };
+  });
+}
+/** Two people in one text. A change from the other side moves your cursor and your undo steps along, so undo only takes back your own typing. */
+function together(ed, { onMine } = {}) {
+  const box = ed.box; let last = box.value, mine = [], redo = [], when = 0; const them = { at: 0, name: '' };
+  const flag = document.createElement('span'); flag.className = 'flag'; ed.under.append(flag);
+  const spot = (p) => { const a = box.value.slice(0, p).split('\n'); return [a.length - 1, a.at(-1).length]; };
+  const show = () => { const [l, c] = spot(them.at); flag.hidden = !them.name; flag.dataset.name = them.name; flag.style.transform = `translate(${c * ed.cw()}px, ${l * ed.lh()}px)`; flag.classList.toggle('is-top', !l); flag.classList.toggle('is-end', (box.value[them.at] ?? '\n') === '\n'); };
+  const shift = (p, at, del, ins) => p <= at ? p : Math.max(at, p - del) + ins;
+  const put = (at, del, ins, own) => { const s = box.selectionStart, e = box.selectionEnd; box.value = last = last.slice(0, at) + ins + last.slice(at + del); if (own) box.setSelectionRange(at + ins.length, at + ins.length); else { box.setSelectionRange(shift(s, at, del, ins.length), shift(e, at, del, ins.length)); [...mine, ...redo].forEach((o) => { o.at = shift(o.at, at, del, ins.length); }); } if (own) them.at = shift(them.at, at, del, ins.length); ed.draw(); show(); };
+  box.addEventListener('input', () => { const v = box.value; let a = 0, z = 0; while (a < v.length && a < last.length && v[a] === last[a]) a++; while (z < v.length - a && z < last.length - a && v.at(-1 - z) === last.at(-1 - z)) z++; const op = { at: a, del: last.slice(a, last.length - z), ins: v.slice(a, v.length - z) }, p = mine.at(-1); if (!op.del && !op.ins) return; if (p && !op.del && !p.del && p.at + p.ins.length === op.at && Date.now() - when < 700) p.ins += op.ins; else mine.push(op); when = Date.now(); redo = []; them.at = shift(them.at, a, op.del.length, op.ins.length); last = v; show(); onMine?.(); });
+  const back = (from, to) => { const o = from.pop(); if (!o) return; if (last.slice(o.at, o.at + o.ins.length) !== o.ins) return back(from, to); put(o.at, o.ins.length, o.del, true); to.push({ at: o.at, del: o.ins, ins: o.del }); onMine?.(); };
+  box.addEventListener('beforeinput', (e) => { if (e.inputType === 'historyUndo') { e.preventDefault(); back(mine, redo); } if (e.inputType === 'historyRedo') { e.preventDefault(); back(redo, mine); } });
+  box.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z')) { e.preventDefault(); back(mine, redo); } else if (ui.isKey(e, 'mod+shift+z') || ui.isKey(e, 'mod+y')) { e.preventDefault(); back(redo, mine); } });
+  new ResizeObserver(show).observe(ed.pane); let timer;
+  return { them, show, set(v) { box.value = last = v; mine = []; redo = []; ed.draw(); show(); }, stop: () => clearTimeout(timer), goto(p) { them.at = p; show(); }, type(text, done) { clearTimeout(timer); let i = 0; const go = () => { if (window.hf?.paused) { timer = setTimeout(go, 300); return; } const at = them.at; put(at, 0, text[i], false); them.at = at + 1; show(); if (++i < text.length) timer = setTimeout(go, 45 + (i % 5) * 18); else done?.(); }; go(); } };
+}
+const SHIP = `// What the customer pays for shipping, in dollars
+const STEPS = [
+  { upTo: 500, price: 8.5 },
+  { upTo: 3000, price: 12.9 },
+  { upTo: 22000, price: 24 },
+];
+
+export function shippingPrice(grams, total) {
+  if (total >= 150) return 0; // free from $150
+  const step = STEPS.find((s) => grams <= s.upTo);
+  if (!step) throw new Error("Too heavy for the post");
+  return step.price;
+}`;
+const START = `${SHIP.replace('grams <= s.upTo', 'grams < s.upTo')}
+
+console.log(shippingPrice(480, 60));
+console.log(shippingPrice(500, 60));`;
+const ed = editor($('#ed'), START, { label: 'Code of shipping.js, shared' }), team = together(ed, { onMine: () => { if (off) net('Kept here until you are back'); } });
+let here = true, off = false, follow = false, waits = [], runs = 0;
+const later = (fn, ms) => waits.push(setTimeout(fn, ms)), stamp = '2:41 pm', net = (t) => { $('#net').textContent = t; };
+function people(state = 'Typing') {
+  if (!$('#you')) $('#who').innerHTML = `<button id="you" data-ui-tip="Go to my cursor"><span class="ui-avatar ui-avatar--sm ui-avatar--1">IK</span><span><b>You</b><small id="you-s"></small></span></button><button id="malik" aria-pressed="false" data-ui-tip="Follow what he looks at"><span class="ui-avatar ui-avatar--sm ui-avatar--3">MO</span><span><b>Malik</b><small id="malik-s"></small></span></button>`;
+  $('#you-s').textContent = $('#mic').getAttribute('aria-pressed') === 'true' ? 'Mic on' : 'Muted'; $('#malik').hidden = !here; $('#malik-s').textContent = follow ? 'You follow him' : state; $('#malik').setAttribute('aria-pressed', follow); $('#malik .ui-avatar').classList.toggle('talks', here && state === 'Talking');
+}
+const say = (text, me) => { $('#talk .ui-empty')?.remove(); let c = $('.ui-chat', $('#talk')); if (!c) { $('#talk').innerHTML = '<div class="ui-chat"></div>'; c = $('.ui-chat', $('#talk')); } c.insertAdjacentHTML('beforeend', `<div class="ui-bubble${me ? ' ui-bubble--me' : ''}">${ui.escape(text)}</div><span class="ui-chat__meta${me ? ' ui-chat__meta--me' : ''}">${me ? 'You' : 'Malik'}, ${stamp}</span>`); $('#talk').scrollTop = 1e6; };
+async function run(by = 'you') {
+  const b = $('#run'); b.setAttribute('aria-busy', 'true'); const r = await runCode(ed.box.value); b.removeAttribute('aria-busy'); runs++; ed.bad(r.line);
+  $('#out').innerHTML = `<p>Run by ${by}, ${stamp}</p>${ui.escape(r.out.join('\n'))}${r.error ? `<div class="oops">${r.line ? `Line ${r.line}: ` : ''}${ui.escape(r.error)}</div>` : r.out.length ? '' : '<p>It ran, but printed nothing. Add console.log( ) to see a value.</p>'}`; ui.say(r.error ? `Error. ${r.error}` : `Result: ${r.out.join(', ')}`);
+  if (innerWidth <= 860 && by === 'you') tab('result'); if (here && !off && by === 'you' && !r.error && r.out[1] === '8.5' && !run.ok) { run.ok = true; later(() => say('8.50 for 500 g now. That was it, thanks.'), 900); }
+}
+const tab = (t) => { $('#room').dataset.tab = t; $$('#tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === t)); if (t === 'code') team.show(); };
+$('#tabs').addEventListener('ui:change', (e) => { $('#room').dataset.tab = e.detail.value; team.show(); });
+$('#run').onclick = () => run(); ed.box.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+enter')) { e.preventDefault(); run(); } if (e.key === 'Escape') $('#run').focus(); });
+$('#mic').onclick = (e) => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); people(); ui.say(on ? 'Microphone on' : 'Muted'); };
+$('#mic').classList.add('ui-btn--toggle');
+$('#who').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'you') { follow = false; people(); ed.box.focus(); return; } follow = !follow; people(); if (follow) { tab('code'); seek(); ui.say('You follow Malik. Type to stop.'); } };
+const seek = () => { const y = ed.box.value.slice(0, team.them.at).split('\n').length * ed.lh(); $('#scroll').scrollTo({ top: y - 160, behavior: 'smooth' }); };
+ed.box.addEventListener('input', () => { if (follow) { follow = false; people(); } });
+$('#send').onsubmit = (e) => { e.preventDefault(); const t = $('#msg').value.trim(); if (!t) return; say(t, true); $('#msg').value = ''; if (here && !off) later(() => say(/\?/.test(t) ? 'Let me look. Can you run it once more?' : 'OK.'), 1400); };
+$('#copy').onclick = (e) => copy(e.currentTarget, $('#addr').value, 'Link copied');
+document.addEventListener('ui:state', () => {
+  const s = ui.state; waits.forEach(clearTimeout); waits = []; team.stop(); follow = off = run.ok = false; here = s !== 'alone'; runs = 0; ed.bad(0); $('#talk').innerHTML = ''; net(''); tab('code');
+  team.set(s === 'error' ? START.replace('return step.price;', 'return step.prise.toFixed(2);') : START); team.them.name = here ? 'Malik' : ''; const end = ed.box.value.indexOf('console.log(shippingPrice(500, 60));') + 36; team.goto(end); people('Talking');
+  if (!here) { $('#talk').innerHTML = `<div class="ui-empty wait"><h3>You are the only one here</h3><p>Send the link. The other person needs no account.</p><div class="ui-empty__actions"><button class="ui-btn" id="lone">Copy link</button></div></div>`; $('#lone').onclick = (e) => copy(e.currentTarget, $('#addr').value, 'Link copied'); }
+  else say('500 g should cost 8.50, but look at the second price. Can you find it?');
+  run(here ? 'Malik' : 'you, a minute ago');
+  if (s === 'offline') { off = true; team.them.name = ''; team.show(); net('No connection. You can go on typing'); people('Out of reach'); $('#run').disabled = false; }
+  else if (here && s === 'default') later(() => { people('Typing'); team.type('\nconsole.log(shippingPrice(3000, 60));', () => people('Talking')); }, 1600);
+});
+</script>
+</body>
+</html>

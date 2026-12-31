@@ -1,0 +1,875 @@
+{
+ "id": "infrastructure-changes",
+ "name": "Infrastructure changes and differences",
+ "section": "data-display",
+ "job": "See how two systems differ, and what will be added, changed or destroyed, before you apply it.",
+ "summary": "Plan with counts, migrations, settings per environment, drift, schema compare, destructive changes.",
+ "usefulness": 21,
+ "aka": [
+  "terraform plan",
+  "infrastructure plan",
+  "plan and apply",
+  "add, change, destroy",
+  "drift",
+  "config diff",
+  "env diff",
+  "environment variables compare",
+  "desired and live state",
+  "sync state",
+  "schema diff",
+  "schema compare",
+  "schema versions",
+  "database migrations",
+  "migration status"
+ ],
+ "tags": [
+  "developer tools",
+  "servers",
+  "database",
+  "diff",
+  "deployment"
+ ],
+ "decide": [
+  {
+   "if": "A tool made a list of changes and somebody has to say yes",
+   "use": "plan-with-counts",
+   "because": "Four counts tell in a second whether anything is destroyed. Details open below."
+  },
+  {
+   "if": "Database changes are written as numbered files and run in order",
+   "use": "migration-list",
+   "because": "What waits stands apart from what has run, for each database."
+  },
+  {
+   "if": "The same settings exist in test, staging and live",
+   "use": "environments-side-by-side",
+   "because": "A gap in one column is seen at once, and filled in the cell."
+  },
+  {
+   "if": "Somebody changed the live system by hand and it no longer matches the files",
+   "use": "only-the-differences",
+   "because": "It shows the few places that differ and asks which side is right."
+  },
+  {
+   "if": "Two databases grew apart and there are no migration files",
+   "use": "compare-two-databases",
+   "because": "It writes the script that makes one like the other."
+  },
+  {
+   "if": "A wrong yes would delete customer data",
+   "use": "destructive-changes-first",
+   "because": "Nobody can approve a deletion they did not read. Use it after the plan with counts."
+  }
+ ],
+ "compare": {
+  "criteria": [
+   "First thing you see",
+   "What you decide",
+   "Compares",
+   "Good up to",
+   "What it leaves you with"
+  ],
+  "rows": {
+   "plan-with-counts": [
+    "How many of each kind",
+    "Yes or no to all",
+    "Now and after",
+    "About 200 changes",
+    "The changes, applied"
+   ],
+   "migration-list": [
+    "What is waiting",
+    "How far to run",
+    "Files and one database",
+    "Hundreds of files",
+    "A database at a version"
+   ],
+   "environments-side-by-side": [
+    "What is missing where",
+    "Each missing value",
+    "Two to four places",
+    "About 200 settings",
+    "Complete settings"
+   ],
+   "only-the-differences": [
+    "The places that differ",
+    "Which side is right",
+    "Files and live",
+    "About 20 differences",
+    "Both sides the same"
+   ],
+   "compare-two-databases": [
+    "Tables that differ",
+    "Which tables go in",
+    "Two databases",
+    "About 100 tables",
+    "A script to run"
+   ],
+   "destructive-changes-first": [
+    "What will be lost",
+    "Keep or destroy, each",
+    "Now and after",
+    "About 10 deletions",
+    "A plan without surprises"
+   ]
+  }
+ },
+ "smallVariations": [
+  "Group by kind of thing, by region or by team instead of by action",
+  "The raw text of the plan behind a button",
+  "Price change per row",
+  "A version column per environment in the migration list",
+  "Line numbers in the side by side view",
+  "A request for a second person to approve before Apply"
+ ],
+ "pitfalls": [
+  "Counting a replacement as a change. It destroys the old one first, so count and colour it with the destroyed ones",
+  "Showing every setting of a changed server. Show what changes, and say how many stay the same",
+  "Applying a plan that is out of date. Check again at the press, and refuse with the reason",
+  "Printing passwords and keys in the comparison. Say same or different, and show the value only when asked",
+  "Calling every difference a problem. An address is meant to differ between staging and live, so let people say so",
+  "Putting deletions into a script with the tick already set"
+ ],
+ "usedIn": [
+  "releases",
+  "servers-and-services"
+ ],
+ "goesWith": [
+  "database-schema",
+  "approvals",
+  "releases",
+  "change-history"
+ ],
+ "sources": [
+  {
+   "title": "View and manage runs in the UI",
+   "url": "https://developer.hashicorp.com/terraform/cloud-docs/run/ui",
+   "publisher": "HashiCorp",
+   "howUsed": "A finished plan waits for Confirm & Apply or Discard Plan, can carry comments and blocks other runs until decided. Basis for plan-with-counts.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Terraform plan command",
+   "url": "https://spacelift.io/blog/terraform-plan",
+   "publisher": "Spacelift",
+   "howUsed": "Signs for add, change, destroy and replace, the closing line with counts, \"forces replacement\" and \"known after apply\". Used in plan-with-counts and destructive-changes-first.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Schema Diff",
+   "url": "https://www.pgadmin.org/docs/pgadmin4/latest/schema_diff.html",
+   "publisher": "pgAdmin",
+   "howUsed": "Source and target, four statuses, definitions side by side, a script from the ticked objects, and the need for the same major version. Basis for compare-two-databases.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Comparing secrets",
+   "url": "https://docs.doppler.com/docs/comparing-secrets",
+   "publisher": "Doppler",
+   "howUsed": "Missing from config, differences to a chosen config, dismissed ones, and values hidden until shown. Basis for environments-side-by-side.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Diffing customization",
+   "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/",
+   "publisher": "Argo CD",
+   "howUsed": "Desired state from files against live state, out of sync, and leaving known differences out. Basis for only-the-differences.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Active Record Migrations",
+   "url": "https://guides.rubyonrails.org/active_record_migrations.html",
+   "publisher": "Ruby on Rails",
+   "howUsed": "Status of each migration, going back by the newest, ones that cannot be undone, and not editing a file that has run. Used in migration-list.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "The Flyway info command explained simply",
+   "url": "https://www.red-gate.com/hub/product-learning/flyway/the-flyway-info-command-explained-simply/",
+   "publisher": "Redgate",
+   "howUsed": "Success and pending, with version, description, who, when and how long. Used in migration-list.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "prisma migrate status",
+   "url": "https://www.prisma.io/docs/cli/migrate/status",
+   "publisher": "Prisma",
+   "howUsed": "Unapplied, failed and diverging histories. Used for the problem states of migration-list.",
+   "accessed": "2026-12-31",
+   "verified": true
+  }
+ ],
+ "variants": [
+  {
+   "id": "plan-with-counts",
+   "name": "Infrastructure plan with counts",
+   "usefulness": 22,
+   "idea": "Counts of added, changed, replaced and destroyed. Press one to filter, a row for details.",
+   "bestFor": "Any tool that works out changes to servers, databases or rules before making them.",
+   "avoidWhen": "There is one change, or people only want to know what differs and not to apply it.",
+   "tradeoffs": {
+    "gains": [
+     "The size and danger of the plan is clear in a second",
+     "One list for ten or two hundred changes",
+     "Why something is replaced stands with the setting that causes it"
+    ],
+    "costs": [
+     "One yes covers everything, so a tired person can still approve a deletion",
+     "Needs a plan step that knows the result beforehand"
+    ]
+   },
+   "seenIn": [
+    "HCP Terraform"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading: number of changes and where, then who made the plan and that nothing has changed yet",
+     "Five figures that filter: All, Destroyed, Replaced, Changed, Added",
+     "Rows: sign and word for the action, name with its kind below, one line in words, arrow",
+     "Unfolded: a table with Setting, Now, After. Above it the reason, if it is replaced",
+     "Bar at the bottom: Apply 10 changes, Discard, time and price"
+    ],
+    "flow": [
+     "Read the counts",
+     "Press Destroyed to see only those, All to come back",
+     "Press a row to see its settings now and after",
+     "Press Apply. If something is destroyed, a dialog names each with what is in it",
+     "Each row shows Working, then the past word: Added, Changed, Destroyed"
+    ],
+    "behaviour": [
+     "Order: replaced, destroyed, changed, added. The replaced one starts open",
+     "A replacement is red and counts apart, because it destroys the old one",
+     "Only settings that change are shown. A link says how many stay the same and shows them",
+     "A value nobody can know yet reads \"Known once it exists\". A secret reads \"Hidden\"",
+     "New things are made first, destroying comes last",
+     "A plan is checked again before it runs. If live has changed since, Apply goes away and Plan again takes its place",
+     "When one step fails, the rest is not started. What is done stays done"
+    ],
+    "states": [
+     "Default: ten changes",
+     "Out of date: a notice with who changed what, only Plan again",
+     "Applying: the heading counts",
+     "Done: past words with a tick",
+     "Failed: the reason, and which were done, failed or not started",
+     "Nothing to change: how much was checked and when"
+    ],
+    "keyboard": [
+     "Left and right: between the figures",
+     "Tab, Enter: open and close a row",
+     "Escape: close the dialog",
+     "In the dialog the focus starts on Go back"
+    ],
+    "phone": "Each row becomes three lines with the action first. The figures scroll sideways with Destroyed next to All. Apply stays at the bottom.",
+    "a11y": [
+     "The figures are tabs for the list",
+     "Rows are buttons with aria-expanded",
+     "The sign is hidden from screen readers, the word is read",
+     "The heading takes the focus when applying starts"
+    ],
+    "copy": [
+     "\"Destroyed and made again, empty. 48,210 orders are lost\"",
+     "\"Nothing has changed yet\"",
+     "The button repeats the number: \"Apply 10 changes\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page to approve while away. Reading comes first, so no quick button in the notification"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "The list with + ~ - signs and the counts in the last line"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Only the end: applied, or stopped and why"
+    }
+   ],
+   "alternatives": [
+    "destructive-changes-first",
+    "database-schema/schema-change-preview",
+    "only-the-differences"
+   ],
+   "states": [
+    "default",
+    "out-of-date",
+    "applying",
+    "done",
+    "failed",
+    "nothing"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/infrastructure-changes/plan-with-counts.html",
+   "preview": "web/data-display/infrastructure-changes/previews/plan-with-counts.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/data-display/infrastructure-changes/previews/plan-with-counts-phone.jpg"
+  },
+  {
+   "id": "migration-list",
+   "name": "Migration list",
+   "usefulness": 21,
+   "idea": "Waiting changes in the order they run, applied ones below, for each database.",
+   "bestFor": "Teams that keep database changes as numbered files and run them on test, staging and live.",
+   "avoidWhen": "There are no files, only two databases that differ: then compare them.",
+   "tradeoffs": {
+    "gains": [
+     "Shows at once how far each database is behind",
+     "Running up to a chosen point is one press",
+     "History and next step are on one page"
+    ],
+    "costs": [
+     "Says what the file does only as well as its name",
+     "Undo works for the newest one, and only if the file has a way back"
+    ]
+   },
+   "seenIn": [
+    "Flyway",
+    "Ruby on Rails",
+    "Prisma"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading: how many wait, and for which database",
+     "Test, Staging, Live, each with the number waiting",
+     "Waiting: number, name in words, how long it takes or what it deletes, a menu",
+     "Run button with the number and the database in its words",
+     "Applied: the same rows with date, person and how long it took"
+    ],
+    "flow": [
+     "Choose the database",
+     "Read the waiting ones from top to bottom",
+     "Open the SQL from the menu if you want",
+     "Press Run all 3 on Live, or Run up to here in the menu of a row",
+     "On Live, a dialog asks when something is deleted for good",
+     "Each row shows Running and then moves to Applied"
+    ],
+    "behaviour": [
+     "Waiting: oldest first, the order they run in. Applied: newest first",
+     "Files run one after another. The first failure stops the rest",
+     "A failed one is taken back, earlier ones stay",
+     "Undo is offered only on the newest applied one, and only if its file says how",
+     "A file that is older than one already run is marked with the reason",
+     "A file that was edited after it ran is marked. The fix is a new file, never running it again",
+     "Five applied ones are shown, the others behind a button"
+    ],
+    "states": [
+     "Default: three waiting for Live",
+     "Running: one row at a time",
+     "Failed: the reason in the row, and Try again from that number",
+     "Up to date: only Applied",
+     "Out of order: an older file arrived late",
+     "File changed: edited after it ran"
+    ],
+    "keyboard": [
+     "Tab: databases, row menus, Run",
+     "Arrow keys in the menu",
+     "Escape: close the menu or dialog"
+    ],
+    "phone": "The time it took goes under the name. The Run button fills the width under the waiting ones.",
+    "a11y": [
+     "Two ordered lists with headings",
+     "The number waiting is read with the name of the database",
+     "The heading takes the focus after running"
+    ],
+    "copy": [
+     "Names say what happens: \"Add gift note to orders\"",
+     "\"Deletes 1,904 fax numbers. Cannot be undone\"",
+     "\"Run all 3 on Live\", never only \"Run\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list. Mostly used to check that live is up to date"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A status command with one line per file: number, name, up or down"
+    }
+   ],
+   "alternatives": [
+    "database-schema/schema-change-preview",
+    "compare-two-databases",
+    "releases/version-list-roll-back"
+   ],
+   "states": [
+    "default",
+    "sql",
+    "running",
+    "failed",
+    "up-to-date",
+    "out-of-order",
+    "file-changed"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/infrastructure-changes/migration-list.html",
+   "preview": "web/data-display/infrastructure-changes/previews/migration-list.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/data-display/infrastructure-changes/previews/migration-list-phone.jpg"
+  },
+  {
+   "id": "environments-side-by-side",
+   "name": "Environments side by side",
+   "usefulness": 20,
+   "idea": "One row per setting, one column per environment. Gaps are marked and filled in the cell.",
+   "bestFor": "Settings and secrets that must exist in test, staging and live.",
+   "avoidWhen": "More than four environments, or long files where the lines matter: then show only the differences.",
+   "tradeoffs": {
+    "gains": [
+     "A missing value is seen before the release breaks",
+     "The right value is often in the next column, ready to use",
+     "Expected differences can be made quiet"
+    ],
+    "costs": [
+     "Wide: four columns is the limit",
+     "Somebody has to say once which differences are meant"
+    ]
+   },
+   "seenIn": [
+    "Doppler"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading that names the gap: Live is missing 2 settings",
+     "All, Missing, Different with their numbers, and a search field",
+     "Table: setting, Test, Staging, Live, a menu",
+     "A gap: the word Missing and an Add button",
+     "A small form at the cell: value, use the value of Staging, Add to Live"
+    ],
+    "flow": [
+     "Read the heading",
+     "Press Add in the gap",
+     "Type the value, or take it from the column beside it",
+     "Press Add to Live. The cell is filled and the heading counts down",
+     "For a difference that is fine: menu, Meant to differ"
+    ],
+    "behaviour": [
+     "Order: missing, different, meant to differ, the same. Rows keep their place while you work",
+     "Where two agree and one stands alone, the one is marked",
+     "A value can be changed by pressing it",
+     "Secrets are eight dots of the same length. Show values is in the menu, for one setting",
+     "Rows that are the same or meant to differ are grey",
+     "The form says when the value starts to count: from the next release",
+     "Undo for ten seconds after each change"
+    ],
+    "states": [
+     "Default: all settings",
+     "Missing: only gaps",
+     "Nothing missing: the heading says so",
+     "No match: the words searched, and Show all settings"
+    ],
+    "keyboard": [
+     "/: search",
+     "Tab, Enter: open a cell",
+     "Enter in the form: save",
+     "Escape: close, back to the cell"
+    ],
+    "phone": "Each setting becomes a block with its name and one line per environment. The form comes from the bottom.",
+    "a11y": [
+     "A real table with headers",
+     "Each cell button says setting, environment and value, or hidden",
+     "The heading counts are text, not only colour"
+    ],
+    "copy": [
+     "\"Missing\", never an empty cell",
+     "\"Live should have a secret of its own\"",
+     "\"Meant to differ\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Blocks with three lines each, gaps first"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A compare command that lists only names that are missing, never values"
+    }
+   ],
+   "alternatives": [
+    "only-the-differences",
+    "key-value-editors/hidden-values",
+    "comparisons/all-facts-side-by-side"
+   ],
+   "states": [
+    "default",
+    "missing",
+    "nothing-missing",
+    "no-match"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/infrastructure-changes/environments-side-by-side.html",
+   "preview": "web/data-display/infrastructure-changes/previews/environments-side-by-side.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/data-display/infrastructure-changes/previews/environments-side-by-side-phone.jpg"
+  },
+  {
+   "id": "only-the-differences",
+   "name": "Only the differences (drift)",
+   "usefulness": 19,
+   "idea": "Each place where live differs from the files, side by side. Pick the side that is right.",
+   "bestFor": "Systems described in files, where people sometimes change live by hand.",
+   "avoidWhen": "The files are always right: then put them back without asking. More than about 20 differences: use a table.",
+   "tradeoffs": {
+    "gains": [
+     "Nothing to search: what matches is not shown",
+     "Works in both directions, so a good quick fix can be kept",
+     "Who and when stand beside the decision"
+    ],
+    "costs": [
+     "Says nothing about what is fine",
+     "Needs a check that runs by itself"
+    ]
+   },
+   "seenIn": [
+    "Argo CD"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Heading: in how many places live differs",
+     "For each: name, what, who changed it and when",
+     "Two cards to choose from: In the files, Running live, each with its value",
+     "In the chosen card one line says what will happen",
+     "Bar at the bottom with one button for all picks"
+    ],
+    "flow": [
+     "Read the two values and who changed it",
+     "Press the side that is right",
+     "Go on, or leave the ones you are not sure about",
+     "Press the button. Live or the files are changed to match",
+     "The place goes away from the list"
+    ],
+    "behaviour": [
+     "Order: most dangerous first",
+     "Nothing is chosen beforehand",
+     "The button says what it will do: Change live in 2, the files in 1",
+     "Places without a pick stay as they are",
+     "Something that exists on one side only reads \"Does not exist\" or \"Not in the files\"",
+     "Stop checking this setting is in the menu. The name is kept at the end of the list with Check again",
+     "Checked every hour. The page says when"
+    ],
+    "states": [
+     "Default: four differences",
+     "Picked: the button is ready",
+     "Checking: grey shapes",
+     "All the same: how many were checked and when",
+     "Cannot reach: yesterday's result, marked, and nothing can be applied"
+    ],
+    "keyboard": [
+     "Tab: from place to place",
+     "Arrow keys: from one side to the other",
+     "Enter on the button: apply"
+    ],
+    "phone": "The two cards stand one above the other, the files always first.",
+    "a11y": [
+     "Each place is a radio group named after it",
+     "What will happen is part of the choice, so it is read with it"
+    ],
+    "copy": [
+     "\"In the files\" and \"Running live\", not desired and actual state",
+     "\"Changed by hand on Sun 27 Dec, 11:20 pm. No name was recorded.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same cards, one difference per screen"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A notice: live no longer matches in 1 place"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A diff with only the changed lines"
+    }
+   ],
+   "alternatives": [
+    "environments-side-by-side",
+    "comparisons/which-one-is-right",
+    "plan-with-counts"
+   ],
+   "states": [
+    "default",
+    "picked",
+    "checking",
+    "all-the-same",
+    "cannot-reach"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/infrastructure-changes/only-the-differences.html",
+   "preview": "web/data-display/infrastructure-changes/previews/only-the-differences.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/data-display/infrastructure-changes/previews/only-the-differences-phone.jpg"
+  },
+  {
+   "id": "compare-two-databases",
+   "name": "Compare two databases (schema compare)",
+   "usefulness": 18,
+   "idea": "Tables that differ, both versions beside each other, and a script that makes one like the other.",
+   "bestFor": "Two databases that grew apart, a take-over from another team, a check after a manual change.",
+   "avoidWhen": "Changes are written as files anyway: a migration list keeps the order and the reasons.",
+   "tradeoffs": {
+    "gains": [
+     "Finds differences nobody wrote down",
+     "You choose table by table what goes into the script",
+     "The script can be read and tested before it runs"
+    ],
+    "costs": [
+     "Cannot tell a renamed column from a deleted and a new one",
+     "The script knows the structure, not the reasons"
+    ]
+   },
+   "seenIn": [
+    "pgAdmin"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Two lists of databases: Should look like, Will be changed, and a button that swaps them",
+     "Tabs: Differences, Script, each with its number",
+     "Left: tables that differ, each with a tick and what differs",
+     "Right: both definitions, line by line, different lines coloured",
+     "Script tab: the SQL, Copy script, Download"
+    ],
+    "flow": [
+     "Choose the two databases. They are compared at once",
+     "Press a table to see both versions",
+     "Tick the tables that should be changed",
+     "Open Script, read it, copy it",
+     "Run it with your own tool"
+    ],
+    "behaviour": [
+     "Order: different, only in the first, only in the second",
+     "A table that would be deleted starts without a tick",
+     "In the script: new things first, changes next, deletions last, all in one transaction",
+     "A deletion has a line above it that says how many rows or values go",
+     "Swapping turns the script round and clears ticks for deletions",
+     "Tables that are the same are hidden behind a link with their number",
+     "Nothing is run from this page"
+    ],
+    "states": [
+     "Default: four tables differ",
+     "With the same: all tables",
+     "Script",
+     "No differences",
+     "Cannot compare: the versions do not fit, with both numbers"
+    ],
+    "keyboard": [
+     "Tab: lists, tabs, tables",
+     "Space: tick a table",
+     "Enter: show it",
+     "Left and right: between the tabs"
+    ],
+    "phone": "First the list, then one table with a way back. Both versions stay beside each other and wrap.",
+    "a11y": [
+     "Each line has its two cells, and an empty one is read as Not there",
+     "Ticks are named after their table"
+    ],
+    "copy": [
+     "\"Should look like\" and \"Will be changed\", not source and target",
+     "\"Only in Live, would be deleted\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Good for a look at one table. The script is sent to a computer"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A diff command that prints the script"
+    }
+   ],
+   "alternatives": [
+    "migration-list",
+    "database-schema/schema-change-preview",
+    "database-schema/data-dictionary"
+   ],
+   "states": [
+    "default",
+    "with-the-same",
+    "script",
+    "no-differences",
+    "cannot-compare"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/infrastructure-changes/compare-two-databases.html",
+   "preview": "web/data-display/infrastructure-changes/previews/compare-two-databases.jpg",
+   "previewSize": [
+    1200,
+    720
+   ],
+   "previewPhone": "web/data-display/infrastructure-changes/previews/compare-two-databases-phone.jpg"
+  },
+  {
+   "id": "destructive-changes-first",
+   "name": "Destructive changes first",
+   "usefulness": 17,
+   "idea": "Only what will be lost, one by one: keep it or destroy it. The harmless rest is one line.",
+   "bestFor": "Live systems with customer data, and people who approve plans in between other work.",
+   "avoidWhen": "Test systems that are made and destroyed every day. There it only slows people down.",
+   "tradeoffs": {
+    "gains": [
+     "No deletion can be missed among a hundred harmless changes",
+     "Keeping one thing does not stop the rest of the plan",
+     "Says what is lost in orders and files, not in names of servers"
+    ],
+    "costs": [
+     "One more step for every deletion",
+     "Needs to know what is inside, and that a change can be left out"
+    ]
+   },
+   "seenIn": [],
+   "origin": "original",
+   "newIdea": "Plan pages ask for one yes to everything, and a deletion is one row among many. Closest are deletion protection, which blocks the whole plan, and typing a name to delete one thing. Here each loss is decided inside the plan. It fails if every small deletion asks: then people press Destroy without reading.",
+   "spec": {
+    "anatomy": [
+     "Heading: 3 things will be destroyed",
+     "For each: name and kind, what is lost in large type, why, and the last backup",
+     "Two buttons: Keep it, Destroy it",
+     "For data that customers would miss: a field to type the name",
+     "One folded line: 7 other changes lose nothing",
+     "Apply button with what is still to decide beside it"
+    ],
+    "flow": [
+     "Read what is lost",
+     "Press Keep it or Destroy it for each",
+     "For the database, type its name",
+     "Press Apply, and destroy 2"
+    ],
+    "behaviour": [
+     "Order: what customers would miss first",
+     "Nothing is chosen beforehand",
+     "Keep it leaves that one change out, and says what this means: It stays in Sydney",
+     "The red goes away when something is kept",
+     "Pressing Apply too early moves the focus to the first open question",
+     "A replacement counts as destroyed",
+     "Without deletions the page shows the harmless changes and Apply is ready"
+    ],
+    "states": [
+     "Default: nothing decided",
+     "Decided",
+     "Nothing destroyed",
+     "Done: how many were destroyed and kept"
+    ],
+    "keyboard": [
+     "Tab: Keep it, Destroy it, field, Apply",
+     "Space or Enter: choose"
+    ],
+    "phone": "The same column. Apply fills the width at the bottom.",
+    "a11y": [
+     "Each pair of buttons is a group named after the thing",
+     "What is still open is a status text and describes Apply"
+    ],
+    "copy": [
+     "\"48,210 orders and 8,940 customers\", not \"1 database\"",
+     "\"Apply, and destroy 2\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same page. Typing the name keeps a thumb from slipping"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "Ask for the name of each thing before it is destroyed"
+    }
+   ],
+   "alternatives": [
+    "plan-with-counts",
+    "approvals",
+    "database-schema/schema-change-preview"
+   ],
+   "states": [
+    "default",
+    "decided",
+    "nothing-destroyed",
+    "done"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/infrastructure-changes/destructive-changes-first.html",
+   "preview": "web/data-display/infrastructure-changes/previews/destructive-changes-first.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/data-display/infrastructure-changes/previews/destructive-changes-first-phone.jpg"
+  }
+ ],
+ "created": "2026-12-31",
+ "linkedFrom": [],
+ "path": "web/data-display/infrastructure-changes",
+ "doc": "index/types/infrastructure-changes.md",
+ "devices": [],
+ "review": null
+}

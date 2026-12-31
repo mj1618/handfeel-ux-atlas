@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual pipeline editor: only boxes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.top { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; } .top h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); }
+.work { display: grid; grid-template-columns: minmax(0,1fr) 320px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; min-height: 560px; }
+.board { display: flex; align-items: center; gap: 0; padding: 32px 24px; overflow-x: auto; background: var(--surface-2); min-width: 0; }
+.stage { display: grid; gap: 10px; flex: 0 0 148px; align-self: center; padding-top: 38px; }
+.link { flex: 1 0 40px; max-width: 64px; display: grid; place-items: center; position: relative; min-height: 40px; } .link::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid var(--line-field); }
+.plus { position: relative; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-press); background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer; padding: 0; } .plus:hover { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.box { min-height: 60px; display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 8px; align-items: center; text-align: left; padding: 8px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: 500 14px/1.3 var(--font-ui); cursor: pointer; } .box span { overflow-wrap: anywhere; } .box small { display: block; color: var(--bad); font-size: 12px; }
+.box:hover { background: var(--wash-1); } .box[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .box.bad { border-color: var(--bad); }
+.beside { justify-self: stretch; }
+.panel { border-left: 1px solid var(--line); padding: 20px; display: grid; gap: 16px; align-content: start; } .panel h2 { margin: 0; font-size: var(--fs-16); }
+.move { display: flex; gap: 8px; flex-wrap: wrap; } .none { align-self: center; text-align: center; color: var(--text-muted); }
+#back { justify-self: start; display: none; }
+@media (max-width: 860px) { .work { grid-template-columns: minmax(0,1fr); min-height: 0; } .board { flex-direction: column; align-items: stretch; padding: 16px; } .stage { flex: none; width: 100%; padding-top: 0; } .link { max-width: none; flex: none; min-height: 60px; } .link::before { left: 50%; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2px solid var(--line-field); } .plus { width: 44px; height: 44px; }
+  .panel { border-left: 0; } .work.is-editing .board { display: none; } .work:not(.is-editing) .panel { display: none; } #back { display: inline-flex; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="top"><h1>Pipeline of shop-web</h1><div class="ui-row"><button class="ui-btn ui-btn--ghost" id="text">See as text</button><button class="ui-btn ui-btn--primary" id="save">Save and run</button></div></header>
+  <div class="work" id="work"><div class="board" id="board" role="group" aria-label="Steps, from first to last"></div><aside class="panel" id="panel" aria-label="Settings of the step"></aside></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="kinds" popover aria-label="Kind of step"></div>
+<dialog class="ui-dialog ui-dialog--lg" id="yaml"><div class="ui-dialog__head"><h2 class="ui-dialog__title">The same pipeline as text</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-code"><div class="ui-code__head">pipeline.yml<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-copy="#yt">Copy</button></div><pre id="yt" tabindex="0"></pre></div></div></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const KIND = { command: ['command', 'Run a command', ''], test: ['list-check', 'Test', 'npm test'], build: ['box', 'Build', 'npm run build'], deploy: ['upload', 'Deploy', './deploy.sh staging'], approval: ['user', 'Wait for approval', ''] };
+let S, sel, n, where;
+const J = (id, kind, name, cmd, more) => ({ id, kind, name, cmd, ...more });
+const flat = () => S.flat(), find = id => flat().find(j => j.id === id), problem = j => !j.name.trim() ? 'Needs a name' : j.kind === 'approval' ? (j.who ? '' : 'Needs a person') : !j.cmd.trim() ? 'Needs a command' : '';
+const inner = j => `${ui.icon(KIND[j.kind][0])}<span>${ui.escape(j.name || 'No name')}${problem(j) ? `<small>${problem(j)}</small>` : ''}</span>`;
+function board() { $('board').innerHTML = !S.length ? `<div class="ui-empty" style="margin:auto"><h3>No steps yet</h3><p>Most pipelines begin by installing what the program needs.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-plus="s0">Add the first step</button></div></div>`
+  : S.map((st, i) => `${i ? `<div class="link"><button class="plus" data-plus="s${i}" aria-label="Add a step between ${ui.escape(S[i - 1][0].name)} and ${ui.escape(st[0].name)}">${ui.icon('plus', 'sm')}</button></div>` : ''}<div class="stage">${st.map(j => `<button class="box${problem(j) ? ' bad' : ''}" data-box="${j.id}" aria-pressed="${j.id === sel}">${inner(j)}</button>`).join('')}<button class="ui-btn ui-btn--ghost ui-btn--sm beside" data-plus="p${i}" aria-label="Add a step at the same time as ${ui.escape(st[0].name)}">${ui.icon('plus', 'sm')}At the same time</button></div>`).join('') + `<div class="link"><button class="plus" data-plus="s${S.length}" aria-label="Add a step at the end">${ui.icon('plus', 'sm')}</button></div>`; }
+function panel() { const j = find(sel); $('work').classList.toggle('is-editing', !!j); if (!j) { $('panel').innerHTML = '<p class="none">Press a step to change it</p>'; return; }
+  const i = S.findIndex(s => s.includes(j));
+  $('panel').innerHTML = `<button class="ui-btn ui-btn--ghost" id="back">${ui.icon('arrow-left')}All steps</button><h2>${KIND[j.kind][1]}</h2>
+    <div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" autocomplete="off" value="${ui.escape(j.name)}"></div>
+    ${j.kind === 'approval' ? `<div class="ui-field"><label class="ui-label" for="wh">Who says yes</label><span class="ui-select"><select id="wh"><option value="">Choose</option>${['Priya Nair', 'Malik Osei', 'Anybody in the team'].map(p => `<option${p === j.who ? ' selected' : ''}>${p}</option>`).join('')}</select></span></div>` : `<div class="ui-field"><label class="ui-label" for="cm">Command</label><textarea class="ui-textarea ui-mono" id="cm" rows="3" spellcheck="false" autocapitalize="off">${ui.escape(j.cmd)}</textarea><p class="ui-error" id="cme"${j.cmd.trim() ? ' hidden' : ''}>Write what to run, such as npm test</p></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="go"${j.soft ? ' checked' : ''}><span>Go on if this fails</span></label>`}
+    <div class="move"><button class="ui-btn" data-mv="-1"${i === 0 && S[i].length === 1 ? ' disabled' : ''}>${ui.icon('arrow-left')}Earlier</button><button class="ui-btn" data-mv="1"${i === S.length - 1 && S[i].length === 1 ? ' disabled' : ''}>Later${ui.icon('arrow-right')}</button><button class="ui-btn ui-btn--danger-quiet" id="del">Delete</button></div>`; }
+const live = () => { const j = find(sel), b = document.querySelector(`[data-box="${sel}"]`); if (b) { b.innerHTML = inner(j); b.classList.toggle('bad', !!problem(j)); } };
+function choose(id, focus) { sel = id; document.querySelectorAll('[data-box]').forEach(b => b.setAttribute('aria-pressed', b.dataset.box === id)); panel(); if (focus) ($('nm') || $('board')).focus(); }
+$('panel').addEventListener('input', e => { const j = find(sel); if (e.target.id === 'nm') j.name = e.target.value; if (e.target.id === 'cm') { j.cmd = e.target.value; $('cme').hidden = !!j.cmd.trim(); } if (e.target.id === 'wh') j.who = e.target.value; if (e.target.id === 'go') j.soft = e.target.checked; live(); });
+$('kinds').innerHTML = Object.entries(KIND).map(([k, v]) => `<button class="ui-menu__item" data-kind="${k}">${ui.icon(v[0])}<span>${v[1]}</span></button>`).join('');
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.plus) { where = b.dataset.plus; ui.show($('kinds'), b); $('kinds').querySelector('button').focus(); }
+  else if (b.dataset.kind) { const k = b.dataset.kind, j = J('n' + n++, k, k === 'command' ? 'New step' : KIND[k][1], KIND[k][2]), i = +where.slice(1); where[0] === 's' ? S.splice(i, 0, [j]) : S[i].push(j); ui.hide($('kinds')); sel = j.id; board(); choose(j.id); setTimeout(() => { const f = $('nm'); if (f) { f.focus(); f.select(); } }); }
+  else if (b.dataset.box) choose(b.dataset.box, innerWidth <= 860);
+  else if (b.id === 'back') { const id = sel; choose(null); document.querySelector(`[data-box="${id}"]`)?.focus(); }
+  else if (b.dataset.mv) { const j = find(sel), d = +b.dataset.mv, i = S.findIndex(s => s.includes(j)); let to = i + d; if (S[i].length > 1) { S[i] = S[i].filter(x => x !== j); S.splice(d > 0 ? i + 1 : i, 0, [j]); } else { S[to].push(j); S.splice(i, 1); } board(); panel(); (document.querySelector(`[data-mv="${d}"]:not(:disabled)`) || document.querySelector('[data-mv]:not(:disabled)') || $('nm')).focus(); ui.say(`${j.name}, place ${S.findIndex(s => s.includes(j)) + 1} of ${S.length}`); }
+  else if (b.id === 'del') { const j = find(sel), old = S.map(s => [...s]); S = S.map(s => s.filter(x => x !== j)).filter(s => s.length); sel = null; board(); panel(); (document.querySelector('[data-box]') || document.querySelector('[data-plus]')).focus(); ui.toast(`${j.name || 'Step'} deleted`, { action: 'Undo', onAction() { S = old; board(); choose(j.id); document.querySelector(`[data-box="${j.id}"]`)?.focus(); } }); }
+  else if (b.id === 'save') { const bad = flat().filter(problem); if (!S.length) return ui.toast('Add a step first'); if (bad.length) { choose(bad[0].id); (bad[0].kind === 'approval' ? $('wh') : bad[0].name.trim() ? $('cm') : $('nm')).focus(); return ui.toast(`Not saved. ${bad[0].name || 'One step'}: ${problem(bad[0]).toLowerCase()}.`, { kind: 'bad' }); } b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast('Saved. Run #1843 has started'); }, 700); }
+  else if (b.id === 'text') { const id = j => (j.name || 'step').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-'); $('yt').textContent = 'name: shop-web\n\njobs:\n' + S.map((s, i) => s.map(j => `  ${id(j)}:\n${i ? `    needs: [${S[i - 1].map(id).join(', ')}]\n` : ''}${j.kind === 'approval' ? `    approval: ${j.who || ''}` : `    run: ${j.cmd}`}${j.soft ? '\n    go-on-if-failed: true' : ''}`).join('\n\n')).join('\n\n'); ui.open('yaml', b); } });
+document.addEventListener('ui:state', () => { const s = ui.state; n = 1; sel = null; S = s === 'empty' ? [] : [[J('a', 'command', 'Install', 'npm ci')], [J('b', 'test', 'Unit tests', 'npm test'), J('c', 'test', 'Browser tests', 'npm run test:browser'), J('d', 'build', 'Build', 'npm run build')], [J('e', 'deploy', 'Deploy to staging', './deploy.sh staging')]];
+  if (s === 'default' && innerWidth > 860) sel = 'c'; if (s === 'step-open') sel = 'b'; if (s === 'step-incomplete') { S[1][1].cmd = ''; sel = 'c'; } if (s === 'approval-added') { S.push([J('f', 'approval', 'Wait for approval', '', { who: 'Priya Nair' })], [J('g', 'deploy', 'Deploy to production', './deploy.sh production')]); if (innerWidth > 860) sel = 'f'; } board(); panel(); });
+</script>
+</body>
+</html>

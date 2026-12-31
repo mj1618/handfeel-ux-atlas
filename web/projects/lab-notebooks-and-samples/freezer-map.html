@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freezer map as a picture</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+.pg{max-width:1200px;margin:0 auto;padding:var(--sp-5) var(--sp-8) var(--sp-10);display:grid;gap:var(--sp-5)}.pg>*{min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center}.bar h1{margin:0 auto 0 0}.bar .ui-control{flex:0 1 300px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:var(--sp-10);align-items:start}.two>*{min-width:0}
+.fz{border:10px solid color-mix(in oklab,var(--text) 14%,var(--surface));border-radius:18px;background:color-mix(in oklab,var(--info) 7%,var(--surface));padding:var(--sp-2) var(--sp-3) var(--sp-3)}
+.sh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);border-bottom:5px solid color-mix(in oklab,var(--text) 22%,var(--surface));padding:var(--sp-3) var(--sp-1) 0;position:relative}
+.rk{border:1.5px solid var(--line-field);border-bottom:0;border-radius:4px 4px 0 0;background:var(--surface);padding:3px;display:grid;gap:2px;position:relative}
+.bx{position:relative;height:24px;border:1px solid var(--line-press);border-radius:3px;background:linear-gradient(to right,color-mix(in oklab,var(--info) 34%,var(--surface)) var(--p),var(--surface) var(--p));color:var(--text);font:inherit;font-size:var(--fs-12);text-align:left;padding:0 6px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-width:0;font-variant-numeric:tabular-nums}
+.bx:hover{border-color:var(--text)}
+.bx.no{background:var(--surface-2);color:var(--text-muted);border-color:transparent}
+.bx[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:0;z-index:1;font-weight:var(--fw-strong)}
+.bx:focus-visible{outline:3px solid var(--accent);z-index:2}
+.lbl{grid-column:1/-1;font-size:var(--fs-12);color:var(--text-muted);margin-bottom:calc(-1*var(--sp-1))}
+.rl{display:none}
+.one h2{font-size:var(--fs-20);margin:0;line-height:1.3}.one>p{margin:2px 0 var(--sp-4)}
+.lid{border:1.5px solid var(--line-field);border-radius:var(--r-lg);padding:var(--sp-3);background:var(--surface)}
+.g{display:grid;grid-template-columns:16px repeat(9,minmax(0,1fr));gap:4px}
+.g span{font-size:var(--fs-12);color:var(--text-muted);display:grid;place-items:center}
+.w{aspect-ratio:1;border-radius:50%;border:1px solid var(--line-press);background:none;padding:0;cursor:pointer;min-width:0}
+.w.f{background:color-mix(in oklab,var(--info) 40%,var(--surface));border-color:color-mix(in oklab,var(--info) 60%,var(--surface))}.w.o{border:1.5px dashed var(--line-field)}
+.w.hit,.w:focus-visible,.w:hover{outline:3px solid var(--accent);outline-offset:0}.w.hit{background:var(--accent)}
+.say{min-height:44px;margin:var(--sp-3) 0 0}.say b{display:block}
+.found{margin:0}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr);gap:var(--sp-6)}.one{max-width:420px}}
+@media(max-width:640px){#tabs .ui-tab__n{display:none}.pg{padding:var(--sp-4) var(--sp-4) var(--sp-10)}.bar .ui-control,.bar .ui-segment{flex:1 1 100%}.fz{border-width:7px;padding-inline:var(--sp-1)}.sh{gap:6px}.rk{padding:2px;gap:2px;cursor:pointer}.bx{height:17px;pointer-events:none;font-size:0;padding:0}.rl{display:block;position:absolute;inset:0;z-index:2;background:none;border:0;border-radius:4px;cursor:pointer;padding:0}.rl:focus-visible{outline:3px solid var(--accent)}}
+</style>
+</head>
+<body>
+<main class="pg">
+  <div class="bar"><h1 class="ui-title">Freezers</h1><form class="ui-control" id="sf" role="search"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Sample, such as Y-118" aria-label="Find a sample" autocomplete="off"></form><span class="ui-segment" role="group" aria-label="Show" id="seg"><button aria-pressed="true" data-value="all">All boxes</button><button aria-pressed="false" data-value="room">With room</button></span></div>
+  <p class="found" id="found" role="status" hidden></p>
+  <div class="two"><section><div class="ui-tabs" role="tablist" aria-label="Freezer" id="tabs" style="margin-bottom:var(--sp-4)"><button class="ui-tab" role="tab" aria-controls="fz" data-value="0">Freezer 1 <span class="ui-tab__n">−80 °C</span></button><button class="ui-tab" role="tab" aria-controls="fz" data-value="1">Freezer 2 <span class="ui-tab__n">−80 °C</span></button><button class="ui-tab" role="tab" aria-controls="fz" data-value="2">Freezer 3 <span class="ui-tab__n">−20 °C</span></button></div><p class="ui-small ui-muted" style="margin:0 0 var(--sp-3)">The shaded part shows how full a box is.</p><div class="fz" id="fz"></div></section>
+  <section class="one" id="one" aria-live="polite" tabindex="-1" style="outline:none"></section></div>
+  <p class="ui-small ui-muted" style="margin:0">Example data. Samples and people are invented.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="rack"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="ui-list ui-list--flush" id="rb"></ul></div></dialog>
+<script>
+const $=id=>document.getElementById(id),E=ui.escape;
+const FZ=[['Freezer 1','−80 °C'],['Freezer 2','−80 °C'],['Freezer 3','−20 °C']],RK='ABCD',KIND={y:['Yeast',1],d:['DNA',2],p:['Protein',5],r:['RNA',4]};
+const BN=[['Yeast stocks','y'],['Plasmids','d'],['Purified proteins','p'],['RNA, cell cultures','r'],['Water samples, DNA','d'],['Primers','d'],['Yeast mutants','y']],WHO=['Ines Kowalczyk','Tobias Renner','Noor Haddad','Mei-Ling Tan'];
+const pos=i=>'ABCDEFGHI'[Math.floor(i/9)]+(i%9+1),key=(f,s,r,b)=>[f,s,r,b].join('.');
+const where=k=>{const [f,s,r,b]=k.split('.').map(Number);return [FZ[f][0],'Shelf '+(s+1),'Rack '+RK[r],'Box '+(b+1)]};
+const BX={};
+(function(){let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;let id=1200;
+ for(let f=0;f<3;f++)for(let s=0;s<4;s++)for(let r=0;r<4;r++)for(let b=0;b<5;b++){const k=key(f,s,r,b),main=k==='0.1.1.2',bn=BN[Math.floor(rnd()*BN.length)],u=rnd(),n=main?0:u<.12?0:u<.3?81:Math.floor(12+rnd()*66);
+  const box={k,name:main?'Yeast project, EXP-0142':n?bn[0]+' '+(1+Math.floor(rnd()*9)):'Empty box',who:main?WHO[0]:WHO[Math.floor(rnd()*4)],s:{}};
+  if(main){const put=(i,o)=>box.s[i]=o;for(let i=0;i<17;i++)put(i,{id:'Y-'+(105+i-4),t:'y',n:'Yeast pellet, strain '+(3+i%4),v:'0.5 mL'});for(let i=0;i<6;i++){put(22+i,{id:'Y-'+(118+i),t:'y',n:'Yeast pellet, EXP-0142 tube '+(i+1),v:'0.5 mL'});put(30+i,{id:'Y-'+(124+i),t:'d',n:'DNA, EXP-0142 tube '+(i+1),v:'45 µL'})}for(let i=0;i<9;i++)put(45+i,{id:'P-'+(31+i),t:'p',n:'Purified enzyme, batch '+(i<5?6:7),v:'20 µL'});box.s[24].out='Tobias Renner, since 9:15 am'}
+  else for(let i=0;i<n;i++){const hole=n<81&&rnd()<.06;if(hole)continue;box.s[i]={id:bn[1].toUpperCase()+'-'+id++,t:bn[1],n:bn[0]+', aliquot '+(1+i%6),v:[20,50,100][i%3]+' µL'}}
+  BX[k]=box}})();
+const cnt=k=>Object.keys(BX[k].s).length;
+
+let F=0,K='0.1.1.2',hit=null,room=false,ix=[];for(const k in BX)for(const i in BX[k].s)ix.push([BX[k].s[i],k,+i]);
+const free=k=>81-cnt(k);
+function fz(){$('fz').innerHTML=[0,1,2,3].map(s=>`<div class="sh" role="group" aria-label="Shelf ${s+1}"><span class="lbl">Shelf ${s+1}</span>${[0,1,2,3].map(r=>`<div class="rk" role="group" aria-label="Rack ${RK[r]}">${[0,1,2,3,4].map(b=>{const k=key(F,s,r,b),n=cnt(k),no=room&&n===81;return `<button class="bx ${no?'no':''}" data-k="${k}" aria-pressed="${k===K}" style="--p:${Math.round(n/81*100)}%" aria-label="Shelf ${s+1}, Rack ${RK[r]}, Box ${b+1}, ${E(BX[k].name)}, ${free(k)?free(k)+' free':'full'}"><span>${RK[r]}${b+1}</span><span>${room?(free(k)?free(k)+' free':'full'):''}</span></button>`}).join('')}<button class="rl" data-r="${s}.${r}" aria-label="Shelf ${s+1}, Rack ${RK[r]}, open"></button></div>`).join('')}</div>`).join('');$('fz').querySelectorAll('.rl').forEach(b=>b.tabIndex=innerWidth<=640?0:-1);$('fz').querySelectorAll('.bx').forEach(b=>b.tabIndex=innerWidth<=640?-1:0)}
+function box(){if(K==null){$('one').innerHTML='<p class="ui-muted">Press a box to look inside.</p>';return}const b=BX[K],w=where(K),n=free(K);$('one').innerHTML=`<h2>${E(b.name)}</h2><p class="ui-muted">${w.join(', ')}. ${n?n+' free':'Full'}</p><div class="lid"><div class="g" id="g"><span></span>${[1,2,3,4,5,6,7,8,9].map(c=>`<span>${c}</span>`).join('')}${[...'ABCDEFGHI'].map((L,y)=>`<span>${L}</span>`+[0,1,2,3,4,5,6,7,8].map(x=>{const i=y*9+x,s=b.s[i];return `<button class="w ${s?(s.out?'o':'f'):''} ${hit===i?'hit':''}" data-i="${i}" tabindex="${i===(hit??0)?0:-1}" aria-label="${pos(i)}, ${s?s.id+', '+E(s.n):'free'}"></button>`}).join('')).join('')}</div></div><div class="say" id="say"></div>`;tell(hit)}
+function tell(i){const s=i==null?null:BX[K].s[i];$('say').innerHTML=i==null?'<span class="ui-muted">Press a place to see what is in it.</span>':`<b>${pos(i)}${s?', '+s.id:''}</b><span class="${s?'':'ui-muted'}">${s?E(s.n)+'. '+(s.out?'Taken out: '+s.out:s.v):'Free'}</span>`}
+function go(f){F=f;fz();box()}
+$('tabs').addEventListener('ui:change',e=>{const f=+e.detail.value;if(f===F)return;if(K&&+K[0]!==f){K=null;hit=null;say('')}go(f)});
+$('fz').onclick=e=>{const b=e.target.closest('.bx'),r=e.target.closest('.rl');if(b){K=b.dataset.k;hit=null;$('fz').querySelectorAll('.bx').forEach(x=>x.setAttribute('aria-pressed',x===b));say('');box();show()}
+  if(r){const [s,k]=r.dataset.r.split('.').map(Number);$('rt').textContent=`Shelf ${s+1}, Rack ${RK[k]}`;$('rb').innerHTML=[0,1,2,3,4].map(b=>{const kk=key(F,s,k,b);return `<li><button class="ui-list__row ui-list__row--link" style="width:100%;background:none;border-width:0 0 1px;font:inherit;text-align:left" data-k="${kk}" ${kk===K?'aria-current="true"':''}><span class="ui-two"><span>Box ${b+1}</span><small>${E(BX[kk].name)}</small></span><span class="ui-list__end ui-num">${free(kk)?free(kk)+' free':'Full'}</span></button></li>`}).join('');ui.open('rack',r)}};
+$('fz').onkeydown=e=>{const L=[...$('fz').querySelectorAll('.bx')],i=L.indexOf(e.target);if(i<0)return;const m={ArrowDown:i%5<4?1:(i<60?16:0),ArrowUp:i%5?-1:(i>=20?-16:0),ArrowRight:Math.floor(i/5)%4<3?5:0,ArrowLeft:Math.floor(i/5)%4?-5:0}[e.key];if(m==null)return;e.preventDefault();L[i+m]?.focus()};
+$('one').addEventListener('click',e=>{const w=e.target.closest('.w');if(w){hit=+w.dataset.i;$('g').querySelectorAll('.w').forEach(x=>{x.classList.toggle('hit',x===w);x.tabIndex=x===w?0:-1});tell(hit)}});
+$('one').addEventListener('keydown',e=>{const w=e.target.closest('.w');if(!w)return;const i=+w.dataset.i,m={ArrowRight:i%9<8?1:0,ArrowLeft:i%9?-1:0,ArrowDown:i<72?9:0,ArrowUp:i>8?-9:0}[e.key];if(m==null)return;e.preventDefault();const n=$('g').querySelector(`[data-i="${i+m}"]`);n.focus();n.click()});
+$('rb').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;K=b.dataset.k;hit=null;ui.close('rack');fz();box();setTimeout(show,60)};
+function show(){if(innerWidth<=900){$('one').scrollIntoView({block:'start'});$('one').focus({preventScroll:true})}}
+function say(h){$('found').hidden=!h;$('found').innerHTML=h}
+function find(){const q=$('q').value.trim().toUpperCase();if(!q){say('');return}const m=ix.find(x=>x[0].id===q)||ix.find(x=>x[0].id.replace('-','')===q.replace(/[ -]/g,''));if(!m){say(`No sample ${E(q)}. Check the number on the tube.`);return}
+  K=m[1];hit=m[2];const f=+K[0];if(f!==F){F=f;document.querySelector(`#tabs [data-value="${f}"]`).click()}fz();box();say(`<b>${m[0].id}</b> is in ${where(K).join(', ')}, place <b>${pos(hit)}</b>${m[0].out?'. Taken out by '+m[0].out:''}`)}
+$('sf').onsubmit=e=>{e.preventDefault();find()};$('q').addEventListener('input',()=>{if(!$('q').value)say('')});
+$('seg').addEventListener('ui:change',e=>{room=e.detail.value==='room';fz()});
+document.addEventListener('ui:state',()=>{const s=ui.state;F=0;K='0.1.1.2';hit=null;room=s==='room';document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.value==='room')===room));$('q').value=s==='found'?'Y-121':s==='not-found'?'Y-999':'';fz();box();say('');if(s==='found'||s==='not-found')find()});
+let wd=innerWidth<=640;addEventListener('resize',()=>{const n=innerWidth<=640;if(n!==wd){wd=n;fz()}});
+</script>
+</body>
+</html>

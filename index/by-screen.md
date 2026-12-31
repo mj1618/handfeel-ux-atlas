@@ -64,6 +64,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - visibility-settings (Who can see and reach you; private account): connected-app-access, device-permission-prompts, feed-controls, share-dialogs
 - support-access (Let a helper into your account or; grant login access): permissions, security-settings, connected-app-access
 - data-protection-rules (sensitive fields; PII): permissions, change-history, document-makers, data-leak-alerts
+- device-check-ups (hardware diagnostics; self-test): storage-and-backups, remote-device-management, repair-bookings
 
 ## Dashboards
 
@@ -186,6 +187,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - encyclopedia-pages (reference entry; species page): pan-and-zoom, library-catalogues, sync-presence
 - giving-a-talk (Practise, give and hand out a talk; rehearse timings): printed-documents, video-recording
 - licence-and-certificate-checks (verify a document; license lookup): search-boxes, identity-checks, connect-and-verify, signature-requests, status-labels, imports-exports
+- code-sharing (Share code with others; gist): code-blocks, code-editors, share-dialogs
 
 ## Forms
 
@@ -224,6 +226,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - trade-in-and-rental (part exchange; buyback): price-displays, date-ranges, pickup-dropoff, claims-and-incidents, inspections, message-threads
 - book-pages (look inside; read sample): product-galleries, calls-to-action, related-products
 - member-perks (Perks for paying members; swag bag): loyalty-cards, plan-pickers, ways-to-give
+- sports-predictions-and-bets (sportsbook; betting site): sports-fixtures, score-keeping, stacked-lists
 
 ## CRM and support
 
@@ -269,6 +272,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - logistics-screen (dispatch screen; delivery management): maps, team-schedulers, status-trackers, order-handling, stock-control, triage-queues, alert-watch, sync-presence
 - production-orders (bill of materials; BOM): stock-control, product-editors, tree-tables, editable-grids, job-sheets, change-history
 - expiring-and-blocked-stock (expiry dashboard; expired goods list): stock-control, price-lists, discounts, inspections
+- table-orders-and-courses (Restaurant orders by seat and course; seat numbers on order): restaurant-bills, till-setup, dish-costs-and-allergens, seat-maps
 
 ## Accounting
 

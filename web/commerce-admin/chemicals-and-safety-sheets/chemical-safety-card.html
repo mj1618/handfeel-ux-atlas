@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemical safety card: spill and first aid steps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.sign { flex: none; display: block; color-scheme: light; }
+.sign__edge { fill: white; stroke: oklch(56% .22 27); stroke-width: 6; stroke-linejoin: round; }
+.sign__ink { fill: black; color: black; }
+.signs { display: flex; flex-wrap: wrap; gap: 2px; }
+.note { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.page { max-width: 960px; margin-inline: auto; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; justify-content: space-between; }
+.top h1 { font-size: 24px; line-height: 32px; } .id { display: flex; gap: var(--sp-4); align-items: center; }
+.ask { font-size: 32px; line-height: 40px; letter-spacing: -.01em; font-weight: var(--fw-strong); }
+.what { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+.what button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center; align-content: center; gap: var(--sp-2); min-height: 148px; padding: var(--sp-4) var(--sp-2); text-align: center; border: 1px solid var(--line-press); border-radius: var(--r-lg); font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+.what button:hover { background: var(--wash-1); } .what button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.what svg { width: 48px; height: 48px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.what.is-picked { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-2); } .what.is-picked button { min-height: 44px; font-size: var(--fs-14); line-height: 20px; padding: var(--sp-2); border-radius: var(--r-md); font-weight: var(--fw-medium); } .what.is-picked svg { display: none; } .what [aria-pressed="true"] { background: var(--strong); color: var(--on-strong); border-color: var(--strong); }
+.what [aria-pressed="true"]:hover { background: var(--strong); }
+.steps { display: grid; gap: var(--sp-5); counter-reset: s; } .steps > li { counter-increment: s; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--sp-4); align-items: start; font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); }
+.steps > li::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid currentColor; font-size: var(--fs-20); } .steps > li > div { padding-top: 6px; }
+.time { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); margin-top: var(--sp-3); font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-regular); }
+.time output { font-size: 48px; line-height: 56px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .time .ui-progress { flex: 1 1 100%; }
+.call { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding-block: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.call p { flex: 1 1 200px; }
+@media (max-width: 640px) { .ask { font-size: 24px; line-height: 32px; } .what { grid-template-columns: repeat(2, minmax(0, 1fr)); } .what button { min-height: 112px; font-size: var(--fs-16); line-height: 24px; } .what svg { width: 36px; height: 36px; } .what.is-picked { grid-template-columns: repeat(3, minmax(0, 1fr)); } .steps > li { font-size: var(--fs-20); line-height: 28px; grid-template-columns: 44px minmax(0, 1fr); gap: var(--sp-3); } .call .ui-btn { flex: 1 1 100%; } .call p { flex-basis: 100%; } .top .ui-select { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <div class="top"><div class="id"><span class="signs" id="sg"></span><div><h1 id="nm"></h1><p class="ui-muted" id="dg"></p></div></div>
+    <span class="ui-select"><select id="ch" aria-label="Another chemical"></select></span></div>
+  <section class="ui-stack ui-stack--lg"><h2 class="ask" id="ask" tabindex="-1">What happened?</h2>
+    <div class="what" id="what" role="group" aria-label="What happened"></div>
+    <ol class="steps" id="steps" hidden></ol></section>
+  <p class="note" id="wear"></p>
+  <div class="call" data-ui-foot><button class="ui-btn ui-btn--danger ui-btn--xl" id="call"><i data-ui-icon="phone"></i><span id="ct">Call the first aider</span></button><p class="ui-muted" id="cp" role="status">Marcus Bell, extension 214. Take the bottle with you to the doctor.</p></div>
+  <p class="note">Example data, not medical advice.</p>
+</main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`, iso = s => D.fromIso(s), daysTo = d => Math.round((d - today) / 864e5);
+const nDays = n => `${n} day${n === 1 ? '' : 's'}`;
+/* chemicals */
+const H = { H225: 'Highly flammable liquid and vapour', H226: 'Flammable liquid and vapour', H272: 'May intensify fire; oxidiser', H301: 'Toxic if swallowed', H302: 'Harmful if swallowed', H311: 'Toxic in contact with skin', H314: 'Causes severe skin burns and eye damage', H319: 'Causes serious eye irritation', H331: 'Toxic if inhaled', H336: 'May cause drowsiness or dizziness', H361d: 'Suspected of damaging the unborn child', H370: 'Causes damage to organs', H400: 'Very toxic to aquatic life', H410: 'Very toxic to aquatic life with long lasting effects' };
+const PIC = { flame: 'Catches fire', ox: 'Feeds fire', corr: 'Burns skin and eyes', skull: 'Poisonous', excl: 'Irritates', health: 'Harms organs', env: 'Harms water life' };
+const CHEM = {
+  acetic: { name: 'Acetic acid, glacial', short: 'Acetic acid', aka: 'Ethanoic acid', cas: '64-19-7', pics: ['corr', 'flame'], h: ['H226', 'H314'], nfpa: [3, 2, 0], un: '2789', cls: '8 and 3', look: 'Clear liquid, pungent smell', group: 'acid', away: 'Oxidisers, strong bases, other strong acids' },
+  acetone: { name: 'Acetone', aka: 'Propanone, dimethyl ketone', cas: '67-64-1', pics: ['flame', 'excl'], h: ['H225', 'H319', 'H336'], nfpa: [1, 3, 0], un: '1090', cls: '3', look: 'Clear liquid, strong smell', group: 'flam', away: 'Oxidisers, flames and sparks' },
+  ammonia: { name: 'Ammonia solution, 25%', short: 'Ammonia solution', aka: 'Ammonium hydroxide', cas: '1336-21-6', pics: ['corr', 'env'], h: ['H314', 'H400'], un: '2672', cls: '8', look: 'Clear liquid, pungent smell', group: 'alk', away: 'Acids, heavy metals' },
+  ethanol: { name: 'Ethanol', aka: 'Ethyl alcohol', cas: '64-17-5', pics: ['flame'], h: ['H225'], nfpa: [2, 3, 0], un: '1170', cls: '3', look: 'Clear liquid', group: 'flam', away: 'Oxidisers, silver nitrate, flames and sparks' },
+  methanol: { name: 'Methanol', aka: 'Methyl alcohol, wood alcohol', cas: '67-56-1', pics: ['flame', 'skull', 'health'], h: ['H225', 'H301', 'H311', 'H331', 'H370'], nfpa: [1, 3, 0], un: '1230', cls: '3 and 6.1', look: 'Clear liquid', group: 'flam', away: 'Oxidisers, acids, flames and sparks' },
+  kmno4: { name: 'Potassium permanganate', aka: 'Permanganate of potash', cas: '7722-64-7', pics: ['ox', 'excl', 'health', 'env'], h: ['H272', 'H302', 'H361d', 'H410'], un: '1490', cls: '5.1', look: 'Dark purple crystals', group: 'ox', solid: 1, away: 'Anything that burns, powdered metals' },
+  ipa: { name: 'Propan-2-ol', aka: 'Isopropanol, rubbing alcohol, IPA', cas: '67-63-0', pics: ['flame', 'excl'], h: ['H225', 'H319', 'H336'], nfpa: [1, 3, 0], un: '1219', cls: '3', look: 'Clear liquid', group: 'flam', away: 'Oxidisers, flames and sparks' },
+  agno3: { name: 'Silver nitrate', aka: 'Lunar caustic', cas: '7761-88-8', pics: ['ox', 'corr', 'env'], h: ['H272', 'H314', 'H410'], un: '1493', cls: '5.1', look: 'White crystals, grey after light', group: 'ox', solid: 1, away: 'Anything that burns, alcohols' },
+  naoh: { name: 'Sodium hydroxide pellets', short: 'Sodium hydroxide', aka: 'Caustic soda, lye', cas: '1310-73-2', pics: ['corr'], h: ['H314'], nfpa: [3, 0, 1], un: '1823', cls: '8', look: 'White pellets', group: 'alk', solid: 1, away: 'Acids, water, aluminium and zinc' },
+  h2so4: { name: 'Sulfuric acid, 95%', short: 'Sulfuric acid', aka: 'Oil of vitriol, battery acid', cas: '7664-93-9', pics: ['corr'], h: ['H314'], nfpa: [3, 0, 2], un: '1830', cls: '8', look: 'Clear, oily liquid', group: 'acid', away: 'Bases, water, anything that burns' }
+};
+const GROUP = { flam: 'Flammables', acid: 'Acids', alk: 'Alkalis', ox: 'Oxidisers' };
+/* bottles: number, chemical, size, unit, left, lot, opened, use by, shelf */
+const STOCK = [
+  ['0107', 'acetone', 2.5, 'L', .4, 'A23-1180', '2025-12-12', '2026-12-12', 1], ['0104', 'ammonia', 1, 'L', .2, 'N41-077', '2026-06-20', '2026-12-20', 1],
+  ['0131', 'ipa', 1, 'L', .3, 'P90-3312', '2026-01-14', '2027-01-14', 1], ['0098', 'acetic', 1, 'L', .6, 'E12-4409', '2026-01-22', '2027-01-22', 2],
+  ['0115', 'naoh', 1, 'kg', .7, 'S08-2215', '2026-05-04', '2027-05-04', 2], ['0102', 'agno3', 100, 'g', 15, 'G55-018', '2026-06-15', '2027-06-15', 1],
+  ['0112', 'ethanol', 2.5, 'L', 1.2, 'E77-9021', '2026-08-03', '2027-08-03', 2], ['0110', 'kmno4', 500, 'g', 320, 'K31-640', '2026-09-09', '2027-09-09', 2],
+  ['0133', 'methanol', 2.5, 'L', 1.9, 'M20-5571', '2026-10-19', '2027-10-19', 2], ['0125', 'h2so4', 2.5, 'L', 1.8, 'S62-1107', '2026-11-02', '2027-11-02', 1],
+  ['0129', 'ammonia', 1, 'L', 1, 'N44-203', '', '2028-01-31', 1], ['0118', 'ethanol', 2.5, 'L', 2.5, 'E79-0068', '', '2028-03-31', 2],
+  ['0121', 'acetone', 2.5, 'L', 2.5, 'A25-2046', '', '2028-05-31', 1], ['0126', 'h2so4', 2.5, 'L', 2.5, 'S62-1107', '', '2028-11-30', 1]
+].map(([no, c, size, unit, left, lot, opened, exp, shelf]) => ({ no, c, size, unit, left, lot, opened, exp, shelf, cab: CHEM[c].group }));
+/* danger signs, drawn here in our own simple way */
+const SIGN = {
+  flame: '<path d="M51 23c2 11 15 16 15 30 0 9-7 16-16 16s-16-7-16-15c0-7 4-10 6-15 1 4 3 6 5 7 3-7 2-14 6-23z"/><path d="M33 73h34v4H33z"/>',
+  ox: '<path d="M51 20c1 7 10 11 10 20 0 3-1 5-2 7a15 15 0 0 0-18 0c-2-2-2-5-2-7 0-5 2-6 4-10 1 3 2 4 3 4 2-4 2-8 5-14z"/><circle cx="50" cy="60" r="11" fill="none" stroke="currentColor" stroke-width="5"/><path d="M34 75h32v4H34z"/>',
+  corr: '<path d="M22 35l22-11 4 8-22 11zM78 35L56 24l-4 8 22 11z"/><path d="M31 45c2 3 3 5 3 7a3 3 0 0 1-6 0c0-2 1-4 3-7zM69 45c2 3 3 5 3 7a3 3 0 0 1-6 0c0-2 1-4 3-7z"/><path d="M19 58h8l4 6 4-6h12v11H30zM53 58h12l4 6 4-6h8L70 69H53z"/>',
+  skull: '<path d="M50 22c-11 0-18 7-18 16 0 6 3 10 7 12v7h22v-7c4-2 7-6 7-12 0-9-7-16-18-16zm-7 21a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm14 0a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm-7 2 3 6h-6z" fill-rule="evenodd"/><path d="M32 60l38 15M68 60L30 75" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+  excl: '<path d="M43 25h14l-4 32h-6z"/><circle cx="50" cy="68" r="6"/>',
+  health: '<circle cx="50" cy="27" r="7"/><path d="M34 74V50c0-9 6-14 16-14s16 5 16 14v24H34zm17-31-3 8-8-2 5 7-6 5 8 1 1 9 5-7 8 3-4-7 6-5-8-1z" fill-rule="evenodd"/>',
+  env: '<path d="M37 24v34M37 40l-9-8M37 34l8-8M37 47l8-6" fill="none" stroke="currentColor" stroke-width="4"/><path d="M22 60h34v4H22z"/><path d="M50 71c5-7 14-8 20-3l6-4v13l-6-4c-6 4-14 4-20-2z"/>'
+};
+const sign = (k, size = 24, name) => `<svg class="sign" width="${size}" height="${size}" viewBox="0 0 100 100" ${name ? `role="img" aria-label="${PIC[k]}"` : 'aria-hidden="true"'}><path class="sign__edge" d="M50 5 95 50 50 95 5 50z"/><g class="sign__ink">${SIGN[k]}</g></svg>`;
+/* first aid, spills and gloves, from the international chemical safety cards */
+const NOW = 'Get a doctor now', SEE = 'See a doctor';
+const AID = (() => {
+  const rinse15 = ['Rinse with plenty of water for 15 minutes', 'Take off splashed clothes, then rinse again'], half = 'Fresh air. Sit half upright and rest', air = 'Fresh air, and rest', lens = 'Rinse with plenty of water for several minutes', out = 'Take out contact lenses if that is easy';
+  const mouth = 'Rinse the mouth', noVomit = 'Do not make the person vomit';
+  return {
+    acetic: { skin: ['Take off splashed clothes', 'Wash with water and soap, then rinse for 15 minutes', NOW], eyes: ['Rinse with plenty of water', out, NOW], breath: [half, NOW], swallow: [mouth, noVomit, NOW], spill: ['Put out every flame and spark', 'Put on a full protective suit with its own air', 'Collect the liquid in containers that close', 'Keep it out of drains and soil'], fire: ['Powder, alcohol-resistant foam, water spray or carbon dioxide', 'Cool nearby drums with water'], wear: 'Gloves, face shield, protective clothing', t: 15 },
+    acetone: { skin: ['Take off splashed clothes', 'Rinse with plenty of water or shower'], eyes: ['Rinse with plenty of water', out, SEE], breath: [air, SEE], swallow: [mouth, noVomit, SEE], spill: ['Put out every flame and spark', 'Open windows and put on a filter mask for organic vapour', 'Collect the liquid in containers that close', 'Soak up the rest with sand'], fire: ['Powder, alcohol-resistant foam, water or carbon dioxide', 'Cool nearby drums with water'], wear: 'Gloves, safety glasses' },
+    ammonia: { skin: ['Take off splashed clothes', 'Rinse with plenty of water for 15 minutes', NOW], eyes: [lens, out, NOW], breath: [air, SEE], swallow: [mouth, noVomit, 'Give one or two glasses of water', SEE], spill: ['Leave the room and call an expert. The rest is for them', 'Open windows if you can do so safely', 'Keep it out of drains and soil'], fire: ['It does not burn: use what suits the fire around it', 'Cool nearby drums with water'], wear: 'Gloves, face shield, protective clothing', t: 15 },
+    ethanol: { skin: ['Take off splashed clothes', 'Rinse with plenty of water or shower'], eyes: [lens, out, SEE], breath: [air], swallow: [mouth, 'Give one or two glasses of water', NOW], spill: ['Put out every flame and spark', 'Open windows', 'Collect the liquid in covered containers', 'Soak up the rest with sand, not into the drain'], fire: ['Water spray, powder, alcohol-resistant foam or carbon dioxide', 'Cool nearby drums with water'], wear: 'Gloves, safety goggles, apron' },
+    methanol: { skin: ['Rinse splashed clothes with plenty of water: they can catch fire', SEE], eyes: [lens, out, SEE], breath: [air, SEE], swallow: [noVomit, 'Give one or two glasses of water', NOW], spill: ['Leave the room and call an expert. The rest is for them', 'Put out every flame and spark', 'Open windows', 'Keep it out of the drain'], fire: ['Water spray, powder, alcohol-resistant foam or carbon dioxide', 'Cool nearby drums with water'], wear: 'Gloves, face shield, protective clothing' },
+    kmno4: { skin: ['Put on gloves before you help', ...rinse15, SEE], eyes: [lens, out, NOW], breath: ['Fresh air. Sit half upright', NOW], swallow: [mouth, noVomit, 'In the first minutes, one small glass of water', NOW], spill: ['Put on a full protective suit with its own air', 'Sweep it into covered containers', 'No sawdust or paper: it can catch fire', 'Keep it out of drains and soil'], fire: ['It feeds a fire: keep it away from what burns', 'Use what suits the fire around it'], wear: 'Gloves, face shield, protective clothing', t: 15 },
+    ipa: { skin: [...rinse15], eyes: [lens, out, SEE], breath: [air, SEE], swallow: [mouth, noVomit, 'Give nothing to drink', SEE], spill: ['Leave the room and call an expert. The rest is for them', 'Put out every flame and spark', 'Collect the liquid in closed containers, not plastic', 'Soak up the rest with sand'], fire: ['Water, powder, alcohol-resistant foam or carbon dioxide', 'Cool nearby drums with water'], wear: 'Gloves, safety glasses', t: 15 },
+    agno3: { skin: [...rinse15, NOW], eyes: [lens, out, NOW], breath: [air, SEE], swallow: [mouth, noVomit, NOW], spill: ['Put on full protective clothing with its own air', 'Moisten it, then sweep it into containers that close', 'No sawdust or paper: it can catch fire', 'Keep it out of drains and soil'], fire: ['Large amounts of water', 'Cool nearby drums with water'], wear: 'Gloves, face shield, protective clothing', t: 15 },
+    naoh: { skin: ['Take off splashed clothes', 'Rinse with plenty of water for 15 minutes', NOW], eyes: [lens, out, NOW], breath: [air, NOW], swallow: [mouth, noVomit, 'In the first minutes, one small glass of water', NOW], spill: ['Put on a full protective suit with its own air', 'Sweep it into covered plastic containers', 'Keep it dry, and out of drains and soil'], fire: ['It does not burn: use what suits the fire around it', 'Keep water off the pellets: they get hot'], wear: 'Gloves, face shield, protective clothing', t: 15 },
+    h2so4: { skin: ['Put on gloves before you help', ...rinse15, NOW], eyes: [lens, out, NOW], breath: [half, NOW], swallow: [mouth, noVomit, 'Give nothing to drink', NOW], spill: ['Leave the room and call an expert. The rest is for them', 'Soak it up with dry sand, never sawdust or paper', 'Collect it in containers that close', 'Keep it out of drains and soil'], fire: ['Never let water touch the acid', 'Cool nearby drums from outside with water'], wear: 'Gloves, face shield, apron', t: 15 }
+  };
+})();
+const svg = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const WHAT = [['skin', 'On the skin', svg('<path d="M7 12V6a1.5 1.5 0 0 1 3 0v5V4a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7a6 6 0 0 1-6 6h-1c-3 0-4-1-6-4l-2.500-4a1.400 1.400 0 0 1 2.400-1.500z"/>')], ['eyes', 'In the eyes', svg('<path d="M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')], ['breath', 'Breathed in', svg('<path d="M3 9h10a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7a2 2 0 1 1-2 2"/>')], ['swallow', 'Swallowed', svg('<path d="M6 4h12l-1.500 16h-9zM6.700 11h10.600"/>')], ['spill', 'It spilt', svg('<path d="M5 5l7-2 2 7-7 2zM15 12c1 1.500 1.500 2.300 1.500 3a1.500 1.500 0 0 1-3 0c0-.7.5-1.500 1.500-3zM4 20c0-1.500 4-2 9-2s8 .7 8 2-4 1.500-8 1.500-9 0-9-1.500z"/>')], ['fire', 'It burns', svg('<path d="M12 3c.5 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 1.700-4.500.5 1.200 1 1.700 1.600 2C11.500 8 11.500 6 12 3z"/>')]];
+const HEAD = { skin: 'on the skin', eyes: 'in the eyes', breath: 'breathed in', swallow: 'swallowed', spill: 'spilt', fire: 'is burning' };
+let cur = 'h2so4', what = '', end = 0, iv, total = 900;
+const stop = () => { clearInterval(iv); iv = 0; end = 0; };
+$('#ch').innerHTML = '<option value="">Another chemical</option>' + Object.keys(CHEM).sort((a, b) => CHEM[a].name < CHEM[b].name ? -1 : 1).map(k => `<option value="${k}">${CHEM[k].name}</option>`).join('');
+function head() { const c = CHEM[cur]; $('#ch').value = ''; $('#nm').textContent = c.name; $('#dg').textContent = c.h.map(h => H[h]).slice(0, 2).join('. ') + '.'; $('#sg').innerHTML = c.pics.slice(0, 4).map(p => sign(p, 56, 1)).join(''); $('#wear').textContent = `When you work with it, wear: ${AID[cur].wear.toLowerCase()}.`; }
+function draw(focus) {
+  $('#what').classList.toggle('is-picked', !!what);
+  $$('#what button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === what));
+  const st = $('#steps'), a = AID[cur]; st.hidden = !what; $('#wear').hidden = !!what; stop();
+  $('#ask').textContent = what ? `${CHEM[cur].short || CHEM[cur].name} ${HEAD[what]}` : 'What happened?';
+  $('#ct').textContent = what === 'spill' || what === 'fire' ? 'Call the safety desk' : 'Call the first aider';
+  $('#cp').textContent = what === 'spill' || what === 'fire' ? 'Extension 200, day and night.' : 'Marcus Bell, extension 214. Take the bottle with you to the doctor.';
+  if (!what) return;
+  st.innerHTML = a[what].map(x => `<li><div>${x}${/15 minutes/.test(x) ? `<div class="time"><button type="button" class="ui-btn ui-btn--primary ui-btn--xl" id="go">Start 15 minutes</button></div>` : ''}</div></li>`).join('');
+  if (focus) { $('#ask').focus({ preventScroll: true }); ui.settle(st); const y = $('#what').getBoundingClientRect(); if (y.top < 0 || innerWidth < 640) $('#ask').scrollIntoView({ block: 'start' }); }
+}
+const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+function tick() { const s = Math.max(0, Math.round((end - Date.now()) / 1000)), box = $('.time'); if (!box) return stop();
+  if (!s) { stop(); box.innerHTML = '<b>15 minutes are up. Go on with the next step.</b> <button type="button" class="ui-btn" id="go">15 minutes more</button>'; ui.say('15 minutes are up. Go on with the next step.'); return; }
+  $('output', box).textContent = mmss(s); $('progress', box).value = total - s; if (s % 300 === 0 && s < total) ui.say(`${s / 60} minutes to go`); }
+function start(left = total) { end = Date.now() + left * 1000; $('.time').innerHTML = `<output aria-label="Time to go"></output><span>Keep rinsing</span><button type="button" class="ui-btn" id="stop">Stop</button><progress class="ui-progress ui-progress--thick" max="${total}" aria-label="Rinsing"></progress>`; clearInterval(iv); iv = setInterval(tick, 250); tick(); }
+$('#what').innerHTML = WHAT.map(([k, t, i]) => `<button type="button" data-w="${k}" aria-pressed="false">${i}<span>${t}</span></button>`).join('');
+$('#what').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (what === b.dataset.w && what) return; what = b.dataset.w; draw(1); };
+$('#steps').onclick = e => { if (e.target.closest('#go')) { start(); $('#stop').focus(); } else if (e.target.closest('#stop')) { stop(); $('.time').innerHTML = '<button type="button" class="ui-btn ui-btn--primary ui-btn--xl" id="go">Start 15 minutes</button>'; $('#go').focus(); } };
+$('#ch').onchange = e => { if (!e.target.value) return; cur = e.target.value; what = ''; head(); draw(); };
+$('#call').onclick = () => { const f = /first/.test($('#ct').textContent); $('#cp').textContent = f ? 'Calling Marcus Bell, extension 214. Keep going with the steps.' : 'Calling the safety desk, extension 200.'; };
+document.addEventListener('ui:state', () => { const s = ui.state; what = { skin: 'skin', timer: 'skin', 'time-up': 'skin', spill: 'spill', swallowed: 'swallow' }[s] || ''; cur = s === 'swallowed' ? 'methanol' : 'h2so4'; head(); draw(); if (s === 'timer') start(752); if (s === 'time-up') { start(1); end = Date.now(); tick(); } });
+</script>
+</body>
+</html>

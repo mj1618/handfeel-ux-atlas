@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision letter builder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; }
+  h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  p { text-wrap: pretty; } .mute { color: var(--text-muted); } [tabindex="-1"]:focus { outline: 0; }
+  .lead { font-size: var(--fs-16); line-height: 26px; }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: var(--sp-2) var(--sp-5); border-bottom: 1px solid var(--line); box-sizing: border-box; } .bar .end { margin-left: auto; }
+  .demo { margin-top: var(--sp-10); color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 640px) { h1 { font-size: 26px; line-height: 34px; } .bar { padding: var(--sp-2) var(--sp-4); } }
+/* this option */
+  .shell { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); } .work { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); min-height: 0; }
+  .set { overflow: auto; padding: var(--sp-5); display: grid; align-content: start; gap: var(--sp-6); border-right: 1px solid var(--line); } .set h2 { margin-bottom: var(--sp-2); font-size: var(--fs-16); line-height: 24px; } #out { display: grid; grid-auto-flow: column; }
+  .rs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 48px; border-top: 1px solid var(--line); } .rs li .mv { display: flex; } .rs li .mv .ui-btn--icon { width: 36px; height: 40px; } .rs .txt { grid-column: 1 / -1; padding: 0 0 var(--sp-3) 28px; } .rs .txt textarea { min-height: 84px; } .rs .bad { grid-column: 1 / -1; padding: 0 0 var(--sp-3) 28px; }
+  .see { overflow: auto; background: var(--bg); padding: var(--sp-6); } .see article { max-width: 620px; margin: 0 auto; padding: var(--sp-8); box-sizing: border-box; border: 1px solid var(--line); background: var(--surface); } .see h1 { font-size: 26px; line-height: 34px; } .see h2 { font-size: var(--fs-16); line-height: 24px; margin: var(--sp-6) 0 var(--sp-1); } .see article p + p, .see article li + li { margin-top: var(--sp-2); } .see li b { display: block; } .see .hole { display: inline-block; margin-top: var(--sp-1); padding: 2px var(--sp-2); border: 2px dashed var(--bad); border-radius: var(--r-sm); } .see .fresh { background: var(--wash-accent); box-shadow: 0 0 0 4px var(--wash-accent); }
+  .meta { color: var(--text-muted); font-size: var(--fs-13); margin-bottom: var(--sp-5); } .bar .ui-segment { display: none; } #miss { color: var(--bad); }
+  @media (max-width: 860px) { .bar { flex-wrap: wrap; } .bar .ui-segment { display: inline-grid; grid-auto-flow: column; order: 9; flex: 1 0 100%; } .work { grid-template-columns: minmax(0, 1fr); } .set, .see { grid-area: 1 / 1; border: 0; padding: var(--sp-4); } .shell:not(.letter) .see, .shell.letter .set { display: none; } .see article { padding: var(--sp-5) var(--sp-4); } #miss { display: none; } .bar h2 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: 22px; } .bar h2 .mute { display: block; font-size: var(--fs-13); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="shell" id="shell"><header class="bar"><h2>Priya Raghunathan <span class="mute" style="font-weight:400">HL-20416</span></h2><span class="ui-segment" role="group" aria-label="Show" id="side"><button aria-pressed="true" data-value="set">Choices</button><button aria-pressed="false" data-value="letter">Letter</button></span><span class="end" id="miss" role="status"></span><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send letter</button></header>
+  <div class="work"><div class="set"><section><h2 id="oh">Decision</h2><span class="ui-segment" role="group" aria-labelledby="oh" id="out"><button aria-pressed="true" data-value="no">No</button><button aria-pressed="false" data-value="part">Part</button><button aria-pressed="false" data-value="yes">Yes</button></span></section>
+    <section id="rsec"><h2>Reasons, most important first</h2><ul class="rs" id="rs"></ul></section>
+    <section id="osec"><h2>What she can do</h2><div class="ui-choices"><label class="ui-choice"><input class="ui-check" type="checkbox" id="off" checked><span>Offer $8,000 instead</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" checked disabled><span class="ui-choice__text"><span>Ask us to look again</span><span class="ui-small ui-muted">Always in a refusal, 30 days from today</span></span></label></div></section></div>
+  <div class="see" tabindex="0" role="region" aria-label="The letter as she gets it"><article id="letter"></article></div></div></main>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same in every option of this type ---- */
+/* Priya Raghunathan asked Harbourline Credit for $18,000 over 4 years to buy a car. Decided 28 December 2026. */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const usd = (n) => ui.money(Math.round(n)).replace(/\.00$/, '');
+  const A = { name: 'Priya Raghunathan', ref: 'HL-20416', asked: 18000, years: 4, income: 4050, debts: 1420, card: 9300, limit: 10000, months: 3, score: 588, by: 'Wednesday 27 January 2027' };
+  const RATE = .08 / 12, monthly = (sum, years) => sum * RATE / (1 - (1 + RATE) ** (-12 * years));
+  const share = (sum, years, off = 0, more = 0) => (A.debts - off + monthly(sum, years)) / (A.income + more);
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+/* ---- this option ---- */
+  const LIST = () => [{ id: 'pay', t: 'Payments too high for the income', h: 'Loan payments would take too much of your income', x: 'With this loan you would pay $1,859 a month. That is 46% of the $4,050 you take home. Our limit is 40%.', on: 1 }, { id: 'card', t: 'Credit card close to its limit', h: 'Your credit card is close to its limit', x: 'You owe $9,300 of $10,000. For a loan above $10,000 we look for less than half.', on: 1 }, { id: 'job', t: 'Short time in the job', h: 'You started your job 3 months ago', x: 'For a loan above $10,000 we ask for 6 months in the same job.', on: 1 }, { id: 'late', t: 'Late payments in the last year', h: 'You paid late in the last year', x: '', gap: 'Write which payment was late and when' }, { id: 'score', t: 'Score below our limit', h: 'Your score is below our limit', x: 'Your score was 588.', gap: 'A score alone is not a reason. Tick what lowered it, or say it here' }];
+  const VAGUE = /^(your score (was|is) [\d.]+\.?|)$/i;
+  let L, out, offer, open, last, going;
+  const on = () => L.filter((r) => r.on), hole = (r) => r.on && r.gap && VAGUE.test(r.x.trim());
+  function miss() { if (out !== 'yes') { if (!on().length) return 'Tick at least one reason'; if (on().length > 4) return 'Four reasons at most'; const b = on().find(hole); if (b) return `“${b.t}” needs a fact`; } return ''; }
+  function letter() { const r = on(), who = `<p class="meta">Priya Raghunathan, 28 December 2026, reference HL-20416</p>`, f = (k) => last === k ? ' class="fresh"' : '';
+    $('#letter').innerHTML = who + (out === 'yes' ? `<h1${f('out')}>Yes, we can lend you $18,000</h1><p>You would pay $439 a month for 4 years.</p><h2>What to do now</h2><p>Read and sign the agreement by Friday 15 January 2027.</p>` : `<h1${f('out')}>${out === 'part' ? 'We can lend you $8,000, not $18,000' : 'We cannot lend you $18,000'}</h1><p>${out === 'part' ? 'You would pay $195 a month for 4 years.' : 'You asked for a car loan over 4 years.'}</p><h2>${out === 'part' ? 'Why not the full amount' : 'Why we said no'}</h2>${r.length ? `<ol>${r.map((q) => `<li${f(q.id)}><b>${q.h}</b>${hole(q) ? `<span class="hole">${q.gap}</span>` : h(q.x)}</li>`).join('')}</ol>` : '<p><span class="hole">No reason yet</span></p>'}<h2>What you can do now</h2>${out === 'part' ? '<p>Take the $8,000 by Friday 15 January 2027.</p>' : offer ? `<p${f('offer')}>Borrow $8,000 instead. We can say yes to this today.</p>` : ''}<p>Ask us to look again by ${A.by}. It is free, and another person decides.</p>`) + `<h2>Questions</h2><p>Call Imogen Kerr, 555 0142, and say HL-20416.</p><p class="demo">Example data, not credit advice.</p>`; }
+  function list() { const k = on().length; draw($('#rs'), [...on(), ...L.filter((r) => !r.on)].map((r, i) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-r="${r.id}" data-k="r${r.id}"${r.on ? ' checked' : ''}><span>${r.t}</span></label><span class="mv">${r.on ? `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-up="${r.id}" data-k="u${r.id}" aria-label="More important: ${r.t}"${i ? '' : ' disabled'}>${icon('arrow-up', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-dn="${r.id}" data-k="d${r.id}" aria-label="Less important: ${r.t}"${i < k - 1 ? '' : ' disabled'}>${icon('arrow-down', 'sm')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--fold" data-ed="${r.id}" data-k="e${r.id}" aria-expanded="${open === r.id}" aria-label="Change the words: ${r.t}">${icon('edit', 'sm')}</button>` : ''}</span>${r.on && open === r.id ? `<div class="txt"><textarea class="ui-textarea" data-x="${r.id}" data-k="x${r.id}" aria-label="What the letter says: ${r.t}">${h(r.x)}</textarea></div>` : ''}${hole(r) ? `<p class="bad ui-error">${icon('alert', 'sm')}<span>${r.gap}</span></p>` : ''}</li>`).join('')); }
+  const state = () => { const m = miss(); if ($('#miss').textContent !== m) $('#miss').textContent = m; $('#rsec').hidden = $('#osec').hidden = out === 'yes'; $('#off').closest('label').hidden = out === 'part'; };
+  const all = () => { list(); letter(); state(); };
+  document.addEventListener('change', (e) => { const t = e.target; if (t.dataset.r) { const r = L.find((q) => q.id === t.dataset.r); r.on = t.checked; if (r.on) { L.splice(L.indexOf(r), 1); L.splice(on().length, 0, r); L = [...on(), ...L.filter((q) => !q.on)]; last = r.id; open = hole(r) ? r.id : open; } all(); if (r.on && open === r.id) $(`[data-x="${r.id}"]`).focus(); } else if (t.id === 'off') { offer = t.checked; last = 'offer'; letter(); } });
+  document.addEventListener('input', (e) => { const id = e.target.dataset.x; if (!id) return; const r = L.find((q) => q.id === id); r.x = e.target.value; last = id; letter(); state(); const b = e.target.closest('li').querySelector('.bad'); if (b) b.hidden = !hole(r); });
+  $('#out').addEventListener('ui:change', (e) => { out = e.detail.value; last = 'out'; letter(); state(); });
+  $('#side').addEventListener('ui:change', (e) => $('#shell').classList.toggle('letter', e.detail.value === 'letter'));
+  document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; const d = t.dataset, mv = d.up || d.dn;
+    if (mv) { const i = L.findIndex((r) => r.id === mv), j = i + (d.up ? -1 : 1); [L[i], L[j]] = [L[j], L[i]]; last = mv; all(); if (document.activeElement.disabled || document.activeElement === document.body) $(`[data-${d.up ? 'dn' : 'up'}="${mv}"]`).focus(); ui.say(`Now reason ${j + 1}`); }
+    else if (d.ed) { open = open === d.ed ? '' : d.ed; list(); $(`[data-x="${open}"]`)?.focus(); }
+    else if (t.id === 'send') { if (t.getAttribute('aria-disabled')) return; const m = miss(); if (m) { $('#shell').classList.remove('letter'); $$('#side button').forEach((b, i) => b.setAttribute('aria-pressed', !i)); toast(m, { kind: 'bad' }); const b = on().find(hole); if (b) { open = b.id; list(); } (b ? $(`[data-x="${b.id}"]`) : $('[data-r]')).focus(); return; } toast('Goes to Priya in 10 seconds, by email and in her account', { action: 'Stop', ms: 10000, onAction() { clearTimeout(going); t.textContent = 'Send letter'; t.removeAttribute('aria-disabled'); t.className = 'ui-btn ui-btn--primary ui-btn--lg'; } }); t.className = 'ui-btn ui-btn--lg'; t.setAttribute('aria-disabled', 'true'); t.textContent = 'Sending'; clearTimeout(going); going = setTimeout(() => { t.className = 'ui-btn ui-btn--done ui-btn--lg'; t.innerHTML = `${icon('check')}Sent`; ui.say('Letter sent'); }, 10000); } });
+  function start() { const s = ui.state, b = $('#send'); clearTimeout(going); b.textContent = 'Send letter'; b.className = 'ui-btn ui-btn--primary ui-btn--lg'; b.removeAttribute('aria-disabled'); L = LIST(); out = 'no'; offer = true; open = ''; last = ''; if (s === 'no-reason-yet') L.forEach((r) => r.on = 0); if (s === 'vague-reason') { L.forEach((r) => r.on = r.id === 'score'); L.sort((a, b) => b.on - a.on); open = 'score'; } if (s === 'part-approved') out = 'part'; if (s === 'approved') out = 'yes'; $$('#out button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === out)); $('#off').checked = true; all(); }
+  document.addEventListener('ui:state', start); start();
+}
+</script>
+</body>
+</html>

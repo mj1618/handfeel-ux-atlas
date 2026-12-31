@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy use by device</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } [hidden] { display: none !important; }
+main { max-width: 1080px; margin: 0 auto; padding: 40px 32px 48px; display: grid; gap: 32px; } main > * { min-width: 0; }
+.example { font-size: var(--fs-12); color: var(--text-muted); }
+@media (max-width: 860px) { main { padding: 20px 16px 32px; gap: 24px; } }
+.head { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; } .head h1 { font-size: var(--fs-20); margin-right: auto; } .sum { display: grid; gap: 2px; } .sum b { font-size: 36px; line-height: 44px; font-weight: 600; letter-spacing: -.02em; } .sum span { font-size: var(--fs-16); color: var(--text-muted); }
+.list { list-style: none; padding: 0; border-top: 1px solid var(--line); } .list > li { border-bottom: 1px solid var(--line); } .row { width: 100%; display: grid; grid-template-columns: 20px 220px minmax(0, 1fr) 84px 72px; gap: 12px; align-items: center; min-height: 52px; padding: 8px; border: 0; background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; border-radius: var(--r-md); } .row:hover { background: var(--wash-1); } .row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .row .nm { font-weight: 500; } .row .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .row .m { color: var(--text-muted); } .row > .ui-icon { transition: rotate var(--dur-2); } .row[aria-expanded=true] > .ui-icon { rotate: 90deg; } .track { height: 16px; } .track i { display: block; height: 100%; min-width: 2px; border-radius: 3px; background: var(--c1); } .is-rest .track i { background: repeating-linear-gradient(135deg, var(--text-muted) 0 2px, transparent 2px 6px); border: 1px solid var(--text-muted); }
+.more { padding: 8px 8px 24px 40px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px 40px; } .more h3 { font-size: var(--fs-14); } .more p { color: var(--text-muted); } .hrs { display: flex; align-items: flex-end; gap: 2px; height: 72px; border-bottom: 1px solid var(--line-field); margin-top: 8px; } .hrs i { flex: 1; background: var(--c1); min-height: 1px; border-radius: 2px 2px 0 0; } .hx { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-12); margin-top: 4px; } .from { display: grid; gap: 8px; align-content: start; } .rest { display: grid; gap: 12px; justify-items: start; }
+@media (max-width: 640px) { .head h1 { flex: 1 1 100%; } .sum b { font-size: 30px; line-height: 38px; } .row { grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 10px; padding: 12px 0; } .row .track { grid-column: 2 / -1; grid-row: 2; height: 10px; } .row .m { display: none; } .more { grid-template-columns: minmax(0, 1fr); padding: 0 0 20px 30px; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="head"><h1>Energy use by device</h1><span class="ui-segment" role="group" aria-label="Period" id="per"><button data-value="day" aria-pressed="false">Today</button><button data-value="month" aria-pressed="true">December</button><button data-value="year" aria-pressed="false">2026</button></span></header>
+  <div class="ui-alert ui-alert--warn" id="off" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The devices add up to more than the whole home</p><p id="offw"></p></div><button class="ui-btn ui-btn--sm" id="check">Check hot water</button></div>
+  <p class="sum"><b id="lead"></b><span id="total"></span></p>
+  <ul class="list" id="list"></ul>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="plug" aria-labelledby="pt"><button class="ui-sheet__grip" type="button"></button><form method="dialog"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pt">Measure another device</h2></div><div class="ui-dialog__body ui-stack"><p>Put a smart plug between the wall and the device. It then gets its own line here.</p><div class="ui-field"><label class="ui-label" for="dn">Which device?</label><input class="ui-input" id="dn" value="Oven" maxlength="60" autofocus></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" value="add">Add device</button></div></form></dialog>
+<script>
+// One invented house for all options: 6.6 kW of panels, a 10 kWh battery, prices by the hour. Worked out in steps of 10 minutes for 2026.
+const H = (() => {
+  const rnd = n => { let x = Math.imul(n + 7919, 0x9e3779b1); x ^= x >>> 15; x = Math.imul(x, 0x85ebca77); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae3d); return ((x ^ x >>> 16) >>> 0) / 4294967296; };
+  const DAYS = 363, PER = 144, N = DAYS * PER, TODAY = 361, NOW = TODAY * PER + 97, CAP = 10;
+  const BASE = [19, 17, 15, 14, 15, 18, 26, 31, 27, 19, 12, 9, 8, 8, 9, 13, 22, 38, 46, 44, 36, 29, 25, 22];
+  const CARBON = [610, 600, 595, 590, 600, 610, 560, 430, 300, 210, 160, 130, 120, 125, 150, 220, 340, 510, 640, 680, 670, 650, 635, 620];
+  const price = (d, h) => Math.round(BASE[h] * (.88 + rnd(d * 3) * .24) + (rnd(d * 31 + h) - .5) * 2.4), carbon = (d, h) => Math.round(CARBON[h] * (.92 + rnd(d * 5 + 1) * .16) / 5) * 5, SELL = 5;
+  const DEV = ['Electric car', 'Heating and cooling', 'Hot water', 'Washing machine and dryer', 'Fridge and freezer', 'Dishwasher', 'Computers and TV', 'Not measured'];
+  const f = () => new Float32Array(N), made = f(), used = f(), direct = f(), stored = f(), sold = f(), batt = f(), bought = f(), cost = f(), would = f(), soc = f(), dev = DEV.map(f);
+  let level = 3;
+  for (let i = 0; i < N; i++) {
+    const d = Math.floor(i / PER), t = (i % PER + .5) / 6, s = Math.cos(2 * Math.PI * (d - 5) / 365), len = 12 + 2.6 * s, up = 12.9 - len / 2, wd = (d + 4) % 7;
+    const sky = d >= TODAY ? .93 : .3 + .7 * Math.sqrt(rnd(d * 7 + 2)), puff = sky > .85 ? 1 - .06 * rnd(i) : 1 - .5 * rnd(Math.floor(i / 3));
+    const a = (t - up) / len, sun = a > 0 && a < 1 ? Math.pow(Math.sin(Math.PI * a), 1.3) * (4.5 + 1.1 * s) * sky * puff : 0, warm = .5 + .8 * rnd(d * 13);
+    const on = (x, y) => t >= x && t < y, k = [
+      d % 3 === 1 && on(1, 4) ? 3.6 : 0,
+      s > .3 ? (on(14, 21) ? 1.1 * s * warm : 0) : s < -.2 ? (on(6, 9) || on(16, 22) ? 1.5 * -s * warm : 0) : 0,
+      on(11, 13.5) ? 1 - .25 * s : 0,
+      d % 2 && on(10, 11.5) ? 1.3 : 0,
+      .07 + .03 * rnd(Math.floor(i / 4)),
+      rnd(d * 17) > .2 && on(20.5, 21.8) ? .85 : 0,
+      wd < 5 && on(9, 17) ? .16 : on(18, 23) ? .19 : .02,
+      .21 + (on(17, 22) ? .42 + .5 * rnd(Math.floor(i / 2)) : on(6.5, 8.5) ? .38 : 0) + .05 * rnd(i + 3)];
+    let u = 0; k.forEach((v, n) => { dev[n][i] = v / 6; u += v / 6; });
+    const m = sun / 6, home = u - k[0] / 6, now = Math.min(m, u), left = m - now, put = Math.min(left, CAP - level, 4 / 6), need = u - now, take = Math.min(Math.max(0, home - Math.min(m, home)), Math.max(0, level - 1), 4 / 6);
+    level += put - take; const p = price(d, Math.floor(t)) / 100;
+    made[i] = m; used[i] = u; direct[i] = now; stored[i] = put; sold[i] = left - put; batt[i] = take; bought[i] = Math.max(0, need - take); soc[i] = level; cost[i] = bought[i] * p - sold[i] * SELL / 100; would[i] = u * p;
+  }
+  const add = (arr, a, b) => { let s = 0; for (let i = a; i < b; i++) s += arr[i]; return s; };
+  const sum = (a, b) => { const o = { made: add(made, a, b), used: add(used, a, b), direct: add(direct, a, b), stored: add(stored, a, b), sold: add(sold, a, b), batt: add(batt, a, b), bought: add(bought, a, b), cost: add(cost, a, b), would: add(would, a, b) }; o.earned = o.sold * SELL / 100; o.paid = o.cost + o.earned; o.saved = o.would - o.cost; o.own = o.used ? 1 - o.bought / o.used : 0; return o; };
+  const day0 = ui.date.parse('2026-01-01') || new Date(2026, 0, 1);
+  return { DAYS, PER, N, TODAY, NOW, CAP, SELL, DEV, price, carbon, dev, soc, add, sum, date: d => ui.date.addDays(day0, d), at: i => ({ made: made[i] * 6, used: used[i] * 6, direct: direct[i] * 6, stored: stored[i] * 6, sold: sold[i] * 6, batt: batt[i] * 6, bought: bought[i] * 6, soc: soc[i] / CAP }) };
+})();
+const kwh = v => (v >= 1000 ? Math.round(v).toLocaleString('en-AU') : v >= 100 ? Math.round(v) : v.toFixed(1)) + ' kWh', kw = v => v.toFixed(1) + ' kW', pct = v => Math.round(v * 100) + '%', cents = v => v + 'c';
+const clock = h => { h = ((h % 24) + 24) % 24; const m = Math.round(h % 1 * 60), k = Math.floor(h); return !m && k === 0 ? 'midnight' : !m && k === 12 ? 'noon' : (k % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (k < 12 ? ' am' : ' pm'); };
+const $ = s => document.querySelector(s), REST = H.DEV.length - 1, A = { day: H.TODAY * H.PER, month: 334 * H.PER, year: 0 }, W = { day: 'today so far', month: 'in December so far', year: 'in 2026 so far' };
+let per = 'month', open = -1, added = [];
+function figures() {
+  const a = A[per], b = H.NOW, few = ui.state === 'one-meter', over = ui.state === 'too-much', total = H.sum(a, b); let rows = H.DEV.map((name, k) => { const o = { name, k, v: 0, cost: 0, sun: 0, bat: 0, buy: 0, hrs: Array(24).fill(0) };
+    for (let i = a; i < b; i++) { const v = H.dev[k][i]; if (!v) continue; const x = H.at(i), car = H.dev[0][i] * 6, home = x.used - car, d = Math.floor(i / H.PER), h = Math.floor(i % H.PER / 6), g = k ? Math.max(0, x.bought - car) / home : 1; o.v += v; o.hrs[h] += v; o.buy += v * g; if (k) { o.sun += v * x.direct / home; o.bat += v * x.batt / home; } o.cost += v * g * H.price(d, h) / 100; } return o; });
+  if (few) { const r = rows[REST]; rows.slice(1, REST).forEach(x => { ['v', 'cost', 'sun', 'bat', 'buy'].forEach(q => r[q] += x[q]); x.hrs.forEach((y, h) => r.hrs[h] += y); }); rows = [rows[0], r]; }
+  if (over) { const w = rows[2]; w.v *= 6.2; w.bad = true; Object.assign(rows[REST], { v: 0, cost: 0, hrs: Array(24).fill(0) }); }
+  const rest = rows.pop(); rows.sort((x, y) => y.v - x.v); added.forEach(n => rows.push({ name: n, fresh: true, v: 0, cost: 0, k: 'n' + n })); return { rows: [...rows, rest], total, rest };
+}
+let F;
+function draw() {
+  F = figures(); const { rows, total, rest } = F, max = Math.max(...rows.map(r => r.v)), top = rows[0], over = ui.state === 'too-much', all = rows.reduce((s, r) => s + r.v, 0);
+  document.querySelectorAll('#per button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === per)); $('#off').hidden = !over; $('#offw').textContent = `${kwh(all)} against ${kwh(total.used)}. Hot water looks far too high.`;
+  $('#lead').textContent = ui.state === 'one-meter' ? `${pct(rest.v / total.used)} is not measured yet` : over ? 'One meter reads too high' : `${top.name} used the most`; $('#total').textContent = `Your home used ${kwh(total.used)} ${W[per]}. Power from the grid cost ${ui.money(total.paid)}.`;
+  $('#list').innerHTML = rows.map((r, n) => { const last = n === rows.length - 1, on = open === r.k; return `<li class="${last ? 'is-rest' : ''}"><button class="row" data-k="${ui.escape(String(r.k))}" aria-expanded="${on}">${ui.icon('chevron-right', 'sm')}<span class="nm">${ui.escape(r.name)}${r.bad ? ' <span class="ui-badge ui-badge--warn">Check</span>' : ''}</span><span class="track"><i style="width:${r.v / max * 100}%"></i></span><span class="n"><b>${r.fresh ? 'No data yet' : kwh(r.v)}</b></span><span class="n m">${r.fresh ? '' : ui.money(r.cost)}</span></button>${on ? more(r, last) : ''}</li>`; }).join('');
+}
+function more(r, last) {
+  if (r.fresh) return '<div class="more"><p>The first figures appear about an hour after the device is switched on.</p></div>';
+  const hr = r.hrs, mx = Math.max(...hr) || 1, busy = hr.map((v, h) => v > mx * .6 ? h : -1).filter(h => h >= 0), run = busy.length && busy.at(-1) - busy[0] < busy.length + 2, sum = r.sun + r.bat + r.buy || 1;
+  const chart = `<div><h3>${run && busy.length < 12 ? `Mostly from ${clock(busy[0])} to ${clock(busy.at(-1) + 1)}` : 'Through the whole day'}</h3><div class="hrs" role="img" aria-label="Use by hour of the day">${hr.map(v => `<i style="height:${v / mx * 100}%"></i>`).join('')}</div><div class="hx" aria-hidden="true"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div></div>`;
+  if (last) return `<div class="more">${chart}<div class="rest"><h3>What is this?</h3><p>Everything without its own meter: lights, oven, chargers, standby. It is what is left when the devices above are taken off the total.</p><button class="ui-btn" data-ui-dialog="plug">Measure another device</button></div></div>`;
+  const parts = [[4, 'Solar', r.sun], [6, 'Battery', r.bat], [1, 'Grid', r.buy]].filter(p => p[2] / sum > .004);
+  return `<div class="more">${chart}<div class="from"><h3>Where its power came from</h3><div class="ui-shares" aria-hidden="true">${parts.map(p => `<span class="ui-s${p[0]}" style="--v:${p[2] / sum * 100}"></span>`).join('')}</div><ul class="ui-legend">${parts.map(p => `<li class="ui-s${p[0]}">${p[1]} <b>${pct(p[2] / sum)}</b></li>`).join('')}</ul></div></div>`;
+}
+$('#list').onclick = e => { const b = e.target.closest('.row'); if (!b) return; const k = isNaN(b.dataset.k) ? b.dataset.k : +b.dataset.k; open = open === k ? -1 : k; draw(); $(`.row[data-k="${CSS.escape(b.dataset.k)}"]`).focus({ preventScroll: true }); };
+$('#per').addEventListener('ui:change', e => { per = e.detail.value; draw(); });
+$('#check').onclick = () => { open = 2; draw(); $('.row[data-k="2"]').focus(); };
+$('#plug').addEventListener('close', () => { const n = $('#dn').value.trim(); if ($('#plug').returnValue !== 'add' || !n) return; $('#plug').returnValue = ''; added.push(n); open = 'n' + n; draw(); ui.toast(`${n} added`, { action: 'Undo', onAction() { added = added.filter(x => x !== n); draw(); } }); });
+document.addEventListener('ui:state', () => { const s = ui.state; per = s === 'today' ? 'day' : 'month'; open = s === 'device-open' ? 0 : s === 'one-meter' ? REST : -1; added = []; draw(); });
+</script>
+</body>
+</html>

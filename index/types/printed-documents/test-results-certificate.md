@@ -74,3 +74,4 @@ Results and signature come first, the page stands below in small.
 ## Also consider
 
 - [Certificate with a check code](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/certificate-with-code.md): One page with a name, a date and a code. Anybody can scan it and see if it is real.
+- [Lab notebooks, methods and samples](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-notebooks-and-samples.md): Follow a method in the lab, write down what happened, and find the sample again later.

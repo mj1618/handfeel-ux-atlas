@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History check inside the prescription</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.h1:focus, .h2:focus { outline: 0; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.late { color: var(--bad); font-weight: var(--fw-medium); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.plainlist { list-style: none; margin: 0; padding: 0; }
+.press { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.two { display: grid; grid-template: "a b" auto "c b" 1fr / minmax(0, 1fr) 380px; gap: var(--sp-6) var(--sp-10); align-items: start; } .two > .fields { grid-area: a; } .two > .box { grid-area: b; } .two > .c { grid-area: c; display: grid; gap: var(--sp-5); }
+.box { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); } .fields { display: grid; gap: var(--sp-5); }
+.box h2 { font-size: var(--fs-20); line-height: 27px; display: flex; gap: 10px; } .box h2 .ui-icon { flex: none; margin-top: 4px; color: var(--warn); } .box.is-ok h2 .ui-icon { color: var(--good); }
+.now { list-style: none; margin: 0; padding: 0; } .now li { padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .now li b { display: block; }
+.dose { display: grid; gap: 6px; } .meter { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); display: flex; } .meter i { background: var(--text-muted); border-radius: 6px 0 0 6px; } .meter i + i { background: var(--warn); border-radius: 0 6px 6px 0; } .meter u { position: absolute; inset: -5px auto -5px 62.5%; border-left: 2px solid var(--text); }
+.scale { position: relative; height: 18px; font-size: var(--fs-13); color: var(--text-muted); } .scale span { position: absolute; left: 62.5%; transform: translateX(-50%); white-space: nowrap; }
+.sign { display: grid; gap: var(--sp-3); justify-items: start; }
+@media (max-width: 860px) { .two { grid-template: "a" "b" "c" / minmax(0, 1fr); } } @media (max-width: 640px) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .row > :last-child { grid-column: 1 / -1; } .sign > .ui-btn { width: 100%; } .box { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="wrap" id="write" style="max-width:1080px">
+  <header><h1 class="h1">New prescription</h1><p class="p ui-muted">Grant Ellison, born 4 March 1968</p></header>
+  <div class="two">
+    <div class="fields">
+      <div class="ui-field"><label class="ui-label" for="med">Medicine</label><span class="ui-select"><select id="med"><option value="30">Oxycodone 5 mg tablets</option><option value="0">Paracetamol 500 mg tablets</option></select></span></div>
+      <div class="row"><div class="ui-field"><label class="ui-label" for="n">Tablets a day</label><input class="ui-input ui-input--num" id="n" inputmode="numeric" value="4"></div><div class="ui-field"><label class="ui-label" for="d">Days</label><input class="ui-input ui-input--num" id="d" inputmode="numeric" value="5"></div><div class="ui-field"><span class="ui-label">To hand out</span><p class="p ui-num" id="qty" style="padding-top:8px"></p></div></div>
+    </div>
+    <section class="box" id="box" aria-label="Drug history" aria-live="polite"></section>
+    <div class="c"><div class="sign" id="sign"></div><p class="quiet" id="foot">Example data, not medical advice.</p></div>
+  </div>
+</main>
+<main class="wrap" id="done" hidden style="max-width:620px"><h1 class="h1" id="done-h" tabindex="-1"></h1><p class="p" id="done-p"></p><div class="acts"><button class="ui-btn" id="back">Back to the prescription</button></div></main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`, days = (a, b) => Math.round((b - a) / 864e5), day = (iso) => D.fromIso(iso), short = (d) => D.text(d, false);
+// Grant Ellison, invented. date handed out, medicine, tablets, days it lasts, morphine equivalent a day (mg x factor), prescriber, clinic, pharmacy
+const SUP = [
+  ['2026-12-22', 'Diazepam 5 mg', 50, 25, 0, 'Dr Lucy Tran', 'Harbour Street Clinic', 'Riverbend Pharmacy'],
+  ['2026-12-19', 'Oxycodone 5 mg', 20, 5, 30, 'Dr Omar Haddad', 'Northside Emergency', 'Riverbend Pharmacy'],
+  ['2026-12-08', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-12-02', 'Codeine 30 mg with paracetamol', 20, 5, 18, 'Dr Lucy Tran', 'Harbour Street Clinic', 'Station Chemist'],
+  ['2026-11-10', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-10-13', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-09-15', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-09-04', 'Diazepam 5 mg', 20, 10, 0, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-08-18', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy'],
+  ['2026-07-21', 'Oxycodone 10 mg slow release', 56, 28, 30, 'Dr Helen Marsh', 'Eastgate Medical', 'Eastgate Pharmacy']]
+  .map(([d, med, qty, len, mme, dr, clinic, pharm], i) => { const from = day(d); return { i, from, to: D.addDays(from, len - 1), med, qty, len, mme, dr, clinic, pharm, kind: med.startsWith('Diaz') ? 'Sedative' : 'Opioid' }; });
+const running = (s) => s.to >= TODAY, within = (s, n) => days(s.from, TODAY) <= n, uniq = (a) => [...new Set(a)];
+const S = ui.state; let answer = '', older = false; const strong = () => $('#med').value !== '0', clean = S === 'nothing-found', down = S === 'no-answer';
+const have = clean ? [] : SUP.filter(running), base = have.reduce((a, s) => a + s.mme, 0), add = () => Math.round((+$('#n').value || 0) * 5 * 1.5);
+if (S === 'not-needed') $('#med').value = '0';
+function box() {
+  const b = $('#box'), total = base + add(); b.hidden = !strong(); b.classList.toggle('is-ok', clean);
+  if (S === 'checking' && !b.dataset.t) { b.dataset.t = 1; b.innerHTML = `<h2 class="h2"><span class="ui-spinner" role="img" aria-label="Checking"></span>Checking the drug history</h2><p class="p ui-muted">This takes a few seconds.</p>`; return; }
+  if (down) { b.innerHTML = `<h2 class="h2">${ui.icon('offline')}<span>The drug history could not be checked</span></h2><p class="p">The state register does not answer. That does not mean it is empty.</p><div><button class="ui-btn" id="again">Try again</button></div>`; $('#again').onclick = (e) => { e.currentTarget.setAttribute('aria-busy', 'true'); setTimeout(() => { $('#again')?.removeAttribute('aria-busy'); ui.toast('Still no answer from the register', { kind: 'bad' }); }, 900); }; return; }
+  if (clean) { b.innerHTML = `<h2 class="h2">${ui.icon('check-circle')}<span>No strong medicines in the last 6 months</span></h2><p class="p ui-muted">Checked today at 2:10 pm.</p>`; return; }
+  const w = (x) => Math.min(100, x / 80 * 100);
+  b.innerHTML = `<h2 class="h2">${ui.icon('alert')}<span>Already has oxycodone and diazepam at home</span></h2>
+    <ul class="now">${have.map((s) => `<li><b>${s.med}</b><span class="ui-muted">Until ${short(s.to)}, ${s.dr}, ${s.clinic}</span></li>`).join('')}</ul>
+    <div class="dose"><b>${total} mg of opioids a day with yours</b><div class="meter" role="img" aria-label="${base} mg now, ${total} mg with this prescription, take extra care from 50 mg"><i style="width:${w(base)}%"></i><i style="width:${Math.min(100 - w(base), w(add()))}%"></i><u></u></div><div class="scale"><span>Extra care from 50</span></div><span class="ui-small ui-muted">${base} mg now, counted as morphine</span></div>
+    <ul class="now" id="old" ${older ? '' : 'hidden'}>${SUP.filter((s) => !running(s)).map((s) => `<li><b>${s.med}</b><span class="ui-muted">${short(s.from)} to ${short(s.to)}, ${s.dr}</span></li>`).join('')}</ul><div><button class="ui-btn ui-btn--sm" id="full" aria-expanded="${older}">${older ? 'Show only what is at home' : 'Show all 6 months'}</button></div>`;
+  $('#full').onclick = () => { older = !older; box(); $('#full').focus(); };
+}
+function sign() {
+  const s = $('#sign'), free = !strong() || clean; $('#qty').textContent = `${(+$('#n').value || 0) * (+$('#d').value || 0)} tablets`;
+  if (free) { s.innerHTML = '<button class="ui-btn ui-btn--primary" data-go="sign">Sign prescription</button>'; return; }
+  if (S === 'checking' && !$('.now')) { s.innerHTML = '<button class="ui-btn ui-btn--primary" disabled>Sign prescription</button>'; return; }
+  const opts = down ? [['short', 'Prescribe for 3 days and check tomorrow'], ['phone', 'I phoned the pharmacy']] : [['call', 'Speak to Dr Marsh first', 'She prescribes his oxycodone'], ['change', 'Prescribe something else'], ['go', 'Prescribe it anyway', 'Needs a reason']];
+  s.innerHTML = `<b id="al">${down ? 'Without the history, what do you do?' : 'What do you do?'}</b><div class="ui-choices ui-choices--list" style="width:100%" role="radiogroup" aria-labelledby="al">${opts.map(([v, t, h]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="a" value="${v}" ${answer === v ? 'checked' : ''}><span class="ui-choice__text"><span>${t}</span>${h ? `<span class="ui-small ui-muted">${h}</span>` : ''}</span></label>`).join('')}</div>
+    <div class="ui-field" id="why-f" style="width:100%" ${answer === 'go' ? '' : 'hidden'}><label class="ui-label" for="why">Reason</label><input class="ui-input" id="why" placeholder="Such as broken wrist, surgery tomorrow"><p class="ui-error" id="why-e" hidden>Write a reason. It is kept with the prescription.</p></div><button class="ui-btn ui-btn--primary" id="do"></button>`; label();
+}
+const TXT = { '': 'Sign prescription', call: 'Call Eastgate Medical', change: 'Choose another medicine', go: 'Sign prescription', short: 'Sign for 3 days', phone: 'Sign prescription' };
+function label() { const b = $('#do'); if (!b) return; b.textContent = TXT[answer]; b.disabled = !answer || S === 'checking' && !$('.now'); $('#why-f').hidden = answer !== 'go'; }
+$('#sign').addEventListener('change', (e) => { if (e.target.name === 'a') { answer = e.target.value; label(); if (answer === 'go') $('#why').focus(); } });
+function end(h, p) { $('#write').hidden = true; $('#done').hidden = false; $('#done-h').textContent = h; $('#done-p').textContent = p; $('#done-h').focus(); }
+$('#sign').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const med = $('#med').selectedOptions[0].textContent;
+  if (b.dataset.go) return end(`${med} prescribed`, strong() ? 'The history was checked today at 2:10 pm. That is noted with the prescription.' : 'This medicine needs no history check.');
+  if (answer === 'go') { const r = $('#why').value.trim(); $('#why-e').hidden = !!r; $('#why').setAttribute('aria-invalid', !r); if (!r) return $('#why').focus(); return end(`${med} prescribed`, `Noted with it: history seen today at 2:10 pm, and your reason: ${r}`); }
+  if (answer === 'call') return end('Calling Eastgate Medical', 'Ask for Dr Helen Marsh, 03 5550 0142. The prescription is kept as a draft, and nothing was sent.');
+  if (answer === 'change') { $('#med').value = '0'; answer = ''; all(); $('#med').focus(); return ui.toast('Changed to paracetamol. No history check needed'); }
+  if (answer === 'short') $('#d').value = 3; end(`${med} prescribed${answer === 'short' ? ' for 3 days' : ''}`, answer === 'short' ? 'You get a reminder tomorrow at 9:00 am to check the history.' : 'Noted with it: the register did not answer, and you phoned the pharmacy.'); });
+function all() { box(); sign(); }
+$('#med').onchange = () => { answer = ''; all(); }; ['n', 'd'].forEach((i) => { $('#' + i).oninput = () => { if (strong()) box(); $('#qty').textContent = `${(+$('#n').value || 0) * (+$('#d').value || 0)} tablets`; }; });
+$('#back').onclick = () => { $('#done').hidden = true; $('#write').hidden = false; $('#med').focus(); };
+all(); if (S === 'checking') setTimeout(all, 6000); if (S === 'needs-a-reason') { answer = 'go'; sign(); }
+</script>
+</body>
+</html>

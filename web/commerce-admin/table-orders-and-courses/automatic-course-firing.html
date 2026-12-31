@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic course firing by time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* the same in every option of this type */
+  body { margin: 0; background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); letter-spacing: -.012em; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  p { text-wrap: pretty; } .mute { color: var(--text-muted); } [tabindex="-1"]:focus { outline: 0; }
+  .note { color: var(--text-muted); font-size: var(--fs-13); } .note.is-alert { color: var(--bad); font-weight: var(--fw-medium); }
+  .bar { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: var(--sp-2) var(--sp-5); border-bottom: 1px solid var(--line); box-sizing: border-box; }
+  .bar .end { margin-left: auto; }
+  .seat { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; box-sizing: border-box; border: 1px solid var(--line-press); border-radius: 13px; font-size: var(--fs-13); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: var(--sp-2); }
+  .tile { display: grid; align-content: space-between; gap: var(--sp-2); min-height: 84px; padding: var(--sp-3); border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; }
+  .tile:hover { background: var(--wash-1); } .tile:active { background: var(--wash-3); } .tile small { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) { .bar { padding: var(--sp-2) var(--sp-4); } .tiles { grid-template-columns: 1fr 1fr; } .tile { min-height: 72px; } }
+/* this option */
+  .page { max-width: 880px; margin: 0 auto; padding: var(--sp-8) var(--sp-5); box-sizing: border-box; }
+  .next { display: grid; justify-items: center; gap: var(--sp-1); text-align: center; } .next h2 { font-size: var(--fs-20); line-height: 28px; } .big { font-size: 72px; line-height: 80px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.03em; } .big.word { font-size: 40px; line-height: 56px; letter-spacing: -.02em; }
+  .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); margin-top: var(--sp-4); } .acts .ui-btn { min-width: 128px; }
+  .line { position: relative; margin: var(--sp-10) 0 var(--sp-8); padding-top: 28px; } .lane { position: relative; height: 40px; border-top: 1px solid var(--line); } .lane > span { position: absolute; top: 5px; height: 30px; display: flex; align-items: center; padding: 0 var(--sp-2); box-sizing: border-box; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line); font-size: var(--fs-13); white-space: nowrap; min-width: max-content; } .lane > .plan { background: var(--surface); border: 1px dashed var(--line-field); } .lane > .is-next { border: 2px solid var(--accent); font-weight: var(--fw-strong); } .lane > .off { color: var(--text-muted); }
+  .tick { position: absolute; top: 0; transform: translateX(-50%); color: var(--text-muted); font-size: var(--fs-13); } .tick:nth-of-type(5) { transform: translateX(-100%); } .nowl { position: absolute; top: 24px; bottom: 0; width: 2px; background: var(--text); z-index: 1; }
+  .rule { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 56px; border-top: 1px solid var(--line); } .rule b { display: inline-block; min-width: 88px; } .rules > h2 { margin-bottom: var(--sp-2); }
+  #ed { width: 320px; max-width: 100%; box-sizing: border-box; } #ed .ui-choices { margin: var(--sp-2) 0 var(--sp-3); }
+  @media (max-width: 640px) { .page { padding: var(--sp-6) var(--sp-4); } .acts { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .acts .ui-btn { min-width: 0; } .acts .ui-btn:first-child, .acts .ui-btn:last-child:nth-child(2) { grid-column: 1 / -1; } .tick:nth-of-type(even) { display: none; } .rule b { display: block; } #ed { width: auto; } .big.word { font-size: 32px; line-height: 40px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main><header class="bar"><h1>Table 5</h1><span class="mute">4 guests</span></header><div class="page"><section class="next" id="next"></section><div class="line" id="line"></div><section class="rules"><h2>When each course goes to the kitchen</h2><div id="rules"></div></section></div></main>
+<div class="ui-popover ui-popover--sheet" id="ed" popover><h2 id="edh"></h2><fieldset class="ui-choices"><legend class="ui-sr">When</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="after"><span>After the course before is served</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="hand"><span>Only when somebody fires it</span></label></fieldset><div class="ui-field" id="mf"><label class="ui-label" for="mins">Minutes after</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One less"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="mins" type="number" min="0" max="60" value="18"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div></div>
+<!-- handfeel:component:end -->
+<script>
+{
+/* ---- the same in every option of this type ---- */
+/* Linden Street, table 5, 7:34 pm: four guests, their dishes, one allergy */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast, money } = ui;
+  const COURSES = ['Drinks', 'Starters', 'Mains', 'Desserts'];
+  const MENU = { ries: ['Riesling, bottle', 58, 0], water: ['Sparkling water', 9, 0], ale: ['Pale ale', 11, 0], red: ['Shiraz, glass', 13, 0],
+    bread: ['Garlic bread', 12, 1], oyster: ['Oysters, six', 30, 1], soup: ['Pumpkin soup', 16, 1], burrata: ['Burrata, tomato', 21, 1], prawn: ['Grilled prawns', 22, 1],
+    barra: ['Barramundi, lemon butter', 38, 2], rib: ['Rib eye 300 g', 52, 2], riso: ['Mushroom risotto', 29, 2], schnitz: ['Chicken schnitzel', 27, 2], lamb: ['Lamb shoulder to share', 74, 2], salad: ['Green salad', 13, 2], fries: ['Fries', 11, 2],
+    pav: ['Pavlova', 16, 3], tart: ['Lemon tart', 15, 3], affo: ['Affogato', 14, 3], cheese: ['Cheese plate', 24, 3] };
+  let uid = 0;
+  const dish = (seat, k, note = '', more) => ({ id: `d${++uid}`, seat, k, name: MENU[k][0], price: MENU[k][1], c: MENU[k][2], note, ...more });
+  /* seat 0 is the whole table */
+  const ORDER = () => [dish(0, 'ries'), dish(0, 'water'), dish(0, 'bread'), dish(1, 'oyster'), dish(1, 'barra'), dish(2, 'soup'), dish(2, 'rib', 'Medium rare'), dish(3, 'burrata'), dish(3, 'riso', 'Nut allergy'), dish(4, 'schnitz'), dish(0, 'salad')];
+  const noteOf = (d) => d.note ? `<span class="note${/allerg/i.test(d.note) ? ' is-alert' : ''}">${d.note}</span>` : '';
+  const seatName = (s) => s ? `Seat ${s}` : 'Table';
+  const n = (x, one, many = `${one}es`) => `${x} ${x === 1 ? one : many}`;
+  const at = (min) => { const m = 34 + min, h = 7 + Math.floor(m / 60); return `${h}:${String(((m % 60) + 60) % 60).padStart(2, '0')} pm`; };
+  /* draws a part again and keeps the focus on the same thing (data-k) */
+  const draw = (el, html) => { const k = el.contains(document.activeElement) && document.activeElement.closest('[data-k]')?.dataset.k; el.innerHTML = html; if (k) (el.querySelector(`[data-k="${k}"]`) || el.querySelector('[data-next]'))?.focus({ preventScroll: true }); };
+/* ---- this option ---- */
+  /* minutes from 7:34 pm; the clock runs for real */
+  let R, st, due, held, t0, ed, cookAt, served;
+  const now = () => (performance.now() - t0) / 60000, X = (m) => `${Math.max(0, Math.min(100, (m + 34) / 120 * 100))}%`;
+  const at2 = (m) => at(Math.round(m));
+  const mm = (min) => { const s = Math.max(0, Math.ceil(min * 60)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  const rule = (c) => c < 2 ? 'As soon as the order is sent' : R[c].by === 'hand' ? 'Only when somebody fires it' : `${n(R[c].min, 'minute', 'minutes')} after ${COURSES[c - 1].toLowerCase()} are served`;
+  const eat = () => (served ?? 0) + R[2].min;
+  function head() { const b = (id, t, p) => `<button class="ui-btn ui-btn--xl${p ? ' ui-btn--primary' : ''}" id="${id}" data-k="${id}">${t}</button>`;
+    const [h, big, sub, acts, word] = st === 'wait' ? (due === null ? ['Mains', 'By hand', 'They stay on hold until you fire them.', b('fire', 'Fire mains', 1), 1] : ['Mains go to the kitchen in', mm(due - now()), `At ${at2(due)}, by themselves`, b('fire', 'Fire now') + b('later', '5 min later') + b('hold', 'Hold'), 0]) : st === 'held' ? ['Mains', 'On hold', `Stopped with ${mm(held)} left`, b('go', 'Continue', 1) + b('fire', 'Fire now'), 1] : st === 'starters' ? ['Mains', R[2].by === 'hand' ? 'By hand' : `${R[2].min} min`, R[2].by === 'hand' ? 'They stay on hold until you fire them.' : 'after the starters are served. The clock has not started.', b('served', 'Starters are served', 1) + b('fire', 'Fire now'), 1] : ['Mains', 'Cooking', `Since ${at2(cookAt)}, ready about ${at2(cookAt + 18)}`, now() - cookAt < .17 ? b('undo', 'Undo') : '', 1];
+    draw($('#next'), `<h2>${h}</h2><p class="big${word ? ' word' : ''}" id="big"${word ? '' : ' role="timer"'}>${big}</p><p class="mute">${sub}</p><div class="acts">${acts}</div>`); }
+  function rest() { const start = st === 'cooking' ? cookAt : due ?? (st === 'starters' ? 8 + R[2].min : now() + (held ?? 0) + 2), end = start + 18, dstart = end + 22 + (R[3].by === 'hand' ? 18 : R[3].min) - 14, on = st === 'cooking' ? '' : ' plan is-next', L = (a, b, cls, t) => `<div class="lane"><span class="${cls}" style="left:${X(a)};width:calc(${X(b)} - ${X(a)})">${t}</span></div>`;
+    $('#line').innerHTML = [0, 1, 2, 3, 4].map((i) => `<span class="tick" style="left:${i ? i * 25 : 3}%">${at(-34 + i * 30).replace(' pm', '')}</span>`).join('') + `<span class="nowl" style="left:${X(now())}"></span>` + L(-34, -24, '', 'Drinks') + L(-28, st === 'starters' ? 8 : -12, '', 'Starters') + L(start, end, on, 'Mains') + L(Math.min(dstart, 72), 86, 'plan off', 'Desserts');
+    draw($('#rules'), [1, 2, 3].map((c) => `<div class="rule"><span><b>${COURSES[c]}</b> ${rule(c)}</span>${c < 2 || (c === 2 && st === 'cooking') ? '<span class="mute">Sent</span>' : `<button class="ui-btn" data-ed="${c}" data-k="e${c}" data-ui-popover="ed" data-ui-align="end" aria-label="Change ${COURSES[c].toLowerCase()}">Change</button>`}</div>`).join('')); }
+  const render = () => { head(); rest(); };
+  const fire = (auto) => { st = 'cooking'; cookAt = now(); render(); ui.say(auto ? 'Mains went to the kitchen by themselves' : 'Mains sent to the kitchen'); setTimeout(() => { if (st === 'cooking') head(); }, 11000); };
+  setInterval(() => { if (st === 'wait' && due !== null) { const l = due - now(); if (l <= 0) fire(true); else $('#big').textContent = mm(l); } }, 250);
+  let back;
+  document.addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return;
+    if (['fire', 'hold', 'later'].includes(t.id)) back = { st, due, held };
+    if (t.id === 'fire') { fire(); $('#undo')?.focus(); } else if (t.id === 'undo') { ({ st, due, held } = back || { st: 'wait', due: 6.2, held: null }); if (st === 'wait' && due !== null && due - now() < .2) due = now() + 5; render(); $('.acts button')?.focus(); ui.say('Taken back'); }
+    else if (t.id === 'later') { due += 5; render(); ui.say(`Mains fire at ${at2(due)}`); } else if (t.id === 'hold') { held = due - now(); st = 'held'; render(); $('#go').focus(); } else if (t.id === 'go') { due = now() + held; st = 'wait'; render(); $('#hold').focus(); }
+    else if (t.id === 'served') { served = now(); st = 'wait'; due = R[2].by === 'hand' ? null : served + R[2].min; render(); $('.acts button').focus(); }
+    else if (t.dataset.ed) { ed = +t.dataset.ed; $('#edh').textContent = COURSES[ed]; $(`[name=w][value=${R[ed].by}]`).checked = true; $('#mins').value = R[ed].min; $('#mf').hidden = R[ed].by === 'hand'; } });
+  function change() { R[ed].by = $('[name=w]:checked').value; $('#mf').hidden = R[ed].by === 'hand'; const v = $('#mins').valueAsNumber; if (v >= 0 && v <= 60) R[ed].min = v; if (ed === 2 && st !== 'cooking' && st !== 'starters') { st = 'wait'; due = R[2].by === 'hand' ? null : Math.max(now() + .2, eat()); } render(); }
+  $('#ed').addEventListener('change', change); $('#mins').addEventListener('input', change);
+  function start() { const s = ui.state; t0 = performance.now(); R = { 2: { by: 'after', min: 18 }, 3: { by: 'hand', min: 15 } }; served = -11.8; st = 'wait'; due = eat(); held = null; back = null; if (s === 'on-hold') { st = 'held'; held = due; } if (s === 'goes-now') due = .07; if (s === 'starters-not-served') { st = 'starters'; served = null; } if (s === 'cooking') { st = 'cooking'; cookAt = -1; } render(); }
+  document.addEventListener('ui:state', start); start();
+}
+</script>
+</body>
+</html>

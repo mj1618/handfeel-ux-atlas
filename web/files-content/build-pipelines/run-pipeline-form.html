@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run pipeline form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 640px; margin: 0 auto; width: 100%; }
+.wrap h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+.sub { margin: 0; } .rows { display: grid; gap: 20px; }
+.vals { display: grid; gap: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.sw { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ui-segment { justify-self: start; }
+.jobs { list-style: none; margin: 0; padding: 0; } .jobs li { display: grid; grid-template-columns: 20px minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.jobs .ok { color: var(--good); }
+@media (max-width: 480px) { .foot .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="wrap ui-stack ui-stack--lg">
+  <form id="form" class="ui-stack ui-stack--lg" novalidate>
+    <h1 tabindex="-1">Run pipeline</h1>
+    <div class="ui-field"><label class="ui-label" for="br">Branch or tag</label>
+      <div class="ui-combo" data-ui-combo id="combo"><div class="ui-control ui-control--xl"><i data-ui-icon="tag"></i><input class="ui-input" id="br" autocomplete="off" aria-describedby="commit"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show branches"><i data-ui-icon="up-down sm"></i></button></div>
+        <div class="ui-listbox" role="listbox" aria-label="Branches and tags">
+          <div class="ui-listbox__label">Branches</div>
+          <div class="ui-option" role="option" aria-selected="true" data-value="main"><span class="ui-option__text">main</span><span class="ui-option__end">12 min ago</span></div>
+          <div class="ui-option" role="option" data-value="checkout-discounts"><span class="ui-option__text">checkout-discounts</span><span class="ui-option__end">2 h ago</span></div>
+          <div class="ui-option" role="option" data-value="fix-delivery-date-shown-in-order-emails"><span class="ui-option__text">fix-delivery-date-shown-in-order-emails</span><span class="ui-option__end">Thu</span></div>
+          <div class="ui-listbox__label">Tags</div>
+          <div class="ui-option" role="option" data-value="v4.12.0"><span class="ui-option__text">v4.12.0</span><span class="ui-option__end">18 Dec</span></div></div></div>
+      <p class="ui-help" id="commit"></p></div>
+    <div class="vals" id="vals" aria-label="Values" role="group">
+      <div class="ui-field"><span class="ui-label" id="envl">Deploy to</span><span class="ui-segment" role="group" aria-labelledby="envl" id="env"><button type="button" aria-pressed="true" data-value="staging">Staging</button><button type="button" aria-pressed="false" data-value="production">Production</button><button type="button" aria-pressed="false" data-value="nowhere">Nowhere</button></span><p class="ui-help" id="envh"></p></div>
+      <div class="ui-field"><label class="ui-label" for="ver">Version</label><input class="ui-input" id="ver" autocomplete="off" aria-describedby="verh"><p class="ui-help" id="verh">Three numbers, higher than 4.12.0</p><p class="ui-error" id="vere" hidden></p></div>
+      <div class="ui-field" id="disc" hidden><label class="ui-label" for="code">Test discount code</label><input class="ui-input" id="code" autocomplete="off"><p class="ui-help">Only this branch asks for it</p><p class="ui-error" id="codee" hidden>This branch needs a code, such as SUMMER10</p></div>
+      <label class="sw"><span class="ui-two ui-two--wrap"><span>Run the browser tests</span><small>Adds about 9 minutes</small></span><input class="ui-switch" type="checkbox" role="switch" id="e2e" checked></label>
+    </div>
+    <div id="deny" aria-live="polite" hidden></div>
+    <div class="foot"><button class="ui-btn ui-btn--primary ui-btn--xl" id="go"></button><button class="ui-btn ui-btn--ghost ui-btn--xl" type="button" id="last">Same values as last time</button></div>
+  </form>
+  <section id="run" class="ui-stack ui-stack--lg" hidden>
+    <div class="ui-stack ui-stack--sm"><h1 tabindex="-1" id="rt"></h1><p class="sub ui-muted" id="rs"></p></div>
+    <ul class="jobs" id="jobs"></ul>
+    <div class="foot"><button class="ui-btn" id="stop">Stop this run</button><button class="ui-btn ui-btn--ghost" id="again">Run another</button></div>
+  </section>
+</div></main>
+<script>
+const $ = id => document.getElementById(id);
+const REF = { main: ['Show delivery date on the order page', 'Priya Nair, 12 minutes ago'], 'checkout-discounts': ['Add discount codes to checkout', 'Malik Osei, 2 hours ago'], 'fix-delivery-date-shown-in-order-emails': ['Use the shop’s time zone in emails', 'Ines Duarte, Thursday'], 'v4.12.0': ['Release 4.12.0', 'Priya Nair, 18 December'] };
+let ref = 'main', env = 'staging', timers = [], number = 1843;
+function show() { const c = REF[ref], locked = ref !== 'main' && env === 'production', prod = env === 'production';
+  $('commit').textContent = c ? `${c[0]}. ${c[1]}` : ''; $('disc').hidden = ref !== 'checkout-discounts';
+  $('envh').textContent = prod ? 'Customers see it as soon as the run has passed.' : env === 'staging' ? 'Only the team sees it, at staging.shop.example' : 'Builds and tests only.';
+  $('deny').hidden = !locked; $('deny').innerHTML = locked ? `<div class="ui-alert ui-alert--warn">${ui.icon('lock')}<div class="ui-alert__body"><p class="ui-alert__title">Only main can go to production</p><p>Choose the branch main, or deploy ${ui.escape(ref)} to staging.</p></div></div>` : '';
+  $('go').textContent = prod ? 'Run and go live' : `Run on ${ref.length > 22 ? 'this branch' : ref}`; $('go').toggleAttribute('disabled', locked); }
+$('combo').addEventListener('ui:change', e => { if (REF[e.detail.value]) { ref = e.detail.value; show(); } });
+$('env').addEventListener('ui:change', e => { env = e.detail.value; show(); });
+function version(say) { const m = $('ver').value.trim().match(/^v?(\d+)\.(\d+)\.(\d+)$/), n = m && m.slice(1).map(Number), hi = n && (n[0] - 4 || n[1] - 12 || n[2]) > 0;
+  const t = !m ? 'Write three numbers with dots, such as 4.12.1' : !hi ? '4.12.0 is already out. Take a higher one, such as 4.12.1' : '';
+  if (say || !t) { $('vere').textContent = t; $('vere').hidden = !t; $('verh').hidden = !!t; t ? $('ver').setAttribute('aria-invalid', 'true') : $('ver').removeAttribute('aria-invalid'); } return !t; }
+$('ver').addEventListener('change', () => setTimeout(() => version(true), 250));
+$('ver').addEventListener('input', () => { if (!$('vere').hidden) version(false); });
+$('last').addEventListener('click', () => { ui.write($('ver'), '4.12.1'); setEnv('staging'); $('e2e').checked = false; version(true); show(); ui.toast('Values of run #1842 filled in. The version is one higher.'); });
+function setEnv(v) { env = v; $('env').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v)); }
+$('form').addEventListener('submit', e => { e.preventDefault(); const v = version(true), needs = ref === 'checkout-discounts' && !$('code').value.trim();
+  $('codee').hidden = !needs; needs ? $('code').setAttribute('aria-invalid', 'true') : $('code').removeAttribute('aria-invalid');
+  if (!v) return $('ver').focus(); if (needs) return $('code').focus();
+  $('go').setAttribute('aria-busy', 'true'); setTimeout(() => { $('go').removeAttribute('aria-busy'); started(true); }, 600); });
+function started(focus) { timers.forEach(clearTimeout); timers = []; $('form').hidden = true; $('run').hidden = false; $('stop').hidden = false;
+  const jobs = ['Install', 'Unit tests', ...($('e2e').checked ? ['Browser tests'] : []), 'Build', ...(env === 'nowhere' ? [] : [`Deploy to ${env}`])]; let at = 0;
+  $('rt').textContent = `Run #${number} has started`; $('rs').textContent = `${ref}, version ${$('ver').value.replace(/^v/, '')}${env === 'nowhere' ? ', no deploy' : `, to ${env}`}${$('code').value && ref === 'checkout-discounts' ? `, code ${$('code').value}` : ''}`;
+  const draw = stopped => $('jobs').innerHTML = jobs.map((j, i) => `<li>${i < at ? `<span class="ok">${ui.icon('check-circle')}</span>` : i === at && !stopped ? '<span class="ui-spinner" role="img" aria-label="Running"></span>' : `<span class="ui-muted">${ui.icon('circle')}</span>`}<span>${j}</span><span class="ui-small ui-muted">${i < at ? 'Passed' : stopped ? 'Stopped' : i === at ? 'Running' : 'Waiting'}</span></li>`).join('');
+  draw(); if (ui.state !== 'started') jobs.forEach((j, i) => timers.push(setTimeout(() => { at = i + 1; draw(); if (at === jobs.length) { $('rt').textContent = `Run #${number} has passed`; $('stop').hidden = true; ui.say('Run passed'); } }, 1500 * (i + 1))));
+  $('stop').onclick = () => { timers.forEach(clearTimeout); draw(true); $('rt').textContent = `Run #${number} was stopped`; $('stop').hidden = true; $('again').focus(); };
+  if (focus) { $('rt').focus(); ui.settle($('run')); } }
+$('again').addEventListener('click', () => { timers.forEach(clearTimeout); number++; $('run').hidden = true; $('form').hidden = false; $('form').querySelector('h1').focus(); });
+document.addEventListener('ui:state', () => { const s = ui.state; $('ver').value = s === 'error' ? '4.12.0' : '4.12.1'; $('code').value = ''; ref = s === 'branch-asks-more' || s === 'not-allowed' ? 'checkout-discounts' : 'main'; setEnv(s === 'not-allowed' ? 'production' : 'staging');
+  const set = () => $('combo').uiSet && $('combo').uiSet(ref); document.readyState === 'complete' ? set() : addEventListener('load', set);
+  if (s === 'error') version(true); show(); if (s === 'started') started(); });
+</script>
+</body>
+</html>

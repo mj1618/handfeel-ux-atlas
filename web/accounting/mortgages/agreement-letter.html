@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agreement in principle letter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.huge { font-size: 48px; line-height: 56px; letter-spacing: -.025em; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.note { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+@media (max-width: 640px) { .huge { font-size: 36px; line-height: 44px; } }
+.page { max-width: 1080px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--sp-10); align-items: start; }
+.let { box-shadow: var(--shadow); padding: var(--sp-10); display: grid; gap: var(--sp-5); max-width: none; font-size: var(--fs-16); line-height: 26px; position: relative; }
+.let h2 { font-size: 24px; line-height: 32px; } .let .sum { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.let .hd { display: flex; justify-content: space-between; gap: var(--sp-4); font-size: var(--fs-14); line-height: 20px; }
+.gone { position: absolute; inset: 40% 0 auto; text-align: center; transform: rotate(-8deg); font-size: 48px; font-weight: 700; color: var(--bad); }
+.set { display: grid; gap: var(--sp-5); } .old li { display: flex; justify-content: space-between; gap: var(--sp-3); padding-block: var(--sp-2); border-top: 1px solid var(--line); align-items: center; }
+@media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .page > .set { order: -1; } .let { padding: var(--sp-5); font-size: var(--fs-14); line-height: 22px; } .let .sum { font-size: 32px; line-height: 40px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <article class="ui-paper let" id="let" aria-label="The letter"></article>
+  <section class="set">
+    <div id="al"></div>
+    <form id="f" class="set" novalidate><h1 class="ui-title">Your letter for the estate agent</h1>
+      <div class="ui-field"><label class="ui-label" for="pr">Home price to show</label><div class="ui-control ui-control--xl"><span class="ui-control__affix">£</span><input class="ui-input ui-input--num" id="pr" inputmode="numeric" autocomplete="off" aria-describedby="ph pe"></div>
+        <input class="ui-range" type="range" id="rg" step="1000" aria-label="Home price to show" style="margin-top:12px"><p class="ui-error" id="pe" hidden></p><p class="ui-help" id="ph"></p></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="dl"><i data-ui-icon="download"></i><span id="dt"></span></button>
+      <button type="button" class="ui-btn ui-btn--lg ui-btn--block" id="ln"><i data-ui-icon="copy"></i><span>Copy a link to it</span></button></form>
+    <div><h2 style="font-size:var(--fs-14);line-height:32px">Letters you made</h2><ul class="old" id="old"></ul></div>
+    <p class="note">Invented lender and figures. Not financial advice.</p>
+  </section>
+</main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date, today = D.today();
+const gbp = (n, p = 0) => (n < 0 ? '−' : '') + '£' + Math.abs(n).toLocaleString('en-GB', { minimumFractionDigits: p, maximumFractionDigits: p });
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`, short = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, iso = s => D.fromIso(s), between = (a, b) => Math.round((b - a) / 864e5);
+const num = s => { const n = parseFloat(String(s).replace(/[£, ]/g, '')); return Number.isFinite(n) ? n : NaN; };
+/* the monthly payment that clears a loan in n months */
+const monthly = (loan, rate, n) => { const r = rate / 1200; return loan * r / (1 - (1 + r) ** -n); };
+const LIMIT = 319000, DEP = 40000, MAX = LIMIT + DEP, MIN = DEP + 25000;
+let price = MAX, made = iso('2026-12-28'), until, letters = [];
+const pe = t => { $('#pe').hidden = !t; $('#pe').innerHTML = t; t ? $('#pr').setAttribute('aria-invalid', 'true') : $('#pr').removeAttribute('aria-invalid'); };
+const left = () => between(today, until);
+function letter() {
+  const dead = left() < 0;
+  $('#let').innerHTML = `<div class="hd"><b>Pellrowe Building Society</b><span>${day(made)}</span></div><h2>Agreement in principle</h2>
+    <p>Amira Haddad and Joel Whitcombe have told us about their income and debts, and we have run a credit check.</p>
+    <div><p>We could lend them</p><p class="sum">${gbp(price - DEP)}</p><p>towards a home of ${gbp(price)}, with a deposit of ${gbp(DEP)}.</p></div>
+    <p><b>Valid until ${day(until)}.</b></p><p>This is not a mortgage offer. We still have to see their papers and value the home.</p>
+    <div class="hd"><span>Reference PB-7731-${String(letters.length + 1).padStart(2, '0')}</span><span>Check it: 0555 010 7731</span></div>${dead ? '<div class="gone">Expired</div>' : ''}`;
+  $('#dt').textContent = dead ? 'Renew the letter' : 'Download the letter'; $('#ln').hidden = dead; $('#pr').disabled = $('#rg').disabled = dead;
+  $('#ph').textContent = dead ? '' : price < MAX ? `The agent sees ${gbp(price)}. Your limit of ${gbp(MAX)} stays with you.` : `This is your limit. Show less if you want to offer less.`;
+  const n = left(); $('#al').innerHTML = n > 14 ? '' : `<div class="ui-alert ui-alert--${n < 0 ? 'bad' : 'warn'}"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title">${n < 0 ? `Ended on ${day(until)}` : `Ends in ${n} days`}</p><p>Renewing takes a minute and leaves your credit score alone.</p></div>${n < 0 ? '' : '<button type="button" class="ui-btn ui-btn--sm" id="rn">Renew</button>'}</div>`;
+  $('#old').innerHTML = letters.map(l => `<li><span class="ui-num">${gbp(l.p)}</span><span class="ui-small ui-muted">${l.how}, ${short(l.d)}</span></li>`).join('') || '<li class="ui-muted">None yet</li>';
+}
+const set = (n, from) => { price = n; if (from !== 'pr') $('#pr').value = n.toLocaleString('en-GB'); if (from !== 'rg') { $('#rg').value = n; $('#rg').dispatchEvent(new Event('ui:sync')); } letter(); };
+function read() { const n = num($('#pr').value); if (Number.isNaN(n)) return pe('Enter a price'), 0; if (n > MAX) return pe(`Your limit is ${gbp(MAX)}. <button type="button" class="ui-link" id="mx">Use that</button>`), 0; if (n < MIN) return pe(`The least we write a letter for is ${gbp(MIN)}`), 0; pe(''); return n; }
+$('#rg').min = MIN; $('#rg').max = MAX;
+$('#rg').oninput = e => { pe(''); set(+e.target.value, 'rg'); };
+$('#pr').oninput = () => { const n = num($('#pr').value); if (n >= MIN && n <= MAX) { pe(''); set(n, 'pr'); } };
+$('#pr').onchange = () => { const n = read(); if (n) ui.write($('#pr'), n.toLocaleString('en-GB')); };
+$('#pe').onclick = e => { if (e.target.id === 'mx') { pe(''); set(MAX); $('#pr').focus(); } };
+const renew = () => { made = today; until = D.addDays(today, 90); letter(); ui.toast(`Good until ${day(until)}`, { kind: 'good' }); $('#pr').focus(); };
+const log = how => { letters = [{ p: price, how, d: today }, ...letters.filter(l => !(l.p === price && l.how === how))].slice(0, 5); letter(); };
+$('#f').onsubmit = e => { e.preventDefault(); if (left() < 0) return renew(); if (!read()) return $('#pr').focus(); log('Downloaded'); ui.toast(`Letter for ${gbp(price)} saved`, { kind: 'good' }); };
+$('#ln').onclick = () => { if (!read()) return $('#pr').focus(); log('Link copied'); ui.toast('Link copied. It shows this letter only.', { kind: 'good' }); };
+$('#al').onclick = e => { if (e.target.closest('#rn')) renew(); };
+document.addEventListener('ui:state', () => { const s = ui.state; made = iso({ 'ends-soon': '2026-10-05', expired: '2026-09-10' }[s] || '2026-12-28'); until = D.addDays(made, 90); letters = s === 'lower-price' ? [{ p: 359000, how: 'Downloaded', d: today }] : []; pe(''); set(s === 'lower-price' ? 325000 : MAX); if (s === 'too-high') { $('#pr').value = '380,000'; read(); } });
+</script>
+</body>
+</html>

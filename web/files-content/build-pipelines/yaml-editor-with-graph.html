@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline editor: YAML with a live drawing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.top { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; } .top h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-family: var(--font-mono); font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.both { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,6fr); gap: 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+.ed { position: relative; display: grid; grid-template-columns: 44px minmax(0,1fr); height: 528px; border-right: 1px solid var(--line); overflow: hidden; --lh: 22px; --fs: 14px; }
+.ed pre, .ed textarea { margin: 0; padding: 12px 12px 12px 8px; font: var(--fs)/var(--lh) var(--font-mono); white-space: pre; tab-size: 2; letter-spacing: 0; }
+.nums { padding: 12px 8px 12px 0 !important; text-align: right; color: var(--text-muted); overflow: hidden; background: var(--surface-2); user-select: none; } .nums .bad { color: var(--bad); font-weight: 700; }
+.area { position: relative; min-width: 0; overflow: hidden; } .area pre { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.area textarea { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; resize: none; background: transparent; color: var(--text); -webkit-text-fill-color: transparent; caret-color: var(--text); overflow: auto; outline: none; border-radius: 0; }
+.area:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
+.k { color: var(--accent); } .j { font-weight: 700; } .c { color: var(--text-muted); } .sq { text-decoration: underline wavy var(--bad); text-underline-offset: 3px; }
+.ln { display: block; margin: 0 -12px 0 -8px; padding: 0 12px 0 8px; min-height: var(--lh); min-width: max-content; } .ln.bad { background: color-mix(in oklab, var(--bad) 12%, transparent); } .ln.now { background: var(--wash-1); }
+.draw { position: relative; overflow: auto; height: 528px; } .draw svg { position: absolute; left: 0; top: 0; pointer-events: none; } .draw path { fill: none; stroke: var(--line-field); stroke-width: 1.5; } .draw path.bad { stroke: var(--bad); stroke-dasharray: 4 4; }
+.box { position: absolute; display: grid; place-items: center; text-align: center; padding: 4px 6px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: 500 13px/1.25 var(--font-ui); cursor: pointer; overflow-wrap: anywhere; }
+.box:hover { background: var(--wash-1); } .box[aria-current] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .box.bad { border-color: var(--bad); color: var(--bad); }
+.verdict { min-height: 56px; display: grid; gap: 8px; } .prob { display: grid; grid-template-columns: 20px minmax(0,1fr) auto; gap: 12px; align-items: center; min-height: 44px; } .prob .ui-icon { color: var(--bad); } .fine { display: flex; gap: 10px; align-items: center; min-height: 44px; } .fine .ui-icon { color: var(--good); }
+.tabs { display: none; }
+@media (max-width: 860px) { .both { grid-template-columns: minmax(0,1fr); } .ed { border-right: 0; height: 440px; --fs: 16px; --lh: 25px; } .draw { height: 440px; } .tabs { display: inline-flex; justify-self: start; } .both[data-v="text"] .draw, .both[data-v="draw"] .ed { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="top"><h1>shop-web/pipeline.yml</h1><div class="ui-row"><button class="ui-btn ui-btn--ghost" data-ui-menu="add"><i data-ui-icon="plus"></i>Add a job</button><button class="ui-btn ui-btn--primary" id="save">Save</button></div></header>
+  <div class="ui-menu ui-menu--sheet" id="add" popover><button class="ui-menu__item" data-add="lint-styles|npm run lint:styles"><span>Check code style</span></button><button class="ui-menu__item" data-add="security-scan|npm audit"><span>Security scan</span></button><button class="ui-menu__item" data-add="deploy-production|./deploy.sh production"><span>Deploy to production</span></button></div>
+  <span class="ui-segment tabs" role="group" aria-label="View" id="tabs"><button aria-pressed="true" data-value="text">Text</button><button aria-pressed="false" data-value="draw">Drawing</button></span>
+  <div class="both" id="both" data-v="text">
+    <div class="ed"><pre class="nums" id="nums" aria-hidden="true"></pre><div class="area"><pre id="hl" aria-hidden="true"></pre><textarea id="t" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Pipeline file" aria-describedby="verdict"></textarea></div></div>
+    <div class="draw" id="draw" role="group" aria-label="Drawing of the pipeline" tabindex="0"></div>
+  </div>
+  <div class="verdict" id="verdict" aria-live="polite"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="commit" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Save the pipeline</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="m">What did you change?</label><input class="ui-input" id="m" autocomplete="off"></div>
+  <div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Where to save"><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="new" checked><span class="ui-choice__text"><span>On a new branch</span><span class="ui-small ui-muted">It runs there first. main stays as it is</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="main"><span class="ui-choice__text"><span>On main</span><span class="ui-small ui-muted">Every run from now on uses it</span></span></label></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="save">Save and run</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), t = $('t');
+const GOOD = `# Runs on every push
+name: shop-web
+
+jobs:
+  install:
+    run: npm ci
+
+  unit-tests:
+    needs: [install]
+    run: npm test
+
+  browser-tests:
+    needs: [install]
+    run: npm run test:browser
+
+  build:
+    needs: [install]
+    run: npm run build
+    files: dist/
+
+  deploy-staging:
+    needs: [build, unit-tests, browser-tests]
+    run: ./deploy.sh staging`;
+const KEYS = ['needs', 'run', 'files', 'if', 'image', 'timeout'], TOP = ['name', 'jobs', 'on'];
+let model = { jobs: [], probs: [] }, timer, saved = '';
+const near = (w, list) => { const d = (a, b) => { const m = [...Array(a.length + 1)].map((_, i) => [i, ...Array(b.length).fill(0)]); for (let j = 1; j <= b.length; j++) m[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return m[a.length][b.length]; }; return list.map(x => [d(w, x), x]).filter(x => x[0] <= Math.max(2, w.length / 3)).sort((a, b) => a[0] - b[0])[0]?.[1]; };
+function parse(text) { const jobs = [], probs = []; let inJobs = false, cur; const P = (line, msg, word, fix) => probs.push({ line, msg, word, fix });
+  text.split('\n').forEach((raw, i) => { if (/^\s*(#|$)/.test(raw)) return; if (raw.includes('\t')) return P(i, 'A tab stands here. Use spaces', '\t', '  ');
+    const m = raw.match(/^( *)([\w.-]+)(:?)\s*(.*)$/); if (!m) return P(i, 'This line cannot be read. Write “name: value”'); const [, sp, key, colon, val] = m;
+    if (!colon) return P(i, `A colon is missing after “${key}”`, key, key + ':');
+    if (!sp.length) { inJobs = key === 'jobs'; if (!TOP.includes(key)) { const n = near(key, TOP); P(i, `“${key}” is not known here`, key, n); } return; }
+    if (!inJobs) return; if (sp.length === 2) { if (jobs.some(j => j.id === key)) P(i, `There are two jobs called “${key}”`, key); cur = { id: key, line: i, needs: [] }; jobs.push(cur); return; }
+    if (sp.length !== 4) { P(i, `This line starts with ${sp.length} space${sp.length > 1 ? 's' : ''}. It needs 4`, null, { line: '    ' + raw.trim() }); if (!KEYS.includes(key)) return; }
+    if (!KEYS.includes(key)) { P(i, `“${key}” is not a setting of a job`, key, near(key, KEYS)); return; } if (!cur) return;
+    if (key === 'run') cur.run = val; if (key === 'needs') cur.needs = val.replace(/[[\]]/g, '').split(',').map(x => x.trim()).filter(Boolean).map(x => ({ id: x, line: i })); });
+  const ids = jobs.map(j => j.id); if (!jobs.length) P(0, 'There are no jobs yet. Start with “jobs:”');
+  jobs.forEach(j => { if (!j.run && !probs.some(p => p.line > j.line && p.line < j.line + 4)) P(j.line, `“${j.id}” has nothing to run`, j.id, { add: '    run: ' }); j.needs.forEach(n => { if (!ids.includes(n.id)) { const g = near(n.id, ids.filter(x => x !== j.id)); P(n.line, `No job is called “${n.id}”`, n.id, g); j.bad = true; } }); });
+  const depth = (j, seen = []) => { if (seen.includes(j.id)) { j.loop = true; return 0; } return j.needs.length ? 1 + Math.max(...j.needs.map(n => { const x = jobs.find(k => k.id === n.id); return x ? depth(x, [...seen, j.id]) : 0; })) : 0; };
+  jobs.forEach(j => j.d = depth(j)); const lp = jobs.find(j => j.loop); if (lp) { P(lp.line, `“${lp.id}” waits for itself, through the jobs it needs`, lp.id); }
+  jobs.forEach(j => { if (probs.some(p => p.line >= j.line && p.line < (jobs[jobs.indexOf(j) + 1]?.line ?? 1e9))) j.bad = true; }); return { jobs, probs: probs.sort((a, b) => a.line - b.line) }; }
+function paint() { const L = t.value.split('\n'), at = t.value.slice(0, t.selectionStart).split('\n').length - 1, bad = new Map(model.probs.map(p => [p.line, p]));
+  $('hl').innerHTML = L.map((l, i) => { const p = bad.get(i); let h = ui.escape(l).replace(/^(\s*)([\w.-]+)(:)/, (_, a, b, c) => `${a}<span class="${a.length === 2 ? 'j' : 'k'}">${b}</span>${c}`); if (/^\s*#/.test(l)) h = `<span class="c">${ui.escape(l)}</span>`; if (p && p.word && p.word !== '\t') { const w = ui.escape(p.word), k = h.lastIndexOf(w); if (k >= 0) h = `${h.slice(0, k)}<span class="sq">${w}</span>${h.slice(k + w.length)}`; } return `<span class="ln${p ? ' bad' : i === at && document.activeElement === t ? ' now' : ''}">${h}</span>`; }).join('');
+  $('nums').innerHTML = L.map((_, i) => bad.has(i) ? `<span class="bad">${i + 1}</span>` : i + 1).join('\n'); scroll(); mark(at); }
+function scroll() { $('hl').scrollTop = $('nums').scrollTop = t.scrollTop; $('hl').scrollLeft = t.scrollLeft; $('hl').style.transform = ''; }
+function mark(at) { const j = [...model.jobs].reverse().find(j => j.line <= at); $('draw').querySelectorAll('.box').forEach(b => j && b.dataset.j === j.id ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); }
+function draw() { const el = $('draw'), W = el.clientWidth, H = el.clientHeight; if (!W) return; const cols = []; model.jobs.forEach(j => (cols[j.d] ||= []).push(j)); const C = cols.filter(Boolean), n = C.length, down = W < 520, pos = {}, pad = 20;
+  let w, h, tw = W, th = H; if (!down) { const gap = 36; w = Math.max(96, Math.min(136, (W - 2 * pad - gap * (n - 1)) / (n || 1))); h = 48; const all = n * w + (n - 1) * gap; tw = Math.max(W, all + 2 * pad); const x0 = (tw - all) / 2; th = Math.max(H, ...C.map(c => c.length * 72 + 40)); C.forEach((c, i) => c.forEach((j, k) => pos[j.id] = [x0 + i * (w + gap), th / 2 - (c.length * 72 - 24) / 2 + k * 72, w, h])); }
+  else { h = 52; th = Math.max(H, n * 92 + 20); C.forEach((c, i) => { const g = 10, bw = Math.min(150, (W - 2 * pad - g * (c.length - 1)) / c.length), x0 = (W - c.length * bw - g * (c.length - 1)) / 2; c.forEach((j, k) => pos[j.id] = [x0 + k * (bw + g), 24 + i * 92, bw, h]); }); }
+  const lines = model.jobs.flatMap(j => j.needs.filter(q => pos[q.id]).map(q => { const a = pos[q.id], b = pos[j.id]; if (down) { const x1 = a[0] + a[2] / 2, y1 = a[1] + a[3], x2 = b[0] + b[2] / 2, y2 = b[1], m = (y1 + y2) / 2; return `<path d="M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}"/>`; } const x1 = a[0] + a[2], y1 = a[1] + h / 2, x2 = b[0], y2 = b[1] + h / 2, m = (x1 + x2) / 2; return `<path d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}"/>`; }));
+  const keep = document.activeElement?.dataset?.j;
+  el.innerHTML = `<svg width="${tw}" height="${th}" aria-hidden="true">${lines.join('')}</svg>` + model.jobs.map(j => { const p = pos[j.id]; return `<button class="box${j.bad ? ' bad' : ''}" data-j="${ui.escape(j.id)}" style="left:${p[0]}px;top:${p[1]}px;width:${p[2]}px;height:${p[3]}px" aria-label="${ui.escape(j.id)}${j.needs.length ? `, waits for ${ui.escape(j.needs.map(q => q.id).join(', '))}` : ', runs first'}${j.bad ? ', has a problem' : ''}. Show in the text">${ui.escape(j.id)}</button>`; }).join('');
+  if (keep) el.querySelector(`[data-j="${CSS.escape(keep)}"]`)?.focus(); }
+function verdict() { const p = model.probs; $('verdict').innerHTML = p.length ? p.slice(0, 3).map((x, i) => `<div class="prob">${ui.icon('x-circle')}<div><b>Line ${x.line + 1}.</b> ${ui.escape(x.msg)}.${typeof x.fix === 'string' && x.word !== '\t' && !/:$/.test(x.fix) ? ` Did you mean “${ui.escape(x.fix)}”?` : ''}</div>${x.fix ? `<button class="ui-btn" data-fix="${i}">${typeof x.fix === 'string' && /\w$/.test(x.fix) ? `Change to ${ui.escape(x.fix)}` : x.fix.add ? 'Add a line' : 'Put it right'}</button>` : `<button class="ui-btn" data-goto="${x.line}">Show</button>`}</div>`).join('') + (p.length > 3 ? `<p class="ui-small ui-muted">And ${p.length - 3} more</p>` : '')
+    : `<div class="fine">${ui.icon('check-circle')}<span><b>No problems.</b> ${model.jobs.length} job${model.jobs.length === 1 ? '' : 's'} in ${Math.max(...model.jobs.map(j => j.d)) + 1} stage${Math.max(...model.jobs.map(j => j.d)) ? 's' : ''}.</span></div>`; }
+function check() { model = parse(t.value); draw(); paint(); verdict(); }
+const pick = (a, b) => { $('both').dataset.v = 'text'; $('tabs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.value === 'text')); t.focus({ preventScroll: true }); t.setSelectionRange(a, b); const lh = parseFloat(getComputedStyle(t).lineHeight), l = t.value.slice(0, a).split('\n').length; t.scrollTop = Math.max(0, l * lh - t.clientHeight / 2); t.scrollLeft = 0; paint(); };
+const from = line => t.value.split('\n').slice(0, line).join('\n').length + (line ? 1 : 0);
+const put = s => document.execCommand('insertText', false, s);
+t.addEventListener('input', () => { paint(); clearTimeout(timer); timer = setTimeout(check, 350); }); t.addEventListener('scroll', scroll);
+document.addEventListener('selectionchange', () => { if (document.activeElement === t) paint(); });
+t.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && !e.ctrlKey && !e.metaKey) { const l = t.value.slice(0, t.selectionStart).split('\n').pop(), s = l.match(/^ */)[0] + (/^( {2}[\w.-]+|jobs):\s*$/.test(l) ? '  ' : ''); e.preventDefault(); put('\n' + s); } });
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.j) { const j = model.jobs.find(x => x.id === b.dataset.j), s = from(j.line) + 2; pick(s, s + j.id.length); }
+  if (b.dataset.goto) { const s = from(+b.dataset.goto); pick(s, s + t.value.split('\n')[+b.dataset.goto].length); }
+  if (b.dataset.fix) { const p = model.probs[+b.dataset.fix], s = from(p.line), l = t.value.split('\n')[p.line]; if (p.fix.add) { pick(s + l.length, s + l.length); put('\n' + p.fix.add); } else if (p.fix.line) { pick(s, s + l.length); put(p.fix.line); } else { const k = l.lastIndexOf(p.word); pick(s + k, s + k + p.word.length); put(p.fix); } clearTimeout(timer); check(); }
+  if (b.dataset.add) { const [n, r] = b.dataset.add.split('|'); let id = n, i = 2; while (model.jobs.some(j => j.id === id)) id = `${n}-${i++}`; const last = model.jobs.at(-1); pick(t.value.length, t.value.length); put(`\n\n  ${id}:\n    needs: [${/deploy/.test(id) && last ? last.id : 'install'}]\n    run: ${r}`); clearTimeout(timer); check(); const j = model.jobs.at(-1), s = from(j.line) + 2; pick(s, s + id.length); } });
+$('tabs').addEventListener('ui:change', e => { $('both').dataset.v = e.detail.value; draw(); paint(); });
+$('save').addEventListener('click', () => { clearTimeout(timer); check(); const p = model.probs[0]; if (p) { const s = from(p.line); pick(s, s + t.value.split('\n')[p.line].length); return ui.toast(`Not saved. Line ${p.line + 1} has to be put right first.`, { kind: 'bad' }); } if (t.value === saved) return ui.toast('Nothing has changed since the last save'); ui.open('commit', $('save')); });
+$('commit').addEventListener('close', () => { if ($('commit').returnValue !== 'save') return; saved = t.value; ui.toast(document.querySelector('[name=w]:checked').value === 'new' ? 'Saved on edit-pipeline-1. Run #1843 has started' : 'Saved on main. Run #1843 has started'); });
+new ResizeObserver(() => { draw(); paint(); }).observe($('both'));
+document.addEventListener('ui:state', () => { const s = ui.state; saved = GOOD; t.value = s === 'problem' ? GOOD.replace('[build, unit', '[biuld, unit') : s === 'several-problems' ? GOOD.replace('[build, unit', '[biuld, unit').replace('run: npm test\n', 'rnu: npm test\n').replace('    needs: [install]\n    run: npm run test', '   needs: [install]\n    run: npm run test') : s === 'one-job' ? 'name: shop-web\n\njobs:\n  test:\n    run: npm test' : GOOD; t.setSelectionRange(0, 0); check(); });
+</script>
+</body>
+</html>

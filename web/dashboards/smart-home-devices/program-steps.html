@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appliance progress step by step</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 640px; margin-inline: auto; width: 100%; display: grid; gap: 24px; }
+  .top h1 { margin: 0; font-size: var(--fs-16); font-weight: var(--fw-medium); color: var(--text-muted); } .top h2 { margin: 4px 0 0; font-size: 30px; line-height: 38px; letter-spacing: -.02em; text-wrap: balance; } .top p { margin: 6px 0 0; font-size: var(--fs-16); }
+  .steps { list-style: none; margin: 0; padding: 0; } .steps li { position: relative; display: grid; grid-template-columns: 76px 28px minmax(0, 1fr); gap: 0 12px; padding-bottom: 20px; } .steps time { text-align: right; padding-top: 4px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .steps li:not(:last-child)::before { content: ""; position: absolute; left: 101px; top: 28px; bottom: 0; width: 2px; background: var(--line-press); } .steps .is-done:not(:last-child)::before { background: var(--accent); }
+  .dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 2px solid var(--line-press); color: var(--text-muted); } .is-done .dot { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } .is-now .dot { border-color: var(--accent); color: var(--accent); }
+  .steps b, .steps span.t { display: block; padding-top: 4px; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-regular); } .is-done b { color: var(--text-muted); } .is-now b { font-weight: var(--fw-strong); } .steps small { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .now { display: grid; gap: 12px; margin-top: 10px; } .now .ui-row { flex-wrap: wrap; } .you { font-weight: var(--fw-strong); color: var(--text) !important; }
+  @media (max-width: 640px) { .steps li { grid-template-columns: 64px 28px minmax(0, 1fr); gap: 0 10px; } .steps li:not(:last-child)::before { left: 87px; } .steps time { font-size: var(--fs-13); } .top h2 { font-size: var(--fs-24); line-height: 32px; } .now .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="wrap">
+  <header class="top"><h1>Oven, roast chicken</h1><h2 id="head" role="status"></h2><p id="sub"></p></header>
+  <ol class="steps" id="steps"></ol>
+</div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const clock = (m) => { m = ((Math.round(m) % 1440) + 1440) % 1440; return m === 0 ? 'midnight' : `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+  const span = (m) => { const h = Math.floor(m / 60), r = Math.round(m % 60); return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; };
+
+  // who: 'oven' runs by itself, 'you' waits for a person
+  const STEPS = [{ t: 'Heat up to 200°', who: 'oven', min: 12 }, { t: 'Put the chicken in', who: 'you', min: 2, how: 'Middle shelf, breast down.' }, { t: 'Roast at 200°', who: 'oven', min: 45 }, { t: 'Turn the chicken', who: 'you', min: 2, how: 'Breast up. Use the oven gloves.' }, { t: 'Brown at 220°', who: 'oven', min: 20 }, { t: 'Take it out', who: 'you', min: 1, how: 'Mind the hot tin.' }];
+  let now = 1152, at = 2, left = 25, lost = false, off = false; const log = [1118, 1130, 1132];
+  if (S === 'your-turn') { at = 3; left = 0; log.push(1150); } if (S === 'heating-up') { at = 0; left = 7; log.length = 0; log.push(1147); } if (S === 'finished') { at = 6; log.splice(0, 3, 1067, 1079, 1081, 1126, 1128, 1148, 1149); } if (S === 'not-connected') lost = true; if (S === 'stopped') off = true;
+  const IN = { 'Put the chicken in': 'put the chicken in', 'Turn the chicken': 'turn the chicken', 'Take it out': 'take it out' }, DONE = { 'Put the chicken in': 'It is in', 'Turn the chicken': 'I turned it', 'Take it out': 'It is out' };
+  function times() { const out = log.slice(0, at + 1); let t = now + left; for (let i = at + 1; i < STEPS.length; i++) { out[i] = t; t += STEPS[i].min; } out.end = at >= STEPS.length ? log[6] || now : t + (at < STEPS.length && STEPS[at].who === 'you' && left === 0 ? STEPS[at].min : 0); if (at < STEPS.length && STEPS[at].who === 'you') { t = now + STEPS[at].min; for (let i = at + 1; i < STEPS.length; i++) { out[i] = t; t += STEPS[i].min; } out.end = t; } return out; }
+  function draw(focus) {
+    const T = times(), cur = STEPS[at], nextYou = STEPS.findIndex((s, i) => i > at && s.who === 'you');
+    let h, p = `Dinner at about ${clock(T.end)}`;
+    if (off) { h = 'The oven is off'; p = `Stopped at ${clock(now)}. It is still hot inside.`; } else if (at >= STEPS.length) { h = 'Dinner is ready'; p = 'The oven is off.'; } else if (lost) { h = `Turn the chicken at about ${clock(T[3])}`; p = 'No connection to the oven since 6:58 pm. It goes on by itself, so these times should still be right.'; } else if (cur.who === 'you') { h = `Now: ${IN[cur.t]}`; p = at === 5 ? 'The oven has switched itself off.' : `The oven waits and stays at 200°. Dinner at about ${clock(T.end)}`; } else h = `Next for you: ${IN[STEPS[nextYou].t]} at ${clock(T[nextYou])}`;
+    $('head').textContent = h; $('sub').textContent = p; document.title = h;
+    $('steps').innerHTML = STEPS.map((s, i) => { const st = i < at ? 'is-done' : i === at && !off ? 'is-now' : '', you = s.who === 'you';
+      const act = i !== at || lost || off ? '' : you ? `<div class="now"><small>${s.how}</small><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg" data-act="did">${DONE[s.t]}</button></div></div>` : `<div class="now"><progress class="ui-progress ui-progress--thick" max="${s.min}" value="${Math.max(0, s.min - left)}" aria-label="${s.t}"></progress><div class="ui-row"><button class="ui-btn" data-act="more">5 minutes more</button><button class="ui-btn" data-act="skip">Go on now</button><button class="ui-btn ui-btn--danger-quiet" data-act="off">Switch off</button></div></div>`;
+      return `<li class="${st}" ${st === 'is-now' ? 'aria-current="step"' : ''}><time>${off && i >= at ? '' : clock(T[i])}</time><span class="dot">${i < at ? ui.icon('check', 'sm') : you ? ui.icon('user', 'sm') : ''}</span><div><b>${s.t}</b>${i < at ? '' : i === at && !you && !off ? `<small>${left} min left</small>` : you && i > at ? '<small class="you">You</small>' : i > at ? `<small>${s.min} min</small>` : ''}${act}</div></li>`; }).join('');
+    if (focus) { const n = $('steps').querySelector('.is-now button'); n?.focus({ preventScroll: true }); if (n) ui.settle(n.parentNode); }
+  }
+  const go = () => { at++; log[at] = now; left = at < STEPS.length && STEPS[at].who === 'oven' ? STEPS[at].min : 0; };
+  $('steps').addEventListener('click', (e) => { const a = e.target.closest('[data-act]')?.dataset.act; if (!a) return;
+    if (a === 'more') { left += 5; STEPS[at].min += 5; draw(); $('steps').querySelector('[data-act=more]').focus(); return ui.toast('5 minutes more. Everything after it moves too', { action: 'Undo', onAction() { left -= 5; STEPS[at].min -= 5; draw(); } }); }
+    if (a === 'off') { off = true; draw(); return ui.toast('Oven switched off', { action: 'Undo', onAction() { off = false; draw(true); } }); }
+    const was = [at, left, [...log]]; go(); draw(true); if (a === 'skip') ui.toast('Went on to the next step', { action: 'Undo', onAction() { at = was[0]; left = was[1]; log.length = 0; log.push(...was[2]); draw(true); } }); });
+  setInterval(() => { now++; if (!off && at < STEPS.length && STEPS[at].who === 'oven' && --left <= 0) go(); const f = document.activeElement?.dataset?.act; draw(); if (f) $('steps').querySelector(`[data-act="${f}"]`)?.focus({ preventScroll: true }); }, 60000);
+  draw();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odds board</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.board { max-width: 860px; margin: 0 auto; padding: var(--sp-5) var(--sp-5) 120px; } .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-3); }
+.day { display: grid; grid-template-columns: minmax(0, 1fr) var(--cols); gap: 0 8px; align-items: center; } .day + .day { margin-top: var(--sp-6); } .day h2 { margin: 0; font-size: var(--fs-16); padding: 8px 0; } .day > .hd { text-align: center; font-size: var(--fs-13); color: var(--text-muted); }
+.m { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); } .who { display: grid; gap: 1px; min-width: 0; line-height: 21px; } .who > span { display: flex; gap: 10px; } .who b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .who i { font-style: normal; font-weight: var(--fw-strong); min-width: 12px; font-variant-numeric: tabular-nums; } .who small { font-size: var(--fs-13); color: var(--text-muted); } .who .on { color: var(--bad); font-weight: var(--fw-medium); }
+.price { position: relative; min-height: 44px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: 600 var(--fs-16)/1 var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; display: grid; place-content: center; justify-items: center; gap: 3px; padding: 4px; min-width: 0; } .price small { display: none; font-weight: 400; font-size: var(--fs-12); color: var(--text-muted); } .price:hover { border-color: var(--text-muted); background: var(--wash-1); } .price:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.price[aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .price[aria-pressed=true] small { color: inherit; } .price:disabled { background: var(--surface-2); color: var(--text-muted); border-color: var(--line); cursor: default; font-size: var(--fs-13); font-weight: var(--fw-medium); }
+.price .mv { position: absolute; right: 7px; top: 6px; font-size: 10px; } .price.is-new:not([aria-pressed=true]) { background: var(--wash-2); }
+.bar { position: fixed; z-index: 8; left: 50%; bottom: var(--sp-5); transform: translateX(-50%); width: min(620px, calc(100% - 32px)); display: flex; align-items: center; gap: var(--sp-4); padding: 10px 10px 10px 20px; border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); box-shadow: var(--shadow); } .bar[hidden] { display: none; } .bar .t { display: grid; margin-right: auto; } .bar .t b { font-size: var(--fs-16); }
+.pk { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 640px) { .board { padding: var(--sp-4) var(--sp-4) 110px; } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; } .day { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } .day h2 { grid-column: 1 / -1; } .day > .hd { display: none; } .who { grid-column: 1 / -1; margin-bottom: 8px; } .m { padding: 12px 0; } .price { min-height: 52px; } .price small { display: block; } .bar { bottom: var(--sp-3); } }
+</style>
+</head>
+<body>
+<main class="board"><div class="top"><h1 class="ui-title">Football odds</h1><span class="ui-segment" id="kind" role="group" aria-label="Bet on"></span></div><div id="list"></div></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example teams and odds, no real bets.</footer>
+<div class="bar" id="bar" data-ui-foot hidden><span class="t"><b id="bn"></b><span id="bp"></span></span><button class="ui-btn" id="open" data-ui-dialog="slip">Open bet slip</button></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="slip"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Bet slip</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div id="picks"></div><div class="ui-field" style="margin-top:20px"><label class="ui-label" for="stake">Stake</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="stake" inputmode="decimal" value="10.00"></div><p class="ui-error" id="serr" hidden><i data-ui-icon="alert sm"></i><span>Type an amount from $1 to $100</span></p></div><dl class="ui-totals" style="margin-top:20px"><dt id="pl"></dt><dd id="pt"></dd><div class="ui-totals__sum"><dt>You could get</dt><dd id="get"></dd></div></dl></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="place"></button></div></dialog>
+<script>
+{
+const $ = id => document.getElementById(id);
+// Matches with their prices: who wins, goals over or under 2.5, both teams score
+const M = [
+  { id: 1, day: 'Live', live: 63, score: [1, 0], h: 'Northgate United', a: 'Redfern Rovers', win: [1.42, 4.2, 8.5], goals: [2.05, 1.75], both: [2.3, 1.58] },
+  { id: 2, day: 'Live', live: 12, score: [0, 0], h: 'Westbourne', a: 'Port Ellery', win: [2.6, 3.1, 2.75], goals: [2.2, 1.65], both: [1.95, 1.82] },
+  { id: 3, day: 'Today', at: '7:30 pm', h: 'Harbour City', a: 'Ashby Town', win: [2.1, 3.4, 3.5], goals: [1.85, 1.95], both: [1.72, 2.08] },
+  { id: 4, day: 'Today', at: '7:45 pm', h: 'Kingsmere', a: 'Lakeside', win: [1.65, 3.9, 5.25], goals: [1.7, 2.12], both: [1.8, 1.98] },
+  { id: 5, day: 'Tomorrow', at: '6:00 pm', h: 'Fairview', a: 'Millbrook', win: [2.45, 3.25, 2.95], goals: [2.1, 1.72], both: [1.88, 1.9] },
+  { id: 6, day: 'Tomorrow', at: '8:15 pm', h: 'Stonefield Wanderers', a: 'Oakhurst', win: [1.3, 5.5, 9.0], goals: [1.6, 2.3], both: [2.15, 1.67] },
+  { id: 7, day: 'Saturday 2 January', at: '3:00 pm', h: 'Riverton', a: 'Highgate Athletic', win: [3.1, 3.3, 2.3], goals: [1.92, 1.88], both: [1.75, 2.05] },
+  { id: 8, day: 'Saturday 2 January', at: '3:00 pm', h: 'Saltwood', a: 'Elmsworth', win: [1.95, 3.45, 3.9], goals: [1.9, 1.9], both: [1.83, 1.95] },
+];
+const SHOW = { win: ['Who wins', ['Home', 'Draw', 'Away']], goals: ['Goals', ['Over 2.5', 'Under 2.5']], both: ['Both score', ['Yes', 'No']] };
+const match = id => M.find(m => m.id === id), names = m => `${m.h} v ${m.a}`;
+const pickText = (m, k, i) => k === 'win' ? [`${m.h} win`, 'Draw', `${m.a} win`][i] : k === 'goals' ? `${i ? 'Under' : 'Over'} 2.5 goals` : `Both teams score: ${i ? 'no' : 'yes'}`;
+const when = m => m.live ? `Live, ${m.live} min` : `${m.day.replace(' 2 January', '')}, ${m.at}`;
+const dec = n => n >= 100 ? Math.round(n).toLocaleString('en-AU') : n.toFixed(2);
+const cents = n => Math.floor(n * 100 + 1e-6) / 100;
+let kind = ui.state === 'goals' ? 'goals' : 'win', picks = [], moved = {}, paused = ui.state === 'paused' ? [1, 2] : [];
+if (ui.state === 'default') picks = [[3, 'win', 0], [6, 'win', 0]]; if (ui.state === 'goals') picks = [[4, 'goals', 0]];
+const at = (id, k, i) => picks.findIndex(p => p[0] === id && p[1] === k && p[2] === i), price = p => match(p[0])[p[1]][p[2]], all = () => picks.reduce((x, p) => x * price(p), 1);
+$('kind').innerHTML = Object.entries(SHOW).map(([k, s]) => `<button data-value="${k}" aria-pressed="${k === kind}">${s[0]}</button>`).join('');
+const cell = (m, i) => { const p = m[kind][i], off = paused.includes(m.id), mv = moved[`${m.id}${kind}${i}`]; return `<button class="price${mv ? ' is-new' : ''}" data-m="${m.id}" data-i="${i}" aria-pressed="${at(m.id, kind, i) >= 0}"${off ? ' disabled' : ''} aria-label="${pickText(m, kind, i)}, ${off ? 'paused' : dec(p)}${mv ? mv > 0 ? ', just went up' : ', just went down' : ''}"><small aria-hidden="true">${SHOW[kind][1][i]}</small>${off ? 'Paused' : dec(p)}${mv ? `<span class="mv" aria-hidden="true">${mv > 0 ? '▲' : '▼'}</span>` : ''}</button>`; };
+function draw() {
+  const n = SHOW[kind][1].length, days = ui.state === 'no-matches' ? [] : [...new Set(M.map(m => m.day))];
+  $('list').innerHTML = days.map(d => `<section class="day" style="--n:${n};--cols:repeat(${n}, minmax(72px, 92px))"><h2>${d}</h2>${SHOW[kind][1].map(h => `<span class="hd" aria-hidden="true">${h}</span>`).join('')}${M.filter(m => m.day === d).map(m => `<div class="m" role="group" aria-label="${names(m)}"><div class="who"><span>${m.live ? `<i>${m.score[0]}</i>` : ''}<b>${m.h}</b></span><span>${m.live ? `<i>${m.score[1]}</i>` : ''}<b>${m.a}</b></span><small class="${m.live ? 'on' : ''}">${m.live ? m.live + ' min' : m.at}</small></div>${m[kind].map((_, i) => cell(m, i)).join('')}</div>`).join('')}</section>`).join('') || `<div class="ui-empty"><h3>No matches in the next 7 days</h3><p>The next round starts on Saturday 9 January.</p></div>`;
+  bar();
+}
+function bar() {
+  const n = picks.length; $('bar').hidden = !n; $('bn').textContent = `${n} ${n === 1 ? 'pick' : 'picks'}`; $('bp').textContent = n ? `${n > 1 ? 'Together' : 'Price'} ${dec(all())}` : '';
+  $('picks').innerHTML = picks.map((p, j) => `<div class="pk"><span class="ui-two ui-two--wrap"><b>${pickText(match(p[0]), p[1], p[2])}</b><small>${names(match(p[0]))}, ${when(match(p[0]))}</small></span><b class="ui-num">${dec(price(p))}</b><button class="ui-btn ui-btn--ghost ui-btn--icon" data-rm="${j}" aria-label="Remove ${pickText(match(p[0]), p[1], p[2])}">${ui.icon('x', 'sm')}</button></div>`).join('');
+  const s = +$('stake').value.replace(/[$,\s]/g, ''), ok = s >= 1 && s <= 100; $('pl').textContent = n > 1 ? `All ${n} must win. Price` : 'Price'; $('pt').textContent = dec(all()); $('get').textContent = ok ? ui.money(cents(s * all())) : '–'; $('place').textContent = ok ? `Place bet: pay ${ui.money(s)}` : 'Place bet'; return ok;
+}
+$('kind').addEventListener('ui:change', e => { kind = e.detail.value; draw(); });
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('.price'); if (!b) return; const id = +b.dataset.m, i = +b.dataset.i, j = at(id, kind, i), k = picks.findIndex(p => p[0] === id);
+  if (j >= 0) { picks.splice(j, 1); ui.say('Taken off the slip'); } else { if (k >= 0) { const o = pickText(match(id), picks[k][1], picks[k][2]); picks.splice(k, 1); ui.toast(`Swapped with “${o}”. One pick for each match.`, { replace: true, ms: 4000 }); } picks.push([id, kind, i]); }
+  $('list').querySelectorAll('.price').forEach(x => x.setAttribute('aria-pressed', at(+x.dataset.m, kind, +x.dataset.i) >= 0)); bar();
+});
+$('slip').addEventListener('click', e => { const r = e.target.closest('[data-rm]'); if (r) { picks.splice(+r.dataset.rm, 1); draw(); if (!picks.length) ui.close('slip'); } });
+$('stake').addEventListener('input', () => { $('serr').hidden = true; bar(); }); $('stake').addEventListener('change', () => { const ok = bar(); $('serr').hidden = ok; if (ok) ui.write($('stake'), (+$('stake').value.replace(/[$,\s]/g, '')).toFixed(2)); });
+$('place').onclick = () => { if (!bar()) { $('serr').hidden = false; $('stake').focus(); return; } const s = +$('stake').value.replace(/[$,\s]/g, ''); $('place').setAttribute('aria-busy', 'true'); setTimeout(() => { $('place').removeAttribute('aria-busy'); ui.close('slip'); const g = ui.money(cents(s * all())); picks = []; draw(); ui.toast(`Bet placed. You paid ${ui.money(s)} and could get ${g}.`, { kind: 'good' }); }, 800); };
+// Live prices move. The changed one has an arrow for five seconds, and nothing else on the board shifts
+const change = (id, i, d) => { const m = match(id), p = m.win; p[i] = Math.max(1.05, +(p[i] + d).toFixed(2)); const k = `${id}win${i}`; moved[k] = d; const put = () => { if (kind !== 'win') return; const b = $('list').querySelector(`[data-m="${id}"][data-i="${i}"]`); if (!b || b.disabled) return; const f = b === document.activeElement; b.outerHTML = cell(m, i); if (f) $('list').querySelector(`[data-m="${id}"][data-i="${i}"]`).focus(); }; put(); bar(); setTimeout(() => { delete moved[k]; put(); }, 5000); };
+draw(); if (ui.state === 'default') change(1, 1, .3);
+const MOVES = [[2, 2, -.15], [1, 1, .3], [2, 0, .1], [1, 0, -.04], [2, 1, .1], [2, 2, .15], [1, 1, -.6], [2, 0, -.1]]; let t = 0; setInterval(() => { if (!hf.paused && !paused.length && ui.state !== 'no-matches' && !document.querySelector('.price:active')) change(...MOVES[t++ % MOVES.length]); }, 6000);
+}
+</script>
+</body>
+</html>

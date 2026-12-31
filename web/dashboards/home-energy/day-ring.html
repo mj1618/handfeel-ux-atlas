@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day ring of cheap hours</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } [hidden] { display: none !important; }
+main { max-width: 1080px; margin: 0 auto; padding: 40px 32px 48px; display: grid; gap: 32px; } main > * { min-width: 0; }
+.example { font-size: var(--fs-12); color: var(--text-muted); }
+@media (max-width: 860px) { main { padding: 20px 16px 32px; gap: 24px; } }
+.wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; } .dial { position: relative; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 1; border-radius: 50%; } .dial:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; } .dial svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.arc { fill: none; stroke: var(--_b); } .arc, #hand { cursor: pointer; touch-action: none; } .is-cheap { --_b: var(--good); } .is-mid { --_b: color-mix(in oklab, var(--text-muted) 38%, var(--surface)); } .is-dear { --_b: var(--c2); } .tk { fill: var(--text-muted); font: 13px var(--font-ui); text-anchor: middle; } .lab { fill: var(--text); font: 600 15px var(--font-ui); text-anchor: middle; } .hand { stroke: var(--text); stroke-width: 4; stroke-linecap: round; } .knob { fill: var(--surface); stroke: var(--text); stroke-width: 4; }
+.mid { position: absolute; inset: 27%; display: grid; place-content: center; text-align: center; gap: 2px; pointer-events: none; } .mid b { font-size: 40px; line-height: 46px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .mid span { color: var(--text-muted); } .mid .lv { font-weight: 600; font-size: var(--fs-16); color: var(--text); } .mid .lv.is-cheap { color: var(--good); } .mid .lv.is-dear { color: var(--warn); }
+.side { display: grid; gap: 20px; } .side h1 { font-size: 28px; line-height: 34px; text-wrap: balance; } .side .ui-segment { justify-self: start; } .list { list-style: none; padding: 0; } .list button { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 44px; padding: 8px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; } .list button:hover { background: var(--wash-1); } .list button[aria-current=true] { background: var(--wash-2); font-weight: 600; } .list button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .list button::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--_b); } .list span:first-child::first-letter { text-transform: uppercase; } .list .ui-num { color: var(--text-muted); font-weight: 400; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; } .side { display: contents; } .side h1 { order: -2; font-size: 24px; line-height: 30px; } .side .ui-segment { order: -1; } .dial { max-width: 380px; } .mid b { font-size: 32px; line-height: 38px; } .tk { font-size: 19px; } .lab { font-size: 21px; } }
+</style>
+</head>
+<body>
+<main><div class="wrap">
+  <div class="dial" id="dial" tabindex="0" role="slider" aria-label="Time of day" aria-valuemin="0" aria-valuemax="23"><svg viewBox="-34 -34 628 628" aria-hidden="true" id="svg"></svg><div class="mid" id="mid"></div></div>
+  <div class="side"><h1 id="say"></h1><span class="ui-segment" role="group" aria-label="Day" id="day"><button data-value="0" aria-pressed="true">Today</button><button data-value="1" aria-pressed="false">Tomorrow</button></span><ul class="list" id="list"></ul></div>
+</div></main>
+<script>
+// One invented house for all options: 6.6 kW of panels, a 10 kWh battery, prices by the hour. Worked out in steps of 10 minutes for 2026.
+const H = (() => {
+  const rnd = n => { let x = Math.imul(n + 7919, 0x9e3779b1); x ^= x >>> 15; x = Math.imul(x, 0x85ebca77); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae3d); return ((x ^ x >>> 16) >>> 0) / 4294967296; };
+  const DAYS = 363, PER = 144, N = DAYS * PER, TODAY = 361, NOW = TODAY * PER + 97, CAP = 10;
+  const BASE = [19, 17, 15, 14, 15, 18, 26, 31, 27, 19, 12, 9, 8, 8, 9, 13, 22, 38, 46, 44, 36, 29, 25, 22];
+  const CARBON = [610, 600, 595, 590, 600, 610, 560, 430, 300, 210, 160, 130, 120, 125, 150, 220, 340, 510, 640, 680, 670, 650, 635, 620];
+  const price = (d, h) => Math.round(BASE[h] * (.88 + rnd(d * 3) * .24) + (rnd(d * 31 + h) - .5) * 2.4), carbon = (d, h) => Math.round(CARBON[h] * (.92 + rnd(d * 5 + 1) * .16) / 5) * 5, SELL = 5;
+  const DEV = ['Electric car', 'Heating and cooling', 'Hot water', 'Washing machine and dryer', 'Fridge and freezer', 'Dishwasher', 'Computers and TV', 'Not measured'];
+  const f = () => new Float32Array(N), made = f(), used = f(), direct = f(), stored = f(), sold = f(), batt = f(), bought = f(), cost = f(), would = f(), soc = f(), dev = DEV.map(f);
+  let level = 3;
+  for (let i = 0; i < N; i++) {
+    const d = Math.floor(i / PER), t = (i % PER + .5) / 6, s = Math.cos(2 * Math.PI * (d - 5) / 365), len = 12 + 2.6 * s, up = 12.9 - len / 2, wd = (d + 4) % 7;
+    const sky = d >= TODAY ? .93 : .3 + .7 * Math.sqrt(rnd(d * 7 + 2)), puff = sky > .85 ? 1 - .06 * rnd(i) : 1 - .5 * rnd(Math.floor(i / 3));
+    const a = (t - up) / len, sun = a > 0 && a < 1 ? Math.pow(Math.sin(Math.PI * a), 1.3) * (4.5 + 1.1 * s) * sky * puff : 0, warm = .5 + .8 * rnd(d * 13);
+    const on = (x, y) => t >= x && t < y, k = [
+      d % 3 === 1 && on(1, 4) ? 3.6 : 0,
+      s > .3 ? (on(14, 21) ? 1.1 * s * warm : 0) : s < -.2 ? (on(6, 9) || on(16, 22) ? 1.5 * -s * warm : 0) : 0,
+      on(11, 13.5) ? 1 - .25 * s : 0,
+      d % 2 && on(10, 11.5) ? 1.3 : 0,
+      .07 + .03 * rnd(Math.floor(i / 4)),
+      rnd(d * 17) > .2 && on(20.5, 21.8) ? .85 : 0,
+      wd < 5 && on(9, 17) ? .16 : on(18, 23) ? .19 : .02,
+      .21 + (on(17, 22) ? .42 + .5 * rnd(Math.floor(i / 2)) : on(6.5, 8.5) ? .38 : 0) + .05 * rnd(i + 3)];
+    let u = 0; k.forEach((v, n) => { dev[n][i] = v / 6; u += v / 6; });
+    const m = sun / 6, home = u - k[0] / 6, now = Math.min(m, u), left = m - now, put = Math.min(left, CAP - level, 4 / 6), need = u - now, take = Math.min(Math.max(0, home - Math.min(m, home)), Math.max(0, level - 1), 4 / 6);
+    level += put - take; const p = price(d, Math.floor(t)) / 100;
+    made[i] = m; used[i] = u; direct[i] = now; stored[i] = put; sold[i] = left - put; batt[i] = take; bought[i] = Math.max(0, need - take); soc[i] = level; cost[i] = bought[i] * p - sold[i] * SELL / 100; would[i] = u * p;
+  }
+  const add = (arr, a, b) => { let s = 0; for (let i = a; i < b; i++) s += arr[i]; return s; };
+  const sum = (a, b) => { const o = { made: add(made, a, b), used: add(used, a, b), direct: add(direct, a, b), stored: add(stored, a, b), sold: add(sold, a, b), batt: add(batt, a, b), bought: add(bought, a, b), cost: add(cost, a, b), would: add(would, a, b) }; o.earned = o.sold * SELL / 100; o.paid = o.cost + o.earned; o.saved = o.would - o.cost; o.own = o.used ? 1 - o.bought / o.used : 0; return o; };
+  const day0 = ui.date.parse('2026-01-01') || new Date(2026, 0, 1);
+  return { DAYS, PER, N, TODAY, NOW, CAP, SELL, DEV, price, carbon, dev, soc, add, sum, date: d => ui.date.addDays(day0, d), at: i => ({ made: made[i] * 6, used: used[i] * 6, direct: direct[i] * 6, stored: stored[i] * 6, sold: sold[i] * 6, batt: batt[i] * 6, bought: bought[i] * 6, soc: soc[i] / CAP }) };
+})();
+const kwh = v => (v >= 1000 ? Math.round(v).toLocaleString('en-AU') : v >= 100 ? Math.round(v) : v.toFixed(1)) + ' kWh', kw = v => v.toFixed(1) + ' kW', pct = v => Math.round(v * 100) + '%', cents = v => v + 'c';
+const clock = h => { h = ((h % 24) + 24) % 24; const m = Math.round(h % 1 * 60), k = Math.floor(h); return !m && k === 0 ? 'midnight' : !m && k === 12 ? 'noon' : (k % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (k < 12 ? ' am' : ' pm'); };
+const T = H.TODAY, HOUR = Math.floor(H.NOW % H.PER / 6), MIN = 10, avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+const WORDS = { cheap: 'Cheap', mid: 'Normal', dear: 'Dear' }, level = (v, all) => { const m = avg(all); return v <= m * .73 ? 'cheap' : v >= m * 1.34 ? 'dear' : 'mid'; };
+const $ = s => document.querySelector(s), R = 200, C = 280; let day = 0, at = null, down = false;
+const pt = (h, r) => { const a = (h - 12) / 24 * 2 * Math.PI; return [C + r * Math.sin(a), C - r * Math.cos(a)]; }, fixed = () => ui.state === 'three-prices', nowH = () => ui.state === 'cheap-now' ? 11 : HOUR;
+const prices = d => [...Array(24)].map((_, h) => fixed() ? h < 7 || h > 21 ? 14 : h > 14 && h < 21 ? 42 : 25 : H.price(T + d, h));
+function runs(d) { const p = prices(d), l = p.map(v => level(v, p)), out = []; l.forEach((x, h) => { const q = out.at(-1); if (q && q.l === x) { q.b = h + 1; q.p.push(p[h]); } else out.push({ l: x, a: h, b: h + 1, p: [p[h]] }); }); return out; }
+const join = a => { const r = a.map(x => ({ ...x })); if (r.length > 1 && r[0].l === r.at(-1).l) { r[0].a = r.at(-1).a - 24; r.pop(); } return r; };
+const short = (a, b) => (a + 24) % 24 < 12 === (b + 24) % 24 < 12 ? `${clock(a).replace(/ .*/, '')} to ${clock(b)}` : `${clock(a)} to ${clock(b)}`;
+const span = r => { const a = Math.min(...r.p), b = Math.max(...r.p); return a === b ? `${a}c` : `${a} to ${b}c`; };
+function draw() {
+  const rs = runs(day), ring = join(rs), t = nowH();
+  document.querySelectorAll('#day button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.value === day));
+  $('#svg').innerHTML = ring.map(r => { const g = r.b - r.a >= 24 ? 0 : .09, [x, y] = pt(r.a + g, R), [u, v] = pt(r.b - g, R); return `<path class="arc is-${r.l}" stroke-width="${r.l === 'cheap' ? 56 : 36}" d="M${x} ${y} A${R} ${R} 0 ${r.b - r.a > 12 ? 1 : 0} 1 ${u} ${v}"/>`; }).join('')
+    + [0, 6, 12, 18].map(h => { const [x, y] = pt(h, 152); return `<text class="tk" x="${x}" y="${y + 5}">${clock(h)}</text>`; }).join('')
+    + ring.filter(r => r.l === 'cheap').map(r => { const [x, y] = pt((r.a + r.b) / 2, 242), q = (x - C) / 242; return `<text class="lab" x="${x}" y="${y + (Math.abs(q) < .5 ? y < C ? -6 : 18 : 5)}" style="text-anchor:${q > .5 ? 'start' : q < -.5 ? 'end' : 'middle'}">${short(r.a, r.b)}</text>`; }).join('') + '<g id="hand"></g>';
+  const a = after(t); $('#say').textContent = day ? cheapDay(1) : a;
+  $('#list').innerHTML = rs.map(r => `<li><button class="is-${r.l}" data-a="${r.a}" data-b="${r.b}"><span>${clock(r.a)} to ${clock(r.b)}</span><span class="ui-num">${span(r)}</span></button></li>`).join(''); mark(at ?? (day ? Math.max(...ring.filter(r => r.l === 'cheap').map(r => [r.b - r.a, r.a]).sort((x, y) => y[0] - x[0])[0].slice(1)) : t));
+}
+function after(t) { const one = runs(0), here = one.find(r => t >= r.a && t < r.b); if (here.l === 'cheap') return `Cheap now, until ${clock(here.b)}`; const nx = one.find(r => r.a > t && r.l === 'cheap'); if (nx) return `Cheap again from ${clock(nx.a)}`; const m = runs(1).find(r => r.l === 'cheap'); return `Cheap again from ${clock(m.a)} tonight`; }
+const cheapDay = d => { const r = runs(d).filter(x => x.l === 'cheap').sort((x, y) => (y.b - y.a) - (x.b - x.a))[0]; return `Cheapest tomorrow from ${clock(r.a)} to ${clock(r.b)}`; };
+function mark(h) {
+  h = (h + 24) % 24; const isNow = !day && h === nowH(), p = prices(day), l = level(p[h], p), e = isNow ? h + (ui.state === 'cheap-now' ? .3 : .17) : h + .5, [x, y] = pt(e, 168), [u, v] = pt(e, 232);
+  $('#hand').innerHTML = `<line class="hand" x1="${x}" y1="${y}" x2="${u}" y2="${v}"/><circle class="knob" cx="${u}" cy="${v}" r="9"/>`;
+  const time = isNow ? 'Now' : `${clock(h)} to ${clock(h + 1)}`; $('#mid').innerHTML = `<span>${time}</span><b>${p[h]}c</b><span class="lv is-${l}">${WORDS[l]}</span>`;
+  document.querySelectorAll('#list button').forEach(b => b.setAttribute('aria-current', h >= +b.dataset.a && h < +b.dataset.b)); $('#dial').setAttribute('aria-valuenow', h); $('#dial').setAttribute('aria-valuetext', `${time}, ${p[h]} cents, ${WORDS[l]}`);
+}
+const go = h => { at = (h + 24) % 24; mark(at); };
+const from = e => { const b = $('#dial').getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2; if (Math.hypot(x, y) > b.width * .2) go(Math.floor(((Math.atan2(x, -y) / 2 / Math.PI * 24) + 12 + 24) % 24)); };
+$('#dial').onpointerdown = e => { if (!e.target.closest('.arc, #hand')) return; down = true; $('#dial').setPointerCapture(e.pointerId); from(e); }; $('#dial').onpointermove = e => { if (down) from(e); }; $('#dial').onpointerup = $('#dial').onpointercancel = () => down = false; // only the ring takes a drag, so a phone still scrolls from its middle
+$('#dial').onkeydown = e => { const n = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key], h = +$('#dial').getAttribute('aria-valuenow'); if (e.key === 'Escape') { at = null; draw(); } if (!n) return; e.preventDefault(); go(h + n); };
+$('#list').onclick = e => { const b = e.target.closest('button'); if (b) go(+b.dataset.a); };
+$('#day').addEventListener('ui:change', e => { day = +e.detail.value; at = null; draw(); });
+document.addEventListener('ui:state', () => { day = ui.state === 'tomorrow' ? 1 : 0; at = null; draw(); });
+</script>
+</body>
+</html>

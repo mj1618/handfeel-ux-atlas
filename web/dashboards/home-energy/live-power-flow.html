@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live power flow</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } [hidden] { display: none !important; }
+main { max-width: 1080px; margin: 0 auto; padding: 40px 32px 48px; display: grid; gap: 32px; } main > * { min-width: 0; }
+.example { font-size: var(--fs-12); color: var(--text-muted); }
+@media (max-width: 860px) { main { padding: 20px 16px 32px; gap: 24px; } }
+.top { display: grid; gap: 4px; text-align: center; } .top h1 { font-size: 28px; line-height: 34px; text-wrap: balance; } .top p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); min-height: 24px; }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; align-items: center; }
+.stage { position: relative; width: 100%; max-width: 640px; margin: 0 auto; aspect-ratio: 640 / 460; } #wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.wire { fill: none; stroke: var(--line); stroke-width: 2; } .flow { fill: none; stroke: var(--_s); stroke-linecap: round; } .run { fill: none; stroke: var(--surface); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1 17; animation: run var(--t, 1s) linear infinite; } .tip { fill: var(--_s); }
+@keyframes run { from { stroke-dashoffset: 18; } to { stroke-dashoffset: 0; } } .is-still .run { animation-play-state: paused; } @media (prefers-reduced-motion: reduce) { .run { animation: none; } }
+.node { position: absolute; width: 23%; min-width: 96px; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid var(--line-press); background: var(--surface); color: var(--text); font: inherit; display: grid; place-content: center; justify-items: center; gap: 2px; cursor: pointer; padding: 0; line-height: 1.25; }
+.node.is-on { border-color: var(--_s); border-width: 3px; } .node:hover { background: color-mix(in oklab, var(--text) 5%, var(--surface)); } .node[aria-pressed=true] { box-shadow: 0 0 0 4px var(--wash-3); } .node:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.node b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; } .node span { font-size: var(--fs-13); color: var(--text-muted); } .node .ui-icon { color: var(--_s); } .node.is-off { border-style: dashed; } .node.is-off .ui-icon { color: var(--bad); }
+.home { --_s: var(--text); } .home b { font-size: var(--fs-24); }
+.side { display: grid; gap: 12px; align-content: start; min-height: 240px; } .side h2 { font-size: var(--fs-16); } .side .ui-dl--rows > div { display: flex; justify-content: space-between; gap: 12px; }
+.back { display: grid; grid-template-columns: auto minmax(0, 1fr) 96px; gap: 16px; align-items: center; max-width: 640px; width: 100%; margin: 0 auto; } .back output { font-variant-numeric: tabular-nums; font-weight: 600; } .back label { font-weight: 500; } .back .ui-btn { justify-self: end; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; } .top h1 { font-size: 24px; line-height: 30px; } .side { min-height: 0; } .node b { font-size: var(--fs-16); } .home b { font-size: var(--fs-20); } .back { grid-template-columns: 1fr auto; } .back input { grid-column: 1 / -1; grid-row: 2; } .back .ui-btn { grid-column: 1 / -1; justify-self: start; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1 id="say"></h1><p id="why"></p></div>
+  <div class="wrap">
+    <div class="stage" id="stage"><svg viewBox="0 0 640 460" aria-hidden="true" id="wires"></svg>
+      <button class="node ui-s4" data-n="solar" style="left:50%;top:16%"></button><button class="node ui-s1" data-n="grid" style="left:14%;top:50%"></button>
+      <button class="node home" data-n="home" style="left:86%;top:50%"></button><button class="node ui-s6" data-n="battery" style="left:50%;top:84%"></button></div>
+    <section class="side" id="side" aria-live="off"></section>
+  </div>
+  <div class="back"><label for="when">Today at <output id="at"></output></label><input class="ui-range" type="range" id="when" min="0" step="1"><button class="ui-btn ui-btn--sm" id="now">Back to now</button></div>
+</main>
+<script>
+// One invented house for all options: 6.6 kW of panels, a 10 kWh battery, prices by the hour. Worked out in steps of 10 minutes for 2026.
+const H = (() => {
+  const rnd = n => { let x = Math.imul(n + 7919, 0x9e3779b1); x ^= x >>> 15; x = Math.imul(x, 0x85ebca77); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae3d); return ((x ^ x >>> 16) >>> 0) / 4294967296; };
+  const DAYS = 363, PER = 144, N = DAYS * PER, TODAY = 361, NOW = TODAY * PER + 97, CAP = 10;
+  const BASE = [19, 17, 15, 14, 15, 18, 26, 31, 27, 19, 12, 9, 8, 8, 9, 13, 22, 38, 46, 44, 36, 29, 25, 22];
+  const CARBON = [610, 600, 595, 590, 600, 610, 560, 430, 300, 210, 160, 130, 120, 125, 150, 220, 340, 510, 640, 680, 670, 650, 635, 620];
+  const price = (d, h) => Math.round(BASE[h] * (.88 + rnd(d * 3) * .24) + (rnd(d * 31 + h) - .5) * 2.4), carbon = (d, h) => Math.round(CARBON[h] * (.92 + rnd(d * 5 + 1) * .16) / 5) * 5, SELL = 5;
+  const DEV = ['Electric car', 'Heating and cooling', 'Hot water', 'Washing machine and dryer', 'Fridge and freezer', 'Dishwasher', 'Computers and TV', 'Not measured'];
+  const f = () => new Float32Array(N), made = f(), used = f(), direct = f(), stored = f(), sold = f(), batt = f(), bought = f(), cost = f(), would = f(), soc = f(), dev = DEV.map(f);
+  let level = 3;
+  for (let i = 0; i < N; i++) {
+    const d = Math.floor(i / PER), t = (i % PER + .5) / 6, s = Math.cos(2 * Math.PI * (d - 5) / 365), len = 12 + 2.6 * s, up = 12.9 - len / 2, wd = (d + 4) % 7;
+    const sky = d >= TODAY ? .93 : .3 + .7 * Math.sqrt(rnd(d * 7 + 2)), puff = sky > .85 ? 1 - .06 * rnd(i) : 1 - .5 * rnd(Math.floor(i / 3));
+    const a = (t - up) / len, sun = a > 0 && a < 1 ? Math.pow(Math.sin(Math.PI * a), 1.3) * (4.5 + 1.1 * s) * sky * puff : 0, warm = .5 + .8 * rnd(d * 13);
+    const on = (x, y) => t >= x && t < y, k = [
+      d % 3 === 1 && on(1, 4) ? 3.6 : 0,
+      s > .3 ? (on(14, 21) ? 1.1 * s * warm : 0) : s < -.2 ? (on(6, 9) || on(16, 22) ? 1.5 * -s * warm : 0) : 0,
+      on(11, 13.5) ? 1 - .25 * s : 0,
+      d % 2 && on(10, 11.5) ? 1.3 : 0,
+      .07 + .03 * rnd(Math.floor(i / 4)),
+      rnd(d * 17) > .2 && on(20.5, 21.8) ? .85 : 0,
+      wd < 5 && on(9, 17) ? .16 : on(18, 23) ? .19 : .02,
+      .21 + (on(17, 22) ? .42 + .5 * rnd(Math.floor(i / 2)) : on(6.5, 8.5) ? .38 : 0) + .05 * rnd(i + 3)];
+    let u = 0; k.forEach((v, n) => { dev[n][i] = v / 6; u += v / 6; });
+    const m = sun / 6, home = u - k[0] / 6, now = Math.min(m, u), left = m - now, put = Math.min(left, CAP - level, 4 / 6), need = u - now, take = Math.min(Math.max(0, home - Math.min(m, home)), Math.max(0, level - 1), 4 / 6);
+    level += put - take; const p = price(d, Math.floor(t)) / 100;
+    made[i] = m; used[i] = u; direct[i] = now; stored[i] = put; sold[i] = left - put; batt[i] = take; bought[i] = Math.max(0, need - take); soc[i] = level; cost[i] = bought[i] * p - sold[i] * SELL / 100; would[i] = u * p;
+  }
+  const add = (arr, a, b) => { let s = 0; for (let i = a; i < b; i++) s += arr[i]; return s; };
+  const sum = (a, b) => { const o = { made: add(made, a, b), used: add(used, a, b), direct: add(direct, a, b), stored: add(stored, a, b), sold: add(sold, a, b), batt: add(batt, a, b), bought: add(bought, a, b), cost: add(cost, a, b), would: add(would, a, b) }; o.earned = o.sold * SELL / 100; o.paid = o.cost + o.earned; o.saved = o.would - o.cost; o.own = o.used ? 1 - o.bought / o.used : 0; return o; };
+  const day0 = ui.date.parse('2026-01-01') || new Date(2026, 0, 1);
+  return { DAYS, PER, N, TODAY, NOW, CAP, SELL, DEV, price, carbon, dev, soc, add, sum, date: d => ui.date.addDays(day0, d), at: i => ({ made: made[i] * 6, used: used[i] * 6, direct: direct[i] * 6, stored: stored[i] * 6, sold: sold[i] * 6, batt: batt[i] * 6, bought: bought[i] * 6, soc: soc[i] / CAP }) };
+})();
+const kwh = v => (v >= 1000 ? Math.round(v).toLocaleString('en-AU') : v >= 100 ? Math.round(v) : v.toFixed(1)) + ' kWh', kw = v => v.toFixed(1) + ' kW', pct = v => Math.round(v * 100) + '%', cents = v => v + 'c';
+const clock = h => { h = ((h % 24) + 24) % 24; const m = Math.round(h % 1 * 60), k = Math.floor(h); return !m && k === 0 ? 'midnight' : !m && k === 12 ? 'noon' : (k % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (k < 12 ? ' am' : ' pm'); };
+const $ = s => document.querySelector(s), start = H.TODAY * H.PER, last = H.NOW - start;
+let i = last, pick = 'home', wob = 1; const st = () => ui.state;
+const P = { sh: ['M350 118 C 370 190, 420 230, 490 230', 4], sb: ['M320 124 L 320 336', 4], sg: ['M290 118 C 270 190, 220 230, 150 230', 4], bh: ['M350 342 C 370 270, 420 230, 490 230', 6], gh: ['M150 230 L 490 230', 1] };
+const MID = { sh: [396, 205, 38], sb: [320, 262, 90], sg: [244, 205, 142], bh: [396, 255, -38], gh: [410, 230, 0] };
+function read() { const o = H.at(start + i); o.bh = o.batt; o.gh = o.bought;
+  if (i === last && st() === 'default') { const extra = o.used * (wob - 1); o.used += extra; o.direct += extra; o.sold -= extra; }
+  if (st() === 'outage') { o.sold = 0; o.gh = 0; o.made = o.direct = .4; o.bh = o.used - .4; o.soc = .72; }
+  return { ...o, sh: o.direct, sb: o.stored, sg: o.sold }; }
+const icon = { solar: 'sun', grid: 'plug', home: 'home', battery: 'bolt' }, on = v => v >= .05;
+function draw() {
+  const o = read(), out = st() === 'outage', old = st() === 'offline', live = i === last, was = live && !old, net = o.gh - o.sg, b = o.sb - o.bh, h = i / 6;
+  $('#wires').innerHTML = Object.entries(P).map(([k, [d, c]]) => { const v = o[k], w = 6 + Math.min(4, v) * 1.6; if (!on(v)) return `<path class="wire" d="${d}" ${out && k[0] === 'g' ? 'stroke-dasharray="3 6"' : ''}/>`;
+    const [x, y, r] = MID[k]; return `<g class="ui-s${c}"><path class="flow" d="${d}" stroke-width="${w}"/><path class="run" d="${d}" style="--t:${(2.2 / Math.max(.6, Math.min(4, v))).toFixed(2)}s"/><path class="tip" d="M-12 -14 L14 0 L-12 14 Z" transform="translate(${x} ${y}) rotate(${r})"/></g>`; }).join('');
+  $('#stage').classList.toggle('is-still', old || !live);
+  const T = { solar: [on(o.made) ? kw(o.made) : '0 kW', 'Solar', on(o.made)], home: [kw(o.used), 'Home', true], grid: out ? ['No power', 'Grid', false] : [on(Math.abs(net)) ? kw(Math.abs(net)) : '0 kW', on(o.sg) ? 'Selling' : on(o.gh) ? 'Buying' : 'Grid', on(Math.abs(net))], battery: [pct(o.soc), on(b) ? 'Charging' : on(-b) ? 'In use' : o.soc > .98 ? 'Full' : o.soc < .12 ? 'Empty' : 'Battery', on(Math.abs(b))] };
+  document.querySelectorAll('.node').forEach(n => { const [v, w, act] = T[n.dataset.n], k = n.dataset.n; n.classList.toggle('is-on', !!act); n.classList.toggle('is-off', out && k === 'grid'); n.setAttribute('aria-pressed', pick === k); const html = `${ui.icon(icon[k])}<b>${v}</b><span>${w}</span>`; if (n.dataset.h !== html) { n.innerHTML = html; n.dataset.h = html; n.setAttribute('aria-label', `${k === 'grid' ? 'Grid, ' : k === 'battery' ? 'Battery, ' : ''}${w}, ${v}`); } });
+  const own = 1 - o.gh / o.used, left = (o.soc - .1) * H.CAP / Math.max(.2, o.bh), tense = live && !old ? 'runs' : 'ran';
+  $('#say').textContent = out ? 'No power from the grid. Your battery has taken over' : old ? 'No reading for 14 minutes' : own < .05 ? `Your home ${tense} on power from the grid` : own < .95 ? `${pct(own)} of your power ${live ? 'is' : 'was'} your own` : on(o.bh) && o.sh < o.bh ? `Your home ${tense} on the battery` : `Your home ${tense} on its own sun`;
+  $('#why').textContent = out ? `At this rate it lasts about ${Math.floor(left)} hours, until ${clock(Math.floor(H.NOW % H.PER / 6 + left))}.` : old ? 'This is how it was at 3:56 pm. Is the inverter online?' : on(o.sg) ? `${kw(o.sg)} ${live ? 'is' : 'was'} left over and sold to the grid.` : on(o.sb) ? `${kw(o.sb)} ${live ? 'goes' : 'went'} into the battery.` : on(o.bh) ? (live ? `Enough for about ${Math.floor(left)} more hours at this rate.` : `The battery was at ${pct(o.soc)}.`) : on(H.dev[0][start + i]) ? `The car was charging, at ${H.price(H.TODAY, Math.floor(h))}c per kWh.` : `It cost ${H.price(H.TODAY, Math.floor(h))}c per kWh.`;
+  $('#at').textContent = clock(Math.floor(h) + (i % 6) / 6 + (live ? 0 : 0)); $('#now').style.visibility = live ? 'hidden' : 'visible'; $('#when').setAttribute('aria-valuetext', $('#at').textContent); side(o);
+}
+function side(o) {
+  const a = start, z = start + i, s = H.sum(a, z), row = (k, v) => `<div><dt>${k}</dt><dd class="ui-num">${v}</dd></div>`, big = H.DEV.map((n, k) => [n, H.dev[k][start + i] * 6]).filter(x => x[1] >= .05).sort((x, y) => y[1] - x[1]).slice(0, 4);
+  const X = { home: ['What is using it', big.map(([n, v]) => row(n, kw(v))).join('')], solar: ['Solar today', row('Made', kwh(s.made)) + row('Used at once', kwh(s.direct)) + row('Into the battery', kwh(s.stored)) + row('Sold', kwh(s.sold))], grid: ['Grid today', row('Bought', kwh(s.bought)) + row('Paid', ui.money(s.paid)) + row('Sold', kwh(s.sold)) + row('Earned', ui.money(s.earned))], battery: ['Battery', row('In it now', kwh(o.soc * H.CAP)) + row('Kept for power cuts', kwh(1)) + row('Charged today', kwh(s.stored)) + row('Used today', kwh(s.batt))] }[pick];
+  const html = `<h2>${X[0]}</h2><dl class="ui-dl ui-dl--rows">${X[1]}</dl>`; if ($('#side').dataset.h !== html) { $('#side').innerHTML = html; $('#side').dataset.h = html; }
+}
+$('#stage').onclick = e => { const n = e.target.closest('.node'); if (n) { pick = n.dataset.n; draw(); } };
+$('#when').max = last; const go = v => { i = v; $('#when').value = v; draw(); };
+$('#when').oninput = e => { if (st() !== 'default' && st() !== 'evening' && st() !== 'night') ui.setState('default'); i = +e.target.value; draw(); };
+$('#now').onclick = () => { if (st() !== 'default') ui.setState('default'); go(last); $('#when').focus(); };
+document.addEventListener('ui:state', () => go(st() === 'night' ? 14 : st() === 'morning' ? 51 : last));
+setInterval(() => { if (document.hidden || st() !== 'default' || i !== last) return; wob = .96 + Math.random() * .08; draw(); }, 4000);
+</script>
+</body>
+</html>

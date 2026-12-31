@@ -87,6 +87,7 @@ The panel comes first, with the field at full width. Each input is a block: name
 - [Compare two scenarios](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/scenario-comparison.md): Keep one case, change something in the other, and read the difference between them.
 - Alternative to [Rent or buy: the break-even year](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/year-where-it-turns.md): Two costs run over the years. The answer is the year in which their lines cross.
 - Alternative to [Funding round calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/startup-fundraising/funding-round-calculator.md) in Start-up fundraising and investor updates: Type what you raise and at what value, and see who owns how much after it.
+- Alternative to [Ways to close the retirement gap](https://mj1618.github.io/handfeel-ux-atlas/index/types/retirement-planning/close-the-gap.md) in Pension and retirement forecasts: Says how many years are missing and which single change is enough. Mix several if you like.
 
 ## Tested by agents, not by people
 

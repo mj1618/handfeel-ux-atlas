@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snippet with versions and comments</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.page { max-width: 1000px; margin: 0 auto; padding: var(--sp-8) var(--sp-6) var(--sp-16); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-3); } .top > div:first-child { flex: 1 1 300px; min-width: 0; } h1 { margin: 0 0 4px; font-size: var(--fs-24); line-height: var(--lh-24); } .by { margin: 0; color: var(--text-muted); }
+.file { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .file + .file { margin-top: var(--sp-5); } .file header { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px 0 14px; border-bottom: 1px solid var(--line); background: var(--bg); } .file h2 { flex: 1; min-width: 0; margin: 0; font: var(--fw-medium) 13px/20px var(--font-mono); overflow-wrap: anywhere; }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+.code { padding: 8px 0; font: 13px/22px var(--font-mono); overflow-x: auto; } .code code { font: inherit; padding: 0; background: none; }
+.ln { display: grid; grid-template-columns: 48px minmax(max-content, 1fr); } .ln > code { padding-right: 20px; white-space: pre; }
+.no { width: 100%; padding: 0 12px 0 0; border: 0; background: none; color: var(--text-muted); font: 12px/22px var(--font-mono); text-align: right; user-select: none; } button.no { cursor: pointer; } button.no:hover { color: var(--accent); text-decoration: underline; } button.no:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+.code { overflow: visible; } .code, .no { line-height: 24px; } .scroll { overflow-x: auto; } .ln { position: relative; } .ln:hover, .ln:focus-within { background: var(--wash-1); }
+.ln .say { position: absolute; left: 2px; top: 1px; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 4px; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); opacity: 0; cursor: pointer; } .ln:hover .say, .say:focus-visible { opacity: 1; } .say .ui-icon { width: 14px; height: 14px; }
+.talk { max-width: 640px; margin: 6px 16px 10px 48px; padding: 12px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); font: var(--fs-14)/var(--lh-14) var(--font-ui); white-space: normal; display: grid; gap: 10px; } .talk .ui-comment { margin: 0; } .talk form { display: grid; gap: 8px; } .talk .ui-textarea { min-height: 64px; } .was { margin: 0; font-size: var(--fs-13); color: var(--text-muted); }
+.vers { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--sp-6); align-items: start; } .vers .ui-list__row { align-items: flex-start; } .chg { font: 12px/18px var(--font-mono); white-space: nowrap; } .chg i { font-style: normal; color: var(--good); } .chg s { text-decoration: none; color: var(--bad); }
+.df .ln { grid-template-columns: 40px 20px minmax(max-content, 1fr); } .df .ln:hover { background: none; } .df .is-add, .df .is-add:hover { background: color-mix(in oklab, var(--good) 14%, transparent); } .df .is-del, .df .is-del:hover { background: color-mix(in oklab, var(--bad) 12%, transparent); } .df .sign { text-align: center; color: var(--text-muted); }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+.ed { --lh: 22px; --fz: 13px; position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); min-width: 0; background: var(--surface); }
+.nums { padding: 12px 10px 12px 0; text-align: right; color: var(--text-muted); font: 12px/var(--lh) var(--font-mono); user-select: none; } .nums span { display: block; } .nums .is-bad { color: var(--bad); font-weight: var(--fw-strong); }
+.pane { min-width: 0; overflow-x: auto; overflow-y: hidden; } .grow { position: relative; min-width: 100%; width: max-content; min-height: 100%; }
+.grow pre, .grow textarea { box-sizing: border-box; margin: 0; padding: 12px 24px 12px 0; border: 0; font: var(--fz)/var(--lh) var(--font-mono); letter-spacing: 0; white-space: pre; tab-size: 2; } .grow pre { min-height: 100%; pointer-events: none; } .grow pre code { font: inherit; padding: 0; background: none; }
+.grow textarea { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; overflow: hidden; background: none; color: transparent; caret-color: var(--text); outline: 0; } .grow textarea::selection { background: color-mix(in oklab, var(--accent) 28%, transparent); }
+.under { position: absolute; inset: 12px 0 auto 0; } .ed:has(textarea:focus-visible) { box-shadow: inset 0 0 0 2px var(--accent); }
+@media (max-width: 640px) { .ed { --lh: 25px; --fz: 16px; grid-template-columns: 34px minmax(0, 1fr); } .nums { padding-right: 8px; } }
+.savebox { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: end; padding: 14px; border-top: 1px solid var(--line); }
+@media (max-width: 860px) { .vers { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } }
+@media (max-width: 640px) { .page { padding: var(--sp-5) var(--sp-4) var(--sp-12); } .code .ln { grid-template-columns: 44px minmax(max-content, 1fr); } .code, .no { line-height: 30px; } .ln .say { display: none; } .talk { margin: 6px 10px 10px; position: sticky; left: 10px; width: calc(100vw - 54px); } .df .ln { grid-template-columns: 34px 16px minmax(max-content, 1fr); } .savebox { grid-template-columns: 1fr 1fr; } .savebox .ui-field { grid-column: 1 / -1; } .top > .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><div><h1>Shipping price by weight</h1><p class="by" id="by"></p></div>
+    <button class="ui-btn ui-btn--lg" id="fork"><i data-ui-icon="copy"></i>Make my own copy</button><button class="ui-btn ui-btn--lg" id="edit"><i data-ui-icon="edit"></i>Edit</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="link"><i data-ui-icon="link"></i>Copy link</button></header>
+  <div class="ui-tabs" role="tablist" aria-label="Snippet"><button class="ui-tab" role="tab" id="tab-code" aria-controls="p-code">Code</button><button class="ui-tab" role="tab" id="tab-vers" aria-controls="p-vers">Versions <span class="ui-tab__n" id="nv"></span></button></div>
+  <div id="p-code"></div>
+  <div id="p-vers" hidden><div class="vers"><div class="ui-card"><ul class="ui-list" id="vlist"></ul></div><div id="diff"></div></div></div>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const WORDS = { js: 'import export from const let async await new return if else for of while function throw try catch null true false', sql: 'select from where and or order by group limit join left on as insert into values update set create index desc asc count sum in is null concurrently' };
+/** Colours for code: words of the language, strings and comments. Nothing else. */
+function paint(code, lang = 'js') {
+  const re = new RegExp(`(${lang === 'sql' ? '--' : '//'}[^\\n]*)|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`]*\`)|(?<![\\w$.])(${WORDS[lang].split(' ').join('|')})(?![\\w:])`, lang === 'sql' ? 'gi' : 'g');
+  let out = '', at = 0;
+  for (const m of code.matchAll(re)) { out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; }
+  return out + ui.escape(code.slice(at));
+}
+/** Copies text and says honestly whether it worked. */
+async function toClipboard(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* try the old way */ }
+  const back = document.activeElement, t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;top:0;left:-99px'; document.body.append(t); t.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* not allowed */ } t.remove(); back?.focus({ preventScroll: true }); return ok;
+}
+async function copy(button, text, said = 'Copied') {
+  if (!await toClipboard(text)) return ui.toast('Your browser did not allow copying. Mark the text and copy it yourself.', { kind: 'warn' });
+  clearTimeout(button.timer); button.was ??= button.innerHTML; button.style.minWidth = `${button.offsetWidth}px`; button.innerHTML = `${ui.icon('check', 'sm')}Copied`; ui.say(said);
+  button.timer = setTimeout(() => { button.innerHTML = button.was; button.was = null; }, 2000);
+}
+/** A code field: a real textarea on top of its coloured copy, so typing, undo and marking stay the browser's own. */
+function editor(host, value, { label = 'Code', lang = 'js', onInput } = {}) {
+  host.classList.add('ed');
+  host.innerHTML = `<div class="nums" aria-hidden="true"></div><div class="pane"><div class="grow"><div class="under" aria-hidden="true"></div><pre aria-hidden="true"><code></code></pre><textarea aria-label="${label}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div>`;
+  const box = $('textarea', host), nums = $('.nums', host), pane = $('.pane', host), pic = $('pre code', host); box.value = value;
+  const draw = () => { pic.innerHTML = `${paint(box.value, lang)}\n`; const n = box.value.split('\n').length; if (nums.children.length !== n) nums.innerHTML = Array.from({ length: n }, (_, i) => `<span>${i + 1}</span>`).join(''); };
+  const lh = () => parseFloat(getComputedStyle(box).lineHeight), cw = () => { const c = editor.c ??= document.createElement('canvas').getContext('2d'); c.font = getComputedStyle(box).font; return c.measureText('0'.repeat(50)).width / 50; };
+  box.addEventListener('input', (e) => { draw(); onInput?.(e); });
+  box.addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.shiftKey || e.isComposing || ui.isKey(e, 'mod+enter')) return; const line = box.value.slice(0, box.selectionStart).split('\n').at(-1), pad = line.match(/^\s*/)[0] + (/[{[(]\s*$/.test(line) ? '  ' : ''); if (pad) { e.preventDefault(); document.execCommand('insertText', false, `\n${pad}`); } });
+  document.addEventListener('selectionchange', () => { if (document.activeElement !== box) return; const x = box.value.slice(0, box.selectionEnd).split('\n').at(-1).length * cw(); if (x > pane.scrollLeft + pane.clientWidth - 40) pane.scrollLeft = x - pane.clientWidth + 60; else if (x < pane.scrollLeft) pane.scrollLeft = Math.max(0, x - 40); });
+  draw(); return { box, draw, lh, cw, pane, under: $('.under', host), bad: (n) => $$('span', nums).forEach((s, i) => s.classList.toggle('is-bad', i + 1 === n)) };
+}
+const SHIP = `// What the customer pays for shipping, in dollars
+const STEPS = [
+  { upTo: 500, price: 8.5 },
+  { upTo: 3000, price: 12.9 },
+  { upTo: 22000, price: 24 },
+];
+
+export function shippingPrice(grams, total) {
+  if (total >= 150) return 0; // free from $150
+  const step = STEPS.find((s) => grams <= s.upTo);
+  if (!step) throw new Error("Too heavy for the post");
+  return step.price;
+}`;
+const V1 = SHIP.replace(' // free from $150', '').replace('>= 150', '>= 100').replace('  if (!step) throw new Error("Too heavy for the post");\n', ''), V2 = V1.replace('  return step.price;', '  if (!step) throw new Error("Too heavy for the post");\n  return step.price;'), V3 = V2.replace('>= 100) return 0;', '>= 150) return 0; // free from $150');
+const TEST = `import { shippingPrice } from "./shipping.js";
+
+test("a small parcel", () => {
+  expect(shippingPrice(480, 60)).toBe(8.5);
+});
+test("free from $150", () => {
+  expect(shippingPrice(480, 150)).toBe(0);
+});`;
+let versions, talks, showing, editing = null, draft = null;
+const me = { who: 'Imogen Kerr', av: 'IK', c: 1 }, malik = { who: 'Malik Osei', av: 'MO', c: 2 }, priya = { who: 'Priya Raghunathan', av: 'PR', c: 5 }, now = () => versions.at(-1);
+const said = (p, when, text) => `<div class="ui-comment"><span class="ui-avatar ui-avatar--sm ui-avatar--${p.c}">${p.av}</span><div class="ui-comment__head"><b>${p.who}</b><time>${when}</time></div><p class="ui-comment__body">${ui.escape(text)}</p></div>`;
+/* A comment holds on to the text of its line, so it moves with it, and says so when the line has changed. */
+const place = (t) => { const ls = now().code.split('\n'), at = ls.indexOf(t.line); return at >= 0 ? { at, same: true } : { at: Math.min(t.n - 1, ls.length - 1), same: false }; };
+function thread(t, i) { const p = place(t); return `<div class="talk" data-t="${i}">${p.same ? '' : `<p class="was">The line has changed since. It was: <code>${ui.escape(t.line.trim())}</code></p>`}${t.items.map((x) => said(x.p, x.when, x.text)).join('')}${t.open ? form(i, t.items.length ? 'Reply' : 'Comment') : `<div class="ui-row"><button class="ui-btn ui-btn--sm" data-reply="${i}">Reply</button></div>`}</div>`; }
+const form = (i, word) => `<form data-form="${i}"><textarea class="ui-textarea" aria-label="${word}" placeholder="${word === 'Reply' ? 'Write a reply' : 'What about this line?'}"></textarea><div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--sm">${word}</button><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-cancel="${i}">Cancel</button></div></form>`;
+function file(name, code, withTalk) {
+  return `<section class="file" aria-label="${name}"><header><h2>${name}</h2><button class="ui-btn ui-btn--ghost ui-btn--sm" data-copy="${name}"><i data-ui-icon="copy sm"></i>Copy</button></header><div class="scroll" tabindex="0" role="region" aria-label="Code of ${name}"><div class="code">${paint(code).split('\n').map((l, i) => `<div class="ln">${withTalk ? `<button class="say" data-say="${i}" tabindex="-1" aria-hidden="true">${ui.icon('plus', 'sm')}</button><button class="no" data-say="${i}" aria-label="Comment on line ${i + 1}">${i + 1}</button>` : `<span class="no">${i + 1}</span>`}<code>${l || ' '}</code></div>${withTalk ? talks.map((t, k) => [t, k]).filter(([t]) => place(t).at === i).map(([t, k]) => thread(t, k)).join('') : ''}`).join('')}</div></div></section>`;
+}
+function draw() {
+  const n = versions.length; $('#nv').textContent = n; $('#by').textContent = `By Malik Osei. ${n > 1 ? `Version ${n}, ${now().when}` : now().when}`; $('#edit').disabled = !!editing;
+  if (editing) return;
+  $('#p-code').innerHTML = file('shipping.js', now().code, true) + file('shipping.test.js', TEST); ui.enhance?.($('#p-code'));
+}
+function edit() {
+  editing = true; $('#edit').disabled = true;
+  $('#p-code').innerHTML = `<section class="file" aria-label="Edit shipping.js"><header><h2>shipping.js</h2></header><div id="ed"></div><form class="savebox" id="save"><div class="ui-field"><label class="ui-label" for="note">What did you change? <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="note" placeholder="Such as: price for heavy parcels" autocomplete="off"></div><button class="ui-btn ui-btn--lg" type="button" id="drop">Cancel</button><button class="ui-btn ui-btn--primary ui-btn--lg">Save as version ${versions.length + 1}</button></form></section>`;
+  const ed = editor($('#ed'), draft ?? now().code, { label: 'Code of shipping.js' }); ed.box.focus(); ed.box.setSelectionRange(0, 0);
+  $('#drop').onclick = () => { const kept = ed.box.value; editing = null; draft = null; draw(); $('#edit').focus(); if (kept !== now().code) ui.toast('Your changes are gone', { action: 'Bring them back', onAction() { draft = kept; edit(); } }); };
+  $('#save').onsubmit = (e) => { e.preventDefault(); const code = ed.box.value; if (code === now().code) return ui.toast('Nothing has changed yet'); add(code, $('#note').value.trim() || 'Changed shipping.js'); };
+}
+function add(code, note) { editing = null; draft = null; versions.push({ p: me, when: 'today, just now', note, code }); showing = versions.length - 1; draw(); vers(); ui.toast(`Saved as version ${versions.length}. The link stays the same.`, { kind: 'good', action: 'See what changed', onAction: () => $('#tab-vers').click() }); }
+/** Lines that stay, go and come, by the longest common run. */
+function compare(a, b) { const x = a ? a.split('\n') : [], y = b.split('\n'), g = Array.from({ length: x.length + 1 }, () => new Uint16Array(y.length + 1)); for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) g[i][j] = x[i] === y[j] ? g[i + 1][j + 1] + 1 : Math.max(g[i + 1][j], g[i][j + 1]); const out = []; let i = 0, j = 0; while (i < x.length || j < y.length) { if (i < x.length && j < y.length && x[i] === y[j]) out.push([' ', x[i++], ++j]); else if (i < x.length && (j >= y.length || g[i + 1][j] >= g[i][j + 1])) out.push(['-', x[i++], '']); else out.push(['+', y[j++], j]); } return out; }
+function vers() {
+  $('#vlist').innerHTML = versions.map((v, i) => { const d = compare(versions[i - 1]?.code, v.code), plus = d.filter((l) => l[0] === '+').length, less = d.filter((l) => l[0] === '-').length; return `<li><button class="ui-list__row" data-v="${i}" ${i === showing ? 'aria-current="true"' : ''}><span class="ui-two ui-two--wrap"><span>${ui.escape(v.note)}</span><small>Version ${i + 1}, ${v.p.who}, ${v.when}</small></span><span class="ui-list__end chg"><i>+${plus}</i> <s>−${less}</s></span></button></li>`; }).reverse().join('');
+  const v = versions[showing], last = showing === versions.length - 1;
+  $('#diff').innerHTML = `<section class="file" aria-label="Changes in version ${showing + 1}"><header><h2>${showing ? `Version ${showing} to ${showing + 1}` : 'First version'}</h2>${last ? '' : `<button class="ui-btn ui-btn--sm" id="back">Go back to version ${showing + 1}</button>`}</header><div class="scroll" tabindex="0" role="region" aria-label="Changed lines"><div class="code df">${compare(versions[showing - 1]?.code, v.code).map(([k, l, n]) => `<div class="ln ${showing && k === '+' ? 'is-add' : k === '-' ? 'is-del' : ''}"><span class="no">${n}</span><span class="sign">${!showing || k === ' ' ? '' : k === '+' ? '+<span class="ui-sr">Added</span>' : '−<span class="ui-sr">Removed</span>'}</span><code>${paint(l) || ' '}</code></div>`).join('')}</div></div></section>`;
+  if (!last) $('#back').onclick = () => { const n = showing + 1; add(v.code, `Back to version ${n}`); };
+}
+$('#vlist').onclick = (e) => { const b = e.target.closest('[data-v]'); if (!b) return; showing = +b.dataset.v; vers(); $(`[data-v="${showing}"]`).focus(); };
+$('#p-code').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.copy) return copy(b, d.copy === 'shipping.js' ? now().code : TEST);
+  if (d.say) { const n = +d.say, line = now().code.split('\n')[n]; let k = talks.findIndex((t) => place(t).at === n); if (k < 0) { if (!line.trim()) return ui.toast('Press a line with code on it'); k = talks.push({ n: n + 1, line, items: [] }) - 1; } talks[k].open = true; draw(); $(`[data-form="${k}"] textarea`).focus(); }
+  if (d.reply) { talks[d.reply].open = true; draw(); $(`[data-form="${d.reply}"] textarea`).focus(); }
+  if (d.cancel) { const t = talks[d.cancel], n = place(t).at; t.open = false; if (!t.items.length) talks.splice(d.cancel, 1); draw(); $(`.no[data-say="${n}"]`)?.focus(); }
+});
+$('#p-code').addEventListener('submit', (e) => { const i = e.target.dataset.form; if (i === undefined) return; e.preventDefault(); const text = $('textarea', e.target).value.trim(); if (!text) return $('textarea', e.target).focus(); talks[i].items.push({ p: me, when: 'just now', text }); talks[i].open = false; draw(); $(`[data-reply="${i}"]`).focus(); ui.say('Comment added. Malik gets a message.'); });
+$('#edit').onclick = () => { $('#tab-code').click(); edit(); };
+$('#link').onclick = (e) => copy(e.currentTarget, 'https://code.harrowstreet.example/s/7kq2', 'Link copied. It always opens the newest version.');
+$('#fork').onclick = () => ui.toast('Your copy is ready. Malik’s stays as it is.', { kind: 'good', action: 'Open it', onAction: () => ui.toast('This would open your copy') });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; editing = null; draft = null;
+  versions = [{ p: malik, when: '14 December', note: 'First version', code: V1 }, { p: malik, when: '16 December', note: 'Say so when a parcel is too heavy', code: V2 }, { p: priya, when: '21 December', note: 'Free shipping starts at $150', code: V3 }];
+  talks = s === 'one-version' ? [] : [{ n: 10, line: '  const step = STEPS.find((s) => grams <= s.upTo);', items: [{ p: priya, when: '21 December', text: 'Does the weight include the box? Ours weigh about 120 g.' }, { p: malik, when: '22 December', text: 'Not yet. The shop sends the weight of the products only.' }] }];
+  if (s === 'one-version') versions = [versions[2]].map((v) => ({ ...v, p: malik, note: 'First version' }));
+  if (s === 'line-changed') versions.push({ p: malik, when: 'today, 9:12 am', note: 'Add the weight of the box', code: V3.replace('grams <= s.upTo', 'grams + BOX <= s.upTo').replace('const STEPS', 'const BOX = 120;\nconst STEPS') });
+  showing = versions.length - 1; draw(); vers(); if (s === 'editing') edit(); if (s === 'versions') queueMicrotask(() => $('#tab-vers').click());
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chance of success as 100 dots</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; } .ans { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.022em; text-wrap: balance; } .lead { margin-top: 6px; max-width: 64ch; } .what { margin-bottom: 4px; }
+.sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--sp-5) var(--sp-10); } .setlab { display: flex; justify-content: space-between; gap: var(--sp-3); } .setlab output { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .foot p { flex: 1 1 200px; min-width: 0; } .foot p:empty { display: none; } .foot p:last-child { flex-basis: 100%; }
+@media (max-width: 640px) { .page { gap: var(--sp-5); } .ans { font-size: 26px; line-height: 32px; } .sets { gap: var(--sp-2); } }
+.page { max-width: 960px; } .top { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: var(--sp-10); align-items: center; } .dots { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; } .dots i { position: relative; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--primary); background: var(--primary); transition: background var(--dur-2), border-color var(--dur-2); } .dots i.late { border-color: var(--bad); background: linear-gradient(to top, var(--bad) 50%, var(--surface) 50%); } .dots i.early { border-color: var(--bad); background: var(--surface); } .dots i.new { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
+.ans { font-size: 40px; line-height: 46px; } .kinds { list-style: none; margin: var(--sp-5) 0 0; padding: 0; display: grid; gap: var(--sp-2); } .kinds li { display: grid; grid-template-columns: 16px 28px minmax(0, 1fr); gap: var(--sp-2); align-items: center; } .kinds b { text-align: right; font-variant-numeric: tabular-nums; } .kinds i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--primary); background: var(--primary); } .kinds .late { border-color: var(--bad); background: linear-gradient(to top, var(--bad) 50%, var(--surface) 50%); } .kinds .early { border-color: var(--bad); background: var(--surface); } .diff { min-height: 24px; margin-top: var(--sp-3); }
+@media (max-width: 700px) { .top { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .dots { gap: 6px; max-width: 290px; } .ans { font-size: 26px; line-height: 32px; } .top header { order: -1; } .kinds { margin-top: var(--sp-3); gap: 2px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+<div class="top"><div class="dots" id="dots" role="img"></div>
+<header><p class="ui-muted what">Will my money last?</p><h1 class="ans" id="ans" aria-live="polite"></h1><p class="diff" id="diff"></p><ul class="kinds" id="kinds"></ul></header></div>
+<div class="ui-row ui-row--wrap"><span id="ul">Has to last until</span><span class="ui-segment" role="group" aria-labelledby="ul" id="until"><button aria-pressed="false" data-value="85">85</button><button aria-pressed="false" data-value="90">90</button><button aria-pressed="true" data-value="95">95</button></span></div>
+<div class="sets" id="sets"></div>
+<div class="foot"><button class="ui-btn ui-btn--primary" id="save" hidden>Save this plan</button><button class="ui-btn" id="undo" hidden>Undo changes</button><p class="ui-small ui-muted" id="was"></p><p class="ui-small ui-muted">Example figures in today's money, not financial advice.</p></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const m = n => ui.money(Math.round(n)).replace(/\.00$/, ''), big = n => m(Math.round(n / 1000) * 1000), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+/* the plan: money per month, in today's money; growth is after inflation */
+const PLAN = { age: 46, pot: 120000, pay: 750, stop: 63, spend: 4200, state: 1900, stateAge: 67, work: 600, workAge: 65, up: .04, down: .03, until: 95 };
+/* one future, year by year: what is left, what comes in, what is missing */
+function run(p, opt = {}) {
+  let pot = p.pot, out = null; const rows = [], ev = opt.events || [];
+  for (let a = p.age; a <= 100; a++) {
+    const r = opt.growth ? opt.growth(a) : a < p.stop ? p.up : p.down, extra = ev.reduce((s, e) => s + (e.once ? (e.age === a ? e.amt : 0) : a >= e.age && a < e.age + e.years ? e.amt * 12 : 0), 0);
+    const row = { age: a, pot, working: a < p.stop, state: a >= p.stateAge ? p.state : 0, work: a >= p.workAge ? p.work : 0, draw: 0, short: 0 };
+    if (row.working) { pot = pot * (1 + r) + p.pay * 12 + extra; if (pot < 0) { row.short = -pot / 12; pot = 0; } }
+    else { const fixed = row.state + row.work, want = (p.spend - fixed) * 12 - extra, take = Math.min(want, pot); row.draw = clamp(take / 12, 0, p.spend); row.short = Math.max(0, (want - take) / 12); pot = Math.max(0, pot - take) * (1 + r); }
+    if (row.short > 1 && out === null) out = a; rows.push(row);
+  }
+  return { rows, out, lasts: out === null || out > p.until, at: a => rows[a - p.age] };
+}
+/* the smallest or largest value of one setting with which the money lasts */
+function solve(p, key, lo, hi, step, up, opt) { const list = []; for (let v = lo; v <= hi + 1e-9; v += step) list.push(v); if (!up) list.reverse(); return list.find(v => run({ ...p, [key]: v }, opt).lasts); }
+/* 1,000 futures with the same dice each time, so only the plan changes them. 100 of them stand for all: every tenth, worst to best */
+const DICE = (() => { let s = 20261228; const u = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296, z = () => Math.sqrt(-2 * Math.log(u() || .5)) * Math.cos(6.283185 * u()); return Array.from({ length: 1000 }, () => Array.from({ length: 55 }, z)); })();
+function futures(p) { const all = DICE.map(d => run(p, { growth: a => (a < p.stop ? p.up : p.down) + .01 + .11 * d[a - p.age] })); all.sort((a, b) => (a.out || 200) - (b.out || 200) || a.rows[p.until - p.age].pot - b.rows[p.until - p.age].pot); return all.filter((_, i) => i % 10 === 5); }
+/* sliders for the plan: one row each, the value in the label */
+const SET = { stop: ['Stop work at', 60, 70, 1, v => v], pay: ['Pay in a month', 0, 2500, 50, m], spend: ['Spend a month', 2500, 6000, 50, m] };
+let saved = { ...PLAN }, plan = { ...PLAN };
+function controls(host, keys, live) {
+  host.innerHTML = keys.map(k => `<div class="ui-field"><label class="ui-label setlab" for="s-${k}"><span>${SET[k][0]}</span><output id="o-${k}"></output></label><input class="ui-range" type="range" id="s-${k}" min="${SET[k][1]}" max="${SET[k][2]}" step="${SET[k][3]}"></div>`).join('');
+  const show = () => { for (const k of keys) { const i = $('#s-' + k), t = String(SET[k][4](plan[k])); if (+i.value !== plan[k]) i.value = plan[k]; i.style.setProperty('--v', (plan[k] - SET[k][1]) / (SET[k][2] - SET[k][1]) * 100 + '%'); i.setAttribute('aria-valuetext', t); $('#o-' + k).textContent = t; } foot(keys); live(); };
+  for (const k of keys) $('#s-' + k).addEventListener('input', e => { plan[k] = +e.target.value; show(); });
+  $('#save').onclick = () => { const was = saved; saved = { ...plan }; show(); $('#s-' + keys[0]).focus(); ui.toast('Plan saved', { kind: 'good', action: 'Undo', onAction() { saved = was; plan = { ...was }; show(); } }); };
+  $('#undo').onclick = () => { plan = { ...saved }; show(); $('#s-' + keys[0]).focus(); };
+  return show;
+}
+function foot(keys) { const ch = keys.filter(k => plan[k] !== saved[k]); $('#save').hidden = $('#undo').hidden = !ch.length; const t = ch.length ? 'Saved plan: ' + ch.map(k => `${SET[k][0].toLowerCase()} ${SET[k][4](saved[k])}`).join(', ') : ''; if ($('#was').textContent !== t) $('#was').textContent = t; }
+const dots = $('#dots'); dots.innerHTML = '<i></i>'.repeat(100);
+function live() {
+  const F = futures(plan), n = F.filter(f => f.lasts).length, early = F.filter(f => !f.lasts && f.out <= plan.until - 10).length, late = 100 - n - early, before = futures({ ...saved, until: plan.until }).filter(f => f.lasts).length, d = n - before;
+  [...dots.children].forEach((c, i) => c.className = (i < n ? '' : i < n + late ? 'late' : 'early') + (d > 0 && i >= before && i < n ? ' new' : ''));
+  $('#ans').textContent = `In ${n} of 100 futures it does`; dots.setAttribute('aria-label', `${n} of 100 dots are full: the money lasts to ${plan.until}`);
+  $('#diff').textContent = d ? `${Math.abs(d)} ${d > 0 ? 'more' : 'fewer'} than with your saved plan` : n >= 85 ? 'A safe plan. You could spend a little more.' : n >= 65 ? 'More likely than not. Check again each year.' : 'Too risky to rely on. Try the sliders.';
+  $('#kinds').innerHTML = [['', n, `Lasts to ${plan.until} or longer`], ['late', late, `Runs out after ${plan.until - 10}`], ['early', early, `Runs out at ${plan.until - 10} or before`]].map(k => `<li><i class="${k[0]}"></i><b>${k[1]}</b><span>${k[2]}</span></li>`).join('');
+}
+document.getElementById('until').addEventListener('ui:change', e => { plan.until = saved.until = +e.detail.value; live(); });
+if (ui.state === 'safe-plan') { saved = { ...PLAN, stop: 66, pay: 1100, spend: 3600 }; plan = { ...saved }; } if (ui.state === 'changed') plan.spend = 3700; if (ui.state === 'very-risky') { saved = { ...PLAN, stop: 60, spend: 5000 }; plan = { ...saved }; }
+controls($('#sets'), ['stop', 'pay', 'spend'], live)();
+</script>
+</body>
+</html>

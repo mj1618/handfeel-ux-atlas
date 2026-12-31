@@ -82,3 +82,4 @@ The table is chosen from a list on top. Fields stand below each other, and the b
 - [Table designer form](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/table-designer.md): One table at a time: a row for each column with name, type, required and link.
 - [Schema change preview (migration review)](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/schema-change-preview.md): Each change in words: what breaks, what is lost, then one button to run them all.
 - [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md): Look into the tables of a database and change rows with care.
+- Alternative to [Plan of one query](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-profiling/query-plan.md) in Find what makes it slow: The steps the database takes, in words, with the time of each. The slow step is red.

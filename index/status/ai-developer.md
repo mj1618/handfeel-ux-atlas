@@ -374,7 +374,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Function editor in the browser `function-editor` | screen | 21 | built | `code-editors` | 1 of 3 | Small code that runs on an event, with a test |
 | Labelling queue `labelling-queue` | screen | 21 | built | `image-labelling` | 1 of 1 | Next task with keys, guide and progress |
 | AI model on this device `local-model-download` | component | 21 | mapped |  | 0 of 2 | Fetch a model, see its size, and ask it offline |
-| Migration list `migration-list` | screen | 21 | mapped |  | 0 of 0 | Applied and waiting changes in order |
+| Migration list `migration-list` | screen | 21 | built | `infrastructure-changes` | 1 of 1 | Applied and waiting changes in order |
 | New project form `new-repository` | flow | 21 | built | `repository-settings` | 3 of 3 | Name, who can see it and what it starts with |
 | Risky command guard `paste-guard` | component | 21 | built | `dangerous-command-warnings` | 3 of 3 | Stop a harmful or many-line paste before it runs |
 | Go to and peek at a definition `peek-definition` | component | 21 | built | `code-navigation` | 1 of 3 | Look at the source of a name without losing your place |
@@ -387,12 +387,12 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Test version for testers `test-build-invite` | page | 21 | built | `releases` | 1 of 2 | Get an early app version and report back |
 | Read marks on changed files `viewed-files` | element | 21 | built | `code-reviews` | 1 of 3 | Tick files as you read and see what is left |
 | AI companion `ai-companion` | screen | 20 | mapped |  | 0 of 3 | Talk with a made-up person that remembers |
-| Node graph for AI media `ai-media-node-graph` | screen | 20 | mapped |  | 0 of 2 | Wire models, prompts and pictures into a repeatable recipe |
+| Node graph for AI media `ai-media-node-graph` | screen | 20 | built | `visual-programming` | 2 of 2 | Wire models, prompts and pictures into a repeatable recipe |
 | Security alert triage `alert-triage` | screen | 20 | built | `triage-queues` | 0 of 0 | Alert, facts, then close or raise |
-| Block coding `block-coding` | screen | 20 | mapped |  | 0 of 3 | Build a program from pieces that fit together |
+| Block coding `block-coding` | screen | 20 | built | `visual-programming` | 3 of 3 | Build a program from pieces that fit together |
 | Bot traffic view `bot-traffic` | screen | 20 | built | `firewall-and-bot-rules` | 2 of 2 | Share of robots, and rules to block |
 | Branch protection rules `branch-protection` | screen | 20 | built | `repository-settings` | 2 of 2 | What must be true before a change may go in |
-| Status badge for a readme `build-badge` | element | 20 | mapped |  | 0 of 2 | Small picture with build state or version |
+| Status badge for a readme `build-badge` | element | 20 | built | `build-pipelines` | 2 of 2 | Small picture with build state or version |
 | Cache purge and rules `cdn-cache` | screen | 20 | built | `storage-and-backups` | 1 of 1 | Clear by path and see the hit rate |
 | Code minimap `code-minimap` | component | 20 | built | `code-navigation` | 1 of 2 | Tiny picture of the file with marks to jump to |
 | Code owners and reviewers `code-owners` | component | 20 | built | `repository-settings` | 2 of 2 | Who must look at which files |
@@ -406,7 +406,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Where a name is used `find-references` | component | 20 | built | `code-navigation` | 1 of 3 | Every place that uses it, and who calls whom |
 | Input list `input-list` | component | 20 | mapped |  | 0 of 0 | Channel, source, mic |
 | Label tool for documents `label-tool-for-documents` | screen | 20 | built | `data-cleaning` | 1 of 1 | Draw on a page and fill fields beside |
-| Label tool for text `label-tool-for-text` | screen | 20 | mapped |  | 0 of 0 | Mark words and give them a kind; join them |
+| Label tool for text `label-tool-for-text` | screen | 20 | built | `model-training` | 1 of 1 | Mark words and give them a kind; join them |
 | Several cursors at once `multi-cursor` | component | 20 | reviewed | `next-match-multicursor` | 0 of 3 | Change many alike places in one go |
 | Notebook cell `notebook-cell` | component | 20 | built | `code-editors` | 1 of 4 | One piece to run, with its output below |
 | Outlier list `outlier-list` | component | 20 | mapped |  | 0 of 0 | Points far from others to check |
@@ -415,48 +415,48 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Sequence diagram `sequence-diagram` | component | 20 | built | `diagram-editors` | 1 of 4 | Who asks whom, in which order |
 | Start from an existing website `site-from-address` | flow | 20 | built | `app-builders` | 1 of 3 | Give an address and get a rebuilt first version of that site to change |
 | Pinned block heads `sticky-scroll` | element | 20 | built | `code-navigation` | 1 of 2 | The heads of the blocks you are in stay on top |
-| Training runs dashboard `training-runs` | screen | 20 | mapped |  | 0 of 2 | Compare many runs by settings and result |
+| Training runs dashboard `training-runs` | screen | 20 | built | `model-training` | 2 of 2 | Compare many runs by settings and result |
 | Tuning widgets for makers `tuning-widgets-for-makers` | component | 20 | built | `design-value-fields` | 1 of 1 | Small controls for fine work with snap and reset |
 | Rules file for coding agents `agent-rules-file` | component | 19 | mapped |  | 0 of 3 | Edit the notes an agent reads before it starts |
 | Agent team map `agent-team-map` | component | 19 | built | `agent-controls` | 1 of 4 | Which agent hands work to which |
 | Register of AI in use `ai-use-register` | screen | 19 | built | `risk-and-compliance` | 1 of 3 | Which AI is used where, its risk, tests and owner |
 | API collections `api-collections` | component | 19 | built | `api-explorers` | 2 of 2 | Requests kept in folders, run one after another |
 | Breakpoint `breakpoint` | element | 19 | built | `browser-dev-tools` | 1 of 4 | Mark where a program should stop, and when |
-| Build files list `build-files` | component | 19 | mapped |  | 0 of 1 | Things a build made, to fetch before they expire |
-| Picture of code `code-screenshot` | component | 19 | mapped |  | 0 of 1 | Turn a snippet into a picture to share |
+| Build files list `build-files` | component | 19 | built | `build-pipelines` | 1 of 1 | Things a build made, to fetch before they expire |
+| Picture of code `code-screenshot` | component | 19 | built | `code-sharing` | 1 of 1 | Turn a snippet into a picture to share |
 | Browser support table `compatibility-table` | component | 19 | built | `docs-pages` | 1 of 2 | Which versions support a feature |
 | Configuration generator `config-generator` | page | 19 | built | `free-tool-pages` | 1 of 3 | Answer questions and get a ready settings file |
 | Confusion matrix `confusion-matrix` | component | 19 | built | `pattern-charts` | 1 of 4 | Which classes a model mixes up |
 | Make a release `create-release` | flow | 19 | built | `releases` | 1 of 2 | Name a version, write notes, attach files |
-| Slow queries `database-monitoring` | screen | 19 | mapped |  | 0 of 4 | Which queries cost the most time |
+| Slow queries `database-monitoring` | screen | 19 | built | `performance-profiling` | 3 of 4 | Which queries cost the most time |
 | Import from a design file `design-import` | flow | 19 | built | `app-builders` | 1 of 2 | Bring frames in and match parts |
-| Differences between environments `environment-diff` | component | 19 | mapped |  | 0 of 2 | What is set here and missing there |
+| Differences between environments `environment-diff` | component | 19 | built | `infrastructure-changes` | 2 of 2 | What is set here and missing there |
 | Event catalogue `event-catalogue` | page | 19 | built | `event-tracking` | 1 of 3 | Which events exist and what each contains |
-| When this happens, do that `event-handlers-list` | component | 19 | mapped |  | 0 of 2 | Rows that connect a part to an act |
-| Fine-tuning job `fine-tuning-job` | screen | 19 | mapped |  | 0 of 2 | Train a model on own examples and watch it |
+| When this happens, do that `event-handlers-list` | component | 19 | built | `visual-programming` | 1 of 3 | Rows that connect a part to an act |
+| Fine-tuning job `fine-tuning-job` | screen | 19 | built | `model-training` | 2 of 2 | Train a model on own examples and watch it |
 | Replay on the canvas `flow-run-replay` | component | 19 | built | `automation-runs` | 1 of 2 | Watch a past run light up step by step |
 | Index and constraint editor `index-and-constraint-editor` | component | 19 | built | `database-schema` | 1 of 1 | Add rules and indexes to a table |
-| Infrastructure plan `infrastructure-plan` | screen | 19 | mapped |  | 0 of 2 | What will be added, changed or destroyed |
+| Infrastructure plan `infrastructure-plan` | screen | 19 | built | `infrastructure-changes` | 2 of 2 | What will be added, changed or destroyed |
 | Notes inside the code `inline-code-notes` | element | 19 | built | `code-navigation` | 1 of 3 | Small grey facts beside a line: names, uses, last change |
 | Key-value browser `key-value-browser` | screen | 19 | mapped |  | 0 of 0 | Keys as a folder tree with kind and life left |
 | Log patterns `log-patterns` | component | 19 | built | `log-explorers` | 1 of 2 | Alike lines counted together |
 | Loop in a flow `loop-step` | component | 19 | built | `automation-steps` | 1 of 2 | Do the same for each item |
 | App preview on a phone `mobile-app-preview` | component | 19 | built | `app-builders` | 1 of 2 | See the app being built on a real phone |
-| Ports and connecting lines `node-ports-edges` | element | 19 | mapped |  | 0 of 3 | Which outputs fit which inputs |
-| Toolbar at a chosen box `node-toolbar` | component | 19 | mapped |  | 0 of 2 | Actions right where the box is |
-| Shared coding room `pair-coding-room` | screen | 19 | mapped |  | 0 of 2 | Two people in one editor, with talk and a run button |
-| Performance recording `performance-recording` | screen | 19 | mapped |  | 0 of 2 | Lanes of work over time, to find the slow part |
-| Pipeline editor `pipeline-editor` | screen | 19 | mapped |  | 0 of 2 | Write build steps and see if they are right |
+| Ports and connecting lines `node-ports-edges` | element | 19 | built | `visual-programming` | 1 of 4 | Which outputs fit which inputs |
+| Toolbar at a chosen box `node-toolbar` | component | 19 | built | `visual-programming` | 1 of 3 | Actions right where the box is |
+| Shared coding room `pair-coding-room` | screen | 19 | built | `code-sharing` | 2 of 2 | Two people in one editor, with talk and a run button |
+| Performance recording `performance-recording` | screen | 19 | built | `performance-profiling` | 3 of 3 | Lanes of work over time, to find the slow part |
+| Pipeline editor `pipeline-editor` | screen | 19 | built | `build-pipelines` | 2 of 2 | Write build steps and see if they are right |
 | Plug-in panel `plugin-panel` | component | 19 | built | `extension-and-add-on-panels` | 4 of 4 | An outside tool in a frame of the host |
 | Remote machine picker `remote-connection-picker` | component | 19 | built | `cloud-workspaces` | 2 of 2 | Choose which machine to work on |
-| Start a run with values `run-pipeline-form` | flow | 19 | mapped |  | 0 of 2 | Choose branch and values, then run |
-| Schema compare `schema-compare` | screen | 19 | mapped |  | 0 of 0 | Differences of two databases with a script |
+| Start a run with values `run-pipeline-form` | flow | 19 | built | `build-pipelines` | 2 of 2 | Choose branch and values, then run |
+| Schema compare `schema-compare` | screen | 19 | built | `infrastructure-changes` | 1 of 1 | Differences of two databases with a script |
 | Leaked keys list `secret-scan-results` | screen | 19 | built | `security-vulnerabilities` | 1 of 1 | Keys found where they should not be, and what to do |
-| Snippet page `snippet-share-page` | page | 19 | mapped |  | 0 of 2 | One piece of code at an address to share |
-| Scoring that learns from corrections `steerable-scoring` | component | 19 | mapped |  | 0 of 2 | Correct a few scores and the rest follow |
+| Snippet page `snippet-share-page` | page | 19 | built | `code-sharing` | 3 of 3 | One piece of code at an address to share |
+| Scoring that learns from corrections `steerable-scoring` | component | 19 | built | `model-training` | 2 of 2 | Correct a few scores and the rest follow |
 | Code colour theme picker `syntax-theme-picker` | component | 19 | reviewed | `colour-pickers` | 1 of 3 | Try colour sets on real code |
-| Made-up data generator `synthetic-data` | screen | 19 | mapped |  | 0 of 3 | Fill a table with believable test rows |
-| Test data panel `test-cards-panel` | component | 19 | mapped |  | 0 of 2 | Ready test cards, people and dates to try a flow |
+| Made-up data generator `synthetic-data` | screen | 19 | built | `test-data-generators` | 3 of 3 | Fill a table with believable test rows |
+| Test data panel `test-cards-panel` | component | 19 | built | `test-data-generators` | 3 of 3 | Ready test cards, people and dates to try a flow |
 | Test recorder `test-recorder` | screen | 19 | built | `automated-tests` | 2 of 2 | Click through once and get a repeatable test |
 | Voice cloning set-up `voice-cloning` | flow | 19 | built | `sound-and-voice-settings` | 1 of 4 | Read some lines so a machine can speak in that voice |
 | Web scraper set-up `web-scraper-setup` | flow | 19 | built | `imports-exports` | 1 of 3 | Point at a page and say what to collect |
@@ -471,7 +471,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Model routing rules `model-routing` | screen | 18 | mapped |  | 0 of 2 | Which model answers which kind of request, and what if it fails |
 | Operations notebook `operations-notebook` | component | 18 | built | `work-handovers` | 1 of 1 | Timed notes with pictures of what the screen showed |
 | Open ports and tunnels `port-forwarding` | component | 18 | mapped |  | 0 of 2 | Reach something that runs on another machine, or show yours |
-| Query plan `query-plan` | component | 18 | mapped |  | 0 of 4 | Why a query is slow |
+| Query plan `query-plan` | component | 18 | built | `performance-profiling` | 1 of 4 | Why a query is slow |
 | Release calendar and freeze `release-calendar` | screen | 18 | mapped |  | 0 of 2 | When releases may go out and when not |
 | Repository insights `repository-insights` | screen | 18 | mapped |  | 0 of 1 | Who works on it, how much, and who visits |
 | Database change review `schema-migration` | component | 18 | built | `database-schema` | 1 of 3 | What a change does to real data before it runs |

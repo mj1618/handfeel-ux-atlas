@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bracket predictor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } .top { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--line); flex-wrap: wrap; } .top .ui-two { margin-right: auto; } .top h1 { margin: 0; font-size: var(--fs-20); }
+.br { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.1fr); gap: 0 28px; max-width: 1320px; margin: 0 auto; padding: var(--sp-3) var(--sp-5) var(--sp-6); } .col { display: grid; grid-template-rows: auto 1fr; min-width: 0; } .col h2 { margin: 0 0 6px; font-size: var(--fs-13); display: flex; justify-content: space-between; gap: 8px; } .col h2 span { font-weight: 400; color: var(--text-muted); }
+.ms { display: grid; grid-auto-rows: 1fr; } .slot { position: relative; display: grid; align-items: center; padding: 4px 0; } .m { border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); overflow: hidden; }
+.col + .col .slot::before { content: ""; position: absolute; left: -14px; width: 14px; top: 50%; border-top: 1px solid var(--line-press); } .col:not(.last) .slot::after { content: ""; position: absolute; right: -14px; width: 14px; border-right: 1px solid var(--line-press); } .col:not(.last) .slot:nth-child(odd)::after { top: 50%; bottom: 0; border-top: 1px solid var(--line-press); } .col:not(.last) .slot:nth-child(even)::after { bottom: calc(50% - 1px); top: 0; border-bottom: 1px solid var(--line-press); } .col.last .slot::after { content: ""; position: absolute; right: -28px; width: 28px; top: 50%; border-top: 1px solid var(--line-press); }
+.t { width: 100%; display: flex; align-items: center; gap: 8px; min-height: 31px; padding: 0 10px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .t + .t { border-top: 1px solid var(--line); } .t small { width: 16px; text-align: right; font-size: var(--fs-12); color: var(--text-muted); font-variant-numeric: tabular-nums; flex: none; } .t span { flex: 1; min-width: 0; } .t .ui-icon { flex: none; } .t:hover:enabled { background: var(--wash-1); } .t:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .t:disabled { cursor: default; color: var(--text-muted); } .t[aria-pressed=true] { background: var(--wash-accent); font-weight: var(--fw-strong); color: var(--text); }
+.is-res .t[aria-pressed=true] { background: none; } .is-res .t.right { color: var(--good); } .is-res .t.wrong { color: var(--bad); font-weight: 400; } .is-res .t.wrong span { text-decoration: line-through; } .t.real:disabled { color: var(--text); font-weight: var(--fw-strong); } .m.is-next { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.col.win { display: grid; grid-template-rows: none; align-content: center; justify-items: center; gap: 6px; text-align: center; padding-left: 4px; } .win svg { width: 64px; height: 64px; fill: none; stroke: var(--text-muted); stroke-width: 1.5; } .win.is-set svg { stroke: var(--accent); fill: var(--wash-accent); } .win b { font-size: var(--fs-24); line-height: 1.15; overflow-wrap: anywhere; } .win p { margin: 0; color: var(--text-muted); } .tie { margin-top: var(--sp-4); display: grid; gap: 6px; justify-items: center; } .tie .ui-row input { width: 52px; text-align: center; }
+.rounds, .nextr { display: none; }
+@media (max-width: 860px) {
+  .top { padding: var(--sp-3) var(--sp-4); } .top .ui-two { width: 100%; } .top .ui-btn { flex: 1; } .rounds { display: flex; position: sticky; top: 0; z-index: 4; background: var(--surface); padding: 0; margin-inline: var(--sp-4); } .br { display: block; padding: var(--sp-4) var(--sp-4) var(--sp-10); } .col, .col.win { display: none; } .col.is-shown { display: block; } .col h2, .slot::before, .slot::after { display: none !important; } .slot { padding: 6px 0; } .t { min-height: 48px; font-size: var(--fs-16); } .nextr { display: flex; margin-top: var(--sp-4); } .col.win.is-shown { display: grid; padding: var(--sp-5) 0; }
+}
+</style>
+</head>
+<body>
+<header class="top"><span class="ui-two ui-two--wrap"><h1>Harbour Cup: pick every winner</h1><small id="sub" role="status"></small></span>
+  <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-key="mod+z" data-ui-tip="Undo" style="flex:none"><i data-ui-icon="undo"></i></button><button class="ui-btn" id="fill">Fill in the rest</button><button class="ui-btn ui-btn--primary" id="enter">Enter bracket</button></header>
+<div class="ui-tabs rounds" id="tabs" role="group" aria-label="Round"></div>
+<main class="br" id="br"></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example teams and odds, no real bets.</footer>
+<script>
+{
+const $ = id => document.getElementById(id), B = $('br'), st = ui.state;
+// Sixteen teams in the order of the draw, with their place in the league and their last five matches
+const TEAM = [['Northgate United', 1, 'WWWDW'], ['Port Ellery', 16, 'LLDLL'], ['Riverton', 8, 'WDLWD'], ['Fairview', 9, 'LWDWL'], ['Kingsmere', 4, 'WWDLW'], ['Saltwood', 13, 'LDLWL'], ['Westbourne', 5, 'WLWWD'], ['Highgate Athletic', 12, 'DLLWD'], ['Harbour City', 2, 'WWWWL'], ['Elmsworth', 15, 'LLWLD'], ['Redfern Rovers', 7, 'DWWLL'], ['Lakeside', 10, 'WLLDW'], ['Stonefield Wanderers', 3, 'WDWWW'], ['Oakhurst', 14, 'LDLLW'], ['Ashby Town', 6, 'LWWDW'], ['Millbrook', 11, 'DDLWL']].map(([n, s, f], id) => ({ id, n, s, f }));
+const ROUND = ['Round of 16', 'Quarter-finals', 'Semi-finals', 'Final'], POINTS = [1, 2, 4, 8];
+// picks[r][i] is the winner of match i in round r. The two teams of a match are the winners of the two before it
+const empty = () => [8, 4, 2, 1].map(n => Array(n).fill(null));
+const sides = (p, r, i) => r ? [p[r - 1][i * 2], p[r - 1][i * 2 + 1]] : [i * 2, i * 2 + 1];
+const picked = p => p.flat().filter(x => x !== null).length;
+// A changed pick takes the beaten team out of every later round
+function choose(p, r, i, t) { const old = p[r][i], gone = []; if (old === t) return gone; p[r][i] = t; if (old !== null) for (let q = r + 1, j = i >> 1; q < 4; q++, j >>= 1) if (p[q][j] === old) { p[q][j] = null; gone.push(q); } return gone; }
+const fill = p => { for (let r = 0; r < 4; r++) p[r].forEach((x, i) => { if (x === null) { const [a, b] = sides(p, r, i); p[r][i] = TEAM[a].s < TEAM[b].s ? a : b; } }); };
+let p = empty(), round = 0, past = [], entered = false, tie = ['', '']; const res = st === 'results';
+const REAL = [[0, 2, 4, 7, 8, 10, 12, 14], [0, 4, 8, 12], [null, null], [null]];
+if (st !== 'empty') { [0, 2, 4, 6, 8, 11].forEach((t, i) => { p[0][i] = t; }); p[1][0] = 0; p[1][1] = 4; p[1][2] = 8; p[2][0] = 0; } if (st === 'complete' || res) { fill(p); p[2][1] = 8; p[3][0] = 8; tie = ['1', '2']; } if (res) { p[0][3] = 6; p[1][1] = 6; }
+const cup = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10h24v16a12 12 0 0 1-24 0zM20 14h-9c0 9 3 14 10 15M44 14h9c0 9-3 14-10 15M32 38v9M22 54h20M25 54c0-5 3-7 7-7s7 2 7 7"/></svg>';
+const next = () => { for (let r = 0; r < 4; r++) for (let i = 0; i < p[r].length; i++) if (p[r][i] === null && sides(p, r, i).every(x => x !== null)) return [r, i]; };
+const team = (r, i, t, side) => { if (t === null) return `<button class="t" disabled data-k="${r}-${i}-${side}" aria-label="Not known yet"><small></small><span></span></button>`; const on = p[r][i] === t, T = TEAM[t], done = res && REAL[r][i] !== null, c = done && on ? REAL[r][i] === t ? 'right' : 'wrong' : '', real = done && !on && REAL[r][i] === t;
+  return `<button class="t ${c}${real ? ' real' : ''}" data-k="${r}-${i}-${side}" data-t="${t}" aria-pressed="${on}"${res || entered ? ' disabled' : ''} aria-label="${T.n}, number ${T.s}${c ? ', your pick was ' + c : ''}"><small>${T.s}</small><span class="ui-truncate">${T.n}</span>${c ? ui.icon(c === 'right' ? 'check' : 'x', 'sm') : on && !res ? ui.icon('check', 'sm') : ''}</button>`; };
+const score = () => { let now = 0, max = 0; const out = new Set; REAL.forEach((row, r) => row.forEach((w, i) => { if (w !== null) sides(REAL, r, i).forEach(t => t !== w && out.add(t)); })); p.forEach((row, r) => row.forEach((t, i) => { const w = REAL[r][i]; if (w !== null) { if (w === t) now += POINTS[r]; } else if (!out.has(t)) max += POINTS[r]; })); return [now, max]; };
+function draw(focus) {
+  const nx = next(), n = picked(p), last = p[3][0]; document.body.classList.toggle('is-res', res);
+  B.innerHTML = ROUND.map((name, r) => `<section class="col${r === 3 ? ' last' : ''}${round === r ? ' is-shown' : ''}" aria-label="${name}"><h2>${name}<span>${POINTS[r]} ${r ? 'points' : 'point'}${r < 3 ? ' each' : ''}</span></h2><div class="ms">${p[r].map((_, i) => `<div class="slot"><div class="m${!res && !entered && nx && nx[0] === r && nx[1] === i ? ' is-next' : ''}" role="group" aria-label="${name}, match ${i + 1}">${sides(p, r, i).map((t, s) => team(r, i, t, s)).join('')}</div></div>`).join('')}</div>${r < 3 ? `<button class="ui-btn ui-btn--lg ui-btn--block nextr" data-r="${r + 1}">${ROUND[r + 1]}${ui.icon('arrow-right', 'sm')}</button>` : ''}</section>`).join('') +
+    `<section class="col win${last !== null ? ' is-set' : ''}${round === 3 ? ' is-shown' : ''}" aria-label="Winner">${cup}${last !== null ? `<p>Your winner</p><b>${TEAM[last].n}</b>` : '<p>Your winner</p>'}${last !== null && !res ? `<div class="tie"><span class="ui-label" id="tl">Score in the final</span><span class="ui-row"><input class="ui-input" inputmode="numeric" maxlength="2" data-tie="0" aria-label="Goals, ${TEAM[sides(p, 3, 0)[0]]?.n || 'first team'}" value="${tie[0]}">:<input class="ui-input" inputmode="numeric" maxlength="2" data-tie="1" aria-label="Goals, ${TEAM[sides(p, 3, 0)[1]]?.n || 'second team'}" value="${tie[1]}"></span><span class="ui-small ui-muted">Decides when points are equal</span></div>` : ''}</section>`;
+  if (res) { const [a, b] = score(); $('sub').innerHTML = `<b style="color:var(--text)">${a} points</b>, ${b} still possible. Place 4 of 23.`; } else $('sub').textContent = entered ? 'Your bracket is in. You can change it until Saturday 2 January, 3:00 pm.' : `${n} of 15 picked. Locks Saturday 2 January, 3:00 pm.`;
+  $('fill').hidden = res || n === 15; $('undo').hidden = res || entered || !past.length; $('enter').hidden = res; $('enter').textContent = entered ? 'Change bracket' : 'Enter bracket'; $('enter').classList.toggle('ui-btn--primary', !entered);
+  $('tabs').innerHTML = ['Last 16', 'Quarters', 'Semis', 'Final'].map((name, r) => `<button class="ui-tab" type="button" data-r="${r}"${r === round ? ' aria-current="true"' : ''}>${name}${p[r].every(x => x !== null) ? ` ${ui.icon('check', 'sm')}<span class="ui-sr">done</span>` : ''}</button>`).join('');
+  if (focus) B.querySelector(focus)?.focus({ preventScroll: true });
+}
+const keep = () => past.push(JSON.stringify([p, tie])), undo = () => { if (!past.length) return; [p, tie] = JSON.parse(past.pop()); draw(); };
+const go = r => { round = r; draw(); scrollTo(0, 0); };
+B.addEventListener('click', e => {
+  const r0 = e.target.closest('[data-r]'); if (r0) return go(+r0.dataset.r); const b = e.target.closest('.t'); if (!b || b.disabled) return; const [r, i] = b.dataset.k.split('-').map(Number), t = +b.dataset.t; if (p[r][i] === t) return;
+  keep(); const old = p[r][i], gone = choose(p, r, i, t); draw(`[data-k="${b.dataset.k}"]`); if (gone.length) ui.toast(`${TEAM[old].n} also left the ${ROUND[gone.at(-1)].toLowerCase()}`, { action: 'Undo', onAction: undo, replace: true }); else ui.say(`${TEAM[t].n} goes on. ${picked(p)} of 15 picked.`);
+});
+B.addEventListener('keydown', e => { const b = e.target.closest('.t'), d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!b) return; const col = b.closest('.col'), l = [...col.querySelectorAll('.t:enabled')]; let to; if (d) to = l[l.indexOf(b) + d]; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const c = e.key === 'ArrowRight' ? col.nextElementSibling : col.previousElementSibling, y = b.getBoundingClientRect().top; to = c && [...c.querySelectorAll('.t:enabled')].sort((a, z) => Math.abs(a.getBoundingClientRect().top - y) - Math.abs(z.getBoundingClientRect().top - y))[0]; } if (to) { e.preventDefault(); to.focus(); } });
+B.addEventListener('input', e => { if (e.target.dataset.tie) tie[+e.target.dataset.tie] = e.target.value; });
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { go(+b.dataset.r); $('tabs').querySelector('[aria-current]').focus(); } }); $('undo').onclick = undo;
+$('fill').onclick = () => { keep(); const n = 15 - picked(p); fill(p); draw(); ui.toast(`${n} matches filled in with the higher-placed team`, { action: 'Undo', onAction: undo }); };
+$('enter').onclick = () => { if (entered) { entered = false; return draw(); } const nx = next(); if (nx) { const n = 15 - picked(p); round = nx[0]; draw(`[data-k="${nx[0]}-${nx[1]}-0"]`); B.querySelector('.is-next').scrollIntoView({ block: 'nearest' }); return ui.toast(`${n} ${n === 1 ? 'match is' : 'matches are'} still open. Here is the next one.`, { kind: 'warn', replace: true }); } if (tie.some(x => !/^\d+$/.test(x))) { round = 3; draw(); B.querySelector('[data-tie]').focus(); return ui.toast('Add the score of the final', { kind: 'warn', replace: true }); } entered = true; past = []; draw(); ui.toast('Your bracket is in', { kind: 'good' }); };
+if (st === 'complete') round = 3; if (res) round = 0; draw();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event handlers: when this, do that</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { margin: 0; }
+.app { min-height: 100%; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(360px, 460px); background: var(--surface); }
+.bar { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-5); border-bottom: 1px solid var(--line); min-height: 52px; } .bar h1 { font-size: var(--fs-16); margin: 0 auto 0 0; }
+.see { background: var(--bg); padding: var(--sp-6); min-width: 0; } .page { position: relative; max-width: 640px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-5); }
+.part { position: relative; border-radius: var(--r-md); } .is-edit .part { cursor: pointer; } .is-edit .part > * { pointer-events: none; } .is-edit .part::after { content: ""; position: absolute; inset: -5px; border-radius: var(--r-md); border: 1px dashed transparent; } .is-edit .part:hover::after { border-color: var(--line-field); } .is-edit .part.is-on::after { border: 2px solid var(--accent); } .part:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; }
+.part__name { display: none; position: absolute; left: -5px; bottom: calc(100% + 5px); padding: 1px 8px; background: var(--primary); color: var(--on-primary); font-size: var(--fs-12); border-radius: 4px 4px 0 0; font-weight: var(--fw-medium); white-space: nowrap; } .is-edit .part.is-on .part__name { display: block; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; } .head h2 { margin: 0; font-size: var(--fs-20); } .page table { width: 100%; } .is-loading tbody { filter: blur(3px); }
+.side { border-left: 1px solid var(--line); padding: var(--sp-5); display: grid; align-content: start; gap: var(--sp-4); min-width: 0; } .side > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; } .side h2 { margin: 0; font-size: var(--fs-16); }
+.rows { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .rows li + li { border-top: 1px solid var(--line); } .rows li:empty, .rows:empty { display: none; }
+.row { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 11px 14px; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; min-height: 60px; } .row:hover { background: var(--wash-1); } .row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .row span { grid-column: 1; } .row .w { color: var(--text-muted); } .row .d { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .row .m { grid-column: 2; grid-row: 1 / span 3; display: flex; align-items: center; gap: 5px; font-weight: var(--fw-medium); font-size: var(--fs-13); } .row .bad { color: var(--bad); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+.m .ok { color: var(--good); display: inline-flex; gap: 4px; align-items: center; } .m .no { color: var(--text-muted); }
+li.is-now .row, .bx.is-now { background: var(--wash-accent); } li.is-open { background: var(--bg); } li.is-open .row { padding-bottom: 6px; }
+.ed { display: grid; gap: var(--sp-3); padding: 4px 14px 14px; } .ed .ui-field { display: grid; grid-template-columns: 82px minmax(0, 1fr); align-items: center; gap: 8px; } .ed .ui-label { margin: 0; } .ed__foot { display: flex; gap: 6px; } .ed__foot .ui-btn:last-child { margin-left: auto; }
+.tree { position: relative; display: grid; gap: 34px; justify-items: center; } .tree svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .tree path { fill: none; stroke: var(--line-field); stroke-width: 1.5; } .bx { position: relative; z-index: 1; width: 100%; max-width: 230px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; padding: 9px 12px; text-align: center; cursor: pointer; display: grid; gap: 2px; overflow-wrap: anywhere; } .bx b { font-weight: var(--fw-strong); } .bx:hover { border-color: var(--text-muted); } .bx:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .bx small { font-size: var(--fs-13); color: var(--text-muted); } .bx .bad { color: var(--bad); font-size: var(--fs-13); } .bx.is-top { background: var(--surface-2); cursor: default; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; width: 100%; } .col { display: grid; gap: 10px; align-content: start; justify-items: center; } .if { position: relative; z-index: 1; font-size: var(--fs-13); font-weight: var(--fw-medium); background: var(--surface); padding: 0 8px; } .grp { display: grid; gap: 34px; justify-items: center; width: 100%; }
+@media (max-width: 860px) { .app { grid-template: auto auto 1fr / minmax(0, 1fr); } .see { padding: var(--sp-6) var(--sp-4) var(--sp-4); } .side { border: 0; border-top: 1px solid var(--line); padding: var(--sp-4); } .page { padding: var(--sp-4); gap: var(--sp-4); } .bar { padding-inline: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="bar"><h1>Orders page</h1><span class="ui-segment" id="mode" role="group" aria-label="Page"><button aria-pressed="true" data-value="edit">Edit</button><button aria-pressed="false" data-value="try">Try it</button></span></header>
+  <section class="see" aria-label="The page you are building"><div class="page is-edit" id="page">
+    <div class="head"><h2 id="oh">Order 4182</h2><div class="part" data-part="refund"><span class="part__name">Refund button</span><button class="ui-btn" id="refund">Refund $412.50</button></div></div>
+    <div class="part" data-part="find"><span class="part__name">Search box</span><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" aria-label="Find an order" placeholder="Find an order"></div></div>
+    <div class="part" data-part="table"><span class="part__name">Orders table</span><table class="ui-table" id="table"><thead><tr><th>Order</th><th>Customer</th><th class="is-num">Total</th></tr></thead><tbody id="tb"></tbody></table></div>
+    <label class="ui-choice" id="failrow" hidden><input class="ui-switch" type="checkbox" role="switch" id="fail"><span>Let the refund fail, to see what happens</span></label>
+  </div></section>
+  <aside class="side" aria-label="Event handlers"><header><h2 id="who"></h2><span class="ui-segment" id="view" role="group" aria-label="Show as"><button aria-pressed="true" data-value="rows">Rows</button><button aria-pressed="false" data-value="boxes">Linked boxes</button></span></header>
+    <div id="body"></div><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add an event handler</button></aside>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id), esc = ui.escape;
+const PARTS = { refund: ['Refund button', { press: 'pressed' }], find: ['Search box', { type: 'its text changes', enter: 'Enter is pressed' }], table: ['Orders table', { row: 'a row is pressed' }] };
+const ACTS = { run: ['Run', { refund: 'Refund order', mail: 'Email the customer' }], refresh: ['Refresh', { table: 'Orders table' }], filter: ['Filter', { table: 'Orders table' }], show: ['Show the row in', { title: 'Order title' }], message: ['Show message', null], off: ['Switch off', { refund: 'Refund button' }] };
+const CONDS = { '': 'Always', big: 'Total is over $500', small: 'Total is $500 or less' };
+let n = 1; const H = (when, act, to, o = {}) => ({ id: n++, when, act, to, cond: '', ...o });
+let list = { refund: [H('press', 'run', 'refund'), H('ok:refund', 'refresh', 'table'), H('ok:refund', 'message', 'Refund sent'), H('no:refund', 'message', 'The refund did not go through')], find: [H('type', 'filter', 'table')], table: [H('row', 'show', 'title')] };
+if (ui.state === 'nothing-yet') list.refund = []; if (ui.state === 'target-gone') list.refund[1].to = 'gone';
+let part = 'refund', open = 0, view = ui.state === 'linked-boxes' ? 'boxes' : 'rows', mode = 'edit', marks = {}, now = 0;
+const ORDERS = [['4182', 'Margaux Oyelaran', 412.5], ['4181', 'Bellbird Primary School', 1290], ['4180', 'Priya Raghunathan', 86.4], ['4179', 'Okafor and Daughters', 640]]; let cur = ORDERS[0], filter = '', done = new Set;
+const whens = () => ({ ...Object.fromEntries(Object.entries(PARTS[part][1])), ...Object.fromEntries(list[part].filter(h => h.act === 'run' && ACTS.run[1][h.to]).flatMap(h => [['ok:' + h.to, `“${ACTS.run[1][h.to]}” worked`], ['no:' + h.to, `“${ACTS.run[1][h.to]}” failed`]])) });
+const whenT = h => whens()[h.when] ? 'When ' + whens()[h.when] : 'When something happens that is gone';
+const doT = h => !h.act ? 'Choose what to do' : h.act === 'message' ? `Show message “${h.to}”` : `${ACTS[h.act][0]} ${ACTS[h.act][1][h.to] ? (h.act === 'run' ? '“' + ACTS.run[1][h.to] + '”' : ACTS[h.act][1][h.to]) : ''}`;
+const fault = h => !h.act ? 'Not finished' : !whens()[h.when] ? 'Choose a new “When”' : h.act !== 'message' && !ACTS[h.act][1][h.to] ? '“Invoices table” is no longer on the page' : '';
+const mark = h => { const m = marks[h.id]; return m === 'ok' ? `<span class="ok">${ui.icon('check', 'sm')}Done</span>` : m === 'skip' ? '<span class="no">Skipped</span>' : m === 'run' ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span>' : m === 'bad' ? `<span style="color:var(--bad)">Failed</span>` : ''; };
+const opt = (o, v, ph) => (ph && !(v in o) ? `<option value="" selected>${ph}</option>` : '') + Object.entries(o).map(([k, t]) => `<option value="${k}"${k === v ? ' selected' : ''}>${esc(t)}</option>`).join('');
+const sel = (f, l, o, v, ph) => `<div class="ui-field"><label class="ui-label" for="f-${f}">${l}</label><span class="ui-select"><select id="f-${f}" data-f="${f}">${opt(o, v, ph)}</select></span></div>`;
+const editor = (h, i) => `<div class="ed">${sel('when', 'When', whens(), h.when, 'Choose')}${sel('act', 'Do', Object.fromEntries(Object.entries(ACTS).map(([k, a]) => [k, a[0]])), h.act, 'Choose')}${!h.act ? '' : h.act === 'message' ? `<div class="ui-field"><label class="ui-label" for="f-to">Words</label><input class="ui-input" id="f-to" data-f="to" value="${esc(h.to)}"></div>` : sel('to', 'What', ACTS[h.act][1], h.to, 'Choose')}${sel('cond', 'Only when', CONDS, h.cond)}<div class="ed__foot"><button class="ui-btn ui-btn--sm ui-btn--icon" data-mv="-1" aria-label="Move up"${i ? '' : ' disabled'}>${ui.icon('arrow-up', 'sm')}</button><button class="ui-btn ui-btn--sm ui-btn--icon" data-mv="1" aria-label="Move down"${i < list[part].length - 1 ? '' : ' disabled'}>${ui.icon('arrow-down', 'sm')}</button><button class="ui-btn ui-btn--sm ui-btn--danger-quiet" data-rm>Remove</button></div></div>`;
+const words = h => `<span class="w">${esc(whenT(h))}${h.cond ? `, if ${CONDS[h.cond].toLowerCase()}` : ''}</span><span class="d">${esc(doT(h))}</span>${fault(h) ? `<span class="bad">${fault(h)}</span>` : ''}`;
+function draw(focus) {
+  $('who').textContent = PARTS[part][0]; document.querySelectorAll('[data-part]').forEach(p => p.classList.toggle('is-on', p.dataset.part === part)); $('page').classList.toggle('is-edit', mode === 'edit'); $('failrow').hidden = mode === 'edit' || part !== 'refund';
+  const l = list[part]; $('add').hidden = mode === 'try';
+  if (!l.length) $('body').innerHTML = `<p class="ui-muted" style="margin:0">Nothing happens yet. Choose what this part should do when it is pressed.</p>`;
+  else if (view === 'rows') $('body').innerHTML = `<ol class="rows">${l.map((h, i) => `<li data-h="${h.id}" class="${open === h.id ? 'is-open' : ''}${now === h.id ? ' is-now' : ''}"><button class="row" aria-expanded="${open === h.id}">${words(h)}<span class="m">${mark(h) || ui.icon(open === h.id ? 'chevron-up' : 'chevron-down', 'sm')}</span></button>${open === h.id ? editor(h, i) : ''}</li>`).join('')}</ol>`;
+  else boxes();
+  $('mode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === mode)); $('view').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === view));
+  if (focus) $('body').querySelector(focus)?.focus();
+}
+// The same handlers as boxes: what comes after an act hangs under it
+function boxes() {
+  const l = list[part], bx = h => `<button class="bx${now === h.id ? ' is-now' : ''}" data-h="${h.id}" id="bx${h.id}"><b>${esc(doT(h))}</b>${h.cond ? `<small>If ${CONDS[h.cond].toLowerCase()}</small>` : ''}${fault(h) ? `<span class="bad">${fault(h)}</span>` : ''}${mark(h) ? `<small>${mark(h)}</small>` : ''}</button>`, wires = [];
+  const under = h => { if (h.act !== 'run') return ''; const c = ['ok', 'no'].map(k => [k, l.filter(x => x.when === k + ':' + h.to)]).filter(x => x[1].length); return c.length ? `<div class="two">${c.map(([k, a]) => { a.forEach((x, i) => wires.push([i ? 'bx' + a[i - 1].id : 'bx' + h.id, 'bx' + x.id])); return `<div class="col"><span class="if">${k === 'ok' ? 'If it worked' : 'If it failed'}</span>${a.map(bx).join('')}</div>`; }).join('')}</div>` : ''; };
+  const tops = Object.entries(PARTS[part][1]).map(([k, t]) => [k, t, l.filter(h => h.when === k)]).filter(x => x[2].length), lost = l.filter(h => !whens()[h.when]);
+  $('body').innerHTML = `<div class="tree"><svg aria-hidden="true"></svg>${tops.map(([k, t, a]) => `<div class="grp"><span class="bx is-top" id="top-${k}">When ${t}</span>${a.map((h, i) => { wires.push([i ? 'bx' + a[i - 1].id : 'top-' + k, 'bx' + h.id]); return bx(h) + under(h); }).join('')}</div>`).join('')}${lost.map(bx).join('')}</div>`;
+  const h = l.find(x => x.id === open); if (h) $('body').insertAdjacentHTML('beforeend', `<div class="rows" style="margin-top:20px" data-h="${h.id}"><div style="padding-top:14px">${editor(h, l.indexOf(h))}</div></div>`);
+  const s = $('body').querySelector('svg'), r = s.getBoundingClientRect(); s.innerHTML = wires.map(([a, b]) => { const p = $(a).getBoundingClientRect(), q = $(b).getBoundingClientRect(), x1 = p.left + p.width / 2 - r.left, y1 = p.bottom - r.top, x2 = q.left + q.width / 2 - r.left, y2 = q.top - r.top, m = Math.abs(x1 - x2) < 2 ? y1 : y1 + 14; return `<path d="M${x1} ${y1}V${m}H${x2}V${y2}"/>`; }).join('');
+}
+const of = e => +e.target.closest('[data-h]')?.dataset.h;
+$('body').addEventListener('click', e => {
+  const id = of(e), l = list[part], i = l.findIndex(h => h.id === id); if (i < 0) return;
+  if (e.target.closest('[data-rm]')) { const h = l[i], p = part; l.splice(i, 1); open = 0; draw(); ui.toast('Event handler removed', { action: 'Undo', onAction() { list[p].splice(i, 0, h); draw(); } }); $('add').focus(); }
+  else if (e.target.closest('[data-mv]')) { const d = +e.target.closest('[data-mv]').dataset.mv; l.splice(i + d, 0, l.splice(i, 1)[0]); draw(`[data-mv="${d}"]:not(:disabled)`); }
+  else if (e.target.closest('.row, .bx')) { open = open === id ? 0 : id; marks = {}; draw(view === 'rows' ? `[data-h="${id}"] .row` : `#bx${id}`); if (open && view === 'boxes') $('body').querySelector('.ed')?.scrollIntoView({ block: 'nearest' }); }
+});
+$('body').addEventListener('change', e => { const f = e.target.dataset.f; if (!f) return; const h = list[part].find(x => x.id === of(e)); h[f] = e.target.value; if (f === 'act') h.to = h.act === 'message' ? 'Done' : Object.keys(ACTS[h.act][1])[0]; marks = {}; if (f === 'to' && h.act === 'message') { const d = $('body').querySelector(view === 'rows' ? `[data-h="${h.id}"] .d` : `#bx${h.id} b`); if (d) d.textContent = doT(h); return; } draw('#f-' + f); });
+$('add').onclick = () => { const h = H(Object.keys(PARTS[part][1])[0], '', ''); const r = list[part].find(x => x.act === 'run'); if (r) h.when = 'ok:' + r.to; list[part].push(h); open = h.id; marks = {}; draw('#f-act'); };
+$('view').addEventListener('ui:change', e => { view = e.detail.value; draw(); });
+const setMode = m => { mode = m; open = 0; marks = {}; now = 0; if (m === 'edit') { filter = ''; $('find').value = ''; cur = ORDERS[0]; done.clear(); page(); } draw(); parts(); };
+$('mode').addEventListener('ui:change', e => setMode(e.detail.value));
+// The page itself. While editing, a press chooses a part. While trying, it does what the handlers say
+const page = () => { $('oh').textContent = 'Order ' + cur[0]; const b = $('refund'), off = done.has(cur[0]); b.textContent = off ? 'Refunded' : `Refund ${ui.money(cur[2])}`; b.disabled = off; const l = ORDERS.filter(o => ui.matches(o.join(' '), filter)); $('tb').innerHTML = l.map(o => `<tr data-o="${o[0]}"${o === cur ? ' aria-selected="true"' : ''}><td>${mode === 'try' ? `<button class="ui-link">${o[0]}</button>` : o[0]}</td><td>${o[1]}</td><td class="is-num">${ui.money(o[2])}</td></tr>`).join('') || '<tr><td colspan="3">No order fits</td></tr>'; };
+const parts = () => document.querySelectorAll('[data-part]').forEach(p => { const ed = mode === 'edit'; ed ? (p.tabIndex = 0, p.setAttribute('role', 'button'), p.setAttribute('aria-label', PARTS[p.dataset.part][0])) : (p.removeAttribute('tabindex'), p.removeAttribute('role'), p.removeAttribute('aria-label')); p.querySelectorAll('button, input').forEach(x => { x.tabIndex = ed ? -1 : 0; }); });
+const wait = ms => new Promise(r => setTimeout(r, ms)); let turn = 0;
+async function fire(p, when, row, mine = ++turn) {
+  if (part !== p) { part = p; } if (mine === turn && !when.includes(':')) marks = {};
+  for (const h of list[p].filter(x => x.when === when)) {
+    if (mine !== turn) return; if (fault(h)) { marks[h.id] = 'bad'; draw(); continue; } if (h.cond && (h.cond === 'big') !== cur[2] > 500) { marks[h.id] = 'skip'; draw(); continue; }
+    now = h.id; marks[h.id] = 'run'; draw(); let ok = true;
+    if (h.act === 'run') { $('refund').setAttribute('aria-busy', 'true'); await wait(700); $('refund').removeAttribute('aria-busy'); ok = !(h.to === 'refund' && $('fail').checked); if (ok && h.to === 'refund') { done.add(cur[0]); page(); } }
+    else if (h.act === 'refresh') { $('table').classList.add('is-loading'); await wait(450); $('table').classList.remove('is-loading'); page(); }
+    else if (h.act === 'filter') { filter = $('find').value; page(); } else if (h.act === 'show' && row) { cur = ORDERS.find(o => o[0] === row); page(); }
+    else if (h.act === 'message') { ui.toast(h.to, { at: innerWidth > 860 ? 'left' : 'top', kind: when.startsWith('no') ? 'bad' : 'good' }); await wait(250); } else if (h.act === 'off') $('refund').disabled = true;
+    if (mine !== turn) return; marks[h.id] = ok ? 'ok' : 'bad'; now = 0; draw(); if (h.act === 'run') await fire(p, (ok ? 'ok:' : 'no:') + h.to, row, mine);
+  }
+}
+const choose = p => { part = p; open = 0; marks = {}; draw(); };
+$('page').addEventListener('click', e => { const p = e.target.closest('[data-part]')?.dataset.part; if (!p) return; if (mode === 'edit') return choose(p); if (e.target.closest('#refund')) fire('refund', 'press'); const r = e.target.closest('tr[data-o]')?.dataset.o; if (r) fire('table', 'row', r).then(() => $('tb').querySelector(`[data-o="${r}"] button`)?.focus()); });
+$('page').addEventListener('keydown', e => { if (mode === 'edit' && e.target.matches('[data-part]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choose(e.target.dataset.part); } else if (mode === 'try' && e.target.id === 'find' && e.key === 'Enter') fire('find', 'enter'); });
+$('find').addEventListener('input', () => mode === 'try' && fire('find', 'type')); addEventListener('resize', () => view === 'boxes' && draw());
+if (ui.state === 'one-open') open = list.refund[1].id; page(); draw(); parts(); if (ui.state === 'trying') { setMode('try'); list.refund.slice(0, 3).forEach(h => { marks[h.id] = 'ok'; }); done.add('4182'); page(); draw(); }
+}
+</script>
+</body>
+</html>

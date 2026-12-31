@@ -349,8 +349,8 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Create a habit `create-habit` | flow | 19 | built | `habit-and-fitness-trackers` | 1 of 2 | Name, how often, when and why |
 | Earned value chart `earned-value` | component | 19 | mapped |  | 0 of 2 | Planned, earned and spent as three lines |
 | Earnings calendar `earnings-calendar` | component | 19 | built | `bank-overview-pages` | 1 of 5 | Company results by day, before or after trading |
-| Home maintenance planner `home-maintenance` | screen | 19 | mapped |  | 0 of 2 | House jobs by season with when they were last done |
-| Plant care plan `plant-care` | screen | 19 | mapped |  | 0 of 3 | Which plant or lawn needs what this week |
+| Home maintenance planner `home-maintenance` | screen | 19 | built | `home-and-plant-care` | 2 of 2 | House jobs by season with when they were last done |
+| Plant care plan `plant-care` | screen | 19 | built | `home-and-plant-care` | 4 of 4 | Which plant or lawn needs what this week |
 | Questions and documents for approval on a build `rfi-log` | screen | 19 | built | `approvals` | 1 of 2 | Who must answer what by when, with drawings |
 | Support plan card `support-plan-card` | component | 19 | reviewed | `health-record-pages` | 1 of 2 | One goal of a plan with steps and who helps |
 | Who brings what `bring-list` | component | 18 | mapped |  | 0 of 2 | People claim things to bring |

@@ -335,7 +335,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Ask for more time `ask-for-more-time` | flow | 21 | built | `parental-controls` | 1 of 2 | Child asks, parent answers |
 | Add to voice assistant `assistant-shortcut-setup` | flow | 21 | built | `integrations` | 1 of 2 | Turn an action of the app into a phrase or phone shortcut |
 | Change the country of an account `change-account-country` | flow | 21 | built | `account-changes` | 1 of 3 | Move to the shop of another country: clear what blocks it, save purchases, new address and card |
-| Hardware diagnostics `hardware-diagnostics` | page | 21 | mapped |  | 0 of 2 | Test the parts of a device one by one |
+| Hardware diagnostics `hardware-diagnostics` | page | 21 | built | `device-check-ups` | 2 of 2 | Test the parts of a device one by one |
 | Network details and proxy `network-details` | screen | 21 | built | `wifi-and-vpn` | 1 of 2 | Address, name servers and proxy by hand |
 | Night light schedule `night-light` | component | 21 | built | `light-dark-switches` | 1 of 3 | Warmer or red screen at night |
 | Privacy usage timeline `privacy-timeline` | page | 21 | built | `visibility-settings` | 1 of 1 | Which apps used camera, place or microphone, and when |
@@ -349,11 +349,11 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Record of data processing `processing-register` | page | 20 | built | `risk-and-compliance` | 1 of 3 | What personal data we hold, why and how long |
 | Remote desktop view `remote-desktop-view` | screen | 20 | built | `remote-device-management` | 2 of 4 | Another computer's screen in a page |
 | Screen magnifier `screen-magnifier` | component | 20 | built | `reading-settings` | 1 of 3 | Enlarge a part of the screen |
-| App details in the system `app-details-page` | page | 19 | mapped |  | 0 of 1 | Storage, rights, notices and stop for one app |
+| App details in the system `app-details-page` | page | 19 | built | `device-check-ups` | 1 of 1 | Storage, rights, notices and stop for one app |
 | Mouse, touchpad and pen settings `pointer-settings` | page | 19 | built | `workspace-defaults` | 1 of 3 | Speed, scroll direction, gestures and pressure |
 | Quarantined mail review `quarantined-mail` | page | 19 | built | `mail-rules` | 1 of 3 | Look at held mails and let through or delete |
 | Screen capture block `screen-capture-block` | component | 19 | built | `visibility-settings` | 1 of 3 | Stops screenshots, recordings and assistants from reading the screen, says so, and can pause for a while |
-| Startup apps `startup-apps` | page | 19 | mapped |  | 0 of 1 | What opens by itself |
+| Startup apps `startup-apps` | page | 19 | built | `device-check-ups` | 2 of 2 | What opens by itself |
 | Plan that moves up by itself `auto-plan-upgrade` | component | 18 | mapped |  | 0 of 3 | Says that the plan goes up when a count passes its limit, with the new price and from when |
 | Game controller settings `controller-settings` | page | 18 | mapped |  | 0 of 1 | Test buttons and sticks, and set dead zones |
 | Transfer a domain name `domain-transfer` | flow | 18 | mapped |  | 0 of 3 | Move a web address to another provider: unlock, code, approve, wait |

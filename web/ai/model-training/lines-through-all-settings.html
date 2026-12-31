@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lines through all settings (parallel coordinates)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 28px 32px 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+  h1:focus { outline: none; }
+  .lead { margin: 4px 0 20px; color: var(--text-muted); }
+  .foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line); }
+  .foot p { margin: 0; color: var(--text-muted); min-width: 0; }
+  .page { max-width: 1160px; padding-bottom: 48px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 12px; } .bar p { margin: 0; flex: 1 1 150px; }
+  .pc { position: relative; touch-action: pan-y; } .pc svg { display: block; width: 100%; overflow: visible; user-select: none; -webkit-user-select: none; }
+  .pc path.l { fill: none; stroke: var(--line-press); stroke-width: 1.25; } .pc path.l.in { stroke: var(--accent); stroke-width: 2; } .pc path.l.hi { stroke: var(--text); stroke-width: 4; } .pc path.hit { fill: none; stroke: transparent; stroke-width: 12; cursor: pointer; }
+  .pc .ax { stroke: var(--text-muted); stroke-width: 1.5; } .pc text { fill: var(--text-muted); font-size: 12px; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; } .pc text.n { fill: var(--text); font-size: 14px; font-weight: 600; }
+  .pc .sel { fill: color-mix(in oklab, var(--accent) 16%, transparent); stroke: var(--accent); cursor: grab; } .pc .grab { fill: transparent; cursor: crosshair; } .pc .hd { cursor: ns-resize; outline: none; } .pc .hd rect.b { fill: var(--surface); stroke: var(--line-field); stroke-width: 1.5; } .pc .hd.on rect.b { fill: var(--accent); stroke: var(--accent); } .pc .hd rect.t { fill: transparent; } .pc .hd:focus-visible rect.b { stroke: var(--accent); stroke-width: 3; }
+  @media (min-width: 641px) { .pc [data-ax] { touch-action: none; } }
+  h2 { margin: 28px 0 4px; font-size: var(--fs-16); } .facts { list-style: none; margin: 0; padding: 0; } .facts li { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); } .facts span { color: var(--text-muted); }
+  #tip { position: absolute; z-index: 2; pointer-events: none; max-width: 240px; padding: 8px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); }
+  @media (max-width: 640px) {
+    .page { padding: 20px 16px 0; }
+    .foot > .ui-btn { flex: 1 1 auto; }
+    .foot > p { flex: 1 1 100%; }
+    .pc .hd { cursor: ew-resize; } .pc { touch-action: pan-y; } .facts li { grid-template-columns: 116px minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<main class="page"><h1 id="h" tabindex="-1"></h1><p class="lead">Each line is one training. Drag along a scale to keep only the lines that pass there.</p>
+  <div class="bar"><p id="cnt" role="status"></p><button class="ui-btn ui-btn--sm" id="top6">Best 6</button><button class="ui-btn ui-btn--sm" id="all">Show all</button></div>
+  <div class="pc" id="pc"><svg role="group" aria-label="Trainings by setting and result"></svg><div id="tip" hidden></div></div>
+  <h2 id="fh"></h2><ul class="facts" id="facts"></ul></main>
+<script>
+/* ---- 36 trainings of the message sorter of an online shop. The result follows from the settings. ---- */
+const $ = (s) => document.querySelector(s), log = Math.log10;
+const MODEL = ['Small', 'Medium', 'Large'], num = (n) => n.toLocaleString('en-AU');
+const AX = [{ k: 'model', n: 'Model', lo: 0, hi: 2, ticks: [0, 1, 2], say: (v) => MODEL[Math.round(v)], step: 1, pad: 0.3 }, { k: 'rate', n: 'Learning rate', lo: log(0.00003), hi: log(0.01), ticks: [-4, -3, -2], say: (v) => String(+(10 ** v).toPrecision(1)), step: 0.1 }, { k: 'ex', n: 'Examples', lo: 200, hi: 1240, ticks: [200, 700, 1240], say: (v) => num(Math.round(v / 10) * 10), step: 40 }, { k: 'ep', n: 'Epochs', lo: 1, hi: 8, ticks: [1, 4, 8], say: (v) => String(Math.round(v)), step: 1, pad: 0.2 }, { k: 'right', n: 'Right answers', lo: 55, hi: 95, ticks: [55, 75, 95], say: (v) => Math.round(v) + '%', step: 1 }];
+const r01 = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
+const RUNS = Array.from({ length: 36 }, (_, i) => { const model = Math.floor(r01(i, 1) * 3), rate = log(0.00003) + r01(i, 2) * (log(0.01) - log(0.00003)), ex = Math.round((200 + r01(i, 3) * 1040) / 10) * 10, ep = 1 + Math.floor(r01(i, 4) * 8); const right = Math.max(56, Math.min(94, 92.5 - 11 * (rate + 3.3) ** 2 - (1240 - ex) / 95 - (ep < 3 ? (3 - ep) * 4 : 0) - (ep > 6 ? (ep - 6) * 2 : 0) + model * 0.8 + r01(i, 5) * 1.5)); return { id: i + 1, model, rate, ex, ep, right }; });
+const best = RUNS.reduce((a, b) => (b.right > a.right ? b : a)), six = [...RUNS].sort((a, b) => b.right - a.right)[5].right;
+let S, geo, drag = null, hi = 0;
+const inside = (r) => AX.every((a) => !S[a.k] || (r[a.k] >= S[a.k][0] - 1e-6 && r[a.k] <= S[a.k][1] + 1e-6)), span = (a) => [a.lo - (a.pad || 0), a.hi + (a.pad || 0)];
+function layout() { const w = $('#pc').clientWidth, side = w < 600; geo = side ? { side, w, h: 5 * 86 + 6, a0: 30, a1: w - 26, at: (i) => 34 + i * 94 } : { side, w, h: 400, a0: 356, a1: 44, at: (i) => 60 + i * (w - 150) / 4 }; if (side) geo.h = 34 + 4 * 94 + 30; const s = $('#pc svg'); s.setAttribute('height', geo.h); s.setAttribute('viewBox', `0 0 ${w} ${geo.h}`); }
+const pos = (a, v) => { const [l, h] = span(a); return geo.a0 + (v - l) / (h - l) * (geo.a1 - geo.a0); }, back = (a, p) => { const [l, h] = span(a); return Math.max(l, Math.min(h, l + (p - geo.a0) / (geo.a1 - geo.a0) * (h - l))); };
+/* on a phone the scales lie on their side and the lines run downwards */
+const P = (i, p) => geo.side ? `${p.toFixed(1)} ${geo.at(i)}` : `${geo.at(i).toFixed(1)} ${p.toFixed(1)}`;
+const line = (r) => AX.map((a, i) => { const off = a.k === 'model' || a.k === 'ep' ? ((r.id % 7) - 3) * 1.6 : 0; return (i ? 'L' : 'M') + P(i, pos(a, r[a.k]) + off); }).join('');
+const box = (i, p, q, t) => geo.side ? `x="${Math.min(p, q)}" width="${Math.abs(p - q)}" y="${geo.at(i) - t / 2}" height="${t}"` : `y="${Math.min(p, q)}" height="${Math.abs(p - q)}" x="${geo.at(i) - t / 2}" width="${t}"`;
+function draw() {
+  layout(); const n = RUNS.map((r) => [r, inside(r)]).sort((a, b) => a[1] - b[1]);
+  $('#pc svg').innerHTML = `<g id="ls"></g>` + AX.map((a, i) => { const r = S[a.k]; const name = geo.side ? `<text class="n" x="${geo.a0 - 26}" y="${geo.at(i) - 20}">${a.n}</text>` : `<text class="n" x="${geo.at(i)}" y="16" text-anchor="${i ? 'middle' : 'start'}" ${i ? '' : `dx="-24"`}>${a.n}</text>`; const tk = a.ticks.map((v) => { const p = pos(a, v); return geo.side ? `<text x="${p}" y="${geo.at(i) + 24}" text-anchor="middle">${a.say(v)}</text>` : `<text x="${geo.at(i) + 14}" y="${p + 4}">${a.say(v)}</text>`; }).join(''); return `<g data-ax="${i}">${name}<line class="ax" ${geo.side ? `x1="${geo.a0}" x2="${geo.a1}" y1="${geo.at(i)}" y2="${geo.at(i)}"` : `y1="${geo.a0}" y2="${geo.a1}" x1="${geo.at(i)}" x2="${geo.at(i)}"`}/>${tk}<rect class="grab" ${box(i, geo.a0, geo.a1, 40)}/><rect class="sel" data-sel="${i}" rx="3" ${r ? box(i, pos(a, r[0]), pos(a, r[1]), 18) : 'width="0" height="0"'}/>${[0, 1].map((e) => `<g class="hd" data-hd="${i}-${e}" tabindex="0" role="slider" aria-label="${a.n}, ${e ? 'highest' : 'lowest'}"><rect class="t"/><rect class="b" rx="3"/></g>`).join('')}</g>`; }).join('') + '<g id="hs"></g>';
+  $('#ls').innerHTML = n.map(([r]) => `<path class="l" data-l="${r.id}" d="${line(r)}"/>`).join(''); paint();
+}
+/* while dragging, only classes and boxes change, so the handle under the finger stays the same element */
+function paint() {
+  const keep = RUNS.filter(inside), any = AX.some((a) => S[a.k]); document.querySelectorAll('#ls .l').forEach((p) => { const on = keep.some((r) => r.id === +p.dataset.l); p.classList.toggle('in', on); }); const g = $('#ls'); [...g.children].sort((a, b) => a.classList.contains('in') - b.classList.contains('in')).forEach((x) => g.append(x));
+  AX.forEach((a, i) => { const r = S[a.k] || span(a), s = $(`[data-sel="${i}"]`); const attr = (el, str) => str.replace(/(\w+)="([^"]*)"/g, (_, k, v) => { el.setAttribute(k, v); return ''; }); attr(s, S[a.k] ? box(i, pos(a, r[0]), pos(a, r[1]), 18) : 'width="0" height="0"'); [0, 1].forEach((e) => { const h = $(`[data-hd="${i}-${e}"]`), p = pos(a, r[e]), c = Math.max(a.lo, Math.min(a.hi, r[e])); h.classList.toggle('on', !!S[a.k]); attr(h.querySelector('.b'), box(i, p - 3.5, p + 3.5, 22)); attr(h.querySelector('.t'), box(i, p - 14, p + 14, 44)); h.setAttribute('aria-valuemin', a.lo.toFixed(2)); h.setAttribute('aria-valuemax', a.hi.toFixed(2)); h.setAttribute('aria-valuenow', c.toFixed(2)); h.setAttribute('aria-valuetext', a.say(c)); }); });
+  $('#hs').innerHTML = keep.map((r) => `<path class="hit" data-h="${r.id}" d="${line(r)}"/>`).join(''); $('#pc svg').insertBefore($('#hs'), $('[data-ax="0"]'));
+  $('#h').textContent = `Best of ${RUNS.length} runs: run ${best.id}, ${Math.round(best.right)}% right`; $('#cnt').innerHTML = !keep.length ? 'No run passes all of these. Widen one.' : any ? `<b>${keep.length} of ${RUNS.length}</b> runs shown in colour.` : `All ${RUNS.length} runs.`; $('#all').hidden = !any;
+  $('#fh').textContent = keep.length > 1 ? `What ${any ? `these ${keep.length}` : 'all runs'} have in common` : keep.length ? `Run ${keep[0].id}` : ''; $('#facts').innerHTML = keep.length ? AX.map((a) => { const v = keep.map((r) => r[a.k]), l = Math.min(...v), h = Math.max(...v), m = a.k === 'model' ? [...new Set(v)].sort().map((x) => MODEL[x]).join(', ') : a.say(l) === a.say(h) ? a.say(l) : `${a.say(l)} to ${a.say(h)}`; return `<li><span>${a.n}</span><b style="font-weight:${(h - l) / (a.hi - a.lo) < 0.5 ? 600 : 400}">${m}${(h - l) / (a.hi - a.lo) > 0.85 ? ', so it hardly matters' : ''}</b></li>`; }).join('') : '';
+}
+const along = (e) => { const b = $('#pc svg').getBoundingClientRect(); return geo.side ? e.clientX - b.left : e.clientY - b.top; };
+$('#pc').addEventListener('pointerdown', (e) => {
+  if (e.button) return; const g = e.target.closest('[data-ax]'); if (!g) { const h = e.target.closest('[data-h]'); if (h) show(+h.dataset.h, e); return; } const i = +g.dataset.ax, a = AX[i], hd = e.target.closest('[data-hd]'), p = along(e); e.preventDefault(); hide();
+  const r = S[a.k] || span(a); if (hd) { const en = +hd.dataset.hd.slice(-1); drag = { a, fix: r[1 - en], el: hd }; hd.focus({ preventScroll: true }); } else if (e.target.closest('[data-sel]')) drag = { a, whole: r.slice(), p0: p }; else drag = { a, fix: back(a, p), fresh: true, p0: p }; $('#pc').setPointerCapture(e.pointerId);
+});
+$('#pc').addEventListener('pointermove', (e) => {
+  if (!drag) { const h = e.target.closest?.('[data-h]'); if (e.pointerType === 'mouse') h ? show(+h.dataset.h, e) : hide(); return; } const { a } = drag, p = along(e); if (drag.fresh && Math.abs(p - drag.p0) < 5) return; drag.go = true;
+  if (drag.whole) { const [l, h] = span(a), d = (p - drag.p0) / (geo.a1 - geo.a0) * (h - l), w = drag.whole[1] - drag.whole[0], s = Math.max(l, Math.min(h - w, drag.whole[0] + d)); S[a.k] = [s, s + w]; } else { const v = back(a, p); S[a.k] = [Math.min(v, drag.fix), Math.max(v, drag.fix)]; } paint();
+});
+/* a press on the scale without dragging takes its range away */
+const done = () => { if (drag && !drag.go && !drag.el) { S[drag.a.k] = null; paint(); } drag = null; }; $('#pc').addEventListener('pointerup', done); $('#pc').addEventListener('pointercancel', done); $('#pc').addEventListener('pointerleave', () => { if (!drag) hide(); });
+$('#pc').addEventListener('touchmove', (e) => { if (drag) e.preventDefault(); }, { passive: false });
+$('#pc').addEventListener('keydown', (e) => { const h = e.target.closest('[data-hd]'); if (!h) return; const [i, en] = h.dataset.hd.split('-').map(Number), a = AX[i], d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 5, PageDown: -5 }[e.key]; if (e.key === 'Escape' || e.key === 'Delete') { S[a.k] = null; return paint(); } if (!d) return; e.preventDefault(); const r = (S[a.k] || span(a)).slice(), [l, hh] = span(a); let v = r[en]; if (a.pad) v = en ? Math.floor(v + 1e-6) + (d > 0 ? 1 : -1) + a.pad : Math.ceil(v - 1e-6) + (d > 0 ? 1 : -1) - a.pad; else v += d * a.step; v = Math.max(l, Math.min(hh, v)); r[en] = en ? Math.max(v, r[0]) : Math.min(v, r[1]); S[a.k] = r; paint(); });
+function show(id, e) { const r = RUNS[id - 1], b = $('#pc').getBoundingClientRect(), t = $('#tip'); if (hi !== id) { hi = id; document.querySelectorAll('#ls .l').forEach((p) => p.classList.toggle('hi', +p.dataset.l === id)); t.innerHTML = `<b>Run ${id}, ${Math.round(r.right)}% right</b><br>${MODEL[r.model]}, rate ${AX[1].say(r.rate)}<br>${num(r.ex)} examples, ${r.ep} epoch${r.ep > 1 ? 's' : ''}`; } t.hidden = false; t.style.left = Math.max(0, Math.min(b.width - 200, e.clientX - b.left + 14)) + 'px'; t.style.top = e.clientY - b.top + 14 + 'px'; }
+function hide() { if (!hi) return; hi = 0; $('#tip').hidden = true; document.querySelectorAll('#ls .hi').forEach((p) => p.classList.remove('hi')); }
+$('#top6').onclick = () => { S = { right: [six, 95] }; paint(); }; $('#all').onclick = () => { S = {}; paint(); $('#top6').focus(); };
+new ResizeObserver(() => { if (S && geo && $('#pc').clientWidth !== geo.w) draw(); }).observe($('#pc'));
+document.addEventListener('ui:state', () => { const s = ui.state; S = s === 'all-runs' ? {} : s === 'two-ranges' ? { right: [80, 95], ex: [200, 900] } : s === 'none-left' ? { right: [90, 95], ex: [200, 400] } : { right: [six, 95] }; draw(); });
+</script>
+</body>
+</html>

@@ -74,3 +74,5 @@ Company and one figure. A switch above chooses sales, profit or our part. The sh
 
 - [Consolidation worksheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-accounts/consolidation-worksheet.md): Accounts down, companies across, then eliminations and the group. Press a figure to see how it is made.
 - [Chart of accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-of-accounts.md): Find, add and tidy the accounts a business books to.
+- Alternative to [Company structure chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts/structure-chart.md) in Company structure and ownership charts: Boxes from the parent company down, with the share on each line. Press a box for its record.
+- Alternative to [Ownership tree with shares](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts/ownership-tree.md) in Company structure and ownership charts: Start from a person or company and open level after level, with the share it comes to.

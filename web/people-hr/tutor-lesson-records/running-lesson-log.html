@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running lesson log</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 860px; margin: 0 auto; }
+.log { margin: 0; padding: 0; list-style: none; } .e { display: grid; grid-template-columns: 88px minmax(0, 1fr) 88px; gap: 4px 24px; padding: 20px 0; border-top: 1px solid var(--line); } .e time { font-weight: 600; } .e .bal { text-align: right; color: var(--text-muted); font-variant-numeric: tabular-nums; } .e p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; } .e .hw { margin-top: 8px; color: var(--text-muted); } .e .hw b { font-weight: 500; color: var(--text); } .e .own { display: flex; gap: 6px; margin-top: 8px; color: var(--text-muted); font-size: var(--fs-13); } .e .own .ui-icon { flex: none; margin-top: 2px; }
+.e.is-buy { padding: 10px 0; } .e.is-buy p { color: var(--text-muted); }
+.now { border-top: 2px solid var(--text); } .now .ui-textarea { min-height: 84px; } .now .last { padding: 10px 12px; border-radius: var(--r-md); background: var(--surface-2); }
+.log .end { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 640px) { .ui-pagehead { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; } .ui-pagehead__actions { grid-area: auto; } .ui-pagehead .ui-control { width: 100% !important; } .e { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; } .e .txt { grid-column: 1 / -1; grid-row: 2; } .log .end .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Ines Moreau, maths</h1></div><div class="ui-pagehead__actions"><div class="ui-control" style="width:220px"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find in the log" aria-label="Find in the log" data-ui-key="/"></div></div></header>
+  <ol class="log" id="log"></ol>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const START = () => [
+  { d: '21 Dec', t: 'Multiplying fractions. She now crosses out before multiplying without being told.', hw: 'Worksheet 14, questions 1 to 10. Times tables 7 and 8', own: 'Very tired after swimming. Shorter exercises.', h: 1 },
+  { d: '14 Dec', t: 'Adding fractions with different denominators. Finding the common one is still slow.', hw: 'Worksheet 13, questions 1 to 8', h: 1 },
+  { d: '9 Dec', buy: 5 },
+  { d: '7 Dec', t: 'Test on decimals: 17 of 20. Went through the three mistakes, all in rounding.', hw: 'None, test week', h: 1 },
+  { d: '30 Nov', t: 'Missed, told us the day before.', h: 0 },
+  { d: '23 Nov', t: 'Rounding decimals to one and two places. Number lines helped a lot.', hw: 'Worksheet 11', own: 'Claire asks about the school test in December.', h: 1 }];
+let L, base, added; const H = (n) => n + (n === 1 ? ' hour' : ' hours');
+function draw() {
+  const q = $('#q').value.trim(), m = (s) => ui.mark(s, q); let b = base; const rows = L.map((e, i) => { const at = b; b += (e.h || 0) - (e.buy || 0); return { e, at, i }; }), hit = rows.filter(({ e }) => !q || (!e.buy && ui.matches([e.d, e.t, e.hw, e.own].join(' '), q)));
+  $$('.log > :not(.now)').forEach((x) => x.remove()); const n = $('.now'); if (n) n.hidden = !!q || added;
+  $('#log').insertAdjacentHTML('beforeend', hit.map(({ e, at, i }) => e.buy ? `<li class="e is-buy"><time>${e.d}</time><p class="txt">Claire bought ${H(e.buy)}</p><span class="bal">${at} h left</span></li>` : `<li class="e"><time>${m(e.d)}</time><div class="txt"><p>${m(e.t)}</p>${e.hw ? `<p class="hw"><b>Homework</b> ${m(e.hw)}</p>` : ''}${e.own ? `<p class="own">${ui.icon('lock', 'sm')}<span><span class="ui-sr">Only for you: </span>${m(e.own)}</span></p>` : ''}</div><span class="bal">${at} h left</span></li>`).join('') || (q ? `<li class="ui-empty"><h3>Nothing about “${esc(q)}”</h3><button class="ui-btn" id="clear">Show the whole log</button></li>` : '<li class="e"><p class="ui-muted" style="grid-column:1/-1">The first lesson goes here. Later ones stand on top of it.</p></li>'));
+}
+function form() {
+  $('.now')?.remove(); const last = L.find((e) => e.hw); $('#log').insertAdjacentHTML('afterbegin', `<li class="e now"><time>Today</time><form class="txt ui-stack" id="f">${last ? `<p class="last">Last homework: ${esc(last.hw)}</p>` : ''}<div class="ui-field"><label class="ui-label" for="t">What did you do?</label><textarea class="ui-textarea" id="t" rows="3"></textarea></div><div class="ui-field"><label class="ui-label" for="hw">Homework <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="hw" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="own">Only for you <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="own" autocomplete="off"></div><div class="end"><label class="ui-choice"><input class="ui-check" type="checkbox" id="mail" checked><span>Email it to Claire</span></label><button class="ui-btn ui-btn--primary">Add to the log</button></div></form><span class="bal">${H(base - 1).replace(/ hours?/, ' h')} left</span></li>`);
+  $('#f').onsubmit = (ev) => { ev.preventDefault(); const t = $('#t').value.trim(); if (!t) { $('#t').setAttribute('aria-invalid', 'true'); ui.toast('Write a line about the lesson', { kind: 'warn' }); return $('#t').focus(); } const mail = $('#mail').checked, e = { d: '28 Dec', t, hw: $('#hw').value.trim(), own: $('#own').value.trim(), h: 1 }; L.unshift(e); base--; added = true; draw(); ui.toast(mail ? 'Added, and sent to Claire' : 'Added to the log', mail ? {} : { action: 'Undo', ms: 10000, onAction: () => { L.shift(); base++; added = false; draw(); $('#t').focus(); } }); };
+}
+$('#q').addEventListener('input', draw); $('#log').addEventListener('click', (e) => { if (e.target.closest('#clear')) { $('#q').value = ''; draw(); $('#q').focus(); } });
+document.addEventListener('ui:state', () => { L = START(); base = 4; added = false; const s = ui.state; $('#q').value = s === 'search' ? 'rounding' : s === 'nothing-found' ? 'algebra' : ''; if (s === 'first-lesson') { L = []; base = 5; } form(); if (s === 'written') { $('#t').value = 'Dividing fractions: turn the second one over, then multiply. She did the last six on her own.'; $('#hw').value = 'Worksheet 15, questions 1 to 10'; } draw(); });
+</script>
+</body>
+</html>

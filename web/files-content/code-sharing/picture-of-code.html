@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture of code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { background: var(--surface); }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 340px; height: 100dvh; min-height: 600px; }
+.stage { display: grid; place-items: center; min-width: 0; min-height: 0; overflow: hidden; background: var(--surface-2); } .fit { position: relative; } .pic { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: grid; place-items: center; }
+.win { border-radius: 12px; overflow: hidden; } .pic.is-bare .win { border-radius: 0; box-shadow: none; } .win__top { display: flex; align-items: center; height: 38px; padding: 0 16px; font: 500 13px/20px var(--font-ui); } .win__top[hidden] { display: none; }
+.t-k { color: var(--accent); } .t-s { color: color-mix(in oklab, var(--accent-2) 82%, var(--text)); } .t-c { color: var(--text-muted); }
+.ed { --lh: 22px; --fz: 13px; position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); min-width: 0; background: var(--surface); }
+.nums { padding: 12px 10px 12px 0; text-align: right; color: var(--text-muted); font: 12px/var(--lh) var(--font-mono); user-select: none; } .nums span { display: block; } .nums .is-bad { color: var(--bad); font-weight: var(--fw-strong); }
+.pane { min-width: 0; overflow-x: auto; overflow-y: hidden; } .grow { position: relative; min-width: 100%; width: max-content; min-height: 100%; }
+.grow pre, .grow textarea { box-sizing: border-box; margin: 0; padding: 12px 24px 12px 0; border: 0; font: var(--fz)/var(--lh) var(--font-mono); letter-spacing: 0; white-space: pre; tab-size: 2; } .grow pre { min-height: 100%; pointer-events: none; } .grow pre code { font: inherit; padding: 0; background: none; }
+.grow textarea { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; overflow: hidden; background: none; color: transparent; caret-color: var(--text); outline: 0; } .grow textarea::selection { background: color-mix(in oklab, var(--accent) 28%, transparent); }
+.under { position: absolute; inset: 12px 0 auto 0; } .ed:has(textarea:focus-visible) { box-shadow: inset 0 0 0 2px var(--accent); }
+@media (max-width: 640px) { .ed { --lh: 25px; --fz: 16px; grid-template-columns: 34px minmax(0, 1fr); } .nums { padding-right: 8px; } }
+.pic .ed { --lh: calc(var(--fz) * 1.6); --fz: 15px; background: none; box-shadow: none !important; } .pic .ed .nums { font-size: calc(var(--fz) * .86); padding: 12px 14px 12px 0; cursor: pointer; } .pic .ed .grow pre, .pic .ed .grow textarea { padding-right: 24px; } .pic .pane { overflow: hidden; }
+.pic .t-k { color: var(--pk); } .pic .t-s { color: var(--ps); } .pic .t-c { color: var(--pc); } .pic .nums { color: var(--pc); } .pic .grow pre { color: var(--pf); } .pic .grow textarea { caret-color: var(--pf); }
+.pic.no-nums .ed { grid-template-columns: 20px minmax(0, 1fr); } .pic.no-nums .nums span { visibility: hidden; } .cl { display: block; min-height: var(--lh); } .cl.is-lit { margin-left: calc(var(--in) * -1); padding-left: var(--in); background: var(--pl); } .stage:has(textarea:focus-visible) .win { outline: 2px solid var(--accent); outline-offset: 3px; }
+.side { display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--line); } .ctl { flex: 1; overflow: auto; padding: 20px; display: grid; align-content: start; gap: 20px; } .foot { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 16px 20px; border-top: 1px solid var(--line); } .foot .ui-btn--primary { grid-column: 1 / -1; }
+#small { flex-wrap: wrap; } #small .ui-alert__body { flex: 1 1 200px; } #small .ui-btn { margin-left: 32px; } fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } legend { padding: 0 0 8px; font-weight: var(--fw-medium); }
+.sizes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .sizes label, .sw label { position: relative; cursor: pointer; } .sizes input, .sw input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.sizes span { display: grid; justify-items: center; align-content: space-between; gap: 6px; height: 76px; padding: 10px 2px 6px; border: 1px solid var(--line-press); border-radius: var(--r-md); font-size: var(--fs-13); line-height: 18px; text-align: center; } .sizes i { display: block; border: 1.5px solid currentColor; border-radius: 3px; margin: auto; } .sizes input:checked + span, .sw input:checked + span { box-shadow: 0 0 0 2px var(--accent); border-color: transparent; } .sizes input:focus-visible + span, .sw input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sw { display: flex; flex-wrap: wrap; gap: 10px; } .sw label { width: 40px; height: 36px; } .sw span { display: grid; place-items: center; width: 100%; height: 100%; border: 1px solid var(--line-press); border-radius: var(--r-md); font: 600 13px/1 var(--font-mono); }
+.none { background: repeating-conic-gradient(var(--surface-2) 0 25%, var(--surface) 0 50%) 0 0 / 12px 12px; }
+@media (max-width: 860px) { html { --bar-bottom: 76px; } .app { display: block; height: auto; } .stage { position: sticky; top: 0; z-index: 2; height: 42dvh; min-height: 260px; border-bottom: 1px solid var(--line); } .side { border: 0; } .ctl { overflow: visible; padding: 20px 16px; } .foot { position: sticky; bottom: 0; z-index: 3; grid-template-columns: 1.3fr 1fr; padding: 12px 16px; background: var(--surface); } .foot .ui-btn--primary { grid-column: auto; } #text { display: none; } .sw label { width: 48px; height: 44px; } }
+</style>
+</head>
+<body>
+<main class="app"><h1 class="ui-sr">Picture of code</h1>
+  <section class="stage" id="stage" aria-label="Picture"><div class="fit" id="fit"><div class="pic" id="pic"><div class="win" id="win"><div class="win__top" id="top"></div><div id="ed"></div></div></div></div></section>
+  <section class="side" aria-label="Settings"><div class="ctl">
+    <div class="ui-alert ui-alert--warn" id="small" role="status" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Too small to read on a phone</p><p id="small-t"></p></div><button class="ui-btn ui-btn--sm" id="less"></button></div>
+    <fieldset><legend>Size</legend><div class="sizes" id="sizes"></div></fieldset>
+    <fieldset><legend>Colours</legend><div class="sw" id="cols"></div></fieldset>
+    <fieldset><legend>Background</legend><div class="sw" id="bgs"></div></fieldset>
+    <div class="ui-field"><label class="ui-label" for="point">Point out lines <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="point" placeholder="Such as 9-10" autocomplete="off" aria-describedby="point-h"><p class="ui-help" id="point-h">Or press the numbers in the picture.</p></div>
+    <div class="ui-field"><label class="ui-label" for="file">Title <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="file" value="shipping.js" autocomplete="off"></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="nums" checked><span>Line numbers</span></label>
+  </div><div class="foot"><button class="ui-btn ui-btn--primary ui-btn--lg" id="copy"><i data-ui-icon="copy"></i>Copy picture</button><button class="ui-btn ui-btn--lg" id="save"><i data-ui-icon="download"></i>Download</button><button class="ui-btn ui-btn--lg" id="text">Copy as text</button></div></section>
+</main>
+<script>
+const $ = (s, at = document) => at.querySelector(s), $$ = (s, at = document) => [...at.querySelectorAll(s)];
+const WORDS = { js: 'import export from const let async await new return if else for of while function throw try catch null true false', sql: 'select from where and or order by group limit join left on as insert into values update set create index desc asc count sum in is null concurrently' };
+/** Colours for code: words of the language, strings and comments. Nothing else. */
+function paint(code, lang = 'js') {
+  const re = new RegExp(`(${lang === 'sql' ? '--' : '//'}[^\\n]*)|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`]*\`)|(?<![\\w$.])(${WORDS[lang].split(' ').join('|')})(?![\\w:])`, lang === 'sql' ? 'gi' : 'g');
+  let out = '', at = 0;
+  for (const m of code.matchAll(re)) { out += ui.escape(code.slice(at, m.index)) + `<span class="t-${m[1] ? 'c' : m[2] ? 's' : 'k'}">${ui.escape(m[0])}</span>`; at = m.index + m[0].length; }
+  return out + ui.escape(code.slice(at));
+}
+/** Copies text and says honestly whether it worked. */
+async function toClipboard(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* try the old way */ }
+  const back = document.activeElement, t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;top:0;left:-99px'; document.body.append(t); t.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* not allowed */ } t.remove(); back?.focus({ preventScroll: true }); return ok;
+}
+async function copy(button, text, said = 'Copied') {
+  if (!await toClipboard(text)) return ui.toast('Your browser did not allow copying. Mark the text and copy it yourself.', { kind: 'warn' });
+  clearTimeout(button.timer); button.was ??= button.innerHTML; button.style.minWidth = `${button.offsetWidth}px`; button.innerHTML = `${ui.icon('check', 'sm')}Copied`; ui.say(said);
+  button.timer = setTimeout(() => { button.innerHTML = button.was; button.was = null; }, 2000);
+}
+/** A code field: a real textarea on top of its coloured copy, so typing, undo and marking stay the browser's own. */
+function editor(host, value, { label = 'Code', lang = 'js', onInput } = {}) {
+  host.classList.add('ed');
+  host.innerHTML = `<div class="nums" aria-hidden="true"></div><div class="pane"><div class="grow"><div class="under" aria-hidden="true"></div><pre aria-hidden="true"><code></code></pre><textarea aria-label="${label}" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div>`;
+  const box = $('textarea', host), nums = $('.nums', host), pane = $('.pane', host), pic = $('pre code', host); box.value = value;
+  const draw = () => { pic.innerHTML = `${paint(box.value, lang)}\n`; const n = box.value.split('\n').length; if (nums.children.length !== n) nums.innerHTML = Array.from({ length: n }, (_, i) => `<span>${i + 1}</span>`).join(''); };
+  const lh = () => parseFloat(getComputedStyle(box).lineHeight), cw = () => { const c = editor.c ??= document.createElement('canvas').getContext('2d'); c.font = getComputedStyle(box).font; return c.measureText('0'.repeat(50)).width / 50; };
+  box.addEventListener('input', (e) => { draw(); onInput?.(e); });
+  box.addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.shiftKey || e.isComposing || ui.isKey(e, 'mod+enter')) return; const line = box.value.slice(0, box.selectionStart).split('\n').at(-1), pad = line.match(/^\s*/)[0] + (/[{[(]\s*$/.test(line) ? '  ' : ''); if (pad) { e.preventDefault(); document.execCommand('insertText', false, `\n${pad}`); } });
+  document.addEventListener('selectionchange', () => { if (document.activeElement !== box) return; const x = box.value.slice(0, box.selectionEnd).split('\n').at(-1).length * cw(); if (x > pane.scrollLeft + pane.clientWidth - 40) pane.scrollLeft = x - pane.clientWidth + 60; else if (x < pane.scrollLeft) pane.scrollLeft = Math.max(0, x - 40); });
+  draw(); return { box, draw, lh, cw, pane, under: $('.under', host), bad: (n) => $$('span', nums).forEach((s, i) => s.classList.toggle('is-bad', i + 1 === n)) };
+}
+const SHIP = `// What the customer pays for shipping, in dollars
+const STEPS = [
+  { upTo: 500, price: 8.5 },
+  { upTo: 3000, price: 12.9 },
+  { upTo: 22000, price: 24 },
+];
+
+export function shippingPrice(grams, total) {
+  if (total >= 150) return 0; // free from $150
+  const step = STEPS.find((s) => grams <= s.upTo);
+  if (!step) throw new Error("Too heavy for the post");
+  return step.price;
+}`;
+/* These colours belong to the picture, not to the page around it. */
+const LOOKS = { Night: ['oklch(.24 .03 265)', 'oklch(.94 .01 265)', 'oklch(.78 .12 290)', 'oklch(.84 .12 150)', 'oklch(.72 .03 265)'], Ink: ['oklch(.19 0 0)', 'oklch(.95 0 0)', 'oklch(.8 .12 230)', 'oklch(.86 .11 85)', 'oklch(.7 0 0)'], Day: ['oklch(1 0 0)', 'oklch(.25 .02 265)', 'oklch(.48 .19 275)', 'oklch(.48 .12 150)', 'oklch(.53 .02 265)'], Sand: ['oklch(.97 .02 85)', 'oklch(.3 .03 60)', 'oklch(.48 .15 30)', 'oklch(.46 .1 160)', 'oklch(.51 .03 70)'] };
+const BGS = { Blue: 'oklch(.72 .11 255)', Green: 'oklch(.78 .09 165)', Apricot: 'oklch(.84 .09 60)', Pink: 'oklch(.8 .09 350)', Grey: 'oklch(.88 .005 265)', None: '' };
+const SIZES = { fit: ['Fit', 24, 18], post: ['Post', 22, 22, 540, 540], wide: ['Slide', 32, 18, 800, 450], paper: ['A4', 18, 25, 794, 1123] };
+const st = { size: 'fit', look: 'Night', bg: 'Blue', on: new Set() }, root = $('#pic');
+const swatch = (g, k, style, inner, cls = '') => `<label><input type="radio" name="${g}" value="${k}" aria-label="${k}"><span class="${cls}" style="${style}">${inner}</span></label>`;
+$('#sizes').innerHTML = Object.entries(SIZES).map(([k, [n, w, h]]) => `<label><input type="radio" name="size" value="${k}"><span><i style="width:${w}px;height:${h}px"></i>${n}</span></label>`).join('');
+$('#cols').innerHTML = Object.entries(LOOKS).map(([k, c]) => swatch('look', k, `background:${c[0]};color:${c[2]}`, 'Aa')).join(''); $('#bgs').innerHTML = Object.entries(BGS).map(([k, c]) => swatch('bg', k, c && `background:${c}`, '', c ? '' : 'none')).join('');
+const ed = editor($('#ed'), SHIP, { label: 'Code in the picture', onInput: draw }); ed.box.placeholder = 'Paste code'; let g = {};
+/** "9-10, 12" as a set of numbers. */
+const parse = (t) => { const s = new Set(); for (const m of t.matchAll(/(\d+)(?:\s*(?:-|to)\s*(\d+))?/g)) for (let i = +m[1]; i <= Math.min(+(m[2] ?? m[1]), 400); i++) s.add(i); return s; };
+const write = (s) => { const a = [...s].sort((x, y) => x - y), out = []; a.forEach((n) => { const l = out.at(-1); if (l && l[1] === n - 1) l[1] = n; else out.push([n, n]); }); return out.map(([x, y]) => x === y ? x : `${x}-${y}`).join(', '); };
+/** Works out the letters: as large as the chosen size allows, 15 px when the picture follows the code. */
+function draw() {
+  const ls = ed.box.value.split('\n'), long = Math.max(12, ...ls.map((l) => l.replace(/\t/g, '  ').length)), [, , , W, H] = SIZES[st.size], title = $('#file').value.trim(), paper = st.size === 'paper', look = LOOKS[paper ? 'Day' : st.look], left = $('#nums').checked ? 44 : 20, pad = paper ? 40 : 40, top = title ? 38 : 0;
+  ed.box.style.fontSize = ''; const per = .602, room = W && Math.min((W - 2 * pad - left - 24) / (long * per), (H - 2 * pad - top - 24) / (ls.length * 1.6)), fz = W ? Math.max(3, Math.min(paper ? 13 : 24, room)) : 15;
+  const w = W && paper ? W - 2 * pad : left + long * fz * per + 26, h = top + 24 + ls.length * fz * 1.6; g = { W: W ?? w + 2 * pad, H: H ?? h + 2 * pad, w, h, fz, left, top, title, look, ls, bg: paper ? 'oklch(1 0 0)' : BGS[st.bg], paper, pad };
+  root.style.cssText = `width:${g.W}px;height:${g.H}px;--pf:${look[1]};--pk:${look[2]};--ps:${look[3]};--pc:${look[4]};${g.bg ? `background:${g.bg};` : ''}${paper ? 'align-items:start' : ''}`; root.classList.toggle('is-bare', paper); root.classList.toggle('no-nums', !$('#nums').checked); root.classList.toggle('none', !g.bg);
+  $('#win').style.cssText = `width:${w}px;background:${look[0]};${paper ? `margin-top:${pad}px` : ''}`; $('#ed').style.cssText = `--fz:${fz}px;--in:${left}px;--pl:color-mix(in oklab, ${look[2]} 17%, transparent)`; $('#top').hidden = !title; $('#top').textContent = title; $('#top').style.color = look[4];
+  $('pre code', root).innerHTML = paint(ed.box.value).split('\n').map((l, i) => `<span class="cl${st.on.has(i + 1) ? ' is-lit' : ''}">${l}</span>`).join('');
+  const box = $('#stage').getBoundingClientRect(), k = Math.min(1.5, (box.width - 48) / g.W, (box.height - 48) / g.H); root.style.transform = `scale(${k})`; $('#fit').style.width = `${g.W * k}px`; $('#fit').style.height = `${g.H * k}px`;
+  const seen = fz * Math.min(1, 360 / g.W), full = !!ed.box.value.trim(); $('#small').hidden = paper || seen >= 7 || !full; $('#small-t').textContent = ls.length > 14 ? `${ls.length} lines are a lot for one picture.` : `The longest line has ${long} letters.`; const keep = st.on.size ? 'Keep only the lines pointed out' : 'Keep the first 14 lines'; $('#less').hidden = ls.length < 15 && !st.on.size; $('#less').textContent = keep;
+  $$('.foot .ui-btn').forEach((b) => { b.disabled = !full; }); $('#bgs').parentNode.hidden = $('#cols').parentNode.hidden = paper;
+}
+function lit(set) { st.on = set; draw(); }
+$('.nums', root).addEventListener('click', (e) => { const n = [...e.currentTarget.children].indexOf(e.target) + 1; if (!n) return; const s = new Set(st.on); s.has(n) ? s.delete(n) : s.add(n); $('#point').value = write(s); lit(s); });
+$('#point').oninput = (e) => lit(parse(e.target.value)); $('#file').oninput = $('#nums').onchange = draw;
+document.addEventListener('change', (e) => { if (['size', 'look', 'bg'].includes(e.target.name)) { st[e.target.name] = e.target.value; draw(); } });
+$('#less').onclick = () => { const ls = ed.box.value.split('\n'), kept = st.on.size ? ls.filter((_, i) => st.on.has(i + 1)) : ls.slice(0, 14); ed.box.focus(); ed.box.select(); document.execCommand('insertText', false, kept.join('\n')); $('#point').value = ''; lit(new Set()); ui.toast('The other lines are out. Undo in the code brings them back.'); };
+/** Draws the same picture at twice the size. */
+function canvas() {
+  const c = document.createElement('canvas'), x = c.getContext('2d'), k = g.paper ? 3 : 2, X = (g.W - g.w) / 2, Y = g.paper ? g.pad : (g.H - g.h) / 2, mono = getComputedStyle(ed.box).fontFamily, uif = getComputedStyle(document.body).fontFamily; c.width = Math.round(g.W * k); c.height = Math.round(g.H * k); x.scale(k, k);
+  if (g.bg) { x.fillStyle = g.bg; x.fillRect(0, 0, g.W, g.H); } x.fillStyle = g.look[0]; x.beginPath(); x.roundRect(X, Y, g.w, g.h, g.paper ? 0 : 12); x.fill(); x.textBaseline = 'middle'; if (g.title) { x.fillStyle = g.look[4]; x.font = `500 13px ${uif}`; x.fillText(g.title, X + 16, Y + 19); }
+  const lh = g.fz * 1.6; $$('.cl', root).forEach((l, i) => { const y = Y + g.top + 12 + lh * (i + .5); if (l.classList.contains('is-lit')) { x.globalAlpha = .17; x.fillStyle = g.look[2]; x.fillRect(X, y - lh / 2, g.w, lh); x.globalAlpha = 1; } if ($('#nums').checked) { x.font = `${g.fz * .86}px ${mono}`; x.fillStyle = g.look[4]; x.textAlign = 'right'; x.fillText(i + 1, X + 30, y); x.textAlign = 'left'; } x.font = `${g.fz}px ${mono}`; let at = X + g.left; l.childNodes.forEach((n) => { x.fillStyle = n.className === 't-k' ? g.look[2] : n.className === 't-s' ? g.look[3] : n.className === 't-c' ? g.look[4] : g.look[1]; x.fillText(n.textContent, at, y); at += x.measureText(n.textContent).width; }); }); return c;
+}
+const blob = () => new Promise((r) => canvas().toBlob(r, 'image/png'));
+$('#copy').onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob() })]); ui.toast('Picture copied. Paste it anywhere.', { kind: 'good' }); } catch { ui.toast('This browser does not allow copying a picture.', { kind: 'warn', action: 'Download it', onAction: () => $('#save').click() }); } };
+$('#save').onclick = async () => { const a = document.createElement('a'), name = `${($('#file').value.trim() || 'code').replace(/\.\w+$/, '')}.png`; a.href = URL.createObjectURL(await blob()); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); ui.toast(`Saved ${name}, ${Math.round(g.W * (g.paper ? 3 : 2))} by ${Math.round(g.H * (g.paper ? 3 : 2))} pixels`, { kind: 'good' }); };
+$('#text').onclick = (e) => copy(e.currentTarget, ed.box.value, 'Code copied as text');
+new ResizeObserver(draw).observe($('#stage'));
+document.addEventListener('ui:state', () => {
+  const s = ui.state; Object.assign(st, { size: s === 'square-post' ? 'post' : s === 'a4-paper' ? 'paper' : 'fit', look: s === 'square-post' ? 'Day' : 'Night', bg: s === 'square-post' ? 'Apricot' : 'Blue', on: new Set() });
+  ed.box.value = s === 'empty' ? '' : s === 'too-many-lines' ? `${SHIP}\n\n${SHIP.replace('shippingPrice', 'pickupPrice').replace('customer pays for shipping', 'courier costs from the shop')}` : SHIP; ed.draw(); if (s === 'too-many-lines') st.size = 'post';
+  $('#point').value = s === 'lines-pointed-out' ? '9-10' : ''; st.on = parse($('#point').value); ['size', 'look', 'bg'].forEach((n) => { $(`[name=${n}][value=${st[n]}]`).checked = true; }); draw();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Only the differences (drift)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 28px 32px 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+  h1:focus { outline: none; }
+  .lead { margin: 4px 0 20px; color: var(--text-muted); }
+  .foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line); }
+  .foot p { margin: 0; color: var(--text-muted); min-width: 0; }
+  .page { max-width: 860px; }
+  .d { padding: 20px 0 24px; border-top: 1px solid var(--line); }
+  .hd { display: flex; align-items: center; gap: 8px; }
+  .hd h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; flex: 1; min-width: 0; }
+  .hd h2 span { font-weight: 400; color: var(--text-muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .two .ui-choice { align-items: flex-start; height: 100%; }
+  .two .ui-choice__text { min-width: 0; overflow-wrap: anywhere; }
+  .two .val { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .off { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--text-muted); padding: 14px 0; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) {
+    .page { padding: 20px 16px 0; }
+    .foot > .ui-btn { flex: 1 1 auto; }
+    .foot > p { flex: 1 1 100%; }
+    .two { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<main class="page"><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p><div id="note"></div><div id="list"></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-icon="check"></i><h3 id="nh"></h3><p id="np"></p><div class="ui-empty__actions"><button class="ui-btn" id="again">Check again</button></div></div>
+  <div class="foot" id="foot" data-ui-foot><button class="ui-btn ui-btn--primary" id="go"></button><p id="left" role="status"></p></div></main>
+<div class="ui-menu ui-menu--sheet" id="m" popover><button class="ui-menu__item" id="ig"><i data-ui-icon="eye-off"></i><span>Stop checking this setting</span></button></div>
+<script>
+/* ---- Forty settings of the live shop are checked against the files. Four are not the same. ---- */
+const $ = (s) => document.querySelector(s), { icon, escape: esc } = ui;
+const ALL = [
+  { id: 'fw', name: 'shop-firewall', what: 'Port 22, remote login', file: 'Closed', live: 'Open to everyone', who: 'Changed by hand on Sun 27 Dec, 11:20 pm. No name was recorded.' },
+  { id: 'mem', name: 'web-1', what: 'Memory', file: '4 GB', live: '8 GB', who: 'Changed by Priya on Sat 26 Dec, 9:05 am.' },
+  { id: 'bak', name: 'nightly-backup', what: 'Backup', file: 'Every night at 2:00 am', live: 'Does not exist', who: 'Deleted on Tue 22 Dec by the old clean-up job.' },
+  { id: 'log', name: 'log-collector', what: 'Server', file: 'Not in the files', live: 'Running, $24 a month', who: 'Made by Malik on Mon 14 Dec, 3:40 pm.' }];
+const ACT = { fw: ['Closes the port', 'Files will say open to everyone'], mem: ['web-1 goes back to 4 GB and restarts', 'Files will say 8 GB'], bak: ['Makes the backup again', 'Taken out of the files'], log: ['Deletes the server', 'Added to the files'] };
+let S, t, menuFor;
+const shown = () => ALL.filter((d) => !S.off.has(d.id) && !S.fixed.has(d.id));
+function draw() {
+  const l = shown(), n = l.length, m = S.mode;
+  $('#h').textContent = m === 'checking' ? 'Checking the live shop' : n ? `Live differs from the files in ${n} place${n > 1 ? 's' : ''}` : 'Live matches the files';
+  $('#lead').textContent = m === 'checking' ? 'It takes about 20 seconds.' : n ? 'Pick the side that is right. The other side is changed to match.' : '';
+  $('#note').innerHTML = m === 'cannot-reach' ? `<div class="ui-alert ui-alert--warn" style="margin-bottom:20px">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The live shop did not answer</p><p>You see what was found yesterday at 6:00 pm. Nothing can be applied until it answers.</p></div><button class="ui-btn ui-btn--sm" id="retry">Try again</button></div>` : '';
+  $('#list').innerHTML = m === 'checking' ? '<div class="ui-stack ui-stack--lg" aria-hidden="true"><span class="ui-skel" style="width:40%"></span><span class="ui-skel" style="height:72px"></span><span class="ui-skel" style="width:30%"></span><span class="ui-skel" style="height:72px"></span></div>' : l.map((d) => `<section class="d"><div class="hd"><h2 id="t-${d.id}">${d.name} <span>${d.what}</span></h2><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="m" data-ui-align="end" data-m-for="${d.id}" aria-label="More for ${d.name}">${icon('more')}</button></div>
+    <div class="ui-small ui-muted">${d.who}</div>
+    <div class="two" role="radiogroup" aria-labelledby="t-${d.id}">${[['file', 'In the files'], ['live', 'Running live']].map(([k, w], i) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="${d.id}" value="${k}" ${S.pick[d.id] === k ? 'checked' : ''}><span class="ui-choice__text"><span class="ui-small ui-muted">${w}</span><span class="val">${esc(d[k])}</span><span class="ui-small" data-act="${k}" ${S.pick[d.id] === k ? '' : 'hidden'}>${ACT[d.id][i]}</span></span></label>`).join('')}</div></section>`).join('') + (S.off.size ? `<p class="off">${S.off.size} no longer checked: ${ALL.filter((d) => S.off.has(d.id)).map((d) => d.name).join(', ')} <button class="ui-btn ui-btn--link" id="on">Check again</button></p>` : '');
+  $('#none').hidden = !!n || !!m; $('#foot').hidden = !n || m === 'checking';
+  $('#nh').textContent = S.msg || 'All 40 settings are the same'; $('#np').textContent = 'Checked today at 2:36 pm, and again every hour.';
+  foot();
+}
+function foot() {
+  const l = shown(), back = l.filter((d) => S.pick[d.id] === 'file').length, keep = l.filter((d) => S.pick[d.id] === 'live').length, n = back + keep, stop = S.mode === 'cannot-reach', go = $('#go');
+  const words = [back ? `change live in ${back}` : '', keep ? `the files in ${keep}` : ''].filter(Boolean).join(', ');
+  go.textContent = n ? (back ? words[0].toUpperCase() + words.slice(1) : `Change ${words}`) : 'Apply'; go.setAttribute('aria-disabled', !n || stop); go.classList.toggle('ui-btn--primary', !!n && !stop); go.setAttribute('aria-busy', S.mode === 'busy');
+  $('#left').textContent = stop ? 'Waiting for the live shop.' : !n ? 'Pick a side first.' : n < l.length ? `${l.length - n} left as ${l.length - n > 1 ? 'they are' : 'it is'}.` : '';
+}
+document.addEventListener('change', (e) => { const r = e.target; if (r.type !== 'radio') return; S.pick[r.name] = r.value; r.closest('.two').querySelectorAll('[data-act]').forEach((x) => { x.hidden = x.dataset.act !== r.value; }); foot(); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-m-for]'); if (b) menuFor = b.dataset.mFor;
+  if (e.target.closest('#on')) { S.off.clear(); draw(); $('#h').focus(); }
+  if (e.target.closest('#retry')) check('');
+});
+$('#ig').onclick = () => { const id = menuFor; ui.hide($('#m')); S.off.add(id); draw(); $('#h').focus(); ui.toast(`${ALL.find((d) => d.id === id).name} is no longer checked`, { action: 'Undo', onAction() { S.off.delete(id); draw(); } }); };
+function check(then) { S.mode = 'checking'; draw(); $('#h').focus(); t = setTimeout(() => { S.mode = then; draw(); $('#h').focus(); }, 1400); }
+$('#again').onclick = () => check('');
+$('#go').onclick = () => {
+  if (S.mode === 'busy') return; const l = shown().filter((d) => S.pick[d.id]);
+  if (S.mode === 'cannot-reach') return ui.say('Waiting for the live shop.');
+  if (!l.length) { ui.say('Pick a side first.'); return $('#list input')?.focus(); }
+  S.mode = 'busy'; foot();
+  t = setTimeout(() => { const old = { ...S.pick }; l.forEach((d) => { S.fixed.add(d.id); delete S.pick[d.id]; }); S.mode = ''; S.msg = `${l.length} fixed. Everything is the same now`; draw(); ui.settle($('#list')); scrollTo(0, 0); $('#h').focus(); ui.toast(`${l.length} place${l.length > 1 ? 's are' : ' is'} the same again`, { action: 'Undo', onAction() { l.forEach((d) => S.fixed.delete(d.id)); S.pick = old; draw(); } }); }, 1100);
+};
+document.addEventListener('ui:state', () => { clearTimeout(t); const s = ui.state; S = { pick: s === 'picked' ? { fw: 'file', mem: 'live', bak: 'file' } : {}, off: new Set(), fixed: new Set(s === 'all-the-same' ? ALL.map((d) => d.id) : []), mode: ['checking', 'cannot-reach'].includes(s) ? s : '', msg: '' }; draw(); });
+</script>
+</body>
+</html>

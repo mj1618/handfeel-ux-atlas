@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delay start: start in some hours</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.box { max-width: 440px; margin: 24px auto 0; width: 100%; display: grid; gap: 24px; text-align: center; }
+  .box h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .box h1 + p { margin: 2px 0 0; color: var(--text-muted); }
+  .dial { display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; gap: 12px; align-items: center; } .dial .ui-btn { width: 64px; height: 64px; border-radius: 50%; padding: 0; } .dial label { display: block; color: var(--text-muted); font-size: var(--fs-16); } .dial output { display: block; font-size: 52px; line-height: 60px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .quick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; } .quick .ui-btn { padding: 0; }
+  .ans { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--line); margin: 0; } .ans div { padding: 14px 8px; } .ans div + div { border-left: 1px solid var(--line); } .ans dt { color: var(--text-muted); } .ans dd { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .ans small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .box .ui-row { flex-wrap: wrap; justify-content: center; }
+  @media (max-width: 640px) { .box { margin-top: 0; } .box .ui-row .ui-btn { flex: 1 1 130px; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><section class="box" id="set"><div><h1>Washing machine</h1><p>Cottons 40°, 2 h 22 min</p></div>
+  <div class="dial" role="group" aria-label="Start in"><button class="ui-btn" id="less" aria-label="Half an hour less"><i data-ui-icon="minus"></i></button><div><label id="lab"></label><output id="val" aria-live="polite"></output></div><button class="ui-btn" id="more" aria-label="Half an hour more"><i data-ui-icon="plus"></i></button></div>
+  <div class="quick" id="quick" role="group" aria-label="Common waits"></div>
+  <dl class="ans"><div><dt>Starts</dt><dd id="from"></dd></div><div><dt>Ready</dt><dd id="to"></dd></div></dl>
+  <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button></section>
+<section class="box" id="wait" hidden><div><h1>Washing machine</h1><p>Cottons 40°, 2 h 22 min</p></div>
+  <div class="dial" style="grid-template-columns:1fr"><div><label id="wl">Starts in</label><output id="wv" role="status"></output></div></div>
+  <dl class="ans"><div><dt id="wf">Starts</dt><dd id="wfrom"></dd></div><div><dt>Ready</dt><dd id="wto"></dd></div></dl>
+  <div class="ui-row" id="wb"></div><p class="ui-small ui-muted" id="note" style="margin:0"></p></section></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state;
+  const clock = (m) => { m = ((Math.round(m) % 1440) + 1440) % 1440; return m === 0 ? 'midnight' : `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`; };
+  const span = (m) => { const h = Math.floor(m / 60), r = Math.round(m % 60); return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; };
+
+  const RUN = 142, NOW = 1152, MAX = 1440; let v = 180, set = false, going = false, open = false;
+  if (S === 'starts-now') v = 0; if (S === 'waiting' || S === 'door-open') set = true; if (S === 'door-open') open = true; if (S === 'longest-wait') v = MAX;
+  const dayOf = (m) => m >= 2880 ? 'on Wednesday' : m >= 1440 ? 'tomorrow' : 'today', at = (m) => `${clock(m)}<small>${dayOf(m)}</small>`, short = (m) => m % 60 ? `${Math.floor(m / 60) || ''}½ h` : `${m / 60} h`;
+  $('quick').innerHTML = [0, 60, 180, 360, 540].map((m) => `<button class="ui-btn" data-v="${m}">${m ? short(m) : 'Now'}</button>`).join('');
+  function draw() {
+    $('set').hidden = set; $('wait').hidden = !set;
+    $('lab').textContent = v ? 'Start in' : 'Start'; $('val').textContent = v ? short(v) : 'now'; $('from').innerHTML = $('wfrom').innerHTML = at(NOW + v); $('to').innerHTML = $('wto').innerHTML = at(NOW + v + RUN);
+    $('less').disabled = v <= 0; $('more').disabled = v >= MAX; $('go').textContent = v ? `Start in ${v % 60 ? `${short(v).replace(' h', '')} hours` : v === 60 ? '1 hour' : `${v / 60} hours`}` : 'Start now';
+    for (const b of $('quick').children) b.setAttribute('aria-pressed', +b.dataset.v === v), b.classList.toggle('ui-btn--toggle', true);
+    $('wl').textContent = open ? 'Will not start' : going ? 'Ready in' : 'Starts in'; $('wv').textContent = open ? 'Door open' : going ? span(RUN) : span(v); $('wf').textContent = going ? 'Started' : 'Starts';
+    $('wb').innerHTML = open ? '<button class="ui-btn ui-btn--lg ui-btn--primary" data-a="shut">I closed it</button><button class="ui-btn ui-btn--lg" data-a="cancel">Do not start</button>' : going ? '<button class="ui-btn ui-btn--lg" data-a="cancel">Stop</button>' : '<button class="ui-btn ui-btn--lg" data-a="change">Change</button><button class="ui-btn ui-btn--lg" data-a="now">Start now</button><button class="ui-btn ui-btn--lg" data-a="cancel">Do not start</button>';
+    $('note').textContent = open ? 'Close the door before 10:12 pm, or it does not start.' : going ? '' : 'You get a message if it cannot start.';
+  }
+  const by = (d) => { v = Math.max(0, Math.min(MAX, v + d)); draw(); if ($('less').disabled && document.activeElement === document.body) $('more').focus(); if ($('more').disabled && document.activeElement === document.body) $('less').focus(); };
+  // keep the button down: it goes on by itself, in whole hours after a moment
+  for (const [id, d] of [['less', -30], ['more', 30]]) { let t, n = 0; const end = () => { clearTimeout(t); n = 0; }; const again = () => { n++; by(n > 3 ? d * 2 : d); t = setTimeout(again, 220); }; $(id).addEventListener('pointerdown', () => { end(); t = setTimeout(again, 450); }); for (const e of ['pointerup', 'pointerleave', 'pointercancel']) $(id).addEventListener(e, () => { if (n) { const stop = (x) => { x.stopImmediatePropagation(); }; $(id).addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => $(id).removeEventListener('click', stop, true), 60); } end(); }); $(id).addEventListener('click', () => by(d)); }
+  $('set').addEventListener('keydown', (e) => { if (!e.target.closest('.dial')) return; const d = { ArrowUp: 30, ArrowRight: 30, ArrowDown: -30, ArrowLeft: -30, PageUp: 120, PageDown: -120 }[e.key]; if (d) { e.preventDefault(); by(d); } });
+  $('quick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { v = +b.dataset.v; draw(); } });
+  $('go').addEventListener('click', () => { set = true; going = !v; draw(); $('wb').firstElementChild.focus(); ui.settle($('wb')); });
+  $('wb').addEventListener('click', (e) => { const a = e.target.closest('button')?.dataset.a; if (!a) return; if (a === 'now') { const was = v; v = 0; going = true; draw(); $('wb').firstElementChild.focus(); return ui.toast('Started', { action: 'Undo', onAction() { v = was; going = false; draw(); } }); } if (a === 'shut') { open = false; draw(); return $('wb').firstElementChild.focus(); } set = going = open = false; if (a === 'cancel') { ui.toast('It will not start by itself'); if (!v) v = 180; } draw(); $('more').focus(); ui.settle($('set')); });
+  draw();
+});
+</script>
+</body>
+</html>

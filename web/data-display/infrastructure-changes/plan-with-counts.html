@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infrastructure plan with counts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .page { max-width: 1040px; margin: 0 auto; padding: 28px 32px 0; }
+  h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+  h1:focus { outline: none; }
+  .lead { margin: 4px 0 20px; color: var(--text-muted); }
+  .foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 24px; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line); }
+  .foot p { margin: 0; color: var(--text-muted); min-width: 0; }
+  .r { border-top: 1px solid var(--line); }
+  .r:last-child { border-bottom: 1px solid var(--line); }
+  .top { display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1.3fr) 20px; gap: 4px 16px; align-items: center; width: 100%; min-height: 56px; padding: 8px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .top:hover { background: var(--wash-1); }
+  .op { font-weight: var(--fw-medium); white-space: nowrap; }
+  .op b { display: inline-block; width: 18px; font-family: var(--font-mono); }
+  .op .ui-icon, .op .ui-spinner { display: inline-block; vertical-align: -3px; color: inherit; }
+  .lose .op { color: var(--bad); }
+  .say { min-width: 0; overflow-wrap: anywhere; }
+  .top > .ui-icon { transition: transform var(--dur-1); color: var(--text-muted); }
+  .top[aria-expanded="true"] > .ui-icon { transform: rotate(180deg); }
+  .more { padding: 0 4px 16px 112px; }
+  .more table { width: 100%; border-collapse: collapse; }
+  .more th { font-weight: 400; color: var(--text-muted); text-align: left; padding: 6px 12px 6px 0; width: 30%; vertical-align: top; }
+  .more thead th { font-size: var(--fs-12); }
+  .more td { padding: 6px 12px 6px 0; vertical-align: top; overflow-wrap: anywhere; width: 35%; }
+  .more del { text-decoration: none; color: var(--text-muted); }
+  .more ins { text-decoration: none; font-weight: var(--fw-strong); }
+  .why { color: var(--bad); margin: 0 0 8px; }
+  #list { list-style: none; margin: 8px 0 0; padding: 0; }
+  @media (max-width: 640px) {
+    .page { padding: 20px 16px 0; }
+    .foot > .ui-btn { flex: 1 1 auto; }
+    .foot > p { flex: 1 1 100%; }
+    .top { grid-template-columns: minmax(0, 1fr) 20px; }
+    .top > :nth-child(1) { grid-area: 1 / 1; } .top > :nth-child(2) { grid-area: 2 / 1; } .top > :nth-child(3) { grid-area: 3 / 1; } .top > :nth-child(4) { grid-area: 1 / 2 / 4 / 3; }
+    .more { padding: 0 0 16px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p>
+  <div id="note"></div>
+  <div id="body"><div class="ui-figs" role="tablist" aria-label="Show" id="figs"></div><ul id="list" aria-label="Changes"></ul></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-icon="check"></i><h3>Live is exactly as described</h3><p>34 servers, databases and rules were checked at 2:36 pm.</p><div class="ui-empty__actions"><button class="ui-btn" data-a="replan">Check again</button></div></div>
+  <div class="foot" id="foot" data-ui-foot></div>
+</main>
+<dialog class="ui-dialog" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Apply, and destroy 3 things?</h2></div>
+  <div class="ui-dialog__body"><p>These cannot be brought back:</p><ul id="lost"></ul></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go back</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Apply 10 changes</button></div></dialog>
+<script>
+/* ---- The servers of an online shop. The same ten changes in "Destructive changes first". ---- */
+const $ = (s) => document.querySelector(s), { icon, escape: esc } = ui;
+const OPS = { replace: ['±', 'Replace', 'Replaced'], destroy: ['−', 'Destroy', 'Destroyed'], change: ['~', 'Change', 'Changed'], add: ['+', 'Add', 'Added'] };
+/* a setting: name, now, after, note. Unchanged ones have no "after" */
+const PLAN = [
+  { op: 'replace', id: 'orders-db', kind: 'Database', say: 'Destroyed and made again, empty. 48,210 orders are lost', why: 'A database cannot move to another region, so it is made again.', set: [['Region', 'Sydney', 'Melbourne'], ['Address', 'orders-db.syd.internal', 'Known once it exists'], ['Password', 'Hidden', 'Hidden, a new one'], ['Size', '100 GB'], ['Version', '16.4'], ['Backups', 'Every night']] },
+  { op: 'destroy', id: 'old-reports', kind: 'Storage', say: '212 files, 3.4 GB', set: [['Files', '212', 'Gone'], ['Size', '3.4 GB', 'Gone'], ['Last opened', '14 March 2025', 'Gone']] },
+  { op: 'destroy', id: 'staff-address', kind: 'Fixed address', say: '203.0.113.24, not used by anything', set: [['Address', '203.0.113.24', 'Gone'], ['Used by', 'Nothing', 'Gone']] },
+  { op: 'change', id: 'web-1', kind: 'Server', say: 'Memory 4 GB to 8 GB. Restarts, about 2 minutes', set: [['Memory', '4 GB', '8 GB'], ['Processors', '2'], ['Region', 'Sydney'], ['System', 'Linux 24.04']] },
+  { op: 'change', id: 'web-2', kind: 'Server', say: 'Memory 4 GB to 8 GB. Restarts, about 2 minutes', set: [['Memory', '4 GB', '8 GB'], ['Processors', '2'], ['Region', 'Sydney'], ['System', 'Linux 24.04']] },
+  { op: 'change', id: 'shop-balancer', kind: 'Load balancer', say: 'Servers behind it 2 to 3', set: [['Servers', 'web-1, web-2', 'web-1, web-2, web-3'], ['Check every', '10 seconds'], ['Certificate', 'harrow.example']] },
+  { op: 'change', id: 'nightly-backup', kind: 'Backup', say: 'Kept for 7 days to 30 days', set: [['Kept for', '7 days', '30 days'], ['Runs at', '2:00 am'], ['Copies', 'orders-db']] },
+  { op: 'add', id: 'web-3', kind: 'Server', say: '2 processors, 8 GB, $48 a month', set: [['Memory', '', '8 GB'], ['Processors', '', '2'], ['Region', '', 'Sydney'], ['Address', '', 'Known once it exists']] },
+  { op: 'add', id: 'web-3-to-orders-db', kind: 'Network rule', say: 'Lets web-3 reach the database', set: [['From', '', 'web-3'], ['To', '', 'orders-db'], ['Port', '', '5432']] },
+  { op: 'add', id: 'product-images-archive', kind: 'Storage', say: 'Empty, private', set: [['Who can read', '', 'Only the shop'], ['Kept for', '', 'Until deleted']] }];
+const ORDER = [...PLAN].reverse();          /* new things first, destroying last */
+let S, timers = [];
+const loses = (c) => c.op === 'replace' || c.op === 'destroy';
+function row(c) {
+  const open = S.open.has(c.id), same = c.set.filter((s) => s.length === 2), diff = c.set.filter((s) => s.length > 2), all = S.all.has(c.id);
+  const st = S.st[c.id], word = st === 'run' ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span> Working' : st === 'ok' ? icon('check', 'sm') + ' ' + (c.op === 'add' ? 'Added' : OPS[c.op][2]) : st === 'bad' ? icon('x-circle', 'sm') + ' Failed' : st === 'not' ? 'Not started' : `<b aria-hidden="true">${OPS[c.op][0]}</b>${OPS[c.op][1]}`;
+  return `<li class="r ${(loses(c) && !st) || st === 'bad' ? 'lose' : ''}"><button class="top" data-open="${c.id}" aria-expanded="${open}" aria-controls="m-${c.id}"><span class="op">${word}</span><span class="ui-two"><span>${esc(c.id)}</span><small>${c.kind}</small></span><span class="say">${c.say}</span>${icon('chevron-down', 'sm')}</button>
+  <div class="more" id="m-${c.id}" ${open ? '' : 'hidden'}>${c.why ? `<p class="why">${c.why}</p>` : ''}<table><thead><tr><th><span class="ui-sr">Setting</span></th><th>Now</th><th>After</th></tr></thead><tbody>${diff.map(([n, a, b]) => `<tr><th scope="row">${n}</th><td><del>${esc(a) || 'Nothing'}</del></td><td><ins>${esc(b)}</ins></td></tr>`).join('')}${all ? same.map(([n, a]) => `<tr><th scope="row">${n}</th><td>${esc(a)}</td><td>Stays</td></tr>`).join('') : ''}</tbody></table>${same.length ? `<button class="ui-btn ui-btn--link" data-same="${c.id}">${all ? 'Hide what stays the same' : `Show ${same.length} that stay the same`}</button>` : ''}</div></li>`;
+}
+function draw() {
+  const m = S.mode, n = PLAN.length, none = m === 'nothing', ok = Object.values(S.st).filter((x) => x === 'ok').length;
+  $('#h').textContent = none ? 'Nothing to change' : m === 'applying' ? `Applying, ${ok} of ${n} done` : m === 'done' ? `${n} changes are live` : m === 'failed' ? `Stopped after ${ok} of ${n} changes` : m === 'discarded' ? 'Plan discarded' : `${n} changes to the live shop`;
+  $('#lead').textContent = none ? 'The plan is empty.' : m === 'done' ? 'Finished at 2:49 pm, after 6 minutes.' : m === 'failed' ? 'What is done stays done. The rest was not touched.' : m === 'discarded' ? 'Nothing was changed.' : m === 'applying' ? 'You can close this page. It goes on.' : '“Add a third web server” by Malik Osei. Nothing has changed yet.';
+  $('#note').innerHTML = m === 'out-of-date' ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">This plan is out of date</p><p>Priya changed web-1 at 2:51 pm, after it was made. Plan again to see what is true now.</p></div></div>` : m === 'failed' ? `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">web-1 could not be changed</p><p>Sydney has no 8 GB servers free right now. Try again later, or choose another size.</p></div></div>` : '';
+  $('#body').hidden = none || m === 'discarded'; $('#none').hidden = !none;
+  $('#foot').hidden = none || m === 'applying';
+  list(); foot();
+}
+function list() { $('#list').innerHTML = PLAN.filter((c) => S.show === 'all' || c.op === S.show).map(row).join(''); }
+function foot() {
+  const m = S.mode;
+  $('#foot').innerHTML = m === 'out-of-date' ? '<button class="ui-btn ui-btn--primary" data-a="replan">Plan again</button>' : m === 'failed' ? '<button class="ui-btn ui-btn--primary" data-a="replan">Plan the rest again</button>' : m === 'done' || m === 'discarded' ? '<button class="ui-btn" data-a="replan">Show the plan again</button>' : '<button class="ui-btn ui-btn--primary" data-a="apply">Apply 10 changes</button><button class="ui-btn" data-a="discard">Discard</button><p>Takes about 6 minutes. $61 more a month.</p>';
+}
+function apply() {
+  S.mode = 'applying'; S.st = {}; S.open.clear(); draw(); $('#h').focus(); scrollTo(0, 0);
+  ORDER.forEach((c, i) => { timers.push(setTimeout(() => { S.st[c.id] = 'run'; list(); }, i * 600)); timers.push(setTimeout(() => { S.st[c.id] = 'ok'; if (i === ORDER.length - 1) { S.mode = 'done'; draw(); ui.say('10 changes are live'); } else { list(); $('#h').textContent = `Applying, ${i + 1} of 10 done`; } }, i * 600 + 560)); });
+}
+document.addEventListener('click', (e) => {
+  const o = e.target.closest('[data-open]'), s = e.target.closest('[data-same]'), a = e.target.closest('[data-a]')?.dataset.a;
+  if (o) { const id = o.dataset.open; S.open.has(id) ? S.open.delete(id) : S.open.add(id); o.setAttribute('aria-expanded', S.open.has(id)); $('#m-' + id).hidden = !S.open.has(id); }
+  if (s) { const id = s.dataset.same; S.all.has(id) ? S.all.delete(id) : S.all.add(id); list(); $(`[data-same="${id}"]`).focus(); }
+  if (a === 'apply') ui.open('ask');
+  if (a === 'discard') { S.mode = 'discarded'; draw(); $('#h').focus(); }
+  if (a === 'replan') { reset(); draw(); $('#h').focus(); }
+});
+$('#ask').addEventListener('close', () => { if ($('#ask').returnValue === 'yes') setTimeout(apply); });
+$('#lost').innerHTML = PLAN.filter(loses).map((c) => `<li><b>${c.id}</b>: ${{ 'orders-db': '48,210 orders', 'old-reports': '212 files', 'staff-address': 'the address 203.0.113.24' }[c.id]}</li>`).join('');
+const cnt = (op) => PLAN.filter((c) => c.op === op).length;
+$('#figs').innerHTML = `<button class="ui-fig" role="tab" aria-controls="list" data-value="all"><b>10</b><span>All</span></button>` + ['destroy', 'replace', 'change', 'add'].map((o) => `<button class="ui-fig ${o === 'replace' || o === 'destroy' ? 'ui-fig--bad' : ''}" role="tab" aria-controls="list" data-value="${o}"><b>${cnt(o)}</b><span>${OPS[o][2]}</span></button>`).join('');
+$('#figs').addEventListener('ui:change', (e) => { S.show = e.detail.value; list(); });
+function reset() { timers.forEach(clearTimeout); timers = []; S = { mode: '', show: S?.show || 'all', open: new Set(['orders-db']), all: new Set(), st: {} }; }
+document.addEventListener('ui:state', () => {
+  reset(); const s = ui.state; S.mode = s === 'default' ? '' : s;
+  if (s === 'done') { S.open.clear(); PLAN.forEach((c) => { S.st[c.id] = 'ok'; }); }
+  if (s === 'failed') { S.open.clear(); ORDER.forEach((c, i) => { S.st[c.id] = i < 6 ? 'ok' : i === 6 ? 'bad' : 'not'; }); }
+  draw(); if (s === 'applying') apply();
+});
+</script>
+</body>
+</html>

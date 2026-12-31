@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freezer storage tree with box grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}
+.pg{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100dvh}.pg>*{min-width:0}
+.side{border-right:1px solid var(--line);padding:var(--sp-5) var(--sp-3);overflow-y:auto;height:100dvh;box-sizing:border-box;position:sticky;top:0}
+.side h2{font-size:var(--fs-16);margin:0 0 var(--sp-3) var(--sp-3)}
+.side .ui-tree__row>.ui-muted{margin-left:auto;white-space:nowrap}
+main{padding:var(--sp-5) var(--sp-8) var(--sp-10);display:grid;gap:var(--sp-5);align-content:start}main>*{min-width:0}
+.body{display:grid;grid-template-columns:minmax(0,620px) minmax(220px,260px);gap:var(--sp-8);align-items:start}
+.g{display:grid;grid-template-columns:20px repeat(9,minmax(0,1fr));gap:4px}
+.g [role=row]{display:contents}
+.g .h{font-size:var(--fs-12);color:var(--text-muted);display:grid;place-items:center;min-height:20px}
+.w{aspect-ratio:1;border-radius:50%;border:1px solid var(--line-press);background:none;color:var(--text);font:inherit;font-size:var(--fs-12);font-variant-numeric:tabular-nums;padding:0;cursor:pointer;min-width:0;overflow:hidden}
+.w:hover{border-color:var(--text)}
+.w.f{background:color-mix(in oklab,var(--c) 24%,var(--surface));border-color:color-mix(in oklab,var(--c) 60%,var(--surface))}
+.w.out{background:none;border:1.5px dashed var(--line-field);color:var(--text-muted)}
+.w[aria-selected=true]{outline:3px solid var(--accent);outline-offset:1px}
+.w:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.mv .w.f,.mv .w.out{cursor:not-allowed}.mv .w:not(.f):not(.out){border-color:var(--accent);background:var(--wash-accent)}
+.k1{--c:var(--c1)}.k2{--c:var(--c2)}.k4{--c:var(--c4)}.k5{--c:var(--c5)}
+.leg{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4);font-size:var(--fs-13);margin:var(--sp-3) 0 0 24px;padding:0;list-style:none}
+.leg li{display:flex;align-items:center;gap:6px}.leg li::before{content:"";width:12px;height:12px;border-radius:50%;box-sizing:border-box;background:color-mix(in oklab,var(--c,transparent) 40%,var(--surface));border:1px solid var(--c,var(--line-press))}.leg .o::before{background:none;border:1.5px dashed var(--line-field)}
+.d h2{font-size:var(--fs-24);margin:0 0 2px;line-height:1.25}.d>p{margin:0 0 var(--sp-4)}.d .ui-dl{margin-bottom:var(--sp-5)}
+.d .ui-stack{gap:var(--sp-2)}
+.move{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);align-items:center;justify-content:space-between;padding:var(--sp-3) var(--sp-4);background:var(--wash-accent);border-radius:var(--r-md)}
+.pick{display:none}
+@media(max-width:1100px){.body{grid-template-columns:minmax(0,1fr)}.body>div:first-child{max-width:560px}}
+@media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}.side{display:none}.pick{display:inline-flex}main{padding:var(--sp-4) var(--sp-4) var(--sp-10)}}
+@media(max-width:640px){.g{gap:3px;grid-template-columns:14px repeat(9,minmax(0,1fr))}.w{font-size:0}.w[aria-selected=true]{font-size:0}.leg{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="pg">
+  <nav class="side" aria-label="Storage" id="side"><h2>Storage</h2><ul class="ui-tree" role="tree" aria-label="Freezers" id="tree"></ul></nav>
+  <main>
+    <header class="ui-pagehead"><nav aria-label="Place"><ol class="ui-crumbs" id="cr"></ol></nav><div class="ui-pagehead__title"><h1 id="bn"></h1></div><div class="ui-pagehead__actions"><button class="ui-btn pick" data-ui-dialog="tsheet"><i data-ui-icon="folder"></i>Other box</button></div><p class="ui-pagehead__lead" id="bl"></p></header>
+    <div class="move" id="move" hidden role="status"><span id="mt"></span><button class="ui-btn ui-btn--sm" id="mc">Cancel</button></div>
+    <div class="body"><div><div class="g" role="grid" id="g" aria-label="Places in the box"></div><ul class="leg" id="leg"></ul></div><section class="d" id="d" aria-live="polite"></section></div>
+    <p class="ui-small ui-muted" style="margin:0">Example data. Samples and people are invented.</p>
+  </main>
+</div>
+<dialog class="ui-dialog ui-dialog--sheet" id="tsheet"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Choose a box</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="tslot"></div></dialog>
+<script>
+const $=id=>document.getElementById(id),E=ui.escape;
+const FZ=[['Freezer 1','−80 °C'],['Freezer 2','−80 °C'],['Freezer 3','−20 °C']],RK='ABCD',KIND={y:['Yeast',1],d:['DNA',2],p:['Protein',5],r:['RNA',4]};
+const BN=[['Yeast stocks','y'],['Plasmids','d'],['Purified proteins','p'],['RNA, cell cultures','r'],['Water samples, DNA','d'],['Primers','d'],['Yeast mutants','y']],WHO=['Ines Kowalczyk','Tobias Renner','Noor Haddad','Mei-Ling Tan'];
+const pos=i=>'ABCDEFGHI'[Math.floor(i/9)]+(i%9+1),key=(f,s,r,b)=>[f,s,r,b].join('.');
+const where=k=>{const [f,s,r,b]=k.split('.').map(Number);return [FZ[f][0],'Shelf '+(s+1),'Rack '+RK[r],'Box '+(b+1)]};
+const BX={};
+(function(){let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;let id=1200;
+ for(let f=0;f<3;f++)for(let s=0;s<4;s++)for(let r=0;r<4;r++)for(let b=0;b<5;b++){const k=key(f,s,r,b),main=k==='0.1.1.2',bn=BN[Math.floor(rnd()*BN.length)],u=rnd(),n=main?0:u<.12?0:u<.3?81:Math.floor(12+rnd()*66);
+  const box={k,name:main?'Yeast project, EXP-0142':n?bn[0]+' '+(1+Math.floor(rnd()*9)):'Empty box',who:main?WHO[0]:WHO[Math.floor(rnd()*4)],s:{}};
+  if(main){const put=(i,o)=>box.s[i]=o;for(let i=0;i<17;i++)put(i,{id:'Y-'+(105+i-4),t:'y',n:'Yeast pellet, strain '+(3+i%4),v:'0.5 mL'});for(let i=0;i<6;i++){put(22+i,{id:'Y-'+(118+i),t:'y',n:'Yeast pellet, EXP-0142 tube '+(i+1),v:'0.5 mL'});put(30+i,{id:'Y-'+(124+i),t:'d',n:'DNA, EXP-0142 tube '+(i+1),v:'45 µL'})}for(let i=0;i<9;i++)put(45+i,{id:'P-'+(31+i),t:'p',n:'Purified enzyme, batch '+(i<5?6:7),v:'20 µL'});box.s[24].out='Tobias Renner, since 9:15 am'}
+  else for(let i=0;i<n;i++){const hole=n<81&&rnd()<.06;if(hole)continue;box.s[i]={id:bn[1].toUpperCase()+'-'+id++,t:bn[1],n:bn[0]+', aliquot '+(1+i%6),v:[20,50,100][i%3]+' µL'}}
+  BX[k]=box}})();
+const cnt=k=>Object.keys(BX[k].s).length;
+
+let K='0.1.1.2',sel=22,mov=null,nid=130;
+const fill=k=>{const n=cnt(k);return n===81?'full':n?n+' of 81':'empty'};
+$('tree').innerHTML=FZ.map((z,f)=>`<li role="treeitem" aria-expanded="${f===0}"><div class="ui-tree__row"><span>${z[0]}</span><span class="ui-small ui-muted">${z[1]}</span></div><ul role="group">${[0,1,2,3].map(s=>`<li role="treeitem" aria-expanded="${f===0&&s===1}"><div class="ui-tree__row"><span>Shelf ${s+1}</span></div><ul role="group">${[0,1,2,3].map(r=>`<li role="treeitem" aria-expanded="${f===0&&s===1&&r===1}"><div class="ui-tree__row"><span>Rack ${RK[r]}</span></div><ul role="group">${[0,1,2,3,4].map(b=>`<li role="treeitem" data-value="${key(f,s,r,b)}"><div class="ui-tree__row">${ui.icon('box','sm')}<span>Box ${b+1}</span><span class="ui-small ui-muted ui-num"></span></div></li>`).join('')}</ul></li>`).join('')}</ul></li>`).join('')}</ul></li>`).join('');
+function tree(){document.querySelectorAll('#tree [data-value]').forEach(l=>{l.querySelector('.ui-muted').textContent=fill(l.dataset.value);l.setAttribute('aria-selected',l.dataset.value===K)})}
+function draw(foc){const b=BX[K],w=where(K);$('cr').innerHTML=w.map((x,i)=>`<li ${i===3?'aria-current="page"':''}>${x}</li>`).join('');$('bn').textContent=b.name;const n=cnt(K);$('bl').textContent=`${n===81?'Full':81-n+' of 81 places free'}. ${b.who}`;
+  $('g').className='g'+(mov?' mv':'');$('g').innerHTML='<div role="row"><span class="h"></span>'+[1,2,3,4,5,6,7,8,9].map(c=>`<span class="h" role="columnheader">${c}</span>`).join('')+'</div>'+[...'ABCDEFGHI'].map((L,y)=>`<div role="row"><span class="h" role="rowheader">${L}</span>${[0,1,2,3,4,5,6,7,8].map(x=>{const i=y*9+x,s=b.s[i];return `<button role="gridcell" class="w ${s?(s.out?'out':'f k'+KIND[s.t][1]):''}" data-i="${i}" tabindex="${i===sel?0:-1}" aria-selected="${i===sel}" aria-label="${pos(i)}, ${s?s.id+', '+E(s.n)+(s.out?', taken out':''):'free'}">${s?s.id:''}</button>`}).join('')}</div>`).join('');
+  const ks=[...new Set(Object.values(b.s).map(s=>s.t))];$('leg').innerHTML=ks.map(t=>`<li class="k${KIND[t][1]}">${KIND[t][0]}</li>`).join('')+(Object.values(b.s).some(s=>s.out)?'<li class="o">Taken out, place kept</li>':'');
+  $('move').hidden=!mov;if(mov)$('mt').innerHTML=`<b>${mov.s.id}</b>: choose a free place, here or in another box`;
+  det();tree();if(foc)$('g').querySelector(`[data-i="${sel}"]`).focus()}
+function det(){const s=BX[K].s[sel],w=where(K);if(mov){$('d').innerHTML=`<h2>${pos(sel)}</h2><p class="ui-muted">${s?'Taken by '+s.id:'Free'}</p>`+(s?'':`<button class="ui-btn ui-btn--primary" data-a="drop">Put ${mov.s.id} here</button>`);return}
+  $('d').innerHTML=s?`<h2>${s.id}</h2><p>${E(s.n)}</p><dl class="ui-dl"><dt>Place</dt><dd>${pos(sel)}</dd><dt>Kind</dt><dd>${KIND[s.t][0]}</dd><dt>Amount</dt><dd>${E(s.v)}</dd>${s.out?`<dt>Taken out</dt><dd>${s.out}</dd>`:''}</dl><div class="ui-stack">${s.out?'<button class="ui-btn ui-btn--primary" data-a="back">Put back</button>':'<button class="ui-btn ui-btn--primary" data-a="out">Take out</button><button class="ui-btn" data-a="move">Move</button>'}</div>`
+  :`<h2>${pos(sel)}</h2><p class="ui-muted">Free place</p><form class="ui-stack" id="addf" novalidate style="gap:var(--sp-4)"><div class="ui-field"><label class="ui-label" for="an">What goes here?</label><input class="ui-input" id="an" autocomplete="off" placeholder="DNA, tube 1"><p class="ui-error" id="ae" hidden>${ui.icon('alert','sm')}<span>Write what is in the tube</span></p></div><div class="ui-field"><label class="ui-label" for="ac">How many tubes?</label><input class="ui-input" id="ac" type="number" min="1" max="81" value="1" style="max-width:96px"></div><button class="ui-btn ui-btn--primary">Add</button></form>`}
+function pickCell(i,foc){sel=i;$('g').querySelectorAll('.w').forEach(c=>{const on=+c.dataset.i===i;c.tabIndex=on?0:-1;c.setAttribute('aria-selected',on)});if(foc)$('g').querySelector(`[data-i="${i}"]`).focus();det()}
+$('g').onclick=e=>{const c=e.target.closest('.w');if(!c)return;const i=+c.dataset.i;if(mov&&!BX[K].s[i]){sel=i;drop();return}pickCell(i);if(innerWidth<=1100)$('d').scrollIntoView({block:'nearest'})};
+$('g').onkeydown=e=>{const x=sel%9,y=Math.floor(sel/9),m={ArrowRight:x<8?1:0,ArrowLeft:x?-1:0,ArrowDown:y<8?9:0,ArrowUp:y?-9:0,Home:-x,End:8-x}[e.key];if(m==null)return;e.preventDefault();if(m)pickCell(sel+m,true)};
+function drop(){const m=mov,to=K,i=sel;delete BX[m.k].s[m.i];BX[to].s[i]=m.s;mov=null;draw(true);ui.toast(`${m.s.id} is now in ${where(to).slice(2).join(', ')}, ${pos(i)}`,{action:'Undo',onAction(){delete BX[to].s[i];BX[m.k].s[m.i]=m.s;K=m.k;sel=m.i;draw()}})}
+$('mc').onclick=()=>{K=mov.k;sel=mov.i;mov=null;draw(true)};
+$('d').addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;const s=BX[K].s[sel],bk=K,i=sel;
+  if(a==='out'){s.out='You, 10:40 am';draw(true);ui.toast(`${s.id} taken out. ${pos(sel)} stays kept for it.`,{action:'Undo',onAction(){delete s.out;draw()}})}
+  if(a==='back'){const o=s.out;delete s.out;draw(true);ui.toast(`${s.id} is back in ${pos(sel)}`,{action:'Undo',onAction(){s.out=o;draw()}})}
+  if(a==='move'){mov={s,k:bk,i};draw(true)}if(a==='drop')drop()});
+$('d').addEventListener('submit',e=>{e.preventDefault();const v=$('an').value.trim(),n=Math.max(1,+$('ac').value||1);if(!v){$('ae').hidden=false;$('an').setAttribute('aria-invalid','true');$('an').focus();return}const free=[];for(let i=sel;i<81&&free.length<n;i++)if(!BX[K].s[i])free.push(i);const k=K;free.forEach(i=>BX[k].s[i]={id:'Y-'+nid++,t:'d',n:v,v:'50 µL'});draw(true);ui.toast(free.length<n?`${free.length} added, ${n-free.length} had no place after ${pos(sel)}`:`${n===1?'1 tube':n+' tubes'} added at ${pos(free[0])}${n>1?' to '+pos(free.at(-1)):''}`,{kind:free.length<n?'warn':undefined,action:'Undo',onAction(){free.forEach(i=>delete BX[k].s[i]);draw()}})});
+$('tree').addEventListener('ui:change',e=>{const v=e.detail.value;if(!BX[v])return;K=v;const f=[...Array(81).keys()];sel=mov?f.find(i=>!BX[v].s[i])??0:f.find(i=>BX[v].s[i])??0;draw();if($('tsheet').open)ui.close('tsheet')});
+$('tsheet').addEventListener('ui:open',()=>$('tslot').append($('tree')));$('tsheet').addEventListener('close',()=>$('side').append($('tree')));
+document.addEventListener('ui:state',()=>{const s=ui.state;mov=null;K='0.1.1.2';sel=22;if(s==='moving')mov={s:BX[K].s[22],k:K,i:22};if(s==='taken-out')sel=24;if(s==='free-place')sel=54;if(s==='empty-box'){K=Object.keys(BX).find(k=>k.startsWith('0.')&&!cnt(k));sel=0}draw()});
+</script>
+</body>
+</html>

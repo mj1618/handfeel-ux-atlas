@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cars due out, by promised time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 960px; margin: 0 auto; }
+.part h2 { margin: 0; padding: 0 0 10px; font-size: var(--fs-16); font-weight: 600; } .part h2 span { color: var(--text-muted); font-weight: 400; }
+.part ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.row time { font-size: var(--fs-20); line-height: 24px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; } .row time small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: 400; color: var(--text-muted); } .row time.bad { color: var(--bad); }
+.row p { margin: 0; } .row p b { font-weight: 600; } .row p + p { color: var(--text-muted); }
+.calm time { font-size: var(--fs-16); font-weight: 400; }
+.tel { font-size: var(--fs-24); line-height: 32px; font-weight: 600; }
+@media (max-width: 640px) { .row { grid-template-columns: 88px minmax(0, 1fr); align-items: start; gap: 4px 12px; } .row .ui-btn { grid-column: 2; justify-self: start; margin-top: 6px; } .row time { font-size: var(--fs-16); } }
+</style>
+</head>
+<body>
+<main class="ui-page"><header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Cars due out today</h1></div></header><div id="list" class="ui-stack ui-stack--lg" style="gap:32px"></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="new"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="n-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p id="n-w" style="margin:0"></p><div class="ui-field"><span class="ui-label" id="n-l">New time</span><span class="ui-segment" role="group" aria-labelledby="n-l" id="n-s" style="justify-self:start"></span></div><div class="ui-field"><label class="ui-label" for="n-m">Text message</label><textarea class="ui-textarea" id="n-m" rows="4"></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="n-go">Send new time</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="ask"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="a-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="a-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ans="no">Said no</button><button class="ui-btn ui-btn--primary" data-ans="yes">Said yes</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const START = () => [
+  { name: 'Toyota Corolla', plate: 'KRT 482', who: 'Margaux Oyelaran', tel: '0491 570 006', due: 720, end: 810, say: 'Brake discs come at 11:30 am, then 2 hours of work' },
+  { name: 'Hyundai i30', plate: 'WEM 551', who: 'Daniel Ashby', tel: '0491 570 158', due: 960, end: 900, ask: 260, job: 'New oxygen sensor and an hour of work', say: 'Has not said yes to $260' },
+  { name: 'Mitsubishi Outlander Plug-in Hybrid', plate: 'EVA 902', who: 'Dana Whitlock', tel: '0491 571 266', due: 870, end: 750, say: 'In work, done about 12:30 pm' },
+  { name: 'Mazda CX-5', plate: 'BQN 107', who: 'Harriet Lindqvist', tel: '0491 570 156', due: 900, end: 705, say: 'In work, done about 11:45 am' },
+  { name: 'Ford Ranger', plate: 'FLT 276', who: 'Okafor and Daughters Plumbing', tel: '0491 570 157', due: 1020, end: 990, say: 'Clutch comes at 12:30 pm, done about 4:30 pm' },
+  { name: 'Kia Sportage', plate: 'TRV 039', who: 'Claire Moreau', tel: '0491 570 159', due: 690, ready: 1, say: 'Not told yet' },
+  { name: 'Suzuki Swift', plate: 'PLK 773', who: 'Ravi Menon', tel: '0491 570 110', due: 600, ready: 1, told: 1, say: 'Told at 9:15 am' }
+].map((c, i) => ({ id: 'p' + i, ...c }));
+let C, cur, at;
+const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, one = (c) => c.who.split(' ')[0], get = (id) => C.find((c) => c.id === id), late = (c) => !c.ready && c.end > c.due;
+const span = (n) => n < 60 ? n + ' min' : n % 60 ? `${Math.floor(n / 60)} h ${n % 60} min` : n / 60 + ' h';
+const act = (c) => late(c) ? ['late', `Give ${one(c)} a new time`] : c.ask ? ['ask', `Call ${one(c)}`] : c.ready ? (c.told ? ['hand', 'Hand over'] : ['told', `Tell ${one(c)}`]) : null;
+function draw() {
+  const s = (a, b) => a.due - b.due, g = [['Do now', C.filter((c) => late(c) || c.ask).sort((a, b) => late(b) - late(a) || s(a, b)), ''], ['Ready to collect', C.filter((c) => c.ready).sort(s), ''], ['On time', C.filter((c) => !c.ready && !c.ask && !late(c)).sort(s), 'calm']]; let lead = true;
+  $('#list').innerHTML = !C.length ? '<div class="ui-empty"><h3>No cars due out today</h3><p>A car stands here on the day you promised it for.</p></div>' : g.filter((x) => x[1].length).map(([t, l, k]) => `<section class="part ${k}"><h2>${t} <span>${l.length}</span></h2><ul>${l.map((c) => { const a = act(c), p = a && lead && (late(c) || c.ask); if (p) lead = false; return `<li class="row"><time class="${late(c) ? 'bad' : ''}">${clock(c.due)}${late(c) ? `<small>${span(c.end - c.due)} late</small>` : ''}</time><div><p><b>${esc(c.name)}</b> <span class="ui-muted ui-num">${c.plate}</span></p><p>${esc(c.who)}. ${c.say}.</p></div>${a ? `<button class="ui-btn ${p ? 'ui-btn--primary' : ''}" data-act="${a[0]}" data-id="${c.id}" ${a[0] === 'hand' ? `aria-label="Hand over ${esc(c.name)}"` : ''}>${esc(a[1])}</button>` : ''}</li>`; }).join('')}</ul></section>`).join('');
+}
+const undo = () => { const w = JSON.stringify(C); return { action: 'Undo', ms: 10000, onAction: () => { C = JSON.parse(w); draw(); } }; }, next = () => { ui.settle($('#list')); $('#list button')?.focus(); };
+const msg = () => `Hello ${one(cur)}, your ${cur.name} needs a little longer. It will be ready at ${at > 1440 ? '9:00 am tomorrow' : clock(at)}. Sorry for the wait. Kestrel Auto`;
+let auto = '';
+function late1(b) { const r = Math.ceil((cur.end + 15) / 30) * 30; at = r; $('#n-t').textContent = `New time for ${cur.who}`; $('#n-w').textContent = `Promised for ${clock(cur.due)}. We expect to finish at ${clock(cur.end)}.`; $('#n-s').innerHTML = [r, r + 60, 1980].map((t, i) => `<button type="button" aria-pressed="${!i}" data-value="${t}">${t > 1440 ? 'Tomorrow' : clock(t)}</button>`).join(''); $('#n-m').value = auto = msg(); ui.open('new', b); }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const a = b.dataset.act; if (a) cur = get(b.dataset.id);
+  if (a === 'late') late1(b);
+  if (a === 'ask') { $('#a-t').textContent = `Call ${cur.who}`; $('#a-b').innerHTML = `<a class="ui-link ui-link--quiet tel" href="tel:${cur.tel.replace(/ /g, '')}">${cur.tel}</a><div><p style="margin:0">${cur.job}</p><p style="margin:4px 0 0"><b>${ui.money(cur.ask)}</b> with tax. Ready by ${clock(cur.due)} after a yes.</p></div>`; ui.open('ask', b); }
+  if (a === 'told') { cur.told = 1; cur.say = 'Told at 10:40 am'; draw(); $(`[data-id="${cur.id}"]`)?.focus(); ui.settle($('#list')); ui.toast(`Text sent to ${cur.who}: ready to collect`); }
+  if (a === 'hand') { const u = undo(); C = C.filter((c) => c !== cur); draw(); next(); ui.toast(`${cur.name} handed over`, u); }
+  if (b.dataset.ans) { const u = undo(); if (b.dataset.ans === 'yes') cur.say = `In work, done about ${clock(cur.end)}`; else { cur.ready = 1; cur.say = 'No repair wanted, not told yet'; } delete cur.ask; ui.close('ask'); draw(); next(); ui.toast(b.dataset.ans === 'yes' ? `${one(cur)} said yes. Work can start.` : `${one(cur)} said no. The car can be collected.`, u); }
+});
+$('#n-s').addEventListener('ui:change', (e) => { at = +e.detail.value; if ($('#n-m').value === auto) $('#n-m').value = auto = msg(); });
+$('#n-go').onclick = () => { ui.close('new'); if (at > 1440) C = C.filter((c) => c !== cur); else { cur.due = at; cur.say = `New time sent at 10:40 am, done about ${clock(cur.end)}`; } draw(); next(); ui.toast(`Text sent to ${cur.who}: ${at > 1440 ? 'tomorrow 9:00 am' : clock(at)}`); };
+document.addEventListener('ui:state', () => { C = START(); const s = ui.state; if (s === 'all-on-time') { C[0].end = 700; C[0].say = 'In work, done about 11:40 am'; delete C[1].ask; C[1].say = 'In work, done about 3:00 pm'; } if (s === 'empty') C = []; draw(); if (s === 'new-time') setTimeout(() => $('[data-act="late"]').click(), 60); if (s === 'ask-for-a-yes') setTimeout(() => $('[data-act="ask"]').click(), 60); });
+</script>
+</body>
+</html>
