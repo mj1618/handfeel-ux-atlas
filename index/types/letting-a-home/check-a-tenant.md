@@ -3,7 +3,7 @@
 
 Income, evictions, debts and score, each held against your own rule: pass, or look closer.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Letting teams and owners who get a report on an applicant and have to decide, and explain it.
@@ -81,3 +81,4 @@ Buttons under the headline, then each check as a block: name and result on one l
 
 - [Candidates and job offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md): Judge one applicant, meet them, make the offer, and keep the good ones
 - [Lease builder with live document](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home/lease-builder.md): Fill in the terms on the left and watch the sentences of the lease change on the right.
+- Alternative to [Flatmate matching by habits](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home/find-a-flatmate.md): People are listed by how alike they live. You see where you differ, and can write once both want to meet.

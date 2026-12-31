@@ -3,7 +3,7 @@
 
 Shows the thing you want in real money and sells exactly the gems that are missing.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Games that sell their own money for real money
@@ -81,3 +81,4 @@ Packs become rows with the price at the right. The button stays at the bottom wh
 - [In-game shop with coins](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/in-game-shop.md): Cards with a price and what gets better. The dialog shows your coins before and after.
 - [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md): Pay for an order with as few questions as possible, and be sure it worked.
 - [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md): See what something really costs and whether it is a good price.
+- Alternative to [Item shop that changes daily](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/items-that-change-each-day.md): What leaves tomorrow, what stays, sets that cost less for what you own, and a wish list.

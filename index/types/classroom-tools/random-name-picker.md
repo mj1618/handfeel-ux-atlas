@@ -76,3 +76,4 @@ Name across the width, the main button in full width under it, the names with 44
 
 - [Group maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/classroom-tools/group-maker.md): Mixes the class into even groups; press two names to swap them or drag one across.
 - [Prize wheel](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/prize-wheel.md) in Quiz and campaign pages: One press, and chance decides which discount you get. The chance of each prize stands beside the wheel.
+- Alternative to [Random group maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/groups-by-chance.md) in Classes, guest lists and helpers: Mix the guests into groups by number or size, with rules, or draw one name with a wheel or cards.

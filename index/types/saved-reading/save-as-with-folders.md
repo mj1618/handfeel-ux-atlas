@@ -3,7 +3,7 @@
 
 The full window: name on top, places on the left, and the files that are already in the folder.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shared drives, design and office apps, many folders, versions next to each other

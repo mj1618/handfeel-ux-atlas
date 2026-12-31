@@ -4,7 +4,7 @@
 Draw lines and shapes with exact sizes and rules, so that they stay right when something is changed.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: smart dimension, driving dimensions, dimension entry on drawing, parametric sketch, CAD sketcher, 2D CAD drawing, dynamic input, type length while drawing, geometric constraints, sketch constraints, trim tool, extend line, offset line, fillet, chamfer, bevel corner, corner radius tool, geometry board, dynamic geometry, geometry construction board, graphing board, on-screen protractor, on-screen ruler.
+9 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: smart dimension, driving dimensions, dimension entry on drawing, parametric sketch, CAD sketcher, 2D CAD drawing, dynamic input, type length while drawing, geometric constraints, sketch constraints, trim tool, extend line, offset line, fillet, chamfer, bevel corner, corner radius tool, geometry board, dynamic geometry, geometry construction board, graphing board, on-screen protractor, on-screen ruler, CAD command line, command prompt, type commands to draw, CAD drawing sheet, 2D drawing from a part, title block, title box, section view, tolerances, GD&T frame, geometric tolerance, workshop drawing.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If corners need a radius or a bevel: **Round corners (fillet and chamfer)** (`round-and-bevel-corners`). Drag or type, with the limit in view, and back to sharp at any time.
 - If people learn or explain geometry: **Geometry board** (`geometry-board`). Dragging a point shows what always stays true.
 - If people learn to measure, or mark up a picture by hand: **On-screen protractor and ruler** (`protractor-and-ruler`). They read the scale themselves and check afterwards.
+- If people draw all day and know what they want to type: **CAD command line** (`type-the-command`). Short command, numbers, Enter. The hands stay on the keyboard.
+- If the part is finished and a workshop has to make it: **Drawing sheet with views and title box** (`sheet-with-views-and-title-box`). Views, sizes and tolerances come from the part, and missing ones are pointed out.
 
 ## Compare
 
@@ -28,6 +30,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Trim, extend and offset lines | Click a piece | Nothing, lines are plain | From crossings and distance | Yes | Touch, look, lift |
 | Geometry board | Build, then drag | How things depend | No | After two tools | Good |
 | On-screen protractor and ruler | Lay, turn, read | Nothing | As read by eye | Known from school | Small marks |
+| Drawing sheet with views and title box | Place views, pull sizes out | Views in line, sizes from the part | Read from the part | Yes, missing sizes are shown | Whole sheet small, list works |
+| CAD command line | Type a command, then numbers | Nothing, lines are plain | Yes | No, commands must be learned | Possible with extra keys |
 
 ## Options
 
@@ -66,6 +70,16 @@ Build with points, lines and circles. Drag a point and everything built on it fo
 Lay a see-through protractor or ruler on the page, turn it, read it and draw along it. Best for: Learning to measure, marking a photo or plan, straight lines by hand on a whiteboard. Avoid when: The angle only has to be known. Show the number at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing/protractor-and-ruler.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/exact-drawing/previews/protractor-and-ruler.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/exact-drawing/previews/protractor-and-ruler-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/exact-drawing/protractor-and-ruler.html)
 
+### 8. Drawing sheet with views and title box (`sheet-with-views-and-title-box`)
+
+Put front, side and section view on a sheet, pull sizes out of them and fill in the title box. Best for: Parts that leave the house: workshop, supplier, inspection, patent or archive. Avoid when: The workshop reads the 3D model itself, or somebody only wants to look and measure: use a CAD viewer.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing/sheet-with-views-and-title-box.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/exact-drawing/previews/sheet-with-views-and-title-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/exact-drawing/previews/sheet-with-views-and-title-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/exact-drawing/sheet-with-views-and-title-box.html)
+
+### 9. CAD command line (`type-the-command`)
+
+Type a short command, then points and sizes. The line asks for the next thing until it is done. Best for: Drafting programs for people who draw every day, and drawings that come from a list of measured points. Avoid when: People draw now and then: they would have to learn commands first. Let them type sizes while drawing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing/type-the-command.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/exact-drawing/previews/type-the-command.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/exact-drawing/previews/type-the-command-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/exact-drawing/type-the-command.html)
+
 ## Pitfalls
 
 - The view zooms after each edit, so nobody sees what became longer
@@ -74,9 +88,12 @@ Lay a see-through protractor or ruler on the page, turn it, read it and draw alo
 - The size field takes only plain numbers, and people have sums and other units
 - Lettering shrinks with the drawing until it cannot be read
 - Rounding a corner throws the corner away, so the radius can never be changed
+- A command line that only says "invalid input". Say what was asked, and show how it is written.
+- A size typed on the sheet instead of read from the part. The next change makes the drawing wrong.
+- The same size given twice, in two views. One of them will be forgotten.
 
 ## Often used with it
 
-[Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md), [3D modelling tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Rulers, guides, snapping and exact sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides.md), [Shape editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md), [CAD viewers with measuring](https://mj1618.github.io/handfeel-ux-atlas/index/types/cad-viewers.md), [Selection tools for pictures and drawings](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md), [Fill and stroke settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings.md), [Laser, CNC and embroidery jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/laser-cnc-and-embroidery-jobs.md), [Putting machine parts together (CAD assembly)](https://mj1618.github.io/handfeel-ux-atlas/index/types/putting-machine-parts-together.md), [Technical schematics with standard signs](https://mj1618.github.io/handfeel-ux-atlas/index/types/technical-schematics.md)
+[Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md), [3D modelling tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling.md), [Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Rulers, guides, snapping and exact sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides.md), [Shape editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md), [CAD viewers with measuring](https://mj1618.github.io/handfeel-ux-atlas/index/types/cad-viewers.md), [Selection tools for pictures and drawings](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Fill and stroke settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings.md), [Laser, CNC and embroidery jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/laser-cnc-and-embroidery-jobs.md), [Putting machine parts together (CAD assembly)](https://mj1618.github.io/handfeel-ux-atlas/index/types/putting-machine-parts-together.md), [Technical schematics with standard signs](https://mj1618.github.io/handfeel-ux-atlas/index/types/technical-schematics.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=exact-drawing. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing.json

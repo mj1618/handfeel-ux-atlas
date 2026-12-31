@@ -85,4 +85,4 @@ Tubes three in a row. Back and Note stand above the wide main button. The clock 
 
 - [Cook mode, one step at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages/cook-mode.md) in Recipe pages: One step fills the screen in large type, with two huge buttons: Back and Next.
 - [Protocol checklist with amounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-notebooks-and-samples/protocol-checklist.md): The whole method on one page. Set the number of samples and every amount is worked out.
-- Alternative to [Lab notebook page (ELN)](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-notebooks-and-samples/lab-notebook-page.md): One page per experiment with text, table and files. You sign it, a colleague witnesses, it locks.
+- Alternative to [Lab notebook page, signed and witnessed (ELN)](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-notebooks-and-samples/lab-notebook-page.md): One page per experiment with text, table and files. You sign it, a colleague witnesses, it locks.

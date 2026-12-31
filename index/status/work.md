@@ -355,15 +355,15 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Support plan card `support-plan-card` | component | 19 | reviewed | `health-record-pages` | 1 of 2 | One goal of a plan with steps and who helps |
 | Who brings what `bring-list` | component | 18 | built | `meet-up-planning` | 1 of 3 | People claim things to bring |
 | Crew call sheet `crew-call-sheet` | screen | 18 | built | `event-programme-planning` | 1 of 3 | Who works where, from when, and who to call |
-| Economic calendar `economic-calendar` | component | 18 | mapped |  | 0 of 2 | Figures due today with forecast, last and real value |
-| Free slots at a lower price `free-slots-at-a-lower-price` | flow | 18 | mapped |  | 0 of 0 | Fill empty hours with last-minute prices |
+| Economic calendar `economic-calendar` | component | 18 | built | `stock-tickers` | 1 of 2 | Figures due today with forecast, last and real value |
+| Free slots at a lower price `free-slots-at-a-lower-price` | flow | 18 | built | `filling-appointment-gaps` | 1 of 1 | Fill empty hours with last-minute prices |
 | Function room diary `function-diary` | screen | 18 | built | `venue-hire` | 1 of 2 | Event rooms by hour, held or firm |
-| Random group maker `group-maker` | component | 18 | mapped |  | 0 of 3 | Splits people into groups or picks one |
+| Random group maker `group-maker` | component | 18 | built | `group-bookings` `classroom-tools` | 3 of 5 | Splits people into groups or picks one |
 | Project network diagram `pert-chart` | component | 18 | built | `gantt` | 1 of 4 | Tasks as linked boxes with slack |
-| Planting calendar `planting-calendar` | component | 18 | mapped |  | 0 of 3 | When to sow, plant and pick in your climate |
+| Planting calendar `planting-calendar` | component | 18 | built | `home-and-plant-care` | 1 of 3 | When to sow, plant and pick in your climate |
 | Portfolio bubble chart `portfolio-bubble` | component | 18 | built | `project-portfolios` | 1 of 1 | Projects by value, risk and cost |
 | Review batches `review-batches` | screen | 18 | built | `triage-queues` | 1 of 1 | Sets of documents given to reviewers with progress |
-| Move a guest to another room `room-move` | flow | 18 | mapped |  | 0 of 3 | Change or swap rooms during a stay, with price, keys and cleaning set right |
+| Move a guest to another room `room-move` | flow | 18 | built | `hotel-housekeeping-and-guests` | 1 of 3 | Change or swap rooms during a stay, with price, keys and cleaning set right |
 | Waiter sections `server-sections` | component | 18 | built | `till-and-table` | 1 of 2 | Which waiter has which tables, with even load |
 | Watched folder `watched-folder` | component | 18 | built | `imports-exports` | 1 of 3 | Take in every new file that lands in a folder, by set rules |
 | Birthdays and gift ideas `birthday-reminders` | screen | 17 | built | `reminders` | 1 of 2 | Who is next and what to give |

@@ -3,7 +3,7 @@
 
 Pick several classes for a term. A week plan shows clashes and points, then register for all.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Colleges, universities and holiday programmes where people take several classes at once
@@ -84,4 +84,5 @@ Two tabs, My week (4) and Find courses. The week is a list of days with â€œFreeâ
 - [Week timetable](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/week-timetable.md): Monday to Saturday side by side, morning to evening. Press a class for teacher and price.
 - [Course list with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/course-list-with-dates.md): One row per start date with day, time, price and free places. Press the days that suit you.
 - [Class timetable with Book buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/class-timetable.md) in Classes, guest lists and helpers: A week of days on top, the classes of one day below, each with places left and one button.
+- Alternative to [Prerequisite map: which course opens which](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/which-course-opens-which.md): All courses by term with lines between them. Press a goal and every course you need before it lights up.
 - Alternative to [Swap a class in one step](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-changes/swap-class.md) in Course withdrawal and credit transfer: Choose the class to give up and the one you want. Your old place goes only when the new is yours.

@@ -3,7 +3,7 @@
 
 Pace, distance and time fill the screen in very large figures, with one Pause button.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Running on known ground, treadmills, races: anyone who looks for half a second.

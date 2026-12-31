@@ -3,7 +3,7 @@
 
 Point at the piece that is too much and click it away, or let a short line grow to the next one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tidying lines that were drawn too long or too short: plans, parts, cutting patterns.

@@ -3,7 +3,7 @@
 
 Share freight and duty over the goods by value, weight or number, and see what each really costs.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and wholesalers that import, or buy heavy, cheap goods with a separate freight bill.

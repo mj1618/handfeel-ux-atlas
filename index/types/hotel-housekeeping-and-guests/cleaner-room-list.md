@@ -3,7 +3,7 @@
 
 One room fills the screen: what to do, by when, and one button. The next rooms stand below.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The phone in the cleaner's pocket or on the trolley

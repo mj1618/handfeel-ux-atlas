@@ -2,8 +2,8 @@
   "id": "car-repair-workshops",
   "name": "Car repair workshop",
   "section": "projects",
-  "job": "Take a customer's car in, follow it through the workshop, and know when it can be handed back.",
-  "summary": "Check a car in on one page or side by side, then follow all cars by stage, by bay or by promised time.",
+  "job": "Take a customer's car in, find out what it needs, follow it through the workshop, and hand it back on time.",
+  "summary": "Check a car in, read its faults, estimate the damage, and follow all cars by stage, bay or promised time.",
   "usefulness": 19,
   "aka": [
     "vehicle check-in",
@@ -23,7 +23,22 @@
     "technician board",
     "bay calendar",
     "promised time",
-    "key tag"
+    "key tag",
+    "fault code list",
+    "fault code reader",
+    "OBD scanner",
+    "OBD2 codes",
+    "engine diagnostics",
+    "diagnostic trouble codes",
+    "DTC",
+    "check engine light",
+    "repair cost estimate from damage",
+    "crash damage estimate",
+    "collision estimate",
+    "panel estimate",
+    "body shop estimate",
+    "repair quote",
+    "damage estimate"
   ],
   "tags": [
     "cars",
@@ -32,7 +47,11 @@
     "check-in",
     "damage",
     "schedule",
-    "technicians"
+    "technicians",
+    "diagnostics",
+    "fault codes",
+    "estimate",
+    "body shop"
   ],
   "decide": [
     {
@@ -59,6 +78,16 @@
       "if": "Your problem is customers who ring to ask where the car is",
       "use": "promised-times-list",
       "because": "It names who must be told something, before they ring."
+    },
+    {
+      "if": "A warning light is on, and you have to know what to repair first",
+      "use": "fault-codes-read-out",
+      "because": "Plain words, how bad it is, and what to check first, then proof that it is gone."
+    },
+    {
+      "if": "You price dents and crash damage",
+      "use": "estimate-from-damaged-parts",
+      "because": "Pressing the part fills in hours and price, and work that two parts share is counted once."
     }
   ],
   "compare": {
@@ -110,6 +139,22 @@
         "Call or text the customer",
         "Very good",
         "Low: a list and two forms"
+      ],
+      "fault-codes-read-out": [
+        "What is wrong with it?",
+        "Technician",
+        "Worst first",
+        "Clear and read again",
+        "Very good",
+        "High: texts for every code"
+      ],
+      "estimate-from-damaged-parts": [
+        "What does this damage cost?",
+        "Estimator, customer watches",
+        "Parts as you press them",
+        "Send the estimate",
+        "Good, car above lines",
+        "High: hours and part prices"
       ]
     }
   },
@@ -133,7 +178,10 @@
     "Damage noted without showing what was there last time. Old scratches get discussed again.",
     "Planning only bays, or only technicians. A free hoist without a person repairs nothing.",
     "Telling the customer about a delay after the promised time.",
-    "A move by dragging only. Gloves, phones and keyboards need a button."
+    "A move by dragging only. Gloves, phones and keyboards need a button.",
+    "A list of codes sorted by number. The one that ruins the engine stands between two that can wait.",
+    "Old stored codes shown like present ones. Parts get replaced that work.",
+    "Work that two parts share is charged twice, or taken off without a word. Show it as its own line with the reason."
   ],
   "usedIn": [
     "repair-bookings",
@@ -204,6 +252,46 @@
       "howUsed": "Search result says that cards can be sorted by the promised time; the page itself refused to open.",
       "accessed": "2026-12-31",
       "verified": false
+    },
+    {
+      "title": "OBD Health Check",
+      "url": "https://www.snapon.com/DiagnosticsManuals/ZEUS%20AU/Content/ZEUS/OBD_Health_Check.htm",
+      "publisher": "Snap-on",
+      "howUsed": "Reading, clearing and pending codes, readiness tests and the warning light. Basis for clear and read again.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "MIL, Pending, Confirmed, Permanent, History and OEM DTCs",
+      "url": "https://innova-electronics.helpscoutdocs.com/article/2742-mil-pending-confirmed-permanent-history-and-oem-dtcs",
+      "publisher": "Innova Electronics",
+      "howUsed": "What present, pending, permanent and history codes are. Basis for the three groups.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "OBD-II Trouble Code P0302",
+      "url": "https://repairpal.com/obd-ii-code-p0302",
+      "publisher": "RepairPal",
+      "howUsed": "Meaning, severity and causes of P0302. The pages for P0420, P0442 and P0135 were read for the other rows.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Estimating Software for Collision Repair",
+      "url": "https://www.mitchell.com/solutions/collision-repairers/estimating",
+      "publisher": "Mitchell",
+      "howUsed": "Parts graphics to interact with, labour hours and parts in the estimate. Basis for pressing the part.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Estimating principles and software: questions and answers",
+      "url": "https://practicetestgeeks.com/caade-certified-automotive-appraisal-and-damage-estimator-estimating-principles-and-software-questions-and-answers",
+      "publisher": "Practice Test Geeks",
+      "howUsed": "What an overlap adjustment is: a shared step is not paid twice. Basis for shared work.",
+      "accessed": "2026-12-31",
+      "verified": true
     }
   ],
   "variants": [
@@ -720,6 +808,232 @@
       ],
       "height": 760,
       "width": "container",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "fault-codes-read-out",
+      "name": "Fault codes read from the car",
+      "usefulness": 19,
+      "idea": "Codes from the car’s plug in plain words, worst first, with the usual causes to check.",
+      "bestFor": "Workshops and roadside helpers who read a car before they open the bonnet, and fleets that watch many",
+      "avoidWhen": "The fault leaves no code, such as a noise or a leak: write it down at the check-in.",
+      "tradeoffs": {
+        "gains": [
+          "Says what to repair first, and what can wait",
+          "Old codes are not mistaken for today’s fault",
+          "The second reading proves the repair"
+        ],
+        "costs": [
+          "Needs good texts for thousands of codes",
+          "A code names a symptom, not always the broken part"
+        ]
+      },
+      "seenIn": [
+        "Snap-on scan tools",
+        "Innova",
+        "RepairPal"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Car, plate and customer in one line",
+          "The worst fault as the title, with what to do: “Cylinder 2 misfires: repair it before the car goes back”",
+          "When it was read, and how many faults",
+          "Three groups: There now, Seen once, Only stored",
+          "Row: the code in fixed-width letters, the fault in plain words, one line on what it does to the car, and a verdict: Repair now, Look again after …, Can wait",
+          "Open row: what it means, usual causes in the order to check them with a tip for each, speed, engine and distance when it happened, and a tick “Repaired”",
+          "Bar at the bottom: Add to estimate, Clear and read again"
+        ],
+        "flow": [
+          "Plug in the reader. All control units are read, with their names passing by",
+          "The worst fault is open. Check its causes from the top",
+          "Tick “Repaired”, or put the first cause on the estimate",
+          "Press “Clear and read again”. The list comes back as Still there and Gone",
+          "Drive the car, then read once more"
+        ],
+        "behaviour": [
+          "Sorted by group, then by how urgent it is, never by code number",
+          "A fault that often follows from another says so, and asks to look again after that one is repaired",
+          "Before clearing, the list is saved with the job, with speed, engine and distance",
+          "Clearing with nothing marked as repaired asks first: the codes will come back",
+          "After clearing, the page says how many of the car’s own tests are not finished yet. Gone means not seen so far",
+          "Permanent codes cannot be cleared by a tool. They go by themselves after enough driving: say that in the row",
+          "The estimate always takes the first cause; it can be changed there"
+        ],
+        "states": [
+          "Default: four faults, the worst open",
+          "Repaired: marked, not read again yet",
+          "Read again: gone and still there",
+          "Reading: how many control units have answered",
+          "No answer: three things to try, and that this does not mean no faults",
+          "No faults"
+        ],
+        "keyboard": [
+          "Tab: from row to row",
+          "Enter or Space: open and close a row",
+          "Escape: closes the question before clearing"
+        ],
+        "phone": "The code stands above the fault, the verdict below it. The two buttons stay at the bottom.",
+        "a11y": [
+          "Rows are headings with a button that says open or closed",
+          "The verdict is a word, the colour only helps",
+          "The new result takes the focus after reading"
+        ],
+        "copy": [
+          "“Seen once”, “Only stored”, not “pending” and “history”",
+          "“The car does not answer”, never “0 faults” when nothing was read"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A reader with Bluetooth in the plug, the same list on the phone"
+        },
+        {
+          "formFactor": "handheld",
+          "ref": "",
+          "how": "The scan tool itself, one fault per screen"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "A sentence in the instrument panel: drive on, or stop"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "For fleets: one message when a truck reports an urgent code"
+        }
+      ],
+      "alternatives": [
+        "workflow-board",
+        "device-check-ups/test-all-parts",
+        "estimate-from-damaged-parts"
+      ],
+      "states": [
+        "default",
+        "repaired",
+        "read-again",
+        "reading",
+        "no-answer",
+        "no-faults"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "estimate-from-damaged-parts",
+      "name": "Repair estimate from the damaged parts",
+      "usefulness": 16,
+      "idea": "Press each damaged part on the car, choose repair, replace or paint, and the estimate adds up.",
+      "bestFor": "Body shops, insurers and lease returns that price dents and crash damage",
+      "avoidWhen": "The work is not on the outside of the car: write a normal quote.",
+      "tradeoffs": {
+        "gains": [
+          "No part is searched in a catalogue",
+          "Shared work is taken off once, and shown",
+          "Customer and insurer see the same picture as you"
+        ],
+        "costs": [
+          "Hours and prices for each model have to be bought or kept up",
+          "Damage under the panel is not in the picture"
+        ]
+      },
+      "seenIn": [
+        "Mitchell Cloud Estimating"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Car, plate and customer, then “Repair estimate”",
+          "Left: Front, Driver side, Back, Passenger side; the drawing; what the three fills mean",
+          "Right: a line per part with its number, name and side, amount and a cross",
+          "Under each name: Repair, Replace, Only paint; the hours in a field; the price of the part when it is replaced",
+          "“Shared work, counted once”: each saving with its reason, hours and amount",
+          "Hours and rate, GST, total under a double line, “Send to Margaux”"
+        ],
+        "flow": [
+          "Choose the side and press the damaged part. It fills, gets a number, and its line appears with hours and price",
+          "Change repair to replace: fill, hours, part and total follow",
+          "Correct the hours if you know better",
+          "Read what was taken off for shared work",
+          "Send. The lines are locked until you press “Change it”"
+        ],
+        "behaviour": [
+          "A new part starts with Repair. Lamps and glass can only be replaced, so there is no choice",
+          "Pressing a part that is on the list goes to its line and does not take it off",
+          "Light fill = repair, full = replace, stripes = only paint. The number on the car is the number in the list",
+          "Hours include the paint. Changing the kind of work brings back the guide’s hours",
+          "Hours other than the guide say so: “Guide says 5.4 h”",
+          "When repairing costs more than replacing, the line says how much less replacing would be. It does not change it for you",
+          "Shared work: paint is mixed and the car covered once for all painted parts; a lamp that is out already is not taken out again",
+          "Removing a part numbers the rest again; Undo puts it back in its place"
+        ],
+        "states": [
+          "Default: wing, door and headlight on the driver side",
+          "Nothing marked: one sentence",
+          "From the front: the same damage, one more part",
+          "Repair costs more: the hint",
+          "Sent: locked, with the time"
+        ],
+        "keyboard": [
+          "Tab: from part to part on the car",
+          "Enter or Space: put the part on the list",
+          "Left and right in a line: repair, replace, paint"
+        ],
+        "phone": "The car on top, the lines below. A message says what was added and its price, because the line is out of sight.",
+        "a11y": [
+          "Each part is a button with name, side and what is planned for it",
+          "Fill and number are repeated as words in the list",
+          "The new amount is read out after each press"
+        ],
+        "copy": [
+          "“Paint mixed and car covered once, not 3 times”: the reason, not “overlap deduction”",
+          "“Driver side”, not left or right, which changes with where you stand"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Beside the car: press the part, photo at once"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The usual device for walking round the car with the customer"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "Drawing with numbers, lines and total on one page"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The customer sees the picture and says yes"
+        }
+      ],
+      "alternatives": [
+        "damage-diagrams/damage-by-panel",
+        "quotes",
+        "walk-around-check-in"
+      ],
+      "states": [
+        "default",
+        "nothing-marked",
+        "from-the-front",
+        "repair-costs-more",
+        "sent"
+      ],
+      "height": 760,
+      "width": "full",
       "apps": [
         "any"
       ]

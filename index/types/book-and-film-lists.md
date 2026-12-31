@@ -4,7 +4,7 @@
 Keep track of the books, films and series you have finished, are in the middle of, or want next.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: bookshelf, library, reading list, watchlist, reading log, TBR list, watched list, mark as watched, film log, book tracker, e-reader library, game backlog, reading tracker, reading timer, reading session timer, reading progress update, reading goal, reading challenge, yearly reading goal, pages per hour, reading plan, reading plan by day, daily reading plan, daily scripture plan, Bible in a year, book in 30 days, catch up missed days.
+9 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: bookshelf, library, reading list, watchlist, reading log, TBR list, watched list, mark as watched, film log, book tracker, e-reader library, game backlog, reading tracker, reading timer, reading session timer, reading progress update, reading goal, reading challenge, yearly reading goal, pages per hour, reading plan, reading plan by day, daily reading plan, daily scripture plan, Bible in a year, book in 30 days, catch up missed days, end of book screen, finished reading, rate and what next, next in series, book finished, before you go, end of season screen.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the shelf is something to enjoy and arrange, not only to search: **Bookshelf with spines** (`spine-shelf`). Order and place carry meaning, as on a real shelf.
 - If readers want to read more, and to know if their goal for the year will hold: **Reading timer and goal for the year** (`reading-timer-and-year-goal`). A timer and the page give their speed, so it can name the day a book is finished.
 - If a long book has to be finished by a certain day: **Reading plan by day** (`a-part-for-each-day`). It says what to read today, and what to do after missed days.
+- If people read or watch inside your app, and the list should keep itself up to date: **Finished: rate it, then the next one (end of book screen)** (`finished-then-what`). The last page is the one moment when they want to rate it and want the next one.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Film diary with ratings | What did I see, and when | The latest film, its stars | Log a film | Every viewing, with date | What to see next |
 | Reading timer and goal for the year | When am I done, will I make it | The timer | Start reading, type the page | One book, this year’s goal | Finding a book again |
 | Books grouped by series | Which book comes next | The next book per series | Start, finished, want it | Series only | Single books |
+| Finished: rate it, then the next one (end of book screen) | How was it, what now | The book you finished | Give stars, start the next | One book and its next | Everything before the last page |
 | Reading plan by day | What do I read today | Today’s chapter, missed days | Tick today, move or catch up | One long book, day by day | Many books, reading without a date |
 | Bookshelf with spines | What is on my shelves | Coloured spines | Drag to another place | Some dozens per shelf | Long titles, narrow phones |
 
@@ -63,12 +65,17 @@ Time your reading, type the page you reached, and see if your goal for the year 
 Each series stands in reading order; the next book is larger, missing ones are outlines. Best for: Readers of crime, fantasy and children's series, and e-reader libraries. Avoid when: Most books stand alone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists/series-order.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/book-and-film-lists/previews/series-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/book-and-film-lists/previews/series-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/book-and-film-lists/series-order.html)
 
-### 7. Reading plan by day (`a-part-for-each-day`)
+### 7. Finished: rate it, then the next one (end of book screen) (`finished-then-what`)
+
+Turn the last page: give stars, the book moves to Finished, and the next of the series is one press away. Best for: Apps in which people read, listen or watch: e-readers, audiobooks, library apps, courses. Avoid when: The app only keeps lists and does not know when somebody finishes: use Mark as finished in the list.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists/finished-then-what.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/book-and-film-lists/previews/finished-then-what.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/book-and-film-lists/previews/finished-then-what-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/book-and-film-lists/finished-then-what.html)
+
+### 8. Reading plan by day (`a-part-for-each-day`)
 
 A long book cut into days. Tick today; if you missed some, move the plan or catch up. Best for: Long books with an end date: the Bible in a year, a set book for school, a book club, a course text. Avoid when: People read for pleasure and without a date. A plan with missed days feels like homework.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists/a-part-for-each-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/book-and-film-lists/previews/a-part-for-each-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/book-and-film-lists/previews/a-part-for-each-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/book-and-film-lists/a-part-for-each-day.html)
 
-### 8. Bookshelf with spines (`spine-shelf`)
+### 9. Bookshelf with spines (`spine-shelf`)
 
 Books stand on shelves with their spines out; pull one out, or drag it to another place. Best for: Personal collections that people like to arrange and show. Avoid when: People search by title in hundreds of books, mostly on a phone.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists/spine-shelf.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/book-and-film-lists/previews/spine-shelf.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/book-and-film-lists/previews/spine-shelf-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/book-and-film-lists/spine-shelf.html)
@@ -85,9 +92,10 @@ Books stand on shelves with their spines out; pull one out, or drag it to anothe
 - Covers without a name for screen readers.
 - A reading timer that ran all night and turns into nine hours of reading. Ask when it looks too long.
 - A reading plan that shows 14 missed days and offers nothing. Let people move it or catch up in one press.
+- A screen about the end that comes before the end. Wait until people turn the very last page, after the author's note.
 
 ## Often used with it
 
-[Library catalogue, card and wishes](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md), [Book and author pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-pages.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Carousels and scrolling shelves](https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels.md), [Journals and memories](https://mj1618.github.io/handfeel-ux-atlas/index/types/journals.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md), [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Readers for comics, scripture and short books](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-comic-readers.md)
+[Library catalogue, card and wishes](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md), [Book and author pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-pages.md), [Ratings and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/ratings.md), [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Carousels and scrolling shelves](https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels.md), [Journals and memories](https://mj1618.github.io/handfeel-ux-atlas/index/types/journals.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md), [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Parent portals and school reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md), [Readers for comics, scripture and short books](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-comic-readers.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=book-and-film-lists. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.json

@@ -3,7 +3,7 @@
 
 Goods listed as they stand on the shelf; type cases, bottles or parts of one, and the value adds up.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Restaurants, bars, cafes and small shops that count every week and buy by the case but use single and open ones.
@@ -87,3 +87,4 @@ Name, last count and value in the first lines, two large fields below them with 
 - [Stock adjustment with reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/change-with-a-reason.md): Remove, add or set the count, say why, and see the new number before you save.
 - [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
 - [Always-open input column](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/one-column-open.md) in Editable tables: One column is a row of open fields: type, Enter, type, Enter, down the list.
+- Alternative to [Planogram editor with shelf photo check](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/shelf-plan-and-check.md): Drag products at true size onto the shelf; a photo then lists only what is missing or misplaced.

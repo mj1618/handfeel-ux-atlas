@@ -4,7 +4,7 @@
 See what the devices at home are doing, start them at the right time, and act when one warns you.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 21 of 100, which is how likely a normal product needs this. Also called: appliance status in an app, appliance cycle remote, washer app, dishwasher app, oven app, delay start, delay end, finish by, start later, leak or smoke alert, smoke alarm app, water leak alert, house emergency, air quality monitor, CO2 display, air purifier screen, connected appliances.
+7 options, most useful first. Usefulness 21 of 100, which is how likely a normal product needs this. Also called: appliance status in an app, appliance cycle remote, washer app, dishwasher app, oven app, delay start, delay end, finish by, start later, leak or smoke alert, smoke alarm app, water leak alert, house emergency, air quality monitor, CO2 display, air purifier screen, connected appliances, automatic cooking programme, cook by food, cook by weight, automatic programmes, oven presets, doneness, home intercom, announce to every room, family announcement, broadcast to speakers.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the result has to be ready at a moment, or power is cheaper at night: **Delay end: ready at a time** (`ready-at-a-time`). The person gives the end, and the app works out the start.
 - If a device finds smoke, gas or water: **Smoke or water leak alert** (`smoke-or-leak-alert`). Where, how bad and one action fill the screen. Everything else is gone.
 - If a sensor measures all day and nobody knows what the numbers mean: **Air quality monitor** (`air-quality-monitor`). One word, the cause and one thing to do.
+- If people know what they cook, but not at what heat or how long: **Cook by food, weight and how done** (`what-food-and-how-done`). They say the food, the weight and how done, and the machine does the sum.
+- If you want to call something out in every room, such as “Dinner is ready”: **Intercom: speak to one room or all** (`voice-rooms/speak-to-one-room-or-all`). The home intercom is with the voice rooms: choose all rooms or one, speak or type, and hear the answers.
 
 ## Compare
 
@@ -25,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Delay start: start in some hours | When does it start? | Hours to wait | Plus, minus, start | Once, to set it | Very good | Low |
 | Delay end: ready at a time | When is it ready? | Time it is ready | Picks a time or drags | Once, to set it | Good, short bar | Medium |
 | Appliance progress step by step | When am I needed? | Your next job, with time | Confirms each own step | During the whole program | Very good | Medium |
+| Cook by food, weight and how done | What setting does this need? | Time it is ready | Names food, weight, grade | Once, before cooking | Good, some scrolling | High: times for each food |
 | Air quality monitor | Is the air all right? | One word | Opens a window | A glance, now and then | Very good | Medium |
 
 ## Options
@@ -54,7 +57,12 @@ Say when it has to be ready. The app works out the start and shows it on a line 
 The program as a list with clock times. Steps that need you are marked, and the next one is the title. Best for: Ovens, bread makers, brewing, multi-step cleaning: programs where the machine stops and waits for a person. Avoid when: It runs from start to end without anybody. Then a ring says it faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices/program-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/smart-home-devices/previews/program-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/smart-home-devices/previews/program-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/smart-home-devices/program-steps.html)
 
-### 6. Air quality monitor (`air-quality-monitor`)
+### 6. Cook by food, weight and how done (`what-food-and-how-done`)
+
+Say what it is, how heavy and how done. The oven works out heat, time and when it is ready. Best for: Ovens, steam ovens, microwaves, air fryers, grills: machines where people know the food but not the setting. Avoid when: The machine has a handful of fixed programs, such as a washing machine. Or the dish has many steps: show the steps.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices/what-food-and-how-done.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/smart-home-devices/previews/what-food-and-how-done.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/smart-home-devices/previews/what-food-and-how-done-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/smart-home-devices/what-food-and-how-done.html)
+
+### 7. Air quality monitor (`air-quality-monitor`)
 
 One word and a colour for the air in a room, then the cause and one thing to do. Best for: Bedrooms, classrooms, offices and meeting rooms with a sensor, and the screen of an air purifier. Avoid when: Specialists need the exact values of many places. Give them a table or a chart.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices/air-quality-monitor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/smart-home-devices/previews/air-quality-monitor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/smart-home-devices/previews/air-quality-monitor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/dashboards/smart-home-devices/air-quality-monitor.html)
@@ -69,9 +77,10 @@ One word and a colour for the air in a room, then the cause and one thing to do.
 - The alert says “Sensor 3”. People need the room
 - Seven figures for the air and no advice. Say which one is bad and what to do
 - Colour alone carries the warning. Always add the word
+- An automatic program that hides heat and time. People do not trust it, and cannot correct it
 
 ## Often used with it
 
-[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Heating and building controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls.md), [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md), [Light, blind and fan controls for a room](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-blind-and-fan-controls.md), [Security cameras: look back and look around](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-cameras.md), [Always-on screens for the wall and the bedside](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-wall-and-bedside-screens.md)
+[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Heating and building controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls.md), [Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md), [Notification preferences](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-preferences.md), [Voice rooms](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms.md), [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md), [Light, blind and fan controls for a room](https://mj1618.github.io/handfeel-ux-atlas/index/types/light-blind-and-fan-controls.md), [Security cameras: look back and look around](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-cameras.md), [Always-on screens for the wall and the bedside](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-wall-and-bedside-screens.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=smart-home-devices. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices.json

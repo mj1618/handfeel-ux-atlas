@@ -3,7 +3,7 @@
 
 Parents type a code, sign their children in or out, and leave a note for the day.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Crèches, preschools, holiday care and clubs where an adult must hand the child over.
@@ -85,3 +85,4 @@ The cards stand under each other, the signature and the button come last. On a p
 - [Parent portal by child](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/parent-portal-by-child.md) in Parent portals and school reports: A tab per child: what needs your answer on top, then dates, marks and news.
 - [School bus with child on or off](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/child-on-the-school-bus.md) in Flight and ride status: Minutes to your stop, each child as on or off the bus, and a button for “Not riding today”.
 - [Clock-in kiosk](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/clock-in-here.md) in Time tracking and timesheets: Tap your name on a shared tablet, enter a PIN, and press one large button.
+- Alternative to [Authorised pick-up check with photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/who-may-collect.md): Staff see the photo of everybody who may collect this child, and of anybody who must never.

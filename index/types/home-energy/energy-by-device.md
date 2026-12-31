@@ -3,7 +3,7 @@
 
 Devices from biggest to smallest, and a last bar for everything nobody measures.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Homes with smart plugs or a meter per circuit, and a bill that is too high.
@@ -77,3 +77,4 @@ Name and kWh on one line, the bar below. The cost is left out, open rows are one
 - [Ranked bar chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/ranked-bars.md) in Bar and share charts: One bar per thing, longest first, with its name and figure on the same row.
 - [Energy balance report](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy/energy-balance.md): Two split bars: where your solar power went, and where the power you used came from.
 - [Cloud and AI cost reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports.md): Find out what costs the most, whether it is a team, a service, an AI model or an hour, and what it will come to.
+- Alternative to [Home battery in a power cut](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy/how-long-the-battery-lasts.md): Says until when the battery lasts, and how many hours you win by switching each thing off.

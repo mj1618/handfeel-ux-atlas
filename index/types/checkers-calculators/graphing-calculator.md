@@ -3,7 +3,7 @@
 
 Type an equation and see its curve at once. Every letter in it gets a slider.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teaching, engineering and planning, where the formula itself is the question.

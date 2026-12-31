@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay at the pump from the car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2, dl, dd { margin: 0; } [hidden] { display: none !important; } h1:focus { outline: 0; } fieldset { border: 0; padding: 0; margin: 0; min-width: 0; } legend { padding: 0; margin-bottom: 10px; font-size: var(--fs-16); font-weight: var(--fw-medium); }
+.pu { min-height: 100dvh; box-sizing: border-box; display: grid; align-content: center; max-width: 1040px; margin: 0 auto; padding: 32px; } h1 { font-size: 40px; line-height: 48px; letter-spacing: -.025em; text-wrap: balance; } h1:not(.ui-sr) + p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); margin-top: 4px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 56px; align-items: start; } .two > .full { grid-column: 1 / -1; } .two > * { min-width: 0; }
+.court { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } .pump, .amt { position: relative; display: grid; align-content: center; justify-items: center; min-height: 104px; border: 1px solid var(--line-press); border-radius: var(--r-lg); text-align: center; cursor: pointer; } .pump input, .amt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .pump b { font-size: 36px; line-height: 42px; font-variant-numeric: tabular-nums; } .pump span, .amt span { font-size: var(--fs-13); line-height: 18px; } .pump:hover, .amt:hover { background: var(--wash-1); } :is(.pump, .amt):has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } :is(.pump, .amt):has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; } .pump:has(:disabled) { background: var(--surface-2); color: var(--text-muted); border-color: var(--line); } .pump :disabled { cursor: not-allowed; }
+.amts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .amt { min-height: 68px; } .amt b { font-size: 20px; line-height: 28px; } .amt:first-child { grid-column: 1 / -1; min-height: 82px; } .amt:first-child b { font-size: 24px; line-height: 32px; } .amt span { color: var(--text-muted); }
+.pay { display: grid; gap: 8px; } .pay .ui-btn--primary { min-height: 60px; font-size: var(--fs-20); } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.big { font-size: 96px; line-height: 104px; letter-spacing: -.045em; font-weight: 600; font-variant-numeric: tabular-nums; } .big small { display: inline-block; margin-left: 12px; font-size: 32px; line-height: 40px; letter-spacing: -.02em; color: var(--text-muted); font-weight: 400; } .one { display: grid; gap: 28px; max-width: 720px; } .tank { height: 22px; border-radius: 11px; background: var(--surface-2); overflow: hidden; } .tank i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: inherit; } .btns { display: flex; flex-wrap: wrap; gap: 10px; } .btns .ui-btn { min-height: 52px; padding-inline: 20px; } .skip { position: fixed; left: 16px; bottom: 16px; font-size: var(--fs-13); }
+.one .ui-dl { max-width: 420px; }
+@media (max-width: 859px) { .pu { align-content: start; padding: 20px 16px 72px; } h1 { font-size: 30px; line-height: 38px; } .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .pump { min-height: 72px; } .pump b { font-size: 28px; line-height: 32px; } .amt { min-height: 56px; } .amt:first-child { min-height: 60px; } .court, .amts { gap: 8px; } .big { font-size: 68px; line-height: 76px; } .big small { display: block; margin: 0; font-size: 24px; line-height: 32px; letter-spacing: 0; } .btns .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="pu">
+  <section id="choose" class="two" hidden><div class="full"><h1 tabindex="-1" id="c-h"></h1><p>Old Town Fuel. Unleaded $1.749 a litre</p></div>
+    <fieldset><legend>The number stands on your pump</legend><div class="court" id="court"></div></fieldset>
+    <fieldset><legend>How much</legend><div class="amts" id="amts"></div></fieldset>
+    <div class="full pay"><div class="ui-alert ui-alert--bad" id="ref" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Your bank said no to $120</p><p>The pump is still closed. Choose a smaller amount or another card.</p></div></div>
+      <button class="ui-btn ui-btn--primary ui-btn--block" type="button" id="open"></button><div class="ui-spread"><p class="fine" id="hold"></p><button class="ui-btn ui-btn--link" type="button" data-ui-menu="cards"><span data-ui-label id="card">Visa ending 4471</span></button></div></div></section>
+  <section id="lift" class="one" hidden><div><h1 tabindex="-1" id="l-h"></h1><p>Lift the unleaded nozzle and fill as usual. Leave the phone in the car.</p></div><div><progress class="ui-progress ui-progress--thick" id="left" max="90" aria-label="Time left"></progress><p class="ui-muted" id="l-t" style="margin-top:8px"></p></div><div class="btns"><button class="ui-btn" type="button" id="stop">Close the pump</button></div></section>
+  <section id="fill" class="one" hidden><h1 class="ui-sr" tabindex="-1" id="f-h"></h1><p class="big"><span id="usd"></span><small id="lit"></small></p><div><div class="tank" aria-hidden="true"><i id="bar"></i></div><p class="ui-muted" id="f-t" style="margin-top:10px"></p></div></section>
+  <section id="paid" class="one" hidden><div><h1 tabindex="-1" id="p-h"></h1><p>You can drive off. No need to go inside.</p></div><dl class="ui-dl ui-dl--start" id="p-d"></dl><div class="btns"><button class="ui-btn ui-btn--primary" type="button" id="rec">Email the receipt</button><button class="ui-btn" type="button" id="again">Fill up again</button></div></section>
+  <section id="shut" class="one" hidden><div><h1 tabindex="-1">Pump 4 closed again</h1><p>Nobody lifted the nozzle for 90 seconds. You paid nothing.</p></div><div class="btns"><button class="ui-btn ui-btn--primary" type="button" id="re">Open pump 4 again</button><button class="ui-btn" type="button" data-to="choose">Choose another pump</button></div></section>
+  <section id="far" class="one" hidden><div><h1 tabindex="-1">You are not at a pump yet</h1><p>This opens by itself when you stop at a station that takes it.</p></div><dl class="ui-dl ui-dl--start"><dt>Nearest</dt><dd>Old Town Fuel, 1.7 km, open until 10 pm</dd></dl><div class="btns"><button class="ui-btn ui-btn--primary" type="button" id="there">I am at Old Town Fuel</button></div></section>
+</main><button class="ui-btn ui-btn--ghost ui-btn--sm skip ui-muted" type="button" id="skip" hidden></button>
+<div class="ui-menu ui-menu--sheet" id="cards" popover aria-label="Pay with"><button class="ui-menu__item" role="menuitemradio" aria-checked="true"><i data-ui-icon="check"></i><span>Visa ending 4471</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false"><i data-ui-icon="check"></i><span>Company card ending 8820</span></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), PRICE = 1.749, FULL = 38.4, BUSY = { 2: 'In use', 7: 'Diesel' }, AMT = [[0, 'Fill the tank', 'It stops by itself'], [30, '$30', '17 L'], [50, '$50', '28 L'], [80, '$80', 'Up to 45 L']];
+let mode, n, amt, lit, wait, up;
+$('#court').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<label class="pump"><input type="radio" name="p" value="${i}" ${BUSY[i] ? 'disabled' : ''}><b>${i}</b><span>${BUSY[i] || (i === 4 ? 'Here' : 'Free')}</span></label>`).join('');
+$('#amts').innerHTML = AMT.map(([v, t, s]) => `<label class="amt"><input type="radio" name="a" value="${v}"><b>${t}</b><span>${s}</span></label>`).join('');
+const cost = () => Math.round(lit * PRICE * 100) / 100, goal = () => (amt ? Math.min(amt / PRICE, FULL) : FULL);
+function draw() { ['choose', 'lift', 'fill', 'paid', 'shut', 'far'].forEach((m) => { $(`#${m}`).hidden = m !== mode; }); const b = $('#skip'); b.hidden = !['lift', 'fill'].includes(mode); b.textContent = mode === 'lift' ? 'Demo: lift the nozzle' : 'Demo: hang it up';
+  if (mode === 'choose') { $('#c-h').textContent = n === 4 ? 'Are you at pump 4?' : `Pump ${n}`; $(`[name=p][value="${n}"]`).checked = true; $(`[name=a][value="${amt}"]`).checked = true; $('#open').textContent = amt ? `Open pump ${n} for $${amt}` : `Open pump ${n}`; $('#hold').textContent = amt ? `We hold $${amt} and charge what you fill.` : 'We hold $120 and charge what you fill.'; }
+  if (mode === 'lift') { $('#l-h').textContent = `Pump ${n} is open`; $('#left').value = wait; $('#l-t').textContent = `It closes by itself in ${wait} s if you do not start.`; }
+  if (mode === 'fill') { const g = goal(), end = lit >= g; $('#f-h').textContent = `Filling at pump ${n}`; $('#usd').textContent = ui.money(cost()); $('#lit').textContent = `${lit.toFixed(1)} L`; $('#bar').style.width = `${lit / g * 100}%`; $('#f-t').textContent = end ? (amt && amt / PRICE <= FULL ? `$${amt} reached. Hang the nozzle up to pay.` : 'The tank is full. Hang the nozzle up to pay.') : amt ? `Stops by itself at $${amt}. Pump ${n}, unleaded` : `Stops by itself when the tank is full. Pump ${n}, unleaded`; }
+  if (mode === 'paid') { $('#p-h').textContent = `${ui.money(cost())} paid`; $('#p-d').innerHTML = `<dt>Filled</dt><dd>${lit.toFixed(1)} L unleaded at $1.749</dd><dt>Where</dt><dd>Old Town Fuel, pump ${n}</dd><dt>Paid with</dt><dd>${$('#card').textContent}</dd><dt>Car</dt><dd>1QK 7TD</dd>`; $('#rec').className = 'ui-btn ui-btn--primary'; $('#rec').textContent = 'Email the receipt'; $('#rec').removeAttribute('aria-disabled'); } }
+function to(m, quiet) { mode = m; draw(); if (!quiet) { scrollTo(0, 0); $(`#${m} h1`).focus({ preventScroll: true }); ui.settle($(`#${m}`)); } }
+$('#court').onchange = (e) => { n = +e.target.value; draw(); }; $('#amts').onchange = (e) => { amt = +e.target.value; $('#ref').hidden = true; draw(); };
+$('#open').onclick = () => { const b = $('#open'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); wait = 90; lit = 0; $('#ref').hidden = true; to('lift'); }, 1100); };
+$('#stop').onclick = () => { to('choose'); ui.toast(`Pump ${n} is closed. You paid nothing.`); }; $('#re').onclick = () => { n = 4; wait = 90; lit = 0; to('lift'); }; $('#there').onclick = () => to('choose'); $('#again').onclick = () => { amt = 0; n = 4; to('choose'); };
+$('#rec').onclick = () => { const b = $('#rec'); if (b.getAttribute('aria-disabled')) return; b.className = 'ui-btn ui-btn--done'; b.innerHTML = `${ui.icon('check')}Sent to mia@harrowsupply.example`; b.setAttribute('aria-disabled', 'true'); ui.say('Receipt sent'); };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (b) to(b.dataset.to); });
+$('#skip').onclick = () => { if (mode === 'lift') to('fill'); else { if (lit < .5) lit = .5; to('paid'); } };
+setInterval(() => { if (window.hf?.paused) return; if (mode === 'lift' && !up) { wait--; if (wait <= 0) to('shut'); else draw(); } if (mode === 'fill' && !up && lit < goal()) { lit = Math.min(goal(), lit + .6); draw(); if (lit >= goal()) ui.say($('#f-t').textContent); } }, 1000);
+document.addEventListener('ui:state', () => { const s = ui.state; n = 4; amt = 0; lit = 0; wait = 90; up = false; const m = { 'pump-open': 'lift', filling: 'fill', 'amount-reached': 'fill', paid: 'paid', 'nobody-started': 'shut', 'not-at-a-station': 'far' }[s] || 'choose'; if (s === 'filling') lit = 21.4; if (s === 'amount-reached') { amt = 50; lit = goal(); } if (s === 'paid') lit = FULL; $('#ref').hidden = s !== 'card-refused'; to(m, true); });
+</script>
+</body>
+</html>

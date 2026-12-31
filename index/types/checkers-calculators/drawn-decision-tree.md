@@ -3,7 +3,7 @@
 
 All questions and results are drawn at once. Press an answer and the way to it lights up.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Three to six questions with a handful of results, for people who advise others or want to see the alternatives: staff guides, which form, which loan.
@@ -83,4 +83,5 @@ The tree goes down instead of across: each answer stands in front of what it lea
 - [Eligibility checker](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/eligibility-checker.md): Answer one question per page, then read yes or no, why, and what to do now.
 - [Eligibility checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/eligibility-checklist.md): Every requirement in one list; answer each in its row and see which one is not met.
 - [Product finder quiz](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+- Alternative to [Choose a kind of company (sole trader, company)](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/which-kind-of-company.md): Give profit, owners and risk. It names the kind that fits, beside the other two by tax and paperwork.
 - Alternative to [Cover check: policy beside the facts](https://mj1618.github.io/handfeel-ux-atlas/index/types/loan-and-claim-decisions/cover-check.md) in Loan and insurance claim decisions: One question at a time, with the policy clause left and the known facts right. The letter grows beside it.

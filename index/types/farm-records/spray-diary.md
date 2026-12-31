@@ -3,7 +3,7 @@
 
 Every job on all fields in one list. Press a figure for only sprays, harvests or gaps.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Inspections, audits and buyers who ask for a whole season; farms with contractors
@@ -81,4 +81,5 @@ The four figures stay side by side in small type. Rows become cards: field, prod
 
 - [Field record page](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records/field-record-page.md): One field on one page: when it may be picked, every job this season, and the crops before.
 - [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md): Keep track of what could go wrong, which rules and laws must be met, and who does what about it.
+- Alternative to [Livestock register by ear tag](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records/every-animal-by-tag.md): Scan or type an ear tag: mother, calves, treatments, and the day the animal may be sold.
 - Alternative to [Quick job log for the field](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records/log-a-field-job.md): Press what you did, where and how much. One large button saves it, also without signal.

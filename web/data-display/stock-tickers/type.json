@@ -3,7 +3,7 @@
   "name": "Share prices and share search",
   "section": "data-display",
   "job": "Find a share, fund or coin, see what it costs now, and see where the market moves.",
-  "summary": "Symbol search, price cards, watchlist, share picker, ticker tape, market map, market overview and key figures.",
+  "summary": "Symbol search, price cards, watchlist, ticker tape, market map and overview, biggest movers, economic calendar.",
   "usefulness": 26,
   "aka": [
     "stock ticker",
@@ -42,7 +42,14 @@
     "financial ratios",
     "P/E ratio",
     "52-week range",
-    "year range bar"
+    "year range bar",
+    "biggest movers",
+    "most active shares",
+    "most traded",
+    "economic calendar",
+    "macro calendar",
+    "macro events",
+    "data releases"
   ],
   "tags": [
     "finance",
@@ -93,6 +100,16 @@
       "if": "Somebody has found a share and asks whether its price is high",
       "use": "key-figures-of-a-share",
       "because": "It sets today's price between the lowest and highest of the year, and each ratio beside similar companies."
+    },
+    {
+      "if": "People look for what stands out today, without a name in mind",
+      "use": "biggest-movers",
+      "because": "Three short lists say what rose, fell and was traded most, with the reason beside it."
+    },
+    {
+      "if": "People trade or explain the market, and want to know what will move it next",
+      "use": "figures-due-today",
+      "because": "It lists the figures by the hour, with how much they matter and what is expected."
     }
   ],
   "compare": {
@@ -168,6 +185,22 @@
         "Market under the name",
         "Good, two lines a figure",
         "Medium: yearly figures, peers"
+      ],
+      "biggest-movers": [
+        "What stands out today?",
+        "Five in each list, or ten",
+        "Digits only, rows on request",
+        "Code, with the reason beside it",
+        "Good, one list at a time",
+        "Medium: ranking, reasons, size filter"
+      ],
+      "figures-due-today": [
+        "What will move the market next?",
+        "None, only the figures",
+        "New values only",
+        "Country in each row",
+        "Good, a card per figure",
+        "Medium: a source, time zones"
       ]
     }
   },
@@ -180,7 +213,8 @@
     "How the code is written: CLM, SYD:CLM or CLM.AX",
     "Update every second, every few seconds, or only when the page is opened",
     "All blocks of the market map the same size",
-    "Most traded as a third list beside rises and falls"
+    "Movers of one index, one trade or one country, or a fourth list for shares traded far more than usual",
+    "Times of an economic calendar in the reader's own zone or in that of the exchange"
   ],
   "pitfalls": [
     "Showing a price without its currency. The same company costs 14.62, 7.48 and 9.71 in three cities.",
@@ -195,7 +229,9 @@
     "Lists of the biggest moves full of tiny companies. Leave them out at first, and say so.",
     "Red and green of the same strength for 0.2% and 5%. Use steps, with a neutral middle.",
     "A ratio without anything beside it. 11.8 means nothing until people see that similar companies have 14.",
-    "A price to earnings for a company that makes a loss. Write \"None: it made a loss\"."
+    "A price to earnings for a company that makes a loss. Write \"None: it made a loss\".",
+    "A list of movers that sorts itself while somebody reaches for a row. Keep the rows and offer to sort again.",
+    "Economic figures in green and red. A higher inflation is good for one share and bad for the next: say above or below forecast."
   ],
   "usedIn": [
     "investor-pages",
@@ -209,7 +245,8 @@
     "stat-tiles",
     "live-charts",
     "numbers-as-text",
-    "hierarchy-charts"
+    "hierarchy-charts",
+    "calendars"
   ],
   "sources": [
     {
@@ -276,6 +313,46 @@
       "url": "https://finviz.com/help/screener.ashx",
       "publisher": "Finviz",
       "howUsed": "What price to earnings, dividend yield and beta mean, and the distance from the 52-week high and low. Basis for key-figures-of-a-share.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Economic calendar",
+      "url": "https://www.tradingview.com/economic-calendar/",
+      "publisher": "TradingView",
+      "howUsed": "Filter by country, explained figures, forecast and last value. Basis for figures-due-today.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Economic calendar",
+      "url": "https://tradingeconomics.com/calendar",
+      "publisher": "Trading Economics",
+      "howUsed": "Weight in three steps, and last values marked when they were corrected.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Fundamental analysis",
+      "url": "https://www.metatrader5.com/en/terminal/help/charts_analysis/fundamental",
+      "publisher": "MetaQuotes",
+      "howUsed": "Calendar with description, history as a chart, filters by priority and country.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "nasdaq/markets/movers",
+      "url": "https://docs.openbb.co/odp/python/reference/nasdaq/markets/movers",
+      "publisher": "OpenBB",
+      "howUsed": "Movers by category, with a limit, price, change and volume.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Top gaining Australian stocks",
+      "url": "https://www.tradingview.com/markets/stocks-australia/market-movers-gainers/",
+      "publisher": "TradingView",
+      "howUsed": "Which ready lists exist: gainers, losers, most active, unusual volume.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1138,6 +1215,233 @@
         "banking",
         "analytics",
         "accounting"
+      ]
+    },
+    {
+      "id": "biggest-movers",
+      "name": "Biggest movers: rose, fell, most traded",
+      "usefulness": 19,
+      "idea": "Three short lists show what rose, fell and was traded most today, each with the reason.",
+      "bestFor": "Broker apps, finance pages and research tools, as a block on the start page or a page of its own.",
+      "avoidWhen": "People only follow their own shares, or the whole market has to be seen by sector: use the watchlist or the market overview.",
+      "tradeoffs": {
+        "gains": [
+          "Finds shares nobody would have searched for",
+          "The reason stands in the row, so not every row has to be opened",
+          "Works in a narrow column and on a phone"
+        ],
+        "costs": [
+          "Says nothing about the market as a whole",
+          "Draws people to what has just jumped",
+          "Reasons need a news source, and somebody has to check them"
+        ]
+      },
+      "seenIn": [
+        "TradingView: lists of gainers, losers, most active and unusual volume",
+        "OpenBB: movers with a category and a number of rows",
+        "Finviz: top gainers on the start page"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, then one line: market, time, how many rose and how many fell",
+          "Period: Today, Week, Month, Year. At the right the size of the companies",
+          "Three lists side by side: Rose most, Fell most, Most traded, five rows each",
+          "A row in the first two: name, code and reason below it; at the right the change with arrow and sign, and the price below",
+          "A row in Most traded: money traded, below it how many times a usual day, and the change",
+          "Below: Show ten in each, and how many small companies are left out"
+        ],
+        "flow": [
+          "Read the three lists",
+          "Change the period or the size: all three follow",
+          "Show ten in each if five are not enough",
+          "Press a row: the page of that share"
+        ],
+        "behaviour": [
+          "Rose and Fell sort by change in percent, Most traded by money, not by number of shares",
+          "Companies below 5 billion are left out at first, and the page says how many",
+          "Prices change in place. Rows never move by themselves",
+          "When the order is no longer right, a button at the top says \"3 new, sort again\"",
+          "A share may stand in two lists",
+          "The reason is shown for today only. No reason found: only the code stands there, nothing is made up",
+          "A list with fewer than five rows stays short and says \"No others among these companies\""
+        ],
+        "states": [
+          "default: Sydney, 2:41 pm. After nine seconds prices move and the button comes",
+          "order-changed: the button is there",
+          "nearly-all-fell: one share rose, the first list says so",
+          "small-companies: only 1 to 5 billion, with a warning",
+          "before-opening: the moves of yesterday, and the title line says so",
+          "year: changes over a year, without reasons"
+        ],
+        "keyboard": [
+          "Tab through the controls and rows",
+          "Enter on a row opens the share",
+          "After Sort again the focus stands on the first row"
+        ],
+        "phone": "One list at a time. Three buttons, Rose, Fell and Most traded, stand above it in place of the headings. Period and size stay on top.",
+        "a11y": [
+          "Each list is a section with its heading as name",
+          "Up and down are said in words, not only shown by arrow and colour",
+          "The button to sort again is announced once"
+        ],
+        "copy": [
+          "\"15 rose, 14 fell\"",
+          "\"1.7 × usual\"",
+          "\"5 smaller companies are left out. A few orders are enough to move them.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A tab each for rose, fell and most traded, the first five without scrolling"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The biggest rise and the biggest fall, two lines"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The three lists side by side, large, changing every minute"
+        }
+      ],
+      "alternatives": [
+        "market-overview",
+        "market-map",
+        "watchlist"
+      ],
+      "states": [
+        "default",
+        "order-changed",
+        "nearly-all-fell",
+        "small-companies",
+        "before-opening",
+        "year"
+      ],
+      "height": 620,
+      "width": "full",
+      "apps": [
+        "banking",
+        "analytics"
+      ]
+    },
+    {
+      "id": "figures-due-today",
+      "name": "Economic calendar",
+      "usefulness": 18,
+      "idea": "Figures due today by the hour, with how much they matter, the forecast, the last and the real value.",
+      "bestFor": "Trading and currency apps, finance news, and the start page of people who explain markets.",
+      "avoidWhen": "People invest once a month and never act on a single figure.",
+      "tradeoffs": {
+        "gains": [
+          "Says beforehand when prices may jump",
+          "Forecast and real value stand side by side, so a surprise is seen at once",
+          "A filter for weight cuts a long day to three rows"
+        ],
+        "costs": [
+          "Means little without some knowledge of economics",
+          "Forecasts have to be bought or collected",
+          "Most rows matter to nobody on most days"
+        ]
+      },
+      "seenIn": [
+        "TradingView: economic calendar by country and weight",
+        "Trading Economics: forecast, last value, corrected values marked",
+        "MetaTrader 5: calendar with filters for priority and country, and older values as a chart"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and one line: the time now, and the next figure that matters most, with the time left",
+          "Days of the week as tabs, today chosen",
+          "Countries (several can be ticked) and weight: All, From medium, High only",
+          "Table: time, weight as one to three bars with a word, country, figure with its period, real, forecast, last",
+          "A line across the table with the time now, between what is out and what is to come",
+          "An opened row: what the figure is, what it often moves, the last twelve values with the forecast dashed, and a reminder"
+        ],
+        "flow": [
+          "Read the line at the top, or look below the line for now",
+          "Narrow it by country or weight",
+          "Press a figure to read what it means",
+          "Switch on \"Remind me 5 minutes before\"",
+          "When a figure comes out, its value stands in the row at once"
+        ],
+        "behaviour": [
+          "Sorted by time, within the same minute by weight. The time is written once for rows of the same minute",
+          "A day runs until the next morning: figures after midnight stand under \"Night to Wednesday\"",
+          "Times are in the reader's own zone, and the line at the top names the place",
+          "Before it is out, the column Real shows the time left. When it is late: \"Not out yet\"",
+          "Beside the real value: above forecast, below forecast, as forecast, or far above. No green or red",
+          "If the last value was corrected, the old one stands below it: \"was −0.9%\"",
+          "A new value lights up for three seconds. The row does not move",
+          "Texts such as minutes of a meeting have a link instead of numbers"
+        ],
+        "states": [
+          "default: Tuesday, 2:41 pm",
+          "high-only: three rows left",
+          "opened: one figure with chart and reminder",
+          "just-out: 3:00 pm, a value has just arrived",
+          "late: the time has passed and there is no value",
+          "one-country: United States only",
+          "holiday: no figures, and when the next ones come"
+        ],
+        "keyboard": [
+          "Left and right between the days",
+          "Tab to a figure, Enter opens and closes it",
+          "Enter or Space ticks a country, the menu stays open"
+        ],
+        "phone": "Each row becomes a card: time and name on top, below them Real, Forecast and Last side by side with their labels. The bars stand under the time, without the word.",
+        "a11y": [
+          "A real table with column heads",
+          "The time is repeated for screen readers in rows where it is not shown",
+          "A new value is read out with country and name",
+          "The weight is a word as well as bars"
+        ],
+        "copy": [
+          "\"Next that matters most: United States, economic growth at 12:30 am, in 9 h 49 min.\"",
+          "\"above forecast\", never \"good\" or \"bad\"",
+          "\"25 December is a holiday in all six places.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same list as cards, with a message five minutes before a chosen figure"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The next figure that matters and the time left"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "Not shown while driving. The voice can read the next one"
+        }
+      ],
+      "alternatives": [
+        "market-overview",
+        "calendars/plain-agenda",
+        "watchlist"
+      ],
+      "states": [
+        "default",
+        "high-only",
+        "opened",
+        "just-out",
+        "late",
+        "one-country",
+        "holiday"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "banking",
+        "analytics"
       ]
     }
   ],

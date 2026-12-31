@@ -75,7 +75,7 @@ The direction is a pair of wide buttons. The times come first, then the cars and
 
 ## The same job elsewhere
 
-- phone: After booking: the flight, the driver and door 3 on one card. See [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight or car is now, whether it is late, and what to do next.
+- phone: After booking: the flight, the driver and door 3 on one card. See [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight, car or ship is now, whether it is late, and what to do next.
 - watch: A tap when the driver is there, with the door.
 - screen in a hotel: Tomorrow’s pick-ups by time.
 

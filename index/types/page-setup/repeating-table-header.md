@@ -3,7 +3,7 @@
 
 Column names come back on top of each new page. Drag the line to choose which rows repeat.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Price lists, costs, registers, time sheets: tables longer than a page.
@@ -70,3 +70,4 @@ Pages under each other. The tag with the line is large enough for a finger.
 - [Header, footer and page numbers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/header-and-page-numbers.md): Press the top or bottom of any page and type. It appears on every page, with the right number.
 - [Account statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/account-statement.md) in Printed documents and PDFs: Opening balance, every invoice and payment, closing balance, and a slip to cut off and pay with.
 - [Table options panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-borders-and-styles/table-options-panel.md) in Table borders and styles: A side panel with switches for heading row, total row, shading and lines. No styles to pick.
+- Alternative to [Print area and page breaks of a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/drag-the-page-breaks.md): The whole table lies under dashed lines. Drag them, or fit it to one page wide.

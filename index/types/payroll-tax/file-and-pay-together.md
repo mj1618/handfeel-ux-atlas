@@ -78,4 +78,4 @@ Return on top, payment under it, both without scrolling far. The button is as wi
 ## Also consider
 
 - [Step-by-step tax return](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/step-by-step-return.md) in Tax returns: One plain question per page, with your figures under it, and the amount to pay always shown.
-- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, and choose who gets paid.
+- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, choose who gets paid, and repair what came back.

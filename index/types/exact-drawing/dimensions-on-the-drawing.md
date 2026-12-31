@@ -3,7 +3,7 @@
 
 Press a line or its number, type the size, and the shape follows.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plans, plates, worktops, signs and boxes whose shape is known and whose sizes change.
@@ -82,3 +82,4 @@ Same drawing with narrower margins. Numbers have 44 px to press. The field stand
 - [Position and size fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/position-and-size-fields.md) in Rulers, guides, snapping and exact sizes: X, Y, width, height and angle as numbers: type them, or a sum such as 320 / 2.
 - [Technical drawing viewer](https://mj1618.github.io/handfeel-ux-atlas/index/types/cad-viewers/technical-drawing-viewer.md) in CAD viewers with measuring: The flat sheet, with layers to switch off. Press two points or a circle to read a size.
 - Alternative to [Type length and angle while drawing (dynamic input)](https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing/length-and-angle-while-drawing.md): Point the way, type the length, press Enter. The next line starts where this one ends.
+- Alternative to [Drawing sheet with views and title box](https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing/sheet-with-views-and-title-box.md): Put front, side and section view on a sheet, pull sizes out of them and fill in the title box.

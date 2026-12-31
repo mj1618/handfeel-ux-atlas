@@ -3,7 +3,7 @@
 
 One marked stretch of road: your times, your friends’ times, and where on it you lost seconds.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Running and cycling apps with regular routes, and clubs that compare a climb.

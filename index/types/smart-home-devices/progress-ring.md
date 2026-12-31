@@ -3,7 +3,7 @@
 
 A ring fills up around the minutes left, with the time it is ready below.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Washing machines, dryers, dishwashers, robot vacuums, chargers and 3D printers: anything that runs by itself to an end.

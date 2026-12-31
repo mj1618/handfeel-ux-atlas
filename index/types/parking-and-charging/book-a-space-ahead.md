@@ -3,7 +3,7 @@
 
 Give arrival, departure and plate, compare price with the walk, and pick the space on a plan.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Stations, airports, events and city trips, planned days before.

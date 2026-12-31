@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hint button that refills</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .gm :is(h1, h2, h3, p, ul, ol) { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+  .gm { margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); max-width: calc(min(600px, 100dvh - 130px) + 340px + var(--sp-8) * 3); }
+  .play { display: grid; grid-template-columns: minmax(0, min(600px, calc(100dvh - 130px))) 340px; justify-content: center; gap: var(--sp-8); margin-top: var(--sp-5); align-items: start; }
+  .su { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); border: 2px solid var(--text); background: var(--surface); user-select: none; -webkit-user-select: none; touch-action: manipulation; } .su__r { display: contents; }
+  .c { position: relative; display: grid; place-items: center; aspect-ratio: 1; border: solid var(--line-press); border-width: 0 1px 1px 0; font-size: clamp(20px, 3vw, 30px); line-height: 1; cursor: pointer; color: var(--accent); outline: 0; } .c.g { color: var(--text); font-weight: var(--fw-medium); } .c:nth-child(3n) { border-right: 2px solid var(--text); } .c:nth-child(9n) { border-right: 0; } .su__r:nth-child(3n) .c { border-bottom: 2px solid var(--text); } .su__r:last-child .c { border-bottom: 0; }
+  /* the hint on the board: where to look, what rules the others out, the one place left */
+  .c.look { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); } .c.why { background: var(--text); color: var(--surface); } .c.out::after { content: ""; position: absolute; inset: 30%; background: linear-gradient(45deg, transparent 45%, var(--text-muted) 45% 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, var(--text-muted) 45% 55%, transparent 55%); } .c.put { background: var(--accent); color: var(--on-accent); font-weight: var(--fw-strong); } .c.bad { color: var(--bad); } .c.at { box-shadow: inset 0 0 0 3px var(--accent); } .c.put.at { box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 5px var(--on-accent); }
+  .pad { display: grid; gap: var(--sp-4); } .nums { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sp-2); } .nums button { display: grid; place-items: center; height: 52px; padding: 0; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: 500 24px/1 var(--font-ui); cursor: pointer; } .nums button:hover { background: var(--wash-1); }
+  .hint { display: grid; gap: var(--sp-3); } .hb { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 14px; width: 100%; min-height: 72px; padding: 10px 16px; border: 0; border-radius: var(--r-lg); background: var(--primary); color: var(--on-primary); font: inherit; text-align: left; cursor: pointer; } .hb b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); display: block; } .hb small { font-size: var(--fs-13); line-height: 18px; font-variant-numeric: tabular-nums; } .hb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .hb[aria-disabled="true"] { background: var(--surface-2); color: var(--text); cursor: default; }
+  .cells { display: grid; grid-template-columns: repeat(3, 14px); gap: 4px; } .cells i { height: 34px; border-radius: 4px; border: 2px solid currentColor; padding: 2px; display: grid; align-items: end; } .cells i::after { content: ""; display: block; height: calc(var(--v) * 100%); background: currentColor; border-radius: 1px; }
+  .tell { min-height: 148px; padding: var(--sp-4); border-radius: var(--r-lg); background: var(--bg); display: grid; align-content: start; gap: var(--sp-2); } .tell p { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .way { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 0; list-style: none; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .way .on { color: var(--text); font-weight: var(--fw-strong); }
+  .won { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-3); } .won b { font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .gm { max-width: 620px; padding: var(--sp-3) var(--sp-4) var(--sp-4); } .top h1 { font-size: var(--fs-20); line-height: 28px; } .play { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); margin-top: var(--sp-2); } .su { width: min(100%, 560px); margin: 0 auto; } .pad, .hint { gap: var(--sp-2); } .tell { min-height: 124px; padding: 12px; } .tell p { font-size: var(--fs-14); line-height: 20px; } .hb { min-height: 60px; } .nums button { height: 48px; } }
+</style>
+</head>
+<body>
+<main class="gm">
+  <header class="top"><h1>Sudoku</h1><button class="ui-btn" id="undo"><i data-ui-icon="undo"></i>Undo</button></header>
+  <div class="play">
+    <div class="won" id="won" hidden><b></b><button class="ui-btn" id="again">Play again</button></div>
+    <div class="su" id="su" role="grid" aria-label="Sudoku, 9 by 9"></div>
+    <div class="pad"><section class="hint" aria-label="Help"><button class="hb" id="hb" data-ui-key="h"><span class="cells" aria-hidden="true"><i></i><i></i><i></i></span><span><b id="hl"></b><small id="hs"></small></span></button><div class="tell" id="tell"><ol class="way" id="way" aria-hidden="true"><li>1 Where</li><li>2 Why</li><li>3 Answer</li></ol><p id="tx" role="status"></p></div></section>
+      <div class="nums" id="nums" role="group" aria-label="Numbers"></div></div>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* the same puzzle as in the option Sudoku grid */
+const P = '305080029040306000020000603079600100010237060003004750806000090000905080190070506', SOL = '365781429941326875728549613279658134514237968683194752856412397437965281192873546';
+const MAX = 3, REFILL = 45; let v = [...P].map(Number), at = 40, back = [], parts = MAX, since = Date.now(), H = null, used = 0;
+const R = (i) => Math.floor(i / 9), C = (i) => i % 9, B = (i) => Math.floor(R(i) / 3) * 3 + Math.floor(C(i) / 3), ALL = v.map((_, i) => i), UNITS = [B, R, C].flatMap((f, k) => [0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ k, n, cells: ALL.filter((i) => f(i) === n) })));
+const sees = (a, b) => a !== b && (R(a) === R(b) || C(a) === C(b) || B(a) === B(b)), can = (i, n) => !v[i] && !ALL.some((j) => sees(i, j) && v[j] === n);
+const NAME = (u) => u.k === 0 ? `box ${['at the top left', 'at the top', 'at the top right', 'on the left', 'in the middle', 'on the right', 'at the bottom left', 'at the bottom', 'at the bottom right'][u.n]}` : `${u.k === 1 ? 'row' : 'column'} ${u.n + 1}`;
+$('#su').innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((r) => `<div class="su__r" role="row">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((c) => `<div class="c${P[r * 9 + c] !== '0' ? ' g' : ''}" role="gridcell" tabindex="-1" data-i="${r * 9 + c}"></div>`).join('')}</div>`).join(''); const S = $$('.c');
+$('#nums').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" data-n="${n}">${n}</button>`).join('') + `<button type="button" data-n="0" aria-label="Erase">${ui.icon('x')}</button>`;
+/* the easiest next step: a number that has one place left in a box, a row or a column. Mistakes come first */
+function find() {
+  const wrong = ALL.find((i) => v[i] && v[i] !== +SOL[i]); if (wrong != null) return { wrong, u: UNITS[9 + R(wrong)], n: v[wrong], cell: wrong };
+  for (const u of UNITS) for (let n = 1; n < 10; n++) { if (u.cells.some((i) => v[i] === n)) continue; const free = u.cells.filter((i) => can(i, n)); if (free.length === 1) { const cell = free[0], out = u.cells.filter((i) => !v[i] && i !== cell); return { u, n, cell, out, why: ALL.filter((j) => v[j] === n && out.some((i) => sees(i, j))) }; } }
+  const cell = ALL.filter((i) => !v[i]).sort((a, b) => [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((n) => can(a, n)).length - [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((n) => can(b, n)).length)[0]; return cell == null ? null : { u: UNITS[B(cell)], n: +SOL[cell], cell, out: [], why: ALL.filter((j) => v[j] && sees(cell, j)), only: true };
+}
+const text = () => { if (!H) return v.includes(0) ? 'Stuck? A hint first shows where to look. Only the third one gives the number.' : ''; const u = NAME(H.u), s = H.step;
+  if (H.wrong != null) return s === 1 ? `Something is wrong in ${u}. Look at your blue numbers.` : s === 2 ? `The ${H.n} in ${u} cannot stand there.` : `The ${H.n} is taken out again.`;
+  if (H.only) return s === 1 ? `Look at the ${u}. One square can take only one number.` : s === 2 ? 'The dark numbers rule out eight of the nine for one square.' : `${H.n} is the only number left for it.`;
+  return s === 1 ? `Look at the ${u}. One number has only one place left there.` : s === 2 ? `It is the ${H.n}. The dark ${H.n}s rule out the crossed squares.` : `${H.n} goes here: every other square in the ${u} is ruled out.`; };
+const fmt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+function meter() { while (parts < MAX && Date.now() - since >= REFILL * 1000) { parts++; since += REFILL * 1000; if (parts === 1) ui.say('A hint is ready'); } const run = Math.min(1, (Date.now() - since) / 1000 / REFILL), left = Math.max(1, Math.ceil(REFILL - (Date.now() - since) / 1000));
+  $$('.cells i').forEach((x, i) => x.style.setProperty('--v', i < parts ? 1 : i === parts ? run.toFixed(2) : 0)); const put = (s, t) => { if ($(s).textContent !== t) $(s).textContent = t; };
+  const b = $('#hb'); b.setAttribute('aria-disabled', String(!parts || !v.includes(0) && !H)); put('#hl', !parts ? 'Next hint soon' : !H || H.step === 3 ? 'Hint' : H.step === 1 ? 'Tell me more' : 'Show the answer'); put('#hs', parts === MAX ? '3 of 3 ready' : parts ? `${parts} of 3 ready, next in ${fmt(left)}` : `in ${fmt(left)}`); }
+function draw() { const s = H?.step ?? 0, u = new Set(H ? H.u.cells : []);
+  S.forEach((c, i) => { const own = P[i] === '0'; c.className = `c${own ? '' : ' g'}${i === at ? ' at' : ''}${s && s < 3 && u.has(i) ? ' look' : ''}${s === 2 && H.why?.includes(i) ? ' why' : ''}${s === 2 && H.out?.includes(i) ? ' out' : ''}${s === 3 && H.wrong == null && i === H.cell ? ' put' : ''}${s === 2 && H.wrong === i ? ' bad' : ''}`; if (c.textContent !== String(v[i] || '')) c.textContent = v[i] || ''; c.tabIndex = i === at ? 0 : -1; c.setAttribute('aria-label', `Row ${R(i) + 1}, column ${C(i) + 1}, ${v[i] || 'empty'}${s && u.has(i) ? ', look here' : ''}`); });
+  $$('#way li').forEach((x, i) => x.classList.toggle('on', i + 1 === s)); $('#way').hidden = !H; if ($('#tx').textContent !== text()) $('#tx').textContent = text(); $('#undo').disabled = !back.length;
+  const end = v.join('') === SOL; $('#won').hidden = !end; $('.pad').hidden = end; if (end) $('#won b').textContent = used ? `Solved with ${used} ${used === 1 ? 'hint' : 'hints'}` : 'Solved without a hint'; meter(); }
+function set(i, n, keep) { if (P[i] !== '0' || v[i] === n) return; back.push([i, v[i]]); v[i] = n; if (!keep && H && (H.step === 3 || i === H.cell || n && n !== +SOL[i])) H = null; draw(); }
+function hint() { if (!parts) { ui.say($('#hs').textContent); return; } if (!v.includes(0) && !(ALL.some((i) => v[i] !== +SOL[i]))) return; if (parts === MAX) since = Date.now(); parts--; used++;
+  if (!H || H.step === 3) { H = find(); H.step = 1; } else H.step++; if (H.step === 3) { at = H.cell; set(H.cell, H.wrong != null ? 0 : H.n, true); } draw(); }
+$('#hb').onclick = hint; $('#nums').onclick = (e) => { const b = e.target.closest('[data-n]'); if (b) set(at, +b.dataset.n); }; $('#undo').onclick = () => { const b = back.pop(); if (b) { at = b[0]; v[b[0]] = b[1]; if (H?.step === 3) H = null; draw(); } };
+$('#su').onclick = (e) => { const c = e.target.closest('.c'); if (c) { at = +c.dataset.i; draw(); c.focus({ preventScroll: true }); } };
+$('#su').onkeydown = (e) => { if (e.ctrlKey || e.metaKey || e.altKey) return; const d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -9, ArrowDown: 9 }[e.key]; if (d) { e.preventDefault(); const n = at + d; if (n < 0 || n > 80 || (Math.abs(d) === 1 && R(n) !== R(at))) return; at = n; draw(); S[at].focus({ preventScroll: true }); } else if (/^[1-9]$/.test(e.key)) set(at, +e.key); else if (['Backspace', 'Delete', '0'].includes(e.key)) { e.preventDefault(); set(at, 0); } };
+document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z')) { e.preventDefault(); $('#undo').click(); } });
+$('#again').onclick = () => { v = [...P].map(Number); back = []; H = null; used = 0; at = 40; draw(); S[at].focus({ preventScroll: true }); };
+document.addEventListener('ui:state', () => { const s = ui.state; v = [...P].map(Number); back = []; H = null; used = 0; parts = MAX; since = Date.now();
+  if (s === 'wrong-number') { v[1] = 8; back = [[1, 0]]; parts = 2; since -= 9000; H = find(); H.step = 1; used = 1; } else if (s === 'finished') { v = [...SOL].map(Number); used = 4; } else if (s !== 'not-used-yet') { const n = { 'where-to-look': 1, 'the-answer': 3, 'used-up': 3 }[s] ?? 2; for (let i = 0; i < n; i++) hint(); since = Date.now() - 14000; if (s === 'the-answer') parts = 1; if (s === 'used-up') { H = null; } used = n; } draw(); });
+setInterval(meter, 250);
+</script>
+</body>
+</html>

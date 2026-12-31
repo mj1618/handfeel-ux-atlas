@@ -4,7 +4,7 @@
 Start a server, see whether it and its work run well, and act when they do not.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-13 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: server details, machine page, compute status, server or project status card, service health card, service card, lifecycle label, golden signals, launch instance, server create form, size and region picker, computing power request, GPU rental, VPS, cloud console, queue monitor, background jobs, job queue dashboard, dead letter queue, message queue, failed jobs, worker dashboard, virtual machines, VM manager, virtual machine console, hypervisor, VM snapshot, checkpoint, clone a virtual machine, uptime monitor, uptime monitor details, synthetic check, ping monitor, website monitor, response time by region, outage history, network map, network topology, network topology diagram, network diagram, LAN map, switches and routers, cable map, link status, root cause, containers and pods, container list, Kubernetes dashboard, pod list, Docker list, cluster workload view, Docker image layers, host map, infrastructure map, server heat map, container map, hexagon map of hosts, put to sleep, pause a database, pause a cluster, auto-pause, hibernate, resume a paused project, scale to zero.
+16 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: server details, machine page, compute status, server or project status card, service health card, service card, lifecycle label, golden signals, launch instance, server create form, size and region picker, computing power request, GPU rental, VPS, cloud console, queue monitor, background jobs, job queue dashboard, dead letter queue, message queue, failed jobs, worker dashboard, virtual machines, VM manager, virtual machine console, hypervisor, VM snapshot, checkpoint, clone a virtual machine, uptime monitor, uptime monitor details, synthetic check, ping monitor, website monitor, response time by region, outage history, network map, network topology, network topology diagram, network diagram, LAN map, switches and routers, cable map, link status, root cause, containers and pods, container list, Kubernetes dashboard, pod list, Docker list, cluster workload view, Docker image layers, host map, infrastructure map, server heat map, container map, hexagon map of hosts, put to sleep, pause a database, pause a cluster, auto-pause, hibernate, resume a paused project, scale to zero, autoscaling, autoscaling settings, min, max, target, scale up and down, scheduled scaling, resource tree, resources of an app, cluster objects graph, application health tree, rack diagram, rack view, rack elevation, server cabinet, rack units.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If apps run as many copies in containers, and one keeps restarting: **Containers by machine** (`containers-by-machine`). Hundreds fold into a few rows, and the one that stops opens by itself with its reason.
 - If you run several hundred machines and look for a pattern, not for one name: **Host map: hundreds of machines as cells** (`map-of-many-machines`). Every machine is in view at once, so a hot group shows before you know what to search for.
 - If a test server or database stands idle and still costs money: **Put to sleep and wake up** (`put-to-sleep-and-wake`). It says before the press what is saved, what stops working and when it wakes.
+- If the load changes through the day and you have to set how many may run: **Autoscaling limits on the real load** (`grows-with-the-load`). The limits stand on last week’s real load, so you see the cost and the hours that are missing.
+- If one app is ill and it is made of many kinds of parts: **Resource tree of an app with health** (`all-parts-of-one-app`). It starts from the app and leads down to the one part that is the cause.
+- If you have your own server room and need to know where a device stands or fits: **Rack diagram with slots** (`rack-with-slots`). Free gaps are seen at once, and height, power and weight are checked before anybody carries it.
 
 ## Compare
 
@@ -40,6 +43,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Host map: hundreds of machines as cells | Where is it hot? | The red group | Several hundred | Open a machine | Some | Medium: cells, groups, colours |
 | Machine by the hour | What will this job cost me? | The most it can cost | 1 to 8 | Start now | Some | High: free machines, timed stop |
 | Put to sleep and wake up | What do I save, what stops? | Awake and asleep side by side | One | Put to sleep, wake up | Little | Medium: timed wake, mails, copy |
+| Autoscaling limits on the real load | How many may run, at what cost? | Cost, and hours with too few | One service | Drag two limits | Some | Medium: a week of load |
+| Resource tree of an app with health | What belongs to it, what is ill? | The red way to the cause | One app, up to 200 parts | Fix the cause | Some | High: who belongs to whom |
+| Rack diagram with slots | Where does it stand, where is room? | The free gaps | One rack, 24 to 48 slots | Drag a device in | Some | Medium: slots, sides, limits |
 
 ## Options
 
@@ -108,6 +114,21 @@ Choose the kind of machine and the hours. See the most it can cost and when it s
 Awake and asleep side by side: what each costs and what stops. Then choose when it wakes up. Best for: Test servers, test databases and small projects that stand idle for days, on hosting with a monthly price. Avoid when: It serves customers all day, or a stop costs nothing and starts again in a second.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/put-to-sleep-and-wake.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/put-to-sleep-and-wake.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/put-to-sleep-and-wake-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/put-to-sleep-and-wake.html)
 
+### 14. Autoscaling limits on the real load (`grows-with-the-load`)
+
+Drag a lowest and a highest number over last week’s load. See what would have run and what it costs. Best for: Services whose load goes up and down with the day, or that have rare high days such as a sale. Avoid when: The load is even: run a fixed number. Or it stands idle for days: put it to sleep.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/grows-with-the-load.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/grows-with-the-load.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/grows-with-the-load-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/grows-with-the-load.html)
+
+### 15. Resource tree of an app with health (`all-parts-of-one-app`)
+
+One app opens into all it is made of, from address to disk. A red line leads to the part that is ill. Best for: Apps made of 10 to 200 parts of different kinds: programs, releases, copies, databases, secrets, disks. Avoid when: You look at many apps at once: use status cards. For cables and devices use the network map.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/all-parts-of-one-app.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/all-parts-of-one-app.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/all-parts-of-one-app-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/all-parts-of-one-app.html)
+
+### 16. Rack diagram with slots (`rack-with-slots`)
+
+The cabinet from front and back, slot by slot. Drag a device in where it fits; power and weight are checked. Best for: Server rooms and data centres: planning where a new device goes, and finding one that has to be pulled out. Avoid when: The machines are rented in the cloud: nobody needs to know where they stand.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/rack-with-slots.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/rack-with-slots.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/rack-with-slots-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/rack-with-slots.html)
+
 ## Pitfalls
 
 - Charts without a verdict. Say in words what is wrong and since when, then show the charts.
@@ -124,6 +145,8 @@ Awake and asleep side by side: what each costs and what stops. Then choose when 
 - Saying "Out of memory" for a machine when only the container's own limit is reached.
 - Putting something to sleep without a mail before, or without saying what still costs money.
 - A map where most cells are green, yellow and orange. Keep the calm ones quiet, so red is rare.
+- Asking for a lowest and a highest number without showing the load they are for.
+- Marking everything between the app and the ill part as equally ill. Only one of them is the cause.
 
 ## Often used with it
 

@@ -3,7 +3,7 @@
 
 The whole match, with goals, saves and cards marked on the time line. Press Next to jump to one.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Recordings of sport, meetings of a council, races and games, where long stretches pass between the moments people want

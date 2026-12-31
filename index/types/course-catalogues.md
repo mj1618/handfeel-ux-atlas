@@ -4,7 +4,7 @@
 Find courses by subject, level and time, compare them, and register.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 43 of 100, which is how likely a normal product needs this. Also called: course catalogue, course catalog, course list, course finder, course library, school programme page, course catalogue by level, classes and courses section, class cards, programme cards, our programmes, our classes, gym classes, training programs, class schedule, learning paths, LMS catalogue, compare degrees, programme comparison, compare universities, course comparison, course registration, course registration cart, class sign-up, course basket, schedule planner, timetable clash, course waiting list, enrolment, research project finder, PhD project search, PhD projects, thesis topic finder, supervisor search, find a supervisor, studentships, funded PhD.
+10 options, most useful first. Usefulness 43 of 100, which is how likely a normal product needs this. Also called: course catalogue, course catalog, course list, course finder, course library, school programme page, course catalogue by level, classes and courses section, class cards, programme cards, our programmes, our classes, gym classes, training programs, class schedule, learning paths, LMS catalogue, compare degrees, programme comparison, compare universities, course comparison, course registration, course registration cart, class sign-up, course basket, schedule planner, timetable clash, course waiting list, enrolment, research project finder, PhD project search, PhD projects, thesis topic finder, supervisor search, find a supervisor, studentships, funded PhD, prerequisite map, prerequisite tree, course dependency graph, course flowchart, curriculum map, degree map, course chain.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people weigh two or three long, costly courses against each other: **Compare courses side by side** (`courses-side-by-side`). Fee, length and entry grades stand in one row each, and what is the same can go away.
 - If people take several courses in one term: **Course registration with clash check** (`basket-with-clashes`). Clashes, points and full classes show while choosing, not after sending.
 - If people choose a research topic together with the person who leads it: **Research project with a supervisor** (`project-with-a-supervisor`). Supervisor, funding and last day decide, and the next step is a message, not a booking.
+- If a course can only be taken after other courses: **Prerequisite map: which course opens which** (`which-course-opens-which`). Lines show the whole way to a goal, and one press lights up what is still missing.
 
 ## Compare
 
@@ -31,6 +32,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Courses by level | What they can do now | 2 to 6 per subject | Next one per level | Before and after, per level | Levels one below the other |
 | Course registration with clash check | What fits the others | 20 to thousands of classes | Every class, in the week | Points, places, waiting list | Two tabs, bar at the bottom |
 | Courses by goal | What they want | 4 to 10 goals | A term per course | Why each course is in | Goals, then the plan |
+| Prerequisite map: which course opens which | The course they aim for | About 10 to 40 | The term each course runs in | What each course needs first | Terms below each other |
 | Research project with a supervisor | A topic or a person | 10 to some hundreds | Last day to apply | Question, needs, supervisor, funding | List, then the project |
 
 ## Options
@@ -75,7 +77,12 @@ Pick several classes for a term. A week plan shows clashes and points, then regi
 Pick what you want to do and get two or three courses in order, with the total and end date. Best for: Training for a job or a change of job, and visitors who do not know the names of courses. Avoid when: Most people take one course for its own sake.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/courses-by-goal.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-catalogues/previews/courses-by-goal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-catalogues/previews/courses-by-goal-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-catalogues/courses-by-goal.html)
 
-### 9. Research project with a supervisor (`project-with-a-supervisor`)
+### 9. Prerequisite map: which course opens which (`which-course-opens-which`)
+
+All courses by term with lines between them. Press a goal and every course you need before it lights up. Best for: Degrees and long programmes where a course asks for other courses first, and one missed course costs a year. Avoid when: Courses that stand alone: without lines there is nothing to see. Use cards or a list.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/which-course-opens-which.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-catalogues/previews/which-course-opens-which.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-catalogues/previews/which-course-opens-which-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-catalogues/which-course-opens-which.html)
+
+### 10. Research project with a supervisor (`project-with-a-supervisor`)
 
 Pick a research topic by field, funding and last day, meet the supervisor, and write to them. Best for: Universities and institutes with master, PhD or thesis projects that are each led by one person. Avoid when: The course runs with a class and a date. Then nobody has to be asked first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/project-with-a-supervisor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-catalogues/previews/project-with-a-supervisor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-catalogues/previews/project-with-a-supervisor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-catalogues/project-with-a-supervisor.html)
@@ -94,6 +101,7 @@ Pick a research topic by field, funding and last day, meet the supervisor, and w
 - Saying that two classes clash only after everything is sent. Show it while choosing, with a time that fits.
 - Research projects without a word on funding. It is the first thing people need to know.
 - A contact address for the department instead of the person who decides.
+- A prerequisite that is only named on the page of the last course. People find out a year too late that the first one was missing.
 
 ## Often used with it
 

@@ -3,7 +3,7 @@
 
 Pick dice or type 2d6+3 and throw. Each die, the sum and the last throws stay in sight.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Board and role-playing games, classrooms, and deciding who starts
@@ -82,5 +82,5 @@ Result on top, the throw button right under it, then the dice. The last throws c
 
 ## Also consider
 
-- [Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md): Start a game, choose a level, see while you play how you are doing and what to press, and follow the story.
+- [Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md): Start a game, choose a level, practise, see while you play how you are doing and what to press, and follow the story.
 - [Memory card game](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/memory-cards.md): Cards lie face down. Turn two at a time and find the pairs in as few turns as you can.

@@ -3,7 +3,7 @@
 
 One sentence to say and buttons for the answer, which decide what comes next.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: New agents, surveys, emergency lines and calls with sentences required by rules.

@@ -3,7 +3,7 @@
 
 Point the way, type the length, press Enter. The next line starts where this one ends.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Copying a measured room, plot, pipe run or worktop into the computer, side after side.
@@ -78,3 +78,4 @@ No pointer to follow, so the two fields and Add stand below the sheet. Drag on t
 
 - [Dimensions on the drawing (smart dimension)](https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing/dimensions-on-the-drawing.md): Press a line or its number, type the size, and the shape follows.
 - [Size label while drawing](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/size-label-while-drawing.md) in Rulers, guides, snapping and exact sizes: Width and height stand beside the pointer while you drag, and you can type them.
+- Alternative to [CAD command line](https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing/type-the-command.md): Type a short command, then points and sizes. The line asks for the next thing until it is done.

@@ -3,7 +3,7 @@
 
 Write down who rang, for whom, why and when to ring back; it becomes a task and stays with the customer.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Offices, practices and small teams where callers want one certain person who is often not free.
@@ -88,3 +88,4 @@ One column, the buttons wrap. The sentence to read back stands right above Send.
 - [Warm transfer](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/warm-transfer.md): The caller holds while you talk to a colleague, then you connect the two.
 - [Log a call, visit or note](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/log-a-call.md) in Customer profiles and duplicates: After a call, press how it went, write a line, and set the next step in one form.
 - [After-call work with countdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/after-call-wrap-up.md): Pick how the call ended and check the note before the next call comes.
+- Alternative to [Reception switchboard console](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/switchboard-for-the-whole-house.md): Waiting calls on the left. Type two letters of a name and press Enter to put a call through.

@@ -467,8 +467,8 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Timeline of my computer work for an AI `computer-work-timeline-for-ai` | screen | 18 | built | `back-and-history` | 1 of 4 | Private record of apps and steps used, so an AI can find things again or say where you stopped |
 | Copy live data to a test environment `copy-environment` | flow | 18 | built | `test-and-live-mode` | 1 of 4 | Refresh a test copy from the real one, choosing what comes along and what is masked |
 | GraphQL explorer `graphql-explorer` | screen | 18 | built | `api-explorers` | 1 of 2 | Tick fields to build a question to an API |
-| Job matrix `job-matrix` | component | 18 | mapped |  | 0 of 2 | Same job over versions and systems |
-| Model routing rules `model-routing` | screen | 18 | mapped |  | 0 of 2 | Which model answers which kind of request, and what if it fails |
+| Job matrix `job-matrix` | component | 18 | built | `build-pipelines` | 1 of 2 | Same job over versions and systems |
+| Model routing rules `model-routing` | screen | 18 | built | `ai-settings` | 1 of 2 | Which model answers which kind of request, and what if it fails |
 | Operations notebook `operations-notebook` | component | 18 | built | `work-handovers` | 1 of 1 | Timed notes with pictures of what the screen showed |
 | Open ports and tunnels `port-forwarding` | component | 18 | built | `local-development-setup` | 2 of 2 | Reach something that runs on another machine, or show yours |
 | Query plan `query-plan` | component | 18 | built | `performance-profiling` | 1 of 4 | Why a query is slow |
@@ -483,8 +483,8 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Answer drawn as a map of ideas `answer-as-diagram` | component | 17 | built | `ai-answers` | 1 of 2 | See a long answer as linked points |
 | Answer time and speed `answer-timing` | element | 17 | built | `ai-run-traces` | 1 of 3 | How long an answer took and how fast it came |
 | Made-up API answers `api-mock-editor` | screen | 17 | built | `api-explorers` | 1 of 2 | Work before the real service is there |
-| App size breakdown `app-size-breakdown` | screen | 17 | mapped |  | 0 of 2 | What makes a download large |
-| Autoscaling settings `autoscaling-settings` | component | 17 | mapped |  | 0 of 2 | Lowest and highest size, against real load |
+| App size breakdown `app-size-breakdown` | screen | 17 | built | `performance-profiling` | 1 of 2 | What makes a download large |
+| Autoscaling settings `autoscaling-settings` | component | 17 | built | `servers-and-services` | 1 of 2 | Lowest and highest size, against real load |
 | Batch jobs for prompts `batch-prompt-jobs` | screen | 17 | built | `prompt-libraries` | 1 of 2 | Run thousands of requests cheaply and fetch the results later |
 | Tidy a graph `canvas-tidy-tools` | component | 17 | built | `large-flowchart-tools` | 4 of 4 | Line boxes up, frame them and find one |
 | Commit message helper `commit-message-help` | component | 17 | built | `pull-requests` | 1 of 2 | A short clear note about a change |
@@ -501,7 +501,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Controls in a notebook `notebook-inputs` | component | 17 | built | `data-notebooks` | 2 of 2 | Move a slider and results follow |
 | Prompt checker `prompt-linting` | component | 17 | built | `prompt-checks` | 1 of 2 | Mark unclear parts of a prompt before it is sent |
 | Queries of an app `query-panel` | component | 17 | built | `code-editors` | 1 of 1 | Data calls an app makes, with test and result |
-| Resources of an app `resource-tree` | component | 17 | mapped |  | 0 of 1 | What belongs to an app and what is ill |
+| Resources of an app `resource-tree` | component | 17 | built | `servers-and-services` | 1 of 1 | What belongs to an app and what is ill |
 | Robot episode replay `robot-episode-replay` | screen | 17 | built | `media-players` | 1 of 3 | Plays one robot run: camera views, joints and commands on one time line, to find the fault |
 | Install a shared set-up `shared-setup-install` | flow | 17 | built | `plugin-managers` | 1 of 3 | Read what a bundle of agents, skills and connections holds, approve risky parts, fill in secrets |
 | Sketch to picture `sketch-to-picture` | component | 17 | built | `ai-generators` | 1 of 2 | Turn a rough drawing into finished art |

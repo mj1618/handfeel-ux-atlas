@@ -69,6 +69,6 @@ Photo first, then the list, then the enlarged place.
 ## Also consider
 
 - [Skin scan report with scores](https://mj1618.github.io/handfeel-ux-atlas/index/types/body-scan-results/skin-scan-scores.md): Take a selfie and get six scores out of 100, the lowest first, each with what helps.
-- [Injection map with units](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-exams/face-map-with-units.md) in Physical exam, tooth, eye and injection charts: Press the face where you inject and set the units. The sum runs against the vial and its lot.
+- [Injection map with units](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-exams/face-map-with-units.md) in Physical exam, tooth, gum, eye and injection charts: Press the face where you inject and set the units. The sum runs against the vial and its lot.
 - [AI finding overlay](https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports/ai-finding-overlay.md) in Radiology reports and scan findings: Numbered boxes on the scan, each with a name and how sure the AI is. Agree, or say it is not there.
 - Alternative to [Mole and skin spot photos over time](https://mj1618.github.io/handfeel-ux-atlas/index/types/body-scan-results/mole-photo-comparison.md): The same spot on two dates at the same scale, with its size, and when to show it to a doctor.

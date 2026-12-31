@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livestock register by ear tag</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}[hidden]{display:none!important}h1,h2,h3,p,ol,ul{margin:0}
+.pg{max-width:1216px;margin:0 auto;padding:var(--sp-6) var(--sp-8) var(--sp-12);display:grid;gap:var(--sp-5)}.pg>*{min-width:0}
+.find{display:grid;grid-template-columns:minmax(0,440px) auto;gap:var(--sp-2);justify-content:start}.find .ui-control{height:52px}.find .ui-input{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.find .ui-input::placeholder{font-weight:400}.find .ui-btn--xl{height:52px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 368px;gap:var(--sp-8);align-items:start}.two>*{min-width:0}
+#t tbody tr{cursor:pointer}#t tbody tr:hover{background:var(--wash-1)}#t tr.is-on,#t tbody tr.is-on:hover{background:var(--wash-accent)}
+.tg{min-height:28px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer}.tg:hover{text-decoration:underline}
+.wait{font-weight:600;white-space:nowrap}
+/* One animal */
+.card{position:sticky;top:20px;display:grid;gap:var(--sp-4);padding:20px;border:1px solid var(--line);border-radius:16px}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}.top h2{font-size:20px;line-height:26px;outline:0}
+.ear{width:112px;height:92px;display:block}.ear path{fill:oklch(from var(--c4) .86 .15 h);stroke:oklch(from var(--c4) .58 .12 h);stroke-width:1.5}.ear circle{fill:var(--surface);stroke:oklch(from var(--c4) .58 .12 h);stroke-width:1.5}.ear text{fill:oklch(from var(--c4) .22 .04 h);font:700 25px var(--font-ui);text-anchor:middle;font-variant-numeric:tabular-nums}
+.ans b{display:block;font-size:22px;line-height:28px;letter-spacing:-.01em;text-wrap:balance}.ans p{color:var(--text-muted);margin-top:2px}.ans .ok{color:var(--good)}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.acts .ui-btn{padding-inline:8px}
+.kin{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:flex-end}.his{padding-top:var(--sp-4);border-top:1px solid var(--line)}.his h3{font-size:14px;line-height:20px;margin-bottom:4px}.his li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:6px 0}.his ol{padding:0;list-style:none}.his time{color:var(--text-muted);font-variant-numeric:tabular-nums}
+.ph{display:none}.res{padding:10px 12px;border-radius:10px;background:var(--surface-2)}
+#animal .ui-dialog__body{padding-bottom:24px}#animal .card{position:static;border:0;padding:0}
+@media(max-width:1060px) and (min-width:861px){.two{grid-template-columns:minmax(0,1fr) 320px;gap:20px}.card{padding:14px}}
+@media(max-width:860px){.pg{padding:var(--sp-4) var(--sp-4) var(--sp-16)}.two{grid-template-columns:minmax(0,1fr)}#side{display:none}.find{grid-template-columns:minmax(0,1fr) auto}#figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}#figs .ui-fig{padding-inline:6px;min-width:0}#figs .ui-fig span{white-space:normal}.acts .ui-btn{min-height:48px}.ph{display:inline}#bulk{position:sticky;top:0;z-index:4;gap:6px;padding-inline:10px}#bulk .ui-bulk__sep{display:none}#bulk .ui-btn{padding-inline:8px}.tg{min-height:32px}}
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Cattle</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" type="button" id="new"><i data-ui-icon="plus"></i>Add an animal</button></div></header>
+  <form class="find" id="find"><div class="ui-control"><i data-ui-icon="tag"></i><input class="ui-input" id="q" autocomplete="off" placeholder="Ear tag" aria-label="Ear tag" data-ui-key="/"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><button class="ui-btn ui-btn--xl" type="button" id="scan"><i data-ui-icon="barcode"></i>Scan</button></form>
+  <div class="ui-figs" role="tablist" aria-label="Which animals" id="figs"><button class="ui-fig" role="tab" data-value="all" aria-controls="list"><b id="n-all"></b><span>On the farm</span></button><button class="ui-fig" role="tab" data-value="calves" aria-controls="list"><b id="n-calves"></b><span>Calves</span></button><button class="ui-fig" role="tab" data-value="wait" aria-controls="list"><b id="n-wait"></b><span>Not for sale yet</span></button><button class="ui-fig" role="tab" data-value="gone" aria-controls="list"><b id="n-gone"></b><span>Sold or died</span></button></div>
+  <div class="two"><div><div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" type="button" data-do="treat">Treat</button><button class="ui-btn ui-btn--sm" type="button" data-do="move">Move</button><button class="ui-btn ui-btn--sm" type="button" data-do="gone">Sold or died</button></div><div id="list"></div></div><aside id="side" aria-label="Chosen animal"></aside></div>
+  <p class="ui-small ui-muted">Example data. Medicines and waiting days are invented.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--full" id="animal" aria-label="Animal"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Animal</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="abody"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="rec" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form id="rf" novalidate><div class="ui-dialog__body ui-stack" id="rb"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save"></button></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id),D=ui.date,T=D.today(),ISO=D.iso(T),E=ui.escape;
+const MEDS={'Paravex pour-on':21,'Cefamil injection':14,'Wormoral drench':10},PLACES=['Long Gate','East Hill','Bull Paddock','Yards'];
+const plus=(iso,n)=>D.iso(D.addDays(D.fromIso(iso),n)),day=(iso,y)=>{const d=D.fromIso(iso);return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0,3)}${y||d.getFullYear()<2026?' '+d.getFullYear():''}`},long=iso=>{const d=D.fromIso(iso);return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`};
+/* The herd: tag is the year of birth and a number. h = what happened, newest first */
+function herd(){const A=[],p=n=>String(n).padStart(3,'0'),add=(tag,kind,born,at,o={})=>{const a={tag,kind,born,at,dam:'',h:[],...o};a.h.push([born,a.dam?`Born, mother ${a.dam}`:'Bought from Harrow Downs']);A.push(a);return a};
+  add('20-001','Bull','2020-08-19','Bull Paddock');add('22-004','Bull','2022-09-02','Bull Paddock');
+  for(let i=0;i<16;i++)add(`${19+i%4}-${p(11+i*3)}`,'Cow',`${2019+i%4}-0${8+i%2}-${String(3+i*5%26).padStart(2,'0')}`,'Long Gate');const cows=A.filter(a=>a.kind==='Cow');
+  for(let i=0;i<14;i++)add(`26-${p(i+1)}`,i%2?'Heifer calf':'Bull calf',plus('2026-08-14',i*4),'Long Gate',{dam:cows[i].tag});
+  for(let i=0;i<12;i++){const a=add(`25-${p(3+i*2)}`,'Steer',plus('2025-08-11',i*5),'East Hill',{dam:cows[(i*5+2)%16].tag});a.h.unshift(['2026-12-16','Paravex pour-on',21],['2026-10-05','Moved from Long Gate to East Hill'],['2026-02-20','Weaned, 214 kg'])}
+  const c=A.find(a=>a.tag===cows[3].tag);c.h.unshift(['2026-12-22','Cefamil injection, sore foot',14]);
+  [['24-006','Sold to Pell Rowe Meats','2026-11-17','Steer'],['24-010','Sold to Pell Rowe Meats','2026-11-17','Steer'],['24-013','Sold to Pell Rowe Meats','2026-11-17','Steer'],['18-022','Died, old age','2026-07-30','Cow'],['24-019','Sold to Ivy Bank Farm','2026-05-06','Heifer']].forEach(([t,x,d,k])=>{const a=add(t,k,`20${t.slice(0,2)}-09-04`,'');a.gone=x;a.h.unshift([d,x])});return A}
+let A,on,kind,sel,job,pend=0;
+const get=t=>A.find(a=>a.tag===t),until=a=>a.h.filter(x=>x[2]).map(x=>plus(x[0],x[2])).sort().at(-1)||'',waits=a=>!a.gone&&until(a)>ISO,kids=a=>A.filter(x=>x.dam===a.tag);
+const age=a=>{const b=D.fromIso(a.born),m=(T.getFullYear()-b.getFullYear())*12+T.getMonth()-b.getMonth()-(T.getDate()<b.getDate());return m<24?`${m} months`:`${Math.floor(m/12)} years`};
+const IN={all:a=>!a.gone,calves:a=>!a.gone&&/calf/.test(a.kind),wait:waits,gone:a=>a.gone};
+const text=()=>$('q').value.trim().toLowerCase().replace(/\s/g,''),hit=(a,q)=>!q||a.tag.includes(q)||a.tag.replace('-','').includes(q);
+function draw(){
+  for(const k in IN)$('n-'+k).textContent=A.filter(IN[k]).length;const q=text(),L=A.filter(a=>(q?true:IN[kind](a))&&hit(a,q)).sort((a,b)=>waits(b)-waits(a)||b.tag.localeCompare(a.tag));sel=[];$('bulk').hidden=true;
+  if(!L.length){$('list').innerHTML=`<div class="ui-empty"><h3>${q?`No animal with tag ${E(q)}`:'No animals here'}</h3><p>${q?'Look at the tag again, or write the animal down now.':'Nothing to wait for.'}</p>${q?`<div class="ui-empty__actions"><button class="ui-btn" type="button" id="addq">Add ${E(q)}</button></div>`:''}</div>`;return}
+  $('list').innerHTML=`<div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="t" data-ui-select="bulk"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th><th>Tag</th><th>Kind</th><th>Mother</th><th>${kind==='gone'&&!q?'What happened':'Where'}</th><th>May be sold</th></tr></thead><tbody>${L.map(a=>`<tr data-t="${a.tag}" class="${a.tag===on?'is-on':''}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${a.tag}" ${a.gone?'disabled':''}></td><td data-m="title"><button class="tg" type="button">${a.tag}</button></td><td data-m="meta">${a.kind}<span class="ph">, ${a.gone||a.at}</span></td><td class="ui-num">${a.dam||'<span class="ui-muted">Bought</span>'}</td><td>${a.gone||a.at}</td><td data-m="end">${a.gone?day(a.h[0][0]):waits(a)?`<span class="wait">From ${day(until(a))}</span>`:'<span class="ui-muted">Yes</span>'}</td></tr>`).join('')}</tbody></table></div>`;
+}
+const link=t=>get(t)?`<button class="ui-link tg" type="button" data-open="${t}">${t}</button>`:t;
+function card(){const a=get(on);if(!a)return'<div class="card"><p class="ui-muted">Scan a tag or press an animal.</p></div>';const w=waits(a),k=kids(a),last=a.h.find(x=>x[2]);
+  return `<section class="card"><div class="top"><svg class="ear" viewBox="0 0 112 92" role="img" aria-label="Ear tag ${a.tag}"><path d="M44 3h24q6 0 6 6v12q28 4 32 16v44q0 9-9 9H15q-9 0-9-9V37q4-12 32-16V9q0-6 6-6Z"/><circle cx="56" cy="14" r="5"/><text x="56" y="66">${a.tag}</text></svg><div><h2 tabindex="-1">${a.kind}, ${age(a)}</h2><p class="ui-muted">${a.gone||a.at}</p></div></div>
+  ${a.gone?'':`<div class="ans"><b>${w?`Do not sell before ${long(until(a))}`:'<span class="ok">May be sold</span>'}</b>${w?`<p>${last[1]} on ${day(last[0])}. It needs ${last[2]} days.</p>`:last?`<p>The wait after ${last[1]} is over.</p>`:'<p>No treatment to wait for.</p>'}</div>
+  <div class="acts"><button class="ui-btn" type="button" data-one="treat">Treat</button><button class="ui-btn" type="button" data-one="move">Move</button>${a.kind==='Cow'?'<button class="ui-btn" type="button" data-one="birth">New calf</button>':''}<button class="ui-btn" type="button" data-one="gone">Sold or died</button></div>`}
+  <dl class="ui-dl"><dt>Born</dt><dd>${day(a.born,1)}</dd><dt>Mother</dt><dd>${a.dam?link(a.dam):'Bought, not known'}</dd>${k.length?`<dt>Calves</dt><dd><span class="kin">${k.map(x=>link(x.tag)).join('')}</span></dd>`:''}</dl>
+  <div class="his"><h3>History</h3><ol>${a.h.map(x=>`<li><time>${day(x[0])}</time><span>${x[1]}</span></li>`).join('')}</ol></div></section>`}
+const small=()=>matchMedia('(max-width:860px)').matches;
+function show(t,o={}){on=t;document.querySelectorAll('#t tbody tr').forEach(r=>r.classList.toggle('is-on',r.dataset.t===t));$('side').innerHTML=card();$('abody').innerHTML=small()?card():'';if(small()&&t&&!o.quiet&&!$('animal').open)ui.open('animal');if(o.focus)(small()?$('abody'):$('side')).querySelector('h2')?.focus({preventScroll:true});if(small())$('abody').scrollTop=0}
+/* ---- writing something down, for one animal or many ---- */
+const F=(id,l,x)=>`<div class="ui-field"><label class="ui-label" for="${id}">${l}</label>${x}</div>`,SEL=(id,l,o)=>F(id,l,`<span class="ui-select"><select id="${id}">${o.map(x=>`<option>${x}</option>`).join('')}</select></span>`),IN1=(id,l,v='',p='')=>F(id,l,`<input class="ui-input" id="${id}" value="${E(v)}" placeholder="${p}" autocomplete="off"><p class="ui-error" id="${id}-e" hidden><i data-ui-icon="alert sm"></i><span></span></p>`),SEG=(l,o)=>`<div class="ui-field"><span class="ui-label">${l}</span><span class="ui-segment" role="group" aria-label="${l}" id="seg" style="justify-self:start">${o.map((x,i)=>`<button type="button" aria-pressed="${!i}" data-value="${x}">${x}</button>`).join('')}</span></div>`;
+const nextTag=()=>`26-${String(Math.max(...A.filter(a=>a.tag.startsWith('26')).map(a=>+a.tag.slice(3)))+1).padStart(3,'0')}`;
+function record(k,tags,q=''){job={k,tags,seg:''};const n=tags.length,who=n===1?tags[0]:`${n} animals`;
+  $('rt').textContent={treat:`Treat ${who}`,move:`Move ${who}`,birth:`New calf of ${who}`,gone:`${who}: sold or died`,add:'Add an animal'}[k];$('save').textContent={treat:'Save treatment',move:'Save move',birth:'Save calf',gone:'Save',add:'Add animal'}[k];$('save').disabled=false;
+  $('rb').innerHTML=k==='treat'?SEL('med','Medicine',Object.keys(MEDS))+`<p class="res" id="res" role="status"></p>`:k==='move'?SEL('to','To',PLACES.filter(p=>tags.some(t=>get(t).at!==p))):k==='birth'?IN1('tag','Tag of the calf',nextTag())+SEG('Calf',['Heifer','Bull']):k==='add'?IN1('tag','Ear tag',q||'','24-031')+SEL('kd','Kind',['Cow','Heifer','Steer','Bull'])+SEL('to','Where',PLACES):(job.seg='Sold',SEG('What happened',['Sold','Died'])+'<div id="gn" class="ui-stack"></div>');
+  if(k==='birth')job.seg='Heifer';if(k==='treat')res();if(k==='gone')gone();ui.open('rec')}
+const res=()=>{const d=MEDS[$('med').value];$('res').innerHTML=`Do not sell before <b>${long(plus(ISO,d))}</b>, ${d} days from today.`};
+/* A sale is refused while an animal has to wait */
+function gone(){const w=job.tags.filter(t=>waits(get(t))),sold=job.seg==='Sold',stop=sold&&w.length,rest=job.tags.length-w.length,last=w.map(t=>until(get(t))).sort().at(-1);
+  $('gn').innerHTML=stop?`<div class="ui-alert ui-alert--bad"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">${job.tags.length===1?'It may not be sold yet':w.length===job.tags.length?`None of the ${w.length} may be sold yet`:`${w.length} of ${job.tags.length} may not be sold yet`}</p><p>They have had medicine. The last wait ends on ${long(last)}.</p>${rest?`<button class="ui-btn ui-btn--sm" type="button" id="only" style="margin-top:8px">Sell only ${rest===1?job.tags.find(t=>!waits(get(t))):`the other ${rest}`}</button>`:''}</div></div>`:sold?IN1('who','Sold to','Pell Rowe Meats'):IN1('who','Cause','','Old age');$('save').disabled=!!stop}
+function done(text,was){const t=on;draw();show(get(t)?t:'',{quiet:true});ui.toast(text,{action:'Undo',onAction(){A=was;draw();show(get(t)?t:'',{quiet:true});setTimeout(()=>($('animal').open?$('abody').querySelector('h2'):document.querySelector('#t tr.is-on .tg')||$('q'))?.focus({preventScroll:true}))}})}
+$('rb').onchange=e=>{if(e.target.id==='med')res()};$('rb').addEventListener('ui:change',e=>{if(e.target.closest('#seg')){job.seg=e.detail.value;if(job.k==='gone')gone()}});
+$('rb').onclick=e=>{if(e.target.closest('#only')){job.tags=job.tags.filter(t=>!waits(get(t)));$('rt').textContent=`${job.tags.length===1?job.tags[0]:job.tags.length+' animals'}: sold or died`;gone();$('who').focus()}};
+$('rf').onsubmit=e=>{e.preventDefault();const {k,tags,seg}=job,n=tags.length,who=n===1?tags[0]:`${n} animals`,was=structuredClone(A),each=f=>tags.forEach(t=>f(get(t)));let msg;
+  const bad=(id,t)=>{$(id+'-e').hidden=false;$(id+'-e').querySelector('span').textContent=t;$(id).setAttribute('aria-invalid','true');$(id).focus()};
+  if(k==='treat'){const m=$('med').value;each(a=>a.h.unshift([ISO,m,MEDS[m]]));msg=`${who} treated. Do not sell before ${day(plus(ISO,MEDS[m]))}`}
+  if(k==='move'){const p=$('to').value;each(a=>{if(a.at!==p)a.h.unshift([ISO,`Moved from ${a.at} to ${p}`]);a.at=p});msg=`${who} moved to ${p}`}
+  if(k==='birth'||k==='add'){const t=$('tag').value.trim();if(!/^\d\d-\d{3}$/.test(t))return bad('tag','Write it like 26-015');if(get(t))return bad('tag',`${t} is already on ${get(t).kind==='Cow'?'a cow':'another animal'}`);
+    if(k==='birth')A.push({tag:t,kind:`${seg} calf`,born:ISO,at:get(tags[0]).at,dam:tags[0],h:[[ISO,`Born, mother ${tags[0]}`]]});else A.push({tag:t,kind:$('kd').value,born:`20${t.slice(0,2)}-07-01`,at:$('to').value,dam:'',h:[[ISO,'Added to the register']]});msg=`${t} is in the register`;$('q').value='';if(k==='add')on=t}
+  if(k==='gone'){const w=$('who').value.trim();each(a=>{a.gone=seg==='Sold'?`Sold${w?' to '+w:''}`:`Died${w?', '+w.toLowerCase():''}`;a.h.unshift([ISO,a.gone])});msg=`${who} written down as ${seg.toLowerCase()}`}
+  ui.close('rec');done(msg,was)};
+$('list').onclick=e=>{if(e.target.closest('#addq'))return record('add',[],text());const r=e.target.closest('tr[data-t]');if(!r||e.target.closest('.is-check'))return;show(r.dataset.t,{focus:false})};
+$('list').addEventListener('ui:select',e=>{sel=[...e.detail.rows].map(r=>r.dataset.t)});$('bulk').onclick=e=>{const k=e.target.closest('[data-do]')?.dataset.do;if(k&&sel.length)record(k,[...sel])};
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]'),x=e.target.closest('[data-one]');if(o)show(o.dataset.open,{focus:true});if(x)record(x.dataset.one,[on])});
+$('new').onclick=()=>record('add',[]);$('figs').addEventListener('ui:change',e=>{kind=e.detail.value;$('q').value='';draw()});
+$('q').oninput=draw;$('find').onsubmit=e=>{e.preventDefault();const q=text(),L=A.filter(a=>hit(a,q)),x=L.find(a=>a.tag===q||a.tag.replace('-','')===q)||(L.length===1&&L[0]);if(q&&x)show(x.tag,{focus:true})};
+/* The reader is played: three tags of the herd, then one that is not in it */
+const READ=['22-020','25-009','26-008','19-220'];$('scan').onclick=()=>{const b=$('scan');b.setAttribute('aria-busy','true');setTimeout(()=>{b.removeAttribute('aria-busy');const t=READ[pend++%4];$('q').value=t;$('q').dispatchEvent(new Event('input',{bubbles:true}));get(t)?show(t,{focus:true}):ui.say(`No animal with tag ${t}`)},500)};
+document.addEventListener('ui:state',()=>{const s=ui.state;A=herd();kind='all';on='25-009';$('q').value=s==='not-in-the-register'?'19-220':'';pend=0;if(s==='a-cow')on=A.find(a=>a.kind==='Cow'&&waits(a)).tag;draw();show(s==='not-in-the-register'?'':on,{quiet:s!=='a-cow'});if(s==='sale-refused')setTimeout(()=>record('gone',['25-009','25-011','26-001']),60);if(s==='many-picked')setTimeout(()=>{document.querySelectorAll('#t tbody tr[data-t^="25-"] .ui-check').forEach(c=>c.click())},60)});
+addEventListener('resize',()=>{if(!small()&&$('animal').open)ui.close('animal')});
+</script>
+</body>
+</html>

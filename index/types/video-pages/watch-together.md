@@ -3,7 +3,7 @@
 
 Friends join by a link. One pause stops it for all, with faces, chat and a vote on what is next.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams, classes, families and fan groups who watch the same thing from different places.
@@ -87,3 +87,4 @@ Film on top, faces as a row of four below it, then chat or vote. The chat field 
 - [Live video with chat beside](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages/live-video-with-chat.md) in Live stream pages: The video on the left, a chat that everybody can write in on the right.
 - [Player with timed comments](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/player-with-timed-comments.md): Comments hang at their second: faces on the time line, the talk beside the video.
 - [Polls and date polls](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls.md): Ask a group one question, or find a time, and see what most of them want or think.
+- Alternative to [Comments that fly over the video (bullet comments)](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/comments-flying-over-the-video.md): What others wrote at this second passes over the picture. Choose how many, or turn it off.

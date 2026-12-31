@@ -80,4 +80,4 @@ The sticker stands above the field, both buttons share the width. The scanner fi
 
 - [Bag shapes to pick from](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-claims/bag-shape-picker.md): Describe a missing bag by pictures: shape, colour and marks. Your bag is drawn as you go.
 - [Bag search status with costs to claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-claims/bag-search-and-costs.md): The day the bag comes on top, the search as steps, and below it what you had to buy, with receipts.
-- [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight or car is now, whether it is late, and what to do next.
+- [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight, car or ship is now, whether it is late, and what to do next.

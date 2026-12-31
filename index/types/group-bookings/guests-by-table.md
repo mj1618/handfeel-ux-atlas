@@ -3,7 +3,7 @@
 
 Parties without a seat on the left, tables with free seats on the right. Press one, then the other.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Weddings, gala dinners and training days with tables or rooms.

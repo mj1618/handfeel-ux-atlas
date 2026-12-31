@@ -3,7 +3,7 @@
 
 Choose a rule per product, such as first to expire, and see on real batches what the next order takes.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Goods with dates or batches: food, cosmetics, medicine, chemicals, or old and new stock of the same thing.

@@ -4,7 +4,7 @@
  "section": "dashboards",
  "usefulness": 21,
  "job": "See what the devices at home are doing, start them at the right time, and act when one warns you.",
- "summary": "Appliance status as a ring or as steps, two ways to delay a start, smoke and leak alert, air quality monitor.",
+ "summary": "Appliance ring or steps, two delay starts, cooking by food and weight, smoke and leak alert, air quality monitor.",
  "aka": [
   "appliance status in an app",
   "appliance cycle remote",
@@ -22,7 +22,17 @@
   "air quality monitor",
   "CO2 display",
   "air purifier screen",
-  "connected appliances"
+  "connected appliances",
+  "automatic cooking programme",
+  "cook by food",
+  "cook by weight",
+  "automatic programmes",
+  "oven presets",
+  "doneness",
+  "home intercom",
+  "announce to every room",
+  "family announcement",
+  "broadcast to speakers"
  ],
  "tags": [
   "home",
@@ -34,7 +44,8 @@
   "smoke",
   "leak",
   "air",
-  "CO2"
+  "CO2",
+  "cooking"
  ],
  "decide": [
   {
@@ -66,6 +77,16 @@
    "if": "A sensor measures all day and nobody knows what the numbers mean",
    "use": "air-quality-monitor",
    "because": "One word, the cause and one thing to do."
+  },
+  {
+   "if": "People know what they cook, but not at what heat or how long",
+   "use": "what-food-and-how-done",
+   "because": "They say the food, the weight and how done, and the machine does the sum."
+  },
+  {
+   "if": "You want to call something out in every room, such as “Dinner is ready”",
+   "use": "voice-rooms/speak-to-one-room-or-all",
+   "because": "The home intercom is with the voice rooms: choose all rooms or one, speak or type, and hear the answers."
   }
  ],
  "compare": {
@@ -125,6 +146,14 @@
     "A glance, now and then",
     "Very good",
     "Medium"
+   ],
+   "what-food-and-how-done": [
+    "What setting does this need?",
+    "Time it is ready",
+    "Names food, weight, grade",
+    "Once, before cooking",
+    "Good, some scrolling",
+    "High: times for each food"
    ]
   }
  },
@@ -145,7 +174,8 @@
   "A button silences an alarm although the danger is still there. Silence for a few minutes only, and never when there is much smoke",
   "The alert says “Sensor 3”. People need the room",
   "Seven figures for the air and no advice. Say which one is bad and what to do",
-  "Colour alone carries the warning. Always add the word"
+  "Colour alone carries the warning. Always add the word",
+  "An automatic program that hides heat and time. People do not trust it, and cannot correct it"
  ],
  "usedIn": [
   "app-home-pages"
@@ -153,7 +183,8 @@
  "goesWith": [
   "heating-controls",
   "equipment-status",
-  "notification-preferences"
+  "notification-preferences",
+  "voice-rooms"
  ],
  "sources": [
   {
@@ -225,6 +256,14 @@
    "url": "https://www.airthings.com/resources/tips-reduce-pm-levels-home",
    "publisher": "Airthings",
    "howUsed": "The limits for fine dust in the demo: under 10 µg/m³ good, 10 to 25 fair, above 25 poor. Purifier or cooker hood while cooking.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Automatic programmes, page 137 of the DGC 7840 manual",
+   "url": "https://www.manualslib.com/manual/3368392/Miele-Dgc7840.html?page=137",
+   "publisher": "Miele, on ManualsLib",
+   "howUsed": "Programmes sorted by kind of food, weights that count for each piece, and a bar for how well done or browned. Basis for what-food-and-how-done.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -673,7 +712,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "smart-home-devices/what-food-and-how-done",
+     "as": "alternative"
+    }
+   ],
    "path": "web/dashboards/smart-home-devices/ready-at-a-time.html",
    "preview": "web/dashboards/smart-home-devices/previews/ready-at-a-time.jpg",
    "previewSize": [
@@ -783,7 +827,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "smart-home-devices/what-food-and-how-done",
+     "as": "alternative"
+    }
+   ],
    "path": "web/dashboards/smart-home-devices/program-steps.html",
    "preview": "web/dashboards/smart-home-devices/previews/program-steps.jpg",
    "previewSize": [
@@ -791,6 +840,127 @@
     559
    ],
    "previewPhone": "web/dashboards/smart-home-devices/previews/program-steps-phone.jpg"
+  },
+  {
+   "id": "what-food-and-how-done",
+   "name": "Cook by food, weight and how done",
+   "usefulness": 28,
+   "idea": "Say what it is, how heavy and how done. The oven works out heat, time and when it is ready.",
+   "bestFor": "Ovens, steam ovens, microwaves, air fryers, grills: machines where people know the food but not the setting.",
+   "avoidWhen": "The machine has a handful of fixed programs, such as a washing machine. Or the dish has many steps: show the steps.",
+   "tradeoffs": {
+    "gains": [
+     "No looking up of heat and minutes",
+     "Says the clock time before anything is started",
+     "Heat and time stay visible and can be changed"
+    ],
+    "costs": [
+     "Food that is not in the list needs heat and time by hand",
+     "The times behind it have to be tested for each machine",
+     "A wrong weight gives a wrong result"
+    ]
+   },
+   "seenIn": [
+    "Miele ovens (Automatic programmes)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Small line: the machine",
+     "Title: “Ready at 8:00 pm”. Below: heat, time and when to put the food in",
+     "What are you cooking? Nine tiles, one can be chosen. The last is “Something else”",
+     "Weight: minus, number, plus and the unit. One line says what to weigh",
+     "How done? Two to four tiles, with the words that suit the food: rare to well done for beef, light to crisp for potatoes",
+     "Heat and minutes, filled in, each with minus and plus. Beside them what they were worked out for",
+     "One filled button: Start the oven"
+    ],
+    "flow": [
+     "Press a food. The usual weight and the middle of how done are filled in, and the title says when it is ready",
+     "Correct the weight, choose how done. The title changes at once",
+     "If you know better, change heat or minutes. A link leads back to the worked-out values",
+     "Start the oven. The page now says at what time to put the food in",
+     "While it heats up: change weight or how done, or switch off"
+    ],
+    "behaviour": [
+     "Ready = now + time to heat up + cooking time",
+     "Minutes grow with the weight. For pieces such as fillets the weight is that of one piece, and how many there are does not matter",
+     "A new food, weight or grade works out heat and time again and drops your own changes. A short message says so",
+     "Food that must not stay raw gets no grade for it: for chicken only the skin can be chosen",
+     "With a food thermometer the end is a temperature in the middle, so the title says “about”. If you set the minutes yourself, the clock counts",
+     "Weight outside the limits is set to the limit, with a line that says what to do instead",
+     "Something else hides weight and grade, and asks for heat and minutes",
+     "Switch off can be undone for 6 seconds"
+    ],
+    "states": [
+     "Default: whole chicken, 1.6 kg, golden",
+     "By the middle: beef with a thermometer, the end is “about”",
+     "Per piece: salmon, weight of one fillet in grams",
+     "Changed by you: own heat and minutes, with the way back",
+     "Not in the list: only heat and minutes",
+     "Started: when to put it in, and the choices as a list",
+     "Remote start is off: says what to press on the machine, the button is off"
+    ],
+    "keyboard": [
+     "Arrow keys: move between foods and between grades",
+     "Up and down in a number: one step",
+     "Enter: start"
+    ],
+    "phone": "Foods in two columns, then weight, then the grades in one row. The button takes the whole width. The title is on top, so go back up to see it.",
+    "a11y": [
+     "Foods and grades are radio buttons with a group name",
+     "The title is a status and is read out after each change",
+     "After the start the focus goes to “Put the chicken in at 6:50 pm”"
+    ],
+    "copy": [
+     "The question follows the food: “How brown?”, “How done?”, “Which crust?”",
+     "“Worked out for 1.6 kg, golden. You can change it.”",
+     "“Back to 200° and 1 h 10 min”, not “Reset”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "home",
+     "ref": "",
+     "how": "The same three questions on the screen of the oven, one after the other"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Cook a chicken of 1.6 kilos” gets the time back and asks before it starts"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "watch-timers",
+     "how": "Only when to put it in and when it is ready"
+    }
+   ],
+   "alternatives": [
+    "program-steps",
+    "ready-at-a-time",
+    "unit-converters/cups-to-grams-by-ingredient"
+   ],
+   "states": [
+    "default",
+    "by-the-middle",
+    "per-piece",
+    "changed-by-you",
+    "not-in-the-list",
+    "started",
+    "remote-start-off"
+   ],
+   "height": 720,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/dashboards/smart-home-devices/what-food-and-how-done.html",
+   "preview": "web/dashboards/smart-home-devices/previews/what-food-and-how-done.jpg",
+   "previewSize": [
+    768,
+    726
+   ],
+   "previewPhone": "web/dashboards/smart-home-devices/previews/what-food-and-how-done-phone.jpg"
   },
   {
    "id": "air-quality-monitor",

@@ -79,7 +79,7 @@ The map on top, the time directly under it, then the people.
 
 - [Live location for a set time](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/live-location-for-a-set-time.md): Choose 15 minutes, 1 hour or 8 hours. The other person sees you move until then.
 - [Arrival check-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing/arrival-check-in.md): Your contact hears when you arrive, and gets your place only if you do not answer.
-- [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight or car is now, whether it is late, and what to do next.
+- [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight, car or ship is now, whether it is late, and what to do next.
 - [Parcel tracking and missing parcels](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking.md): See where all your parcels are, and get hold of one that did not reach you.
 - Alternative to [Check in at a place (GPS or QR code)](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/check-in-at-the-place.md) in Time tracking and timesheets: On your own phone: near enough, one press checks you in. Otherwise scan the code at the door.
 - Alternative to [Location in a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds/location-in-a-message.md) in Special messages in a chat: Send a map with one place, or let the other person see you move for a set time.

@@ -3,7 +3,7 @@
 
 Final results of all years on one sealed sheet, shared by a link you can stop.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The last school years, universities and training, where others have to trust the results

@@ -3,7 +3,7 @@
 
 Driver, damage, fuel, signature, key. The key stays locked until everything before it is done.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Car, van and machine hire, where damage and fuel are settled when it comes back.
@@ -83,3 +83,4 @@ Steps in one row on top, one step per page, the button stays at the bottom.
 - [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md): Sign on the screen and know what was signed.
 - [Pass or fail checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/pass-fail-checklist.md) in Inspections and safety checklists: All checks on one page with Pass, Fail and N/A; a fail opens a note and a photo right there.
 - [Trade-in and rental](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental.md): Get money for the old one, or hire instead of buying.
+- Alternative to [Extra charges after return](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/charges-after-the-return.md): Km, fuel, late hours and damage, each with a picture from before and after. The customer answers first.

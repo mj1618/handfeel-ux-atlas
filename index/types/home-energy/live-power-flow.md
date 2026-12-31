@@ -3,7 +3,7 @@
 
 Four circles for solar, battery, grid and home; arrows show where power goes now.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first screen of a solar or battery app, and a tablet on the wall.
@@ -73,6 +73,7 @@ The diagram fills the width with circles of 96 px, details and slider below.
 - phone: The same picture with the details below.
 - watch: The sentence in three words and the battery as a ring.
 - TV: The four circles without details, as a screen on the wall.
+- Equivalent to [Home battery in a power cut](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy/how-long-the-battery-lasts.md): Says until when the battery lasts, and how many hours you win by switching each thing off.
 
 ## Also consider
 

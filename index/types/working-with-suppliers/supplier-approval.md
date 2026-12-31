@@ -3,7 +3,7 @@
 
 Check a new supplier, or a new bank account of a known one. The call to a number you trust comes first.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every business that pays by bank transfer, and every change of a bank account.

@@ -3,7 +3,7 @@
 
 Shared or just you: what you save, and between when and when you arrive.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Commutes, students, late evenings, and services that fill vans.

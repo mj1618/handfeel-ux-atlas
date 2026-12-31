@@ -3,7 +3,7 @@
 
 Choose what the badge shows and where a click goes, then copy the code.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/build-pipelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/build-pipelines.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that give people badges, seals or small widgets for their own pages.

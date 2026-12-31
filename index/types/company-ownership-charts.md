@@ -4,7 +4,7 @@
 See which company owns which, which people stand behind them, and what each company still has to file.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 19 of 100, which is how likely a normal product needs this. Also called: company structure chart, corporate structure chart, entity chart, legal entity chart, entity management, group structure, ownership structure, ownership chart, beneficial owner, ultimate beneficial owner, ubo chart, people with significant control, psc, shareholder tree, company registry filing, compliance calendar, officers and directors, subsidiaries.
+7 options, most useful first. Usefulness 19 of 100, which is how likely a normal product needs this. Also called: company structure chart, corporate structure chart, entity chart, legal entity chart, entity management, group structure, ownership structure, ownership chart, beneficial owner, ultimate beneficial owner, ubo chart, people with significant control, psc, shareholder tree, company registry filing, compliance calendar, officers and directors, subsidiaries, statutory register, statutory books, register of directors, register of members, shareholder register, cap table history, company secretarial, minute book.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If chains are deep and every percentage has to be checked: **Ownership tree with shares** (`ownership-tree`). Each step has its share and the share it comes to.
 - If the work of the coming months has to be spread: **Compliance calendar by company** (`compliance-calendar`). Full months and forgotten companies are visible at once.
 - If the same people hold shares in many places: **Layered ownership graph** (`layered-graph`). Everybody stands once, with every line, so second ways are not missed.
+- If you keep the legal books, or somebody asks who was director on a certain day: **Company registers and filings** (`directors-shareholders-and-filings`). Every entry has its dates, nothing is deleted, and each change says which form it needs.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Ownership tree with shares | What share it comes to | Same company stands twice | No | Hundreds | Good | Low |
 | Compliance calendar by company | When is what due | No | All, by month | Up to about 40 | Good, as a list | Low |
 | Layered ownership graph | Who is connected to whom | All, each stands once | No | Up to about 30 | Weak: a drawing to move | High: layers without crossings |
+| Company registers and filings | Who was it, from when to when | Each with shares and dates | After each change, with last day | One at a time | Good, cards without bars | Medium: rules for each country |
 
 ## Options
 
@@ -59,6 +61,11 @@ Companies down, months across. Each filing stands in its month, and late ones ar
 Everybody stands once, owners above what they own. Press one to light up all its lines. Best for: Owners who hold shares in several places, joint ventures, and finding who is behind it all. Avoid when: Most companies have one owner each: then the structure chart is calmer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts/layered-graph.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/company-ownership-charts/previews/layered-graph.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/company-ownership-charts/previews/layered-graph-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/company-ownership-charts/layered-graph.html)
 
+### 7. Company registers and filings (`directors-shareholders-and-filings`)
+
+Who was director or shareholder from when to when, and which form each change needs by which day. Best for: Company secretaries, accountants and founders who keep the legal books of a company. Avoid when: You only want to see who owns whom today: use the structure chart. For the yearly dates of many companies use the calendar.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts/directors-shareholders-and-filings.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/company-ownership-charts/previews/directors-shareholders-and-filings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/company-ownership-charts/previews/directors-shareholders-and-filings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/company-ownership-charts/directors-shareholders-and-filings.html)
+
 ## Pitfalls
 
 - Taking the company in the register for the real owner. Go on until you reach people, or say that you could not.
@@ -69,9 +76,10 @@ Everybody stands once, owners above what they own. Press one to light up all its
 - A chart nobody updates. Draw it from the same records as the filings.
 - Loops: two companies that own each other. Stop at the second visit and say so.
 - Red for every company with something to file. Only what is late is red.
+- Overwriting a director who left. The register has to show who it was on any earlier day.
 
 ## Often used with it
 
-[Accounts for several companies](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-accounts.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Client accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md), [Tree and sunburst charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md)
+[Accounts for several companies](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-accounts.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Client accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md), [Tree and sunburst charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=company-ownership-charts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts.json

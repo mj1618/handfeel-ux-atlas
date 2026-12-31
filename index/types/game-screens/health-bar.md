@@ -3,7 +3,7 @@
 
 Shows how much life is left. The same value as a bar, as hearts, in parts or as a number.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any game where the player can take more than one hit
@@ -84,4 +84,4 @@ The bar takes the width of the screen less the edges, below the notch. Two lines
 - [Controller button hints](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/button-hints.md): Shows the sign of the button on the device in your hands, and changes when you pick up another.
 - Alternative to [Game HUD (heads-up display)](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/game-hud.md): Health, goal, map and items over the game: in the corners, only on change, or in the world.
 - Alternative to [Score display](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/score-display.md) in Game scores and results: One large number that runs up as you collect, with your best score under it.
-- Alternative to [Overhead health bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/overhead-health-bar.md) in Game status displays: Name, level and life float over each figure: always, when hurt, or when you aim at it.
+- Alternative to [Practice room with numbers shown](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/practice-room.md): Nothing counts here. Choose what the dummy does, try a move and see your keys, the damage and what went wrong.

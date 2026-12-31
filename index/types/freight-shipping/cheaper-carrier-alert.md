@@ -3,7 +3,7 @@
 
 Every load goes with its usual carrier. One line speaks up when another is cheaper and as fast.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shippers with many daily loads and carriers they trust.
@@ -74,3 +74,4 @@ The button takes the whole width under the title. Price stays at the right, carr
 
 - [Carrier rate comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/carrier-rate-table.md): Carriers in rows with arrival, record of being on time and price. Late ones stand below a line.
 - [To-do cards and insights](https://mj1618.github.io/handfeel-ux-atlas/index/types/attention-insights.md): Tell people the few things worth doing or knowing, and let them act right there.
+- Alternative to [Freight bill against the agreed rate](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/bill-against-agreed-rate.md): Only the shipments that differ, each with agreed, billed and the proof. One claim for all.

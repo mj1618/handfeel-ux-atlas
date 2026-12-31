@@ -3,7 +3,7 @@
 
 Homes to let in three groups: ready, being made ready, leaving. Each row says what is missing.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Letting teams with about 10 to 500 homes in several places. The page to open in the morning.

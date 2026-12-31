@@ -3,7 +3,7 @@
  "name": "Photo sorting and keywords",
  "section": "files-content",
  "job": "Go through many photos, mark the good ones and write down what they show.",
- "summary": "Keep or reject with keys, find the poor ones, rate, compare similar shots, write titles, keywords and rights.",
+ "summary": "Keep or reject with keys, find poor ones, rate, compare, fold bursts, add titles, keywords, rights and places.",
  "usefulness": 25,
  "aka": [
   "photo culling",
@@ -27,7 +27,20 @@
   "blurry photo finder",
   "find blurred photos",
   "blur detection",
-  "image quality sorting"
+  "image quality sorting",
+  "image grouping",
+  "burst group",
+  "photo stack",
+  "stack photos",
+  "burst photos",
+  "group similar photos",
+  "geotagging",
+  "geotag photos",
+  "match GPX track",
+  "reverse geocoding",
+  "edit photo location",
+  "add location to photos",
+  "camera clock shift"
  ],
  "tags": [
   "photos",
@@ -74,6 +87,16 @@
    "if": "A large set has many blurred, dark or noisy shots in it",
    "use": "find-the-poor-ones",
    "because": "The poor ones stand in one group, worst first, and one press rejects them."
+  },
+  {
+   "if": "The set is full of bursts and none should be deleted",
+   "use": "fold-alike-shots",
+   "because": "Each burst takes the room of one photo and opens in its place."
+  },
+  {
+   "if": "Photos should stand on a map, but the camera recorded no place",
+   "use": "add-places-to-photos",
+   "because": "The time of the photo and the walk on the phone give the place."
   }
  ],
  "compare": {
@@ -141,6 +164,22 @@
     "Before the first pass",
     "Good, two photos wide",
     "Little: three limits"
+   ],
+   "fold-alike-shots": [
+    "Best shot of each burst",
+    "The top one of a stack",
+    "A whole set at once",
+    "Before the first pass",
+    "Good, large numbers",
+    "Short"
+   ],
+   "add-places-to-photos": [
+    "Photos on a map",
+    "The place",
+    "A whole day at once",
+    "After sorting",
+    "Good, press the map",
+    "Short"
    ]
   }
  },
@@ -153,7 +192,9 @@
   "Photo and film strip at the side on wide screens",
   "Sorting by stars instead of filtering",
   "A sound or a short shake after a mark",
-  "More things to look for: closed eyes, a tilted horizon, too much compression"
+  "More things to look for: closed eyes, a tilted horizon, too much compression",
+  "Stacks by likeness instead of time",
+  "Coordinates, a place name or both"
  ],
  "pitfalls": [
   "Rejecting that deletes. A flag only marks; deleting is a separate step, later, with a count.",
@@ -165,7 +206,9 @@
   "Keywords as free text only. Offer the words already in use, or mug, mugs and cup all end up in the list.",
   "Shots compared at different sizes or spots. Zoom and move them together.",
   "Marks that only a program knows. Write them into the file, so other programs can read them.",
-  "Rejecting by measurement alone. A blur can be wanted: show the photos, and let one press keep them."
+  "Rejecting by measurement alone. A blur can be wanted: show the photos, and let one press keep them.",
+  "Deleting a folded stack and only meaning the photo on top. Say how many go.",
+  "Places kept in photos that are shared: they can show where somebody lives. Offer to leave them out."
  ],
  "usedIn": [
   "photo-libraries",
@@ -179,7 +222,10 @@
   "uploads",
   "ratings",
   "storage-and-backups",
-  "photo-light-and-colour"
+  "photo-light-and-colour",
+  "merge-photos",
+  "trail-maps",
+  "maps"
  ],
  "sources": [
   {
@@ -260,6 +306,51 @@
    "product": "digiKam",
    "publisher": "digiKam",
    "howUsed": "Blur, noise, exposure and compression as measures, limits for rejected, pending and accepted, and that only marks are set.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Grouping",
+   "url": "https://docs.darktable.org/usermanual/development/en/lighttable/digital-asset-management/grouping/",
+   "product": "darktable",
+   "publisher": "darktable manual",
+   "howUsed": "A group with a leader, opening it from its sign, choosing another leader. Basis for fold-alike-shots.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Image view",
+   "url": "https://docs.digikam.org/en/main_window/image_view.html",
+   "product": "digiKam",
+   "publisher": "digiKam",
+   "howUsed": "Groups by burst, with a number that opens and closes them.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Geotagging",
+   "url": "https://docs.darktable.org/usermanual/development/en/module-reference/utility-modules/shared/geotagging/",
+   "product": "darktable",
+   "publisher": "darktable manual",
+   "howUsed": "Matching to a track by time, shifting the time, counting matches, taking it back. Basis for add-places-to-photos.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Coordinates tools",
+   "url": "https://docs.digikam.org/en/geolocation_editor/geoeditor_coordinates.html",
+   "product": "digiKam",
+   "publisher": "digiKam",
+   "howUsed": "Matching with a time shift, and changes that are only written on Apply.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Reverse geocoding",
+   "url": "https://docs.digikam.org/en/geolocation_editor/geoeditor_reverse.html",
+   "product": "digiKam",
+   "publisher": "digiKam",
+   "howUsed": "Names of places from coordinates.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -384,6 +475,120 @@
    "previewPhone": "web/files-content/photo-sorting/previews/stars-flags-and-labels-phone.jpg"
   },
   {
+   "id": "fold-alike-shots",
+   "name": "Fold alike shots under one",
+   "usefulness": 29,
+   "idea": "Shots taken within seconds of each other fold under the best one, with their number on it.",
+   "bestFor": "Bursts, portraits, sport, products and every set with many tries of one picture",
+   "avoidWhen": "Each photo shows something else, or the extra shots should go for good",
+   "tradeoffs": {
+    "gains": [
+     "A long set gets short and nothing is deleted",
+     "The best shot stands on top by itself"
+    ],
+    "costs": [
+     "Hidden shots are forgotten and use space",
+     "Time alone can put two subjects into one stack"
+    ]
+   },
+   "seenIn": [
+    "darktable: groups with a leader that can be changed",
+    "digiKam: groups by burst, with a number that opens them"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Photos in a grid. A stack has edges behind it and a number",
+     "Slider: how many seconds belong together",
+     "The number of stacks and of pictures that are left to look at",
+     "An open stack in its place, on a tinted band, the top one first",
+     "Put on top and Take out under each shot",
+     "Fold all, Unfold all, Undo"
+    ],
+    "flow": [
+     "Move the slider until the stacks look right",
+     "Press a stack to open it where it is",
+     "Put another shot on top, or take one out",
+     "Fold it again"
+    ],
+    "behaviour": [
+     "The stacks change while the slider moves. Nothing is deleted",
+     "At first the sharpest shot is on top. A choice by hand stays",
+     "A shot that was taken out stands alone until it is put back, whatever the slider says",
+     "Opening one stack leaves the others as they are",
+     "The large view shows all shots of the stack below the picture"
+    ],
+    "states": [
+     "Default: one stack open",
+     "All unfolded: every shot of every stack",
+     "Nothing folded: slider at the start",
+     "Too much folded: two subjects in one stack",
+     "Taken out: one shot beside its stack"
+    ],
+    "keyboard": [
+     "Arrow keys go from photo to photo",
+     "S opens and folds a stack, T puts a shot on top",
+     "Left and Right in the large view",
+     "Mod+Z takes the last step back"
+    ],
+    "phone": "Two photos side by side. The number is large enough for a finger, and an open stack goes on over the next rows.",
+    "a11y": [
+     "The number says \"4 shots of Clay mug, unfold\" and whether it is open",
+     "The slider speaks its value: 10 seconds",
+     "After folding, the focus is on the stack"
+    ],
+    "copy": [
+     "\"7 stacks, 10 pictures to look at\"",
+     "\"Put on top\"",
+     "\"Taken out, it stands alone now\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The burst is one picture in the album, a press shows the rest"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Pinch a stack open"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Only the top shots in a slide show"
+    }
+   ],
+   "alternatives": [
+    "compare-similar-shots",
+    "find-the-poor-ones",
+    "duplicate-files"
+   ],
+   "states": [
+    "default",
+    "all-unfolded",
+    "nothing-folded",
+    "too-much-folded",
+    "taken-out"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "content",
+    "commerce",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/photo-sorting/fold-alike-shots.html",
+   "preview": "web/files-content/photo-sorting/previews/fold-alike-shots.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/files-content/photo-sorting/previews/fold-alike-shots-phone.jpg"
+  },
+  {
    "origin": "sourced",
    "width": "container",
    "apps": [
@@ -480,6 +685,10 @@
    "linkedFrom": [
     {
      "ref": "music-libraries/found-details-field-by-field",
+     "as": "alternative"
+    },
+    {
+     "ref": "photo-sorting/add-places-to-photos",
      "as": "alternative"
     }
    ],
@@ -701,7 +910,12 @@
     "one-photo",
     "none-chosen"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "photo-sorting/add-places-to-photos",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/photo-sorting/batch-metadata-editor.html",
    "preview": "web/files-content/photo-sorting/previews/batch-metadata-editor.jpg",
    "previewSize": [
@@ -811,6 +1025,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "photo-sorting/fold-alike-shots",
+     "as": "alternative"
+    },
     {
      "ref": "raw-photo-developing/noise-reduction-preview",
      "as": "alternative"
@@ -926,6 +1144,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "photo-sorting/fold-alike-shots",
+     "as": "alternative"
+    },
+    {
      "ref": "photo-sorting/find-the-poor-ones",
      "as": "alternative"
     },
@@ -1040,13 +1262,128 @@
     700
    ],
    "previewPhone": "web/files-content/photo-sorting/previews/keyword-painter-phone.jpg"
+  },
+  {
+   "id": "add-places-to-photos",
+   "name": "Add places to photos",
+   "usefulness": 20,
+   "idea": "Photos get their place from a recorded walk by time, or are dragged onto the map.",
+   "bestFor": "Travel, field work, building sites and old cameras that record no place",
+   "avoidWhen": "The phone wrote the place already, or places would give away where people live",
+   "tradeoffs": {
+    "gains": [
+     "A whole day is placed in one step",
+     "A wrong clock is seen on the map and put right once"
+    ],
+    "costs": [
+     "Needs a walk recorded at the same time",
+     "A photo in the wrong place looks as sure as one in the right place"
+    ]
+   },
+   "seenIn": [
+    "darktable: photos matched to a track, with a shift in time and a count of matches",
+    "digiKam: matching by time, and place names from coordinates"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Photos with time and place, or \"No place\"",
+     "Map with the walk as a dotted line and a small picture for each photo",
+     "How far the camera time is moved, in hours and minutes",
+     "\"10 of 12 have a place\"",
+     "The chosen photo: times, coordinates, the name of the place, Take away",
+     "Save, with the number of places that are new"
+    ],
+    "flow": [
+     "Add the walk from the phone",
+     "Look whether the photos stand where they were taken",
+     "If not, drag one to its right place and move all by the same time",
+     "Drag the rest onto the map, or choose a place by name",
+     "Save"
+    ],
+    "behaviour": [
+     "The pictures move along the walk while the time changes",
+     "A dashed edge means proposed, a solid one means saved",
+     "Saved places no longer move with the time",
+     "A photo from before or after the walk gets no place",
+     "The name comes from the nearest known place: \"Near Lookout\"",
+     "A photo put on the walk by hand offers to move all by the same time"
+    ],
+    "states": [
+     "Default: ten of twelve matched",
+     "Wrong clock: the camera is an hour slow, one photo is put right by hand",
+     "Without a walk: everything by hand",
+     "By hand: the last two placed",
+     "Saved: nothing left to save"
+    ],
+    "keyboard": [
+     "Tab goes to each photo and each picture on the map",
+     "Arrow keys move a picture on the map, with Shift in larger steps",
+     "The list of places puts a photo on the map without dragging"
+    ],
+    "phone": "Photos in a strip above the map. Choose one, then press the map or choose a name.",
+    "a11y": [
+     "A picture on the map is read with its name, its place and \"not saved\"",
+     "Everything the map does can be done with the list of places",
+     "The number of matches is told when the time changes"
+    ],
+    "copy": [
+     "\"Move camera time by 1 h 3 min\"",
+     "\"10 of 12 have a place\"",
+     "\"Save 10 places\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Record the walk, and place single photos later"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Drag photos onto the map with a finger"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Records the walk"
+    }
+   ],
+   "alternatives": [
+    "metadata-editor",
+    "batch-metadata-editor",
+    "maps"
+   ],
+   "states": [
+    "default",
+    "wrong-clock",
+    "without-a-walk",
+    "by-hand",
+    "saved"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "projects",
+    "property",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/photo-sorting/add-places-to-photos.html",
+   "preview": "web/files-content/photo-sorting/previews/add-places-to-photos.jpg",
+   "previewSize": [
+    1020,
+    731
+   ],
+   "previewPhone": "web/files-content/photo-sorting/previews/add-places-to-photos-phone.jpg"
   }
  ],
  "created": "2026-12-31",
  "linkedFrom": [
   "logo-and-card-makers",
   "music-libraries",
-  "merge-photos",
+  "tutor-lesson-records",
   "raw-photo-developing"
  ],
  "path": "web/files-content/photo-sorting",

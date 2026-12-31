@@ -3,7 +3,7 @@
 
 Awake and asleep side by side: what each costs and what stops. Then choose when it wakes up.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Test servers, test databases and small projects that stand idle for days, on hosting with a monthly price.
@@ -84,3 +84,4 @@ The table keeps its two columns next to each other, with short words. The choice
 - [Machine by the hour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/machine-by-the-hour.md): Choose the kind of machine and the hours. See the most it can cost and when it stops by itself.
 - [Virtual machines with start and stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/list-of-virtual-machines.md): A table of machines, each with Start or Stop. Above it, what they take from the host together.
 - [Server page](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/server-page.md): One sentence says how the machine is, with the button that helps. Charts of its load follow.
+- Alternative to [Autoscaling limits on the real load](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/grows-with-the-load.md): Drag a lowest and a highest number over last week’s load. See what would have run and what it costs.

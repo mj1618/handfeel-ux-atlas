@@ -3,7 +3,7 @@
 
 A chat with yourself on top of the list, for notes, links, files and messages from other chats.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Messengers that people use all day, on phone and computer
@@ -81,3 +81,4 @@ Opens as any other chat. The share sheet of the phone has My notes as a target. 
 
 - [Starred messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading/starred-messages.md): Press the star on a message; it stands in one list for all chats, with the way back to it.
 - [Quick note over any page](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/quick-note.md) in Notes: A small note opens in the corner of any page and remembers what you were looking at.
+- Alternative to [Screenshots sorted by subject, with to-dos](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading/screenshots-sorted-by-subject.md): Reads a heap of screenshots, groups them by subject and offers the date, address or task in each.

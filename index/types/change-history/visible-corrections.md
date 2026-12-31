@@ -84,6 +84,7 @@ Day and figure on the first line, times and Fix on the second, the reason below 
 - [Basic vertical timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines/vertical-timeline.md) in Activity and timelines: Events run down a line, each with what happened and when.
 - Alternative to [Suggested edits](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments/suggested-edits.md) in Comments and mentions: Change the text yourself. The owner accepts or declines each change.
 - Alternative to [Reprint with reason and copy mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing/print-again-with-a-reason.md) in Barcode and label printing: Find what was printed, say why you need it again, and it comes out marked COPY 1.
+- Alternative to [Company registers and filings](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts/directors-shareholders-and-filings.md) in Company structure and ownership charts: Who was director or shareholder from when to when, and which form each change needs by which day.
 
 ## Tested by agents, not by people
 

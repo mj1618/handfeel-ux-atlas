@@ -3,7 +3,7 @@
 
 Bought, owed, prices that rose and buying outside a contract. Press a figure to see what is behind it.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners and buyers with more than about five regular suppliers.
@@ -84,4 +84,5 @@ The figures scroll sideways. The chart comes under the suppliers, and pressing a
 - [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md): Get bills and receipts into the books, checked, approved and paid, with little typing.
 - [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md): Read how the business did, check any figure, and close the month.
 - Alternative to [Agreed prices per supplier](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/agreed-prices.md): What was agreed per item, until when, what it cost before, and which bill asked for more.
+- Alternative to [Supplier rebates by target](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/bonus-for-buying-more.md): How much you bought, how far the next step is, what it brings, and what has to be claimed by when.
 - Alternative to [Supply network map](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-tiers-map.md): Who supplies your suppliers, down to what you sell. Press a plant or a region and see what stops.

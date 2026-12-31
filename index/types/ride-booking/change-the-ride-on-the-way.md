@@ -3,7 +3,7 @@
 
 In the car: change where you go, add a stop or pay another way, and see price and arrival before you agree.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Taxi and ride apps, where plans change after the car has left.
@@ -82,3 +82,4 @@ The map is a strip on top, the panel fills the rest. The button to agree stays a
 - [Where to first, then choose a car](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/where-to-first.md): "Where to?" with your usual places, then cars with price, wait and arrival.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md): Let someone give a correct address with little typing.
+- Alternative to [Ride without a driver](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/ride-without-a-driver.md): The screen in the car says what the car sees, why it waits, and how to stop it or get help.

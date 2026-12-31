@@ -3,7 +3,7 @@
 
 Birds, first aid and local rules saved on the device; the top line says what works without signal.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hiking, boats, farms, field work, disaster help, fishing and hunting rules by place

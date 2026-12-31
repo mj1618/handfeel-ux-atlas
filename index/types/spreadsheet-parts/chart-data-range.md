@@ -3,7 +3,7 @@
 
 The cells of a chart are coloured in the sheet; drag the frame or edit the list of lines.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Charts drawn from cells of a sheet or a report table in the same product.

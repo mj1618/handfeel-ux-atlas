@@ -3,7 +3,7 @@
 
 Expected, inside and left as three lists; reception checks people in with one press.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A staffed reception with more than a few visitors a day.

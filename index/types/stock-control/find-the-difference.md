@@ -3,7 +3,7 @@
 
 For each count that differs it names the likely cause, and one press repairs it.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Stock apps ask for a reason, so people press Lost and the real mistake stays: an order never marked as sent, a delivery entered twice. This searches recent changes for one that fits the difference, and repairs it there. The closest things found are variance reviews and advice to check sales, moves and receiving by hand. It can fail when a number fits by chance or nobody reads, so it shows its proof, never repairs by itself, and always offers Not this.

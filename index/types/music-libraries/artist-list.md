@@ -3,7 +3,7 @@
 
 Artists from A to Z on the left. Press one and all albums stand on the right with songs.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who know who they want to hear, collections with several albums per artist, classical music by composer.

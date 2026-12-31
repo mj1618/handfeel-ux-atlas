@@ -2,8 +2,8 @@
   "id": "freight-shipping",
   "name": "Freight quotes and load tracking",
   "section": "commerce-admin",
-  "job": "Get a price for moving goods, choose a carrier, and follow the load until it arrives.",
-  "summary": "Freight quotes, carriers compared, bids, load detail, tracking map, containers at sea, customs and a load board.",
+  "job": "Get a price for moving goods, choose a carrier, follow the load, and check the papers and the bill.",
+  "summary": "Quotes, bids, carriers, tracking, containers, customs, sailings, delivery terms, papers, bill checks, zone prices.",
   "usefulness": 31,
   "aka": [
     "freight quote",
@@ -48,7 +48,34 @@
     "backhaul",
     "return load",
     "empty miles",
-    "deadhead miles"
+    "deadhead miles",
+    "container booking",
+    "sailing schedule",
+    "sailing schedule search",
+    "liner timetable",
+    "freight marketplace",
+    "point-to-point schedule",
+    "delivery terms",
+    "incoterms",
+    "incoterms picker",
+    "FOB or CIF",
+    "EXW FCA DAP DDP",
+    "bill of lading",
+    "house bill of lading",
+    "master bill of lading",
+    "house and master bill",
+    "air waybill",
+    "transport document",
+    "consignment paper",
+    "freight invoice audit",
+    "freight bill audit",
+    "parcel audit",
+    "carrier invoice check",
+    "lane rate matrix",
+    "tariff table",
+    "zone rate table",
+    "freight rate card",
+    "zone to zone prices"
   ],
   "tags": [
     "freight",
@@ -62,7 +89,15 @@
     "container",
     "ship",
     "port",
-    "loads"
+    "loads",
+    "sailing",
+    "incoterms",
+    "contract",
+    "documents",
+    "invoice",
+    "audit",
+    "zones",
+    "rates"
   ],
   "decide": [
     {
@@ -109,6 +144,31 @@
       "if": "You own the truck and look for a load, not a carrier",
       "use": "load-board",
       "because": "It sorts by pay for every km driven, so the empty way is counted."
+    },
+    {
+      "if": "You book whole containers and need a ship that still has room",
+      "use": "sailings-with-space",
+      "because": "Last papers, last goods and room left stand beside arrival and price."
+    },
+    {
+      "if": "Buyer and seller must agree who pays the way and who carries the risk",
+      "use": "who-pays-and-carries-the-risk",
+      "because": "They move two handles, and the right three-letter term follows."
+    },
+    {
+      "if": "A carrier bills many shipments at once",
+      "use": "bill-against-agreed-rate",
+      "because": "Only the differences are shown, with the proof, and one claim covers them all."
+    },
+    {
+      "if": "Several customers share one container",
+      "use": "main-and-house-papers",
+      "because": "The papers of the customers are added up against the main paper before anything is issued."
+    },
+    {
+      "if": "You set your own freight prices by way and weight",
+      "use": "prices-from-zone-to-zone",
+      "because": "One grid shows every way, its gaps, and what a raise does."
     }
   ],
   "compare": {
@@ -182,6 +242,41 @@
         "When a truck gets empty",
         "You are the carrier",
         "High: needs many loads"
+      ],
+      "sailings-with-space": [
+        "Which ship still has room?",
+        "At once",
+        "Before booking a container",
+        "You compare lines and ships",
+        "High: live schedules and room"
+      ],
+      "who-pays-and-carries-the-risk": [
+        "Which delivery term fits?",
+        "At once",
+        "Before the contract",
+        "None",
+        "Low: 11 fixed terms"
+      ],
+      "bill-against-agreed-rate": [
+        "Is the bill right?",
+        "At once, bill is compared",
+        "After delivery, before paying",
+        "None: they are billing you",
+        "High: rates, weights, proofs"
+      ],
+      "main-and-house-papers": [
+        "Do all papers agree?",
+        "At each key",
+        "Before the ship leaves",
+        "None",
+        "Medium: sums and printed papers"
+      ],
+      "prices-from-zone-to-zone": [
+        "What do we charge where?",
+        "At once",
+        "When prices are set",
+        "None: your own prices",
+        "Medium: grid and undo"
       ]
     }
   },
@@ -204,7 +299,12 @@
     "An arrival time that ignores rest hours and the booked dock slot.",
     "Paying the invoice without the agreed rate beside it.",
     "\"Held by customs\" with nothing else. Say which paper is missing, who must send it, and what each day costs.",
-    "Sorting loads by price alone. A high price far away pays less for each km than a small one next door."
+    "Sorting loads by price alone. A high price far away pays less for each km than a small one next door.",
+    "Showing a sailing without its last day for papers and goods. The ship leaves on Sunday, but the goods had to be there on Friday.",
+    "A list of three-letter terms without saying who carries the risk. With CPT and CIF the seller pays the way, but the loss is the buyer’s.",
+    "Papers for each customer that do not add up to the main paper. Customs then hold the whole container.",
+    "Holding back the whole carrier bill for one wrong line. Pay what is agreed and claim the rest.",
+    "Leaving a way without a price empty. Say \"No price\", or it is taken for free."
   ],
   "usedIn": [
     "logistics-screen",
@@ -218,7 +318,11 @@
     "address-fields",
     "shipments/duties-at-checkout",
     "uploads",
-    "driver-and-courier-work"
+    "driver-and-courier-work",
+    "customs-declarations",
+    "printed-documents",
+    "bills-expenses",
+    "price-lists"
   ],
   "sources": [
     {
@@ -330,6 +434,86 @@
       "url": "https://www.trans.eu/en/freight-exchange/for-carriers/",
       "publisher": "Trans.eu",
       "howUsed": "Filters, messages about new loads, and booking from the phone.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Point-to-point schedules",
+      "url": "https://developers.project44.com/guides/shippers/visibility/ocean/sailing-schedules/point-to-point-schedules",
+      "publisher": "project44",
+      "howUsed": "Legs of a sailing and the last times for goods and papers.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to find schedules",
+      "url": "https://www.maersk.com/support/faqs/how-to-find-schedules",
+      "publisher": "Maersk",
+      "howUsed": "Search from port to port, by port or by ship.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Know Your Incoterms",
+      "url": "https://www.trade.gov/know-your-incoterms",
+      "publisher": "International Trade Administration",
+      "howUsed": "The 11 terms: 7 for every way of travel, 4 only for ships.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Incoterms",
+      "url": "https://en.wikipedia.org/wiki/Incoterms",
+      "publisher": "Wikipedia",
+      "howUsed": "Tables of who pays each step and where the risk passes, the insurance for CIP and CIF, and why ship terms do not suit containers.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "House bill of lading",
+      "url": "https://goodhopefreight.com/documents/hbl.html",
+      "publisher": "Goodhope Freight",
+      "howUsed": "One main paper, one for each customer, pieces, weight and volume must add up, and changes after issuing need a new paper.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Master bill of lading vs house bill of lading",
+      "url": "https://cargox.io/content-hub/master-bill-of-lading-vs-house-bill-of-lading",
+      "publisher": "CargoX",
+      "howUsed": "Who issues which paper, and who stands on it as sender and receiver.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Audit",
+      "url": "https://nshift.com/products/audit",
+      "publisher": "nShift",
+      "howUsed": "Every line against tariff and shipment, the largest differences first, claims with proof.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Freight audit",
+      "url": "https://www.princetontmx.com/our-solution/freight-audit",
+      "publisher": "Princeton TMX",
+      "howUsed": "The bill is compared with the agreed rate before it is paid.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Zones",
+      "url": "https://docs.infor.com/ln/10.8/en-us/lnolh/fmug/fmom000036.html",
+      "publisher": "Infor",
+      "howUsed": "Zones by postcode, city or distance that carry the freight price.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Create freight tables",
+      "url": "https://docs.oracle.com/cd/E59116_01/doc.94/e58786/create_freight_tables.htm",
+      "publisher": "Oracle",
+      "howUsed": "A table of prices from the zone of the depot to the zone of delivery.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1238,6 +1422,509 @@
         "way-home-not-counted"
       ],
       "height": 760,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "id": "sailings-with-space",
+      "name": "Sailing schedule with container booking",
+      "usefulness": 32,
+      "idea": "Sailings between two ports with last day for papers and goods, room left, price and booking.",
+      "bestFor": "Importers and forwarders who book whole containers on a ship.",
+      "avoidWhen": "A few pallets, or goods by road: take a freight quote.",
+      "tradeoffs": {
+        "gains": [
+          "The last day that still works is seen before the price",
+          "Room left is known before booking",
+          "Changes of ship are open to see"
+        ],
+        "costs": [
+          "Room and dates from the lines change every day",
+          "Many columns"
+        ]
+      },
+      "seenIn": [
+        "Maersk",
+        "project44"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "From port, to port, container, how many",
+          "Sailings: leaves, arrives, days, changes of ship, last papers, last goods, room left, price",
+          "Route of one sailing with each port and wait",
+          "Booking window: goods, weight, day for the empty ones, last days, sum",
+          "Booked page with what to do next"
+        ],
+        "flow": [
+          "Choose ports, container and number",
+          "Compare arrival, last days and price",
+          "Open the route when the ship changes",
+          "Book, or join the waiting list"
+        ],
+        "behaviour": [
+          "How many containers decides which sailings have room",
+          "Too late or full: stays in the list with the reason, without Book",
+          "The last days repeat in the booking window",
+          "A weight the container cannot take is refused at the field"
+        ],
+        "states": [
+          "Route open",
+          "Without a change of ship",
+          "Too few left",
+          "Booking",
+          "Booked",
+          "No sailing"
+        ],
+        "keyboard": [
+          "Tab to a sailing, Enter opens its route or books",
+          "After booking the focus is on the headline"
+        ],
+        "phone": "Each sailing is a card with three columns and one wide button.",
+        "a11y": [
+          "The table has real column heads, the cards repeat them as words",
+          "Full and too late are words, not only colours"
+        ],
+        "copy": [
+          "\"Last papers Thu 31 Dec, 12 pm\", not \"SI cut-off\"",
+          "\"Only 1\", \"Full\", \"Too late\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Cards, and the booking window as a sheet from below"
+        },
+        {
+          "formFactor": "notification",
+          "ref": "",
+          "how": "\"Tomorrow 4 pm: last papers for Long Reach\""
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The booking with the last days as calendar entries"
+        }
+      ],
+      "alternatives": [
+        "container-milestones",
+        "carrier-rate-table",
+        "freight-quote-form",
+        "journey-planners"
+      ],
+      "states": [
+        "default",
+        "route-open",
+        "no-change",
+        "too-few-left",
+        "book",
+        "booked",
+        "none"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "id": "who-pays-and-carries-the-risk",
+      "name": "Delivery terms picker (Incoterms)",
+      "usefulness": 31,
+      "idea": "Drag how far the seller pays and carries the risk. The three-letter term follows.",
+      "bestFor": "Quotes, orders and contracts between countries, where the term must be right.",
+      "avoidWhen": "You always trade on one term: write it as fixed text in the order.",
+      "tradeoffs": {
+        "gains": [
+          "People choose what they mean, not a code",
+          "Shows where cost and risk pass at different points",
+          "The costs of each side stand beside it"
+        ],
+        "costs": [
+          "Takes more room than a list of 11 codes",
+          "Does not replace the rules or a lawyer"
+        ]
+      },
+      "seenIn": [
+        "International Trade Administration",
+        "Wikipedia"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The way in 7 points, from factory to door",
+          "Two handles: cost and risk",
+          "Container, truck or air, or loose on a ship",
+          "The term with its meaning and the line for the contract",
+          "Each step with its cost, at the seller or the buyer",
+          "All 11 terms as buttons"
+        ],
+        "flow": [
+          "Say how the goods travel",
+          "Move the handles, or press a known term",
+          "Check who does each step",
+          "Copy the line into the contract"
+        ],
+        "behaviour": [
+          "Handles stop only where a term exists",
+          "One handle takes the other along when no term fits",
+          "The seller pays but the risk is yours: said in a warning",
+          "A ship term with a container: says why, and offers the one that fits",
+          "Insurance and duty are choices that change the term"
+        ],
+        "states": [
+          "Paid by the seller, risk early",
+          "Ship term with a container",
+          "All paid to the door",
+          "From the factory"
+        ],
+        "keyboard": [
+          "Tab to a handle, left and right move it, Home and End go to the ends",
+          "The 11 terms are buttons"
+        ],
+        "phone": "The way shows pictures only, and the words stand above each handle. The steps are a table below.",
+        "a11y": [
+          "Handles are sliders that say the place, not a number",
+          "The new term is read when it changes"
+        ],
+        "copy": [
+          "\"FCA Ningbo container terminal, Incoterms 2020\": with place and year",
+          "\"Passes at\", not \"transfer of liability\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "A table of all 11 terms with who pays each step"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Handles as wide as the page, terms as large buttons"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"Who insures it with CIF?\" and the answer in one sentence"
+        }
+      ],
+      "alternatives": [
+        "freight-quote-form",
+        "customs-declarations",
+        "working-with-suppliers"
+      ],
+      "states": [
+        "default",
+        "freight-paid-risk-early",
+        "fob-with-a-container",
+        "all-paid-to-the-door",
+        "from-the-factory"
+      ],
+      "height": 1120,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "id": "bill-against-agreed-rate",
+      "name": "Freight bill against the agreed rate",
+      "usefulness": 27,
+      "idea": "Only the shipments that differ, each with agreed, billed and the proof. One claim for all.",
+      "bestFor": "Companies with weekly carrier bills of dozens of shipments.",
+      "avoidWhen": "One invoice for one load: the load detail shows it beside the agreed rate.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody reads the lines that are right",
+          "Every difference has a reason and a proof",
+          "The agreed part is paid at once, only the rest waits"
+        ],
+        "costs": [
+          "Needs agreed prices, weights and times as data",
+          "Carriers may answer a claim late"
+        ]
+      },
+      "seenIn": [
+        "nShift Audit",
+        "Princeton TMX"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Headline: how much too much, on how many shipments",
+          "Billed and agreed in total",
+          "Shipments that differ, the largest first, with a tick to claim",
+          "Open row: each line agreed and billed, and the proof",
+          "Folded: shipments that are as agreed",
+          "Bar: pay now, and claim"
+        ],
+        "flow": [
+          "Read the headline",
+          "Open a shipment to see why",
+          "Untick what you let go",
+          "Send one claim and pay the rest"
+        ],
+        "behaviour": [
+          "Compares every line: freight, weight, fuel, extras",
+          "Billed too much is ticked from the start, billed too little is shown but not ticked",
+          "The amounts in the bar follow the ticks",
+          "The claim is written from the reasons and can be read before it goes"
+        ],
+        "states": [
+          "One left out",
+          "Claim to check",
+          "Claimed",
+          "Nothing differs"
+        ],
+        "keyboard": [
+          "Tab to a tick or an arrow, Space ticks, Enter opens",
+          "After sending the focus is on the headline"
+        ],
+        "phone": "Each shipment is a card with agreed, billed and difference in one line. The bar stays at the bottom.",
+        "a11y": [
+          "Each tick says which shipment it claims",
+          "More and less have a sign, not only a colour"
+        ],
+        "copy": [
+          "\"$546.26 too much on 5 of 38 shipments\"",
+          "\"Heavier than it was\", not \"Weight variance\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "notification",
+          "ref": "",
+          "how": "\"Bill TRF-90417: $546.26 too much\""
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "The claim with a line for each shipment and the proof attached"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Look and send; the lines open one at a time"
+        }
+      ],
+      "alternatives": [
+        "load-detail",
+        "bills-expenses/three-way-match",
+        "cheaper-carrier-alert"
+      ],
+      "states": [
+        "default",
+        "one-left-out",
+        "claim",
+        "claimed",
+        "nothing-differs"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics",
+        "accounting"
+      ]
+    },
+    {
+      "id": "main-and-house-papers",
+      "name": "Bill of lading: main and house papers",
+      "usefulness": 25,
+      "idea": "One main paper for the container, one for each customer, and a sum that must agree.",
+      "bestFor": "Forwarders who put the goods of several customers in one container.",
+      "avoidWhen": "One sender and one receiver: a single transport paper is enough.",
+      "tradeoffs": {
+        "gains": [
+          "A missing carton is found before the ship leaves",
+          "Ship, container and seal are typed once",
+          "Every paper is seen as it will be printed"
+        ],
+        "costs": [
+          "Only people in freight need it",
+          "After issuing, each change needs a corrected paper"
+        ]
+      },
+      "seenIn": [
+        "Goodhope Freight",
+        "CargoX"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Headline: do the papers add up",
+          "Customers with cartons, weight and volume",
+          "Sum of the customers, main paper, difference",
+          "What all papers share, typed once",
+          "The paper itself: main or of one customer",
+          "Issue all together"
+        ],
+        "flow": [
+          "Type what each customer sends",
+          "Look at the difference",
+          "Correct it or ask the shipping line",
+          "Issue all papers at once"
+        ],
+        "behaviour": [
+          "The sum and the paper follow each key",
+          "Cannot be issued while something differs, and the button says what",
+          "Going into a row shows the paper of that customer",
+          "Issued papers are locked; a correction opens them again"
+        ],
+        "states": [
+          "One customer’s paper",
+          "Adds up",
+          "Issued"
+        ],
+        "keyboard": [
+          "Tab goes through cartons, weight and volume of each customer",
+          "Issue with a difference puts the focus on the field to look at"
+        ],
+        "phone": "Customers are cards with three fields. The paper stands below them.",
+        "a11y": [
+          "Each field says what it is and for which customer",
+          "The result is read after a field is left, not at each key"
+        ],
+        "copy": [
+          "\"House papers have 4 cartons too few\"",
+          "\"Main paper\", with \"bill of lading\" as the title of the paper"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "The papers themselves, original and copies"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Each customer gets only their own paper"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Look up a paper at the dock; typing is work for the desk"
+        }
+      ],
+      "alternatives": [
+        "container-milestones",
+        "customs-clearance",
+        "printed-documents",
+        "label-printing"
+      ],
+      "states": [
+        "default",
+        "house-paper",
+        "adds-up",
+        "issued"
+      ],
+      "height": 1000,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "id": "prices-from-zone-to-zone",
+      "name": "Freight price grid from zone to zone",
+      "usefulness": 24,
+      "idea": "From down, to across, a price in each cell. Raise a whole row and see old and new.",
+      "bestFor": "Carriers and shops that keep their own freight prices.",
+      "avoidWhen": "Prices depend on more than way and weight, or carriers send live prices: use a rate table.",
+      "tradeoffs": {
+        "gains": [
+          "Every way has one place, so gaps are seen",
+          "A whole row or column changes in one step",
+          "Old and new stand together before saving"
+        ],
+        "costs": [
+          "Grows with every zone: 20 zones are 400 prices",
+          "Each weight step is another grid"
+        ]
+      },
+      "seenIn": [
+        "Infor LN",
+        "Oracle JD Edwards"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Weight steps",
+          "Grid: from down, to across, a price in each cell",
+          "Bar to raise the chosen row or column by a percentage",
+          "Marks for no price and for prices of an old year",
+          "Save bar with the number of changes and the date they count from"
+        ],
+        "flow": [
+          "Choose a weight step",
+          "Type in a cell, or press a zone and raise it",
+          "Look at old and new",
+          "Save"
+        ],
+        "behaviour": [
+          "A pressed zone shows the new prices at once, nothing is changed yet",
+          "Changes can cover all weight steps",
+          "Every change can be undone",
+          "Something that is no price goes back to what it was"
+        ],
+        "states": [
+          "Row raised",
+          "Column raised",
+          "Two prices changed"
+        ],
+        "keyboard": [
+          "Arrow keys and Enter move between cells, typing replaces the price",
+          "Escape takes back what you type, or lets the row go"
+        ],
+        "phone": "Choose where it starts, then a list of all goals with their prices. No sideways scrolling.",
+        "a11y": [
+          "Each cell says from and to",
+          "No price and old price are words, not only a pattern"
+        ],
+        "copy": [
+          "\"7 prices change from 1 January 2027\"",
+          "\"No price\", not an empty cell or 0"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "One start at a time as a list"
+        },
+        {
+          "formFactor": "print",
+          "ref": "",
+          "how": "One page for each weight step, for the driver or the customer"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"What is Sydney to Perth up to 500 kg?\""
+        }
+      ],
+      "alternatives": [
+        "freight-quote-form",
+        "price-lists",
+        "editable-grids",
+        "rule-builders/grid-with-fallback"
+      ],
+      "states": [
+        "default",
+        "row-raised",
+        "column-raised",
+        "changed"
+      ],
+      "height": 800,
       "width": "full",
       "apps": [
         "commerce",

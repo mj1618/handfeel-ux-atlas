@@ -3,7 +3,7 @@
 
 Several people add to one list. Each song shows who added it, and they can take turns.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Offices, families, parties, classes and choirs that want one list from many people.
@@ -77,3 +77,4 @@ Faces without names at the rows, times left out. The dialog is a sheet.
 - [Playlist editor with suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/playlist-editor.md): One playlist to drag into order. Below it stand songs that fit, each with an Add button.
 - [Playlist blended with a friend](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries/blended-playlist.md) in Video galleries and playlists: One list from what two people listen to. Small faces show whose song it is.
 - [Poll where voters add answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/voters-add-answers.md) in Polls and date polls: Bars as usual, and a voter can add the answer that is missing while the poll runs.
+- Alternative to [What friends play, with taste match and mix](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/what-friends-play.md): See what each friend plays now and most, how much you have in common, and play a mix of both.

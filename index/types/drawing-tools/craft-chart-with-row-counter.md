@@ -3,7 +3,7 @@
 
 Squares hold stitch signs; then the chart is followed row by row, with the row written out in words.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Patterns for knitting, crochet, cross-stitch, weaving and beads, drawn and worked from in one place.

@@ -3,7 +3,7 @@
 
 A line of goals: reached ones with a tick, the next one large with its date, later ones below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long changes with known effects: stopping smoking, recovery after an operation, saving.
@@ -73,3 +73,4 @@ The same line, narrower. Dates go below the names when there is no room.
 - [Days since counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters/days-since-counter.md): One large number counts the days since the last one, with what you have saved below.
 - [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md): Show how far goals and projects are, what they cost, and what is in danger.
 - [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md): Let people see what they have earned, and what comes next if they keep going.
+- Alternative to [Quit plan: choose the day and prepare](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters/plan-your-quit-day.md): Choose a day, your reasons and what you do instead, and see what help comes on which day.

@@ -3,7 +3,7 @@
 
 From gate to empty return: planned and real day of each step, and how many free days are left.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Importers and forwarders with containers at sea, where late collection costs money every day.
@@ -77,3 +77,5 @@ List first, then one container with a way back. Planned and real stand below eac
 - [Customs clearance status](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/customs-clearance.md): Says why a load is held: which paper is missing, who must act, and what each day costs.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - [Parcel tracking and missing parcels](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking.md): See where all your parcels are, and get hold of one that did not reach you.
+- Alternative to [Sailing schedule with container booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/sailings-with-space.md): Sailings between two ports with last day for papers and goods, room left, price and booking.
+- Alternative to [Bill of lading: main and house papers](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/main-and-house-papers.md): One main paper for the container, one for each customer, and a sum that must agree.

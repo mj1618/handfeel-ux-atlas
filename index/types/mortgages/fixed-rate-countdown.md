@@ -3,7 +3,7 @@
 
 Days left in large type, and a bar per month that shows what starting early or late costs.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mortgages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mortgages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The mortgage page of a bank app in the year before a deal ends, and reminder emails

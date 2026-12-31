@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fold alike shots under one</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); } [hidden] { display: none !important; }
+  .ed { max-width: 1160px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .ed__top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); min-height: 57px; box-sizing: border-box; } .ed__top h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } .ed__top .is-end { margin-left: auto; display: flex; gap: 8px; }
+  .set { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 16px; border-bottom: 1px solid var(--line); } .set label { font-size: 14px; font-weight: 500; } .set .ui-range { width: 220px; } .set output { min-width: 92px; font-size: 14px; font-variant-numeric: tabular-nums; } .set #said { margin-left: auto; }
+  .ph { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 4px; background: var(--surface-2); }
+  .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 0; padding: 22px 8px 28px; } .cell { position: relative; min-width: 0; padding: 0 8px; box-sizing: border-box; }
+  .pic { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 4px; cursor: zoom-in; color: var(--text); font: inherit; } .pic:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .is-stack:not(.is-open) .pic { cursor: pointer; } .is-stack:not(.is-open)::before, .is-stack:not(.is-open)::after { content: ""; position: absolute; height: 12px; border: 1px solid var(--line-field); border-bottom: 0; border-radius: 4px 4px 0 0; background: var(--surface-2); } .is-stack:not(.is-open)::before { top: -10px; left: 24px; right: 24px; } .is-stack:not(.is-open)::after { top: -5px; left: 16px; right: 16px; } .is-stack .pic { z-index: 1; }
+  .num { position: absolute; z-index: 2; top: 0; right: 8px; display: inline-flex; align-items: center; gap: 4px; min-width: 44px; height: 32px; justify-content: center; padding: 0 9px; border: 0; border-radius: 0 4px 0 8px; background: var(--strong); color: var(--on-strong); font: 600 15px/1 var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; } .num .ui-icon { width: 14px; height: 14px; } .num:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .band { background: var(--wash-accent); box-shadow: 0 -10px 0 var(--wash-accent), 0 10px 0 var(--wash-accent); } .band.is-first { border-radius: 8px 0 0 8px; } .band.is-last { border-radius: 0 8px 8px 0; }
+  .m { display: flex; align-items: center; gap: 4px; min-height: 32px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .m .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .m b { flex: 1; color: var(--text); font-weight: 600; } .m .ui-btn { margin-right: -4px; } .m .up { margin-left: -8px; }
+  .is-fresh .ph { animation: in .22s var(--ease-out); } @keyframes in { from { opacity: 0; transform: scale(.94); } }
+  .big { display: grid; gap: 12px; } .big .ph { max-height: 62vh; object-fit: contain; } .rowf { display: flex; gap: 8px; overflow-x: auto; padding: 4px; } .rowf button { flex: none; width: 92px; padding: 0; border: 0; border-radius: 4px; background: none; cursor: pointer; } .rowf button[aria-pressed=true] { box-shadow: 0 0 0 3px var(--accent); }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } .grid { grid-template-columns: 1fr 1fr; padding-inline: 8px; } .set .ui-range { flex: 1 1 160px; width: auto; min-width: 0; } .set #said { margin: 0; } .num { height: 44px; min-width: 52px; } .m { flex-wrap: wrap; } .m .up { min-width: 0; padding-inline: 8px; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Autumn shoot</h1><span class="ui-muted ui-small" id="count" role="status"></span><span class="is-end"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button><button class="ui-btn" id="all" type="button"></button></span></header>
+  <div class="set"><label for="gap">Fold shots taken within</label><input class="ui-range" type="range" id="gap" min="0" max="6" step="1"><output id="gv"></output><span class="ui-small ui-muted" id="said"></span></div>
+  <div class="grid" id="grid" role="group" aria-label="Photos"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="big" aria-labelledby="bt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body big" id="bb"></div><div class="ui-dialog__foot" id="bf"></div></dialog>
+<script>
+/* The pictures are painted here, so nothing has to be loaded. Their colours belong to the picture and stay the same in every theme. */
+const tone = (v, a = 1) => `rgb(${v.map(Math.round).join(' ')} / ${a})`, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const WHITE = [255, 255, 255], DARK = [24, 20, 18], rng = (r) => () => (r = r * 16807 % 2147483647) / 2147483647;
+const sheet = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.round(w), height: Math.round(h) });
+function lin(c, x, y, a, b, stops) { const g = c.createLinearGradient(x, y, a, b); for (const [t, v, o = 1] of stops) g.addColorStop(t, tone(v, o)); return g; }
+/* A soft dark or light patch: the shape itself is drawn far outside, only its blurred shadow lands in the picture. */
+function soft(c, k, blur, col, a, draw) { c.save(); c.shadowColor = tone(col, a); c.shadowBlur = blur * k; c.shadowOffsetX = 6000 * k; c.fillStyle = tone(DARK); c.translate(-6000, 0); c.beginPath(); draw(c); c.fill(); c.restore(); }
+const oval = (c, x, y, rx, ry) => { c.moveTo(x + rx, y); c.ellipse(x, y, rx, ry, 0, 0, 7); };
+/* A turned body, light from the left: profile is [[half width, y], ...] from top to bottom. */
+function turned(c, prof, col, { ry = .16, gloss = .5, clear = false } = {}) {
+  const w = Math.max(...prof.map((p) => p[0])), [tw, ty] = prof[0], [bw, by] = prof.at(-1);
+  c.beginPath(); c.moveTo(-tw, ty); let px = tw, py = ty; for (const [x, y] of prof.slice(1)) { const m = (py + y) / 2; c.bezierCurveTo(-px, m, -x, m, -x, y); px = x; py = y; }
+  c.ellipse(0, by, bw, bw * ry, 0, Math.PI, 0, true); for (let i = prof.length - 2; i >= 0; i--) { const [x, y] = prof[i], m = (py + y) / 2; c.bezierCurveTo(px, m, x, m, x, y); px = x; py = y; } c.ellipse(0, ty, tw, tw * ry, 0, 0, Math.PI); c.closePath();
+  c.fillStyle = tone(col); c.fill();
+  c.fillStyle = lin(c, -w, 0, w, 0, clear ? [[0, DARK, .55], [.1, DARK, .1], [.3, WHITE, .12], [.55, DARK, .06], [.86, DARK, .42], [.95, WHITE, .1], [1, DARK, .5]] : [[0, DARK, .2], [.22, WHITE, .2], [.42, WHITE, .02], [.72, DARK, .24], [.94, DARK, .46], [1, DARK, .36]]); c.fill();
+  c.fillStyle = lin(c, 0, ty, 0, by, [[0, WHITE, .1], [.6, DARK, 0], [1, DARK, .22]]); c.fill();
+  if (gloss) { c.save(); c.clip(); c.filter = 'none'; c.fillStyle = lin(c, -w * .74, 0, -w * .44, 0, [[0, WHITE, 0], [.35, WHITE, gloss], [.6, WHITE, gloss * .8], [1, WHITE, 0]]); c.fillRect(-w * .74, ty + (by - ty) * .06, w * .3, (by - ty) * .82); c.restore(); }
+}
+function rim(c, y, w, ry, col, inside) { c.beginPath(); oval(c, 0, y, w, w * ry); c.fillStyle = tone(mix(col, WHITE, .25)); c.fill(); c.beginPath(); oval(c, 0, y + w * .012, w * .92, w * ry * .88); c.fillStyle = tone(inside); c.fill(); c.fillStyle = lin(c, -w, 0, w, 0, [[0, DARK, .45], [.6, DARK, .08], [1, WHITE, .14]]); c.fill(); }
+function leaf(c, x, y, ang, len, wid, col, vein = true) {
+  c.save(); c.translate(x, y); c.rotate(ang); const half = (s) => { c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(len * .25, s * wid, len * .75, s * wid * .9, len, 0); c.closePath(); };
+  half(-1); c.fillStyle = tone(mix(col, WHITE, .13)); c.fill(); half(1); c.fillStyle = tone(mix(col, DARK, .16)); c.fill();
+  if (vein) { c.strokeStyle = tone(mix(col, WHITE, .4), .7); c.lineWidth = 1.2; c.beginPath(); c.moveTo(0, 0); c.lineTo(len * .95, 0); c.stroke(); } c.restore();
+}
+const words = (c, t, x, y, px, col, { font = 'Georgia, "Times New Roman", serif', w = 400, max } = {}) => { c.font = `${w} ${px}px ${font}`; c.textAlign = 'center'; c.fillStyle = tone(col); c.fillText(t, x, y, max); };
+const SANS = 'system-ui, "Helvetica Neue", Arial, sans-serif';
+/* Each thing stands on 0,0 and is about 300 high. */
+const THINGS = {
+  spray(c, o = {}) {
+    const g = o.col ?? [150, 74, 26]; c.fillStyle = tone([34, 32, 32]);
+    turned(c, [[12, -330], [12, -300]], [44, 42, 42], { gloss: .3 }); c.beginPath(); c.roundRect(-58, -346, 84, 22, 8); c.fillStyle = lin(c, 0, -346, 0, -324, [[0, [92, 88, 88]], [.4, [46, 44, 44]], [1, [26, 24, 24]]]); c.fill(); c.beginPath(); c.roundRect(-66, -342, 12, 11, 3); c.fill();
+    turned(c, [[30, -304], [30, -262]], [40, 38, 38], { gloss: .35 }); for (let i = -4; i < 5; i++) { c.fillStyle = tone(DARK, .3); c.fillRect(i * 6.6, -300, 1.4, 38); }
+    turned(c, [[26, -262], [30, -250], [78, -206], [80, -190], [80, -12], [74, 0]], g, { clear: true, gloss: .5 });
+    c.save(); c.beginPath(); c.rect(-80, -168, 160, 122); c.clip(); c.fillStyle = tone([246, 240, 226]); c.beginPath(); c.moveTo(-80, -168); c.quadraticCurveTo(0, -158, 80, -168); c.lineTo(80, -56); c.quadraticCurveTo(0, -38, -80, -56); c.closePath(); c.fill();
+    c.fillStyle = lin(c, -80, 0, 80, 0, [[0, DARK, .34], [.24, WHITE, .3], [.5, DARK, .02], [.8, DARK, .2], [1, DARK, .5]]); c.fill(); c.restore();
+    words(c, 'Cedar', -2, -114, 34, [48, 42, 36]); words(c, 'and citrus', -2, -92, 17, [48, 42, 36]); words(c, 'Room spray 250 ml', -2, -66, 10.5, [90, 80, 70], { font: SANS });
+  },
+  mug(c, o = {}) {
+    const g = o.col ?? [206, 116, 84]; c.lineCap = 'round'; for (const [w, m] of [[26, .3], [20, 0], [8, -.25]]) { c.strokeStyle = tone(m > 0 ? mix(g, DARK, m) : mix(g, WHITE, -m)); c.lineWidth = w; c.beginPath(); c.moveTo(84, -140); c.bezierCurveTo(168, -150, 160, -30, 80, -42); c.stroke(); }
+    turned(c, [[92, -176], [94, -150], [90, -30], [70, 0]], g, { gloss: .4 }); rim(c, -176, 92, .2, g, [74, 42, 26]);
+    const r = rng(9); for (let i = 0; i < 70; i++) { c.fillStyle = tone(DARK, .3); c.beginPath(); oval(c, (r() - .5) * 168, -14 - r() * 138, .8 + r(), .8 + r()); c.fill(); }
+  },
+  vase(c, o = {}) {
+    const g = o.col ?? [232, 222, 206], r = rng(o.seed ?? 5), n = o.stems ?? 9;
+    for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (i - (n - 1) / 2) * .17 + (r() - .5) * .08, L = 150 + r() * 80, x = Math.cos(a) * L, y = -205 + Math.sin(a) * L; c.strokeStyle = tone([136, 112, 78]); c.lineWidth = 2.6; c.beginPath(); c.moveTo((i - n / 2) * 3, -200); c.quadraticCurveTo(x * .3, y * .6 - 90, x, y); c.stroke();
+      for (let j = 0; j < 11; j++) { const t = .42 + j * .055, px = x * t * (.6 + t * .4), py = -200 + (y + 200) * t; leaf(c, px, py, a + (j % 2 ? .75 : -.75), 36 - j, 9, o.leaf ?? [112, 138, 104], false); } }
+    turned(c, [[30, -214], [26, -186], [78, -96], [72, -30], [46, 0]], g, { gloss: .22 }); rim(c, -214, 30, .2, g, [70, 60, 50]);
+  },
+  candle(c, o = {}) {
+    const g = o.col ?? [238, 230, 214]; turned(c, [[78, -168], [78, -8], [70, 0]], g, { gloss: .5 }); rim(c, -168, 78, .2, [250, 246, 238], [250, 238, 208]);
+    c.strokeStyle = tone(DARK); c.lineWidth = 3; c.beginPath(); c.moveTo(0, -164); c.lineTo(1, -184); c.stroke();
+    if (o.lit !== false) { const fl = c.createRadialGradient(0, -200, 2, 0, -200, 120); fl.addColorStop(0, tone([255, 214, 120], .85)); fl.addColorStop(.25, tone([255, 190, 90], .28)); fl.addColorStop(1, tone([255, 180, 80], 0)); c.fillStyle = fl; c.fillRect(-120, -320, 240, 240); c.fillStyle = lin(c, 0, -228, 0, -178, [[0, [255, 226, 140]], [.6, [255, 246, 214]], [1, [240, 150, 60]]]); c.beginPath(); c.moveTo(0, -230); c.bezierCurveTo(14, -204, 12, -182, 0, -180); c.bezierCurveTo(-12, -182, -12, -204, 0, -230); c.fill(); }
+    c.fillStyle = tone([62, 74, 66]); c.beginPath(); c.roundRect(-44, -116, 84, 66, 3); c.fill(); words(c, 'Fig', -2, -82, 26, [240, 232, 214]); words(c, '40 hours', -2, -64, 10.5, [214, 208, 190], { font: SANS });
+  },
+  bowl(c, o = {}) {
+    const g = o.col ?? [74, 104, 128], f = o.fruit ?? [236, 142, 40]; for (const [x, y, r] of [[-62, -118, 42], [58, -120, 44], [-4, -140, 47], [-30, -112, 42], [30, -108, 42]]) { const a = c.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r); a.addColorStop(0, tone(mix(f, WHITE, .5))); a.addColorStop(.35, tone(f)); a.addColorStop(1, tone(mix(f, DARK, .42))); c.fillStyle = a; c.beginPath(); oval(c, x, y, r, r); c.fill(); }
+    leaf(c, 0, -184, -.5, 52, 13, [84, 128, 72]); turned(c, [[132, -104], [120, -56], [70, -10], [52, 0]], g, { ry: .12, gloss: .3 });
+  },
+  plant(c, o = {}) {
+    const g = o.col ?? [212, 128, 92], G = [66, 120, 82]; for (const [a, l, w, m] of [[-2.75, 150, 30, .1], [-.4, 156, 30, -.1], [-2.4, 180, 32, 0], [-.75, 178, 32, .1], [-2.05, 200, 34, -.08], [-1.1, 200, 34, 0], [-1.6, 212, 36, .06], [-1.85, 150, 30, -.12], [-1.3, 146, 30, .14]]) leaf(c, 0, -124, a, l, w, m > 0 ? mix(G, WHITE, m) : mix(G, DARK, -m));
+    turned(c, [[88, -132], [84, -104], [62, 0]], g, { gloss: .12 }); c.save(); c.translate(0, -6); turned(c, [[94, -140], [94, -108]], g, { ry: .13, gloss: .12 }); c.restore();
+  },
+};
+const FOOT = { spray: 82, mug: 88, vase: 62, candle: 80, bowl: 74, plant: 70 };
+function room(c, k, w, h, { wall = [126, 164, 154], table = [214, 188, 156], line = .74, light = .5 } = {}) {
+  const y = h * line; c.fillStyle = lin(c, 0, 0, w, h, [[0, mix(wall, WHITE, .2)], [.5, wall], [1, mix(wall, DARK, .26)]]); c.fillRect(0, 0, w, h);
+  if (light) soft(c, k, 26, [255, 244, 214], light, (q) => { for (const i of [0, 1]) { const x = w * (.1 + i * .24); q.moveTo(x, h * .02); q.lineTo(x + w * .19, h * .06); q.lineTo(x + w * .33, y * .93); q.lineTo(x + w * .14, y * .88); q.closePath(); } });
+  c.fillStyle = lin(c, 0, y, 0, h, [[0, mix(table, DARK, .16)], [.08, table], [1, mix(table, WHITE, .12)]]); c.fillRect(0, y, w, h - y); soft(c, k, 14, DARK, .28, (q) => q.rect(-40, y - 5, w + 80, 8));
+}
+function grain(c, w, h, amount = 8, seed = 7) { const r = rng(seed), im = c.getImageData(0, 0, w, h), d = im.data; for (let i = 0; i < d.length; i += 4) if (d[i + 3]) { const g = (r() - .5) * amount; d[i] += g; d[i + 1] += g; d[i + 2] += g; } c.putImageData(im, 0, 0); }
+
+
+/* A product shoot: 24 photos of eight set-ups, with the faults real shoots have. */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], small = matchMedia('(max-width: 859px)');
+const SETS = [
+  ['spray', 'Cedar room spray', [126, 164, 154], [{}, { blur: 7 }, { dark: .55 }, { tilt: 5 }], ['room spray', 'cedar', 'bottle']],
+  ['mug', 'Clay mug', [228, 208, 178], [{}, { x: 60, scale: .86 }, { blur: 5, x: -14 }], ['mug', 'kitchen', 'ceramic']],
+  ['vase', 'Eucalyptus in a vase', [208, 154, 126], [{}, { x: -40, seed: 11 }, { dark: .5, seed: 11 }, { cut: 1 }], ['vase', 'living room', 'ceramic']],
+  ['candle', 'Fig candle', [92, 108, 124], [{}, { lit: false }, { blur: 6 }, { tilt: -4, x: 20 }], ['candle', 'fig', 'living room']],
+  ['bowl', 'Fruit bowl with oranges', [234, 218, 194], [{}, { x: 40, scale: .84 }, { light: 1 }], ['bowl', 'kitchen', 'ceramic']],
+  ['plant', 'Plant in a clay pot', [192, 206, 212], [{}, { x: -50 }, { dark: .5 }], ['plant', 'living room', 'clay']],
+  ['mug', 'Blue mug', [214, 190, 176], [{ col: [92, 122, 150] }, { col: [92, 122, 150], x: 50, scale: .9 }], ['mug', 'kitchen', 'ceramic']],
+  ['candle', 'Rose candle', [176, 150, 156], [{ col: [214, 160, 156] }], ['candle', 'rose', 'bedroom']],
+];
+const PHOTOS = SETS.flatMap(([thing, name, wall, shots, words], g) => shots.map((o) => ({ thing, name, wall, o, g, words })));
+PHOTOS.forEach((p, i) => { Object.assign(p, { id: i, file: `HS-${1041 + i}.jpg`, stars: 0, flag: '', label: '', keywords: [], time: `${9 + (i / 9 | 0)}:${String(8 + (i * 7) % 50).padStart(2, '0')} am` }); });
+const FULL = 1000;
+function shoot(p, w) {
+  const h = Math.round(w * .75), k = w / 800, o = p.o, s = sheet(w, h), c = s.getContext('2d', { willReadFrequently: true }); c.save(); c.scale(k, k);
+  if (o.tilt) { c.translate(400, 300); c.rotate(o.tilt * Math.PI / 180); c.scale(1.12, 1.12); c.translate(-400, -300); }
+  room(c, k, 800, 600, { wall: p.wall, line: .72 }); const x = 400 + (o.x ?? 0) + (o.cut ? 330 : 0), z = ({ spray: 1.24, vase: 1.06, plant: 1.24 }[p.thing] ?? 1.42) * (o.scale ?? 1), y = 516; soft(c, k, 18, DARK, .5, (q) => oval(q, x + 58 * z, y - 2, FOOT[p.thing] * 1.45 * z, 17 * z)); c.translate(x, y); c.scale(z, z); THINGS[p.thing](c, o); c.restore();
+  if (o.dark) { c.fillStyle = tone([10, 10, 20], o.dark); c.fillRect(0, 0, w, h); } if (o.light) { c.globalCompositeOperation = 'screen'; c.fillStyle = tone([150, 146, 138]); c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over'; }
+  if (o.blur) { const t = sheet(w, h), q = t.getContext('2d'), n = 14; for (let i = 0; i < n; i++) { q.globalAlpha = 1 / (i + 1); q.drawImage(s, (i - n / 2) * o.blur * k * .42, (i - n / 2) * o.blur * k * .12); } c.drawImage(t, 0, 0); }
+  grain(c, w, h, 9, 7 + p.id); return s;
+}
+const roll = new Map(), print = (id, w) => { const key = id + '/' + w; if (!roll.has(key)) { if (w > 500) for (const k of [...roll.keys()].filter((x) => x.endsWith('/' + w)).slice(0, -7)) roll.delete(k); roll.set(key, shoot(PHOTOS[id], w)); } return roll.get(key); };
+/* <canvas data-ph="3"> becomes photo 3; the small ones are painted a few at a time, those in view first. */
+const FAULT = (o) => o.blur ? ', blurred' : o.dark ? ', too dark' : o.light ? ', too bright' : o.tilt ? ', crooked' : o.cut ? ', cut off' : '', say = (p) => `${p.name}${FAULT(p.o)}`;
+const pic = (id, w = 320, more = '') => `<canvas class="ph" data-ph="${id}" width="${w}" height="${w * .75}" role="img" aria-label="${say(PHOTOS[id])}" ${more}></canvas>`;
+const fillOne = (c) => { if (c.dataset.done === c.dataset.ph) return; c.getContext('2d').drawImage(print(+c.dataset.ph, c.width), 0, 0); c.dataset.done = c.dataset.ph; };
+let due = 0; function develop(root = document) { const todo = $$('canvas[data-ph]', root).filter((c) => c.dataset.done !== c.dataset.ph); todo.forEach((c) => { if (roll.has(c.dataset.ph + '/' + c.width)) fillOne(c); }); cancelAnimationFrame(due); (function next() { const t = performance.now(); while (todo.length && performance.now() - t < 14) { const c = todo.shift(); if (c.isConnected) fillOne(c); } if (todo.length) due = requestAnimationFrame(next); })(); }
+/* ---- this option ---- */
+/* seconds since the shot before. The first shot of each new set-up comes after a long gap */
+const GAPS = [0, 2, 1, 4, 96, 3, 12, 140, 2, 2, 9, 75, 1, 1, 3, 118, 5, 2, 44, 18, 2, 160, 4, 88], SHARP = [92, 14, 70, 84, 90, 86, 27, 88, 80, 66, 60, 87, 74, 21, 76, 85, 87, 58, 89, 72, 64, 91, 80, 77], STEPS = [0, 2, 5, 10, 20, 60, 100], NAMES = ['Nothing folded', '2 seconds', '5 seconds', '10 seconds', '20 seconds', '1 minute', '100 seconds'];
+let at = 9 * 3600 + 8 * 60 + 12; PHOTOS.forEach((p, i) => { at += GAPS[i]; p.at = at; }); const two = (n) => String(n).padStart(2, '0'), clock = (s) => `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`, plural = (n, a) => `${n} ${a}${n === 1 ? '' : 's'}`;
+/* gap = the step chosen; out = shots taken out by hand; tops = the shot chosen as the top one, by the first shot of its stack; open = stacks that are unfolded */
+let gap, out, tops, open, past, fresh = null; const keep = () => past.push(JSON.stringify([gap, [...out], tops])), undo = () => { if (!past.length) return; let o; [gap, o, tops] = JSON.parse(past.pop()); out = new Set(o); ui.toast.clear(); draw(); ui.say('Undone'); };
+function stacks() { const l = []; let last = null; for (const p of PHOTOS) { if (out.has(p.id)) { l.push({ ids: [p.id] }); continue; } if (last && STEPS[gap] && p.at - last.end <= STEPS[gap]) { last.ids.push(p.id); last.end = p.at; } else { last = { ids: [p.id], end: p.at }; l.push(last); } } for (const s of l) { const t = s.ids.find((i) => tops[i]); s.top = t ?? s.ids.reduce((a, b) => SHARP[b] > SHARP[a] ? b : a); s.key = s.ids[0]; } return l.sort((a, b) => a.key - b.key); }
+const of = (id, l = stacks()) => l.find((s) => s.ids.includes(id)), isOpen = (s) => s.ids.some((i) => open.has(i));
+const photo = (i, inside) => `<button class="pic" type="button" data-look="${i}" aria-label="${inside === 'top' ? '' : 'Look at '}${say(PHOTOS[i])}${inside === 'top' ? ', unfold' : ''}">${pic(i, 360, 'aria-hidden="true"')}</button>`;
+function draw() {
+  const l = stacks(), many = l.filter((s) => s.ids.length > 1), a = document.activeElement, sel = a?.closest?.('.cell') && [a.closest('.cell').dataset.i, ['num', 'pic', 'up', 'off'].find((c) => a.classList.contains(c))];
+  $('#grid').innerHTML = l.map((s) => { const n = s.ids.length, p = PHOTOS[s.top]; if (n === 1) return `<div class="cell" data-i="${s.top}">${photo(s.top)}<div class="m"><span class="t">${clock(p.at)}</span>${out.has(s.top) ? `<button class="ui-btn ui-btn--ghost ui-btn--sm off" type="button" data-back="${s.top}">Put back</button>` : ''}</div></div>`;
+    if (!isOpen(s)) return `<div class="cell is-stack" data-i="${s.top}">${photo(s.top, 'top')}<button class="num" type="button" data-fold="${s.top}" aria-expanded="false" aria-label="${n} shots of ${p.name}, unfold">${ui.icon('layers', 'sm')}${n}</button><div class="m"><span class="t">${clock(p.at)}</span></div></div>`;
+    return [s.top, ...s.ids.filter((i) => i !== s.top)].map((i, k) => `<div class="cell is-stack is-open band${k ? '' : ' is-first'}${k === n - 1 ? ' is-last' : ''}${fresh === s.key && k ? ' is-fresh' : ''}" data-i="${i}">${photo(i)}${k ? '' : `<button class="num" type="button" data-fold="${i}" aria-expanded="true" aria-label="${n} shots, fold">${ui.icon('chevron-left', 'sm')}${n}</button>`}<div class="m">${k ? `<button class="ui-btn ui-btn--ghost ui-btn--sm up" type="button" data-top="${i}">Put on top</button><span class="t"></span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon off" type="button" data-out="${i}" data-ui-tip="Take out of the stack">${ui.icon('external', 'sm')}</button>` : '<b>On top</b>'}</div></div>`).join(''); }).join('');
+  fresh = null; develop(); $('#count').textContent = `${plural(PHOTOS.length, 'photo')}`; $('#gap').value = gap; $('#gv').textContent = NAMES[gap]; $('#gap').setAttribute('aria-valuetext', NAMES[gap]); $('#said').textContent = many.length ? `${plural(many.length, 'stack')}, ${l.length} pictures to look at` : `${l.length} pictures to look at`; $('#all').hidden = !many.length; $('#all').textContent = many.some(isOpen) ? 'Fold all' : 'Unfold all'; $('#undo').disabled = !past.length;
+  if (sel) ($(`.cell[data-i="${sel[0]}"] .${sel[1] || 'pic'}`) || $(`.cell[data-i="${of(+sel[0], l).top}"] .num`) || $(`.cell[data-i="${sel[0]}"] .pic`))?.focus({ preventScroll: true });
+}
+const toggle = (id) => { const s = of(id), o = isOpen(s); s.ids.forEach((i) => open.delete(i)); if (!o) { open.add(s.top); fresh = s.key; } draw(); $(`.cell[data-i="${s.top}"] .num`)?.focus({ preventScroll: true }); ui.say(o ? 'Folded' : `${s.ids.length} shots`); };
+const setTop = (id) => { const s = of(id); keep(); tops = { ...tops }; s.ids.forEach((i) => delete tops[i]); tops[id] = 1; open.add(id); draw(); $(`.cell[data-i="${id}"] .num`)?.focus({ preventScroll: true }); ui.say(`${say(PHOTOS[id])} is on top`); };
+const takeOut = (id) => { const s = of(id); keep(); const o = isOpen(s); out = new Set(out).add(id); tops = { ...tops }; delete tops[id]; if (o) s.ids.filter((i) => i !== id).forEach((i) => open.add(i)); open.delete(id); draw(); $(`.cell[data-i="${id}"] .pic`)?.focus({ preventScroll: true }); ui.toast('Taken out, it stands alone now', { action: 'Undo', onAction: undo }); };
+$('#grid').addEventListener('click', (e) => { const f = e.target.closest('[data-fold]'), t = e.target.closest('[data-top]'), o = e.target.closest('[data-out]'), b = e.target.closest('[data-back]'), p = e.target.closest('[data-look]'); if (f) return toggle(+f.dataset.fold); if (t) return setTop(+t.dataset.top); if (o) return takeOut(+o.dataset.out); if (b) { keep(); out = new Set(out); out.delete(+b.dataset.back); draw(); return; } if (p) { const s = of(+p.dataset.look); if (s.ids.length > 1 && !isOpen(s)) toggle(s.top); else look(+p.dataset.look, p); } });
+$('#grid').addEventListener('keydown', (e) => { const c = e.target.closest('.cell'); if (!c) return; const all = $$('.cell'), i = all.indexOf(c), row = getComputedStyle($('#grid')).gridTemplateColumns.split(' ').length, d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -row, ArrowDown: row }[e.key], id = +c.dataset.i, s = of(id); if (d) { e.preventDefault(); $('.pic', all[Math.max(0, Math.min(all.length - 1, i + d))]).focus(); } else if (e.key.toLowerCase() === 's' && s.ids.length > 1 && !e.metaKey && !e.ctrlKey) { e.preventDefault(); toggle(id); } else if (e.key.toLowerCase() === 't' && s.ids.length > 1 && isOpen(s) && id !== s.top) { e.preventDefault(); setTop(id); } });
+$('#all').onclick = () => { const l = stacks().filter((s) => s.ids.length > 1), o = l.some(isOpen); open = new Set(o ? [] : l.map((s) => s.top)); draw(); }; $('#undo').onclick = undo;
+let sliding = 0; $('#gap').addEventListener('input', () => { if (Date.now() - sliding > 900) keep(); sliding = Date.now(); gap = +$('#gap').value; draw(); }); $('#gap').addEventListener('change', () => ui.say($('#said').textContent));
+/* large view: the shots of the stack below, and the choice of the top one */
+let cur = 0; function look(i, by) { cur = i; fill(); if (!$('#big').open) ui.open('big', by); } function fill() { const s = of(cur), n = s.ids.length; $('#bt').textContent = say(PHOTOS[cur]); $('#bb').innerHTML = pic(cur, 960) + (n > 1 ? `<div class="rowf" role="group" aria-label="Shots in this stack">${s.ids.map((i) => `<button type="button" data-s="${i}" aria-pressed="${i === cur}" aria-label="${say(PHOTOS[i])}">${pic(i, 200, 'aria-hidden="true"')}</button>`).join('')}</div>` : ''); $('#bf').innerHTML = n > 1 ? (cur === s.top ? '<span class="ui-muted is-start">On top of the stack</span>' : '<button class="ui-btn ui-btn--primary" id="bput" type="button">Put on top</button>') : '<button class="ui-btn" data-ui-close>Close</button>'; develop($('#big')); }
+$('#big').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (b) { cur = +b.dataset.s; fill(); $(`[data-s="${cur}"]`).focus(); } if (e.target.closest('#bput')) { setTop(cur); fill(); $(`[data-s="${cur}"]`)?.focus(); } }); $('#big').addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d) return; const s = of(cur).ids; e.preventDefault(); cur = s[(s.indexOf(cur) + d + s.length) % s.length]; fill(); $(`[data-s="${cur}"]`)?.focus(); });
+$('#big').addEventListener('close', () => setTimeout(() => $(`.cell[data-i="${cur}"] .pic`)?.focus({ preventScroll: true }), 0));
+function start() { const s = ui.state; gap = 3; out = new Set(); tops = {}; past = []; open = new Set(); if (s === 'default') open.add(7); if (s === 'all-unfolded') open = new Set(PHOTOS.map((p) => p.id)); if (s === 'nothing-folded') gap = 0; if (s === 'too-much-folded') { gap = 6; open.add(11); } if (s === 'taken-out') { open.add(0); out.add(3); } draw(); }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

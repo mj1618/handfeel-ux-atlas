@@ -3,7 +3,7 @@
  "name": "Recipe pages",
  "section": "storefront",
  "job": "Cook from a page with wet hands and never lose your place.",
- "summary": "Seven ways to show how to cook: card, two columns, tabs, cook mode, timers, heating finder, and time by weight.",
+ "summary": "Eight ways to cook from a page: card, columns, tabs, cook mode, timers, heating, time by weight, several dishes.",
  "usefulness": 36,
  "aka": [
   "recipe page",
@@ -29,7 +29,14 @@
   "turkey cooking time",
   "meat temperature chart",
   "doneness chart",
-  "minutes per kilo"
+  "minutes per kilo",
+  "cooking timeline",
+  "dinner countdown",
+  "meal timing planner",
+  "bake schedule",
+  "cook several dishes at once",
+  "christmas dinner planner",
+  "count back from dinner time"
  ],
  "tags": [
   "recipe",
@@ -40,7 +47,10 @@
   "food",
   "heating",
   "roast",
-  "weight"
+  "weight",
+  "timing",
+  "schedule",
+  "dinner"
  ],
  "decide": [
   {
@@ -77,6 +87,11 @@
    "if": "The food is ready made and only has to be heated",
    "use": "how-long-and-how-hot",
    "because": "The name or the barcode is enough for one time and one heat, also when the box is already in the bin."
+  },
+  {
+   "if": "Several dishes have to be on the table together",
+   "use": "all-ready-at-the-same-time",
+   "because": "It counts back from the meal over all of them, and makes a new plan when you are late."
   }
  ],
  "compare": {
@@ -144,6 +159,14 @@
     "One, for this food",
     "Very good, with the camera",
     "Medium: data for each product"
+   ],
+   "all-ready-at-the-same-time": [
+    "When to start",
+    "No amounts: open the recipe",
+    "Good: tick one line",
+    "None: clock times, one list",
+    "Very good, list below bars",
+    "High: minutes for every step"
    ]
   }
  },
@@ -170,7 +193,8 @@
   "A long story before the recipe with no way past it.",
   "Steps that hide a wait. Say \"rest for 10 minutes\" before people are hungry: put the whole time at the top.",
   "One time for every weight. A piece twice as heavy needs longer: ask for the weight, and let the heat inside decide.",
-  "A heating time without the power of the microwave. Ten minutes at 700 W is not ten minutes at 1,000 W."
+  "A heating time without the power of the microwave. Ten minutes at 700 W is not ten minutes at 1,000 W.",
+  "A dinner plan that moves by itself when somebody forgets to tick. Say that they are late and let them choose."
  ],
  "usedIn": [
   "product-pages"
@@ -181,7 +205,8 @@
   "baskets",
   "docs-pages/task-recipe-page",
   "checkers-calculators",
-  "timers-and-stopwatches"
+  "timers-and-stopwatches",
+  "gantt"
  ],
  "sources": [
   {
@@ -257,6 +282,22 @@
    "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
    "publisher": "Health Canada",
    "howUsed": "74 °C for food that is heated again. Its figures for roasts are higher than those of the roasting guide.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "CookingTimer",
+   "url": "https://apps.apple.com/app/id1528294662",
+   "publisher": "App Store",
+   "howUsed": "Add all dishes, set when you want to eat, and it says when to start each one.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "MultiCook Timer+",
+   "url": "https://apps.apple.com/ph/app/multicook-timer/id6759484693",
+   "publisher": "App Store",
+   "howUsed": "One time to sit down, start times per dish, and what comes next. Basis for the list by the clock.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -730,6 +771,126 @@
    "previewPhone": "web/storefront/recipe-pages/previews/ingredients-and-steps-tabs-phone.jpg"
   },
   {
+   "id": "all-ready-at-the-same-time",
+   "name": "Everything ready at the same time",
+   "usefulness": 35,
+   "idea": "Give the hour to eat. It counts back over all dishes and says by the clock what to do when.",
+   "bestFor": "Meals of several dishes, holiday dinners, bread with long rests, canteens and catering",
+   "avoidWhen": "There is one dish with one wait: a timer in its step is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody counts back in their head",
+     "Shows when hands and oven are free",
+     "Being late gives a new plan, not a ruined one"
+    ],
+    "costs": [
+     "Recipes must hold their minutes as data",
+     "People cut slower or faster than the recipe says"
+    ]
+   },
+   "seenIn": [
+    "CookingTimer",
+    "MultiCook Timer+"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The first thing to know, large: “Start at 5:40 pm”; after the start “Next at 6:10 pm”",
+     "“Eat at” with the hour",
+     "A row per dish with a tick box: bars for you are busy, cooks by itself, rests; then a row for the oven with its heat",
+     "A line for now and one for the meal",
+     "One list by the clock over all dishes: tick, time, what to do, dish and minutes; the next one is marked"
+    ],
+    "flow": [
+     "Set the hour to eat, untick what you do not cook",
+     "Start at the hour in the title. Tick each step when it is done",
+     "Late? A message says by how much and offers the next hour to eat that works",
+     "Press “Eat at 7:15 pm”. All open steps move, with Undo"
+    ],
+    "behaviour": [
+     "Every dish is laid out backwards from the hour to eat; the last step ends there",
+     "Heating the oven is its own step, 15 minutes before the first dish that needs it",
+     "Dishes with the same heat share the oven and get a shelf. One with another heat goes in after the others come out, and comes to the table later",
+     "Late means: the next open step is 5 minutes or more overdue",
+     "The new hour is the old one plus the delay, rounded up to 5 minutes. It never moves by itself: you may have forgotten to tick",
+     "Done steps keep the time they were planned for",
+     "Too late from the start: says how long the dishes take and which hour works",
+     "Ingredients and full steps stay in the recipe; a line here is one short order"
+    ],
+    "states": [
+     "Default: 5 minutes before the start",
+     "Cooking: five steps done",
+     "Running late: message with a new hour",
+     "Too soon: the hour cannot be reached",
+     "With dessert: another heat, after the main",
+     "Nothing chosen"
+    ],
+    "keyboard": [
+     "Tab: hour, dishes, then the steps in order",
+     "Space: tick a step or a dish",
+     "In the hour: type 7, 730 or 19:30, or use the arrows"
+    ],
+    "phone": "The name of a dish stands above its bars. The list below is what people use; the next step is marked and can be ticked with a knuckle.",
+    "a11y": [
+     "Each row of bars is described in words with its times",
+     "The list alone is enough to cook from",
+     "Title and message are read out when the plan changes"
+    ],
+    "copy": [
+     "“Potatoes into the oven, middle”: an order, with the shelf",
+     "“You are 12 minutes behind”, then what to do about it"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "timers-and-stopwatches",
+     "how": "List first, with a message at each step"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The next step and a tap on the wrist"
+    },
+    {
+     "formFactor": "speaker",
+     "ref": "",
+     "how": "“Time to put the rolls in”; you answer “done”"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "The list by the clock for the fridge door"
+    }
+   ],
+   "alternatives": [
+    "timers-in-the-steps",
+    "cooking-time-by-weight",
+    "gantt"
+   ],
+   "states": [
+    "default",
+    "cooking",
+    "running-late",
+    "too-soon",
+    "with-dessert",
+    "nothing-chosen"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/storefront/recipe-pages/all-ready-at-the-same-time.html",
+   "preview": "web/storefront/recipe-pages/previews/all-ready-at-the-same-time.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/storefront/recipe-pages/previews/all-ready-at-the-same-time-phone.jpg"
+  },
+  {
    "origin": "sourced",
    "id": "timers-in-the-steps",
    "name": "Steps with amounts and timers in the text",
@@ -827,6 +988,10 @@
     "health"
    ],
    "linkedFrom": [
+    {
+     "ref": "recipe-pages/all-ready-at-the-same-time",
+     "as": "alternative"
+    },
     {
      "ref": "recipe-pages/cooking-time-by-weight",
      "as": "alternative"
@@ -953,7 +1118,12 @@
     "content",
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "recipe-pages/all-ready-at-the-same-time",
+     "as": "alternative"
+    }
+   ],
    "path": "web/storefront/recipe-pages/cooking-time-by-weight.html",
    "preview": "web/storefront/recipe-pages/previews/cooking-time-by-weight.jpg",
    "previewSize": [

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bill of lading: main and house papers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page :is(h1, h2, h3, p, ul, dl, dd) { margin: 0; } [hidden] { display: none !important; }
+  .top { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-6); align-items: end; justify-content: space-between; } .top > div:first-child { flex: 1 1 380px; min-width: 0; } .top h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; text-wrap: balance; } .top h1:focus { outline: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: var(--sp-8) var(--sp-10); align-items: start; } .two > * { min-width: 0; } .left { display: grid; gap: var(--sp-6); }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); } 
+  .grid { width: 100%; border-collapse: collapse; background: var(--surface); } .grid :is(th, td) { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; vertical-align: middle; } .grid thead th { font-size: var(--fs-13); color: var(--text-muted); } .grid .is-num { text-align: right; width: 104px; font-variant-numeric: tabular-nums; } .grid td.is-num .ui-input { text-align: right; width: 100%; min-width: 0; } .grid .nm button { display: grid; width: 100%; padding: 6px 8px; margin: 0 -8px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .grid .nm button:hover { background: var(--wash-1); } .grid .nm button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .grid .nm small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .grid .nm b { font-weight: 500; } .grid tr.is-on { background: var(--wash-accent); } .grid .sum :is(th, td) { border-top: 2px solid var(--text); font-weight: 600; } .grid .sum td.is-num, .grid .dif td.is-num { padding-right: 19px; } .grid .dif :is(th, td) { font-weight: 600; } .grid .bad { color: var(--bad); } .grid .good { color: var(--good); }
+  .see { position: sticky; top: var(--sp-6); display: grid; gap: var(--sp-3); } .bl { padding: var(--sp-5); display: grid; gap: 0; font-size: var(--fs-13); line-height: 18px; max-width: none; } .bl header { display: flex; justify-content: space-between; gap: var(--sp-3); padding-bottom: var(--sp-3); } .bl h3 { font-size: var(--fs-16); line-height: 22px; } .bl .bx { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: solid var(--text); border-width: 1px 0 0 1px; } .bl .bx > div { border: solid var(--text); border-width: 0 1px 1px 0; padding: 6px 8px 8px; min-width: 0; overflow-wrap: anywhere; } .bl .bx small { display: block; font-size: var(--fs-12); color: var(--text-muted); } .bl .wide { grid-column: 1 / -1; } .bl .tot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .bl .void { font-weight: 600; }
+  @media (max-width: 1000px) { .two { grid-template-columns: minmax(0, 1fr); } .see { position: static; } }
+  @media (max-width: 640px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .top .ui-btn { width: 100%; } .grid thead { display: none; } .grid, .grid :is(tbody, tfoot) { display: block; } .grid tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 10px 8px; border-bottom: 1px solid var(--line-press); } .grid :is(th, td) { border: 0 !important; padding: 2px 4px; } .grid .is-num { width: auto; } .grid :is(th, .nm) { grid-column: 1 / -1; } .grid .nm button { margin: 0 -4px; padding: 6px 4px; } .grid td.is-num::before { content: attr(data-l); display: block; font-size: var(--fs-12); font-weight: 400; color: var(--text-muted); text-align: right; } .grid .sum td.is-num, .grid .dif td.is-num { padding-right: 4px; } .grid .sum { border-top: 2px solid var(--text); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="top"><div><p class="ui-muted">Container HFLU 440217 3, shared by <span id="hn">4</span> customers</p><h1 id="h" tabindex="-1"></h1></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="issue"></button></header>
+  <div class="ui-alert" id="say"></div>
+  <div class="two"><div class="left">
+    <section class="ui-stack"><div class="ui-heading"><h2>One paper for each customer</h2><button class="ui-btn ui-btn--sm" type="button" id="add"><i data-ui-icon="plus sm"></i>Add customer</button></div>
+      <table class="grid"><thead><tr><th scope="col">Customer and goods</th><th scope="col" class="is-num">Cartons</th><th scope="col" class="is-num">Weight, kg</th><th scope="col" class="is-num">Volume, m³</th></tr></thead><tbody id="rows"></tbody><tfoot id="foot"></tfoot></table></section>
+    <section class="ui-stack"><div class="ui-heading"><h2 id="fN">For all 5 papers</h2><span class="ui-small ui-muted">Typed once</span></div><div class="facts" id="facts"></div></section></div>
+    <aside class="see"><div class="ui-spread"><h2 class="ui-small ui-strong" id="pT"></h2><button class="ui-btn ui-btn--sm" type="button" id="mainBtn">Show the main paper</button></div><article class="ui-paper bl" id="paper" aria-live="off"></article></aside></div>
+</main>
+<script>
+/* A forwarder fills one container for 4 customers. The shipping line writes one paper for the container (main, or master), the forwarder one for each customer (house). Together they must say the same. */
+const $ = (id) => document.getElementById(id), S = ui.state, esc = ui.escape, num = (n, d = 0) => n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+const FACTS = [['ship', 'Ship', 'Orrin Star'], ['sails', 'Sails', 'Sun 3 Jan 2027'], ['from', 'Loaded at', 'Ningbo'], ['to', 'Unloaded at', 'Melbourne'], ['box', 'Container', 'HFLU 440217 3'], ['seal', 'Seal', 'CN 883 012']], F = Object.fromEntries(FACTS.map(([k, , v]) => [k, v]));
+const H = [['Harrow Supply', 'Desk frames, flat packed', 184, 6120, 21.4, 'Ningbo Aoda Metalwork'], ['Pell and Rowe Interiors', 'Office chairs, boxed', 96, 2380, 18.2, 'Yuyao Seating Works'], ['Bellbird Primary School', 'Shelving, flat packed', 60, 1910, 7.6, 'Cixi Shelving Factory'], ['Okafor and Daughters', 'Lamp parts', 68, 940, 5.3, 'Ningbo Lanting Lighting']].map(([who, goods, a, b, c, from], i) => ({ no: `HB-20714-${i + 1}`, who, goods, v: [a, b, c], from }));
+const MAIN = [412, 11350, 52.5], L = ['Cartons', 'Weight, kg', 'Volume, m³'], U = ['cartons', 'kg', 'm³'], D = [0, 0, 1];
+let sel = S === 'house-paper' ? 1 : -1, issued = false; if (['adds-up', 'issued'].includes(S)) H[3].v[0] = 72;
+const sums = () => MAIN.map((_, i) => +H.reduce((a, h) => a + (h.v[i] || 0), 0).toFixed(1)), diff = () => sums().map((s, i) => +(s - MAIN[i]).toFixed(1)), okAll = () => diff().every((d) => !d) && H.every((h) => h.who && h.v.every((x) => x > 0));
+function paper() {
+  const h = H[sel], main = !h, v = main ? MAIN : h.v; $('pT').textContent = main ? 'Main paper, from the shipping line' : `House paper for ${h.who || 'the new customer'}`; $('mainBtn').hidden = main;
+  const X = (l, t, c = '') => `<div class="${c}"><small>${l}</small>${t}</div>`;
+  $('paper').innerHTML = `<header><h3>Bill of lading</h3><span><b>${main ? 'TSQU 7714 0382' : h.no}</b><br>${issued ? 'Original' : '<span class="void">Draft</span>'}</span></header><div class="bx">${X('Sender', main ? 'Northfield Forwarding, Ningbo office' : esc(h.from || 'Not given yet'))}${X('Receiver', main ? 'Northfield Forwarding, Melbourne' : esc(h.who || 'Not given yet'))}${X('Ship', esc(F.ship))}${X('Sails', esc(F.sails))}${X('Loaded at', esc(F.from))}${X('Unloaded at', esc(F.to))}${X('Container', esc(F.box))}${X('Seal', esc(F.seal))}${X('Goods', main ? `${H.length} lots, see house papers ${H[0].no} to ${H.length}` : `${esc(h.goods || 'Not given yet')}<br>Part of a shared container, main paper TSQU 7714 0382`, 'wide')}<div class="wide tot">${v.map((n, i) => `<span><small>${L[i]}</small><b class="ui-num">${num(n || 0, D[i])}</b></span>`).join('')}</div></div>`;
+}
+function foot() {
+  const s = sums(), d = diff(), ok = okAll(), bad = d.map((x, i) => (x ? `${num(Math.abs(x), D[i])} ${U[i]} too ${x < 0 ? 'few' : 'many'}` : '')).filter(Boolean).join(', ').replace(/kg too few/, 'kg too little').replace(/kg too many/, 'kg too much').replace(/m³ too few/, 'm³ too little').replace(/m³ too many/, 'm³ too much');
+  $('hn').textContent = H.length; $('fN').textContent = `For all ${H.length + 1} papers`; $('foot').innerHTML = `<tr class="sum"><th scope="row">All customers</th>${s.map((x, i) => `<td class="is-num" data-l="${L[i]}">${num(x, D[i])}</td>`).join('')}</tr><tr><th scope="row" class="nm"><button type="button" data-p="-1"><b>Main paper</b><small>What the shipping line has</small></button></th>${MAIN.map((x, i) => `<td class="is-num" data-l="${L[i]}" style="padding-right:19px">${num(x, D[i])}</td>`).join('')}</tr><tr class="dif"><th scope="row">Difference</th>${d.map((x, i) => `<td class="is-num ${x ? 'bad' : ''}" data-l="${L[i]}">${x ? `${x > 0 ? '+' : '−'}${num(Math.abs(x), D[i])}` : '0'}</td>`).join('')}</tr>`;
+  $('h').textContent = issued ? `${H.length + 1} papers are issued` : ok ? 'The papers add up' : bad ? 'The papers do not add up' : 'A paper is not complete';
+  const A = $('say'); A.className = `ui-alert ui-alert--${issued || ok ? 'good' : 'bad'}`; A.innerHTML = `${ui.icon(issued || ok ? 'check-circle' : 'alert')}<div class="ui-alert__body"><p class="ui-alert__title">${issued ? `Sent to the shipping line and to ${H.length} customers` : ok ? `${H.length} house papers and the main paper say the same` : bad ? `House papers have ${bad}` : 'Every customer needs a name, cartons, weight and volume'}</p><p>${issued ? 'A change now needs a corrected paper, and the first one back.' : ok ? 'You can issue them together.' : 'Customs in Melbourne would hold the container. Correct a customer, or ask the line to change the main paper.'}</p></div>${!issued && !ok && bad ? '<button class="ui-btn ui-btn--sm" type="button" id="mail">Ask the line</button>' : ''}`;
+  const B = $('issue'); B.textContent = issued ? 'Correct a paper' : `Issue ${H.length + 1} papers`; B.classList.toggle('ui-btn--primary', !issued); B.setAttribute('aria-disabled', String(!issued && !ok));
+}
+function rows() {
+  $('rows').innerHTML = H.map((h, r) => `<tr class="${r === sel ? 'is-on' : ''}"><td class="nm">${h.fresh ? `<input class="ui-input" data-r="${r}" data-f="who" value="${esc(h.who)}" aria-label="Customer" placeholder="Customer">` : `<button type="button" data-p="${r}" aria-pressed="${r === sel}"><b>${esc(h.who)}</b><small>${esc(h.goods)}, ${h.no}</small></button>`}</td>${h.v.map((n, i) => `<td class="is-num" data-l="${L[i]}"><input class="ui-input ui-input--num" inputmode="decimal" data-r="${r}" data-i="${i}" value="${n ? num(n, D[i]) : ''}" aria-label="${L[i]}, ${esc(h.who || 'new customer')}" ${issued ? 'readonly' : ''}></td>`).join('')}</tr>`).join('');
+}
+const mark = () => $('rows').querySelectorAll('tr').forEach((t, i) => { t.classList.toggle('is-on', i === sel); t.querySelector('[data-p]')?.setAttribute('aria-pressed', String(i === sel)); });
+$('facts').innerHTML = FACTS.map(([k, t, v]) => `<div class="ui-field"><label class="ui-label" for="f-${k}">${t}</label><input class="ui-input" id="f-${k}" data-k="${k}" value="${esc(v)}"></div>`).join('');
+document.addEventListener('input', (e) => { const d = e.target.dataset; if (d.k) { F[d.k] = e.target.value; paper(); } else if (d.f) { H[d.r].who = e.target.value; foot(); paper(); } else if (d.i) { H[d.r].v[d.i] = +e.target.value.replace(/[^\d.]/g, '') || 0; foot(); paper(); } });
+document.addEventListener('change', (e) => { const d = e.target.dataset; if (d.i && H[d.r].v[d.i]) ui.write(e.target, num(H[d.r].v[d.i], D[d.i])); if (d.i) ui.say($('h').textContent); });
+document.addEventListener('focusin', (e) => { const d = e.target.dataset; if (d.r && +d.r !== sel) { sel = +d.r; mark(); paper(); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.p) { sel = +b.dataset.p; mark(); paper(); if (innerWidth <= 1000) document.querySelector('.see').scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  if (b.id === 'mainBtn') { sel = -1; mark(); paper(); } if (b.id === 'mail') ui.toast(`The line is asked to write ${sums().map((x, i) => `${num(x, D[i])} ${U[i]}`).join(', ')}`);
+  if (b.id === 'add') { if (issued) return ui.toast('These papers are issued. Correct a paper first'); H.push({ no: `HB-20714-${H.length + 1}`, who: '', goods: '', from: '', v: [0, 0, 0], fresh: true }); sel = H.length - 1; rows(); foot(); paper(); $('rows').querySelector(`[data-r="${sel}"]`).focus(); ui.toast('A paper is added', { action: 'Undo', onAction() { H.pop(); sel = -1; rows(); foot(); paper(); $('add').focus(); } }); }
+  if (b.id === 'issue') { if (issued) { issued = false; rows(); lock(); foot(); paper(); $('rows').querySelector('input').focus(); ui.toast('Change what is wrong, then issue again'); } else if (!okAll()) { const i = Math.max(0, diff().findIndex((x) => x)); ui.toast(`${$('h').textContent}. Look at ${L[i].toLowerCase()}`, { kind: 'bad' }); const f = $('rows').querySelector(`[data-i="${i}"]`); f.focus(); f.select(); } else { issued = true; rows(); lock(); foot(); paper(); $('h').focus({ preventScroll: true }); scrollTo(0, 0); } } });
+const lock = () => $('facts').querySelectorAll('input').forEach((i) => { i.readOnly = issued; });
+if (S === 'issued') issued = true; rows(); lock(); foot(); paper();
+</script>
+</body>
+</html>

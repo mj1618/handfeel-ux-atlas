@@ -3,7 +3,7 @@
 
 Only the sum in dispute is held. Both add proof by a day, may make one offer, then someone neutral decides.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Deposits held or watched over by an office that decides when landlord and tenant do not agree.

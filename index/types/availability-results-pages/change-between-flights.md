@@ -77,11 +77,11 @@ The price stands beside the times, the change under them. The box takes the full
 ## The same job elsewhere
 
 - phone: The same box between two flights, full width.
-- watch: On the day: minutes until the gate closes and the next terminal. See [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight or car is now, whether it is late, and what to do next.
+- watch: On the day: minutes until the gate closes and the next terminal. See [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight, car or ship is now, whether it is late, and what to do next.
 - car: Not while driving.
 
 ## Also consider
 
 - [Results list with Best, Cheapest, Fastest](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/results-list-with-best-cheapest-fastest.md): Three tiles name the best, cheapest and fastest; press one to reorder the list.
 - [Timeline of departures](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-results-pages/timeline-of-departures.md): Each journey is a bar on the hours of the day; a line marks when you must be there.
-- [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight or car is now, whether it is late, and what to do next.
+- [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight, car or ship is now, whether it is late, and what to do next.

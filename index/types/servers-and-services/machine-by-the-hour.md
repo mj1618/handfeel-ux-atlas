@@ -3,7 +3,7 @@
 
 Choose the kind of machine and the hours. See the most it can cost and when it stops by itself.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Graphics cards and large machines for training, video, exports and tests
@@ -86,3 +86,4 @@ Cost, end and button stay in a bar at the bottom. While it runs, the time left i
 - [Ready-made sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/ready-made-server.md): Choose what the server will run, such as a website or a shop. Size and software follow.
 - Alternative to [Put to sleep and wake up](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/put-to-sleep-and-wake.md): Awake and asleep side by side: what each costs and what stops. Then choose when it wakes up.
 - Alternative to [Machine size picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/cloud-workspaces/machine-size-picker.md) in Cloud workspaces and remote machines: Four sizes with price, each with a bar that shows how full your own work would make it.
+- Alternative to [Autoscaling limits on the real load](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/grows-with-the-load.md): Drag a lowest and a highest number over last week’s load. See what would have run and what it costs.

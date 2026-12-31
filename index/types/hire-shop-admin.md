@@ -4,7 +4,7 @@
 Rent things out and know what is out, with whom, until when, and what is ready to go again.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: rental reservations, rental management, rental fleet admin, equipment rental software, tool hire, hire bookings admin, hire items admin, rental inventory, pickup and return, check in and check out, rental calendar, turnaround, car hire handover, vehicle handover, rental car check-out, rental pick-up inspection, car rental counter, hand over the keys, vehicle condition report, rental agreement signature, self-service car pick-up.
+10 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: rental reservations, rental management, rental fleet admin, equipment rental software, tool hire, hire bookings admin, hire items admin, rental inventory, pickup and return, check in and check out, rental calendar, turnaround, car hire handover, vehicle handover, rental car check-out, rental pick-up inspection, car rental counter, hand over the keys, vehicle condition report, rental agreement signature, self-service car pick-up, auto-extend rental, rolling rental, open-ended rental, long-term hire renewal, post-rental charges, excess mileage charge, late return fee, fuel charge, hire extras, rental add-ons, damage waiver, rental insurance settings, collision cover.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you hold deposits or charge for damage: **Return check with deposit** (`return-check`). The amount follows from four answers, and the customer can watch.
 - If several people clean, check and repair: **Turnaround board from return to ready** (`ready-again-board`). The next booking decides what is done first.
 - If you hand over a car or a machine, and damage or fuel is settled at the return: **Hand over a hire car** (`hand-over-a-hire-car`). Marks, fuel and km are agreed and signed before the key leaves the shop.
+- If km, fuel, late hours or damage are charged after the return: **Extra charges after return** (`charges-after-the-return`). Each sum stands beside its two pictures, and the customer can answer before the money is taken.
+- If customers keep things for weeks and nobody knows until when: **Auto-extending rental** (`goes-on-until-returned`). Hire, contract page and payment renew together, and only a problem needs a person.
+- If you earn on delivery, child seats or damage cover: **Rental extras and damage cover setup** (`extras-and-cover-to-sell`). One place sets price, items and what the customer still pays, and shows the booking beside it.
 
 ## Compare
 
@@ -27,7 +30,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Pick-ups and returns by day | Who comes next? | Counter staff | One day | Very good | Low |
 | Hand over a hire car | Is everything agreed and signed? | Counter staff, or the driver | One car | Very good, one step each | High: car drawings, signature |
 | Return check with deposit | How much goes back? | Counter staff | One item | Very good | Medium |
+| Extra charges after return | What is still to pay? | Office, then the customer | One finished hire | Good, one charge each | Medium: sums, customer page |
 | Turnaround board from return to ready | What do I clean first? | Workshop | Items in the shop | Good, one column | Medium |
+| Auto-extending rental | What renews next? | Office | Hires without an end | Good, list then hire | High: payments, retries, clashes |
+| Rental extras and damage cover setup | What do we sell on top? | Owner, now and then | Extras and covers | Good, two views | Medium: live preview |
 
 ## Options
 
@@ -61,10 +67,25 @@ Driver, damage, fuel, signature, key. The key stays locked until everything befo
 Four yes-or-no checks. The deposit to give back and where the item goes follow from them. Best for: Items that come back dirty, broken or late, and shops that hold a deposit. Avoid when: Cheap things without a deposit: one press on Take back is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/return-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/return-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/return-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/return-check.html)
 
-### 7. Turnaround board from return to ready (`ready-again-board`)
+### 7. Extra charges after return (`charges-after-the-return`)
+
+Km, fuel, late hours and damage, each with a picture from before and after. The customer answers first. Best for: Cars, vans and machines with a deposit, where something is often left to pay and customers ask why. Avoid when: The check at the counter settles everything while the customer stands there. The return check is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/charges-after-the-return.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/charges-after-the-return.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/charges-after-the-return-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/charges-after-the-return.html)
+
+### 8. Turnaround board from return to ready (`ready-again-board`)
 
 To clean, to check, in repair, ready: each item moves on, the one needed first on top. Best for: Workshops where several people clean, check and repair between hires. Avoid when: One person does it all while the customer waits.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/ready-again-board.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/ready-again-board.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/ready-again-board-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/ready-again-board.html)
+
+### 9. Auto-extending rental (`goes-on-until-returned`)
+
+No end date: hire, contract and payment renew every day, week or month until it is back. Best for: Builders, long-term car hire and anybody who says "I bring it back when I am done". Avoid when: Things that are booked up weeks ahead. A fixed end date protects the next customer.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/goes-on-until-returned.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/goes-on-until-returned.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/goes-on-until-returned-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/goes-on-until-returned.html)
+
+### 10. Rental extras and damage cover setup (`extras-and-cover-to-sell`)
+
+Set price, items and what the customer pays after damage, and see it in the booking beside it. Best for: Hire firms that sell delivery, child seats, supplies or damage cover on top, at the counter and online. Avoid when: One or two extras that never change. A price field on the item does the job.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/extras-and-cover-to-sell.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/extras-and-cover-to-sell.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/previews/extras-and-cover-to-sell-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/hire-shop-admin/extras-and-cover-to-sell.html)
 
 ## Pitfalls
 
@@ -78,9 +99,12 @@ To clean, to check, in repair, ready: each item moves on, the one needed first o
 - Asking about damage without showing what was there before.
 - A timeline in which bars can only be moved with a mouse.
 - Giving out the key before the signature. The damage list is then only a claim.
+- Taking money after the return without telling the customer first. That is how a chargeback starts.
+- A hire that renews itself over the booking of somebody else.
+- Cover that does not say what the customer still pays, or what it leaves out.
 
 ## Often used with it
 
-[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Customer equipment and service agreements](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-service-plans.md), [Bookings list for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Damage diagrams](https://mj1618.github.io/handfeel-ux-atlas/index/types/damage-diagrams.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Second-hand and one-of-a-kind stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/second-hand-shop-stock.md)
+[Appointment booking pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen.md), [Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Admin panels and customer accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels.md), [Court and equipment booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking.md), [Stock and receiving](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md), [Customer equipment and service agreements](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-service-plans.md), [Bookings list for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Inspections and safety checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections.md), [Damage diagrams](https://mj1618.github.io/handfeel-ux-atlas/index/types/damage-diagrams.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Booking payment, extras and rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-extras.md), [Payment disputes and chargebacks](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes.md), [Second-hand and one-of-a-kind stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/second-hand-shop-stock.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=hire-shop-admin. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin.json

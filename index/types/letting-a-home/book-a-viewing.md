@@ -3,7 +3,7 @@
 
 Renters choose a free time under the home, leave name and mobile, and confirm on the day.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any home that is advertised and can be shown at set times.

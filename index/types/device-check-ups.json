@@ -3,8 +3,8 @@
  "name": "Check a slow or faulty device",
  "section": "settings",
  "usefulness": 21,
- "job": "Find out why a computer or phone is slow or does not work right, and stop what causes it.",
- "summary": "Hardware tests all at once or by hand, startup apps with their seconds, a notice, and one app’s own page.",
+ "job": "Find out why a computer or phone is slow, empty too soon or not working right, and stop what causes it.",
+ "summary": "Hardware tests all at once or by hand, startup apps, a notice, one app’s page, and what used the battery.",
  "aka": [
   "hardware diagnostics",
   "device diagnostics",
@@ -21,7 +21,14 @@
   "app info",
   "app details page",
   "force stop",
-  "clear cache"
+  "clear cache",
+  "battery usage",
+  "battery level chart",
+  "battery history chart",
+  "battery usage graph",
+  "what is draining my battery",
+  "battery drain",
+  "power usage by app"
  ],
  "tags": [
   "diagnostics",
@@ -58,6 +65,11 @@
    "if": "You make the system and want the list to stay short",
    "use": "new-startup-app-notice",
    "because": "Asks when an app adds itself, before anything gets slow."
+  },
+  {
+   "if": "The battery is empty too early, and nobody knows why",
+   "use": "what-used-the-battery",
+   "because": "The line leads to the hour, the hour to the app, and the app can be stopped there."
   }
  ],
  "compare": {
@@ -109,6 +121,14 @@
     "5 seconds",
     "Yes, for one app",
     "Low"
+   ],
+   "what-used-the-battery": [
+    "Where did the charge go?",
+    "You press an hour",
+    "The app that used it",
+    "Under a minute",
+    "Yes, stops an app",
+    "High: records all day"
    ]
   }
  },
@@ -129,7 +149,8 @@
   "Force stop sounds like a cure. Say that the app opens again, and what is lost",
   "Clear temporary files and Delete all data stand side by side and look the same",
   "A test says “passed” for a part it cannot judge, such as the picture of the camera",
-  "A switch is locked by the company and does not say so"
+  "A switch is locked by the company and does not say so",
+  "A battery chart without a way from the fall to the app. People see that it fell at two, and nothing else."
  ],
  "usedIn": [
   "settings-pages"
@@ -138,7 +159,8 @@
   "about-and-version",
   "storage-and-backups",
   "remote-device-management",
-  "repair-bookings"
+  "repair-bookings",
+  "home-energy"
  ],
  "sources": [
   {
@@ -178,6 +200,22 @@
    "url": "https://docs.zebra.com/us/en/mobile-computers/handheld/tc7-series/tc72-tc77-product-reference-guide/application-deployment/managing-apps/app-details.html",
    "publisher": "Zebra",
    "howUsed": "The rows of the Android page: force stop, uninstall, notifications, permissions, storage, data, battery.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Understand your iPhone battery usage and health",
+   "url": "https://support.apple.com/en-au/guide/iphone/iphd453d043a/ios",
+   "publisher": "Apple",
+   "howUsed": "Use per day, compared with normal, and the share of each app and system activity. Basis for the list.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Manage background activity for apps in Windows",
+   "url": "https://support.microsoft.com/en-us/topic/4f32dffe-b97c-40e8-a790-3ca10373a1ef",
+   "publisher": "Microsoft",
+   "howUsed": "Battery usage per app, with the way to stop its background activity.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -292,6 +330,126 @@
    "previewPhone": "web/settings/device-check-ups/previews/startup-apps-phone.jpg"
   },
   {
+   "id": "what-used-the-battery",
+   "name": "Battery level through the day, and what used it",
+   "usefulness": 34,
+   "idea": "A line of the charge over the day. Press the hour it fell fast to see which apps used it.",
+   "bestFor": "Phones, laptops and tablets, and anything else with a battery and more than one consumer",
+   "avoidWhen": "The battery itself is worn out: test the parts instead.",
+   "tradeoffs": {
+    "gains": [
+     "Leads from “it was empty at four” to the app",
+     "Stops the app where you find it",
+     "Also shows charging, so a gap is no riddle"
+    ],
+    "costs": [
+     "Needs records of the whole day",
+     "The share of an app is an estimate"
+    ]
+   },
+   "seenIn": [
+    "iPhone Settings",
+    "Windows Settings"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Small title “Battery, today”",
+     "The answer large: “44% left. It fell fastest from 2 to 3 pm”",
+     "One sentence: how much went in that hour, which app, and how long the rest lasts",
+     "Line of the level from 0 to 100%, charging in green with a bolt",
+     "Under it bars for what each hour used, on the same columns, with the hours below",
+     "List for the chosen hour: app, minutes on screen and in the background, bar, percent of the battery, Stop",
+     "“Show the whole day” beside the title of the list"
+    ],
+    "flow": [
+     "The hour with the fastest fall is chosen already",
+     "Press another hour: the list changes with it",
+     "Press Stop beside the app. The title now says how long the charge lasts",
+     "Undo or “Open” takes it back"
+    ],
+    "behaviour": [
+     "One press area per hour covers line and bars, so narrow bars need no aiming",
+     "Pressing the chosen hour again shows the whole day",
+     "Percent always means percent of the full battery, in the hour as in the day, so the numbers add up",
+     "Sorted by use; “Everything else” is last",
+     "Screen and apps kept on by the company have no Stop, and say why",
+     "Nothing is called fastest when no hour used more than 12%: the title says that it lasts",
+     "Under two hours of records there is no chart"
+    ],
+    "states": [
+     "Default: the worst hour",
+     "Whole day",
+     "Charging hour: from 77 to 95%, no apps",
+     "App stopped: lasts longer",
+     "Steady day: no culprit is named",
+     "Too early: not enough records"
+    ],
+    "keyboard": [
+     "Tab to the hours, left and right move and choose",
+     "Tab to the list, Enter stops the app"
+    ],
+    "phone": "The same order. Only every second hour is written, and the chosen one always. The bar of an app goes under its name.",
+    "a11y": [
+     "Each hour is a button: “2 to 3 pm: 31% used, 54% left”",
+     "Charging has a bolt and a word, not only green",
+     "The title of the list is read out after a press"
+    ],
+    "copy": [
+     "“4 min on screen, 56 min in the background”: this explains it best",
+     "“Everything else, each under 1%”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Settings, Battery: the same chart, today or the last days"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Level now and until when, no list"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "Range lost to heating, driving style and speed"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "A table of the processes by power"
+    }
+   ],
+   "alternatives": [
+    "test-all-parts",
+    "app-details",
+    "home-energy"
+   ],
+   "states": [
+    "default",
+    "whole-day",
+    "charging-hour",
+    "app-stopped",
+    "steady",
+    "too-early"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/settings/device-check-ups/what-used-the-battery.html",
+   "preview": "web/settings/device-check-ups/previews/what-used-the-battery.jpg",
+   "previewSize": [
+    808,
+    783
+   ],
+   "previewPhone": "web/settings/device-check-ups/previews/what-used-the-battery-phone.jpg"
+  },
+  {
    "id": "test-all-parts",
    "name": "Hardware test, all parts at once",
    "usefulness": 33,
@@ -392,7 +550,16 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "device-check-ups/what-used-the-battery",
+     "as": "alternative"
+    },
+    {
+     "ref": "car-repair-workshops/fault-codes-read-out",
+     "as": "alternative"
+    }
+   ],
    "path": "web/settings/device-check-ups/test-all-parts.html",
    "preview": "web/settings/device-check-ups/previews/test-all-parts.jpg",
    "previewSize": [
@@ -505,6 +672,10 @@
     "any"
    ],
    "linkedFrom": [
+    {
+     "ref": "device-check-ups/what-used-the-battery",
+     "as": "alternative"
+    },
     {
      "ref": "device-check-ups/new-startup-app-notice",
      "as": "alternative"

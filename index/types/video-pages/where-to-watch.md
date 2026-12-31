@@ -3,7 +3,7 @@
 
 Services sorted into in your plan, free, rent and buy, with prices. The ones you pay for come first.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Film guides, magazines, search pages and libraries that do not play the film themselves. Podcasts too.

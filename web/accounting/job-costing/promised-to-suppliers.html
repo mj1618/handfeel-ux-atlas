@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money promised to suppliers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; } .bad { color: var(--bad); font-weight: var(--fw-medium); } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.page { max-width: 1240px; margin-inline: auto; } .answer p { margin-top: 4px; }
+.rep :is(td, th) { height: 52px; } .rep thead th { height: 40px; } .rep .main { cursor: pointer; } .rep tfoot :is(td, th) { font-weight: var(--fw-strong); border-top: 1px solid var(--line-press); border-bottom: 0; } .rep .to { font-weight: var(--fw-strong); }
+.fold { display: grid; grid-template-columns: 16px minmax(0, 1fr); align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-sm); } .fold .ui-icon { color: var(--text-muted); transition: rotate var(--dur-1); } .fold[aria-expanded="true"] .ui-icon { rotate: 90deg; } .fold small { white-space: normal; }
+.meter { display: block; width: 120px; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; } .meter i { display: block; height: 100%; background: var(--text-muted); } .meter .over { background: var(--bad); } .rep .m { width: 140px; }
+.rep .more > td { height: auto; padding: 4px 12px 24px 36px; } .rep tbody tr.more:hover { background: none; } .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); } .in h3 { font-size: var(--fs-13); font-weight: var(--fw-strong); margin-bottom: 4px; } .in li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); } .in ul { padding: 0; list-style: none; } .in li span:first-child { color: var(--text-muted); }
+.add { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .add .ui-control { width: 150px; } .note { margin-top: 8px; font-size: var(--fs-13); color: var(--text-muted); } .of { display: none; }
+@media (max-width: 860px) { .rep, .rep :is(tbody, tfoot) { display: block; } .rep thead { display: none; } .rep .main, .rep tfoot tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: center; align-content: start; height: auto; } .rep .main > *, .rep tfoot tr > *, .rep tbody tr.main:has(.ui-two) > * { height: auto; padding: 0; border: 0 !important; } .rep .c { display: none; } .rep .of { display: block; grid-column: 1 / -1; padding-left: 24px !important; color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); } .rep tfoot .of { padding-left: 0 !important; }
+.rep .more { display: block; } .rep .more[hidden] { display: none; } .rep .more > td { display: block; padding: 8px 0 24px; } .in { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .fold { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#top">Jobs</a></li><li><a href="#top">Okafor kitchen and bathroom</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1 id="top">Orders and subcontracts</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="new"><i data-ui-icon="plus"></i>New order</button></div><p class="ui-pagehead__lead">Up to 28 December, without GST</p></header>
+  <div id="has" class="ui-stack ui-stack--lg">
+    <div class="answer" aria-live="polite"><p class="big" id="answer"></p><p class="ui-muted" id="why"></p></div>
+    <span class="ui-segment" role="group" aria-label="Show" id="seg" style="justify-self:start;align-self:start"><button type="button" data-value="open" aria-pressed="true">Open</button><button type="button" data-value="done" aria-pressed="false">Finished</button><button type="button" data-value="all" aria-pressed="false">All</button></span>
+    <table class="ui-table rep" aria-label="Orders and subcontracts"><thead><tr><th>Supplier</th><th class="is-num">Agreed</th><th class="is-num">Changes</th><th class="is-num">Agreed now</th><th class="is-num">Billed</th><th class="m"><span class="ui-sr">Share billed</span></th><th class="is-num">Still to come</th></tr></thead><tbody id="rows"></tbody><tfoot id="foot"></tfoot></table>
+  </div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="files"></i><h3>Nothing is promised on this job yet</h3><p>Write an order before a supplier starts. From then on you see here what is still to be billed.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="new2">New order</button></div></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), m = (n) => ui.money(n, ''), w = (n) => ui.money(Math.round(n)).replace(/\.00$/, ''), sum = (a, f) => a.reduce((t, x) => t + f(x), 0), R = (n) => Math.round(n * 100) / 100;
+/* The same renovation as in the cost report: what is still to come here is its column "Committed". */
+const O = [
+  { id: 'mar', first: '12 Nov', who: 'Marlow Joinery', what: 'Cabinets', no: 'SC-118, subcontract', at: 13600, ch: [['27 Nov', 'Soft-close drawers', 600]], b: [['18 Nov', 'Half in advance', 7100]] },
+  { id: 'tra', first: '1 Dec', who: 'Tran Tiling', what: 'Wall and floor tiles, laid', no: 'SC-127, subcontract', at: 3900, ch: [['11 Dec', 'Smaller niche in the shower', -242]], b: [] },
+  { id: 'lum', first: '20 Nov', who: 'Lumen Electrical', what: 'Switchboard, lights and fan', no: 'SC-124, subcontract', at: 4100, ch: [['30 Nov', 'Stronger bathroom fan', 280]], b: [['2 Dec', 'New switchboard', 1480]] },
+  { id: 'bat', first: '4 Dec', who: 'Bathline', what: 'Taps, basin and shower', no: 'PO-121, order', at: 1480, ch: [], b: [] },
+  { id: 'rei', first: '16 Nov', who: 'Reid Plumbing', what: 'First fix', no: 'SC-115, subcontract', at: 2660, ch: [], b: [['3 Dec', 'First fix, 28 hours', 2660], ['8 Dec', 'Burst pipe behind the shower', 1650]] },
+  { id: 'col', who: 'Colour and Coat', what: 'Walls and ceilings', no: 'SC-131, not sent yet', at: 1804, ch: [], b: [], draft: true },
+  { id: 'fai', first: '18 Nov', who: 'Fairfield Timber', what: 'Timber and plasterboard', no: 'PO-112, order', at: 1252, ch: [], b: [['24 Nov', 'All delivered', 1252]] },
+  { id: 'dry', first: '2 Dec', who: 'Dryline', what: 'Waterproofing', no: 'PO-119, order', at: 1056, ch: [], b: [['15 Dec', 'Waterproofing', 1056]] },
+  { id: 'nor', first: '10 Nov', who: 'Northside Skips', what: 'Two skip bins', no: 'PO-109, order', at: 764, ch: [], b: [['16 Nov', 'Two skip bins', 764]] }];
+const chg = (o) => sum(o.ch, (c) => c[2]), now = (o) => o.at + chg(o), bil = (o) => sum(o.b, (c) => c[2]), left = (o) => R(now(o) - bil(o)), open_ = (o) => o.draft || left(o) !== 0, real = () => O.filter((o) => !o.draft);
+let show = 'open'; const op = new Set(), signed = (n) => (n ? (n > 0 ? '+' : '') + m(n) : '');
+const end = (o) => (o.draft ? 'Not counted' : left(o) < 0 ? `${w(-left(o))} over` : left(o) ? m(left(o)) : 'Finished');
+const li = (a, neg) => a.map((x) => `<li><span>${x[0]}</span><span>${ui.escape(x[1])}</span><span class="ui-num">${neg ? signed(x[2]) : m(x[2])}</span></li>`).join('');
+function more(o) { return o.draft ? `<p>This order is written but not sent. It counts from the day you send it.</p><div class="acts" style="margin-top:12px"><button class="ui-btn ui-btn--sm" data-do="send">Send to ${o.who}</button></div>` : `<div class="in"><div><h3>What was agreed</h3><ul>${li([[o.first || '', o.what, o.at]])}${li(o.ch, true)}</ul>${left(o) < 0 ? `<p class="note">${w(-left(o))} was billed without an order. Did you agree to it?</p><div class="acts" style="margin-top:8px"><button class="ui-btn ui-btn--sm" data-do="agree">Yes, add it as a change</button><button class="ui-btn ui-btn--sm" data-do="query">Ask ${o.who}</button></div>` : ''}</div>
+  <div><h3>Bills</h3><ul>${li(o.b) || '<li><span></span><span>None yet</span></li>'}</ul><form class="add" data-f novalidate><div class="ui-field"><label class="ui-label" for="b-${o.id}">New bill</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="b-${o.id}" inputmode="decimal" autocomplete="off" aria-describedby="n-${o.id}"></div></div><button class="ui-btn ui-btn--lg">Add bill</button></form><p class="note" id="n-${o.id}" aria-live="polite">${left(o) > 0 ? `${ui.money(left(o))} is still to come` : 'Everything agreed is billed'}</p></div></div>`; }
+function draw(focus) { const L = O.filter((o) => show === 'all' || (show === 'open') === !!open_(o));
+  $('rows').innerHTML = L.map((o) => { const on = op.has(o.id), n = now(o), b = bil(o), bad = left(o) < 0 && !o.draft; return `<tr class="main" data-id="${o.id}"><th scope="row"><button class="fold" aria-expanded="${on}">${ui.icon('chevron-right', 'sm')}<span class="ui-two"><span>${o.who}</span><small>${o.what} · ${o.no}</small></span></button></th><td class="is-num c">${m(o.at)}</td><td class="is-num c">${signed(chg(o))}</td><td class="is-num c">${m(n)}</td><td class="is-num c">${b ? m(b) : ''}</td><td class="c m">${o.draft ? '' : `<span class="meter"><i ${bad ? 'class="over"' : ''} style="width:${Math.min(100, b / n * 100)}%"></i></span>`}</td><td class="is-num ${bad ? 'bad' : o.draft || !left(o) ? 'ui-muted' : 'to'}">${end(o)}</td><td class="of">${o.draft ? `${w(n)} when it is sent` : `${w(b)} of ${w(n)} billed`}</td></tr><tr class="more" data-more="${o.id}" ${on ? '' : 'hidden'}><td colspan="7">${more(o)}</td></tr>`; }).join('') || '<tr><td colspan="7" class="ui-muted">Nothing is finished yet</td></tr>';
+  const A = L.filter((o) => !o.draft), to = sum(A, (o) => Math.max(0, left(o))); $('foot').innerHTML = A.length ? `<tr><th scope="row">Together</th><td class="is-num c">${m(sum(A, (o) => o.at))}</td><td class="is-num c">${signed(sum(A, chg))}</td><td class="is-num c">${m(sum(A, now))}</td><td class="is-num c">${m(sum(A, bil))}</td><td class="c"></td><td class="is-num">${m(to)}</td><td class="of">${w(sum(A, bil))} of ${w(sum(A, now))} billed</td></tr>` : '';
+  const T = sum(real(), (o) => Math.max(0, left(o))), top = [...real()].sort((a, b) => left(b) - left(a))[0], ov = real().filter((o) => left(o) < 0); $('answer').textContent = T ? `${w(T)} is promised and not billed yet` : 'Everything promised has been billed';
+  $('why').textContent = `${T ? `The largest part is ${top.who}, ${w(left(top))}. ` : ''}${ov.length ? `${ov[0].who} billed ${w(-left(ov[0]))} more than agreed.` : 'Nobody billed more than agreed.'}`;
+  if (focus) ($('rows').querySelector(`[data-id="${focus}"] .fold`) || document.querySelector('#seg [aria-pressed="true"]')).focus(); }
+$('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'), r = e.target.closest('tr.main'); if (b) { const id = b.closest('[data-more]').dataset.more, o = O.find((x) => x.id === id), was = -left(o);
+    if (b.dataset.do === 'query') return ui.toast(`A message to ${o.who} opens, with the bill attached`);
+    if (b.dataset.do === 'send') { o.draft = false; o.no = o.no.replace('not sent yet', 'subcontract'); draw(id); return ui.toast(`Sent to ${o.who}. ${w(o.at)} is promised now`, { action: 'Undo', onAction() { o.draft = true; o.no = 'SC-131, not sent yet'; draw(id); } }); }
+    const c = ['28 Dec', o.b.at(-1)[1], was]; o.ch.push(c); draw(id); return ui.toast(`Added as a change of ${w(was)}`, { action: 'Undo', onAction() { o.ch.splice(o.ch.indexOf(c), 1); draw(id); } }); }
+  if (!r) return; const id = r.dataset.id, on = !op.has(id); on ? op.add(id) : op.delete(id); r.querySelector('.fold').setAttribute('aria-expanded', on); $('rows').querySelector(`[data-more="${id}"]`).hidden = !on; });
+const amount = (t) => { const n = Number(t.replace(/[$,\s]/g, '')); return Number.isFinite(n) && n > 0 ? R(n) : 0; };
+const hint = (i) => { const o = O.find((x) => `b-${x.id}` === i.id), n = amount(i.value), p = $(`n-${o.id}`), l = left(o); i.removeAttribute('aria-invalid'); const over = n > Math.max(0, l); p.classList.toggle('bad', over); p.textContent = over ? `${ui.money(n - Math.max(0, l))} more than agreed. Ask before you pay it` : n ? `After it, ${ui.money(l - n)} is still to come` : l > 0 ? `${ui.money(l)} is still to come` : 'Everything agreed is billed'; };
+$('rows').addEventListener('input', (e) => hint(e.target)); $('rows').addEventListener('change', (e) => { const n = amount(e.target.value); if (n) ui.write(e.target, m(n)); });
+$('rows').addEventListener('submit', (e) => { e.preventDefault(); const i = e.target.querySelector('input'), o = O.find((x) => `b-${x.id}` === i.id), n = amount(i.value); if (!n) { i.setAttribute('aria-invalid', 'true'); $(`n-${o.id}`).classList.add('bad'); $(`n-${o.id}`).textContent = 'Write the amount without GST, such as 1,480.00'; return i.focus(); } const b = ['28 Dec', 'New bill', n]; o.b.push(b); if (show === 'open' && !open_(o)) op.delete(o.id); draw(o.id); ui.toast(left(o) ? `Bill added to ${o.who}` : `${o.who} is finished`, { action: 'Undo', onAction() { o.b.splice(o.b.indexOf(b), 1); draw(o.id); } }); });
+$('seg').addEventListener('ui:change', (e) => { show = e.detail.value; draw(); }); $('new').onclick = $('new2').onclick = () => ui.toast('A new order opens with this job filled in');
+document.addEventListener('ui:state', () => { const s = ui.state; op.clear(); show = s === 'finished' ? 'done' : 'open'; $('seg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === show)); if (s === 'order-open') op.add('mar'); if (s === 'billed-too-much') op.add('rei'); if (s === 'not-sent-yet') op.add('col'); $('has').hidden = s === 'no-orders'; $('none').hidden = s !== 'no-orders'; $('new').hidden = s === 'no-orders'; draw(); });
+</script>
+</body>
+</html>

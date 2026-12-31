@@ -4,7 +4,7 @@
 Write music down, read it, tune up, train the ear and practise in time.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: music notation, notation, score editor, sheet music editor, music score editor, note input, note palette, articulation palette, step input, MIDI recording, piano input, guitar tab, tablature, tab editor, chord diagrams, guitar chords, lyrics editor, synced lyrics, LRC editor, karaoke timing, lyrics under notes, metronome, tap tempo, click track, visual beat, practice loop, slow down, guitar tuner, tuner, instrument tuner, pitch tuner, chromatic tuner, note finder, strobe tuner, guitar chord diagram, chord library, chord finder, fretboard box, chord chart, left-handed chords, ear training, ear training quiz, ear training drill, name the note, interval training, aural training, pitch recognition.
+12 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: music notation, notation, score editor, sheet music editor, music score editor, note input, note palette, articulation palette, step input, MIDI recording, piano input, guitar tab, tablature, tab editor, chord diagrams, guitar chords, lyrics editor, synced lyrics, LRC editor, karaoke timing, lyrics under notes, metronome, tap tempo, click track, visual beat, practice loop, slow down, guitar tuner, tuner, instrument tuner, pitch tuner, chromatic tuner, note finder, strobe tuner, guitar chord diagram, chord library, chord finder, fretboard box, chord chart, left-handed chords, ear training, ear training quiz, ear training drill, name the note, interval training, aural training, pitch recognition, chord sheet, lyrics with chords, words and chords, chords over lyrics, transpose, transpose and capo, key change, capo calculator, song chart, lead sheet, songbook, auto scroll song, ChordPro.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,11 +20,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the strings have to be tuned before anybody plays: **Instrument tuner** (`instrument-tuner`). It listens and says only two things: which string, and tighten or loosen.
 - If somebody knows the name of a chord but not where the fingers go: **Guitar chord diagrams** (`chord-diagrams`). One picture shows it, with easier or higher ways to hold it beside.
 - If somebody wants to know notes by ear, without a score: **Name the note you hear (ear training)** (`name-the-note-you-hear`). It plays first and shows the note after the answer, and what was missed comes back.
+- If somebody sings and strums along, or plays for others who sing: **Chord sheet: words with chords** (`words-with-chords`). The words are what they read. Chords stand over the syllable, in any key, and the page moves by itself.
 
 ## Compare
 
 | Option | What you do | You must know | Speed for experts | On a phone | Work to build |
 |---|---|---|---|---|---|
+| Chord sheet: words with chords | Read, sing and strum | A few chords | One press for another key | Very good: hands stay free | Low |
 | Metronome with tap tempo and accents | Set a speed, press Start | Nothing | One press | Very good | Medium: exact clock |
 | Instrument tuner | Pluck a string, turn the peg | Nothing | Seconds a string | Best: it has the microphone | Medium: hearing the pitch |
 | Guitar tab with loop and slow down | Type a fret on a string | No notes needed | Fast | Good for reading | Medium |
@@ -39,57 +41,62 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Metronome with tap tempo and accents (`metronome`)
+### 1. Chord sheet: words with chords (`words-with-chords`)
+
+Chords stand over the words. Choose another key or a capo and all change; the page scrolls by itself. Best for: Singing along with a guitar or piano: song books, choirs, bands, church music, music lessons. Avoid when: The tune itself has to be read, or each note matters: use tab or a score.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/words-with-chords.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/words-with-chords.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/words-with-chords-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/words-with-chords.html)
+
+### 2. Metronome with tap tempo and accents (`metronome`)
 
 A swinging arm and a click. Set the speed by number, by weight or by tapping. Best for: Practising alone at home, in lessons, and inside practice apps. Avoid when: On stage or while recording, where the click must not be heard.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/metronome.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/metronome.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/metronome-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/metronome.html)
 
-### 2. Instrument tuner (`instrument-tuner`)
+### 3. Instrument tuner (`instrument-tuner`)
 
 Pluck a string. A needle or lights show too low, right or too high, then it goes to the next. Best for: Apps for learning, practising or recording with guitar, bass, ukulele or violin. Avoid when: The instrument is tuned by a trade, such as a piano. That needs a stretch curve and many hours.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/instrument-tuner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/instrument-tuner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/instrument-tuner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/instrument-tuner.html)
 
-### 3. Guitar tab with loop and slow down (`guitar-tab`)
+### 4. Guitar tab with loop and slow down (`guitar-tab`)
 
 Numbers on six lines show the frets. Press bar numbers to repeat them, slower. Best for: Guitar, bass and ukulele players learning or writing a piece. Avoid when: Players of other instruments, who need notes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/guitar-tab.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/guitar-tab.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/guitar-tab-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/guitar-tab.html)
 
-### 4. Guitar chord diagrams (`chord-diagrams`)
+### 5. Guitar chord diagrams (`chord-diagrams`)
 
 Choose a chord by name and see where the fingers go, with other ways to hold it and its sound. Best for: Song pages, lessons and practice apps for guitar and other instruments with frets. Avoid when: People need the order of single notes in time. That is guitar-tab.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/chord-diagrams.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/chord-diagrams.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/chord-diagrams-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/chord-diagrams.html)
 
-### 5. Score editor with note palette (`click-on-the-staff`)
+### 6. Score editor with note palette (`click-on-the-staff`)
 
 Choose a note length above, then press the line or space where the note goes. Best for: Writing short tunes and correcting scores, by people who read music. Avoid when: Whole pages are copied out: typing is much faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/click-on-the-staff.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/click-on-the-staff.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/click-on-the-staff-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/click-on-the-staff.html)
 
-### 6. Name the note you hear (ear training) (`name-the-note-you-hear`)
+### 7. Name the note you hear (ear training) (`name-the-note-you-hear`)
 
 Listen to a note or two, press what it was, and hear the difference when you were wrong. Best for: Learners who can read music but not hear it, choir singers, music lessons, five minutes a day. Avoid when: People want to write or play a piece. This trains the ear only.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/name-the-note-you-hear.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/name-the-note-you-hear.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/name-the-note-you-hear-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/name-the-note-you-hear.html)
 
-### 7. Type notes by letter (`type-notes-by-letter`)
+### 8. Type notes by letter (`type-notes-by-letter`)
 
 A cursor stands in the score. Type A to G for the note and a number for its length. Best for: Copying out music, long pieces, people who write scores every week. Avoid when: Beginners who do not know the names of the notes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/type-notes-by-letter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/type-notes-by-letter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/type-notes-by-letter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/type-notes-by-letter.html)
 
-### 8. Tap along to time the lyrics (`tap-along-lyrics`)
+### 9. Tap along to time the lyrics (`tap-along-lyrics`)
 
 The song plays. Tap as each line starts, and the line gets its time. Best for: Lyrics that light up with a recording, karaoke, captions for songs. Avoid when: The words belong to written notes: put them under the staff.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/tap-along-lyrics.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/tap-along-lyrics.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/tap-along-lyrics-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/tap-along-lyrics.html)
 
-### 9. Play notes in on a piano keyboard (`play-it-in`)
+### 10. Play notes in on a piano keyboard (`play-it-in`)
 
 Press Record, play after four clicks, and the notes write themselves. Tidy the rhythm after. Best for: Players who have the tune in their fingers. Avoid when: People who cannot play in time, or have no keyboard and a long piece.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/play-it-in.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/play-it-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/play-it-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/play-it-in.html)
 
-### 10. Lyrics under the notes (`lyrics-under-notes`)
+### 11. Lyrics under the notes (`lyrics-under-notes`)
 
 Type a syllable under a note. Space goes to the next note, a hyphen splits the word. Best for: Songs, hymns and choir parts that are sung from the page. Avoid when: There is only a recording and no score.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/lyrics-under-notes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/lyrics-under-notes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/lyrics-under-notes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/lyrics-under-notes.html)
 
-### 11. Silent flashing metronome (`flashing-metronome`)
+### 12. Silent flashing metronome (`flashing-metronome`)
 
 The whole screen flashes with the beat and shows its number. No sound. Best for: Stage, recording, bands, night practice, and people who hear badly. Avoid when: Eyes are on the music all the time: a click or a tap on the wrist is better.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/flashing-metronome.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/flashing-metronome.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/previews/flashing-metronome-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/sheet-music-and-practice/flashing-metronome.html)
@@ -108,6 +115,8 @@ The whole screen flashes with the beat and shows its number. No sound. Best for:
 - Arrows between chord shapes that do not say if the chord or only the grip changes.
 - Showing the note on the staff before the answer. People then read instead of listening.
 - Asking all twelve notes on the first day. Start with three that lie far apart.
+- Moving the chords for a capo but not saying which key is heard. Then the singer and the second guitar play different songs.
+- Chords placed with spaces in a fixed font. Tie each to its syllable, or a larger letter or a narrow phone puts them over the wrong word.
 
 ## Often used with it
 

@@ -3,7 +3,7 @@
 
 Keep one case, change something in the other, and read the difference between them.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: Two offers, two terms, rent or buy, now or later: choices with a price on both sides.
@@ -87,7 +87,7 @@ The table becomes one block per figure: label, A and B side by side, and the dif
 - [Cash flow forecast](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
 - Alternative to [Ask several firms at once](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/ask-several-firms.md) in Enquiry and quote request forms: Describe the job once, choose up to three firms and compare their answers side by side.
 - Alternative to [Reverse calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/reverse-calculator.md): Type the result you can live with and see which inputs would get you there.
-- Alternative to [Graphing calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/graphing-calculator.md): Type an equation and see its curve at once. Every letter in it gets a slider.
+- Alternative to [Choose a kind of company (sole trader, company)](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/which-kind-of-company.md): Give profit, owners and risk. It names the kind that fits, beside the other two by tax and paperwork.
 
 ## Tested by agents, not by people
 

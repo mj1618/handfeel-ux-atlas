@@ -3,7 +3,7 @@
 
 The name, the five best-known songs to press, then the newest release and all albums.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Music services, radio sites and labels with a page for each of their artists.
@@ -77,3 +77,4 @@ One column: picture, name, buttons, five songs, newest release, concert, albums 
 - [Artist page with tour dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/tour-dates.md): The concert nearest to you comes first, then all dates with tickets, then the news.
 - [Artists with their albums](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/artist-list.md): Artists from A to Z on the left. Press one and all albums stand on the right with songs.
 - [Author pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/author-pages.md): See who wrote this and what else they wrote.
+- Alternative to [What friends play, with taste match and mix](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/what-friends-play.md): See what each friend plays now and most, how much you have in common, and play a mix of both.

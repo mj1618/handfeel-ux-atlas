@@ -3,7 +3,7 @@
 
 The levels stacked like the building, each with its free spaces, and the one to drive to now.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Car parks with several levels: shopping centres, airports, hospitals, stations, offices.

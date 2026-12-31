@@ -3,7 +3,7 @@
 
 The headings become a contents page with page numbers. It says when it is out of date.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reports, quotes, handbooks and theses that are printed or sent as a PDF.
@@ -76,3 +76,4 @@ Pages one under the other, the settings in a sheet behind one button. A press on
 - [Sticky table of contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/sticky-table-of-contents.md) in Breadcrumbs and page contents: The page's headings stay beside the text, and the one you are reading is marked.
 - [Header, footer and page numbers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/header-and-page-numbers.md): Press the top or bottom of any page and type. It appears on every page, with the right number.
 - [Page and section breaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/page-and-section-breaks.md): Put a break into the text to start a new page, or to turn one part to landscape.
+- Alternative to [Parts of a book in order](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/parts-of-a-book-in-order.md) in Page layout and typesetting: A list of every part, from cover to index, with what is missing and what each page becomes.

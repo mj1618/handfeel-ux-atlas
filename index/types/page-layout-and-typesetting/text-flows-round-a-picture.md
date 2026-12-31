@@ -3,7 +3,7 @@
 
 Choose box, outline or jump over, then drag the dashed line to set how far the text stays away.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages where a picture belongs to a paragraph: guides, newsletters, menus, school work.

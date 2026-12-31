@@ -3,8 +3,8 @@
 
 Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: checkers-calculators/works-with-mine, checkers-calculators/look-up-an-item, checkers-calculators/which-permits-you-need, checkers-calculators/drawn-decision-tree, checkers-calculators/what-i-need-to-enter, checkers-calculators/graphing-calculator, checkers-calculators/year-where-it-turns, checkers-calculators/your-carbon-footprint.
-15 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: calculator page, online calculator, calculator widget, eligibility checker, eligibility tool, am I eligible, mortgage calculator, loan calculator, repayment calculator, savings calculator, ROI calculator, cost calculator, tax calculator, affordability calculator, self-assessment tool, symptom checker, screener, estimator, what-if analysis, smart answers, pre-qualification, can I bring this, can I pack this, what can I bring, prohibited items search, restricted items list, is this allowed, what goes in which bin, item look-up, works with your device, compatibility checker, compatibility table, supported devices, system requirements, does it work with my phone, will it fit, decision tree, decision tree view, choice tree, flowchart, yes no tree, which one do I need, visa checker, visa requirements, entry requirements, travel entry rules, travel documents checklist, passport validity check, vaccine requirements, graphing calculator, function plotter, plot functions, function graph, equation grapher, table of values, rent or buy, rent vs buy calculator, buy or lease, lease or buy, break-even calculator, break-even point, payback time, when does it pay off, carbon footprint calculator, carbon footprint, carbon footprint tracker, carbon calculator, co2 calculator, ecological footprint, emissions calculator, permit finder, licence finder, license finder, do i need a permit, which licence do i need, which permits do i need, building permit checker, business licence finder, permit wizard.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: checkers-calculators/works-with-mine, checkers-calculators/look-up-an-item, checkers-calculators/which-permits-you-need, checkers-calculators/which-kind-of-company, checkers-calculators/drawn-decision-tree, checkers-calculators/what-i-need-to-enter, checkers-calculators/graphing-calculator, checkers-calculators/year-where-it-turns, checkers-calculators/your-carbon-footprint, checkers-calculators/money-for-my-studies, checkers-calculators/drinks-added-up-to-units, checkers-calculators/cut-list.
+19 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: calculator page, online calculator, calculator widget, eligibility checker, eligibility tool, am I eligible, mortgage calculator, loan calculator, repayment calculator, savings calculator, ROI calculator, cost calculator, tax calculator, affordability calculator, self-assessment tool, symptom checker, screener, estimator, what-if analysis, smart answers, pre-qualification, can I bring this, can I pack this, what can I bring, prohibited items search, restricted items list, is this allowed, what goes in which bin, item look-up, works with your device, compatibility checker, compatibility table, supported devices, system requirements, does it work with my phone, will it fit, decision tree, decision tree view, choice tree, flowchart, yes no tree, which one do I need, visa checker, visa requirements, entry requirements, travel entry rules, travel documents checklist, passport validity check, vaccine requirements, graphing calculator, function plotter, plot functions, function graph, equation grapher, table of values, rent or buy, rent vs buy calculator, buy or lease, lease or buy, break-even calculator, break-even point, payback time, when does it pay off, carbon footprint calculator, carbon footprint, carbon footprint tracker, carbon calculator, co2 calculator, ecological footprint, emissions calculator, permit finder, licence finder, license finder, do i need a permit, which licence do i need, which permits do i need, building permit checker, business licence finder, permit wizard, alcohol units calculator, units calculator, drinks calculator, alcohol question, drink tracker, choose a business structure, sole trader or limited company, llc or corporation, legal form finder, business structure, cut list, cut list optimizer, cutting plan, sheet cutting, panel cutting, plywood calculator, student finance calculator, student loan calculator, grant calculator, scholarship and loan estimate, cost of studying.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -24,6 +24,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If two ways cost differently at the start and later, such as rent or buy, lease or buy: **Rent or buy: the break-even year** (`year-where-it-turns`). The answer is a year, and people know better than anybody how long they will stay.
 - If the total matters less than its parts and what would lower it, such as a carbon footprint: **Carbon footprint calculator by habit** (`your-carbon-footprint`). The largest part stands first, and each change says what it saves.
 - If a project needs several permissions from different offices, some before others: **Which permits do I need** (`which-permits-you-need`). Yes or no is not enough. People need the list, the order, the cost and the first possible day.
+- If the choice is between a few legal or contract forms that differ in cost, risk and work, such as a kind of company: **Choose a kind of company (sole trader, company)** (`which-kind-of-company`). It says which one fits and why, and keeps the others beside it for people who weigh it differently.
+- If several sources of money stand against a cost, such as a year of study: **Student loan and grant calculator** (`money-for-my-studies`). One figure hides what has to be paid back. Here you see what is yours, what is a debt and what is missing.
+- If people do not know the unit in which the answer is given, such as units of alcohol: **Alcohol units calculator** (`drinks-added-up-to-units`). They press what they had. The page does the sum.
+- If pieces have to be cut from sheets, rolls or lengths that are sold in fixed sizes: **Cut list: pieces, boards and waste** (`cut-list`). A number of boards alone does not help. The drawing goes to the saw, the list to the shop.
 
 ## Compare
 
@@ -39,11 +43,15 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Calculation with working | A finished sum | A total you can check | None: it is there at once | Slower: open a line first | Best: every step and source | Same list, lines wrap |
 | Which permits do I need | Seven answers about the project | Permits in order, cost and weeks | None: it is there at once | Good: other answer, other list | Each names the answer behind it | Questions, then list, sum below |
 | Reverse calculator | The amount you can pay | Values that would fit | One field | Good: the rest is worked out again | Says what cannot work | One block per figure |
+| Choose a kind of company (sole trader, company) | Profit, owners and risk | One advice, three kinds compared | None: it is there at once | Good: change a fact | Says why, and when it changes | Cards, the one that fits first |
 | Decision tree you can see whole | The whole tree | One of several named results | One press per question | Best for other answers | The way itself is the reason | Upright tree, result below |
 | What you need to enter a country | Passport, route and dates | A dated list for each person | Three fields | Good: other route, other list | Each row says why | One list per person, tabs |
 | Graphing calculator | An empty line, or an example | A curve and a table | One line typed | Best: sliders for every letter | No, it only draws | Graph on top, signs below |
 | Rent or buy: the break-even year | Rent, price, deposit and rate | The year from which buying pays | None: it is there at once | Best: the crossing moves along | The words name what tips it | Chart, slider, then the figures |
 | Carbon footprint calculator by habit | A typical home, or 11 questions | A total in parts, beside the average | None, or 4 short pages | Good: tick changes | Each part with its answers | Total stays at the bottom |
+| Student loan and grant calculator | Parents' income and where you live | Yours, to pay back, missing | None: it is there at once | Good: drag the income | Each amount with its rule | Fields, then bars, then groups |
+| Alcohol units calculator | Pictures of glasses and bottles | Units a week beside the advice | One press a drink | Good: one press shows less | Units stand on each drink | Best: the sum stays on top |
+| Cut list: pieces, boards and waste | Pieces with length and width | A drawing and a shopping list | One piece typed | Good: other board, other price | The drawing is the reason | List, then boards, then shopping |
 
 ## Options
 
@@ -97,30 +105,50 @@ Seven answers about the project give a list of permits in order, with cost, week
 Type the result you can live with and see which inputs would get you there. Best for: A fixed budget or date: what can I buy for $3,400 a month, how much must I save, when must I start. Avoid when: People have no limit in mind yet, or only one input can change. Then a normal calculator is enough. In the test: The one that starts from what you know. Type the limit and the price stands there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/reverse-calculator.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/reverse-calculator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/reverse-calculator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/reverse-calculator.html)
 
-### 11. Decision tree you can see whole (`drawn-decision-tree`)
+### 11. Choose a kind of company (sole trader, company) (`which-kind-of-company`)
+
+Give profit, owners and risk. It names the kind that fits, beside the other two by tax and paperwork. Best for: Before registering: start-up guides, banks, accountants, government pages. Also for a kind of lease, pension or insurance. Avoid when: People already know what they want: go straight to the registration.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/which-kind-of-company.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/which-kind-of-company.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/which-kind-of-company-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/which-kind-of-company.html)
+
+### 12. Decision tree you can see whole (`drawn-decision-tree`)
 
 All questions and results are drawn at once. Press an answer and the way to it lights up. Best for: Three to six questions with a handful of results, for people who advise others or want to see the alternatives: staff guides, which form, which loan. Avoid when: There are more than about ten results, or people are nervous and only want their own answer. Then use eligibility-checker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/drawn-decision-tree.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/drawn-decision-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/drawn-decision-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/drawn-decision-tree.html)
 
-### 12. What you need to enter a country (`what-i-need-to-enter`)
+### 13. What you need to enter a country (`what-i-need-to-enter`)
 
 Give passport, route and dates. Each traveller gets a list of visa, papers and vaccines by last day. Best for: Airlines, travel agents, tour companies and staff travel, where people hold different papers. Avoid when: Only one question matters, such as may I come without a visa. Then use eligibility-checker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/what-i-need-to-enter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/what-i-need-to-enter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/what-i-need-to-enter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/what-i-need-to-enter.html)
 
-### 13. Graphing calculator (`graphing-calculator`)
+### 14. Graphing calculator (`graphing-calculator`)
 
 Type an equation and see its curve at once. Every letter in it gets a slider. Best for: Teaching, engineering and planning, where the formula itself is the question. Avoid when: People want one figure from a known formula. Use calculator-with-live-result.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/graphing-calculator.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/graphing-calculator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/graphing-calculator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/graphing-calculator.html)
 
-### 14. Rent or buy: the break-even year (`year-where-it-turns`)
+### 15. Rent or buy: the break-even year (`year-where-it-turns`)
 
 Two costs run over the years. The answer is the year in which their lines cross. Best for: Rent or buy a home, lease or buy a car or machine, monthly or yearly plans, solar panels, own staff or an agency. Avoid when: Both ways cost the same from start to end, or there are more than two: compare totals in a table.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/year-where-it-turns.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/year-where-it-turns.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/year-where-it-turns-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/year-where-it-turns.html)
 
-### 15. Carbon footprint calculator by habit (`your-carbon-footprint`)
+### 16. Carbon footprint calculator by habit (`your-carbon-footprint`)
 
 A few answers give your tonnes a year, split by habit. Tick a change and the total falls. Best for: Energy companies, banks, councils, schools and campaigns that want people to find the one change that counts. Avoid when: A company has to report its emissions. That needs measured amounts by scope, not habits.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/your-carbon-footprint.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/your-carbon-footprint.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/your-carbon-footprint-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/your-carbon-footprint.html)
+
+### 17. Student loan and grant calculator (`money-for-my-studies`)
+
+A year's cost above, your money below: yours to keep, to pay back later, and what is missing. Best for: Universities, student finance offices, banks. Also other costs with several sources: a house renovation, a care place. Avoid when: There is only one source of money: use the loan calculator.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/money-for-my-studies.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/money-for-my-studies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/money-for-my-studies-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/money-for-my-studies.html)
+
+### 18. Alcohol units calculator (`drinks-added-up-to-units`)
+
+Press the glasses and bottles you drink on each day. They add up to units beside the advised limit. Best for: Health checks, patient forms, insurers, apps for cutting down. Also for caffeine, sugar or portions of fruit. Avoid when: Only one short question is asked in a form: a list with four answers is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/drinks-added-up-to-units.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/drinks-added-up-to-units.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/drinks-added-up-to-units-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/drinks-added-up-to-units.html)
+
+### 19. Cut list: pieces, boards and waste (`cut-list`)
+
+Type the pieces you need. See how to cut them from boards you can buy, the waste and what to buy. Best for: Timber and hardware shops, furniture kits, joiners, glass, fabric, sheet metal. Avoid when: Pieces are ordered cut to size: then a list with prices will do.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/cut-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/cut-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/previews/cut-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/checkers-calculators/cut-list.html)
 
 ## Pitfalls
 
@@ -143,6 +171,8 @@ A few answers give your tonnes a year, split by habit. Tick a change and the tot
 - Entry rules worked out for one passport and shown for another. Without rules for it, say so and send people to the embassy.
 - Comparing rent with the repayment only. Count what comes back at a sale, and what the deposit would have earned.
 - Adding up waiting times that run side by side. Work out the longest chain, and say what it is.
+- A plan for cutting that forgets the width of the saw blade. After ten cuts the last piece is 3 cm short.
+- Showing grants and loans as one sum. People take on a debt without seeing it.
 
 ## Test results
 

@@ -4,7 +4,7 @@
 Get the next visit booked, and offer times that open up to people who want them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: ASAP list, short notice list, cancellation filler, waitlist manager, fill a cancellation, rebook, book again, repeat visit, rebooking prompt, recall list, processing time, processing gap, gap time, double booking gap, book during colour.
+7 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: ASAP list, short notice list, cancellation filler, waitlist manager, fill a cancellation, rebook, book again, repeat visit, rebooking prompt, recall list, processing time, processing gap, gap time, double booking gap, book during colour, slow hour offers, quiet hour discount, off-peak prices, off-peak pricing, last-minute deals, last-minute discount, daily deal, happy hour prices, free slots at a lower price.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If customers pay or book by themselves on a phone or a page: **Book again in 4, 6 or 8 weeks** (`book-again-in-weeks`). They choose how long to wait; the date and a free time come with it.
 - If next week has many holes and nobody is on a waiting list: **Due back list** (`due-back-list`). It starts from people who are late for their usual visit, not from who asked.
 - If a service has waiting time in the middle, such as while colour works: **Book inside the waiting time (processing gap)** (`inside-the-waiting-time`). The same hour earns twice, and only what fits into it is offered.
+- If the same quiet hours stay empty week after week: **Empty hours at a lower price** (`empty-hours-for-less`). A lower price for those hours alone brings people in, and it ends by itself when they are full.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Next visit prompt at checkout | The customer at the desk | Staff, by asking | One press | No | It is pressed away unasked |
 | Book again in 4, 6 or 8 weeks | The visit just paid for | The customer | Two presses | Yes | The day changes later |
 | Due back list | People who are late | Staff, by text | Days | Partly | It feels like advertising |
+| Empty hours at a lower price | Empty hours of next week | Staff choose, customers book | Hours to days | Yes, once it runs | Regulars wait for the discount |
 | Book inside the waiting time (processing gap) | A wait inside a visit | Staff, or customers online | Three presses | If opened online | The second visit runs late |
 
 ## Options
@@ -54,7 +56,12 @@ The customer picks how many weeks to wait; the date and a free time come with it
 People past their usual time between visits, each with a free time to offer. Best for: Quiet weeks ahead, and businesses with regulars: dentists, vets, salons, workshops. Avoid when: People come once, or did not agree to be written to.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps/due-back-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/filling-appointment-gaps/previews/due-back-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/filling-appointment-gaps/previews/due-back-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/filling-appointment-gaps/due-back-list.html)
 
-### 6. Book inside the waiting time (processing gap) (`inside-the-waiting-time`)
+### 6. Empty hours at a lower price (`empty-hours-for-less`)
+
+Mark the quiet hours, choose how much less they cost, and see what they bring before the offer goes out. Best for: Salons, studios and restaurants with the same quiet hours each week. Avoid when: The week is nearly full, or the lower price does not cover what the work costs.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps/empty-hours-for-less.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/filling-appointment-gaps/previews/empty-hours-for-less.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/filling-appointment-gaps/previews/empty-hours-for-less-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/filling-appointment-gaps/empty-hours-for-less.html)
+
+### 7. Book inside the waiting time (processing gap) (`inside-the-waiting-time`)
 
 While colour works, the gap stays open inside the appointment and takes only what fits. Best for: Hair colour, treatments that need to take effect, and any job with a wait in the middle. Avoid when: The person who works must stay with the first customer, or there is no second chair.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps/inside-the-waiting-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/filling-appointment-gaps/previews/inside-the-waiting-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/filling-appointment-gaps/previews/inside-the-waiting-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/calendar-booking/filling-appointment-gaps/inside-the-waiting-time.html)
@@ -71,6 +78,6 @@ While colour works, the gap stays open inside the appointment and takes only wha
 
 ## Often used with it
 
-[Bookings list for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Salon, spa and treatment bookings](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md), [Patient lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md), [Dental treatment tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/dental-treatment-tracking.md)
+[Bookings list for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Team and resource planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [My bookings and trips pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages.md), [Salon, spa and treatment bookings](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md), [Discounts and gift cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts.md), [Patient lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md), [Dental treatment tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/dental-treatment-tracking.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=filling-appointment-gaps. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps.json

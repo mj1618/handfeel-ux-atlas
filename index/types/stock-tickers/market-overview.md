@@ -3,7 +3,7 @@
 
 No name needed: indexes on top, sectors as blocks, then the biggest rises and falls.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The start page of a broker, bank or finance news site, and the Markets tab of an investing app.
@@ -83,3 +83,5 @@ Indexes in two columns without the small lines. The sector blocks become a talle
 - [Scrolling ticker tape](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/ticker-tape.md): One thin line of prices runs across the page. A button stops it, or it stands still.
 - [KPI overview dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards/figures-then-detail.md) in Dashboards: Four key figures on top, one chart under them, one table at the end.
 - Alternative to [Trading screen with chart, order book and ticket](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders/chart-order-book-and-ticket.md) in Buy, sell and swap: trading orders: Chart, open bids and offers, last trades and the ticket together. Press a price to use it.
+- Alternative to [Biggest movers: rose, fell, most traded](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/biggest-movers.md): Three short lists show what rose, fell and was traded most today, each with the reason.
+- Alternative to [Economic calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/figures-due-today.md): Figures due today by the hour, with how much they matter, the forecast, the last and the real value.

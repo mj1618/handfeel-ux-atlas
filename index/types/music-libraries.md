@@ -4,7 +4,7 @@
 Find music by artist, by album or by ear, and put it into lists of your own.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: music library, album grid, song library, media library browser, music app home, albums, playlist editor, create playlist, edit playlist, add to playlist, save to playlist, collaborative playlist, blended playlist, artist page, discography, gig list, tour dates, concert list, music app, song recognition, song recogniser, song finder, name that tune, identify a song, music recognition, what song is playing, download metadata, metadata match, match editor, tag lookup, tag editor for music, cover search, album details lookup, fix album details.
+11 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: music library, album grid, song library, media library browser, music app home, albums, playlist editor, create playlist, edit playlist, add to playlist, save to playlist, collaborative playlist, blended playlist, artist page, discography, gig list, tour dates, concert list, music app, song recognition, song recogniser, song finder, name that tune, identify a song, music recognition, what song is playing, download metadata, metadata match, match editor, tag lookup, tag editor for music, cover search, album details lookup, fix album details, friend activity, listening activity, what friends are listening to, music taste match, music compatibility, music profile, mix with a friend.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a team, a family or a party fills one list together: **Shared playlist** (`shared-playlist`). It shows who added what, and taking turns keeps one person from filling the hour.
 - If people hear a song and do not know its name: **What song is this? Listen and find out** (`what-song-is-this`). There is nothing to type. One press listens, and the find is kept in a list.
 - If albums come from old discs or files, with names, years or covers missing: **Found details, taken or kept field by field** (`found-details-field-by-field`). Details are looked up, and each field is taken or kept before anything changes.
+- If people find new music through friends more than through a search: **What friends play, with taste match and mix** (`what-friends-play`). It shows what a friend plays now and most, and makes a mix of both tastes.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Shared playlist | Songs with who added them | Many people, one list | About 9 | Good to about 200 per list | Good | High: live, rights, links |
 | Found details, taken or kept field by field | Yours beside what was found | Putting names, years, covers right | One album, all its songs | Only the doubtful ones by hand | Good, yours above the found | High: a source and matching |
 | What song is this? Listen and find out | One big button | Naming a song you hear | 5 to 7 finds | Not its job | Best: it is in the pocket | High: sound matching service |
+| What friends play, with taste match and mix | Friends and their songs | Finding music through people | 6 to 12 of a friend | Not its job | Very good, two screens | High: plays, matching, consent |
 
 ## Options
 
@@ -87,6 +89,11 @@ What was found stands beside what you have. Take or keep each field, then go to 
 Press one big button while music plays. Title and artist appear, and every find is kept. Best for: Music services, radio apps and phones: people who hear something they like in a café, a car or a film. Avoid when: People already know what they look for. A search field is faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/what-song-is-this.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/music-libraries/previews/what-song-is-this.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/music-libraries/previews/what-song-is-this-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/music-libraries/what-song-is-this.html)
 
+### 11. What friends play, with taste match and mix (`what-friends-play`)
+
+See what each friend plays now and most, how much you have in common, and play a mix of both. Best for: Music and podcast services where people know each other. Avoid when: Shared or work accounts, or a service where hardly anybody has a friend yet: an empty page is worse than none.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/what-friends-play.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/music-libraries/previews/what-friends-play.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/music-libraries/previews/what-friends-play-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/music-libraries/what-friends-play.html)
+
 ## Pitfalls
 
 - Play and open on the same press. Pressing a cover opens the album; only the round button plays.
@@ -103,9 +110,11 @@ Press one big button while music plays. Title and artist appear, and every find 
 - Song finder that shows only a spinner. Show that sound arrives, or people hold the phone the wrong way.
 - A find that is gone after closing. Keep every one, with day and place.
 - Found details that write over what somebody typed by hand. Those fields stay unless they are chosen.
+- Sharing what somebody listens to without asking. It starts off, and the switch stands on the same page.
+- A match in percent without a word on what it is made of. Show the artists behind it.
 
 ## Often used with it
 
-[Film and music start pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Speaking instead of typing](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields.md), [Duplicate and replaced files](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-files.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Photo sorting and keywords](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md), [Play queue: what plays next](https://mj1618.github.io/handfeel-ux-atlas/index/types/play-queue.md), [Sheet music and practice](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md), [Playable piano, drums and DJ decks](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-instruments.md), [Schedules for radio, streams and public screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/broadcast-schedules.md), [Setlists and stage plots](https://mj1618.github.io/handfeel-ux-atlas/index/types/setlists-and-stage-plots.md)
+[Film and music start pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md), [Event pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-pages.md), [Speaking instead of typing](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields.md), [Duplicate and replaced files](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-files.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Photo sorting and keywords](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md), [Groups and followers](https://mj1618.github.io/handfeel-ux-atlas/index/types/community-groups.md), [Play queue: what plays next](https://mj1618.github.io/handfeel-ux-atlas/index/types/play-queue.md), [Sheet music and practice](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md), [Playable piano, drums and DJ decks](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-instruments.md), [Schedules for radio, streams and public screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/broadcast-schedules.md), [Setlists and stage plots](https://mj1618.github.io/handfeel-ux-atlas/index/types/setlists-and-stage-plots.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=music-libraries. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.json

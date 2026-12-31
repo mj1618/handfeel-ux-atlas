@@ -3,7 +3,7 @@
 
 Spellings that belong together are grouped. Check each group, choose the name, merge.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Supplier, customer, city and product names that many people typed over the years.
@@ -78,3 +78,4 @@ The box with the new name goes under its spellings. The bar with the count and t
 
 - [Suggested fixes](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning/suggested-fixes.md): It lists what is wrong, shows each fix in the table first, and you apply or skip it.
 - [Match people between two systems](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/pair-the-people.md) in Imports and exports: Same emails are paired for you; decide only who the few others are.
+- Alternative to [Recode values and cut numbers into groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning/values-into-groups.md): Pull the cuts on a histogram, or give each word a group. The result becomes a new column.

@@ -75,6 +75,7 @@ Rebuild it with the product's own components. Not tested yet.
 - tv: Cover at the left, five lines at the right in very large type.
 - tablet: Cover and controls at the left, words at the right.
 - car: Left out while driving.
+- Equivalent to [Chord sheet: words with chords](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/words-with-chords.md) in Sheet music and practice: Chords stand over the words. Choose another key or a capo and all change; the page scrolls by itself.
 
 ## Also consider
 

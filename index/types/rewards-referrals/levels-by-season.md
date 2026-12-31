@@ -3,7 +3,7 @@
 
 A few tasks lift you a level with its own reward, and every season starts at zero.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and seller clubs whose customers come often and like a goal within weeks.

@@ -3,7 +3,7 @@
 
 Pick the next stage and fill in only what it needs. Losing a deal asks why.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams of more than about five who rely on their figures, or sales with contracts and approvals.

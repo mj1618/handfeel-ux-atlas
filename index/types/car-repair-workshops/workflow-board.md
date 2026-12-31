@@ -3,7 +3,7 @@
 
 A column for each stage, a card for each car. Switch the columns to technicians.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/car-repair-workshops.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/car-repair-workshops.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Workshops with more than about four cars a day, on a desk or a screen on the wall
@@ -82,3 +82,4 @@ Tabs with counts replace the columns and show one stage at a time. Move to comes
 - [Cars due out, by promised time](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-repair-workshops/promised-times-list.md): One list for the front desk: who must be told something now, what is ready, what is on time.
 - [Swimlane board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/rows-by-person.md) in Kanban boards: Statuses across, people down. Drop a card in another row to give it to them.
 - [Emergency department track board](https://mj1618.github.io/handfeel-ux-atlas/index/types/hospital-boards/emergency-track-board.md) in Ward, bed and theatre boards: A table of everybody in the emergency room. Who is over the time limit is on top.
+- Alternative to [Fault codes read from the car](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-repair-workshops/fault-codes-read-out.md): Codes from the car’s plug in plain words, worst first, with the usual causes to check.

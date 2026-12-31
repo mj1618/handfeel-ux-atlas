@@ -3,7 +3,7 @@
 
 Companies down, months across. Each filing stands in its month, and late ones are red.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planning the half-year: which months are full, and which company was forgotten.
@@ -69,3 +69,4 @@ No grid. A list by month: day in large figures, company, what to file. Tapping o
 
 - [Entity table with next filing](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts/entity-table.md): One row per company: owner, directors and what it has to file next, the most urgent first.
 - [Deadline grid by client](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/deadline-grid.md) in Client accounts: Clients down, jobs across. Each cell has the due date and what holds it up. Tick several, run one job.
+- Alternative to [Company registers and filings](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts/directors-shareholders-and-filings.md): Who was director or shareholder from when to when, and which form each change needs by which day.

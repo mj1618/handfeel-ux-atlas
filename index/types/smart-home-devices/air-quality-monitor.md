@@ -3,7 +3,7 @@
 
 One word and a colour for the air in a room, then the cause and one thing to do.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bedrooms, classrooms, offices and meeting rooms with a sensor, and the screen of an air purifier.

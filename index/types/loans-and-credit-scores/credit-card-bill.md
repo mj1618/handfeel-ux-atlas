@@ -78,4 +78,4 @@ One column: figures, choices, button, warning, purchases, sum.
 
 - [Minimum payment: years to clear](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/minimum-payment-payoff.md): Two lengths of time side by side: only the minimum, and the amount you choose.
 - [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md): Let a customer see what they owe, trust it, and pay it from a link.
-- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, and choose who gets paid.
+- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, choose who gets paid, and repair what came back.

@@ -3,7 +3,7 @@
 
 Choose paper, direction and margins in one dialog and watch a page and the page count change.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Documents, reports and sheets that people print or save as PDF.
@@ -78,3 +78,5 @@ The dialog becomes a sheet from below. The small page comes first, then the fiel
 - [Page and section breaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/page-and-section-breaks.md): Put a break into the text to start a new page, or to turn one part to landscape.
 - [Print large across several sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/print-across-several-sheets.md): See a large plan cut into sheets of A4, with overlap and marks to join them, before it prints.
 - [Print template editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/template-editor.md) in Printed documents and PDFs: Switch, rename and widen the parts of your invoice while it is checked on your longest and emptiest real ones.
+- Alternative to [Print area and page breaks of a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/drag-the-page-breaks.md): The whole table lies under dashed lines. Drag them, or fit it to one page wide.
+- Alternative to [Print as a folded booklet](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/fold-into-a-booklet.md): Puts the pages in the order a folded sheet needs and shows front, back and the result.

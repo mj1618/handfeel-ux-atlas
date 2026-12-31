@@ -4,7 +4,7 @@
 Calculate, tidy and draw charts in a sheet of cells inside your product.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: spreadsheet components, worksheet, excel-like grid, function bar, worksheet tabs, select data, dedupe, formula hint, workbook, cell range picker, range selector, range picker, reference field, collapse dialog button, shrink dialog, select cells for a field, refedit, consolidate, consolidate data, combine sheets, merge worksheets, sum across sheets, data analysis tools, statistics menu, t-test, ANOVA, regression dialog, correlation.
+11 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: spreadsheet components, worksheet, excel-like grid, function bar, worksheet tabs, select data, dedupe, formula hint, workbook, cell range picker, range selector, range picker, reference field, collapse dialog button, shrink dialog, select cells for a field, refedit, consolidate, consolidate data, combine sheets, merge worksheets, sum across sheets, data analysis tools, statistics menu, t-test, ANOVA, regression dialog, correlation, paste special, paste values, paste values only, paste formats, paste formulas, paste options, transpose, paste transposed, swap rows and columns, add to pasted cells, skip blanks.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a dialog or a panel asks for cells: what to add up, the choices of a list, where the result goes: **Pick cells to fill a field** (`pick-cells-for-a-field`). People point at cells faster than they write addresses, and nothing covers the sheet while they do.
 - If there is one sheet per shop, month or team, and people want the total of all: **Consolidate sheets** (`add-up-several-sheets`). It matches the headings, and each total still shows its parts.
 - If people ask whether a difference is real, or whether two things go together: **Statistical analysis dialog** (`statistics-dialog`). They choose the question, and the answer comes as a sentence with the full table under it.
+- If people copy cells that hold formulas or a look of their own: **Paste special for cells: values, formats, turned** (`paste-only-what-you-need`). They choose values, formulas or formats after pasting, and see it in the cells before they decide.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Remove duplicate rows | Tidy a list | Panel beside the rows | Imported and joined lists | Double emails, wrong totals | Low to medium |
 | Pick cells to fill a field | Fill a field with cells | A line above the sheet | Every dialog that needs cells | People type C2:C11 from memory | Medium: ranges, keys, touch |
 | Consolidate sheets | One total from several sheets | Panel beside the sheets | Shops, months or teams apart | Copying, and long formulas | Medium: matching, live links |
+| Paste special for cells: values, formats, turned | Paste only a part | At the pasted cells | Everybody who copies formulas | Formulas that count empty cells | Medium: shift formulas, preview |
 | Statistical analysis dialog | Test a question on data | Panel beside the sheet | Surveys, trials, quality checks | Export to a statistics program | High: the tests, the wording |
 
 ## Options
@@ -82,7 +84,12 @@ The dialog shrinks to one line while you mark cells in the sheet, and comes back
 Tables of the same shape from several sheets are added into one, matched by heading or by place. Best for: One sheet per shop, month or team, made from the same template, that need one total. Avoid when: The rows are single orders or people: put them under each other and group them instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/add-up-several-sheets.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/spreadsheet-parts/previews/add-up-several-sheets.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/spreadsheet-parts/previews/add-up-several-sheets-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/spreadsheet-parts/add-up-several-sheets.html)
 
-### 10. Statistical analysis dialog (`statistics-dialog`)
+### 10. Paste special for cells: values, formats, turned (`paste-only-what-you-need`)
+
+A small menu at the pasted cells offers values, formulas or formats. A dialog adds, multiplies and swaps. Best for: Any sheet in which cells can hold formulas. Avoid when: Cells hold only plain text. Then paste without asking.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/paste-only-what-you-need.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/spreadsheet-parts/previews/paste-only-what-you-need.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/spreadsheet-parts/previews/paste-only-what-you-need-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/spreadsheet-parts/paste-only-what-you-need.html)
+
+### 11. Statistical analysis dialog (`statistics-dialog`)
 
 Choose a question, such as whether two groups differ. Mark the data and get a result table and a sentence. Best for: Survey, test and quality data in a sheet, for people who know their question but not the name of the test. Avoid when: People only want totals or averages: use a function or a totals row.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/statistics-dialog.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/spreadsheet-parts/previews/statistics-dialog.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/spreadsheet-parts/previews/statistics-dialog-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/spreadsheet-parts/statistics-dialog.html)
@@ -103,6 +110,6 @@ Choose a question, such as whether two groups differ. Mark the data and get a re
 
 ## Often used with it
 
-[Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md), [Chart tools and marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Combining two tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/combine-tables.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Rules for what goes into a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-validation.md), [Formula errors and checking](https://mj1618.github.io/handfeel-ux-atlas/index/types/formula-checking.md)
+[Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md), [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md), [Chart tools and marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/chart-tools.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Dialogs](https://mj1618.github.io/handfeel-ux-atlas/index/types/dialogs.md), [Combining two tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/combine-tables.md), [Copy and paste](https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [Page setup and print layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md), [Rules for what goes into a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-validation.md), [Formula errors and checking](https://mj1618.github.io/handfeel-ux-atlas/index/types/formula-checking.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=spreadsheet-parts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.json

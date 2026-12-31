@@ -3,7 +3,7 @@
 
 Posts from teachers and the office, with a calendar beside them; each date opens there.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Primary schools, nurseries and clubs, where parents want to see what the class did

@@ -3,7 +3,7 @@
 
 Read the site rules, pass a short quiz and show your licence. Then the gate opens.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Building sites, plants and technical rooms where outside workers must know the rules first.

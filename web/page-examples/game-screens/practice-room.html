@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice room with numbers shown</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+/* --lift keeps the ground above whatever stands at the bottom edge */
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); margin-top: -1px; background: var(--ground); z-index: -1; }
+.gs-pic .cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); }
+.gs-pic .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.gs-pic .h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); }
+.gs-pic .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); }
+.gs-pic .h3 { fill: var(--ground); }
+.gs-pic .t1 { fill: color-mix(in oklab, var(--v) 80%, var(--text)); }
+.gs-pic .t2 { fill: color-mix(in oklab, var(--text) 45%, var(--sky)); }
+.gs-pic .t3 { fill: color-mix(in oklab, var(--surface) 75%, var(--sky)); }
+.gs-pic .t4 { fill: none; stroke: color-mix(in oklab, var(--text) 45%, var(--sky)); stroke-width: 6; }
+.pip-b { fill: var(--accent-2); } .pip-e { fill: var(--on-accent-2); } .pip-m { fill: none; stroke: var(--on-accent-2); stroke-width: 3; stroke-linecap: round; }
+.pip-l { fill: color-mix(in oklab, var(--c6) 80%, var(--text)); } .pip-s { fill: color-mix(in oklab, var(--text) 22%, transparent); }
+.gs h1, .gs h2 { margin: 0; letter-spacing: -.03em; line-height: 1.05; text-wrap: balance; }
+.gs p { margin: 0; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+/* This screen: moves | the room | numbers */
+.scr { display: grid; grid-template: "bar bar" auto "moves stage" minmax(400px, 1fr) "moves set" auto / 320px minmax(0, 1fr); min-height: 100dvh; background: var(--surface); }
+.bar { grid-area: bar; display: flex; align-items: center; gap: 12px; padding: 8px 20px; border-bottom: 1px solid var(--line); } .bar h1 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 700; } .bar p { margin: 0 auto 0 0; color: var(--text-muted); } .bar kbd, .mv kbd, .hist kbd { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 7px; border: 1.5px solid var(--line-press); border-bottom-width: 3px; border-radius: 7px; background: var(--surface); color: var(--text); font: 700 15px var(--font-ui); }
+.moves { grid-area: moves; min-width: 0; padding: 14px 12px; border-right: 1px solid var(--line); overflow: auto; } .moves h2 { margin: 0 8px 6px; font-size: 16px; line-height: 24px; } .moves ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.mv { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; width: 100%; min-height: 56px; padding: 8px 10px; border: 2px solid transparent; border-radius: 12px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; } .mv:hover { background: var(--wash-1); } .mv[aria-pressed=true] { border-color: var(--accent); background: var(--wash-accent); } .mv b { font-size: 16px; line-height: 22px; font-weight: 600; } .mv small { display: block; color: var(--text-muted); font-size: 13px; line-height: 18px; } .mv .ks { display: flex; gap: 4px; } .mv kbd.lit { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } .mv .n { display: inline-flex; align-items: center; gap: 4px; color: var(--good); font-weight: 600; } .mv .n .ui-icon { width: 14px; height: 14px; }
+.stage { grid-area: stage; min-height: 0; touch-action: none; user-select: none; -webkit-user-select: none; } .stage:focus { outline: 0; }
+.dummy .st { fill: oklch(from var(--c4) .8 .09 75); stroke: var(--text); stroke-width: 3; stroke-linejoin: round; } .dummy .rope { fill: none; stroke: var(--text); stroke-width: 4; stroke-linecap: round; } .dummy .post { fill: none; stroke: var(--text); stroke-width: 10; stroke-linecap: round; } .dummy .sh { fill: var(--info); stroke: var(--text); stroke-width: 3; } .hitl { fill: none; stroke: var(--text); stroke-width: 7; stroke-linecap: round; } .floor { fill: none; stroke: color-mix(in oklab, var(--text) 45%, transparent); stroke-width: 3; }
+.hp { position: absolute; right: 16px; top: 14px; width: min(46%, 380px); display: grid; gap: 4px; justify-items: end; font-weight: 700; } .hp .b { width: 100%; height: 18px; border: 3px solid var(--text); border-radius: 9px; background: var(--surface); overflow: hidden; } .hp .b i { display: block; height: 100%; margin-left: auto; background: oklch(from var(--good) .6 .15 h); transition: width .25s; }
+/* The numbers of the last move, large, and one sentence that says what went wrong */
+.nums { position: absolute; left: 16px; top: 14px; display: grid; gap: 8px; max-width: 46%; } .nums dl { display: flex; white-space: nowrap; gap: 4px 22px; margin: 0; padding: 10px 16px; border-radius: 14px; background: var(--surface); justify-self: start; } .nums dl div { display: grid; } .nums dt { order: 2; font-size: 14px; line-height: 18px; color: var(--text-muted); } .nums dd { margin: 0; font-size: 34px; line-height: 38px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .say { justify-self: start; padding: 8px 14px; border-radius: 12px; background: var(--surface); font-size: 17px; line-height: 24px; font-weight: 600; text-wrap: pretty; } .say.ok { color: var(--good); } .say:empty { display: none; }
+.hist { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 5px; pointer-events: none; } .hist kbd { font-size: 16px; height: 34px; min-width: 34px; } .hist kbd:last-child { border-color: var(--text); }
+.pads, .trying { display: none; } .set { grid-area: set; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding: 12px 20px; border-top: 1px solid var(--line); } .set > div { display: flex; align-items: center; gap: 10px; min-width: 0; } .set .l { font-weight: 600; }
+@media (max-width: 860px) { .scr { grid-template: "bar" auto "stage" minmax(340px, 1fr) "pads" auto "set" auto "moves" auto / minmax(0, 1fr); } .bar { padding: 6px 12px 6px 16px; } .bar p, .bar kbd { display: none; } .bar h1 { margin-right: auto; } .moves { border-right: 0; border-top: 1px solid var(--line); padding: 12px 8px 24px; overflow: visible; } .hp { right: 12px; width: 32%; font-size: 14px; } .nums { left: 12px; top: 12px; max-width: 62%; } .nums dl { padding: 8px 12px; gap: 2px 12px; } .nums dd { font-size: 24px; line-height: 28px; } .nums dt { font-size: 12px; line-height: 16px; } .say { font-size: 15px; line-height: 21px; padding: 6px 12px; } .hist { bottom: 8px; } .hist kbd { height: 30px; min-width: 30px; } .hist kbd:nth-last-child(n+9) { display: none; }
+  .trying { grid-column: 1 / -1; display: flex; align-items: center; gap: 5px; min-height: 32px; font-weight: 600; } .trying b { margin-right: auto; } .trying kbd { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 7px; border: 1.5px solid var(--line-press); border-radius: 7px; font: 700 15px var(--font-ui); } .trying kbd.lit { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .pads { grid-area: pads; display: grid; grid-template-columns: repeat(4, minmax(0, 52px)) 1fr repeat(2, minmax(0, 60px)); gap: 6px; padding: 10px 12px; border-top: 1px solid var(--line); } .pads button { height: 56px; padding: 0; border: 2px solid var(--line-press); border-radius: 14px; background: var(--surface); color: var(--text); font: 700 16px var(--font-ui); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; } .pads .j { grid-column: 6; } .pads .a { border-color: var(--text); border-radius: 28px; } .pads .on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); } .set { padding: 10px 12px; gap: 10px; } .set > div { flex: 1 1 100%; justify-content: space-between; } }
+@media (max-width: 1100px) and (min-width: 861px) { .scr { grid-template-columns: 280px minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .hp .b i { transition: none; } }
+</style>
+</head>
+<body>
+<main class="scr">
+  <header class="bar"><h1>Practice room</h1><p>Nothing counts here</p><button class="ui-btn ui-btn--primary" type="button" id="again"><i data-ui-icon="undo"></i>Start again <kbd aria-hidden="true">R</kbd></button><button class="ui-btn" type="button" id="leave">Leave</button></header>
+  <section class="moves" aria-labelledby="mh"><h2 id="mh">Moves</h2><ul id="list"></ul></section>
+  <section class="gs stage" id="stage" tabindex="-1" aria-label="The room"><div id="world"></div>
+    <div class="nums"><dl><div><dd id="dmg">0</dd><dt>Damage</dt></div><div><dd id="hits">0</dd><dt id="hl">Hits in a row</dt></div><div><dd id="tot">0</dd><dt>Together</dt></div></dl><p class="say" id="say" role="status"></p></div>
+    <div class="hp"><span>Dummy <span id="hpn">200</span></span><div class="b"><i id="hpb"></i></div></div><div class="hist" id="hist" aria-hidden="true"></div></section>
+  <div class="pads" id="pads"><p class="trying" id="trying" aria-hidden="true"></p><button type="button" data-k="left" aria-label="Left">←</button><button type="button" data-k="down" aria-label="Down">↓</button><button type="button" data-k="up" aria-label="Up">↑</button><button type="button" data-k="right" aria-label="Right">→</button><button type="button" class="a j" data-k="J" aria-label="J, poke">J</button><button type="button" class="a" data-k="K" aria-label="K, kick">K</button></div>
+  <div class="set"><div><span class="l" id="ol">Dummy</span><span class="ui-segment" role="group" aria-labelledby="ol" id="does"><button type="button" data-value="stands" aria-pressed="true">Stands</button><button type="button" data-value="blocks" aria-pressed="false">Blocks</button><button type="button" data-value="jumps" aria-pressed="false">Jumps</button><button type="button" data-value="hits" aria-pressed="false">Hits back</button></span></div><div><span class="l" id="sl">Speed</span><span class="ui-segment" role="group" aria-labelledby="sl" id="speed"><button type="button" data-value="1" aria-pressed="true">Normal</button><button type="button" data-value=".5" aria-pressed="false">Half</button></span></div></div>
+</main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+/* ---- drawing, the same game in every option ---- */
+const PIP = '<ellipse class="pip-s" rx="36" ry="6"/><g class="pip-g"><path class="pip-b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="pip-l" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/><circle class="pip-e" cx="2" cy="-44" r="5"/><circle class="pip-e" cx="20" cy="-44" r="5"/><path class="pip-m" d="M5-29q6 6 12 0"/></g>';
+const hillY = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+function thing(kind, x, y) {
+  const tree = (dx, r) => `<path class="t2" d="M${x + dx - 4} ${y + 10}v-${r * 1.6}h8v${r * 1.6}z"/><circle class="t1" cx="${x + dx}" cy="${y - r * 1.7}" r="${r}"/>`;
+  if (kind === 'mill') return `<path class="t3" d="M${x - 26} ${y + 14}l9-104h34l9 104z"/><path class="t2" d="M${x - 20} ${y - 88}a20 20 0 0 1 40 0z"/><g transform="translate(${x} ${y - 88}) rotate(24)"><path class="t2" d="M-4-74h22v60h-22zM4 74h-22v-60h22zM74-4v22h-60v-22zM-74 4v-22h60v22z"/></g>`;
+  if (kind === 'tower') return `<path class="t3" d="M${x - 24} ${y + 14}v-140h48v140z"/><path class="t2" d="M${x - 34} ${y - 124}l34-44 34 44z"/><path class="t2" d="M${x - 8} ${y - 96}h16v26h-16z"/>`;
+  if (kind === 'bridge') return `<path class="t4" d="M${x - 110} ${y - 8}q110 60 220 0M${x - 110} ${y - 48}q110 60 220 0M${x - 110} ${y - 60}v70M${x + 110} ${y - 60}v70M${x - 40} ${y - 24}v40M${x + 40} ${y - 24}v40"/>`;
+  if (kind === 'pond') return `<ellipse class="t3" cx="${x}" cy="${y + 40}" rx="120" ry="20"/>${tree(130, 28)}`;
+  if (kind === 'wall') return `<path class="t2" d="M${x - 110} ${y + 16}v-46h44v-14h40v14h52v-14h40v14h44v46z"/>${tree(-150, 32)}`;
+  return tree(-70, 32) + tree(0, 44) + tree(66, 30);
+}
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+/* ---- this screen ---- */
+/* A move is a list of keys. low: goes under a block. air: reaches a dummy that jumps. gap: the longest wait between two keys */
+const SIGN = { left: '←', right: '→', up: '↑', down: '↓', J: 'J', K: 'K' }, SAY = { left: 'left', right: 'right', up: 'up', down: 'down', J: 'J', K: 'K' };
+const MOVES = [
+  { id: 'poke', name: 'Poke', keys: ['J'], dmg: [6] }, { id: 'kick', name: 'Kick', keys: ['K'], dmg: [9] },
+  { id: 'sweep', name: 'Low sweep', keys: ['down', 'K'], dmg: [8], low: true, tip: 'Goes under a block' }, { id: 'hop', name: 'Rising hop', keys: ['up', 'J'], dmg: [12], air: true, tip: 'Reaches a jump' },
+  { id: 'rush', name: 'Rush', keys: ['right', 'right', 'J'], dmg: [14], tip: 'From far away' }, { id: 'three', name: 'Three in a row', keys: ['J', 'J', 'K'], dmg: [6, 6, 12], tip: 'Each hit holds the dummy' },
+  { id: 'spin', name: 'Leaf spin', keys: ['down', 'right', 'K'], dmg: [7, 7, 10], tip: 'Three hits' } ];
+const GAP = 600, HP = 200;
+let S, timers = [];
+const mv = (id) => MOVES.find((m) => m.id === id), slow = () => 1 / S.speed;
+function build() {
+  const mid = hillY(520, 26, 170, 6.8), wave = (cls, f) => { let d = 'M-300 700'; for (let i = -300; i <= 1500; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${cls}" d="${d}V700z"/>`; };
+  $('#world').innerHTML = `<svg class="gs-pic" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${cloud(420, 300, 1)}${cloud(900, 360, .7)}${wave('h1', hillY(450, 34, 210, 4))}${wave('h2', mid)}${thing('trees', 150, mid(150))}${thing('trees', 1060, mid(1060))}${wave('h3', () => 590)}<path class="floor" d="${Array.from({ length: 13 }, (_, i) => `M${i * 100} 590v${i % 5 ? 10 : 20}`).join('')}"/>
+  <g id="dum" class="dummy"><path class="post" d="M0 0v-40M-26 0h52"/><g id="dtop"><path class="rope" d="M-44-92 44-92"/><rect class="st" x="-26" y="-126" width="52" height="92" rx="20"/><circle class="st" cx="0" cy="-146" r="24"/><path class="rope" d="M-24-104q24 9 48 0M-26-60q26 9 52 0M-10-152l6 6m0-6-6 6M6-152l6 6m0-6-6 6"/><path class="sh" id="shield" d="M-62-122q18-2 26-12v80q-26-14-26-68Z"/></g></g><g id="pip"><g transform="scale(1.35)">${PIP}</g></g><g id="fx"></g></svg>`;
+}
+const later = (ms, f) => timers.push(setTimeout(function go() { hf.paused ? timers.push(setTimeout(go, 150)) : f(); }, ms));
+const pose = (el, x, y = 0, r = 0) => $(el).setAttribute('transform', `translate(${x} ${590 + y}) rotate(${r})`);
+function rest() { pose('#pip', S.x); pose('#dum', 720); $('#shield').style.display = S.does === 'blocks' ? '' : 'none'; $('#fx').innerHTML = ''; }
+/* A short push and a return, drawn with the browser's own animation, so it stops with the page */
+function shove(el, frames, ms) { if (hf.preview || matchMedia('(prefers-reduced-motion: reduce)').matches) return; $(el).animate(frames.map(([x, y, r = 0]) => ({ transform: `translate(${x}px, ${590 + y}px) rotate(${r}deg)` })), { duration: ms * slow(), easing: 'ease-out' }); }
+function burst(x, y) { $('#fx').innerHTML = `<path class="hitl" d="${[0, 60, 120, 180, 240, 300].map((a) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return `M${(x + c * 20).toFixed(0)} ${(y + s * 20).toFixed(0)}L${(x + c * 42).toFixed(0)} ${(y + s * 42).toFixed(0)}`; }).join('')}"/>`; if (!S.still) later(260 * slow(), () => { $('#fx').innerHTML = ''; }); }
+function list() {
+  $('#list').innerHTML = MOVES.map((m) => { const on = m.id === S.try; return `<li><button class="mv" type="button" data-id="${m.id}" aria-pressed="${on}" aria-label="${m.name}, ${m.keys.map((k) => SAY[k]).join(', ')}${on ? ', trying this' : ''}"><span><b>${m.name}</b><small>${S.done[m.id] ? `<span class="n">${ui.icon('check')}${S.done[m.id]} times</span>`.replace('>1 times', '>once') : m.tip ?? `Damage ${m.dmg[0]}`}</small></span><span class="ks">${m.keys.map((k, i) => `<kbd class="${on && i < S.step ? 'lit' : ''}">${SIGN[k]}</kbd>`).join('')}</span></button></li>`; }).join('');
+  $('#trying').innerHTML = `<b>${mv(S.try).name}</b>${mv(S.try).keys.map((k) => `<kbd>${SIGN[k]}</kbd>`).join('')}`; lit();
+}
+function lit() { for (const q of ['.mv[aria-pressed=true] kbd', '#trying kbd']) $$(q).forEach((k, i) => k.classList.toggle('lit', i < S.step)); }
+function numbers() { $('#dmg').textContent = S.dmg; $('#hits').textContent = S.hits; $('#hl').textContent = S.hits === 1 ? 'Hit' : 'Hits in a row'; $('#tot').textContent = S.total; $('#hpn').textContent = S.hp; $('#hpb').style.width = `${S.hp / HP * 100}%`; $('#hist').innerHTML = S.log.slice(-12).map((k) => `<kbd>${SIGN[k]}</kbd>`).join(''); }
+const say = (t, ok) => { $('#say').textContent = t; $('#say').classList.toggle('ok', !!ok); };
+/* One key. The move that is tried follows along; every other move still works */
+function key(k) {
+  const now = performance.now(), wait = now - S.last, late = wait > GAP * slow() * (S.speed < 1 ? 1.1 : 1); S.last = now; S.log.push(k); S.seq = late ? [k] : [...S.seq, k].slice(-4); const T = mv(S.try);
+  let why = '';
+  if (S.step && late) { why = `Too slow before ${SIGN[T.keys[S.step]]}. Press it sooner.`; S.step = 0; }
+  if (k === T.keys[S.step]) S.step++; else { if (S.step && !why) why = `${SIGN[k]} came, but ${SIGN[T.keys[S.step]]} is next.`; S.step = k === T.keys[0] ? 1 : 0; }
+  if (k === 'left' || k === 'right') { const x = Math.max(200, Math.min(610, S.x + (k === 'left' ? -36 : 36))); shove('#pip', [[S.x, 0], [x, 0]], 120); S.x = x; pose('#pip', x); }
+  if (k === 'up') shove('#pip', [[S.x, 0], [S.x, -90], [S.x, 0]], 460);
+  const full = S.step === T.keys.length; lit(); const fits = MOVES.filter((m) => m.keys.length <= S.seq.length && m.keys.every((x, i) => x === S.seq[S.seq.length - m.keys.length + i])).sort((a, b) => b.keys.length - a.keys.length)[0];
+  if (k === 'J' || k === 'K') strike(fits ?? mv(k === 'J' ? 'poke' : 'kick'), full); else if (why) say(why); else if (S.step && S.step < T.keys.length) say('');
+  if (why && !full) say(why); if (full) { S.step = 0; later(500, () => { if (!S.step) lit(); }); } numbers();
+}
+function strike(m, full) {
+  const string = m.id === 'three', parts = string ? [m.dmg[2]] : m.dmg, reach = m.id === 'rush' ? 460 : m.id === 'spin' ? 260 : 150, far = 720 - S.x > reach, now = performance.now(), row = now - S.hitAt < 900 * slow();
+  const to = Math.max(S.x, 720 - (m.id === 'rush' ? 95 : 100)); shove('#pip', m.air ? [[S.x, 0], [to, -130, -12], [S.x, 0]] : m.id === 'spin' ? [[S.x, 0], [to, -40, 360], [S.x, 0, 720]] : m.low ? [[S.x, 0], [to - 20, 0, -28], [S.x, 0]] : [[S.x, 0], [far ? S.x + 60 : to, 0, m.keys.at(-1) === 'K' ? -14 : 8], [S.x, 0]], m.id === 'spin' ? 620 : 300);
+  const miss = (t) => { S.dmg = 0; S.hits = 0; S.total = 0; say(t); numbers(); };
+  if (far) return miss('Too far away. Walk closer with →.');
+  if (S.does === 'jumps' && !m.air) { shove('#dum', [[720, 0], [720, -150], [720, 0]], 620); return miss('It jumped over that. Try Rising hop.'); }
+  if (S.does === 'blocks' && !m.low) { shove('#dum', [[720, 0], [728, 0], [720, 0]], 160); return miss(`${m.name} was blocked. Low sweep goes under a block.`); }
+  parts.forEach((d, i) => later(i * 160 * slow(), () => { S.dmg = d; S.hits = (row || i) ? S.hits + 1 : 1; S.total = (row || i) ? S.total + d : d; S.hp = Math.max(0, S.hp - d); S.hitAt = performance.now(); burst(690, m.low ? 560 : m.air ? 430 : 490); shove('#dum', [[720, 0, 0], [726, 0, 9], [720, 0, 0]], 220); numbers();
+    clearTimeout(S.fill); S.fill = setTimeout(() => { S.hp = HP; numbers(); }, 1800 * slow()); }));
+  if (full) { S.done[S.try] = (S.done[S.try] ?? 0) + 1; say(`${mv(S.try).name} worked`, true); later(560, list); } else if (S.step < 2 && !$('#say').textContent.includes('slow')) say('');
+  if (S.does === 'hits') later(700 * slow(), () => { shove('#dum', [[720, 0], [660, 0, -10], [720, 0]], 260); shove('#pip', [[S.x, 0], [S.x - 40, -10, -12], [S.x, 0]], 300); say(`${m.name} landed. Then it hit you back: 8 damage.`); });
+}
+/* Back to the start: places, health and numbers. What was learnt and what was set stays */
+function again() { timers.forEach(clearTimeout); timers = []; clearTimeout(S.fill); Object.assign(S, { x: 600, hp: HP, dmg: 0, hits: 0, total: 0, log: [], seq: [], step: 0, last: 0, hitAt: 0 }); say(''); rest(); list(); numbers(); }
+const pick = (id) => { S.try = id; S.step = 0; say(''); list(); }, seg = (el, v) => $$('button', $(el)).forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+const KEYMAP = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', a: 'left', d: 'right', w: 'up', s: 'down', j: 'J', k: 'K' };
+document.addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return; if (e.key.toLowerCase() === 'r') return again(); const k = KEYMAP[e.key] ?? KEYMAP[e.key.toLowerCase()]; if (!k || (e.key.startsWith('Arrow') && e.target.closest?.('.ui-segment'))) return; e.preventDefault(); key(k); });
+$$('#pads button').forEach((b) => { b.addEventListener('pointerdown', (e) => { e.preventDefault(); b.classList.add('on'); key(b.dataset.k); }); for (const t of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(t, () => b.classList.remove('on')); b.addEventListener('click', (e) => { if (e.detail === 0) key(b.dataset.k); }); });
+$('#list').onclick = (e) => { const b = e.target.closest('.mv'); if (b) { pick(b.dataset.id); $(`.mv[data-id=${b.dataset.id}]`).focus({ preventScroll: true }); if (innerWidth <= 860) $('#stage').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } };
+$('#again').onclick = again; $('#leave').onclick = () => ui.toast('Back to the menu. Not in this demo.'); $('#does').addEventListener('ui:change', (e) => { S.does = e.detail.value; rest(); say(''); }); $('#speed').addEventListener('ui:change', (e) => { S.speed = +e.detail.value; });
+build();
+document.addEventListener('ui:state', () => { const s = ui.state; if (S) clearTimeout(S.fill); S = { try: 'three', does: 'stands', speed: 1, done: { poke: 6, kick: 4, sweep: 1 }, still: true }; again();
+  const set = (o, t, ok) => { Object.assign(S, o); numbers(); lit(); say(t, ok); };
+  if (s === 'blocked') { S.does = 'blocks'; set({ log: ['J', 'J', 'K'], step: 0 }, 'Kick was blocked. Low sweep goes under a block.'); }
+  else if (s === 'wrong-key') { S.try = 'spin'; list(); set({ log: ['down', 'right', 'J'], dmg: 6, hits: 1, total: 6, hp: 194 }, 'J came, but K is next.'); }
+  else if (s === 'half-speed') { S.speed = .5; S.try = 'spin'; list(); set({ log: ['down', 'right'], step: 2 }, ''); }
+  else if (s === 'just-started') { S.done = {}; S.try = 'poke'; list(); }
+  else { set({ log: ['J', 'J', 'K'], step: 3, dmg: 12, hits: 3, total: 24, hp: 176, x: 610 }, 'Three in a row worked', true); S.done.three = 1; }
+  seg('#does', S.does); seg('#speed', S.speed === 1 ? '1' : '.5'); rest(); if (s === 'default' || !s) burst(684, 490); if (s === 'default' || !s) lit(); S.still = false; });
+</script>
+</body>
+</html>

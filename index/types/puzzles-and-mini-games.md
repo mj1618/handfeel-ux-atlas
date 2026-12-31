@@ -4,7 +4,7 @@
 Play a short game or puzzle right inside a page.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: crossword player, crossword and sudoku board, puzzle embed, mini game in a page, embedded game, memory or puzzle game block, classic mini games, play embedded game, game embed, daily puzzle, casual games, word guessing game, five letter game, guess the word, daily word game, word grid with keyboard, colour by number, color by number, colouring page, coloring book, paint by number, dice roller, roll dice, coin flip, heads or tails, decision maker, dice notation, virtual dice, puzzles page, games page, puzzle archive, daily puzzle hub, typing test, typing speed test, words per minute, reaction time test, click speed test.
+14 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: crossword player, crossword and sudoku board, puzzle embed, mini game in a page, embedded game, memory or puzzle game block, classic mini games, play embedded game, game embed, daily puzzle, casual games, word guessing game, five letter game, guess the word, daily word game, word grid with keyboard, colour by number, color by number, colouring page, coloring book, paint by number, dice roller, roll dice, coin flip, heads or tails, decision maker, dice notation, virtual dice, puzzles page, games page, puzzle archive, daily puzzle hub, typing test, typing speed test, words per minute, reaction time test, click speed test, hint button, hint system, hints that recharge, rhythm game, music game, note highway, rhythm track, timing judgement, spot the difference, find the differences, picture puzzle.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the game is on the table and only the dice are missing: **Dice roller and coin toss** (`dice-and-coin-toss`). It throws any dice or a coin, adds up, and keeps the last throws.
 - If you offer several puzzles and want people to come back each day: **Puzzles of the day** (`puzzles-of-the-day`). It shows what is begun or done today, the days in a row, and every earlier puzzle. Not tested yet.
 - If people want to know how fast they are, not solve something: **Reaction and typing speed test** (`speed-test`). Several tries give one figure, and the last results show if it gets better. Not tested yet.
+- If people get stuck in your puzzle and leave: **Hint button that refills with time** (`hints-that-come-back`). Help comes in three steps and refills, so they go on without the answer handed to them. Not tested yet.
+- If the puzzle should be your own picture, for people of every age: **Spot the difference** (`spot-the-difference`). Two pictures and one rule: press what is not the same. Not tested yet.
+- If it is about music, and people have the sound on: **Rhythm game (note highway)** (`notes-in-time`). They play along and see at once whether they were early or late. Not tested yet.
 
 ## Compare
 
@@ -36,6 +39,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Block puzzle | 5 to 15 minutes | Drag, or two presses | None | None | Very good |
 | Dice roller and coin toss | A few seconds | Press or type | None | None | Very good |
 | Reaction and typing speed test | 30 seconds to a minute | One press, or typing | High | A few texts | Good, compare on one device |
+| Hint button that refills with time | Inside any puzzle | One press per step | None, hints refill | Steps the puzzle can explain | Very good |
+| Spot the difference | 1 to 4 minutes | Press the place | Low, wrong presses add time | Two pictures per round | Very good, one above other |
+| Rhythm game (note highway) | Under a minute a song | Four keys or thumbs | High | A chart for each song | Very good, two thumbs |
 
 ## Options
 
@@ -94,6 +100,21 @@ Pick dice or type 2d6+3 and throw. Each die, the sum and the last throws stay in
 Press when the field turns green, or type for 30 seconds: one figure, beside your last results. Best for: Typing courses, game sites and training pages where people want to see themselves get faster. Avoid when: The result decides something, such as a job or a health check. Screen and device change it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/speed-test.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/speed-test.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/speed-test-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/speed-test.html)
 
+### 12. Hint button that refills with time (`hints-that-come-back`)
+
+Help in three steps: where to look, why, the answer. Three hints, and used ones refill with time. Best for: Sudoku, crosswords, hidden objects and every puzzle people leave when they are stuck. Avoid when: The puzzle is a contest or a test. Then give no hints, or count them in the result.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/hints-that-come-back.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/hints-that-come-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/hints-that-come-back-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/hints-that-come-back.html)
+
+### 13. Spot the difference (`spot-the-difference`)
+
+Two pictures that are almost the same. Press what differs, and it is ringed in both. Best for: Newspapers, children’s pages, and campaigns with their own picture. Avoid when: People who cannot see well should be able to take part: offer another puzzle beside it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/spot-the-difference.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/spot-the-difference.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/spot-the-difference-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/spot-the-difference.html)
+
+### 14. Rhythm game (note highway) (`notes-in-time`)
+
+Notes run down four lanes to a line. Press as they reach it: early, good or late, at once. Best for: Music lessons, artists’ pages and game sites where people have the sound on. Avoid when: People play without sound or on a bus. Or the music is not yours to use.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/notes-in-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/notes-in-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/previews/notes-in-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/puzzles-and-mini-games/notes-in-time.html)
+
 ## Pitfalls
 
 - Starting by itself. Movement and keys belong to the page until somebody presses Play.
@@ -107,9 +128,12 @@ Press when the field turns green, or type for 30 seconds: one figure, beside you
 - Marking a repeated letter twice when the word has it once.
 - Letting earlier puzzles repair the days in a row, or not saying that they do not.
 - Showing one try as the result of a speed test. Take the middle one of several.
+- A hint that gives the answer at once. First say where to look.
+- A rhythm game without a setting for the delay: with wireless headphones every press counts as late.
+- Wrong presses that cost nothing in a picture puzzle, so people press everywhere.
 
 ## Often used with it
 
-[Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Game scores and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md), [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md), [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md), [Chess, board and card games](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md), [Skill trees, items and game shops](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.md), [Touch controls and ability buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls.md), [Game equipment and crafting](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting.md), [Word games](https://mj1618.github.io/handfeel-ux-atlas/index/types/word-games.md), [Game status displays](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md)
+[Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Game scores and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md), [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md), [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md), [Jigsaw and tile puzzles](https://mj1618.github.io/handfeel-ux-atlas/index/types/jigsaw-and-tile-puzzles.md), [Chess, board and card games](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md), [Skill trees, items and game shops](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.md), [Touch controls and ability buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls.md), [Game equipment and crafting](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting.md), [Word games](https://mj1618.github.io/handfeel-ux-atlas/index/types/word-games.md), [Game status displays](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=puzzles-and-mini-games. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.json

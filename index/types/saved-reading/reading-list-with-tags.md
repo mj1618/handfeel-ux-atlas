@@ -3,7 +3,7 @@
 
 Subjects on the left, saved articles on the right. An article can stand under several.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Research, teaching, writing, and anybody who comes back to articles for years

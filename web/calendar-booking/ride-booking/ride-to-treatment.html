@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arranged ride to treatment</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page :is(h1, h2, h3, p, ol, dl, dd) { margin: 0; } [hidden] { display: none !important; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: var(--sp-8) var(--sp-12); align-items: start; } .two > * { min-width: 0; } .form { display: grid; gap: var(--sp-8); }
+  .sec { display: grid; gap: var(--sp-4); border: 0; margin: 0; padding: 0; min-width: 0; } .sec > legend, .sec > h2 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; padding: 0; margin-bottom: var(--sp-3); } .ask { display: grid; gap: var(--sp-2); } .stairs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+  .plan { position: sticky; top: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); background: var(--surface); } .plan h2 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; } .plan h2:focus, .big:focus { outline: 0; }
+  .day { list-style: none; padding: 0; display: grid; } .day li { position: relative; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 var(--sp-6); padding-bottom: var(--sp-4); } .day li:last-child { padding-bottom: 0; } .day time { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 500; } .day li::before { content: ""; position: absolute; left: 99px; top: 5px; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid var(--text); border-radius: 50%; background: var(--surface); z-index: 1; } .day .is-main::before { background: var(--text); } .day li:not(:last-child)::after { content: ""; position: absolute; left: 103px; top: 10px; bottom: -6px; border-left: 2px solid var(--line-press); } .day .is-open:not(:last-child)::after, .day .is-open::after { border-left-style: dotted; } .day small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .day b { font-weight: 600; }
+  .big { font-size: 32px; line-height: 40px; letter-spacing: -.02em; text-wrap: balance; } .done { display: grid; gap: var(--sp-6); max-width: 640px; } .ways { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); } .ways li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } .plan { position: static; } .big { font-size: 28px; line-height: 36px; } .day li { grid-template-columns: 76px minmax(0, 1fr); } .day li::before { left: 83px; } .day li::after { left: 87px !important; } .ways li { grid-template-columns: minmax(0, 1fr); } .ways .ui-btn { justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div id="ask" class="ui-stack ui-stack--lg">
+    <header><h1 class="ui-title">Ride to treatment</h1><p class="ui-muted">Free for people who cannot get to an appointment by themselves for a medical reason.</p></header>
+    <div class="two">
+      <form class="form" id="f" novalidate>
+        <fieldset class="sec"><legend>Could you go by car, taxi or bus without harm to your health?</legend><div class="ui-choices ui-choices--list" id="who"></div></fieldset>
+        <div class="form" id="rest">
+        <section class="sec"><h2>The appointment</h2><div class="ui-fields">
+          <div class="ui-field"><label class="ui-label" for="place">Clinic</label><span class="ui-select"><select id="place"><option data-m="25">Ellery Hospital, kidney clinic</option><option data-m="35">Ellery Hospital, radiotherapy</option><option data-m="15">Hillcrest Eye Centre</option></select></span></div>
+          <div class="ui-field is-half"><label class="ui-label" for="day">Day</label><div class="ui-control" data-ui-date><input class="ui-input" id="day" data-value="2027-01-05" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+          <div class="ui-field is-half"><label class="ui-label" for="at">It starts at</label><div class="ui-combo" data-ui-time="15" data-min="7am" data-max="6pm" id="atBox"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="at" data-value="10:00 am"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+          <div class="ui-field"><label class="ui-label" for="from">Pick up at</label><input class="ui-input" id="from" value="22 Hill Lane, Hillcrest" autocomplete="street-address"></div></div></section>
+        <fieldset class="sec"><legend>How do you get to the car?</legend><div class="ui-choices ui-choices--list" id="how"></div>
+          <div class="ask"><label class="ui-choice"><input class="ui-check" type="checkbox" id="comp"><span>Somebody comes with me</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="oxy"><span>I bring oxygen or another device</span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="stair"><span>There are stairs without a lift</span></label>
+          <div class="stairs" id="stN" hidden><label class="ui-label" for="steps">How many steps?</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="steps" type="number" min="1" max="60" value="8"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div></div></fieldset>
+        <fieldset class="sec"><legend>The way home</legend><div class="ui-choices ui-choices--list" id="home"></div></fieldset>
+        </div>
+      </form>
+      <aside class="plan" id="plan" aria-label="Your day"></aside>
+    </div>
+  </div>
+  <div class="done" id="done" hidden></div>
+  <p class="ui-small ui-muted">Example rules and times, not medical advice.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), S = ui.state;
+const radios = (id, name, list, on) => { $(id).innerHTML = list.map(([v, t, s]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="${v}"${v === on ? ' checked' : ''}><span class="ui-choice__text"><span>${t}</span>${s ? `<span class="ui-small ui-muted">${s}</span>` : ''}</span></label>`).join(''); $(id).setAttribute('role', 'radiogroup'); };
+radios('who', 'who', [['move', 'No, I cannot walk far or need a wheelchair'], ['care', 'No, I need trained staff or equipment on the way'], ['yes', 'Yes, but I have no car or it costs too much']], S === 'not-for-this-ride' ? 'yes' : 'move');
+radios('how', 'how', [['walk', 'I walk by myself'], ['arm', 'I walk with somebody’s arm or a frame'], ['chair', 'In my wheelchair, and I stay in it'], ['lie', 'I have to lie down']], S === 'wheelchair' ? 'chair' : 'arm');
+radios('home', 'home', [['open', 'I press a button when I am finished', 'A car comes within 60 min. Best when nobody knows how long it takes.'], ['set', 'At 1:00 pm', 'The car waits 15 min at most.'], ['none', 'I do not need a ride home']], 'open');
+const val = (n) => document.querySelector(`[name="${n}"]:checked`).value, clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`, day = (iso) => { const d = ui.date.fromIso(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const mins = (t) => { const m = /^(\d+)(?::(\d+))?\s*(am|pm)?$/i.exec(String(t).trim()); return m ? (+m[1] % 12 + (/pm/i.test(m[3] || '') || (!m[3] && +m[1] >= 12) ? 12 : 0)) * 60 + +(m[2] || 0) : null; };
+/* Two working days are needed to find a driver. Weekends and 1 January do not count. */
+const free = (d) => d.getDay() % 6 === 0 || ui.date.iso(d) === '2027-01-01', first = (() => { let d = ui.date.today(), n = 0; while (n < 2) { d = ui.date.addDays(d, 1); if (!free(d)) n++; } return ui.date.iso(d); })();
+let iso = S === 'too-soon' ? '2026-12-29' : '2027-01-05', start = 600, status = 'form';
+function calc() {
+  const o = $('place').selectedOptions[0], drive = +o.dataset.m, how = val('how'), slow = { walk: 0, arm: 5, chair: 10, lie: 15 }[how] + ($('stair').checked ? 10 : 0), there = start - 15, latest = there - drive - slow, early = latest - 30;
+  return { place: $('place').value, drive, there, latest: Math.floor(latest / 5) * 5, early: Math.floor(early / 5) * 5, car: { walk: 'A car with a driver', arm: 'A car, the driver helps you to the door', chair: 'A van with a ramp, 2 staff', lie: 'An ambulance car with a stretcher, 2 staff' }[how], two: how === 'walk' || how === 'arm' ? $('stair').checked && +$('steps').value > 10 : false };
+}
+function dayList(c, soft) {
+  const h = val('home'), r = [[`${clock(c.early)}`, 'Be ready', 'Coat on, papers in the bag'], [`by ${clock(c.latest)}`, 'Pick-up at your door', `${ui.escape($('from').value)}. The driver rings the bell.`], [clock(c.there), 'At the clinic', '15 min before it starts'], [clock(start), 'Appointment', ui.escape(c.place), 'is-main']]; 
+  r.push(h === 'open' ? ['When done', 'You press “Ready to go home”', 'A car comes within 60 min', 'is-open'] : h === 'set' ? ['1:00 pm', 'Pick-up at the clinic', `Home about ${clock(780 + c.drive)}`] : ['After', 'You go home by yourself', '', 'is-open']);
+  return `<ol class="day">${r.map(([t, b, s, k = '']) => `<li class="${k}"><time>${t}</time><span><b>${b}</b>${s ? `<small>${s}</small>` : ''}</span></li>`).join('')}</ol>`;
+}
+/* Leaving a field by pressing a button in the plan: the plan waits until the press is over, or the press would be lost. */
+let held = false; $('plan').addEventListener('pointerdown', () => { held = true; }); for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, () => { if (held) setTimeout(() => { held = false; if (status === 'form') plan(); }); });
+function plan() {
+  if (held) return;
+  $('stN').hidden = !$('stair').checked; const no = val('who') === 'yes'; $('rest').hidden = no; const P = $('plan');
+  let h; if (no) h = `<h2>This ride is not for you, these are</h2><p>It is kept for people who cannot travel another way for a medical reason.</p>${ways()}`;
+  else if (iso === null || start === null) h = '<h2>When is the appointment?</h2><p class="ui-muted">Give the day and the time, and your day is planned back from it.</p>';
+  else { const c = calc(), soon = iso < first, shut = free(ui.date.fromIso(iso));
+    h = soon ? `<h2>Too soon to arrange</h2><p>It takes 2 working days to find a driver. The first day is ${day(first)}.</p><p>Call us today and we try: <b class="ui-num">08 5550 0142</b></p><button class="ui-btn ui-btn--block" type="button" data-a="first">Use ${day(first)}</button>` : shut ? `<h2>No rides on ${day(iso)}</h2><p>Drivers go out on working days. Take another day, or call <b class="ui-num">08 5550 0142</b>.</p>` : `<div><p class="ui-muted">${day(iso)}</p><h2>Be ready at ${clock(c.early)}</h2></div>${dayList(c)}<p>${c.car}${c.two ? ', and a second person for the stairs' : ''}${$('comp').checked ? '. Room for 1 person with you' : ''}.</p><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" type="button" data-a="send">Ask for this ride</button><p class="ui-small ui-muted">Free. We answer by tomorrow, 4 pm.</p>`; }
+  if (P.key !== h) { P.key = h; P.innerHTML = h; }
+}
+const ways = () => `<ul class="ways"><li><span class="ui-two ui-two--wrap"><b>Volunteer driver</b><small>A neighbour with a car, you pay the fuel, about $6</small></span><button class="ui-btn ui-btn--sm" type="button" data-t="The volunteer desk will call you today">Ask</button></li><li><span class="ui-two ui-two--wrap"><b>Money back for travel</b><small>For low incomes. Keep the tickets</small></span><button class="ui-btn ui-btn--sm" type="button" data-t="The form for travel costs is on its way to your phone">Get the form</button></li><li><span class="ui-two ui-two--wrap"><b>Taxi for later</b><small>From $14, booked now</small></span><button class="ui-btn ui-btn--sm" type="button" data-t="Opens the ride booking">Book</button></li></ul>`;
+function after() {
+  const c = calc(), D = $('done'), on = status !== 'form'; $('ask').hidden = on; D.hidden = !on; if (!on) return plan();
+  const steps = (n) => `<ol class="ui-steps">${['Asked', 'Checked', 'Arranged'].map((t, i) => `<li${i < n ? ' class="is-done"' : i === n ? ' aria-current="step"' : ''}>${t}</li>`).join('')}</ol>`;
+  D.innerHTML = { asked: `<div><h1 class="big" tabindex="-1">Asked. Wait for our yes</h1><p>You hear from us by Tue 29 Dec, 4 pm, by text and phone. Please do not count on the ride before that.</p></div>${steps(1)}${dayList(c)}<div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" data-a="edit">Change</button><button class="ui-btn ui-btn--danger-quiet" type="button" data-a="cancel">I no longer need it</button><button class="ui-btn ui-btn--ghost" type="button" data-a="yes">Show the answer</button></div>`,
+    arranged: `<div><h1 class="big" tabindex="-1">Yes, your ride is arranged</h1><p>${day(iso)}, be ready at ${clock(c.early)}. Tom Adeyemi drives a blue van, plate MRC 207.</p></div>${steps(3)}${dayList(c)}<div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" data-t="Added to your calendar, with a reminder the evening before">Add to calendar</button><button class="ui-btn ui-btn--danger-quiet" type="button" data-a="cancel">I no longer need it</button><button class="ui-btn ui-btn--ghost" type="button" data-a="there">Show the day itself</button></div>`,
+    there: `<div><h1 class="big" tabindex="-1">Finished at the clinic?</h1><p>Press when you are ready to leave. No hurry: cars run until 7 pm.</p></div><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" data-a="home">Ready to go home</button><p>Or tell the front desk, they can press it for you.</p>`,
+    home: `<div><h1 class="big" tabindex="-1">A car comes in about 35 min</h1><p>Wait inside at the main door. The driver, Mei Tran, comes in and calls your name.</p></div><dl class="ui-dl ui-dl--rows"><div><dt>Car</dt><dd>White van, MRC 233</dd></div><div><dt>To</dt><dd>${ui.escape($('from').value)}</dd></div></dl><button class="ui-btn" type="button" data-a="wait">Not ready after all</button>`,
+    refused: `<div><h1 class="big" tabindex="-1">Sorry, no ride this time</h1><p>All vans with a ramp are out on ${day(iso)}. This does not change your appointment.</p></div><button class="ui-btn ui-btn--primary" type="button" data-t="We will call you within the hour">Call me to find another way</button>${ways()}` }[status];
+}
+const go = (s) => { status = s; after(); const h = s === 'form' ? $('plan').querySelector('button') : $('done').querySelector('h1'); h?.focus({ preventScroll: true }); scrollTo(0, 0); if (s !== 'form') ui.settle($('done')); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.t) ui.toast(b.dataset.t); const a = b.dataset.a; if (!a) return;
+  if (a === 'first') { held = false; iso = first; $('day').closest('[data-ui-date]').uiSet(first); plan(); $('plan').querySelector('button')?.focus(); } else if (a === 'send') { if (!$('from').value.trim()) { $('from').setAttribute('aria-invalid', 'true'); $('from').focus(); ui.toast('Say where to pick you up', { kind: 'bad' }); return; } if (iso === null || start === null || iso < first || free(ui.date.fromIso(iso))) return; go('asked'); } else if (a === 'cancel') { const was = status; go('form'); ui.toast('The ride is cancelled', { action: 'Undo', onAction: () => go(was) }); } else go({ edit: 'form', yes: val('how') === 'chair' ? 'refused' : 'arranged', there: 'there', home: 'home', wait: 'there' }[a]); });
+$('f').addEventListener('submit', (e) => e.preventDefault()); $('f').addEventListener('input', (e) => { if (e.target.id === 'from') e.target.removeAttribute('aria-invalid'); if (!['day', 'at'].includes(e.target.id)) plan(); }); $('f').addEventListener('change', plan);
+$('day').closest('[data-ui-date]').addEventListener('ui:change', (e) => { iso = e.detail.value || null; plan(); }); $('atBox').addEventListener('ui:change', () => { start = mins($('at').value); plan(); });
+if (S === 'too-soon') $('day').dataset.value = iso; if (S === 'wheelchair') { $('comp').checked = $('stair').checked = true; }
+status = { asked: 'asked', arranged: 'arranged', 'ready-to-go-home': 'there', 'no-ride': 'refused' }[S] || 'form'; after();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Found things with photo, number and shelf, compared with what guests say they have lost.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hotels, and also gyms, schools, stations and venues with a lost property desk.
@@ -82,3 +82,4 @@ Guests first, the store below. Rows turn into blocks. Compare comes up from the 
 - [Guest request queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/guest-request-queue.md): Open requests with the minutes left, the most urgent first. Type a call in as one line.
 - [Work and change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md): Ask a team for work, for something extra or for an answer, and get it with cost and date.
 - [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md): Know what the business owns, where it is, who has it and what it is worth.
+- Alternative to [Left something behind: send it back](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/send-it-back-to-me.md): A guest at home says what they left. The hotel finds it, and they pay for the post by phone.

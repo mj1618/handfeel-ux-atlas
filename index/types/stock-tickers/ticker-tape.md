@@ -3,7 +3,7 @@
 
 One thin line of prices runs across the page. A button stops it, or it stands still.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The top of a finance news page, a lobby or trading room screen, a fair stand

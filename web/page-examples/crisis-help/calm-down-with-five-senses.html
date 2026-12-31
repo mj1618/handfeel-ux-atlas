@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calm down with your five senses</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:root { --bar-bottom: 84px; --calm: color-mix(in oklab, var(--accent) 9%, var(--surface)); } [hidden] { display: none !important; }
+body { background: var(--calm); } h1, h2, p, ol { margin: 0; }
+.pg { display: grid; grid-template-rows: auto 1fr; min-height: 100dvh; padding: 24px 32px 108px; }
+/* 5 4 3 2 1: where you are */
+.way { display: flex; justify-content: center; gap: 10px; padding: 0; list-style: none; } .way li { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-muted); } .way li[aria-current] { background: var(--primary); color: var(--on-primary); } .way .was { color: var(--accent); }
+.st { display: grid; justify-items: center; align-content: center; gap: 20px; max-width: 760px; margin: 0 auto; text-align: center; }
+.st.is-new { animation: in .5s var(--ease-out); } @keyframes in { from { opacity: 0; transform: translateY(10px); } }
+.sense { width: 132px; height: 132px; fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; } .sense .f { fill: color-mix(in oklab, var(--accent) 16%, var(--surface)); } .sense .d { fill: var(--accent); stroke: none; }
+h1 { font-size: 52px; line-height: 58px; letter-spacing: -.03em; font-weight: 600; text-wrap: balance; outline: 0; } .hint { font-size: 20px; line-height: 30px; color: var(--text-muted); text-wrap: balance; max-width: 34ch; }
+.finds { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 8px; } .finds button { display: grid; place-items: center; width: 76px; height: 76px; padding: 0; border: 2px solid var(--line-field); border-radius: 50%; background: var(--surface); color: var(--on-primary); cursor: pointer; transition: background .5s, border-color .5s; } .finds button:hover { border-color: var(--accent); } .finds button[aria-pressed=true] { background: var(--primary); border-color: var(--primary); } .finds .ui-icon { width: 30px; height: 30px; opacity: 0; transition: opacity .4s; } .finds [aria-pressed=true] .ui-icon { opacity: 1; }
+.nx { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; } .nx .ui-btn { min-height: 60px; min-width: 180px; padding-inline: 28px; border-radius: 30px; font-size: 19px; font-weight: 600; white-space: normal; } .nx a.ui-btn { text-decoration: none; }
+.bar { position: fixed; inset: auto 0 0; z-index: 5; border-top: 1px solid color-mix(in oklab, var(--accent) 20%, var(--surface)); background: var(--surface); } .bar > div { display: flex; align-items: center; gap: 12px; max-width: 1120px; margin: 0 auto; padding: 12px 32px; } .bar p { margin-right: auto; font-size: 16px; line-height: 22px; } .bar .ui-btn { min-height: 52px; border-radius: 16px; font-size: 16px; }
+@media (max-width: 860px) { .pg { padding: 14px 16px 92px; } .way { gap: 6px; } .way li { width: 32px; height: 32px; font-size: 15px; } .st { gap: 14px; } .sense { width: 96px; height: 96px; } h1 { font-size: 36px; line-height: 42px; } .hint { font-size: 18px; line-height: 26px; } .finds { gap: 12px; max-width: 300px; } .finds button { width: 68px; height: 68px; } .nx { width: 100%; } .nx .ui-btn { flex: 1 1 100%; min-height: 56px; } .bar > div { padding: 10px 16px; gap: 8px; } .bar p { display: none; } .bar .ui-btn { flex: 1 1 auto; padding-inline: 10px; } .bar #loud { flex: none; } .bar .lbl { display: none; } }
+@media (max-height: 700px) and (min-width: 861px) { .sense { width: 88px; height: 88px; } h1 { font-size: 40px; line-height: 46px; } .st { gap: 14px; } }
+@media (prefers-reduced-motion: reduce) { .st.is-new { animation: none; } .finds button, .finds .ui-icon { transition: none; } }
+</style>
+</head>
+<body>
+<main class="pg"><ol class="way" id="way" aria-label="Five steps"></ol><section class="st" id="st"></section></main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<div class="bar" data-ui-foot><div><p>Rather talk to somebody?</p><button class="ui-btn ui-btn--toggle" type="button" id="loud" data-ui-press aria-pressed="false" aria-label="Read aloud"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8H3ZM13 7.5q2 2.5 0 5M15.5 5q4 5 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Read aloud</span></button><button class="ui-btn" type="button" data-call="13 11 14"><i data-ui-icon="phone"></i>Call 13 11 14</button><button class="ui-btn ui-btn--danger-quiet" type="button" data-call="000">Call 000</button></div></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const PIC = {
+  see: '<path class="f" d="M8 50Q50 8 92 50 50 92 8 50Z"/><circle cx="50" cy="50" r="17"/><circle class="d" cx="50" cy="50" r="8"/>',
+  touch: '<path class="f" d="M32 90C22 78 14 64 12 56c-1-7 7-9 11-3l8 11V24c0-9 12-9 12 0v22-31c0-9 12-9 12 0v31-26c0-9 12-9 12 0v28-17c0-8 11-8 11 0v32c0 12-4 20-10 27Z"/>',
+  hear: '<path class="f" d="M28 42a24 24 0 0 1 48 0c0 18-16 20-18 34-2 12-18 14-24 4"/><path d="M40 44a12 12 0 0 1 24 0c0 9-10 9-11 18"/>',
+  smell: '<path class="f" d="M52 10c-4 22-24 36-24 52 0 10 8 14 15 11 4 9 16 9 20 0 7 2 13-3 12-11"/><path d="M42 72q6-6 10 0M12 80q8-8 16 0t16 0M58 88q8-8 16 0t16 0"/>',
+  taste: '<path class="f" d="M10 44q20-20 40-8 20-12 40 8-16 14-40 14T10 44Z"/><path class="f" d="M32 57v14a18 18 0 0 0 36 0V57"/><path d="M50 60v14"/>',
+  ask: '<circle class="f" cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="26"/><circle class="d" cx="50" cy="50" r="10"/>', call: '<path class="f" d="M24 14 38 12l8 20-10 8c4 10 12 18 22 23l9-10 20 9-2 15c-1 6-6 9-12 8C42 81 18 56 15 26c0-6 4-11 9-12Z"/><path d="M60 14a28 28 0 0 1 26 26M60 28a14 14 0 0 1 12 12"/>',
+  end: '<circle class="f" cx="50" cy="50" r="38"/><path d="M34 58q16 14 32 0M36 42h.1M64 42h.1" stroke-width="6"/>' };
+/* sense: [how many, sentence, a little help, when there is nothing] */
+const STEP = [['see', 5, 'Find 5 things you can see', 'Take your time with each one. What colour is it? Where does the light fall?'], ['touch', 4, 'Feel 4 things you can touch', 'Your sleeve, the chair, the floor under your feet. Is it warm, rough, soft?'], ['hear', 3, 'Listen for 3 sounds', 'One near you, one further away. Do not look for them, let them come.'], ['smell', 2, 'Notice 2 things you can smell', 'Soap on your hands, your sleeve, the air. Nothing there? Go on, that is fine.'], ['taste', 1, 'Notice 1 thing you can taste', 'What is in your mouth right now? Or take a sip of water.']];
+const END = {
+  ask: ['How is it now?', '', [['A little better', 'better', 1], ['The same', 'same'], ['Worse', 'worse']]],
+  better: ['Good. Stay here as long as you like', 'You can do this anywhere. Nobody sees it.', [['Done', 'done', 1], ['Once more', '0']]],
+  same: ['That happens. Go round once more, slower', 'Breathe out longer than you breathe in.', [['Once more', '0', 1], ['Call 13 11 14', 'call']]],
+  worse: ['You do not have to do this alone', 'Lifeline answers day and night. You can say: I feel very bad and I do not know why.', [['Call 13 11 14', 'call', 1], ['Try once more', '0']]],
+  done: ['All done', 'Nothing was saved. Come back whenever you need it.', [['Start again', '0', 1]]] };
+let at, got, loud = false;
+const speak = (t) => { if (!loud || !window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-AU'; u.rate = .8; speechSynthesis.speak(u); };
+const art = (k) => `<svg class="sense" viewBox="0 0 100 100" aria-hidden="true">${PIC[k]}</svg>`;
+function show(k, focus = true) {
+  at = k; const s = STEP[k], el = $('st'); got = s ? new Set() : null; el.classList.remove('is-new'); void el.offsetWidth; if (focus) el.classList.add('is-new');
+  $('way').innerHTML = STEP.map(([, n], i) => `<li class="${!s || i < k ? 'was' : ''}" ${i === k ? 'aria-current="step"' : ''}>${n}</li>`).join('');
+  if (s) el.innerHTML = `${art(s[0])}<h1 id="t" tabindex="-1">${s[2]}</h1><p class="hint">${s[3]}</p><div class="finds" id="finds" role="group" aria-label="Press one for each thing you find">${Array.from({ length: s[1] }, (_, i) => `<button type="button" data-i="${i}" aria-pressed="false" aria-label="${i + 1} of ${s[1]}">${ui.icon('check')}</button>`).join('')}</div><div class="nx"><button class="ui-btn" type="button" data-go="${k < 4 ? +k + 1 : 'ask'}">Go on</button></div>`;
+  else { const [t, p, b] = END[k]; el.innerHTML = `${art(k === 'ask' || k === 'same' ? 'ask' : k === 'worse' ? 'call' : 'end')}<h1 id="t" tabindex="-1">${t}</h1>${p ? `<p class="hint">${p}</p>` : ''}<div class="nx">${b.map(([n, to, main]) => `<button class="ui-btn ${main && k !== 'ask' ? 'ui-btn--primary' : ''}" type="button" ${to === 'call' ? 'data-call="13 11 14"' : `data-go="${to}"`}>${n}</button>`).join('')}</div>`; }
+  if (focus) { $('t').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle(el.querySelector('.nx'), 500); speak(s ? `${s[2]}. ${s[3]}` : `${END[k][0]}. ${END[k][1]}`); }
+}
+function mark(i, on = !got.has(i)) {
+  on ? got.add(i) : got.delete(i); const n = STEP[at][1], all = [...$('finds').children]; all[i].setAttribute('aria-pressed', on); const full = got.size === n, go = $('st').querySelector('.nx .ui-btn'); go.classList.toggle('ui-btn--primary', full);
+  return full ? go : all.find((b) => b.getAttribute('aria-pressed') === 'false');
+}
+$('st').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.i) { const on = !got.has(+b.dataset.i), next = mark(+b.dataset.i); if (on) next.focus({ preventScroll: true }); return; } if (b.dataset.go) { const g = b.dataset.go; show(/^\d$/.test(g) ? +g : g); } };
+document.addEventListener('click', (e) => { const c = e.target.closest('[data-call]'); if (c) ui.toast(`Calls ${c.dataset.call}. Not in this demo.`); });
+$('loud').addEventListener('click', () => setTimeout(() => { loud = $('loud').getAttribute('aria-pressed') === 'true'; if (!loud) window.speechSynthesis?.cancel(); else speak($('t').textContent); }));
+document.addEventListener('ui:state', () => { const s = ui.state, k = { touch: 1, 'nothing-to-smell': 3, 'last-one': 4, 'how-is-it-now': 'ask', worse: 'worse' }[s] ?? 0; show(k, false); if (s === 'last-one') mark(0); else if (!k) { mark(0); mark(1); } });
+</script>
+</body>
+</html>

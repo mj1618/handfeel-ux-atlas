@@ -71,4 +71,4 @@ Figure first, list below. Both can be pressed.
 ## Also consider
 
 - [Body composition report with range bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/body-scan-results/body-composition-report.md): One sentence says what is out of range. Below, each value sits as a dot on its bar.
-- [Physical exam form (all normal, then exceptions)](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-exams/physical-exam-form.md) in Physical exam, tooth, eye and injection charts: One row per body part: Normal or Abnormal. Mark what is wrong, then all others normal in one press.
+- [Physical exam form (all normal, then exceptions)](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-exams/physical-exam-form.md) in Physical exam, tooth, gum, eye and injection charts: One row per body part: Normal or Abnormal. Mark what is wrong, then all others normal in one press.

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training load over weeks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: var(--sp-8); display: grid; gap: var(--sp-6); } .wrap > * { min-width: 0; }
+.top h1 { font-size: 32px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; } .top p { margin-top: 8px; font-size: var(--fs-16); color: var(--text-muted); } .fix { margin-top: 14px; }
+.key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; font-variant-numeric: tabular-nums; } .key span { display: inline-flex; align-items: center; gap: 8px; } .key i { width: 24px; border-top: 4px solid var(--k); border-radius: 2px; } .key .thin i { border-top-width: 2px; } .key .bd i { height: 14px; border: 0; background: var(--band); } .key b { font-weight: 600; min-width: 2ch; } .key .day { color: var(--text-muted); margin-left: auto; }
+.wrap { --band: color-mix(in oklab, var(--good) 18%, var(--surface)); }
+#svg { display: block; width: 100%; height: 340px; touch-action: pan-y; cursor: crosshair; } #svg text { font: 400 12px var(--font-ui); fill: var(--text-muted); font-variant-numeric: tabular-nums; } #svg text.now { fill: var(--text); font-weight: 600; } #svg .g { stroke: var(--line); } #svg .bd { fill: var(--band); } #svg .f, #svg .t { fill: none; stroke-linejoin: round; } #svg .f { stroke: var(--c1); stroke-width: 4; } #svg .t { stroke: var(--c2); stroke-width: 2; } #svg .ah { stroke-dasharray: 5 5; } #svg .over { fill: var(--bad); } #svg .cur { stroke: var(--text); } #svg .bar { fill: color-mix(in oklab, var(--text) 18%, var(--surface)); } #svg .bar.pl { fill: var(--surface); stroke: var(--text-muted); stroke-dasharray: 3 3; }
+.weeks h2 { font-size: var(--fs-16); font-weight: 600; margin-bottom: 6px; } .wk { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto auto; align-items: center; gap: 4px 16px; min-height: 56px; padding: 6px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; } .wk > b { font-weight: 600; } .wk .m { color: var(--text-muted); } .wk .bad { color: var(--bad); font-weight: 500; } .wk .st { display: flex; align-items: center; gap: 4px; } .wk .st output { min-width: 54px; text-align: center; font-weight: 600; }
+.end { font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-10); gap: var(--sp-5); } .top h1 { font-size: 26px; } #svg { height: 280px; } .key { gap: 6px 16px; } .key .day { margin-left: 0; flex-basis: 100%; } .wk { grid-template-columns: minmax(0, 1fr) auto; } .wk .m { grid-column: 1; grid-row: 2; } .wk .st { grid-column: 2; grid-row: 1 / 3; } .wk .verdict { grid-column: 1; grid-row: 3; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="top"><h1 id="h" tabindex="-1" aria-live="polite"></h1><p id="p"></p><div class="fix" id="fix" hidden></div></header>
+<section id="chart" aria-label="Fitness and tiredness"><div class="key" id="key"></div><svg id="svg" role="slider" tabindex="0" aria-label="Day" aria-valuemin="0"></svg></section>
+<section class="weeks"><h2>Planned weeks</h2><ol id="wk"></ol></section><p class="end">Example data, not medical advice.</p></main>
+<script>
+/* fitness: average of 42 days, tiredness: average of 7 days, the newer days count more. Load is one number a day. */
+const $ = id => document.getElementById(id), D = ui.date, NOW = D.today(), PLAN = 4, BAND = [-5, 15], SHAPE = [0, 1.1, .7, 1.4, 0, 1.2, 2.6];
+const START = D.addDays(NOW, -84); /* a Monday, as today is */
+let past, plan, base, at, first, load, fit, tir;
+const day = d => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`, tot = w => w.reduce ? w.reduce((a, b) => a + b, 0) : w;
+function calc() { load = [...past, ...plan].flatMap(w => SHAPE.map(s => w * s / 7)); let a = first ? 0 : base, b = a; fit = []; tir = []; load.forEach(l => { a += (l - a) / 42; b += (l - b) / 7; fit.push(a); tir.push(b); }); }
+const N0 = () => past.length * 7, over = i => tir[i] - fit[i] > BAND[1], under = i => tir[i] - fit[i] < BAND[0], weekOver = w => { const s = N0() + w * 7; return Array.from({ length: 7 }, (_, j) => s + j).some(over); };
+function seed() { const s = ui.state; first = s === 'first-weeks'; base = 38; past = [270, 290, 300, 230, 310, 330, 340, 250, 330, 350, 360, 320]; plan = [340, 370, 390, 260];
+  if (s === 'too-much') plan = [350, 520, 370, 260]; if (s === 'after-a-break') { past = [300, 320, 330, 320, 340, 330, 350, 340, 330, 60, 0, 40]; plan = [180, 220, 260, 290]; } if (first) { past = [150, 180, 210]; plan = [220, 230, 240, 200]; } plan.was = [...plan]; calc(); at = N0() - 1; draw(); }
+function words() { const i = N0() - 1, d = Math.round(tir[i] - fit[i]), w = plan.findIndex((_, k) => weekOver(k)); $('fix').hidden = true;
+  if (first) return ['Still getting to know you', 'After three weeks more the fitness line can be trusted. Until then, look at tiredness only.'];
+  if (w >= 0) { const g = best(w); $('fix').hidden = false; $('fix').innerHTML = `<button class="ui-btn ui-btn--primary" type="button" id="ease">Make that week ${Math.round((1 - g / plan[w]) * 100)}% easier</button>`; $('ease').onclick = () => { const was = [...plan]; was.was = plan.was; plan[w] = g; calc(); draw(); $('h').focus({ focusVisible: false }); ui.toast(`Week of ${day(D.addDays(NOW, w * 7))} is easier now`, { action: 'Undo', onAction() { plan = was; calc(); draw(); } }); }; return [`Your plan gets too hard in the week of ${day(D.addDays(NOW, w * 7))}`, 'Tiredness would rise above the band.']; }
+  if (under(i)) return ['You are rested, and fitness is slipping', `Three quiet weeks. The plan brings you back into the band step by step.`];
+  if (under(load.length - 1)) return ['This plan is so light that fitness slips', `It would fall from ${Math.round(fit[i])} to ${Math.round(fit.at(-1))} in four weeks.`];
+  return ['Fitter than in October, and not too tired', `Fitness went from ${Math.round(fit[0])} to ${Math.round(fit[i])}. The next four weeks stay in the band.`]; }
+function best(w) { const keep = plan[w]; let g = keep; while (g > 50) { g -= 10; plan[w] = g; calc(); if (!weekOver(w)) break; } plan[w] = keep; calc(); return g; }
+function draw() { const t = words(); $('h').textContent = t[0]; $('p').textContent = t[1]; chart(); weeks(); }
+function weeks() { $('wk').innerHTML = plan.map((v, i) => { const ch = Math.round((v / plan.was[i] - 1) * 100), e = N0() + i * 7 + 6; return `<li class="wk"><b>${day(D.addDays(NOW, i * 7))} to ${day(D.addDays(NOW, i * 7 + 6))}</b><span class="m">Load ${v}${ch ? `, ${Math.abs(ch)}% ${ch < 0 ? 'less' : 'more'} than planned` : ''}</span><span class="verdict ${weekOver(i) ? 'bad' : 'ui-muted'}">${first ? '' : weekOver(i) ? 'Above the band' : under(e) ? 'Below the band' : 'In the band'}</span><span class="st"><button class="ui-btn ui-btn--icon" type="button" data-w="${i}" data-d="-20" aria-label="Easier, week of ${day(D.addDays(NOW, i * 7))}">${ui.icon('minus')}</button><button class="ui-btn ui-btn--icon" type="button" data-w="${i}" data-d="20" aria-label="Harder, week of ${day(D.addDays(NOW, i * 7))}">${ui.icon('plus')}</button></span></li>`; }).join(''); }
+let X;
+function chart() { const s = $('svg'), W = s.clientWidth, H = s.clientHeight; if (!W) return; const n = load.length, hi = Math.ceil(Math.max(...tir, ...fit.map(f => f + BAND[1])) / 20) * 20, lo = Math.floor(Math.max(0, Math.min(...tir, ...fit.map(f => f + BAND[0]))) / 20) * 20, L = 30, bh = 46, Y = v => 12 + (1 - (v - lo) / (hi - lo)) * (H - 48 - bh); X = i => L + i / (n - 1) * (W - L - 6); const p = (a, u, v) => a.slice(u, v).map((y, i) => `${i ? 'L' : 'M'}${X(i + u).toFixed(1)} ${Y(y).toFixed(1)}`).join(''), k = N0() - 1;
+  let g = ''; for (let v = lo; v <= hi; v += 20) g += `<line class="g" x1="${L}" x2="${W - 6}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  const by = H - 22, ws = [...past, ...plan], m = Math.max(...ws, 1); const bars = ws.map((v, i) => { const a = X(i * 7) + 2, w = X(i * 7 + 6) - X(i * 7), h = v / m * bh; return `<rect class="bar ${i >= past.length ? 'pl' : ''}" x="${a}" y="${by - h}" width="${w}" height="${h}" rx="2"/>`; }).join(''), every = W < 560 ? 4 : 2, s0 = D.addDays(NOW, -N0()), lab = ws.map((_, i) => i % every || Math.abs(X(i * 7) - X(k)) < 40 && i !== past.length ? '' : i === past.length ? '' : `<text x="${X(i * 7)}" y="${H - 5}">${day(D.addDays(s0, i * 7))}</text>`).join('');
+  s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.innerHTML = `${g}${first ? '' : `<path class="bd" d="${p(fit.map(f => f + BAND[1]), 0, n)}${fit.map((f, i) => `L${X(n - 1 - i).toFixed(1)} ${Y(Math.max(0, fit[n - 1 - i] + BAND[0])).toFixed(1)}`).join('')}Z"/>`}${bars}${lab}<text class="now" x="${X(k)}" y="${H - 5}" text-anchor="middle">Today</text><line class="cur" stroke-dasharray="2 4" x1="${X(k)}" x2="${X(k)}" y1="8" y2="${by}"/><path class="t" d="${p(tir, 0, k + 1)}"/><path class="t ah" d="${p(tir, k, n)}"/><path class="f" d="${p(fit, 0, k + 1)}"/><path class="f ah" d="${p(fit, k, n)}"/>${first ? '' : tir.map((v, i) => over(i) && i > k ? `<circle class="over" cx="${X(i)}" cy="${Y(v)}" r="4"/>` : '').join('')}<line class="cur" x1="${X(at)}" x2="${X(at)}" y1="8" y2="${by}"/><circle cx="${X(at)}" cy="${Y(fit[at])}" r="6" style="fill:var(--c1);stroke:var(--surface);stroke-width:2"/><circle cx="${X(at)}" cy="${Y(tir[at])}" r="5" style="fill:var(--c2);stroke:var(--surface);stroke-width:2"/>`;
+  const dd = D.addDays(s0, at), when = `${at === k ? 'Yesterday' : D.DAYS[dd.getDay()].slice(0, 3)}, ${day(dd)}${at > k ? ', planned' : ''}`, st = first ? '' : over(at) ? 'above the band' : under(at) ? 'below the band' : 'in the band'; s.setAttribute('aria-valuemax', n - 1); s.setAttribute('aria-valuenow', at); s.setAttribute('aria-valuetext', `${when}: fitness ${Math.round(fit[at])}, tiredness ${Math.round(tir[at])}, ${st}`);
+  $('key').innerHTML = `<span style="--k:var(--c1)"><i></i>Fitness <b>${Math.round(fit[at])}</b></span><span class="thin" style="--k:var(--c2)"><i></i>Tiredness <b>${Math.round(tir[at])}</b></span>${first ? '' : '<span class="bd"><i></i>Band to keep tiredness in</span>'}<span class="day">${when}</span>`; }
+const go = i => { at = Math.max(0, Math.min(load.length - 1, i)); chart(); }, hit = e => { const r = $('svg').getBoundingClientRect(); go(Math.round((e.clientX - r.left - 30) / (r.width - 36) * (load.length - 1))); };
+$('svg').onpointermove = e => { if (e.pointerType === 'mouse' || e.buttons) hit(e); }; $('svg').onpointerdown = hit; $('svg').onpointerleave = e => { if (e.pointerType === 'mouse') go(N0() - 1); }; $('svg').onkeydown = e => { const k = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1, PageUp: 7, PageDown: -7, Home: -999, End: 999 }[e.key]; if (k) { e.preventDefault(); go(at + k); } };
+$('wk').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; const i = +b.dataset.w, v = Math.max(0, Math.min(700, plan[i] + +b.dataset.d)); plan[i] = v; calc(); at = Math.min(load.length - 1, N0() + i * 7 + 6); draw(); $('wk').querySelector(`[data-w="${i}"][data-d="${b.dataset.d}"]`).focus({ focusVisible: false }); };
+new ResizeObserver(() => load && chart()).observe($('svg')); document.addEventListener('ui:state', seed);
+</script>
+</body>
+</html>

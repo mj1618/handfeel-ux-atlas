@@ -3,7 +3,7 @@
 
 One product drawn ahead: every order and delivery is a step, and the first day it is too low is marked.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Buyers and planners who have to promise a date, or see whether a delivery comes in time.

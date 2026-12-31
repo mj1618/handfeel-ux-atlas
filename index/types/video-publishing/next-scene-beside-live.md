@@ -3,7 +3,7 @@
 
 Two pictures: prepare the next scene in one, press Switch, and it is live in the other.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shows with several scenes and somebody at the controls: talks, services, product shows, news, sport

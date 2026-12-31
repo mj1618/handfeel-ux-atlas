@@ -3,7 +3,7 @@
 
 Say when you leave and how full. It charges in the cheap hours, and several cars share the power.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cars that stand for hours: at home at night, at work by day, small fleets.

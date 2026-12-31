@@ -3,7 +3,7 @@
 
 All lessons with one person on one page. Write today’s on top, with the hours left beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One tutor and one learner over months, where the story matters

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freight price grid from zone to zone</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .ui-page :is(h1, h2, p) { margin: 0; } [hidden] { display: none !important; }
+  .bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--sp-4) var(--sp-6); } .bar > div { min-width: 0; max-width: 100%; } .step { display: grid; gap: 6px; } .step .ui-segment { max-width: 100%; }
+  .raise { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); min-height: 56px; padding: var(--sp-2) var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .raise b { font-weight: 600; } .raise .ui-control { width: 104px; } .raise .sp { flex: 1; }
+  .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .g { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 880px; table-layout: fixed; font-variant-numeric: tabular-nums; } .g :is(th, td) { height: 48px; padding: 0; border: solid var(--line); border-width: 0 1px 1px 0; font-weight: 400; } .g tr > :last-child { border-right: 0; } .g tr:last-child > * { border-bottom: 0; } .g .cor { width: 148px; padding: 0 12px; text-align: left; font-size: var(--fs-13); color: var(--text-muted); } .g th:first-child { position: sticky; left: 0; background: var(--surface); z-index: 2; }
+  .z { width: 100%; height: 100%; padding: 0 12px; border: 0; background: none; font: inherit; font-weight: 500; color: inherit; cursor: pointer; text-align: left; } .g thead .z { text-align: right; } .z:hover { background: var(--wash-1); } .z[aria-pressed="true"] { background: var(--wash-3); } .z:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .c { position: relative; } .c input { width: 100%; height: 100%; min-height: 47px; box-sizing: border-box; border: 0; background: none; padding: 0 12px; font: inherit; font-size: var(--fs-14); color: inherit; text-align: right; cursor: cell; } .c input:hover { background: var(--wash-1); } .c input:focus { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--surface); } .c small { position: absolute; right: 12px; bottom: 3px; font-size: 12px; line-height: 14px; pointer-events: none; color: var(--text-muted); white-space: nowrap; } .c.has input { padding-bottom: 15px; }
+  .c.is-in { background: var(--wash-accent); } .c.is-new input { font-weight: 700; } .c.is-new small s { text-decoration: line-through; } .c.is-old { background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .c.is-old small { color: var(--warn); font-weight: 500; } .c.is-gap { background: repeating-linear-gradient(135deg, var(--surface-2) 0 6px, var(--surface) 6px 12px); } .c.is-gap input::placeholder { color: var(--text); opacity: 1; font-size: var(--fs-13); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); }
+  @media (max-width: 640px) { .g { min-width: 0; display: block; } .g :is(tbody) { display: block; } .g thead { display: none; } .g tr { display: none; } .g tr.is-row { display: grid; grid-template-columns: minmax(0, 1fr); } .g tr.is-row > th { display: none; } .g .c { display: grid; grid-template-columns: minmax(0, 1fr) 150px; align-items: center; height: 60px; border-width: 0 0 1px; } .g .c::before { content: attr(data-to); padding-left: 16px; } .c input { height: 60px; font-size: 16px; } .raise .sp { display: none; } .raise .ui-btn { flex: 1 1 auto; } .step .ui-segment { overflow-x: auto; } }
+  @media (max-width: 640px) { .wide { display: none; } }
+  @media (min-width: 641px) { .from { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <div class="bar"><div><h1 class="ui-title">Road freight prices 2027</h1><p class="ui-muted">Per pallet, before fuel and GST. Down: where it starts. Across: where it goes.</p></div>
+    <div class="step"><span class="ui-small ui-strong" id="wl">Weight of a pallet</span><span class="ui-segment" id="w" role="group" aria-labelledby="wl"><button type="button" data-value="0" aria-pressed="false">to 250 kg</button><button type="button" data-value="1" aria-pressed="true">to 500 kg</button><button type="button" data-value="2" aria-pressed="false">to 750 kg</button><button type="button" data-value="3" aria-pressed="false">to 1,000 kg</button></span></div></div>
+  <div class="ui-field from"><label class="ui-label" for="from">Starts in</label><span class="ui-select"><select id="from"></select></span></div>
+  <div class="raise" id="raise"></div>
+  <div class="wrap"><table class="g" id="g" aria-label="Price from zone to zone"></table></div>
+  <div class="key" id="key"></div>
+  <div class="ui-savebar" id="save" hidden><p id="saveT"></p><button class="ui-btn" type="button" id="drop">Discard</button><button class="ui-btn ui-btn--primary" type="button" id="ok">Save prices</button></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), S = ui.state, Z = ['Melbourne', 'Country VIC', 'Sydney', 'Country NSW', 'Brisbane', 'Adelaide', 'Perth'], STEP = ['250 kg', '500 kg', '750 kg', '1,000 kg'], F = [.72, 1, 1.24, 1.45];
+/* Road distance in hundreds of km makes the price; the way back costs a little less from the west and north. A gap is null. Old means nobody has looked at it since 2025. */
+const KM = [[.4, 1.6, 8.8, 7.2, 17.8, 7.3, 34], [1.6, 2, 9.4, 6.4, 18.4, 6.6, 33.5], [8.8, 9.4, .4, 2.6, 9.2, 13.8, 39.3], [7.2, 6.4, 2.6, 3, 8.6, 11.6, 37], [17.8, 18.4, 9.2, 8.6, .4, 20.4, 43], [7.3, 6.6, 13.8, 11.6, 20.4, .4, 27], [34, 33.5, 39.3, 37, 43, 27, .5]];
+const GAPS = ['3-6', '6-1', '6-3', '1-6'], OLD = ['4-5', '5-4', '3-1', '1-3', '5-5'], BACK = [1, 1, 1, 1, .88, .94, .74];
+const base = STEP.map((_, w) => Z.map((_, a) => Z.map((_, b) => (GAPS.includes(`${a}-${b}`) ? null : Math.round((38 + KM[a][b] * 11.4) * F[w] * BACK[a]))))); let now = structuredClone(base), old = new Set(OLD), w = 1, pick = null, pct = 4, past = [], every = true, show = false;
+const same = (k, a, b) => now[k][a][b] === base[k][a][b], inPick = (a, b) => pick && (pick[0] === 'row' ? a === pick[1] : b === pick[1]), next = (v) => Math.round(v * (1 + pct / 100)), name = () => (pick[0] === 'row' ? `Everything from ${Z[pick[1]]}` : `Everything to ${Z[pick[1]]}`);
+function table() {
+  $('g').innerHTML = `<thead><tr><th class="cor" scope="col">From, to</th>${Z.map((z, b) => `<th scope="col"><button class="z" type="button" data-col="${b}" aria-pressed="false">${z}</button></th>`).join('')}</tr></thead><tbody>${Z.map((z, a) => `<tr data-a="${a}"><th scope="row"><button class="z" type="button" data-row="${a}" aria-pressed="false">${z}</button></th>${Z.map((t, b) => `<td class="c" data-to="${a === b ? `${t}, inside the zone` : `To ${t}`}"><input inputmode="numeric" data-a="${a}" data-b="${b}" placeholder="No price" aria-label="${z} to ${t}" ${a + b ? 'tabindex="-1"' : ''}><small></small></td>`).join('')}</tr>`).join('')}</tbody>`; $('from').innerHTML = Z.map((z, i) => `<option value="${i}">${z}</option>`).join('');
+}
+function draw() {
+  document.querySelectorAll('.c').forEach((td) => { const i = td.firstElementChild, a = +i.dataset.a, b = +i.dataset.b, v = now[w][a][b], hit = inPick(a, b) && v !== null, o = old.has(`${a}-${b}`) && same(w, a, b), pre = hit && pct && show, nw = !same(w, a, b); const t = pre ? `$${next(v)}` : v === null ? '' : `$${v}`; if (document.activeElement !== i || i.dataset.typing !== '1') { if (i.value !== t) i.value = t; }
+    td.classList.toggle('is-in', !!inPick(a, b)); td.classList.toggle('is-new', !!(pre || nw)); td.classList.toggle('is-old', o && !pre); td.classList.toggle('is-gap', v === null); const s = pre ? `<s>$${v}</s>` : nw ? base[w][a][b] === null ? 'new' : `<s>$${base[w][a][b]}</s>` : o ? 'from 2025' : ''; if (td.lastElementChild.innerHTML !== s) td.lastElementChild.innerHTML = s; td.classList.toggle('has', !!s); });
+  document.querySelectorAll('.z').forEach((b) => b.setAttribute('aria-pressed', String(!!pick && (pick[0] === 'row' ? b.dataset.row === String(pick[1]) : b.dataset.col === String(pick[1]))))); document.querySelectorAll('#g tbody tr').forEach((r) => r.classList.toggle('is-row', r.dataset.a === $('from').value));
+  const gaps = now[w].flat().filter((v) => v === null).length, olds = [...old].filter((k) => { const [a, b] = k.split('-'); return same(w, a, b); }).length, B = (id, n, t) => (n ? `<button class="ui-btn ui-btn--sm" type="button" data-find="${id}">${t}</button>` : ''); const K = `${B('gap', gaps, `${gaps} without a price`)}${B('old', olds, `${olds} still from 2025`)}${gaps + olds ? '' : '<span class="ui-muted">Every way has a price from this year</span>'}`; if ($('key').now !== K) { $('key').now = K; $('key').innerHTML = K; }
+  let n = 0; now.forEach((g, k) => g.forEach((r, a) => r.forEach((_, b) => { if (!same(k, a, b)) n++; }))); $('save').hidden = !n; $('saveT').textContent = `${n} ${n === 1 ? 'price changes' : 'prices change'} from 1 January 2027`;
+}
+function bar() {
+  $('raise').innerHTML = !pick ? `<span class="wide">Press a zone to raise its whole row or column, or type in any price.</span><button class="ui-btn from" type="button" id="all">Raise everything from ${Z[$('from').value || 0]}</button>` : `<b>${name()}</b><label class="ui-row"><span>Raise by</span><span class="ui-control"><input class="ui-input ui-input--num" id="pct" inputmode="decimal" value="${pct}"><span class="ui-control__affix">%</span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="every" ${every ? 'checked' : ''}><span>All 4 weights</span></label><span class="sp"></span><button class="ui-btn ui-btn--primary" type="button" id="do">Change ${count()} prices</button><button class="ui-btn ui-btn--ghost" type="button" id="no">Cancel</button>`;
+}
+const back = (p) => (innerWidth <= 640 ? $('all') : $('g').querySelector(`[data-${p[0]}="${p[1]}"]`))?.focus({ preventScroll: true });
+const count = () => (every ? [0, 1, 2, 3] : [w]).reduce((t, k) => t + now[k].flatMap((r, a) => r.filter((v, b) => inPick(a, b) && v !== null)).length, 0);
+function take(p) { pick = pick && p && pick[0] === p[0] && pick[1] === p[1] ? null : p; show = !!pick; bar(); draw(); }
+function put(f, say) { past.push([structuredClone(now), new Set(old)]); f(); draw(); if (say) ui.toast(say, { action: 'Undo', onAction: undo }); } function undo() { if (!past.length) return; [now, old] = past.pop(); draw(); ui.say('Undone'); }
+table(); if (S === 'row-raised' || S === 'column-raised') { pick = S === 'row-raised' ? ['row', 2] : ['col', 6]; show = true; if (S === 'row-raised') $('from').value = 2; } if (S === 'changed') { past.push([structuredClone(now), new Set(old)]); now[1][3][6] = 412; now[1][4][5] = 262; $('from').value = 3; } bar(); draw();
+const cell = (a, b) => $('g').querySelector(`input[data-a="${a}"][data-b="${b}"]`), here = (i) => { $('g').querySelectorAll('.c input').forEach((n) => { n.tabIndex = n === i ? 0 : -1; }); };
+$('g').addEventListener('focusin', (e) => { const i = e.target; if (i.matches('.c input')) { here(i); requestAnimationFrame(() => { if (document.activeElement === i && i.dataset.typing !== '1') i.select(); }); } });
+$('g').addEventListener('click', (e) => { if (e.target.matches('.c input') && e.target.dataset.typing !== '1') e.target.select(); });
+$('g').addEventListener('input', (e) => { e.target.dataset.typing = '1'; });
+/* An empty cell takes the price away. Something that is no price goes back to what it was. */
+function commit(i) { if (i.dataset.typing !== '1') return; delete i.dataset.typing; const a = +i.dataset.a, b = +i.dataset.b, t = i.value.trim(), v = t === '' ? null : Math.round(+t.replace(/[$,\s]/g, '')); if (Number.isNaN(v) || v <= 0 && v !== null) { draw(); ui.toast(`“${t}” is not a price`, { kind: 'bad' }); return; } if (v !== now[w][a][b]) put(() => { now[w][a][b] = v; }); else draw(); }
+$('g').addEventListener('focusout', (e) => { if (e.target.matches('.c input')) commit(e.target); });
+$('g').addEventListener('keydown', (e) => { const i = e.target; if (!i.matches('.c input')) return; const a = +i.dataset.a, b = +i.dataset.b, typing = i.dataset.typing === '1'; if (e.key === 'Escape' && typing) { delete i.dataset.typing; draw(); i.select(); e.stopPropagation(); return; } if ((e.metaKey || e.ctrlKey) && e.key === 'z' && !typing) { e.preventDefault(); undo(); return; } const d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], Enter: [e.shiftKey ? -1 : 1, 0], ArrowLeft: typing ? null : [0, -1], ArrowRight: typing ? null : [0, 1] }[e.key]; if (!d) return; e.preventDefault(); const list = innerWidth <= 640, to = list ? cell(a, b + d[0] + d[1]) : cell(a + d[0], b + d[1]); commit(i); (to || i).focus(); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.row) take(['row', +d.row]); if (d.col) take(['col', +d.col]);
+  if (b.id === 'all') { take(['row', +$('from').value]); $('pct').focus(); $('pct').select(); }
+  if (b.id === 'no') { const p = pick; take(null); back(p); } if (b.id === 'do') { const n = count(), p = pick; put(() => { (every ? [0, 1, 2, 3] : [w]).forEach((k) => now[k].forEach((r, a) => r.forEach((v, c) => { if (inPick(a, c) && v !== null) { r[c] = next(v); } }))); pick = null; show = false; }, `${n} prices raised by ${pct}%`); bar(); back(p); }
+  if (d.find) { const all = [...$('g').querySelectorAll(`.is-${d.find} input`)], n = (all.findIndex((i) => i.dataset.last === '1') + 1) % all.length; all.forEach((i, k) => { i.dataset.last = k === n ? '1' : ''; }); if (innerWidth <= 640) { $('from').value = all[n].dataset.a; draw(); } all[n].focus(); all[n].scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  if (b.id === 'drop') { put(() => { now = structuredClone(base); }, 'Changes discarded'); $('from').focus(); } if (b.id === 'ok') { now.forEach((g, k) => g.forEach((r, a) => r.forEach((v, c) => { if (base[k][a][c] !== v) { base[k][a][c] = v; if (k === w) old.delete(`${a}-${c}`); } }))); past = []; draw(); ui.toast('Prices saved. They count from 1 January 2027', { kind: 'good' }); } });
+$('raise').addEventListener('input', (e) => { if (e.target.id === 'pct') { const v = +e.target.value.replace(',', '.'), ok = e.target.value.trim() !== '' && v > -50 && v < 100 && v !== 0; e.target.setAttribute('aria-invalid', String(!ok)); $('do').setAttribute('aria-disabled', String(!ok)); if (ok) { pct = v; draw(); } } });
+$('raise').addEventListener('change', (e) => { if (e.target.id === 'every') { every = e.target.checked; $('do').textContent = `Change ${count()} prices`; } }); $('raise').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'pct') $('do').click(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pick && !e.defaultPrevented) $('no').click(); });
+$('w').addEventListener('ui:change', (e) => { w = +e.detail.value; bar(); draw(); }); $('from').addEventListener('change', () => { if (pick) pick = ['row', +$('from').value]; bar(); draw(); });
+</script>
+</body>
+</html>

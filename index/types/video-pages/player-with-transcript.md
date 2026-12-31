@@ -3,7 +3,7 @@
 
 Everything that is said stands beside the video. Search it, press a sentence, hear it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Meetings, interviews, sales calls, webinars and lectures, where people look for one thing that was said

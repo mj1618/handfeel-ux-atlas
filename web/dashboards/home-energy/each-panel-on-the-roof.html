@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar output panel by panel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } [hidden] { display: none !important; }
+main { max-width: 1160px; margin: 0 auto; padding: 28px 32px 40px; display: grid; gap: 24px; } main > * { min-width: 0; }
+.top { display: grid; gap: 4px; } .top h1 { font-size: 28px; line-height: 34px; letter-spacing: -.015em; text-wrap: balance; } .top p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: start; } .two > * { min-width: 0; }
+.roof { position: relative; aspect-ratio: 760 / 420; } .roof > svg { position: absolute; inset: 0; width: 100%; height: 100%; } .rf { fill: var(--surface-2); stroke: var(--line-press); stroke-width: 2; stroke-linejoin: round; } .rl { stroke: var(--line-press); stroke-width: 2; fill: none; } .chim { fill: var(--surface); stroke: var(--text); stroke-width: 2; } .roof text { font-size: 13px; fill: var(--text-muted); }
+.face { position: absolute; display: grid; gap: 5px; } .face h2 { display: none; } .north { left: 42.6%; top: 28%; width: 52.4%; height: 30.5%; grid-template-columns: repeat(5, minmax(0, 1fr)); } .west { left: 5%; top: 14%; width: 15.8%; height: 72%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.t { position: relative; display: grid; place-content: center; justify-items: center; min-width: 0; padding: 0; border: 1px solid var(--line-field); border-radius: 4px; background: color-mix(in oklab, var(--c4) calc(var(--m) * 1%), var(--surface)); color: var(--text); font: inherit; line-height: 1.2; cursor: pointer; } .t b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .t small { font-size: var(--fs-12); } .t:hover { border-color: var(--text); } .t:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 2; }
+.t.is-low { border: 3px solid var(--bad); } .t.is-low small { font-weight: var(--fw-strong); } .t.is-mute { background: var(--surface); border-style: dashed; } .t[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent); z-index: 1; }
+.day { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; margin-top: 16px; } .day label { min-width: 132px; font-weight: var(--fw-medium); }
+.side { display: grid; gap: 14px; } .side h2 { font-size: var(--fs-20); line-height: 28px; } .side h3 { font-size: var(--fs-16); line-height: 24px; display: flex; gap: 8px; align-items: center; } .side h3 .ui-icon { color: var(--bad); flex: none; } .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .cmp b { display: block; font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; } .cmp span { font-size: var(--fs-13); color: var(--text-muted); }
+.pl { width: 100%; height: auto; display: block; overflow: visible; } .pl .a { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-dasharray: 4 4; } .pl .b { fill: none; stroke: var(--c4); stroke-width: 3; stroke-linejoin: round; } .pl .z { stroke: var(--line-press); } .pl text { font-size: 12px; fill: var(--text-muted); } .lg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-13); } .lg span { display: flex; align-items: center; gap: 8px; } .lg i { width: 18px; border-top: 3px solid var(--c4); } .lg .n i { border-top: 2px dashed var(--text-muted); }
+@media (max-width: 860px) { main { padding: 16px 16px 32px; gap: 20px; } .top h1 { font-size: 24px; line-height: 30px; } .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .roof { aspect-ratio: auto; display: grid; gap: 16px; } .roof > svg { display: none; } .face { position: static; width: auto; height: auto; } .face h2 { display: block; grid-column: 1 / -1; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); color: var(--text-muted); } .west { grid-template-columns: repeat(5, minmax(0, 1fr)); } .t { height: 56px; } .west .t:nth-of-type(odd) { grid-column: 1; } .west .t:nth-of-type(even) { grid-column: 2; } .t b { font-size: var(--fs-14); } .day { grid-template-columns: 1fr auto; } .day input { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top" role="status"><h1 id="say"></h1><p id="why"></p></div>
+  <div class="two"><div><div class="roof" id="roof">
+      <svg viewBox="0 0 760 420" aria-hidden="true"><path class="rf" d="M20 20H300V110H740V400H20Z"/><path class="rl" d="M160 20V400M300 110V400M300 255H740"/><rect class="chim" x="508" y="82" width="34" height="28"/><text x="313" y="86">Street</text><g transform="translate(700 52)"><path class="rl" d="M0 26V-20M-8 -10L0 -22L8 -10"/><text x="-5" y="44">N</text></g><text x="550" y="101">Chimney</text></svg>
+      <section class="face west" id="west" aria-label="Roof to the west"><h2>Roof to the west, 6 panels</h2></section><section class="face north" id="north" aria-label="Roof to the north"><h2>Roof to the north, 10 panels</h2></section></div>
+    <div class="day"><label for="when" id="wl"></label><input class="ui-range" type="range" id="when" min="36" step="1"><button class="ui-btn ui-btn--sm" id="all">Whole day</button></div></div>
+    <section class="side" id="side" aria-live="polite"></section></div>
+</main>
+<script>
+// The same invented house as the other options: 6.6 kW, here as 16 panels. Monday 28 December 2026, 4:10 pm, steps of 10 minutes.
+const $ = id => document.getElementById(id), NOW = 97, P = [];
+const noise = n => { const x = Math.sin(n * 91.7) * 4375.5; return x - Math.floor(x); };
+for (let i = 0; i < 16; i++) P.push({ no: i + 1, face: i < 6 ? 'west' : 'north', k: .985 + noise(i + 3) * .03 });
+const KIND = {
+  shade: { p: 8, h: 'Likely shade', t: 'It keeps up with its neighbours, except from noon to 3 pm, on every clear day. The chimney stands beside it.', d: 'Nothing is broken. A panel there will always make a little less.', b: 'This is normal here', ok: 'Panel 9 counts as shaded. You hear about it only if it gets worse' },
+  dirt: { p: 9, h: 'Likely dirt', t: 'It is lower by the same share all day, and has slipped a little more each week since October.', d: 'Look from the ground for leaves or bird droppings. Heavy rain often helps.', b: 'Remind me after rain', ok: 'You get a reminder after the next heavy rain' },
+  fault: { p: 7, h: 'Likely a fault', t: 'It stopped at 9:40 am and made nothing since, while its neighbours went on.', d: 'Do not climb up. The installer can check it from afar first.', b: 'Send to the installer', ok: 'Sent to the installer with the numbers of the last 30 days' },
+  silent: { p: 3, h: 'No reading', t: 'Nothing has come from this panel since 11:20 am. It may still work: only its message is missing.', d: 'This often comes back by itself within a day.', b: 'Tell me if it stays away', ok: 'You hear from us tomorrow if there is still no reading' } };
+let issue, sel, at, calm;
+const base = (f, i) => { const t = i / 6, c = f === 'north' ? 12.9 : 14.6, a = (t - (c - 7.2)) / 14.4; return a > 0 && a < 1 && t > 5.6 ? Math.pow(Math.sin(Math.PI * a), 1.5) * (f === 'north' ? 376 : 343) : 0; };
+function watt(n, i) { const p = P[n]; let w = base(p.face, i) * p.k; if (issue && KIND[issue].p === n) { const t = i / 6; if (issue === 'shade' && t >= 12 && t < 15) w *= .22; if (issue === 'dirt') w *= .72; if (issue === 'fault' && i >= 58) w = 0; if (issue === 'silent' && i >= 68) return null; } return w; }
+const day = n => { let s = 0; for (let i = 0; i < NOW; i++) { const w = watt(n, i); if (w == null) return null; s += w / 6; } return s / 1000; }, val = n => at == null ? day(n) : watt(n, at);
+const median = l => { const s = [...l].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }, others = (n, f = val) => median(P.map((p, i) => i).filter(i => i !== n && P[i].face === P[n].face).map(f).filter(v => v != null));
+const clock = i => { const h = Math.floor(i / 6), m = i % 6 * 10; return `${(h + 11) % 12 + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }, show = v => v == null ? '?' : at == null ? v.toFixed(1) : Math.round(v), unit = () => at == null ? 'kWh' : 'W';
+P.forEach((p, n) => { const b = document.createElement('button'); b.className = 't'; b.dataset.n = n; b.innerHTML = '<b></b><small></small>'; $(p.face).append(b); });
+const tile = n => document.querySelector(`[data-n="${n}"]`);
+function draw() { let sum = 0, low = [];
+  P.forEach((p, n) => { const v = val(n), o = others(n), b = tile(n), r = v == null ? 0 : o ? v / o : 1, bad = v != null && o > 0 && (at == null || o > 40) && r < .88, own = calm && issue && KIND[issue].p === n; if (v != null) sum += v; if (bad) low.push(n);
+    b.style.setProperty('--m', v == null ? 0 : Math.round(6 + 20 * Math.min(1, at == null ? r : v / 376))); b.classList.toggle('is-low', bad && !own); b.classList.toggle('is-mute', v == null); b.setAttribute('aria-pressed', n === sel); b.children[0].textContent = show(v); b.children[1].textContent = v == null ? 'No reading' : bad ? `−${Math.round((1 - r) * 100)}%` : unit();
+    b.children[1].style.fontSize = v == null ? '10px' : ''; if (v == null) b.children[1].textContent = 'none'; b.setAttribute('aria-label', `Panel ${p.no}, ${v == null ? 'no reading' : `${show(v)} ${unit()}`}${bad ? `, ${Math.round((1 - r) * 100)}% less than its neighbours` : ''}`); });
+  const K = issue && KIND[issue], num = K && P[K.p].no; $('say').textContent = !issue ? 'All 16 panels keep up' : issue === 'silent' ? `Panel ${num} sends no reading` : calm ? 'All panels as expected' : issue === 'fault' ? `Panel ${num} has stopped` : `Panel ${num} falls behind its neighbours`;
+  $('why').textContent = at == null ? `${sum.toFixed(1)} kWh from the roof today, until ${clock(NOW)}.${issue ? ' The other 15 panels are fine.' : ''}` : `${(sum / 1000).toFixed(1)} kW from the roof at ${clock(at)}.`;
+  $('wl').textContent = at == null ? 'Energy today' : `Power at ${clock(at)}`; $('all').style.visibility = at == null ? 'hidden' : 'visible'; $('when').max = NOW; if (at == null) $('when').value = NOW; $('when').setAttribute('aria-valuetext', $('wl').textContent); side(); }
+function side() { const n = sel, p = P[n], v = day(n), o = others(n, day), mine = issue && KIND[issue].p === n ? KIND[issue] : null, X = i => (i - 34) / (NOW - 34) * 292 + 4, Y = w => 104 - w / 392 * 96, line = f => { let d = '', pen = 'M'; for (let i = 34; i <= NOW; i++) { const w = f(i); if (w == null) { pen = 'M'; continue; } d += `${pen}${X(i).toFixed(1)} ${Y(w).toFixed(1)}`; pen = 'L'; } return d; };
+  const less = v != null && v / o < .88, html = `<h2>Panel ${p.no}</h2><div class="cmp"><div><b>${v == null ? 'No reading' : `${v.toFixed(1)} kWh`}</b><span>today</span></div><div><b>${o.toFixed(1)} kWh</b><span>its neighbours, facing ${p.face}</span></div></div>
+  <div><svg class="pl" viewBox="0 0 300 126" role="img" aria-label="Power of panel ${p.no} over the day beside its neighbours">${at == null ? '' : `<path class="z" d="M${X(at)} 6V104"/>`}<path class="z" d="M4 104H296"/><path class="a" d="${line(i => others(n, m => watt(m, i)))}"/><path class="b" d="${line(i => watt(n, i))}"/><text x="4" y="121">6 am</text><text x="${X(72)}" y="121" text-anchor="middle">noon</text><text x="296" y="121" text-anchor="end">4 pm</text></svg><p class="lg"><span><i></i>Panel ${p.no}</span><span class="n"><i></i>Neighbours</span></p></div>
+  ${mine && !calm ? `<h3>${ui.icon('alert')}${mine.h}</h3><p>${mine.t}</p><p class="ui-muted">${mine.d}</p><button class="ui-btn" id="act">${mine.b}</button>` : mine ? `<h3>${mine.h}</h3><p>${mine.t}</p>` : `<p>${less ? 'Less than its neighbours.' : 'It makes as much as the panels beside it.'}</p>`}`; $('side').innerHTML = html; }
+$('roof').onclick = e => { const b = e.target.closest('.t'); if (!b) return; sel = +b.dataset.n; draw(); if (matchMedia('(max-width: 860px)').matches) $('side').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+$('roof').onkeydown = e => { const b = e.target.closest('.t'); if (!b || !/^Arrow/.test(e.key)) return; const n = +b.dataset.n, w = P[n].face === 'west', c = w ? 2 : 5, i = w ? n : n - 6, len = w ? 6 : 10, col = i % c; let to = { ArrowLeft: col ? n - 1 : n, ArrowRight: col < c - 1 ? n + 1 : n, ArrowUp: i - c >= 0 ? n - c : n, ArrowDown: i + c < len ? n + c : n }[e.key]; if (w && e.key === 'ArrowRight' && col === 1) to = 6 + (i > 2 ? 5 : 0); if (!w && e.key === 'ArrowLeft' && !col) to = i ? 3 : 1; e.preventDefault(); tile(to).focus(); };
+$('side').onclick = e => { if (e.target.closest('#act')) { const k = KIND[issue]; if (issue === 'shade') { calm = true; draw(); tile(sel).focus(); ui.toast(k.ok, { action: 'Undo', onAction() { calm = false; draw(); } }); } else { const b = $('act'); b.classList.add('ui-btn--done'); b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check')}Done`; b.id = ''; ui.toast(k.ok); } } };
+$('when').oninput = e => { at = +e.target.value >= NOW ? null : +e.target.value; draw(); }; $('all').onclick = () => { at = null; draw(); $('when').focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; issue = { default: 'shade', dirt: 'dirt', fault: 'fault', 'no-reading': 'silent', 'at-one-time': 'shade' }[s] || null; sel = issue ? KIND[issue].p : 7; at = s === 'at-one-time' ? 80 : null; calm = false; draw(); if (at != null) $('when').value = at; });
+</script>
+</body>
+</html>

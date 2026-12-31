@@ -87,5 +87,5 @@ The picture stands on top at just under half the screen, the report below. Each 
 ## Also consider
 
 - [Dictated report with a drafted impression](https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports/dictated-report.md): Say what you see while you look at the scan. Each sentence goes to its part, the impression is drafted.
-- [Physical exam form (all normal, then exceptions)](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-exams/physical-exam-form.md) in Physical exam, tooth, eye and injection charts: One row per body part: Normal or Abnormal. Mark what is wrong, then all others normal in one press.
+- [Physical exam form (all normal, then exceptions)](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-exams/physical-exam-form.md) in Physical exam, tooth, gum, eye and injection charts: One row per body part: Normal or Abnormal. Mark what is wrong, then all others normal in one press.
 - [Clinical dictation by field name](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/dictate-by-field.md) in Medical notes and discharge letters: Say “Examination” and it goes to that field; what you say next is written there.

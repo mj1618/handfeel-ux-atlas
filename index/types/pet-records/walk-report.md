@@ -3,7 +3,7 @@
 
 Record a walk on the map, press Wee, Poo or Drink where it happens, and send the owner a report with a photo.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dog walkers and sitters who owe the owner proof of a visit.
@@ -80,5 +80,5 @@ Map on top, four buttons two by two for one thumb, End the walk fixed at the bot
 ## Also consider
 
 - [Route makers and recorded tracks](https://mj1618.github.io/handfeel-ux-atlas/index/types/route-makers.md): Draw your own walk, run or ride on a map, take it along without internet, and follow or replay it.
-- [Start, follow and finish a workout](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md): Choose a run or workout, read your figures while you move, and see how it went against earlier ones.
+- [Start, follow and finish a workout](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md): Choose a run or workout, read your figures while you move, put the recording right and see how it went.
 - [Daily report from the carers](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/daily-report-from-the-carers.md) in Parent portals and school reports: One small child’s day: ate, slept, nappies, a photo with what was learned, and what to bring.

@@ -3,7 +3,7 @@
 
 Press when the field turns green, or type for 30 seconds: one figure, beside your last results.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Typing courses, game sites and training pages where people want to see themselves get faster.
@@ -79,3 +79,4 @@ The field fills the width and is 260 px high. Typing uses the phone’s own keyb
 - [Snake game in a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/snake-game-in-a-page.md): A small arcade game sits in the text. It moves only after you press Play and pauses by itself.
 - [Puzzles of the day](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/puzzles-of-the-day.md): Today’s puzzles as cards that say new, begun or solved, with days in a row and earlier days below.
 - [Stopwatch with laps](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/stopwatch-with-laps.md) in Timers and stopwatches: Press Start and large digits count up. Lap writes each round into a list.
+- Alternative to [Rhythm game (note highway)](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/notes-in-time.md): Notes run down four lanes to a line. Press as they reach it: early, good or late, at once.

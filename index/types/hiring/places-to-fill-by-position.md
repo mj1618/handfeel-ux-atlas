@@ -3,7 +3,7 @@
 
 Each position with the places it needs. Put applicants and returning staff in, and see what is still open.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hiring many people for a season, a new shop or an event, for several positions at once
@@ -85,3 +85,4 @@ Positions under each other, no list at the side: an open place opens a sheet wit
 - [Candidate pipeline board](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/candidate-pipeline-board.md): A column for each stage; moving a card also decides what the candidate is told.
 - [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md): Plan who works when, fill the gaps, and tell people their shifts.
 - [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md): Let a team see work by status, spot what is stuck, and move it on.
+- Alternative to [Volunteer screening to first shift](https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring/volunteers-from-form-to-first-shift.md): One row for each person: form, talk, references, check, training. Shifts open only when all is done.

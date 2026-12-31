@@ -3,7 +3,7 @@
 
 Paste or scan an address, compare its start and end in large type, and send a small test first.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wallets, exchanges and payment apps that send coins to an address outside
@@ -95,3 +95,4 @@ One column: To, network, amount, fee, then the check right above the button. Onc
 - [Token swap with from and to](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders/token-swap.md) in Buy, sell and swap: trading orders: Two linked amounts: type what you pay or what you want, and the other one follows.
 - [Send or request money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/send-or-request.md): Amount, person, then two buttons: Send or Request. Open requests stand beside it.
 - [Scam check before paying](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/scam-check-before-paying.md): Two questions before a risky payment, then advice that fits, and a button to hold it for a day.
+- Alternative to [Network fee: slow, normal or fast](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/network-fee-by-speed.md): Three speeds with price and waiting time that keep changing, a highest price, and a way to speed it up.

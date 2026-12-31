@@ -3,7 +3,7 @@
 
 Four yes-or-no checks. The deposit to give back and where the item goes follow from them.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Items that come back dirty, broken or late, and shops that hold a deposit.
@@ -74,3 +74,4 @@ One column: checks, where it goes, then the amount with the button.
 - [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md): Take something back, send a new one, or return the right amount of money.
 - [Hire approval with deposit](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/approval-and-deposit.md) in Venue hire, linked bookings and event tickets: Staff check a request, set price and deposit, approve, and see who has not paid.
 - Alternative to [Hand over a hire car](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/hand-over-a-hire-car.md): Driver, damage, fuel, signature, key. The key stays locked until everything before it is done.
+- Alternative to [Extra charges after return](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/charges-after-the-return.md): Km, fuel, late hours and damage, each with a picture from before and after. The customer answers first.

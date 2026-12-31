@@ -3,7 +3,7 @@
 
 One large photo at a time: a key keeps, rejects or rates it, and the next one comes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first pass through many new photos, by one person at a keyboard or on a phone.

@@ -3,7 +3,7 @@
 
 What was agreed per item, until when, what it cost before, and which bill asked for more.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody who buys the same things again and again from a few suppliers.
@@ -86,3 +86,4 @@ The list of suppliers becomes a selection box with the same short notes. Each it
 - [Purchasing dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/spending-by-supplier.md): Bought, owed, prices that rose and buying outside a contract. Press a figure to see what is behind it.
 - [Contracts list](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/contracts-list.md) in Contracts: All contracts in a table that says what comes next for each, with the soonest date on top.
 - Alternative to [Prices changed: keep the old or take the new](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/keep-old-prices-or-take-new.md) in Order entry by staff: Old and new price side by side for each line; keep or take each one, or all at once.
+- Alternative to [Supplier rebates by target](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/bonus-for-buying-more.md): How much you bought, how far the next step is, what it brings, and what has to be claimed by when.

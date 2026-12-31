@@ -3,7 +3,7 @@
 
 Safety, insurance and finances each allow an amount. The lowest is the largest job this firm may get.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Builders, shops and landlords who give work on site to outside firms, with jobs of very different size.

@@ -2,8 +2,8 @@
  "id": "performance-profiling",
  "name": "Find what makes it slow",
  "section": "data-display",
- "job": "Find the part of a program or database that takes the most time.",
- "summary": "Recording with lanes, ranked findings, flame graph, slow queries, load over the day, query plan.",
+ "job": "Find the part of a program or database that takes the most time, or makes the download large.",
+ "summary": "Recording with lanes, findings, flame graph, slow queries, database load, query plan and app size breakdown.",
  "usefulness": 19,
  "aka": [
   "profiler",
@@ -20,7 +20,14 @@
   "explain plan",
   "query plan",
   "page speed report",
-  "performance trace"
+  "performance trace",
+  "app size",
+  "bundle size",
+  "bundle analyser",
+  "bundle analyzer",
+  "bundle treemap",
+  "size analysis",
+  "download size"
  ],
  "tags": [
   "performance",
@@ -28,7 +35,9 @@
   "database",
   "timeline",
   "profiling",
-  "monitoring"
+  "monitoring",
+  "size",
+  "treemap"
  ],
  "decide": [
   {
@@ -60,6 +69,11 @@
    "if": "A server works hard all day and costs too much",
    "use": "flame-graph",
    "because": "It adds up thousands of calls: the widest block is what to improve."
+  },
+  {
+   "if": "The download became large, or grew with the last version",
+   "use": "what-makes-it-large",
+   "because": "The largest box is the answer, and its colour says whether it is new."
   }
  ],
  "compare": {
@@ -112,6 +126,13 @@
     "Much",
     "No, only shares",
     "Fair: small blocks lose names"
+   ],
+   "what-makes-it-large": [
+    "What fills the download?",
+    "The largest box",
+    "Little",
+    "No, only sizes",
+    "Good: map, then cards"
    ]
   }
  },
@@ -133,7 +154,8 @@
   "Savings that are added up as if they were certain. They are estimates until it is measured again.",
   "Showing real customer data inside queries. Replace values with $1 and $2.",
   "Judging one single measurement. Measure a few times and take the middle one.",
-  "Zooming without a way back to the whole."
+  "Zooming without a way back to the whole.",
+  "Mixing up packed and unpacked size. The first is what people download, the second what their device has to run."
  ],
  "usedIn": [
   "servers-and-services",
@@ -215,6 +237,22 @@
    "url": "https://www.pgmustard.com/docs/explain/sequential-scan",
    "publisher": "pgMustard",
    "howUsed": "When reading a whole table is right, and when an index is better. Informed the explanations of the steps.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Webpack Bundle Analyzer",
+   "url": "https://github.com/webpack/webpack-bundle-analyzer",
+   "publisher": "webpack",
+   "howUsed": "A zoomable map of boxes with three sizes: before building, unpacked and packed. Basis for what-makes-it-large.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Size Analysis",
+   "url": "https://docs.sentry.io/product/size-analysis/",
+   "publisher": "Sentry",
+   "howUsed": "Where the size of an app comes from, what would make it smaller, a limit, and two versions compared part by part.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -545,7 +583,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "performance-profiling/what-makes-it-large",
+     "as": "alternative"
+    }
+   ],
    "path": "web/data-display/performance-profiling/list-of-findings.html",
    "preview": "web/data-display/performance-profiling/previews/list-of-findings.jpg",
    "previewSize": [
@@ -882,6 +925,126 @@
     620
    ],
    "previewPhone": "web/data-display/performance-profiling/previews/flame-graph-phone.jpg"
+  },
+  {
+   "id": "what-makes-it-large",
+   "name": "App size breakdown (bundle size)",
+   "usefulness": 19,
+   "idea": "Every part of the download is a box as large as its size. What grew since the last version is coloured.",
+   "bestFor": "Web and phone apps whose first download became slow, and a look at each new version.",
+   "avoidWhen": "The download is small and the app is still slow: make a performance recording.",
+   "tradeoffs": {
+    "gains": [
+     "The largest part is seen before anything is read",
+     "Shows what the last version added, and through which file it came in",
+     "The same picture for packages, own code and texts"
+    ],
+    "costs": [
+     "Says nothing about how long the code runs",
+     "Small parts lose their names, so a list is needed beside it",
+     "Needs a list of parts from the build"
+    ]
+   },
+   "seenIn": [
+    "webpack-bundle-analyzer",
+    "Sentry (Size Analysis)",
+    "bundle-stats"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title: the size, and how much more or less than the version before. Below: how far over or under the limit",
+     "Compare with: a version, or nothing. Size: Download or Unpacked",
+     "The map: three groups (packages, our own code, everything else), each with its sum. In them a box for each part with name, size and change",
+     "Beside it the chosen part: size, share, change, who brought it in, the files that load it, what would make it smaller, Look inside",
+     "Below: all parts as a table, largest change first"
+    ],
+    "flow": [
+     "Open the page: the largest new part is chosen",
+     "Press a box: the side says why it is in the app",
+     "Look inside, or press the chosen box twice: its own parts fill the map. “Whole app” or Escape leads back",
+     "Change to Unpacked to see what the device has to read and run",
+     "Compare with nothing: colours and changes go away"
+    ],
+    "behaviour": [
+     "The area is the size, always in the same unit as the figure in the box",
+     "Boxes are laid out as square as possible, largest first at the top left of each group",
+     "Colour only for what changed by 1.5 KB or more: amber grew or is new, stronger when more of the part is new. Green shrank",
+     "Every coloured box says its change in figures",
+     "A box too narrow for its name shows none; the name is in the table, in the tip and for screen readers",
+     "Download is the packed size, Unpacked the size after it arrived",
+     "The table is sorted by the size of the change, up or down. Without comparison by size",
+     "A part that was taken out stands only in the table, with its minus"
+    ],
+    "states": [
+     "default: one large new package",
+     "inside-a-part: the parts of one package, unused ones marked",
+     "unpacked: other sizes, no limit",
+     "nothing-to-compare: no colours",
+     "smaller-again: the next version, less than before",
+     "no-list-of-parts: only the sum is known, one button switches the list on"
+    ],
+    "keyboard": [
+     "Tab: through the boxes, group by group",
+     "Enter: choose a box. Look inside is the button beside it",
+     "Escape: back to the whole app"
+    ],
+    "phone": "The map is higher than wide, the chosen part stands below it, then the table as cards. Pressing a name in the table scrolls up to the map.",
+    "a11y": [
+     "Each box is a button with name, size and change",
+     "The table holds the same figures",
+     "The title is a status and is read when size or comparison changes"
+    ],
+    "copy": [
+     "“The app is 474 KB, 114 KB more than 4.18”",
+     "“Why it is in here”: the chain of files, joined by “loads”",
+     "“All 1,400 icons are loaded, and 62 are used”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The table first; the map one press away"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "After each build the five largest changes, and a stop above the limit"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "One line on the change request: 96 KB more, from which package"
+    }
+   ],
+   "alternatives": [
+    "list-of-findings",
+    "storage-and-backups/folder-size-map",
+    "releases/new-version-against-the-last",
+    "hierarchy-charts/icicle-chart"
+   ],
+   "states": [
+    "default",
+    "inside-a-part",
+    "unpacked",
+    "nothing-to-compare",
+    "smaller-again",
+    "no-list-of-parts"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/data-display/performance-profiling/what-makes-it-large.html",
+   "preview": "web/data-display/performance-profiling/previews/what-makes-it-large.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/data-display/performance-profiling/previews/what-makes-it-large-phone.jpg"
   }
  ],
  "created": "2026-12-31",

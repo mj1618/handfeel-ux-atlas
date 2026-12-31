@@ -76,4 +76,5 @@ Made for it: each row is a block with a button across the full width, 48 px high
 ## Also consider
 
 - [Kennel map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-boarding-and-daycare/kennel-map.md): The building as it is: who is in which run now, what is free, and who must not stand together.
-- [Pet profiles and vet records](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md): Keep the facts and health history of an animal together, for its owner and the vet.
+- [Pet profiles and vet records](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md): Show an animal’s record for its owner, the vet and everybody who looks after it.
+- Alternative to [Pet boarding check-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/drop-off-for-a-stay.md) in Pet profiles and vet records: Last stay’s answers are filled in. Beside them grows the list the carers get: what, when and how much.

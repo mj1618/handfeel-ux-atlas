@@ -3,7 +3,7 @@
 
 On this computer, mixed or cloud: three cards with what leaves, how fast and what it costs.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products that can work with a model on the device: notes, calls, email, writing, health, law.
@@ -87,3 +87,4 @@ Cards one below the other, each fact on one line with its label at the left. The
 - [Private AI chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/private-ai-chat.md) in AI warnings and limits: Switched on before you start: the page looks different, and the chat is not saved or remembered.
 - [Inherited settings with overrides](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/set-for-everyone-or-here.md) in Settings pages: Each store follows the shared settings, and every row says what was changed there.
 - Alternative to [Download a model to this device](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/model-on-this-device.md): A list of models with size and fit. Download one, pause, go on, ask it offline, remove it.
+- Alternative to [Which model answers what, and who steps in](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/which-model-answers-what.md): Rules from top to bottom send each kind of request to a model. If it fails, the next one steps in.

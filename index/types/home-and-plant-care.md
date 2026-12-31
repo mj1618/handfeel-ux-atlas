@@ -4,7 +4,7 @@
 Know what in your home or garden needs care now, and when it was last done.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 19 of 100, which is how likely a normal product needs this. Also called: home maintenance planner, home maintenance checklist, home upkeep, house jobs, seasonal checklist, appliance lifespan tracker, plant care app, plant care plan, plant care schedule, watering schedule, water my plants, plant collection, lawn plan, lawn care schedule.
+7 options, most useful first. Usefulness 19 of 100, which is how likely a normal product needs this. Also called: home maintenance planner, home maintenance checklist, home upkeep, house jobs, seasonal checklist, appliance lifespan tracker, plant care app, plant care plan, plant care schedule, watering schedule, water my plants, plant collection, lawn plan, lawn care schedule, planting calendar, sowing calendar, seed start calculator, frost dates, sow and harvest dates, garden planner, vegetable garden planner.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,11 +15,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If there are many plants, or several people water: **Plants by room** (`plants-by-room`). You walk room by room, and one press ticks off the whole room.
 - If weather and season change how often plants drink: **Watering schedule by season** (`watering-schedule-by-season`). It shows the days ahead and says why a date has moved.
 - If it is about a lawn or a garden bed over the whole year: **Lawn care calendar** (`lawn-care-calendar`). Each job has a window of weeks, and some wait for warm soil.
+- If people grow vegetables and ask whether it is too early or too late: **Planting calendar by last frost** (`when-to-sow-and-pick`). The frost at their place moves every date, and each job says until when it makes sense.
 
 ## Compare
 
 | Option | Answers | Sorted by | A press means | Last done | Sees ahead | On a phone |
 |---|---|---|---|---|---|---|
+| Planting calendar by last frost | Too early or too late? | What ends first | Sown, planted or picked | When it is ticked off | Until it is ripe | Name above its bars |
 | Seasonal home maintenance checklist | What is left this season? | Longest ago first | Done, or open the job | On every row | The next three seasons | Same list, one column |
 | Plant care tasks for today | Which plants now? | Most late first | Watered, or still wet | Only when late | Four next days | Best place for it |
 | Home inventory by age | What wears out next? | Share of life used | Open the thing | Inside each thing | Years | Bar under the name |
@@ -29,32 +31,37 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Seasonal home maintenance checklist (`seasonal-home-checklist`)
+### 1. Planting calendar by last frost (`when-to-sow-and-pick`)
+
+Bars show when to sow, plant and pick each crop. Drag the frost line and every bar moves with it. Best for: Vegetable gardeners, seed shops and allotments, anywhere that has a winter. Avoid when: It never freezes where people live: then rain or heat decides, not frost.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care/when-to-sow-and-pick.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/previews/when-to-sow-and-pick.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/previews/when-to-sow-and-pick-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/when-to-sow-and-pick.html)
+
+### 2. Seasonal home maintenance checklist (`seasonal-home-checklist`)
 
 This season’s house jobs with the date each was last done. Tick one, and it comes back next year. Best for: Home apps for owners, landlords and holiday houses with ten to forty jobs a year. Avoid when: Something has to happen on a certain day, such as a bin or a tablet.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care/seasonal-home-checklist.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/previews/seasonal-home-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/previews/seasonal-home-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/seasonal-home-checklist.html)
 
-### 2. Plant care tasks for today (`plant-tasks-today`)
+### 3. Plant care tasks for today (`plant-tasks-today`)
 
 Only the plants that need you today: press Watered, or Still wet to be asked again in two days. Best for: Plant apps on a phone, for anybody with three to thirty plants. Avoid when: Several rooms or people are involved: go by room.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care/plant-tasks-today.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/previews/plant-tasks-today.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/previews/plant-tasks-today-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/plant-tasks-today.html)
 
-### 3. Home inventory by age (`home-inventory-by-age`)
+### 4. Home inventory by age (`home-inventory-by-age`)
 
 Every big thing in the house with its age beside its usual lifespan, most worn first. Best for: Owners who plan spending, landlords, and handing a house to the next person. Avoid when: People want a list of jobs for the weekend.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care/home-inventory-by-age.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/previews/home-inventory-by-age.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/previews/home-inventory-by-age-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/home-inventory-by-age.html)
 
-### 4. Plants by room (`plants-by-room`)
+### 5. Plants by room (`plants-by-room`)
 
 Plants stand in their rooms, thirsty ones have a frame, and one press waters the whole room. Best for: Homes and offices with many plants, and anybody who waters for somebody else. Avoid when: There are only a few plants, or most stand in one room.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care/plants-by-room.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/previews/plants-by-room.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/previews/plants-by-room-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/plants-by-room.html)
 
-### 5. Lawn care calendar (`lawn-care-calendar`)
+### 6. Lawn care calendar (`lawn-care-calendar`)
 
 This week’s lawn jobs on top, and below them twelve months with a bar for each job’s window. Best for: Lawn and garden apps, seed and tool shops, and gardeners with clients. Avoid when: The garden is a few pots: use the tasks for today.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care/lawn-care-calendar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/previews/lawn-care-calendar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/previews/lawn-care-calendar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/lawn-care-calendar.html)
 
-### 6. Watering schedule by season (`watering-schedule-by-season`)
+### 7. Watering schedule by season (`watering-schedule-by-season`)
 
 Two weeks of waterings under the forecast. Heat moves a dot, and a ring shows the usual day. Best for: Gardeners, greenhouses, offices and anybody who wonders why the app asks today. Avoid when: People only want to know what to do now.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care/watering-schedule-by-season.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/previews/watering-schedule-by-season.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/previews/watering-schedule-by-season-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/home-and-plant-care/watering-schedule-by-season.html)
@@ -69,6 +76,7 @@ Two weeks of waterings under the forecast. Heat moves a dot, and a ring shows th
 - A lifespan shown as a date of death. It is an average.
 - Seasons and months fixed for one half of the world.
 - After a holiday everything is late at once. Offer one press for all.
+- Sowing dates for a whole country. Two valleys can be five weeks apart: ask for the last frost.
 
 ## Often used with it
 

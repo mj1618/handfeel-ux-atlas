@@ -3,7 +3,7 @@
 
 Scan the label, the person gets a message, and the parcel leaves with a code or signature.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Offices, blocks of flats and campuses where the desk takes in parcels for many people.

@@ -3,7 +3,7 @@
 
 One row per vaccine: last given, next due, and how many days are left.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Proof for kennels, groomers, shows and travel, and reminders
@@ -73,3 +73,5 @@ Each vaccine is a block: name, then last given and next due side by side, then t
 
 - [Pet health timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/health-timeline.md): Visits, vaccines, medicines and weights in one line by date, year by year.
 - [Share a pet record](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/share-pet-record.md): Say who it is for; the right parts are ticked and you see exactly what they get.
+- Alternative to [Papers before an animal travels](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/papers-before-the-trip.md): Say where from, where to and when. Each step gets its days, or the page says from when the trip is possible.
+- Alternative to [Farm animal record](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/farm-animal.md): The ear tag finds the animal. First comes whether its milk and meat may be sold, then weight, health and family.

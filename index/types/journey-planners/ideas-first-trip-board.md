@@ -3,7 +3,7 @@
 
 Collect places from links in one column. Drag them to a day when you are ready.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Early planning, and people who collect from articles, videos and friends.

@@ -3,7 +3,7 @@
 
 A column for each stage; moving a card also decides what the candidate is told.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The main screen of any hiring product: one job, 5 to 60 people in it, several of the team looking.

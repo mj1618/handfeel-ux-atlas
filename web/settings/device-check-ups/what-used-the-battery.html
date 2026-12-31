@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery level through the day, and what used it</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 760px; margin-inline: auto; width: 100%; display: grid; gap: 24px; } .wrap > * { min-width: 0; } h1, h2, h3, p, ul { margin: 0; } [hidden] { display: none !important; }
+.head h1 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); } .head h2 { margin-top: 4px; font-size: 32px; line-height: 40px; letter-spacing: -.02em; text-wrap: balance; } .head p { margin-top: 6px; font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; }
+.day { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 44px; } .plot { position: relative; } .plot svg { display: block; width: 100%; height: 170px; overflow: visible; } .plot svg.bars { height: 64px; margin-top: 12px; }
+.lab { position: relative; height: 170px; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .lab span { position: absolute; left: 8px; transform: translateY(-50%); font-variant-numeric: tabular-nums; }
+.g { stroke: var(--line); stroke-width: 1; } .lvl { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; } .fill { fill: color-mix(in oklab, var(--accent) 12%, transparent); } .ch { fill: none; stroke: var(--good); stroke-width: 2.5; } .bar { fill: color-mix(in oklab, var(--accent) 45%, var(--bg)); } .is-on .bar { fill: var(--accent); } :is(.lvl, .ch, .g) { vector-effect: non-scaling-stroke; }
+.hrs { position: absolute; inset: 0; display: grid; } .hr { position: relative; min-width: 0; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-12); cursor: pointer; display: flex; align-items: end; justify-content: center; } .hr:hover { background: var(--wash-1); } .hr[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--text); font-weight: 600; } .hr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 1; } .hr span { white-space: nowrap; padding-bottom: 4px; } .hr .bolt { position: absolute; top: 6px; left: 50%; translate: -50% 0; color: var(--good); }
+.foot { height: 28px; } .cap { font-size: var(--fs-13); color: var(--text-muted); }
+.list { display: grid; gap: 8px; } .list header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 36px; } .list h3 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; }
+.apps { list-style: none; padding: 0; border-top: 1px solid var(--line); } .apps li { display: grid; grid-template-columns: minmax(0, 1fr) 150px 52px 92px; gap: 4px 16px; align-items: center; min-height: 60px; padding: 8px 4px; border-bottom: 1px solid var(--line); } .apps b { display: block; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-medium); } .apps small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .cost { height: 8px; border-radius: 4px; background: var(--surface-2); } .cost i { display: block; height: 100%; min-width: 3px; border-radius: 4px; background: var(--accent); } .pc { text-align: right; font-variant-numeric: tabular-nums; } .act { justify-self: end; }
+@media (max-width: 640px) { .wrap { gap: 18px; } .head h2 { font-size: 27px; line-height: 34px; } .apps li { grid-template-columns: minmax(0, 1fr) 44px 84px; } .cost { grid-column: 1; grid-row: 2; } .pc { grid-column: 2; grid-row: 1 / 3; } .act { grid-column: 3; grid-row: 1 / 3; } .day { grid-template-columns: minmax(0, 1fr) 36px; } .hr span { font-size: 12px; } .hr:nth-child(even) span { visibility: hidden; } .hr[aria-pressed="true"] span { visibility: visible; } .hr:has(+ [aria-pressed="true"]) span, .hr[aria-pressed="true"] + .hr span { visibility: hidden; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><div class="wrap">
+  <header class="head"><h1>Battery, today</h1><h2 id="h"></h2><p id="p" role="status"></p></header>
+  <section id="chart" aria-label="Battery level by hour"><div class="day"><div class="plot" id="plot"></div><div class="lab" aria-hidden="true"><span style="top:4%">100%</span><span style="top:50%">50%</span><span style="top:96%">0%</span></div></div></section>
+  <section class="list" id="list"><header><h3 id="l-h"></h3><button class="ui-btn ui-btn--sm" id="all" hidden>Show the whole day</button></header><ul class="apps" id="apps"></ul></section>
+  <div class="ui-empty" id="none" hidden><h3>Not enough of the day yet</h3><p>After two hours on battery you see here where it went.</p></div>
+</div></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id), S = ui.state, W = 900, H = 170;
+  // apps: [name, what it did, may be stopped]
+  const APP = { call: ['Callroom', 1], sync: ['Fileshelf Sync', 1], screen: ['Screen', 0, 'Brightness 80%'], web: ['Web browser', 1], chat: ['Team Chat', 1], guard: ['Office Guard', 0, 'Kept on by your company'], other: ['Everything else', 0, 'Each under 1%'] };
+  // hour, level at its end, charging, what each app used in percent of the battery, minutes [on screen, behind]
+  let D = [[7, 96, 0, { screen: 2, web: 1, other: 1 }], [8, 90, 0, { screen: 3, chat: 1, web: 1, guard: 1 }], [9, 82, 0, { screen: 3, web: 3, chat: 1, other: 1 }], [10, 77, 0, { screen: 2, web: 1, sync: 1, guard: 1 }], [11, 95, 1, {}], [12, 91, 0, { screen: 2, chat: 1, other: 1 }], [13, 85, 0, { screen: 3, web: 2, chat: 1 }], [14, 54, 0, { call: 21, sync: 5, screen: 3, guard: 1, other: 1 }], [15, 44, 0, { call: 5, screen: 2, web: 2, other: 1 }]];
+  const MIN = { call: [4, 86], sync: [0, 55], web: [168, 0], chat: [35, 110] }, HOUR = { call: { 14: [4, 56], 15: [0, 30] }, sync: { 14: [0, 48], 10: [0, 7] }, web: { 7: [20, 0], 8: [15, 0], 9: [44, 0], 10: [18, 0], 13: [31, 0], 15: [40, 0] }, chat: { 8: [12, 20], 9: [5, 30], 12: [8, 25], 13: [10, 35] } };
+  if (S === 'steady') D = D.map(([h, l, c, u]) => h === 14 ? [h, 79, c, { screen: 3, web: 2, other: 1 }] : h === 15 ? [h, 73, c, { screen: 3, web: 2, other: 1 }] : [h, l, c, u]); if (S === 'too-early') D = D.slice(0, 1);
+  const off = new Set(S === 'app-stopped' ? ['call'] : []), n = D.length, w = W / n, lev = (i) => i < 0 ? 100 : D[i][1], y = (l) => H * (.04 + (1 - l / 100) * .92), used = (i) => Object.values(D[i][3]).reduce((a, b) => a + b, 0), NOW = lev(n - 1);
+  const t = (h) => `${(h + 11) % 12 + 1} ${h < 12 ? 'am' : 'pm'}`, span = (h) => `${(h + 11) % 12 + 1} to ${t(h + 1)}`, mins = ([a, b]) => [a && `${a < 60 ? a + ' min' : `${Math.floor(a / 60)} h ${a % 60} min`} on screen`, b && `${b < 60 ? b + ' min' : `${Math.floor(b / 60)} h ${b % 60} min`} in the background`].filter(Boolean).join(', ');
+  const worst = D.reduce((m, d, i) => used(i) > used(m) ? i : m, 0); let sel = S === 'whole-day' || S === 'steady' ? -1 : S === 'charging-hour' ? 4 : worst;
+  const total = D.reduce((s, _, i) => s + used(i), 0), left = () => off.has('call') ? 'until about 9 pm' : 'until about 8 pm';
+  function chart() {
+    const max = Math.max(12, ...D.map((_, i) => used(i))), seg = D.map((d, i) => `<path class="${d[2] ? 'ch' : 'lvl'}" d="M${i * w} ${y(lev(i - 1))}L${(i + 1) * w} ${y(lev(i))}"/>`).join('');
+    $('plot').innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="g" d="M0 ${y(100)}H${W}M0 ${y(50)}H${W}M0 ${y(0)}H${W}"/><path class="fill" d="M0 ${y(100)}${D.map((_, i) => `L${(i + 1) * w} ${y(lev(i))}`).join('')}V${y(0)}H0Z"/>${seg}</svg><svg class="bars" viewBox="0 0 ${W} 64" preserveAspectRatio="none" aria-hidden="true">${D.map((d, i) => `<g data-b="${i}"><rect class="bar" x="${i * w + w * .22}" width="${w * .56}" y="${64 - used(i) / max * 62}" height="${used(i) / max * 62}" rx="3"/></g>`).join('')}</svg><div class="foot"></div><div class="hrs" role="group" aria-label="Hours" style="grid-template-columns:repeat(${n}, minmax(0, 1fr))">${D.map((d, i) => `<button class="hr" data-i="${i}" aria-label="${span(d[0])}: ${d[2] ? `charged from ${lev(i - 1)} to ${lev(i)}%` : `${used(i)}% used, ${lev(i)}% left`}">${d[2] ? `<span class="bolt">${ui.icon('bolt', 'sm')}</span>` : ''}<span>${t(d[0])}</span></button>`).join('')}</div>`;
+  }
+  function draw() {
+    if (n < 2) { $('h').textContent = '96% left'; $('p').textContent = ''; $('chart').hidden = $('list').hidden = true; $('none').hidden = false; return; }
+    document.querySelectorAll('.hr').forEach((b, i) => b.setAttribute('aria-pressed', i === sel)); document.querySelectorAll('[data-b]').forEach((g, i) => g.classList.toggle('is-on', i === sel || sel < 0));
+    const calm = used(worst) < 12; $('h').textContent = off.has('call') || calm ? `${NOW}% left, enough ${calm ? 'until about 11 pm' : left()}` : `${NOW}% left. It fell fastest from ${span(D[worst][0])}`;
+    $('p').textContent = off.has('call') ? 'Callroom is stopped. That gives you about an hour more.' : calm ? 'An even day. No app used more than it should.' : `${used(worst)}% went in that hour, most of it to Callroom in the background. The rest lasts ${left()}.`;
+    const d = D[sel], u = {}; (d ? [d] : D).forEach((x) => Object.entries(x[3]).forEach(([k, v]) => { u[k] = (u[k] || 0) + v; })); const sum = d ? used(sel) : total, rows = Object.entries(u).sort((a, b) => (a[0] === 'other') - (b[0] === 'other') || b[1] - a[1]), top = Math.max(...rows.map((r) => r[1]));
+    $('l-h').textContent = !d ? `Whole day, ${sum}% used` : d[2] ? `${span(d[0])}, plugged in` : `${span(d[0])}, ${sum}% used`; $('all').hidden = !d;
+    $('apps').innerHTML = d?.[2] ? `<li style="display:block"><p>Charged from ${lev(sel - 1)} to ${lev(sel)}%. Nothing came from the battery.</p></li>` : rows.map(([k, v]) => { const [name, can, why] = APP[k], m = why || mins(d ? HOUR[k]?.[d[0]] || [0, 0] : MIN[k] || [0, 0]); return `<li><span><b>${name}</b><small>${off.has(k) ? 'Stopped now' : m}</small></span><span class="cost" aria-hidden="true"><i style="width:${v / top * 100}%"></i></span><span class="pc">${v}%</span><span class="act">${can ? off.has(k) ? `<button class="ui-btn ui-btn--sm" data-k="${k}" aria-label="Open ${name}">Open</button>` : `<button class="ui-btn ui-btn--sm" data-k="${k}" aria-label="Stop ${name}">Stop</button>` : ''}</span></li>`; }).join('');
+  }
+  $('plot').addEventListener('click', (e) => { const b = e.target.closest('.hr'); if (!b) return; sel = +b.dataset.i === sel ? -1 : +b.dataset.i; draw(); ui.say($('l-h').textContent); });
+  $('plot').addEventListener('keydown', (e) => { const b = e.target.closest('.hr'), s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!b || !s) return; e.preventDefault(); const to = document.querySelector(`.hr[data-i="${+b.dataset.i + s}"]`); if (to) { to.focus(); sel = +to.dataset.i; draw(); } });
+  $('all').onclick = () => { sel = -1; draw(); document.querySelector('.hr').focus(); };
+  $('apps').addEventListener('click', (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; const name = APP[k][0], stop = !off.has(k), set = (on) => { on ? off.add(k) : off.delete(k); draw(); $('apps').querySelector(`[data-k="${k}"]`)?.focus(); }; set(stop); ui.toast(stop ? `${name} is stopped. It opens again when you press it.` : `${name} is open`, stop ? { action: 'Undo', onAction: () => set(false) } : {}); });
+  chart(); draw();
+});
+</script>
+</body>
+</html>

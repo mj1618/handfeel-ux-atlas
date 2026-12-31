@@ -3,7 +3,7 @@
 
 Each payment that comes in is split: this is yours, this is for tax. The next due sum is beside it.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Freelancers and one-person firms whose clients pay without holding back tax.

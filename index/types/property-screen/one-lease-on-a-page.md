@@ -3,7 +3,7 @@
 
 One tenancy on a page: how long it runs, what to decide next, rent, deposit, papers, people.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Managers who renew, raise the rent or end a lease, and want the dates and papers of that one lease together.
@@ -89,4 +89,5 @@ One column: state, bar, next step with buttons across the width, rent, dates, de
 - [Lease and occupancy timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/lease-occupancy-timeline.md): A row per home across 15 months: who lives there, when it ends, and where it is empty.
 - [Main column with details sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/story-and-facts.md) in Record pages and their headers: Activity in the wide column, editable details in a sidebar next to it.
 - [Record page with stage path](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages/stage-on-top.md) in Record pages and their headers: The steps of the work across the top, with what the current step still needs.
+- Alternative to [Rent increase notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/raise-the-rent-by-the-rules.md): New rent on a line up to the legal limit, with homes nearby, the first day and the letter.
 - Alternative to [Lease abstract](https://mj1618.github.io/handfeel-ux-atlas/index/types/commercial-leases/lease-abstract.md) in Commercial leases: The whole lease on one page. Press a line to read the clause it comes from.

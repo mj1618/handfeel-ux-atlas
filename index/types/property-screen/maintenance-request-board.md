@@ -3,7 +3,7 @@
 
 Repair requests as cards in four columns, from new to done. Moving one asks who comes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Teams with more than about five open repairs who coordinate tenants, trades and owners
@@ -98,8 +98,8 @@ One column at a time under four tabs with counts: New, Owner, Booked, Done. A fi
 - [Dispatch board with map](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/dispatch-board-with-map.md) in Logistics and delivery pages: All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
 - [Property list with detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/property-list-with-detail.md): Every home in one list, the ones that need something on top, and one home open beside it.
 - Alternative to [Corrective action from a failed check](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/corrective-action.md) in Inspections and safety checklists: Beside the failed check: who repairs it and by when; it closes only after a photo and your yes.
+- Alternative to [House rule violation: letter, deadline, second look](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/house-rule-broken.md): One case in four steps: photo, letter with a day to put it right, second look, closed or fine.
 - Alternative to [Send a job to a trade](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/send-a-job-to-a-trade.md) in Working with suppliers: One repair, with photos and a price limit, goes to one approved trade. They say yes or no.
-- Alternative to [Landlord and tenant responsibilities](https://mj1618.github.io/handfeel-ux-atlas/index/types/commercial-leases/who-repairs-what.md) in Commercial leases: Look up what is broken: who repairs it, who pays, and who buys a new one.
 
 ## Tested by agents, not by people
 

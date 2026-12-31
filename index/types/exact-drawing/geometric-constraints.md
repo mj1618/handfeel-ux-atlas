@@ -3,7 +3,7 @@
 
 Choose two lines and press Parallel, Perpendicular or Equal. They keep that rule for good.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Parts and plans that come in many sizes, and sketches drawn roughly first.

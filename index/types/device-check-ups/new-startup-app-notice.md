@@ -3,7 +3,7 @@
 
 When an app adds itself, the system asks once: every time, or only when I open it?.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Operating systems, browsers and shared machines where apps like to start themselves.

@@ -3,7 +3,7 @@
 
 Point at a thing: name, rarity and numbers appear, with the difference to what you wear.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Games with a mouse and many things to look through: bags, chests, traders, loot on the ground

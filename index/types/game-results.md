@@ -4,7 +4,7 @@
 See how you are doing in a game and what you have won, then play on or stop.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 28 of 100, which is how likely a normal product needs this. Also called: results screen, level complete, victory screen, you win, you lose, match summary, round result, post-match report, after action report, game over, you died, run summary, death recap, points counter, high score, trophy pop, achievement unlocked, loot screen, respawn screen, death screen, kill cam, spawn point selection, deploy screen, back in the match, match scoreboard, match score, standings overlay, tab scoreboard, team score header, round score bar, capture point status, control point bar, combo counter, hit counter, streak multiplier, combo meter, score multiplier, chain counter, revive prompt, downed state, down but not out, bleed out timer, knocked down, help a teammate up.
+12 options, most useful first. Usefulness 28 of 100, which is how likely a normal product needs this. Also called: results screen, level complete, victory screen, you win, you lose, match summary, round result, post-match report, after action report, game over, you died, run summary, death recap, points counter, high score, trophy pop, achievement unlocked, loot screen, respawn screen, death screen, kill cam, spawn point selection, deploy screen, back in the match, match scoreboard, match score, standings overlay, tab scoreboard, team score header, round score bar, capture point status, control point bar, combo counter, hit counter, streak multiplier, combo meter, score multiplier, chain counter, revive prompt, downed state, down but not out, bleed out timer, knocked down, help a teammate up, objective complete banner, objective completed, mission passed, quest complete, new objective, goal banner, item get message, new item, unlock notice in game, new feature unlocked, new ability.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,11 +20,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If players want to compare themselves while the match goes on: **Scoreboard on a held key** (`scoreboard-while-you-play`). It is there for exactly as long as the key is held, so the game stays in view.
 - If hits without a pause should be worth more than single ones: **Combo counter** (`combo-counter`). The number, the multiplier and the bar say what is at stake and how long.
 - If a fall should bring the team together instead of taking you out: **Revive by a teammate** (`a-friend-helps-you-up`). You see who can come and how long you have, and can still give up.
+- If one goal follows another without a stop: **Goal done, next goal banner** (`goal-done-next-goal`). It says what is done and hands over what comes next, while the player keeps moving.
 
 ## Compare
 
 | Option | Seen first | Stops the game | Presses to play on | Shows what to do better | On a phone |
 |---|---|---|---|---|---|
+| Goal done, next goal banner | What is done | No | None | No, but what is next | Band above the thumbs |
 | Level complete with stars | Three stars | Yes | One | Yes, under each star | Buttons in the middle |
 | Score display | The score | No | None | How far to the best | Score on top, centred |
 | Achievement toast | A medal | No | None | No | Across the top, swipe away |
@@ -39,57 +41,62 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Level complete with stars (`level-complete`)
+### 1. Goal done, next goal banner (`goal-done-next-goal`)
+
+Large across the middle while you play on: what is done, then the next goal, which moves to the corner. Best for: Games with goals inside a level or an open world, where one follows the other without a stop. Avoid when: Points or small prizes that come every few seconds: use a counter or a small message at the edge.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/goal-done-next-goal.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/goal-done-next-goal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/goal-done-next-goal-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/goal-done-next-goal.html)
+
+### 2. Level complete with stars (`level-complete`)
 
 One to three stars, your time, and Next level. Each star says what it takes. Best for: Games in levels of a few minutes, and lessons or exercises with a clear end. Avoid when: The game has no levels, or people play against each other.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/level-complete.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/level-complete.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/level-complete-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/level-complete.html)
 
-### 2. Score display (`score-display`)
+### 3. Score display (`score-display`)
 
 One large number that runs up as you collect, with your best score under it. Best for: Games where points come in all the time, and practice tools with a running count. Avoid when: Points do not matter while playing: show them at the end.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/score-display.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/score-display.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/score-display-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/score-display.html)
 
-### 3. Achievement toast (`achievement-toast`)
+### 4. Achievement toast (`achievement-toast`)
 
 A medal slides in at the top, says what you unlocked, and leaves by itself. Best for: Something nice happens in the middle of play and nobody should have to stop. Avoid when: The person has to choose or claim something: then use a screen.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/achievement-toast.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/achievement-toast.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/achievement-toast-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/achievement-toast.html)
 
-### 4. Game over with run summary (`game-over-summary`)
+### 5. Game over with run summary (`game-over-summary`)
 
 Says what ended the run, shows how far you came, and offers a new run. Best for: Runs of 5 to 60 minutes with one life, where the next run starts from the beginning. Avoid when: A try lasts seconds: then start again at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/game-over-summary.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/game-over-summary.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/game-over-summary-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/game-over-summary.html)
 
-### 5. Match result with scoreboard (`match-result`)
+### 6. Match result with scoreboard (`match-result`)
 
 Your place or Victory in huge letters, everybody else in a table, and Play again. Best for: Races, matches and quizzes between people or teams. Avoid when: People play alone: then stars or the best score say more.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/match-result.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/match-result.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/match-result-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/match-result.html)
 
-### 6. Instant retry (`instant-retry`)
+### 7. Instant retry (`instant-retry`)
 
 You fail, the score stays for a moment, and the same press starts again at once. Best for: Tries of a few seconds to a minute that fail often: runners, jumpers, reaction games. Avoid when: The run was long or something was lost for good.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/instant-retry.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/instant-retry.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/instant-retry-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/instant-retry.html)
 
-### 7. Respawn screen with a choice of place (`back-in-after-a-fall`)
+### 8. Respawn screen with a choice of place (`back-in-after-a-fall`)
 
 Says who got you, counts down, and lets you choose on a map where you come back. Best for: Team and arena games where the match goes on without you for 3 to 20 seconds, with more than one place to return to. Avoid when: You play alone and a fall ends the try: start again at once (instant retry) or show the run (game over).
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/back-in-after-a-fall.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/back-in-after-a-fall.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/back-in-after-a-fall-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/back-in-after-a-fall.html)
 
-### 8. Rewards in steps (`rewards-in-steps`)
+### 9. Rewards in steps (`rewards-in-steps`)
 
 One reward per screen: stars, then the level bar, then the new thing, then all of it. Best for: Games and learning apps where every round also fills a bar or opens something. Avoid when: Rounds are short, or there is usually just one reward.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/rewards-in-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/rewards-in-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/rewards-in-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/rewards-in-steps.html)
 
-### 9. Scoreboard on a held key (`scoreboard-while-you-play`)
+### 10. Scoreboard on a held key (`scoreboard-while-you-play`)
 
 Hold Tab and the table of all players lies over the running game. Let go and it is gone. Best for: Matches of some minutes with 4 to 32 players, where people want to know who does what without leaving the game. Avoid when: One or two people play: the score on top says it all. After the last second: show the match result.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/scoreboard-while-you-play.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/scoreboard-while-you-play.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/scoreboard-while-you-play-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/scoreboard-while-you-play.html)
 
-### 10. Combo counter (`combo-counter`)
+### 11. Combo counter (`combo-counter`)
 
 Counts your hits in a row, shows what they multiply, and a bar for how long you have. Best for: Fighting, music and trick games, and any game where doing well without a pause should pay more. Avoid when: Calm games and beginners: a clock that always runs makes people nervous. A plain score is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/combo-counter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/combo-counter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/combo-counter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/combo-counter.html)
 
-### 11. Revive by a teammate (`a-friend-helps-you-up`)
+### 12. Revive by a teammate (`a-friend-helps-you-up`)
 
 You lie there with a clock, see who is near and can help, call for them, or give up. Best for: Team games where a fall should be a task for the team: 2 to 5 friends against others or against the game. Avoid when: You play alone, or a match has so many falls that waiting takes longer than coming back at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/a-friend-helps-you-up.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/a-friend-helps-you-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/previews/a-friend-helps-you-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-results/a-friend-helps-you-up.html)
@@ -109,6 +116,7 @@ You lie there with a clock, see who is near and can help, call for them, or give
 - Holding a key as the only way: offer press once
 - A chain that ends without a word on why, or takes all its points away
 - Lying down for 30 seconds without a way to give up
+- The next goal stands only in the banner. Whoever looked away has to guess: keep it in a corner, and show it again on a key.
 
 ## Often used with it
 

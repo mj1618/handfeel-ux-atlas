@@ -42,8 +42,9 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - game-screens (hud; heads-up display): keyboard-focus, quizzes, timers-and-stopwatches, badges-and-streaks
 - home-health-readings (blood pressure log; HBPM): trend-charts, reminders, number-fields, stat-tiles, timers-and-stopwatches
 - standalone-web-apps (Web apps without the browser around them; PWA window): back-and-history, share-dialogs
-- game-setup-screens (character select; hero pick): first-run, number-fields
+- game-setup-screens (character select; hero pick): first-run, number-fields, touch-game-controls
 - workout-tracking (Start, follow and finish a workout; run tracker): maps, year-in-review, social-posts
+- puzzles-and-mini-games (crossword player; crossword and sudoku board): jigsaw-and-tile-puzzles, badges-and-streaks
 - browser-warning-pages (Connection error, unsafe site and unsafe program warnings; this site can't be reached): in-between-pages, saving-changes, blocked-by-the-browser, sync-presence
 - game-maps (world map; minimap): pan-and-zoom, touch-game-controls, skill-trees-and-game-shops
 - follow-along-sessions (workout video player; audio coach): timers-and-stopwatches, running-pace-and-heart-rate-zones
@@ -80,7 +81,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - report-library-pages (reports page; reporting page): report-builders, financial-reports, search-boxes, data-tables, permissions, share-dialogs
 - form-responses (survey results; response summary): form-builders, ratings, table-filters, bar-share-charts, saved-views, time-tracking, pattern-charts, surveys
 - analytics-screen (report explorer; conversion funnel): analytics-report-pages, dashboards, trend-charts, bar-share-charts, stat-tiles, date-ranges, table-filters, report-builders
-- stock-dashboards (inventory dashboard; low stock report): stock-control, trend-charts, stat-tiles, collection-editors
+- stock-dashboards (inventory dashboard; low stock report): trend-charts, stat-tiles, collection-editors
 - social-dashboards (creator analytics; influencer dashboard): post-composers, social-posts, campaigns, stat-tiles, trend-charts, funnel-retention-charts
 - subscription-metrics (Subscription and sales figures; MRR): stat-tiles, chart-cards, funnel-retention-charts, subscription-changes
 - booking-reports (utilisation report; fill rate): team-schedulers, event-editors, queues-check-in, date-ranges, hotel-rates-and-rooms
@@ -114,7 +115,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - quiz-and-campaign-pages (find your type; assessment page): quizzes, calls-to-action, proof-sections, terms-consent, polls, surveys
 - emergency-and-public-works-pages (crisis page; disaster page): council-websites, timelines, address-fields, ways-to-give, maps
 - investor-pages (Investor and annual report; stock page): trend-charts, footers
-- crisis-help (helpline; hotline): clinic-websites, door-check-in, timers-and-stopwatches
+- crisis-help (helpline; hotline): clinic-websites, door-check-in, timers-and-stopwatches, care-programmes
 
 ## Messaging
 
@@ -148,6 +149,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - habit-and-fitness-trackers (health tracker; daily habits): health-diaries, trend-charts, reminders, stat-tiles, number-fields, sliders-and-pads, height-weight-age-fields, parental-controls
 - risk-and-compliance (heat map of risks; likelihood and impact): inspections, change-history, security-settings, asset-registers, versions-suggestions, printed-documents, reminders, digests
 - fleet-vehicles (Company vehicles and fuel; vehicle page): maps, expense-logs, asset-registers, inspections, company-cards, time-tracking, rosters
+- lab-notebooks-and-samples (ELN; electronic lab notebook): meeting-notes, signature-requests, signature-fields
 
 ## Files and content
 
@@ -171,6 +173,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - course-home-pages (syllabus page; class page): quizzes, accordions, setup-checklists, calendars, stat-tiles, printed-documents, library-catalogues, share-dialogs
 - live-stream-pages (livestream; webinar page): message-threads, polls
 - presentation-editors (slide editor; slides viewer): versions-suggestions, text-editors, drawing-tools, share-dialogs
+- saved-reading (Read later and saved things; bookmarks): message-actions, conversation-tools, favourites, duplicate-records, text-editors, photo-libraries, meeting-notes, share-dialogs
 - code-reviews (pull request; change review): versions-suggestions, code-editors, comments, change-history
 - lesson-pages (course player; learning page): quizzes, tabs, comments, status-trackers, drawers
 - author-pages (writer page; contributor page): avatars, social-posts
@@ -183,17 +186,18 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - video-editors (clip trimmer; trim handles): camera-capture, photo-libraries, sound-editing, long-jobs, share-dialogs
 - magazine-and-member-websites (online magazine site; membership website): article-cards, plan-pickers, locked-features, enquiry-forms
 - pull-requests (pull request list; merge box): table-filters, comments, status-trackers, code-history-and-branches, writing-help
-- page-setup (Page setup and print layout; margins): wayfinding, printed-documents, table-borders-and-styles, model-and-plan-viewers, imports-exports, heading-and-figure-numbering, text-editors
+- page-setup (Page setup and print layout; margins): wayfinding, printed-documents, table-borders-and-styles, model-and-plan-viewers, imports-exports, heading-and-figure-numbering, text-editors, editable-grids
 - export-presets (Export in many sizes and formats; slices): imports-exports, design-editors, video-publishing, icons-logos, model-and-plan-viewers, long-jobs, share-dialogs
 - music-libraries (album grid; song library): music-podcast-players, trees-reordering, bulk-actions, voice-input-fields, duplicate-files, imports-exports, photo-sorting, menus
-- save-from-the-web (bookmarklet; browser extension): saved-reading, comboboxes, share-dialogs
+- save-from-the-web (bookmarklet; browser extension): comboboxes, share-dialogs
 - screenshot-tools (Screenshots and drawing on the; snipping tool): toolbars, image-editors
 - code-package-pages (npm page; library page): code-blocks, security-vulnerabilities, tabs
 - journals (diary; journal): photo-libraries, text-editors, calendars
+- book-and-film-lists (Lists of books and films; bookshelf): ratings, library-catalogues, carousels, timers-and-stopwatches, badges-and-streaks
 - code-navigation (Find your way in code; source browser): code-history-and-branches, code-hints-and-errors, search-boxes, trees-reordering, code-editors
 - design-system-sites (component docs; component library site): component-previews, design-tokens-and-styles, colour-pickers
 - page-layout-and-typesetting (desktop publishing; DTP): font-pickers, rulers-and-guides, paragraph-formatting, printed-documents, design-tokens-and-styles, trees-reordering, text-editors, picture-frame-makers
-- encyclopedia-pages (reference entry; species page): pan-and-zoom, library-catalogues, sync-presence
+- encyclopedia-pages (reference entry; species page): pan-and-zoom, library-catalogues, field-and-asset-maps, sync-presence
 - giving-a-talk (Practise, give and hand out a talk; rehearse timings): printed-documents, video-recording
 - licence-and-certificate-checks (verify a document; license lookup): search-boxes, identity-checks, connect-and-verify, signature-requests, status-labels, imports-exports
 - code-sharing (Share code with others; gist): code-blocks, code-editors, share-dialogs
@@ -223,7 +227,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - storefront-screen (Storefront: finding and buying; ecommerce page): navbars, product-listings, product-pages, baskets, checkouts, order-confirmation-pages, search-boxes, table-filters
 - shop-category-pages (Shop categories: menu and; subcategory page): navbars, phone-navigation, wayfinding, search-boxes, gift-registries
 - saved-items-pages (wishlist; wish list): comparisons, card-grids, share-dialogs
-- rewards-referrals (Loyalty points, referrals and delivery pass; refer a friend): discounts, usage-limits, plan-pickers, checkers-calculators, team-members, share-dialogs, badges-and-streaks
+- rewards-referrals (Loyalty points, referrals and delivery pass; refer a friend): discounts, usage-limits, plan-pickers, checkers-calculators, team-members, camera-capture, share-dialogs, badges-and-streaks
 - buying-choices (Subscribe, sample, offer, bid, name a price and ask; repeat delivery): price-displays, related-products, returns-refunds, virtual-try-on, reminders, room-planners
 - selling-forms (sell an item; create listing): identity-checks, connect-and-verify, payouts, search-boxes, multi-step-forms, setup-checklists, advert-slots, product-mockups
 - seller-shop-pages (vendor storefront; merchant page): ratings, tabs, card-grids, message-threads
@@ -232,7 +236,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - fundraising-pages (crowdfunding page; campaign page): ways-to-give, meters-gauges, payment-fields, proof-sections, stacked-lists, share-dialogs
 - app-listings (App pages and install prompts; plugin detail): launchers, app-download-designs, quick-contact-marks, plugin-managers, connected-app-access, device-permission-prompts, software-catalogues, ratings
 - campaign-pages (sale landing; seasonal page): promotion-sections, discounts, price-displays, seller-offers
-- recipe-pages (cooking page; cook mode): number-fields, tabs, checkers-calculators, timers-and-stopwatches
+- recipe-pages (cooking page; cook mode): number-fields, tabs, checkers-calculators, timers-and-stopwatches, gantt
 - vehicle-listings (car listing; used cars): table-filters, comparisons, product-galleries, maps, timelines
 - trade-in-and-rental (part exchange; buyback): price-displays, date-ranges, pickup-dropoff, claims-and-incidents, inspections, message-threads, repeat-deliveries
 - book-pages (look inside; read sample): product-galleries, calls-to-action, related-products
@@ -240,7 +244,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - sports-predictions-and-bets (sportsbook; betting site): sports-fixtures, score-keeping, stacked-lists
 - product-passports-and-authenticity (Product passports and proof that it is real; digital product passport): parcel-tracking, repair-bookings, ingredients-and-nutrition, official-ratings, timelines, status-trackers, second-hand-shop-stock
 - self-checkout (SCO; self-service till): paying-in-person, loyalty-cards
-- self-service-kiosks (kiosk; touch screen terminal): paying-in-person, seat-maps, ticket-pickers, mobile-tickets, pickup-dropoff, ride-booking, print-orders
+- self-service-kiosks (kiosk; touch screen terminal): paying-in-person, seat-maps, ticket-pickers, mobile-tickets, pickup-dropoff, print-orders
 
 ## CRM and support
 
@@ -269,25 +273,29 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - my-bookings-pages (my appointments; reservations page): event-editors, calendars, stacked-lists, tabs, status-trackers, integrations, confirmations, drawers
 - staff-booking-lists (Bookings list for staff; appointment requests): team-schedulers, calendars, working-hours, data-tables, table-filters, transactional-emails, confirmations
 - listing-detail-pages (Property and rental listings: search and; real estate listing): date-ranges, maps, description-lists, tabs, ratings, comparisons, table-filters, share-dialogs
-- availability-results-pages (flight search results; hotel room list): date-ranges, table-filters, date-time-fields, travel-search-forms, flight-and-ride-status
+- availability-results-pages (flight search results; hotel room list): date-ranges, table-filters, date-time-fields, travel-search-forms
 - patient-forms (Patient registration and requests; new patient form): queues-check-in, signature-fields, multi-step-forms, camera-capture
 - event-discovery-pages (what’s on; events page): date-time-fields, date-ranges, search-boxes
 - health-screen (clinic software; EHR): health-record-pages, booking-screen, record-pages, timelines, form-layouts, multi-step-forms, slot-pickers, message-threads
 - calendar-sharing (Sharing calendars and booking links; free/busy sharing): booking-forms, working-hours, calendars, rosters, share-dialogs
+- ride-booking (cab app; book a taxi): address-fields, maps, status-trackers, date-time-fields, parking-and-charging, payment-fields, treatment-bookings, taxi-and-tow-dispatch
 - venue-hire (Venue hire, linked bookings and event tickets; hall booking): repeat-rules, ticket-pickers, seat-maps, discounts, food-menus, comparisons
+- flight-and-ride-status (live flight card; driver on the way): status-trackers, journey-planners, maps, mobile-tickets, parent-portals, seat-maps, shipments
 - online-events (virtual event platform; virtual stage lobby): polls, message-threads
 - phone-keys (Unlocking with your phone; mobile key): maps, device-permission-prompts, payment-fields, small-marks, holiday-rental-hosting
+- pet-records (animal details; pet health record): clinic-websites, treatment-bookings, timelines, route-makers, pet-boarding-and-daycare, field-and-asset-maps
 - travel-agency-admin (travel agent dashboard; tour operator software): pipelines, lead-handling, team-schedulers, traveller-details, group-bookings, visit-check-in
 - broadcast-schedules (Schedules for radio, streams and public; programme schedule): event-programme-planning, repeat-rules, video-publishing
 
 ## Shop admin
 
-- order-handling (Orders and dispatch; OMS): data-tables, bulk-actions, status-labels, status-trackers, timelines, returns-refunds, stock-control, drawers
+- order-handling (Orders and dispatch; OMS): data-tables, bulk-actions, status-labels, status-trackers, timelines, returns-refunds, line-items, drawers
 - shop-orders-screen (Shop admin order; fulfilment screen): list-and-detail, order-handling, returns-refunds, stock-control, data-tables, bulk-actions, status-labels, index-pages
-- point-of-sale (POS; till): returns-refunds, stock-control, discounts, payment-fields, number-fields, getting-paid, customer-credit, treatment-bookings
+- stock-control (inventory management; stocktake): product-editors, returns-refunds, editable-grids, line-items, data-tables, comboboxes, number-fields, imports-exports
+- point-of-sale (POS; till): returns-refunds, discounts, payment-fields, number-fields, getting-paid, customer-credit, treatment-bookings, paying-in-person
 - logistics-screen (dispatch screen; delivery management): maps, team-schedulers, status-trackers, order-handling, stock-control, triage-queues, alert-watch, sync-presence
-- production-orders (bill of materials; BOM): stock-control, product-editors, tree-tables, editable-grids, job-sheets, change-history
-- expiring-and-blocked-stock (expiry dashboard; expired goods list): stock-control, price-lists, discounts, inspections, dish-costs-and-allergens
+- production-orders (bill of materials; BOM): product-editors, tree-tables, editable-grids, job-sheets, change-history
+- expiring-and-blocked-stock (expiry dashboard; expired goods list): price-lists, discounts, inspections, dish-costs-and-allergens
 - table-orders-and-courses (Restaurant orders by seat and course; seat numbers on order): restaurant-bills, till-setup, dish-costs-and-allergens, seat-maps
 - kitchen-stations (Kitchen pass and recipe; expo screen): dish-costs-and-allergens, till-and-table
 
@@ -298,7 +306,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - transaction-history-pages (transactions page; account activity): bank-reconciliation, bills-expenses, search-boxes, table-filters, pagination, date-ranges, send-money
 - banking-screen (Banking: accounts, payments and cards; account overview): list-and-detail, bank-overview-pages, transaction-history-pages, multi-step-forms, extra-checks, status-trackers, date-ranges, confirmations
 - bank-overview-pages (online banking home; accounts page): stat-tiles, trend-charts, bank-reconciliation, stacked-lists, send-money, start-investing, stock-tickers, alert-watch
-- working-with-suppliers (request for quotation; RFQ): purchase-requests, bills-expenses, stock-control, stat-tiles, contracts, subcontractor-bids
+- working-with-suppliers (request for quotation; RFQ): purchase-requests, bills-expenses, stat-tiles, contracts, subcontractor-bids, discounts
 - trading-orders (Buy, sell and swap: trading orders; order ticket): start-investing, stock-tickers, number-fields, send-money, switchers, confirmations
 - stock-screeners (share screener; filter shares): table-filters, data-tables, start-investing, comparisons
 
@@ -319,4 +327,4 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - prescriptions (e-prescribing; eRx): vaccinations-allergies, health-diaries, signature-fields, timelines, comboboxes, number-fields, reminders, triage-queues
 - attendance (Attendance and staff activity; who's in today): leave, rosters, time-tracking, table-filters, sales-targets, door-check-in
 - medicines-and-interactions (Medicines and interaction warnings; medicine leaflet): vaccinations-allergies, comboboxes, repeat-rules, reminders, health-diaries, trend-charts, store-finders, dialogs
-- hospital-boards (Ward, bed and theatre boards; nurse dashboard): patient-lists, vital-signs, rosters, status-labels, pet-records, admission-and-discharge, urgent-results-and-consults
+- hospital-boards (Ward, bed and theatre boards; nurse dashboard): patient-lists, vital-signs, rosters, status-labels, admission-and-discharge, urgent-results-and-consults

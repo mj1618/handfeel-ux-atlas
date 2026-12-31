@@ -3,7 +3,7 @@
 
 A row per home across 15 months: who lives there, when it ends, and where it is empty.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Managers with 20 to 200 homes who plan renewals and want few empty weeks

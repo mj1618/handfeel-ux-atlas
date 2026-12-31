@@ -3,7 +3,7 @@
 
 Your own list of prices. Press a change to see percent, money or what you have gained.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps people open every day to look at the same five to thirty shares, funds or coins

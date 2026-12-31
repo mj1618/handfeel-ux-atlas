@@ -4,7 +4,7 @@
 Decide what an AI may use, remember and do, and see it again later.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-14 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: AI configuration, AI preferences, AI privacy, AI feature controls, AI admin controls, turn AI off, bring your own key, BYOK, own API key, model settings, AI memory, system prompt, personalisation, connectors, MCP servers, model training opt-out, local or cloud AI, on-device AI, process data only on device, private or cloud mode, AI processing location, agent skills, AI skills library, AI plug-ins, skill library, AI know-how documents, save a job as a skill, on-device or cloud AI, local, mixed or cloud, process only on this device, AI privacy mode, agent browser cookies, cookie manager for an agent, logged-in sites of an agent, saved sign-ins, browser sessions of an assistant, cloud browser sign-in, agent logins, sensitivity labels, sensitivity label blocking, AI content exclusion, block files from AI, AI access by label, local LLM, local model download, on-device AI model download, model download progress, model manager, built-in AI prompt, offline AI, AGENTS.md, agent rules file, rules for AI coding, project instructions file, active rule checks.
+15 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: AI configuration, AI preferences, AI privacy, AI feature controls, AI admin controls, turn AI off, bring your own key, BYOK, own API key, model settings, AI memory, system prompt, personalisation, connectors, MCP servers, model training opt-out, local or cloud AI, on-device AI, process data only on device, private or cloud mode, AI processing location, agent skills, AI skills library, AI plug-ins, skill library, AI know-how documents, save a job as a skill, on-device or cloud AI, local, mixed or cloud, process only on this device, AI privacy mode, agent browser cookies, cookie manager for an agent, logged-in sites of an agent, saved sign-ins, browser sessions of an assistant, cloud browser sign-in, agent logins, sensitivity labels, sensitivity label blocking, AI content exclusion, block files from AI, AI access by label, local LLM, local model download, on-device AI model download, model download progress, model manager, built-in AI prompt, offline AI, AGENTS.md, agent rules file, rules for AI coding, project instructions file, active rule checks, model routing, model router, prompt routing, LLM routing, LLM gateway, gateway routing, route matrix, prompt route map, fallback models, model fallback, fallback order, which model for which task.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -23,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If files already carry labels such as Confidential, and some must never reach an AI: **Files closed to AI by label** (`closed-to-ai-by-label`). The label decides, whoever asks and in whatever app, and the answer says what was left out.
 - If the AI is to run on this computer, and somebody has to choose and download a model: **Download a model to this device** (`model-on-this-device`). It says which one fits, how large it is, and lets the download pause and go on.
 - If several people work with an AI on one project, above all on code: **Rules file in the project (AGENTS.md)** (`rules-file-in-the-project`). One text file travels with the project, folders can add their own, and you see which rules were kept.
+- If several models are in use, and each kind of request should go to the right one: **Which model answers what, and who steps in** (`which-model-answers-what`). The first rule that fits decides, each names who steps in, and the cost stands beside it.
 
 ## Compare
 
@@ -42,6 +43,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Download a model to this device | Which model runs here | Each person | Once, then rarely | One press, then a download | Too large for the memory |
 | Choose where the AI runs | What leaves the computer | Each person, or the company | Once, then per project | One press, or a download | “Private” that still sends something |
 | Files closed to AI by label | Which files it may open | An administrator, or the writer | Once, then with new labels | A minute | A file without a label |
+| Which model answers what, and who steps in | Which model gets which request | A developer or administrator | When models or prices change | Some minutes | A wide rule above others |
 
 ## Options
 
@@ -114,6 +116,11 @@ On this computer, mixed or cloud: three cards with what leaves, how fast and wha
 
 Switch off the labels an AI may not open. The answer says which file was left out and why. Best for: Companies whose files already carry labels such as Internal and Confidential. Avoid when: Hardly any file has a label. Start with access by team, or with labels first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/closed-to-ai-by-label.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/closed-to-ai-by-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/closed-to-ai-by-label-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/closed-to-ai-by-label.html)
+
+### 15. Which model answers what, and who steps in (`which-model-answers-what`)
+
+Rules from top to bottom send each kind of request to a model. If it fails, the next one steps in. Best for: Teams whose product sends many kinds of requests to several models. Avoid when: One model does everything, or people choose the model themselves.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/which-model-answers-what.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/which-model-answers-what.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/which-model-answers-what-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/which-model-answers-what.html)
 
 ## Pitfalls
 

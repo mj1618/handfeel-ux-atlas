@@ -3,7 +3,7 @@
 
 Type the competitor’s name in a call: what they will say, your answer, where they are better.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that meet the same two to ten competitors again and again

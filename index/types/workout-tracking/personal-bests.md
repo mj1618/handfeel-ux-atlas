@@ -3,7 +3,7 @@
 
 One row for each distance or lift: your best with its date, the best before it, and the last try.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Running, cycling and strength apps where people come back for months and want to know where they stand.
@@ -86,3 +86,4 @@ No table head. Distance on the left and best on the right share a line, under it
 - [Segment leaderboard (best times on a stretch)](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/best-times-on-a-stretch.md): One marked stretch of road: your times, your friends’ times, and where on it you lost seconds.
 - [Workout log with a table per exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/workout-log.md) in Habit and fitness trackers: Each set has weight and repeats from last time filled in; tick it when done.
 - [Exercise page with film and history](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/how-to-do-an-exercise.md) in Workout plans and challenges: One exercise on one page: a film that repeats, the usual mistakes, and your own last and best sets.
+- Alternative to [Training load over weeks](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/fitness-against-tiredness.md): A slow line for fitness, a quick one for tiredness, and a band to stay in, also for the weeks you planned.

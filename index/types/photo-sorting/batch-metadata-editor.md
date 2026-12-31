@@ -3,7 +3,7 @@
 
 Tick the fields to change, see where the photos differ, and change all of them in one go.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rights, creator and shared keywords after an import, and tidying old sets.
@@ -81,3 +81,4 @@ Photos as one row to swipe on top, form below, main button fixed at the bottom e
 - [Metadata editor for one photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/metadata-editor.md): The photo beside its title, description and keywords, with the facts from the camera below.
 - [Keyword painter](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/keyword-painter.md): Take one keyword, then press or drag over every photo it fits.
 - [Batch edit photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/batch-edit.md) in Image editors: Set shape, background and light once for all photos, and check only the doubtful ones.
+- Alternative to [Add places to photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/add-places-to-photos.md): Photos get their place from a recorded walk by time, or are dragged onto the map.

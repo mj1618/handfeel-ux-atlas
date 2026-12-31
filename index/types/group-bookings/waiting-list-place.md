@@ -3,7 +3,7 @@
 
 Shows your place in line, and lets you choose: book me in, or ask me first.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Full classes, courses and tours where people cancel in the last days.

@@ -3,7 +3,7 @@
 
 At the kerb: the plate in huge type, a coloured light to look for, and a code the driver must type.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pick-ups at stations, events and at night, where several similar cars wait.
@@ -83,3 +83,4 @@ The plate, code and light fill one screen without scrolling. The demo shows the 
 - [Where to first, then choose a car](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/where-to-first.md): "Where to?" with your usual places, then cars with price, wait and arrival.
 - [Ride in progress with safety button](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/ride-in-progress.md) in Flight and ride status: Minutes and number plate over a live map, with call, message, share and safety below.
 - [Lock screen live card](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/lock-screen-live-card.md) in Flight and ride status: One card on the locked phone that shows the one fact you need now, and changes by itself.
+- Alternative to [Ride without a driver](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/ride-without-a-driver.md): The screen in the car says what the car sees, why it waits, and how to stop it or get help.

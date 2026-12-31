@@ -3,7 +3,7 @@
 
 The days of your stay with what is booked, and below every free time for spa, tours and tables.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Resorts, spa hotels and city hotels with a restaurant, tours or classes.

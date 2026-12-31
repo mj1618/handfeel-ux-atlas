@@ -4,12 +4,12 @@
 Follow a method in the lab, write down what happened, and find the sample again later.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: ELN, electronic lab notebook, lab notebook software, experiment log, protocol runner, SOP runner, lab protocol, LIMS, sample management, sample storage, biobank, freezer inventory, freezer box, cryobox, storage browser, sign and witness.
+6 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: ELN, electronic lab notebook, lab notebook software, experiment log, protocol runner, SOP runner, lab protocol, LIMS, sample management, sample storage, biobank, freezer inventory, freezer box, cryobox, storage browser, sign and witness, notebook page witness signature, entry witness and sign, witness signature, countersign, lock a notebook page, signed and locked entry, electronic signature lab notebook.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
 
-- If work has to be written down so that others can check it later: **Lab notebook page (ELN)** (`lab-notebook-page`). Text, figures and files stand on one page that is signed, witnessed and locked.
+- If work has to be written down, signed and witnessed, so that others can check it later: **Lab notebook page, signed and witnessed (ELN)** (`lab-notebook-page`). The author signs, a second person reads and locks it, and later notes stand below with their date.
 - If hands are busy and one missed tube ruins the day: **Protocol runner, step by step** (`protocol-runner`). One step fills the screen, each tube is ticked, and timers go on by themselves.
 - If people know the method and need amounts for today: **Protocol checklist with amounts** (`protocol-checklist`). All steps stay in view and the amounts follow the number of samples.
 - If samples are put away, moved and taken out every day: **Freezer tree with box grid** (`freezer-storage-tree`). Any box is a few presses away and its 81 places can be worked in directly.
@@ -20,7 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 | Option | Answers | Starts from | Used where | Clear to newcomers | Work to build |
 |---|---|---|---|---|---|
-| Lab notebook page (ELN) | What was done, who confirms it? | An experiment | Desk, after the bench | High: a page with headings | High: versions and signatures |
+| Lab notebook page, signed and witnessed (ELN) | What was done, who confirms it? | An experiment | Desk, after the bench | High: a page with headings | High: versions and signatures |
 | Protocol runner, step by step | What do I do now? | A method | Bench, tablet at arm’s length | Very high: one step | Medium |
 | Protocol checklist with amounts | How much, and what is left? | A method | Bench or desk | Medium: all steps at once | Medium |
 | Freezer tree with box grid | What is in this box? | A place | Desk or bench | High: like folders | Medium |
@@ -29,7 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Lab notebook page (ELN) (`lab-notebook-page`)
+### 1. Lab notebook page, signed and witnessed (ELN) (`lab-notebook-page`)
 
 One page per experiment with text, table and files. You sign it, a colleague witnesses, it locks. Best for: Research and testing labs whose results are checked, published or patented. Avoid when: Notes that nobody has to confirm: a normal document is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-notebooks-and-samples/lab-notebook-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/projects/lab-notebooks-and-samples/previews/lab-notebook-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/projects/lab-notebooks-and-samples/previews/lab-notebook-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/projects/lab-notebooks-and-samples/lab-notebook-page.html)
@@ -71,6 +71,6 @@ Search and tick samples, then take them out box by box in walking order. Best fo
 
 ## Often used with it
 
-[Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Lab samples, tests and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-samples-and-tests.md)
+[Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [Risk registers and compliance checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/risk-and-compliance.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Lab samples, tests and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-samples-and-tests.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=lab-notebooks-and-samples. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-notebooks-and-samples.json

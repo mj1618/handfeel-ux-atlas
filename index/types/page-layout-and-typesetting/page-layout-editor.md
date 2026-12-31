@@ -3,7 +3,7 @@
 
 Boxes of text and pictures on two facing pages. Text that does not fit runs on into the next box.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Magazines, brochures, newspapers and leaflets made by somebody who does this often
@@ -95,3 +95,5 @@ One page at a time. The panel stands below the page with four small number field
 - [Column guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/column-guides.md) in Rulers, guides, snapping and exact sizes: Type how many columns, the gap and the margin. All lines appear at once.
 - [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md): Place, line up and write things on a canvas.
 - Alternative to [Text flows round a picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/text-flows-round-a-picture.md): Choose box, outline or jump over, then drag the dashed line to set how far the text stays away.
+- Alternative to [Flat plan: all pages of an issue on a wall](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/all-pages-on-a-wall.md): Every spread of an issue as a small card: what stands there, who does it, how far it is.
+- Alternative to [Comic page with frames and speech balloons](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/comic-frames-and-balloons.md): Cut a page into frames with a line, put a picture in each and pull balloons to who speaks.

@@ -3,7 +3,7 @@
 
 All about one app on one page: stop it, clear its files, take away rights, silence it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Operating systems, app stores, browsers with extensions, and admin tools with plug-ins.
@@ -79,4 +79,5 @@ The same page. Two buttons share the width at the top. Menus and switches stay a
 - [Startup apps with their effect on speed](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups/startup-apps.md): Every app that opens by itself, slowest first, with its seconds and a switch.
 - [Apps and people with access](https://mj1618.github.io/handfeel-ux-atlas/index/types/connected-app-access.md): See who and what can get into an account, how far, and stop it.
 - [Installed apps list](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/installed-apps.md) in Company devices looked after from afar: Every app with its size and last use. Tick the ones to remove, or repair one.
+- Alternative to [Battery level through the day, and what used it](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups/what-used-the-battery.md): A line of the charge over the day. Press the hour it fell fast to see which apps used it.
 - Alternative to [New startup app notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups/new-startup-app-notice.md): When an app adds itself, the system asks once: every time, or only when I open it?

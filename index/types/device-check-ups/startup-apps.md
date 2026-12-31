@@ -3,7 +3,7 @@
 
 Every app that opens by itself, slowest first, with its seconds and a switch.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Settings of computers, tills and shared machines, and any tool with plug-ins that slow its start.

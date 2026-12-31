@@ -3,7 +3,7 @@
 
 This week’s lawn jobs on top, and below them twelve months with a bar for each job’s window.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lawn and garden apps, seed and tool shops, and gardeners with clients.
@@ -74,3 +74,4 @@ The job’s name goes above its row. Bars of one month lose their text, and a pr
 - [Gantt chart with dependencies](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/bars-and-links.md) in Gantt charts, roadmaps and goals: Tasks as bars on a calendar, joined by lines. Move one and see what it does to the end date.
 - [Sprinkler zones with run times](https://mj1618.github.io/handfeel-ux-atlas/index/types/garden-watering-and-plant-health/sprinkler-zone-list.md) in Garden watering and plant health: The next watering on top, then each zone with its time, minutes and a Water now button.
 - [Seasonal home maintenance checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care/seasonal-home-checklist.md): This season’s house jobs with the date each was last done. Tick one, and it comes back next year.
+- Alternative to [Planting calendar by last frost](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care/when-to-sow-and-pick.md): Bars show when to sow, plant and pick each crop. Drag the frost line and every bar moves with it.

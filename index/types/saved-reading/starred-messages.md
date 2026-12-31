@@ -3,7 +3,7 @@
 
 Press the star on a message; it stands in one list for all chats, with the way back to it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chat with colleagues, customers or family, where facts get lost in the talk

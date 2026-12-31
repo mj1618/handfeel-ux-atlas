@@ -3,7 +3,7 @@
 
 Say what has happened, then follow one picture and one sentence at a time, with a beat for CPR.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First aid apps, workplaces, schools, sports clubs, travel and car apps, the screen on a first aid box
@@ -89,3 +89,4 @@ The picture above, the sentence and the answers under it, all in one view withou
 - [Crisis help page](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help/crisis-help-page.md): One page with the emergency number on top, then call, text or chat with a person now.
 - [Symptom checklist by urgency](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages/when-to-get-help-first.md) in Health topic pages: Tick what you have in red, amber and green lists, and one answer says where to go.
 - [Metronome with tap tempo and accents](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/metronome.md) in Sheet music and practice: A swinging arm and a click. Set the speed by number, by weight or by tapping.
+- Alternative to [Allergic reaction: what to do now](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help/allergic-reaction-steps.md): The helper presses the signs they see and gets one large step at a time: lie flat, pen, call, wait.

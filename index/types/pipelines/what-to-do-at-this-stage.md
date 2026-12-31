@@ -3,7 +3,7 @@
 
 Beside the open deal: what to ask now, what to send, and what worked on a deal like it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with new sellers, or with a way of selling that should be the same for everybody

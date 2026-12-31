@@ -4,7 +4,7 @@
 Get a long or large document onto paper the way it should look.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 32 of 100, which is how likely a normal product needs this. Also called: page setup, print layout, margins, landscape, page break, section break, header and footer, page numbers, watermark, paid stamp, print titles, tiled PDF, poster printing, table of contents, contents page, TOC, index maker, update table of contents, table of contents generator, heading levels.
+10 options, most useful first. Usefulness 32 of 100, which is how likely a normal product needs this. Also called: page setup, print layout, margins, landscape, page break, section break, header and footer, page numbers, watermark, paid stamp, print titles, tiled PDF, poster printing, table of contents, contents page, TOC, index maker, update table of contents, table of contents generator, heading levels, page breaks, print setup for sheets, print area, print area and page breaks, print preview for sheets, page break preview, fit to one page wide, fit to page, scale to fit, print range, booklet printing, brochure printing, imposition, page order for folding, saddle stitch.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If an invoice or order has a state that the reader has to see: **Paid stamp in the corner** (`status-stamp`). The state comes from the record, so the paper never says something else than the screen.
 - If a plan, a pattern or a poster is larger than the printer: **Print large across several sheets** (`print-across-several-sheets`). It shows every sheet before it is printed, and marks how they join.
 - If a report, quote or handbook of more than about five pages has headings: **Contents page made from the headings** (`contents-page-from-headings`). The contents page is made from them, with the right page numbers, and says when it is out of date.
+- If a wide table falls apart over many pages: **Print area and page breaks of a table** (`drag-the-page-breaks`). The lines show which columns land where, and can be moved.
+- If a few pages become a small folded booklet: **Print as a folded booklet** (`fold-into-a-booklet`). The order of the pages and the turning of the paper are worked out.
 
 ## Compare
 
@@ -30,6 +32,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Paid stamp in the corner | Is it paid? | Nowhere, comes from the record | First page | Yes, with each payment | The page itself |
 | Watermark across the page | Is this the real one? | Panel beside the pages | All, first or later pages | Can leave on sending | Every page |
 | Print large across several sheets | Which sheet goes where? | On a map of sheets | One large drawing | Sheets follow size and paper | Map, and any sheet |
+| Print area and page breaks of a table | What lands on which page? | On the table itself | One table | Breaks nobody has set | Every page and letter size |
+| Print as a folded booklet | Which pages share a sheet? | Print view | Whole document | Order and empty pages | Sheets and folded booklet |
 
 ## Options
 
@@ -73,6 +77,16 @@ One pale word behind the text of each page: Draft, Copy, Confidential or your ow
 See a large plan cut into sheets of A4, with overlap and marks to join them, before it prints. Best for: Floor plans, sewing patterns, posters, wall charts and long timelines on an office printer. Avoid when: There are more than about 30 sheets. A print shop is cheaper than the evening with the glue.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/print-across-several-sheets.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/print-across-several-sheets.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/print-across-several-sheets-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/print-across-several-sheets.html)
 
+### 9. Print area and page breaks of a table (`drag-the-page-breaks`)
+
+The whole table lies under dashed lines. Drag them, or fit it to one page wide. Best for: Wide or long tables: orders, plans, lists of stock, budgets. Avoid when: The paper holds running text, or the table fits on one page.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/drag-the-page-breaks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/drag-the-page-breaks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/drag-the-page-breaks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/drag-the-page-breaks.html)
+
+### 10. Print as a folded booklet (`fold-into-a-booklet`)
+
+Puts the pages in the order a folded sheet needs and shows front, back and the result. Best for: Programmes, quotes, handouts, song sheets and small handbooks. Avoid when: The paper is stapled at the corner, or a print shop does the folding.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/fold-into-a-booklet.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/fold-into-a-booklet.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/previews/fold-into-a-booklet-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/page-setup/fold-into-a-booklet.html)
+
 ## Pitfalls
 
 - Shrinking everything to fit the paper without saying so
@@ -83,9 +97,11 @@ See a large plan cut into sheets of A4, with overlap and marks to join them, bef
 - A watermark so dark that the text cannot be read, or one that goes to the customer by mistake
 - Large prints without a line to measure: the print window shrinks the page a little and nobody notices
 - A contents page typed by hand, or one that is printed out of date. Check it before printing and say what is wrong.
+- Fitting a wide table on one page until nobody can read it. Say the size of the letters.
+- A booklet printed on both sides over the long edge: every second page is upside down. Say which edge, and offer a test.
 
 ## Often used with it
 
-[Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Table borders and styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-borders-and-styles.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Numbered headings, figures and tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/heading-and-figure-numbering.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Page layout and typesetting](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md), [Practise, give and hand out a talk](https://mj1618.github.io/handfeel-ux-atlas/index/types/giving-a-talk.md), [Colours for print](https://mj1618.github.io/handfeel-ux-atlas/index/types/print-colours.md)
+[Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Table borders and styles](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-borders-and-styles.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Numbered headings, figures and tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/heading-and-figure-numbering.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Parts of a spreadsheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md), [Shared office printers and scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/office-printing-and-scanning.md), [Page layout and typesetting](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md), [Practise, give and hand out a talk](https://mj1618.github.io/handfeel-ux-atlas/index/types/giving-a-talk.md), [Colours for print](https://mj1618.github.io/handfeel-ux-atlas/index/types/print-colours.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=page-setup. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.json

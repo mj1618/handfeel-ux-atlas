@@ -2,8 +2,8 @@
  "id": "flight-and-ride-status",
  "name": "Flight and ride status",
  "section": "calendar-booking",
- "job": "See where your flight or car is now, whether it is late, and what to do next.",
- "summary": "Flight status, bags, driver, train stops, where to stand, school bus, inbound plane, connections, shared trip.",
+ "job": "See where your flight, car or ship is now, whether it is late, and what to do next.",
+ "summary": "Flight status, bags, driver, train stops, where to stand, school bus, inbound plane, connections, shared trip, ships.",
  "usefulness": 35,
  "aka": [
   "flight tracker",
@@ -48,7 +48,17 @@
   "carriage position",
   "platform zones",
   "where to stand",
-  "train crowding"
+  "train crowding",
+  "vessel tracker",
+  "vessel page",
+  "vessel details page",
+  "ship tracker",
+  "ship finder",
+  "ship map",
+  "ship particulars",
+  "AIS tracking",
+  "port calls",
+  "last ports"
  ],
  "tags": [
   "flight",
@@ -114,6 +124,11 @@
    "if": "A long train comes in and people have a seat, a bicycle or a wheelchair",
    "use": "where-to-stand-on-the-platform",
    "because": "It says one letter on the platform before the train is there, so nobody runs along it."
+  },
+  {
+   "if": "Somebody looks for a ship: family, freight or plain curiosity",
+   "use": "ship-page-with-last-ports",
+   "because": "Name in, position out: where it is, when it arrives, and the ports before."
   }
  ],
  "compare": {
@@ -194,6 +209,13 @@
     "Passenger on the platform",
     "0, 1 for a bicycle",
     "High: coach order each day"
+   ],
+   "ship-page-with-last-ports": [
+    "Where is this ship?",
+    "Arrival, age of the position",
+    "Family, freight, ship watchers",
+    "1: search the name",
+    "High: ship positions, sea map"
    ]
   }
  },
@@ -238,7 +260,8 @@
   "notification-centres",
   "mobile-tickets",
   "parent-portals",
-  "seat-maps"
+  "seat-maps",
+  "shipments"
  ],
  "sources": [
   {
@@ -350,6 +373,30 @@
    "url": "https://www.transilien.com/en/page-deplacements/affluence",
    "publisher": "Transilien",
    "howUsed": "How full each carriage of the next train is, so people can stand where there is room.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "EVER GIVEN, vessel details",
+   "url": "https://www.vesselfinder.com/vessels/details/9811000",
+   "publisher": "VesselFinder",
+   "howUsed": "Destination, arrival, age of the position, last ports and ship data on one page. Used for the order in ship-page-with-last-ports.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Vessel Details Page",
+   "url": "https://support.marinetraffic.com/en/articles/9552757-vessel-details-page",
+   "publisher": "MarineTraffic",
+   "howUsed": "Search by name or number, and the parts of a ship page.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to view a vessel's previous port calls",
+   "url": "https://help.maritimeoptima.com/en/articles/9680613-how-to-view-a-vessel-s-previous-port-calls-shipatlas-web",
+   "publisher": "ShipAtlas",
+   "howUsed": "The last three port calls beside the map.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -630,6 +677,10 @@
     },
     {
      "ref": "flight-and-ride-status/child-on-the-school-bus",
+     "as": "alternative"
+    },
+    {
+     "ref": "ride-booking/ride-without-a-driver",
      "as": "alternative"
     }
    ],
@@ -1160,6 +1211,10 @@
     {
      "ref": "flight-and-ride-status/every-stop-with-live-position",
      "as": "alternative"
+    },
+    {
+     "ref": "flight-and-ride-status/ship-page-with-last-ports",
+     "as": "alternative"
     }
    ],
    "path": "web/calendar-booking/flight-and-ride-status/shared-trip-page.html",
@@ -1397,7 +1452,12 @@
     "other-plane",
     "not-known"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "flight-and-ride-status/ship-page-with-last-ports",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/flight-and-ride-status/inbound-plane-tracker.html",
    "preview": "web/calendar-booking/flight-and-ride-status/previews/inbound-plane-tracker.jpg",
    "previewSize": [
@@ -1660,6 +1720,126 @@
     640
    ],
    "previewPhone": "web/calendar-booking/flight-and-ride-status/previews/where-to-stand-on-the-platform-phone.jpg"
+  },
+  {
+   "id": "ship-page-with-last-ports",
+   "name": "Ship tracker with last ports",
+   "usefulness": 28,
+   "idea": "Find a ship by name, see it on the sea map, when it arrives and where it was before.",
+   "bestFor": "Families of crews and passengers, freight customers, people who watch ships.",
+   "avoidWhen": "People wait for a parcel or a container. They know its number, not the ship.",
+   "tradeoffs": {
+    "gains": [
+     "One name is enough",
+     "The age of the position is said, so nobody trusts an old one",
+     "The last ports explain a delay"
+    ],
+    "costs": [
+     "Positions cost money or come late far from land",
+     "The destination is typed by the crew and can be wrong"
+    ]
+   },
+   "seenIn": [
+    "VesselFinder",
+    "MarineTraffic",
+    "ShipAtlas"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Search for name or IMO number, with matches under it",
+     "Sea map: ships, their course, the way so far and the way to come, ports, plus and minus",
+     "Picture with place and day",
+     "Name, kind of ship, flag, age of the position, speed",
+     "Arrival: port, time, bar from port to port",
+     "Tell me when it arrives",
+     "Last ports: came, left, stayed",
+     "The ship: length, depth, tonnage, built, IMO number"
+    ],
+    "flow": [
+     "Type a name, or press a ship on the map",
+     "The page of the ship opens beside the map",
+     "Look at the arrival, or ask to be told",
+     "Go through the last ports"
+    ],
+    "behaviour": [
+     "The arrival is counted from position and speed. What the crew typed stands beside it when it differs",
+     "A position older than an hour is marked with its age, and the ship is drawn pale",
+     "In port the arrival is replaced by the next departure",
+     "Without a destination it says so and shows only the course",
+     "Plus and minus keep the chosen ship in its place"
+    ],
+    "states": [
+     "Default: ship at sea with its arrival",
+     "Map before a ship is chosen",
+     "Search with matches",
+     "No such ship",
+     "Position 41 hours old",
+     "In port",
+     "No destination given"
+    ],
+    "keyboard": [
+     "Tab: search, ships, plus and minus, page of the ship",
+     "Arrow keys and Enter: choose a match",
+     "Escape: close the matches"
+    ],
+    "phone": "The map stands on top, the page of the ship below it. Search stays between the two.",
+    "a11y": [
+     "Each ship on the map is a button with name and kind",
+     "The last ports are a table",
+     "The bar has the same facts as text"
+    ],
+    "copy": [
+     "“Position 4 min old, 17.2 knots, off Eden”",
+     "“Arrives at Melbourne Tue 29 Dec, about 8:10 am”",
+     "“the crew says 7:00 am”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Map on top, page below"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Map and page side by side"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“When does Coral Meridian arrive?” answers with port and time"
+    }
+   ],
+   "alternatives": [
+    "flight-and-ride-status/inbound-plane-tracker",
+    "flight-and-ride-status/shared-trip-page",
+    "maps"
+   ],
+   "states": [
+    "default",
+    "on-the-map",
+    "search",
+    "not-found",
+    "old-signal",
+    "in-port",
+    "no-destination"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "logistics",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/flight-and-ride-status/ship-page-with-last-ports.html",
+   "preview": "web/calendar-booking/flight-and-ride-status/previews/ship-page-with-last-ports.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/calendar-booking/flight-and-ride-status/previews/ship-page-with-last-ports-phone.jpg"
   }
  ],
  "linkedFrom": [

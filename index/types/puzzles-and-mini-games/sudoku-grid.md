@@ -3,7 +3,7 @@
 
 Press a square, then a number. Notes keep small guesses, and equal numbers light up.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A daily puzzle in any language, for ten quiet minutes
@@ -79,3 +79,4 @@ Grid at full width, tools under it, numbers in two rows of five with Erase as th
 
 - [Crossword with a clue bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/crossword-with-clue-bar.md): The grid is the page. One bar shows the clue of the word you are in, with arrows to the next.
 - [Block puzzle](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/block-puzzle.md): Drag three pieces onto the board. Full rows and columns vanish. No clock.
+- Alternative to [Hint button that refills with time](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/hints-that-come-back.md): Help in three steps: where to look, why, the answer. Three hints, and used ones refill with time.

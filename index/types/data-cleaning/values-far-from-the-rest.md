@@ -3,7 +3,7 @@
 
 Odd amounts, furthest off first, each beside its usual range. Keep, correct or leave out.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Bills, hours, stock counts and meter readings, where a slipped decimal point costs money.
@@ -81,3 +81,4 @@ Each value is a card: name and amount on top, the strip over the full width, thr
 - [Suggested fixes](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning/suggested-fixes.md): It lists what is wrong, shows each fix in the table first, and you apply or skip it.
 - [Table with statistics over each column](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/column-statistics.md) in Data tables: Each heading has a small chart, the share of empty cells and a typical value. Press it for more.
 - [Cells coloured by value (conditional formatting)](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/shaded-by-value.md) in Data tables: Colour marks high, low and odd values: shades along a scale, a limit, an icon or a whole row.
+- Alternative to [Recode values and cut numbers into groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning/values-into-groups.md): Pull the cuts on a histogram, or give each word a group. The result becomes a new column.

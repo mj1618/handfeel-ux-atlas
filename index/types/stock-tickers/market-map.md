@@ -3,7 +3,7 @@
 
 A block for each company, sized by its worth, grouped by trade and coloured by today's change.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who follow a whole market: broker apps, finance news, a screen in a trading room.
@@ -84,3 +84,4 @@ The map is higher than wide, fields wrap below each other, and more small compan
 - [Watchlist with live prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/watchlist.md): Your own list of prices. Press a change to see percent, money or what you have gained.
 - [Tree and sunburst charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md): See how a whole divides into parts, and those parts into smaller ones.
 - Alternative to [Key figures of a share with year range](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/key-figures-of-a-share.md): Today's price between the lowest and highest of the year, then each ratio beside similar companies.
+- Alternative to [Biggest movers: rose, fell, most traded](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/biggest-movers.md): Three short lists show what rose, fell and was traded most today, each with the reason.

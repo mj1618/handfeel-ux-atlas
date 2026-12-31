@@ -3,7 +3,7 @@
 
 Six numbered steps in your own words, from warning signs to people to call. Read it or be led through.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Mental health apps, therapists and clinics, for somebody who has bad times again and again.
@@ -82,3 +82,4 @@ The same column. Each step fills the screen with the two buttons full width, and
 - [Emergency medical card](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help/emergency-medical-card.md): Allergies, blood type, medicines and contacts that helpers open from the locked phone.
 - [Days since, fasting and habit counters](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md): See how long you have kept something up, what comes next, and start again kindly after a break.
 - Alternative to [Help with a craving right now](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters/help-with-a-craving.md) in Days since, fasting and habit counters: One button starts five minutes to wait out: breathe along, see your reasons, call somebody.
+- Alternative to [Calm down with your five senses](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help/calm-down-with-five-senses.md): Five things you see, four you can touch, down to one: large steps at your own speed.

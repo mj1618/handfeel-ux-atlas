@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prerequisite map: which course opens which</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } p { text-wrap: pretty; } [hidden] { display: none !important; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: var(--fw-strong); text-wrap: balance; overflow-wrap: anywhere; }
+  h1 { font-size: 32px; line-height: 40px; letter-spacing: -.025em; } h2 { font-size: var(--fs-20); line-height: 28px; letter-spacing: -.012em; } h3 { font-size: var(--fs-14); line-height: 20px; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .wrap { width: min(1216px, 100% - 64px); margin-inline: auto; } .page { padding-block: 32px 72px; }
+  .site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; } .site b { font-size: var(--fs-16); letter-spacing: -.01em; } .site a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-muted); text-decoration: none; } .site a:hover { color: var(--text); }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--text-muted); font-size: var(--fs-13); } .key li { display: flex; align-items: center; gap: 6px; } .key .ui-icon { width: 16px; height: 16px; } .key b { color: var(--text); font-weight: var(--fw-strong); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 304px; gap: 40px; align-items: start; margin-top: 24px; }
+  /* The map: a column per term. Lines are drawn behind the courses. */
+  .map { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 44px; }
+  .map > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; } .map path { fill: none; stroke: var(--line-field); stroke-width: 1.5; } .map path.or { stroke-dasharray: 5 5; }
+  .map path.on { stroke: var(--accent); stroke-width: 3.5; } .map path.next { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; } .map.is-lit path:not(.on, .next) { stroke: var(--line); }
+  .term { position: relative; display: grid; grid-template-rows: auto; grid-auto-rows: 84px; row-gap: 14px; align-content: start; min-width: 0; } .term h2 { padding-bottom: 0; font-size: var(--fs-14); line-height: 20px; letter-spacing: 0; } .term h2 span { display: block; color: var(--text-muted); font-weight: var(--fw-regular); font-size: var(--fs-13); } .term li { display: grid; min-width: 0; } .term ul { display: contents; }
+  .c { position: relative; display: grid; align-content: center; gap: 2px; width: 100%; min-width: 0; padding: 8px 12px 8px 36px; border: 1px solid var(--line-press); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; line-height: 19px; text-align: left; cursor: pointer; }
+  .c b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .c small { font-size: 12px; line-height: 16px; color: var(--text-muted); } .c .ui-icon { position: absolute; left: 11px; top: 50%; width: 17px; height: 17px; margin-top: -8px; }
+  .c:hover { border-color: var(--line-field); box-shadow: inset 0 0 0 99px var(--wash-1); }
+  .c.done { background: var(--surface-2); border-color: transparent; } .c.done .ui-icon { color: var(--text-muted); } .c.done b { font-weight: var(--fw-medium); }
+  .c.open { border: 2px solid var(--text); padding: 7px 11px 7px 35px; } .c.open .ui-icon { left: 10px; } .c.shut { border-style: dashed; border-color: var(--line-field); } .c.shut b, .c.shut .ui-icon { color: var(--text-muted); font-weight: var(--fw-medium); }
+  .c.way { background: color-mix(in oklab, var(--accent) 13%, var(--surface)); border-color: var(--accent); border-style: solid; } .c.way b { color: var(--text); font-weight: var(--fw-strong); } .c.way .ui-icon { color: var(--accent); }
+  .c.goal { background: var(--primary); border-color: var(--primary); border-style: solid; color: var(--on-primary); } .c.goal b, .c.goal small, .c.goal .ui-icon { color: var(--on-primary); font-weight: var(--fw-strong); } .c.goal small { font-weight: var(--fw-regular); }
+  .c.after { border-color: var(--accent); }
+  @keyframes opened { 30% { background: color-mix(in oklab, var(--good) 34%, var(--surface)); } } .c.fresh { animation: opened 1.4s var(--ease-out); }
+  .need { display: none; }
+  /* What the press answers */
+  .say { position: sticky; top: 24px; display: grid; gap: 16px; } .say > p { color: var(--text-muted); } .say .big { font-size: 24px; line-height: 30px; letter-spacing: -.02em; }
+  .say .soon { color: var(--text); font-size: var(--fs-16); line-height: 24px; } .path { border-top: 1px solid var(--line); } .path li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 8px; align-items: start; padding: 9px 0; border-bottom: 1px solid var(--line); } .path .n { color: var(--text-muted); font-variant-numeric: tabular-nums; } .path small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .path .g b { color: var(--accent); }
+  .path b { font-weight: var(--fw-strong); } .path .pt { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; } .go { display: grid; gap: 8px; } .go .ui-btn { white-space: normal; height: auto; min-height: var(--h-lg); padding-block: 6px; }
+  .shutbtn { display: none; }
+  @media (max-width: 1080px) and (min-width: 861px) { .cols { grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; } .map { column-gap: 28px; } .c { padding-inline: 32px 6px; font-size: 13px; } .c .ui-icon { left: 9px; } }
+  @media (max-width: 860px) {
+    .wrap { width: calc(100% - 32px); } .page { padding-block: 20px 40px; } h1 { font-size: 24px; line-height: 30px; } .cols { display: block; margin-top: 16px; }
+    .map { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; } .map > svg { display: none; } .term { grid-auto-rows: auto; row-gap: 8px; } .c { min-height: 56px; }
+    .need { display: block; } .c.done .need { display: none; }
+    html.has-say { --bar-bottom: 46vh; } .has-say .map { padding-bottom: 46vh; }
+    .say { position: fixed; inset: auto 0 0; z-index: 6; top: auto; max-height: 46vh; overflow: auto; gap: 10px; padding: 14px 16px 16px; border-top: 1px solid var(--line-press); border-radius: 18px 18px 0 0; background: var(--surface-float); box-shadow: var(--shadow); } .say:not(.is-on) { display: none; } .say .big { padding-right: 48px; font-size: 20px; line-height: 26px; }
+    .shutbtn { display: grid; position: absolute; right: 8px; top: 6px; } .path li { padding: 5px 0; } .path li > span:nth-child(2) { display: flex; justify-content: space-between; gap: 8px; } .path .pt { display: none; } .term li { grid-row: auto !important; } .say .soon { font-size: 15px; line-height: 21px; } .say { padding-bottom: 0; } .go { position: sticky; bottom: 0; padding: 8px 0 14px; background: var(--surface-float); grid-template-columns: 1fr 1fr; } .go > :only-child { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .c.fresh { animation: none; } }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><b>Kestrel Lane College</b><a href="tel:+61355500142">03 5550 0142</a></div></header>
+<main class="wrap page">
+  <div class="top"><h1>Your way through the business and data certificate</h1><ul class="key" id="key"></ul></div>
+  <div class="cols"><div class="map" id="map"></div><section class="say" id="say" aria-label="What this course needs" aria-live="polite"></section></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const TERMS = [['Term 1', 'October 2026'], ['Term 2', 'from 1 February'], ['Term 3', 'from 3 May'], ['Term 4', 'from 2 August']];
+/* id: [name, term, row, points, needs]. All of "needs" have to be done; a list inside it means one of them is enough. */
+const C = {
+  maths: ['Business maths', 0, 1, 10, []], excel1: ['Excel 1', 0, 3, 10, []], basics: ['Computer basics', 0, 4, 5, []], english: ['English for work', 0, 5, 10, []],
+  book1: ['Bookkeeping 1', 1, 1, 10, ['maths']], stat1: ['Statistics 1', 1, 2, 10, ['maths']], excel2: ['Excel 2', 1, 3, 5, ['excel1']], py1: ['Python 1', 1, 4, 10, ['basics']], report: ['Report writing', 1, 5, 5, ['english']],
+  book2: ['Bookkeeping 2', 2, 1, 10, ['book1', 'excel2']], stat2: ['Statistics 2', 2, 2, 10, ['stat1', 'excel2']], sql: ['Data analysis with SQL', 2, 3, 10, ['excel2']], py2: ['Python 2', 2, 4, 10, ['py1']],
+  tax: ['Payroll and tax', 3, 1, 10, ['book2']], ml: ['Machine learning', 3, 4, 15, ['stat2', 'py2']], dash: ['Dashboards', 3, 3, 10, [['sql', 'py2']]] };
+const IDS = Object.keys(C), name = (k) => C[k][0], met = (n) => Array.isArray(n) ? n.some((k) => done.has(k)) : done.has(n), state = (k) => done.has(k) ? 'done' : C[k][4].every(met) ? 'open' : 'shut';
+let done, goal;
+/* Every course still missing before k, k itself last. Of "one of these" the shorter way is taken. */
+function way(k, set = new Set()) { if (done.has(k) || set.has(k)) return set; for (const n of C[k][4]) { if (met(n)) continue; const best = Array.isArray(n) ? n.map((x) => [x, way(x).size]).sort((a, b) => a[1] - b[1])[0][0] : n; way(best, set); } set.add(k); return set; }
+/* The soonest term: one after the latest course it waits for, and never before its own. The next term is term 2. */
+const soon = (k, w) => Math.max(1, C[k][1], ...C[k][4].flat().filter((n) => w.has(n) && !done.has(n)).map((n) => soon(n, w) + 1));
+const opens = (k) => IDS.filter((x) => C[x][4].flat().includes(k)), words = (a) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const needs = (k) => words(C[k][4].map((n) => Array.isArray(n) ? n.map(name).join(' or ') : name(n)));
+const LOOK = { done: ['check', 'Done'], open: ['arrow-right', 'Open to you'], shut: ['lock', 'Not yet'] };
+$('map').innerHTML = `<svg id="lines" aria-hidden="true"></svg>${TERMS.map(([t, d], i) => `<section class="term"><h2>${t}<span>${d}</span></h2><ul>${IDS.filter((k) => C[k][1] === i).map((k) => `<li style="grid-row:${C[k][2] + 1}"><button class="c" type="button" id="c-${k}" data-k="${k}"></button></li>`).join('')}</ul></section>`).join('')}`;
+function draw(fresh = []) {
+  const w = goal ? way(goal) : new Set(), after = goal ? opens(goal) : [];
+  const n = { done: 0, open: 0, shut: 0 };
+  for (const k of IDS) { const s = state(k), b = $(`c-${k}`); n[s]++; const on = w.has(k) && k !== goal;
+    b.className = `c ${s} ${k === goal ? 'goal' : on ? 'way' : after.includes(k) ? 'after' : ''} ${fresh.includes(k) ? 'fresh' : ''}`; b.setAttribute('aria-pressed', k === goal);
+    b.innerHTML = `${ui.icon(LOOK[s][0])}<b>${name(k)}</b><small>${s === 'shut' ? `<span class="need">Needs ${needs(k)}</span>` : ''}${LOOK[s][1]}, ${C[k][3]} points</small>${on ? '<span class="ui-sr">, on the way to your goal</span>' : ''}`; }
+  $('key').innerHTML = ['done', 'open', 'shut'].map((s) => `<li>${ui.icon(LOOK[s][0])}<b>${n[s]}</b> ${LOOK[s][1].toLowerCase()}</li>`).join('');
+  $('map').classList.toggle('is-lit', !!goal); lines(w, after); say(w, after);
+}
+function lines(w = goal ? way(goal) : new Set(), after = goal ? opens(goal) : []) {
+  const box = $('map').getBoundingClientRect(), at = (k) => $(`c-${k}`).getBoundingClientRect(); let out = '', lit = '';
+  for (const k of IDS) for (const n of C[k][4]) for (const f of [n].flat()) { const a = at(f), b = at(k), x1 = a.right - box.left, y1 = a.top + a.height / 2 - box.top, x2 = b.left - box.left - 2, y2 = b.top + b.height / 2 - box.top, m = (x1 + x2) / 2;
+    const on = w.has(k) && (w.has(f) || done.has(f)), next = f === goal && after.includes(k), p = `<path class="${on ? 'on' : next ? 'next' : Array.isArray(n) ? 'or' : ''}" d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}"/>`; on || next ? lit += p : out += p; }
+  $('lines').innerHTML = out + lit;
+}
+function say(w, after) {
+  const el = $('say'), s = goal && state(goal); el.classList.toggle('is-on', !!goal); document.documentElement.classList.toggle('has-say', !!goal);
+  if (!goal) { el.innerHTML = '<h2 class="big">Where do you want to get to?</h2><p>Press a course. Everything you need before it lights up.</p>'; return; }
+  const list = [...w].sort((a, b) => soon(a, w) - soon(b, w)), before = list.length - 1, t = s !== 'done' && soon(goal, w), either = C[goal][4].find(Array.isArray), x = '<button class="ui-btn ui-btn--ghost ui-btn--icon shutbtn" type="button" data-do="clear" aria-label="Close"><i data-ui-icon="x"></i></button>';
+  el.innerHTML = `${x}<h2 class="big">${name(goal)}</h2>` + (s === 'done' ? `<p class="soon">You have done this one.</p>` : `<p class="soon">${s === 'open' ? `Open to you now. It starts in ${TERMS[t][0].toLowerCase()}, ${TERMS[t][1]}.` : `${before} ${before === 1 ? 'course' : 'courses'} before it. You can start it in ${TERMS[t] ? `${TERMS[t][0].toLowerCase()}, ${TERMS[t][1]}` : 'the year after'}.`}</p>`)
+    + (before > 0 ? `<ol class="path" aria-label="Your way there">${list.map((k, i) => `<li class="${k === goal ? 'g' : ''}"><span class="n">${i + 1}</span><span><b>${name(k)}</b><small>${TERMS[soon(k, w)]?.[0] ?? 'Next year'}</small></span><span class="pt">${C[k][3]} points</span></li>`).join('')}</ol>` : '')
+    + (either && s === 'shut' ? `<p>${either.map(name).join(' or ')}: one of them is enough.</p>` : '') + (after.length ? `<p>It opens ${words(after.map(name))}.</p>` : '')
+    + `<div class="go">${s === 'done' ? '' : `<button class="ui-btn ui-btn--primary" type="button" data-do="plan">${before > 0 ? `Plan these ${list.length} courses` : 'See dates'}</button>`}<button class="ui-btn" type="button" data-do="done">${s === 'done' ? 'Not done after all' : 'I have done this'}</button></div>`;
+}
+function press(k) { goal = goal === k ? '' : k; draw(); if (goal && innerWidth <= 860) $(`c-${k}`).scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+function toggle(k) {
+  const was = new Set(done), open = IDS.filter((x) => state(x) === 'open'); done.has(k) ? done.delete(k) : done.add(k); const fresh = IDS.filter((x) => state(x) === 'open' && !open.includes(x)); draw(done.has(k) ? fresh : []);
+  ui.toast(done.has(k) ? fresh.length ? `${name(k)} opens ${words(fresh.map(name))}` : `${name(k)} is done` : `${name(k)} is not done`, { action: 'Undo', onAction() { done = was; draw(); } });
+}
+$('map').onclick = (e) => { const b = e.target.closest('.c'); if (b) press(b.dataset.k); };
+$('say').onclick = (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; if (d === 'clear') { const k = goal; press(goal); $(`c-${k}`).focus(); } if (d === 'done') { toggle(goal); $('say').querySelector('[data-do=done]').focus(); } if (d === 'plan') ui.toast(state(goal) === 'open' ? `Dates of ${name(goal)}. Not in this demo.` : `${way(goal).size} courses are in your plan`); };
+/* Arrow keys: up and down in the term, left and right to the nearest course of the next one */
+$('map').onkeydown = (e) => { const k = e.target.dataset?.k; if (!k) return; if (e.key === 'Escape' && goal) { goal = ''; return draw(); } const d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; if (!d) return; e.preventDefault(); const [, t, r] = C[k];
+  const to = IDS.filter((x) => d[0] ? C[x][1] === t + d[0] : C[x][1] === t && (C[x][2] - r) * d[1] > 0).sort((a, b) => Math.abs(C[a][2] - r) - Math.abs(C[b][2] - r))[0]; if (to) $(`c-${to}`).focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; done = new Set(['maths', 'excel1', 'basics', 'english']); goal = { 'nothing-chosen': '', 'open-now': 'excel2', 'one-is-enough': 'dash', 'more-done': 'ml' }[s] ?? 'ml'; if (s === 'more-done') ['excel2', 'stat1', 'py1', 'book1'].forEach((k) => done.add(k)); draw(); });
+new ResizeObserver(() => { if (done) lines(); }).observe($('map')); addEventListener('load', () => lines());
+</script>
+</body>
+</html>

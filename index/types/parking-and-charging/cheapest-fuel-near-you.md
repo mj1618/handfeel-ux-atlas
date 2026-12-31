@@ -3,7 +3,7 @@
 
 Price pins on a map and a list ranked by what a full tank costs, with the way there.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Driver, fleet and city apps where prices differ from station to station.
@@ -82,3 +82,4 @@ Map on top, list below. A station takes the place of the list. The settings come
 - [Map of free chargers](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/free-chargers-map.md): Each pin says how many chargers are free. The list puts the nearest free ones first.
 - [Parking finder with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/find-a-free-space.md): Car parks as price pins and streets as coloured lines around a goal, priced for your hours.
 - [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
+- Alternative to [Pay for fuel from the car](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/pay-at-the-pump.md): Say which pump and how much, the pump opens, and the receipt comes when you hang up.

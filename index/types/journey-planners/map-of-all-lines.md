@@ -3,7 +3,7 @@
 
 The whole network, not to scale. Press a line for its stops, or two stops for the way.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Transit companies, city guides, campuses and airports with 3 to 20 lines.

@@ -3,7 +3,7 @@
 
 Children down, skills across. Press a circle: nearly, then can do it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Group lessons where one teacher watches several children do the same thing
@@ -74,4 +74,5 @@ One skill at a time with arrows to the next one; under it every child with three
 - [Skill checklist by level](https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records/skill-checklist-by-level.md): The skills of a level as a checklist. When all are ticked, move the child up.
 - [Class progress grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports/class-progress-grid.md) in School and class reports: Students down, goals across, a sign for each level. Press one to see the work.
 - [Monthly attendance grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance/monthly-attendance-grid.md) in Attendance and staff activity: People down the side, days across; only late, sick, leave and missing days carry a letter.
+- Alternative to [Photo of a child tied to a skill](https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records/photo-tied-to-a-skill.md): Take the photo, name the children, tick what it shows. Each skill then has its proof.
 - Alternative to [Grading list](https://mj1618.github.io/handfeel-ux-atlas/index/types/practical-skill-tests/grading-list.md) in Practical skill tests and levels: All students sorted by ready, nearly and not this time. Invite them, then mark who passed.

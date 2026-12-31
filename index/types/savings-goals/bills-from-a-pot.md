@@ -81,7 +81,7 @@ Two buttons under the balance. In the list, what is left stands under the name o
 ## Also consider
 
 - [Savings buckets with progress bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/savings-buckets.md): One savings account split into named bars. Share out what has no goal yet, all at once.
-- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, and choose who gets paid.
+- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, choose who gets paid, and repair what came back.
 - [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
 - Alternative to [Tax to set aside (freelancer estimate)](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/set-aside-as-you-earn.md) in Tax returns: Each payment that comes in is split: this is yours, this is for tax. The next due sum is beside it.
 - Alternative to [Shared pot for the bills of a flat](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/shared-pot-for-the-flat.md): Everybody pays a share each month and the bills leave from it. It says who has not paid in yet.

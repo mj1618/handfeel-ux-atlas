@@ -3,7 +3,7 @@
 
 Minutes and number plate over a live map, with call, message, share and safety below.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Taxi, ride, transfer and shuttle services, from booking to the door.
@@ -94,3 +94,4 @@ The map fills the screen and the panel is a sheet at the bottom: headline, plate
 - [Shared trip page](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/shared-trip-page.md): A link for the person who waits: when to leave home, where to meet, and a quick answer.
 - Alternative to [Is this the right car? Code check](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/is-this-the-right-car.md) in Ride booking: At the kerb: the plate in huge type, a coloured light to look for, and a code the driver must type.
 - Alternative to [School bus with child on or off](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/child-on-the-school-bus.md): Minutes to your stop, each child as on or off the bus, and a button for “Not riding today”.
+- Alternative to [Ride without a driver](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/ride-without-a-driver.md) in Ride booking: The screen in the car says what the car sees, why it waits, and how to stop it or get help.

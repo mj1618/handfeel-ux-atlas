@@ -73,13 +73,13 @@ Each patient is a block with the three buttons below. The number is a link that 
 
 - phone: Blocks with Call, Text and Book.
 - sms: The message itself, with a link to book. See [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md): Tell someone about a thing again when they can act on it.
-- voice: Next person, with the number dialled. See [Call centre tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md): Take one call after another: lead callers to the right team, say when you are ready, get help, pass a call or a message on.
+- voice: Next person, with the number dialled. See [Call centre tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md): Take one call after another: decide whose phone rings, plan enough people, lead callers to the right team, get help, pass a call or a message on.
 
 ## Also consider
 
 - [Patient list](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/patient-table.md): One row per patient: last visit, next visit and what is due. The latest due one is first.
 - [Filling empty appointments](https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps.md): Get the next visit booked, and offer times that open up to people who want them.
-- [Call centre tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md): Take one call after another: lead callers to the right team, say when you are ready, get help, pass a call or a message on.
+- [Call centre tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md): Take one call after another: decide whose phone rings, plan enough people, lead callers to the right team, get help, pass a call or a message on.
 - Alternative to [Patient list by rule](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/list-by-rule.md): Say who belongs on the list, such as diabetes and no test for a year. The people stand below at once.
 - Alternative to [Care manager caseload](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/caseload-by-next-call.md): Your own patients at home, by risk and next call. Log the call in the row.
 - Alternative to [Unscheduled treatment list](https://mj1618.github.io/handfeel-ux-atlas/index/types/dental-treatment-tracking/unscheduled-treatment-list.md) in Dental treatment tracking: Everybody with planned work and no date: call or book in the row, and they leave the list.

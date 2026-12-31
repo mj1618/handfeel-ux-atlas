@@ -3,7 +3,7 @@
 
 See when each product runs out and send a ready-made order to each supplier.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 - Best for: Goods that are sold and bought again and again, from a handful of suppliers.

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto-extending hire</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, dl, dd { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+.wrap { max-width: 1080px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+.bad { color: var(--bad); } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.two { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 40px; align-items: start; }
+.list { border-top: 1px solid var(--line-press); } .list button { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; text-align: start; padding: 12px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; cursor: pointer; } .list button:hover { background: var(--wash-1); } .list button[aria-current="true"] { background: var(--wash-accent); } .list b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .list button > :nth-child(even) { text-align: end; }
+.one { display: grid; gap: 28px; min-width: 0; } .one h2 { font-size: var(--fs-20); line-height: 28px; } .one h3 { font-size: var(--fs-16); }
+.next { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 18px; } .next .big { font-size: 30px; line-height: 38px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; }
+.three { display: grid; gap: 10px; } .three li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; align-items: start; } .three svg { margin-top: 1px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; } .per { margin-top: 8px; } .per .plan { color: var(--text-muted); }
+.set { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; margin-top: 12px; } .set > .ui-choice { grid-column: 1 / -1; }
+.demo { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding-top: 16px; border-top: 1px dashed var(--line-press); } #back { justify-self: start; display: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .is-one .list, .is-one .head, .two:not(.is-one) .one { display: none; } .is-one #back { display: inline-flex; } .wrap.is-one .head { display: none; } }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 72px; } .head h1 { font-size: 22px; } .next { padding: 18px 16px; } .next .big { font-size: 26px; line-height: 32px; } .acts .ui-btn { flex: 1 1 auto; } .set { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap"><header class="head"><h1>Hires without an end date</h1><p id="lead"></p></header>
+<div class="two" id="two"><nav class="list" id="list" aria-label="Hires without an end date"></nav><section class="one" id="one" aria-labelledby="who"></section></div>
+<div class="ui-empty" id="none" hidden><i data-ui-art="calendar"></i><h3>Every hire has an end date</h3><p>Choose “Until it is back” instead of a return day in a booking, and it renews itself from here.</p></div></main>
+<script>
+/* The tool hire shop of the other options. Monday 28 December, 10:20 am. The price is the day price times the days. */
+const TODAY = '2026-12-28', $ = (id) => document.getElementById(id), esc = ui.escape, D = (iso) => ui.date.fromIso(iso), add = (iso, n) => ui.date.iso(ui.date.addDays(D(iso), n)), gap = (a, b) => Math.round((D(b) - D(a)) / 864e5);
+const dm = (iso) => `${D(iso).getDate()} ${ui.date.MONTHS[D(iso).getMonth()].slice(0, 3)}`, near = (iso) => ({ '-1': 'yesterday', 0: 'today', 1: 'tomorrow' })[gap(TODAY, iso)] || `${ui.date.DAYS[D(iso).getDay()].slice(0, 3)} ${dm(iso)}`, span = (a, b) => `${D(a).getMonth() === D(b).getMonth() ? D(a).getDate() : dm(a)} to ${dm(b)}`;
+const BEFORE = { '12:00 pm': '8:00 am', '3:00 pm': '11:00 am', '4:00 pm': '12:00 pm', '5:00 pm': '1:00 pm' };
+/* paid: list of [from, to]. trouble: clash or card. max: longest time in days from the start, 0 for none */
+const H = [
+  { id: '2231', who: 'Ridgeway Joinery', mail: 'office@ridgeway.example', what: 'Floor sander FS-02', rate: 68, paid: [['2026-12-24', '2026-12-27']], by: '5:00 pm', every: 'first', first: 3, max: 0, tell: true, card: '8802', trouble: 'clash' },
+  { id: '2235', who: 'Priya Raghunathan', mail: 'priya@pellrowe.example', what: 'Carpet cleaner CC-01', rate: 45, paid: [['2026-12-26', '2026-12-28']], by: '12:00 pm', every: 'day', first: 2, max: 0, tell: true, card: '3056', trouble: 'card' },
+  { id: '2236', who: 'Okafor and Daughters Builders', mail: 'site@okafor.example', what: 'Pressure washer PW-01, Generator GN-02', rate: 137, paid: [['2026-12-21', '2026-12-28']], by: '4:00 pm', every: 'week', first: 7, max: 0, tell: true, card: '4471' },
+  { id: '2240', who: 'Tomas Lindqvist', mail: 'tomas@lindqvist.example', what: 'Mini digger MD-01', rate: 240, paid: [['2026-12-27', '2026-12-29']], by: '5:00 pm', every: 'day', first: 2, max: 0, tell: true, card: '1190' },
+  { id: '2238', who: 'Bellbird Primary School', mail: 'office@bellbird.example', what: 'Scaffold tower ST-01', rate: 90, paid: [['2026-12-23', '2026-12-30']], by: '3:00 pm', every: 'week', first: 7, max: 28, tell: true, card: '6624' },
+  { id: '2233', who: 'Hassan Yilmaz', mail: 'hassan@yilmaz.example', what: 'Floor sander FS-01', rate: 68, paid: [['2026-12-26', '2027-01-02']], by: '12:00 pm', every: 'week', first: 7, max: 0, tell: false, card: '7318' }];
+let cur = '2236'; const get = (id) => H.find((h) => h.id === id), end = (h) => h.paid.at(-1)[1], start = (h) => h.paid[0][0], cap = (h) => h.max ? add(start(h), h.max) : '';
+const step = (h, from) => { const to = h.every === 'month' ? ui.date.iso(ui.date.addMonths(D(from), 1)) : add(from, { first: h.first, day: 1, week: 7 }[h.every]); return cap(h) && to > cap(h) ? cap(h) : to; };
+const atCap = (h) => !!cap(h) && end(h) >= cap(h), cost = (h, a, b) => h.rate * gap(a, b), M = (n) => ui.money(n), up = (s) => s[0].toUpperCase() + s.slice(1);
+const needs = (h) => !h.back && !h.stopped && (h.trouble || atCap(h));
+const say = (h) => h.back ? ['Back', ''] : h.stopped ? [up(near(end(h))), 'Due back'] : h.trouble === 'card' ? [`<span class="bad">${h.link ? 'Pay link sent' : 'Card declined'}</span>`, M(cost(h, end(h), step(h, end(h))))] : h.trouble ? ['<span class="bad">Cannot renew</span>', 'Booked by another'] : atCap(h) ? ['<span class="bad">Longest time</span>', `Ends ${near(end(h))}`] : [up(near(end(h))), M(cost(h, end(h), step(h, end(h))))];
+function draw() {
+  const n = H.filter(needs).length, out = H.filter((h) => !h.back).length; $('lead').textContent = `${out} out. ${n ? `${n} ${n === 1 ? 'needs' : 'need'} you, the others renew by themselves.` : 'All renew by themselves.'}`;
+  const l = [...H].sort((a, b) => !!a.back - !!b.back || !!needs(b) - !!needs(a) || end(a).localeCompare(end(b)));
+  $('list').innerHTML = l.map((h) => { const [a, b] = say(h); return `<button data-id="${h.id}" ${h.id === cur ? 'aria-current="true"' : ''}><b>${esc(h.who)}</b><span>${a}</span><span class="q">${h.what}</span><span class="q ui-num">${b}</span></button>`; }).join('');
+  const h = get(cur), e = end(h), to = step(h, e), pay = cost(h, e, to), stopB = '<button class="ui-btn" data-do="stop">Stop renewing</button>', backB = '<button class="ui-btn" data-do="back">It is back</button>', line = (i, t) => `<li>${ui.icon(i)}<span>${t}</span></li>`;
+  let big, three = '', acts, note = '';
+  if (h.back) { const left = Math.max(0, gap(TODAY, e)); big = 'Back since today, 10:20 am'; three = line('refresh', 'Nothing renews any more') + line('card', left ? `${M(left * h.rate)} goes back for ${left} unused ${left === 1 ? 'day' : 'days'}` : 'Nothing to pay back'); acts = ''; }
+  else if (h.stopped) { big = `${e < TODAY ? 'Was due' : 'Due'} back ${near(e)}, ${h.by}`; three = line('pause', 'No more renewals and no more charges') + line('mail', `${esc(h.mail)} was told`); acts = `${backB}<button class="ui-btn" data-do="again">Let it renew again</button>`; }
+  else if (h.trouble === 'card') { note = `<div class="ui-alert ui-alert--bad">${ui.icon('card')}<div class="ui-alert__body"><p class="ui-alert__title">${h.link ? 'Pay link sent at 10:20 am' : 'The card was declined today, 8:00 am'}</p><p>${M(pay)} for ${span(e, to)}, card ending ${h.card}. Not paid by ${h.by}: it does not renew and is due back then.</p></div></div>`; big = `Renews ${near(e)}, ${h.by}, if it is paid`; acts = `<button class="ui-btn ui-btn--primary" data-do="card">Try the card again</button><button class="ui-btn" data-do="link" ${h.link ? 'aria-disabled="true"' : ''}>${h.link ? 'Pay link sent' : 'Send a pay link'}</button>${stopB}`; }
+  else if (h.trouble) { big = 'Cannot renew: FS-02 is booked'; three = line('user', 'Marguerite Fontaine-Abernathy collects it today, 2:00 pm') + line('clock', `Paid until ${near(e)}, ${h.by}. The days since are not paid yet`); acts = `<button class="ui-btn ui-btn--primary" data-do="swap">Give Marguerite FS-04, renew this one</button>${stopB}`; }
+  else if (atCap(h)) { big = `Longest time reached: due back ${near(e)}, ${h.by}`; three = line('calendar', `${h.max} days since ${dm(start(h))}, as agreed`) + line('card', 'No more charges'); acts = `<button class="ui-btn" data-do="more">Allow 4 more weeks</button>${backB}`; }
+  else { const last = cap(h) === to; big = `Renews ${near(e)}, ${h.by}`; three = line('calendar', `Hire goes on until <b>${near(to)}, ${h.by}</b>${last ? ', then the longest time is reached' : ''}`) + line('card', `<b class="ui-num">${M(pay)}</b> from the card ending ${h.card}, taken ${near(e)}, ${BEFORE[h.by]}`) + line('file', `New contract page to ${esc(h.mail)}`); acts = stopB + backB; }
+  const go = !h.back && !h.stopped && !h.trouble && !atCap(h), plan = []; if (go) { let a = e; for (let i = 0; i < 3 && !(cap(h) && a >= cap(h)); i++) { const b = step(h, a); plan.push([a, b]); a = b; } }
+  $('one').innerHTML = `<button class="ui-btn ui-btn--ghost" id="back">${ui.icon('arrow-left')}All hires</button><div><h2 id="who" tabindex="-1">${esc(h.who)}</h2><p class="ui-muted">${h.what}. Out since ${dm(start(h))}, hire ${h.id}</p></div>${note}
+  <div class="next"><p class="big" id="big">${big}</p>${three ? `<ul class="three">${three}</ul>` : ''}${acts ? `<div class="acts">${acts}</div>` : ''}</div>
+  <div><h3>Every renewal</h3><div class="ui-tablewrap per"><table class="ui-table ui-table--compact"><thead><tr><th>Period</th><th>Payment</th><th class="is-num">Amount</th></tr></thead><tbody>${plan.reverse().map(([a, b], i) => `<tr class="plan"><td>${span(a, b)}</td><td>${i === plan.length - 1 ? `Next, ${near(a)}` : 'Later, if still out'}</td><td class="is-num">${ui.money(cost(h, a, b), '')}</td></tr>`).join('')}${[...h.paid].reverse().map(([a, b]) => `<tr><td>${span(a, b)}</td><td>Paid</td><td class="is-num">${ui.money(cost(h, a, b), '')}</td></tr>`).join('')}</tbody></table></div></div>
+  ${h.back || h.stopped ? '' : `<div><h3>How it renews</h3><div class="set"><div class="ui-field"><label class="ui-label" for="ev">Renews every</label><span class="ui-select"><select id="ev">${[['day', 'Day'], ...(h.first !== 7 ? [['first', `${h.first} days, like the first hire`]] : []), ['week', h.first === 7 ? 'Week, like the first hire' : 'Week'], ['month', 'Month']].map(([v, t]) => `<option value="${v}" ${v === h.every ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="mx">Longest time</label><span class="ui-select"><select id="mx">${[[0, 'No limit'], [14, '2 weeks'], [28, '4 weeks'], [56, '8 weeks'], [84, '12 weeks']].map(([v, t]) => `<option value="${v}" ${v === h.max ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="tl" ${h.tell ? 'checked' : ''}><span>Tell the customer a day before each charge</span></label></div></div>`}
+  ${go ? `<div class="demo"><span class="q">No waiting in this demo:</span><button class="ui-btn ui-btn--sm" data-do="time">Go to ${near(e)}, ${h.by}</button></div>` : ''}`;
+}
+const renew = (h) => { h.paid.push([end(h), step(h, end(h))]); };
+function act(what) { const h = get(cur), was = JSON.stringify(h), undo = (t) => ui.toast(t, { action: 'Undo', ms: 8000, onAction() { const i = H.indexOf(h); H[i] = JSON.parse(was); draw(); } }), focus = () => { $('who').focus({ preventScroll: true }); ui.settle($('one').querySelector('.acts')); };
+  if (what === 'stop') { h.stopped = true; h.trouble = ''; draw(); undo(`${h.who}: renewing stopped`); }
+  if (what === 'again') { h.stopped = false; draw(); }
+  if (what === 'back') { h.back = true; draw(); undo(`${h.what} is back`); }
+  if (what === 'more') { h.max += 28; draw(); undo('4 more weeks allowed'); }
+  if (what === 'link') { if (h.link) return; h.link = true; draw(); ui.toast(`Pay link sent to ${h.mail}`); $('one').querySelector('[data-do="card"]').focus({ preventScroll: true }); return; }
+  if (what === 'swap') { h.trouble = ''; renew(h); draw(); undo(`Marguerite gets FS-04. FS-02 goes on until ${near(end(h))}`); }
+  if (what === 'time') { renew(h); draw(); ui.toast(`Renewed until ${near(end(h))}. ${M(cost(h, ...h.paid.at(-1)))} paid`, { kind: 'good' }); }
+  if (what === 'card') { const b = $('one').querySelector('[data-do="card"]'); b.setAttribute('aria-busy', 'true'); setTimeout(() => { h.trouble = ''; renew(h); if (cur === h.id) { draw(); focus(); } ui.toast(`Paid. The hire goes on until ${near(end(h))}, ${h.by}`, { kind: 'good' }); }, 800); return; }
+  focus(); }
+const page = (on) => { $('two').classList.toggle('is-one', on); $('wrap').classList.toggle('is-one', on); };
+$('list').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.id; draw(); page(true); if (innerWidth <= 860) { scrollTo(0, 0); $('who').focus(); } else $('list').querySelector(`[data-id="${cur}"]`).focus(); };
+$('one').addEventListener('click', (e) => { if (e.target.closest('#back')) { page(false); $('list').querySelector(`[data-id="${cur}"]`).focus(); return; } const b = e.target.closest('[data-do]'); if (b && b.getAttribute('aria-disabled') !== 'true') act(b.dataset.do); });
+$('one').addEventListener('change', (e) => { const h = get(cur), id = e.target.id; if (id === 'ev') h.every = e.target.value; if (id === 'mx') h.max = +e.target.value; if (id === 'tl') { h.tell = e.target.checked; return; } draw(); $(id).focus({ preventScroll: true }); ui.say($('big').textContent); });
+const S = ui.state; if (S === 'payment-failed') cur = '2235'; if (S === 'booked-by-somebody-else') cur = '2231'; if (S === 'renewed') { renew(get(cur)); renew(get(cur)); } if (S === 'longest-time') { cur = '2238'; const h = get(cur); h.paid = [['2026-12-02', '2026-12-09'], ['2026-12-09', '2026-12-16'], ['2026-12-16', '2026-12-23'], ['2026-12-23', '2026-12-30']]; } if (S === 'stopped') get(cur).stopped = true; if (S === 'is-back') { cur = '2233'; get(cur).back = true; }
+if (S === 'none') { $('two').hidden = true; $('none').hidden = false; $('lead').textContent = 'Nothing renews at the moment.'; } else { draw(); page(S !== 'default' && S !== 'list'); }
+</script>
+</body>
+</html>

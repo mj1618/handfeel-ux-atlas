@@ -3,7 +3,7 @@
 
 What you sold in a tax year with cost and gain, and beside it what one more sale would change.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Brokers, banks, coin wallets and tax products for private investors

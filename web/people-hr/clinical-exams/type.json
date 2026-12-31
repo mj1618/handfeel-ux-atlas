@@ -1,9 +1,9 @@
 {
   "id": "clinical-exams",
-  "name": "Physical exam, tooth, eye and injection charts",
+  "name": "Physical exam, tooth, gum, eye and injection charts",
   "section": "people-hr",
   "job": "Examine a patient part by part, and write down what you find or what you gave in the right place.",
-  "summary": "Normal or abnormal per body part, yes and no chips, tooth charts, both eyes side by side, injections on a face.",
+  "summary": "Normal or abnormal per body part, yes and no chips, tooth and gum charts, both eyes, injections on a face.",
   "usefulness": 23,
   "aka": [
     "physical exam",
@@ -43,7 +43,13 @@
     "OD OS",
     "eyeglass prescription",
     "optometry exam",
-    "eye chart entry"
+    "eye chart entry",
+    "periodontal chart",
+    "perio chart",
+    "gum chart",
+    "pocket depth chart",
+    "probing depths",
+    "voice perio charting"
   ],
   "tags": [
     "health",
@@ -55,7 +61,9 @@
     "eyes",
     "optometry",
     "skin clinic",
-    "injections"
+    "injections",
+    "gums",
+    "voice entry"
   ],
   "decide": [
     {
@@ -97,6 +105,11 @@
       "if": "You measure both eyes, or anything there are two of",
       "use": "right-and-left-eye",
       "because": "The pair stands side by side, and last year’s value catches slips."
+    },
+    {
+      "if": "You measure gum pockets around every tooth",
+      "use": "gum-pocket-depths",
+      "because": "Type or say one depth after another, the next place is chosen for you."
     }
   ],
   "compare": {
@@ -163,6 +176,13 @@
         "No, empty means not measured",
         "One screen, two columns",
         "Lens words, if new"
+      ],
+      "gum-pocket-depths": [
+        "A number per place, or speak",
+        "180 depths in one go",
+        "Small number",
+        "Wide, a quarter on a phone",
+        "The order of places"
       ]
     }
   },
@@ -177,7 +197,9 @@
     "Sextants in place of quarters",
     "The patient’s photo in place of the drawn face",
     "Other body maps: hands, back, neck, scalp",
-    "Sight as 6/6, 20/20 or 1.0"
+    "Sight as 6/6, 20/20 or 1.0",
+    "Depths from the front teeth outwards, or both sides of one tooth first",
+    "Gum line, loose teeth and plaque as further rows of the gum chart"
   ],
   "pitfalls": [
     "Normal as the start value: then the record says somebody listened to a heart that nobody listened to",
@@ -191,7 +213,8 @@
     "Losing the earlier version when an exam is corrected after signing",
     "Making 3D the only chart",
     "Points copied from the last visit that count as given today",
-    "Plus typed for minus. Show last year’s value and ask"
+    "Plus typed for minus. Show last year’s value and ask",
+    "Spoken numbers that nobody shows back. Print what was heard beside the chart."
   ],
   "usedIn": [
     "patient-records",
@@ -347,6 +370,14 @@
       "url": "https://health.clevelandclinic.org/how-to-read-your-eye-prescription",
       "publisher": "Cleveland Clinic",
       "howUsed": "What sphere, cylinder, axis and add mean, and OD and OS.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Perio Chart",
+      "url": "https://www.opendental.com/manual243/perio.html",
+      "publisher": "Open Dental",
+      "howUsed": "Order of entry, automatic advance, skipped teeth, bleeding, limit for red numbers, earlier exams and voice. Basis for gum-pocket-depths.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1174,6 +1205,114 @@
         "empty"
       ],
       "height": 720,
+      "width": "full",
+      "apps": [
+        "health"
+      ]
+    },
+    {
+      "id": "gum-pocket-depths",
+      "name": "Gum chart (periodontal chart)",
+      "usefulness": 22,
+      "idea": "Six depths for each tooth, typed or spoken in a fixed order. Deep ones stand out, with last time beside them.",
+      "bestFor": "Dentists and hygienists who measure the whole mouth.",
+      "avoidWhen": "A quick screening is enough: one worst value for each sixth of the mouth.",
+      "tradeoffs": {
+        "gains": [
+          "The next place is chosen by itself, hands and eyes stay at the mouth",
+          "Deep, deeper and bleeding places are seen in one look",
+          "Speaking saves a second person at the screen"
+        ],
+        "costs": [
+          "180 fields are a lot on a phone, so it shows a quarter",
+          "Speech goes wrong in a loud room and has to be read back",
+          "The order has to match how the practice works"
+        ]
+      },
+      "seenIn": [
+        "Open Dental: periodontal chart with automatic advance, skipped teeth, earlier exams in grey, a limit for red numbers and voice charting"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Patient and date of the last chart. Switch: numbers or graph.",
+          "Large: the place to measure now, in words: “24 upper left first premolar, palate side, middle”.",
+          "How many are done, how many are deep, how many are much deeper than last time, how much bleeds.",
+          "Upper jaw: depths from last time, cheek side, tooth numbers, palate side, last time again. Lower jaw the same with the tongue side on top.",
+          "Three fields for each tooth and side. Missing teeth keep their place, hatched.",
+          "Keys 1 to 9 and 10+, then Speak, Bleeds, Back.",
+          "What the marks mean, and from which depth a number stands out."
+        ],
+        "flow": [
+          "Type a depth. The frame moves to the next place.",
+          "Type B when it bleeds: the last depth gets a dot.",
+          "Press Speak and say “three, two, four, bleeds, back”. What was heard is shown.",
+          "Press any field to correct it. After that the frame goes back to where the measuring stopped.",
+          "Switch to the graph to show the patient."
+        ],
+        "behaviour": [
+          "Order: upper jaw along the cheek side from the patient’s right to left, back along the palate side, then the lower jaw the same way.",
+          "Missing teeth are skipped.",
+          "0 is 10. Pressing it again right away makes it 11, up to 15.",
+          "Deep: from 5 mm here; the practice chooses 4, 5 or 6.",
+          "Much deeper: 2 mm or more than last time, marked with a small triangle.",
+          "Graph: a bar for each depth away from the tooth number, last time as a black line, the chosen limit as a thin line.",
+          "Back takes away the last entry, as often as you like."
+        ],
+        "states": [
+          "Default: 58 of 180 measured.",
+          "Empty: first place framed.",
+          "Speaking: words come in.",
+          "Graph: whole mouth.",
+          "Complete: all measured."
+        ],
+        "keyboard": [
+          "1 to 9, 0 for 10: depth",
+          "B: bleeds",
+          "Backspace: back one",
+          "Arrow keys: move between places",
+          "Tab: chart, keys, buttons"
+        ],
+        "phone": "One quarter of the mouth, four teeth to a row, chosen by itself or with four buttons. The keys stick to the bottom.",
+        "a11y": [
+          "Every field says tooth, side, place, depth and last time.",
+          "The next place is announced.",
+          "Deep numbers are bold on a filled field, not only red."
+        ],
+        "copy": [
+          "Places in words, not only “MB”.",
+          "“Much deeper than last time”, not “progression”."
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A quarter at a time with a number pad."
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "The whole job: depths are called, the system reads back only what is unusual."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The full chart on a stand beside the chair, spoken entry."
+        }
+      ],
+      "alternatives": [
+        "clinical-exams/one-letter-per-tooth",
+        "clinical-exams/anatomical-tooth-chart"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "speaking",
+        "graph",
+        "complete"
+      ],
+      "height": 820,
       "width": "full",
       "apps": [
         "health"

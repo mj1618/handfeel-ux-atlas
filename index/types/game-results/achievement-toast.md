@@ -3,7 +3,7 @@
 
 A medal slides in at the top, says what you unlocked, and leaves by itself.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Something nice happens in the middle of play and nobody should have to stop
@@ -79,6 +79,6 @@ Across the top with 16 px at both sides, below the camera cut-out. Swipe up to s
 - [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
 - [Badge award pop-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/badge-award.md) in Badges, ranks and streaks: The moment you earn it: one large badge, what it is for, and Share.
 - [Badge grid with locked ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/badge-grid.md) in Badges, ranks and streaks: Earned badges in colour, missing ones as outlines with how far you are.
+- Alternative to [Goal done, next goal banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/goal-done-next-goal.md): Large across the middle while you play on: what is done, then the next goal, which moves to the corner.
 - Alternative to [Level up banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-game-alerts/level-up-banner.md) in Hits, damage and news during a game: The new level appears in large letters over the running game, with what you can do now.
 - Alternative to [Corner button with game dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-launchers/corner-button-game-dashboard.md) in Game launchers and overlays: A round button in the corner of the menu opens medals, best times and friends.
-- Alternative to [Loot pickup feed (item log)](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-game-alerts/pickup-feed.md) in Hits, damage and news during a game: Each thing you pick up appears as a line in the corner. The same thing again adds up.

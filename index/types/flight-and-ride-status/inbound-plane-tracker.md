@@ -3,7 +3,7 @@
 
 Shows where your plane is now, and what that means for your own departure time.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trackers for people who fly often, and airline staff at the gate.
@@ -79,3 +79,4 @@ Text first, the map below at 280 px. The two times stay side by side.
 
 - [Flight status card](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/flight-status-card.md): On time or late, gate, boarding time and seat, then the day of the flight on one line.
 - [Live team map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/live-fleet.md) in Maps and locations: Vans move on the map as they drive. Type an address to see who is closest in minutes.
+- Alternative to [Ship tracker with last ports](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/ship-page-with-last-ports.md): Find a ship by name, see it on the sea map, when it arrives and where it was before.

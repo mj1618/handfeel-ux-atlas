@@ -3,7 +3,7 @@
 
 Switch off the labels an AI may not open. The answer says which file was left out and why.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies whose files already carry labels such as Internal and Confidential.

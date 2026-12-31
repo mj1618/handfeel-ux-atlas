@@ -3,7 +3,7 @@
 
 Hundreds of containers fold into machine, app and copy. What keeps stopping is open, with the reason.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that run apps in containers on their own cluster, from about 20 to a few thousand containers.
@@ -88,3 +88,4 @@ Each row becomes a card: name and restarts on top, memory with its bar, then the
 - [Virtual machines with start and stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/list-of-virtual-machines.md): A table of machines, each with Start or Stop. Above it, what they take from the host together.
 - [Status cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/status-cards.md): One card per service and server, with its state, one figure and one action. Trouble comes first.
 - [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
+- Alternative to [Resource tree of an app with health](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/all-parts-of-one-app.md): One app opens into all it is made of, from address to disk. A red line leads to the part that is ill.

@@ -3,7 +3,7 @@
 
 One button starts five minutes to wait out: breathe along, see your reasons, call somebody.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps for stopping smoking, drinking, gambling or snacking, beside a counter.
@@ -83,3 +83,4 @@ Circle first, then It has passed and the rest below. The button on the start pag
 - [Days since counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters/days-since-counter.md): One large number counts the days since the last one, with what you have saved below.
 - [Counter that keeps your days after a slip](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters/keeps-your-days.md): 84 of 86 days: each day is a dot, and a slip empties one dot instead of the whole count.
 - [Personal safety plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help/safety-plan.md) in Crisis help and safety plans: Six numbered steps in your own words, from warning signs to people to call. Read it or be led through.
+- Alternative to [Quit plan: choose the day and prepare](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters/plan-your-quit-day.md): Choose a day, your reasons and what you do instead, and see what help comes on which day.

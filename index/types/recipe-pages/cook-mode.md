@@ -3,7 +3,7 @@
 
 One step fills the screen in large type, with two huge buttons: Back and Next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cooking from a phone or tablet that stands a metre away, with hands that are wet or floury.

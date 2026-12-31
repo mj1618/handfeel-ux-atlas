@@ -77,4 +77,4 @@ The form fills the page. A bar at the bottom says See the card and brings it up 
 
 - [Report cards for the whole group](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-boarding-and-daycare/report-cards-for-the-group.md): A row for each dog. Fill a column for everybody, change the few that differ, send all at once.
 - [Daily report from the carers](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/daily-report-from-the-carers.md) in Parent portals and school reports: One small child’s day: ate, slept, nappies, a photo with what was learned, and what to bring.
-- [Pet profiles and vet records](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md): Keep the facts and health history of an animal together, for its owner and the vet.
+- [Pet profiles and vet records](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md): Show an animal’s record for its owner, the vet and everybody who looks after it.

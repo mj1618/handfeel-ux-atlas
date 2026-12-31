@@ -3,7 +3,7 @@
 
 Say what should run and when it must be done; it tells you when to start.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dishwasher, washing, dryer and car, with prices that change by the hour.

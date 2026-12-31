@@ -3,7 +3,7 @@
 
 The concert nearest to you comes first, then all dates with tickets, then the news.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sites of bands, comedians, speakers and small venues, and touring courses or markets.

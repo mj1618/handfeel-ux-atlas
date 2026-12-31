@@ -3,7 +3,7 @@
 
 The photo beside its title, description and keywords, with the facts from the camera below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Press, shop, archive and museum pictures that others must find and may use.
@@ -78,3 +78,4 @@ Photo on top, then the form, then the camera facts. Next photo stays at the bott
 - [Thumbnail grid with details panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-library-pages/thumbnail-grid-with-details-panel.md) in Media library pages: Pictures on the left; press one and the panel on the right says all about it.
 - [Photo details with date, map and camera](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/when-where-and-camera.md) in Personal photo libraries: A panel beside one photo shows when, where and with what; correct one, or all from that camera.
 - Alternative to [Found details, taken or kept field by field](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-libraries/found-details-field-by-field.md) in Music libraries and playlists: What was found stands beside what you have. Take or keep each field, then go to the next album.
+- Alternative to [Add places to photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/add-places-to-photos.md): Photos get their place from a recorded walk by time, or are dragged onto the map.

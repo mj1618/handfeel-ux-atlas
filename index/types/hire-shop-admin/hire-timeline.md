@@ -3,7 +3,7 @@
 
 A row for each item, days across, a bar for each hire. Drag to move, stretch to make longer.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops that take bookings by phone and have several of the same item.
@@ -82,3 +82,4 @@ Six days, item numbers in a narrow first column. Press a bar for a menu at the b
 - [How many are free each day](https://mj1618.github.io/handfeel-ux-atlas/index/types/court-and-equipment-booking/free-count-per-day.md) in Court and equipment booking: A row for each kind of thing, a column for each day, and in the cell the number still free.
 - [Availability rows that show what blocks](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/rows-show-what-blocks.md) in Venue hire, linked bookings and event tickets: A row for each person, room and device. Move a frame and see what is in the way.
 - Alternative to [Hire bookings list](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/hire-bookings-list.md): Who has what and until when, one booking per row, sorted by the day it is due back.
+- Alternative to [Auto-extending rental](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/goes-on-until-returned.md): No end date: hire, contract and payment renew every day, week or month until it is back.

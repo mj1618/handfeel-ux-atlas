@@ -3,7 +3,7 @@
 
 The song plays. Tap as each line starts, and the line gets its time.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lyrics that light up with a recording, karaoke, captions for songs
@@ -73,4 +73,5 @@ The words and the large button come first and fit one screen, so a thumb can tap
 
 - [Lyrics under the notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/lyrics-under-notes.md): Type a syllable under a note. Space goes to the next note, a hyphen splits the word.
 - [Caption list beside the video](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/caption-list.md) in Video editors: All captions as a list of lines with times. Correct the words while the video shows them.
+- Alternative to [Chord sheet: words with chords](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/words-with-chords.md): Chords stand over the words. Choose another key or a capo and all change; the page scrolls by itself.
 - Alternative to [Play notes in on a piano keyboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/play-it-in.md): Press Record, play after four clicks, and the notes write themselves. Tidy the rhythm after.

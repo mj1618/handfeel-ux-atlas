@@ -3,7 +3,7 @@
 
 One row per field: name, kind and what to look for. The result for a real bill is beside it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Office people who set up what is read from bills, orders, CVs or emails.

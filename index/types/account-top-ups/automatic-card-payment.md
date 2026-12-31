@@ -75,5 +75,5 @@ Choices, account and button first, the next payments below.
 ## Also consider
 
 - [Credit card payment: list of amounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-top-ups/card-payment-amounts.md): Full bill, minimum or another amount, each with the interest it leads to.
-- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, and choose who gets paid.
+- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, choose who gets paid, and repair what came back.
 - [Repeat and weekday pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-rules.md): Say how often something happens, when it stops, and which dates a change touches.

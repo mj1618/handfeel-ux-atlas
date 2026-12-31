@@ -3,7 +3,7 @@
 
 Time your reading, type the page you reached, and see if your goal for the year holds.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reading apps, school reading programmes and people who set themselves a number of books
@@ -86,4 +86,5 @@ One column: book, timer, facts, then the goal. Buttons are 52 px high. The numbe
 - [Habit tracker with a week of ticks](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/habit-tracker.md) in Habit and fitness trackers: A row per habit with the last 7 days; press the large circle to tick today.
 - [Weekly goal streak](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/weekly-goal-streak.md) in Badges, ranks and streaks: Pick how many days a week; a ring fills up and whole weeks count in a row.
 - [Stopwatch with laps](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/stopwatch-with-laps.md) in Timers and stopwatches: Press Start and large digits count up. Lap writes each round into a list.
+- Alternative to [Reading log with a parent’s signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/reading-log-to-sign.md) in Parent portals and school reports: The child writes what it read, a parent signs, the teacher sees who has gaps. One log, three views.
 - Alternative to [Reading plan by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists/a-part-for-each-day.md): A long book cut into days. Tick today; if you missed some, move the plan or catch up.

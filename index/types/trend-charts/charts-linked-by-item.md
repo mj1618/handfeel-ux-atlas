@@ -3,7 +3,7 @@
 
 Two to six charts side by side. Linked ones change item and period together, the others stay.
 
-One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who study one item from several sides, or two items next to each other, all day long.

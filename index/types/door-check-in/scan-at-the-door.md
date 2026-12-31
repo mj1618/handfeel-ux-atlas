@@ -3,7 +3,7 @@
 
 Scan a card and the screen says "Come in" in green, or in red why not.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Gyms, pools, clubs, courses and events where many arrive at the same time.
@@ -80,5 +80,5 @@ Field on top, the answer over the full width, inside now and the last people bel
 - [Membership card on the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/membership-card.md): Photo, a code that changes and the end date; press the code to fill the screen.
 - [Attendance register as a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/attendance-register.md): Press "Everyone is here", then change the few who are late or away.
 - [Loyalty card with barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/card-with-barcode.md) in Loyalty and membership cards: Your card on the screen; press it and the code fills the phone for the till.
+- Alternative to [Authorised pick-up check with photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/who-may-collect.md): Staff see the photo of everybody who may collect this child, and of anybody who must never.
 - Alternative to [Staff pass that opens doors](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-id-cards/staff-pass-tap-for-doors.md) in Digital ID and insurance cards: Hold the phone to the reader. The door opens, or it says why not and whom to ask.
-- Alternative to [Scan a code to clock in](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-check-in/scan-code-at-the-address.md) in Checking in at a customer or patient visit: Scan the tag inside the door when you come and when you leave.

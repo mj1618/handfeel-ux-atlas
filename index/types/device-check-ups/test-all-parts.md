@@ -3,7 +3,7 @@
 
 One press tests every part. The title names the faulty one, with what to do about it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Laptops, phones, tills, tablets and machines in the field; and any help desk that starts with “please run the test”.
@@ -77,3 +77,5 @@ The same column. The two first buttons share a row. Rows stay 52 px high, figure
 - [Guided hardware test: try each part](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups/test-by-hand.md): Press every key, wipe the field, listen left and right, and say whether it works.
 - [Fault with steps to fix it](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/fault-with-steps-to-fix.md) in Equipment and machine status: One stopped machine: what is wrong, what to try first, and who to call when it does not help.
 - [Repair request with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/repair-bookings/repair-request.md) in Repair bookings: Tick what is broken, see the price of each fault, then bring it, post it or have us come.
+- Alternative to [Battery level through the day, and what used it](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups/what-used-the-battery.md): A line of the charge over the day. Press the hour it fell fast to see which apps used it.
+- Alternative to [Fault codes read from the car](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-repair-workshops/fault-codes-read-out.md) in Car repair workshop: Codes from the car’s plug in plain words, worst first, with the usual causes to check.

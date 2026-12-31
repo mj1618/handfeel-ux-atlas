@@ -3,7 +3,7 @@
 
 The way of a call as a map: greeting, press 1 or 2, team, voicemail. Try a call and its path lights up.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any business with more than one team behind one number, where the menu is changed by somebody who is not a telephone engineer.
@@ -85,4 +85,6 @@ The list with indents takes the place of the map. Try a call and the settings op
 - [Calls outside opening hours](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/calls-when-closed.md): A week plan shows when calls ring the team and where they go when closed, with a switch for today.
 - [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md): Let someone set up work that then happens by itself, and be sure it does the right thing.
 - [Blind transfer with quick connects](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/blind-transfer.md): Saved teams, people and numbers with their wait; one press sends the caller on.
+- Alternative to [Ring order (ring group)](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/whose-phone-rings-first.md): All phones at once, one after another, or longest free first, drawn as bars on a line of seconds.
+- Alternative to [Reception switchboard console](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/switchboard-for-the-whole-house.md): Waiting calls on the left. Type two letters of a name and press Enter to put a call through.
 - Alternative to [Press 1 phone menu (IVR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-menus/keypad-menu.md) in Phone menus and getting through to a person: A voice reads up to five choices; press the number on the keypad, or 0 for a person.

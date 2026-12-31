@@ -3,7 +3,7 @@
 
 Pick what you want to do and get two or three courses in order, with the total and end date.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Training for a job or a change of job, and visitors who do not know the names of courses
@@ -75,3 +75,4 @@ Two screens. First the goals as rows; a press opens the plan with “All goals�
 - [Start from your situation](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/start-from-your-situation.md) in Services sections and pages: Press a sentence such as “I am hiring my first person” and see only what you need, in order.
 - [Matching questionnaire directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/matching-questionnaire-directory.md) in Directory pages: Four short questions, then three entries, each with the reasons why it fits.
 - [Product finder quiz](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/help-me-choose.md) in Product lists and shop filters: Three questions in plain words, then three products, each with its reasons.
+- Alternative to [Prerequisite map: which course opens which](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/which-course-opens-which.md): All courses by term with lines between them. Press a goal and every course you need before it lights up.

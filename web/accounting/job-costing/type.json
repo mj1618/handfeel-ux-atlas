@@ -3,7 +3,7 @@
   "name": "Job costing and estimates",
   "section": "accounting",
   "job": "Work out what a job will cost, then see whether it stays within that and makes money.",
-  "summary": "Estimates by line, by room or in three versions, the price list behind them, cost reports, earned value, profit by job.",
+  "summary": "Estimates by line, room or in three versions, price list, cost reports, orders, possible extras, earned value, profit.",
   "usefulness": 31,
   "aka": [
     "cost estimate builder",
@@ -44,7 +44,19 @@
     "cost performance index",
     "schedule performance index",
     "estimate at completion",
-    "percent complete"
+    "percent complete",
+    "commitments",
+    "commitment list",
+    "subcontracts and purchase orders",
+    "committed costs",
+    "encumbrance",
+    "potential change log",
+    "potential change tracker",
+    "change event log",
+    "potential changes",
+    "change events",
+    "rough order of magnitude",
+    "contingency list"
   ],
   "tags": [
     "estimate",
@@ -95,6 +107,16 @@
       "if": "You must know whether a job is late, too dear, or both",
       "use": "planned-earned-and-spent",
       "because": "The worth of the work done stands between plan and spending, with a forecast of the end."
+    },
+    {
+      "if": "Orders and subcontracts are out, and bills come in parts",
+      "use": "promised-to-suppliers",
+      "because": "It says which supplier will still send a bill, and who billed more than agreed."
+    },
+    {
+      "if": "People on site know of trouble before there is a price",
+      "use": "possible-extras",
+      "because": "A range and a chance bring it into the forecast weeks earlier."
     }
   ],
   "compare": {
@@ -170,6 +192,22 @@
         "Three lines and the gap",
         "Good, chart above the trades",
         "High, needs plan and progress"
+      ],
+      "promised-to-suppliers": [
+        "Who will still bill us?",
+        "Every week",
+        "New bills and changes",
+        "Sum promised, not billed",
+        "Good, one row per order",
+        "Medium, needs orders"
+      ],
+      "possible-extras": [
+        "What may still go wrong?",
+        "When somebody notices something",
+        "Two amounts and a chance",
+        "Forecast without and with extras",
+        "Good, one block per extra",
+        "Low"
       ]
     }
   },
@@ -182,7 +220,11 @@
     "Retention or deposit in the totals",
     "Two options instead of three",
     "Bars for spent and committed inside the report",
-    "Export as PDF or spreadsheet"
+    "Export as PDF or spreadsheet",
+    "Money held back until the end as one more column",
+    "Lien waivers or insurance papers per supplier",
+    "Five chances instead of three, or a percentage",
+    "Possible extras by trade instead of by size"
   ],
   "pitfalls": [
     "Mixing up markup and margin. 22% markup is 18% margin: write both",
@@ -198,8 +240,10 @@
     "A new price that quietly changes an estimate the customer already has",
     "Comparing spending with the budget alone. A job where nothing gets done looks cheap.",
     "Taking percent done from the money spent. Then earned and spent are the same line, and it says nothing.",
-    "Comparing spending with the budget alone. A job where nothing gets done looks cheap.",
-    "Taking percent done from the money spent. Then earned and spent are the same line, and it says nothing."
+    "An order that was never sent counted as promised money",
+    "Writing over the first price when something changes. Keep it, and list the change",
+    "Adding up the worst case only. Nobody believes the figure, and nobody looks again",
+    "Possible extras that never leave the list after somebody has said yes: they count twice"
   ],
   "usedIn": [
     "accounting-screen",
@@ -215,7 +259,8 @@
     "editable-grids",
     "financial-reports",
     "trend-charts",
-    "price-lists"
+    "price-lists",
+    "work-requests"
   ],
   "sources": [
     {
@@ -303,6 +348,38 @@
       "url": "https://en.wikipedia.org/wiki/Earned_value_management",
       "publisher": "Wikipedia",
       "howUsed": "Two ways to forecast the end: the rest at the planned rate, or as so far. Informed the forecast menu in planned-earned-and-spent.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Commitments",
+      "url": "https://support.procore.com/products/online/user-guide/project-level/commitments",
+      "publisher": "Procore",
+      "howUsed": "Status and current value of all contracts and purchase orders of a project in one list. Basis for promised-to-suppliers",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Purchase Orders Overview",
+      "url": "https://buildertrend.com/help-article/purchase-orders-overview/",
+      "publisher": "Buildertrend",
+      "howUsed": "Orders per job as committed costs, amendments, bills made from an order, money held back. Basis for changes and bills in promised-to-suppliers",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Add the Change Events columns to a budget view (including Revenue ROM)",
+      "url": "https://support.procore.com/products/online/user-guide/project-level/change-events/tutorials/add-the-change-events-columns-to-a-budget-view-including-revenue-rom",
+      "publisher": "Procore",
+      "howUsed": "Rough cost and rough revenue of what is not agreed, as columns beside the budget. Basis for possible-extras",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Change Events",
+      "url": "https://support.procore.com/products/online/user-guide/project-level/change-events",
+      "publisher": "Procore",
+      "howUsed": "Log possible costs early, ask for prices, then turn them into changes. Basis for the flow of possible-extras",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1161,6 +1238,227 @@
         "not-measured"
       ],
       "height": 900,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "projects"
+      ]
+    },
+    {
+      "id": "promised-to-suppliers",
+      "name": "Commitments: money promised to suppliers",
+      "usefulness": 32,
+      "idea": "One row per order and subcontract: agreed, changed, billed and what is still to come.",
+      "bestFor": "Builders, agencies and film crews who order work from others and are billed in parts",
+      "avoidWhen": "You buy most things over the counter: then there is no order to compare the bill with",
+      "tradeoffs": {
+        "gains": [
+          "Says which contract will still cost money, and how much",
+          "A bill above the agreement shows at once",
+          "Changes are kept beside the first price, so nobody argues about it later"
+        ],
+        "costs": [
+          "Only as good as the orders: work without one is missing",
+          "Own hours are not in it, so it is not the whole cost of the job"
+        ]
+      },
+      "seenIn": [
+        "Procore (Commitments: contracts and purchase orders with status and value)",
+        "Buildertrend (purchase orders per job, committed costs, amendments)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, job, “without GST”, New order",
+          "The answer as a sentence: “$15,138 is promised and not billed yet”, then the largest part and anybody who billed too much",
+          "Open, Finished, All",
+          "Table: Supplier with what and number under it, Agreed, Changes, Agreed now, Billed, a small bar for the share billed, Still to come",
+          "Last row: Together, for the rows in view",
+          "A row opens in place: on the left the first price and each change with its day, on the right the bills and a field for a new one"
+        ],
+        "flow": [
+          "Read the sentence. The last column says who will still send a bill",
+          "Look for red: somebody billed more than agreed",
+          "Open that row. Add the extra as a change, or ask the supplier",
+          "When a bill comes, type its amount. The line under the field says what is left, or how much it is over",
+          "Press Add bill. Billed, still to come, bar and sentence follow"
+        ],
+        "behaviour": [
+          "Agreed now = first price + changes. Still to come = agreed now − billed. It never goes below zero in the total",
+          "The total of “still to come” is the same figure as “Committed” in the job cost report",
+          "Open = something is still to come, billed too much, or not sent yet. Finished = billed in full",
+          "An order that is written but not sent is listed with “Not counted” and is in no total. Sending it counts it",
+          "Changes can be minus. They show with their sign",
+          "A bill above the agreement can be entered: it is real. The row turns red and stays under Open until it is a change or is taken back",
+          "Adding a bill, adding a change and sending can be undone",
+          "Order: largest amount to come first, as they were at the start of the day, so rows do not jump",
+          "Several rows can be open"
+        ],
+        "states": [
+          "Default: what is open",
+          "Order open: Marlow Joinery with one change and one bill",
+          "Billed too much: two answers under what was agreed",
+          "Not sent yet: one button to send it",
+          "Finished: orders billed in full",
+          "No orders: what belongs here, and New order",
+          "No amount typed: red frame and an example"
+        ],
+        "keyboard": [
+          "Tab: from row to row",
+          "Enter or Space: open or close",
+          "Tab again: the field for a new bill, Enter adds it"
+        ],
+        "phone": "Each order is a row with name and what is still to come, and under it “$7,100 of $14,200 billed”. Opened, agreement and bills stand below each other.",
+        "a11y": [
+          "Real table with row headings",
+          "“$1,650 over” is written, not only red",
+          "The bar is decoration: the figures beside it say the same",
+          "Sentence and the line under the field are live regions"
+        ],
+        "copy": [
+          "“Still to come”, not “Balance to finish”",
+          "“Agreed now”, not “Revised contract value”",
+          "“$1,650 over”, not “−1,650”",
+          "“Commitments” is the word of the trade: use it in search and help"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "On site: one supplier, what was agreed, and a photo of the new bill"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Before paying a bill: “This is $1,650 more than you agreed”"
+        }
+      ],
+      "alternatives": [
+        "job-cost-report",
+        "purchase-requests",
+        "bills-expenses",
+        "work-requests/change-log"
+      ],
+      "states": [
+        "default",
+        "order-open",
+        "billed-too-much",
+        "not-sent-yet",
+        "finished",
+        "no-orders"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "projects"
+      ]
+    },
+    {
+      "id": "possible-extras",
+      "name": "Possible extras (potential change log)",
+      "usefulness": 31,
+      "idea": "Each thing that may cost more has a range and a chance; the forecast stands with and without them.",
+      "bestFor": "Running jobs where bad news is known on site weeks before anybody has a price",
+      "avoidWhen": "The price is known and somebody has to agree to it: that is a change request",
+      "tradeoffs": {
+        "gains": [
+          "Bad news is in the forecast before it is a bill",
+          "A range is quick to write, so people do write it",
+          "Shows what could be charged to the customer while there is time to ask"
+        ],
+        "costs": [
+          "A chance is a guess, and people guess too low",
+          "One more list to keep: what is decided has to leave it"
+        ]
+      },
+      "seenIn": [
+        "Procore (Change Events: rough order of magnitude for cost and revenue, as columns in the budget)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title and one line: nobody has said yes to any of it. Add one",
+          "Two figures side by side: Without extras, and With extras, about. Each with how far over budget",
+          "A scale: budget as a dashed line, forecast now, about, and if all of it happens",
+          "List: what may happen and who saw it, range in words with a bar, how likely, who pays, counts as",
+          "Opened: at least, at most, who would pay, and two buttons that end it",
+          "Decided: what was agreed or did not happen"
+        ],
+        "flow": [
+          "Read the two figures. The gap is what is not decided yet",
+          "Change how likely something is, right in the row. The figures follow",
+          "Open a row to correct the range or who pays",
+          "Customer agrees: press it. The amount goes into budget and forecast, and the row moves to Decided",
+          "Hear about something new: Add one, with a few words and a rough amount"
+        ],
+        "behaviour": [
+          "Counts as = middle of the range × chance. Three chances only: unlikely 20%, maybe 50%, likely 80%. The page says so",
+          "With extras = forecast + the sum of all “counts as”. If all of it happens = forecast + all upper ends",
+          "All range bars share one scale, so a large risk looks large",
+          "Largest first. The order changes only when a row is opened, added or decided, not while a chance is changed",
+          "“At most” may be left empty when adding: then both ends are the same. New ones start at maybe, we pay",
+          "Who pays: the customer or us. When the customer agrees, budget and forecast both rise by the upper end. When we pay, only the forecast rises",
+          "It did not happen: it leaves the forecast and stays under Decided",
+          "Both can be undone",
+          "Red only when a figure is more than 2% over budget, as in the job cost report",
+          "Without anything in sight there is no scale, and both figures are the same"
+        ],
+        "states": [
+          "Default: six extras",
+          "One open: range, payer, two buttons",
+          "Customer agreed: budget and forecast have moved, the row is under Decided",
+          "Add one: a small form",
+          "Nothing in sight: what to add here",
+          "“At most” smaller than “at least”: a sentence under the fields, the last good range counts"
+        ],
+        "keyboard": [
+          "Tab: row, then its chance",
+          "Enter or Space on a row: open or close",
+          "Up and Down in the chance: changes it, figures follow",
+          "In the form Enter adds it"
+        ],
+        "phone": "Two figures side by side, the scale under them, then one block per extra: name, range, what it counts as, payer and chance.",
+        "a11y": [
+          "The scale is hidden from screen readers: the same figures are in words",
+          "Two figures are a live region, and a changed chance says what it counts as",
+          "Chance is a real select with the name of the extra in its label"
+        ],
+        "copy": [
+          "“Possible extras”, not “Potential change orders”",
+          "“Could cost $1,200 to $2,800”",
+          "“About” in front of every weighted figure",
+          "“It did not happen”, not “Void”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "On site: a photo, two amounts, done"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Friday: what is new in the list, and what has waited longer than two weeks"
+        }
+      ],
+      "alternatives": [
+        "job-cost-report",
+        "work-requests/change-log",
+        "work-requests/question-with-cost-effect",
+        "risk-and-compliance",
+        "budgets-forecasts"
+      ],
+      "states": [
+        "default",
+        "extra-open",
+        "customer-agreed",
+        "add-one",
+        "nothing-in-sight"
+      ],
+      "height": 820,
       "width": "full",
       "apps": [
         "accounting",

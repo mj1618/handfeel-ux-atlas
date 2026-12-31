@@ -3,7 +3,7 @@
 
 The next trains drawn carriage by carriage with how full each is, and where to stand for a seat.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trains and metros at busy hours, with carriages that are counted by weight, doors or cameras.

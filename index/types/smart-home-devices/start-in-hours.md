@@ -3,7 +3,7 @@
 
 Press plus or minus until it says “Start in 3 h”. Start and end stand below as clock times.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Machines with their own small display, and apps for them: washing, drying, dishes, coffee, car heating.

@@ -3,7 +3,7 @@
 
 Say from, to, size and weight. The price and the arrival day stand beside the form.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Carriers, forwarders and shops that sell transport at their own rates.
@@ -79,3 +79,6 @@ One column. Price, day and the button stand in a bar at the bottom while the for
 - [Carrier rate comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/carrier-rate-table.md): Carriers in rows with arrival, record of being on time and price. Late ones stand below a line.
 - [Ask carriers for bids](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/ask-carriers-for-bids.md): Send one load to several carriers. Their prices arrive until a set time, and you accept one.
 - [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.
+- Alternative to [Sailing schedule with container booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/sailings-with-space.md): Sailings between two ports with last day for papers and goods, room left, price and booking.
+- Alternative to [Delivery terms picker (Incoterms)](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/who-pays-and-carries-the-risk.md): Drag how far the seller pays and carries the risk. The three-letter term follows.
+- Alternative to [Freight price grid from zone to zone](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/prices-from-zone-to-zone.md): From down, to across, a price in each cell. Raise a whole row and see old and new.

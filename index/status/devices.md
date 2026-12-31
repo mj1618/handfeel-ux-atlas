@@ -607,7 +607,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Blind and shutter control `blind-and-shutter-control` | component | 18 | built | `light-blind-and-fan-controls` | 2 of 2 | Drag to how open it should be |
 | Camera control overlay `camera-control-overlay` | component | 18 | mapped |  | 0 of 0 | Slide on a hardware button to change a camera setting |
 | Camera event timeline `camera-event-timeline` | component | 18 | built | `security-cameras` | 3 of 3 | Past clips to scrub, by person or car |
-| Captured screens library `captured-screens-library` | screen | 18 | mapped |  | 0 of 2 | Screenshots and voice notes collect in one place, get sorted, and turn into summaries and tasks |
+| Captured screens library `captured-screens-library` | screen | 18 | built | `saved-reading` | 1 of 2 | Screenshots and voice notes collect in one place, get sorted, and turn into summaries and tasks |
 | Cast and trivia while paused `cast-and-trivia-while-paused` | component | 18 | built | `media-players` | 1 of 1 | Shows actors and music in the current scene |
 | Channel zap banner `channel-zap-banner` | component | 18 | mapped |  | 0 of 0 | Shows channel and programme for a few seconds after switching |
 | Character LCD menu `character-lcd-menu` | screen | 18 | mapped |  | 0 of 0 | Settings on a tiny text screen with few keys |
@@ -619,10 +619,10 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Driver tiredness alert `driver-tiredness-alert` | component | 18 | mapped |  | 0 of 0 | Suggests a break when driving gets unsteady |
 | Drone flight screen `drone-flight-screen` | page | 18 | mapped |  | 0 of 0 | Height, distance, battery, home, video |
 | Emergency call in a car `emergency-call-in-a-car` | flow | 18 | mapped |  | 0 of 0 | Button or crash starts a call with place sent and a way to cancel |
-| End of book screen `end-of-book-screen` | screen | 18 | mapped |  | 0 of 0 | Rate, next in series, share |
+| End of book screen `end-of-book-screen` | screen | 18 | built | `book-and-film-lists` | 1 of 1 | Rate, next in series, share |
 | Fan speed control `fan-speed-control` | component | 18 | built | `light-blind-and-fan-controls` | 1 of 1 | Stepped arc or bar for fan strength |
 | Floor plan control `floor-plan-control` | screen | 18 | built | `light-blind-and-fan-controls` | 1 of 1 | Devices placed on a drawing of the house |
-| Forklift terminal `forklift-terminal` | screen | 18 | mapped |  | 0 of 0 | One big instruction at a time for gloves |
+| Forklift terminal `forklift-terminal` | screen | 18 | built | `stock-control` | 1 of 1 | One big instruction at a time for gloves |
 | Gym check-in kiosk `gym-check-in-kiosk` | flow | 18 | built | `door-check-in` | 1 of 1 | Code, photo, green or red |
 | Hand menu `hand-menu` | component | 18 | reviewed | `palm-up-hand-menu` | 0 of 2 | Menu that appears when you show your palm |
 | Handheld quick settings `handheld-quick-settings` | component | 18 | mapped |  | 0 of 0 | Speed, battery, brightness in game |
@@ -678,8 +678,8 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Zone picker `zone-picker` | component | 18 | built | `ticket-pickers` | 1 of 1 | Choose zones by map or number |
 | Access control door screen `access-control-door-screen` | screen | 17 | built | `door-access-control` | 1 of 1 | Doors state and who passed |
 | App pairs on a wide canvas `app-pairs-on-a-wide-canvas` | layout | 17 | reviewed | `offscreen-app-canvas` | 0 of 0 | Two or three apps side by side, partly off the screen, slid into view |
-| Automatic cooking programme `automatic-cooking-programme` | flow | 17 | mapped |  | 0 of 0 | Food, weight, how done, start |
-| Automatic rep and lap count `automatic-rep-and-lap-count` | component | 17 | mapped |  | 0 of 0 | Counts swim lengths or lifts by movement and lets you correct it |
+| Automatic cooking programme `automatic-cooking-programme` | flow | 17 | built | `smart-home-devices` | 1 of 1 | Food, weight, how done, start |
+| Automatic rep and lap count `automatic-rep-and-lap-count` | component | 17 | built | `workout-tracking` | 1 of 1 | Counts swim lengths or lifts by movement and lets you correct it |
 | Backtrack compass `backtrack-compass` | screen | 17 | built | `trail-maps` | 1 of 2 | Compass that points back along your path |
 | Bedside charging clock `bedside-charging-clock` | screen | 17 | built | `home-wall-and-bedside-screens` | 1 of 1 | Clock and alarm shown while charging on its side |
 | Bike share dock screen `bike-share-dock-screen` | flow | 17 | built | `self-service-kiosks` | 1 of 1 | Choose bike, unlock code, dock number |
@@ -703,7 +703,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Hardware action button `hardware-action-button` | component | 17 | mapped |  | 0 of 0 | A real button given one job of your choice |
 | Held print jobs `held-print-jobs` | screen | 17 | built | `office-printing-and-scanning` | 2 of 4 | Jobs waiting for the owner at the machine |
 | Hob control strip `hob-control-strip` | component | 17 | mapped |  | 0 of 0 | Level for each ring by slider or plus and minus |
-| Home battery and power cut screen `home-battery-and-power-cut-screen` | screen | 17 | mapped |  | 0 of 0 | Hours left, what stays on, what to switch off |
+| Home battery and power cut screen `home-battery-and-power-cut-screen` | screen | 17 | built | `home-energy` | 1 of 1 | Hours left, what stays on, what to switch off |
 | Hotel room tablet `hotel-room-tablet` | screen | 17 | built | `light-blind-and-fan-controls` | 1 of 1 | Lights, food, requests |
 | Increment slider `increment-slider` | component | 17 | mapped |  | 0 of 0 | Slider with step buttons at both ends for bumpy use |
 | Lift car panel `lift-car-panel` | component | 17 | mapped |  | 0 of 0 | Floors, doors, alarm, where it is |
@@ -721,13 +721,13 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Process stage strip `process-stage-strip` | component | 17 | built | `status-trackers` | 1 of 1 | Stages with done, warning, open |
 | Pupil distance measure `pupil-distance-measure` | flow | 17 | built | `guided-photos` | 1 of 7 | A card held to the face gives the scale; drag marks on the pupils |
 | Quick food order in car `quick-food-order-in-car` | flow | 17 | mapped |  | 0 of 0 | Reorder a usual meal in few taps |
-| Robotaxi passenger screen `robotaxi-passenger-screen` | screen | 17 | mapped |  | 0 of 0 | Start the ride, see what the car sees, change stop, pull over, get help |
+| Robotaxi passenger screen `robotaxi-passenger-screen` | screen | 17 | built | `ride-booking` | 1 of 1 | Start the ride, see what the car sees, change stop, pull over, get help |
 | Scribble input on a watch `scribble-input-on-a-watch` | component | 17 | mapped |  | 0 of 0 | Draw letters one at a time on a small screen |
 | Seatback screen `seatback-screen` | page | 17 | mapped |  | 0 of 0 | Films, map, order, call crew |
 | Shake or tilt to act `shake-tilt-input` | element | 17 | built | `touch-gestures` | 1 of 1 | Moving the phone undoes, reports or steers |
 | Soft keys beside a screen `soft-keys-beside-a-screen` | component | 17 | mapped |  | 0 of 0 | Screen labels change what fixed keys do |
 | Spatial tab bar `spatial-tab-bar` | component | 17 | reviewed | `gaze-expand-tab-rail` | 0 of 0 | Icons outside the window that widen when looked at |
-| Switchboard console `switchboard-console` | screen | 17 | mapped |  | 0 of 2 | Calls waiting, who is free, and passing on by keys with search as you type |
+| Switchboard console `switchboard-console` | screen | 17 | built | `call-centre` | 1 of 2 | Calls waiting, who is free, and passing on by keys with search as you type |
 | Teleport arc `teleport-arc` | component | 17 | mapped |  | 0 of 3 | Curve with landing ring and facing arrow |
 | Terminal app header `terminal-app-header` | component | 17 | mapped |  | 0 of 0 | App name, clock and subtitle |
 | Terminal menu bar `terminal-menu-bar` | component | 17 | mapped |  | 0 of 0 | File and edit menus with underlined letters |

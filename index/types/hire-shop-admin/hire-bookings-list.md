@@ -3,7 +3,7 @@
 
 Who has what and until when, one booking per row, sorted by the day it is due back.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every hire shop: the main screen for looking up a customer or an item.
@@ -78,3 +78,4 @@ Rows become cards with the button at the bottom right. The drawer fills the scre
 - [Pick-ups and returns by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/pickups-and-returns-today.md): Two columns for one day: what goes out and what comes back, by time.
 - [Hire timeline by item](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/hire-timeline.md): A row for each item, days across, a bar for each hire. Drag to move, stretch to make longer.
 - [Bookings list for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md): See all bookings, find one, and deal with what needs an answer.
+- Alternative to [Auto-extending rental](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/goes-on-until-returned.md): No end date: hire, contract and payment renew every day, week or month until it is back.

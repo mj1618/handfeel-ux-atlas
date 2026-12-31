@@ -3,7 +3,7 @@
 
 A third line shows what the work done is worth, so late and too dear can be told apart.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Jobs of some months with a plan by week, where somebody can say how much of each part is done

@@ -78,5 +78,5 @@ One column. The dialog comes up from the bottom.
 
 - [Loan page with extra payments](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/loan-servicing-page.md) in Loans, card debt and credit scores: What is left, the next payment and the rate, with Pay extra and what it would change.
 - [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md): See what you pay, fix a failed payment, get the invoice right, or leave.
-- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, and choose who gets paid.
+- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, choose who gets paid, and repair what came back.
 - [Pay monthly button on a payment](https://mj1618.github.io/handfeel-ux-atlas/index/types/credit-limits-and-instalments/pay-monthly-button-on-a-payment.md): Each larger card payment has a Pay monthly button that opens 3, 6 or 12 months under it.

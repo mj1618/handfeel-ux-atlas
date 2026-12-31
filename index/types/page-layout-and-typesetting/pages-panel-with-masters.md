@@ -3,7 +3,7 @@
 
 All pages as small pictures. Change a base page once, and every page that uses it follows.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Booklets, magazines, reports and manuals from about eight pages, in any layout program
@@ -85,3 +85,5 @@ The panel fills the screen. Press a page or a base, then Open at the bottom for 
 - [Slide sorter (grid of all slides)](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors/slide-sorter.md) in Presentation editors: All slides in one grid with sections; choose several and move them together.
 - [Shared block](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/shared-block.md) in Page builders and publishing: One block stands on many pages. Change it once and it changes everywhere, or detach it on one page.
 - [Page setup and print layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md): Get a long or large document onto paper the way it should look.
+- Alternative to [Parts of a book in order](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/parts-of-a-book-in-order.md): A list of every part, from cover to index, with what is missing and what each page becomes.
+- Alternative to [Flat plan: all pages of an issue on a wall](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/all-pages-on-a-wall.md): Every spread of an issue as a small card: what stands there, who does it, how far it is.

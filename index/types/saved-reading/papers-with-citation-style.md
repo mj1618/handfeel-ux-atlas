@@ -3,7 +3,7 @@
 
 Collect papers per piece of work, choose the style, and copy a finished reference list.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-reading.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Students, researchers and anyone who writes reports with sources.

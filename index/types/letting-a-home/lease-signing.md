@@ -3,7 +3,7 @@
 
 Six things you agree to in plain words, each with its clause. Then type your name to sign.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tenants who sign on a phone, and any contract that people without a lawyer sign.

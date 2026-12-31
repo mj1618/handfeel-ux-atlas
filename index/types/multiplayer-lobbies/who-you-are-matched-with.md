@@ -81,4 +81,4 @@ Cards under each other with the wait in one line. The bar with the button stays 
 - [Matchmaking queue bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/queue-bar.md): The search runs in a bar with the time and Cancel while you go on with other things.
 - [Finding a match: full screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/queue-full-screen.md): One screen for the wait: the time in large figures and places that fill up.
 - [Party lobby: figures in a row](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/party-figures.md): Friends stand side by side as figures. The leader picks the game and finds a match.
-- [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md): Set up a game before you play: what kind, in which world, who you are, how hard it is, and how you see and control it.
+- [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md): Set up a game before you play: what kind, in which world, who you are, how hard it is, and how you see, hear and control it.

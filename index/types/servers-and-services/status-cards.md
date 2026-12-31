@@ -3,7 +3,7 @@
 
 One card per service and server, with its state, one figure and one action. Trouble comes first.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first page of a hosting panel or team tool, up to about 30 things

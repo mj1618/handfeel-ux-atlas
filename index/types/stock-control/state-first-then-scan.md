@@ -3,7 +3,7 @@
 
 Choose a state or a place once; every scan then changes one item at once.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sorting a pile: damaged goods, returns, display pieces, moves to a shop, equipment in repair.
@@ -87,4 +87,5 @@ States in two columns on top, then the field, the last item and the list. In a r
 - [Stock adjustment with reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/change-with-a-reason.md): Remove, add or set the count, say why, and see the new number before you save.
 - [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
 - Alternative to [Hire items list with status](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/hire-items-list.md) in Running a hire shop: Every single item under its kind: ready, out, late, to clean or in repair, and who gets it next.
+- Alternative to [Forklift terminal, one task at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/one-drive-at-a-time.md): Only the next drive in huge type, from which place to which. A scan of the place brings the next.
 - Alternative to [Quarantine area with bays](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/quarantine-area.md) in Expiring, blocked and wasted stock: A locked place with numbered bays. Drag goods in to stop their sale, move them out to end it.

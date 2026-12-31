@@ -83,5 +83,5 @@ Sitters first, your dates below them. The two buttons of a card share its width.
 
 - [Bids on a job](https://mj1618.github.io/handfeel-ux-atlas/index/types/freelance-hiring/bids-on-a-job.md): A list of offers: price, days and the start of the message. Open one to hire.
 - [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md): Let someone book an appointment, a visit or a place that suits them.
-- [Pet profiles and vet records](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md): Keep the facts and health history of an animal together, for its owner and the vet.
+- [Pet profiles and vet records](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md): Show an animal’s record for its owner, the vet and everybody who looks after it.
 - [Ask to borrow from a person](https://mj1618.github.io/handfeel-ux-atlas/index/types/trade-in-and-rental/ask-to-borrow.md) in Trade-in and rental: Choose days and write why. The owner says yes, no or other days, then deposit, handover and return are clear.

@@ -80,3 +80,4 @@ The same single column. The number keyboard opens, and the hints appear between 
 - [AI tutor chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-tutors/ai-tutor-chat.md): A tutor asks one question at a time and helps you find the answer yourself.
 - [Photo math solver with steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-tutors/photo-math-solver.md): Take a photo of a problem and get the answer, with every step ready to open.
 - [Quiz with instant feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/instant-feedback-quiz.md) in Quizzes and tests: One question at a time. Press Check and see at once if you were right, and why.
+- Alternative to [Hint button that refills with time](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/hints-that-come-back.md) in Puzzles and mini games: Help in three steps: where to look, why, the answer. Three hints, and used ones refill with time.

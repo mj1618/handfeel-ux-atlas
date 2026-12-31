@@ -3,7 +3,7 @@
 
 The sum that goes back and by when; each deduction with a photo before and after and its cost.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The end of a lease, when a bond or deposit is held and something has to be paid from it.

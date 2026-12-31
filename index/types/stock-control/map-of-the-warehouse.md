@@ -3,7 +3,7 @@
 
 Racks and bays from above, coloured by how full they are or how often they are picked.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One warehouse with fixed, numbered places, from about 30 bays, where people look for room or walk too far.
@@ -85,4 +85,5 @@ The same map in full width with six bays of 44 px or more across. The bay opens 
 - [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
 - [Barcode stocktake](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/count-with-a-scanner.md): Scan item after item along the shelf; only at the end you see which counts differ.
 - Alternative to [Which stock leaves first](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/which-stock-leaves-first.md): Choose a rule per product, such as first to expire, and see on real batches what the next order takes.
+- Alternative to [Planogram editor with shelf photo check](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/shelf-plan-and-check.md): Drag products at true size onto the shelf; a photo then lists only what is missing or misplaced.
 - Alternative to [Trailer yard map](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/yard-map.md) in Logistics and delivery pages: The yard from above: each place with its trailer, full or empty, and how long it has stood.

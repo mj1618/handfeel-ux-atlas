@@ -3,7 +3,7 @@
 
 Invite a person, both read what sharing means, they show an ID, and it is shared after your last yes.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Joint bank accounts, shared savings, and other things two people own with equal rights

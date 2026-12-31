@@ -75,5 +75,5 @@ Title, line, then the ways with the cost at the right. Total and button stay at 
 - [Choose one of a few amounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding/choose-an-offer.md): Three amounts side by side, each with its fee, share of sales and time to pay back.
 - [Get one invoice paid now](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding/get-one-invoice-paid-now.md): On the invoice: wait for the full sum, or get a little less today.
 - [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md): Know whether the money will last, and change course while there is time.
-- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, and choose who gets paid.
+- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, choose who gets paid, and repair what came back.
 - Alternative to [Draw on a line of credit](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-funding/draw-from-a-credit-line.md): A limit stays open. Take any part of it, see what a day costs, pay back, and draw again.

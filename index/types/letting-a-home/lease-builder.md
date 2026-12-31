@@ -3,7 +3,7 @@
 
 Fill in the terms on the left and watch the sentences of the lease change on the right.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agencies and landlords who write the same kind of lease many times.
@@ -82,4 +82,5 @@ Two pages, Terms and Lease, with a switch on top. Send stays at the bottom of bo
 - [Questionnaire with live document](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers/questionnaire-live-document.md) in Documents made from answers: Answer plain questions on the left and watch the contract write itself on the right.
 - [Contract editor with clause library](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts/built-from-clauses.md) in Contracts: Put a contract together from approved clauses, fill in the blanks and see what differs.
 - [Signers and signing order](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/signing-order.md) in Send for signature: List who approves, signs or gets a copy, in steps. Fields come afterwards.
+- Alternative to [Rent increase notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/raise-the-rent-by-the-rules.md) in Property: homes, rents and repairs: New rent on a line up to the legal limit, with homes nearby, the first day and the letter.
 - Alternative to [Tenant screening report](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home/check-a-tenant.md): Income, evictions, debts and score, each held against your own rule: pass, or look closer.

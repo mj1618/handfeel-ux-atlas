@@ -3,7 +3,7 @@
  "name": "Data cleaning and extraction",
  "section": "tables",
  "job": "Turn a messy table or a pile of documents into clean rows, and undo any change on the way.",
- "summary": "Steps you can undo, suggested fixes, odd values to check, merging spellings, columns from examples, document fields.",
+ "summary": "Steps you can undo, suggested fixes, odd values, merging spellings, values into groups, examples, document fields.",
  "usefulness": 26,
  "aka": [
   "data preparation",
@@ -26,7 +26,19 @@
   "odd values",
   "anomalies in a column",
   "unusual amounts",
-  "values out of range"
+  "values out of range",
+  "recode values",
+  "recode variable",
+  "recode into groups",
+  "regroup values",
+  "collapse categories",
+  "value mapping",
+  "bin a column",
+  "binning",
+  "create bins",
+  "cut numbers into groups",
+  "number ranges",
+  "age groups"
  ],
  "tags": [
   "table",
@@ -77,6 +89,11 @@
    "if": "Some amounts look wrong, but may be right",
    "use": "values-far-from-the-rest",
    "because": "Each stands beside the usual range of its own kind, and a person says keep, correct or leave out."
+  },
+  {
+   "if": "A column has too many different values to compare, or numbers should become ranges",
+   "use": "values-into-groups",
+   "because": "Cuts are pulled on the picture of the column, words are given a group, and the old column stays."
   }
  ],
  "compare": {
@@ -152,6 +169,14 @@
     "Yes, the kept limits stay",
     "Low",
     "Very good, one card each"
+   ],
+   "values-into-groups": [
+    "One column",
+    "Where to cut, what belongs together",
+    "Undo, the old column stays",
+    "Yes, new values stay empty",
+    "Low",
+    "Good, cuts pulled by finger"
    ]
   }
  },
@@ -260,6 +285,38 @@
    "url": "https://openrefine.org/docs/manual/facets",
    "publisher": "OpenRefine",
    "howUsed": "Numbers as a histogram with two handles, to look only at the highest or lowest values.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Create Bins from a Continuous Measure",
+   "url": "https://help.tableau.com/current/pro/desktop/en-us/calculations_bins.htm",
+   "publisher": "Tableau",
+   "howUsed": "Equal steps make a new field of ranges. Used for Equal steps in values-into-groups.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Group Your Data",
+   "url": "https://help.tableau.com/current/pro/desktop/en-us/sortgroup_groups_creating.htm",
+   "publisher": "Tableau",
+   "howUsed": "Words are collected into named groups, the rest can stay outside. Used for Drag into groups.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "SPSS Tutorials: Recoding Variables",
+   "url": "https://libguides.library.kent.edu/SPSS/RecodeVariables",
+   "publisher": "Kent State University Libraries",
+   "howUsed": "Old and new values in a table, saved into a different variable so the original stays.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Transforming and recoding variables in jamovi",
+   "url": "https://blog.jamovi.org/2018/10/23/transforming-variables.html",
+   "publisher": "jamovi",
+   "howUsed": "Ranges with a name each, beside the data.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -606,7 +663,12 @@
     "accounting",
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "data-cleaning/values-into-groups",
+     "as": "alternative"
+    }
+   ],
    "path": "web/tables/data-cleaning/values-far-from-the-rest.html",
    "preview": "web/tables/data-cleaning/previews/values-far-from-the-rest.jpg",
    "previewSize": [
@@ -735,6 +797,128 @@
    "previewPhone": "web/tables/data-cleaning/previews/suggested-fixes-phone.jpg"
   },
   {
+   "id": "values-into-groups",
+   "name": "Recode values and cut numbers into groups",
+   "usefulness": 26,
+   "idea": "Pull the cuts on a histogram, or give each word a group. The result becomes a new column.",
+   "bestFor": "Reports and surveys: sizes, age ranges, kinds of supplier, answers to be counted together.",
+   "avoidWhen": "The values are the same thing in different spellings. Then merge them.",
+   "tradeoffs": {
+    "gains": [
+     "You see how many rows fall into each group",
+     "The old column is never changed",
+     "The same page does numbers and words"
+    ],
+    "costs": [
+     "Groups hide the differences inside them",
+     "Cuts can be chosen to please"
+    ]
+   },
+   "seenIn": [
+    "Tableau",
+    "IBM SPSS Statistics",
+    "jamovi",
+    "JASP"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Column to group, a number or a text",
+     "Number: By hand, Equal steps or Equal counts, and how many groups",
+     "Histogram with a line per cut and its value on top",
+     "Per group: colour, name, from, to below, rows, remove",
+     "Text: Old and new, a table with a field per value. Or Drag into groups, with a box per group",
+     "First rows with the new column",
+     "Name of the new column, Add column"
+    ],
+    "flow": [
+     "Choose the column",
+     "Number: pull a cut or type it, name the groups",
+     "Text: type the new value, or put each value into a box",
+     "Look at the first rows, name the column and add it"
+    ],
+    "behaviour": [
+     "A value on a cut belongs to the group above it: from 200, to below 800",
+     "A cut cannot pass its neighbour",
+     "Pulling a cut sets the way to By hand",
+     "A new name typed in the table makes a new group",
+     "Values without a group stay empty in the new column, and their rows are counted",
+     "Removing a group gives its rows to the one beside it, with Undo"
+    ],
+    "states": [
+     "Default: a number, two cuts by hand",
+     "Equal steps",
+     "Equal counts",
+     "A text as old and new",
+     "Some values without a group",
+     "Text in boxes",
+     "A value chosen, waiting for its box"
+    ],
+    "keyboard": [
+     "Tab: cuts, then the groups",
+     "Left and right: move a cut by 10, with Shift by 100",
+     "Page Up and Page Down: by 100",
+     "Enter on a value, then on “Put it here”: move without dragging",
+     "Escape: let go of the value"
+    ],
+    "phone": "Cuts are pulled with a finger. A group has its name and its end on one line, the rows below. Values are pressed, then their box.",
+    "a11y": [
+     "Each cut is a slider that says its value and the rows on both sides",
+     "Every move by dragging also works by pressing",
+     "Empty rows are written as “empty”, not left blank"
+    ],
+    "copy": [
+     "“The column itself stays as it is.”",
+     "“3 groups in 412 rows. 37 rows stay empty”",
+     "“Its rows went to the group beside it”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Pull a cut and see the counts"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Drag values between boxes"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Group bills below 200 as small” repeats the count of rows, then asks"
+    }
+   ],
+   "alternatives": [
+    "data-cleaning/merge-similar-values",
+    "data-cleaning/values-far-from-the-rest"
+   ],
+   "states": [
+    "default",
+    "equal-steps",
+    "equal-numbers",
+    "old-and-new",
+    "some-without-a-group",
+    "drag-into-groups",
+    "value-chosen"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "analytics",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/tables/data-cleaning/values-into-groups.html",
+   "preview": "web/tables/data-cleaning/previews/values-into-groups.jpg",
+   "previewSize": [
+    1200,
+    900
+   ],
+   "previewPhone": "web/tables/data-cleaning/previews/values-into-groups-phone.jpg"
+  },
+  {
    "id": "merge-similar-values",
    "name": "Merge similar values",
    "usefulness": 25,
@@ -831,7 +1015,12 @@
     "analytics",
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "data-cleaning/values-into-groups",
+     "as": "alternative"
+    }
+   ],
    "path": "web/tables/data-cleaning/merge-similar-values.html",
    "preview": "web/tables/data-cleaning/previews/merge-similar-values.jpg",
    "previewSize": [

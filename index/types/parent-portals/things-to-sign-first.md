@@ -3,7 +3,7 @@
 
 One list of everything that waits for your answer, by deadline, with the slip beside it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trips, consent, swimming and photo rights, in schools that chase answers
@@ -82,3 +82,4 @@ The list fills the screen. Pressing one opens the slip with All at the top. Afte
 - [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md): Get a document signed by the right people, in the right order, and see where it is stuck.
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - Alternative to [School lunch by week, with balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/school-lunch-week.md): Pick a dish for each day and child. What breaks an allergy is locked; the balance says how long it lasts.
+- Alternative to [Reading log with a parent’s signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/reading-log-to-sign.md): The child writes what it read, a parent signs, the teacher sees who has gaps. One log, three views.

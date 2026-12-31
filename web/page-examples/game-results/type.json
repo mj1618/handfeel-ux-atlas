@@ -3,7 +3,7 @@
   "name": "Game scores and results",
   "section": "page-examples",
   "job": "See how you are doing in a game and what you have won, then play on or stop.",
-  "summary": "Score, combo, scoreboard, level complete, match result, game over, retry, revive, respawn, rewards.",
+  "summary": "Goal banner, score, combo, scoreboard, level complete, match result, game over, retry, revive, respawn, rewards.",
   "usefulness": 28,
   "aka": [
     "results screen",
@@ -49,7 +49,18 @@
     "down but not out",
     "bleed out timer",
     "knocked down",
-    "help a teammate up"
+    "help a teammate up",
+    "objective complete banner",
+    "objective completed",
+    "mission passed",
+    "quest complete",
+    "new objective",
+    "goal banner",
+    "item get message",
+    "new item",
+    "unlock notice in game",
+    "new feature unlocked",
+    "new ability"
   ],
   "tags": [
     "game",
@@ -57,7 +68,10 @@
     "stars",
     "rank",
     "trophy",
-    "controller"
+    "controller",
+    "goal",
+    "quest",
+    "banner"
   ],
   "decide": [
     {
@@ -114,6 +128,11 @@
       "if": "A fall should bring the team together instead of taking you out",
       "use": "a-friend-helps-you-up",
       "because": "You see who can come and how long you have, and can still give up."
+    },
+    {
+      "if": "One goal follows another without a stop",
+      "use": "goal-done-next-goal",
+      "because": "It says what is done and hands over what comes next, while the player keeps moving."
     }
   ],
   "compare": {
@@ -201,6 +220,13 @@
         "One, then a friend",
         "Who is near enough",
         "Two buttons at the thumb"
+      ],
+      "goal-done-next-goal": [
+        "What is done",
+        "No",
+        "None",
+        "No, but what is next",
+        "Band above the thumbs"
       ]
     }
   },
@@ -214,7 +240,9 @@
     "A short replay of the fall (kill cam) in place of the line that describes it",
     "Words for the length of a chain (Good, Great) beside the number",
     "Crawling a few metres while you are down",
-    "More columns on the scoreboard, or a mute button in each row while it is kept open"
+    "More columns on the scoreboard, or a mute button in each row while it is kept open",
+    "Name of the place you walk into, in the same band",
+    "A picture or voice of the figure who gives the next goal"
   ],
   "pitfalls": [
     "An advert or a shop between the end of a level and the next one",
@@ -229,7 +257,8 @@
     "A scoreboard that sorts itself anew while you read it",
     "Holding a key as the only way: offer press once",
     "A chain that ends without a word on why, or takes all its points away",
-    "Lying down for 30 seconds without a way to give up"
+    "Lying down for 30 seconds without a way to give up",
+    "The next goal stands only in the banner. Whoever looked away has to guess: keep it in a corner, and show it again on a key."
   ],
   "usedIn": [
     "game-screens",
@@ -387,9 +416,137 @@
       "howUsed": "A state between healthy and out: time to revive, health after it, what happens to the progress when the help stops. Basis for a-friend-helps-you-up.",
       "accessed": "2026-12-31",
       "verified": true
+    },
+    {
+      "title": "Using Tracker Devices in Fortnite Creative",
+      "url": "https://dev.epicgames.com/documentation/en-us/fortnite/using-tracker-devices-in-fortnite-creative",
+      "publisher": "Epic Games",
+      "howUsed": "Goals tracked on the screen, what shows when one is complete",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Using HUD Message Devices in Fortnite Creative",
+      "url": "https://dev.epicgames.com/documentation/en-us/fortnite/using-hud-message-devices-in-fortnite-creative",
+      "publisher": "Epic Games",
+      "howUsed": "Place and time of a message, one after the other",
+      "accessed": "2026-12-31",
+      "verified": true
     }
   ],
   "variants": [
+    {
+      "id": "goal-done-next-goal",
+      "name": "Goal done, next goal banner",
+      "usefulness": 29,
+      "idea": "Large across the middle while you play on: what is done, then the next goal, which moves to the corner.",
+      "origin": "sourced",
+      "width": "full",
+      "height": 760,
+      "apps": [
+        "any"
+      ],
+      "bestFor": "Games with goals inside a level or an open world, where one follows the other without a stop",
+      "avoidWhen": "Points or small prizes that come every few seconds: use a counter or a small message at the edge",
+      "tradeoffs": {
+        "gains": [
+          "Nobody misses that something was finished",
+          "The next goal is known at once, so nobody stands still",
+          "The goal stays in the corner for people who looked away"
+        ],
+        "costs": [
+          "Covers the upper middle for about three seconds",
+          "Too many banners and nobody reads them",
+          "Must wait while the player is in danger, which the game has to know"
+        ]
+      },
+      "seenIn": [
+        "Fortnite Creative (tracker and message devices)",
+        "Most adventure and open world games"
+      ],
+      "spec": {
+        "anatomy": [
+          "A band across the upper third of the picture, clear at both ends, the figure stays in view",
+          "Small line with a tick: “Goal done”",
+          "What was done, very large: “All keys found”",
+          "The next goal a moment later: “Next Go to the tower”",
+          "The list in the corner, where the old goal is ticked and crossed out, then replaced",
+          "The same band for something new, with its drawing and how to use it, and for a goal that changed"
+        ],
+        "flow": [
+          "Pick up the last key, still walking",
+          "See “All keys found” and the tick in the corner",
+          "One second later the next goal appears below",
+          "After about three seconds it flies into the corner and stays there",
+          "Press G at any time to see the goal large again"
+        ],
+        "behaviour": [
+          "The game never stops and no key is taken away",
+          "One banner at a time; the others wait their turn",
+          "In danger the corner changes at once and the large banner comes later",
+          "Something new stays until you have used it once, or seven seconds",
+          "Changed goals say why, without a tick",
+          "With reduced motion nothing flies: the corner simply changes"
+        ],
+        "states": [
+          "Goal done, next one shown (default)",
+          "Something new, with the key to try (?state=something-new)",
+          "The goal changes (?state=goal-changed)",
+          "A chapter is done (?state=chapter-done)",
+          "In danger: the banner waits (?state=waits-in-danger)"
+        ],
+        "keyboard": [
+          "Arrow keys or A and D: walk",
+          "Space or arrow up: jump, hold to glide once the umbrella is found",
+          "G: shows the goal again"
+        ],
+        "phone": "The band is full width with a plain ground, the corner list stays, thumbs on the walk and jump buttons do not cover either.",
+        "a11y": [
+          "The banner is announced once, with the goal that follows",
+          "The letters stand on a light ground that does not depend on the picture",
+          "Nothing blinks"
+        ],
+        "copy": [
+          "What you did, not what the system did: “All keys found”",
+          "The next goal starts with a verb: “Go to the tower”",
+          "No “Congratulations”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Full width band above the thumbs, goal in the corner"
+        },
+        {
+          "formFactor": "console",
+          "ref": "",
+          "how": "The same, 5 percent in from the edge, with a short buzz in the controller"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Larger letters, a second longer"
+        },
+        {
+          "formFactor": "vr headset",
+          "ref": "",
+          "how": "The banner floats two metres ahead and stays in place when the head turns"
+        }
+      ],
+      "alternatives": [
+        "game-results/achievement-toast",
+        "game-results/level-complete",
+        "game-screens/game-hud"
+      ],
+      "states": [
+        "default",
+        "something-new",
+        "goal-changed",
+        "chapter-done",
+        "waits-in-danger"
+      ]
+    },
     {
       "id": "level-complete",
       "name": "Level complete with stars",

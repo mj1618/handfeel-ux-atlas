@@ -3,7 +3,7 @@
 
 Choose a question, such as whether two groups differ. Mark the data and get a result table and a sentence.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Survey, test and quality data in a sheet, for people who know their question but not the name of the test

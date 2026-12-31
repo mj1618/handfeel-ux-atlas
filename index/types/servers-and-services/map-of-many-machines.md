@@ -3,7 +3,7 @@
 
 Every machine is a small cell, grouped by region or job and coloured by load. A hot group stands out.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with 100 to a few thousand machines, on a screen in the room or as the first look in an incident.

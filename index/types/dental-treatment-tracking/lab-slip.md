@@ -79,4 +79,4 @@ Eight teeth in a row, so four rows, each 44 px high. The slip and Send stand bel
 ## Also consider
 
 - [Lab case tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/dental-treatment-tracking/lab-case-tracker.md): Every crown at the lab with the day it is back beside the day of the visit. Late ones on top.
-- [Anatomical tooth chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-exams/anatomical-tooth-chart.md) in Physical exam, tooth, eye and injection charts: Teeth drawn with their roots. Press a tooth, then choose filling, crown, root canal or implant.
+- [Anatomical tooth chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-exams/anatomical-tooth-chart.md) in Physical exam, tooth, gum, eye and injection charts: Teeth drawn with their roots. Press a tooth, then choose filling, crown, root canal or implant.

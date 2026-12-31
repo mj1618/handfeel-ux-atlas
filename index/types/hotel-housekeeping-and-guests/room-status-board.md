@@ -3,7 +3,7 @@
 
 Every room as a tile on its floor, with its state in a word and when the next guests come.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reception and head housekeeper, all day, up to about 150 rooms
@@ -82,3 +82,4 @@ Four tiles in a row under the name of the floor. The figures scroll sideways. Th
 - [Housekeeping floor plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/housekeeping-floor-plan.md): The corridor as it is, with rooms on both sides and the cleaners at the door they work on.
 - [Rooms by floor](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-rates-and-rooms/rooms-by-floor.md) in Hotel room types, rates and channels: Every room number on its floor, coloured by type. Choose doors, then give them a type.
 - Alternative to [Express check-out by phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/check-out-by-phone.md): Read the bill, question a line, pay, get the invoice, and say when the room is empty.
+- Alternative to [Move a guest to another room](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/move-to-another-room.md): Drag a guest to another room on the chart. Before it is done you see price, keys and cleaning.

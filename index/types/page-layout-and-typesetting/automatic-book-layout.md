@@ -3,7 +3,7 @@
 
 Choose a book style and page size. The program sets every page, page numbers and contents.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Novels, handbooks, theses and course books: long text with chapters
@@ -76,3 +76,4 @@ One page at a time, the settings below, then the chapters.
 
 - [Page layout templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/ready-page-layouts.md): Small pictures of ready pages at the side. Press one, and your words and picture move into it.
 - [Header, footer and page numbers](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/header-and-page-numbers.md) in Page setup and print layout: Press the top or bottom of any page and type. It appears on every page, with the right number.
+- Alternative to [Parts of a book in order](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/parts-of-a-book-in-order.md): A list of every part, from cover to index, with what is missing and what each page becomes.

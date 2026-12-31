@@ -3,7 +3,7 @@
 
 Switch off stairs, long walks, tolls or ferries once. Every route follows, with the minutes it costs.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Transit and map apps, city and venue sites, and anybody with a pram, a wheelchair or heavy bags.
@@ -83,3 +83,4 @@ The ways come first, with “Change what I avoid” above them that goes to the 
 
 - [Route list with time bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/route-list-with-time-bars.md): Ways from A to B as coloured bars on one time axis. The first line says when to leave.
 - [Map with route alternatives](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/map-with-route-sheet.md): All ways drawn on the map with their minutes. Press a grey one to choose it.
+- Alternative to [Route for a tall or heavy truck](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners/route-for-a-tall-or-heavy-truck.md): Height, weight and length are limits: the route goes round low bridges and says which.

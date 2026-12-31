@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forklift screen, one drive at a time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .scr { min-height: calc(100vh - 66px); min-height: calc(100dvh - 66px); box-sizing: border-box; display: grid; grid-template-rows: auto minmax(300px, 1fr) auto auto; gap: 20px; padding: 20px 28px; } .scr > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; gap: 4px 28px; justify-content: space-between; align-items: center; font-size: 22px; line-height: 30px; min-height: 56px; } .top h1 { font-size: 26px; line-height: 34px; } .top .warn { color: var(--warn); font-weight: var(--fw-strong); } #undo { min-height: 56px; padding-inline: 24px; font-size: 20px; } .last { display: flex; align-items: center; gap: 12px; }
+  .go { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: 20px; } .go.is-drop { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
+  .pl { border-radius: 16px; border: 2px solid var(--line-press); padding: 24px 28px; display: grid; align-content: center; gap: 6px; min-width: 0; position: relative; } .pl h2 { font-size: 24px; line-height: 32px; font-weight: var(--fw-medium); } .pl .w { font-size: 56px; line-height: 1.05; font-weight: 700; letter-spacing: -.03em; overflow-wrap: anywhere; } .pl .s { font-size: 22px; line-height: 30px; }
+  .pl.is-now { background: var(--primary); color: var(--on-primary); border-color: var(--primary); } .pl.is-now h2 { font-size: 34px; line-height: 42px; } .pl.is-now .w { font-size: clamp(96px, 19vw, 260px); line-height: .95; } .pl.is-now .w.is-long { font-size: clamp(64px, 10vw, 140px); line-height: 1; } .pl.is-now .s { font-size: 34px; line-height: 42px; }
+  .pl.is-wrong { background: var(--bad); color: var(--surface); border-color: var(--bad); }
+  .lev { position: absolute; right: 28px; top: 28px; display: grid; gap: 6px; width: 92px; } .lev i { height: 34px; border: 3px solid currentColor; border-radius: 5px; } .lev i.on { background: currentColor; } .pl:not(.is-now) .lev { display: none; }
+  .load { display: flex; flex-wrap: wrap; gap: 4px 32px; align-items: baseline; font-size: 24px; line-height: 32px; } .load b { font-size: 34px; line-height: 42px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 16px; } .huge { min-height: 84px; padding: 12px 32px; font-size: 26px; line-height: 32px; border-radius: 14px; border-width: 2px; height: auto; white-space: normal; } .acts .huge { flex: 1 1 240px; }
+  .is-moving .acts, .is-moving .last { visibility: hidden; }
+  .tray { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 28px 16px; border-top: 1px dashed var(--line-press); font-size: var(--fs-13); color: var(--text-muted); }
+  .rest { place-content: center; justify-items: center; text-align: center; } .rest .w { font-size: clamp(48px, 8vw, 104px) !important; }
+  #why { max-width: 900px; width: calc(100% - 32px); } #why .ui-dialog__title, #type .ui-dialog__title { font-size: 28px; line-height: 36px; } .why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .why .huge { min-height: 112px; }
+  #type input { height: 84px; font-size: 40px; text-transform: uppercase; } #type .ui-btn { min-height: 72px; font-size: 24px; }
+  @media (max-width: 860px) { .scr { padding: 16px; gap: 14px; grid-template-rows: auto auto auto auto; align-content: start; min-height: 0; } .go, .go.is-drop { grid-template-columns: minmax(0, 1fr); gap: 12px; } .pl { padding: 14px 18px; } .pl.is-now { padding: 22px 18px; min-height: 250px; box-sizing: border-box; } .pl .w { font-size: 34px; } .pl.is-now .w { font-size: 118px; } .pl.is-now .w.is-long { font-size: 60px; } .pl.is-now h2, .pl.is-now .s { font-size: 24px; line-height: 32px; } .pl h2, .pl .s { font-size: 18px; line-height: 24px; } .lev { top: 18px; right: 18px; width: 60px; gap: 4px; } .lev i { height: 22px; } .top { font-size: 17px; line-height: 24px; } .top h1 { font-size: 22px; line-height: 30px; } .load { font-size: 18px; line-height: 26px; } .load b { font-size: 24px; line-height: 30px; width: 100%; } .acts { gap: 10px; } .acts .huge { flex: 1 1 130px; } .huge { min-height: 76px; font-size: 20px; line-height: 26px; padding: 10px 14px; } .why { gap: 10px; } .why .huge { min-height: 96px; } .tray { padding: 12px 16px 20px; } }
+</style>
+</head>
+<body>
+<main class="scr" id="scr"><header class="top"><h1 id="kind" tabindex="-1"></h1><span id="info"></span><div class="last" id="last"></div></header><div class="go" id="go" aria-live="assertive"></div><div class="load" id="load"></div><div class="acts" id="acts"><button class="ui-btn huge" id="cant">Cannot do it</button><button class="ui-btn huge" id="typ">Label does not scan</button></div></main>
+<section class="tray" id="tray" aria-label="Pretend scanner"></section>
+<dialog class="ui-dialog" id="why" aria-labelledby="wt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="wt"></h2></div><div class="ui-dialog__body"><div class="why" id="ws"></div></div><div class="ui-dialog__foot"><button class="ui-btn huge" data-ui-close autofocus>Go back</button></div></dialog>
+<dialog class="ui-dialog" id="type" aria-labelledby="tt"><form id="tf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="tt"></h2></div><div class="ui-dialog__body"><input class="ui-input" id="code" autocomplete="off" spellcheck="false" aria-labelledby="tt" autofocus></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Go back</button><button class="ui-btn ui-btn--primary">Check it</button></div></form></dialog>
+<script>
+// Pinecone Outdoor Toys, the warehouse of the map: racks 1 to 8, bays A to F, three levels. Monday 28 December, 10:20 am. A place is [name, small line, code].
+const $ = (id) => document.getElementById(id), E = ui.escape, S = ui.state, LV = ['Bottom', 'Middle', 'Top'];
+const rack = (c) => { const [bay, l] = c.split('-'), r = +bay[0]; return { big: bay, small: `${LV[l - 1]} level. Aisle ${Math.ceil(r / 2)}, ${r % 2 ? 'left' : 'right'} side`, code: c, level: +l, say: `${bay} ${LV[l - 1].toLowerCase()}` }; }, spot = (big, small, code) => ({ big, small, code, say: big });
+const DRIVES = [
+  { kind: 'Put away', from: spot('Goods in', 'Door 2', 'IN-2'), to: rack('6F-1'), alt: '8F-1', near: '6E-1', what: 'Paddling pool, 2 m', load: '10 boxes, 240 kg', pal: 'P 4471' },
+  { kind: 'Refill a pick place', from: rack('7E-3'), to: rack('2A-2'), alt: '2E-3', near: '3A-2', what: 'Bucket and spade, Yellow', load: '4 boxes, 62 kg', pal: 'P 3908' },
+  { kind: 'For an order, leaves 2:00 pm', from: rack('8C-1'), to: spot('Packing bench', 'Space 3', 'PB-3'), alt: '', near: '8B-1', what: 'Bubble refill, 1 litre', load: '8 boxes, 104 kg', pal: 'P 4102' },
+  { kind: 'Put away', from: spot('Goods in', 'Door 1', 'IN-1'), to: rack('3E-2'), alt: '3F-2', near: '4E-2', what: 'Volleyball', load: '15 boxes, 90 kg', pal: 'P 4475' },
+  { kind: 'Send to City shop', from: rack('4C-1'), to: spot('Goods out', 'Door 3', 'OUT-3'), alt: '', near: '5C-1', what: 'Trampoline, 3 m', load: '2 boxes, 170 kg', pal: 'P 3655' }].map((d) => ({ ...d }));
+let i = 0, stage = 'fetch', wrong = '', last = null, moving = false, offline = false; const norm = (s) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const lev = (p) => p.level ? `<div class="lev" aria-hidden="true">${[3, 2, 1].map((l) => `<i class="${l === p.level ? 'on' : ''}"></i>`).join('')}</div>` : '', panel = (p, title, now) => `<section class="pl ${now ? 'is-now' : ''}"><h2>${title}</h2><p class="w ${p.big.length > 3 ? 'is-long' : ''}">${p.big}</p><p class="s">${p.small}</p>${lev(p)}</section>`;
+function draw() {
+  const d = DRIVES[i], left = DRIVES.length - i - 1; document.body.classList.toggle('is-moving', moving); $('go').className = `go ${stage === 'drop' ? 'is-drop' : ''}`; $('load').hidden = $('acts').hidden = !d;
+  $('last').innerHTML = last ? `<span>${E(last.t)}</span><button class="ui-btn" id="undo">Undo</button>` : ''; $('info').className = offline ? 'warn' : ''; $('info').textContent = offline ? `No connection. ${d ? 'This drive and the next 2 are' : 'Finished drives are'} on the truck` : '';
+  if (!d) { $('kind').textContent = 'Truck 3'; $('go').style.gridTemplateColumns = 'minmax(0, 1fr)'; $('go').innerHTML = `<section class="pl rest"><p class="w">Nothing to drive</p><p class="s">The next drive appears here by itself.</p></section>`; $('tray').innerHTML = '<span>Demo:</span><button class="ui-btn ui-btn--sm" data-again>Send new drives</button>'; return; }
+  $('go').style.gridTemplateColumns = ''; $('kind').textContent = d.kind; if (!offline) $('info').textContent = left ? `${left} more after this` : 'Last one';
+  const fetch = stage === 'fetch', T = fetch ? d.from : d.to;
+  $('go').innerHTML = wrong ? `<section class="pl is-now is-wrong" style="grid-column:1/-1"><h2>${fetch ? 'Wrong pallet' : 'Wrong place'}: this is ${E(wrong)}. ${fetch ? 'Fetch' : 'Go to'}</h2><p class="w ${(fetch ? d.pal : T.big).length > 3 ? 'is-long' : ''}">${fetch ? d.pal : T.big}</p><p class="s">${fetch ? `${T.big}, ${T.small.toLowerCase()}` : T.small}</p>${fetch ? '' : lev(T)}</section>` : panel(d.from, fetch ? 'Fetch from' : 'Fetched from', fetch) + panel(d.to, fetch ? 'Then to' : 'Take it to', !fetch);
+  $('load').innerHTML = `<b>${E(d.what)}</b><span>${d.load}</span><span>Pallet ${d.pal}</span>`;
+  const near = fetch ? 'P 4480' : rack(d.near).say; $('tray').innerHTML = `<span>No scanner or truck in this demo:</span><button class="ui-btn ui-btn--sm" data-scan="${fetch ? d.pal : d.to.code}">Scan ${fetch ? `pallet ${d.pal}` : d.to.say}</button><button class="ui-btn ui-btn--sm" data-scan="${fetch ? 'P 4480' : d.near}">Scan ${near}, wrong</button><button class="ui-btn ui-btn--sm ui-btn--toggle" data-move aria-pressed="${moving}">Truck is moving</button><button class="ui-btn ui-btn--sm ui-btn--toggle" data-off aria-pressed="${offline}">No connection</button>`;
+}
+const snap = () => ({ i, stage, d: DRIVES.map((d) => ({ ...d })) }), next = (t, s) => { last = { t, s }; i++; stage = 'fetch'; wrong = ''; };
+function scan(raw) { const d = DRIVES[i], c = norm(raw); if (!d || !c) return; const want = stage === 'fetch' ? d.pal : d.to.code, s = snap();
+  if (c !== norm(want)) { const m = c.match(/^([1-8][A-F])([1-3])$/); wrong = m ? rack(`${m[1]}-${m[2]}`).say : raw.toUpperCase(); draw(); return; }
+  wrong = ''; if (stage === 'fetch') { stage = 'drop'; last = { t: `${d.pal} is on the fork`, s }; } else next(`${d.pal} put down at ${d.to.say}`, s); draw(); }
+// A scanner types very fast and ends with Enter. No field has to be chosen first.
+let buf = '', at = 0; document.addEventListener('keydown', (e) => { if (document.querySelector('dialog[open]') || e.metaKey || e.ctrlKey || e.altKey) return; const t = performance.now(); if (t - at > 1500) buf = ''; at = t; if (e.key === 'Enter' && buf.length > 2) { e.preventDefault(); scan(buf); buf = ''; } else if (/^[a-z0-9-]$/i.test(e.key)) buf += e.key; });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.scan) { const right = b === b.parentNode.querySelector('[data-scan]'); scan(b.dataset.scan); ($('tray').querySelectorAll('button')[right ? 0 : 1] || $('kind')).focus({ preventScroll: true }); }
+  if ('move' in b.dataset) { moving = !moving; draw(); $('tray').querySelector('[data-move]').focus(); } if ('off' in b.dataset) { offline = !offline; draw(); $('tray').querySelector('[data-off]').focus(); } if ('again' in b.dataset) { i = 0; stage = 'fetch'; last = null; draw(); $('kind').focus({ preventScroll: true }); }
+  if (b.id === 'undo') { const s = last.s; i = s.i; stage = s.stage; s.d.forEach((d, n) => { DRIVES[n] = d; }); last = null; wrong = ''; draw(); $('kind').focus({ preventScroll: true }); }
+  if (b.id === 'typ') { $('tt').textContent = `Type what is on the ${stage === 'fetch' ? 'pallet label' : 'shelf label'}`; $('code').value = ''; $('code').placeholder = stage === 'fetch' ? 'P 0000' : '1A-1'; ui.open('type', b); }
+  if (b.id === 'cant') why(b);
+  if (b.dataset.why !== undefined) { const d = DRIVES[i], s = snap(); ui.close('why'); if (stage === 'drop' && d.alt) { const old = d.to.say; d.to = rack(d.alt); d.alt = ''; wrong = ''; last = { t: `${old}: ${b.textContent.toLowerCase()}. New place`, s }; } else next(`${b.textContent}. The office was told`, s); draw(); ui.settle($('acts')); setTimeout(() => $('kind').focus({ preventScroll: true })); } });
+function why(by) { const f = stage === 'fetch'; $('wt').textContent = f ? 'What is wrong with the pallet?' : `What is wrong with ${DRIVES[i].to.big}?`; $('ws').innerHTML = (f ? ['Pallet is not there', 'Pallet is damaged', 'Too heavy', 'Way is blocked'] : ['Place is full', 'Place is damaged', 'It does not fit', 'Way is blocked']).map((t) => `<button class="ui-btn huge" data-why>${t}</button>`).join(''); ui.open('why', by); }
+$('tf').onsubmit = (e) => { e.preventDefault(); const v = $('code').value.trim(); if (!v) return $('code').focus(); ui.close('type'); scan(v); };
+if (['take-it-there', 'wrong-place', 'moving', 'new-place'].includes(S)) stage = 'drop'; if (S === 'take-it-there') last = { t: 'P 4471 is on the fork', s: { ...snap(), stage: 'fetch' } }; if (S === 'wrong-place') wrong = '6E bottom'; if (S === 'moving') moving = true; if (S === 'no-connection') offline = true; if (S === 'nothing-to-drive') i = DRIVES.length;
+if (S === 'new-place') { last = { t: '6F bottom: place is full. New place', s: snap() }; DRIVES[0].to = rack('8F-1'); DRIVES[0].alt = ''; } draw(); if (S === 'cannot') { stage = 'drop'; draw(); addEventListener('load', () => why($('cant'))); }
+</script>
+</body>
+</html>

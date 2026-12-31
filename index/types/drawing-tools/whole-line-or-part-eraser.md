@@ -3,7 +3,7 @@
 
 Touch a line and all of it goes, or rub out only what lies under the eraser.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every sheet people write or draw on: notes, sketches, whiteboards, marks on a photo.

@@ -73,7 +73,7 @@ Each patient is a block: name and fee, work and waiting time side by side, then 
 
 - phone: Blocks with Call and Book.
 - sms: A message with a link to book. See [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md): Tell someone about a thing again when they can act on it.
-- voice: The next patient with the number dialled. See [Call centre tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md): Take one call after another: lead callers to the right team, say when you are ready, get help, pass a call or a message on.
+- voice: The next patient with the number dialled. See [Call centre tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md): Take one call after another: decide whose phone rings, plan enough people, lead callers to the right team, get help, pass a call or a message on.
 
 ## Also consider
 

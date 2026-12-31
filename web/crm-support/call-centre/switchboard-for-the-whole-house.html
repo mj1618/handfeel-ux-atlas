@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reception switchboard console</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; }
+  main { display: grid; grid-template-columns: 340px minmax(0, 1fr); min-height: 100vh; } main > * { min-width: 0; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  /* left: who waits */
+  .wait { border-right: 1px solid var(--line); background: var(--bg); padding: 20px 16px 32px; display: grid; gap: 12px; align-content: start; } .wait header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 8px; } .wait header p { font-size: var(--fs-13); color: var(--text-muted); }
+  .q { display: grid; gap: 8px; } .c { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 10px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .c:hover { background: var(--wash-1); } .c:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .c b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .c time { font-variant-numeric: tabular-nums; font-weight: var(--fw-medium); } .c small { grid-column: 1 / -1; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; } .c.is-back { border-color: var(--warn); } .c.is-back small { color: var(--warn); font-weight: var(--fw-medium); }
+  .fold { display: none; }
+  /* right: the call in hand, and where it goes */
+  .work { padding: 20px 32px 40px; display: grid; gap: 20px; align-content: start; max-width: 900px; width: 100%; }
+  .now { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); min-height: 74px; } .now.is-live { border-color: var(--good); } .now > .ui-two { flex: 1 1 200px; min-width: 0; } .now .ui-two > span { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .now time { font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .to { display: grid; gap: 8px; } .hint { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-13); color: var(--text-muted); }
+  .dir { border-top: 1px solid var(--line); } .p { display: grid; grid-template-columns: 36px minmax(0, 1.2fr) minmax(0, 1fr) 132px; gap: 12px; align-items: center; min-height: 54px; padding: 6px 8px; border-bottom: 1px solid var(--line); cursor: pointer; } .p:hover { background: var(--wash-1); } .p.is-at { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); border-radius: var(--r-md); }
+  .p b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .p small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .p .ui-btn { justify-self: end; } .ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--r-md); background: var(--surface-2); }
+  .st { display: flex; align-items: center; gap: 8px; font-size: var(--fs-13); line-height: 18px; min-width: 0; } .st i { width: 10px; height: 10px; border-radius: 50%; flex: none; border: 2px solid var(--text-muted); } .st.is-free i { background: var(--good); border-color: var(--good); } .st.is-busy i { background: var(--text-muted); }
+  .way { display: grid; gap: 4px; } .way li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 44px; padding: 6px 12px; background: var(--surface-2); border-radius: var(--r-md); } .way span { flex: 1 1 220px; min-width: 0; }
+  @media (max-width: 860px) {
+    main { grid-template-columns: minmax(0, 1fr); min-height: 0; } .wait { border: 0; border-bottom: 1px solid var(--line); padding: 12px 16px; } .wait header { padding: 0; align-items: center; } .fold { display: inline-flex; } .wait.is-shut .c:not(.is-back) { display: none; }
+    .work { padding: 16px 16px 40px; gap: 16px; } .p { grid-template-columns: 36px minmax(0, 1fr) auto; padding: 8px 4px; } .p .st { grid-column: 2; grid-row: 2; } .p .ui-btn { grid-column: 3; grid-row: 1 / span 2; } .p { row-gap: 2px; } .p > :first-child { grid-row: 1 / span 2; } .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="wait" id="wait" aria-labelledby="wh"><header><h2 id="wh" tabindex="-1"></h2><p id="long"></p><button class="ui-btn ui-btn--sm fold" id="fold" aria-expanded="false" aria-controls="q">Show all</button></header><ul class="q" id="q"></ul></section>
+  <div class="work">
+    <h1 class="ui-sr">Reception, Corrigan Coffee Machines</h1>
+    <section class="now" id="now" aria-label="The call in hand"></section>
+    <section class="to"><h2><label for="find">Put through to</label></h2>
+      <div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" id="find" type="search" role="combobox" aria-expanded="true" aria-controls="dir" aria-autocomplete="list" autocomplete="off" placeholder="Two letters of a name, team or topic"></div>
+      <p class="hint"><span><kbd class="ui-kbd" data-ui-kbd="up"></kbd> <kbd class="ui-kbd" data-ui-kbd="down"></kbd> choose</span><span><kbd class="ui-kbd" data-ui-kbd="enter"></kbd> <span id="ent"></span></span><span><kbd class="ui-kbd" data-ui-kbd="alt+h"></kbd> hold</span></p></section>
+    <section class="ui-stack ui-stack--sm" id="ways" aria-labelledby="yh" hidden><h2 id="yh">On the way</h2><ul class="way" id="way"></ul></section>
+    <section class="dir" id="dir" role="listbox" aria-label="People and teams"></section>
+  </div>
+</main>
+<script>
+/* Reception of the coffee machine service from the other options. Monday 28 December 2026, 2:40 pm. */
+const $ = (id) => document.getElementById(id), E = ui.escape, S0 = ui.state;
+/* name, kind, what they do, state, words that find them, colour, their pronoun */
+const DIR = [
+  { n: 'Repairs', k: 'team', d: '4 people', s: 'free', t: '2 free', w: 'service broken leak machine' }, { n: 'Kofi Asante', k: 'one', d: 'Repairs, ext. 114', s: 'free', t: 'Free', w: 'leak machine', c: 1 }, { n: 'Leo Marchetti', k: 'one', d: 'Repairs team leader, ext. 110', s: 'free', t: 'Free', w: 'complaint manager', c: 2 },
+  { n: 'Accounts', k: 'team', d: '2 people', s: 'busy', t: 'All on calls', w: 'invoice bill refund money' }, { n: 'Priya Raghunathan', k: 'one', d: 'Accounts, ext. 121', s: 'busy', t: 'On a call, 4 min', w: 'invoice bill refund', c: 5 }, { n: 'Tomas Reyes', k: 'one', d: 'Accounts, ext. 122', s: 'free', t: 'Free', w: 'invoice bill refund', c: 3 },
+  { n: 'Orders', k: 'team', d: '3 people', s: 'free', t: '1 free', w: 'sales buy beans delivery' }, { n: 'Rebecca Stone', k: 'one', d: 'Orders, ext. 131', s: 'free', t: 'Free', w: 'sales buy beans', c: 6 }, { n: 'Alexandra Papadopoulos-Whitmore', k: 'one', d: 'Orders, ext. 132', s: 'away', t: 'Lunch until 2:55 pm', w: 'sales buy', c: 4 },
+  { n: 'Marguerite Corrigan', k: 'one', d: 'Managing director, ext. 100', s: 'away', t: 'In a meeting until 4 pm', w: 'boss owner manager', c: 2 }, { n: 'Warehouse', k: 'team', d: '2 people', s: 'free', t: '2 free', w: 'stock parcel delivery pick up' }];
+const CALLS = [{ n: 'Hanna Lindqvist', a: 'Leaking espresso machine', s: 74, back: 'Leo Marchetti' }, { n: 'Mei Tanaka', a: 'Invoice sent twice', s: 96 }, { n: '0491 570 158', a: 'Not in the customer list', s: 41 }, { n: 'Swift Parcel couriers', a: 'Pick-up at the warehouse', s: 12 }];
+const MORE = ['Bellbird Primary School', 'Okafor and Daughters', '0491 570 110', 'Norwood Theatre', 'Quayside Markets', 'Tidewater Hotels', '0491 570 313', 'Marlow and Finch Lawyers'];
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, first = (n) => /^\d/.test(n) ? 'The caller' : n.split(' ')[0];
+let id = 0, wait, call, way = [], hits = [], at = 0;
+const mk = (c) => ({ held: 0, ...c, id: ++id }), sort = () => wait.sort((a, b) => !!b.back - !!a.back || !!a.held - !!b.held || b.s - a.s);
+const VERB = { free: 'Put through', busy: 'Let them wait', away: 'Voicemail' };
+/* text that ticks is changed in place, so focus and presses are never lost */
+function drawWait() { sort(); const n = wait.length; $('wh').textContent = n ? `${n} waiting` : 'Nobody is waiting'; $('fold').hidden = !wait.some((c) => !c.back);
+  const had = document.activeElement?.closest?.('.c')?.dataset.c; $('q').innerHTML = wait.map((c) => `<li><button class="c${c.back ? ' is-back' : ''}" data-c="${c.id}"><b>${E(c.n)}</b><time data-s="${c.id}">${clock(c.s)}</time><small>${c.back ? `Back: ${E(c.back)} did not answer` : c.held ? `On hold. ${E(c.a)}` : E(c.a)}</small></button></li>`).join(''); if (had) (document.querySelector(`[data-c="${had}"]`) || $('find')).focus(); times(); }
+function times() { let max = 0; wait.forEach((c) => { max = Math.max(max, c.s); const t = document.querySelector(`[data-s="${c.id}"]`); if (t) t.textContent = clock(c.s); }); $('long').textContent = wait.length ? `Longest ${clock(max)}` : ''; if (call && $('ct')) $('ct').textContent = clock(call.t); way.forEach((w) => { const t = document.querySelector(`[data-w="${w.id}"]`); if (t) t.textContent = words(w); }); }
+function drawNow() { const el = $('now'); el.classList.toggle('is-live', !!call);
+  el.innerHTML = call ? `<span class="ui-two ui-two--wrap"><span>${E(call.n)}</span><small>${E(call.a)}</small></span><time id="ct">${clock(call.t)}</time><button class="ui-btn" data-do="hold">${ui.icon('pause')}Hold</button><button class="ui-btn" data-do="end">Hang up</button>` : wait.length ? `<span class="ui-two ui-two--wrap"><span>You are free</span><small>Next: ${E(wait[0].n)}</small></span><button class="ui-btn ui-btn--primary" data-do="next">${ui.icon('phone')}Answer</button>` : '<span class="ui-two ui-two--wrap"><span>You are free</span><small>The next call shows up here</small></span>';
+  drawDir(); }
+function drawDir() { const q = $('find').value.trim(), rank = { free: 0, busy: 1, away: 2 };
+  const starts = (t) => q.toLowerCase().split(/\s+/).every((w) => t.toLowerCase().split(/[\s,.-]+/).some((x) => x.startsWith(w)));
+  hits = q ? DIR.filter((p) => starts(`${p.n} ${p.d} ${p.w}`)).sort((a, b) => starts(b.n) - starts(a.n) || rank[a.s] - rank[b.s]) : DIR; if (at >= hits.length) at = 0;
+  $('dir').innerHTML = hits.length ? hits.map((p, i) => `<div class="p${q && i === at ? ' is-at' : ''}" role="option" id="p${i}" aria-selected="${!!q && i === at}" data-p="${i}"><span class="${p.k === 'one' ? `ui-avatar ui-avatar--${p.c}` : 'ico'}" aria-hidden="true">${p.k === 'one' ? p.n.split(' ').map((w) => w[0]).slice(0, 2).join('') : ui.icon('users')}</span><span><b>${ui.mark(p.n, q)}</b><small>${E(p.d)}</small></span><span class="st is-${p.s}"><i></i><span>${E(p.t)}</span></span>${call ? `<button class="ui-btn ui-btn--sm" tabindex="-1" aria-label="${VERB[p.s]}, ${E(p.n)}">${VERB[p.s]}</button>` : ''}</div>`).join('') : `<div class="ui-empty"><p>Nobody found for “${E(q)}”. Try a team or what the call is about.</p></div>`;
+  if (q && hits.length) $('find').setAttribute('aria-activedescendant', `p${at}`); else $('find').removeAttribute('aria-activedescendant');
+  $('ent').textContent = q && hits[at] && call ? `${{ free: 'puts through to', busy: 'lets the caller wait for', away: 'sends to the voicemail of' }[hits[at].s]} ${hits[at].n}` : call ? 'puts the call through' : wait.length ? 'answers the next call' : 'answers a call when one comes'; }
+const words = (w) => w.done ? `${w.c.n} is with ${w.p.n}` : w.p.s === 'busy' ? `${w.c.n} waits for ${w.p.n}, ${clock(w.t)}` : `${w.c.n}: ringing at ${w.p.n}, ${w.t} of 20 seconds`;
+function drawWay() { $('ways').hidden = !way.length; $('way').innerHTML = way.map((w) => `<li><span data-w="${w.id}">${E(words(w))}</span>${w.done ? ui.icon('check') : `<button class="ui-btn ui-btn--sm" data-take="${w.id}">Take back</button>`}</li>`).join(''); }
+const all = () => { drawWait(); drawNow(); drawWay(); };
+function answer(c) { if (call) hold(true); wait = wait.filter((x) => x !== c); call = { ...c, t: 0, back: '', held: 0 }; $('find').value = ''; at = 0; all(); $('find').focus(); ui.say(`You are talking to ${c.n}`); }
+function hold(quiet) { if (!call) return; wait.push(mk({ n: call.n, a: call.a, s: 0, held: 1 })); call = null; if (!quiet) { all(); $('find').focus(); } }
+function put(p) { if (!call) return; const c = call; call = null; $('find').value = ''; at = 0;
+  if (p.s === 'away') ui.toast(`${c.n} is leaving a message for ${p.n}`, { action: 'Take back', onAction() { if (call) hold(true); call = c; all(); } }); else way.unshift({ id: ++id, p, c, t: 0 });
+  all(); $('find').focus(); ui.say(p.s === 'free' ? `Ringing at ${p.n}` : ''); }
+$('q').onclick = (e) => { const b = e.target.closest('.c'); if (b) answer(wait.find((c) => c.id === +b.dataset.c)); };
+$('now').onclick = (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'hold') hold(); if (d === 'next') answer(wait[0]); if (d === 'end') { const c = call; call = null; all(); $('find').focus(); ui.toast(`Call with ${c.n} ended`); } if (d) ui.settle($('now')); };
+$('dir').onclick = (e) => { const r = e.target.closest('.p'); if (!r) return; if (e.target.closest('button')) put(hits[+r.dataset.p]); else { $('find').value = hits[+r.dataset.p].n; at = 0; drawDir(); $('find').focus(); } };
+$('way').onclick = (e) => { const b = e.target.closest('[data-take]'); if (!b) return; const w = way.find((x) => x.id === +b.dataset.take); way = way.filter((x) => x !== w); if (call) hold(true); call = w.c; all(); $('find').focus(); };
+$('find').oninput = () => { at = 0; drawDir(); };
+$('find').onkeydown = (e) => { if (/^Arrow(Up|Down)$/.test(e.key) && hits.length) { e.preventDefault(); if (!$('find').value.trim()) return; at = (at + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; drawDir(); $(`p${at}`).scrollIntoView({ block: 'nearest' }); }
+  if (e.key === 'Enter' && !e.repeat) { e.preventDefault(); if (call && $('find').value.trim() && hits[at]) put(hits[at]); else if (!call && wait.length) answer(wait[0]); } if (e.key === 'Escape') { $('find').value = ''; at = 0; drawDir(); } };
+document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'alt+h') || (e.altKey && e.code === 'KeyH')) { e.preventDefault(); hold(); } });
+$('fold').onclick = () => { const shut = $('wait').classList.toggle('is-shut'); $('fold').setAttribute('aria-expanded', !shut); $('fold').textContent = shut ? 'Show all' : 'Show fewer'; };
+/* one second */
+setInterval(() => { if (window.hf?.paused) return; wait.forEach((c) => c.s++); if (call) call.t++; let changed = 0;
+  way.forEach((w) => { w.t++; if (w.done) { if (w.t > 5) { w.gone = changed = 1; } } else if (w.p.s === 'busy' ? w.t >= 25 : w.p.n !== 'Leo Marchetti' && w.t >= 6) { w.done = 1; w.t = 0; changed = 1; ui.say(words(w)); } else if (w.t >= 20) { w.gone = changed = 1; wait.push(mk({ n: w.c.n, a: w.c.a, s: 20, back: w.p.n })); ui.say(`${w.c.n} is back. ${w.p.n} did not answer`); } });
+  if (changed) { way = way.filter((w) => !w.gone); drawWait(); drawWay(); if (!call) drawNow(); } times(); }, 1000);
+/* states */
+wait = CALLS.map(mk); call = { ...wait[1], t: 18 }; wait.splice(1, 1); $('wait').classList.add('is-shut');
+if (S0 === 'typing') $('find').value = 're'; if (S0 === 'busy-colleague') $('find').value = 'priya'; if (S0 === 'between-calls') { wait.push(mk(CALLS[1])); call = null; } if (S0 === 'nobody-waiting') { wait = []; call = null; }
+if (S0 === 'many-waiting') { wait.push(...MORE.map((n, i) => mk({ n, a: ['Wants to know opening hours', 'Asks for Kofi', 'Not in the customer list'][i % 3], s: 150 - i * 13 }))); $('wait').classList.remove('is-shut'); $('fold').textContent = 'Show fewer'; $('fold').setAttribute('aria-expanded', 'true'); }
+if (S0 === 'on-the-way') { way = [{ id: ++id, p: DIR[2], c: call, t: 8 }]; call = null; }
+all();
+</script>
+</body>
+</html>

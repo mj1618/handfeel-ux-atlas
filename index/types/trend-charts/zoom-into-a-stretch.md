@@ -3,7 +3,7 @@
 
 A slim chart of all the data below; drag its handles, or drag on the chart, to zoom in.
 
-One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. 
 
 - Best for: Years of daily data, or anything finer: sales, energy, prices, traffic, measurements.

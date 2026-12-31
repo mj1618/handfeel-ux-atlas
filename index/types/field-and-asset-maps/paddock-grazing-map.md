@@ -78,3 +78,4 @@ Drag with a finger, or press the mob and use the list under the map, which start
 
 - [Farm map](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-and-asset-maps/farm-map.md): Fields drawn over a satellite picture, coloured by crop or by the next job.
 - [Territory map: assign areas to people](https://mj1618.github.io/handfeel-ux-atlas/index/types/territory-maps/assign-areas-to-people.md) in Territory and region maps: Choose a person, then press or drag across areas to give them. Bars show who has how much.
+- Alternative to [Farm animal record](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/farm-animal.md) in Pet profiles and vet records: The ear tag finds the animal. First comes whether its milk and meat may be sold, then weight, health and family.

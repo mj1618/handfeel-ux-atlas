@@ -83,4 +83,4 @@ A card for each person with Call at the right, last met and watch until side by 
 
 - [Recall list](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/due-but-not-booked.md): Who is due for a check and has no visit: call, text or book in the row. Whoever books leaves the list.
 - [Care manager caseload](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/caseload-by-next-call.md): Your own patients at home, by risk and next call. Log the call in the row.
-- [Call centre tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md): Take one call after another: lead callers to the right team, say when you are ready, get help, pass a call or a message on.
+- [Call centre tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md): Take one call after another: decide whose phone rings, plan enough people, lead callers to the right team, get help, pass a call or a message on.

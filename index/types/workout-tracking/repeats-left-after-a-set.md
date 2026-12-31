@@ -3,7 +3,7 @@
 
 After every set: how many more could you have done? The answer sets the weight of the next set.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Strength training with a plan that names an effort, and people who do not know their best weight.
@@ -85,3 +85,5 @@ One column. The answers are 62 px high and fill the screen, the sets stand under
 - [Rate the effort, then the summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/rate-effort-first.md): “How hard was it?” with five answers comes first. Then what went well and what is next.
 - [Workout log with a table per exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/workout-log.md) in Habit and fitness trackers: Each set has weight and repeats from last time filled in; tick it when done.
 - [Workout with one exercise at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/one-exercise-at-a-time.md) in Habit and fitness trackers: The current set fills the screen; one big button, then the rest counts down.
+- Alternative to [Make this workout easier or harder](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/all-targets-up-or-down.md): Plus and minus move every target still to come by a percent. The new figures show at once.
+- Alternative to [Repeats and laps counted by movement](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/counts-by-your-movement.md): It counts every repeat or pool length while you move and says it aloud. You correct the count before it is saved.

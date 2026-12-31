@@ -3,7 +3,7 @@
 
 A list of know-how documents, each with a switch. The AI opens the right one and says so.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants that do whole jobs again and again: letters, monthly checks, reports, answers.

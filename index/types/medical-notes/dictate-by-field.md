@@ -75,7 +75,7 @@ The same page. The round button is at the bottom, under the thumb; the listening
 - phone: The phone as microphone for the computer on the ward.
 - watch: Raise and dictate one line into the plan.
 - voice: The whole note without a screen: it asks part by part.
-- Equivalent to [Finding chips: yes or no](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-exams/finding-chips.md) in Physical exam, tooth, eye and injection charts: Press a symptom once for yes, twice for no. The sentences for the note write themselves.
+- Equivalent to [Finding chips: yes or no](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-exams/finding-chips.md) in Physical exam, tooth, gum, eye and injection charts: Press a symptom once for yes, twice for no. The sentences for the note write themselves.
 
 ## Also consider
 

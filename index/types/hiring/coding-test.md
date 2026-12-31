@@ -3,7 +3,7 @@
 
 Task on the left, code on the right. Run the tests as often as you like before time is up.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hiring.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Jobs where the work itself can be tried out in under an hour: developers, analysts, support engineers.

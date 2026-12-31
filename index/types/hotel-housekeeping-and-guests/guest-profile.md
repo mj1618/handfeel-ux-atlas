@@ -3,7 +3,7 @@
 
 Flags on top, then what to prepare for this stay, taken from what the guest liked before.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hotels with guests who come back
@@ -82,3 +82,4 @@ One column: name, flags, things to prepare, likes, stays as short cards, contact
 - [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md): Show one customer, order or case, and what to do next.
 - [Door list by name](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/door-list-by-name.md) in Checking guests in: Type three letters of a name, press Check in. A counter says how many of all are here.
+- Alternative to [Room that fits the guest’s wishes](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/room-that-fits-the-wishes.md): Free rooms for each guest who arrives, best first, with every wish kept or missed in words.

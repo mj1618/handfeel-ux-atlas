@@ -3,7 +3,7 @@
 
 Write the steps as text; the drawing and the check beside it follow as you type.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/build-pipelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/build-pipelines.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Developers who keep the pipeline in the repository and review its changes.
@@ -82,3 +82,4 @@ Text and drawing take turns with a switch above them; the drawing runs from top 
 - [Code, query and formula editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors.md): Let people write code, a database query, a formula or a pattern inside your product, and see what is wrong before it runs.
 - [Pipeline graph](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking/pipeline-graph.md) in Error pages and deployments: Steps from build to live as boxes joined by lines. The one that failed is red and open.
 - [Code hints and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-hints-and-errors.md): See what is wrong in your code, and what could come next, while you type.
+- Alternative to [Same job on every version and system (job matrix)](https://mj1618.github.io/handfeel-ux-atlas/index/types/build-pipelines/same-job-on-every-version.md): A grid of versions by systems shows whether one version, one system or everything fails.

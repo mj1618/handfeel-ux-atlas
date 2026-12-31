@@ -75,4 +75,4 @@ Bills become cards with number and date on the second line. The print button sta
 
 - [Cheque writer: type on the cheque](https://mj1618.github.io/handfeel-ux-atlas/index/types/cheques/cheque-writer.md): Fill in a cheque that looks like the paper one; words, stub and number write themselves.
 - [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md): Get bills and receipts into the books, checked, approved and paid, with little typing.
-- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, and choose who gets paid.
+- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, choose who gets paid, and repair what came back.

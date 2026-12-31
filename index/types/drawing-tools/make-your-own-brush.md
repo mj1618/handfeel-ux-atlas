@@ -3,7 +3,7 @@
 
 Set shape, spacing, texture and pressure, and see the strokes on a pad beside it change at once.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Painting and illustration programs whose people spend hours with their brushes.

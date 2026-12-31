@@ -3,7 +3,7 @@
 
 Type your address to see your zone, send two papers, pay, then add visitors by plate and day.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Towns, housing companies, universities and firms with their own streets or car parks.
@@ -87,3 +87,4 @@ One column, map above the zone. The two buttons of a step are full width. The vi
 - [Eligibility checker](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
 - [My number plates](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/my-number-plates.md): The cars of a household in a list; one is used for parking, and paying for the wrong one is caught.
 - [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
+- Alternative to [Tolls and fines by number plate](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/tolls-and-fines-by-plate.md): All tolls and fines of your cars in one list. Pay them, or say it was not your car.

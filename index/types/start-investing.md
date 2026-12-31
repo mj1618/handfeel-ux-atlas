@@ -4,7 +4,7 @@
 Find an investment mix that suits your knowledge and nerves, decide how much goes in, and bring over what you have elsewhere.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: risk profile questionnaire, investor profile, risk profile dial, robo-adviser setup, risk tolerance, suitability, appropriateness test, risk disclosure, account transfer in, ACATS transfer, broker transfer, pension transfer, portfolio picker, workplace pension, pension contribution, employer match, employer contribution, 401(k) contribution, superannuation contribution, provident fund, benefits and pension, salary sacrifice.
+9 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: risk profile questionnaire, investor profile, risk profile dial, robo-adviser setup, risk tolerance, suitability, appropriateness test, risk disclosure, account transfer in, ACATS transfer, broker transfer, pension transfer, portfolio picker, workplace pension, pension contribution, employer match, employer contribution, 401(k) contribution, superannuation contribution, provident fund, benefits and pension, salary sacrifice, investment risk warning, CFD risk warning, capital at risk, capital at risk notice, retail loss percentage, percent of accounts lose money, risk summary, risk warning banner, financial promotion notice.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the product is complex: options, leverage, contracts for difference: **Knowledge check before a risky product** (`knowledge-check`). Questions with a right answer show whether they know what can happen.
 - If a chosen product clashes with what the person told you: **Warning that an investment does not suit you** (`not-suitable-warning`). It stops the purchase, says why in their own answers and gives them a day.
 - If a pension comes out of the pay and the employer adds to it: **Workplace pension: your share and your employer’s** (`workplace-pension-share`). One percentage shows at once what the employer adds and what is missing in the account.
+- If the law, or your conscience, wants a warning wherever a risky product is shown: **Investment risk warning in fixed words** (`share-of-people-who-lose`). One fixed sentence with a counted figure, on page, app and advert.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Risk level scale, 1 to 7 | What if I dare more? | Presses a number from 1 to 7 | Seconds | Chasing the gain |
 | Transfer from another provider: all or part | How do I bring mine here? | Provider, number, what moves | 3 minutes | Selling what cannot move |
 | Transfer tracker, day by day | Where is my money now? | Nothing, or signs | Weeks, checked in seconds | Dates that slip silently |
+| Investment risk warning in fixed words | How many lose with this? | Nothing, or reads two minutes | Always there | Seen so often that nobody reads |
 | Knowledge check before a risky product | Do I understand this? | Answers four test questions | 3 minutes | Guessing until it passes |
 | Warning that an investment does not suit you | Should I really buy this? | Stops, or waits a day | Seconds, or a day | Clicked away without reading |
 
@@ -63,12 +65,17 @@ Find the old provider, give the account number, then move everything or tick wha
 The day it arrives, a bar with one cell per day, who has it now and what is already here. Best for: Transfers of shares, funds or pensions that take weeks. Avoid when: It arrives within a day or two: one message is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing/transfer-tracker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/start-investing/previews/transfer-tracker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/start-investing/previews/transfer-tracker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/start-investing/transfer-tracker.html)
 
-### 7. Knowledge check before a risky product (`knowledge-check`)
+### 7. Investment risk warning in fixed words (`share-of-people-who-lose`)
+
+A framed sentence says what share of customers lose money, and stays on top of page and app. Best for: Every page, screen and advert for a risky product: CFDs, crypto, unlisted shares, lending between people. Avoid when: The product is a savings account or a broad fund: a warning everywhere takes the meaning from this one.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing/share-of-people-who-lose.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/start-investing/previews/share-of-people-who-lose.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/start-investing/previews/share-of-people-who-lose-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/start-investing/share-of-people-who-lose.html)
+
+### 8. Knowledge check before a risky product (`knowledge-check`)
 
 Four questions with right answers and your past trades decide if the product opens for you. Best for: Leveraged funds, options, contracts for difference, crypto, wherever a check is required. Avoid when: Ordinary funds and savings: it only gets in the way there.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing/knowledge-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/start-investing/previews/knowledge-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/start-investing/previews/knowledge-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/start-investing/knowledge-check.html)
 
-### 8. Warning that an investment does not suit you (`not-suitable-warning`)
+### 9. Warning that an investment does not suit you (`not-suitable-warning`)
 
 A page that stops the purchase, sets your answers against the fund and makes you wait a day. Best for: Buying a product that clashes with the risk profile or a failed knowledge check. Avoid when: The product suits, or is only a little riskier: a line beside the button is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing/not-suitable-warning.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/start-investing/previews/not-suitable-warning.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/start-investing/previews/not-suitable-warning-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/start-investing/not-suitable-warning.html)
@@ -86,9 +93,12 @@ A page that stops the purchase, sets your answers against the fund and makes you
 - A date that passes without a word. Say that it is late, and since when.
 - Showing only the percent. People want to know what is missing on pay day.
 - Not saying what the employer would still add. It is the best return in the whole product.
+- A risk warning in grey small print, or one that can be closed
+- Making up friendlier words where the words are fixed
+- A figure from two years ago
 
 ## Often used with it
 
-[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Payday setup and automatic money rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup.md), [Buy, sell and swap: trading orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders.md), [Regular investing and pension saving](https://mj1618.github.io/handfeel-ux-atlas/index/types/regular-investing.md), [Stock screeners and company figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-screeners.md)
+[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Payday setup and automatic money rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Buy, sell and swap: trading orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders.md), [Regular investing and pension saving](https://mj1618.github.io/handfeel-ux-atlas/index/types/regular-investing.md), [Stock screeners and company figures](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-screeners.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=start-investing. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.json

@@ -77,5 +77,5 @@ Each row: date, account and how often under each other, the amount at the right.
 ## Also consider
 
 - [Split pay between accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup/split-pay-between-accounts.md): A row per account in dollars or percent. The last account gets the rest.
-- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, and choose who gets paid.
+- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, choose who gets paid, and repair what came back.
 - [Upcoming payments list](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/upcoming-payments-list.md) in Scheduled payments and direct debits: Payments by date, with the day your money runs short marked. Press one to skip, move or stop it.

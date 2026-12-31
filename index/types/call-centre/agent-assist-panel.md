@@ -3,7 +3,7 @@
 
 While the customer talks, one answer at a time appears with its source.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support with many products and rules, when calls are turned into text and articles are kept up to date.
@@ -82,4 +82,5 @@ One column: the hint on top, search and earlier hints below, what is said at the
 - [Customer context panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles/customer-context-panel.md) in Customer profiles and duplicates: A narrow panel beside the message shows who is writing and what is open.
 - [Guided call script](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/guided-call-script.md): One sentence to say and buttons for the answer, which decide what comes next.
 - Alternative to [Call quality scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/score-a-call.md): A team leader listens, marks set questions at the moment they happened, and the agent can answer.
+- Alternative to [Listen, whisper or join a live call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/listen-whisper-or-join.md): Live calls with the difficult ones on top. Listen, whisper to the agent, join or take over.
 - Alternative to [Voice hand over to a person](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-menus/voice-hand-over-to-a-person.md) in Phone menus and getting through to a person: The bot says who it passes you to and what it told them; that person sees it before saying hello.

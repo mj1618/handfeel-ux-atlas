@@ -3,7 +3,7 @@
 
 Three groups: what you set up, what companies take, what your card pays. Each says what you can do.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Settings and tidying up: ending contracts, changing the rent, finding old subscriptions

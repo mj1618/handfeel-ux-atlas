@@ -3,7 +3,7 @@
 
 A plan of the show; press a room to read its text and see its works, then go on.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Museum shows, artist portfolios, a history told in chapters

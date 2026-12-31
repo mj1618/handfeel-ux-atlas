@@ -3,7 +3,7 @@
 
 Several people put their points in one pot, and the owner says who may use them.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Families and friends who earn a little each, and rewards that one person seldom reaches.
@@ -80,3 +80,4 @@ Each person takes two lines, with the two choices below the name. Send points is
 - [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-balance.md): Your points on top, the next reward and how far it is, then the rewards you can take today.
 - [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md): See who has access, let people in, and take access away cleanly.
 - [Open restaurant bills](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills.md): Find the bill of a table, move or join it, take something off, and get it paid at the table.
+- Alternative to [Buy points or give them away](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/buy-or-give-points.md): Pay for the few points missing for a reward, or send some to a person with a message.

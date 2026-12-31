@@ -3,7 +3,7 @@
 
 Height is the place, so you see who overtook whom; switch to ribbons as wide as the amounts.
 
-One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Best sellers, leagues, search positions, regions or teams: 5 to 15 things over 4 to 12 periods
@@ -87,3 +87,4 @@ Names stay at the right with 44 px targets. Places are written only in the first
 - [Line chart with one line highlighted by search](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/find-one-line-among-many.md): All lines are grey. Type a name and its line lights up, with the rest still there to compare.
 - Alternative to [League table with zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/league-table.md) in Lists and feeds: Teams by points with their last five results; thick lines mark who goes up or down.
 - Alternative to [Sankey diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/relationship-charts/sankey-diagram.md) in Radar, Sankey, Venn, diverging, state and process charts: Bands as wide as their amounts run from start to end; press a name to follow it.
+- Alternative to [Streamgraph](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/bands-around-a-middle-line.md): Many bands flow around a middle line: thick means much. Press one to see it on a straight line.

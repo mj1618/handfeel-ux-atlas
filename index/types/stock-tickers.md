@@ -4,7 +4,7 @@
 Find a share, fund or coin, see what it costs now, and see where the market moves.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: stock ticker, ticker tape, stock quotes, price ticker, symbol search, ticker search, ticker lookup, ticker symbol, share picker, fund picker, security picker, instrument search, ISIN search, stocks widget, crypto ticker, cryptocurrency widget, exchange rate widget, watchlist, profit and loss ticker, quote card, market map, stock heat map, market heatmap, sector heat map, sector treemap, market overview, markets page, top movers, gainers and losers, biggest rises and falls, indexes, key statistics, fundamentals, financial ratios, P/E ratio, 52-week range, year range bar.
+10 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: stock ticker, ticker tape, stock quotes, price ticker, symbol search, ticker search, ticker lookup, ticker symbol, share picker, fund picker, security picker, instrument search, ISIN search, stocks widget, crypto ticker, cryptocurrency widget, exchange rate widget, watchlist, profit and loss ticker, quote card, market map, stock heat map, market heatmap, sector heat map, sector treemap, market overview, markets page, top movers, gainers and losers, biggest rises and falls, indexes, key statistics, fundamentals, financial ratios, P/E ratio, 52-week range, year range bar, biggest movers, most active shares, most traded, economic calendar, macro calendar, macro events, data releases.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people have no name in mind and ask what the market does today: **Market overview by sector** (`market-overview`). Indexes, sectors and the biggest moves answer it from the top down, in words and lists.
 - If people know the market and want to see every company of it at once: **Market map (stock heat map)** (`market-map`). Size and colour show whether the day comes from a few large companies or from a whole trade.
 - If somebody has found a share and asks whether its price is high: **Key figures of a share with year range** (`key-figures-of-a-share`). It sets today's price between the lowest and highest of the year, and each ratio beside similar companies.
+- If people look for what stands out today, without a name in mind: **Biggest movers: rose, fell, most traded** (`biggest-movers`). Three short lists say what rose, fell and was traded most, with the reason beside it.
+- If people trade or explain the market, and want to know what will move it next: **Economic calendar** (`figures-due-today`). It lists the figures by the hour, with how much they matter and what is expected.
 
 ## Compare
 
@@ -30,6 +32,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Key figures of a share with year range | Is that price high or low? | One, with its year | No | Market under the name | Good, two lines a figure | Medium: yearly figures, peers |
 | Market map (stock heat map) | Which companies moved the market? | About forty, as blocks | No | Name on press | Fair: small ones are bundled | High: layout of the blocks |
 | Scrolling ticker tape | What is the market doing? | Six to forty | Yes, with a stop button | Not at all | Weak: three prices at once | Medium: pause, focus, motion |
+| Biggest movers: rose, fell, most traded | What stands out today? | Five in each list, or ten | Digits only, rows on request | Code, with the reason beside it | Good, one list at a time | Medium: ranking, reasons, size filter |
+| Economic calendar | What will move the market next? | None, only the figures | New values only | Country in each row | Good, a card per figure | Medium: a source, time zones |
 
 ## Options
 
@@ -73,6 +77,16 @@ A block for each company, sized by its worth, grouped by trade and coloured by t
 One thin line of prices runs across the page. A button stops it, or it stands still. Best for: The top of a finance news page, a lobby or trading room screen, a fair stand. Avoid when: People need one certain price: they would have to wait for it. Show cards or the still strip.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/ticker-tape.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stock-tickers/previews/ticker-tape.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stock-tickers/previews/ticker-tape-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stock-tickers/ticker-tape.html)
 
+### 9. Biggest movers: rose, fell, most traded (`biggest-movers`)
+
+Three short lists show what rose, fell and was traded most today, each with the reason. Best for: Broker apps, finance pages and research tools, as a block on the start page or a page of its own. Avoid when: People only follow their own shares, or the whole market has to be seen by sector: use the watchlist or the market overview.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/biggest-movers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stock-tickers/previews/biggest-movers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stock-tickers/previews/biggest-movers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stock-tickers/biggest-movers.html)
+
+### 10. Economic calendar (`figures-due-today`)
+
+Figures due today by the hour, with how much they matter, the forecast, the last and the real value. Best for: Trading and currency apps, finance news, and the start page of people who explain markets. Avoid when: People invest once a month and never act on a single figure.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/figures-due-today.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stock-tickers/previews/figures-due-today.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stock-tickers/previews/figures-due-today-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/stock-tickers/figures-due-today.html)
+
 ## Pitfalls
 
 - Showing a price without its currency. The same company costs 14.62, 7.48 and 9.71 in three cities.
@@ -88,9 +102,11 @@ One thin line of prices runs across the page. A button stops it, or it stands st
 - Red and green of the same strength for 0.2% and 5%. Use steps, with a neutral middle.
 - A ratio without anything beside it. 11.8 means nothing until people see that similar companies have 14.
 - A price to earnings for a company that makes a loss. Write "None: it made a loss".
+- A list of movers that sorts itself while somebody reaches for a row. Keep the rows and offer to sort again.
+- Economic figures in green and red. A higher inflation is good for one share and bad for the next: say above or below forecast.
 
 ## Often used with it
 
-[Investor and annual report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Live charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts.md), [Numbers, money and changes as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md), [Tree and sunburst charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md), [Buy, sell and swap: trading orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders.md), [Company and competitor tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-tracking.md), [Drawing and indicators on a price chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/technical-analysis-charts.md)
+[Investor and annual report pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md), [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md), [Live charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-charts.md), [Numbers, money and changes as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/numbers-as-text.md), [Tree and sunburst charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/hierarchy-charts.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Buy, sell and swap: trading orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders.md), [Company and competitor tracking](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-tracking.md), [Drawing and indicators on a price chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/technical-analysis-charts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=stock-tickers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.json

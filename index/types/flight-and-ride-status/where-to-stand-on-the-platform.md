@@ -3,7 +3,7 @@
 
 The train is drawn along the platform, with the letter to wait at for your coach.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trains with reserved seats, bicycles or many coaches, and busy commuter lines.

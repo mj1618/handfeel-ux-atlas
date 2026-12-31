@@ -4,7 +4,7 @@
 Move money to the right person and know what is really available.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-12 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: person to person payment, P2P payment, pay a friend, request money, money request, account balance, available balance, balance card, wallet balance, currency exchange, exchange rate calculator, currency transfer calculator, limit order, auto exchange, account opening, open a bank account, scam warning, payment scam warning, scam warning before paying, fraud pause, payment purpose check, cooling-off period, payment hold, settle up, split costs, shared expenses, group expenses, group balances, shared trip costs, who owes whom, split the bill, send crypto, crypto address, wallet address, crypto transfer, on-chain transfer, network fee, recall a payment, payment recall, cancel a transfer, mistaken payment, wrong account payment, request for return, reverse a transfer, joint account, joint account invite, second account owner, share an account.
+15 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: person to person payment, P2P payment, pay a friend, request money, money request, account balance, available balance, balance card, wallet balance, currency exchange, exchange rate calculator, currency transfer calculator, limit order, auto exchange, account opening, open a bank account, scam warning, payment scam warning, scam warning before paying, fraud pause, payment purpose check, cooling-off period, payment hold, settle up, split costs, shared expenses, group expenses, group balances, shared trip costs, who owes whom, split the bill, send crypto, crypto address, wallet address, crypto transfer, on-chain transfer, network fee, recall a payment, payment recall, cancel a transfer, mistaken payment, wrong account payment, request for return, reverse a transfer, joint account, joint account invite, second account owner, share an account, close account, account closure, close bank account, account closure request, payment alias, payment key, PayID, UPI number, PayNow, proxy for account number, short name to be paid by, gas fee, gas fee picker, speed and fee, priority fee, speed up transaction, stuck transaction.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If money was sent to the wrong person, twice, or in the wrong amount: **Get a sent transfer back** (`get-a-sent-transfer-back`). It cancels while that is possible, and otherwise asks the other bank and tells the chances.
 - If two people want to own one account together: **Invite a second owner to an account** (`invite-a-joint-owner`). Both read what sharing means, and nothing is shared before both have said yes.
 - If money goes to a wallet address that nobody can check by name: **Send crypto to an address** (`send-to-a-crypto-address`). It makes people compare both ends of the address and send a small test first.
+- If somebody leaves, or has one account too many: **Close a bank account** (`close-an-account`). Every regular payment gets an answer first, and the last sum and day are clear.
+- If people ask you for your account number again and again: **Phone number or short name to be paid by** (`number-that-leads-to-my-account`). A phone number or short name is enough, and you choose the account behind it.
+- If the fee of a crypto network goes up and down: **Network fee: slow, normal or fast** (`network-fee-by-speed`). Price and time stand side by side, and a stuck payment can be speeded up.
 
 ## Compare
 
@@ -34,10 +37,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Settle up in a group | Make a group even | What you owe | 2 to pay your share | An expense nobody added | Good: your share comes first | Medium: sums in cents |
 | Open an account: checklist | Become a customer | What works already | About 8, any day | Steps never finished | Good: steps fold open | High: levels, limits |
 | Get a sent transfer back | Undo a transfer | Can it still be cancelled? | 1 to cancel, 2 to ask | Hope that is too high | Good: list, then one answer | Medium, plus the other bank |
+| Phone number or short name to be paid by | Be paid without account number | Which number leads where | About 4, with a code | Number still at another bank | Best: under Profile | Medium: codes, shared directory |
 | Several currencies at once | Know a price | Many amounts | None, just type | Old rates | Good: five rows | Low |
 | Invite a second owner to an account | Own an account together | Who, and what it means | About 3 each, two people | Agreeing without reading | Best: the link opens there | High: ID, two sides, expiry |
+| Close a bank account | End an account | What still goes out | About 8 | A bill that finds no account | Good: one column | High: moves payments, final interest |
 | Exchange at a target rate | Wait for a better rate | Rate over 90 days | About 3 | It never happens | Fair: chart, then form | High: orders, rules |
 | Send crypto to an address | Send to a wallet address | Start and end of the address | About 5, with a test | Wrong address or network: lost | Good: scan with the camera | High: networks, fees, waiting |
+| Network fee: slow, normal or fast | Choose price and time | Three prices | 2 | Fee too low: it hangs | Good: three rows | High: live prices, resending |
 
 ## Options
 
@@ -81,25 +87,40 @@ The account works at once, with limits. A list of steps opens the rest, in any o
 Pick the transfer: cancel it while it waits, or ask the other bank, with steps, days and chances. Best for: Banks, wallets and payroll tools, for a transfer to the wrong person, a wrong amount or one sent twice. Avoid when: It was a card payment: that is a dispute with other rules.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/get-a-sent-transfer-back.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/get-a-sent-transfer-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/get-a-sent-transfer-back-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/get-a-sent-transfer-back.html)
 
-### 9. Several currencies at once (`several-currencies`)
+### 9. Phone number or short name to be paid by (`number-that-leads-to-my-account`)
+
+Your mobile, email or a made-up name leads payers to an account; move it, or delete it. Best for: Banks and payment apps in countries with instant payments by phone number. Avoid when: Payers use cards or links: then there is nothing to register.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/number-that-leads-to-my-account.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/number-that-leads-to-my-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/number-that-leads-to-my-account-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/number-that-leads-to-my-account.html)
+
+### 10. Several currencies at once (`several-currencies`)
 
 A list of currencies. Type an amount in any row and all others follow. Best for: Travel, prices in shops, comparing offers from several countries. Avoid when: Sending money: the fee and a promised rate are missing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/several-currencies.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/several-currencies.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/several-currencies-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/several-currencies.html)
 
-### 10. Invite a second owner to an account (`invite-a-joint-owner`)
+### 11. Invite a second owner to an account (`invite-a-joint-owner`)
 
 Invite a person, both read what sharing means, they show an ID, and it is shared after your last yes. Best for: Joint bank accounts, shared savings, and other things two people own with equal rights. Avoid when: The other person only needs to look or to pay with a card: give a right, not half of the account.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/invite-a-joint-owner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/invite-a-joint-owner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/invite-a-joint-owner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/invite-a-joint-owner.html)
 
-### 11. Exchange at a target rate (`target-rate-order`)
+### 12. Close a bank account (`close-an-account`)
+
+Say what happens to each regular payment, where the rest goes and on which day; see the sum you get. Best for: Banks and wallets, for people who leave or have one account too many. Avoid when: Another bank moves everything over: a switching service closes the old account by itself.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/close-an-account.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/close-an-account.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/close-an-account-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/close-an-account.html)
+
+### 13. Exchange at a target rate (`target-rate-order`)
 
 Set the rate you want on the chart. The money is exchanged by itself when it comes. Best for: People and small firms that change larger sums and can wait. Avoid when: The money is needed this week: change it now.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/target-rate-order.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/target-rate-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/target-rate-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/target-rate-order.html)
 
-### 12. Send crypto to an address (`send-to-a-crypto-address`)
+### 14. Send crypto to an address (`send-to-a-crypto-address`)
 
 Paste or scan an address, compare its start and end in large type, and send a small test first. Best for: Wallets, exchanges and payment apps that send coins to an address outside. Avoid when: The receiver has an account with you: then send by name, see Send or request money.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/send-to-a-crypto-address.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/send-to-a-crypto-address.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/send-to-a-crypto-address-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/send-to-a-crypto-address.html)
+
+### 15. Network fee: slow, normal or fast (`network-fee-by-speed`)
+
+Three speeds with price and waiting time that keep changing, a highest price, and a way to speed it up. Best for: Crypto wallets and exchanges on networks where the fee depends on the crowd. Avoid when: The fee is a few cents and always the same: put it in one line of the sum.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/network-fee-by-speed.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/network-fee-by-speed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/previews/network-fee-by-speed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/send-money/network-fee-by-speed.html)
 
 ## Pitfalls
 
@@ -118,9 +139,12 @@ Paste or scan an address, compare its start and end in large type, and send a sm
 - Choosing the network for people without a word, when one address works on several
 - “We will do our best” after a wrong transfer. Say how often it works, and by when they know
 - Opening a shared account as soon as one side has agreed
+- Closing an account without a list of what still leaves it
+- A made-up name shown to payers in place of the real one. That is what swindlers want
+- Prices that move while a finger is on its way to the button, without a highest price
 
 ## Often used with it
 
-[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Product support and safety pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md), [Costs, fees and price changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Allow an app to use your account (OAuth consent)](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md), [Special messages in a chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md), [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md), [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md), [Claims, disputes and incident reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md)
+[Banking: accounts, payments and cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen.md), [Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Second factor and extra checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Transaction history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/transaction-history-pages.md), [Product support and safety pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-and-safety-pages.md), [Costs, fees and price changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/costs-and-fees.md), [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md), [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md), [Buy, sell and swap: trading orders](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders.md), [Allow an app to use your account (OAuth consent)](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-authorisation.md), [Special messages in a chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-kinds.md), [Journey and trip planners](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md), [Claims, disputes and incident reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md), [Paying in person with a phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=send-money. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.json

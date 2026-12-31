@@ -3,7 +3,7 @@
 
 It notices that you are running, asks once, and counts from when you really began.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones and watches that are worn all day, and people who walk or cycle to work.
@@ -74,3 +74,5 @@ A notification with Yes and No. Opened, it is this card. On the lock screen the 
 
 - [Workout list, recent first](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/workout-picker.md): What you did last stands on top. Press it to start, or press the small goal button first.
 - [Activity rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/activity-rings.md) in Habit and fitness trackers: Three goals are three rings that close during the day; press one to see its hours.
+- Alternative to [Trim a recorded workout](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/cut-off-the-end.md): The likely end is marked on the route and the pace line. Drag it, and see distance and pace before and after.
+- Alternative to [Repeats and laps counted by movement](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/counts-by-your-movement.md): It counts every repeat or pool length while you move and says it aloud. You correct the count before it is saved.

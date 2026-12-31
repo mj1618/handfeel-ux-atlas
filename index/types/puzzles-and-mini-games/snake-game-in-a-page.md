@@ -3,7 +3,7 @@
 
 A small arcade game sits in the text. It moves only after you press Play and pauses by itself.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A break in an article, a waiting or error page, a playful campaign
@@ -74,3 +74,4 @@ The field at the width of the text, four large arrow buttons under it, and swipe
 - [Block puzzle](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/block-puzzle.md): Drag three pieces onto the board. Full rows and columns vanish. No clock.
 - [Error and no-access pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-pages.md): See why a page did not open, and carry on.
 - Alternative to [Reaction and typing speed test](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/speed-test.md): Press when the field turns green, or type for 30 seconds: one figure, beside your last results.
+- Alternative to [Rhythm game (note highway)](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games/notes-in-time.md): Notes run down four lanes to a line. Press as they reach it: early, good or late, at once.

@@ -3,7 +3,7 @@
 
 Says why a load is held: which paper is missing, who must act, and what each day costs.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses that import by sea or air and answer for the papers themselves or with a broker.
@@ -84,3 +84,4 @@ One column: title, the present step only, papers, cost, broker. The two buttons 
 - [Duties and import taxes at checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/shipments/duties-at-checkout.md) in Shipments and transfers: Import charges are a line in the total, so the price at checkout is the final price.
 - Alternative to [Container tracking by milestones](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/container-milestones.md): From gate to empty return: planned and real day of each step, and how many free days are left.
 - Alternative to [Customs declaration form](https://mj1618.github.io/handfeel-ux-atlas/index/types/customs-declarations/customs-declaration-form.md) in Customs declarations, goods codes and import duty: One line per item: what it is, code, origin, value and weight. Faults show under the line.
+- Alternative to [Bill of lading: main and house papers](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/main-and-house-papers.md): One main paper for the container, one for each customer, and a sum that must agree.

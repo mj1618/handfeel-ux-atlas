@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call forecast by half hour</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .page { max-width: 1180px; margin-inline: auto; width: 100%; } .page > * { min-width: 0; }
+  .top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; } .top h1 { flex: 1 1 200px; font-size: var(--fs-20); line-height: 28px; } .days { max-width: 100%; overflow-x: auto; }
+  .big { display: grid; gap: 2px; } .big b { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; } .big p { color: var(--text-muted); }
+  /* one column per half hour: calls on top, people below; on a phone one row each */
+  .chart { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0 8px; } .side { display: grid; grid-template-rows: 1fr 22px 40px; font-size: var(--fs-13); color: var(--text-muted); } .side span { align-self: center; } .side span:first-child { align-self: end; padding-bottom: 8px; }
+  .slots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; } .h { position: relative; display: grid; grid-template-rows: 18px 170px 22px 40px; justify-items: stretch; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; border-radius: var(--r-md); text-align: center; } .h:hover .st { background: var(--wash-1); } .h:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .h .n { order: 0; font-size: var(--fs-12); line-height: 18px; font-variant-numeric: tabular-nums; color: var(--text-muted); } .st { order: 1; display: flex; flex-direction: column-reverse; border-radius: 4px 4px 0 0; border-bottom: 1px solid var(--text); } .st i { flex: none; display: block; height: calc(var(--v) * 1%); background: var(--c1); } .st i + i { background: repeating-linear-gradient(135deg, var(--c2) 0 5px, color-mix(in oklab, var(--c2) 60%, var(--surface)) 5px 8px); }
+  .h .t { order: 2; font-size: var(--fs-12); line-height: 22px; color: var(--text-muted); white-space: nowrap; } .h .p { order: 3; display: grid; place-items: center; border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-16); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .h[aria-pressed="true"] .p { background: var(--primary); color: var(--on-primary); } .h[aria-pressed="true"] .n { color: var(--text); font-weight: var(--fw-strong); } .h.is-own .p { box-shadow: inset 0 0 0 2px var(--text); } .h.is-low .p { box-shadow: inset 0 0 0 2px var(--bad); } .p em { display: none; font-style: normal; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 0; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; gap: 8px; align-items: center; } .key i { width: 12px; height: 12px; border-radius: 2px; background: var(--c1); } .key .x { background: repeating-linear-gradient(135deg, var(--c2) 0 4px, color-mix(in oklab, var(--c2) 60%, var(--surface)) 4px 6px); }
+  .under { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; } .under > * { min-width: 0; display: grid; gap: 12px; align-content: start; }
+  .tr { display: grid; grid-template-columns: 20px 84px minmax(0, 1fr) 72px; gap: 12px; align-items: center; min-height: 40px; padding: 0 10px; border-radius: var(--r-md); cursor: pointer; } .tr:hover { background: var(--wash-1); } .tr:has(:checked) { background: var(--wash-accent); } .tr .tb { height: 10px; border-radius: 3px; background: var(--line-field); min-width: 2px; width: calc(var(--w) * 1%); } .tr:has(:checked) .tb { background: var(--accent); } .tr.is-over .tb { background: var(--bad); } .tr .ui-num { text-align: right; } .tr.is-over .ui-num { color: var(--bad); }
+  .goal output { font-weight: var(--fw-strong); } .goal .ui-spread { gap: 8px 16px; }
+  .in li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); } .in li > label { cursor: pointer; } .in .ui-two > span { white-space: normal; } .in .ui-num { font-weight: var(--fw-medium); } .in .is-off { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .days .ui-segment { white-space: nowrap; }
+  @media (max-width: 760px) { .big b { font-size: 24px; line-height: 30px; } .under { grid-template-columns: minmax(0, 1fr); } .chart { grid-template-columns: minmax(0, 1fr); } .side { display: none; } .slots { grid-auto-flow: row; gap: 0; } .h { grid-template: 40px / 66px minmax(0, 1fr) 28px 84px; gap: 8px; align-items: center; text-align: left; } .h .t { order: 0; font-size: var(--fs-13); } .st { order: 1; flex-direction: row; height: 18px; border: 0; } .st i { height: auto; width: calc(var(--v) * 1%); } .h .n { order: 2; text-align: right; } .h .p { height: 32px; font-size: var(--fs-13); grid-auto-flow: column; gap: 4px; justify-content: center; } .p em { display: inline; font-weight: var(--fw-regular); } .days { margin-inline: -16px; padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="top"><h1>Calls expected</h1><div class="days"><span class="ui-segment" role="group" aria-label="Day" id="days"></span></div><button class="ui-btn ui-btn--primary" id="use">Use in the roster</button></header>
+  <div id="warn" class="ui-alert ui-alert--warn" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">This is a guess</p><p>Only one week is counted. Tick more weeks for a number you can plan with.</p></div></div>
+  <div class="big" role="status"><b id="big"></b><p id="sub"></p></div>
+  <section aria-label="Calls and people by half hour" class="ui-stack ui-stack--sm"><div class="chart"><div class="side" aria-hidden="true"><span>Calls</span><span></span><span>People</span></div><div class="slots" id="slots" role="group" aria-label="Half hours"></div></div><ul class="key" id="key"></ul></section>
+  <div class="under">
+    <section aria-labelledby="oh"><h2 id="oh"></h2><div id="tab" role="radiogroup" aria-labelledby="oh"></div>
+      <div class="ui-stack ui-stack--sm goal"><div class="ui-spread"><label for="goal"><b>Callers wait, on average, at most</b></label><output id="go"></output></div><input class="ui-range" id="goal" type="range" min="0" max="8" step="1"><p class="ui-small ui-muted" id="gh"></p></div></section>
+    <section aria-labelledby="ih"><h2 id="ih">Where the number comes from</h2><ul class="in" id="weeks"></ul><ul class="in" id="plus"></ul><p class="ui-small ui-muted">A call takes 5 min 30 s with its notes. Breaks and sick days are added in the roster.</p></section>
+  </div>
+</main>
+<script>
+/* The service line of the coffee machine company, open 8 am to 5:30 pm, the week from Monday 4 January 2027. */
+const $ = (id) => document.getElementById(id), S0 = ui.state, TALK = 330, GOAL = [10, 20, 30, 45, 60, 90, 120, 180, 300];
+const DAY = [['Mon', 'Monday 4 January', 1.18], ['Tue', 'Tuesday 5 January', 1], ['Wed', 'Wednesday 6 January', .94], ['Thu', 'Thursday 7 January', .9], ['Fri', 'Friday 8 January', .82]];
+const PAST = [[['21 Dec', 'Christmas week', 72], ['14 Dec', '', 160], ['7 Dec', '', 151], ['30 Nov', '', 149], ['23 Nov', '', 156]]][0];
+const SHAPE = [5, 7, 9, 11, 12, 12.5, 11.5, 10, 8, 6.5, 6.5, 8, 9, 9.5, 9, 8, 6.5, 5, 3.500];
+const MAIL = { 4: .16, 5: .24, 6: .18, 7: .12, 8: .07, 9: .05, 10: .05, 11: .05, 12: .04, 13: .02, 14: .02 };
+let day = 1, at = 5, goal = 2, own = {}, on = [0, 1, 1, 1, 1], plus = { rest: 20, mail: 54 }, use = { rest: true, mail: true };
+const time = (i) => { const h = 8 + Math.floor(i / 2); return `${(h + 11) % 12 + 1}:${i % 2 ? '30' : '00'} ${h < 12 ? 'am' : 'pm'}`; }, say = (s) => s < 60 ? `${Math.round(s)} s` : `${Math.floor(Math.round(s) / 60)} min${Math.round(s) % 60 ? ` ${Math.round(s) % 60} s` : ''}`;
+const dates = () => PAST.map(([d, w, n]) => { const x = ui.date.addDays(ui.date.parse(`${d} 2026`), day); return [`${x.getDate()} ${ui.date.MONTHS[x.getMonth()].slice(0, 3)}`, w, Math.round(n * DAY[day][2])]; });
+/* Erlang C: the average wait when n people share calls that arrive by chance */
+function wait(calls, n) { const a = calls * TALK / 1800; if (n <= a) return Infinity; let b = 1; for (let k = 1; k <= n; k++) b = a * b / (k + a * b); const c = b / (1 - (a / n) * (1 - b)); return c * TALK / (n - a); }
+const need = (calls, g = GOAL[goal]) => { let n = 1; while (wait(calls, n) > g) n++; return n; };
+function calc() { const w = dates().filter((_, i) => on[i]), base = w.length ? w.reduce((s, x) => s + x[2], 0) / w.length : 0, k = SHAPE.reduce((a, b) => a + b, 0), up = use.rest ? 1 + plus.rest / 100 : 1;
+  return SHAPE.map((s, i) => { const b = base * s / k, x = b * (up - 1) + (use.mail && day === 1 ? plus.mail * (MAIL[i] || 0) : 0), all = Math.round(b + x); return { b, x, all, need: all ? need(all) : 0 }; }).map((r, i) => ({ ...r, n: own[`${day}-${i}`] ?? r.need })); }
+/* handed over: the button says so until something changes */
+let sent = false; const stamp = () => { const b = $('use'), t = sent ? 'In the roster' : 'Use in the roster'; if (b.textContent !== t) { b.classList.toggle('ui-btn--done', sent); b.classList.toggle('ui-btn--primary', !sent); b.toggleAttribute('aria-disabled', sent); if (sent) b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${sent ? ui.icon('check') : ''}${t}`; } };
+$('days').innerHTML = DAY.map(([d], i) => `<button data-value="${i}" aria-pressed="${i === day}">${d} ${4 + i} Jan</button>`).join('');
+$('slots').innerHTML = SHAPE.map((_, i) => `<button class="h" data-i="${i}"><span class="n"></span><span class="st"><i></i><i></i></span><span class="t"></span><span class="p"><span></span><em>people</em></span></button>`).join('');
+const phone = matchMedia('(max-width: 760px)');
+function draw(keep) { if (keep !== 1) { sent = false; stamp(); } const R = calc(), max = Math.max(...R.map((r) => r.all), 1) * 1.02, sum = R.reduce((s, r) => s + r.all, 0), top = R.reduce((m, r, i) => r.n > R[m].n ? i : m, 0), hand = R.filter((r) => r.n !== r.need).length;
+  $('big').textContent = sum ? `${sum} calls, up to ${R[top].n} people at ${time(top)}` : 'Tick at least one week'; const worst = Math.max(...R.filter((r) => r.all).map((r) => wait(r.all, r.n))); $('sub').textContent = sum ? `${DAY[day][1]}. ${worst === Infinity ? 'At one time or more calls pile up' : `The longest average wait is ${say(worst)}`}${hand ? `, ${hand} ${hand === 1 ? 'half hour' : 'half hours'} set by hand` : ''}.` : 'Without a week there is nothing to count from.';
+  $('warn').hidden = on.filter(Boolean).length !== 1; $('use').disabled = !sum;
+  [...$('slots').children].forEach((b, i) => { const r = R[i], q = b.children; q[0].textContent = r.all; q[1].children[0].style.setProperty('--v', r.b / max * 100); q[1].children[1].style.setProperty('--v', r.x / max * 100); q[2].textContent = phone.matches ? time(i) : i % 2 ? '' : time(i).replace(':00', ''); q[3].firstChild.textContent = r.n; q[3].lastChild.textContent = r.n === 1 ? 'person' : 'people'; const w = wait(r.all, r.n), low = r.all && w > GOAL[goal]; b.classList.toggle('is-own', r.n !== r.need); b.classList.toggle('is-low', !!low); b.setAttribute('aria-pressed', i === at); b.tabIndex = i === at ? 0 : -1; b.setAttribute('aria-label', `${time(i)}: ${r.all} calls, ${r.n} ${r.n === 1 ? 'person' : 'people'}${low ? ', too few for your goal' : ''}`); });
+  $('key').innerHTML = `<li><i></i>As in the weeks before</li>${R.some((r) => r.x > 0) ? `<li><i class="x"></i>More because of ${[use.rest && 'the days after the holidays', use.mail && day === 1 && 'the mailing'].filter(Boolean).join(' and ')}</li>` : ''}`;
+  const r = R[at], lo = Math.max(1, r.need - 2), W = [0, 1, 2, 3, 4].map((k) => lo + k), cap = 180; $('oh').textContent = `${time(at)}: ${r.all} ${r.all === 1 ? 'call' : 'calls'}. How many people?`; const f = document.activeElement?.name === 'pp';
+  $('tab').innerHTML = r.all ? W.map((n) => { const w = wait(r.all, n), bad = w > GOAL[goal]; return `<label class="tr${bad ? ' is-over' : ''}"><input class="ui-radio" type="radio" name="pp" value="${n}" ${n === r.n ? 'checked' : ''}><span>${n} ${n === 1 ? 'person' : 'people'}</span><span class="tb" style="--w:${w === Infinity ? 100 : Math.min(100, Math.max(1, w / cap * 90))}"></span><span class="ui-num">${w === Infinity ? 'Piles up' : say(w)}</span></label>`; }).join('') : ''; if (f) document.querySelector('[name=pp]:checked')?.focus();
+  $('go').textContent = say(GOAL[goal]); $('goal').value = goal; $('goal').setAttribute('aria-valuetext', say(GOAL[goal])); const hrs = (g) => R.reduce((s, q) => s + (q.all ? need(q.all, g) : 0), 0) / 2; $('gh').textContent = `${R.reduce((s, q) => s + q.n, 0) / 2} hours of work that day.${goal < 8 && sum ? ` With ${say(GOAL[goal + 1])} it would be ${hrs(GOAL[goal + 1])}.` : ''}`; }
+function inputs() { const D = dates(); $('weeks').innerHTML = D.map(([d, w, n], i) => `<li><input class="ui-check" type="checkbox" id="w${i}" data-w="${i}" ${on[i] ? 'checked' : ''}><label for="w${i}" class="ui-two ui-two--wrap"><span>${DAY[day][1].split(' ')[0]} ${d}</span>${w ? `<small>${w}, not like other weeks</small>` : ''}</label><span class="ui-num${on[i] ? '' : ' is-off'}">${n} calls</span></li>`).join('');
+  $('plus').innerHTML = `<li><input class="ui-switch" type="checkbox" role="switch" id="x1" data-x="rest" ${use.rest ? 'checked' : ''}><label for="x1" class="ui-two ui-two--wrap"><span>First week after the holidays</span><small>Last January it was 22% more</small></label><span class="ui-select ui-select--sm"><select data-v="rest" aria-label="How much more after the holidays">${[10, 20, 30, 40].map((v) => `<option value="${v}" ${v === plus.rest ? 'selected' : ''}>+${v}%</option>`).join('')}</select></span></li>
+  ${day === 1 ? `<li><input class="ui-switch" type="checkbox" role="switch" id="x2" data-x="mail" ${use.mail ? 'checked' : ''}><label for="x2" class="ui-two ui-two--wrap"><span>Service reminder, 10 am</span><small>To 1,800 customers. The last one: 3 of 100 called</small></label><span class="ui-select ui-select--sm"><select data-v="mail" aria-label="Calls because of the mailing">${[36, 54, 72, 90].map((v) => `<option value="${v}" ${v === plus.mail ? 'selected' : ''}>+${v} calls</option>`).join('')}</select></span></li>` : ''}`; }
+$('days').addEventListener('ui:change', (e) => { day = +e.detail.value; inputs(); draw(); });
+$('slots').onclick = (e) => { const b = e.target.closest('.h'); if (b) { at = +b.dataset.i; draw(1); } };
+$('slots').onkeydown = (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], to = e.key === 'Home' ? 0 : e.key === 'End' ? SHAPE.length - 1 : d ? at + d : -1; if (to < 0 || to >= SHAPE.length) return; e.preventDefault(); at = to; draw(1); $('slots').children[at].focus(); };
+$('tab').onchange = (e) => { const k = `${day}-${at}`, n = +e.target.value; if (n === calc()[at].need) delete own[k]; else own[k] = n; draw(); };
+$('goal').oninput = (e) => { goal = +e.target.value; own = {}; draw(); };
+$('weeks').onchange = (e) => { const i = +e.target.dataset.w; on[i] = e.target.checked ? 1 : 0; e.target.closest('li').querySelector('.ui-num').classList.toggle('is-off', !on[i]); draw(); };
+$('plus').onchange = (e) => { const x = e.target.dataset; if (x.x) use[x.x] = e.target.checked; if (x.v) { plus[x.v] = +e.target.value; use[x.v] = true; $(x.v === 'rest' ? 'x1' : 'x2').checked = true; } draw(); };
+$('use').onclick = () => { if (sent) return; sent = true; stamp(); ui.toast(`${DAY[day][1]} is in the roster as people needed`, { kind: 'good', action: 'Undo', onAction() { sent = false; stamp(); } }); }; phone.addEventListener('change', draw);
+if (S0 === 'without-the-mailing') use.mail = false; if (S0 === 'too-few-people') { own['1-5'] = need(calc()[5].all) - 1; } if (S0 === 'short-wait') goal = 0; if (S0 === 'one-week') on = [0, 1, 0, 0, 0]; if (S0 === 'no-weeks') on = [0, 0, 0, 0, 0];
+inputs(); draw();
+</script>
+</body>
+</html>

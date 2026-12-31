@@ -4,7 +4,7 @@
 See how your child is doing at school, what is coming up and what you still have to sign.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: parent portal, school app for parents, family portal, school report, report card, school report card, transcript, transcript of records, permission slip, absence report by parent, parent and teacher messaging, school messages and calendar, hall pass, daily report, child care daily sheet, nursery report, day care report for parents, child activity report for parents, kindergarten diary, school lunch account, school meal order, canteen order, canteen menu and orders, cafeteria menu, meal account, lunch balance, meal pre-order, office lunch order.
+10 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: parent portal, school app for parents, family portal, school report, report card, school report card, transcript, transcript of records, permission slip, absence report by parent, parent and teacher messaging, school messages and calendar, hall pass, daily report, child care daily sheet, nursery report, day care report for parents, child activity report for parents, kindergarten diary, school lunch account, school meal order, canteen order, canteen menu and orders, cafeteria menu, meal account, lunch balance, meal pre-order, office lunch order, reading log, reading record, reading diary, home reading journal, reading minutes.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a university or employer has to believe the results: **Academic transcript** (`academic-transcript`). All years stand on one sealed sheet, shared by a link that shows it is genuine.
 - If a small child cannot tell you about the day: **Daily report from the carers** (`daily-report-from-the-carers`). Food, sleep, what was learned and what to bring stand on one page, with a place to answer.
 - If parents order and pay for school meals ahead: **School lunch by week, with balance** (`school-lunch-week`). The week fits one page per child, wrong dishes are locked, and the balance says how long it lasts.
+- If children should read at home every day and a parent confirms it: **Reading log with a parent’s signature** (`reading-log-to-sign`). Child, parent and teacher each do one small thing in the same log.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Skills report with comments | Strengths and next step | Skills of one half-year | Read, open a skill | One report each | High: words per skill | Good, long page |
 | School lunch by week, with balance | Days still without a lunch | Meals and their money | Pick dishes, order, top up | A tab each, one order | Medium: menu and allergens weekly | Good: day under day |
 | Academic transcript | The official sheet | Final results, all years | Share or download | One sheet each | Medium, needs a seal | Fair: level column goes |
+| Reading log with a parent’s signature | Which days had reading | One week | Sign, or send back | One child at a time | Only looks at gaps | Seven boxes stay in one row |
 
 ## Options
 
@@ -80,6 +82,11 @@ Pick a dish for each day and child. What breaks an allergy is locked; the balanc
 Final results of all years on one sealed sheet, shared by a link you can stop. Best for: The last school years, universities and training, where others have to trust the results. Avoid when: Parents want to know how the child is doing now. It has no comments.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/academic-transcript.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/academic-transcript.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/academic-transcript-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/academic-transcript.html)
 
+### 10. Reading log with a parent’s signature (`reading-log-to-sign`)
+
+The child writes what it read, a parent signs, the teacher sees who has gaps. One log, three views. Best for: Primary schools with daily reading at home. Avoid when: Older pupils who read by themselves: a list of finished books is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals/reading-log-to-sign.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/reading-log-to-sign.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/previews/reading-log-to-sign-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/parent-portals/reading-log-to-sign.html)
+
 ## Pitfalls
 
 - The slip that has to be signed hides under news. Put it above everything else.
@@ -94,9 +101,10 @@ Final results of all years on one sealed sheet, shared by a link you can stop. B
 - A nursery report that hides an accident between lunch and nap. Put it on top and ask for “I have read this”.
 - The lunch account shows a sum and not how long it lasts, so it runs out on a Tuesday.
 - A dish with an allergen is only marked. Lock it for that child, and say why.
+- Prizes for minutes: then minutes are written, not read
 
 ## Often used with it
 
-[Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [School, club and community websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md), [School forms for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md), [Student lists and records](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md), [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [Translators](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators.md), [Topping up and paying off an account](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-top-ups.md), [Meal planners and recipe sites](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md), [Checking people in at the door](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md), [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md), [Course withdrawal and credit transfer](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-changes.md), [Grade entry and grading scales](https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales.md), [Apps for children who cannot read yet](https://mj1618.github.io/handfeel-ux-atlas/index/types/apps-for-young-children.md), [Classroom tools for the big screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/classroom-tools.md)
+[Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [School, club and community websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-and-club-websites.md), [School forms for parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-forms.md), [Student lists and records](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md), [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [Translators](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators.md), [Topping up and paying off an account](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-top-ups.md), [Meal planners and recipe sites](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md), [Lists of books and films](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md), [Checking people in at the door](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md), [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md), [Course withdrawal and credit transfer](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-changes.md), [Grade entry and grading scales](https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales.md), [Apps for children who cannot read yet](https://mj1618.github.io/handfeel-ux-atlas/index/types/apps-for-young-children.md), [Classroom tools for the big screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/classroom-tools.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=parent-portals. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.json

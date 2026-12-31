@@ -4,7 +4,7 @@
 See where each figure comes from, lodge and pay in time, and correct what was sent.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-13 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: tax return preparation, tax report, VAT return, GST return, BAS, activity statement, sales tax return, lodge tax, file tax return, tax filing, tax calendar, tax organiser, tax organizer, client questionnaire, document request list, tax document checklist, e-invoicing, e-invoicing status, electronic invoice submission log, invoice clearance, personal tax return, income tax return, file taxes, self assessment, tax return interview, refund calculator, tax refund tracker, refund meter, set aside for tax, freelancer tax estimate, tax to set aside, estimated tax, quarterly tax estimate, self-employed tax calculator, tax pot, amended tax return, amend a return, correct a return, correct a filed tax return, 1040-X, adjustment return, tax correction, revise a return, tax account, what you owe, tax balance, tax debt, tax payment plan, withholding tax, withholding tax certificate, TDS, 1099 filing, 1099, supplier tax forms, contractor tax forms, backup withholding, capital gains report, capital gains tax, realised gains, realized gains, Schedule D, tax-loss harvesting.
+14 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: tax return preparation, tax report, VAT return, GST return, BAS, activity statement, sales tax return, lodge tax, file tax return, tax filing, tax calendar, tax organiser, tax organizer, client questionnaire, document request list, tax document checklist, e-invoicing, e-invoicing status, electronic invoice submission log, invoice clearance, personal tax return, income tax return, file taxes, self assessment, tax return interview, refund calculator, tax refund tracker, refund meter, set aside for tax, freelancer tax estimate, tax to set aside, estimated tax, quarterly tax estimate, self-employed tax calculator, tax pot, amended tax return, amend a return, correct a return, correct a filed tax return, 1040-X, adjustment return, tax correction, revise a return, tax account, what you owe, tax balance, tax debt, tax payment plan, withholding tax, withholding tax certificate, TDS, 1099 filing, 1099, supplier tax forms, contractor tax forms, backup withholding, capital gains report, capital gains tax, realised gains, realized gains, Schedule D, tax-loss harvesting, file yearly company accounts, annual accounts, annual accounts filing, company accounts filing, Companies House accounts, micro-entity accounts, statutory accounts, abridged accounts, XBRL filing, iXBRL accounts, company register filing.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people owe tax and want to know why, and how to pay it: **Tax account: what you owe now** (`what-you-owe-now`). One balance opens into tax, penalty and interest, and each way to pay says what waiting costs.
 - If a form is due for every supplier or contractor at the end of the year: **Tax held back per supplier, with year-end forms** (`tax-held-back-per-supplier`). It sorts who needs one, asks for missing tax numbers and sends the rest in one go.
 - If somebody sold shares, funds or coins during the year: **Gains and losses for tax** (`gains-and-losses-on-sales`). Every sale has its cost and gain, and one more sale can be tried before the year ends.
+- If a company has to put its yearly accounts on the public register: **File yearly company accounts** (`yearly-accounts-to-the-register`). Three figures decide the form, and the page shows what everybody will be able to read.
 
 ## Compare
 
@@ -38,6 +39,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Tax to set aside (freelancer estimate) | A payment that came in | Freelancers, all year | Share of each payment | A payment that is not income | Very good, one press per payment | Medium: estimate, moving money |
 | Amend a filed return | The return as it was sent | Owners and bookkeepers | Typed, with a reason | Shows each difference | Good, three figures per line | Medium: two versions, rules |
 | Tax account: what you owe now | One balance | Anyone who owes tax | Tax, penalty, interest per year | Compare with your payments | Very good, Pay comes second | High: live balance, plans |
+| File yearly company accounts | Size of the company | Directors, their accountants | Taken from the books | Sums compared while typing | Good, a long page | Medium |
 | Tax held back per supplier, with year-end forms | Suppliers over the limit | Bookkeepers, once a year | Payments behind each form | Missing and refused tax numbers | Good, suppliers become cards | Medium: limits, sending, answers |
 | Gains and losses for tax | What was sold in the year | Private investors, their accountant | Bought and sold price per line | Lines without a cost | Good, sales become cards | High: lots, rules per country |
 
@@ -98,12 +100,17 @@ Three columns: as filed, change, corrected. Changed lines ask why, and the new s
 One balance, split by year into tax, penalty and interest, with pay all, a part or monthly beside it. Best for: Tax offices, and accounting or banking products that show the account at the tax office. Avoid when: It is about what has to be lodged and when: use Returns and due dates.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/what-you-owe-now.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/what-you-owe-now.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/what-you-owe-now-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/what-you-owe-now.html)
 
-### 12. Tax held back per supplier, with year-end forms (`tax-held-back-per-supplier`)
+### 12. File yearly company accounts (`yearly-accounts-to-the-register`)
+
+The size of the company decides the form. The balance sheet comes from the books and has to balance. Best for: Small companies that file their own accounts once a year. Avoid when: A tax return is due. That goes to the tax office and stays private.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/yearly-accounts-to-the-register.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/yearly-accounts-to-the-register.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/yearly-accounts-to-the-register-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/yearly-accounts-to-the-register.html)
+
+### 13. Tax held back per supplier, with year-end forms (`tax-held-back-per-supplier`)
 
 A row per supplier over the limit, missing tax numbers on top, and one button that sends all forms. Best for: Accounting products and firms that pay contractors, landlords and other services. Avoid when: Your country asks for no form per supplier, or it is about your own staff: that is payroll.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/tax-held-back-per-supplier.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/tax-held-back-per-supplier.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/tax-held-back-per-supplier-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/tax-held-back-per-supplier.html)
 
-### 13. Gains and losses for tax (`gains-and-losses-on-sales`)
+### 14. Gains and losses for tax (`gains-and-losses-on-sales`)
 
 What you sold in a tax year with cost and gain, and beside it what one more sale would change. Best for: Brokers, banks, coin wallets and tax products for private investors. Avoid when: It is about how the holdings do: use Holdings with what you paid and gained.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/gains-and-losses-on-sales.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/gains-and-losses-on-sales.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/previews/gains-and-losses-on-sales-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/tax-returns/gains-and-losses-on-sales.html)

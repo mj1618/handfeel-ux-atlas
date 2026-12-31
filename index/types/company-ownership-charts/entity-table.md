@@ -3,7 +3,7 @@
 
 One row per company: owner, directors and what it has to file next, the most urgent first.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The daily list of a company secretary, accountant or law firm.
@@ -74,3 +74,4 @@ Rows become cards: company and number, owners, what to file, date or days late a
 - [Compliance calendar by company](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts/compliance-calendar.md): Companies down, months across. Each filing stands in its month, and late ones are red.
 - [Simple table with clickable rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/read-and-open.md) in Data tables: A plain table with few columns. Click anywhere in a row to open that record.
 - [Deadline grid by client](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/deadline-grid.md) in Client accounts: Clients down, jobs across. Each cell has the due date and what holds it up. Tick several, run one job.
+- Alternative to [Company registers and filings](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts/directors-shareholders-and-filings.md): Who was director or shareholder from when to when, and which form each change needs by which day.

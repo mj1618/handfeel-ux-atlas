@@ -3,7 +3,7 @@
 
 Three mixes in columns: what a bad year costs, what an average year brings, what is in them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who want to choose themselves, pension plans with fixed options, a second look after the questionnaire

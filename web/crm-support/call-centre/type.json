@@ -2,8 +2,8 @@
   "id": "call-centre",
   "name": "Call centre tools",
   "section": "crm-support",
-  "job": "Take one call after another: lead callers to the right team, say when you are ready, get help, pass a call or a message on.",
-  "summary": "Phone menu, agent status, hints, script, transfers, messages, closed hours, scoring and do not call.",
+  "job": "Take one call after another: decide whose phone rings, plan enough people, lead callers to the right team, get help, pass a call or a message on.",
+  "summary": "Phone menu, ring order, status, transfers, switchboard, listening in, hints, script, scoring, call forecast.",
   "usefulness": 31,
   "aka": [
     "contact centre",
@@ -65,7 +65,27 @@
     "while you were out note",
     "telephone message slip",
     "message pad",
-    "call back request"
+    "call back request",
+    "ring group",
+    "hunt group",
+    "ring order",
+    "ring strategy",
+    "simultaneous ring",
+    "switchboard",
+    "attendant console",
+    "operator console",
+    "receptionist phone panel",
+    "call monitoring",
+    "silent monitoring",
+    "whisper",
+    "barge in",
+    "call takeover",
+    "supervisor panel",
+    "call volume forecast",
+    "contact volume forecast",
+    "staffing forecast",
+    "workforce management",
+    "Erlang C"
   ],
   "tags": [
     "phone",
@@ -75,13 +95,22 @@
     "status",
     "call",
     "opening hours",
-    "voicemail"
+    "voicemail",
+    "supervisor",
+    "reception",
+    "forecast",
+    "staffing"
   ],
   "decide": [
     {
       "if": "One number, several teams, and callers should find the right one themselves",
       "use": "phone-menu-map",
       "because": "The map shows every way a call can go, and a test call finds the dead ends."
+    },
+    {
+      "if": "Several people share one number and somebody has to pick up",
+      "use": "whose-phone-rings-first",
+      "because": "You see who rings when, how long a caller waits at most, and what happens at the end."
     },
     {
       "if": "Calls are shared out by the system, so it must know who is ready",
@@ -92,6 +121,11 @@
       "if": "Calls go to the wrong person and must move on fast",
       "use": "blind-transfer",
       "because": "Saved teams show their wait, one press sends the caller, and one press takes them back."
+    },
+    {
+      "if": "One person at reception answers for everybody in the house",
+      "use": "switchboard-for-the-whole-house",
+      "because": "All waiting calls are in view, and two letters and Enter pass one on."
     },
     {
       "if": "The next person must know the story before they pick up",
@@ -109,6 +143,11 @@
       "because": "One answer at a time appears beside the call, with its source."
     },
     {
+      "if": "A team leader should help while a call goes wrong, or take it from the AI",
+      "use": "listen-whisper-or-join",
+      "because": "Difficult calls are on top, and every step says in words who hears you."
+    },
+    {
       "if": "Every call needs a result, a note or a promise on record",
       "use": "after-call-wrap-up",
       "because": "The result takes one press, the note is drafted, and a countdown keeps the queue moving."
@@ -122,6 +161,11 @@
       "if": "Calls come in when nobody is there",
       "use": "calls-when-closed",
       "because": "The week shows every hour and where its calls go, and you can try any time before a caller does."
+    },
+    {
+      "if": "You make the roster and need to know how many people, and why",
+      "use": "calls-expected-by-half-hour",
+      "because": "Weeks, holidays and mailings add up in view, and wait and people move together."
     },
     {
       "if": "You want calls to get better, with the same measure for everybody",
@@ -231,6 +275,38 @@
         "The colleague, later",
         "Nobody rings back",
         "Low to medium"
+      ],
+      "whose-phone-rings-first": [
+        "Before anybody calls",
+        "Who rings, and when",
+        "1 to change the way",
+        "The owner, in advance",
+        "Callers hang up while it rings",
+        "Medium: live phone status"
+      ],
+      "listen-whisper-or-join": [
+        "During somebody else’s call",
+        "Who hears you now",
+        "2",
+        "The team leader",
+        "Caller hears what they should not",
+        "High: live audio, three ways"
+      ],
+      "switchboard-for-the-whole-house": [
+        "All day at the front desk",
+        "Waiting calls and a field",
+        "3 keys",
+        "The receptionist",
+        "Calls ring at empty desks",
+        "High: status of every phone"
+      ],
+      "calls-expected-by-half-hour": [
+        "A week ahead",
+        "Calls per half hour",
+        "1 per change",
+        "The planner",
+        "Callers wait, or people idle",
+        "Medium: call history, one formula"
       ]
     }
   },
@@ -249,7 +325,9 @@
     "A block for a while, such as 6 months, instead of for good",
     "The phone menu read by a voice, or your own recording",
     "Speech in place of keys: \"say repair\"",
-    "A message on paper, printed for the desk"
+    "A message on paper, printed for the desk",
+    "Two or three phones at a time, or a random order",
+    "Quarter hours or hours instead of half hours"
   ],
   "pitfalls": [
     "Letting people choose Break during a call and then ignoring it. Keep the choice and start it when the call ends.",
@@ -270,7 +348,10 @@
     "A block that starts when the list is loaded again tomorrow.",
     "A phone menu with more than about five keys. Nobody remembers the first one at the end.",
     "No way for people who press nothing.",
-    "A phone message without a time. \"Please ring back\" is never anybody's next task."
+    "A phone message without a time. \"Please ring back\" is never anybody's next task.",
+    "A ring order without an end. Always say what happens when nobody answers.",
+    "Switching to another call with an open microphone. Start every call with Listen.",
+    "Planning people by the average of the day. The peak at 10:30 is what callers feel."
   ],
   "usedIn": [
     "support-inboxes",
@@ -286,7 +367,8 @@
     "working-hours",
     "on-call-schedules",
     "automation-builders",
-    "linked-tasks"
+    "linked-tasks",
+    "rosters"
   ],
   "sources": [
     {
@@ -430,6 +512,70 @@
       "url": "https://www.thomsonreuters.com/en-us/help/practice-cs/client-management/add-phone-message",
       "publisher": "Thomson Reuters",
       "howUsed": "Who it is for, priority, what the caller asks for, and Return Call on the message.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Get started with the Attendant Console",
+      "url": "https://help.webex.com/en-us/article/4xgekbb/Get-started-with-the-Attendant-Console",
+      "publisher": "Cisco Webex",
+      "howUsed": "Waiting calls with their longest wait, search over all contacts, kinds of transfer, keys.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Use the attendant console",
+      "url": "https://support.goto.com/connect/help/use-attendant-console",
+      "publisher": "GoTo",
+      "howUsed": "Directory of people and teams beside the call, drag to transfer, calls that return to you.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Monitor agents on a call",
+      "url": "https://help.webex.com/en-us/article/nda5iqeb/Monitor-agents-on-a-call",
+      "publisher": "Cisco Webex",
+      "howUsed": "Listen, whisper and barge in, and who hears you in each.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Call monitoring",
+      "url": "https://www.infobip.com/docs/conversations/calls-in-conversations/call-monitoring",
+      "publisher": "Infobip",
+      "howUsed": "The agent sees an indicator while you whisper; switching to another call ends the first.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Ring group overview",
+      "url": "https://help.yeastar.com/en/p-series-appliance-edition/administrator-guide/ring-group-overview.html",
+      "publisher": "Yeastar",
+      "howUsed": "Ring all, in sequence, seconds per member, destination when nobody answers.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Ring strategy",
+      "url": "https://bvoip.helpjuice.com/551327-call-queue/ring-strategy",
+      "publisher": "bvoip",
+      "howUsed": "Longest waiting beside ring all and a fixed order.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Call center forecasting: methods and techniques",
+      "url": "https://www.verint.com/blog/call-center-forecasting-methods-techniques/",
+      "publisher": "Verint",
+      "howUsed": "History without odd weeks, special days and campaigns, accuracy by interval.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Call center staffing model",
+      "url": "https://www.nextiva.com/blog/call-center-staffing-model.html",
+      "publisher": "Nextiva",
+      "howUsed": "Erlang C by half hour: calls, handle time, goal. Breaks are added later.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1643,6 +1789,446 @@
       "apps": [
         "crm",
         "support"
+      ]
+    },
+    {
+      "id": "whose-phone-rings-first",
+      "name": "Ring order (ring group)",
+      "usefulness": 33,
+      "idea": "All phones at once, one after another, or longest free first, drawn as bars on a line of seconds.",
+      "bestFor": "Any team that shares one number: a workshop, a practice, a sales desk, a small help line.",
+      "avoidWhen": "More callers than people for hours each day. Then callers need a queue with a place in line.",
+      "tradeoffs": {
+        "gains": [
+          "The wait of a caller is one number, seen before anybody calls",
+          "Gaps show: who is left out, and what happens at the end",
+          "An example call proves it without a phone"
+        ],
+        "costs": [
+          "One after another makes callers wait when the first people are out",
+          "All at once rings on every desk",
+          "Longest free first needs live status from every phone"
+        ]
+      },
+      "seenIn": [
+        "Yeastar P-Series",
+        "bvoip"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title \"When somebody calls Repairs\", and since when changes count",
+          "Three choices side by side, each with a small picture of bars: \"All at once\", \"One after another\", \"Longest free first\"",
+          "A sentence with the result: \"A caller waits 50 seconds at most, then voicemail\", and the button \"Play an example call\"",
+          "One row per person: place in the order, name and state now, seconds their phone rings, and a bar on a shared line of seconds",
+          "Last row: \"If nobody answers\", with voicemail, Reception, another number, or start again"
+        ],
+        "flow": [
+          "Choose a way: the bars move at once to show who rings when",
+          "In \"One after another\" move people with the arrows, and set seconds for each",
+          "\"Play an example call\": a line runs over the bars, the ringing phone is filled and has a button \"Answer\"",
+          "Press Answer: the line stops and the sentence says who answered and after how many seconds",
+          "Let it run out: the sentence says where the call goes"
+        ],
+        "behaviour": [
+          "One after another: always starts at the top. Each phone rings its own seconds, then the next",
+          "All at once: one number of seconds for all, only the first row shows it",
+          "Longest free first: sorted by minutes since the last call, longest on top; people cannot be moved by hand",
+          "People on a call or off today are left out, take no seconds, and the row says why",
+          "Longest wait = the end of the last bar. Over 60 seconds the sentence adds that many hang up before",
+          "Seconds: 5, 10, 15, 20, 25, 30, 45, 60",
+          "Changes count from the next call. Calls that ring now are not touched",
+          "The example runs four times as fast as real time; any change stops it"
+        ],
+        "states": [
+          "Default: one after another, one person on a call",
+          "All at once: bars of the same length",
+          "Longest free: order by free time",
+          "Ringing: line at 7 seconds, first phone filled",
+          "Answered: the second person, after 19 seconds",
+          "Nobody answered: line at the end, voicemail",
+          "Nobody free: no bars, \"Calls go straight to voicemail\", the example is off",
+          "Long wait: 90 seconds with the warning"
+        ],
+        "keyboard": [
+          "Tab: ways, play, then each row: earlier, later, seconds",
+          "Arrow keys change the way",
+          "Enter on earlier or later moves the person and keeps the focus on them"
+        ],
+        "phone": "The ways stand under each other without pictures. In a row the seconds stand beside the name and the bar runs below over the full width, so the line of seconds still compares.",
+        "a11y": [
+          "The ways are radio buttons",
+          "The sentence is a status that is read out during the example",
+          "Moving somebody says \"Kofi Asante is number 2\"",
+          "A bar carries its seconds as text"
+        ],
+        "copy": [
+          "\"A caller waits 50 seconds at most, then voicemail\"",
+          "\"Left out while on a call\"",
+          "\"Nobody can answer now. Calls go straight to voicemail\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Each person’s own switch: my phone rings, or leave me out"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "on-call-schedules",
+          "how": "Who rings first by date instead of by order, for nights and weekends"
+        }
+      ],
+      "alternatives": [
+        "call-centre/phone-menu-map",
+        "call-centre/calls-when-closed",
+        "on-call-schedules"
+      ],
+      "states": [
+        "default",
+        "all-at-once",
+        "longest-free",
+        "ringing",
+        "answered",
+        "nobody-answered",
+        "nobody-free",
+        "long-wait"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "support",
+        "crm",
+        "any"
+      ]
+    },
+    {
+      "id": "listen-whisper-or-join",
+      "name": "Listen, whisper or join a live call",
+      "usefulness": 21,
+      "idea": "Live calls with the difficult ones on top. Listen, whisper to the agent, join or take over.",
+      "bestFor": "Team leaders with new agents, or with calls that can turn: complaints, cancellations, collections.",
+      "avoidWhen": "People may not be listened to where you are, or nobody has been told. Settle that first.",
+      "tradeoffs": {
+        "gains": [
+          "Help arrives while the call can still be saved",
+          "Who hears you is always written on the screen",
+          "The difficult calls find the team leader, not the other way round"
+        ],
+        "costs": [
+          "Agents can feel watched",
+          "Needs the call and its words live",
+          "A whisper distracts somebody who is talking"
+        ]
+      },
+      "seenIn": [
+        "Webex Contact Center",
+        "Infobip"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Left: \"Live calls\" with the count of those that may need you",
+          "Group \"May need you\" with the reason in words: \"Asked for a manager\", \"18 minutes, usual is 6\". Below it \"Going well\"",
+          "Right, large: who hears you now, as a sentence: \"Only Nadia hears you\"",
+          "Three boxes: caller, agent, you, with lines for who hears whom and the words \"Hears you\" or \"Does not hear you\"",
+          "Four steps: Listen, Whisper, Join, Take over, each with who hears you",
+          "\"Leave the call\" below, and what was just said"
+        ],
+        "flow": [
+          "Press a call: you see what it is about and the last lines. You are not in it yet",
+          "Listen: your microphone is off, nobody hears you",
+          "Whisper: only the agent hears you",
+          "Join: everybody hears you",
+          "Take over: the agent leaves and is free again. \"Give it back to Nadia\" undoes it",
+          "A call with the phone assistant (AI) has two steps: Listen and Take over"
+        ],
+        "behaviour": [
+          "Any step can be pressed from any other; there is no fixed ladder",
+          "Another call always starts with Listen, never with an open microphone",
+          "While you have taken a call over you cannot switch to another one: a message says to finish or give it back",
+          "On top: caller asks for a person or a manager, much longer than usual, long on hold. Below by nothing but order of arrival",
+          "The reason leaves when you have taken the call over",
+          "The agent sees that somebody listens or whispers. Tell callers and agents that calls may be heard, as your law asks"
+        ],
+        "states": [
+          "Default: whispering to Nadia",
+          "Not in the call: chosen, but silent",
+          "Listening",
+          "Joined: all three hear each other",
+          "Taken over: the agent’s box is dashed, \"Has left\"",
+          "Assistant call: two steps only",
+          "Nobody needs you: one group, longest first",
+          "Call over: \"Hanna hung up\", last words stay",
+          "All calls: the list, the first view on a phone"
+        ],
+        "keyboard": [
+          "L, W, J, T: the four steps",
+          "Escape: leave the call, except when you have taken it over",
+          "Up and down: through the calls, Enter opens one"
+        ],
+        "phone": "The list is a page of its own. A call opens over it with \"All calls\" to go back; the four steps stand two by two, the three boxes stay side by side.",
+        "a11y": [
+          "The sentence about who hears you is a status and is read out at every step",
+          "Steps are buttons with a pressed state",
+          "Reasons are words, colour only repeats them"
+        ],
+        "copy": [
+          "\"Nobody hears you\", \"Only Nadia hears you\", \"Everybody hears you\", \"Hanna is with you\"",
+          "Say Whisper and Join, never Coach mode or Barge",
+          "\"Give it back to Nadia\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A message \"Nadia needs help\" that opens the call in Listen"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "call-centre/score-a-call",
+          "how": "The same call afterwards, with marks"
+        }
+      ],
+      "alternatives": [
+        "call-centre/score-a-call",
+        "call-centre/warm-transfer",
+        "call-centre/agent-assist-panel"
+      ],
+      "states": [
+        "default",
+        "not-in-the-call",
+        "listening",
+        "joined",
+        "taken-over",
+        "assistant-call",
+        "nobody-needs-you",
+        "call-over",
+        "all-calls"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "support",
+        "crm"
+      ]
+    },
+    {
+      "id": "switchboard-for-the-whole-house",
+      "name": "Reception switchboard console",
+      "usefulness": 20,
+      "idea": "Waiting calls on the left. Type two letters of a name and press Enter to put a call through.",
+      "bestFor": "A front desk that answers for a whole company, a clinic, a school or a hotel.",
+      "avoidWhen": "Fewer than about ten calls a day, or callers who find their team by a phone menu.",
+      "tradeoffs": {
+        "gains": [
+          "A call is passed on in three key presses, without a mouse",
+          "Calls nobody picked up come back on top, with who did not answer",
+          "You see who is free before you send somebody there"
+        ],
+        "costs": [
+          "Needs the live status of every phone",
+          "One person is the bottleneck",
+          "Made for a big screen and a keyboard"
+        ]
+      },
+      "seenIn": [
+        "Webex Attendant Console",
+        "GoTo Connect"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Left column: \"3 waiting\" and the longest wait. Each call: name or number, what it is about, time",
+          "On top of it, marked: calls that came back, \"Back: Leo Marchetti did not answer\"",
+          "Right, on top: the call in hand with its time, Hold and Hang up. Without a call: \"You are free\" and Answer",
+          "A large field \"Put through to\", always ready to type",
+          "Below it \"On the way\": calls that ring at somebody, each with \"Take back\"",
+          "The directory: teams and people with work, extension and state in words"
+        ],
+        "flow": [
+          "Enter in the empty field answers the next call",
+          "Type two letters of a name, a team or a topic: \"in\" finds invoices, so Accounts",
+          "The best match is marked. Up and down choose another one",
+          "Enter puts the call through, the field is empty again, and the next Enter answers the next call",
+          "Nobody picks up within 20 seconds: the call comes back on top of the waiting ones"
+        ],
+        "behaviour": [
+          "Order of waiting calls: came back, then by longest wait, calls you put on hold last",
+          "Search looks at the beginning of words in name, work, extension and topics. Matches in the name come first; among equals free, then busy, then away",
+          "The verb follows the state: free \"Put through\", on a call \"Let them wait\", away \"Voicemail\"",
+          "A busy colleague gets the call as soon as they hang up",
+          "Answering another call puts the one in hand on hold, it is never lost",
+          "\"Take back\" works until somebody answers. After an answer the row stays 5 seconds and says who has the call",
+          "The focus goes back to the field after every action"
+        ],
+        "states": [
+          "Default: one call in hand, three wait, one of them came back",
+          "Typing: \"re\" with the best match marked",
+          "Busy colleague: Enter lets the caller wait",
+          "On the way: ringing, with seconds",
+          "Between calls: \"You are free\", Answer is the main button",
+          "Many waiting: eleven calls, the list scrolls with the page",
+          "Nobody waiting"
+        ],
+        "keyboard": [
+          "Enter: answer the next call, or put the call through",
+          "Up and down: choose in the list",
+          "Escape: empty the field",
+          "Alt+H: hold",
+          "Tab: from the field to Take back, then the waiting calls"
+        ],
+        "phone": "For the odd call from the pocket: came-back calls stay on top, the other waiting ones fold behind \"Show all\". Below them the call in hand, the field, and the directory with a button in each row.",
+        "a11y": [
+          "The field is a combobox, the marked person is announced",
+          "Came back and who answered are read out",
+          "States are words beside the dot"
+        ],
+        "copy": [
+          "\"Back: Leo Marchetti did not answer\"",
+          "\"Hanna Lindqvist: ringing at Leo Marchetti, 8 of 20 seconds\"",
+          "\"Enter puts through to Repairs\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "call-centre/blind-transfer",
+          "how": "One call at a time, passed on from a list of saved teams"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "call-centre/warm-transfer",
+          "how": "When the colleague should hear the story first"
+        }
+      ],
+      "alternatives": [
+        "call-centre/blind-transfer",
+        "call-centre/phone-menu-map",
+        "call-centre/message-for-a-colleague"
+      ],
+      "states": [
+        "default",
+        "typing",
+        "busy-colleague",
+        "on-the-way",
+        "between-calls",
+        "many-waiting",
+        "nobody-waiting"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "support",
+        "any"
+      ]
+    },
+    {
+      "id": "calls-expected-by-half-hour",
+      "name": "Call volume and staffing forecast",
+      "usefulness": 19,
+      "idea": "Bars show the calls expected each half hour, with the people needed below. Move the wait and both change.",
+      "bestFor": "Help lines from about five people up, where the roster is made a week or more ahead.",
+      "avoidWhen": "Two or three people share the phone. Then everybody is needed all day anyway.",
+      "tradeoffs": {
+        "gains": [
+          "Everybody sees where the number of people comes from",
+          "One more person has a price and a wait beside it",
+          "A mailing or a holiday is one switch, not a new sheet"
+        ],
+        "costs": [
+          "Only as good as the last weeks",
+          "The sum takes callers as patient: real ones hang up, so it errs on the safe side",
+          "Needs calls kept by half hour"
+        ]
+      },
+      "seenIn": [
+        "Verint",
+        "Dialpad"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Days of the week and \"Use in the roster\"",
+          "The result in one line: \"239 calls, up to 8 people at 10:30 am\", and below it the longest average wait",
+          "A bar for each half hour: solid for a usual week, striped for what comes on top. Under each bar the people needed",
+          "Left below: the chosen half hour with five numbers of people and the wait for each, and the slider \"Callers wait, on average, at most\"",
+          "Right below: \"Where the number comes from\": the last weeks, then holidays and mailings, each with its share"
+        ],
+        "flow": [
+          "Pick a day",
+          "Leave out a week that was different: the bars change at once",
+          "Switch the mailing off or change its calls",
+          "Press a half hour: see the wait for one or two people more or fewer, and choose",
+          "Move the slider: people change in every half hour, with the hours of work that day",
+          "\"Use in the roster\" hands the people needed to the roster"
+        ],
+        "behaviour": [
+          "Calls of a half hour = average of the ticked weeks for that weekday and half hour, plus percent, plus calls of the mailing",
+          "Most calls of a mailing come in the first two hours after it goes out",
+          "People = the fewest for which the average wait stays within the goal, by Erlang C: calls, time per call, people",
+          "With too few people calls pile up: say so instead of a number",
+          "A number set by hand has a border and is counted in the line on top. Moving the slider takes them all back",
+          "The slider goes 10, 20, 30, 45 seconds, 1, 1.5, 2, 3, 5 minutes",
+          "Breaks and sick days are not in it; the roster adds them"
+        ],
+        "states": [
+          "Default: Tuesday with a mailing",
+          "Without the mailing",
+          "Too few people: one half hour set by hand, red border",
+          "Short wait: 10 seconds, more people",
+          "One week: a warning that this is a guess",
+          "No weeks: nothing to count from, no roster"
+        ],
+        "keyboard": [
+          "Tab enters the half hours once; left and right move, Home and End jump",
+          "Up and down in the list of people",
+          "Left and right on the slider"
+        ],
+        "phone": "One row per half hour: time, a flat bar, calls, people. The choice of people and the slider come below, then the weeks.",
+        "a11y": [
+          "Each half hour reads \"10:30 am: 28 calls, 8 people\"",
+          "The line on top is a status",
+          "Too few is said in the name, not only by the border"
+        ],
+        "copy": [
+          "\"Piles up\" instead of a wait that has no end",
+          "\"Christmas week, not like other weeks\"",
+          "\"This is a guess\" with one week"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Today only: expected and real calls, and whether one more person is needed now"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "rosters/roster-with-staffing-demand",
+          "how": "The next step: the people needed as a line, filled with shifts"
+        }
+      ],
+      "alternatives": [
+        "rosters/roster-with-staffing-demand",
+        "rosters/roster-by-role"
+      ],
+      "states": [
+        "default",
+        "without-the-mailing",
+        "too-few-people",
+        "short-wait",
+        "one-week",
+        "no-weeks"
+      ],
+      "height": 1000,
+      "width": "full",
+      "apps": [
+        "support",
+        "hr",
+        "analytics"
       ]
     }
   ],

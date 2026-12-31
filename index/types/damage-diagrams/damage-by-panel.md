@@ -78,3 +78,4 @@ Drawings stacked. The form comes up from the bottom as a sheet; count and Save s
 
 - [Vehicle damage diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/damage-diagrams/vehicle-damage-diagram.md): Choose scratch, dent or chip, then press the spot on the car.
 - [Condition checklist by part](https://mj1618.github.io/handfeel-ux-atlas/index/types/damage-diagrams/condition-checklist.md): Every part gets an answer: good, marked or broken, then works, faulty or not tested.
+- Alternative to [Repair estimate from the damaged parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-repair-workshops/estimate-from-damaged-parts.md) in Car repair workshop: Press each damaged part on the car, choose repair, replace or paint, and the estimate adds up.

@@ -84,4 +84,4 @@ Each crop is a block: name, picked and left over in one line, the three sizes un
 - [Weekly menu picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/weekly-menu.md): This week’s choice as pictures. Fill your box, change it until the cut-off, or skip the week.
 - [Subscription plan setup (for shop staff)](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/rule-for-staff.md): One rule says which products can repeat, how often and for how much less, with the product page beside it.
 - [Standing order week grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/standing-order-week-grid.md): Products down, days across. Type how many you need on each day, and it comes every week.
-- [Farm and field records](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records.md): Keep what was sown, sprayed and harvested on each field, so that a buyer can trace a crop back to it.
+- [Farm and field records](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records.md): Keep what was sown, sprayed and harvested, and what happened to each animal, so that a buyer can trace it back.

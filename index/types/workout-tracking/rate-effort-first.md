@@ -3,7 +3,7 @@
 
 “How hard was it?” with five answers comes first. Then what went well and what is next.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Coaching and training plans, beginners, physiotherapy: where the next session depends on this one.
@@ -75,3 +75,4 @@ The five answers fill the screen, each 72 px high, all reachable with the thumb.
 - [Home exercises with feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/home-exercises.md) in Habit and fitness trackers: Watch the movement, tick each set, then say how much it hurt.
 - [Training calendar with week cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/training-calendar.md) in Workout plans and challenges: Four weeks of workout cards. Drag one to another day, or copy a whole week.
 - Alternative to [Effort after each set (RPE)](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/repeats-left-after-a-set.md): After every set: how many more could you have done? The answer sets the weight of the next set.
+- Alternative to [Make this workout easier or harder](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking/all-targets-up-or-down.md): Plus and minus move every target still to come by a percent. The new figures show at once.

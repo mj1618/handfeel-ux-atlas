@@ -3,7 +3,7 @@
 
 Say when it has to be ready. The app works out the start and shows it on a line of the night.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Washing that should not lie wet, breakfast, a charged car, cheap power at night.
@@ -75,3 +75,4 @@ The time field fills the width with the two answers below it. The line stays 64 
 
 - [Delay start: start in some hours](https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices/start-in-hours.md): Press plus or minus until it says “Start in 3 h”. Start and end stand below as clock times.
 - [Heating schedule with day bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/heating-controls/day-bars.md) in Heating and building controls: Seven bars, one per day; warm times are blocks you drag and stretch.
+- Alternative to [Cook by food, weight and how done](https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices/what-food-and-how-done.md): Say what it is, how heavy and how done. The oven works out heat, time and when it is ready.

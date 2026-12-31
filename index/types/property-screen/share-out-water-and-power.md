@@ -3,7 +3,7 @@
 
 One bill for the building becomes a sum per home, by meter, size or people. Odd readings show first.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Buildings with one water, heat or power bill and several tenants who pay their part.

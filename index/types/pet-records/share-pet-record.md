@@ -3,7 +3,7 @@
 
 Say who it is for; the right parts are ticked and you see exactly what they get.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Holidays, kennels, groomers, and moving to another vet
@@ -70,3 +70,5 @@ One column: person, parts, date, button, then the page they see. After creating 
 
 - [Vaccination record](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/vaccination-record.md): One row per vaccine: last given, next due, and how many days are left.
 - [Share your record with a doctor or family](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/share-with-doctor-or-family.md) in Health record and test result pages: Choose who, which parts and until when; beside it you see exactly what they will see.
+- Alternative to [Pet boarding check-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/drop-off-for-a-stay.md): Last stay’s answers are filled in. Beside them grows the list the carers get: what, when and how much.
+- Alternative to [Papers before an animal travels](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/papers-before-the-trip.md): Say where from, where to and when. Each step gets its days, or the page says from when the trip is possible.

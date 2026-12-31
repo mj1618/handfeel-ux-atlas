@@ -3,7 +3,7 @@
 
 Two costs run over the years. The answer is the year in which their lines cross.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rent or buy a home, lease or buy a car or machine, monthly or yearly plans, solar panels, own staff or an agency.

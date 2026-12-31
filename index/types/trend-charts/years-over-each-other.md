@@ -3,7 +3,7 @@
 
 All years lie over the same twelve months: this year strong, the others pale with their usual range.
 
-One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sales, bookings, energy, visits and prices with a yearly pattern and three to about eight years

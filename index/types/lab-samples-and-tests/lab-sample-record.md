@@ -75,5 +75,5 @@ One column: verdict, results, place, portions, origin, history. Move stays besid
 ## Also consider
 
 - [Sample tracking with chain of custody](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-samples-and-tests/sample-tracking.md): See who has each sample now and every hand it went through, with a mark where nobody signed.
-- [Lab notebook page (ELN)](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-notebooks-and-samples/lab-notebook-page.md) in Lab notebooks, methods and samples: One page per experiment with text, table and files. You sign it, a colleague witnesses, it locks.
+- [Lab notebook page, signed and witnessed (ELN)](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-notebooks-and-samples/lab-notebook-page.md) in Lab notebooks, methods and samples: One page per experiment with text, table and files. You sign it, a colleague witnesses, it locks.
 - Alternative to [Sample register](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-samples-and-tests/sample-register.md): All samples in one list with number, type, parent, place, amount left and status.

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goal done, next goal banner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+/* --lift keeps the ground above whatever stands at the bottom edge */
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); margin-top: -1px; background: var(--ground); z-index: -1; }
+.gs-pic .cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); }
+.gs-pic .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.gs-pic .h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); }
+.gs-pic .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); }
+.gs-pic .h3 { fill: var(--ground); }
+.gs-pic .t1 { fill: color-mix(in oklab, var(--v) 80%, var(--text)); }
+.gs-pic .t2 { fill: color-mix(in oklab, var(--text) 45%, var(--sky)); }
+.gs-pic .t3 { fill: color-mix(in oklab, var(--surface) 75%, var(--sky)); }
+.gs-pic .t4 { fill: none; stroke: color-mix(in oklab, var(--text) 45%, var(--sky)); stroke-width: 6; }
+.pip-b { fill: var(--accent-2); } .pip-e { fill: var(--on-accent-2); } .pip-m { fill: none; stroke: var(--on-accent-2); stroke-width: 3; stroke-linecap: round; }
+.pip-l { fill: color-mix(in oklab, var(--c6) 80%, var(--text)); } .pip-s { fill: color-mix(in oklab, var(--text) 22%, transparent); }
+.gs h1, .gs h2 { margin: 0; letter-spacing: -.03em; line-height: 1.05; text-wrap: balance; }
+.gs p { margin: 0; } [tabindex="-1"]:focus { outline: 0; } [hidden] { display: none !important; }
+/* This screen */
+.scr { display: grid; grid-template-rows: minmax(420px, 1fr) auto; min-height: 100dvh; } .stage { min-height: 0; touch-action: none; user-select: none; -webkit-user-select: none; } .stage:focus { outline: 0; }
+.stage .key { fill: none; stroke: var(--text); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; } .stage .key2 { fill: none; stroke: oklch(from var(--c4) .84 .16 h); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } .stage .box { fill: oklch(from var(--c4) .7 .12 60); stroke: var(--text); stroke-width: 3; } .um { fill: var(--bad); stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; } .um-s { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; }
+/* The list in the corner: what to do now */
+.goals { position: absolute; left: 16px; top: 16px; display: grid; gap: 6px; max-width: calc(100% - 32px); margin: 0; padding: 0; list-style: none; } .goals li { display: flex; align-items: center; gap: 10px; justify-self: start; min-height: 44px; padding: 8px 16px 8px 12px; border-radius: 12px; background: var(--surface); font-size: 18px; line-height: 24px; font-weight: 700; } .goals i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border: 2.5px solid var(--text); border-radius: 50%; } .goals i .ui-icon { width: 16px; height: 16px; stroke-width: 3; opacity: 0; }
+.goals .ok i { background: oklch(from var(--good) .5 .13 h); border-color: oklch(from var(--good) .5 .13 h); color: var(--surface); } .goals .ok i .ui-icon { opacity: 1; } .goals .ok span { text-decoration: line-through; text-decoration-thickness: 2px; } .goals .new { animation: pop .5s var(--ease-out); } @keyframes pop { 40% { transform: scale(1.08); } }
+/* The banner: a band across the picture, above the figure, so the way stays in view */
+.ban { position: absolute; inset: 17% 0 auto; display: grid; justify-items: center; gap: 6px; padding: 22px 20px 24px; text-align: center; pointer-events: none; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--surface) 90%, transparent) 22% 78%, transparent); }
+.ban .k { display: flex; align-items: center; gap: 10px; font-size: 20px; line-height: 26px; font-weight: 700; color: var(--good); } .ban .k .t { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: oklch(from var(--good) .5 .13 h); color: var(--surface); } .ban .k .t .ui-icon { width: 22px; height: 22px; stroke-width: 3; } .ban .k.plain { color: var(--text); }
+.ban h2 { font-size: clamp(34px, 6.4vw, 72px); font-weight: 800; } .ban .nx { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; padding: 6px 16px; border-radius: 12px; background: var(--surface); font-size: 22px; line-height: 30px; font-weight: 700; } .ban .nx small { font-size: 18px; font-weight: 500; }
+.ban .item { width: 96px; height: 88px; } .ban kbd { display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 9px; border: 2px solid var(--text); border-bottom-width: 4px; border-radius: 8px; background: var(--surface); color: var(--text); font: 700 16px var(--font-ui); }
+.ban.in { animation: bin .35s var(--ease-out); } @keyframes bin { from { opacity: 0; transform: scaleY(.6); } } .ban.in h2 { animation: hin .5s var(--ease-spring); } @keyframes hin { from { transform: scale(1.35); opacity: 0; } } .ban.in .t { animation: tin .5s .15s var(--ease-spring) backwards; } @keyframes tin { from { transform: scale(0); } } .ban .nx.late { visibility: hidden; } .ban .nx.come { animation: bin .3s var(--ease-out); } .ban.out { opacity: 0; transition: opacity .3s; }
+.fly { position: absolute; z-index: 4; left: 0; top: 0; padding: 6px 16px; border-radius: 12px; background: var(--surface); font-size: 22px; line-height: 30px; font-weight: 700; white-space: nowrap; transform-origin: 0 0; pointer-events: none; }
+.pads { position: absolute; inset: auto 16px 16px; display: flex; gap: 10px; } .pads button { display: flex; align-items: center; justify-content: center; min-width: 60px; height: 60px; padding: 0 18px; border: 2px solid var(--text); border-radius: 30px; background: var(--surface); color: var(--text); font: 700 17px var(--font-ui); cursor: pointer; touch-action: none; } .pads .r { margin-left: auto; } .pads .on { background: var(--strong); color: var(--on-strong); }
+.strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 14px clamp(16px, 3vw, 32px); background: var(--surface); border-top: 1px solid var(--line); } .strip .ui-choice { margin-left: 8px; }
+@media (max-width: 640px) { .goals li { font-size: 16px; min-height: 40px; padding-block: 6px; } .ban { inset: 20% 0 auto; padding: 18px 12px 20px; background: color-mix(in oklab, var(--surface) 88%, transparent); } .ban .k { font-size: 17px; } .ban .nx, .fly { font-size: 18px; line-height: 25px; } .ban .nx { flex-wrap: wrap; justify-content: center; } .strip .ui-btn { flex: 1 1 28%; padding-inline: 8px; } .strip .ui-choice { margin: 0; flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .ban.in, .ban.in *, .ban .nx.come, .goals .new { animation: none; } }
+</style>
+</head>
+<body>
+<main class="scr"><h1 class="ui-sr">Game: a goal is done and the next one comes</h1>
+  <section class="gs stage" id="stage" tabindex="-1" aria-label="In the game"><div id="world"></div><ul class="goals" id="goals" aria-label="What to do now"></ul><div id="mid"></div>
+    <div class="pads"><button type="button" data-hold="ArrowLeft" aria-label="Walk left"><i data-ui-icon="arrow-left"></i></button><button type="button" data-hold="ArrowRight" aria-label="Walk right"><i data-ui-icon="arrow-right"></i></button><button type="button" class="r" data-hold="jump">Jump</button></div></section>
+  <div class="strip"><button class="ui-btn ui-btn--primary" type="button" id="reach">Reach the goal</button><button class="ui-btn" type="button" id="find">Find something new</button><button class="ui-btn" type="button" id="change">Goal changes</button><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="busy"><span>In danger, so wait</span></label></div>
+</main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+/* ---- drawing, the same game in every option ---- */
+const PIP = '<ellipse class="pip-s" rx="36" ry="6"/><g class="pip-g"><path class="pip-b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="pip-l" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/><circle class="pip-e" cx="2" cy="-44" r="5"/><circle class="pip-e" cx="20" cy="-44" r="5"/><path class="pip-m" d="M5-29q6 6 12 0"/></g>';
+const hillY = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+function thing(kind, x, y) {
+  const tree = (dx, r) => `<path class="t2" d="M${x + dx - 4} ${y + 10}v-${r * 1.6}h8v${r * 1.6}z"/><circle class="t1" cx="${x + dx}" cy="${y - r * 1.7}" r="${r}"/>`;
+  if (kind === 'mill') return `<path class="t3" d="M${x - 26} ${y + 14}l9-104h34l9 104z"/><path class="t2" d="M${x - 20} ${y - 88}a20 20 0 0 1 40 0z"/><g transform="translate(${x} ${y - 88}) rotate(24)"><path class="t2" d="M-4-74h22v60h-22zM4 74h-22v-60h22zM74-4v22h-60v-22zM-74 4v-22h60v22z"/></g>`;
+  if (kind === 'tower') return `<path class="t3" d="M${x - 24} ${y + 14}v-140h48v140z"/><path class="t2" d="M${x - 34} ${y - 124}l34-44 34 44z"/><path class="t2" d="M${x - 8} ${y - 96}h16v26h-16z"/>`;
+  if (kind === 'bridge') return `<path class="t4" d="M${x - 110} ${y - 8}q110 60 220 0M${x - 110} ${y - 48}q110 60 220 0M${x - 110} ${y - 60}v70M${x + 110} ${y - 60}v70M${x - 40} ${y - 24}v40M${x + 40} ${y - 24}v40"/>`;
+  if (kind === 'pond') return `<ellipse class="t3" cx="${x}" cy="${y + 40}" rx="120" ry="20"/>${tree(130, 28)}`;
+  if (kind === 'wall') return `<path class="t2" d="M${x - 110} ${y + 16}v-46h44v-14h40v14h52v-14h40v14h44v46z"/>${tree(-150, 32)}`;
+  return tree(-70, 32) + tree(0, 44) + tree(66, 30);
+}
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+/* ---- this screen ---- */
+const LEN = 3200, KEYS = [420, 760, 1290], TOWER = 1900, BOX = 2350, MILL = 2900, KEY = '<path d="M0 0a9 9 0 1 1 0 .1M9 0h24v9M24 0v8"/>';
+const UMB = '<path class="um" d="M0 0c4-32 26-46 46-46s42 14 46 46q-8-9-15 0-8-9-15 0-8-9-16 0-8-9-16 0-7-9-15 0-7-9-15 0Z"/><path class="um-s" d="M46-46v-8M46 0v28q0 10-9 10t-9-9"/>';
+/* goal: [what the corner says, what the banner says when it is done] */
+const GOALS = [['Find the keys', 'All keys found'], ['Go to the tower', 'You are at the tower'], ['Walk to the old windmill', 'Windy Ridge is done']];
+let S, keys = {}, last = 0, timers = [], queue = [], showing = false;
+const still = matchMedia('(prefers-reduced-motion: reduce)'), calm = () => still.matches || hf.preview;
+function build() {
+  const wave = (cls, f) => { let d = 'M-900 700'; for (let i = -900; i <= LEN + 900; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${cls}" d="${d}V700z"/>`; }, mid = hillY(545, 26, 170, 6.8);
+  $('#world').innerHTML = `<svg class="gs-pic" id="pic" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g id="far"><circle class="sun" cx="1080" cy="230" r="54"/>${[180, 720, 1290, 1800, 2400].map((x, i) => cloud(x, 330 + i % 2 * 60, i % 2 ? .7 : 1)).join('')}</g>${wave('h1', hillY(470, 34, 210, 4))}${wave('h2', mid)}${[['trees', 260], ['wall', 900], ['trees', 1480], ['tower', TOWER], ['trees', 2250], ['mill', MILL]].map(([k, x]) => thing(k, x, mid(x))).join('')}${wave('h3', hillY(628, 5, 240, 4))}<g id="things"></g><g id="pip">${PIP}<g id="hold" transform="translate(-46 -86)" hidden>${UMB}</g></g></svg>`;
+}
+function things() { $('#things').innerHTML = KEYS.map((x, i) => S.got.has(i) ? '' : `<g transform="translate(${x - 12} 572) scale(1.3)">${KEY.replace('<path', '<path class="key"')}${KEY.replace('<path', '<path class="key2"')}</g>`).join('') + (S.umb ? '' : `<path class="box" d="M${BOX - 26} 592h52v42h-52zM${BOX - 30} 580h60v14h-60z"/>`); }
+const label = (i) => i === 0 ? `${GOALS[0][0]}: ${S.got.size} of 3` : S.other && i === 1 ? 'Find the back door' : GOALS[i]?.[0] ?? 'Sail to the harbour';
+const row = (t, cls = '') => `<li class="${cls}"><i>${ui.icon('check')}</i><span>${t}</span></li>`;
+function corner(cls = '') { $('#goals').innerHTML = row(label(S.goal), cls); }
+/* A banner: what is done stands alone first, then the next goal, then that flies into the corner */
+function banner(b) { queue.push(b); next(); }
+function next() { if (showing || !queue.length || $('#busy').checked) return; showing = true; run(queue.shift()); }
+const later = (ms, f) => timers.push(setTimeout(function go() { hf.paused ? timers.push(setTimeout(go, 200)) : f(); }, ms));
+function run(b) {
+  const el = document.createElement('div'); el.className = 'ban in';
+  el.innerHTML = b.item ? `<svg class="item" viewBox="-6 -58 104 100" aria-hidden="true">${UMB}</svg><div class="k plain">New</div><h2>${b.title}</h2><p class="nx">${b.how}</p>` : `<div class="k ${b.plain ? 'plain' : ''}">${b.plain ? '' : `<span class="t">${ui.icon('check')}</span>`}${b.kind}</div><h2>${b.title}</h2>${b.next ? `<p class="nx late"><small>Next</small><span>${b.next}</span></p>` : ''}`;
+  $('#mid').replaceChildren(el); ui.say(`${b.kind ?? 'New'}: ${b.title}. ${b.next ? `Next: ${b.next}` : b.say ?? ''}`);
+  if (b.old) $('#goals').innerHTML = row(b.old, b.plain ? '' : 'ok');
+  if (hf.preview || b.hold) { $('.late', el)?.classList.remove('late'); if (b.hold) return; }
+  const end = () => { el.classList.add('out'); later(calm() ? 0 : 300, () => { el.remove(); showing = false; next(); }); };
+  if (b.item) { S.teach = end; return later(7000, () => { if (S.teach === end) { S.teach = null; end(); } }); }
+  if (!b.next) return later(3000, end);
+  later(1100, () => { const n = $('.nx', el); n.classList.remove('late'); n.classList.add('come'); }); later(3400, () => fly(el, end));
+}
+function fly(el, end) {
+  const from = $('.nx', el).getBoundingClientRect(), st = $('#stage').getBoundingClientRect(); corner(calm() ? '' : 'new'); const to = $('#goals li').getBoundingClientRect();
+  if (!calm()) { const f = document.createElement('div'); f.className = 'fly'; f.textContent = label(S.goal); $('#stage').append(f); $('#goals').style.visibility = 'hidden'; const k = Math.min(1, 18 / parseFloat(getComputedStyle(f).fontSize));
+    f.animate([{ transform: `translate(${from.left - st.left}px, ${from.top - st.top}px)` }, { transform: `translate(${to.left - st.left + 22}px, ${to.top - st.top + 2}px) scale(${k})` }], { duration: 480, easing: 'cubic-bezier(.5,0,.2,1)' }).onfinish = () => { f.remove(); $('#goals').style.visibility = ''; corner('new'); }; }
+  end();
+}
+function reached() {
+  if (S.goal > 2) { fresh({ x: 240 }); return; } const g = S.goal, old = label(g); if (!g) S.got = new Set([0, 1, 2]); S.goal++; S.other = false; things();
+  if ($('#busy').checked) corner();   /* The corner is right at once, only the large banner waits */
+  banner({ kind: g === 2 ? 'Chapter done' : 'Goal done', title: GOALS[g][1], next: label(S.goal), old: $('#busy').checked ? '' : old });
+}
+function found() { S.umb = true; things(); $('#hold').toggleAttribute('hidden', true); banner({ item: true, title: 'Umbrella', how: `<span>Hold</span><kbd>Space</kbd><span>in the air to glide</span>`, say: 'Hold jump in the air to glide.' }); }
+function changed() { if (S.goal !== 1) { S.goal = 1; S.got = new Set([0, 1, 2]); things(); } S.other = !S.other; banner({ plain: true, kind: 'Goal changed', title: S.other ? 'The gate is stuck' : 'The gate is open again', next: label(1), old: S.other ? GOALS[1][0] : 'Find the back door' }); }
+function clear() { timers.forEach(clearTimeout); timers = []; queue = []; showing = false; $('#mid').replaceChildren(); $$('.fly').forEach((f) => f.remove()); $('#goals').style.visibility = ''; }
+function fresh(o = {}) { clear(); S = { x: 1130, y: 0, vy: 0, goal: 0, got: new Set([0, 1]), umb: false, other: false, teach: null, ...o }; if (o.x === 240) S.got = new Set(); things(); corner(); }
+const jump = () => { if (S.y === 0) S.vy = 760; };
+function frame(dt) {
+  const go = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0), glide = S.umb && keys.jump && S.y > 0 && S.vy < 0;
+  S.x = Math.max(120, Math.min(LEN - 60, S.x + go * 300 * dt)); if (go) S.face = go; S.vy = glide ? Math.max(-110, S.vy - 1900 * dt) : S.vy - 1900 * dt; S.y = Math.max(0, S.y + S.vy * dt); if (!S.y) S.vy = 0;
+  if (glide) { S.air = (S.air ?? 0) + dt; if (S.air > .4 && S.teach) { const f = S.teach; S.teach = null; later(500, f); } } else if (!S.y) S.air = 0;
+  if (S.goal === 0) KEYS.forEach((x, i) => { if (!S.got.has(i) && Math.abs(S.x - x) < 44) { S.got.add(i); things(); if (S.got.size === 3) reached(); else { corner('new'); ui.say(label(0)); } } });
+  else if (S.goal === 1 && !showing && Math.abs(S.x - TOWER) < 30) reached(); else if (S.goal === 2 && !showing && Math.abs(S.x - MILL) < 40) reached();
+  if (!S.umb && Math.abs(S.x - BOX) < 44) found();
+  $('#pic').setAttribute('viewBox', `${(S.x - 600).toFixed(1)} 0 1200 700`); $('#far').setAttribute('transform', `translate(${((S.x - 600) * .8).toFixed(1)} 0)`);
+  $('#pip').setAttribute('transform', `translate(${S.x.toFixed(1)} ${(634 - S.y).toFixed(1)})`); $('#pip .pip-g').setAttribute('transform', `scale(${S.face === -1 ? -1 : 1} 1)`); $('#hold').toggleAttribute('hidden', !glide); $('#hold').style.display = glide ? '' : 'none';
+}
+function tick(now) { const dt = Math.min(50, now - (last || now)) / 1000; last = now; if (S && !hf.paused) frame(dt); requestAnimationFrame(tick); }
+document.addEventListener('keydown', (e) => { const k = { a: 'ArrowLeft', d: 'ArrowRight' }[e.key] || e.key; if (e.ctrlKey || e.metaKey || e.altKey) return; if (k === 'ArrowLeft' || k === 'ArrowRight') { keys[k] = 1; e.preventDefault(); } if ((e.key === ' ' && !e.target.closest?.('button, input')) || e.key === 'ArrowUp') { e.preventDefault(); if (!e.repeat) jump(); keys.jump = 1; } if (e.key === 'g' && !showing) banner({ plain: true, kind: 'Your goal now', title: label(S.goal) }); });
+document.addEventListener('keyup', (e) => { delete keys[{ a: 'ArrowLeft', d: 'ArrowRight' }[e.key] || e.key]; if (e.key === ' ' || e.key === 'ArrowUp') delete keys.jump; }); addEventListener('blur', () => { keys = {}; });
+$$('[data-hold]').forEach((b) => { const k = b.dataset.hold, stop = () => { delete keys[k]; b.classList.remove('on'); }, start = () => { keys[k] = 1; b.classList.add('on'); if (k === 'jump') jump(); }; b.addEventListener('pointerdown', (e) => { b.setPointerCapture(e.pointerId); start(); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(t, stop); b.addEventListener('contextmenu', (e) => e.preventDefault()); b.addEventListener('click', (e) => { if (e.detail === 0) { start(); setTimeout(stop, k === 'jump' ? 900 : 220); } }); });
+const back = () => $('#stage').focus({ preventScroll: true });
+$('#reach').onclick = () => { if (showing) clear(); reached(); }; $('#find').onclick = () => { if (showing) clear(); found(); back(); }; $('#change').onclick = () => { if (showing) clear(); changed(); }; $('#busy').onchange = () => next();
+build();
+document.addEventListener('ui:state', () => { const s = ui.state; $('#busy').checked = s === 'waits-in-danger'; keys = {}; fresh();
+  if (s === 'next-goal') { S.got.add(2); S.goal = 1; things(); corner(); } else if (s === 'something-new') { S.x = BOX - 60; S.goal = 2; found(); corner(); } else if (s === 'goal-changed') changed(); else if (s === 'chapter-done') { S.goal = 2; S.x = MILL - 60; S.umb = true; reached(); } else if (s === 'waits-in-danger') reached();
+  else { S.got.add(2); S.goal = 1; S.x = 1290; things(); run({ kind: 'Goal done', title: GOALS[0][1], next: label(1), old: 'Find the keys: 3 of 3' }); showing = true; $('.late')?.classList.remove('late'); } });
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

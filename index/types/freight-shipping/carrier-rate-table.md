@@ -3,7 +3,7 @@
 
 Carriers in rows with arrival, record of being on time and price. Late ones stand below a line.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Firms with rates from three or more carriers, where the best one changes by lane and day.
@@ -79,4 +79,5 @@ Each carrier becomes a card: name and reason, day, record at the left, price and
 - [Ask carriers for bids](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/ask-carriers-for-bids.md): Send one load to several carriers. Their prices arrive until a set time, and you accept one.
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - Alternative to [Freight quote form](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/freight-quote-form.md): Say from, to, size and weight. The price and the arrival day stand beside the form.
+- Alternative to [Sailing schedule with container booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/sailings-with-space.md): Sailings between two ports with last day for papers and goods, room left, price and booking.
 - Alternative to [Load board](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/load-board.md): Loads near where the truck gets empty, sorted by pay for every km driven, also the empty ones.

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cook by food, weight and how done</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .box { max-width: 720px; margin-inline: auto; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; } .box[hidden], .box [hidden] { display: none; } .box p { margin: 0; }
+  .head h1 { margin: 0; font-size: var(--fs-16); font-weight: var(--fw-medium); color: var(--text-muted); } .head h2 { margin: 4px 0 0; font-size: 36px; line-height: 44px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .head h2:focus { outline: 0; } .head p { margin-top: 4px; font-size: var(--fs-16); line-height: 24px; }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } legend, .lab { padding: 0; margin: 0 0 8px; font-weight: var(--fw-strong); font-size: var(--fs-14); line-height: 20px; } .lab { display: block; }
+  .tiles { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; } .tile { position: relative; display: grid; place-items: center; min-height: 52px; padding: 6px 8px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); text-align: center; line-height: 20px; cursor: pointer; overflow-wrap: anywhere; } .tile:hover { background: var(--surface-2); } .tile input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; } .tile:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); font-weight: var(--fw-strong); } .tile:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; align-items: start; } .two .tile { min-height: 44px; } .kg { display: flex; align-items: center; gap: 10px; } .kg .ui-stepper { flex: none; } .hint { margin-top: 8px !important; color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; }
+  .own { border-block: 1px solid var(--line); padding: 14px 0; display: flex; flex-wrap: wrap; align-items: end; gap: 16px 24px; } .own .said { flex: 1 1 200px; align-self: center; color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; }
+  .fine { color: var(--text-muted); font-size: var(--fs-12); line-height: 18px; }
+  @media (max-width: 640px) { .box { gap: 24px; } .head h2 { font-size: 30px; line-height: 38px; } .foods { --n: 2 !important; } .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .own .ui-field { flex: 1 1 130px; } .end .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <form class="box" id="form" autocomplete="off">
+    <header class="head"><h1 id="dev">Oven</h1><h2 id="big" role="status"></h2><p id="sub"></p></header>
+    <div class="ui-alert ui-alert--warn" id="off" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The oven cannot be started from here yet</p><p>Press Remote start on the oven once. Your choice stays here.</p></div></div>
+    <fieldset><legend>What are you cooking?</legend><div class="tiles foods" style="--n:3" id="foods"></div></fieldset>
+    <div class="two" id="how"><div role="group" aria-labelledby="w-l"><span class="lab" id="w-l">Weight</span><div class="kg"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Less weight"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="w" type="number" aria-label="Weight" aria-describedby="w-h"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More weight"><i data-ui-icon="plus sm"></i></button></div><span id="unit"></span></div><p class="hint" id="w-h"></p></div>
+      <fieldset><legend id="d-l">How done?</legend><div class="tiles" id="done"></div><p class="hint" id="d-h"></p></fieldset></div>
+    <div class="own" role="group" aria-label="Heat and time"><div class="ui-field"><label class="ui-label" for="heat">Heat in °C</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Less heat"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="heat" type="number" min="50" max="280" step="5"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More heat"><i data-ui-icon="plus sm"></i></button></div></div>
+      <div class="ui-field"><label class="ui-label" for="min">Minutes</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Less time"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="min" type="number" min="1" max="600" step="1"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="More time"><i data-ui-icon="plus sm"></i></button></div></div>
+      <div class="said"><p id="said"></p><button class="ui-btn ui-btn--link" type="button" id="back" hidden></button></div></div>
+    <div class="end"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+    <p class="fine">Example times and temperatures, not cooking advice.</p>
+  </form>
+  <section class="box" id="run" hidden><header class="head"><h1 id="r-dev"></h1><h2 id="r-big" tabindex="-1"></h2><p id="r-sub"></p></header>
+    <div><progress class="ui-progress ui-progress--thick" max="100" value="8" aria-label="Heating up"></progress><p class="hint" id="r-now"></p></div>
+    <dl class="ui-dl ui-dl--rows" id="r-dl"></dl>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--lg" id="change">Change weight or how done</button><button class="ui-btn ui-btn--lg ui-btn--danger-quiet" id="stop">Switch off</button></div>
+    <p class="fine">Example times and temperatures, not cooking advice.</p></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), NOW = 18 * 60 + 38, HEATUP = 12;
+const clock = (m) => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`, span = (m) => { const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; };
+// unit, smallest, largest, step, usual weight; heat; minutes = a + b * weight + the step of how done; mid = heat in the middle at which it ends
+const FOOD = {
+  chicken: { n: 'Whole chicken', it: 'the chicken', u: 'kg', w: [.8, 3, .1, 1.6], heat: 200, a: 20, b: 31.25, ask: 'How brown?', lv: ['Light', 'Golden', 'Crisp'], add: [-5, 0, 10], d: 1, tip: 'Only the skin changes. The meat is always cooked through.', wt: 'Without the filling. It stands on the label.' },
+  beef: { n: 'Roast beef', it: 'the beef', u: 'kg', w: [.5, 3, .1, 1.2], heat: 180, a: 15, b: 30, ask: 'How done?', lv: ['Rare', 'Medium rare', 'Medium', 'Well done'], add: [-11, -6, 4, 19], mid: [50, 55, 60, 70], d: 1, wt: 'The whole piece.' },
+  salmon: { n: 'Salmon fillets', it: 'the salmon', u: 'g', w: [100, 400, 25, 175], heat: 200, a: 6, b: .046, ask: 'How done?', lv: ['Soft inside', 'Firm'], add: [0, 4], d: 0, wt: 'Of one fillet, the thickest. How many you cook does not matter.' },
+  potatoes: { n: 'Roast potatoes', it: 'the potatoes', u: 'kg', w: [.4, 2.5, .1, 1], heat: 210, a: 30, b: 15, ask: 'How brown?', lv: ['Light', 'Golden', 'Crisp'], add: [-8, 0, 10], d: 1, wt: 'Cut, on one tray.' },
+  veg: { n: 'Vegetables', it: 'the vegetables', u: 'kg', w: [.3, 2, .1, .8], heat: 210, a: 14, b: 12, ask: 'How done?', lv: ['Firm', 'Tender', 'Browned'], add: [-6, 0, 8], d: 1, wt: 'Cut, on one tray.' },
+  lasagne: { n: 'Lasagne', it: 'the lasagne', u: 'kg', w: [.5, 3, .1, 1.5], heat: 190, a: 25, b: 10, ask: 'How brown?', lv: ['Light', 'Golden', 'Crisp'], add: [-5, 0, 8], d: 1, wt: 'With sauce, without the dish.' },
+  bread: { n: 'Loaf of bread', it: 'the bread', u: 'g', w: [400, 1500, 50, 800], heat: 230, a: 14, b: .03, ask: 'Which crust?', lv: ['Soft', 'Normal', 'Dark'], add: [-4, 0, 7], d: 1, wt: 'The dough of one loaf.' },
+  pizza: { n: 'Pizza', it: 'the pizza', u: 'g', w: [250, 600, 25, 400], heat: 250, a: 4, b: .018, ask: 'Which base?', lv: ['Soft', 'Normal', 'Crisp'], add: [-2, 0, 3], d: 1, wt: 'One pizza. Use one tray at a time.' },
+  other: { n: 'Something else', it: 'it', heat: 180, a: 30 } };
+let food, kg, done, own = {}, noRemote = false;
+const f = () => FOOD[food], sug = () => ({ heat: f().heat, min: f().lv ? Math.round(f().a + f().b * kg + f().add[done]) : f().a }), now = () => ({ ...sug(), ...own }), changed = () => Object.keys(own).length > 0;
+$('foods').innerHTML = Object.entries(FOOD).map(([k, v]) => `<label class="tile"><input type="radio" name="food" value="${k}">${v.n}</label>`).join('');
+function choose(k) { food = k; own = {}; const x = f(); document.querySelector(`[name=food][value=${k}]`).checked = true; $('how').hidden = !x.lv; if (x.lv) { kg = x.w[3]; done = x.d; const [lo, hi, st] = x.w; Object.assign($('w'), { min: lo, max: hi, step: st, value: kg }); $('unit').textContent = x.u; $('w').setAttribute('aria-label', `Weight in ${x.u === 'kg' ? 'kilograms' : 'grams'}`); $('d-l').textContent = x.ask; $('done').style.setProperty('--n', x.lv.length); $('done').innerHTML = x.lv.map((l, i) => `<label class="tile"><input type="radio" name="done" value="${i}"${i === done ? ' checked' : ''}>${l}</label>`).join(''); } draw(); }
+const put = (el, v) => { if (document.activeElement !== el && +el.value !== v) el.value = v; };
+function draw() {
+  const x = f(), n = now(), s = sug(), end = NOW + HEATUP + n.min, mid = x.mid?.[done]; $('big').textContent = `Ready at ${mid && own.min == null ? 'about ' : ''}${clock(end)}`;
+  $('sub').textContent = `${n.heat}° for ${mid && own.min == null ? 'about ' : ''}${span(n.min)}. Put ${x.it} in at ${clock(NOW + HEATUP)}, when the oven is hot.`;
+  if (x.lv) { $('w-h').textContent = x.wt; $('d-h').textContent = mid ? (own.min != null ? 'You set the minutes, so it ends by the clock.' : `Put the thermometer in the thickest part. It ends when the middle has ${mid}°.`) : x.tip || ''; $('d-h').hidden = !$('d-h').textContent; }
+  put($('heat'), n.heat); put($('min'), n.min); $('said').textContent = !x.lv ? 'For food that is not in the list, you say heat and time.' : changed() ? 'Changed by you.' : `Worked out for ${kg} ${x.u}, ${x.lv[done].toLowerCase()}. You can change it.`; $('back').hidden = !changed() || !x.lv; $('back').textContent = `Back to ${s.heat}° and ${span(s.min)}`;
+  $('off').hidden = !noRemote; $('go').textContent = 'Start the oven'; $('go').disabled = noRemote;
+}
+const again = () => { const had = changed(); own = {}; draw(); if (had) ui.toast('Heat and time are worked out again'); };
+$('foods').addEventListener('change', (e) => choose(e.target.value)); $('done').addEventListener('change', (e) => { done = +e.target.value; again(); });
+$('w').addEventListener('input', () => { const v = +$('w').value, [lo, hi] = f().w; if (v >= lo && v <= hi && v !== kg) { kg = v; again(); } });
+$('w').addEventListener('change', () => { const [lo, hi] = f().w, v = +$('w').value, k = Math.min(hi, Math.max(lo, v || kg)); if (k !== v) { $('w').value = k; kg = k; again(); $('w-h').textContent = v > hi ? `${hi} ${f().u} is the most for this programme. Cook two pieces, or choose Something else.` : `${lo} ${f().u} is the least for this programme.`; } });
+for (const [id, lo, hi] of [['heat', 50, 280], ['min', 1, 600]]) { $(id).addEventListener('input', () => { const v = +$(id).value; if (v < lo || v > hi) return; if (v === sug()[id]) delete own[id]; else own[id] = v; draw(); }); $(id).addEventListener('change', () => { $(id).value = Math.min(hi, Math.max(lo, +$(id).value || now()[id])); $(id).dispatchEvent(new Event('input', { bubbles: true })); }); }
+$('back').onclick = () => { own = {}; draw(); $('heat').focus(); $('heat').value = now().heat; $('min').value = now().min; };
+function running() { const x = f(), n = now(), mid = x.mid?.[done], by = mid && own.min == null; $('form').hidden = true; $('run').hidden = false; $('r-dev').textContent = `Oven, ${x.n.toLowerCase()}`; $('r-big').textContent = `Put ${x.it} in at ${clock(NOW + HEATUP)}`; $('r-sub').textContent = `Ready at ${by ? 'about ' : ''}${clock(NOW + HEATUP + n.min)}. We tell you both times.`; $('r-now').textContent = `Heating up to ${n.heat}°, ${HEATUP} minutes left`;
+  $('r-dl').innerHTML = [x.lv && ['Weight', `${kg} ${x.u}`], x.lv && [x.ask.replace('?', ''), x.lv[done]], ['Heat', `${n.heat}°`], ['Ends', by ? `When the middle has ${mid}°` : `After ${span(n.min)}`]].filter(Boolean).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join(''); }
+const form = () => { $('run').hidden = true; $('form').hidden = false; draw(); };
+$('form').addEventListener('submit', (e) => { e.preventDefault(); if (noRemote) return; running(); $('r-big').focus(); scrollTo(0, 0); ui.settle($('run')); });
+$('change').onclick = () => { form(); $(f().lv ? 'w' : 'heat').focus(); $('go').textContent = 'Go on with this'; }; $('stop').onclick = () => { form(); $('go').focus(); ui.settle($('form')); ui.toast('The oven is off', { action: 'Undo', onAction() { running(); $('r-big').focus(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; noRemote = s === 'remote-start-off'; $('run').hidden = true; $('form').hidden = false; choose(s === 'by-the-middle' ? 'beef' : s === 'per-piece' ? 'salmon' : s === 'not-in-the-list' ? 'other' : 'chicken'); if (s === 'changed-by-you') { own = { heat: 180, min: 85 }; draw(); } if (s === 'started') running(); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 See a large plan cut into sheets of A4, with overlap and marks to join them, before it prints.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Floor plans, sewing patterns, posters, wall charts and long timelines on an office printer.
@@ -80,3 +80,5 @@ The map on top, the chosen sheet and the settings below. Names of sheets get lar
 - [Page setup dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/page-setup-dialog.md): Choose paper, direction and margins in one dialog and watch a page and the page count change.
 - [Label sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/label-sheet.md) in Printed documents and PDFs: Set how many of each, press the first free label on the sheet, and see where every label lands.
 - [Floor plan with rooms](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/floor-plan-with-rooms.md) in 3D models and floor plans: Press a room on the plan to see its photo and size, and where the photo was taken.
+- Alternative to [Print area and page breaks of a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/drag-the-page-breaks.md): The whole table lies under dashed lines. Drag them, or fit it to one page wide.
+- Alternative to [Print as a folded booklet](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup/fold-into-a-booklet.md): Puts the pages in the order a folded sheet needs and shows front, back and the result.

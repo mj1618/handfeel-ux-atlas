@@ -3,7 +3,7 @@
 
 One to three stars, your time, and Next level. Each star says what it takes.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Games in levels of a few minutes, and lessons or exercises with a clear end
@@ -81,3 +81,4 @@ The same column. Buttons are as wide as the screen and stand right under the tim
 - [Rewards in steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/rewards-in-steps.md): One reward per screen: stars, then the level bar, then the new thing, then all of it.
 - [Full-screen celebration](https://mj1618.github.io/handfeel-ux-atlas/index/types/result-messages/celebration-screen.md) in Results, celebrations and error details: The whole screen celebrates a first time or a goal, then offers one next step.
 - [Level select grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/level-grid.md) in Game screens: Numbered tiles with stars. The next level is already chosen, so one press on Play goes on.
+- Alternative to [Goal done, next goal banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/goal-done-next-goal.md): Large across the middle while you play on: what is done, then the next goal, which moves to the corner.

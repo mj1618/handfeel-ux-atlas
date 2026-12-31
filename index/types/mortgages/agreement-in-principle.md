@@ -3,7 +3,7 @@
 
 Pay, debts and deposit give a first sum at once; a soft check turns it into a yes.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mortgages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mortgages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, lenders and brokers, for buyers who have not found a home yet
@@ -77,4 +77,5 @@ The sum stays at the top while the fields scroll below it. One field per line on
 
 - [Debt to income meter](https://mj1618.github.io/handfeel-ux-atlas/index/types/mortgages/debt-to-income-meter.md): A bar shows which share of your pay goes to debts, with zones from low to too high.
 - [Eligibility checker](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/eligibility-checker.md) in Checkers and calculators: Answer one question per page, then read yes or no, why, and what to do now.
+- Alternative to [Mortgage application tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/mortgages/application-tracker.md): What you must do now on top, then papers, valuation, decision and offer in one line with dates.
 - Alternative to [Agreement in principle letter (pre-approval letter)](https://mj1618.github.io/handfeel-ux-atlas/index/types/mortgages/agreement-letter.md): The letter with its sum and end date; lower the price on it before you send it.

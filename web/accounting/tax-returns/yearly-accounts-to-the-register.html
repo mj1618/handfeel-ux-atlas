@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File yearly company accounts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } p { text-wrap: pretty; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .page { max-width: 1120px; margin-inline: auto; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--sp-8) var(--sp-12); align-items: start; } .cols > * { min-width: 0; } .cols > section { grid-column: 1; display: grid; gap: var(--sp-3); } .cols > aside { grid-column: 2; grid-row: 1 / span 4; position: sticky; top: 24px; display: grid; gap: var(--sp-3); }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .num { font-variant-numeric: tabular-nums; text-align: right; }
+  .size { display: grid; grid-template-columns: minmax(0, 1fr) 150px 150px 24px; gap: 8px 14px; align-items: center; } .size .h { font-size: var(--fs-13); color: var(--text-muted); } .size .ok { color: var(--good); } .size .no { color: var(--text-muted); }
+  .verdict { padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); } .verdict b { font-weight: var(--fw-strong); }
+  .bal { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 6px 14px; align-items: center; } .bal .sum { font-weight: var(--fw-strong); padding: 8px 12px 10px 0; border-top: 1px solid var(--line-press); } .bal .num.sum { padding-right: 12px; } .bal h3 { grid-column: 1 / -1; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); margin-top: 6px; }
+  .check { display: flex; gap: 8px; align-items: start; font-weight: var(--fw-medium); } .check .ui-icon { flex: none; margin-top: 1px; } .check.is-good .ui-icon { color: var(--good); } .check.is-bad { color: var(--bad); }
+  .pub { width: 100%; max-width: none; margin: 0; box-sizing: border-box; padding: 22px 24px 24px; font-size: var(--fs-13); line-height: 20px; min-height: 0; } .pub h3 { font-size: var(--fs-16); line-height: 22px; } .pub table { width: 100%; border-collapse: collapse; margin-top: 14px; font-variant-numeric: tabular-nums; } .pub td { padding: 3px 0; } .pub td + td { text-align: right; } .pub .t td { font-weight: 600; border-top: 1px solid currentColor; } .pub .g td { padding-top: 12px; font-weight: 600; } .pub .s { margin-top: 16px; }
+  .priv { display: grid; gap: 4px; } .priv li { display: flex; gap: 8px; } .priv ul { list-style: none; padding: 0; display: grid; gap: 4px; } .priv .ui-icon { flex: none; color: var(--text-muted); margin-top: 1px; }
+  .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .sign > * { min-width: 0; } .sign .wide { grid-column: 1 / -1; } .end { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+  .done { display: grid; gap: var(--sp-5); } .done .no { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .cols > aside { grid-column: 1; grid-row: auto; position: static; } }
+  @media (max-width: 640px) { .size { grid-template-columns: minmax(0, 1fr) 24px; gap: 4px 12px; } .size .h { display: none; } .size label { grid-column: 1 / -1; margin-top: 8px; } .size .lim { grid-column: 1; text-align: left; font-size: var(--fs-13); } .size .lim::before { content: "At most "; } .size .tick { grid-column: 2; } .bal { grid-template-columns: minmax(0, 1fr) 130px; } .sign { grid-template-columns: minmax(0, 1fr); } .end .ui-btn { width: 100%; } .pub { padding: 18px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Yearly accounts for the company register</h1></div><p class="ui-pagehead__lead" id="lead">Marlow Street Bakery Pty Ltd, year to 30 June 2026. File by Sunday 31 January, in 34 days.</p></header>
+  <div id="back" hidden></div>
+  <div class="cols" id="cols">
+    <section aria-labelledby="s-h"><h2 id="s-h">1. How large is the company?</h2><div class="size" id="size"></div><p class="verdict" id="verdict" role="status"></p></section>
+    <section aria-labelledby="b-h"><div class="ui-spread"><h2 id="b-h">2. Balance sheet</h2><span class="ui-small ui-muted">From your books, 30 June 2026</span></div><div class="bal" id="bal"></div><p class="check" id="check" role="status"></p></section>
+    <aside aria-labelledby="p-h"><h2 id="p-h">What everybody will see</h2><article class="ui-paper pub" id="pub"></article><div class="priv" id="priv"></div><label class="ui-choice" id="more-l"><input class="ui-switch" type="checkbox" role="switch" id="more"><span class="ui-choice__text"><span>Show sales and profit too</span><span class="ui-small ui-muted">You do not have to</span></span></label></aside>
+    <section aria-labelledby="d-h"><h2 id="d-h">3. A director signs</h2><form id="f" class="ui-stack" novalidate><div class="sign"><div class="ui-field"><label class="ui-label" for="dir">Director</label><span class="ui-select"><select id="dir"><option value="">Choose</option><option>Elena Marlow</option><option>Samir Haddad</option></select></span></div><div class="ui-field"><label class="ui-label" for="on">Approved on</label><div class="ui-control" data-ui-date id="on-c"><input class="ui-input" id="on" data-value="2026-12-28" data-min="2026-07-01" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="wide" id="aud" hidden><label class="ui-drop ui-drop--sm" id="aud-d"><i data-ui-icon="upload"></i><b id="aud-n">Add the auditor’s report</b><span>PDF</span><input type="file" accept=".pdf" id="aud-f" aria-label="Add the auditor’s report"></label></div><label class="ui-choice wide"><input class="ui-check" type="checkbox" id="true"><span>All directors approved these accounts, and they may be published</span></label></div><p class="ui-error" id="err" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p><div class="end"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">File accounts</button><span class="ui-small ui-muted">Cannot be taken back. A mistake is put right with a second set.</span></div></form></section>
+  </div>
+  <section class="done" id="done" hidden></section>
+  <p class="ui-small ui-muted">Example data, not legal advice. The size limits, dates and penalties are made up.</p>
+</main>
+<script>
+{
+  /* Marlow Street Bakery, the same as in the other options. Two of the three figures have to be inside a limit. */
+  const $ = (id) => document.getElementById(id), I = ui.icon, whole = (n) => `${n < 0 ? '\u2212' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-AU')}`;
+  const SIZES = [{ id: 'mini', n: 'Very small', max: [1500000, 600000, 15] }, { id: 'small', n: 'Small', max: [12000000, 6000000, 60] }, { id: 'medium', n: 'Medium', max: [40000000, 20000000, 250] }];
+  const ASK = ['Sales in the year', 'Everything the company owns', 'People, on average'];
+  const LINES = [['Equipment and fittings', 'own'], ['Stock', 'own'], ['Owed by customers', 'own'], ['Cash at the bank', 'own'], ['To pay within a year', 'owe'], ['To pay later', 'owe'], ['Shares', 'eq'], ['Profit kept in the company', 'eq']];
+  let fig, val, more, sent, report;
+  const read = (el) => { const v = el.value.replace(/[$,\s]/g, ''); return /^\d+(\.\d+)?$/.test(v) ? +v : NaN; }, sum = (k) => LINES.reduce((a, l, i) => a + (l[1] === k ? val[i] || 0 : 0), 0);
+  const inside = (s) => s.max.map((m, i) => fig[i] <= m), size = () => SIZES.find((s) => inside(s).filter(Boolean).length >= 2) || { id: 'large', n: 'Large', max: SIZES[2].max }, gap = () => sum('own') - sum('owe') - sum('eq');
+  function build() {
+    $('size').innerHTML = `<span class="h"></span><span class="h num">Your company</span><span class="h num" id="lim-h"></span><span></span>` + ASK.map((t, i) => `<label for="z${i}">${t}</label><div class="ui-control">${i < 2 ? '<span class="ui-control__affix">$</span>' : ''}<input class="ui-input ui-input--num" id="z${i}" inputmode="numeric" value="${fig[i].toLocaleString('en-AU')}"></div><span class="num ui-muted lim" id="l${i}"></span><span class="tick" id="k${i}"></span>`).join('');
+    const row = (i) => `<label for="b${i}">${LINES[i][0]}</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="b${i}" inputmode="numeric" value="${val[i].toLocaleString('en-AU')}"></div>`;
+    $('bal').innerHTML = `<h3>What the company owns</h3>${[0, 1, 2, 3].map(row).join('')}<span class="sum">Together</span><span class="num sum" id="t-own"></span><h3>What it owes</h3>${[4, 5].map(row).join('')}<span class="sum">Left for the owners</span><span class="num sum" id="t-net"></span><h3>Where that comes from</h3>${[6, 7].map(row).join('')}<span class="sum">Together</span><span class="num sum" id="t-eq"></span>`;
+  }
+  function draw() {
+    const s = size(), ok = inside(s), g = gap(), full = more || s.id === 'medium' || s.id === 'large', audit = s.id === 'medium' || s.id === 'large';
+    $('lim-h').textContent = `${s.id === 'large' ? 'Medium' : s.n}, at most`; s.max.forEach((m, i) => { $(`l${i}`).textContent = i < 2 ? whole(m) : m; $(`k${i}`).innerHTML = `<span class="${ok[i] ? 'ok' : 'no'}">${I(ok[i] ? 'check' : 'x')}<span class="ui-sr">${ok[i] ? 'inside the limit' : 'above the limit'}</span></span>`; });
+    $('verdict').innerHTML = `<b>${s.n} company.</b> ${{ mini: 'You file a short balance sheet. Two of three limits are enough.', small: 'You file a balance sheet with notes. Sales and profit may stay private.', medium: 'You file everything, with the report of an auditor.', large: 'You file everything, with the report of an auditor.' }[s.id]}`;
+    $('t-own').textContent = whole(sum('own')); $('t-net').textContent = whole(sum('own') - sum('owe')); $('t-eq').textContent = whole(sum('eq'));
+    $('check').className = `check ${g ? 'is-bad' : 'is-good'}`; $('check').innerHTML = g ? `${I('alert')}<span>Out by ${whole(Math.abs(g))}. The two sums at the bottom have to be the same.</span>` : `${I('check')}<span>It balances</span>`;
+    const l = (t, v, c = '') => `<tr class="${c}"><td>${t}</td><td>${v === null ? '' : whole(v)}</td></tr>`, short = s.id === 'mini';
+    $('pub').innerHTML = `<h3>Marlow Street Bakery Pty Ltd</h3><p>Balance sheet at 30 June 2026</p><table>${short ? l('Equipment and fittings', val[0]) + l('Stock, money owed and cash', val[1] + val[2] + val[3]) : LINES.slice(0, 4).map((x, i) => l(x[0], val[i])).join('')}${l('To pay within a year', -val[4])}${l('To pay later', -val[5])}${l('Left for the owners', sum('own') - sum('owe'), 't')}${short ? '' : l('Shares', val[6]) + l('Profit kept', val[7])}${full ? l('Sales and profit', null, 'g') + l('Sales', fig[0]) + l('Profit after tax', 74200) : ''}</table>${short ? '' : `<p class="s"><b>Notes</b><br>${fig[2]} people on average. Loan of ${whole(val[5])}, secured on the ovens.</p>`}<p class="s">${sent || $('dir').value ? `Signed for the directors: ${$('dir').value || 'Elena Marlow'}` : 'Signed for the directors: not yet'}</p>`;
+    const hid = [['Sales and profit', !full], ['Wages', true], ['How many people work here', short], ['Names of customers and suppliers', true]].filter((x) => x[1]);
+    $('priv').innerHTML = `<h3 class="ui-small ui-strong">Stays private</h3><ul class="ui-small">${hid.map((x) => `<li>${I('lock', 'sm')}<span>${x[0]}</span></li>`).join('')}</ul>`; $('more-l').hidden = audit;
+    $('aud').hidden = !audit;
+  }
+  const err = (t, f) => { $('err').hidden = !t; $('err').lastElementChild.textContent = t || ''; if (f) f.focus(); };
+  document.addEventListener('input', (e) => { const m = /^([zb])(\d)$/.exec(e.target.id); if (!m) return; const v = read(e.target), bad = Number.isNaN(v); e.target.setAttribute('aria-invalid', bad); (m[1] === 'z' ? fig : val)[m[2]] = bad ? 0 : v; if (m[0] === 'z1' && !bad) $('z1').dataset.own = 1; if (m[1] === 'b' && m[2] < 4 && !$('z1').dataset.own) { fig[1] = sum('own'); $('z1').value = fig[1].toLocaleString('en-AU'); } draw(); err(''); });
+  document.addEventListener('change', (e) => { if (/^[zb]\d$/.test(e.target.id) && !Number.isNaN(read(e.target))) ui.write(e.target, read(e.target).toLocaleString('en-AU')); }); $('more').onchange = () => { more = $('more').checked; draw(); }; $('dir').onchange = () => { draw(); err(''); };
+  $('f').onsubmit = (e) => { e.preventDefault(); const s = size(); if (gap()) return err(`The balance sheet is out by ${whole(Math.abs(gap()))}`, $('b7')); if (!$('aud').hidden && !report) return err('A company of this size has to add the auditor’s report', $('aud-f')); if (!$('dir').value) return err('Choose the director who signs', $('dir')); if (!$('on-c').uiValue) return err('Say when the directors approved the accounts', $('on')); if (!$('true').checked) return err('Tick that all directors approved', $('true')); $('go').setAttribute('aria-busy', 'true'); setTimeout(() => { $('go').removeAttribute('aria-busy'); sent = true; receipt(true); }, 700); };
+  function receipt(focus) { $('back').hidden = $('cols').hidden = true; $('lead').textContent = 'Marlow Street Bakery Pty Ltd, year to 30 June 2026'; const d = $('done'); d.hidden = false;
+    d.innerHTML = `<div class="ui-alert ui-alert--good">${I('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The register has your accounts</p><p>Filed today at 10:14 am, 34 days before the last day.</p></div></div><div><p class="ui-muted">Receipt</p><p class="no ui-num" id="rno" tabindex="-1">REG-26-004817</p></div><ol class="ui-timeline"><li class="is-done"><span>Received</span><time>Today, 10:14 am</time></li><li class="is-now"><b>Being checked</b><time>Usually one working day</time></li><li class="is-next"><span>Public on the register</span></li></ol><div class="ui-row ui-row--wrap"><button class="ui-btn" type="button" data-ui-copy="REG-26-004817">Copy receipt number</button><button class="ui-btn" type="button" id="see">See what was filed</button></div><p>Next: accounts for the year to 30 June 2027, by 31 January 2028.</p>`;
+    $('see').onclick = () => { const open = d.querySelector('.pub'); if (open) open.remove(); else { const c = $('pub').cloneNode(true); c.removeAttribute('id'); d.append(c); } $('see').textContent = open ? 'See what was filed' : 'Hide what was filed'; }; if (focus) { $('rno').focus({ preventScroll: true }); scrollTo(0, 0); } }
+  function start() {
+    const st = ui.state; fig = [1284000, 412600, 14]; val = [186400, 18200, 24900, 183100, 96300, 120000, 10000, 186300]; more = false; sent = false; $('dir').value = ''; $('true').checked = $('more').checked = false; $('done').hidden = true; $('cols').hidden = false; $('back').hidden = true; delete $('z1')?.dataset.own;
+    if (st === 'small-company') { fig[0] = 1840000; fig[2] = 22; } if (st === 'auditor-needed') { fig[0] = 14600000; fig[2] = 74; } if (st === 'does-not-balance') val[3] = 181300; if (st === 'more-than-needed') { more = true; $('more').checked = true; }
+    build(); draw(); err(st === 'not-signed' ? 'Choose the director who signs' : '');
+    if (st === 'sent-back') { $('back').hidden = false; $('back').innerHTML = `<div class="ui-alert ui-alert--bad">${I('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The register sent your accounts back</p><p>No director was named under the balance sheet. Choose one in part 3 and file again by 31 January. The figures are kept.</p></div></div>`; }
+    if (st === 'filed') { sent = true; receipt(); }
+  }
+  $('aud-d').addEventListener('ui:files', (e) => { report = e.detail.files[0]?.name; $('aud-n').textContent = report || 'Add the auditor’s report'; err(''); });
+  document.addEventListener('ui:state', start);
+}
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 Work out what a job will cost, then see whether it stays within that and makes money.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: cost estimate builder, estimate builder, cost estimate sheet, cost estimate, construction estimate, quote calculator, job cost report, cost to complete, project cost report, budget vs actual by job, film cost report, top sheet, production accounting, estimate to complete, job profit view, job profitability, project profitability, profit projects table, margin trend, work in progress report, assembly takeoff, price book, pricebook, cost catalog, cost database, unit price list, item library, cost items, earned value, earned value chart, earned value management, EVM, S-curve, cost and schedule index, CPI and SPI, cost performance index, schedule performance index, estimate at completion, percent complete.
+10 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: cost estimate builder, estimate builder, cost estimate sheet, cost estimate, construction estimate, quote calculator, job cost report, cost to complete, project cost report, budget vs actual by job, film cost report, top sheet, production accounting, estimate to complete, job profit view, job profitability, project profitability, profit projects table, margin trend, work in progress report, assembly takeoff, price book, pricebook, cost catalog, cost database, unit price list, item library, cost items, earned value, earned value chart, earned value management, EVM, S-curve, cost and schedule index, CPI and SPI, cost performance index, schedule performance index, estimate at completion, percent complete, commitments, commitment list, subcontracts and purchase orders, committed costs, encumbrance, potential change log, potential change tracker, change event log, potential changes, change events, rough order of magnitude, contingency list.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the customer has not decided how good it should be: **Good, better, best estimate** (`good-better-best`). They choose between three of your prices instead of yes or no.
 - If the same items come back in every estimate, and their prices change: **Cost catalogue with current prices** (`cost-catalogue`). One list holds the price and its date, and a change shows which open estimates it touches.
 - If you must know whether a job is late, too dear, or both: **Planned, earned and spent (earned value)** (`planned-earned-and-spent`). The worth of the work done stands between plan and spending, with a forecast of the end.
+- If orders and subcontracts are out, and bills come in parts: **Commitments: money promised to suppliers** (`promised-to-suppliers`). It says which supplier will still send a bill, and who billed more than agreed.
+- If people on site know of trouble before there is a price: **Possible extras (potential change log)** (`possible-extras`). A range and a chance bring it into the forecast weeks earlier.
 
 ## Compare
 
@@ -26,6 +28,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Job cost report | Will it stay within budget? | Every week | What is still to buy | Amount over or under | Good, two rows per trade | Medium, needs orders |
 | Cost catalogue with current prices | What does one of it cost now? | When a price changes | One price per item | Items and prices | Good, panel from below | Medium, lines linked to items |
 | Profit by job | Which work makes money? | Every month | Nothing | Jobs that lose money | Good | Low, if costs exist |
+| Commitments: money promised to suppliers | Who will still bill us? | Every week | New bills and changes | Sum promised, not billed | Good, one row per order | Medium, needs orders |
+| Possible extras (potential change log) | What may still go wrong? | When somebody notices something | Two amounts and a chance | Forecast without and with extras | Good, one block per extra | Low |
 | Assembly estimate by room | What does this room need? | Before the job | Sizes of the room | Price, then rooms | Good, on site | High, recipes needed |
 | Planned, earned and spent (earned value) | Is it late, or too dear? | Every week | Percent done per trade | Three lines and the gap | Good, chart above the trades | High, needs plan and progress |
 | Cost chart over table | When does it go over? | Every week | Nothing | Where the lines cross | Good | Medium, needs a plan |
@@ -53,22 +57,32 @@ One list of items with unit, price and date. A new price shows which open estima
 All jobs in order of profit, with a bar to the left for a loss and the reason one press away. Best for: Owners who ask which work to take on next. Avoid when: Costs are not booked to jobs: every profit would look too good.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/job-profit-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/job-profit-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/job-profit-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/job-profit-list.html)
 
-### 5. Assembly estimate by room (`assembly-estimate`)
+### 5. Commitments: money promised to suppliers (`promised-to-suppliers`)
+
+One row per order and subcontract: agreed, changed, billed and what is still to come. Best for: Builders, agencies and film crews who order work from others and are billed in parts. Avoid when: You buy most things over the counter: then there is no order to compare the bill with.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/promised-to-suppliers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/promised-to-suppliers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/promised-to-suppliers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/promised-to-suppliers.html)
+
+### 6. Possible extras (potential change log) (`possible-extras`)
+
+Each thing that may cost more has a range and a chance; the forecast stands with and without them. Best for: Running jobs where bad news is known on site weeks before anybody has a price. Avoid when: The price is known and somebody has to agree to it: that is a change request.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/possible-extras.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/possible-extras.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/possible-extras-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/possible-extras.html)
+
+### 7. Assembly estimate by room (`assembly-estimate`)
 
 Type the size of a room, choose the work, and quantities, hours and materials follow. Best for: Trades that do the same kinds of work in different sizes: tilers, painters, kitchens, floors. Avoid when: Every job is a one-off, or nobody keeps the recipes up to date.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/assembly-estimate.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/assembly-estimate.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/assembly-estimate-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/assembly-estimate.html)
 
-### 6. Planned, earned and spent (earned value) (`planned-earned-and-spent`)
+### 8. Planned, earned and spent (earned value) (`planned-earned-and-spent`)
 
 A third line shows what the work done is worth, so late and too dear can be told apart. Best for: Jobs of some months with a plan by week, where somebody can say how much of each part is done. Avoid when: The job is short, or nobody will update how much is done: the lines would look exact and be wrong.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/planned-earned-and-spent.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/planned-earned-and-spent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/planned-earned-and-spent-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/planned-earned-and-spent.html)
 
-### 7. Cost chart over table (`cost-chart-over-table`)
+### 9. Cost chart over table (`cost-chart-over-table`)
 
 A line shows costs climbing to the budget; the table below chooses what the line shows. Best for: Seeing when a job goes over, and how much time is left to act. Avoid when: The job lasts a week or two, or costs are entered once at the end.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/cost-chart-over-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/cost-chart-over-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/cost-chart-over-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/cost-chart-over-table.html)
 
-### 8. Good, better, best estimate (`good-better-best`)
+### 10. Good, better, best estimate (`good-better-best`)
 
 Three versions of one job side by side; only the parts that differ are shown. Best for: Work for homes, repairs and packages where the customer decides on quality. Avoid when: The customer has a fixed specification or compares several companies line by line.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/good-better-best.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/good-better-best.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/good-better-best-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/good-better-best.html)
@@ -88,11 +102,13 @@ Three versions of one job side by side; only the parts that differ are shown. Be
 - A new price that quietly changes an estimate the customer already has
 - Comparing spending with the budget alone. A job where nothing gets done looks cheap.
 - Taking percent done from the money spent. Then earned and spent are the same line, and it says nothing.
-- Comparing spending with the budget alone. A job where nothing gets done looks cheap.
-- Taking percent done from the money spent. Then earned and spent are the same line, and it says nothing.
+- An order that was never sent counted as promised money
+- Writing over the first price when something changes. Keep it, and list the change
+- Adding up the worst case only. Nobody believes the figure, and nobody looks again
+- Possible extras that never leave the list after somebody has said yes: they count twice
 
 ## Often used with it
 
-[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Purchase requests and suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Price lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [Measure on maps and plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/measure-on-maps-and-plans.md), [Crew timesheets, overtime and corrections](https://mj1618.github.io/handfeel-ux-atlas/index/types/timesheet-corrections.md), [Progress claims and extra work on site](https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims.md)
+[Accounting screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/accounting-screen.md), [Project management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/projects-screen.md), [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md), [Purchase requests and suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Financial reports and ledgers](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Price lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md), [Work and change requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/work-requests.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Asset registers](https://mj1618.github.io/handfeel-ux-atlas/index/types/asset-registers.md), [Measure on maps and plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/measure-on-maps-and-plans.md), [Crew timesheets, overtime and corrections](https://mj1618.github.io/handfeel-ux-atlas/index/types/timesheet-corrections.md), [Progress claims and extra work on site](https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=job-costing. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing.json

@@ -3,7 +3,7 @@
 
 Private people who drive anyway: find a trip by day and time, ask for a seat, or offer your own.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Commutes, companies, campuses, events and trips between towns.

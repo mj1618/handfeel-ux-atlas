@@ -3,7 +3,7 @@
 
 Record the payment and the invoice gets a Paid stamp with the date, in a free corner.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Invoices, orders, delivery notes and permits whose state matters to whoever holds the paper.

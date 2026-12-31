@@ -3,7 +3,7 @@
 
 One good result as the headline, then the route, three figures and a bar for each kilometre.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page after any run, ride or walk, and the same page opened months later.

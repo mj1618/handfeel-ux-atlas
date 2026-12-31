@@ -3,7 +3,7 @@
  "name": "Working with suppliers",
  "section": "accounting",
  "job": "Ask suppliers for prices, take on and check new ones, agree on prices, send them jobs, and see what you spend, how well they deliver and who they depend on.",
- "summary": "Quotes, taking on and checking suppliers, job limits, prices, jobs, spending, delivery, and who supplies them.",
+ "summary": "Quotes, taking on and checking suppliers, job limits, prices, rebates, jobs, spending, delivery, who supplies them.",
  "usefulness": 34,
  "aka": [
   "request for quotation",
@@ -81,7 +81,17 @@
   "n-tier mapping",
   "supplier to shop flow",
   "single source risk",
-  "supply chain disruption"
+  "supply chain disruption",
+  "supplier rebates",
+  "supplier rebate",
+  "vendor rebate",
+  "rebate programme tracker",
+  "rebate program tracker",
+  "rebate management",
+  "volume rebate",
+  "volume bonus",
+  "purchase target",
+  "rebate claim"
  ],
  "tags": [
   "purchasing",
@@ -170,6 +180,11 @@
    "if": "You want to know what stops when a plant or a region stops",
    "use": "supplier-tiers-map",
    "because": "It follows the stop from their supplier to your open orders, with the day your stock ends."
+  },
+  {
+   "if": "Suppliers give money back once you have bought enough",
+   "use": "bonus-for-buying-more",
+   "because": "It says how far the next step is while there is time to order, and when to claim."
   }
  ],
  "compare": {
@@ -271,6 +286,13 @@
     "What hangs on one source",
     "Yes",
     "Works, lists instead of lines"
+   ],
+   "bonus-for-buying-more": [
+    "Buyer",
+    "Before a period ends",
+    "Order more now, or claim",
+    "Yes",
+    "Good, one below the other"
    ]
   }
  },
@@ -312,7 +334,8 @@
   "dashboards",
   "stat-tiles",
   "contracts",
-  "subcontractor-bids"
+  "subcontractor-bids",
+  "discounts"
  ],
  "sources": [
   {
@@ -498,6 +521,30 @@
    "howUsed": "Suppliers are asked who supplies them, step by step, and parts are tied to products. Used for the unknown source in supplier-tiers-map.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Vendor rebates",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/vendor-rebates",
+   "publisher": "Microsoft Learn",
+   "howUsed": "Agreements with targets per period, and claims that are checked and posted. Used for steps, period and claim in bonus-for-buying-more.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Rebate management module overview",
+   "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/rebate-management/rebate-management-overview",
+   "publisher": "Microsoft Learn",
+   "howUsed": "Rebates of customers and suppliers in one place, with their calculation and claims.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "What is a Supplier Rebate?",
+   "url": "https://enable.com/blog/what-is-a-supplier-rebate",
+   "publisher": "Enable",
+   "howUsed": "Volume steps, and the money that is lost when nobody claims it. Used for the last day to claim.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
@@ -614,6 +661,10 @@
    "linkedFrom": [
     {
      "ref": "working-with-suppliers/agreed-prices",
+     "as": "alternative"
+    },
+    {
+     "ref": "working-with-suppliers/bonus-for-buying-more",
      "as": "alternative"
     },
     {
@@ -1645,6 +1696,10 @@
     {
      "ref": "order-entry/keep-old-prices-or-take-new",
      "as": "alternative"
+    },
+    {
+     "ref": "working-with-suppliers/bonus-for-buying-more",
+     "as": "alternative"
     }
    ],
    "path": "web/accounting/working-with-suppliers/agreed-prices.html",
@@ -1780,6 +1835,126 @@
     800
    ],
    "previewPhone": "web/accounting/working-with-suppliers/previews/send-a-job-to-a-trade-phone.jpg"
+  },
+  {
+   "id": "bonus-for-buying-more",
+   "name": "Supplier rebates by target",
+   "usefulness": 26,
+   "idea": "How much you bought, how far the next step is, what it brings, and what has to be claimed by when.",
+   "bestFor": "Shops and wholesalers whose suppliers pay money back at the end of a period.",
+   "avoidWhen": "The discount is taken off each bill. Then there is nothing to claim.",
+   "tradeoffs": {
+    "gains": [
+     "One more order at the right time pays for itself",
+     "Money is not lost because nobody asked",
+     "Each sum opens to the bills behind it"
+    ],
+    "costs": [
+     "Somebody has to enter the steps of each agreement",
+     "It can lead to buying more than is needed"
+    ]
+   },
+   "seenIn": [
+    "Microsoft Dynamics 365 Supply Chain",
+    "Enable",
+    "SAP S/4HANA"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Three sums: to claim now, earned and still running, one order away",
+     "Per supplier: name and period, a bar with a mark for each step, the money earned",
+     "One sentence: how much is missing, how many days are left, what it brings",
+     "Opened: bills that count and those that do not, and a field for one more order",
+     "Claim: sum, bills, message to the supplier",
+     "After the claim: sent on, credit note, difference"
+    ],
+    "flow": [
+     "What can be claimed stands on top, then what is close to a step",
+     "Open a supplier and type an order to see what it would bring",
+     "When the period has ended: claim, look at the message, send",
+     "Enter the credit note. A difference is named"
+    ],
+    "behaviour": [
+     "The reached rate counts for everything bought in the period, not only for the part above the step",
+     "Freight, returns and tax do not count, and the list says why",
+     "The sentence compares the order with the money it brings. When it is too far, it says “Not worth chasing”",
+     "The claim closes at a fixed day after the period. Before that it counts the days",
+     "A credit note below the claim keeps the claim open with the difference"
+    ],
+    "states": [
+     "Default: one step close, one to claim",
+     "One supplier open, with an order tried",
+     "Claim ready to send",
+     "Claimed, waiting",
+     "Supplier paid less than claimed",
+     "Claimed too late",
+     "Highest step reached",
+     "No agreements yet"
+    ],
+    "keyboard": [
+     "Tab: claim, open, order field",
+     "Enter or Space: open or close a supplier",
+     "Escape: close the claim"
+    ],
+    "phone": "Name and money stay on one line, the bar goes below at full width. The claim comes as a sheet.",
+    "a11y": [
+     "The bar is a picture with a text: bought, next step, missing",
+     "The new sum is announced while an order is typed",
+     "After sending, the focus goes to the next button of that supplier"
+    ],
+    "copy": [
+     "“Buy $1,900 more in 3 days and get $738 more back”",
+     "“$26,900 short with 3 days left. Not worth chasing”",
+     "“Ended 30 Sep. Claim by 10 Jan”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "See what is close to a step, and send a claim"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "List with one supplier open beside it"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“How far are we from the next rebate at Marlow?” answers with sum and days"
+    }
+   ],
+   "alternatives": [
+    "working-with-suppliers/agreed-prices",
+    "working-with-suppliers/spending-by-supplier"
+   ],
+   "states": [
+    "default",
+    "one-more-order",
+    "claim",
+    "claimed",
+    "paid-less",
+    "claimed-too-late",
+    "top-step",
+    "no-rebates"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "accounting",
+    "commerce",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/working-with-suppliers/bonus-for-buying-more.html",
+   "preview": "web/accounting/working-with-suppliers/previews/bonus-for-buying-more.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/accounting/working-with-suppliers/previews/bonus-for-buying-more-phone.jpg"
   },
   {
    "id": "security-questions",

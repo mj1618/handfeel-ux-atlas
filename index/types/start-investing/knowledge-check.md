@@ -3,7 +3,7 @@
 
 Four questions with right answers and your past trades decide if the product opens for you.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Leveraged funds, options, contracts for difference, crypto, wherever a check is required
@@ -79,5 +79,6 @@ The same page, one column. The three choices for past trades fill the width.
 - [Quiz on one page](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/one-page-quiz.md) in Quizzes and tests: All questions stand on one page like a form. Hand in once, then see each one marked.
 - [Results with targeted practice](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/results-with-targeted-practice.md) in Quizzes and tests: The result lists topics, weakest first. One button starts a short round on that topic.
 - [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md): Say yes to what is needed and no to what is not, knowing the difference.
+- Alternative to [Investment risk warning in fixed words](https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing/share-of-people-who-lose.md): A framed sentence says what share of customers lose money, and stays on top of page and app.
 - Alternative to [Order type list with pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders/order-type-list.md) in Buy, sell and swap: trading orders: Each order type has a small picture of what happens. Pick one and see it with your own prices.
 - Alternative to [Paper trading: practise with play money](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders/practise-with-play-money.md) in Buy, sell and swap: trading orders: A switch between practice and real money. The practice band never goes away.

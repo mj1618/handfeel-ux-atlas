@@ -3,7 +3,7 @@
 
 Walk round the car: one side per screen, press the damage, then the customer signs.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/car-repair-workshops.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/car-repair-workshops.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Taking keys outside with a phone or tablet; rental, dealers and insurance work
@@ -83,3 +83,4 @@ Made for it: drawing across the screen, the main button at the thumb, step names
 - [Damage circled on photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/damage-diagrams/damage-on-photos.md) in Damage diagrams: Take four photos, then draw a circle round each damage on the photo itself.
 - [One check at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/inspections/one-check-at-a-time.md) in Inspections and safety checklists: One question fills the screen with three large buttons; Pass moves on by itself.
 - Alternative to [Pins on a garment drawing](https://mj1618.github.io/handfeel-ux-atlas/index/types/alteration-and-grooming-tickets/pins-on-a-garment-drawing.md) in Tailor and groomer job tickets: Press the place on a drawing of the garment and say how much. The pins are numbered.
+- Alternative to [Repair estimate from the damaged parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/car-repair-workshops/estimate-from-damaged-parts.md): Press each damaged part on the car, choose repair, replace or paint, and the estimate adds up.

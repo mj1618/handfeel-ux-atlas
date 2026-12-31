@@ -3,7 +3,7 @@
 
 Saved teams, people and numbers with their wait; one press sends the caller on.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reception, first-line support and shops that pass on many calls.
@@ -77,6 +77,7 @@ The same list, one row per target with the button at the right. The message fill
 - phone: A sheet over the call with the saved targets. See [Voice call screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/voice-call-screen.md) in Voice and video calls: One name, the time, six round buttons and a red one to hang up.
 - desk phone: Saved targets on the line keys, a lamp shows who is free.
 - tablet: List beside the call.
+- Equivalent to [Reception switchboard console](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/switchboard-for-the-whole-house.md): Waiting calls on the left. Type two letters of a name and press Enter to put a call through.
 
 ## Also consider
 

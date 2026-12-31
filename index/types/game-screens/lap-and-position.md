@@ -3,7 +3,7 @@
 
 Your place and lap, the seconds to the one ahead and behind, and each part of the lap against your best.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Races with cars, boats, bikes or on foot, and time trials against yourself.

@@ -3,7 +3,7 @@
 
 One page: a main switch, a switch per function, the model, and what may be done with your data.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with 3 to 10 AI functions, set once by an owner or administrator.

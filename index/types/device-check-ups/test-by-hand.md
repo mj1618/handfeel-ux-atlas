@@ -3,7 +3,7 @@
 
 Press every key, wipe the field, listen left and right, and say whether it works.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-check-ups.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checking a used device, before and after a repair, and faults such as dead keys, spots or a silent speaker.

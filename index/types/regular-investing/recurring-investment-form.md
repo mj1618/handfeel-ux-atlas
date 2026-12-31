@@ -87,5 +87,5 @@ Fields first, then the box with the date and the button. Pause opens as a sheet.
 ## Also consider
 
 - [Auto-invest into a basket (pie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/regular-investing/auto-invest-basket.md): One monthly sum is split by percent; a ring and a list show what each fund gets.
-- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, and choose who gets paid.
+- [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md): See what leaves the account next, stop or move it, choose who gets paid, and repair what came back.
 - [Order ticket with order type tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders/order-ticket.md) in Buy, sell and swap: trading orders: Buy or sell, then Market, Limit or Stop in one row. The sum to pay stands beside it.

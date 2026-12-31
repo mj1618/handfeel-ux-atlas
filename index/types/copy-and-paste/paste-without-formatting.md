@@ -77,3 +77,4 @@ The Paste button with its arrow stays in the top bar, because there is no right-
 - [Paste options after pasting](https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste/paste-options.md): After you paste, a small button offers: keep formatting, match this page, or text only.
 - [Paste as (paste special)](https://mj1618.github.io/handfeel-ux-atlas/index/types/copy-and-paste/paste-as.md): Choose the form before pasting: table, list, plain text, picture, Markdown or JSON, with a preview.
 - [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md): Let someone write and format text, from a short field to a long page.
+- Alternative to [Paste special for cells: values, formats, turned](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/paste-only-what-you-need.md) in Parts of a spreadsheet: A small menu at the pasted cells offers values, formulas or formats. A dialog adds, multiplies and swaps.

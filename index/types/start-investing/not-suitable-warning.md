@@ -3,7 +3,7 @@
 
 A page that stops the purchase, sets your answers against the fund and makes you wait a day.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Buying a product that clashes with the risk profile or a failed knowledge check
@@ -76,3 +76,4 @@ One column, both columns of the table stay side by side. Buttons over the full w
 - [Knowledge check before a risky product](https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing/knowledge-check.md): Four questions with right answers and your past trades decide if the product opens for you.
 - [Terms and consent checkboxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/terms-consent.md): Say yes to what is needed and no to what is not, knowing the difference.
 - [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md): Move money to the right person and know what is really available.
+- Alternative to [Investment risk warning in fixed words](https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing/share-of-people-who-lose.md): A framed sentence says what share of customers lose money, and stays on top of page and app.

@@ -3,7 +3,7 @@
 
 One page about a pet: photo, name, what is due next, then the facts line by line.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pet apps, shops, insurers, kennels and shelters
@@ -74,3 +74,4 @@ Photo beside the name, Edit details and Book as wide as the screen, each fact wi
 
 - [Card per pet](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/pet-cards.md): One card for each pet with its picture and the next thing it needs, most urgent first.
 - [Public profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-profile-pages.md): See who somebody is, decide whether to trust them, and follow or contact them.
+- Alternative to [Farm animal record](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records/farm-animal.md): The ear tag finds the animal. First comes whether its milk and meat may be sold, then weight, health and family.

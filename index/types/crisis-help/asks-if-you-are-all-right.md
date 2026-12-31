@@ -3,7 +3,7 @@
 
 The phone feels a crash or fall, asks loudly, and calls for help when nobody answers in time.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, watches, car, cycling and motorbike apps, alarms for older people or people working alone

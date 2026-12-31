@@ -3,7 +3,7 @@
 
 Standing wishes as single rules, each with a switch and the task it is for.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams and heavy users with more than about five wishes, or different wishes per task.
@@ -84,3 +84,4 @@ Same list; the menu comes up from the bottom, the form fills the width.
 - [Permission mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/permission-mode.md) in AI approvals and permissions: A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
 - Alternative to [Skills the AI can load](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/skills-it-can-load.md): A list of know-how documents, each with a switch. The AI opens the right one and says so.
 - Alternative to [Rules file in the project (AGENTS.md)](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/rules-file-in-the-project.md): One text file with rules for everybody. See which rules apply in a folder and which were kept.
+- Alternative to [Which model answers what, and who steps in](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/which-model-answers-what.md): Rules from top to bottom send each kind of request to a model. If it fails, the next one steps in.

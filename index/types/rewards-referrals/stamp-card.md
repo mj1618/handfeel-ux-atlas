@@ -3,7 +3,7 @@
 
 Ten circles that fill up; when all are stamped, the next one is free.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cafes, car washes, hairdressers, lunch places: often, in person, nearly the same price.
@@ -71,6 +71,7 @@ This is a phone screen first. The card fills the width, the code opens as a shee
 - watch: One code and "7 of 10", from a turn of the wrist.
 - kiosk: The till's own screen asks for the code and shows the new count. See [Sign-in on a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/component.json): Scan your app or type a phone number to collect points, or skip it. The screen forgets you by itself. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/sign-in-on-kiosk/)
 - phone: A pass in the phone's wallet that shows up near the shop.
+- Equivalent to [Photograph a receipt for points](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/photograph-a-receipt.md): Photograph a receipt from any shop. The things that earn points are found on it.
 
 ## Also consider
 

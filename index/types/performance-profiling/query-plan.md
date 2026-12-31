@@ -3,7 +3,7 @@
 
 The steps the database takes, in words, with the time of each. The slow step is red.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-profiling.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-profiling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One known slow query, before and after an index.

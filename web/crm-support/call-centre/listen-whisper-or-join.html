@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listen, whisper or join a live call</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  main { display: grid; grid-template-columns: 360px minmax(0, 1fr); min-height: 100vh; } main > * { min-width: 0; }
+  .list { border-right: 1px solid var(--line); background: var(--bg); padding: 20px 12px 32px; } .list header { padding: 0 8px 12px; } .list h1 { font-size: var(--fs-20); line-height: 28px; } .list header p { font-size: var(--fs-13); color: var(--text-muted); } .list h2 { padding: 14px 8px 6px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .c { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; width: 100%; padding: 10px 8px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .c:hover { background: var(--wash-1); } .c[aria-current="true"] { background: var(--wash-accent); border-color: var(--accent); } .c:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .c .ui-avatar { grid-row: 1 / span 2; } .c b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .c time { font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .c small { grid-column: 2 / -1; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .c small.is-hard { color: var(--bad); font-weight: var(--fw-medium); }
+  .one { padding: 24px 32px 40px; display: grid; gap: 24px; align-content: start; max-width: 880px; width: 100%; margin-inline: auto; }
+  .say { text-align: center; display: grid; gap: 4px; min-height: 60px; } .say h2 { font-size: var(--fs-24); line-height: 32px; text-wrap: balance; } .say p { color: var(--text-muted); }
+  /* three people; a full line means they hear each other, an arrow into you means you only hear */
+  .three { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr) 56px minmax(0, 1fr); align-items: center; } .b { display: grid; justify-items: center; gap: 4px; padding: 16px 8px; border: 2px solid var(--line-press); border-radius: var(--r-lg); text-align: center; min-width: 0; } .b b { overflow-wrap: anywhere; max-width: 100%; } .b small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .b.is-hears { border-color: var(--good); } .b.is-out { border-style: dashed; } .w { height: 0; border-top: 2px dashed var(--line-press); position: relative; } .w.is-on { border-top: 4px solid var(--good); } .w.is-in::after { content: ""; position: absolute; right: -2px; top: -8px; border: 7px solid transparent; border-left-color: var(--text-muted); } .w.is-in { border-top: 2px solid var(--text-muted); }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .s { display: grid; gap: 2px; align-content: start; padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; } .s:hover { background: var(--wash-1); } .s b { display: flex; align-items: center; gap: 8px; font-weight: var(--fw-strong); } .s small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .s kbd { margin-left: auto; } .s:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .s[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .s[aria-pressed="true"] small { color: inherit; } .s[aria-pressed="true"] kbd { visibility: hidden; } .leave { justify-self: center; }
+  .talk { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; } .talk h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .talk li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; } .talk li > b { font-weight: var(--fw-medium); color: var(--text-muted); } .talk li + li { margin-top: 8px; } .talk .is-you { color: var(--good); }
+  .back { display: none; }
+  @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); min-height: 0; } .list { border: 0; } .is-open .list, main:not(.is-open) .one { display: none; } .back { display: inline-flex; justify-self: start; } .one { padding: 12px 16px 40px; gap: 16px; } .three { grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr) 20px minmax(0, 1fr); } .b { padding: 12px 4px; } .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .s kbd { display: none; } .talk li { grid-template-columns: 64px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main id="m">
+  <section class="list"><header><h1>Live calls</h1><p id="n"></p></header><div id="list"></div></section>
+  <section class="one" id="one" aria-label="The chosen call"><button class="ui-btn ui-btn--ghost back" id="back"><i data-ui-icon="chevron-left"></i>All calls</button>
+    <div class="say" role="status"><h2 id="h" tabindex="-1"></h2><p id="p"></p></div><div class="three" id="three" aria-hidden="true"></div>
+    <div class="steps" id="steps" role="group" aria-label="Your part in this call"></div><button class="ui-btn leave" id="leave">Leave the call</button>
+    <div class="talk" id="talk"><h3 id="th"></h3><ul id="lines"></ul></div></section>
+</main>
+<script>
+/* Leo Marchetti leads the team; Nadia, Kofi and the others are the agents of this type. Monday 2:40 pm. */
+const $ = (id) => document.getElementById(id), E = ui.escape, S0 = ui.state, clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+/* agent, initials, colour, caller, seconds, why it is on top, what it is about, what was said */
+const C = [
+  { a: 'Nadia Rahman', i: 'NR', c: 2, w: 'Hanna Lindqvist', s: 742, hard: 'Asked for a manager', t: 'Leaking espresso machine', l: [['w', 'This is the third time it leaks. I want a new machine, not another visit.'], ['a', 'I understand. Let me see what I can do under the warranty.'], ['w', 'You said that last time. Can I speak to your manager?']] },
+  { a: 'Phone assistant', i: '', c: 0, ai: 1, w: '0491 570 158', s: 206, hard: 'Said “a real person” twice', t: 'Wants to cancel a service plan', l: [['w', 'I want to talk to a real person.'], ['a', 'I can help you with your service plan. What is your customer number?'], ['w', 'No. A real person, please.']] },
+  { a: 'Tomas Reyes', i: 'TR', c: 3, w: 'Mei Tanaka', s: 1130, hard: '18 minutes, usual is 6', t: 'Invoice sent twice', l: [['a', 'So the second invoice has a different number.'], ['w', 'Yes, and I have paid both of them now.'], ['a', 'One moment, I am looking for the second payment.']] },
+  { a: 'Kofi Asante', i: 'KA', c: 1, w: 'Bellbird Primary School', s: 187, t: 'Descaling, how often', l: [['w', 'We use it about forty times a day.'], ['a', 'Then once a month is right for you.']] },
+  { a: 'Rebecca Stone', i: 'RS', c: 6, w: 'Okafor and Daughters', s: 95, t: 'New order, beans', l: [['w', 'The same as last month, please.'], ['a', 'Six bags of the dark roast. Shall I send them on Wednesday?']] },
+  { a: 'Alexandra Papadopoulos-Whitmore', i: 'AP', c: 4, w: 'Tidewater Hotels', s: 31, t: 'Address for a delivery', l: [['w', 'It has to go to the kitchen entrance this time.']] }];
+const NEXT = { none: ['Nadia: I will ask, one moment.'], whisper: [['you', 'Offer her a new machine. It is under warranty, I agree.'], ['a', 'Good news: you get a new machine, and we take the old one with us.']], join: [['you', 'Hello Hanna, this is Leo, Nadia’s team leader.'], ['w', 'At last. Hello.']], take: [['you', 'I look after this myself from here.'], ['w', 'Thank you.']] };
+let cur = C[0], mode = 'none';
+const first = (n) => /^\d/.test(n) ? 'the caller' : n === 'Phone assistant' ? 'the assistant' : /School|Daughters|Hotels/.test(n) ? n : n.split(' ')[0], Up = (s) => s[0].toUpperCase() + s.slice(1);
+const face = (x) => x.ai ? `<span class="ui-avatar" aria-hidden="true">${ui.icon('sparkle', 'sm')}</span>` : `<span class="ui-avatar ui-avatar--${x.c}" aria-hidden="true">${x.i}</span>`;
+function list() { const row = (x) => `<li><button class="c" data-c="${C.indexOf(x)}" aria-current="${x === cur}">${face(x)}<b>${E(x.a)}</b><time data-t="${C.indexOf(x)}">${clock(x.s)}</time><small class="${x.hard ? 'is-hard' : ''}">${E(x.hard || x.t)}</small></button></li>`, hard = C.filter((x) => x.hard && !x.end), ok = C.filter((x) => !x.hard && !x.end), f = document.activeElement?.dataset?.c;
+  $('n').textContent = `${hard.length + ok.length} calls, ${hard.length ? `${hard.length} may need you` : 'none needs you'}`; $('list').innerHTML = (hard.length ? `<h2>May need you</h2><ul>${hard.map(row).join('')}</ul>` : '') + (ok.length ? `<h2>${hard.length ? 'Going well' : 'All going well, longest first'}</h2><ul>${ok.map(row).join('')}</ul>` : ''); if (f) document.querySelector(`[data-c="${f}"]`)?.focus(); }
+const STEP = { listen: ['eye', 'Listen', 'Nobody hears you', 'l'], whisper: ['chat', 'Whisper', 'Only the agent hears you', 'w'], join: ['users', 'Join', 'Everybody hears you', 'j'], take: ['phone', 'Take over', 'The agent leaves', 't'] };
+const EAR = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a4.2 4.2 0 0 1 8.4 0c0 3.2-3 3.6-3 6.300a2.400 2.400 0 0 1-4.400 1.300"/><path d="M8.300 8.300a1.900 1.900 0 0 1 3.800 0c0 1.200-1.300 1.500-1.300 2.700"/></svg>';
+function draw() { const x = cur, A = first(x.a), W = first(x.w), on = mode !== 'none', gone = x.end;
+  const T = gone ? [`${Up(W)} hung up`, 'The call is over. You can score it, or choose another one.'] : { none: ['You are not in this call', `${E(x.t)}. ${x.hard ? `${x.hard}.` : 'Nothing out of the ordinary.'}`], listen: ['Nobody hears you', `You hear ${A} and ${W}. Your microphone is off.`], whisper: [`Only ${A} hears you`, `${Up(W)} hears ${A}, not you.`], join: ['Everybody hears you', `${Up(W)}, ${A} and you talk together.`], take: [`${Up(W)} is with you`, x.ai ? 'The assistant has left. It can take the call back.' : `${A} has left the call and is free again.`] }[mode];
+  $('h').textContent = T[0]; $('p').textContent = T[1];
+  const wh = mode === 'join' || mode === 'take', ah = mode === 'whisper' || mode === 'join';
+  $('three').innerHTML = gone ? '' : `<div class="b${wh ? ' is-hears' : ''}"><span class="ui-avatar">${/^\d/.test(x.w) ? ui.icon('user', 'sm') : x.w.split(' ').map((q) => q[0]).slice(0, 2).join('')}</span><b>${E(x.w)}</b><small>${wh ? 'Hears you' : 'Does not hear you'}</small></div><span class="w is-on" ${mode === 'take' ? 'style="visibility:hidden"' : ''}></span><div class="b${ah ? ' is-hears' : ''}${mode === 'take' ? ' is-out' : ''}">${face(x)}<b>${E(x.a)}</b><small>${mode === 'take' ? 'Has left' : ah ? 'Hears you' : 'Does not hear you'}</small></div><span class="w ${ah || mode === 'take' ? 'is-on' : mode === 'listen' ? 'is-in' : ''}"></span><div class="b${on ? '' : ' is-out'}${on && mode !== 'listen' ? ' is-hears' : ''}"><span class="ui-avatar ui-avatar--5">LM</span><b>You</b><small>${{ none: 'Not in the call', listen: 'Microphone off' }[mode] || 'Microphone on'}</small></div>`;
+  if (mode === 'take') { const [a, l1, b, l2, y] = [...$('three').children]; l1.removeAttribute('style'); l2.className = 'w'; $('three').append(a, l1, y, l2, b); }
+  const S = $('steps'), keys = x.ai ? ['listen', 'take'] : ['listen', 'whisper', 'join', 'take']; S.hidden = !!gone; $('leave').hidden = !on || gone; $('leave').textContent = mode === 'take' ? `Give it back to ${A}` : 'Leave the call';
+  if (S.dataset.k !== keys.join() + A) { S.dataset.k = keys.join() + A; S.innerHTML = keys.map((k) => `<button class="s" data-m="${k}"><b>${k === 'listen' ? EAR : ui.icon(STEP[k][0])}${STEP[k][1]}<kbd class="ui-kbd">${STEP[k][3].toUpperCase()}</kbd></b><small>${STEP[k][2].replace('the agent', A).replace('The agent', Up(A))}</small></button>`).join(''); }
+  S.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === mode));
+  $('th').textContent = gone ? 'The last words' : 'What was just said'; $('lines').innerHTML = x.l.slice(-4).map(([who, s]) => `<li><b class="${who === 'you' ? 'is-you' : ''}">${who === 'you' ? 'You' : who === 'a' ? Up(A).replace('The a', 'A') : Up(W).replace('The c', 'C')}</b><span>${E(s)}</span></li>`).join(''); list(); }
+let later;
+function go(m, quiet) { if (cur.end || (cur.ai && (m === 'whisper' || m === 'join')) || m === mode) return; const was = mode; mode = m; clearTimeout(later); draw(); if (quiet) return; ui.settle($('steps'));
+  const add = cur.ai ? (m === 'take' ? [['you', 'Hello, this is Leo from Corrigan. You are talking to a real person now.'], ['w', 'Finally. Thank you.']] : null) : cur === C[0] ? NEXT[m] : m === 'join' || m === 'take' ? [['you', 'Hello, this is Leo. How can I help?']] : null, x = cur;
+  if (add && !x[m]) { x[m] = 1; let i = 0; const say = () => { if (cur !== x || mode !== m) return; x.l.push(add[i++]); draw(); if (i < add.length) later = setTimeout(say, 2600); }; later = setTimeout(say, 1600); }
+  if (m === 'take') { x.hard = ''; x.t = 'With you'; draw(); } if (was === 'take' && m === 'none') { x.t = `Given back to ${first(x.a)}`; draw(); } }
+$('steps').onclick = (e) => { const b = e.target.closest('.s'); if (b) go(b.dataset.m); };
+$('leave').onclick = () => { go('none'); $('h').focus(); };
+/* another call always starts with nobody hearing you */
+$('list').onclick = (e) => { const b = e.target.closest('.c'); if (!b) return; const x = C[+b.dataset.c]; if (mode === 'take' && x !== cur) { ui.toast(`You are talking to ${first(cur.w)}. Finish or give the call back first.`); return; } const was = mode; if (x !== cur) { cur = x; mode = was === 'none' ? 'none' : 'listen'; } $('m').classList.add('is-open'); draw(); if (matchMedia('(max-width: 860px)').matches) $('h').focus(); };
+$('list').onkeydown = (e) => { if (!/^Arrow(Up|Down)$/.test(e.key)) return; const all = [...$('list').querySelectorAll('.c')], i = all.indexOf(document.activeElement); e.preventDefault(); all[i + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); };
+$('back').onclick = () => { $('m').classList.remove('is-open'); document.querySelector('.c[aria-current="true"]')?.focus(); };
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return; const m = Object.keys(STEP).find((k) => STEP[k][3] === e.key.toLowerCase()); if (m) { e.preventDefault(); go(m); } if (e.key === 'Escape' && mode !== 'none' && mode !== 'take') go('none'); });
+setInterval(() => { if (window.hf?.paused) return; C.forEach((x, i) => { if (x.end) return; x.s++; const t = document.querySelector(`[data-t="${i}"]`); if (t) t.textContent = clock(x.s); }); }, 1000);
+if (S0 !== 'default') $('m').classList.add('is-open'); else $('m').classList.add('is-open');
+if (S0 === 'all-calls') $('m').classList.remove('is-open'); if (S0 === 'nobody-needs-you') { C.forEach((x) => { x.hard = ''; }); C.splice(1, 1); C.sort((a, b) => b.s - a.s); cur = C[0]; $('m').classList.remove('is-open'); }
+if (S0 === 'assistant-call') cur = C[1]; if (S0 === 'call-over') cur.end = 1;
+mode = { default: 'whisper', listening: 'listen', joined: 'join', 'taken-over': 'take' }[S0] || 'none'; if (mode === 'whisper') { cur.whisper = 1; cur.l.push(NEXT.whisper[0]); } if (mode === 'take') { cur.hard = ''; cur.t = 'With you'; }
+draw();
+</script>
+</body>
+</html>

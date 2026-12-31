@@ -227,13 +227,13 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Record over several lines `multi-line-record` | component | 20 | built | `data-tables` | 2 of 2 | Each record takes two or three lines of a wide table |
 | Table at an earlier time `table-time-travel` | component | 20 | built | `change-history` | 1 of 4 | See all rows as they were on a chosen day. Hides near versions of one record |
 | Weather of several places `weather-places` | screen | 20 | built | `weather-forecasts` | 1 of 2 | Each saved place with now, high and low |
-| Biggest movers `market-movers` | component | 18 | mapped |  | 0 of 2 | Those that rose, fell or traded most today |
+| Biggest movers `market-movers` | component | 18 | built | `stock-tickers` | 1 of 2 | Those that rose, fell or traded most today |
 | Take data offline and sync back `offline-editing-checkout` | flow | 18 | built | `sync-presence` | 1 of 2 | Copy a part of shared data to work without a connection, then send the changes back |
-| Paste options `paste-special` | component | 18 | mapped |  | 0 of 2 | Choose what of the copied cells to keep |
-| Print area of a table `print-area` | screen | 18 | mapped |  | 0 of 2 | Set where pages end when a wide table is printed |
+| Paste options `paste-special` | component | 18 | built | `spreadsheet-parts` | 1 of 2 | Choose what of the copied cells to keep |
+| Print area of a table `print-area` | screen | 18 | built | `page-setup` | 1 of 2 | Set where pages end when a wide table is printed |
 | Race results `race-results` | component | 18 | built | `sports-fixtures` | 1 of 4 | Place, gap and lap times, live or final |
-| Recode values `recode-values` | component | 18 | mapped |  | 0 of 3 | Merge or rename categories, or cut a number into groups, as a new column |
-| Several recordings of one event `two-recordings-of-one-event` | component | 18 | mapped |  | 0 of 2 | Keeps readings from more than one device in one record and picks the main one |
+| Recode values `recode-values` | component | 18 | built | `data-cleaning` | 1 of 3 | Merge or rename categories, or cut a number into groups, as a new column |
+| Several recordings of one event `two-recordings-of-one-event` | component | 18 | built | `workout-tracking` | 1 of 2 | Keeps readings from more than one device in one record and picks the main one |
 | Table of word forms `word-forms-table` | component | 18 | built | `vocabulary-and-pronunciation` | 1 of 4 | All forms of a verb or noun by person, tense or case, odd ones marked |
 | Serpentine timeline `serpentine-timeline` | component | 17 | mapped |  | 0 of 2 | Long timeline folded to fit |
 | Box score `box-score` | component | 16 | mapped |  | 0 of 2 | Numbers of each player in one game |

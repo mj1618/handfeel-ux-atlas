@@ -3,7 +3,7 @@
  "name": "Journey and trip planners",
  "section": "calendar-booking",
  "job": "Find the way from A to B, or put places into days and add up what they cost.",
- "summary": "Routes as bars, steps, map or lines; trip to the car; carriage crowding; days, ideas, draft, vote or budget.",
+ "summary": "Routes as bars, steps, map or lines; truck limits; trip to the car; crowding; days, ideas, draft, vote, budget.",
  "usefulness": 39,
  "aka": [
   "journey planner",
@@ -74,7 +74,14 @@
   "crowding indicator",
   "how full is the train",
   "carriage occupancy",
-  "train load"
+  "train load",
+  "truck route",
+  "truck navigation",
+  "truck navigation settings",
+  "height and weight limits",
+  "low bridge route",
+  "lorry route",
+  "caravan route"
  ],
  "tags": [
   "travel",
@@ -88,7 +95,9 @@
   "tolls",
   "car",
   "crowding",
-  "train"
+  "train",
+  "truck",
+  "height limit"
  ],
  "decide": [
   {
@@ -155,6 +164,11 @@
    "if": "The trip is planned on one device and driven with another",
    "use": "send-the-trip-to-phone-or-car",
    "because": "Nobody types it again, and a changed stop shows on both screens."
+  },
+  {
+   "if": "The vehicle is tall, heavy, long or pulls a trailer",
+   "use": "route-for-a-tall-or-heavy-truck",
+   "because": "Its sizes close roads, and the page names every bridge it went round."
   }
  ],
  "compare": {
@@ -270,6 +284,14 @@
     "Shows the usual instead",
     "Very good",
     "High: counts per carriage"
+   ],
+   "route-for-a-tall-or-heavy-truck": [
+    "Which way fits my truck?",
+    "Route and bridges gone round",
+    "Sizes, once per trailer",
+    "Route stays, no new one",
+    "Good: map on top",
+    "High: limits of every road"
    ]
   }
  },
@@ -283,7 +305,8 @@
   "An export to the calendar, or a page to share",
   "River, zones or fare rings behind the lines of a network map",
   "Crowding as filled people, bars or a word, as long as it is per carriage",
-  "Fares, how full the whole train is, or emissions as one more figure in the row"
+  "Fares, how full the whole train is, or emissions as one more figure in the row",
+  "Sizes in metres and tonnes, or feet and pounds"
  ],
  "pitfalls": [
   "Bars that are not to scale. When a 3 min walk is as wide as a 20 min ride, the picture lies.",
@@ -303,7 +326,8 @@
   "A trip budget that divides everything by everybody. Let people skip a part.",
   "A stop that is added from afar without a word to the driver. Name who added it and what it costs, and let them leave it out.",
   "Crowding as a percentage. People ask \"will I sit?\", so say seats, standing or full.",
-  "Showing the usual as if it was counted now."
+  "Showing the usual as if it was counted now.",
+  "Treating a truck’s height as a wish. A bridge that is too low is closed, whatever the detour."
  ],
  "usedIn": [
   "my-bookings-pages",
@@ -319,7 +343,8 @@
   "expense-logs",
   "send-money",
   "parking-and-charging",
-  "flight-and-ride-status"
+  "flight-and-ride-status",
+  "logistics-screen"
  ],
  "sources": [
   {
@@ -447,6 +472,22 @@
    "url": "https://www.c2c-online.co.uk/media-centre/latest-news/new-platform-boards-help-c2c-customers-to-find-their-seat/",
    "publisher": "c2c",
    "howUsed": "A drawing of the coming train shows how full each carriage usually is, from its weight in the last week. Used for the state without a live count.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "TruckMap",
+   "url": "https://apps.apple.com/us/app/id1198422047",
+   "publisher": "TruckMap",
+   "howUsed": "Routes by height and weight, low clearances, dangerous goods.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Truck Maps Navigation",
+   "url": "https://apps.apple.com/us/app/-/id6470352981",
+   "publisher": "Apple App Store",
+   "howUsed": "Height, width, length, weight and trailers; it says when a route cannot keep a limit. Asking again after a change of trailer is our choice.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1085,7 +1126,12 @@
     "any",
     "booking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "journey-planners/route-for-a-tall-or-heavy-truck",
+     "as": "alternative"
+    }
+   ],
    "path": "web/calendar-booking/journey-planners/avoid-stairs-or-tolls.html",
    "preview": "web/calendar-booking/journey-planners/previews/avoid-stairs-or-tolls.jpg",
    "previewSize": [
@@ -2033,6 +2079,131 @@
     760
    ],
    "previewPhone": "web/calendar-booking/journey-planners/previews/group-vote-on-places-phone.jpg"
+  },
+  {
+   "id": "route-for-a-tall-or-heavy-truck",
+   "name": "Route for a tall or heavy truck",
+   "usefulness": 41,
+   "idea": "Height, weight and length are limits: the route goes round low bridges and says which.",
+   "bestFor": "Drivers of trucks, buses, caravans and vans with something on the roof, and the people who plan for them.",
+   "avoidWhen": "Cars. An ordinary route with a few switches is enough.",
+   "tradeoffs": {
+    "gains": [
+     "Shows which bridge it went round and why, so drivers trust it",
+     "Asks again when the trailer changes",
+     "Says \"no road\" instead of a wrong one"
+    ],
+    "costs": [
+     "Needs data on heights, weights and bends that is kept up to date",
+     "Wrong sizes give a wrong route: they are asked for more than once"
+    ]
+   },
+   "seenIn": [
+    "TruckMap: height, weight, low clearances, dangerous goods",
+    "Truck Maps Navigation: sizes, trailers, a warning when a limit cannot be kept"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "A drawing of the truck with its height, weight and length",
+     "No trailer or With trailer, and Change size",
+     "Minutes and distance, and how much more than by car",
+     "\"Goes round 4 places\": each with its round sign, name, limit and your size",
+     "Map with the truck’s route, the ordinary one dotted, and the signs on the roads"
+    ],
+    "flow": [
+     "The truck from last time is there",
+     "Hitch or drop the trailer: it asks whether the sizes are still right",
+     "The route is made; read what it goes round",
+     "Press a place to see it on the map",
+     "Start"
+    ],
+    "behaviour": [
+     "Any limit that is lower than the truck closes that road, never \"prefer not\"",
+     "After a change of trailer the old route turns grey until the sizes are confirmed",
+     "Less than 25 cm to spare is allowed but said, with the number",
+     "No road left: say which limit is the strongest and what would help",
+     "Small streets under the railway are closed to all trucks",
+     "Weight is with the load, height is the highest point"
+    ],
+    "states": [
+     "default: one low bridge gone round",
+     "with-trailer: four places, a much longer way",
+     "trailer-changed: old route grey, sizes to confirm",
+     "change-size: the four sizes and dangerous goods",
+     "little-to-spare: 10 cm",
+     "dangerous-goods: round a tunnel",
+     "nothing-in-the-way: a small van",
+     "too-heavy: no road"
+    ],
+    "keyboard": [
+     "Tab goes trailer, sizes, places, Start",
+     "Enter on a place shows it on the map",
+     "On the map arrows move and plus and minus zoom"
+    ],
+    "phone": "Map on top, then the time and what it goes round, then the truck. Start stays at the bottom.",
+    "a11y": [
+     "The drawing is described in one sentence",
+     "Each place is a line of text, not only a sign on the map",
+     "The two routes differ by line, not only by colour"
+    ],
+    "copy": [
+     "\"Limit 3.8 m. You are 4 m high\"",
+     "\"Only 10 cm to spare\"",
+     "\"No road takes this truck\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same, held upright while planning"
+    },
+    {
+     "formFactor": "car",
+     "ref": "",
+     "how": "In the cab: next limit ahead with its distance, sizes changed only when standing"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Trailer is on, 40 tonnes”"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "A tap on the wrist 500 m before a tight bridge"
+    }
+   ],
+   "alternatives": [
+    "avoid-stairs-or-tolls",
+    "map-with-route-sheet",
+    "logistics-screen",
+    "maps"
+   ],
+   "states": [
+    "default",
+    "with-trailer",
+    "trailer-changed",
+    "change-size",
+    "little-to-spare",
+    "dangerous-goods",
+    "nothing-in-the-way",
+    "too-heavy"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/calendar-booking/journey-planners/route-for-a-tall-or-heavy-truck.html",
+   "preview": "web/calendar-booking/journey-planners/previews/route-for-a-tall-or-heavy-truck.jpg",
+   "previewSize": [
+    1020,
+    680
+   ],
+   "previewPhone": "web/calendar-booking/journey-planners/previews/route-for-a-tall-or-heavy-truck-phone.jpg"
   }
  ],
  "created": "2026-12-31",

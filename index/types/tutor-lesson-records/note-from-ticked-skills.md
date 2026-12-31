@@ -3,7 +3,7 @@
 
 Press what you worked on and how it went. The email to the family writes itself beside it.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Products we opened keep skills and lesson notes apart: a tutor ticks the skill, then types the same thing for the parents. Here the tick is the note. Closest are note templates and emails that list new skills. It can fail when every email sounds the same, so each sentence can be changed and one line is left for the tutor.

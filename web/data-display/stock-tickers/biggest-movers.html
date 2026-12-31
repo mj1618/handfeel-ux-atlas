@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-22">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biggest movers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } main { max-width: 1120px; margin: 0 auto; padding: 24px; display: grid; gap: 20px; } main > * { min-width: 0; } h1, h2, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); } h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .bar .ui-select { margin-left: auto; } #which { display: none; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; } .three section { min-width: 0; } .three ol { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line-press); }
+  .go { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 10px 4px; border-bottom: 1px solid var(--line); min-height: 60px; } .go:hover { background: var(--wash-1); } .go:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .e { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .e b { font-weight: var(--fw-strong); display: block; } .e small { font-size: var(--fs-13); color: var(--text-muted); }
+  .chg { display: inline-flex; vertical-align: bottom; align-items: center; justify-content: flex-end; gap: 2px; font-variant-numeric: tabular-nums; } .chg.up { color: var(--good); } .chg.down { color: var(--bad); } .chg .ui-icon { width: 14px; height: 14px; }
+  .few { padding: 14px 4px; } .foot { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+  @media (max-width: 860px) { main { padding: 16px; gap: 16px; } #which { display: flex; width: 100%; } #which button { flex: 1; } .three { grid-template-columns: minmax(0, 1fr); } .three section:not(.is-on) { display: none; } .three h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .three ol { margin: 0; } .bar .ui-select { margin: 0; flex: 1 1 200px; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="ui-spread"><div><h1>Biggest movers</h1><p class="ui-muted" id="lead" style="margin-top:4px"></p></div><button class="ui-btn" id="upd" hidden><i data-ui-icon="refresh"></i><span id="updl"></span></button></header>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Period" id="per"><button aria-pressed="true" data-value="0">Today</button><button aria-pressed="false" data-value="1">Week</button><button aria-pressed="false" data-value="2">Month</button><button aria-pressed="false" data-value="3">Year</button></span>
+    <span class="ui-select"><select id="size" aria-label="Size of company"><option value="5">Companies above 5 billion</option><option value="2">Companies above 2 billion</option><option value="small">Only 1 to 5 billion</option></select></span></div>
+  <span class="ui-segment" role="group" aria-label="List" id="which"><button aria-pressed="true" data-value="up">Rose</button><button aria-pressed="false" data-value="down">Fell</button><button aria-pressed="false" data-value="most">Most traded</button></span>
+  <div class="three"><section id="up" class="is-on" aria-labelledby="h1"><h2 id="h1">Rose most</h2><ol></ol></section><section id="down" aria-labelledby="h2"><h2 id="h2">Fell most</h2><ol></ol></section><section id="most" aria-labelledby="h3"><h2 id="h3">Most traded</h2><ol></ol></section></div>
+  <div class="foot"><button class="ui-btn" id="ten" aria-expanded="false">Show ten in each</button><p class="ui-small ui-muted" id="left"></p></div>
+  <p class="ui-small ui-muted" style="text-align:center">Example figures, not financial advice.</p>
+</main>
+<script>
+/* code, name, worth in billions of AUD, change today in percent, price, times a usual day, why */
+const RAW = [['WBK', 'Warrandale Bank', 142, .42, 31.2, 1.1], ['SBB', 'Stirling Bay Bank', 118, .18, 27.45, .9], ['CRF', 'Corran Financial', 96, -.35, 24.18, 1], ['MTB', 'Mount Tarra Bank', 71, .61, 19.62, 1.2], ['EML', 'Eastern Mutual', 34, -.22, 8.91, .8], ['KEI', 'Keel Insurance', 22, 1.12, 6.4, 1.1], ['LNL', 'Lending Lane', 3.1, 5.4, 2.08, 3.6, 'Raised its profit forecast'],
+  ['IBR', 'Ironbark Range', 121, 2.05, 39.35, 1.7, 'Iron ore up 3%'], ['CLM', 'Calder Mining', 38.2, 1.6, 14.62, 1.3, 'Iron ore up 3%'], ['DMG', 'Dunmore Gold', 29, 3.42, 28.98, 2.6, 'Gold at a record price'], ['RCC', 'Redcliff Copper', 18, 1.24, 11.7, 1.1], ['SPL', 'Saltpan Lithium', 7.4, -4.85, 3.14, 4.1, 'Closed its second mine'], ['NUL', 'Nullah Minerals', 4.2, 6.8, 1.12, 5.2, 'Found gold near its mine'],
+  ['AVB', 'Avonlea Biotech', 88, -.74, 212.6, 1], ['SSD', 'Sable Sleep Devices', 26, -1.3, 33.1, 1.2], ['KPA', 'Kindred Pathology', 5.2, -3.1, 35.69, 2.2, 'Head of finance leaves'], ['HSH', 'Homestead Hardware', 61, .81, 54.3, .9], ['LRD', 'Larder Supermarkets', 52, .44, 37.02, 1], ['HFG', 'Harbour Foods Group', 24.9, 1.26, 24.86, 1.4], ['BCS', 'Bright and Co Stores', 9.6, -1.75, 12.4, 1.5], ['VLW', 'Vale Wines', 6.3, -2.2, 9.05, 1.6],
+  ['BSG', 'Bass Point Gas', 44, -3.15, 8.85, 2.4, 'Oil down 3.8%'], ['TDV', 'Tidevale Energy', 26, -2.63, 8.14, 1.8, 'Oil down 3.8%'], ['KSO', 'Kestrel Oil', 19, -3.9, 11.29, 2.7, 'Oil down 3.8%'], ['SFS', 'Sunfield Solar', 2.9, 4.1, 1.64, 2.1], ['LDL', 'Ledgerline', 23, -.9, 88.1, 1], ['NLS', 'Northlight Software', 15, 1.4, 42.7, 1.2], ['PWS', 'Parcelwise', 11, 2.9, 16.78, 2, 'Bought a rival in Perth'], ['CWP', 'Cartwheel Payments', 3.4, -5.9, 2.71, 4.4, 'Lost its largest customer'], ['PXH', 'Pixel Harbour', 2.6, 7.2, 4.36, 6.3, 'Offer to buy it at 4.50'],
+  ['TSA', 'Tasman Airways', 13, 2.2, 38.74, 1.9, 'Fuel is getting cheaper'], ['HSC', 'Hardstand Construction', 6.1, -.95, 7.72, 1.1], ['FLT', 'Farline Telecom', 46, .1, 4.02, .8], ['CWR', 'Clearwater Power', 12.4, -1.05, 13.3, 1]];
+const $ = (id) => document.getElementById(id), esc = ui.escape, num = (v, d = 2) => v.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d }), PER = ['today', 'this week', 'this month', 'this year'];
+let S, per, size, ten, order, state, timer;
+const change = (c) => { if (!per) return c.chg; let r = c.code.charCodeAt(0) * 31 + c.code.charCodeAt(2) * 17 + per * 101; r = (r * 16807 % 2147483647 % 1000) / 1000 - .47; return c.chg * .8 + r * [0, 9, 19, 74][per]; };
+const traded = (c) => c.worth * 1.8 * c.times * [1, 4.4, 20, 240][per] / (per ? Math.sqrt(c.times) : 1), cash = (m) => m >= 1000 ? `$${num(m / 1000, 1)} bn` : `$${num(m, 0)} m`;
+const chg = (v) => `<span class="chg ${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${v ? ui.icon(v > 0 ? 'arrow-up' : 'arrow-down') : ''}<span class="ui-sr">${v > 0 ? 'up' : 'down'} </span>${v > 0 ? '+' : '\u2212'}${num(Math.abs(v))}%</span>`;
+const inSize = (c) => size === 'small' ? c.worth <= 5 : c.worth > +size;
+function rank() { const on = S.filter(inSize), n = ten ? 10 : 5; return { up: on.filter((c) => change(c) > 0).sort((a, b) => change(b) - change(a)).slice(0, n), down: on.filter((c) => change(c) < 0).sort((a, b) => change(a) - change(b)).slice(0, n), most: on.slice().sort((a, b) => traded(b) - traded(a)).slice(0, n) }; }
+function row(c, k) { const v = change(c), why = per ? '' : c.why, most = k === 'most'; return `<li><button class="go" data-c="${c.code}"><span class="ui-two ui-two--wrap"><span>${esc(c.name)}</span><small>${c.code}${why ? `, ${esc(why.replace(/^([A-Z])(?=[a-z]+ )/, (x) => /^(Perth)/.test(why) ? x : x.toLowerCase()))}` : ''}</small></span><span class="e">${most ? `<b>${cash(traded(c))}</b><small>${per ? '' : `${num(c.times, 1)} × usual, `}</small><small>${chg(v)}</small>` : `<b>${chg(v)}</b><small>${num(c.price)} AUD</small>`}</span></button></li>`; }
+function draw() { const f = document.activeElement?.dataset?.c, fs = document.activeElement?.closest?.('section')?.id;
+  for (const k of ['up', 'down', 'most']) $(k).querySelector('ol').innerHTML = order[k].map((c) => row(c, k)).join('') + (order[k].length < 5 ? `<li class="few ui-muted">${order[k].length ? 'No others' : `Nothing ${k === 'up' ? 'rose' : 'fell'}`} among these companies.</li>` : '');
+  if (f && fs) $(fs).querySelector(`[data-c="${f}"]`)?.focus({ preventScroll: true });
+  const on = S.filter(inSize), up = on.filter((c) => change(c) > 0).length, closed = state === 'before-opening'; $('lead').textContent = `${closed ? 'Opens in 12 minutes. These are the moves of yesterday' : 'Sydney, 2:41 pm'}. ${up} rose, ${on.length - up} fell${per ? ` ${PER[per]}` : ''}.`;
+  const out = S.filter((c) => !inSize(c)).length; $('left').textContent = size === 'small' ? 'Small companies jump easily: a few orders are enough.' : `${out} smaller companies are left out. A few orders are enough to move them.`; $('ten').textContent = ten ? 'Show five in each' : 'Show ten in each'; $('ten').setAttribute('aria-expanded', ten); }
+const fresh = () => { order = rank(); $('upd').hidden = true; draw(); };
+/* Prices move while you read, the rows do not: a button says that the order has changed */
+function tick() { if (window.hf && hf.paused) return; const pick = [['VLW', -1.55], ['NLS', 1.02], ['HFG', 1.24], ['BSG', -.4]]; pick.forEach(([c, d]) => { const x = S.find((y) => y.code === c); x.chg = +(x.chg + d).toFixed(2); x.price = +(x.price * (1 + d / 100)).toFixed(2); }); draw(); const r = rank(), n = ['up', 'down'].reduce((s, k) => s + r[k].filter((c) => !order[k].includes(c)).length, 0); if (n) { $('updl').textContent = `${n} new, sort again`; $('upd').hidden = false; ui.say(`${n} new in the lists`); } }
+$('upd').onclick = () => { fresh(); ui.say('Lists sorted again'); document.querySelector('.three section.is-on .go').focus(); };
+$('per').addEventListener('ui:change', (e) => { per = +e.detail.value; fresh(); }); $('size').onchange = (e) => { size = e.target.value; fresh(); }; $('ten').onclick = () => { ten = !ten; fresh(); };
+const list = (k) => document.querySelectorAll('.three section').forEach((s) => s.classList.toggle('is-on', s.id === k)); $('which').addEventListener('ui:change', (e) => list(e.detail.value));
+document.querySelector('.three').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) ui.toast(`This opens the page of ${S.find((c) => c.code === b.dataset.c).name}`); });
+document.addEventListener('ui:state', () => { state = ui.state; clearTimeout(timer); S = RAW.map(([code, name, worth, chg, price, times, why]) => ({ code, name, worth, chg, price, times, why })); per = state === 'year' ? 3 : 0; size = state === 'small-companies' ? 'small' : '5'; ten = false;
+  if (state === 'nearly-all-fell') S.forEach((c) => { c.chg = +(c.chg - 3.1).toFixed(2); if (c.chg > 0 && c.code !== 'DMG') c.chg = -.3; }); $('size').value = size; $('per').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === per)); fresh(); if (state === 'order-changed') tick(); if (state === 'default') timer = setTimeout(tick, 9000); });
+</script>
+</body>
+</html>

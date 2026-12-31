@@ -4,7 +4,7 @@
 Set up the steps that build and check a program, start them, and get what they made.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: CI/CD pipeline, pipeline config editor, YAML with check, CI lint, run pipeline form, manual trigger, manual start with inputs, re-run options, failed only, retry jobs, artifacts, build artefacts list, files from build, shield, status shield, badge for build state, readme badge.
+8 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: CI/CD pipeline, pipeline config editor, YAML with check, CI lint, run pipeline form, manual trigger, manual start with inputs, re-run options, failed only, retry jobs, artifacts, build artefacts list, files from build, shield, status shield, badge for build state, readme badge, job matrix, build matrix, test matrix, matrix build, many versions grid.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If visitors of a readme or a wiki should see if the build works: **Status badge for a readme** (`status-badge`). One small picture answers it without leaving the page.
 - If the people who set up steps do not write configuration files: **Visual pipeline editor** (`visual-pipeline-editor`). They add and move boxes, and cannot make a spelling mistake.
 - If you offer badges and people must put them into their own page: **Badge code to copy** (`badge-code-builder`). They copy finished code instead of putting an address together.
+- If the same job runs on several versions and systems: **Same job on every version and system (job matrix)** (`same-job-on-every-version`). The grid shows at once if a version, a system or everything is to blame.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Build artifacts list | Fetch what was made | Testers, support, release managers | One per file | The file is already deleted | Good |
 | Status badge for a readme | Show the state elsewhere | Every visitor | None, or one to open | Old picture from a cache | Same picture |
 | Visual pipeline editor | Build the steps from boxes | People who do not write YAML | Two per new step | Large pipelines get wide | List of steps, works |
+| Same job on every version and system (job matrix) | See where the same job fails | Developers of libraries and apps | None to see it, one to re-run | More than two dimensions do not fit | Good up to four across |
 | Badge code to copy | Get the code for a badge | Project owner, once | One, if the defaults fit | Private projects show nothing | Good |
 
 ## Options
@@ -61,7 +63,12 @@ A small picture with a name and a value, such as “build passing”; a click op
 No text at all: add a step with a plus, press it, and set it up at the side. Best for: Teams without a build expert, and products where customers set up their own steps. Avoid when: Pipelines have more than about 15 steps, or are reviewed as code.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/build-pipelines/visual-pipeline-editor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/build-pipelines/previews/visual-pipeline-editor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/build-pipelines/previews/visual-pipeline-editor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/build-pipelines/visual-pipeline-editor.html)
 
-### 7. Badge code to copy (`badge-code-builder`)
+### 7. Same job on every version and system (job matrix) (`same-job-on-every-version`)
+
+A grid of versions by systems shows whether one version, one system or everything fails. Best for: Libraries, apps and tools that promise to work on several versions, browsers, databases or systems. Avoid when: The job runs in one place only, or on fewer than about four combinations: a list is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/build-pipelines/same-job-on-every-version.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/build-pipelines/previews/same-job-on-every-version.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/build-pipelines/previews/same-job-on-every-version-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/build-pipelines/same-job-on-every-version.html)
+
+### 8. Badge code to copy (`badge-code-builder`)
 
 Choose what the badge shows and where a click goes, then copy the code. Best for: Products that give people badges, seals or small widgets for their own pages. Avoid when: There is one badge with nothing to choose. Then show it with a Copy button.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/build-pipelines/badge-code-builder.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/build-pipelines/previews/badge-code-builder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/build-pipelines/previews/badge-code-builder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/build-pipelines/badge-code-builder.html)
@@ -77,6 +84,8 @@ Choose what the badge shows and where a click goes, then copy the code. Best for
 - Files that disappear without a date. Show the end date in the list, and offer Keep.
 - A badge that says only red or green. Write “failing” in it, and give the picture an alt text.
 - A badge of a private project in a public page. It is a broken picture for everybody else.
+- A matrix shown as a flat list of twenty job names. Nobody sees that all four failures are Windows.
+- Stopping all jobs at the first failure without saying so. The others are not passed, they are unknown.
 
 ## Often used with it
 

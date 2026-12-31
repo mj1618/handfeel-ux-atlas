@@ -74,5 +74,5 @@ Picture across the full width, the button stays at the bottom edge, others slide
 ## Also consider
 
 - [Must-have checklist listing](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/must-have-checklist-listing.md): Starts with your own list: what fits, what does not, and what is not stated.
-- [Pet profiles and vet records](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md): Keep the facts and health history of an animal together, for its owner and the vet.
+- [Pet profiles and vet records](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md): Show an animal’s record for its owner, the vet and everybody who looks after it.
 - [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.

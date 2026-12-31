@@ -3,7 +3,7 @@
 
 Pick a research topic by field, funding and last day, meet the supervisor, and write to them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Universities and institutes with master, PhD or thesis projects that are each led by one person

@@ -3,7 +3,7 @@
 
 A grid of brushes, each shown as a painted stroke. Search by name or narrow it by tag.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Painting and drawing products with ten brushes or more.

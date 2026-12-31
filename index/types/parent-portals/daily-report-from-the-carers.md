@@ -3,7 +3,7 @@
 
 One small child’s day: ate, slept, nappies, a photo with what was learned, and what to bring.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Nurseries, childminders and after-school care, where the child cannot tell the day itself

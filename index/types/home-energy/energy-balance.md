@@ -3,7 +3,7 @@
 
 Two split bars: where your solar power went, and where the power you used came from.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners who ask after a day, a month or a year whether it was worth it.
@@ -77,3 +77,4 @@ Period and arrows get their own lines. The parts stay three across under their b
 - [Live power flow diagram](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy/live-power-flow.md): Four circles for solar, battery, grid and home; arrows show where power goes now.
 - [Stacked share bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts/one-bar-in-parts.md) in Bar and share charts: One long bar is the whole; its coloured parts show the shares, listed below.
 - [Energy use by device](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy/energy-by-device.md): Devices from biggest to smallest, and a last bar for everything nobody measures.
+- Alternative to [Solar output panel by panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy/each-panel-on-the-roof.md): The roof from above with a tile for each panel. One that makes less than its neighbours stands out.

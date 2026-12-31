@@ -3,7 +3,7 @@
 
 Health, goal, map and items over the game: in the corners, only on change, or in the world.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any game with more than one value to watch while playing
@@ -89,6 +89,6 @@ Health top left and a smaller map top right, the goal under the health. The item
 - [Health bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/health-bar.md): Shows how much life is left. The same value as a bar, as hearts, in parts or as a number.
 - [Controller button hints](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/button-hints.md): Shows the sign of the button on the device in your hands, and changes when you pick up another.
 - [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md): Show how full, how far or how healthy something is against a limit or a goal.
+- Alternative to [Goal done, next goal banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/goal-done-next-goal.md) in Game scores and results: Large across the middle while you play on: what is done, then the next goal, which moves to the corner.
 - Alternative to [Resource bar with stock and growth](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/resource-bar.md) in Game status displays: Each good on top with what you own, what comes in a minute and how full the store is.
 - Alternative to [Corner minimap](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps/corner-minimap.md) in Game maps and waypoints: A small round map in the corner turns with you and draws the way to the goal.
-- Alternative to [Race HUD with lap, place and gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/lap-and-position.md): Your place and lap, the seconds to the one ahead and behind, and each part of the lap against your best.

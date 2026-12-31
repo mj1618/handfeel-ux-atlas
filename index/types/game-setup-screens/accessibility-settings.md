@@ -3,7 +3,7 @@
 
 Seeing, Hearing, Moving, Reacting, Comfort: choose one and watch the game change beside it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every game with more than about six such settings
@@ -75,3 +75,5 @@ The five needs stay in one row. The scene is 200 px high and stays at the top wh
 - [Difficulty sliders per part](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/difficulty-sliders.md): One slider each for speed, hearts, late jumps, restarts and hints, with a stone to try it on.
 - [Settings with side menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/menu-and-page.md) in Settings pages: Topics at the side, one page of fields each, and a save bar when something changed.
 - Alternative to [Graphics settings with the effect shown](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/graphics-settings.md): Choose Low to Highest or set each part; a live picture and the frame rate change with it.
+- Alternative to [Text, voice and subtitle language](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/text-and-voice-language.md): Text, voices and subtitles each have their own language. Hear a voice first; a missing one loads while you play.
+- Alternative to [Controller test and dead zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/test-sticks-and-buttons.md): A live picture of the controller lights up as you press; pull a ring round each stick until the drift is ignored.

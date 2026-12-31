@@ -3,7 +3,7 @@
 
 Who is late, by how many days, and the one step to take today: text, call, letter or notice.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Whoever looks after late rent, a few minutes every morning
@@ -94,6 +94,7 @@ Each row is a card: name and address on the left, amount and days on the right, 
 - [Payment reminder schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/payment-reminder-schedule.md) in Payments in and reminders: Reminders stand on a line around the due date. Press one to change its day and words.
 - [Call queue, one contact at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen/call-queue.md) in CRM screens: One person fills the screen; press a number for the result and the next call starts.
 - [Property list with detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/property-list-with-detail.md): Every home in one list, the ones that need something on top, and one home open beside it.
+- Alternative to [Rent increase notice](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/raise-the-rent-by-the-rules.md): New rent on a line up to the legal limit, with homes nearby, the first day and the letter.
 
 ## Tested by agents, not by people
 

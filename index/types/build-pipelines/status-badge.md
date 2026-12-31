@@ -3,7 +3,7 @@
 
 A small picture with a name and a value, such as “build passing”; a click opens the run.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/build-pipelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/build-pipelines.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Readmes, wikis and project pages that others read before they use the code.

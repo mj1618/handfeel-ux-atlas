@@ -3,7 +3,7 @@
 
 The day as a clock face with 24 hours; cheap times are thick green arcs.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plans with two or three prices at fixed times, widgets and small screens.

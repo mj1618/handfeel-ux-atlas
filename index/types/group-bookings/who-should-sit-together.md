@@ -3,7 +3,7 @@
 
 Say who sits together and who must not. It suggests the tables and marks every clash.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Weddings, gala dinners, sponsor tables, training groups and school classes.
@@ -85,3 +85,4 @@ One column: rules, not seated, tables. Pressing a name goes down to the tables, 
 - [Guest list by table, with plus ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guests-by-table.md): Parties without a seat on the left, tables with free seats on the right. Press one, then the other.
 - [Guest list with RSVP counts](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guest-list-with-counts.md): Large counts for coming, maybe, no answer and not coming. Press one to see and write to them.
 - [Seat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/seat-map.md) in Seat, desk and room finders: All seats on one plan; press the free ones you want.
+- Alternative to [Random group maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/groups-by-chance.md): Mix the guests into groups by number or size, with rules, or draw one name with a wheel or cards.

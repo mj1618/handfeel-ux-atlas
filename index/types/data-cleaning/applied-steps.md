@@ -3,7 +3,7 @@
 
 Every change is a step in a list. Press a step to see the table then, or take it out.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Exports that come back again and again, and work that somebody else must be able to follow.

@@ -3,7 +3,7 @@
 
 Up to three courses in columns: fee, length, grades you need, jobs. Hide what is the same.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long, costly courses such as certificates, diplomas and degrees, where people weigh two or three for weeks

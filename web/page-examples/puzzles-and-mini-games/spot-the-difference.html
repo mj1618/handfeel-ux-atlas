@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the difference</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .gm :is(h1, h2, h3, p, ul, ol) { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+  .gm { max-width: 1280px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) var(--sp-8); display: grid; gap: var(--sp-4); } .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-5); } .top h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; }
+  .st { display: flex; align-items: center; gap: var(--sp-4); font-size: var(--fs-16); } .dots { display: flex; gap: 5px; } .dots i { width: 14px; height: 14px; border: 2px solid var(--line-field); border-radius: 50%; } .dots i.on { background: var(--good); border-color: var(--good); } .clock { font-variant-numeric: tabular-nums; min-width: 4ch; } .plus { color: var(--bad); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); } .pic { position: relative; aspect-ratio: 10 / 7; border-radius: var(--r-md); overflow: hidden; background: var(--surface-2); cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; } .pic:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .pic.z { touch-action: none; } .pic svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ring { fill: none; stroke: var(--good); stroke-width: 5; } .ring2 { fill: none; stroke: var(--surface); stroke-width: 9; } .no { stroke: var(--bad); stroke-width: 7; stroke-linecap: round; fill: none; } .no2 { stroke: var(--surface); stroke-width: 12; stroke-linecap: round; fill: none; } .here { fill: none; stroke: var(--text); stroke-width: 2.500; } .here2 { fill: none; stroke: var(--surface); stroke-width: 6; }
+  .do { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); } .do > div { display: flex; align-items: center; gap: var(--sp-2); } .do output { min-width: 5ch; text-align: center; font-variant-numeric: tabular-nums; }
+  .won { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-6); align-items: start; } .won h2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .won ol { padding-left: 20px; columns: 2; column-gap: var(--sp-8); line-height: 24px; }
+  @media (max-width: 760px) { .gm { padding: var(--sp-3) var(--sp-4) var(--sp-4); gap: var(--sp-3); } .top h1 { font-size: var(--fs-20); line-height: 28px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .st { font-size: var(--fs-14); gap: var(--sp-3); width: 100%; justify-content: space-between; } .dots i { width: 12px; height: 12px; } .won { grid-template-columns: minmax(0, 1fr); } .won ol { columns: 1; } }
+</style>
+</head>
+<body>
+<main class="gm">
+  <header class="top"><h1 id="h" tabindex="-1">Spot 7 differences</h1><div class="st"><span class="dots" id="dots" role="img"></span><span><span class="plus" id="plus" hidden></span> <span class="clock" id="clock" role="timer" aria-label="Time"></span></span></div></header>
+  <div class="two" id="two"><div class="pic" data-p="0" tabindex="0" role="group" aria-label="First picture. Arrow keys move the ring, Enter marks a difference"></div><div class="pic" data-p="1" tabindex="0" role="group" aria-label="Second picture. Arrow keys move the ring, Enter marks a difference"></div></div>
+  <div class="do" id="do"><div role="group" aria-label="Zoom both pictures"><button class="ui-btn ui-btn--icon ui-btn--lg" id="out" aria-label="Zoom out"><i data-ui-icon="minus"></i></button><output id="zv"></output><button class="ui-btn ui-btn--icon ui-btn--lg" id="in" aria-label="Zoom in"><i data-ui-icon="plus"></i></button></div><div><button class="ui-btn ui-btn--lg" id="one">Show me one <span class="ui-muted">+30 s</span></button></div></div>
+  <section class="won" id="won" hidden></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], W = 800, H = 560, two = $('#two'), P = $$('.pic');
+const mt = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, mix = (c, p, o = 'var(--surface)') => `color-mix(in oklab, ${c} ${p}%, ${o})`;
+/* where the two pictures differ: middle, reach, and what it is */
+const D = [[118, 118, 46, 'The clock shows another time'], [430, 116, 50, 'The cloud is gone'], [664, 178, 34, 'One book is missing'], [262, 398, 38, 'The cup has no handle'], [90, 316, 46, 'The plant has one leaf less'], [600, 470, 52, 'The cat holds its tail the other way'], [702, 330, 48, 'The lamp has a stripe']];
+const ink = mix('var(--text)', 78), wood = mix('var(--c4)', 62, 'var(--text)');
+const room = (b) => `<path d="M0 0H800V560H0z" fill="${mix('var(--c4)', 16)}"/><path d="M0 430H800V560H0z" fill="${mix('var(--c4)', 42)}"/><path d="M0 424H800v8H0z" fill="${mix('var(--c4)', 66)}"/>
+  <circle cx="118" cy="118" r="50" fill="var(--surface)" stroke="${ink}" stroke-width="7"/><path d="${b ? 'M118 118V84M118 118 96 130' : 'M118 118V84M118 118H146'}" stroke="${ink}" stroke-width="6" stroke-linecap="round"/><path d="M118 74v5M118 157v5M74 118h5M157 118h5" stroke="${ink}" stroke-width="4"/>
+  <path d="M250 40H530V280H250z" fill="var(--surface)"/><path d="M262 52H518V268H262z" fill="${mix('var(--c1)', 30)}"/><circle cx="318" cy="102" r="24" fill="${mix('var(--c4)', 70)}"/><path d="M262 268V222c40-34 70-30 104-6 40-40 90-44 152-10v62z" fill="${mix('var(--c6)', 60)}"/>${b ? '' : `<path d="M396 132a18 18 0 0 1 6-35 26 26 0 0 1 48-4 20 20 0 0 1 12 39z" fill="var(--surface)"/>`}<path d="M386 52V268M262 160H518" stroke="var(--surface)" stroke-width="10"/><path d="M238 278H542v14H238z" fill="${mix('var(--text)', 24)}"/>
+  <path d="M580 212H770v12H580z" fill="${wood}"/><g><path d="M592 132h20v80h-20z" fill="var(--c1)"/><path d="M614 144h16v68h-16z" fill="var(--c5)"/><path d="M632 126h18v86h-18z" fill="var(--c2)"/>${b ? '' : '<path d="M652 146h24v66h-24z" fill="var(--c3)"/>'}<path d="M690 212 706 140l18 4-16 68z" fill="var(--c4)"/><path d="M730 172h32v40h-32z" fill="${mix('var(--c5)', 50)}"/></g>
+  <path d="M60 400h66l-9 62H69z" fill="var(--c5)"/><path d="M92 400C92 350 90 330 92 270M92 372C70 360 52 340 48 312M92 380c22-12 38-30 44-60" stroke="var(--c6)" stroke-width="6" fill="none"/><path d="M92 276c-18-14-18-40 0-58 18 18 18 44 0 58zM136 324c-8-22 4-42 28-48 4 24-8 42-28 48z" fill="var(--c6)"/>${b ? '' : '<path d="M48 316c-24-4-36-24-30-48 24 6 34 24 30 48z" fill="var(--c6)"/>'}<path d="M54 392h78v14H54z" fill="${mix('var(--c5)', 80, 'var(--text)')}"/>
+  <path d="M196 424H500v16H196z" fill="${wood}"/><path d="M216 440h14v92h-14zM466 440h14v92h-14z" fill="${wood}"/><path d="M224 376h52v32a16 16 0 0 1-16 16h-20a16 16 0 0 1-16-16z" fill="var(--c1)"/>${b ? '' : '<path d="M276 386h8a11 11 0 0 1 0 22h-8" fill="none" stroke="var(--c1)" stroke-width="7"/>'}<path d="M240 362c-6-8 6-12 0-22M258 362c-6-8 6-12 0-22" stroke="${mix('var(--text)', 40)}" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M334 414 404 402v12l-70 12zM404 402l66 12v12l-66-12z" fill="var(--surface)" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="640" cy="520" rx="140" ry="22" fill="${mix('var(--c3)', 45)}"/>
+  <path d="${b ? 'M604 500C570 500 560 470 578 446' : 'M604 500C566 512 548 498 552 470'}" stroke="${ink}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M596 510c-4-44 14-72 44-72s46 28 42 72z" fill="${ink}"/><path d="M618 440c-6-24-4-40 0-52l16 14h14l16-14c4 12 6 28 0 52-12 14-34 14-46 0z" fill="${ink}"/><circle cx="632" cy="420" r="4" fill="var(--surface)"/><circle cx="651" cy="420" r="4" fill="var(--surface)"/>
+  <path d="M700 362v150M676 512h48" stroke="${ink}" stroke-width="8" stroke-linecap="round"/><path d="M676 292h52l26 72H650z" fill="var(--c4)"/>${b ? `<path d="M666 320h72l7 18h-86z" fill="var(--surface)"/>` : ''}
+  <path d="M560 60h60v44h-60zM640 60h110v44H640z" fill="var(--surface)" stroke="${wood}" stroke-width="5"/><path d="M566 98l16-20 10 12 8-8 14 16zM652 96c20-30 44-30 60-6 8-10 18-8 28 6z" fill="${mix('var(--c6)', 55)}"/>`;
+let found, wrong, secs, extra, z = 1, x = 0, y = 0, cur = null, keys = false, run = false, miss = null, best = null;
+P.forEach((p, i) => { p.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><g>${room(i)}</g><g class="m"></g></svg>`; });
+const clampV = () => { x = Math.max(0, Math.min(W - W / z, x)); y = Math.max(0, Math.min(H - H / z, y)); };
+function draw() { clampV(); const vb = `${x.toFixed(1)} ${y.toFixed(1)} ${(W / z).toFixed(1)} ${(H / z).toFixed(1)}`, rings = [...found].map((i) => { const [a, b, r] = D[i]; return `<circle class="ring2" cx="${a}" cy="${b}" r="${r}"/><circle class="ring" cx="${a}" cy="${b}" r="${r}"/>`; }).join(''), no = miss ? ((d) => `<path class="no2" d="${d}"/><path class="no" d="${d}"/>`)(`M${miss[0] - 14} ${miss[1] - 14}l28 28m0-28l-28 28`) : '';
+  P.forEach((p, i) => { const s = $('svg', p); s.setAttribute('viewBox', vb); p.classList.toggle('z', z > 1); $('.m', s).innerHTML = rings + no + (cur && !over() && (keys || cur.p !== i) ? `<circle class="here2" cx="${cur.x}" cy="${cur.y}" r="${18 / z}" style="stroke-width:${6 / z}"/><circle class="here" cx="${cur.x}" cy="${cur.y}" r="${18 / z}" style="stroke-width:${2.5 / z}"/>` : ''); }); }
+const over = () => found.size === D.length;
+function bar() { $('#dots').innerHTML = D.map((_, i) => `<i class="${i < found.size ? 'on' : ''}"></i>`).join(''); $('#dots').setAttribute('aria-label', `${found.size} of ${D.length} found`); $('#clock').textContent = mt(secs + extra); $('#zv').textContent = `${Math.round(z * 100)}%`; $('#out').disabled = z <= 1; $('#in').disabled = z >= 3; }
+function end(focus) { $('#won').hidden = !over(); $('#do').hidden = over(); if (!over()) return; run = false; const total = secs + extra; $('#won').innerHTML = `<div><h2>All 7 found in ${mt(total)}</h2><p class="ui-muted">${extra ? `${mt(secs)} and ${mt(extra)} added for ${wrong ? `${wrong} wrong ${wrong === 1 ? 'press' : 'presses'}` : ''}${wrong && extra > wrong * 10 ? ' and ' : ''}${extra > wrong * 10 ? 'help' : ''}` : 'Without one wrong press'}</p></div><button class="ui-btn ui-btn--primary" id="again">Play again</button><ol>${D.map((d) => `<li>${d[3]}</li>`).join('')}</ol>`; if (focus) { ui.settle($('#won')); ui.say(`All 7 found in ${mt(total)}`); $('#again').focus({ preventScroll: true }); } }
+let missT, plusT; function add(s) { extra += s; const p = $('#plus'); p.textContent = `+${s} s`; p.hidden = false; clearTimeout(plusT); plusT = setTimeout(() => { p.hidden = true; }, 1600); }
+/* a press counts in either picture. The reach grows for a finger: at least 24 px on the screen */
+function press(a, b, w) { if (over()) return; run = true; const least = 24 * (W / z) / w, hit = D.map((d, i) => [i, Math.hypot(d[0] - a, d[1] - b), Math.max(d[2], least)]).filter(([, d, r]) => d <= r).sort((p, q) => p[1] - q[1])[0];
+  if (hit) { if (found.has(hit[0])) return; found.add(hit[0]); miss = null; ui.say(`${D[hit[0]][3]}. ${found.size} of 7`); if (over()) { z = 1; cur = null; } } else { wrong++; add(10); miss = [a, b]; clearTimeout(missT); missT = setTimeout(() => { miss = null; draw(); }, 1200); ui.say('No difference here. 10 seconds added'); } draw(); bar(); if (over()) end(true); }
+const at = (e, p) => { const r = p.getBoundingClientRect(); return [x + (e.clientX - r.x) / r.width * W / z, y + (e.clientY - r.y) / r.height * H / z, r.width]; };
+function zoom(n, a = x + W / z / 2, b = y + H / z / 2) { n = Math.max(1, Math.min(3, n)); const k = z / n; x = a - (a - x) * k; y = b - (b - y) * k; z = n; draw(); bar(); }
+const F = new Map(); let moved = false, span = 0;
+two.addEventListener('pointerdown', (e) => { const p = e.target.closest('.pic'); if (!p || e.button) return; F.set(e.pointerId, { e, p, sx: e.clientX, sy: e.clientY }); if (F.size === 1) moved = false; if (F.size === 2) { moved = true; span = 0; } p.setPointerCapture(e.pointerId); });
+two.addEventListener('pointermove', (e) => { const f = F.get(e.pointerId), p = e.target.closest('.pic'); keys = false; if (f) { const [dx, dy] = [e.clientX - f.e.clientX, e.clientY - f.e.clientY]; if (Math.hypot(e.clientX - f.sx, e.clientY - f.sy) > 7) moved = true; f.e = e;
+    if (F.size === 2) { const [a, b] = [...F.values()], d = Math.hypot(a.e.clientX - b.e.clientX, a.e.clientY - b.e.clientY), c = at({ clientX: (a.e.clientX + b.e.clientX) / 2, clientY: (a.e.clientY + b.e.clientY) / 2 }, f.p); if (span) zoom(z * d / span, c[0], c[1]); span = d; } else if (moved && z > 1) { const w = f.p.clientWidth; x -= dx * W / z / w; y -= dy * W / z / w; } }
+  if (p && e.pointerType === 'mouse') { const [a, b] = at(e, p); cur = { x: a, y: b, p: P.indexOf(p) }; } draw(); });
+const done = (e) => { const f = F.get(e.pointerId); if (!f) return; F.delete(e.pointerId); if (F.size === 0 && !moved && e.type === 'pointerup') press(...at(e, f.p)); };
+two.addEventListener('pointerup', done); two.addEventListener('pointercancel', (e) => F.delete(e.pointerId)); two.addEventListener('pointerleave', () => { if (!keys) { cur = null; draw(); } });
+two.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const p = e.target.closest('.pic'); if (p) { const [a, b] = at(e, p); zoom(z * Math.exp(-e.deltaY / 200), a, b); } }, { passive: false });
+two.addEventListener('keydown', (e) => { const p = e.target.closest('.pic'); if (!p || e.metaKey || e.ctrlKey || e.altKey) return; const s = (e.shiftKey ? 60 : 16) / z, d = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
+  if (d) { e.preventDefault(); if (!cur || !keys) cur = { x: x + W / z / 2, y: y + H / z / 2 }; else { cur.x = Math.max(0, Math.min(W, cur.x + d[0])); cur.y = Math.max(0, Math.min(H, cur.y + d[1])); } keys = true; const m = 40 / z; if (cur.x < x + m) x = cur.x - m; if (cur.x > x + W / z - m) x = cur.x - W / z + m; if (cur.y < y + m) y = cur.y - m; if (cur.y > y + H / z - m) y = cur.y - H / z + m; draw(); }
+  else if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); if (keys && cur) press(cur.x, cur.y, p.clientWidth); } else if (e.key === '+' || e.key === '=') zoom(z + .5, cur?.x, cur?.y); else if (e.key === '-') zoom(z - .5, cur?.x, cur?.y); });
+$('#in').onclick = () => zoom(z + .5); $('#out').onclick = () => zoom(z - .5);
+$('#one').onclick = () => { const i = D.findIndex((_, k) => !found.has(k)); if (i < 0) return; run = true; add(30); found.add(i); ui.say(`${D[i][3]}. ${found.size} of 7`); if (z > 1) { x = D[i][0] - W / z / 2; y = D[i][1] - H / z / 2; } if (over()) z = 1; draw(); bar(); if (over()) end(true); };
+document.addEventListener('click', (e) => { if (e.target.closest('#again')) { reset(); draw(); bar(); end(); P[0].focus({ preventScroll: true }); } });
+function reset() { found = new Set(); wrong = 0; secs = 0; extra = 0; z = 1; cur = null; miss = null; run = false; keys = false; }
+setInterval(() => { if (run && !document.hidden && !window.hf?.paused) { secs++; bar(); } }, 1000);
+document.addEventListener('ui:state', () => { const s = ui.state; reset(); if (s !== 'just-begun') { found = new Set([0, 2, 6]); secs = 48; } if (s === 'wrong-press') { miss = [356, 372]; wrong = 1; add(10); } if (s === 'zoomed') { z = 2; x = 0; y = 250; } if (s === 'all-found') { found = new Set(D.keys()); wrong = 2; extra = 20; secs = 92; } draw(); bar(); end(); });
+</script>
+</body>
+</html>

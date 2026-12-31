@@ -5,7 +5,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Shop: products, orders, stock, checkout
 
-- Screens: product-listings, baskets, shop-category-pages, point-of-sale, rewards-referrals, buying-choices, selling-forms, campaign-pages
+- Screens: product-listings, baskets, shop-category-pages, stock-control, point-of-sale, buying-choices, selling-forms, campaign-pages
 - Parts: price-displays, product-option-pickers, product-editors, promotion-sections, basket-extras, pickup-dropoff, product-personalisers, food-delivery
 
 ## Accounting: invoices, bills, bank, reports
@@ -25,7 +25,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Projects: tasks, boards, plans
 
-- Screens: task-lists, project-home-pages, approvals, quotes, client-portal-pages, projects-screen, template-gallery-pages, transcription
+- Screens: task-lists, project-home-pages, approvals, client-portal-pages, projects-screen, template-gallery-pages, transcription, lab-notebooks-and-samples
 - Parts: gantt, project-settings, sales-targets, prioritise-ideas, job-costing, release-planning, project-responsibilities, repository-settings
 
 ## Booking: appointments, reservations, calendars
@@ -46,22 +46,22 @@ For somebody starting a product. These types have options made for that kind of 
 ## Analytics: reports, charts, metrics
 
 - Screens: dashboard-designs, analytics-report-pages, report-library-pages, analytics-screen, social-dashboards, daily-operations-dashboards, equipment-status, trading-orders
-- Parts: trend-charts, budgets-forecasts, funnel-retention-charts, session-replays, customer-paths, dashboard-filters, ad-spending, text-and-document-tagging
+- Parts: trend-charts, budgets-forecasts, funnel-retention-charts, session-replays, dashboard-filters, ad-spending, stock-tickers, text-and-document-tagging
 
 ## Content: articles, pages, media
 
-- Screens: page-builders, video-pages, media-players, draft-previews, streaming-homes, music-libraries, journals, giving-a-talk
-- Parts: rulers-and-guides, sports-fixtures, book-and-film-lists, 3d-editors, animation-editors, storyboards-and-shot-lists, ai-training-opt-out, setlists-and-stage-plots
+- Screens: page-builders, video-pages, draft-previews, streaming-homes, music-libraries, journals, book-and-film-lists, giving-a-talk
+- Parts: rulers-and-guides, sports-fixtures, 3d-editors, animation-editors, storyboards-and-shot-lists, ai-training-opt-out, synths-and-sound-effects, setlists-and-stage-plots
 
 ## Health: patients, records, appointments
 
 - Screens: patient-records, patient-forms, prescriptions, habit-and-fitness-trackers, medicines-and-interactions, health-record-pages, hospital-boards, workout-tracking
-- Parts: health-diaries, vaccinations-allergies, patient-lists, vital-signs, medical-calculators, admission-and-discharge, urgent-results-and-consults, clinical-exams
+- Parts: health-diaries, patient-lists, vital-signs, medical-calculators, admission-and-discharge, time-since-counters, clinical-exams, urgent-results-and-consults
 
 ## Education: courses, lessons, students
 
-- Screens: video-pages, media-players, hiring, education-screen, course-home-pages, course-builders, video-editors, encyclopedia-pages
-- Parts: student-records, parent-portals, practice-exercises, sports-fixtures, vocabulary-and-pronunciation, virtual-instruments, marking-with-rubrics, exam-timetables-and-check-in
+- Screens: video-pages, media-players, hiring, education-screen, course-home-pages, course-builders, book-and-film-lists, encyclopedia-pages
+- Parts: door-check-in, student-records, parent-portals, practice-exercises, vocabulary-and-pronunciation, virtual-instruments, marking-with-rubrics, exam-timetables-and-check-in
 
 ## Property: listings, tenants, viewings
 
@@ -70,5 +70,5 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Logistics: shipments, routes, warehouse
 
-- Screens: order-handling, stock-dashboards, logistics-screen, working-with-suppliers, production-orders, expiring-and-blocked-stock, equipment-status, product-passports-and-authenticity
-- Parts: stock-control, purchase-requests, inspections, parcel-tracking, sending-parcels, freight-shipping, driving-trip-history, production-planning
+- Screens: order-handling, stock-control, logistics-screen, working-with-suppliers, production-orders, expiring-and-blocked-stock, equipment-status, product-passports-and-authenticity
+- Parts: purchase-requests, inspections, parcel-tracking, sending-parcels, freight-shipping, hire-shop-admin, driving-trip-history, production-planning

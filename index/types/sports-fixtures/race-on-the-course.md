@@ -79,5 +79,5 @@ Map on top and always in view, list below. Only the chosen runner has a name on 
 
 - [Live scores by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/live-scores.md): Games being played stand on top with minute and score, then later today, then finished.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
-- [Start, follow and finish a workout](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md): Choose a run or workout, read your figures while you move, and see how it went against earlier ones.
+- [Start, follow and finish a workout](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md): Choose a run or workout, read your figures while you move, put the recording right and see how it went.
 - Alternative to [Race results with splits and gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-fixtures/results-with-gaps.md): One row for each runner: place, time at each point, finish, gap to the first. Your own line stays in view.

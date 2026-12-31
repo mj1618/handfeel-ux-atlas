@@ -3,8 +3,8 @@
 
 Know what is in stock and where, keep the counts right, and order in time.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: stock-control/which-place-sends-first, stock-control/count-in-shelf-order, stock-control/share-out-what-arrived, stock-control/stock-day-by-day-ahead, stock-control/forecast-with-your-changes, stock-control/which-stock-leaves-first, stock-control/spread-freight-and-duty, stock-control/state-first-then-scan, stock-control/map-of-the-warehouse, stock-control/refill-the-vans.
-17 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: inventory management, inventory, stock levels, stock adjustment, stocktake, stock take, cycle count, purchase order, goods receipt, receiving, reorder point, replenishment, warehouse, stock ledger, stock movements, stock transfer, order routing, location priority, fulfilment locations, backorders, backorder list, order allocation, allocate stock, scan to set status, batch scan, bin locations, landed cost, landed cost split, freight on goods, freight allocation, cost allocation, true cost, demand forecast, demand planning, sales forecast, forecast override, demand forecast editor, warehouse map, bin map, warehouse heat map, slotting, racks, van stock, truck stock, van inventory, trunk stock, van replenishment, FEFO, FIFO, LIFO, first expired first out, stock rotation, batch picking rule, stock selection method, removal strategy, allocation strategy, projected stock, stock projection, forecast stock, projected available balance, stock forecast chart, food inventory, bar inventory, liquor inventory, shelf to sheet, stocktake by shelf, inventory value.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: stock-control/which-place-sends-first, stock-control/count-in-shelf-order, stock-control/share-out-what-arrived, stock-control/stock-day-by-day-ahead, stock-control/forecast-with-your-changes, stock-control/which-stock-leaves-first, stock-control/spread-freight-and-duty, stock-control/state-first-then-scan, stock-control/map-of-the-warehouse, stock-control/refill-the-vans, stock-control/shelf-plan-and-check, stock-control/one-drive-at-a-time.
+19 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: inventory management, inventory, stock levels, stock adjustment, stocktake, stock take, cycle count, purchase order, goods receipt, receiving, reorder point, replenishment, warehouse, stock ledger, stock movements, stock transfer, order routing, location priority, fulfilment locations, backorders, backorder list, order allocation, allocate stock, scan to set status, batch scan, bin locations, landed cost, landed cost split, freight on goods, freight allocation, cost allocation, true cost, demand forecast, demand planning, sales forecast, forecast override, demand forecast editor, warehouse map, bin map, warehouse heat map, slotting, racks, van stock, truck stock, van inventory, trunk stock, van replenishment, FEFO, FIFO, LIFO, first expired first out, stock rotation, batch picking rule, stock selection method, removal strategy, allocation strategy, projected stock, stock projection, forecast stock, projected available balance, stock forecast chart, food inventory, bar inventory, liquor inventory, shelf to sheet, stocktake by shelf, inventory value, planogram, planogram editor, shelf layout, shelf photo check, planogram compliance, store layout, store floor plan, facings, forklift terminal, vehicle mounted terminal, forklift screen, directed putaway, next task screen, task interleaving.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -26,6 +26,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people search for room, or walk too far for the goods they pick most: **Warehouse map** (`map-of-the-warehouse`). Colour on a plan shows a free place, or a badly placed product, at one look.
 - If parts leave on vans and are used up on jobs: **Van stock and refill list** (`refill-the-vans`). The jobs write the list, one per van, ready for the morning.
 - If batches expire, or old and new stock lie side by side: **Which stock leaves first** (`which-stock-leaves-first`). The rule picks the batch, and you see on real stock what it takes.
+- If a shop shelf should sell more, or look the same in every shop: **Planogram editor with shelf photo check** (`shelf-plan-and-check`). You place products at their true size, see sales per place, and staff get only what is wrong.
+- If forklift drivers fetch and put away pallets all day: **Forklift terminal, one task at a time** (`one-drive-at-a-time`). One place in huge type, and the scan brings the next. No list to read on the truck.
 
 ## Compare
 
@@ -48,6 +50,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Scan to set a status | Single items, one by one | Many items, same new state | When a pile is sorted | States, barcodes, a scanner | Made for it | Low to medium |
 | Warehouse map | One warehouse | Finding room, shorter walks | When storing or tidying up | Numbered places, a plan | Usable, small boxes | Medium: drawing the plan |
 | Van stock and refill list | Parts on every van | Loading in the morning | Every day | Parts booked on jobs | Made for it | Medium |
+| Planogram editor with shelf photo check | One shelf in a shop | What stands where, and does it | Plan monthly, photo weekly | Sizes, sales, a photo | Good, arrows instead of dragging | High: photo comparison |
+| Forklift terminal, one task at a time | One pallet, one drive | Driving without reading lists | All day | Numbered places, a task queue | Works, made for a truck | Medium, plus choosing the next |
 
 ## Options
 
@@ -136,6 +140,16 @@ Racks and bays from above, coloured by how full they are or how often they are p
 Each van has a set it should carry; parts used on jobs make its refill list for the morning. Best for: Trades and field service with 2 to 100 vans that carry the same parts every day. Avoid when: Vans carry only what one job needs. Then the parts belong on the job sheet.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/refill-the-vans.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/refill-the-vans.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/refill-the-vans-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/refill-the-vans.html)
 
+### 18. Planogram editor with shelf photo check (`shelf-plan-and-check`)
+
+Drag products at true size onto the shelf; a photo then lists only what is missing or misplaced. Best for: Shops with fixed shelves, and chains that want the same shelf in every shop. Avoid when: A stock room, where a place number is enough, or a shop that changes its shelves every week by feel.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/shelf-plan-and-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/shelf-plan-and-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/shelf-plan-and-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/shelf-plan-and-check.html)
+
+### 19. Forklift terminal, one task at a time (`one-drive-at-a-time`)
+
+Only the next drive in huge type, from which place to which. A scan of the place brings the next. Best for: Warehouses with pallets and numbered places, on a screen fixed to the truck, with gloves on. Avoid when: Small goods picked by hand: a list for the whole walk is faster.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/one-drive-at-a-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/one-drive-at-a-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/one-drive-at-a-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/one-drive-at-a-time.html)
+
 ## Pitfalls
 
 - One number called "stock". In stock, promised, set aside, for sale and on the way are different figures. Say which one it is.
@@ -160,6 +174,9 @@ Each van has a set it should carry; parts used on jobs make its refill list for 
 - Cases typed as bottles. Say what the number adds up to, compared with last time.
 - Batches taken in by hand without a date, under a rule that needs one. Mark them.
 - A projected line that leaves out the everyday sales and says nothing about it.
+- A list of tasks on a forklift. Drivers pick the easy ones, and read while they drive.
+- A shelf plan without true sizes. In the shop it does not fit.
+- A photo check that lists everything that is right as well.
 
 ## Test results
 

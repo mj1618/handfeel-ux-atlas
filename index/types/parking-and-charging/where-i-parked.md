@@ -3,7 +3,7 @@
 
 Keeps the spot with level, space and photo, and leads you back to the car on foot.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large car parks, airports, malls, trade fairs and strange cities.

@@ -3,7 +3,7 @@
 
 The failed jobs are ticked already; run just those again, not everything.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/build-pipelines.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/build-pipelines.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long runs where a test is shaky, a machine ran out of memory or a service was away.
@@ -77,3 +77,4 @@ The same list. The button is as wide as the page, other ways come as a sheet.
 - [Pipeline graph](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking/pipeline-graph.md) in Error pages and deployments: Steps from build to live as boxes joined by lines. The one that failed is red and open.
 - [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
 - [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
+- Alternative to [Same job on every version and system (job matrix)](https://mj1618.github.io/handfeel-ux-atlas/index/types/build-pipelines/same-job-on-every-version.md): A grid of versions by systems shows whether one version, one system or everything fails.

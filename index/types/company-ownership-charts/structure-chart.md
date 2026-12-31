@@ -3,7 +3,7 @@
 
 Boxes from the parent company down, with the share on each line. Press a box for its record.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groups of about 5 to 40 companies, and whenever a bank, lawyer or auditor asks for “the chart”.

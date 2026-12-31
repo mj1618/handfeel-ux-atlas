@@ -3,7 +3,7 @@
 
 The whole screen says what is wrong, where and how bad it is, with one thing to do.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Smoke, gas, water and break-in sensors, and anything else that can hurt somebody or ruin a home within minutes.

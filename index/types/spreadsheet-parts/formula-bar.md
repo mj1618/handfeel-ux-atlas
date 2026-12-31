@@ -3,7 +3,7 @@
 
 A line above the sheet shows what is really in the chosen cell, and edits it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every sheet with formulas, long text or values that are cut off in their cell.
@@ -85,3 +85,4 @@ Two lines: name box and buttons above, the text over the full width below. The s
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 - Alternative to [Error message with the cause](https://mj1618.github.io/handfeel-ux-atlas/index/types/formula-checking/error-message-with-cause.md) in Formula errors and checking: Press a cell with an error: a card names the cell that causes it and offers the fix.
 - Alternative to [Show formulas](https://mj1618.github.io/handfeel-ux-atlas/index/types/formula-checking/show-formulas.md) in Formula errors and checking: One switch turns every result in the sheet into the formula behind it.
+- Alternative to [Paste special for cells: values, formats, turned](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/paste-only-what-you-need.md): A small menu at the pasted cells offers values, formulas or formats. A dialog adds, multiplies and swaps.

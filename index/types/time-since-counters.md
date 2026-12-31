@@ -4,7 +4,7 @@
 See how long you have kept something up, what comes next, and start again kindly after a break.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: days since counter, quit counter, sobriety counter, clean time, smoke-free counter, days without, fasting timer, intermittent fasting tracker, eating window, habit detail, habit stats, streak, craving help, urge timer, panic button, craving button, urge surfing, quit smoking help, breathing exercise.
+8 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: days since counter, quit counter, sobriety counter, clean time, smoke-free counter, days without, fasting timer, intermittent fasting tracker, eating window, habit detail, habit stats, streak, craving help, urge timer, panic button, craving button, urge surfing, quit smoking help, breathing exercise, quit plan, quit day, quit smoking plan, stop smoking programme, quit date.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If slips are likely, and going back to zero would make people give up: **Counter that keeps your days after a slip** (`keeps-your-days`). A slip changes one dot. The days before it still count.
 - If people fast to a daily rhythm and only ask when they may eat: **Fasting countdown with an eating window** (`eating-window`). It counts down to the meal and shows the window in the day.
 - If people give up in one hard minute, not over weeks: **Help with a craving right now** (`help-with-a-craving`). One button starts five minutes to wait out, with breathing, reasons and a person to call. Not tested yet.
+- If somebody wants to stop soon, but has not yet: **Quit plan: choose the day and prepare** (`plan-your-quit-day`). The day, the reasons and what to do instead are settled before it gets hard. Not tested yet.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Counter that keeps your days after a slip | 84 of 86 days | One dot changes | Only note a slip | Weeks to months | Every day as a dot |
 | Fasting countdown with an eating window | Time until you can eat | The window moves | Drag the window | One day | Windows of the last days |
 | Help with a craving right now | A breath and the time left | Days stay on record | Breathe, call, wait | Five minutes | What sets it off |
+| Quit plan: choose the day and prepare | The day you stop | Move the day, keep plan | Choose, write, save | Two weeks before, month after | Your reasons, on the day |
 
 ## Options
 
@@ -66,6 +68,11 @@ It counts down to your next meal; drag the eating window along the day to move i
 One button starts five minutes to wait out: breathe along, see your reasons, call somebody. Best for: Apps for stopping smoking, drinking, gambling or snacking, beside a counter. Avoid when: Somebody may be in danger. Then show a crisis line first, not a timer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters/help-with-a-craving.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/time-since-counters/previews/help-with-a-craving.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/time-since-counters/previews/help-with-a-craving-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/time-since-counters/help-with-a-craving.html)
 
+### 8. Quit plan: choose the day and prepare (`plan-your-quit-day`)
+
+Choose a day, your reasons and what you do instead, and see what help comes on which day. Best for: People who want to stop smoking, drinking or something else soon, and not this minute. Avoid when: Somebody wants to stop now: start the counter and do the rest later.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters/plan-your-quit-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/time-since-counters/previews/plan-your-quit-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/time-since-counters/previews/plan-your-quit-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/time-since-counters/plan-your-quit-day.html)
+
 ## Pitfalls
 
 - Back to zero in red after one slip. Keep the record, say so, and offer to go on.
@@ -79,9 +86,11 @@ One button starts five minutes to wait out: breathe along, see your reasons, cal
 - Seconds as the loudest thing. They make the number restless.
 - Fireworks for every day. Keep them for the milestones that matter.
 - Questions, tips to read or a form while a craving is on. Ask what set it off afterwards.
+- A quit day so far away that it is forgotten, or on a day that is hard anyway. Show the calendar beside the choice.
+- A plan that ends on the quit day. The first two weeks after it need the most help.
 
 ## Often used with it
 
-[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md), [Calendar toolbar, mini calendar, events and search](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md), [Crisis help and safety plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help.md), [Home upkeep and plant care](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care.md)
+[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md), [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md), [Calendar toolbar, mini calendar, events and search](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md), [Crisis help and safety plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Home upkeep and plant care](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=time-since-counters. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.json

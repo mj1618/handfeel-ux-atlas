@@ -4,7 +4,7 @@
 Make your game character stronger: compare things, open skills and buy what is missing.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: talent tree, perk tree, technology tree, tech tree, research tree, passive tree, skill points, item card, stats popup, item tooltip and rarity, loot card, rarity badge, item inspect, game inventory, in-game store, game store, premium currency store, gem packs, in-game purchase dialog, purchase dialog, choose one of three, upgrade choice, level up choice, perk picker, perk cards, card reward, roguelike upgrade, draft pick, reroll.
+10 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: talent tree, perk tree, technology tree, tech tree, research tree, passive tree, skill points, item card, stats popup, item tooltip and rarity, loot card, rarity badge, item inspect, game inventory, in-game store, game store, premium currency store, gem packs, in-game purchase dialog, purchase dialog, choose one of three, upgrade choice, level up choice, perk picker, perk cards, card reward, roguelike upgrade, draft pick, reroll, item shop, rotating item shop, daily store, daily shop, item bundles, cosmetics shop, wish list in a game.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If things are bought with money earned in the game: **In-game shop with coins** (`in-game-shop`). Each card says what gets better, and what is missing if the coins do not reach.
 - If game money is sold for real money: **Premium currency store with real prices** (`premium-currency-store`). It shows the real price of the thing and sells exactly what is missing.
 - If a round lasts minutes and should differ each time: **Pick one of three** (`pick-one-of-three`). Three chance upgrades at each level, chosen in seconds and without a plan. Not tested yet.
+- If there are far more things than fit in a shop, and people play daily: **Item shop that changes daily** (`items-that-change-each-day`). A small selection each day, with what leaves, what returns and a wish list that tells you. Not tested yet.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Talent grid with ranks | Where many points go | All effects and ranks | 9 to 30 | Free until you save | A list with minus buttons | Low |
 | Technology tree in columns | A goal far ahead | Order and age | 15 to 90 | Change or stop the goal | Sideways, two columns | Medium: lines and order |
 | Round skill tree with zoom | A way through a map | Shape, not the names | 40 to 1,500 | Take back from the ends | Drag and pinch | High: zoom, search, routes |
+| Item shop that changes daily | Now, or when it returns | What leaves, set prices | 6 to 12 a day | Give it back, full price | Two columns, sheet | Medium, plus planning the selection |
 
 ## Options
 
@@ -80,6 +82,11 @@ Ages stand from left to right. Press a goal far ahead and all steps on the way a
 A map of many small bonuses around you. Press a far one and see the shortest way and its price. Best for: Games for people who like to plan, with 40 to 1,500 small bonuses and many ways to the same goal. Avoid when: New players must choose within seconds: the size frightens them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/round-skill-tree.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/round-skill-tree.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/round-skill-tree-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/round-skill-tree.html)
 
+### 10. Item shop that changes daily (`items-that-change-each-day`)
+
+What leaves tomorrow, what stays, sets that cost less for what you own, and a wish list. Best for: Games with many looks and things, more than fit on one page, that people open every day. Avoid when: The shop has fewer than about 20 things: show all of them always.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops/items-that-change-each-day.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/items-that-change-each-day.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/previews/items-that-change-each-day-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/skill-trees-and-game-shops/items-that-change-each-day.html)
+
 ## Pitfalls
 
 - Showing rarity by colour alone. Add the word and marks: many people cannot tell purple from blue.
@@ -93,9 +100,11 @@ A map of many small bonuses around you. Press a far one and see the shortest way
 - Countdowns and "only today" that push people, above all children, into paying.
 - Doing something for good on the first press, with no way back.
 - Upgrade cards that appear under a finger that is still fighting. Take no press for half a second.
+- A thing leaves the shop, and nobody can tell whether it ever comes back. Say when it was last here.
+- A set at full price for somebody who already owns two of its parts.
 
 ## Often used with it
 
-[Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Puzzles and mini games](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md), [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md), [Game scores and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Game maps and waypoints](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps.md), [Touch controls and ability buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls.md), [Game equipment and crafting](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting.md), [Game status displays](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md), [Card decks and fantasy teams](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-decks-and-fantasy-teams.md), [Trading and loot in games](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-and-loot-in-games.md)
+[Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Puzzles and mini games](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md), [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md), [Game scores and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Saved items and wish list pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages.md), [Game maps and waypoints](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps.md), [Touch controls and ability buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls.md), [Game equipment and crafting](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting.md), [Game status displays](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md), [Card decks and fantasy teams](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-decks-and-fantasy-teams.md), [Trading and loot in games](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-and-loot-in-games.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=skill-trees-and-game-shops. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.json

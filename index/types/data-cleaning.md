@@ -4,7 +4,7 @@
 Turn a messy table or a pile of documents into clean rows, and undo any change on the way.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: data preparation, data wrangling, data prep recipe, transform steps, applied steps, query editor, pipeline stage editor, cluster and merge, flash fill, column from examples, JSON schema builder, structured output builder, extraction template, output fields editor, document extraction setup, outliers, outlier detection, odd values, anomalies in a column, unusual amounts, values out of range.
+9 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: data preparation, data wrangling, data prep recipe, transform steps, applied steps, query editor, pipeline stage editor, cluster and merge, flash fill, column from examples, JSON schema builder, structured output builder, extraction template, output fields editor, document extraction setup, outliers, outlier detection, odd values, anomalies in a column, unusual amounts, values out of range, recode values, recode variable, recode into groups, regroup values, collapse categories, value mapping, bin a column, binning, create bins, cut numbers into groups, number ranges, age groups.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people can write the result but not the rule for it: **Column from examples** (`column-from-examples`). One typed cell fills the rest, and the rule it found is shown in words.
 - If developers keep the fields in their own code: **Fields as a JSON schema** (`fields-as-code`). They can paste, copy and compare the schema, and mistakes are marked by line.
 - If some amounts look wrong, but may be right: **Values far from the rest** (`values-far-from-the-rest`). Each stands beside the usual range of its own kind, and a person says keep, correct or leave out.
+- If a column has too many different values to compare, or numbers should become ranges: **Recode values and cut numbers into groups** (`values-into-groups`). Cuts are pulled on the picture of the column, words are given a group, and the old column stays.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Output fields editor | A list of names | Name, kind and meaning of each field | Remove the field | Yes, every new document | Low | Good, fields become cards |
 | Values far from the rest | The values furthest off | Keep, correct or leave out each | Undo each decision | Yes, the kept limits stay | Low | Very good, one card each |
 | Suggested fixes | Problems it found | Apply or skip each fix | Undo each fix | Only if the fixes are kept | Low | Good, with three examples |
+| Recode values and cut numbers into groups | One column | Where to cut, what belongs together | Undo, the old column stays | Yes, new values stay empty | Low | Good, cuts pulled by finger |
 | Merge similar values | One column of names | Which spellings are the same | Undo the whole merge | No, new spellings come | Low | Good |
 | Mark fields on a sample document | A real document | Where each value stands | Remove the field | Yes, on alike documents | Very low | Works, small targets |
 | Column from examples | One finished cell | What the result looks like | Take back the example | Yes, as a rule | Very low | Fair, two columns fit |
@@ -53,22 +55,27 @@ Odd amounts, furthest off first, each beside its usual range. Keep, correct or l
 It lists what is wrong, shows each fix in the table first, and you apply or skip it. Best for: People who get a messy file now and then and do not know what is wrong with it. Avoid when: The changes are special to the business: suggestions only know common trouble.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning/suggested-fixes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/previews/suggested-fixes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/previews/suggested-fixes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/suggested-fixes.html)
 
-### 5. Merge similar values (`merge-similar-values`)
+### 5. Recode values and cut numbers into groups (`values-into-groups`)
+
+Pull the cuts on a histogram, or give each word a group. The result becomes a new column. Best for: Reports and surveys: sizes, age ranges, kinds of supplier, answers to be counted together. Avoid when: The values are the same thing in different spellings. Then merge them.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning/values-into-groups.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/previews/values-into-groups.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/previews/values-into-groups-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/values-into-groups.html)
+
+### 6. Merge similar values (`merge-similar-values`)
 
 Spellings that belong together are grouped. Check each group, choose the name, merge. Best for: Supplier, customer, city and product names that many people typed over the years. Avoid when: The rows are whole people or companies with several columns to compare: use a tool for duplicate records.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning/merge-similar-values.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/previews/merge-similar-values.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/previews/merge-similar-values-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/merge-similar-values.html)
 
-### 6. Mark fields on a sample document (`mark-fields-on-a-document`)
+### 7. Mark fields on a sample document (`mark-fields-on-a-document`)
 
 Press a value on a real bill, name it, and the same field is found on all the others. Best for: Forms and bills that look alike, set up by the person who reads them today. Avoid when: There is no sample yet, or every document is laid out in another way.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning/mark-fields-on-a-document.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/previews/mark-fields-on-a-document.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/previews/mark-fields-on-a-document-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/mark-fields-on-a-document.html)
 
-### 7. Column from examples (`column-from-examples`)
+### 8. Column from examples (`column-from-examples`)
 
 Type the result you want in one row. The rest of the new column fills in by itself. Best for: Taking names, domains, months or codes out of a column, by people who do not write formulas. Avoid when: The result needs something that is not in the row, or a real calculation.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning/column-from-examples.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/previews/column-from-examples.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/previews/column-from-examples-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/column-from-examples.html)
 
-### 8. Fields as a JSON schema (`fields-as-code`)
+### 9. Fields as a JSON schema (`fields-as-code`)
 
 Write the fields as code. Mistakes are marked by line, and the result stands beside it. Best for: Developers who keep the schema with their code, or paste it from somewhere. Avoid when: Office people set up the fields: a missing comma stops them.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning/fields-as-code.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/previews/fields-as-code.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/previews/fields-as-code-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/tables/data-cleaning/fields-as-code.html)

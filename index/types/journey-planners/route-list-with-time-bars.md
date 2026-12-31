@@ -3,7 +3,7 @@
 
 Ways from A to B as coloured bars on one time axis. The first line says when to leave.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-planners.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Transit apps, city sites, venue and office pages that answer "how do I get there?"

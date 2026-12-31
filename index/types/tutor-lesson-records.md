@@ -4,7 +4,7 @@
 After each lesson, note what was covered, tick the skills reached, and tell the family what to practise.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 19 of 100, which is how likely a normal product needs this. Also called: tutor session notes, lesson report, session notes, lesson notes, tutoring notes, progress notes, coach notes, music lesson notes, homework log, hours left, lesson package, prepaid hours, skill checklist, swim levels, swimming levels, skill tracking, level progression, class skills sheet, skills worksheet, parent report.
+7 options, most useful first. Usefulness 19 of 100, which is how likely a normal product needs this. Also called: tutor session notes, lesson report, session notes, lesson notes, tutoring notes, progress notes, coach notes, music lesson notes, homework log, hours left, lesson package, prepaid hours, skill checklist, swim levels, swimming levels, skill tracking, level progression, class skills sheet, skills worksheet, parent report, learning milestones, child progress, child observation, observation photo, learning story, developmental milestones, childcare portfolio, evidence of learning.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If parents pay and ask what happened: **Lesson report for the family** (`lesson-report-for-families`). They see what to practise, then how it went, then the hours left.
 - If one tutor sees the same people for months and looks back often: **Running lesson log** (`running-lesson-log`). Last homework, earlier lessons and the balance stand under the box you write in.
 - If tutors skip the notes because they type the same things again: **Lesson note written from ticked skills** (`note-from-ticked-skills`). Two presses write a full email and keep the skills up to date.
+- If carers take photos anyway, and later have to show what each child has learned: **Photo of a child tied to a skill** (`photo-tied-to-a-skill`). The photo gets names and skills at once, and skills without proof stand out.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Lesson notes form | What did we do today? | Tutor | One lesson | A few lines | Good, one column | Low |
 | Skill checklist by level | What is missing for this level? | Teacher, desk | One child, all levels | None | Very good | Low |
+| Photo of a child tied to a skill | What have we seen, what not yet? | Carer, during the class | One moment, several children | None | Made for it | Medium: permissions, photos |
 | Class skills grid | Who can do what? | Teacher beside the class | One class, one level | None | Good, one skill a time | Medium: keys, phone form |
 | Lesson report for the family | What do we practise? | Parents, learner | One lesson | None | Made for it | Low |
 | Running lesson log | What happened so far? | Tutor | All lessons of one person | A few lines | Good, one long page | Low |
@@ -39,22 +41,27 @@ One page after the lesson: did they come, last homework, what you covered, what 
 The skills of a level as a checklist. When all are ticked, move the child up. Best for: Swimming, gymnastics, music grades, driving: anything taught in levels. Avoid when: Lessons without fixed steps: use notes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records/skill-checklist-by-level.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/previews/skill-checklist-by-level.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/previews/skill-checklist-by-level-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/skill-checklist-by-level.html)
 
-### 3. Class skills grid (`class-skills-grid`)
+### 3. Photo of a child tied to a skill (`photo-tied-to-a-skill`)
+
+Take the photo, name the children, tick what it shows. Each skill then has its proof. Best for: Childcare, swimming, gymnastics and art classes, where the moment comes first and the form later. Avoid when: The learners are adults, or families do not want photos: tick the skills instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records/photo-tied-to-a-skill.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/previews/photo-tied-to-a-skill.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/previews/photo-tied-to-a-skill-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/photo-tied-to-a-skill.html)
+
+### 4. Class skills grid (`class-skills-grid`)
 
 Children down, skills across. Press a circle: nearly, then can do it. Best for: Group lessons where one teacher watches several children do the same thing. Avoid when: One learner at a time: the checklist has room for whole sentences.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records/class-skills-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/previews/class-skills-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/previews/class-skills-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/class-skills-grid.html)
 
-### 4. Lesson report for the family (`lesson-report-for-families`)
+### 5. Lesson report for the family (`lesson-report-for-families`)
 
 What parents open after a lesson: practise this, how it went, hours left. Best for: The page behind the email that goes out after each lesson. Avoid when: The tutor’s own notes: private remarks have no place here.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records/lesson-report-for-families.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/previews/lesson-report-for-families.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/previews/lesson-report-for-families-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/lesson-report-for-families.html)
 
-### 5. Running lesson log (`running-lesson-log`)
+### 6. Running lesson log (`running-lesson-log`)
 
 All lessons with one person on one page. Write today’s on top, with the hours left beside it. Best for: One tutor and one learner over months, where the story matters. Avoid when: Several teachers share a learner and need the same fields each time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records/running-lesson-log.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/previews/running-lesson-log.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/previews/running-lesson-log-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/running-lesson-log.html)
 
-### 6. Lesson note written from ticked skills (`note-from-ticked-skills`)
+### 7. Lesson note written from ticked skills (`note-from-ticked-skills`)
 
 New idea, not seen in a product yet. Press what you worked on and how it went. The email to the family writes itself beside it. Best for: Tutors who teach a known list of topics and are short of time between lessons. Avoid when: Lessons that follow no list, or families who want a personal letter.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records/note-from-ticked-skills.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/previews/note-from-ticked-skills.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/previews/note-from-ticked-skills-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/tutor-lesson-records/note-from-ticked-skills.html)
@@ -70,9 +77,10 @@ New idea, not seen in a product yet. Press what you worked on and how it went. T
 - Homework at the end of a long report. It is what the family has to do, so it comes first.
 - A grid with full sentences as column heads. Two or three words, the full text elsewhere.
 - Not asking about the last homework. Then nobody does it.
+- A photo of a child whose family said no. Show the child as not to be chosen, and say why.
 
 ## Often used with it
 
-[Student lists and records](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md), [School and class reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports.md), [Yoga studio, music, language and driving school websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/class-and-studio-websites.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Practical skill tests and levels](https://mj1618.github.io/handfeel-ux-atlas/index/types/practical-skill-tests.md)
+[Student lists and records](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md), [School and class reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports.md), [Yoga studio, music, language and driving school websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/class-and-studio-websites.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Transactional emails](https://mj1618.github.io/handfeel-ux-atlas/index/types/transactional-emails.md), [Checkboxes and switches](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkboxes-switches.md), [Photo sorting and keywords](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Practical skill tests and levels](https://mj1618.github.io/handfeel-ux-atlas/index/types/practical-skill-tests.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=tutor-lesson-records. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records.json

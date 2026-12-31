@@ -3,7 +3,7 @@
 
 The official form on screen, filled from the books; press a figure to see what it is made of.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accountants and owners who know the form, compare it with paper or have to sign it
@@ -81,3 +81,4 @@ The sheet uses the whole width and scrolls; what a figure is made of comes up fr
 - [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md): Let someone make a correct invoice and send it to the customer.
 - [Return boxes with their entries](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/boxes-with-entries.md): The boxes of the return at the left; press one to see and fix the entries behind it.
 - Alternative to [Amend a filed return](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/amend-a-sent-return.md): Three columns: as filed, change, corrected. Changed lines ask why, and the new sum stands below.
+- Alternative to [File yearly company accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns/yearly-accounts-to-the-register.md): The size of the company decides the form. The balance sheet comes from the books and has to balance.

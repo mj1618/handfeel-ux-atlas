@@ -3,7 +3,7 @@
 
 Wages, direct debits and standing orders come over from another bank: all, or the ones you tick.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks and budgeting accounts, right after somebody opens an account.
@@ -82,3 +82,4 @@ One column: choice, payments, then the day and the button. While it runs, what n
 - [Supplier switch tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/switching-providers/supplier-switch-tracker.md) in Switch or move energy, internet and phone: The page says the one thing to do today, with every step and its day beside it.
 - [Standing orders and direct debits by type](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/by-type.md): Three groups: what you set up, what companies take, what your card pays. Each says what you can do.
 - [Open an account: one question per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/open-account-one-question.md) in Sending and asking for money: Seven short screens, one question each, from phone number to a working account number.
+- Alternative to [Close a bank account](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/close-an-account.md) in Sending and asking for money: Say what happens to each regular payment, where the rest goes and on which day; see the sum you get.

@@ -3,7 +3,7 @@
 
 The vet’s view: animal and warnings on top, visits below, the owner attached at the side.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Vet practices, animal hospitals, shelters and horse vets

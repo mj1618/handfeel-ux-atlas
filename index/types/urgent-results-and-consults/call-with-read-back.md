@@ -77,5 +77,5 @@ What to say stands on top, people under it. Two large buttons at full width.
 ## Also consider
 
 - [Critical result alert](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/critical-result-alert.md): The doctor sees one value and one button: take it on, or pass it to somebody else.
-- [Call centre tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md): Take one call after another: lead callers to the right team, say when you are ready, get help, pass a call or a message on.
+- [Call centre tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md): Take one call after another: decide whose phone rings, plan enough people, lead callers to the right team, get help, pass a call or a message on.
 - [SBAR handover form](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs/sbar-handover-form.md) in Vital signs and shift handover: Four fixed parts: situation, background, assessment, recommendation. The next nurse says it back.

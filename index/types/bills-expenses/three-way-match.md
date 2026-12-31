@@ -86,6 +86,7 @@ The three papers are rows. Each line is a block with ordered, received and bille
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - Alternative to [Hold a bill from payment](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses/hold-one-bill.md): Stop one bill, a part of it or a whole supplier, with a reason, a person who clears it and a day.
 - Alternative to [Claim from a three-way bill check](https://mj1618.github.io/handfeel-ux-atlas/index/types/supplier-returns/claim-from-bill-check.md) in Returns and claims to suppliers: Ordered, received and billed stand side by side. Each mistake is a claim you can tick.
+- Alternative to [Freight bill against the agreed rate](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/bill-against-agreed-rate.md) in Freight quotes and load tracking: Only the shipments that differ, each with agreed, billed and the proof. One claim for all.
 
 ## Tested by agents, not by people
 

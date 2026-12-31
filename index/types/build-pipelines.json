@@ -3,7 +3,7 @@
  "name": "Build pipelines",
  "section": "files-content",
  "job": "Set up the steps that build and check a program, start them, and get what they made.",
- "summary": "Pipeline editors as text or boxes, a form to start a run, re-run failed jobs, build artifacts and readme badges.",
+ "summary": "Pipeline editors as text or boxes, run form, re-run, job matrix, build artifacts and readme badges.",
  "usefulness": 20,
  "aka": [
   "CI/CD pipeline",
@@ -22,7 +22,12 @@
   "shield",
   "status shield",
   "badge for build state",
-  "readme badge"
+  "readme badge",
+  "job matrix",
+  "build matrix",
+  "test matrix",
+  "matrix build",
+  "many versions grid"
  ],
  "tags": [
   "developers",
@@ -67,6 +72,11 @@
    "if": "You offer badges and people must put them into their own page",
    "use": "badge-code-builder",
    "because": "They copy finished code instead of putting an address together."
+  },
+  {
+   "if": "The same job runs on several versions and systems",
+   "use": "same-job-on-every-version",
+   "because": "The grid shows at once if a version, a system or everything is to blame."
   }
  ],
  "compare": {
@@ -126,6 +136,13 @@
     "One, if the defaults fit",
     "Private projects show nothing",
     "Good"
+   ],
+   "same-job-on-every-version": [
+    "See where the same job fails",
+    "Developers of libraries and apps",
+    "None to see it, one to re-run",
+    "More than two dimensions do not fit",
+    "Good up to four across"
    ]
   }
  },
@@ -135,7 +152,9 @@
   "Badge style: flat, square, taller, with a small logo",
   "How long files are kept by default",
   "Start as a page, a dialog, or a small panel under the button",
-  "Light or dark code colours"
+  "Light or dark code colours",
+  "Versions across and systems down, or the other way round: put the shorter list across",
+  "More than two dimensions, such as a database: one grid for each value"
  ],
  "pitfalls": [
   "An error message that names a parser instead of a line. Say line, word and the likely right word.",
@@ -146,7 +165,9 @@
   "Forgetting the jobs that never ran because they waited for the failed one. They have to run too.",
   "Files that disappear without a date. Show the end date in the list, and offer Keep.",
   "A badge that says only red or green. Write “failing” in it, and give the picture an alt text.",
-  "A badge of a private project in a public page. It is a broken picture for everybody else."
+  "A badge of a private project in a public page. It is a broken picture for everybody else.",
+  "A matrix shown as a flat list of twenty job names. Nobody sees that all four failures are Windows.",
+  "Stopping all jobs at the first failure without saying so. The others are not passed, they are unknown."
  ],
  "usedIn": [
   "repository-settings",
@@ -257,6 +278,22 @@
    "url": "https://shields.io/badges",
    "publisher": "Shields.io",
    "howUsed": "Label and message, styles, and that links inside the picture do not work in an img tag. Informed status-badge.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Running variations of jobs in a workflow",
+   "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations",
+   "publisher": "GitHub",
+   "howUsed": "Versions by systems, combinations added and left out, stopping early, jobs that may fail.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Matrix expressions in GitLab CI/CD",
+   "url": "https://docs.gitlab.com/ci/yaml/matrix_expressions/",
+   "publisher": "GitLab",
+   "howUsed": "Jobs that depend on one combination of a matrix.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -481,7 +518,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "build-pipelines/same-job-on-every-version",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/build-pipelines/yaml-editor-with-graph.html",
    "preview": "web/files-content/build-pipelines/previews/yaml-editor-with-graph.jpg",
    "previewSize": [
@@ -591,7 +633,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "build-pipelines/same-job-on-every-version",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/build-pipelines/re-run-failed-jobs.html",
    "preview": "web/files-content/build-pipelines/previews/re-run-failed-jobs.jpg",
    "previewSize": [
@@ -916,6 +963,126 @@
     720
    ],
    "previewPhone": "web/files-content/build-pipelines/previews/visual-pipeline-editor-phone.jpg"
+  },
+  {
+   "id": "same-job-on-every-version",
+   "name": "Same job on every version and system (job matrix)",
+   "usefulness": 17,
+   "idea": "A grid of versions by systems shows whether one version, one system or everything fails.",
+   "bestFor": "Libraries, apps and tools that promise to work on several versions, browsers, databases or systems.",
+   "avoidWhen": "The job runs in one place only, or on fewer than about four combinations: a list is enough.",
+   "tradeoffs": {
+    "gains": [
+     "A full red column or row names the cause before any log is opened",
+     "The title says it in words",
+     "Same errors are counted together, so four failures are one problem"
+    ],
+    "costs": [
+     "Only two dimensions fit; a third needs a grid each",
+     "Wide grids are hard on a phone",
+     "Costs many machines for each change"
+    ]
+   },
+   "seenIn": [
+    "GitHub Actions: a matrix of versions and systems makes a job for each combination",
+    "GitLab: parallel matrix jobs"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title in words: \"Fails on Windows, on every version\". Below: job, run, and whether the errors are the same",
+     "At the right the one main button: Re-run 4 failed",
+     "View: Grid, or Only failures",
+     "Grid: systems across, versions down, one cell per job with a mark and the time, or \"Failed\"",
+     "A combination that is left out says \"Not tested\". The line below the grid says why",
+     "A version that may fail has \"may fail\" under its name, and its failures a dashed frame",
+     "Panel: the chosen job, the place in the test, what it should be and what it was, how many others show the same error, the last 8 runs, re-run, log"
+    ],
+    "flow": [
+     "Read the title",
+     "Press a red cell: the panel shows the error",
+     "Press the name of a version or a system: the panel lists all its jobs",
+     "Re-run one job, one row, one column, or all that failed",
+     "Only failures: the errors, most frequent first, each with the jobs that show it"
+    ],
+    "behaviour": [
+     "The title looks for a pattern: everything, one system on every version, one version on every system, one job, otherwise \"no clear pattern\"",
+     "Errors are the same when test, line and message are the same",
+     "The first failure is chosen when the page opens",
+     "While it runs, cells change in place from waiting to running to done, at most four at a time",
+     "Failures of a version that may fail are shown, but the run still counts as passed when only they fail",
+     "If the rest was stopped at the first failure, a note says so and the button is \"Run the other 13 too\""
+    ],
+    "states": [
+     "default: Windows fails on every version",
+     "one-version: Node 20 fails on every system",
+     "everywhere: all 15 fail",
+     "only-failures: two errors with their jobs",
+     "stopped-early: one failed, 13 were stopped",
+     "running: cells fill in",
+     "passed: all 15, no button"
+    ],
+    "keyboard": [
+     "Tab enters the grid once, arrow keys move between cells and names",
+     "Enter shows the job, the version or the system",
+     "Tab goes on to the panel"
+    ],
+    "phone": "The grid stays a grid, with the mark above the time. The panel stands below and scrolls into view after a press. The main button is full width.",
+    "a11y": [
+     "A table with row and column heads. Each cell says version, system and result",
+     "Failed is a word and a mark, not only red",
+     "The result is read out when the run ends"
+    ],
+    "copy": [
+     "\"Fails on Windows, on every version\"",
+     "\"Same error on 3 others.\"",
+     "\"should be\" and \"was\", not \"expected\" and \"received\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The title as a message, the grid with marks when it is opened"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The title only: \"Fails on Windows\""
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "A wall screen with one grid per project, red cells visible from afar"
+    }
+   ],
+   "alternatives": [
+    "re-run-failed-jobs",
+    "yaml-editor-with-graph",
+    "automated-tests"
+   ],
+   "states": [
+    "default",
+    "one-version",
+    "everywhere",
+    "only-failures",
+    "stopped-early",
+    "running",
+    "passed"
+   ],
+   "height": 640,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/build-pipelines/same-job-on-every-version.html",
+   "preview": "web/files-content/build-pipelines/previews/same-job-on-every-version.jpg",
+   "previewSize": [
+    1200,
+    640
+   ],
+   "previewPhone": "web/files-content/build-pipelines/previews/same-job-on-every-version-phone.jpg"
   },
   {
    "id": "badge-code-builder",

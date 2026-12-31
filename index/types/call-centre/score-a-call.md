@@ -3,7 +3,7 @@
 
 A team leader listens, marks set questions at the moment they happened, and the agent can answer.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams of about five agents or more that want the same measure for everybody, and calls that are recorded.
@@ -79,6 +79,7 @@ The player sticks to the top and the score with its button to the bottom. Questi
 - phone: The agent listens to the marked moments on the way home; scoring is work for a desk.
 - tablet: Side by side in a talk between leader and agent.
 - email: "88 of 100, 1 moment to listen to" with a link to that moment.
+- Equivalent to [Listen, whisper or join a live call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/listen-whisper-or-join.md): Live calls with the difficult ones on top. Listen, whisper to the agent, join or take over.
 
 ## Also consider
 

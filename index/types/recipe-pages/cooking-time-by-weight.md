@@ -3,7 +3,7 @@
 
 Give the meat, weight, how done and when you eat; read when it goes into the oven.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Roasts and whole birds: butchers, supermarkets, makers of ovens, recipe sites before the holidays.
@@ -84,3 +84,4 @@ One column: fields, pictures, answer, plan, table. The three pictures stay side 
 
 - [Heating instructions finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages/how-long-and-how-hot.md): Find a ready meal by name or barcode, choose oven or microwave, read one time and one heat.
 - [Steps with amounts and timers in the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages/timers-in-the-steps.md): Every step says how much, and pressing "20 minutes" in the sentence starts a timer.
+- Alternative to [Everything ready at the same time](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages/all-ready-at-the-same-time.md): Give the hour to eat. It counts back over all dishes and says by the clock what to do when.

@@ -3,7 +3,7 @@
 
 Add a photo, your guess, place and time. Others agree or correct it until the name is sure.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Nature apps, bird and plant clubs, councils that count animals or weeds, collections that let the public help
@@ -89,3 +89,4 @@ Photo first and lower, then the names, the map and the time. Save stays at the b
 - [Field guide page](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages/field-guide-species-page.md): A drawing with numbered marks, then a side-by-side comparison with look-alikes.
 - [Offline guide](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages/offline-field-guide.md): Birds, first aid and local rules saved on the device; the top line says what works without signal.
 - [Journal calendar and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/journals/calendar-and-map.md) in Journals and memories: Days with an entry are filled with their photo; switch to a map to look by place.
+- Alternative to [Where it was seen (species map)](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages/where-it-was-seen.md): A map of sightings that you play through the year, with date and proof for each. Rare ones stay rough.

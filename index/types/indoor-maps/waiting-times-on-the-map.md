@@ -82,4 +82,4 @@ The map stays fixed on top with only the minutes on it, the list scrolls below. 
 
 - [Illustrated map](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps/illustrated-map.md): The whole park as a drawing. Press an animal, the café or the gate to learn more.
 - [Check-in and waiting](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in.md): Say you are here or coming, and know how long it takes and what has changed.
-- [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight or car is now, whether it is late, and what to do next.
+- [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight, car or ship is now, whether it is late, and what to do next.

@@ -4,7 +4,7 @@
 Let the right people in and know who is there.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: visitor sign-in, reception sign-in, roll call, class register, take attendance, member card, access pass, waiver signing, check-in, site induction, contractor induction, contractor sign-in, site entry, safety quiz, door access log, access control events, badge events, mailroom log, package check-in, package room, package pickup, parcel room log, parent sign-in and out, child drop-off, school pick-up, childcare check-in kiosk.
+12 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: visitor sign-in, reception sign-in, roll call, class register, take attendance, member card, access pass, waiver signing, check-in, site induction, contractor induction, contractor sign-in, site entry, safety quiz, door access log, access control events, badge events, mailroom log, package check-in, package room, package pickup, parcel room log, parent sign-in and out, child drop-off, school pick-up, childcare check-in kiosk, authorised pick-up list, authorized pickup, child pick-up check, who may collect, pick-up permission, family password.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If doors open by card or phone and somebody asks who went in: **Door access log** (`who-opened-which-door`). Every try is listed with its reason, and doors left open stand on top.
 - If the front desk also takes in parcels for staff or residents: **Mailroom parcel log** (`parcels-for-people-here`). The label finds the person, tells them, and the code proves who took it.
 - If parents bring and collect children: **Child drop-off and pick-up** (`drop-off-and-pick-up`). The parent signs, and only people on the list can take a child home.
+- If staff hand each child over themselves: **Authorised pick-up check with photo** (`who-may-collect`). They compare the face with a photo, and see at once who must never collect.
 
 ## Compare
 
@@ -36,6 +37,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Door access log | Nobody, doors report it | None | Which door, when, refused why | Very good | Desktop |
 | Mailroom parcel log | Front desk or mailroom | 10 seconds a parcel | Who took the parcel | Good, one after another | Phone or barcode reader |
 | Child drop-off and pick-up | The parent | About 20 seconds | Who brought and took the child | Fair, use two tablets | Tablet on a stand |
+| Authorised pick-up check with photo | Staff at the door | 10 seconds, new person 3 minutes | Right adult, and who checked | Fair, two staff | Tablet or phone |
 
 ## Options
 
@@ -94,6 +96,11 @@ Scan the label, the person gets a message, and the parcel leaves with a code or 
 Parents type a code, sign their children in or out, and leave a note for the day. Best for: Crèches, preschools, holiday care and clubs where an adult must hand the child over. Avoid when: Children come and go alone. A register by the teacher is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/drop-off-and-pick-up.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/previews/drop-off-and-pick-up.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/previews/drop-off-and-pick-up-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/drop-off-and-pick-up.html)
 
+### 12. Authorised pick-up check with photo (`who-may-collect`)
+
+Staff see the photo of everybody who may collect this child, and of anybody who must never. Best for: Crèches, schools, holiday care and clubs where staff hand children over in person. Avoid when: Parents sign out themselves at a tablet and staff know everybody.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in/who-may-collect.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/previews/who-may-collect.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/previews/who-may-collect-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/door-check-in/who-may-collect.html)
+
 ## Pitfalls
 
 - A list of earlier visitors on the tablet. Everybody at the door can read it.
@@ -110,6 +117,8 @@ Parents type a code, sign their children in or out, and leave a note for the day
 - A door log where refusals drown between hundreds of normal entries.
 - Telling a person at the crèche door that they are not on the list. Ask them to wait and send staff.
 - Reading everything on a parcel label as the name. Let staff see the label beside the match.
+- The family word on the staff screen, where the person at the door can read it.
+- A person who must never collect left out of the list without a word. Show them, with a photo.
 
 ## Often used with it
 

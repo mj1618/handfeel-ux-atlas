@@ -355,7 +355,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Screen capture block `screen-capture-block` | component | 19 | built | `visibility-settings` | 1 of 3 | Stops screenshots, recordings and assistants from reading the screen, says so, and can pause for a while |
 | Startup apps `startup-apps` | page | 19 | built | `device-check-ups` | 2 of 2 | What opens by itself |
 | Plan that moves up by itself `auto-plan-upgrade` | component | 18 | built | `usage-limits` | 1 of 3 | Says that the plan goes up when a count passes its limit, with the new price and from when |
-| Game controller settings `controller-settings` | page | 18 | mapped |  | 0 of 1 | Test buttons and sticks, and set dead zones |
+| Game controller settings `controller-settings` | page | 18 | built | `game-setup-screens` | 1 of 1 | Test buttons and sticks, and set dead zones |
 | Transfer a domain name `domain-transfer` | flow | 18 | built | `domain-settings` | 1 of 3 | Move a web address to another provider: unlock, code, approve, wait |
 | Legal hold `legal-hold` | page | 18 | built | `data-protection-rules` | 1 of 2 | Stop deletion for a case, for chosen people and kinds |
 | Language packs `offline-language-packs` | page | 18 | built | `translators` | 1 of 3 | Load languages, voices or dictionaries for use without a net, with size and removal |

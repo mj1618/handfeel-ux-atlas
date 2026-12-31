@@ -3,7 +3,7 @@
 
 One open time, and who can take it: best match first, with the number to call.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics, salons and workshops with a front desk that calls people when somebody cancels.
@@ -76,5 +76,6 @@ The number stands under the name and dials when pressed. Book is full width, the
 - [Text offer, first reply wins](https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps/first-reply-wins.md): Text everybody who fits at once. The first yes is booked, the others hear it is gone.
 - [Day list with free gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists/day-list-with-gaps.md) in Bookings list for staff: One day in order, with each free gap as its own row to book, and who has arrived.
 - [Due back list](https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps/due-back-list.md): People past their usual time between visits, each with a free time to offer.
+- Alternative to [Empty hours at a lower price](https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps/empty-hours-for-less.md): Mark the quiet hours, choose how much less they cost, and see what they bring before the offer goes out.
 - Alternative to [Unscheduled treatment list](https://mj1618.github.io/handfeel-ux-atlas/index/types/dental-treatment-tracking/unscheduled-treatment-list.md) in Dental treatment tracking: Everybody with planned work and no date: call or book in the row, and they leave the list.
 - Alternative to [Book inside the waiting time (processing gap)](https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps/inside-the-waiting-time.md): While colour works, the gap stays open inside the appointment and takes only what fits.

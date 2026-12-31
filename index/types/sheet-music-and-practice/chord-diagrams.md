@@ -3,7 +3,7 @@
 
 Choose a chord by name and see where the fingers go, with other ways to hold it and its sound.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Song pages, lessons and practice apps for guitar and other instruments with frets
@@ -79,4 +79,5 @@ One column: chords, the large diagram, its sound, then the other ways two by two
 
 - [Guitar tab with loop and slow down](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/guitar-tab.md): Numbers on six lines show the frets. Press bar numbers to repeat them, slower.
 - [Instrument tuner](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/instrument-tuner.md): Pluck a string. A needle or lights show too low, right or too high, then it goes to the next.
+- Alternative to [Chord sheet: words with chords](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/words-with-chords.md): Chords stand over the words. Choose another key or a capo and all change; the page scrolls by itself.
 - Alternative to [Chord strips](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-instruments/chord-strips.md) in Playable piano, drums and DJ decks: One strip for each chord that fits the key. Press it and the whole chord sounds.

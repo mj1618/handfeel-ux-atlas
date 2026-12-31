@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repair estimate from the damaged parts</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, p, ul, dl { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; }
+main { width: 100%; max-width: 1180px; margin: 0 auto; } .car-n b { font-weight: 600; } .car-n { color: var(--text-muted); } .car-n b { color: var(--text); } h1 { margin-top: 2px; font-size: var(--fs-24); line-height: 32px; font-weight: 600; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: 600; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 28px 48px; align-items: start; } .cols > * { min-width: 0; } .left { position: sticky; top: 16px; display: grid; gap: 14px; }
+.pic { display: grid; place-items: center; height: 280px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); } .car { display: block; width: 100%; height: 100%; }
+.car path, .car circle { stroke: color-mix(in oklab, var(--text) 62%, var(--surface)); stroke-width: 1.3; fill: none; vector-effect: non-scaling-stroke; } .car .p { fill: var(--surface); } .car .g { fill: var(--surface-2); } .car .t { fill: color-mix(in oklab, var(--text) 16%, var(--surface)); } .car .l { fill: color-mix(in oklab, var(--text) 7%, var(--surface)); } .car .o { stroke-width: 2; stroke: color-mix(in oklab, var(--text) 80%, var(--surface)); fill: none; }
+.car [data-id] { cursor: pointer; outline: none; } .car [data-id]:hover > * { fill: color-mix(in oklab, var(--accent) 14%, var(--surface)); } .car [data-id]:focus-visible > * { stroke: var(--accent); stroke-width: 3.5; }
+.car .repair > * , .car .repair:hover > * { fill: color-mix(in oklab, var(--accent) 30%, var(--surface)); } .car .replace > *, .car .replace:hover > * { fill: var(--accent); } .car .paint > *, .car .paint:hover > * { fill: url(#hatch); } .car .hub { pointer-events: none; }
+.car .n circle { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; } .car .n text { fill: var(--text); font: 600 10px var(--font-ui); text-anchor: middle; } .car .n { pointer-events: none; } .car .n.is-on circle { stroke: var(--accent); stroke-width: 3; }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: var(--fs-13); color: var(--text-muted); } .key li { display: flex; gap: 8px; align-items: center; } .key svg { width: 18px; height: 18px; border-radius: 4px; border: 1px solid var(--line-press); }
+.lines { border-top: 1px solid var(--line); margin-top: 8px; } .line { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 32px; gap: 6px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .line.is-on { background: linear-gradient(var(--wash-accent), var(--wash-accent)); box-shadow: -8px 0 0 var(--wash-accent), 8px 0 0 var(--wash-accent); }
+.no { display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--text); border-radius: 50%; font-size: var(--fs-12); font-weight: 600; } .line b { font-weight: 600; } .line b span { font-weight: 400; color: var(--text-muted); } .sum { font-variant-numeric: tabular-nums; text-align: right; } .do { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; } .do .ui-control { width: 88px; } .do .ui-small, .hint { color: var(--text-muted); } .hint { grid-column: 2 / -1; font-size: var(--fs-13); } .hint b { color: var(--text); font-weight: 500; }
+.shared { padding: 12px 0; border-bottom: 1px solid var(--line); } .shared h3 { margin: 0 0 4px; font-size: var(--fs-14); line-height: 20px; font-weight: 600; } .shared p { display: flex; justify-content: space-between; gap: 16px; padding: 2px 0; } .shared p span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.end { margin-top: 12px; display: grid; gap: 16px; } .end .ui-totals { width: 100%; } .end .ui-btn { justify-self: end; } .none { padding: 28px 0; border-block: 1px solid var(--line); margin-top: 8px; color: var(--text-muted); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } .left { position: static; } .pic { height: 200px; padding: 12px; } }
+@media (max-width: 640px) { #side { display: flex; } .sd { display: none; } #side button { flex: 1; padding-inline: 4px; } .do .ui-segment { flex: 1 1 100%; display: flex; } .do .ui-segment button { flex: 1; } .line { grid-template-columns: 24px minmax(0, 1fr) auto 40px; } .end .ui-btn { justify-self: stretch; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header><p class="car-n"><b>Toyota Corolla</b> KRT 482, Margaux Oyelaran</p><h1>Repair estimate</h1></header>
+  <div class="cols">
+    <section class="left" aria-label="Car. Press a damaged part."><span class="ui-segment" role="group" aria-label="Side of the car" id="side" style="justify-self:start"></span><div class="pic" id="pic"></div>
+      <ul class="key"><li><svg aria-hidden="true"><rect width="18" height="18" fill="color-mix(in oklab, var(--accent) 30%, var(--surface))"/></svg>Repair</li><li><svg aria-hidden="true"><rect width="18" height="18" fill="var(--accent)"/></svg>Replace</li><li><svg aria-hidden="true"><rect width="18" height="18" fill="url(#hatch)"/></svg>Only paint</li></ul></section>
+    <section aria-labelledby="l-h"><h2 id="l-h"></h2><div id="lines"></div><div class="end" id="end"></div></section>
+  </div>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--surface)"/><rect width="3" height="7" fill="var(--accent)"/></pattern></defs></svg>
+<script>
+const $ = (id) => document.getElementById(id), M = ui.money, RATE = 120, TINS = 45;
+/* the car: four drawings; the driver's side is the passenger's side mirrored. A part is [id, name, path, look]; @ becomes the side */
+const SIDE = { w: 400, h: 142, body: 'M18 98C15 84 20 74 36 70L98 60C118 40 142 23 174 19L262 17C300 17 330 33 350 58C368 62 380 70 381 84V102C381 108 377 111 370 111H30C20 111 18 105 18 98Z', parts: [
+  ['@-wing-f', '@ front wing', 'M0 0H112V120H0Z'], ['bumper-f', 'Front bumper', 'M0 84H58L68 120H0Z'], ['@-light-f', '@ headlight', 'M14 78L50 69L58 79L14 90Z', 'l'],
+  ['@-door-f', '@ front door', 'M112 40H210V103H112Z'], ['@-door-r', '@ rear door', 'M210 20H292V62C292 84 284 90 280 103H210Z'], ['@-wing-r', '@ rear wing', 'M292 20H400V120H280V103C284 90 292 84 292 62Z'],
+  ['bumper-r', 'Rear bumper', 'M350 88H400V120H336Z'], ['@-light-r', '@ tail light', 'M360 60L386 84L366 86Z', 'l'], ['@-sill', '@ sill', 'M112 97H288V120H112Z'], ['roof', 'Roof', 'M112 60C130 40 150 31 174 29L262 27C292 27 316 40 332 60L380 0H112Z'],
+  ['@-window-f', '@ front window', 'M114 60C130 42 148 32 174 30L206 29V60Z', 'g'], ['@-window-r', '@ rear side window', 'M214 29L262 28C292 28 314 40 328 58L214 60Z', 'g']],
+  extra: '<path d="M184 71H202M262 71H280"/>', wheels: [['@-wheel-f', '@ front wheel', 98], ['@-wheel-r', '@ rear wheel', 318]] };
+const VIEWS = {
+  left: { ...SIDE, title: 'Left side', side: 'Left' }, right: { ...SIDE, title: 'Right side', side: 'Right', flip: true },
+  roof: { w: 400, h: 172, title: 'From above', body: 'M34 34C70 17 336 15 364 30C385 46 385 126 364 142C336 157 70 155 34 138C14 118 14 54 34 34Z', parts: [
+    ['bonnet', 'Bonnet', 'M30 0H140V172H30Z'], ['bumper-f', 'Front bumper', 'M0 0H48C32 50 32 122 48 172H0Z'], ['tailgate', 'Tailgate', 'M300 0H370V172H300Z'], ['bumper-r', 'Rear bumper', 'M352 0H400V172H352C366 122 366 50 352 0Z'],
+    ['roof', 'Roof', 'M126 0H312V172H126Z'], ['windscreen', 'Windscreen', 'M124 30C112 60 112 112 124 142L160 128C153 100 153 72 160 44Z', 'g'], ['rear-window', 'Rear window', 'M316 38C325 62 325 110 316 134L290 124C295 100 295 72 290 48Z', 'g'],
+    ['Right-glass', 'Right windows', 'M134 27C190 22 260 22 306 32L284 43C240 40 200 40 168 42Z', 'g'], ['Left-glass', 'Left windows', 'M134 145C190 150 260 150 306 140L284 129C240 132 200 132 168 130Z', 'g']], extra: '<path d="M54 52C84 46 100 46 114 48M54 120C84 126 100 126 114 124"/>', wheels: [] },
+  front: { w: 184, h: 150, title: 'Front', body: 'M24 122L20 88C20 74 27 67 36 62L49 32C53 24 60 21 68 20C84 18 100 18 116 20C124 21 131 24 135 32L148 62C157 67 164 74 164 88L160 122Z', tyres: 'M28 116H50V138H28ZM134 116H156V138H134Z', parts: [
+    ['bonnet', 'Bonnet', 'M0 58H184V84H0Z'], ['bumper-f', 'Front bumper', 'M0 84H184V130H0Z'], ['roof', 'Roof', 'M0 0H184V60H0Z'], ['windscreen', 'Windscreen', 'M46 60L56 36C59 30 63 28 70 27H114C121 28 125 30 128 36L138 60Z', 'g'],
+    ['Right-light-f', 'Right headlight', 'M22 76L54 80L48 94L20 90Z', 'l'], ['Left-light-f', 'Left headlight', 'M162 76L130 80L136 94L164 90Z', 'l']], extra: '<path d="M66 84H118L114 94H70ZM72 102H112V112H72Z"/>', wheels: [] },
+  rear: { w: 184, h: 150, title: 'Rear', body: 'M24 122L20 88C20 74 27 67 36 62L49 32C53 24 60 21 68 20C84 18 100 18 116 20C124 21 131 24 135 32L148 62C157 67 164 74 164 88L160 122Z', tyres: 'M28 116H50V138H28ZM134 116H156V138H134Z', parts: [
+    ['tailgate', 'Tailgate', 'M0 0H184V98H0Z'], ['bumper-r', 'Rear bumper', 'M0 98H184V130H0Z'], ['rear-window', 'Rear window', 'M50 60L58 38C60 32 64 30 70 29H114C120 30 124 32 126 38L134 60Z', 'g'],
+    ['Left-light-r', 'Left tail light', 'M22 72L48 70L46 90L20 90Z', 'l'], ['Right-light-r', 'Right tail light', 'M162 72L136 70L138 90L164 90Z', 'l']], extra: '<path d="M72 78H112V90H72ZM84 68H100"/>', wheels: [] } };
+/* where the number stands, in the units of each drawing */
+const SPOT = { side: { 'wing-f': [90, 74], 'bumper-f': [38, 101], 'light-f': [34, 80], 'door-f': [160, 82], 'door-r': [246, 82], 'wing-r': [320, 76], 'bumper-r': [368, 99], 'light-r': [374, 74], sill: [200, 104], roof: [216, 24], 'window-f': [172, 47], 'window-r': [262, 45], 'wheel-f': [98, 111], 'wheel-r': [318, 111] }, front: { bonnet: [92, 70], 'bumper-f': [92, 118], roof: [92, 23], windscreen: [92, 45], 'Right-light-f': [36, 84], 'Left-light-f': [148, 84] }, rear: { tailgate: [92, 88], 'bumper-r': [92, 114], 'rear-window': [92, 46], 'Left-light-r': [34, 80], 'Right-light-r': [150, 80] } };
+/* guide per part: hours to repair, hours to replace, price of the part, hours of paint */
+const GUIDE = { 'wing-f': [2.5, 1.8, 340, 2], 'door-f': [3, 2.2, 780, 2.4], 'door-r': [3, 2, 740, 2.2], 'wing-r': [4, 9, 620, 2.6], 'bumper-f': [1.5, 1.4, 520, 1.8], 'bumper-r': [1.5, 1.2, 480, 1.8], 'light-f': [0, .5, 460, 0], 'light-r': [0, .3, 180, 0], sill: [4, 8, 210, 1.5], roof: [5, 12, 690, 3], bonnet: [2, 1, 480, 2.6], tailgate: [2.5, 2.4, 890, 2.4], 'window-f': [0, 1, 260, 0], 'window-r': [0, 1, 240, 0], windscreen: [0, 1.8, 540, 0], 'rear-window': [0, 1.6, 480, 0], wheel: [1, .3, 310, 0] };
+const OPS = { repair: 'Repair', replace: 'Replace', paint: 'Only paint' }, SIDES = [['front', 'Front'], ['right', '<span>Driver<span class="sd"> side</span></span>'], ['rear', 'Back'], ['left', '<span>Passenger<span class="sd"> side</span></span>']];
+const kind = (id) => id.replace(/^(Left|Right)-/, '').replace(/^wheel-.$/, 'wheel'), guide = (id) => GUIDE[kind(id)], ops = (id) => { const [r, , , p] = guide(id); return [r && 'repair', 'replace', p && 'paint'].filter(Boolean); };
+const label = (n) => { const m = n.match(/^(Left|Right) (.*)/), t = m ? m[2] : n; return [t[0].toUpperCase() + t.slice(1), m ? (m[1] === 'Right' ? 'driver side' : 'passenger side') : '']; };
+const hours = (id, op) => { const [r, n, , p] = guide(id); return +((op === 'repair' ? r : op === 'replace' ? n : 0) + p).toFixed(1); }, cost = (l, op = l.op, h = l.h) => h * RATE + (op === 'replace' ? guide(l.id)[2] : 0) + (guide(l.id)[3] ? TINS : 0), h1 = (n) => `${n.toFixed(1)} h`;
+let L, view, on, sent;
+function shared() {
+  const p = L.filter((l) => guide(l.id)[3]).length, at = (k, op) => L.some((l) => l.id === k && (!op || l.op === op)), out = [];
+  if (p > 1) out.push([`Paint mixed and car covered once, not ${p} times`, .5 * (p - 1)]);
+  ['Left', 'Right'].forEach((s) => { if (at(`${s}-light-f`) && (at(`${s}-wing-f`, 'replace') || at('bumper-f', 'replace'))) out.push(['Headlight is out already for the part beside it', .3]); if (at(`${s}-light-r`) && at('bumper-r', 'replace')) out.push(['Tail light is out already for the bumper', .2]); });
+  return out;
+}
+function drawCar() {
+  const v = VIEWS[view], fit = (t) => t.replace('@', v.side), cls = (id) => L.find((l) => l.id === id)?.op || '', put = (id, name, shape) => { const [a, b] = label(name), l = L.find((x) => x.id === id); return `<g data-id="${id}" data-name="${name}" class="${cls(id)}" role="button" tabindex="0" aria-label="${a}${b ? ', ' + b : ''}${l ? ', ' + OPS[l.op].toLowerCase() : ''}">${shape}</g>`; };
+  const f = document.activeElement?.closest?.('#pic [data-id]')?.dataset.id;
+  $('pic').innerHTML = `<svg class="car" viewBox="0 0 ${v.w} ${v.h}" role="group" aria-label="${v.title}"><defs><clipPath id="clip"><path d="${v.body}"/></clipPath></defs><g${v.flip ? ` transform="translate(${v.w} 0) scale(-1 1)"` : ''}>${v.tyres ? `<path class="t" d="${v.tyres}"/>` : ''}<g clip-path="url(#clip)">${v.parts.map(([id, n, d, look = 'p']) => put(fit(id), fit(n), `<path class="${look}" d="${d}"/>`)).join('')}</g><path class="o" d="${v.body}" pointer-events="none"/><g pointer-events="none">${v.extra}</g>${v.wheels.map(([id, n, x]) => put(fit(id), fit(n), `<circle class="t" cx="${x}" cy="111" r="25"/>`) + `<circle class="l hub" cx="${x}" cy="111" r="14"/>`).join('')}</g>${L.map((l, i) => { const s = SPOT[v.side ? 'side' : view], q = v.side ? (l.id.startsWith(v.side) || !/^(Left|Right)/.test(l.id)) && s[l.id.replace(/^(Left|Right)-/, '')] : s[l.id]; return q ? `<g class="n ${on === l.id ? 'is-on' : ''}" transform="translate(${v.flip ? v.w - q[0] : q[0]} ${q[1]}) scale(${v.w > 300 ? 1 : .8})"><circle r="8.5"/><text y="3.6">${i + 1}</text></g>` : ''; }).join('')}</svg>`;
+  if (f) $('pic').querySelector(`[data-id="${f}"]`)?.focus({ preventScroll: true });
+  $('side').innerHTML = SIDES.map(([k, t]) => { return `<button aria-pressed="${k === view}" data-value="${k}">${t}</button>`; }).join('');
+}
+const sums = () => { const s = L.reduce((a, l) => a + cost(l), 0), h = shared().reduce((a, x) => a + x[1], 0), sub = s - h * RATE; return { h, sub, gst: sub * .1, all: sub * 1.1, work: L.reduce((a, l) => a + l.h, 0) - h }; };
+const hint = (l) => { const g = hours(l.id, l.op), r = cost(l, 'replace', hours(l.id, 'replace')), save = cost(l) - r; return l.op === 'repair' && save > 0 ? `<b>Replacing costs ${M(save)} less</b>` : l.h !== g ? `Guide says ${h1(g)}` : ''; };
+function drawList() {
+  $('l-h').textContent = L.length ? `${L.length} damaged part${L.length > 1 ? 's' : ''}` : 'No damaged parts yet';
+  $('lines').innerHTML = L.length ? `<ul class="lines">${L.map((l, i) => { const [a, b] = label(l.name), o = ops(l.id), part = l.op === 'replace' ? `Part ${M(guide(l.id)[2])}` : ''; return `<li class="line ${on === l.id ? 'is-on' : ''}" data-l="${l.id}"><span class="no">${i + 1}</span><b>${a} ${b ? `<span>${b}</span>` : ''}</b><span class="sum">${M(cost(l))}</span>${sent ? '<span></span>' : `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-del="${l.id}" aria-label="Remove ${a.toLowerCase()}">${ui.icon('x', 'sm')}</button>`}<div class="do">${sent || o.length < 2 ? `<span class="ui-small">${OPS[l.op]}</span>` : `<span class="ui-segment" role="group" aria-label="${a}, ${b}">${o.map((k) => `<button aria-pressed="${k === l.op}" data-value="${k}">${OPS[k]}</button>`).join('')}</span>`}${sent ? `<span class="ui-small">${h1(l.h)}</span>` : `<div class="ui-control ui-control--sm"><input class="ui-input ui-input--num" inputmode="decimal" data-h="${l.id}" value="${l.h.toFixed(1)}" aria-label="Hours for ${a.toLowerCase()}"><span class="ui-control__affix">h</span></div>`}<span class="ui-small">${part}</span></div><p class="hint" ${hint(l) && !sent ? '' : 'hidden'}>${hint(l)}</p></li>`; }).join('')}</ul>` : '<p class="none">Press each damaged part on the car. Hours and prices fill in.</p>'; drawSum();
+}
+function drawSum() {
+  const s = sums(), sh = shared(); if (!L.length) { $('end').innerHTML = ''; return; }
+  $('end').innerHTML = `${sh.length ? `<div class="shared"><h3>Shared work, counted once</h3>${sh.map(([t, h]) => `<p><span class="ui-muted">${t}</span><span>−${h1(h)} &nbsp; ${M(-h * RATE)}</span></p>`).join('')}</div>` : ''}<dl class="ui-totals"><dt>${h1(s.work)} of work at ${M(RATE)}, parts and paint</dt><dd>${M(s.sub)}</dd><dt>GST</dt><dd>${M(s.gst)}</dd><div class="ui-totals__sum"><dt>Total</dt><dd>${M(s.all)}</dd></div></dl>${sent ? `<div class="ui-spread"><span class="ui-status ui-status--done">Sent to Margaux at 10:52 am</span><button class="ui-btn" id="change">Change it</button></div>` : '<button class="ui-btn ui-btn--primary" id="send">Send to Margaux</button>'}`;
+}
+const draw = () => { drawCar(); drawList(); }, add = (id, name, op) => L.push({ id, name, op: op || ops(id)[0], h: hours(id, op || ops(id)[0]) });
+function press(g) { const { id, name } = g.dataset; if (sent) return ui.toast('This estimate is sent. Press “Change it” first.'); const is = L.some((l) => l.id === id); if (!is) add(id, name); on = id; draw(); const l = L.find((x) => x.id === id); ui.say(is ? `${label(name)[0]} is on the list` : `${label(name)[0]} added, ${OPS[l.op].toLowerCase()}, ${M(cost(l))}`); if (matchMedia('(min-width: 861px)').matches) document.querySelector(`[data-l="${id}"]`).scrollIntoView({ block: 'nearest' }); else if (!is) ui.toast(`${label(name)[0]} added, ${M(cost(l))}`, { replace: true }); }
+$('pic').addEventListener('click', (e) => { const g = e.target.closest('[data-id]'); if (g) press(g); }); $('pic').addEventListener('keydown', (e) => { const g = e.target.closest('[data-id]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); press(g); } });
+$('side').addEventListener('ui:change', (e) => { view = e.detail.value; drawCar(); $('side').querySelector('[aria-pressed="true"]').focus(); });
+$('lines').addEventListener('ui:change', (e) => { const r = e.target.closest('[data-l]'); if (!r) return; const l = L.find((x) => x.id === r.dataset.l), v = e.detail.value; l.op = v; l.h = hours(l.id, v); on = l.id; draw(); document.querySelector(`[data-l="${l.id}"] [data-value="${v}"]`).focus(); });
+$('lines').addEventListener('change', (e) => { const id = e.target.dataset.h; if (!id) return; const l = L.find((x) => x.id === id), n = parseFloat(e.target.value.replace(',', '.')); if (n > 0 && n < 100) l.h = Math.round(n * 10) / 10; ui.write(e.target, l.h.toFixed(1)); const r = e.target.closest('.line'), p = r.querySelector('.hint'); r.querySelector('.sum').textContent = M(cost(l)); p.innerHTML = hint(l); p.hidden = !p.innerHTML; setTimeout(drawSum, 200); });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.del) { const i = L.findIndex((l) => l.id === b.dataset.del), [l] = L.splice(i, 1); draw(); $('pic').querySelector(`[data-id="${l.id}"]`)?.focus(); ui.toast(`${label(l.name)[0]} removed`, { action: 'Undo', onAction() { L.splice(i, 0, l); draw(); } }); }
+  if (b.id === 'send') { sent = true; on = null; draw(); ui.settle($('end')); $('change').focus(); ui.say('Estimate sent to Margaux'); } if (b.id === 'change') { sent = false; draw(); $('send').focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; L = []; view = 'right'; on = null; sent = s === 'sent'; if (s !== 'nothing-marked') { add('Right-wing-f', 'Right front wing', 'replace'); add('Right-door-f', 'Right front door', 'repair'); add('Right-light-f', 'Right headlight'); on = sent ? null : 'Right-door-f'; } if (s === 'repair-costs-more') L[1].h = 14; if (s === 'from-the-front') { view = 'front'; add('bumper-f', 'Front bumper', 'paint'); on = 'bumper-f'; } draw(); });
+</script>
+</body>
+</html>

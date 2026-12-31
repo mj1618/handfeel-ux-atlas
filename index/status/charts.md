@@ -314,7 +314,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Multi-chart grid `multi-chart-grid` | layout | 19 | built | `trend-charts` | 1 of 2 | Several charts side by side that share symbol or period |
 | Sensor graph in step with video `sensor-graph-with-video` | component | 19 | built | `media-players` | 1 of 2 | Measured values as lines under a film, with one marker moving through both |
 | Arrival forecast `arrival-forecast` | component | 18 | built | `parcel-tracking` | 1 of 2 | When it will arrive, and how sure that is |
-| Battery level chart `battery-level-chart` | component | 18 | mapped |  | 0 of 2 | Charge through the day and what used it |
+| Battery level chart `battery-level-chart` | component | 18 | built | `device-check-ups` | 1 of 2 | Charge through the day and what used it |
 | Blood glucose day chart `blood-glucose-day-chart` | component | 18 | built | `medical-charts` | 3 of 3 | Sugar over the day with target band, meals and doses |
 | Blood pressure chart `blood-pressure-chart` | component | 18 | built | `medical-charts` | 2 of 3 | Upper and lower values over time by zone |
 | Bubble chart over time `bubble-chart-over-time` | component | 18 | built | `multivariate-charts` | 2 of 2 | Dots that move as the years play |
@@ -334,7 +334,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Public health dashboard `public-health-dashboard` | page | 18 | built | `hazard-and-crime-maps` | 1 of 3 | Cases, trends and maps by area |
 | Radial bar chart `radial-bar-chart` | component | 18 | built | `pattern-charts` | 1 of 2 | Bars bent round a circle, or standing on it |
 | Stickiness chart `stickiness-chart` | component | 18 | built | `funnel-retention-charts` | 1 of 3 | On how many days of a period people come back |
-| Streamgraph `streamgraph` | component | 18 | mapped |  | 0 of 2 | Flowing bands around a middle line |
+| Streamgraph `streamgraph` | component | 18 | built | `trend-charts` | 1 of 2 | Flowing bands around a middle line |
 | Strip plot `strip-plot` | component | 18 | built | `distribution-charts` | 3 of 3 | Every value as one dot, moved a little so none hide |
 | Survival curve `survival-curve` | component | 18 | built | `funnel-retention-charts` | 0 of 2 | Share still alive or working as time passes |
 | Audiogram `audiogram` | component | 17 | built | `medical-charts` | 1 of 1 | Hearing level by pitch for both ears |
@@ -344,12 +344,12 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Cumulative distribution curve `cumulative-distribution-curve` | component | 17 | built | `distribution-charts` | 2 of 3 | Share of items at or below each value |
 | ECG viewer `ecg-viewer` | component | 17 | built | `medical-charts` | 2 of 5 | ECG on gridded paper with measuring lines |
 | Machine state strip `machine-state-strip` | component | 17 | built | `equipment-status` | 1 of 3 | Running, stopped and waiting over a shift |
-| Prerequisite map `prerequisite-map` | component | 17 | mapped |  | 0 of 3 | Which courses must come before which, and which are open to you now |
+| Prerequisite map `prerequisite-map` | component | 17 | built | `course-catalogues` | 1 of 3 | Which courses must come before which, and which are open to you now |
 | Proportional area chart `proportional-area-chart` | component | 17 | built | `proportional-area-charts` | 3 of 3 | Compare amounts by size of circles or squares |
 | Ridgeline chart `ridgeline-chart` | component | 17 | built | `distribution-charts` | 1 of 2 | Many spreads, one behind the other |
 | Technical indicators `technical-indicators` | component | 17 | built | `technical-analysis-charts` | 2 of 3 | Averages and oscillators over or under a price |
 | Tide chart `tide-chart` | component | 17 | built | `weather-forecasts` | 1 of 3 | High and low water through the day |
-| Training load chart `training-load-chart` | component | 17 | mapped |  | 0 of 2 | Fitness against tiredness over weeks |
+| Training load chart `training-load-chart` | component | 17 | built | `workout-tracking` | 1 of 2 | Fitness against tiredness over weeks |
 | Usage compared with neighbours `usage-compared-with-neighbours` | component | 17 | built | `utility-and-phone-bills` | 1 of 3 | You beside the average and the best homes |
 | Alert noise report `alert-noise-report` | page | 16 | mapped |  | 0 of 2 | Which alerts fire too often and lead to nothing |
 | Alluvial diagram `alluvial-diagram` | component | 16 | mapped |  | 0 of 2 | How groups change make-up from stage to stage |

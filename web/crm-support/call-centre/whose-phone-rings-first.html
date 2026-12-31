@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring order for a team</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p, ol { margin: 0; } ol { padding: 0; list-style: none; } [hidden] { display: none !important; } h2 { font-size: var(--fs-16); line-height: 24px; }
+  .page { max-width: 1080px; margin-inline: auto; width: 100%; } .page > * { min-width: 0; }
+  .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border: 0; padding: 0; margin: 0; } .how .ui-choice { align-items: flex-start; } .how svg { width: 100%; max-width: 150px; height: 40px; margin-bottom: 6px; display: block; } .how rect { fill: var(--line-field); } .how label:has(:checked) rect { fill: var(--accent); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .head > h2 { flex: 1 1 320px; min-width: 0; font-size: var(--fs-20); line-height: 28px; }
+  /* people, seconds and the line of time in one row */
+  .grid { position: relative; --a: 300px; --b: 132px; } .r { display: grid; grid-template-columns: var(--a) var(--b) minmax(0, 1fr); gap: 16px; align-items: center; min-height: 60px; border-top: 1px solid var(--line); } .r.is-top { min-height: 32px; border: 0; font-size: var(--fs-13); color: var(--text-muted); }
+  .who { display: grid; grid-template-columns: auto 32px minmax(0, 1fr); gap: 10px; align-items: center; min-width: 0; } .who b { display: block; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .who small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .mv { display: grid; } .mv button { display: grid; place-items: center; width: 28px; height: 24px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: pointer; } .mv button:hover:not(:disabled) { background: var(--wash-2); color: var(--text); } .mv button:disabled { visibility: hidden; } .mv button:focus-visible { outline: 2px solid var(--accent); }
+  .no { width: 28px; text-align: center; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .r.is-out .who b { color: var(--text-muted); }
+  .line { position: relative; height: 40px; } .bar { position: absolute; top: 4px; bottom: 4px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border-radius: var(--r-md); background: color-mix(in oklab, var(--accent) 20%, var(--surface)); border: 1px solid var(--accent); font-size: var(--fs-13); white-space: nowrap; overflow: hidden; transition: left var(--dur-2), width var(--dur-2); } .bar.is-on { background: var(--primary); color: var(--on-primary); } .bar.is-got { background: var(--good); border-color: var(--good); color: var(--surface); }
+  .skip { font-size: var(--fs-13); color: var(--text-muted); line-height: 40px; } .line .ui-btn { position: absolute; top: 4px; z-index: 3; } .axis { position: relative; height: 18px; } .axis i { position: absolute; font-style: normal; font-size: var(--fs-12); transform: translateX(-50%); white-space: nowrap; } .axis i:first-child { transform: none; } .axis i:last-child { transform: translateX(-100%); }
+  .head-line { position: absolute; z-index: 2; top: 0; bottom: 0; width: 2px; background: var(--text); pointer-events: none; } .rail { position: absolute; top: 26px; bottom: 0; left: calc(var(--a) + var(--b) + 32px); right: 0; pointer-events: none; }
+  .last .who { grid-template-columns: 28px 32px minmax(0, 1fr); } .ico { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-md); background: var(--surface-2); } .last .line { display: flex; align-items: center; } .last .ui-select, .last .then { width: 100%; }
+  .then { display: flex; flex-wrap: wrap; gap: 8px; } .then > * { flex: 1 1 200px; } .last { grid-template-columns: var(--a) minmax(0, 1fr); } .last .then { max-width: 420px; } .last { padding-block: 10px; position: relative; z-index: 3; background: var(--surface); }
+  @media (max-width: 860px) { .how { grid-template-columns: minmax(0, 1fr); } .how svg { display: none; } .grid { --a: auto; } .r, .last { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 0; } .r.is-top { padding: 0; } .r.is-top > :not(.axis) { display: none; } .line, .r.is-top .axis, .last .then { grid-column: 1 / -1; } .rail { left: 0; top: 18px; } .head-line { background: color-mix(in oklab, var(--text) 45%, transparent); } .mv button { width: 40px; height: 28px; } .head .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>When somebody calls Repairs</h1></div><p class="ui-pagehead__lead">Press 1 in the phone menu. Changes work from the next call.</p></header>
+  <fieldset class="how" id="how"><legend class="ui-sr">Whose phone rings</legend></fieldset>
+  <section class="ui-stack" aria-labelledby="sum"><div class="head"><h2 id="sum" role="status"></h2><button class="ui-btn ui-btn--primary" id="play"></button></div>
+    <div class="grid" id="grid"><div class="r is-top"><span>Phone</span><span id="sh">Rings for</span><div class="axis" id="axis" aria-hidden="true"></div></div><ol id="rows"></ol>
+      <div class="r last"><div class="who"><span></span><span class="ico"><i data-ui-icon="logout"></i></span><span><b id="ln">If nobody answers</b><small id="ls"></small></span></div><div class="then"><span class="ui-select"><select id="then" aria-label="If nobody answers"><option value="mail">Voicemail</option><option value="team">Ring Reception</option><option value="num">Call another number</option><option value="again">Start again from the top</option></select></span><div id="numf" hidden><input class="ui-input" id="num" type="tel" aria-label="The other number" placeholder="Number to call" value="0491 570 110"></div></div></div>
+      <div class="rail" id="rail" hidden><span class="head-line" id="now"></span></div></div></section>
+</main>
+<script>
+/* The four people behind "Press 1, Repairs" in the phone menu of this type. */
+const $ = (id) => document.getElementById(id), E = ui.escape, S0 = ui.state;
+const HOW = { all: ['All at once', 'Every phone rings; the first to answer has the call', [[0, 0, 150], [0, 11, 150], [0, 22, 150], [0, 33, 150]]], turn: ['One after another', 'Always starts at the top of your list', [[0, 0, 36], [38, 11, 36], [76, 22, 36], [114, 33, 36]]], free: ['Longest free first', 'Whoever has waited longest for a call is first', [[0, 33, 36], [38, 0, 36], [76, 22, 36], [114, 11, 36]]] };
+let P = [{ id: 'k', n: 'Kofi Asante', i: 'KA', c: 1, free: 12, s: 15 }, { id: 'n', n: 'Nadia Rahman', i: 'NR', c: 2, free: 3, s: 15 }, { id: 's', n: 'Sam Whitcombe', i: 'SW', c: 3, busy: 'On a call', s: 15 }, { id: 'l', n: 'Leo Marchetti', i: 'LM', c: 5, free: 31, s: 20 }];
+let how = 'turn', every = 25, t = -1, got = null, over = false, timer;
+const steps = [5, 10, 15, 20, 25, 30, 45, 60];
+$('how').insertAdjacentHTML('beforeend', Object.entries(HOW).map(([k, [n, d, b]]) => `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="how" value="${k}"><span class="ui-choice__text"><svg viewBox="0 0 150 40" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${b.map(([x, y, w]) => `<rect x="${x}" y="${y}" width="${w}" height="7" rx="2"/>`).join('')}</svg><b>${n}</b><span class="ui-small ui-muted">${d}</span></span></label>`).join(''));
+/* who rings from when to when; people on a call or off are left out */
+function plan() { const list = how === 'free' ? [...P].sort((a, b) => (b.free ?? -1) - (a.free ?? -1)) : P; let x = 0; return list.map((p) => { if (p.busy) return { p, out: 1 }; if (how === 'all') return { p, a: 0, b: every }; const r = { p, a: x, b: x + p.s }; x = r.b; return r; }); }
+const end = (l = plan()) => Math.max(0, ...l.filter((r) => !r.out).map((r) => r.b)), first = (n) => n.split(' ')[0];
+const THEN = { mail: ['voicemail', 'The caller can leave a message'], team: ['Reception', 'Rings at the front desk'], num: ['another number', 'The caller hears it ring on'], again: ['the first phone again', 'Goes round until the caller hangs up'] };
+function sum(l, e) { if (over) return $('then').value === 'num' ? `Nobody answered. The call goes to ${$('num').value || 'no number yet'}` : `Nobody answered. The call goes to ${THEN[$('then').value][0]}`; if (got) return `${got.n} answered after ${t} ${t === 1 ? 'second' : 'seconds'}`; if (t >= 0) { const on = l.filter((r) => !r.out && t >= r.a && t < r.b).map((r) => first(r.p.n)); return `${t} s: ringing at ${on.length > 1 ? `${on.slice(0, -1).join(', ')} and ${on.at(-1)}` : on[0]}`; }
+  if (!e) return `Nobody can answer now. Calls go straight to ${THEN[$('then').value][0]}`; return `A caller waits ${e} seconds at most, then ${THEN[$('then').value][0]}${e > 60 ? '. Many hang up before that' : ''}`; }
+function draw(focus) { const l = plan(), e = end(l), max = Math.max(e, 20), step = max > 80 ? 30 : max > 40 ? 15 : 5, pc = (v) => v / max * 100;
+  document.querySelector(`[name=how][value=${how}]`).checked = true; $('sum').textContent = sum(l, e); $('ls').textContent = $('then').value === 'num' && !$('num').value.trim() ? 'Type a number, or the call ends here' : `${e ? `After ${e} seconds. ` : 'At once. '}${THEN[$('then').value][1]}`; $('numf').hidden = $('then').value !== 'num';
+  $('play').innerHTML = `${ui.icon(t < 0 ? 'play' : over || got ? 'refresh' : 'stop')}${t < 0 ? 'Play an example call' : over || got ? 'Play it again' : 'Stop'}`; $('play').disabled = !e; const running = t >= 0 && !got && !over;
+  $('axis').innerHTML = Array.from({ length: Math.floor(max / step) + 1 }, (_, i) => i * step).filter((v) => v === 0 || max - v >= step * .7 || v === max).map((v) => `<i style="left:${pc(v)}%">${v} s</i>`).join('') + (max % step ? `<i style="left:100%">${max} s</i>` : '');
+  let no = 0; $('rows').innerHTML = l.map((r, i) => { const p = r.p, on = running && !r.out && t >= r.a && t < r.b, me = got === p, w = r.out ? 0 : r.b - r.a; if (!r.out) no++;
+    return `<li class="r${r.out ? ' is-out' : ''}"><div class="who">${how === 'turn' ? `<span class="mv"><button data-up="${p.id}" aria-label="${E(p.n)} earlier" ${i ? '' : 'disabled'}>${ui.icon('chevron-up', 'sm')}</button><button data-down="${p.id}" aria-label="${E(p.n)} later" ${i < l.length - 1 ? '' : 'disabled'}>${ui.icon('chevron-down', 'sm')}</button></span>` : `<span class="no">${r.out ? '' : how === 'all' ? '' : no}</span>`}<span class="ui-avatar ui-avatar--${p.c}" aria-hidden="true">${p.i}</span><span><b>${E(p.n)}</b><small>${p.busy || `Free for ${p.free} min`}</small></span></div>
+      ${how === 'all' && i ? '<span></span>' : `<span class="ui-select ui-select--sm"><select data-s="${how === 'all' ? '' : p.id}" aria-label="${how === 'all' ? 'All phones ring for' : `${E(p.n)}’s phone rings for`}">${steps.map((s) => `<option value="${s}" ${s === (how === 'all' ? every : p.s) ? 'selected' : ''}>${s} seconds</option>`).join('')}</select></span>`}
+      <div class="line">${r.out ? `<span class="skip">${p.busy === 'On a call' ? 'Left out while on a call' : 'Left out today'}</span>` : `<span class="bar${on ? ' is-on' : ''}${me ? ' is-got' : ''}" style="left:${pc(r.a)}%;width:${pc(w)}%">${ui.icon(me ? 'check' : 'phone', 'sm')}<span>${me ? 'Answered' : on ? 'Ringing' : how === 'all' ? `0 to ${r.b} s` : `${r.a} to ${r.b} s`}</span></span>${on ? `<button class="ui-btn ui-btn--sm" data-ans="${p.id}" style="right:4px" aria-label="${E(p.n)} answers">Answer</button>` : ''}`}</div></li>`; }).join('');
+  $('rail').hidden = t < 0; $('now').style.left = `${Math.min(100, pc(t))}%`; if (focus) document.querySelector(focus)?.focus(); }
+function stop() { clearInterval(timer); t = -1; got = null; over = false; }
+function run(from = 0) { stop(); t = from; draw(); timer = setInterval(() => { if (window.hf?.paused) return; t++; const e = end(); if (t >= e) { t = e; over = true; clearInterval(timer); draw(); return; }
+  /* only the line and the words move; rows are drawn again when somebody else rings */
+  const l = plan(); if (l.some((r) => !r.out && (r.a === t || r.b === t))) { const a = document.activeElement?.dataset, f = a?.ans ? '#play' : a?.s != null ? `[data-s="${a.s}"]` : a?.up ? `[data-up="${a.up}"]` : a?.down ? `[data-down="${a.down}"]` : ''; draw(f); } else { $('sum').textContent = sum(l, e); $('now').style.left = `${t / Math.max(e, 20) * 100}%`; } }, 250); }
+$('how').onchange = (e) => { stop(); how = e.target.value; draw(); };
+$('play').onclick = () => { if (t >= 0 && !got && !over) { stop(); draw(); } else run(); };
+$('rows').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.ans) { got = P.find((p) => p.id === b.dataset.ans); clearInterval(timer); draw('#play'); return; }
+  const id = b.dataset.up || b.dataset.down, d = b.dataset.up ? -1 : 1, i = P.findIndex((p) => p.id === id), was = [...P]; stop(); [P[i], P[i + d]] = [P[i + d], P[i]]; const at = i + d; draw(`[data-${d < 0 ? (at ? 'up' : 'down') : (at < P.length - 1 ? 'down' : 'up')}="${id}"]`); ui.say(`${P[at].n} is number ${at + 1}`); };
+$('rows').onchange = (e) => { const s = e.target.dataset.s; if (s == null) return; stop(); if (s) P.find((p) => p.id === s).s = +e.target.value; else every = +e.target.value; draw(`[data-s="${s}"]`); };
+$('then').onchange = () => { stop(); draw(); if ($('then').value === 'num') $('num').focus(); }; $('num').oninput = () => { $('ls').textContent = $('num').value.trim() ? `After ${end()} seconds. ${THEN.num[1]}` : 'Type a number, or the call ends here'; };
+if (S0 === 'all-at-once') how = 'all'; if (S0 === 'longest-free') how = 'free'; if (S0 === 'nobody-free') P.forEach((p, i) => { p.busy ||= ['On a call', 'Off today', '', 'On a call'][i]; });
+if (S0 === 'long-wait') P.forEach((p) => { p.s = 30; }); if (S0 === 'answered') { t = 19; got = P[1]; } if (S0 === 'nobody-answered') { t = 50; over = true; } if (S0 === 'ringing') t = 7;
+draw();
+</script>
+</body>
+</html>

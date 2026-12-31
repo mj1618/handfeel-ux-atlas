@@ -3,7 +3,7 @@
 
 Only the plants that need you today: press Watered, or Still wet to be asked again in two days.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plant apps on a phone, for anybody with three to thirty plants.

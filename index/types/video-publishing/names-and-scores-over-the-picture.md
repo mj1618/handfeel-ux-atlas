@@ -3,7 +3,7 @@
 
 Name strips, a score and viewer messages, ready before the start. One press shows or removes them.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Talks, matches, quizzes and church services: one person looks after what stands over the picture.
@@ -84,4 +84,5 @@ The picture stays on top while the list scrolls. No number keys. Works well for 
 - [Broadcast studio with scenes and guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/broadcast-studio.md): Guests wait off stage; press a scene or a person to change what viewers see.
 - [Live questions with votes](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages/live-questions-by-votes.md) in Live stream pages: People ask beside the video and vote. The top question is answered next.
 - [Subtitles and captions with a style panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players/subtitles-and-captions.md) in Audio and video players: Speech and sounds as words on the video. Choose language, size and background beside it.
+- Alternative to [Place chat and alerts over the stream (overlay editor)](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/place-chat-and-alerts.md): Drag chat, goal bar and thank-you messages to their place, set sound and length, send a test one.
 - Alternative to [Next scene beside the live one (preview and program)](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/next-scene-beside-live.md): Two pictures: prepare the next scene in one, press Switch, and it is live in the other.

@@ -3,7 +3,7 @@
 
 The dialog shrinks to one line while you mark cells in the sheet, and comes back with the range filled in.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any dialog over a sheet that asks for cells: totals, choices of a list, coloured cells, print area, a chart

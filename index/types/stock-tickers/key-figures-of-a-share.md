@@ -3,7 +3,7 @@
 
 Today's price between the lowest and highest of the year, then each ratio beside similar companies.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The page of one share in a broker app, bank or finance site, under the price and the chart.

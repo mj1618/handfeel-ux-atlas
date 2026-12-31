@@ -3,7 +3,7 @@
 
 Every try at every door: who, when, let in or refused and why. Doors left open are on top.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Buildings with card or phone locks, where security or the manager looks into what happened.

@@ -3,7 +3,7 @@
   "name": "Course catalogues",
   "section": "page-examples",
   "job": "Find courses by subject, level and time, compare them, and register.",
-  "summary": "Cards, dates, timetable, levels or goals to find a course; compare, fill a term, or find a research project.",
+  "summary": "Cards, dates, timetable, levels or goals to find a course; compare, map what opens what, fill a term, find research.",
   "usefulness": 43,
   "aka": [
     "course catalogue",
@@ -42,7 +42,14 @@
     "supervisor search",
     "find a supervisor",
     "studentships",
-    "funded PhD"
+    "funded PhD",
+    "prerequisite map",
+    "prerequisite tree",
+    "course dependency graph",
+    "course flowchart",
+    "curriculum map",
+    "degree map",
+    "course chain"
   ],
   "tags": [
     "education",
@@ -53,7 +60,9 @@
     "training",
     "catalogue",
     "timetable",
-    "research"
+    "research",
+    "prerequisites",
+    "degree"
   ],
   "decide": [
     {
@@ -100,6 +109,11 @@
       "if": "People choose a research topic together with the person who leads it",
       "use": "project-with-a-supervisor",
       "because": "Supervisor, funding and last day decide, and the next step is a message, not a booking."
+    },
+    {
+      "if": "A course can only be taken after other courses",
+      "use": "which-course-opens-which",
+      "because": "Lines show the whole way to a goal, and one press lights up what is still missing."
     }
   ],
   "compare": {
@@ -173,6 +187,13 @@
         "Last day to apply",
         "Question, needs, supervisor, funding",
         "List, then the project"
+      ],
+      "which-course-opens-which": [
+        "The course they aim for",
+        "About 10 to 40",
+        "The term each course runs in",
+        "What each course needs first",
+        "Terms below each other"
       ]
     }
   },
@@ -185,7 +206,9 @@
     "Hour lines instead of morning, afternoon and evening in the timetable",
     "A heart to keep a course for later",
     "Several supervisors for one project, the first one named",
-    "Fees for home and overseas students as two lines"
+    "Fees for home and overseas students as two lines",
+    "Lines for “recommended” beside lines for “required”",
+    "The courses of your friends or of a model student as a second layer on the map"
   ],
   "pitfalls": [
     "Levels with no explanation. “Intermediate” means something else to everybody: say what a person can do before and after.",
@@ -199,7 +222,8 @@
     "Losing the filters and the place in the list when somebody comes back from a course.",
     "Saying that two classes clash only after everything is sent. Show it while choosing, with a time that fits.",
     "Research projects without a word on funding. It is the first thing people need to know.",
-    "A contact address for the department instead of the person who decides."
+    "A contact address for the department instead of the person who decides.",
+    "A prerequisite that is only named on the page of the last course. People find out a year too late that the first one was missing."
   ],
   "usedIn": [
     "education-screen",
@@ -336,6 +360,22 @@
       "url": "https://exeter.ac.uk/study/pg-research/funding/phdfunding/epsrc-dla-studentships/finding_a_phd_research_project",
       "publisher": "University of Exeter",
       "howUsed": "Projects by department, each with a named lead supervisor who answers questions about it.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "BioE Course Map",
+      "url": "https://bioehs.studentorg.berkeley.edu/studentservices/coursemapinteractive/",
+      "publisher": "UC Berkeley Bioengineering Honor Society",
+      "howUsed": "Courses as boxes by term; a click traces the chain; solid lines for required, dashed for recommended",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "New way of visualising the EPFL course catalogue",
+      "url": "https://www.epfl.ch/education/educational-initiatives/new-way-of-visualising-epfl-course-catalog/",
+      "publisher": "EPFL",
+      "howUsed": "Prerequisites of a course shown as a graph",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1143,6 +1183,117 @@
         "default",
         "one-known",
         "other-goal"
+      ]
+    },
+    {
+      "id": "which-course-opens-which",
+      "name": "Prerequisite map: which course opens which",
+      "usefulness": 31,
+      "idea": "All courses by term with lines between them. Press a goal and every course you need before it lights up.",
+      "origin": "sourced",
+      "width": "full",
+      "height": 900,
+      "apps": [
+        "any",
+        "education"
+      ],
+      "bestFor": "Degrees and long programmes where a course asks for other courses first, and one missed course costs a year",
+      "avoidWhen": "Courses that stand alone: without lines there is nothing to see. Use cards or a list",
+      "tradeoffs": {
+        "gains": [
+          "Shows the whole way to a goal, not only the last step before it",
+          "Says what a course opens later, before somebody leaves it out",
+          "Done, open and shut can be told apart without reading a rule"
+        ],
+        "costs": [
+          "The rules between courses must be kept as data and be right",
+          "More than about 40 courses on one map turn into a net of lines",
+          "Free places and fees need another page"
+        ]
+      },
+      "seenIn": [
+        "UC Berkeley Bioengineering course map (click a course to trace its chain)",
+        "EPFL graph of prerequisites"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title of the programme and three counts: done, open now, not yet",
+          "One column per term with its courses: name, points, and a sign with a word for done, open or not yet",
+          "Lines from a course to the courses it opens. Dashed: one of several is enough",
+          "The chosen goal, filled, with thick lines to everything still missing before it",
+          "A panel beside the map: what is missing in order, with terms and points, the soonest term, what it opens later",
+          "Buttons “Plan these 3 courses” and “I have done this”"
+        ],
+        "flow": [
+          "Press the course you want to end up in",
+          "See what lights up before it and read the order in the panel",
+          "Press “Plan these courses”",
+          "Mark a course as done: what it opens changes from shut to open"
+        ],
+        "behaviour": [
+          "Only what is still missing lights up; courses already done stay quiet",
+          "Everything that has nothing to do with the goal steps back but can still be read",
+          "Either-or rules say “One of them is enough”",
+          "Marking a course as done says what it opens, with Undo",
+          "Pressing the goal again, or Escape, clears the map"
+        ],
+        "states": [
+          "A goal chosen (default)",
+          "Nothing chosen (?state=nothing-chosen)",
+          "A course that is open now (?state=open-now)",
+          "One of two is enough (?state=one-is-enough)",
+          "More courses done (?state=more-done)"
+        ],
+        "keyboard": [
+          "Arrow keys: move between the courses of the map",
+          "Enter or Space: chooses the course",
+          "Escape: clears the choice"
+        ],
+        "phone": "Terms stand under each other. A line cannot be followed there, so each course says “Needs Python 1” in words. The panel comes up from the bottom with its buttons in reach.",
+        "a11y": [
+          "Each course is a button that says name, state and what it needs",
+          "The lines are drawings only; the same facts are in the panel as a list",
+          "State has a sign and a word, never colour alone"
+        ],
+        "copy": [
+          "“Not yet” with the missing course named, not “Prerequisite not met”",
+          "“Opens Python 2”",
+          "“One of them is enough”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Terms below each other, “Needs …” in words, the way to the goal in a sheet"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The map scrolls sideways, the panel stays"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "printed-documents",
+          "how": "One page for the noticeboard or the first day, done courses to tick by hand"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“What do I need before Machine learning?” is answered with the courses in order"
+        }
+      ],
+      "alternatives": [
+        "course-catalogues/courses-by-level",
+        "course-catalogues/courses-by-goal",
+        "course-catalogues/basket-with-clashes"
+      ],
+      "states": [
+        "default",
+        "nothing-chosen",
+        "open-now",
+        "one-is-enough",
+        "more-done"
       ]
     },
     {

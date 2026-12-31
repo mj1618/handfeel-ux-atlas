@@ -3,7 +3,7 @@
 
 Every big thing in the house with its age beside its usual lifespan, most worn first.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-and-plant-care.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Owners who plan spending, landlords, and handing a house to the next person.

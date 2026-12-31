@@ -3,7 +3,7 @@
 
 Lay a see-through protractor or ruler on the page, turn it, read it and draw along it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/exact-drawing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Learning to measure, marking a photo or plan, straight lines by hand on a whiteboard.

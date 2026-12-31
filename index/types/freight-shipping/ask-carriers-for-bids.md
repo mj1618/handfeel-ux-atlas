@@ -3,7 +3,7 @@
 
 Send one load to several carriers. Their prices arrive until a set time, and you accept one.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Loads that are too tall, heavy, urgent or unusual for a price list.

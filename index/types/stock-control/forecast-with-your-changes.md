@@ -3,7 +3,7 @@
 
 Months across with last year and the forecast; type over a month, say why, and see later who was closer.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and makers whose sales jump with promotions, big orders or seasons that last year does not show.

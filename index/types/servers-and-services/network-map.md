@@ -3,7 +3,7 @@
 
 Routers, switches and devices joined by their cables, site by site. A dead one shows all it cuts off.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: IT teams that look after offices, shops or depots with their own switches, Wi-Fi and tills.
@@ -87,3 +87,5 @@ The same tree standing up: each device is a row, moved in under what it hangs on
 - [Server page](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/server-page.md): One sentence says how the machine is, with the button that helps. Charts of its load follow.
 - [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md): Hear about real problems early, and about nothing else.
 - Alternative to [Host map: hundreds of machines as cells](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/map-of-many-machines.md): Every machine is a small cell, grouped by region or job and coloured by load. A hot group stands out.
+- Alternative to [Resource tree of an app with health](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/all-parts-of-one-app.md): One app opens into all it is made of, from address to disk. A red line leads to the part that is ill.
+- Alternative to [Rack diagram with slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/rack-with-slots.md): The cabinet from front and back, slot by slot. Drag a device in where it fits; power and weight are checked.

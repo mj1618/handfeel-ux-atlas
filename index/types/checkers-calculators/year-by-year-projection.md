@@ -3,7 +3,7 @@
 
 A chart and a table spread the sum over years; pick a year to read where you stand.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: Loans, savings, pensions, depreciation and pay-back time, above all when small extra payments add up.
@@ -90,7 +90,7 @@ Fields two by two. The chart is 220 px high with fewer years on its axis, and th
 - [Trial timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/trial-as-a-line.md) in Pricing and plan pickers: See the dates of the free days, the reminder and the first charge on one line.
 - Alternative to [Rent or buy: the break-even year](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/year-where-it-turns.md): Two costs run over the years. The answer is the year in which their lines cross.
 - Alternative to [Loan page with extra payments](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/loan-servicing-page.md) in Loans, card debt and credit scores: What is left, the next payment and the rate, with Pay extra and what it would change.
-- Alternative to [Minimum payment: years to clear](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/minimum-payment-payoff.md) in Loans, card debt and credit scores: Two lengths of time side by side: only the minimum, and the amount you choose.
+- Alternative to [Student loan and grant calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/money-for-my-studies.md): A year's cost above, your money below: yours to keep, to pay back later, and what is missing.
 
 ## Tested by agents, not by people
 

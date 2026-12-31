@@ -3,7 +3,7 @@
 
 The day it arrives, a bar with one cell per day, who has it now and what is already here.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Transfers of shares, funds or pensions that take weeks
@@ -78,3 +78,4 @@ One column: answer, bar, steps, holdings. The signature is a sheet from the bott
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md) in Progress and status trackers: Named stages in a line: done ones have a date, the next has an expected one.
 - [Delay notice with choices](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/it-is-late.md) in Progress and status trackers: The new date is on top, with the reason, and you choose to wait, move or cancel.
 - [Transfer from another provider: all or part](https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing/transfer-in-form.md): Find the old provider, give the account number, then move everything or tick what moves.
+- Alternative to [Mortgage application tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/mortgages/application-tracker.md) in Mortgages: how much, which deal, when to switch: What you must do now on top, then papers, valuation, decision and offer in one line with dates.

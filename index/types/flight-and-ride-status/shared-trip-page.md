@@ -3,7 +3,7 @@
 
 A link for the person who waits: when to leave home, where to meet, and a quick answer.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pick-ups at the airport or station, parents, hosts, hotels and offices.
@@ -87,3 +87,4 @@ Headline, plan and answers first, the map below. This page is opened on a phone 
 - [Ride in progress with safety button](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/ride-in-progress.md): Minutes and number plate over a live map, with call, message, share and safety below.
 - [Sharing and access](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md): Let the right people see or change something, and be sure nobody else can.
 - Alternative to [All stops with the train’s position](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/every-stop-with-live-position.md): Every stop on one line with planned and real time and platform. The train moves down the line.
+- Alternative to [Ship tracker with last ports](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status/ship-page-with-last-ports.md): Find a ship by name, see it on the sea map, when it arrives and where it was before.

@@ -76,3 +76,4 @@ Two columns of groups, names 44 px high. Press and press again instead of draggi
 
 - [Random name picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/classroom-tools/random-name-picker.md): One press shows one name in huge letters, and nobody comes twice before all had a turn.
 - [Classroom screen with several tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/classroom-tools/classroom-screen.md): Put task, timer, noise, names, groups or dice on one screen from a bar at the bottom.
+- Alternative to [Random group maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/groups-by-chance.md) in Classes, guest lists and helpers: Mix the guests into groups by number or size, with rules, or draw one name with a wheel or cards.

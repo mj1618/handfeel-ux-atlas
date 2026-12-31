@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move a guest to another room on the room chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2, h3, ul, ol { margin: 0; } [hidden] { display: none !important; } h1:focus { outline: 0; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 28px 32px 88px; } h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; text-wrap: balance; } .hd { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin-bottom: 20px; } .hd > div { flex: 1 1 320px; min-width: 0; } .hd p { color: var(--text-muted); }
+.chart { --n: 7; --lab: 148px; border-bottom: 1px solid var(--line); } .days, .row { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr); } .days ol { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding: 0; list-style: none; } .days li { padding: 4px 0 8px 8px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .days li b { display: block; color: var(--text); font-weight: var(--fw-medium); } .days li.now b { font-weight: var(--fw-strong); color: var(--accent); }
+.row { border-top: 1px solid var(--line); min-height: 48px; } .lab { display: flex; align-items: center; gap: 10px; min-width: 0; } .lab b { font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .lab small { font-size: var(--fs-13); line-height: 16px; color: var(--text-muted); }
+.track { position: relative; min-width: 0; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / var(--n))); } .row.over .track { background-color: var(--wash-accent); }
+.bar { position: absolute; top: 6px; bottom: 6px; left: calc(var(--a) * 100% / var(--n) + 5px); width: calc(var(--w) * 100% / var(--n) - 8px); display: flex; align-items: center; gap: 6px; padding: 0 10px; min-width: 0; border: 1px solid transparent; border-radius: var(--r-md); background: color-mix(in oklab, var(--text) 9%, var(--surface)); color: var(--text); font: var(--fw-medium) var(--fs-13)/18px var(--font-ui); text-align: left; cursor: pointer; } .bar > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; } .bar:hover { background: color-mix(in oklab, var(--text) 14%, var(--surface)); }
+.bar.cut-l { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -5px; padding-left: 14px; } .bar.later { background: var(--surface); border-color: var(--line-field); } .bar.is-on { background: var(--primary); color: var(--on-primary); cursor: grab; } .bar.old { background: none; border: 1px dashed var(--line-press); color: var(--text-muted); cursor: default; } .bar.has { padding-right: 62px; } .bar.new { background: color-mix(in oklab, var(--good) 16%, var(--surface)); border-color: color-mix(in oklab, var(--good) 50%, var(--surface)); }
+.slot { position: absolute; z-index: 2; top: 6px; bottom: 6px; left: calc(var(--a) * 100% / var(--n) + 5px); width: calc(var(--w) * 100% / var(--n) - 8px); display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; padding: 0 10px; border: 1.5px dashed var(--accent); border-radius: var(--r-md); background: var(--wash-accent); color: var(--text); font: var(--fw-medium) var(--fs-13)/18px var(--font-ui); text-align: left; cursor: pointer; white-space: nowrap; overflow: hidden; } .slot:hover, .row.over .slot { background: color-mix(in oklab, var(--accent) 22%, var(--surface)); } .slot em { font-style: normal; font-weight: 400; overflow: hidden; text-overflow: ellipsis; } .slot.swap { left: calc(var(--e) * 100% / var(--n) - 7px); width: auto; translate: -100% 0; top: 9px; bottom: 9px; border: 1px solid var(--line-press); background: var(--surface); } .slot.swap:hover, .row.over .slot.swap { border-color: var(--accent); background: var(--wash-accent); }
+.no .lab b { font-weight: 400; color: var(--text-muted); }
+.ghost { position: fixed; z-index: 50; pointer-events: none; padding: 8px 12px; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); font: var(--fw-medium) var(--fs-13)/18px var(--font-ui); box-shadow: var(--shadow); translate: 10px 8px; }
+.then { display: grid; gap: 8px; padding: 0; list-style: none; } .then li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; } .then .warn { color: var(--text); font-weight: var(--fw-medium); } .then .warn svg { color: var(--warn); } .then svg { color: var(--text-muted); } .q { display: grid; gap: 8px; } .q h3 { font-size: var(--fs-14); font-weight: var(--fw-medium); } .q .ui-segment { justify-self: start; }
+@media (max-width: 859px) { .wrap { padding: 20px 16px 88px; } .chart { --lab: 72px; } .lab { gap: 0; flex-direction: column; align-items: flex-start; justify-content: center; } .row { min-height: 56px; } .bar, .slot { padding: 0 8px; } .slot em { display: none; } .slot.swap { padding: 0 6px; } .bar.has { padding-right: 54px; } .q .ui-segment { justify-self: stretch; } .q .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="hd"><div><h1 id="h" tabindex="-1" aria-live="polite"></h1><p id="lead"></p></div><button class="ui-btn" type="button" id="other">Choose another guest</button></div>
+  <div class="chart" id="chart" role="group" aria-label="Rooms and nights"></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="mv" aria-labelledby="mv-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mv-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg">
+    <div class="q"><h3 id="q1">Why</h3><span class="ui-segment" role="group" aria-labelledby="q1" id="why"><button type="button" data-value="ask" aria-pressed="true" autofocus>Guest asked</button><button type="button" data-value="broken" aria-pressed="false">Room is broken</button><button type="button" data-value="need" aria-pressed="false">We need it</button></span></div>
+    <div class="q"><h3 id="q2">From</h3><span class="ui-segment" role="group" aria-labelledby="q2" id="from"><button type="button" data-value="0" aria-pressed="true">Tonight</button><button type="button" data-value="1" aria-pressed="false">Tomorrow</button></span></div>
+    <div class="q" id="price"></div>
+    <div class="ui-alert ui-alert--bad" id="stop" role="alert" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p id="stop-t"></p></div></div>
+    <div class="q" id="then-w"><h3>Then</h3><ul class="then" id="then"></ul></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="go"></button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), ic = ui.icon, D = ui.date, small = matchMedia('(max-width: 859px)');
+const RATE = { Double: 214, Twin: 214, Family: 268 }, many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, first = (g) => g.split(' ')[0] === 'The' ? g : g.split(' ')[0];
+/* Same rooms as on the housekeeping board. st: K checked, C clean, D dirty */
+const ROOMS = [[201, 'Double', 'D'], [202, 'Twin', 'K'], [203, 'Double', 'K'], [204, 'Double', 'C'], [206, 'Family', 'K'], [207, 'Double', 'C'], [210, 'Twin', 'K'], [301, 'Double', 'K'], [303, 'Double', 'D'], [306, 'Family', 'D'], [307, 'Double', 'K'], [309, 'Double', 'K']].map(([n, t, st]) => ({ n, t, st }));
+/* a: first night, b: day they leave. 0 is tonight, Monday 28 December */
+const make = () => [['Omar Haddad', 201, 0, 2], ['Lucy Brandt', 202, -2, 1], ['Kenji Mori', 202, 2, 5], ['Sofia Lindqvist', 203, 2, 5], ['Marcus Bell', 204, -1, 4], ['The Okonkwos', 206, -3, 2], ['Hannah Weiss', 207, -1, 3], ['Jean Moreau', 207, 4, 6], ['Tomas Novak', 210, 1, 4], ['Nadia Costa', 303, 0, 3], ['Ravi Menon', 303, 3, 6], ['The Petersens', 306, 3, 6], ['Ines Duarte', 307, -2, 1], ['Paul Achterberg', 307, 1, 6], ['Eleanor Whitcombe-Hayes', 309, 0, 3]].map(([g, room, a, b], id) => ({ id, g, room, a, b, rate: RATE[ROOMS.find((r) => r.n === room).t] }));
+let B, on, plan, fresh = [], past; const by = (id) => B.find((x) => x.id === id), room = (n) => ROOMS.find((r) => r.n === n);
+const dn = (i) => { const d = D.addDays(D.today(), i); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()}${d.getDate() === 1 || i < 0 ? '' : ''}`; }, dl = (i) => { const d = D.addDays(D.today(), i); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const hits = (n, a, b, not) => B.filter((x) => x.room === n && !not.includes(x.id) && x.a < b && x.b > a);
+/* What another room can do for this guest: free, an exchange of two guests, or nothing, with the reason */
+function offer(g, n) { const a = Math.max(0, g.a), c = hits(n, a, g.b, [g.id]); if (!c.length) return { k: 'move', n };
+  if (c.length === 1 && room(n).t === room(g.room).t && !hits(g.room, Math.max(0, c[0].a), c[0].b, [g.id, c[0].id]).length) return { k: 'swap', n, w: c[0] };
+  const x = c.sort((p, q) => p.a - q.a)[0]; return { k: 'no', n, why: x.a <= a ? `${x.g} has it until ${dn(x.b)}` : `Taken from ${dn(x.a)}` }; }
+function draw() {
+  const N = small.matches ? 4 : 7, s = small.matches ? 0 : -1, g = on != null ? by(on) : null, left = g && g.b - Math.max(0, g.a);
+  $('#h').textContent = g ? `Move ${g.g} out of ${g.room}` : 'Who moves to another room?'; $('#lead').textContent = g ? `${many(left, 'night')} ${g.a < 0 ? 'left' : 'booked'}, until ${dl(g.b)}. ${small.matches ? 'Press a room.' : 'Drag to another room, or press one.'}` : 'Press a guest. The rooms that fit light up.'; $('#other').hidden = !g;
+  $('#chart').style.setProperty('--n', N);
+  $('#chart').innerHTML = `<div class="days"><span></span><ol>${Array.from({ length: N }, (_, i) => `<li class="${i + s === 0 ? 'now' : ''}"><b>${i + s === 0 ? 'Tonight' : dn(i + s).split(' ')[0]}</b>${dn(i + s).split(' ')[1]}${dn(i + s).split(' ')[1] === '1' ? ' Jan' : ''}</li>`).join('')}</ol></div>` + ROOMS.map((r) => {
+    const o = g && r.n !== g.room ? offer(g, r.n) : null, a0 = g && Math.max(0, g.a) - s, diff = g ? RATE[r.t] - g.rate : 0;
+    const bars = B.filter((x) => x.room === r.n && x.b > s && x.a < s + N).map((x) => { const a = Math.max(x.a, s), b = Math.min(x.b, s + N), t = `<span>${x.g}</span>`, pos = `--a:${a - s};--w:${b - a}`, cls = `${x.a < s ? 'cut-l' : ''} ${x.a >= 0 ? 'later' : ''} ${x.id === on ? 'is-on' : ''} ${fresh.includes(x.id) ? 'new' : ''} ${o?.k === 'swap' && o.w.id === x.id ? 'has' : ''}`;
+      return x.old ? `<span class="bar old ${x.a < s ? 'cut-l' : ''}" style="${pos}" title="${x.g}, now in ${x.old}"><span>Now in ${x.old}</span></span>` : `<button class="bar ${cls}" type="button" data-id="${x.id}" aria-pressed="${x.id === on}" style="${pos}" aria-label="${x.g}, room ${r.n}, ${x.a < 0 ? 'staying' : `from ${dl(x.a)}`} until ${dl(x.b)}">${t}</button>`; }).join('');
+    const slot = !o || o.k === 'no' ? '' : `<button class="slot ${o.k === 'swap' ? 'swap' : ''}" type="button" data-to="${r.n}" style="--a:${a0};--w:${Math.min(left, N - a0)};--e:${o.w ? Math.min(o.w.b - s, N) : 0}" aria-label="${o.k === 'swap' ? `Swap with ${o.w.g} in ${r.n}` : `Move to ${r.n}, free, ${r.t}`}${diff ? `, ${ui.money(Math.abs(diff)).replace('.00', '')} ${diff > 0 ? 'more' : 'less'} a night` : ', same price'}"><span class="ui-truncate">${o.k === 'swap' ? 'Swap' : 'Move here'}</span>${o.k === 'swap' ? '' : `<em>${diff ? `${ui.money(diff).replace('.00', '')} more a night` : 'Same price'}</em>`}</button>`;
+    const sub = o?.k === 'no' ? 'Taken' : o?.k === 'move' && r.st === 'D' ? 'Not clean' : r.t;
+    return `<div class="row ${o?.k === 'no' ? 'no' : ''}" data-r="${r.n}"><div class="lab"><b>${r.n}</b><small>${sub}</small></div><div class="track">${bars}${slot}</div></div>`; }).join('');
+}
+const pick = (id, focus = true) => { on = id; fresh = []; draw(); if (id != null && focus) $(`[data-id="${id}"]`)?.focus({ preventScroll: true }); };
+/* ---- the question before it is done ---- */
+function ask(n, opener) { const o = offer(by(on), n); if (o.k === 'no') return ui.toast(`${n} does not fit: ${o.why}`); plan = { ...o, why: 'ask', from: 0, keep: false }; set('#why', 'ask'); set('#from', '0'); $('#from').closest('.q').hidden = o.k === 'swap' || by(on).a >= 0 || by(on).b < 2; fill(); ui.open('mv', opener); }
+const set = (s, v) => $(s).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v));
+function fill() { const g = by(on), r = room(plan.n), old = g.room, nights = g.b - Math.max(plan.from, g.a), d = RATE[r.t] - g.rate, w = plan.w, bad = plan.why === 'broken', G = first(g.g);
+  $('#mv-t').textContent = w ? `Swap ${g.g} and ${w.g}?` : `${g.g} from ${old} to ${r.n}`;
+  $('#price').innerHTML = w || !d ? `<h3>Price</h3><p>${d && w ? 'Both keep the price they booked.' : `Stays ${ui.money(g.rate).replace('.00', '')} a night.`}</p>` : `<h3 id="q3">Price</h3><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="q3"><label class="ui-choice"><input class="ui-radio" type="radio" name="p" value="keep" ${plan.keep ? 'checked' : ''}><span class="ui-choice__text"><span>Keep ${ui.money(g.rate).replace('.00', '')} a night</span><span class="ui-small ui-muted">The hotel pays the difference</span></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="p" value="new" ${plan.keep ? '' : 'checked'}><span class="ui-choice__text"><span>Charge ${ui.money(RATE[r.t]).replace('.00', '')} a night</span><span class="ui-small ui-muted">${ui.money(d * nights).replace('.00', '')} more for ${many(nights, 'night')}</span></span></label></div>`;
+  const stop = w && bad; $('#stop').hidden = !stop; $('#stop-t').textContent = stop ? `${w.g} would get the broken room. Choose a free room instead.` : ''; $('#then-w').hidden = stop; $('#go').disabled = stop;
+  const when = plan.from ? 'tomorrow at 11 am' : 'at 1 pm', L = [['key', w ? `New keys for ${old} and ${r.n}. The old ones stop at 1 pm.` : `New key for ${r.n}. The one for ${old} stops ${when}.`]];
+  if (r.st === 'D' && !w) L.push(['alert', `${r.n} is not clean yet. It goes to the top of the cleaning list, ready about 2 pm.`, 1]);
+  L.push(bad ? ['alert', `${old} goes out of order, and repairs get a message.`] : ['sparkle', w ? `${[w.a < 0 && r.n, g.a < 0 && old].filter(Boolean).join(' and ') || 'Neither room'} ${w.a < 0 && g.a < 0 ? 'go' : 'goes'} on the cleaning list.` : `${old} goes on the cleaning list${plan.from ? ' tomorrow' : ''}.`]);
+  L.push(['receipt', `Bill, breakfast and wake-up calls move along.`], ['chat', w ? 'Both guests get a message with the new number.' : `${G} gets a message with the new number.`]);
+  $('#then').innerHTML = L.map(([i, t, x]) => `<li class="${x ? 'warn' : ''}">${ic(i)}<span>${t}</span></li>`).join(''); $('#go').textContent = w ? `Swap ${old} and ${r.n}` : `Move to ${r.n}`; }
+$('#why').addEventListener('ui:change', (e) => { plan.why = e.detail.value; plan.keep = plan.why !== 'ask'; fill(); }); $('#from').addEventListener('ui:change', (e) => { plan.from = +e.detail.value; fill(); }); $('#price').addEventListener('change', (e) => { plan.keep = e.target.value === 'keep'; });
+function change() { past = JSON.stringify(B); const g = by(on), r = room(plan.n), old = g.room; const shift = (x, to, from) => { if (x.a < from) { B.push({ ...x, id: B.length + 40, b: from, old: to }); x.a = from; } x.room = to; };
+  if (plan.w) { const w = by(plan.w.id); shift(w, old, 0); shift(g, r.n, 0); fresh = [g.id, w.id]; } else { shift(g, r.n, plan.from); if (!plan.keep) g.rate = RATE[r.t]; fresh = [g.id]; }
+  const t = plan.w ? `${g.g} is in ${r.n}, ${plan.w.g} in ${old}` : `${g.g} moves to ${r.n}${plan.from ? ' tomorrow' : ''}`; on = null; draw(); $('#h').textContent = t; $('#lead').textContent = 'Keys, cleaning and bill are set. Press a guest to move somebody else.';
+  ui.toast(t, { action: 'Undo', ms: 10000, onAction() { B = JSON.parse(past); fresh = []; pick(g.id); } }); setTimeout(() => $(`[data-id="${g.id}"]`)?.focus({ preventScroll: true }), 60); }
+$('#go').onclick = () => { ui.close('mv', 'go'); change(); ui.settle($('#chart')); };
+$('#other').onclick = () => { pick(null); $('#h').focus({ preventScroll: true }); };
+let skip; $('#chart').addEventListener('click', (e) => { if (skip) return; const t = e.target.closest('[data-to]'), b = e.target.closest('[data-id]'); if (t) ask(+t.dataset.to, t); else if (b) pick(+b.dataset.id === on ? null : +b.dataset.id); });
+$('#chart').addEventListener('keydown', (e) => { if (!['ArrowDown', 'ArrowUp'].includes(e.key) || on == null) return; const l = [...$('#chart').querySelectorAll('.slot')], i = l.indexOf(document.activeElement); e.preventDefault(); l[i < 0 ? 0 : (i + (e.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length]?.focus(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#mv').open && on != null && !drag) { const id = on; pick(null); $(`[data-id="${id}"]`)?.focus(); } });
+/* ---- dragging, with a mouse. A finger scrolls, and presses instead ---- */
+let drag; const row = (e) => document.elementFromPoint(e.clientX, e.clientY)?.closest('.row');
+$('#chart').addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-id]'); if (b && e.pointerType === 'mouse' && !e.button) drag = { id: +b.dataset.id, x: e.clientX, y: e.clientY }; });
+addEventListener('pointermove', (e) => { if (!drag) return; if (!drag.el) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return; if (on !== drag.id) pick(drag.id, false); drag.el = document.createElement('div'); drag.el.className = 'ghost'; drag.el.textContent = by(on).g; document.body.append(drag.el); }
+  drag.el.style.left = `${e.clientX}px`; drag.el.style.top = `${e.clientY}px`; const r = row(e), n = r && +r.dataset.r, o = n && n !== by(on).room ? offer(by(on), n) : null; $('.row.over')?.classList.remove('over'); if (o && o.k !== 'no') r.classList.add('over'); drag.el.textContent = !o ? by(on).g : o.k === 'no' ? `${n}: ${o.why}` : o.k === 'swap' ? `Swap with ${o.w.g}` : `Move to ${n}`; });
+addEventListener('pointerup', (e) => { if (!drag) return; const d = drag; drag = null; if (!d.el) return; d.el.remove(); skip = true; setTimeout(() => { skip = false; }, 30); const r = row(e); $('.row.over')?.classList.remove('over'); if (r && +r.dataset.r !== by(on).room) ask(+r.dataset.r, $(`[data-to="${r.dataset.r}"]`)); });
+addEventListener('pointercancel', () => { drag?.el?.remove(); drag = null; });
+small.addEventListener('change', draw);
+document.addEventListener('ui:state', () => { B = make(); fresh = []; const s = ui.state; on = s === 'nobody-chosen' ? null : 6; draw(); if (['default', 'nobody-chosen'].includes(s)) return; queueMicrotask(() => { if (s === 'moved') { plan = { k: 'move', n: 301, from: 0 }; return change(); } ask({ 'ask-first': 301, 'costs-more': 306, 'swap-two-guests': 204, 'broken-room-swap': 204 }[s]); if (s === 'broken-room-swap') { plan.why = 'broken'; set('#why', 'broken'); fill(); } }); });
+</script>
+</body>
+</html>

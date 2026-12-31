@@ -3,7 +3,7 @@
 
 Purchases without points are listed to claim, with the receipt number or a photo for the rest.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Programs where people also buy at a till, with partners or as a guest, so some purchases miss.
@@ -79,3 +79,4 @@ The claim with its button stays at the bottom edge. The photo opens the camera.
 
 - [Points history with expiry dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-history.md): Every point earned, used or ended with its reason, and on top what ends next.
 - [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md): Reach the right person and know when they will answer.
+- Alternative to [Photograph a receipt for points](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/photograph-a-receipt.md): Photograph a receipt from any shop. The things that earn points are found on it.

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home battery in a power cut</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; }
+main { max-width: 1080px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 28px; } main > * { min-width: 0; }
+.cut { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-weight: var(--fw-medium); } .cut .ui-icon { color: var(--bad); } .cut.is-ok .ui-icon { color: var(--good); } .cut span:last-child { font-weight: var(--fw-regular); color: var(--text-muted); }
+.big h1 { font-size: 44px; line-height: 52px; letter-spacing: -.02em; text-wrap: balance; } .big p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); } .big { display: grid; gap: 4px; }
+/* the battery as a line of time: full part, then the gap until the sun is back */
+.time { display: grid; gap: 6px; } .track { position: relative; height: 48px; border-radius: var(--r-md); background: var(--surface-2); overflow: hidden; } .fill { position: absolute; inset: 0 auto 0 0; background: var(--c6); transition: width var(--dur-3) var(--ease-out); } .gap { position: absolute; inset-block: 0; background: repeating-linear-gradient(135deg, var(--surface) 0 6px, color-mix(in oklab, var(--bad) 40%, var(--surface)) 6px 9px); transition: left var(--dur-3) var(--ease-out), width var(--dur-3) var(--ease-out); } .sun { position: absolute; inset: 0 0 0 auto; background: color-mix(in oklab, var(--c4) 45%, var(--surface)); }
+.marks { position: relative; height: 20px; font-size: var(--fs-13); color: var(--text-muted); } .marks span { position: absolute; transform: translateX(-50%); white-space: nowrap; } .marks span:first-child { transform: none; } .marks span:last-child { transform: translateX(-100%); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: var(--fs-13); } .legend li { display: flex; gap: 8px; align-items: center; } .legend i { width: 14px; height: 14px; border-radius: 3px; }
+.h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .h > div { flex: 1 1 260px; } .h h2 { font-size: var(--fs-20); line-height: 28px; }
+.d { display: grid; grid-template-columns: 28px minmax(0, 1fr) 80px 170px 44px; gap: 12px; align-items: center; min-height: 56px; border-top: 1px solid var(--line); cursor: pointer; } .d > .ui-icon { color: var(--text-muted); } .d b { font-weight: var(--fw-medium); } .d .kw { text-align: right; color: var(--text-muted); } .d .win { font-weight: var(--fw-strong); text-align: right; } .d .win small { font-weight: var(--fw-regular); color: var(--text-muted); font-size: inherit; } .d.is-off b { color: var(--text-muted); }
+.d .ui-switch { justify-self: end; } .none { display: flex; gap: 10px; color: var(--text-muted); border-top: 1px solid var(--line); padding-top: 16px; } .none .ui-icon { flex: none; }
+@media (max-width: 640px) { main { padding: 16px 16px 32px; gap: 20px; } .big h1 { font-size: 32px; line-height: 38px; } .d { grid-template-columns: 24px minmax(0, 1fr) 44px; gap: 0 12px; padding: 8px 0; } .d > .ui-icon { grid-row: 1 / span 2; } .d .kw { display: none; } .d .win { grid-column: 2; grid-row: 2; text-align: left; font-size: var(--fs-13); font-weight: var(--fw-medium); } .d .ui-switch { grid-column: 3; grid-row: 1 / span 2; } .d .win:empty { display: none; } .d:has(.win:empty) b { grid-row: 1 / span 2; } .h .ui-btn { width: 100%; } .marks .is-mid { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="cut" id="cut"></p>
+  <div class="big" role="status"><h1 id="big"></h1><p id="sub"></p></div>
+  <section class="time" id="time" aria-label="Battery until the morning"><div class="track" id="track" role="img"><span class="fill" id="fill"></span><span class="gap" id="gap"></span><span class="sun" id="sun"></span></div><div class="marks" id="marks" aria-hidden="true"></div><ul class="legend" id="legend"></ul></section>
+  <section class="ui-stack" aria-labelledby="oh"><div class="h"><div><h2 id="oh">What is on</h2><p class="ui-small ui-muted" id="os"></p></div><button class="ui-btn ui-btn--primary" id="auto">Make it last until morning</button></div><ul id="list"></ul>
+    <p class="none"><i data-ui-icon="plug"></i><span>Without power until the grid is back: electric car, oven, hot water. They are not on the battery.</span></p></section>
+</main>
+<script>
+// The same invented house as the other options: 6.6 kW of panels and a 10 kWh battery. The storm cut the power at 6:40 pm, it is now 7:20 pm.
+const $ = id => document.getElementById(id), S0 = ui.state, CAP = 10, FLOOR = 1, NOW = 19 + 1 / 3, SUN = 31, END = 33;
+const D = [{ id: 'ac', n: 'Heating and cooling', i: 'sun', kw: .9, on: 1 }, { id: 'pool', n: 'Pool pump', i: 'refresh', kw: .5, on: 1 }, { id: 'tv', n: 'Computers and TV', i: 'laptop', kw: .19, on: 1 }, { id: 'light', n: 'Lights', i: 'bulb', kw: .14, on: 1 }, { id: 'fridge', n: 'Fridge and freezer', i: 'box', kw: .1, on: 1, must: 1 }, { id: 'net', n: 'Internet', i: 'globe', kw: .04, on: 1, must: 1 }];
+const REST = .15; let soc = .72, made = 0, back = false;
+const use = (without) => REST + D.reduce((s, d) => s + (d.on && d !== without ? d.kw : 0), 0), left = (kw) => kw - made <= 0 ? Infinity : Math.max(0, (soc * CAP - FLOOR) / (kw - made));
+const dur = h => { const m = Math.max(0, Math.round(h * 6) * 10), k = Math.floor(m / 60); return `${k ? `${k} h` : ''}${k && m % 60 ? ' ' : ''}${m % 60 || !k ? `${m % 60} min` : ''}`; };
+const clock = t => { const m = Math.round((t % 24) * 6) * 10 % 1440, h = Math.floor(m / 60); return m === 0 ? 'midnight' : m === 720 ? 'noon' : `${(h + 11) % 12 + 1}${m % 60 ? ':' + String(m % 60).padStart(2, '0') : ''} ${h < 12 ? 'am' : 'pm'}`; };
+const order = [...D].sort((a, b) => b.kw - a.kw);
+$('list').innerHTML = order.map(d => `<li><label class="d" data-d="${d.id}">${ui.icon(d.i)}<b>${d.n}${d.must ? ' <span class="ui-badge">Stays on</span>' : ''}</b><span class="kw ui-num"></span><span class="win ui-num"></span><input class="ui-switch" type="checkbox" role="switch" aria-label="${d.n}"></label></li>`).join('');
+function draw() {
+  const kw = use(), h = left(kw), stop = NOW + h, safe = stop >= SUN, span = END - NOW, pc = t => Math.min(100, Math.max(0, (t - NOW) / span * 100));
+  $('cut').className = `cut${back ? ' is-ok' : ''}`; $('cut').innerHTML = back ? `${ui.icon('check-circle')}<span>The grid is back</span><span>Out for 40 minutes, 6:40 to 7:20 pm</span>` : `${ui.icon('plug')}<span>No power from the grid since 6:40 pm</span><span>Nobody has said when it comes back</span>`;
+  $('big').textContent = back ? 'Everything has power again' : h === Infinity ? 'The sun is enough for now' : h < .08 ? 'The battery is empty' : safe ? 'Lasts until the sun is back' : `Lasts until ${clock(stop)}`;
+  $('sub').textContent = back ? `The battery is at ${Math.round(soc * 100)}% and fills up again, ready for the next time.` : h === Infinity ? `Your panels make ${made.toFixed(1)} kW, your home uses ${kw.toFixed(1)} kW. The rest fills the battery.` : h < .08 ? 'It starts again by itself when the sun or the grid is back.' : safe ? `${dur(h)} at what you use now, and the first sun comes about 7 am.` : `${dur(h)} at what you use now. That is ${dur(SUN - stop)} short of the first sun, about 7 am.`;
+  const line = !back && h !== Infinity; $('time').hidden = !line; $('fill').style.width = `${pc(Math.min(stop, SUN))}%`; $('gap').style.left = `${pc(stop)}%`; $('gap').style.width = `${safe ? 0 : pc(SUN) - pc(stop)}%`; $('sun').style.left = `${pc(SUN)}%`; $('track').setAttribute('aria-label', safe ? 'The battery lasts from now until the sun is back at 7 am' : `Battery until ${clock(stop)}, then no power until 7 am`);
+  $('marks').innerHTML = `<span style="left:0">Now, ${Math.round(soc * 100)}%</span>${[24, 27].map(t => `<span class="${t === 27 ? 'is-mid' : ''}" style="left:${pc(t)}%">${clock(t)}</span>`).join('')}<span style="left:100%">7 am, sun</span>`;
+  $('legend').innerHTML = `<li><i style="background:var(--c6)"></i>Battery</li>${safe ? '' : '<li><i style="background:repeating-linear-gradient(135deg,var(--surface) 0 3px,color-mix(in oklab,var(--bad) 40%,var(--surface)) 3px 5px)"></i>No power at all</li>'}<li><i style="background:color-mix(in oklab,var(--c4) 45%,var(--surface))"></i>Sun fills it again</li>`;
+  $('os').textContent = `${kw.toFixed(1)} kW now, with ${REST} kW that nobody measures`; $('auto').hidden = back || safe || h === Infinity || h < .08;
+  D.forEach(d => { const el = document.querySelector(`[data-d="${d.id}"]`); el.classList.toggle('is-off', !d.on); el.querySelector('input').checked = !!d.on; el.querySelector('.kw').textContent = d.on ? `${d.kw} kW` : '0 kW';
+    const was = d.on; let w = ''; if (line && h >= .08) { if (was) { const x = left(use(d)) - h; w = x < 1 / 12 ? '<small>Hardly anything</small>' : `+${dur(x)} <small>if off</small>`; } else { d.on = 1; const x = h - left(use()); d.on = 0; w = `<small>−${dur(x)} if on</small>`; } } el.querySelector('.win').innerHTML = w; });
+}
+$('list').onchange = e => { const d = D.find(x => x.id === e.target.closest('.d').dataset.d); d.on = e.target.checked ? 1 : 0; draw(); if (!d.on && d.must) ui.toast(`${d.n} is off. ${d.id === 'fridge' ? 'Keep its door shut.' : 'This app stops when your phone has no other network.'}`, { action: 'Switch it on', onAction() { d.on = 1; draw(); } }); };
+/* biggest first, never what must stay on, and only as many as it takes */
+$('auto').onclick = () => { const was = D.map(d => d.on), off = []; for (const d of order) { if (NOW + left(use()) >= SUN) break; if (d.on && !d.must) { d.on = 0; off.push(d.n); } } draw(); const ok = NOW + left(use()) >= SUN; $('list').querySelector('input').focus({ preventScroll: true }); ui.toast(ok ? `Switched off: ${off.join(', ')}` : 'Everything that may go off is off. It is still not enough for the whole night', { action: 'Undo', ms: 10000, onAction() { D.forEach((d, i) => { d.on = was[i]; }); draw(); } }); };
+if (S0 === 'lasts-until-morning') D.forEach(d => { if (['ac', 'pool', 'tv'].includes(d.id)) d.on = 0; }); if (S0 === 'nearly-empty') { soc = .16; } if (S0 === 'sunny') { made = 3.1; soc = .84; $('cut').dataset.x = 1; } if (S0 === 'empty') { soc = .1; D.forEach(d => { d.on = 0; }); } if (S0 === 'grid-back') { back = true; soc = .7; }
+draw();
+if (S0 === 'sunny') { const s = $('cut'); s.firstElementChild.nextElementSibling.textContent = 'No power from the grid since 9:10 am'; }
+</script>
+</body>
+</html>

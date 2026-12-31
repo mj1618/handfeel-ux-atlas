@@ -3,7 +3,7 @@
 
 Counts your hits in a row, shows what they multiply, and a bar for how long you have.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Fighting, music and trick games, and any game where doing well without a pause should pay more.
@@ -81,4 +81,5 @@ The counter stands on the left below the score with its bar over the full width.
 
 - [Score display](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/score-display.md): One large number that runs up as you collect, with your best score under it.
 - [Streak counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/streak-counter.md) in Badges, ranks and streaks: Days in a row as one big number, the last seven days as dots, and today's button.
+- Alternative to [Practice room with numbers shown](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/practice-room.md) in Game screens: Nothing counts here. Choose what the dummy does, try a move and see your keys, the damage and what went wrong.
 - Alternative to [Damage numbers](https://mj1618.github.io/handfeel-ux-atlas/index/types/in-game-alerts/damage-numbers.md) in Hits, damage and news during a game: The amount jumps off the target at each hit, or adds up to one number above it.

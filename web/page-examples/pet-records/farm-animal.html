@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm animal record</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+body { background: var(--surface); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 24px 32px 80px; } .find { display: flex; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 22px; } .find .ui-control { width: 220px; }
+.top { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; } .tag { width: 92px; flex: none; } .tag text { font: 700 25px var(--font-ui); text-anchor: middle; fill: oklch(.25 .02 80); } .top > div { flex: 1 1 260px; min-width: 0; } h1 { font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; outline: 0; } .top p { margin-top: 4px; font-size: 16px; line-height: 1.45; color: var(--text-muted); } .top > .acts { display: flex; flex: none; flex-wrap: wrap; gap: 8px; }
+.hold { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 22px 0 6px; padding: 16px 22px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--warn) 13%, var(--surface)); } .hold div { min-width: 0; } .hold b { display: block; font-size: 20px; letter-spacing: -.01em; line-height: 1.3; } .hold span { font-size: 15px; line-height: 1.45; } .hold.is-free { background: none; padding: 14px 0; border-block: 1px solid var(--line); border-radius: 0; } .hold.is-free b { font-size: 17px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 34px 56px; margin-top: 26px; align-items: start; } .cols > div { display: grid; gap: 34px; min-width: 0; } h2 { font-size: 18px; font-weight: 600; letter-spacing: -.01em; } .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .hd span { font-size: 14px; color: var(--text-muted); }
+.l li { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 2px 18px; padding: 11px 0; border-bottom: 1px solid var(--line); } .l time { color: var(--text-muted); font-size: 15px; } .l b { font-weight: 600; } .l small { display: block; font-size: 14px; line-height: 1.45; color: var(--text-muted); }
+.fam { display: grid; gap: 4px; margin-top: 8px; } .fam button, .fam .x { display: grid; grid-template-columns: 76px 60px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; min-height: 44px; padding: 4px 8px; margin-inline: -8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; } .fam button { cursor: pointer; } .fam button:hover { background: var(--wash-1); } .fam small { font-size: 14px; color: var(--text-muted); } .num { display: inline-block; text-align: center; font-weight: 700; padding: 2px 6px; border-radius: 5px; background: oklch(.88 .15 95); color: oklch(.25 .02 80); font-variant-numeric: tabular-nums; } .note { font-size: 13px; color: var(--text-muted); margin-top: 34px; } .big { font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+@media (max-width: 860px) { .wrap { padding: 16px 16px 60px; } .cols { grid-template-columns: minmax(0, 1fr); } .find .ui-control { flex: 1; width: auto; } .top > .acts { flex: 1 1 100%; } .acts .ui-btn { flex: 1; } h1 { font-size: 24px; } .tag { width: 72px; } } @media (max-width: 560px) { .top { flex-wrap: wrap; } .top > div:not(.acts) { flex-basis: 180px; } .hold { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; } .l li { grid-template-columns: 84px minmax(0, 1fr); gap: 2px 12px; } }
+
+.big { margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<main class="wrap"><form class="find" id="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" inputmode="numeric" autocomplete="off" aria-label="Tag number" placeholder="Tag number" data-ui-key="/"></div><span class="ui-muted ui-small" id="msg" role="status"></span></form><div id="app"></div><p class="note">Example data. The days until milk and meat may be sold stand on the packet of the medicine, and on your vet’s label.</p></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="dlg" aria-labelledby="dt" data-ui-strict><button class="ui-sheet__grip" type="button"></button><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-fields" id="db"></div><p id="calc" aria-live="polite" style="margin-top:16px;line-height:1.5"></p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ok"></button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date, S = ui.state, TODAY = D.today(), T0 = D.iso(TODAY), d8 = (s) => D.fromIso(s), day = (s) => { const d = d8(s); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`; }, dm = (s) => { const d = d8(s); return `${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; }, plus = (s, n) => D.iso(D.addDays(d8(s), n)), gap = (a, b) => Math.round((d8(b) - d8(a)) / 864e5);
+const age = (s) => { const b = d8(s), m = (TODAY.getFullYear() - b.getFullYear()) * 12 + TODAY.getMonth() - b.getMonth() - (TODAY.getDate() < b.getDate() ? 1 : 0); return m < 24 ? `${m} months` : `${Math.floor(m / 12)} years`; };
+/* invented medicines: days for milk, days for meat */
+const MED = { 'Mastifen injection': [4, 21], 'Hoof spray': [0, 0], 'Worm drench': [2, 14] };
+const A = {
+  1182: { name: 'Clover', kind: 'cow', breed: 'Jersey cross', born: '2021-09-02', at: 'River paddock', dam: 734, sire: ['Bull 52', 'Jersey, from Tollgate Farm'], young: [1391, 1466], w: [['2024-06-10', 398], ['2025-01-15', 431], ['2025-06-12', 446], ['2026-01-20', 452], ['2026-06-18', 467], ['2026-12-02', 461]],
+    health: [['2026-12-27', 'Mastifen injection', 'Udder infection, back left. Third and last dose. Given by Tom Achterberg.', 4, 21], ['2026-12-25', 'Hoof trimmed', 'No medicine.'], ['2026-06-18', 'Worm drench', 'With the whole herd.', 2, 14], ['2025-11-03', 'Vet: healthy after calving', 'Dr Hana Whitlock.']], moves: [['2026-12-01', 'River paddock', 'from Hill paddock, with 24 others'], ['2026-06-20', 'Hill paddock', 'from the winter barn'], ['2023-03-14', 'Winter barn', 'came from Tollgate Farm, paper TG-2207']] },
+  1391: { name: '', kind: 'heifer', breed: 'Jersey cross', born: '2024-10-11', at: 'Hill paddock', dam: 1182, sire: ['Bull 60', 'Angus'], young: [], w: [['2024-10-11', 31], ['2025-04-02', 142], ['2025-10-20', 238], ['2026-04-14', 301], ['2026-12-02', 362]], health: [['2026-06-18', 'Worm drench', 'With the whole herd.', 2, 14]], moves: [['2026-06-20', 'Hill paddock', 'from the calf shed']] },
+  1466: { name: '', kind: 'calf', breed: 'Jersey cross', born: '2025-10-30', at: 'River paddock', dam: 1182, sire: ['Bull 60', 'Angus'], young: [], w: [['2025-10-30', 29], ['2026-04-14', 128], ['2026-12-02', 224]], health: [['2025-11-08', 'Second ear tag put in', 'No medicine.']], moves: [['2025-10-30', 'River paddock', 'born here']] },
+  734: { name: 'Daisy', kind: 'cow', breed: 'Jersey', born: '2016-08-19', at: '', gone: 'Sold on 2 May 2025 to Tollgate Farm', dam: null, sire: ['Bull 31', 'Jersey'], young: [1182], w: [['2024-06-10', 455], ['2025-04-20', 449]], health: [['2025-04-20', 'Vet: fit to travel', 'Dr Hana Whitlock.']], moves: [['2025-05-02', 'Left the farm', 'to Tollgate Farm, paper HF-1108']] } };
+let id = S === 'young-animal' ? 1466 : S === 'gone' ? 734 : 1182; if (S === 'free-to-sell') A[1182].health.shift();
+const tag = (n) => String(n).padStart(4, '0'), hold = (a) => { const m = (i) => a.health.filter((h) => h[i]).map((h) => ({ d: plus(h[0], h[i]), by: h[1], on: h[0] })).filter((x) => x.d > T0).sort((x, y) => x.d.localeCompare(y.d)).pop(); return { milk: m(3), meat: m(4) }; }, mum = (a) => a.kind === 'cow';
+function draw(focus) {
+  const a = A[id], h = hold(a), last = a.w.at(-1), prev = a.w.at(-2), diff = prev ? last[1] - prev[1] : 0, perDay = prev ? diff / gap(prev[0], last[0]) * 1000 : 0, gone = !!a.gone;
+  const link = (n, r) => { const x = A[n]; return `<li><button data-go="${n}"><small>${r}</small><span class="num">${tag(n)}</span><span>${x.name || x.kind[0].toUpperCase() + x.kind.slice(1)}<small>${x.name ? '' : `, ${age(x.born)}`}</small></span></button></li>`; };
+  const line = (x, what) => x ? `<div><b>${what} not before ${dm(x.d)}</b><span>${gap(T0, x.d)} more ${gap(T0, x.d) === 1 ? 'day' : 'days'}, because of ${x.by} on ${day(x.on)}</span></div>` : `<div><b>${what} may be sold</b><span>No medicine is in the way</span></div>`;
+  $('app').innerHTML = `<header class="top"><svg class="tag" viewBox="0 0 92 84" role="img" aria-label="Ear tag ${tag(id)}"><path d="M36 4h20v14l24 12q6 3 6 10v32q0 8-8 8H14q-8 0-8-8V40q0-7 6-10l24-12z" fill="oklch(.88 .15 95)" stroke="oklch(.7 .13 90)" stroke-width="1.5"/><circle cx="46" cy="14" r="4.5" fill="oklch(.6 .1 90)"/><text x="46" y="63">${tag(id)}</text></svg><div><h1 id="h" tabindex="-1">${a.name ? `${a.name}, ${tag(id)}` : `${a.kind[0].toUpperCase() + a.kind.slice(1)} ${tag(id)}`}</h1><p>${a.breed} ${a.kind}, ${gone ? `born ${day(a.born)}` : `${age(a.born)}`}. ${gone ? a.gone : `In ${a.at}`}</p></div>${gone ? '' : '<div class="acts"><button class="ui-btn" data-do="weigh">Weigh</button><button class="ui-btn" data-do="treat">Treat</button><button class="ui-btn" data-do="move">Move</button><button class="ui-btn" data-do="sell">Sell</button></div>'}</header>
+  ${gone ? '' : `<section class="hold ${h.milk || h.meat ? '' : 'is-free'}" aria-label="May it be sold?">${mum(a) ? line(h.milk, 'Milk') : ''}${line(h.meat, 'Meat')}</section>`}
+  <div class="cols"><div><section><div class="hd"><h2>Weight</h2><span>${prev ? `${diff < 0 ? 'Lost' : 'Gained'} ${Math.abs(diff)} kg since ${day(prev[0])}${diff > 0 && !mum(a) ? `, ${Math.round(perDay / 10) * 10} g a day` : ''}` : ''}</span></div><p class="big" style="margin-top:12px">${last[1]} kg <span class="ui-small ui-muted" style="font-weight:400;letter-spacing:0">${day(last[0])}</span></p><figure class="ui-chart" id="ch"><figcaption class="ui-sr">Weight in kilograms</figcaption></figure></section>
+  <section><div class="hd"><h2>Health and medicine</h2></div><ul class="l">${a.health.map((x) => `<li><time>${day(x[0])}</time><div><b>${x[1]}</b><small>${esc(x[2])}${x[4] ? ` Milk ${x[3]} days, meat ${x[4]} days.` : ''}</small></div></li>`).join('')}</ul></section></div>
+  <div><section><div class="hd"><h2>Family</h2></div><ul class="fam">${a.dam ? link(a.dam, 'Mother') : '<li><span class="x"><small>Mother</small><small style="grid-column:2/-1">Not known</small></span></li>'}<li><span class="x"><small>Father</small><span style="grid-column:2/-1">${a.sire[0]} <small>${a.sire[1]}</small></span></span></li>${a.young.map((n) => link(n, 'Young')).join('')}</ul></section>
+  <section><div class="hd"><h2>Where it was</h2></div><ul class="l">${a.moves.map((x) => `<li><time>${day(x[0])}</time><div><b>${x[1]}</b><small>${esc(x[2])}</small></div></li>`).join('')}</ul></section></div></div>`;
+  ui.chart($('ch'), { type: 'line', zero: false, height: 180, labels: a.w.map((x) => { const d = d8(x[0]); return `${D.MONTHS[d.getMonth()].slice(0, 3)} ${String(d.getFullYear()).slice(2)}`; }), series: [{ name: 'Weight', values: a.w.map((x) => x[1]) }] }); if (focus) document.querySelector(focus)?.focus();
+}
+const go = (n) => { id = n; draw('#h'); scrollTo(0, 0); };
+$('find').onsubmit = (e) => { e.preventDefault(); const v = +$('q').value.trim(); if (A[v]) { $('msg').textContent = ''; $('q').value = ''; go(v); } else $('msg').textContent = $('q').value.trim() ? `No animal with tag ${$('q').value.trim()}. Try 1391.` : 'Type the number on the ear tag'; };
+let act; const field = (l, x, half = '') => `<div class="ui-field ${half}"><label class="ui-label" for="${x.id}">${l}</label>${x.h}</div>`, inp = (i, a = '') => ({ id: i, h: `<input class="ui-input" id="${i}" ${a}>` }), sel = (i, o) => ({ id: i, h: `<span class="ui-select"><select id="${i}">${o.map((x) => `<option>${x}</option>`).join('')}</select></span>` });
+function ask(what, by) {
+  act = what; const a = A[id], n = a.name || tag(id), h = hold(a); $('calc').textContent = ''; $('ok').hidden = false;
+  if (what === 'weigh') { $('dt').textContent = `Weigh ${n}`; $('db').innerHTML = field('Weight in kg', inp('kg', 'inputmode="decimal" autocomplete="off"')); $('ok').textContent = 'Save weight'; $('calc').textContent = `Last time ${a.w.at(-1)[1]} kg.`; }
+  if (what === 'treat') { $('dt').textContent = `Treat ${n}`; $('db').innerHTML = field('Medicine', sel('med', Object.keys(MED))) + field('Why', inp('why', 'autocomplete="off"')); $('ok').textContent = 'Save treatment'; calc(); }
+  if (what === 'move') { $('dt').textContent = `Move ${n}`; $('db').innerHTML = field('To', sel('to', ['River paddock', 'Hill paddock', 'Winter barn', 'Creek paddock'].filter((x) => x !== a.at))); $('ok').textContent = 'Move today'; }
+  if (what === 'sell') { $('dt').textContent = h.meat ? `${n} cannot go for meat yet` : `Sell ${n}`; $('db').innerHTML = h.meat ? `<p style="grid-column:1/-1;line-height:1.5">${n} had ${h.meat.by} on ${day(h.meat.on)}. The meat may be sold from ${dm(h.meat.d)} on. To another farm it can go now, and this record goes along.</p>` : ''; $('db').innerHTML += field('Buyer', inp('buy', 'autocomplete="off"')); $('ok').textContent = h.meat ? 'Sell to another farm' : 'Sell'; }
+  ui.open('dlg', by); $('db').querySelector('input, select')?.focus();
+}
+const calc = () => { const m = MED[$('med').value]; $('calc').innerHTML = m[1] ? `Milk from <b>${dm(plus(T0, m[0]))}</b>, meat from <b>${dm(plus(T0, m[1]))}</b>. The packet says ${m[0]} and ${m[1]} days.` : 'No waiting days for milk or meat.'; };
+$('db').addEventListener('change', (e) => { if (e.target.id === 'med') calc(); });
+let sure = null;
+$('f').onsubmit = (e) => {
+  e.preventDefault(); const a = A[id], back = structuredClone(a), n = a.name || tag(id); let text;
+  if (act === 'weigh') { const v = parseFloat($('kg').value.replace(',', '.')), l = a.w.at(-1)[1]; if (!(v > 0)) { $('calc').textContent = 'Enter the weight, such as 463.'; return $('kg').focus(); } if (Math.abs(v - l) / l > .25 && sure !== v) { sure = v; $('calc').textContent = `Last time it was ${l} kg. Is ${v} kg right? Press Save again if it is.`; return $('kg').focus(); } a.w.push([T0, v]); text = `${n} weighs ${v} kg`; }
+  if (act === 'treat') { const m = $('med').value; a.health.unshift([T0, m, ($('why').value.trim() || 'No reason given') + '. Given by you.', ...MED[m]]); text = `${m} saved`; }
+  if (act === 'move') { a.moves.unshift([T0, $('to').value, `from ${a.at}`]); a.at = $('to').value; text = `${n} is in ${a.at}`; }
+  if (act === 'sell') { const b = $('buy').value.trim(); if (!b) { $('calc').textContent = 'Write who buys the animal.'; return $('buy').focus(); } a.gone = `Sold today to ${b}`; a.moves.unshift([T0, 'Left the farm', `to ${b}`]); text = `${n} is sold`; }
+  ui.close('dlg'); draw(); ui.toast(text, { action: 'Undo', ms: 9000, onAction() { A[id] = back; draw(); } });
+};
+$('app').addEventListener('click', (e) => { const g = e.target.closest('[data-go]'), d = e.target.closest('[data-do]'); if (g) go(+g.dataset.go); if (d) ask(d.dataset.do, d); });
+draw(); if (S === 'treating') addEventListener('load', () => ask('treat', document.querySelector('[data-do="treat"]')));
+</script>
+</body>
+</html>

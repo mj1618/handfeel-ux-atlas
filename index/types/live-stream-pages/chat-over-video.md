@@ -73,6 +73,7 @@ This is the phone form: edge to edge, the buttons in reach of the thumb. On a co
 
 - phone: This option is made for it. Swipe up for the next stream if there are many.
 - tablet: Upright picture in the middle, the chat beside it in landscape.
+- Equivalent to [Comments that fly over the video (bullet comments)](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages/comments-flying-over-the-video.md) in Video and audio pages: What others wrote at this second passes over the picture. Choose how many, or turn it off.
 
 ## Also consider
 

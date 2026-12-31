@@ -3,7 +3,7 @@
 
 One question per screen before the first scene: language, text, brightness, sound, controls.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first start of a game with speech, text or more than one input device
@@ -77,3 +77,4 @@ The panel covers the lower 88 % of the screen and the buttons stay at the bottom
 - [Accessibility settings by need](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/accessibility-settings.md): Seeing, Hearing, Moving, Reacting, Comfort: choose one and watch the game change beside it.
 - [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md): Get a new account from empty to something that fits, in a minute or two.
 - Alternative to [Graphics settings with the effect shown](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/graphics-settings.md): Choose Low to Highest or set each part; a live picture and the frame rate change with it.
+- Alternative to [Text, voice and subtitle language](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/text-and-voice-language.md): Text, voices and subtitles each have their own language. Hear a voice first; a missing one loads while you play.

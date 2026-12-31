@@ -3,7 +3,7 @@
 
 A short list of what to fix, each with the time it saves and the change to make.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-profiling.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-profiling.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that look at speed now and then, and want to know what to do.
@@ -76,3 +76,4 @@ The same order in one column. The change scrolls sideways in its box.
 - [Performance recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-profiling/performance-recording.md): Loading and computing in lanes over time. Zoom in on the red block to see what it does.
 - [Security weak spots](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-vulnerabilities.md): See the known weak spots in your software and fix the most dangerous first.
 - [Developer toolbar on the page](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-dev-tools/developer-toolbar.md) in Browser developer tools: A small bar on the page that only your team sees: speed, queries, errors and comments.
+- Alternative to [App size breakdown (bundle size)](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-profiling/what-makes-it-large.md): Every part of the download is a box as large as its size. What grew since the last version is coloured.

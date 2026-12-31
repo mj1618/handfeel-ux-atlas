@@ -3,7 +3,7 @@
 
 Read the bill, question a line, pay, get the invoice, and say when the room is empty.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hotels where most guests leave in the same two hours, and business guests who need an invoice.
@@ -88,3 +88,4 @@ Made for it: one column, bill first, with the button always at the bottom. On a 
 - [Pay an invoice online](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages.md): Let a customer see what they owe, trust it, and pay it from a link.
 - [Open restaurant bills](https://mj1618.github.io/handfeel-ux-atlas/index/types/restaurant-bills.md): Find the bill of a table, move or join it, take something off, and get it paid at the table.
 - [Housekeeping board by floor](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/room-status-board.md): Every room as a tile on its floor, with its state in a word and when the next guests come.
+- Alternative to [Left something behind: send it back](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-housekeeping-and-guests/send-it-back-to-me.md): A guest at home says what they left. The hotel finds it, and they pay for the post by phone.

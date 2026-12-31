@@ -3,7 +3,7 @@
 
 For each night: rooms taken of rooms held, until a release date. Below, who sleeps where.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Weddings, conferences, sports teams and tours with 5 to 100 rooms in one hotel.

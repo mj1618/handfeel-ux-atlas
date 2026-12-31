@@ -83,7 +83,7 @@ The card comes first with smaller crests, long team names wrap under them, then 
 ## Also consider
 
 - [Milestone tracker with dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/stages-with-dates.md): Named stages in a line: done ones have a date, the next has an expected one.
-- [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight or car is now, whether it is late, and what to do next.
+- [Flight and ride status](https://mj1618.github.io/handfeel-ux-atlas/index/types/flight-and-ride-status.md): See where your flight, car or ship is now, whether it is late, and what to do next.
 - [Live updates page (live blog)](https://mj1618.github.io/handfeel-ux-atlas/index/types/article-pages/live-updates-page.md) in Article and blog post pages: Short entries with times, newest first, below a strip with the latest facts.
 - [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md): Show how long is left, and what happens then.
 - Alternative to [Match page with events, line-up and stats](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/match-page-with-line-up.md): The score on top; below it the events, both teams on the pitch, and the figures of the match.

@@ -71,6 +71,6 @@ Your waiting jobs are on your phone. Scan the code on the printer and they come 
 
 ## Often used with it
 
-[Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Scan clean-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/scan-clean-up.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md)
+[Equipment and machine status](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Scan clean-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/scan-clean-up.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Page setup and print layout](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-setup.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=office-printing-and-scanning. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/office-printing-and-scanning.json

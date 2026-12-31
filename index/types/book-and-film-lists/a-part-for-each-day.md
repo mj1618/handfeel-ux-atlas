@@ -3,7 +3,7 @@
 
 A long book cut into days. Tick today; if you missed some, move the plan or catch up.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long books with an end date: the Bible in a year, a set book for school, a book club, a course text

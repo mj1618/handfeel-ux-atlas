@@ -3,7 +3,7 @@
 
 Who supplies your suppliers, down to what you sell. Press a plant or a region and see what stops.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products made of parts from several suppliers and countries, with open orders that depend on them.

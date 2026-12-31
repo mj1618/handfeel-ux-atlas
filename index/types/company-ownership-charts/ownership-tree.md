@@ -3,7 +3,7 @@
 
 Start from a person or company and open level after level, with the share it comes to.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/company-ownership-charts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checking exact shares step by step, long names, deep chains, and use with a keyboard or screen reader.

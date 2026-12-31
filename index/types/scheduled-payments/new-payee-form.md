@@ -3,7 +3,7 @@
 
 Name, BSB, account number. The bank says if the name matches before you save.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any bank or payment app that adds accounts by number
@@ -78,3 +78,5 @@ One column; BSB and account number stay side by side with the number keys.
 
 - [Payee search with A to Z list](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/payee-search.md): Type a name, an account number or what it was for. The list narrows, or offers to add them.
 - [Send a payment, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/banking-screen/send-a-payment.md) in Banking: accounts, payments and cards: Who, how much, then a last look that names what is unusual before you pay.
+- Alternative to [Phone number or short name to be paid by](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/number-that-leads-to-my-account.md) in Sending and asking for money: Your mobile, email or a made-up name leads payers to an account; move it, or delete it.
+- Alternative to [Failed payments: fix and send again](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments/payments-that-came-back.md): Failed payments grouped by reason, the wrong part marked, a likely correction, then send again.

@@ -3,7 +3,7 @@
 
 Every photo is measured. The poor ones stand together, and you say which may go.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hundreds of photos from an event or a shoot, before anybody looks at them one by one.
@@ -80,4 +80,5 @@ Two photos wide with the buttons below each. The limits open one at a time.
 - [Stars, flags and colour labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/stars-flags-and-labels.md): One large photo at a time: a key keeps, rejects or rates it, and the next one comes.
 - [Compare similar shots side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/compare-similar-shots.md): Shots of the same thing next to each other; zoom one and all show the same spot.
 - [Duplicate and replaced files](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-files.md): Decide which file stays when a copy, or a newer version of the same file, turns up.
+- Alternative to [Fold alike shots under one](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-sorting/fold-alike-shots.md): Shots taken within seconds of each other fold under the best one, with their number on it.
 - Alternative to [Noise reduction with a 100% preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/raw-photo-developing/noise-reduction-preview.md) in Raw photo developing: A window at full size, before and after a line, while sliders take the noise out.

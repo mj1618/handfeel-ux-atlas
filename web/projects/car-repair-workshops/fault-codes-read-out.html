@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fault codes read from the car</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, h4, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+main { width: 100%; max-width: 960px; margin: 0 auto; }
+.car b { font-weight: 600; } .car { color: var(--text-muted); } .car b { color: var(--text); } h1 { margin-top: 4px; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; } .lead { margin-top: 4px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); text-wrap: pretty; }
+.g h2 { padding-bottom: 8px; font-size: var(--fs-16); line-height: 24px; font-weight: 600; border-bottom: 1px solid var(--line); } .g h2 span { font-weight: 400; color: var(--text-muted); }
+.f { border-bottom: 1px solid var(--line); } .f > h3 { font-weight: 400; } .f > h3 button { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto 20px; gap: 4px 16px; align-items: center; width: 100%; min-height: 64px; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .f > h3 button:hover { background: var(--wash-1); } .f > h3 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
+.f code { justify-self: start; font-family: var(--font-mono); font-size: var(--fs-14); } .f h3 b { display: block; font-size: var(--fs-16); line-height: 22px; font-weight: 600; } .f h3 small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .f [aria-expanded="true"] .turn { rotate: 180deg; } .is-gone h3 b { font-weight: 400; color: var(--text-muted); }
+.in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 20px 48px; padding: 4px 0 24px 92px; } .in > * { min-width: 0; } .in h4 { margin-bottom: 6px; font-size: var(--fs-13); line-height: 20px; font-weight: 600; } .in > div > p { max-width: 58ch; text-wrap: pretty; } .in > div > * + h4 { margin-top: 18px; }
+.why li { display: grid; grid-template-columns: 22px minmax(0, 1fr); padding: 4px 0; } .why li > span:first-child { color: var(--text-muted); font-variant-numeric: tabular-nums; } .why small { color: var(--text-muted); font-size: var(--fs-13); } .rep { margin-top: 18px; }
+.bar { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line-press); } .bar p { color: var(--text-muted); } .bar div { display: flex; flex-wrap: wrap; gap: 8px; }
+.wait { display: grid; gap: 16px; justify-items: start; max-width: 460px; padding: 24px 0; } .wait progress { width: 100%; }
+@media (max-width: 640px) { h1 { font-size: 24px; line-height: 31px; } .f > h3 button { grid-template-columns: minmax(0, 1fr) 20px; } .f > h3 button > code { grid-row: 1; grid-column: 1; color: var(--text-muted); } .f > h3 button > span:nth-of-type(1) { grid-column: 1; } .f > h3 button > .tag { grid-column: 1; justify-self: start; } .f > h3 button > .turn { grid-row: 1; grid-column: 2; } .in { grid-template-columns: minmax(0, 1fr); padding-left: 0; } .bar { margin-inline: -16px; padding: 12px 16px; } .bar p { flex-basis: 100%; } .bar div { flex: 1; } .bar .ui-btn { flex: 1; } html { --bar-bottom: 110px; } main { padding-bottom: 0 !important; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header><p class="car"><b>Hyundai i30</b> WEM 551, Daniel Ashby</p><h1 id="h" tabindex="-1" style="outline:0"></h1><p class="lead" id="lead" role="status"></p></header>
+  <div id="body" class="ui-stack" style="gap:32px"></div>
+  <div class="bar" id="bar" data-ui-foot><p id="bar-p"></p><div><button class="ui-btn" id="add"><i data-ui-icon="plus sm"></i>Add to estimate</button><button class="ui-btn ui-btn--primary" id="clear">Clear and read again</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="sure"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Nothing is repaired yet</h2></div><div class="ui-dialog__body"><p>The codes will come back when the car runs. This list stays saved with the job.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not now</button><button class="ui-btn ui-btn--danger" data-ui-close="go">Clear anyway</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id);
+/* worst first inside each group. now: present, once: seen on one trip, old: only stored */
+const START = () => [
+  { c: 'P0302', g: 'now', t: 'Cylinder 2 misfires', s: 'The engine runs rough and shakes at low speed', tag: ['Repair now', 'bad'], what: 'The mixture in cylinder 2 does not always burn. Fuel that is not burnt overheats the catalytic converter, which costs far more than the repair.', why: [['Ignition coil', 'swap with cylinder 3 and see if the fault moves'], ['Spark plug', 'worn or cracked'], ['Fuel injector', 'dirty or stuck'], ['Low compression', 'test last']], at: [['Speed', '62 km/h'], ['Engine', '2,140 rpm, 88 °C'], ['First seen', '21 Dec, 48,310 km'], ['Seen', '14 times']] },
+  { c: 'P0420', g: 'now', t: 'Catalytic converter works too weakly', s: 'Often follows from a misfire', tag: ['Look again after P0302', 'warn'], what: 'The sensor behind the catalytic converter reads nearly the same as the one before it. Repair the misfire first, then see whether this one comes back.', why: [['The misfire above', 'repair it first'], ['Leak in the exhaust', 'listen when the engine is cold'], ['Rear oxygen sensor', 'slow or worn'], ['Catalytic converter', 'the last thing to replace']], at: [['Speed', '80 km/h'], ['Engine', '2,300 rpm, 91 °C'], ['First seen', '23 Dec, 48,390 km'], ['Seen', '3 times']] },
+  { c: 'P0442', g: 'once', t: 'Small leak in the fuel vapour system', s: 'Seen on one trip. The warning light comes on if it happens again', tag: ['Can wait'], what: 'Fuel vapour gets out somewhere between the tank and the engine. The car drives as normal.', why: [['Fuel cap', 'not closed, or its seal is worn'], ['Hose at the filter', 'cracked'], ['Purge valve', 'does not close']], at: [['Speed', '0 km/h'], ['Engine', '780 rpm, 74 °C'], ['First seen', '27 Dec, 48,455 km'], ['Seen', 'Once']] },
+  { c: 'P0135', g: 'old', t: 'Heater of the front oxygen sensor', s: 'Not seen since 14 October', tag: ['Can wait'], what: 'The sensor did not warm up as fast as it should. It has worked on every trip since.', why: [['Plug of the sensor', 'loose or damp'], ['Fuse', 'check it first'], ['Oxygen sensor', 'replace it if the code returns']], at: [['Speed', '0 km/h'], ['Engine', '1,100 rpm, 12 °C'], ['First seen', '14 Oct, 46,020 km'], ['Seen', 'Once']] }];
+const G = { now: 'There now', once: 'Seen once', old: 'Only stored', back: 'Still there', gone: 'Gone' };
+let L, open, mode, timer, added;
+const say = (n) => `${n} fault${n === 1 ? '' : 's'}`, row = (f, i) => `<li class="f ${f.g === 'gone' ? 'is-gone' : ''}"><h3><button aria-expanded="${open === f.c}" aria-controls="d${i}" data-c="${f.c}"><code>${f.c}</code><span><b>${f.t}</b><small>${f.s}</small></span><span class="tag">${f.g === 'gone' ? `<span class="ui-status ui-status--done">Gone</span>` : f.fixed ? '<span class="ui-status ui-status--part">Repaired, not read yet</span>' : `<span class="ui-badge ${f.tag[1] ? `ui-badge--${f.tag[1]}` : ''}">${f.tag[0]}</span>`}</span>${ui.icon('chevron-down', 'sm').replace('class="', 'class="turn ')}</button></h3><div class="in" id="d${i}" ${open === f.c ? '' : 'hidden'}><div><h4>What it means</h4><p>${f.what}</p><h4>Usual causes, most likely first</h4><ol class="why">${f.why.map(([a, b], n) => `<li><span>${n + 1}</span><span>${a} <small>${b}</small></span></li>`).join('')}</ol>${f.g === 'gone' ? '' : `<label class="ui-choice rep"><input class="ui-check" type="checkbox" data-fix="${f.c}" ${f.fixed ? 'checked' : ''}><span>Repaired</span></label>`}</div><div><h4>When it happened</h4><dl class="ui-dl ui-dl--start">${f.at.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div></div></li>`;
+function draw() {
+  clearInterval(timer); const live = L.filter((f) => f.g !== 'gone'), bar = mode === 'list' && live.length;
+  $('bar').hidden = !bar; if (mode === 'reading') return reading();
+  if (mode === 'plug') { $('h').textContent = 'The car does not answer'; $('lead').textContent = 'Nothing was read, so this does not mean that there are no faults.'; $('body').innerHTML = '<div class="wait"><ol class="why"><li><span>1</span><span>Push the reader fully into the plug under the steering wheel</span></li><li><span>2</span><span>Turn the ignition on. The engine can stay off</span></li><li><span>3</span><span>Still nothing: check the fuse of the 12 V socket</span></li></ol><button class="ui-btn ui-btn--primary" id="retry">Try again</button></div>'; return; }
+  if (!L.length) { $('h').textContent = 'No faults stored'; $('lead').textContent = 'All 11 control units answered, today at 10:32 am.'; $('body').innerHTML = '<div class="wait"><p>If the customer still notices something, write it in the job. Not every fault leaves a code.</p></div>'; return; }
+  const after = L.some((f) => f.g === 'gone' || f.g === 'back'), gone = L.length - live.length;
+  $('h').textContent = after ? (live.length ? `${gone} gone, ${live.length} still there` : 'All faults are gone') : `${L[0].t}: repair it before the car goes back`; $('lead').textContent = after ? 'Read again at 11:46 am. Drive the car for about 20 minutes and read once more: 2 of its own tests are not finished.' : `${say(live.length)} read from the car today at 10:32 am. The first explains the warning light.`;
+  $('body').innerHTML = (after ? ['back', 'once', 'old', 'gone'] : ['now', 'once', 'old']).map((g) => { const l = L.filter((f) => f.g === g); return l.length ? `<section class="g"><h2>${G[g]} <span>${l.length}</span></h2><ul>${l.map((f) => row(f, L.indexOf(f))).join('')}</ul></section>` : ''; }).join(''); foot();
+}
+function foot() { const n = L.filter((f) => f.fixed && f.g !== 'gone').length, f = L.find((x) => x.c === open && x.g !== 'gone'); $('bar-p').textContent = n ? `${n} marked as repaired` : 'After the repair, clear the codes and see what comes back'; $('add').hidden = !f; $('add').disabled = f && added.has(f.c); if (f) $('add').lastChild.textContent = added.has(f.c) ? 'On the estimate' : 'Add to estimate'; }
+function reading() { let v = 0; $('h').textContent = 'Reading the car'; $('lead').textContent = 'Keep the ignition on.'; $('body').innerHTML = '<div class="wait"><progress class="ui-progress" max="11" value="3" aria-label="Control units read"></progress><p id="n" class="ui-num">3 of 11 control units: engine, gearbox, brakes</p></div>'; if (ui.state === 'reading') return; timer = setInterval(() => { v += 1; $('body').querySelector('progress').value = v; $('n').textContent = `${v} of 11 control units: ${['engine', 'gearbox', 'brakes', 'steering', 'airbags', 'air conditioning', 'instruments', 'doors', 'lights', 'parking sensors', 'radio'][v - 1]}`; if (v === 11) { clearInterval(timer); mode = 'list'; draw(); $('h').focus(); } }, 140); }
+function clear() { L.forEach((f) => { f.g = f.fixed || f.g === 'gone' || f.g === 'old' ? 'gone' : f.g === 'once' ? 'gone' : 'back'; f.fixed = false; if (f.g === 'back') { f.s = 'Came back as soon as the engine ran'; f.tag = ['Repair now', 'bad']; } if (f.g === 'gone') f.s = f.c === 'P0302' ? 'Runs evenly on all four cylinders' : 'Not seen since clearing'; }); open = L.find((f) => f.g === 'back')?.c; mode = 'reading'; draw(); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.c) { const c = b.dataset.c; open = open === c ? null : c; document.querySelectorAll('[data-c]').forEach((x) => { const on = x.dataset.c === open; x.setAttribute('aria-expanded', on); $(x.getAttribute('aria-controls')).hidden = !on; }); foot(); }
+  if (b.id === 'retry') { mode = 'reading'; draw(); }
+  if (b.id === 'add') { const c = open, f = L.find((x) => x.c === c); added.add(c); foot(); ui.toast(`${f.why[0][0]} for ${c} is on Daniel’s estimate`, { action: 'Undo', onAction() { added.delete(c); foot(); } }); }
+  if (b.id === 'clear') L.some((f) => f.fixed) ? clear() : ui.open('sure', b); });
+document.addEventListener('change', (e) => { const c = e.target.dataset.fix; if (!c) return; const f = L.find((x) => x.c === c); f.fixed = e.target.checked; e.target.closest('.f').querySelector('.tag').innerHTML = f.fixed ? '<span class="ui-status ui-status--part">Repaired, not read yet</span>' : `<span class="ui-badge ${f.tag[1] ? `ui-badge--${f.tag[1]}` : ''}">${f.tag[0]}</span>`; foot(); });
+$('sure').addEventListener('close', () => { if ($('sure').returnValue === 'go') clear(); });
+document.addEventListener('ui:state', () => { L = START(); open = 'P0302'; mode = 'list'; added = new Set(); const s = ui.state;
+  if (s === 'repaired') L[0].fixed = true; if (s === 'read-again') { L[0].fixed = true; clear(); clearInterval(timer); open = null; mode = 'list'; }
+  if (s === 'reading') mode = 'reading'; if (s === 'no-answer') mode = 'plug'; if (s === 'no-faults') L = []; draw(); });
+</script>
+</body>
+</html>

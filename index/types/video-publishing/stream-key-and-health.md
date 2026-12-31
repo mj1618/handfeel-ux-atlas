@@ -3,7 +3,7 @@
 
 Copy an address and a key into your streaming software, wait for the picture, go live.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams with their own streaming software, cameras or a sound desk: events, sport, churches.
@@ -81,3 +81,4 @@ Steps first, picture below. Mostly used to look at the health while the software
 
 - [Broadcast studio with scenes and guests](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/broadcast-studio.md): Guests wait off stage; press a scene or a person to change what viewers see.
 - [Go live with preview and checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/go-live-with-checks.md): See and hear yourself first, with ticks for camera, sound and connection, then go live.
+- Alternative to [Place chat and alerts over the stream (overlay editor)](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/place-chat-and-alerts.md): Drag chat, goal bar and thank-you messages to their place, set sound and length, send a test one.

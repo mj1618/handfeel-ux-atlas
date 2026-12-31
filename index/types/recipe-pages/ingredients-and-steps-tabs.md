@@ -3,7 +3,7 @@
 
 Picture on top, then three tabs. Each tab remembers what you ticked and where you were.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Recipe apps and grocery apps on a phone, where people shop from one tab and cook from the other.

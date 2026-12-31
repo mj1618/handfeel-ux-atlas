@@ -3,7 +3,7 @@
 
 A few answers give your tonnes a year, split by habit. Tick a change and the total falls.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Energy companies, banks, councils, schools and campaigns that want people to find the one change that counts
@@ -85,3 +85,4 @@ Total and bars on top, parts below. Total and average stay in a line at the lowe
 - [Compare two scenarios](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/scenario-comparison.md): Keep one case, change something in the other, and read the difference between them.
 - [Carbon footprint calculators and breakdowns](https://mj1618.github.io/handfeel-ux-atlas/index/types/carbon-footprint-calculators.md): Work out how much carbon a person or a company causes, and see where most of it comes from.
 - Alternative to [Emissions beside the price](https://mj1618.github.io/handfeel-ux-atlas/index/types/fare-choices/emissions-beside-the-price.md) in Fares, tickets and baggage: Each flight or hotel shows its CO₂ and if that is less or more than usual. Sort by it like by price.
+- Alternative to [Alcohol units calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators/drinks-added-up-to-units.md): Press the glasses and bottles you drink on each day. They add up to units beside the advised limit.

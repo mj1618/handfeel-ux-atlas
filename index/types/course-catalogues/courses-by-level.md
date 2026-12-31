@@ -3,7 +3,7 @@
 
 The levels of one subject as steps. Each says what you can do before it and after it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Languages, music, software, sport and exams, where one course needs the one before
@@ -74,3 +74,4 @@ The steps stand below each other, first level on top. “Find my level” is a f
 - [Skill path with levels](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/skill-path-with-levels.md) in Course home pages: Lessons are stops on one path. Each opens the next, and a check opens the next level.
 - [Course fit check](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages/tick-what-you-can-do.md) in Course sales pages: Tick what you can already do and see which weeks are new to you, or a course that fits better.
 - [Results with targeted practice](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/results-with-targeted-practice.md) in Quizzes and tests: The result lists topics, weakest first. One button starts a short round on that topic.
+- Alternative to [Prerequisite map: which course opens which](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/which-course-opens-which.md): All courses by term with lines between them. Press a goal and every course you need before it lights up.

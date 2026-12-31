@@ -3,7 +3,7 @@
 
 Cards with the next class and the price. Tick subject, level and time to narrow them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Colleges, course platforms and company training with a dozen to thousands of courses

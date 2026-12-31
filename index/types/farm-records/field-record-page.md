@@ -3,7 +3,7 @@
 
 One field on one page: when it may be picked, every job this season, and the crops before.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Farms that work field by field, and the page every other farm screen links to
@@ -83,6 +83,6 @@ One column: pick date, jobs, past crops, then plan and soil. The person moves in
 - [Farm diary and spray records](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records/spray-diary.md): Every job on all fields in one list. Press a figure for only sprays, harvests or gaps.
 - [Farm map](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-and-asset-maps/farm-map.md) in Maps of fields, trees and street assets: Fields drawn over a satellite picture, coloured by crop or by the next job.
 - [Customer equipment record](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-service-plans/customer-equipment-record.md) in Customer equipment and service agreements: All machines at one address with their age. Press one for its details and history.
+- Alternative to [Livestock register by ear tag](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records/every-animal-by-tag.md): Scan or type an ear tag: mother, calves, treatments, and the day the animal may be sold.
 - Alternative to [Quick job log for the field](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records/log-a-field-job.md): Press what you did, where and how much. One large button saves it, also without signal.
 - Alternative to [Traceability lot card](https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records/traceability-lot-card.md): Scan the code on a crate and see field, picking day and everybody who handled it.
-- Alternative to [Crop estimate by block](https://mj1618.github.io/handfeel-ux-atlas/index/types/harvest-and-yield/crop-estimate-by-block.md) in Harvest forecasts and picking records: One row for each block: last year, this year’s estimate and what is already picked.

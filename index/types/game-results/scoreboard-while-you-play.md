@@ -3,7 +3,7 @@
 
 Hold Tab and the table of all players lies over the running game. Let go and it is gone.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Matches of some minutes with 4 to 32 players, where people want to know who does what without leaving the game.

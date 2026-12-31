@@ -75,6 +75,7 @@ Rows put the price under the name. Total and Continue stay at the bottom; the li
 - phone: The same rows, total at the bottom.
 - kiosk: Large counters at check-in, for things from the desk. See [Amount to add at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/component.json): Touch $20 and pay, or type another amount and see what your card will hold. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/number-fields-on-kiosk/)
 - tablet: At the desk: staff add extras while they talk. See [Counting with a number pad on a tablet](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/number-fields-on-tablet/component.json): Tap a line, type what arrived on the pad beside it, and Next takes you to the next one. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/tablet/number-fields-on-tablet/)
+- Equivalent to [Rental extras and damage cover setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/extras-and-cover-to-sell.md) in Running a hire shop: Set price, items and what the customer pays after damage, and see it in the booking beside it.
 
 ## Also consider
 

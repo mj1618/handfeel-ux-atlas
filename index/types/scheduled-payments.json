@@ -3,8 +3,8 @@
  "name": "Scheduled payments and direct debits",
  "section": "accounting",
  "usefulness": 37,
- "job": "See what leaves the account next, stop or move it, and choose who gets paid.",
- "summary": "Upcoming payments by date, calendar or type, subscriptions found, bank switch, and three ways to pick a payee.",
+ "job": "See what leaves the account next, stop or move it, choose who gets paid, and repair what came back.",
+ "summary": "Upcoming payments by date, calendar or type, subscriptions, bank switch, failed payments, three ways to pick a payee.",
  "aka": [
   "standing orders list",
   "standing orders and direct debits",
@@ -37,7 +37,17 @@
   "move direct debits",
   "payment switching",
   "move salary",
-  "account switching service"
+  "account switching service",
+  "failed payments",
+  "payments repair queue",
+  "repair queue",
+  "returned payments",
+  "rejected payments",
+  "payment returns",
+  "payment exceptions",
+  "bounced payment",
+  "resend payment",
+  "retry payment"
  ],
  "tags": [
   "money",
@@ -87,6 +97,11 @@
    "if": "Somebody has just opened an account here and still pays from another bank",
    "use": "move-from-my-old-bank",
    "because": "It finds wages, direct debits and standing orders there and moves them on one day."
+  },
+  {
+   "if": "Payments you sent did not get through and somebody has to sort them out",
+   "use": "payments-that-came-back",
+   "because": "It groups them by reason, offers the correction and sends them again."
   }
  ],
  "compare": {
@@ -162,6 +177,14 @@
     "Bills left behind",
     "Good: list, then day",
     "High: a switching service or bank"
+   ],
+   "payments-that-came-back": [
+    "Repair and send again",
+    "Reasons, and the wrong part",
+    "About 50 a day",
+    "Paying twice, or a swindler",
+    "Good: list, then one payment",
+    "High: reasons, history, approval"
    ]
   }
  },
@@ -174,7 +197,9 @@
   "Star a payee to keep it on top",
   "Pick from the phone's contacts",
   "Sort code, IBAN or BSB, by country",
-  "A reminder the day before a large payment"
+  "A reminder the day before a large payment",
+  "Reasons as tabs with a count instead of groups",
+  "Send all corrected ones together"
  ],
  "pitfalls": [
   "Skip once and stop for good look alike",
@@ -188,7 +213,10 @@
   "A list of subscriptions that ends at the list. Say how to cancel each one, and watch if they charge again.",
   "Calling every repeated payment a subscription. Let people take one off the list.",
   "Saying \"all moved\" while card subscriptions still charge the old card",
-  "A moving day without saying which payments still leave the old account before it"
+  "A moving day without saying which payments still leave the old account before it",
+  "A code such as R03 without a word of what to do",
+  "Putting in a new account number by itself. That is how swindlers get paid",
+  "Send again without checking whether the first one went through after all"
  ],
  "usedIn": [
   "banking-screen",
@@ -199,7 +227,9 @@
   "savings-goals",
   "transaction-history-pages",
   "confirmations",
-  "switching-providers"
+  "switching-providers",
+  "approvals",
+  "pay-runs"
  ],
  "sources": [
   {
@@ -295,6 +325,30 @@
    "url": "https://www.nationwide.co.uk/current-accounts/help/switch-nationwide-current-account",
    "publisher": "Nationwide",
    "howUsed": "Full switch: 7 working days, a day up to 28 days ahead, old account closed. Partial switch: up to 20 working days, no choice of day, wages not redirected, old account stays open",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Fixing a failed payment",
+   "url": "https://help.settle.com/en/articles/6146100-troubleshooting-and-resolving-payment-failures",
+   "publisher": "Settle",
+   "howUsed": "Failed tab, the reason on top, change the bank account, review details and retry; what to do for each message. Basis for payments-that-came-back",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Repair Queue",
+   "url": "https://docs.oracle.com/en/industries/financial-services/banking-payments/14.7.0.0.0/obpeq/repair-queue.html",
+   "publisher": "Oracle",
+   "howUsed": "Which errors can be repaired: account number, bank code, closed account, name that does not match. Basis for the groups",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Handle payment returns",
+   "url": "https://docs.moderntreasury.com/payments/docs/returns-overview",
+   "publisher": "Modern Treasury",
+   "howUsed": "A return as its own record that points to the first payment, with a reason. Basis for sending again as a new payment",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1131,7 +1185,16 @@
     "missing-digits",
     "saved"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "send-money/number-that-leads-to-my-account",
+     "as": "alternative"
+    },
+    {
+     "ref": "scheduled-payments/payments-that-came-back",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/scheduled-payments/new-payee-form.html",
    "preview": "web/accounting/scheduled-payments/previews/new-payee-form.jpg",
    "previewSize": [
@@ -1247,7 +1310,12 @@
    "apps": [
     "banking"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "send-money/close-an-account",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/scheduled-payments/move-from-my-old-bank.html",
    "preview": "web/accounting/scheduled-payments/previews/move-from-my-old-bank.jpg",
    "previewSize": [
@@ -1255,6 +1323,131 @@
     850
    ],
    "previewPhone": "web/accounting/scheduled-payments/previews/move-from-my-old-bank-phone.jpg"
+  },
+  {
+   "id": "payments-that-came-back",
+   "name": "Failed payments: fix and send again",
+   "usefulness": 33,
+   "idea": "Failed payments grouped by reason, the wrong part marked, a likely correction, then send again.",
+   "bestFor": "Whoever pays many bills or wages, and the payments desk of a bank",
+   "avoidWhen": "One private payment failed: a message with one button is enough",
+   "tradeoffs": {
+    "gains": [
+     "People see what is wrong, not an error code",
+     "Most are fixed with one press, from what worked before",
+     "A second person looks at large sums"
+    ],
+    "costs": [
+     "Suggestions need past payments or bills to come from",
+     "Bank codes have to be translated into reasons once"
+    ]
+   },
+   "seenIn": [
+    "Settle (Failed tab, reason in words, review details and retry)",
+    "Oracle Banking Payments (repair queue)",
+    "Modern Treasury (returns)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title, number of payments and their sum, and where the money is now",
+     "Left: groups by reason: Account number is wrong, Name does not match, Account is closed, Not enough money that day. Then Waiting for a second person, and Dealt with today",
+     "Right: sum and name, the day it came back and why",
+     "Name, BSB and account number as they were sent, the wrong one in red with one sentence",
+     "A grey box: “Is it this one?”, the correction in large type, where it comes from, Use it, Type another one",
+     "Send again with the sum, or Do not send it"
+    ],
+    "flow": [
+     "Open the page. The first payment is open",
+     "Read the red line. Compare the correction with it",
+     "Press Use it. The field shows Changed, and nothing has been sent yet",
+     "Press “Send $640.00 again”. Press Next payment",
+     "Large sums: ask the second person, and see that they were asked"
+    ],
+    "behaviour": [
+     "Reasons that need the same work stand together. The code of the bank is kept in the history, not on the page",
+     "Only the field that failed can be changed. The others are to read",
+     "A correction comes only from something the company already trusts: earlier payments, a bill, or the name their bank gave back. It is never put in by itself",
+     "Account closed: no guess. The filled button asks the payee for new details through a safe form",
+     "Typing details that came by email: a line says to call them first, on a number you already had",
+     "Not enough money: the details are right, so only Send again, with what is in the account now",
+     "Above a limit (here $10,000) the button is Ask … to approve it. The second person sees the old and the new value. The one who changed it cannot approve it",
+     "Sending again makes a new payment that points to the old one, so nothing can go out twice",
+     "Do not send it: the money stays, and the bill is open again",
+     "Send, ask and do not send can be undone for 10 seconds",
+     "Corrected details are saved with the payee, once the payment has gone through"
+    ],
+    "states": [
+     "Default: six came back, the first is open",
+     "Corrected: changed, not sent yet",
+     "Name differs: the name of the bank is offered",
+     "Second person: waiting, can be taken back",
+     "Account closed: ask for new details",
+     "Not enough money: send again",
+     "Nothing waiting: a picture and where new ones come from",
+     "Wrong length typed: how many digits it has and how many it needs"
+    ],
+    "keyboard": [
+     "Tab through the list, Enter opens one",
+     "Tab goes on to Use it, then to the other buttons",
+     "After every step the focus is on the new heading",
+     "In the field Enter takes the value"
+    ],
+    "phone": "The list first. A press opens the payment as its own page with “All payments” above it. Buttons over the full width.",
+    "a11y": [
+     "The wrong field is named in words under it, not only in red",
+     "The number of payments left is a live region",
+     "The changed field says “Changed”"
+    ],
+    "copy": [
+     "Reason in words: “No bank branch has this number”, not “R03”",
+     "“Is it this one?” instead of “Suggested correction”",
+     "Say where it comes from: “Your last four payments to him went to this number”",
+     "“Nothing has been sent yet”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A notice “$640.00 to Tom Whitlock came back”, with the correction and Send again"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "One mail a day with the number and the sum, never with account numbers"
+    }
+   ],
+   "alternatives": [
+    "getting-paid/bounced-payment",
+    "billing-pages/payment-failed",
+    "new-payee-form",
+    "approvals",
+    "pay-runs"
+   ],
+   "states": [
+    "default",
+    "corrected",
+    "name-differs",
+    "second-person",
+    "account-closed",
+    "not-enough-money",
+    "nothing-waiting"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "accounting",
+    "banking"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/scheduled-payments/payments-that-came-back.html",
+   "preview": "web/accounting/scheduled-payments/previews/payments-that-came-back.jpg",
+   "previewSize": [
+    1200,
+    720
+   ],
+   "previewPhone": "web/accounting/scheduled-payments/previews/payments-that-came-back-phone.jpg"
   }
  ],
  "created": "2026-12-31",

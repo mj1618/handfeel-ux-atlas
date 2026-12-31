@@ -3,7 +3,7 @@
 
 People past their usual time between visits, each with a free time to offer.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Quiet weeks ahead, and businesses with regulars: dentists, vets, salons, workshops.
@@ -75,3 +75,4 @@ Rows become cards with the time and Text at the bottom. The message comes up as 
 - [Short-notice list for an open slot](https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps/short-notice-list.md): One open time, and who can take it: best match first, with the number to call.
 - [Drip sequence builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/steps-over-days.md) in Email campaigns and sequences: Emails on a line of days, with the wait before each, who is waiting, and what ends it.
 - Alternative to [Next visit prompt at checkout](https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps/next-visit-prompt.md): While the card goes through, one date for the next visit is ready to book.
+- Alternative to [Empty hours at a lower price](https://mj1618.github.io/handfeel-ux-atlas/index/types/filling-appointment-gaps/empty-hours-for-less.md): Mark the quiet hours, choose how much less they cost, and see what they bring before the offer goes out.

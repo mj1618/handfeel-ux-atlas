@@ -3,7 +3,7 @@
 
 Colour single squares from a small palette, see the real size beside it, and step through frames.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small icons, game figures, favicons, badges and short loops.
@@ -87,4 +87,4 @@ The sheet takes the width. Tools and one row of eight colours stand right below 
 - [Seamless pattern editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/tile-that-repeats.md) in Design editor tools: Draw on one tile while its copies change around it. What crosses an edge comes in at the other side.
 - Alternative to [Drawing board for children, with stamps](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/stamps-and-big-tools-for-children.md): Four large tools, twelve stamps or colours, no words, and nothing a child can lose by accident.
 - Alternative to [Knitting and cross-stitch chart with row counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/craft-chart-with-row-counter.md): Squares hold stitch signs; then the chart is followed row by row, with the row written out in words.
-- Alternative to [Colour table (indexed palette editor)](https://mj1618.github.io/handfeel-ux-atlas/index/types/limited-colour-palettes/colour-table.md) in Limited colours and printing inks: All colours of the picture as numbered swatches. Change one and it changes everywhere.
+- Alternative to [Draw a letter for a font (glyph editor)](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools/draw-a-letter-between-height-lines.md): Draw one letter between height lines, from curves, dots or a scan, and see it at once in words.

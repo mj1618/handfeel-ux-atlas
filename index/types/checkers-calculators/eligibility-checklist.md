@@ -3,7 +3,7 @@
 
 Every requirement in one list; answer each in its row and see which one is not met.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: Up to about ten fixed rules: grants, programmes, seller or partner requirements, readiness before an application.

@@ -3,7 +3,7 @@
 
 One slider each for speed, hearts, late jumps, restarts and hints, with a stone to try it on.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Action and puzzle games with players of all ages and abilities

@@ -77,4 +77,4 @@ Labels stand above the bars, the fields in two columns, the bars of the day unde
 
 - [Energy and water use by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills/use-by-day.md): What it cost so far and about how much it will be, with a bar for each day you can open.
 - [Why the bill changed](https://mj1618.github.io/handfeel-ux-atlas/index/types/utility-and-phone-bills/why-the-bill-changed.md): “$44.61 more”, then steps from the old bill to the new one: more days, more use, higher price.
-- [Home energy: solar, battery and cheap hours](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md): See how much power your home makes, uses and buys, and when it is cheapest to switch something on.
+- [Home energy: solar, battery and cheap hours](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md): See how much power your home makes, uses and buys, when it is cheapest, and what to do when a panel or the grid fails.

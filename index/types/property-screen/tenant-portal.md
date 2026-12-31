@@ -3,7 +3,7 @@
 
 The tenant’s own page: pay the rent, report a repair, and see who comes when.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Tenants of an agency or a landlord with more than a few homes, mostly on a phone

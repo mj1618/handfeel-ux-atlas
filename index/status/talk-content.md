@@ -645,9 +645,9 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Readings of the day `lectionary` | component | 19 | built | `daily-quotes-and-advent-calendars` | 2 of 3 | Set texts for this date in the church, synagogue or mosque year, with colour and feast |
 | Screenshot beside the text to translate `screenshot-for-a-translated-text` | component | 19 | built | `app-and-website-translation` | 1 of 2 | Shows where a text stands on the real screen, so the translator gets it right |
 | Animated face mask `animated-face-mask` (for show) | element | 18 | mapped |  | 0 of 0 | Your face is replaced by a moving character |
-| Parts of a book `book-parts` | layout | 18 | mapped |  | 0 of 4 | Cover, opening pages, chapters and index in order |
+| Parts of a book `book-parts` | layout | 18 | built | `page-layout-and-typesetting` | 1 of 4 | Cover, opening pages, chapters and index in order |
 | Summary in cards `book-summary` | screen | 18 | built | `book-and-comic-readers` | 1 of 1 | The gist of a book in minutes |
-| Comments flying over the video `bullet-comments` | component | 18 | mapped |  | 0 of 2 | Reactions of others pass over the picture at that moment |
+| Comments flying over the video `bullet-comments` | component | 18 | built | `video-pages` | 1 of 2 | Reactions of others pass over the picture at that moment |
 | Classroom tools on a screen `classroom-tools` | component | 18 | built | `classroom-tools` | 5 of 5 | Timer, noise meter, name picker and groups |
 | Comic reader `comic-reader` | screen | 18 | built | `book-and-comic-readers` | 4 of 5 | Read panel by panel or in one strip |
 | Applies to these places note `content-notice-region` | element | 18 | built | `article-parts` | 1 of 1 | Say for which region a text holds |
@@ -657,7 +657,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Custom emoji manager `custom-emoji-manager` | screen | 18 | built | `emoji-icon-pickers` | 1 of 3 | Upload, name and remove a group's own small pictures, with places left |
 | Match screen and first line `dating-match` | component | 18 | built | `dating-apps` | 3 of 3 | Celebrate a mutual yes and start the talk |
 | Embargo notice `embargo` | component | 18 | built | `press-pages` | 1 of 5 | Says that something may not be read, used or published before a set day and hour |
-| Announce to rooms at home `family-announcement` | component | 18 | mapped |  | 0 of 0 | One spoken or written note to every speaker |
+| Announce to rooms at home `family-announcement` | component | 18 | built | `voice-rooms` | 1 of 1 | One spoken or written note to every speaker |
 | Fan vote `fan-vote` | flow | 18 | built | `polls` | 1 of 1 | Pick one, share |
 | Interpreter on demand `interpreter-on-demand` | screen | 18 | built | `translators` | 1 of 2 | Bring a human interpreter into a call within a minute |
 | Large attachment as a link `large-attachment-link` | component | 18 | built | `message-composers` | 1 of 4 | A file too big for mail goes up to the cloud and a link is sent, with rights set |
@@ -673,11 +673,11 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Verse and poem text `verse-and-poem-text` | component | 18 | built | `text-styles` | 1 of 1 | Keeps line breaks as written |
 | Working-out pad `working-out-pad` | component | 18 | built | `practice-exercises` | 1 of 2 | Show how you got the answer |
 | AI likeness alert `ai-likeness-alert` | flow | 17 | built | `stolen-content-and-likeness` | 2 of 2 | Prove who you are once, then review AI-made videos that may show your face and report them |
-| Chord sheet `chord-sheet` | screen | 17 | mapped |  | 0 of 2 | Words and chords that move and change key |
+| Chord sheet `chord-sheet` | screen | 17 | built | `sheet-music-and-practice` | 1 of 2 | Words and chords that move and change key |
 | Behaviour points `class-points` | component | 17 | built | `classroom-tools` | 2 of 2 | Give points to a child or team |
 | Turn a chat into a channel, or change who sees it `convert-channel` | component | 17 | built | `conversation-tools` | 1 of 3 | Changes group chat to channel or private to public, and says who will see old messages |
 | Dating profile editor `dating-profile-editor` | flow | 17 | built | `dating-apps` | 2 of 2 | Photos in order, prompts and intentions |
-| What friends play `music-taste-profile` | page | 17 | mapped |  | 0 of 0 | See and compare what people listen to |
+| What friends play `music-taste-profile` | page | 17 | built | `music-libraries` | 1 of 1 | See and compare what people listen to |
 | Practice logbook with sign-off `practice-logbook` | screen | 17 | built | `staff-training` | 1 of 8 | Tasks done in real work, how many are required, and who saw and signed each |
 | All my activity `activity-lifestream` | screen | 16 | mapped |  | 0 of 0 | One stream of what a person did in many places |
 | Same news from several sides `bias-compare` | component | 16 | mapped |  | 0 of 0 | See how different papers tell it |

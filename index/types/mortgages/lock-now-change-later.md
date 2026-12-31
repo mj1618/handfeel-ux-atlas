@@ -3,7 +3,7 @@
 
 Your booked rate beside today’s; if today’s is lower, one press swaps it, or it swaps itself.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mortgages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/mortgages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The months between booking a rate and its first day

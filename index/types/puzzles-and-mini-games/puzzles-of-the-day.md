@@ -3,7 +3,7 @@
 
 Today’s puzzles as cards that say new, begun or solved, with days in a row and earlier days below.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Newspapers, learning apps and game pages with three to eight small puzzles a day.

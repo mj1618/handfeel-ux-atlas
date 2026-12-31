@@ -3,7 +3,7 @@
 
 Answer one question per page, then read yes or no, why, and what to do now.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
+One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md
 Rebuild it with the product's own components. 
 
 - Best for: Loans, grants, benefits, visas, insurance and health advice, where rules depend on who is asking.

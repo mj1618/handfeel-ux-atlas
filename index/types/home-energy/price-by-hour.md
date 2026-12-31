@@ -3,7 +3,7 @@
 
 A bar for each hour of today and tomorrow, coloured cheap, normal or dear.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/home-energy.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plans with a price that changes every hour, and people who plan their day around it.

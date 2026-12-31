@@ -79,5 +79,5 @@ The grid fits with five columns, everything else below each other.
 ## Also consider
 
 - [Same as last time](https://mj1618.github.io/handfeel-ux-atlas/index/types/alteration-and-grooming-tickets/same-as-last-time.md): The last visit is filled in. Say yes, or change one part. What the owner said after it is asked first.
-- [Pet profiles and vet records](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md): Keep the facts and health history of an animal together, for its owner and the vet.
+- [Pet profiles and vet records](https://mj1618.github.io/handfeel-ux-atlas/index/types/pet-records.md): Show an animal’s record for its owner, the vet and everybody who looks after it.
 - [Salon, spa and treatment bookings](https://mj1618.github.io/handfeel-ux-atlas/index/types/treatment-bookings.md): Book a visit with several treatments or people, and use visits you have already paid for.

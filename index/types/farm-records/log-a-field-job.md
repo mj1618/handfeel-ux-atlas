@@ -3,7 +3,7 @@
 
 Press what you did, where and how much. One large button saves it, also without signal.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/farm-records.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Drivers, pickers and contractors who write it down on a phone right after the job

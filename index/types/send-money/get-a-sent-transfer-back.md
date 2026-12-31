@@ -3,7 +3,7 @@
 
 Pick the transfer: cancel it while it waits, or ask the other bank, with steps, days and chances.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks, wallets and payroll tools, for a transfer to the wrong person, a wrong amount or one sent twice

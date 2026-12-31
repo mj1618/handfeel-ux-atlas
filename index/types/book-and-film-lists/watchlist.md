@@ -3,7 +3,7 @@
 
 Write down a title in one line; press Seen it later and give it stars in the same place.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Remembering films, series, books and games people tell you about
@@ -77,3 +77,4 @@ Two cards in a row. The title field takes a whole line, kind and Add stand below
 
 - [Film diary with ratings](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists/film-diary.md): Every film you saw, by date, with half stars and a note; seeing it again is a new entry.
 - [Quick-add to-do list](https://mj1618.github.io/handfeel-ux-atlas/index/types/task-lists/type-and-tick.md) in Task lists and task pages: Type a task with its date in one line, press Enter, tick it when done.
+- Alternative to [Finished: rate it, then the next one (end of book screen)](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists/finished-then-what.md): Turn the last page: give stars, the book moves to Finished, and the next of the series is one press away.

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage application tracker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); text-wrap: balance; } .bad { color: var(--bad); font-weight: var(--fw-medium); } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.page { max-width: 960px; margin-inline: auto; } .do { display: grid; gap: var(--sp-4); padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .do.is-bad { border-color: var(--warn); } .do > div:first-child p { margin-top: 4px; }
+.line { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0; list-style: none; } .line button { position: relative; display: grid; align-content: start; gap: 2px; width: 100%; height: 100%; padding: 36px 8px 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-sm); } .line button::before { content: ""; position: absolute; top: 14px; left: 0; right: 0; height: 2px; background: var(--line-press); } .line li:last-child button::before { right: auto; width: 20px; } .line .ok button::before { background: var(--text); }
+.lst .ui-link { display: inline-block; padding: 4px 0; } .dot { position: absolute; top: 5px; left: 0; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 2px var(--line-field); } .dot .ui-icon { width: 14px; height: 14px; } .ok .dot { background: var(--text); color: var(--surface); box-shadow: none; } .now .dot { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 25%, var(--surface)); } .line b { font-weight: var(--fw-medium); } .now b { font-weight: var(--fw-strong); } .line small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .line [aria-expanded="true"] b { text-decoration: underline; text-underline-offset: 4px; }
+.what { padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); margin-top: var(--sp-3); } .cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--sp-12); align-items: start; } .lst { padding: 0; margin-top: 4px; list-style: none; } .lst li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); } .lst .ui-icon { color: var(--text-muted); } .lst .s { font-size: var(--fs-13); color: var(--text-muted); text-align: right; } .lst .need .s { color: var(--warn); font-weight: var(--fw-medium); }
+.days { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; }
+@media (max-width: 700px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .do { padding: var(--sp-4); } .do .acts .ui-btn { width: 100%; } .line { grid-template-columns: minmax(0, 1fr); } .line button { padding: 8px 0 12px 36px; min-height: 56px; } .line button::before { inset: 14px auto -14px 9px; width: 2px; height: auto; } .line li:last-child button::before { display: none; } .dot { top: 9px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header><p class="ui-muted">14 Orchard Rise, Leeds · £285,000 home, £245,000 mortgage</p><h1 class="ui-title" id="h" style="font-size:24px;line-height:32px"></h1></header>
+  <section class="do" id="do" aria-live="polite"></section>
+  <section aria-labelledby="l-h"><h2 id="l-h" class="ui-sr">Steps</h2><ol class="line" id="line"></ol><div class="what" id="what" hidden></div></section>
+  <div class="cols"><section aria-labelledby="p-h"><h2 id="p-h">Your papers</h2><ul class="lst" id="papers"></ul></section>
+    <section aria-labelledby="w-h"><h2 id="w-h">Who has it</h2><ul class="lst" id="who"></ul></section></div>
+  <p class="ui-small ui-muted">Invented lender, dates and rules. Not financial advice.</p>
+</main>
+<input type="file" id="file" hidden aria-label="Choose the pay slip">
+<script>
+const $ = (id) => document.getElementById(id), I = ui.icon;
+let S, step = '', timer;
+const STEPS = () => { const v = S === 'valued-lower', late = S === 'offer-ready' || S === 'offer-ends-soon', p = S === 'default' || S === 'checking'; return [
+  ['ok', 'Applied', 'Mon 14 December', 'You both signed it, and we did the full credit check.'],
+  [p ? 'now' : 'ok', 'Papers', S === 'default' ? '1 of 5 missing' : p ? 'Checking the last one' : 'All in, 29 December', 'We compare your pay slips and bank statements with what you told us. It takes about two working days once everything is here.'],
+  [S === 'nothing-to-do' ? 'now' : v || late ? 'ok' : '', 'Valuation', v ? 'Came in £15,000 lower' : late ? 'Done, 6 January' : 'Wed 6 January', 'Somebody looks at the home for us, to see that it is worth the price. The seller lets them in. You need not be there. It is no survey: it does not look for faults.'],
+  [v ? 'now' : late ? 'ok' : '', 'Decision', v ? 'Waits for you' : late ? 'Yes, 20 January' : 'About 20 January', 'A person reads everything once more. We may ask one or two questions then.'],
+  [late ? 'now' : '', 'Offer', late ? 'Ends 22 July 2027' : v ? 'After your choice' : 'About 22 January', 'The offer goes to you and to your solicitor. It lasts six months, and you have to move in before its last day.']]; };
+const HEAD = { default: 'Your offer should come around 22 January', checking: 'Your offer should come around 22 January', 'nothing-to-do': 'Your offer should come around 22 January', 'valued-lower': 'Your offer waits for a choice', 'offer-ready': 'Your mortgage offer is here', 'offer-ends-soon': 'Your offer ends on 22 July' };
+const box = (t, d, a = '') => `<div><h2 class="big" id="r" tabindex="-1">${t}</h2><p>${d}</p></div>${a ? `<div class="acts">${a}</div>` : ''}`, B = (d, t, c = '') => `<button class="ui-btn ui-btn--lg ${c}" type="button" data-do="${d}">${t}</button>`;
+const DO = { default: () => box('Send Joel’s December pay slip', 'By Tuesday 5 January, or the offer comes later. A photo is fine, if all four corners are in it.', B('up', `${I('upload')}Choose a file or photo`, 'ui-btn--primary') + B('cant', 'I cannot get it yet')),
+  checking: () => box('We are checking the pay slip', 'You hear from us by Wednesday 30 December. There is nothing for you to do.', B('undo', 'I sent the wrong file')),
+  'nothing-to-do': () => box('Nothing for you to do', 'All papers are in. Next, somebody looks at the home on Wednesday 6 January, between 10 am and noon. We write to you the day after.', B('remind', 'Put it in my calendar')),
+  'valued-lower': () => box('The home was valued at £270,000, not £285,000', 'So we can lend £243,000 instead of £245,000. Please choose by Friday 22 January.', '') + `<fieldset class="ui-choices ui-choices--list"><legend class="ui-sr">What would you like to do?</legend>${[['pay', 'Put in £2,000 more yourselves', 'Your deposit goes from £40,000 to £42,000. The offer comes within 2 days'], ['less', 'Ask the seller for a lower price', 'We hold everything for 3 weeks and give you the valuation to show'], ['again', 'Ask for a second look', 'Send us prices of three homes like it, sold nearby. About 10 days']].map((c, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="ch" value="${c[0]}" ${i ? '' : 'checked'}><span class="ui-choice__text"><span>${c[1]}</span><span class="ui-small ui-muted">${c[2]}</span></span></label>`).join('')}</fieldset><div class="acts">${B('choose', 'Go on with this', 'ui-btn--primary')}${B('talk', 'Talk it over first')}</div>`,
+  'offer-ready': () => box('Read your offer', '£245,000 at 4.19% for 5 years, £1,197 a month over 30 years. You can say yes until 5 February. The money is kept for you until 22 July 2027.', B('read', `${I('file')}Read the offer`, 'ui-btn--primary') + B('copy', 'Send it to our solicitor')),
+  'offer-ends-soon': () => `<div><p>Move in within</p><p class="days">24 days</p></div>` + box('Your solicitor has no moving day yet', 'After 22 July the offer is gone and you would apply again, at the rates of that day. We can add a month once, if you ask by 8 July.', B('more', 'Ask for one more month', 'ui-btn--primary') + B('call', 'Call the solicitor')) };
+const PAP = [['Passports, both', 'Checked'], ['Bank statements, 3 months', 'Checked'], ['Amira’s pay slips, 3 months', 'Checked'], ['Joel’s pay slips, 3 months', ''], ['Where the deposit comes from', 'Checked']];
+const WHO = () => [['user', 'Rosa Delmonte', 'Your adviser at the bank', '0113 496 0142'], ['briefcase', 'Bram and Oyelaran', 'Your solicitor', '0113 496 0177'], ['home', 'Northgate Homes', 'The seller’s agent', '0113 496 0109']];
+function draw(focus) { $('h').textContent = HEAD[S]; const d = $('do'); d.classList.toggle('is-bad', S === 'valued-lower' || S === 'offer-ends-soon'); d.innerHTML = DO[S]();
+  $('line').innerHTML = STEPS().map((s, i) => `<li class="${s[0]}" ${s[0] === 'now' ? 'aria-current="step"' : ''}><button type="button" data-i="${i}" aria-expanded="${step === i}" aria-controls="what"><span class="dot">${s[0] === 'ok' ? I('check', 'sm') : ''}</span><b>${s[1]}<span class="ui-sr">${s[0] === 'ok' ? ', done' : s[0] === 'now' ? ', now' : ', later'}</span></b><small>${s[2]}</small></button></li>`).join(''); what();
+  $('papers').innerHTML = PAP.map((p) => { const miss = !p[1] && S === 'default', wait = !p[1] && S === 'checking'; return `<li class="${miss ? 'need' : ''}">${I(miss ? 'alert' : wait ? 'clock' : 'check')}<span>${p[0]}</span><span class="s">${miss ? 'December is missing' : wait ? 'Being checked' : 'Checked'}</span></li>`; }).join('');
+  $('who').innerHTML = WHO().map((w) => `<li>${I(w[0])}<span class="ui-two ui-two--wrap"><span>${w[1]}</span><small>${w[2]}</small></span><a class="ui-link ui-num" href="tel:${w[3].replace(/ /g, '')}">${w[3]}</a></li>`).join('');
+  if (focus) { $('r').focus(); ui.settle(d); } }
+function what() { const w = $('what'); w.hidden = step === ''; if (step !== '') w.innerHTML = `<p><b>${STEPS()[step][1]}.</b> ${STEPS()[step][3]}</p>`; }
+const go = (s, f = true) => { S = s; draw(f); };
+$('line').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; step = step === i ? '' : i; $('line').querySelectorAll('button').forEach((x) => x.setAttribute('aria-expanded', step === +x.dataset.i)); what(); if (step !== '') ui.say($('what').textContent); });
+const sent = () => { go('checking'); clearTimeout(timer); timer = setTimeout(() => { if (S === 'checking') { go('nothing-to-do', $('do').contains(document.activeElement)); ui.toast('The pay slip is fine. All papers are in', { kind: 'good' }); } }, 4000); };
+$('file').onchange = () => { if ($('file').files.length) sent(); $('file').value = ''; };
+$('do').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const d = b.dataset.do;
+  if (d === 'up') $('file').click(); if (d === 'undo') { clearTimeout(timer); go('default'); }
+  if (d === 'cant') { $('do').innerHTML = box('When will you have it?', 'Until then the rest goes on: the valuation stays on 6 January.', '') + `<div class="acts">${B('w1', 'Next week')}${B('w2', 'In two weeks')}${B('back', 'Back', 'ui-btn--ghost')}</div>`; $('r').focus(); ui.settle($('do')); } if (d === 'back') draw(true);
+  if (d === 'w1' || d === 'w2') { draw(true); ui.toast(d === 'w1' ? 'We ask again on 4 January. The offer stays around 22 January' : 'We ask again on 11 January. The offer comes around 29 January'); if (d === 'w2') $('h').textContent = 'Your offer should come around 29 January'; }
+  if (d === 'choose') { const v = $('do').querySelector(':checked').value; $('do').classList.remove('is-bad'); $('do').innerHTML = box({ pay: 'We write the offer for £243,000', less: 'We wait until 12 February', again: 'Send us three homes like it' }[v], { pay: 'It comes by Tuesday 26 January. Your deposit is £42,000 now.', less: 'Tell us the new price as soon as you have it. Nothing else to do.', again: 'Street, price and month of sale are enough. We answer within 10 days.' }[v], B('back', 'Choose something else')); $('r').focus(); ui.settle($('do')); }
+  const T = { remind: 'Wednesday 6 January is in your calendar', talk: 'Rosa calls you today between 4 and 5 pm', read: 'The offer opens, 9 pages', copy: 'Sent to Bram and Oyelaran', more: 'Asked. You get an answer within 2 working days', call: 'Calling 0113 496 0177' }; if (T[d]) ui.toast(T[d]); });
+document.addEventListener('ui:state', () => { S = DO[ui.state] ? ui.state : 'default'; step = ui.state === 'step-open' ? 2 : ''; clearTimeout(timer); draw(); });
+</script>
+</body>
+</html>

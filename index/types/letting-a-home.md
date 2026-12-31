@@ -4,7 +4,7 @@
 Get an empty home let, from the first viewing to the lease, and settle the deposit at the end.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: unit availability board, unit vacancy board, unit availability plan, availability grid, vacancies, available units, stacking plan, plot map, lot map, make-ready board, showing scheduler, viewings, inspection times, open home, lease builder, lease signing, tenancy agreement, rental agreement, tenant screening report, credit and background check, tenant check, rental application review, security deposit, bond, bond ledger, deposit itemisation, deposit deductions, move-out statement, rent deposit dispute, tenancy deposit dispute, bond claim, bond dispute, deposit adjudication, deposit release request.
+11 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: unit availability board, unit vacancy board, unit availability plan, availability grid, vacancies, available units, stacking plan, plot map, lot map, make-ready board, showing scheduler, viewings, inspection times, open home, lease builder, lease signing, tenancy agreement, rental agreement, tenant screening report, credit and background check, tenant check, rental application review, security deposit, bond, bond ledger, deposit itemisation, deposit deductions, move-out statement, rent deposit dispute, tenancy deposit dispute, bond claim, bond dispute, deposit adjudication, deposit release request, roommate matching, roommate finder, flat share, housemate finder, find a roommate, compatibility questions.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody applied, and you have to say yes or no: **Tenant screening report** (`check-a-tenant`). Each finding stands next to your rule, and a no comes with the letter you owe.
 - If the tenant has moved out and a deposit has to go back: **Deposit and deductions at move-out** (`deposit-and-deductions`). Every deduction stands with its photos, and the rest is paid on time.
 - If landlord and tenant do not agree about the deposit: **Rent deposit dispute** (`deposit-dispute`). Only the disputed part waits, both show proof side by side, and somebody neutral ends it.
+- If strangers will share one flat and look for each other: **Flatmate matching by habits** (`find-a-flatmate`). How somebody lives matters more than their papers, and both have to say yes.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Group viewing planner | Letting agent | Time that suits most | Fewer trips, more people | One or two people | Good, faces under the time | Medium: people’s times |
 | Deposit and deductions at move-out | Letting agent, then tenant | What goes back, and when | Deductions nobody can doubt | No photos from the first day | Good, photos above each line | Medium: photos, answers, payment |
 | Rent deposit dispute | Landlord, tenant, neutral person | The sum in dispute | Ending a quarrel fairly | Anything urgent: takes weeks | Good, one side under the other | High: deadlines, two sides, payment |
+| Flatmate matching by habits | People sharing a flat | Who lives most like you | Finding differences before moving in | Needs answers from everybody | List, then a person | Medium |
 
 ## Options
 
@@ -87,6 +89,11 @@ The sum that goes back and by when; each deduction with a photo before and after
 Only the sum in dispute is held. Both add proof by a day, may make one offer, then someone neutral decides. Best for: Deposits held or watched over by an office that decides when landlord and tenant do not agree. Avoid when: Both can still agree by themselves: then the list of deductions with an offer per line is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home/deposit-dispute.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/letting-a-home/previews/deposit-dispute.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/letting-a-home/previews/deposit-dispute-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/letting-a-home/deposit-dispute.html)
 
+### 11. Flatmate matching by habits (`find-a-flatmate`)
+
+People are listed by how alike they live. You see where you differ, and can write once both want to meet. Best for: Rooms in shared flats, student housing and flat shares where strangers will live together. Avoid when: A whole flat is let to one household: then the landlord checks income and papers.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home/find-a-flatmate.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/letting-a-home/previews/find-a-flatmate.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/letting-a-home/previews/find-a-flatmate-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/letting-a-home/find-a-flatmate.html)
+
 ## Pitfalls
 
 - “Vacant” is one state, although a home that still needs paint cannot be let today.
@@ -104,9 +111,10 @@ Only the sum in dispute is held. Both add proof by a day, may make one offer, th
 - An applicant is turned down because of a report and never hears why, or who made it.
 - A disputed oven holds back the whole deposit.
 - Proof can be added without end, so nobody ever decides. Set one last day and close it by itself.
+- “92% match” without saying what the other 8% are
 
 ## Often used with it
 
-[Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [Contracts](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Claims, disputes and incident reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md), [Complaints, disputes and warranty cases](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md), [Selling a home: price, offers and progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home.md), [Land and zoning maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/zoning-maps.md)
+[Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Booking pages and time slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md), [Contracts](https://mj1618.github.io/handfeel-ux-atlas/index/types/contracts.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Claims, disputes and incident reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md), [Complaints, disputes and warranty cases](https://mj1618.github.io/handfeel-ux-atlas/index/types/complaints-and-warranty.md), [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Selling a home: price, offers and progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home.md), [Land and zoning maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/zoning-maps.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=letting-a-home. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home.json

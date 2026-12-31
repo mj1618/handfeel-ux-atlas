@@ -3,7 +3,7 @@
 
 Pick the company in a form, then the market you bought it on, with currency and price.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Forms that store a holding: add a trade, move a portfolio, book-keeping, tax returns

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controller test with dead zones</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: clip; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); background: var(--ground); z-index: -1; }
+.cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); } .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); } .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); } .h3 { fill: var(--ground); }
+.gs h1, .gs h2, .gs h3 { margin: 0; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
+.gs h1 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 850; }
+.gs p { margin: 0; }
+/* the figures */
+.hero { --h: var(--c2); overflow: visible; display: block; }
+.hero .b { fill: var(--h); } .hero .d { fill: color-mix(in oklab, var(--h) 68%, var(--text)); } .hero .l { fill: color-mix(in oklab, var(--h) 45%, var(--surface)); }
+.hero .e { fill: var(--on-accent); } .hero .m { fill: none; stroke: var(--on-accent); stroke-width: 3; stroke-linecap: round; } .hero .s { fill: color-mix(in oklab, var(--text) 20%, transparent); }
+[data-theme*="dark"] .hero .e, [data-theme*="dark"] .hero .dot { fill: var(--surface); } [data-theme*="dark"] .hero .m { stroke: var(--surface); }
+.hero.is-shut :is(.b, .d, .l) { fill: color-mix(in oklab, var(--text) 32%, var(--surface)); } .hero.is-shut :is(.e, .m) { opacity: 0; }
+.gs-play { position: fixed; inset: 0; z-index: 20; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(12vh, 48px) 24px 24px; text-align: center; }
+.gs-play[hidden] { display: none; }
+.gs-play p { font-size: var(--fs-16); } .gs-play h2 { font-size: clamp(30px, 5vw, 52px); font-weight: 800; } .gs-play h2:focus { outline: 0; }
+@keyframes hop { 50% { transform: translateY(-30px); } }
+.hop { animation: hop .7s var(--ease-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .hop { animation: none; } }
+/* This screen */
+.padpage { display: grid; align-content: start; gap: 14px; padding-bottom: 170px; }
+.in { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+.padpage header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: clamp(16px, 4vh, 36px); }
+.panel { background: var(--surface); border-radius: 18px; padding: 24px; }
+.say { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; min-height: 60px; margin-bottom: 18px; } .say > div { flex: 1 1 300px; min-width: 0; } .say b { display: block; font-size: 22px; line-height: 1.25; letter-spacing: -.01em; } .say span { font-size: 16px; line-height: 1.45; color: var(--text-muted); }
+.test { display: grid; grid-template-columns: 236px minmax(0, 1fr) 236px; gap: 28px; align-items: center; } .test > * { min-width: 0; }
+.stick { display: grid; gap: 8px; justify-items: center; text-align: center; } .stick h2 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; } .stick output { font-size: 14px; color: var(--text-muted); min-height: 20px; } .stick label { display: flex; justify-content: space-between; width: 100%; font-size: 14px; font-weight: 500; } .stick .ui-range { width: 100%; }
+.plot { width: 100%; max-width: 210px; display: block; touch-action: pan-y; } .plot .rim { fill: var(--surface-2); stroke: var(--line-field); stroke-width: 1.5; } .plot .ax { stroke: var(--line); stroke-width: 1; } .plot .zone { fill: color-mix(in oklab, var(--primary) 24%, var(--surface)); stroke: var(--primary); stroke-width: 2.5; } .plot .grab { fill: var(--surface); stroke: var(--primary); stroke-width: 2.5; } .plot .hit { fill: none; stroke: transparent; stroke-width: 40; cursor: grab; touch-action: none; pointer-events: stroke; } .plot .dot { fill: var(--text); } .plot .dot.is-out { fill: var(--bad); }
+.pad { width: 100%; display: block; overflow: visible; } .pad .body { fill: var(--surface-2); stroke: var(--line-field); stroke-width: 2; } .pad .bt { fill: var(--surface); stroke: var(--text); stroke-width: 2; } .pad g[data-b] { cursor: pointer; outline: 0; } .pad g[data-b]:hover .bt { fill: var(--wash-2); } .pad g.is-tried .bt { fill: color-mix(in oklab, var(--good) 22%, var(--surface)); stroke: var(--good); } .pad g.is-on .bt { fill: var(--primary); stroke: var(--primary); } .pad g.is-stuck .bt { fill: var(--bad); stroke: var(--bad); } .pad g.is-dead .bt { fill: var(--surface-2); stroke: var(--line-field); stroke-dasharray: 4 4; } .pad g:focus-visible .bt { stroke: var(--accent); stroke-width: 5; } .pad text { font: 700 17px var(--font-ui); text-anchor: middle; fill: var(--text); pointer-events: none; } .pad g:is(.is-on, .is-stuck) text { fill: var(--on-primary); } .pad .cap { fill: var(--surface); stroke: var(--text); stroke-width: 2; } .pad g.is-on .cap { fill: var(--primary); } .pad .well { fill: var(--surface); stroke: var(--text); stroke-width: 2; } .pad .well.bt { stroke: var(--text); } .pad [data-stick] { touch-action: none; cursor: grab; }
+.count { text-align: center; font-size: 15px; margin-top: 10px !important; color: var(--text-muted); min-height: 22px; }
+.runner { position: absolute; bottom: 14px; left: 0; width: 118px; will-change: transform; } .runner svg { width: 100%; }
+.off .test { display: none; } .off .runner { display: none; }
+@media (max-width: 860px) { .in { width: calc(100% - 24px); } .panel { padding: 16px; } .test { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; align-items: start; } .mid { grid-column: 1 / -1; order: -1; max-width: 440px; width: 100%; margin: 0 auto; } .say b { font-size: 20px; } .say .ui-btn { width: 100%; } .padpage h1 { font-size: 27px; } .plot { max-width: 160px; } .stick label { flex-direction: column; align-items: center; } .runner { width: 96px; } }
+</style>
+</head>
+<body>
+<main class="gs padpage" id="screen">
+  <header class="in"><h1>Controller test</h1><button class="ui-btn" id="again">Start again</button></header>
+  <div class="in panel">
+    <div class="say"><div aria-live="polite"><b id="st"></b><span id="sd"></span></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="fix" hidden></button></div>
+    <div class="test"><section class="stick" data-s="0"></section><div class="mid"><div id="padbox"></div><p class="count" id="count"></p></div><section class="stick" data-s="1"></section></div>
+  </div>
+  <div class="runner" id="runner" aria-hidden="true"></div>
+</main>
+<script>
+/* ---- the invented game, the same in every option ---- */
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const eyes = (x, y, g = 18, r = 5) => `<circle class="e" cx="${x}" cy="${y}" r="${r}"/><circle class="e" cx="${x + g}" cy="${y}" r="${r}"/>`;
+const smile = (x, y) => `<path class="m" d="M${x} ${y}q6 6 12 0"/>`;
+const HEROES = [
+  { id: 'pip', name: 'Pip', role: 'attack', c: '--c2', does: 'Jumps a second time in the air', stats: [3, 3, 5], art: `<path class="b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="d" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/>${eyes(2, -44)}${smile(5, -29)}` },
+  { id: 'bram', name: 'Bram', role: 'front', c: '--c3', does: 'Breaks walls with his head', stats: [2, 5, 2], art: `<path class="l" d="M-34-66c-18-2-24-16-18-30 6 10 14 14 30 14zM34-66c18-2 24-16 18-30-6 10-14 14-30 14z"/><path class="b" d="M-46-12v-38q0-28 28-28h36q28 0 28 28v38q0 12-12 12h-68q-12 0-12-12z"/><path class="d" d="M-22-56h16v5h-16zM8-56h16v5h-16z"/>${eyes(-13, -42, 28)}<path class="m" d="M-8-22h18"/>` },
+  { id: 'wren', name: 'Wren', role: 'attack', c: '--c1', does: 'Glides over wide gaps', stats: [4, 2, 4], art: `<path class="d" d="M-10-82l-12-20 16 8 4-14 10 26z"/><path class="b" d="M-28-26c0-38 14-60 30-60s28 24 28 60c0 18-10 26-28 26s-30-8-30-26z"/><path class="l" d="M-28-40c-20 0-22 20-14 32 8-2 14-8 16-14z"/><path class="l" d="M24-58l24 9-24 9z"/>${eyes(0, -58, 18)}` },
+  { id: 'moss', name: 'Moss', role: 'support', c: '--c6', does: 'Heals everybody nearby', stats: [2, 1, 3], art: `<path class="l" d="M-24-44h48v34q0 10-10 10h-28q-10 0-10-10z"/><path class="b" d="M-52-46c0-32 24-52 52-52s52 20 52 52q0 6-8 6h-88q-8 0-8-6z"/><circle class="e dot" cx="-24" cy="-66" r="8"/><circle class="e dot" cx="8" cy="-80" r="6"/><circle class="e dot" cx="28" cy="-58" r="7"/><circle class="d" cx="-8" cy="-26" r="4.5"/><circle class="d" cx="10" cy="-26" r="4.5"/>` },
+  { id: 'tilda', name: 'Tilda', role: 'attack', c: '--c4', does: 'Hits targets from far away', stats: [3, 4, 2], art: `<circle class="d" cx="0" cy="-90" r="14"/><path class="b" d="M-34-8v-36a34 34 0 0 1 68 0v36q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-34-54h68v12h-68z"/><circle class="e" cx="-9" cy="-48" r="12"/><circle class="e" cx="17" cy="-48" r="12"/><circle class="d" cx="-6" cy="-48" r="5"/><circle class="d" cx="20" cy="-48" r="5"/>${smile(-2, -24)}` },
+  { id: 'otto', name: 'Otto', role: 'front', c: '--c1', does: 'Holds a shield for the team', stats: [1, 4, 1], art: `<path class="b" d="M-34-8v-40a34 34 0 0 1 68 0v40q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-40-52a40 38 0 0 1 80 0z"/>${eyes(4, -40)}<path class="l" d="M-52-48h40v22q0 18-20 26-20-8-20-26z"/><path class="d" d="M-34-40h4v28h-4z"/>` },
+  { id: 'finn', name: 'Finn', role: 'support', c: '--c3', does: 'Puts friends in a safe bubble', stats: [4, 1, 3], art: `<path class="d" d="M-6-78c0-14 12-24 26-26-2 12 0 20 2 30z"/><path class="b" d="M-34-34c0-28 18-48 38-48s28 20 28 46-10 36-32 36-34-12-34-34z"/><path class="l" d="M-32-36l-22-14v34zM-4-4c0-18 8-26 26-28 6 14-2 28-22 32z"/>${eyes(2, -52)}` },
+  { id: 'juno', name: 'Juno', role: 'attack', c: '--c5', does: 'Dashes past everything', stats: [5, 2, 3], shut: 'Collect 24 stars. You have 17.', art: `<path class="b" d="M-22-60c-10-30-6-54 4-54s14 24 12 50zM8-62c0-28 8-50 18-48s8 28-4 54z"/><path class="b" d="M-28-8v-30a28 32 0 0 1 56 0v30q0 8-8 8h-40q-8 0-8-8z"/>${eyes(0, -42)}${smile(3, -27)}` },
+  { id: 'rook', name: 'Rook', role: 'front', c: '--c6', does: 'Turns into a tower to stand on', stats: [1, 5, 1], shut: 'Finish the Harbour.', art: `<path class="b" d="M-36-92h16v12h12v-12h16v12h12v-12h16v30h-6v54q0 8-8 8h-44q-8 0-8-8v-54h-6z"/>${eyes(-9, -46, 18)}` },
+];
+const heroOf = (id) => HEROES.find((h) => h.id === id);
+const hero = (h, cls = '') => `<svg class="hero ${cls}" style="--h:var(${h.c})" viewBox="-62 -118 124 126" aria-hidden="true"><ellipse class="s" cy="0" rx="40" ry="6"/><g>${h.art}</g></svg>`;
+const wave = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, sun = 1010, extra = '' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  return `<svg class="gs-pic" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="170" r="54"/>${cloud(sun - 400, 130, 1)}${cloud(sun + 110, 290, .7)}${hill('h1', wave(470, 34, 210, seed))}${hill('h2', wave(545, 26, 170, seed * 1.7))}${hill('h3', wave(628, 5, 240, seed))}${extra}</svg>`;
+}
+/* arrow keys move to the nearest one in that direction */
+function arrows(box, sel) {
+  box.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], from = e.target.closest(sel);
+    if (!d || !from || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const mid = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = mid(from);
+    const near = $$(sel, box).filter((el) => el !== from && el.offsetParent).map((el) => { const [a, b] = mid(el), on = (a - x) * d[0] + (b - y) * d[1], off = Math.abs((a - x) * d[1]) + Math.abs((b - y) * d[0]); return { el, on, k: on + off * 3 }; }).filter((n) => n.on > 6).sort((a, b) => a.k - b.k)[0];
+    near?.el.focus();
+  });
+}
+/* starting to play: the same small stand-in everywhere */
+function play(title, line, who = heroOf('pip'), back = 'Leave the game') {
+  const from = document.activeElement, el = $('#play');
+  el.innerHTML = `${scene({ seed: 3 })}<p>${ui.escape(line)}</p><h2 tabindex="-1">${ui.escape(title)}</h2><button class="ui-btn ui-btn--xl" id="leave">${back}</button><div class="hop" style="position:absolute;left:50%;bottom:7vh;width:150px;margin-left:-75px">${hero(who)}</div>`;
+  el.hidden = false; $('main').inert = true; $('h2', el).focus(); ui.settle(el);
+  $('#leave').onclick = () => { el.hidden = true; $('main').inert = false; document.dispatchEvent(new Event('left')); if (from?.isConnected) from.focus(); };
+}
+/* ---- this screen ---- */
+/* where each button is on the picture (viewBox 520 by 330), and its number in the browser's standard gamepad */
+const B = { LT: [112, 32, 6], LB: [120, 66, 4], LS: [126, 136, 10], UP: [190, 188, 12], LE: [160, 216, 14], RI: [220, 216, 15], DO: [190, 244, 13], RT: [408, 32, 7], RB: [400, 66, 5], Y: [394, 100, 3], B: [432, 136, 1], X: [356, 136, 2], A: [394, 172, 0], RS: [330, 216, 11] };
+const SAID = { LT: 'Left trigger', LB: 'Left shoulder', LS: 'Left stick', UP: 'Cross up', LE: 'Cross left', RI: 'Cross right', DO: 'Cross down', RT: 'Right trigger', RB: 'Right shoulder', RS: 'Right stick' }, said = (b) => SAID[b] || `${b} button`;
+const SIGN = { UP: '↑', LE: '←', RI: '→', DO: '↓' }, N = Object.keys(B).length, STATE = ui.state;
+$('#screen').insertAdjacentHTML('afterbegin', scene({ seed: 4 })); $('#runner').innerHTML = hero(heroOf('pip'));
+const shape = (b) => { const [x, y] = B[b]; if (b === 'LT' || b === 'RT') return `<path class="bt" d="M${x - 40} ${y + 14}q2-32 40-34 38 2 40 34z"/><text x="${x}" y="${y + 6}">${b}</text>`; if (b === 'LB' || b === 'RB') return `<rect class="bt" x="${x - 52}" y="${y - 13}" width="104" height="24" rx="12"/><text x="${x}" y="${y + 5}">${b}</text>`; if (b === 'LS' || b === 'RS') return `<circle class="bt well" cx="${x}" cy="${y}" r="34"/><circle class="cap" cx="${x}" cy="${y}" r="21"/>`; if (SIGN[b]) return `<rect class="bt" x="${x - 15}" y="${y - 15}" width="30" height="30" rx="6"/><text x="${x}" y="${y + 6}">${SIGN[b]}</text>`; return `<circle class="bt" cx="${x}" cy="${y}" r="20"/><text x="${x}" y="${y + 6}">${b}</text>`; };
+const key = (b) => `<g data-b="${b}" tabindex="0" role="button" aria-label="${said(b)}${b[1] === 'S' ? ', arrow keys tilt it' : ''}"${b[1] === 'S' ? ` data-stick="${b === 'LS' ? 0 : 1}"` : ''}>${shape(b)}</g>`;
+$('#padbox').innerHTML = `<svg class="pad" id="pad" viewBox="30 0 460 330" role="group" aria-label="Your controller">${key('LT')}${key('RT')}<path class="body" d="M118 78h284c50 0 66 44 80 120 12 66 6 118-28 118-30 0-46-32-70-62H136c-24 30-40 62-70 62-34 0-40-52-28-118 14-76 30-120 80-120z"/>${Object.keys(B).filter((b) => b !== 'LT' && b !== 'RT').map(key).join('')}</svg>`;
+$$('.stick').forEach((s, i) => { s.innerHTML = `<h2>${i ? 'Right stick' : 'Left stick'}</h2><svg class="plot" viewBox="-108 -108 216 216" aria-hidden="true"><circle class="rim" r="100"/><path class="ax" d="M-100 0H100M0-100V100"/><circle class="zone"/><circle class="dot" r="7"/><circle class="grab" r="8"/><circle class="hit"/></svg><output id="o${i}"></output><label for="z${i}"><span>Ignore the first</span><span id="v${i}"></span></label><input class="ui-range" type="range" id="z${i}" min="0" max="40">`; });
+/* drift: where the sticks rest. hand: how far somebody tilts them */
+/* the plot is stretched near the middle, where it matters: 5% stands a sixth of the way out */
+const far = (m) => 100 * m ** .6, near = (d) => (d / 100) ** (1 / .6);
+const drift = STATE === 'button-stuck' ? [[.01, 0], [0, .01]] : [[.092, -.045], [.012, .008]], NEED = 14;
+let zone = STATE === 'default' ? [5, 8] : [NEED, 8], hand = [null, null], held = {}, tried = new Set(), dead = new Set(), stuck = STATE === 'button-stuck' ? 'X' : null, linked = STATE !== 'no-controller', pad = null, x = 0, face = 1, shown = '';
+if (STATE === 'drift-ignored') ['A', 'B', 'X', 'LB', 'RB'].forEach((b) => tried.add(b));
+const raw = (i, t) => { if (pad) return [pad.axes[i * 2] || 0, pad.axes[i * 2 + 1] || 0]; const h = hand[i] || [0, 0], a = drift[i][0] + h[0] + Math.sin(t / 190 + i) * .004, b = drift[i][1] + h[1] + Math.cos(t / 240) * .004, m = Math.hypot(a, b); return m > 1 ? [a / m, b / m] : [a, b]; };
+const out = ([a, b], i) => { const m = Math.hypot(a, b), z = zone[i] / 100; if (m <= z) return [0, 0]; const k = (m - z) / (1 - z) / m; return [a * k, b * k]; };
+function press(b, on) { if (dead.has(b)) return; if (on && !held[b]) { tried.add(b); } held[b] = on; paint(); }
+function paint() {
+  $$('#pad g[data-b]').forEach((g) => { const b = g.dataset.b; g.classList.toggle('is-on', !!held[b]); g.classList.toggle('is-tried', tried.has(b)); g.classList.toggle('is-stuck', stuck === b); g.classList.toggle('is-dead', dead.has(b)); });
+  const now = Object.keys(held).filter((b) => held[b]); $('#count').textContent = now.length ? now.map(said).join(' and ') : `${tried.size} of ${N - dead.size} buttons tried`;
+  zone.forEach((z, i) => { const s = $$('.stick')[i], R = far(z / 100), k = R * .7071; $('.zone', s).setAttribute('r', R); $('.hit', s).setAttribute('r', Math.max(R, 14)); $('.grab', s).setAttribute('cx', k); $('.grab', s).setAttribute('cy', k); $(`#v${i}`).textContent = `${z}%`; const r = $(`#z${i}`); if (+r.value !== z) r.value = z; r.setAttribute('aria-valuetext', `${z} percent`); });
+  say();
+}
+const rest = (i) => pad ? 0 : Math.round(Math.hypot(...drift[i]) * 100);
+function say() {
+  let a, b, f = '';
+  const i = [0, 1].find((n) => rest(n) >= zone[n]);
+  if (!linked) { a = 'No controller found'; b = 'Plug it in, or press any button on it. If it is asleep, hold its middle button for three seconds.'; f = 'I have no controller here'; }
+  else if (stuck) { a = `${stuck} stays down`; b = `Nobody has let go of it for 12 seconds. Press it a few times. If that does not help, play without it.`; f = `Turn ${stuck} off`; }
+  else if (i !== undefined) { a = `The ${i ? 'right' : 'left'} stick moves by itself`; b = `It rests ${rest(i)}% off the middle, and only ${zone[i]}% is ignored. ${i ? 'The picture turns' : 'Pip walks'} although you let go.`; f = `Ignore the first ${rest(i) + 4}%`; }
+  else if (tried.size >= N - dead.size) { a = 'Everything works'; b = 'Every button was pressed, and both sticks stand still when you let go.'; }
+  else { a = 'Both sticks stand still'; b = tried.size ? 'Go on with the buttons that are still white.' : 'Now press every button once. Each one turns green.'; }
+  const text = a + b + f; if (text === shown) return; shown = text; $('#st').textContent = a; $('#sd').textContent = b; $('#fix').hidden = !f; $('#fix').textContent = f; $('#screen').classList.toggle('off', !linked);
+}
+$('#fix').onclick = () => { if (!linked) linked = true; else if (stuck) { dead.add(stuck); tried.delete(stuck); stuck = null; ui.toast('X is off. “Open or pick up” needs another button.', { action: 'Turn X on', onAction() { dead.delete('X'); paint(); } }); } else { const i = [0, 1].find((n) => rest(n) >= zone[n]), was = zone[i]; zone[i] = rest(i) + 4; ui.toast(`The first ${zone[i]}% of the ${i ? 'right' : 'left'} stick are ignored.`, { action: 'Undo', onAction() { zone[i] = was; paint(); } }); } ui.settle($('#fix')); paint(); };
+$('#again').onclick = () => { zone = [5, 8]; tried.clear(); dead.clear(); stuck = STATE === 'button-stuck' ? 'X' : null; held = {}; x = 0; paint(); ui.say('Started again'); };
+$$('.stick').forEach((s, i) => {
+  $('input', s).oninput = (e) => { zone[i] = +e.target.value; paint(); };
+  const p = $('.plot', s), at = (e) => { const r = p.getBoundingClientRect(); return Math.hypot(e.clientX - r.x - r.width / 2, e.clientY - r.y - r.height / 2) / r.width * 216; }, hit = $('.hit', s);
+  hit.addEventListener('pointerdown', (e) => { hit.setPointerCapture(e.pointerId); const from = at(e) - far(zone[i] / 100); hit.onpointermove = (m) => { zone[i] = Math.round(Math.min(40, near(Math.max(0, at(m) - from)) * 100)); paint(); }; e.preventDefault(); });
+  for (const n of ['pointerup', 'pointercancel']) hit.addEventListener(n, () => { hit.onpointermove = null; });
+});
+/* without a controller: press and tilt on the picture */
+$$('#pad g[data-b]').forEach((g) => {
+  const b = g.dataset.b, i = g.dataset.stick;
+  g.addEventListener('pointerdown', (e) => {
+    g.setPointerCapture(e.pointerId); if (stuck === b) return;
+    if (i === undefined) return press(b, true);
+    const from = [e.clientX, e.clientY], k = $('#pad').getBoundingClientRect().width / 460 * 34; let far = false;
+    g.onpointermove = (m) => { const d = [(m.clientX - from[0]) / k, (m.clientY - from[1]) / k], l = Math.hypot(...d); if (l > .12) far = true; if (far) hand[i] = l > 1 ? [d[0] / l, d[1] / l] : d; };
+    g.onpointerup = () => { g.onpointermove = null; hand[i] = null; if (!far) { press(b, true); setTimeout(() => press(b, false), 180); } };
+  });
+  for (const n of ['pointerup', 'pointercancel']) g.addEventListener(n, () => { if (i === undefined) press(b, false); else hand[i] = null; });
+  g.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d && i !== undefined) { hand[i] = d; e.preventDefault(); } if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (stuck !== b) press(b, true); } });
+  g.addEventListener('keyup', (e) => { if (e.key.startsWith('Arrow') && i !== undefined) hand[i] = null; if (e.key === ' ' || e.key === 'Enter') press(b, false); });
+  g.addEventListener('blur', () => { if (i !== undefined) hand[i] = null; if (held[b]) press(b, false); });
+});
+const calm = matchMedia('(prefers-reduced-motion: reduce)'); let last = 0;
+function tick(t) {
+  const dt = Math.min(50, t - last) / 1000; last = t;
+  const p = navigator.getGamepads?.().find(Boolean) || null; if (p && !pad) { linked = true; stuck = null; } pad = p;
+  if (p) for (const [b, [, , n]] of Object.entries(B)) { const now = !!p.buttons[n]?.pressed; if (now !== !!held[b]) press(b, now); }
+  [0, 1].forEach((i) => {
+    const r = raw(i, t), o = out(r, i), s = $$('.stick')[i], d = $('.dot', s), cap = $(`#pad [data-stick="${i}"] .cap`), [cx, cy] = B[i ? 'RS' : 'LS'];
+    const l = Math.hypot(...r) || 1, q = far(l) / l; d.setAttribute('cx', r[0] * q); d.setAttribute('cy', r[1] * q); d.classList.toggle('is-out', !hand[i] && !pad && !!(o[0] || o[1]));
+    cap.setAttribute('cx', cx + r[0] * 15); cap.setAttribute('cy', cy + r[1] * 15);
+    const m = Math.round(Math.hypot(...o) * 100), text = m ? `The game gets ${m}%` : 'The game gets nothing'; if ($(`#o${i}`).textContent !== text) $(`#o${i}`).textContent = text;
+    if (!i && linked && (!calm.matches || hand[0])) { const w = $('#screen').clientWidth, go = o[0] * w * .5; x += go * dt; if (o[0]) face = Math.sign(o[0]); if (x > w * .62) x = -w * .5; if (x < -w * .5) x = w * .62; const hop = go ? Math.abs(Math.sin(t / 130)) * Math.min(16, 5 + Math.abs(o[0]) * 20) : 0; $('#runner').style.transform = `translate(${w * .42 + x}px, ${-hop}px) scaleX(${face})`; }
+  });
+  requestAnimationFrame(tick);
+}
+$$('.stick output').forEach((o) => o.setAttribute('aria-live', 'off'));
+$('#runner').style.transform = `translateX(${$('#screen').clientWidth * .42}px)`; paint(); requestAnimationFrame(tick);
+</script>
+</body>
+</html>

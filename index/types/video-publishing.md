@@ -4,7 +4,7 @@
 Give a video, podcast or live stream a title, a picture and an audience, check it, and put it out.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: video upload, publish video, upload details, go live, live stream setup, broadcast studio, start a broadcast, schedule live stream, stream key, stream health, health check, go live check, copyright check, video thumbnail, choose thumbnail, thumbnail picker, thumbnail selector, poster frame, poster image, cover frame, video cover, custom thumbnail, upload thumbnail, lower third, broadcast graphics, stream overlay, live graphics, name strip, scoreboard overlay, match overlay, stream alerts, on-screen graphics, studio mode, preview and program, preview and program view, preview monitor, program output, scene switcher, vision mixer, cut and fade, scene transition, podcast upload, podcast hosting, podcast episode manager, podcast manager, publish podcast, show notes, podcast chapters, podcast analytics, podcast statistics, rss feed, podcast distribution.
+12 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: video upload, publish video, upload details, go live, live stream setup, broadcast studio, start a broadcast, schedule live stream, stream key, stream health, health check, go live check, copyright check, video thumbnail, choose thumbnail, thumbnail picker, thumbnail selector, poster frame, poster image, cover frame, video cover, custom thumbnail, upload thumbnail, lower third, broadcast graphics, stream overlay, live graphics, name strip, scoreboard overlay, match overlay, stream alerts, on-screen graphics, studio mode, preview and program, preview and program view, preview monitor, program output, scene switcher, vision mixer, cut and fade, scene transition, podcast upload, podcast hosting, podcast episode manager, podcast manager, publish podcast, show notes, podcast chapters, podcast analytics, podcast statistics, rss feed, podcast distribution, stream overlay editor, overlay editor, alert box, alert editor, donation alerts, chat overlay, goal bar, stream widgets, widget layout.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If viewers should see who speaks, the score or a question from the chat: **Names and scores over the live picture** (`names-and-scores-over-the-picture`). All is written before the start. On air it takes one press and leaves by itself.
 - If somebody runs the show and has to set up a scene while another is on air: **Next scene beside the live one (preview and program)** (`next-scene-beside-live`). They see it finished first, and one press swaps the two.
 - If it is something to listen to, and people follow it in their podcast app: **Podcast episode: upload, notes and plays** (`podcast-episode`). One upload goes to every app, and they see where it arrived and how often it played.
+- If viewers should see the chat, a goal and thanks for new members without anybody pressing a button: **Place chat and alerts over the stream (overlay editor)** (`place-chat-and-alerts`). Each part gets its place and its rules once. During the stream it runs by itself.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Podcast episode: upload, notes and plays | Sound, one episode after another | Wave, title and notes | One app does not take it | Do not apply | Good: list, then episode | Medium: upload, feed, figures |
 | Copyright check before publishing | Recorded video with music | The song that was found | Wrong match | No | Good | Very high: matching sound |
 | Stream key and stream health | Live from own software | Address and key | Key gets into wrong hands | In the software | Poor, desk work | High: live video in |
+| Place chat and alerts over the stream (overlay editor) | Live, set up before the show | The picture with its parts | Chat covers a face | Do not apply | Works: picture on top, settings below | Medium: layers, events, sound |
 | Names and scores over the live picture | Live, with names or a score | The picture and what is on it | Old name stays on | Named, not managed | Good: picture stays on top | High: layers in the live picture |
 | Next scene beside the live one (preview and program) | Live, with somebody at the controls | Next and Live, side by side | Looking at the wrong picture | Yes, ticked per scene | Works: Live small on top | Very high: two live mixes |
 
@@ -84,12 +86,17 @@ Shows which seconds belong to somebody else, and lets you swap, remove or cut th
 Copy an address and a key into your streaming software, wait for the picture, go live. Best for: Teams with their own streaming software, cameras or a sound desk: events, sport, churches. Avoid when: People only have a laptop. A key is one more thing to get wrong.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/stream-key-and-health.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/stream-key-and-health.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/stream-key-and-health-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/stream-key-and-health.html)
 
-### 10. Names and scores over the live picture (`names-and-scores-over-the-picture`)
+### 10. Place chat and alerts over the stream (overlay editor) (`place-chat-and-alerts`)
+
+Drag chat, goal bar and thank-you messages to their place, set sound and length, send a test one. Best for: Regular live streams with a chat and with people who join, give or bring others. Avoid when: Somebody at the controls shows signs by hand, or the talk is for a company: use names and scores.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/place-chat-and-alerts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/place-chat-and-alerts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/place-chat-and-alerts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/place-chat-and-alerts.html)
+
+### 11. Names and scores over the live picture (`names-and-scores-over-the-picture`)
 
 Name strips, a score and viewer messages, ready before the start. One press shows or removes them. Best for: Talks, matches, quizzes and church services: one person looks after what stands over the picture. Avoid when: One person talks for five minutes. A name in the title is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/names-and-scores-over-the-picture.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/names-and-scores-over-the-picture.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/names-and-scores-over-the-picture-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/names-and-scores-over-the-picture.html)
 
-### 11. Next scene beside the live one (preview and program) (`next-scene-beside-live`)
+### 12. Next scene beside the live one (preview and program) (`next-scene-beside-live`)
 
 Two pictures: prepare the next scene in one, press Switch, and it is live in the other. Best for: Shows with several scenes and somebody at the controls: talks, services, product shows, news, sport. Avoid when: One person talks and runs the show too. Then a press that is live at once is quicker: broadcast-studio.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing/next-scene-beside-live.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/next-scene-beside-live.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/previews/next-scene-beside-live-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-publishing/next-scene-beside-live.html)
@@ -110,6 +117,7 @@ Two pictures: prepare the next scene in one, press Switch, and it is live in the
 - A name that stays on after the person has stopped speaking. Let it leave by itself.
 - Trying a text on air. Show it to the host first, with a clear sign that viewers do not see it.
 - Marking an episode as published when only your own server has it. Say which apps have it, and since when.
+- Trying an alert for the first time when a real one comes. Put a test button beside the picture.
 
 ## Often used with it
 

@@ -3,7 +3,7 @@
  "name": "AI settings",
  "section": "ai",
  "job": "Decide what an AI may use, remember and do, and see it again later.",
- "summary": "Settings page, teams, memory, instructions, rules, skills, closed files, where it runs, models, consent, apps, sites.",
+ "summary": "Settings page, teams, memory, instructions, rules, skills, closed files, where it runs, models, order, consent, apps.",
  "usefulness": 49,
  "aka": [
   "AI configuration",
@@ -60,7 +60,19 @@
   "agent rules file",
   "rules for AI coding",
   "project instructions file",
-  "active rule checks"
+  "active rule checks",
+  "model routing",
+  "model router",
+  "prompt routing",
+  "LLM routing",
+  "LLM gateway",
+  "gateway routing",
+  "route matrix",
+  "prompt route map",
+  "fallback models",
+  "model fallback",
+  "fallback order",
+  "which model for which task"
  ],
  "tags": [
   "ai",
@@ -146,6 +158,11 @@
    "if": "Several people work with an AI on one project, above all on code",
    "use": "rules-file-in-the-project",
    "because": "One text file travels with the project, folders can add their own, and you see which rules were kept."
+  },
+  {
+   "if": "Several models are in use, and each kind of request should go to the right one",
+   "use": "which-model-answers-what",
+   "because": "The first rule that fits decides, each names who steps in, and the cost stands beside it."
   }
  ],
  "compare": {
@@ -254,6 +271,13 @@
     "After a repeated mistake",
     "A line of text",
     "Rules nobody checks"
+   ],
+   "which-model-answers-what": [
+    "Which model gets which request",
+    "A developer or administrator",
+    "When models or prices change",
+    "Some minutes",
+    "A wide rule above others"
    ]
   }
  },
@@ -520,6 +544,38 @@
    "url": "https://arxiv.org/abs/2604.15625",
    "publisher": "Columbia University",
    "howUsed": "Rules files are passive. Asking the agent for evidence for each rule made it follow more of them. Basis for the kept and not kept marks in rules-file-in-the-project.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Model Fallbacks",
+   "url": "https://openrouter.ai/docs/guides/routing/model-fallbacks",
+   "publisher": "OpenRouter",
+   "howUsed": "A list of models in order. The next one is tried on errors, limits and downtime. Used for “then” in which-model-answers-what.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Fallbacks",
+   "url": "https://docs.litellm.ai/docs/proxy/reliability",
+   "publisher": "LiteLLM",
+   "howUsed": "Fallbacks per model, also for requests that are too long.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Conditional Routing",
+   "url": "https://portkey.ai/docs/product/ai-gateway/conditional-routing",
+   "publisher": "Portkey",
+   "howUsed": "Conditions are checked in order, and a default target takes the rest. Used for the fixed last rule.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Route Matrix",
+   "url": "https://smoothui.dev/docs/components/route-matrix",
+   "publisher": "SmoothUI",
+   "howUsed": "Lines from requests to models with the share of each. Used for the view Map.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1818,6 +1874,10 @@
     {
      "ref": "ai-settings/rules-file-in-the-project",
      "as": "alternative"
+    },
+    {
+     "ref": "ai-settings/which-model-answers-what",
+     "as": "alternative"
     }
    ],
    "path": "web/ai/ai-settings/ai-rules-list.html",
@@ -2188,6 +2248,10 @@
     {
      "ref": "ai-settings/model-on-this-device",
      "as": "alternative"
+    },
+    {
+     "ref": "ai-settings/which-model-answers-what",
+     "as": "alternative"
     }
    ],
    "path": "web/ai/ai-settings/where-the-ai-runs.html",
@@ -2319,6 +2383,128 @@
     697
    ],
    "previewPhone": "web/ai/ai-settings/previews/closed-to-ai-by-label-phone.jpg"
+  },
+  {
+   "id": "which-model-answers-what",
+   "name": "Which model answers what, and who steps in",
+   "usefulness": 33,
+   "idea": "Rules from top to bottom send each kind of request to a model. If it fails, the next one steps in.",
+   "bestFor": "Teams whose product sends many kinds of requests to several models.",
+   "avoidWhen": "One model does everything, or people choose the model themselves.",
+   "tradeoffs": {
+    "gains": [
+     "Easy requests go to a cheap model",
+     "A model that is down does not stop the product",
+     "An example shows which rule catches it"
+    ],
+    "costs": [
+     "The order matters, and a wide rule can hide a narrow one",
+     "Answers can differ when another model steps in"
+    ]
+   },
+   "seenIn": [
+    "OpenRouter",
+    "LiteLLM",
+    "Portkey",
+    "Cloudflare AI Gateway"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Rules in order: number, what is caught, model, “then” with the one that steps in, share, requests, cost of the month",
+     "Last rule: Everything else. It cannot be moved or deleted",
+     "Up, down and edit on each rule",
+     "Switch List or Map. The map draws a line per rule, as wide as its share",
+     "Sum of the month, compared with one model for all",
+     "Try a request: examples that light up the rule"
+    ],
+    "flow": [
+     "Read the rules from the top",
+     "Move a rule, or edit what it catches, its model and who steps in. The dialog shows the new cost",
+     "Try an example: the rule that catches it is marked, with the others that fit too",
+     "Look at the map for the share of each model"
+    ],
+    "behaviour": [
+     "The first rule that fits decides. Later ones are not asked",
+     "When a model gives an error, is too slow or is too full, the next one answers and is what is paid for",
+     "“Nobody” is a choice for who steps in, for requests that must not leave your own server",
+     "Moving a rule can be undone. The share of each rule follows at once",
+     "A rule that can never be reached is marked",
+     "While a model is down, the one that stepped in stands beside its struck-out name"
+    ],
+    "states": [
+     "Default: five rules as a list",
+     "Map",
+     "A model is down, in the list",
+     "A model is down, on the map",
+     "An example tried",
+     "A rule being edited",
+     "Wrong order: a rule is never reached",
+     "Only the last rule"
+    ],
+    "keyboard": [
+     "Tab: rules, their buttons, examples",
+     "Enter or Space: move up or down. The focus stays on the button",
+     "Escape: close the dialog"
+    ],
+    "phone": "Each rule is a block: what it catches and the models at the left, share and cost at the right. The map stands upright.",
+    "a11y": [
+     "The rules are an ordered list",
+     "The map has the same names, shares and costs as text",
+     "The result of an example is announced",
+     "Up and down name their rule"
+    ],
+    "copy": [
+     "“The first rule that fits decides. If its model fails, the next one steps in.”",
+     "“then nobody: it says so”",
+     "“$73.10 instead of $442.08 with northwind-large for all”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "See what is down and change the order"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Rules and examples side by side"
+    },
+    {
+     "formFactor": "voice",
+     "ref": "",
+     "how": "“Which model reads scans?” answers with the model and who steps in"
+    }
+   ],
+   "alternatives": [
+    "ai-settings/where-the-ai-runs",
+    "ai-settings/ai-rules-list"
+   ],
+   "states": [
+    "default",
+    "map",
+    "model-down",
+    "map-model-down",
+    "tried",
+    "editing",
+    "wrong-order",
+    "only-one-rule"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "any",
+    "support"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/ai-settings/which-model-answers-what.html",
+   "preview": "web/ai/ai-settings/previews/which-model-answers-what.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/ai/ai-settings/previews/which-model-answers-what-phone.jpg"
   }
  ],
  "created": "2026-12-29",

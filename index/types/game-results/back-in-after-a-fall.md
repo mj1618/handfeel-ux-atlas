@@ -3,7 +3,7 @@
 
 Says who got you, counts down, and lets you choose on a map where you come back.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team and arena games where the match goes on without you for 3 to 20 seconds, with more than one place to return to.

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driverless ride screen (robotaxi)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); } .rw :is(h1, h2, p, ul) { margin: 0; } .rw [hidden] { display: none !important; }
+  .rw { display: grid; grid-template-columns: 420px minmax(0, 1fr); height: 100dvh; min-height: 620px; } .rw > * { min-width: 0; }
+  .pan { display: flex; flex-direction: column; gap: var(--sp-5); padding: var(--sp-6); border-right: 1px solid var(--line); overflow: auto; } .pan h1 { font-size: 32px; line-height: 40px; letter-spacing: -.02em; text-wrap: balance; } .pan h1:focus { outline: 0; } .pan h1 + p { margin-top: 4px; }
+  .why { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--sp-3); align-items: center; min-height: 56px; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); font-size: var(--fs-16); line-height: 24px; font-weight: 500; } .why.is-bad { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); }
+  .acts { display: grid; gap: var(--sp-2); } .acts .ui-btn { min-height: 52px; font-size: var(--fs-16); } .acts--two { grid-template-columns: repeat(2, minmax(0, 1fr)); } .acts--two .ui-btn:first-child { grid-column: 1 / -1; }
+  .sure { list-style: none; padding: 0; border-top: 1px solid var(--line); } .sure li { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; border-bottom: 1px solid var(--line); font-size: var(--fs-16); } .sure li span { flex: 1; } .sure .ok { color: var(--good); } .sure b { font-weight: 500; }
+  .dest { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; border-block: 1px solid var(--line); padding: var(--sp-3) 0; }
+  .end { margin-top: auto; }
+  .view { position: relative; overflow: hidden; background: color-mix(in oklab, var(--text) 5%, var(--surface)); } .view > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .v-road { fill: color-mix(in oklab, var(--text) 17%, var(--surface)); } .v-path { fill: color-mix(in oklab, var(--text) 9%, var(--surface)); } .v-house { fill: color-mix(in oklab, var(--text) 13%, var(--surface)); } .v-park { fill: color-mix(in oklab, oklch(from var(--c6) l .1 145) 26%, var(--surface)); } .v-mark { fill: var(--surface); } .v-dash { stroke: var(--surface); stroke-width: 3; stroke-dasharray: 18 18; }
+  .v-way { fill: none; stroke: var(--accent); stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; opacity: .55; } .v-stop { stroke: var(--accent); stroke-width: 6; stroke-linecap: round; }
+  .v-car { fill: color-mix(in oklab, var(--text) 50%, var(--surface)); } .v-glass { fill: color-mix(in oklab, var(--text) 72%, var(--surface)); } .v-me { fill: var(--surface); stroke: var(--text); stroke-width: 2.5; } .v-who { fill: color-mix(in oklab, var(--text) 62%, var(--surface)); } .v-ring { fill: none; stroke: var(--accent); stroke-width: 3; } .v-red { fill: var(--bad); } .v-green { fill: var(--good); } .v-box { fill: var(--text); } .v-ik { font: 700 15px/1 var(--font-ui); text-anchor: middle; dominant-baseline: central; fill: var(--text); }
+  .tag { position: absolute; left: 0; top: 0; padding: 6px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 18px; font-weight: 500; white-space: nowrap; pointer-events: none; }
+  .sim { position: absolute; left: var(--sp-4); bottom: var(--sp-4); right: var(--sp-4); display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; } .sim > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); font-size: var(--fs-13); }
+  @media (max-width: 859px) { .rw { grid-template-columns: minmax(0, 1fr); grid-template-rows: 300px auto; height: auto; min-height: 100dvh; } .view { grid-row: 1; } .pan { grid-row: 2; border: 0; padding: var(--sp-4); gap: var(--sp-4); overflow: visible; } .pan h1 { font-size: 28px; line-height: 36px; } .sim { left: var(--sp-2); right: var(--sp-2); bottom: var(--sp-2); } .end { margin-top: 0; } }
+</style>
+</head>
+<body>
+<main class="rw">
+  <section class="pan" aria-label="Your ride">
+    <div><h1 id="h" tabindex="-1"></h1><p class="ui-muted" id="s"></p></div>
+    <div class="why" id="why"><i data-ui-icon="info" id="whyI"></i><span id="whyT" role="status"></span></div>
+    <ul class="sure" id="sure"><li><span>Doors</span><b id="sd"></b></li><li><span>Your seat belt</span><b id="sb"></b></li></ul>
+    <div class="dest" id="dest"><span class="ui-two ui-two--wrap"><b id="toN"></b><small id="toA"></small></span><button class="ui-btn ui-btn--lg" type="button" data-ui-dialog="where">Change</button></div>
+    <div class="acts" id="acts"></div>
+    <p class="ui-small ui-muted end" id="fine">Car 27 drives by itself. People at the control room can see and hear you only when you ask for help.</p>
+  </section>
+  <section class="view" id="view" aria-label="What the car sees"><svg id="svg" aria-hidden="true"></svg><span class="tag" id="tag" hidden></span><div class="sim" id="sim"></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="where" aria-labelledby="whereT"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="whereT">Where should it stop?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="whereT" id="stops"></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" type="button" id="whereOk">Stop here</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="help" aria-labelledby="helpT"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="helpT">Get help</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p id="helpP" role="status"></p><div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="talk"><i data-ui-icon="phone"></i><span></span></button><button class="ui-btn" type="button" id="lock" aria-pressed="false"><i data-ui-icon="lock"></i><span>Lock the doors</span></button><button class="ui-btn ui-btn--danger-quiet" type="button" id="sos"><i data-ui-icon="alert"></i>Emergency call</button></div></div></dialog>
+<script>
+/* Imogen rides from the Harbour Hotel to the Northfield Conference Centre in a car without a driver. The road is a short, speeded-up stretch: metres ahead, metres to the side. */
+const $ = (id) => document.getElementById(id), S = ui.state;
+const STOPS = [['Northfield Conference Centre', '140 Ring Road, main entrance', '9:31 am', 'As booked, $25.60', 25.6], ['Car park entrance', 'Mill Lane, 2 min on foot to the hall', '9:29 am', 'Quieter, no wait at the kerb, $25.60', 25.6], ['Northfield Station', 'Station Road, exit B', '9:36 am', '5 min longer, $29.10', 29.1]];
+const END = 330, CROSS = 74, LIGHT = 205, VAN = 262, LANE = -2.1;
+let stage, stop = 0, door, belt, talk = 'no', locked = false, pos, v, x, ped, red, bike, pull, off, reason, bikeWait, told;
+/* stage: find (car at the kerb), in (sitting inside), ride, pull (looking for a place), out (stopped on the way), end (there), done */
+function begin(s) { stage = s; pos = 0; v = 0; x = LANE - 1.6; ped = -1; red = 9; bike = 105; pull = null; off = 0; reason = null; told = ''; bikeWait = 4; }
+const why = { road: ['check-circle', 'The road ahead is clear'], ped: ['users', 'Waiting for 2 people to cross'], bike: ['user', 'Staying behind a cyclist until there is room'], red: ['clock', 'Waiting at a red light'], van: ['truck', 'Going around a parked van'], near: ['flag', 'Almost there, looking for a place at the kerb'], pull: ['pause', 'Pulling over at the next safe place'] };
+
+function words() {
+  const [n, a, t] = STOPS[stop], both = door && belt;
+  const T = { find: ['Your car is here', 'Car 27, white, with IK on the roof. It waits until 9:20 am.'], in: both ? ['Ready when you are', `${n}, there at ${t}`] : ['Close the doors and put on your belt', 'The car starts only when both are done.'], ride: [`There at ${t}`, n], pull: ['Pulling over', 'Stay seated until the car stands still.'], out: ['You can get out on the left', 'Stopped at 64 Ring Road. Your ride is on hold for 5 minutes.'], end: ['You are there', 'Take your phone and your bag. Look on the back seat too.'], done: ['Ride finished', `$${STOPS[stop][4].toFixed(2)} paid with the card ending 4471. The car is locked.`] }[stage];
+  if (stage === 'done' && off === 'early') T[1] = '$14.20 paid with the card ending 4471. The car is locked.';
+  if ($('h').textContent !== T[0]) $('h').textContent = T[0]; $('s').textContent = T[1]; $('toN').textContent = n; $('toA').textContent = a;
+  $('sure').hidden = stage !== 'in'; $('dest').hidden = !['in', 'ride'].includes(stage); $('fine').hidden = !['find', 'in'].includes(stage);
+  for (const [id, ok, yes, no] of [['sd', door, 'Closed', 'Open'], ['sb', belt, 'On', 'Not on yet']]) { $(id).textContent = ok ? yes : no; $(id).className = ok ? 'ok' : ''; }
+  const B = (id, t, c = '', i = '') => `<button class="ui-btn ${c}" type="button" data-a="${id}">${i ? ui.icon(i) : ''}${t}</button>`;
+  const A = { find: B('unlock', 'Unlock the doors', 'ui-btn--primary', 'lock') + B('beep', 'Flash the lights and beep'), in: B('start', 'Start the ride', 'ui-btn--primary') + B('help', 'Get help', '', 'phone'), ride: B('pull', 'Pull over', '', 'pause') + B('help', 'Get help', '', 'phone'), pull: B('go', 'Do not stop, drive on') + B('help', 'Get help', '', 'phone'), out: B('go', 'Drive on', 'ui-btn--primary') + B('endhere', 'End the ride here, $14.20') + B('help', 'Get help', '', 'phone'), end: B('finish', 'I am out, lock the car', 'ui-btn--primary') + B('help', 'Get help', '', 'phone'), done: B('again', 'Book the way back', '') + B('lost', 'I left something in the car') }[stage];
+  if ($('acts').key !== A) { $('acts').key = A; $('acts').innerHTML = A; } const st = $('acts').querySelector('[data-a="start"]'); if (st) st.setAttribute('aria-disabled', String(!both));
+  /* Real cars feel the door and the belt. Here you press them. */
+  const M = stage === 'in' ? `<span>In the car you</span><button class="ui-btn ui-btn--sm" type="button" data-a="door">${door ? 'Open the door' : 'Close the doors'}</button><button class="ui-btn ui-btn--sm" type="button" data-a="belt">${belt ? 'Take the belt off' : 'Put the belt on'}</button>` : stage === 'ride' ? `<span>In the car you</span><button class="ui-btn ui-btn--sm" type="button" data-a="belt">${belt ? 'Take the belt off' : 'Put the belt on'}</button>` : '';
+  if ($('sim').key !== M) { const had = document.activeElement?.closest?.('#sim') && document.activeElement.dataset.a; $('sim').key = M; $('sim').innerHTML = M ? `<div>${M}</div>` : ''; if (had) $('sim').querySelector(`[data-a="${had}"]`)?.focus({ preventScroll: true }); }
+  say();
+}
+function say() {
+  let i, t, bad = false; if (stage === 'ride' && !belt) { i = 'alert'; t = `Put your belt on, or the car stops in ${Math.max(1, Math.ceil(9 - off))} s`; bad = true; } else if (stage === 'ride') [i, t] = why[reason || 'road']; else if (stage === 'pull') { const m = Math.max(0, Math.round((pull - pos) / 5) * 5); i = 'pause'; t = m ? `Safe place at the kerb in ${m} m` : 'Stopping now'; } else if (stage === 'out') { i = 'eye'; t = 'Look for bikes before you open the door'; } else if (stage === 'end') { i = bikeWait > 0 ? 'alert' : 'check-circle'; t = bikeWait > 0 ? 'Wait, a bike is coming on your side' : 'Clear. You can open the left door'; bad = bikeWait > 0; } else if (stage === 'in' && told) { i = 'info'; t = told; }
+  $('why').hidden = !t; if (!t) return; $('why').classList.toggle('is-bad', bad); if ($('whyT').textContent !== t) $('whyT').textContent = t; if ($('why').ic !== i) { $('why').ic = i; $('why').querySelector('.ui-icon, i').outerHTML = ui.icon(i); }
+}
+/* One step of the ride. The nearest thing it has to stop for decides the speed, and gives the reason. */
+function step(dt) {
+  if (stage === 'end' && bikeWait > 0) { bikeWait -= dt; if (bikeWait <= 0) say(); return; }
+  if (stage !== 'ride' && stage !== 'pull') return;
+  let to = 13, why1 = 'road', side = LANE; const hold = (at, r) => { const gap = at - pos; if (gap > -.5 && gap < 42) { const m = gap < .4 ? 0 : Math.sqrt(5 * gap); if (m < to) { to = m; if (gap < 22) why1 = r; } } };
+  if (ped < 1 && pos < CROSS) { if (pos > CROSS - 36 && ped < 0) ped = 0; if (ped >= 0) ped += dt / 9; if (ped < 1) hold(CROSS - 9, 'ped'); }
+  if (bike < 178) { if (pos > 62) bike += 4.2 * dt; const gap = bike - 11 - pos; if (gap < 16 && gap > -4) { to = Math.min(to, Math.max(0, 4.2 + gap * .5)); why1 = 'bike'; } }
+  if (red > 0) { hold(LIGHT - 9, 'red'); if (pos > LIGHT - 14) red -= dt; }
+  if (pos > VAN - 26 && pos < VAN + 8) { side = 1.6; why1 = 'van'; to = Math.min(to, 7); }
+  if (pos > END - 42 && !pull) { why1 = 'near'; if (pos > END - 24) side = LANE - 1.6; } if (pull) { why1 = 'pull'; if (pull - pos < 26) side = LANE - 1.6; }
+  const last = pull ?? END; { const gap = last - pos, m = gap < .4 ? 0 : Math.sqrt(4 * gap); to = Math.min(to, m); }
+  v += Math.max(-9 * dt, Math.min(3.5 * dt, to - v)); if (to === 0 && v < .6) v = 0; pos += v * dt; x += Math.max(-1.6 * dt, Math.min(1.6 * dt, side - x)) * (v > .5 ? 1.4 : 0);
+  if (stage === 'ride' && !belt) { off += dt; if (off > 9) return over(); say(); }
+  if (why1 !== reason) { reason = why1; say(); } else if (stage === 'pull') say();
+  if (last - pos < .5 && v < .8) { v = 0; if (pull) { stage = 'out'; words(); ui.say('Stopped. You can get out on the left'); } else { stage = 'end'; words(); $('h').focus({ preventScroll: true }); } }
+}
+function over() { let p = pos + 34; if (p > CROSS - 16 && pos < CROSS) p = CROSS + 22; if (Math.abs(p - LIGHT) < 18) p = LIGHT + 24; if (Math.abs(p - VAN) < 22) p = VAN + 26; pull = Math.min(p, END - 1); stage = 'pull'; words(); $('acts').querySelector('button').focus({ preventScroll: true }); ui.settle($('acts')); }
+/* The picture: seen from above, the car stays where it is and the road comes towards it. */
+let W, H, k, base = ''; const X = (m) => W / 2 + m * k, Y = (s) => H * (W < 700 ? .72 : .74) - (s - pos) * k * .62;
+function car(cx, cy, w, l, cls, more = '') { return `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})"><rect class="${cls}" x="${-w / 2}" y="${-l / 2}" width="${w}" height="${l}" rx="${w * .28}"/><rect class="v-glass" x="${-w * .36}" y="${-l * .24}" width="${w * .72}" height="${l * .15}" rx="3"/><rect class="v-glass" x="${-w * .34}" y="${l * .26}" width="${w * .68}" height="${l * .1}" rx="3"/>${more}</g>`; }
+function draw() {
+  if (!W) return; const w = 2 * k, l = 4.2 * k, p = [], y = (s) => Y(s), side = 6.6;
+  p.push(`<rect class="v-path" x="${X(-side - 2.4)}" y="0" width="${(side + 2.4) * 2 * k}" height="${H}"/><rect class="v-road" x="${X(-side)}" y="0" width="${side * 2 * k}" height="${H}"/>`);
+  for (let i = -3; i < 30; i++) { const s = i * 14 + 6, h = 10 * k * .62, a = y(s + 10), odd = (i * 7 + 30) % 5; if (a > H || a + h < 0) continue; p.push(`<rect class="${odd === 2 ? 'v-park' : 'v-house'}" x="${X(-side - 3.4) - (10 + odd) * k}" y="${a}" width="${(10 + odd) * k}" height="${h}" rx="6"/><rect class="${odd === 4 ? 'v-park' : 'v-house'}" x="${X(side + 3.4)}" y="${a}" width="${(9 + odd) * k}" height="${h}" rx="6"/>`); }
+  p.push(`<line class="v-dash" x1="${X(0)}" x2="${X(0)}" y1="${H}" y2="0" stroke-dashoffset="${(-pos * k * .62) % 36}"/>`);
+  for (let i = 0; i < 8; i++) p.push(`<rect class="v-mark" x="${X(-side + .5 + i * 1.6)}" y="${y(CROSS + 2)}" width="${.8 * k}" height="${4 * k * .62}"/>`);
+  p.push(`<rect class="v-mark" x="${X(-side)}" y="${y(LIGHT - 3)}" width="${side * k}" height="5"/>`);
+  if (stage !== 'find' && stage !== 'done') { const last = pull ?? END, from = Y(pos) - l * .4, cl = stage === 'ride' || stage === 'in' ? Math.min(last, reason === 'ped' ? CROSS - 3.5 : reason === 'red' ? LIGHT - 4.5 : last) : last, pts = [`${X(x)} ${from}`]; for (let s = pos + 7; s <= Math.min(cl, pos + 90) + .1; s += cl - s > 4 ? 4 : Math.max(.5, cl - s)) { const lx = s > VAN - 22 && s < VAN + 8 ? 1.6 : s > last - 20 ? LANE - 1.6 : LANE; pts.push(`${X(lx).toFixed(1)} ${Y(s).toFixed(1)}`); } if (pts.length > 1) p.push(`<path class="v-way" d="M${pts.join('L')}"/>`); if (cl !== last) p.push(`<line class="v-stop" x1="${X(LANE - 1.7)}" x2="${X(LANE + 1.7)}" y1="${Y(cl)}" y2="${Y(cl)}"/>`); }
+  for (const s of [40, 122, 170, 240, 305]) { p.push(car(X(3), Y(s), w, l, 'v-car')); }
+  p.push(car(X(LANE - 1.9), Y(VAN), w * 1.12, l * 1.25, 'v-car'));
+  const at = Math.max(0, Math.min(1, ped)), walk = (o) => X(-8 + 16 * at + o); if (pos < CROSS + 30) p.push([0, 1.7].map((o, i) => `<circle class="v-who" cx="${walk(o)}" cy="${Y(CROSS - .6 + i * 1.4)}" r="${.55 * k}"/>`).join(''), reason === 'ped' ? `<circle class="v-ring" cx="${walk(.85)}" cy="${Y(CROSS + .1)}" r="${2.1 * k}"/>` : '');
+  const bx = X(LANE - (bike > 150 ? (bike - 150) * .28 : 0)); p.push(`<rect class="v-who" x="${bx - .2 * k}" y="${Y(bike) - .9 * k}" width="${.4 * k}" height="${1.8 * k}" rx="3"/><circle class="v-who" cx="${bx}" cy="${Y(bike)}" r="${.5 * k}"/>`, reason === 'bike' ? `<circle class="v-ring" cx="${bx}" cy="${Y(bike)}" r="${1.6 * k}"/>` : '');
+  p.push(`<rect class="v-box" x="${X(-side - 1.9)}" y="${Y(LIGHT) - 16}" width="16" height="32" rx="5"/><circle class="${red > 0 ? 'v-red' : 'v-green'}" cx="${X(-side - 1.9) + 8}" cy="${Y(LIGHT) + (red > 0 ? -7 : 7)}" r="5"/>`);
+  if (stage === 'end' && bikeWait > 0) { const by = Y(pos) + l * (.2 + bikeWait * .3); p.push(`<circle class="v-who" cx="${X(x - 1.7)}" cy="${by}" r="${.55 * k}"/><circle class="v-ring" cx="${X(x - 1.7)}" cy="${by}" r="${1.4 * k}"/>`); }
+  p.push(car(X(x), Y(pos), w, l, 'v-me', stage === 'find' ? '<text class="v-ik" y="3">IK</text>' : '')); if (stage === 'find') p.push(`<circle class="v-ring" cx="${X(-7.6)}" cy="${Y(pos - 6)}" r="${.7 * k}" fill="none"/><circle class="v-who" cx="${X(-7.6)}" cy="${Y(pos - 6)}" r="${.4 * k}"/>`);
+  $('svg').innerHTML = p.join('');
+  const L = stage === 'find' ? ['You', X(-7.6), Y(pos - 6) + k] : stage !== 'ride' ? null : reason === 'ped' ? ['2 people', walk(.85), Y(CROSS) - 2.6 * k - 30] : reason === 'bike' ? ['Cyclist', bx, Y(bike) - 2 * k - 30] : reason === 'red' ? [`Red light, about ${Math.max(1, Math.ceil(red))} s`, X(LANE), Y(LIGHT) - 46] : reason === 'van' ? ['Parked van', X(LANE - 1.9), Y(VAN) - l * .7 - 30] : null;
+  $('tag').hidden = !L; if (L) { if ($('tag').textContent !== L[0]) $('tag').textContent = L[0]; const tw = $('tag').offsetWidth; $('tag').style.transform = `translate(${Math.max(8, Math.min(W - tw - 8, L[1] - tw / 2)).toFixed(1)}px, ${Math.max(8, L[2]).toFixed(1)}px)`; }
+}
+new ResizeObserver(() => { W = $('view').clientWidth; H = $('view').clientHeight; k = Math.max(9, Math.min(H / 34, W / 26)); $('svg').setAttribute('viewBox', `0 0 ${W} ${H}`); draw(); }).observe($('view'));
+let was = 0; function tick(t) { const dt = Math.min(.05, (t - was) / 1000 || 0); was = t; if (!window.hf?.paused && !document.querySelector('dialog[open]')) { step(dt); draw(); } requestAnimationFrame(tick); }
+const act = { unlock() { stage = 'in'; words(); $('h').focus({ preventScroll: true }); ui.settle($('acts')); }, beep() { ui.toast('Car 27 flashes its lights and beeps twice'); }, door() { door = !door; told = ''; words(); }, belt() { belt = !belt; off = 0; told = ''; words(); },
+  start() { if (!door || !belt) { told = !door ? 'A door is still open. Close it and the car can start' : 'Put your belt on and the car can start'; say(); return; } stage = 'ride'; reason = 'road'; words(); $('h').focus({ preventScroll: true }); ui.settle($('acts')); }, pull: over,
+  go() { pull = null; stage = 'ride'; reason = 'road'; words(); $('acts').querySelector('button').focus({ preventScroll: true }); ui.settle($('acts')); }, help() { ui.open('help'); }, endhere() { off = 'early'; stage = 'done'; words(); $('h').focus(); ui.settle($('acts')); }, finish() { off = 0; stage = 'done'; words(); $('h').focus(); ui.settle($('acts')); }, again() { stop = 0; door = belt = false; begin('find'); words(); $('h').focus(); ui.settle($('acts')); }, lost() { talk = 'no'; helpWords(); ui.open('help'); } };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) act[b.dataset.a](); });
+$('where').addEventListener('ui:open', () => { $('stops').innerHTML = STOPS.map(([n, a, t, p], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="st" value="${i}"${i === stop ? ' checked autofocus' : ''}><span class="ui-choice__text"><span>${n}, ${t}</span><span class="ui-small ui-muted">${a}. ${p}</span></span></label>`).join(''); });
+$('whereOk').onclick = () => { stop = +$('stops').querySelector(':checked').value; ui.close('where'); words(); ui.toast(`The car goes to ${STOPS[stop][0]}, there at ${STOPS[stop][2]}`); };
+function helpWords() { $('helpP').textContent = { no: 'A person at the control room answers in a few seconds. The car goes on driving safely.', ring: 'Calling the control room', yes: 'Rosa is on the line. She sees where the car is and can stop it for you.' }[talk]; $('talk').querySelector('span').textContent = talk === 'yes' ? 'Hang up' : talk === 'ring' ? 'Calling' : 'Talk to a person'; $('lock').setAttribute('aria-pressed', String(locked)); $('lock').querySelector('span').textContent = locked ? 'Doors are locked. Unlock' : 'Lock the doors'; }
+$('talk').onclick = () => { if (talk === 'yes') { talk = 'no'; ui.close('help'); helpWords(); return; } if (talk === 'ring') return; talk = 'ring'; helpWords(); setTimeout(() => { if (talk === 'ring') { talk = 'yes'; helpWords(); } }, 1600); };
+$('lock').onclick = () => { locked = !locked; helpWords(); }; $('sos').onclick = () => { ui.close('help'); ui.toast('This demo does not call anybody. The real screen rings the emergency number and tells the control room', { ms: 9000 }); };
+begin('ride'); door = belt = true; reason = 'road'; x = LANE;
+if (S === 'car-is-here') { begin('find'); door = belt = false; } else if (S === 'belt-not-on') { begin('in'); door = true; belt = false; told = 'Put your belt on and the car can start'; } else if (S === 'ready-to-start') begin('in'); else if (S === 'red-light') { pos = LIGHT - 9; ped = 2; bike = 400; reason = 'red'; red = 20; } else if (S === 'pulled-over') { pos = 118; ped = 2; bike = 400; x = LANE - 1.6; stage = 'out'; } else if (S === 'arrived') { pos = END; ped = 2; bike = 400; red = 0; x = LANE - 1.6; stage = 'end'; bikeWait = 6; } else { pos = CROSS - 9; ped = .18; reason = 'ped'; }
+if (S === 'change-the-stop' || S === 'help') addEventListener('load', () => { if (S === 'help') { talk = 'yes'; helpWords(); } ui.open(S === 'help' ? 'help' : 'where'); });
+helpWords(); words(); requestAnimationFrame(tick);
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 The program as a list with clock times. Steps that need you are marked, and the next one is the title.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Ovens, bread makers, brewing, multi-step cleaning: programs where the machine stops and waits for a person.
@@ -76,3 +76,4 @@ The same list; times in a column of 64 px. The buttons of the step wrap to two r
 
 - [Appliance status with progress ring](https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices/progress-ring.md): A ring fills up around the minutes left, with the time it is ready below.
 - [3D print in progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/equipment-status/print-job-with-camera.md) in Equipment and machine status: One long print: camera picture, time left, layer and heat, with Pause and Stop when it goes wrong.
+- Alternative to [Cook by food, weight and how done](https://mj1618.github.io/handfeel-ux-atlas/index/types/smart-home-devices/what-food-and-how-done.md): Say what it is, how heavy and how done. The oven works out heat, time and when it is ready.
