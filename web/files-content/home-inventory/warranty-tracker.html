@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warranty and receipt tracker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.art { display: block; background: var(--surface-2); border-radius: var(--r-md); } .art .a { fill: color-mix(in oklab, var(--c1) 65%, var(--surface)); } .art .b { fill: color-mix(in oklab, var(--c1) 32%, var(--surface)); } .art .d { fill: color-mix(in oklab, var(--text) 72%, var(--surface)); } .art .w { fill: var(--surface); stroke: var(--text-muted); stroke-width: 1.5; } .art .l { fill: none; stroke: color-mix(in oklab, var(--text) 72%, var(--surface)); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 32px 32px 64px; }
+.top { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 16px; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+.g { margin: 28px 0 4px; font-size: var(--fs-16); display: flex; gap: 8px; align-items: baseline; } .g span { color: var(--text-muted); font-size: var(--fs-13); font-weight: 400; }
+.row { width: 100%; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 16px; align-items: center; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 10px 8px; cursor: pointer; } .row:hover { background: var(--wash-1); } .row .art { width: 72px; height: 48px; } .row b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .row small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .row .end { text-align: right; } .row .end b { font-variant-numeric: tabular-nums; } .soon .end b { color: var(--bad); font-weight: var(--fw-strong); }
+.ans { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; font-size: var(--fs-16); } .ans .ui-icon { color: var(--good); flex: none; } .ans.is-out .ui-icon { color: var(--text-muted); } .ans b { display: block; } .ans small { color: var(--text-muted); font-size: var(--fs-13); display: block; }
+.rec { width: 200px; margin: 0 auto 16px; padding: 16px; font: 12px/1.6 var(--font-mono); } .rec p { margin: 0; display: flex; justify-content: space-between; gap: 8px; } .rec p.c { justify-content: center; } .rec hr { border: 0; border-top: 1px dashed var(--line-field); margin: 8px 0; }
+@media (max-width: 719px) { .wrap { padding: 16px 16px 48px; } .row { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; padding: 10px 0; } .row .art { width: 56px; height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1>Is it still covered?</h1><button class="ui-btn ui-btn--primary" data-ui-dialog="add"><i data-ui-icon="receipt"></i>Add a receipt</button></header>
+  <div class="ui-control" id="find"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find by thing or shop" placeholder="Fridge, laptop, Volt &amp; Co"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+  <div id="list"></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="files"></i><h3>No receipts yet</h3><p>Add one when you buy something. We read the date and tell you 30 days before the warranty ends.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="add">Add a receipt</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="onet"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="oneb"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" id="write">Write to the shop</button></div></dialog>
+<dialog class="ui-dialog" id="mail"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mailt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg" rows="9"></textarea><p class="ui-help">The receipt goes with it as a PDF.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send">Send</button></div></dialog>
+<dialog class="ui-dialog" id="add"><form id="addf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a receipt</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div id="s1"><label class="ui-drop" id="drop"><i data-ui-icon="receipt"></i><b>Photo or PDF of the receipt</b><span>We read the shop, the date and the price</span><input type="file" accept="image/*,.pdf" aria-label="Choose a receipt"></label><p style="margin:12px 0 0"><button class="ui-btn ui-btn--link" type="button" id="type">Type it in instead</button></p></div>
+  <div id="s2" hidden><p class="ui-small ui-muted" id="read"></p><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="fn">Thing</label><input class="ui-input" id="fn" autocomplete="off" aria-describedby="fne"><p class="ui-error" id="fne" hidden><i data-ui-icon="alert sm"></i><span>Say what you bought, such as Kettle</span></p></div><div class="ui-field is-half"><label class="ui-label" for="fs">Shop</label><input class="ui-input" id="fs" autocomplete="off"></div><div class="ui-field is-half"><label class="ui-label" for="fd">Bought on</label><div class="ui-control" data-ui-date id="fdc"><input class="ui-input" id="fd"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field"><span class="ui-label" id="fyl">Warranty</span><span class="ui-segment" role="group" aria-labelledby="fyl" id="fy"><button type="button" aria-pressed="false" data-value="1">1 year</button><button type="button" aria-pressed="true" data-value="2">2 years</button><button type="button" aria-pressed="false" data-value="3">3 years</button><button type="button" aria-pressed="false" data-value="5">5 years</button></span><p class="ui-help" id="till" aria-live="polite"></p></div></div></div></div>
+  <div class="ui-dialog__foot" id="addfoot" hidden><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+<script>
+// Pictures drawn for the demo
+const ART = {
+  sofa: '<rect class="a" x="22" y="26" width="76" height="26" rx="8"/><rect class="b" x="14" y="38" width="92" height="22" rx="7"/><path class="l" d="M60 40v18M24 60v7M96 60v7"/>',
+  tv: '<rect class="d" x="20" y="16" width="80" height="46" rx="3"/><rect class="b" x="24" y="20" width="72" height="38"/><path class="l" d="M44 70h32M60 62v8"/>',
+  laptop: '<rect class="d" x="32" y="20" width="56" height="37" rx="3"/><rect class="b" x="36" y="24" width="48" height="29"/><path class="a" d="M22 59h76l-5 8H27z"/>',
+  washer: '<rect class="w" x="36" y="10" width="48" height="62" rx="4"/><circle class="d" cx="60" cy="46" r="17"/><circle class="b" cx="60" cy="46" r="12"/><path class="l" d="M42 20h14M74 20h3"/>',
+  fridge: '<rect class="w" x="40" y="6" width="40" height="68" rx="4"/><path class="l" d="M40 30h40M46 14v9M46 37v14"/>',
+  bike: '<g class="l"><circle cx="34" cy="50" r="16"/><circle cx="86" cy="50" r="16"/><path d="M34 50l16-24h24l12 24M50 26l12 24 12-24M34 50h28M44 22h12M72 20h10"/></g>',
+  machine: '<path class="d" d="M38 14h44v16H54v28h28v10H38z"/><path class="b" d="M58 42h18v14H58z"/><path class="l" d="M66 30v6"/>',
+  drill: '<path class="a" d="M28 24h44v18H50l-4 26H32l4-26h-8z"/><path class="l" d="M72 33h22"/><rect class="d" x="28" y="62" width="22" height="8" rx="2"/>',
+  bed: '<rect class="a" x="16" y="18" width="8" height="50" rx="2"/><rect class="b" x="24" y="42" width="78" height="16" rx="3"/><rect class="w" x="28" y="32" width="24" height="11" rx="4"/><path class="l" d="M98 58v10"/>',
+  ring: '<circle cx="60" cy="48" r="18" fill="none" stroke="var(--c4)" stroke-width="5"/><path class="b" d="M50 22l5-8h10l5 8-10 10z"/>',
+  camera: '<path class="d" d="M26 26h18l6-8h20l6 8h18v40H26z"/><circle class="w" cx="60" cy="45" r="14"/><circle class="b" cx="60" cy="45" r="9"/>',
+  vacuum: '<path class="l" d="M40 14l14 46M34 12h10"/><rect class="a" x="46" y="28" width="12" height="26" rx="5" transform="rotate(-17 52 41)"/><path class="d" d="M42 60h34v8H42z"/>',
+};
+const art = k => `<svg class="art" viewBox="0 0 120 80" aria-hidden="true">${ART[k]}</svg>`;
+
+const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date;
+const DATA = [ // thing, shop, picture, bought, years, price, serial
+  ['Laptop', 'Volt & Co', 'laptop', '2025-01-14', 2, 2199, 'LP-903318'], ['Washing machine', 'Volt & Co', 'washer', '2024-02-09', 3, 1120, 'WM-73301'],
+  ['Fridge', 'Volt & Co', 'fridge', '2025-01-20', 5, 1680, 'FR-55120'], ['Coffee machine', 'Volt & Co', 'machine', '2025-08-03', 2, 890, 'CM-10932'], ['City bike, frame', 'Spoke Works', 'bike', '2023-09-16', 5, 1150, 'SW-20871'], ['Television, 55 inch', 'Volt & Co', 'tv', '2024-11-22', 3, 1290, 'TV55-80417'],
+  ['Three-seat sofa', 'Fernhill Furniture', 'sofa', '2023-03-04', 3, 2450, ''], ['Drill with two batteries', 'Hammer Barn', 'drill', '2020-03-12', 2, 260, ''],
+];
+let rows, cur;
+const long = d => `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+const make = ([name, shop, pic, at, years, price, serial]) => { const from = D.fromIso(at), to = D.addMonths(from, years * 12), days = Math.round((to - D.today()) / 864e5); return { name, shop, pic, from, to, days, years, price, serial }; };
+const left = d => d < 0 ? 'Ended' : d === 0 ? 'Last day today' : d === 1 ? '1 day left' : d <= 60 ? `${d} days left` : d < 730 ? `${Math.round(d / 30.4)} months left` : `${Math.floor(d / 365)} years left`;
+function draw() { const q = $('q').value.trim(), l = rows.filter(r => !q || ui.matches(`${r.name} ${r.shop}`, q)).sort((a, b) => a.to - b.to);
+  const part = (t, x, c) => x.length ? `<h2 class="g">${t}</h2>${x.map(r => `<button class="row ${c}" data-i="${rows.indexOf(r)}">${r.pic ? art(r.pic) : `<svg class="art" viewBox="0 0 120 80" aria-hidden="true"><path class="w" d="M42 12h36v56l-6-5-6 5-6-5-6 5-6-5-6 5z"/><path class="l" d="M50 26h20M50 38h20"/></svg>`}<span><b>${ui.mark(r.name, q)}</b><small>${ui.mark(r.shop, q)}</small></span><span class="end"><b>${left(r.days)}</b><small>${r.days < 0 ? '' : 'until '}${long(r.to)}</small></span></button>`).join('')}` : '';
+  $('list').innerHTML = part('Ends soon', l.filter(r => r.days >= 0 && r.days <= 60), 'soon') + part('Covered', l.filter(r => r.days > 60), '') + part('Ended', l.filter(r => r.days < 0).reverse(), 'out') || (rows.length ? `<p class="ui-muted" style="margin-top:24px">No receipt for “${esc(q)}”.</p>` : ''); $('none').hidden = !!rows.length; $('find').hidden = !rows.length; }
+$('q').addEventListener('input', draw);
+$('list').addEventListener('click', e => { const b = e.target.closest('.row'); if (!b) return; const r = cur = rows[b.dataset.i], out = r.days < 0; $('onet').textContent = r.name;
+  $('oneb').innerHTML = `<div class="ans${out ? ' is-out' : ''}">${ui.icon(out ? 'clock' : 'check-circle')}<div><b>${out ? 'The warranty has ended' : `Covered until ${long(r.to)}`}</b><small>${out ? `on ${long(r.to)}` : left(r.days)}</small></div></div><article class="ui-paper rec" aria-label="Receipt"><p class="c"><b>${esc(r.shop)}</b></p><p class="c">${long(r.from)}</p><hr><p><span>${esc(r.name)}</span></p><p><span>Total</span><b>${r.price ? ui.money(r.price) : 'see photo'}</b></p></article><dl class="ui-dl ui-dl--rows">${r.serial ? `<div><dt>Serial number</dt><dd>${r.serial}</dd><button class="ui-btn ui-btn--sm" data-ui-copy="${r.serial}">Copy</button></div>` : ''}<div><dt>Shop</dt><dd>service@${r.shop.toLowerCase().replace(/[^a-z]+/g, '')}.example</dd></div></dl>`; $('write').className = `ui-btn${out ? '' : ' ui-btn--primary'}`; ui.open('one', b); });
+$('write').addEventListener('click', () => { const r = cur; ui.close('one'); $('mailt').textContent = `Write to ${r.shop}`; $('msg').value = `Hello,\n\nI bought this from you on ${long(r.from)}: ${r.name}${r.serial ? `, serial number ${r.serial}` : ''}.\n\nIt has this fault: \n\nPlease tell me how to have it repaired${r.days < 0 ? '' : ' under warranty'}.\n\nGrace Osei`; ui.open('mail'); const i = $('msg').value.indexOf('fault: ') + 7; $('msg').focus(); $('msg').setSelectionRange(i, i); });
+$('send').addEventListener('click', () => { ui.close('mail'); ui.toast(`Sent to ${cur.shop} with the receipt`); });
+function form(read) { $('s1').hidden = true; $('s2').hidden = false; $('addfoot').hidden = false; $('read').textContent = read ? 'Read from the receipt. Please check.' : ''; $('fn').value = read ? 'Kettle, stainless steel' : ''; $('fs').value = read ? 'Volt & Co' : ''; $('fdc').uiSet(read ? '2026-12-23' : '2026-12-28'); till(); $('fn').focus(); }
+const years = () => +$('fy').querySelector('[aria-pressed=true]').dataset.value;
+function till() { const v = $('fdc').uiValue; $('till').textContent = v ? `Covered until ${long(D.addMonths(D.fromIso(v), years() * 12))}. We tell you 30 days before.` : ''; }
+$('drop').addEventListener('ui:files', () => { $('drop').querySelector('b').textContent = 'Reading the receipt'; setTimeout(() => form(true), 900); }); $('type').addEventListener('click', () => form(false)); $('fy').addEventListener('ui:change', till); $('fdc').addEventListener('ui:change', till);
+$('add').addEventListener('ui:open', () => { $('s1').hidden = false; $('s2').hidden = true; $('addfoot').hidden = true; $('fne').hidden = true; $('fn').removeAttribute('aria-invalid'); $('drop').querySelector('b').textContent = 'Photo or PDF of the receipt'; });
+$('addf').addEventListener('submit', e => { e.preventDefault(); const n = $('fn').value.trim(); $('fne').hidden = !!n; $('fn').setAttribute('aria-invalid', !n); if (!n) return $('fn').focus(); if (!$('fdc').uiValue) return $('fd').focus(); rows.push(make([n, $('fs').value.trim() || 'Shop not known', '', $('fdc').uiValue, years(), 0, ''])); $('q').value = ''; draw(); ui.close('add'); ui.toast(`${n} saved`); });
+document.addEventListener('ui:state', () => { const s = ui.state; $('q').value = s === 'nothing-found' ? 'Toaster' : ''; rows = (s === 'empty' ? [] : DATA).map(make); if (s === 'many') rows = Array.from({ length: 12 }, (_, k) => DATA.map(([n, a, b, at, y, ...x]) => make([k ? `${n} ${k + 1}` : n, a, b, k ? `${2021 + k % 6}${at.slice(4)}` : at, y, ...x]))).flat(); draw(); });
+</script>
+</body>
+</html>

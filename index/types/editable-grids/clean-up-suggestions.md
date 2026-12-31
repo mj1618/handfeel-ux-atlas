@@ -98,3 +98,4 @@ The list comes first and the table under it, scrolling sideways. Each repair sho
 - [Bulk edit form](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/change-many-at-once.md) in Bulk actions: One form for many records. Only the fields you touch are changed.
 - [Batch edits with review](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/change-now-apply-later.md): Changes are collected and marked, reviewed as old and new, then applied together.
 - [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
+- Alternative to [Convert into a new field beside the old](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-validation/convert-beside.md) in Rules for what goes into a table: The new number column fills itself next to the old text; repair the rest, then swap them.

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trim handles</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; border-bottom: 1px solid var(--line); }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 12px 16px; border-top: 1px solid var(--line); min-width: 0; }
+  .ed__foot > p { flex: 1 1 260px; margin: 0; min-width: 0; }
+  .slide { display: flex; align-items: center; gap: 12px; min-width: 0; font-size: var(--fs-14); }
+  .slide input { flex: 1; min-width: 0; width: 180px; min-height: 24px; accent-color: var(--primary); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } }
+  @media (max-width: 639px) { .slide input { min-height: 44px; } }
+  .ed { max-width: 760px; } .desk { padding: 24px 32px 8px; min-width: 0; }
+  .wave { position: relative; height: 180px; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; background: var(--surface-2); border-radius: var(--r-md); } .wave canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .frame { position: absolute; top: 0; bottom: 0; border-block: 4px solid var(--primary); pointer-events: none; }
+  .grip { position: absolute; top: 0; bottom: 0; width: 22px; padding: 0; border: 0; background: var(--primary); color: var(--on-primary); cursor: ew-resize; touch-action: none; display: grid; place-items: center; } .grip::before { content: ''; position: absolute; inset: 0 -11px; } .grip::after { content: ''; width: 4px; height: 32px; border-radius: 2px; background: currentColor; } .grip--a { border-radius: var(--r-md) 0 0 var(--r-md); transform: translateX(-100%); } .grip--b { border-radius: 0 var(--r-md) var(--r-md) 0; } .grip:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; z-index: 2; }
+  .is-out .frame { border-color: transparent; background: var(--surface); opacity: 1; } .head { position: absolute; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; }
+  .ends { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; } .ends > div { display: flex; align-items: center; gap: 4px; } .ends b { font-size: var(--fs-20); line-height: var(--lh-20); font-variant-numeric: tabular-nums; min-width: 76px; text-align: center; font-weight: var(--fw-strong); } .ends small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-weight: var(--fw-regular); }
+  .ed__foot { justify-content: space-between; } .ed__foot .ui-segment { margin-inline: auto; } #go { min-width: 148px; }
+  @media (max-width: 639px) { .desk { padding: 20px 32px 4px; } .ends { flex-wrap: wrap; gap: 4px; margin-inline: -20px; } .ends #quiet { order: 3; flex: 1 1 100%; } .ends b { min-width: 66px; } .ed__foot > * { flex: 1 1 auto; } .ed__foot .ui-segment { order: -1; flex: 1 1 100%; } .ed__foot .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ed" id="ed">
+  <header class="ed__top"><h1 class="ui-truncate">Welcome message <span class="ui-muted ui-num" id="long" style="font-weight:400"></span></h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button></header>
+  <div class="desk"><div class="wave" id="wave"><div class="frame" id="frame"></div><canvas id="pic" aria-hidden="true"></canvas><div class="head" id="head" hidden></div>
+      <button class="grip grip--a" type="button" role="slider" aria-label="Start" data-i="0"></button><button class="grip grip--b" type="button" role="slider" aria-label="End" data-i="1"></button></div>
+    <div class="ends"><div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-nudge="0,-.1" aria-label="Start earlier"><i data-ui-icon="minus"></i></button><b><small>Start</small><span id="t0"></span></b><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-nudge="0,.1" aria-label="Start later"><i data-ui-icon="plus"></i></button></div>
+      <button class="ui-btn ui-btn--ghost" id="quiet" type="button">Skip the silence</button>
+      <div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-nudge="1,-.1" aria-label="End earlier"><i data-ui-icon="minus"></i></button><b><small>End</small><span id="t1"></span></b><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-nudge="1,.1" aria-label="End later"><i data-ui-icon="plus"></i></button></div></div></div>
+  <footer class="ed__foot" data-ui-foot><button class="ui-btn" id="play" type="button"></button><span class="ui-segment" role="group" aria-label="What happens to the marked part" id="how"><button type="button" data-value="keep" aria-pressed="true">Keep the middle</button><button type="button" data-value="drop" aria-pressed="false">Remove the middle</button></span><button class="ui-btn ui-btn--primary" id="go" type="button"></button></footer>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* Undo and redo over whole states. keep() is called before a change. */
+const past = [], ahead = [];
+function history(get, set) {
+  const paint = () => { if ($('#undo')) $('#undo').disabled = !past.length; if ($('#redo')) $('#redo').disabled = !ahead.length; };
+  const go = (a, b) => { if (!a.length) return; b.push(get()); set(a.pop()); paint(); };
+  if ($('#undo')) $('#undo').onclick = () => go(past, ahead);
+  if ($('#redo')) $('#redo').onclick = () => go(ahead, past);
+  paint();
+  return { keep() { past.push(get()); if (past.length > 40) past.shift(); ahead.length = 0; paint(); }, back: () => go(past, ahead) };
+}
+/* A made-up recording: a phone greeting with a noise at the start, a slip of the tongue and a click at the end. The voice is built from tones, so nothing is loaded. */
+const RATE = 44100, SAID = [[1.6, 2.7, 'Thanks for calling Harbour Supplies.'], [5.1, 3.5, 'We are open Monday to Friday, eight to five.'], [9.3, 2.6, 'Um, sorry, that is wrong. Once more.'], [12.9, 3.7, 'We are open Monday to Saturday, eight to five.'], [17.5, 3.8, 'Press 1 for orders, or stay on the line.']];
+const rand = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const VOWEL = { a: [730, 1090, 2440], e: [530, 1840, 2480], i: [340, 2150, 2900], o: [540, 900, 2400], u: [330, 880, 2240], y: [340, 2100, 2800] };
+function speak(out, t0, len, text, seed = 3) {
+  const rnd = rand(seed), syl = (text.toLowerCase().replace('1', 'wun').match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy ]*(?= |$))?/g) || ['a']), one = len / syl.length; let ph = 0;
+  const y = [[0, 0], [0, 0], [0, 0]]; let hp = 0;
+  syl.forEach((s, n) => {
+    const v = VOWEL[(s.match(/[aeiouy]/) || ['a'])[0]], hiss = /^[ ,.]*(s|f|th|h|c|ch)/.test(s) ? .28 : .07, stop = /[,.]/.test(s) ? .3 : 0, loud = .75 + rnd() * .4, from = Math.floor((t0 + n * one) * RATE), size = Math.floor(one * RATE);
+    const r = v.map((f, i) => { const bw = [80, 110, 170][i], R = Math.exp(-Math.PI * bw / RATE); return [2 * R * Math.cos(2 * Math.PI * f / RATE), -R * R, (1 - R) * [1, .6, .4][i]]; });
+    for (let i = 0; i < size && from + i < out.length; i++) {
+      const p = i / size, f0 = 122 * (1.14 - .26 * (n + p) / syl.length + .05 * Math.sin(p * 3.1 + n)); ph = (ph + f0 / RATE) % 1;
+      const body = p < stop ? 0 : Math.sin(Math.PI * clamp((p - Math.max(stop, hiss * .6)) / (1 - Math.max(stop, hiss * .6)), 0, 1)) ** .55, src = (ph < .55 ? Math.sin(Math.PI * ph / .55) ** 2 - .3 : -.3) * body, noise = (rnd() - .5); let sum = 0;
+      r.forEach((c, k) => { const q = y[k], z = src * c[2] * 9 + c[0] * q[0] + c[1] * q[1]; q[1] = q[0]; q[0] = z; sum += z; });
+      const air = noise - hp; hp = noise; out[from + i] += loud * (sum * .3 + (p > stop && p < stop + hiss ? air * .16 * Math.sin(Math.PI * (p - stop) / hiss) : 0));
+    }
+  });
+}
+function level(d, top = .82) { let m = 0; for (let i = 0; i < d.length; i++) m = Math.max(m, Math.abs(d[i])); for (let i = 0; i < d.length; i++) d[i] *= top / m; return d; }
+/* Even out loud and quiet syllables, as a phone does */
+function squash(d) { level(d, 2.6); for (let i = 0; i < d.length; i++) d[i] = Math.tanh(d[i]); return level(d); }
+function recording({ hum = .003, hiss = .004, said = SAID, secs = 24, knocks = true } = {}) {
+  const d = new Float32Array(Math.floor(secs * RATE)), rnd = rand(9); said.forEach(([t, l, s], i) => speak(d, t, l, s, i + 3)); squash(d);
+  for (let i = 0; i < d.length; i++) d[i] += hum * (Math.sin(i / RATE * 628) + .8 * Math.sin(i / RATE * 314)) + (rnd() - .5) * 2 * hiss;
+  if (knocks) [[.45, .5], [.72, .28], [22.7, .42], [22.86, .3]].forEach(([t, v]) => { for (let i = 0; i < 5000; i++) d[Math.floor(t * RATE) + i] += v * Math.exp(-i / 700) * (Math.sin(i * .021) * .7 + (rnd() - .5) * .7); });
+  return d;
+}
+const clock = (t, dec = 1) => { const n = 10 ** dec, v = Math.round(Math.max(0, t) * n) / n, m = Math.floor(v / 60); return `${m}:${(v - m * 60).toFixed(dec).padStart(dec ? 3 + dec : 2, '0')}`; };
+const long = (t) => `${(Math.round(t * 10) / 10).toFixed(1)} s`;
+/* Bars from the real samples. tone(t) gives the colour, gain(t) the loudness at that moment. */
+function wave(canvas, d, a, b, { tone = () => css('--text'), gain, scale = 1 } = {}) {
+  const w = canvas.clientWidth, h = canvas.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || !h) return; if (canvas.width !== Math.round(w * r) || canvas.height !== Math.round(h * r)) { canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); }
+  const g = canvas.getContext('2d'), n = Math.floor(w / 3), per = (b - a) * RATE / n; g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+  for (let i = 0; i < n; i++) { const s = Math.floor(a * RATE + i * per), e = Math.min(d.length, Math.floor(s + per) + 1), step = Math.max(1, Math.floor(per / 220)); if (s >= d.length || s < 0) continue; let m = 0; for (let k = s; k < e; k += step) { const v = Math.abs(d[k]); if (v > m) m = v; } const t = a + (i + .5) * (b - a) / n, z = Math.min(1, m * scale * (gain ? gain(t) : 1)), y = Math.max(1.5, z * h * .96); g.fillStyle = tone(t); g.fillRect(i * 3 + .5, (h - y) / 2, 2, y); }
+}
+/* One player. The hand on the screen follows the clock, so it moves even where a browser plays no sound. */
+const player = {
+  on: false, ctx: null, chain: null, node: null, t0: 0, from: 0, to: 0, loop: false,
+  open() { try { this.ctx ||= new AudioContext(); if (this.ctx.state === 'suspended') this.ctx.resume(); } catch { this.ctx = null; } return this.ctx; },
+  play(d, from, to, { loop = false, tick, end } = {}) {
+    this.stop(true); const c = this.open(); Object.assign(this, { on: true, from, to, loop, tick, end, t0: performance.now() });
+    if (c) { const a = Math.floor(from * RATE), n = Math.max(1, Math.floor(to * RATE) - a), buf = c.createBuffer(1, n, RATE); buf.copyToChannel(d.subarray(a, a + n), 0); this.node = c.createBufferSource(); this.node.buffer = buf; this.node.loop = loop; this.node.connect(this.chain ? this.chain(c) : c.destination); this.node.start(); }
+    const step = () => { if (!this.on) return; if (this.now() >= this.to && !this.loop) return this.stop(); this.tick?.(this.now()); this.raf = requestAnimationFrame(step); }; this.raf = requestAnimationFrame(step);
+  },
+  now() { const p = (performance.now() - this.t0) / 1000, l = this.to - this.from; return this.from + (this.loop ? p % l : p); },
+  stop(quiet) { if (!this.on) return; const t = Math.min(this.now(), this.to); this.on = false; cancelAnimationFrame(this.raf); try { this.node?.stop(); } catch { /* not started */ } this.node = null; if (!quiet) this.end?.(t); },
+};
+const playLook = (b, on, word = 'Play') => { b.innerHTML = `${ui.icon(on ? 'pause' : 'play')}<span>${on ? 'Pause' : word}</span>`; };
+const typing = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range' || e.target.closest?.('dialog, [popover]');
+const redraw = (fn, el) => { new ResizeObserver(fn).observe(el); window.hf?.on?.('theme', () => setTimeout(fn, 30)); };
+let d = recording(), s = [1.4, 21.6], drop = false, cur = null; const wv = $('#wave'), dur = () => d.length / RATE, MIN = .5;
+const hist = history(() => ({ d, s, drop }), (x) => { ({ d, s, drop } = x); player.stop(true); cur = null; draw(); });
+function draw() {
+  const ink = css('--text'), soft = css('--line-press'), L = dur(); wave($('#pic'), d, 0, L, { tone: (t) => (t >= s[0] && t <= s[1]) !== drop ? ink : soft });
+  const a = s[0] / L * 100, b = s[1] / L * 100; Object.assign($('#frame').style, { left: `${a}%`, width: `${b - a}%` }); $$('.grip').forEach((g, i) => { g.style.left = `${[a, b][i]}%`; g.setAttribute('aria-valuemin', i ? (s[0] + MIN).toFixed(1) : 0); g.setAttribute('aria-valuemax', (i ? L : s[1] - MIN).toFixed(1)); g.setAttribute('aria-valuenow', s[i].toFixed(1)); g.setAttribute('aria-valuetext', clock(s[i])); });
+  $('#ed').classList.toggle('is-out', drop); $('#t0').textContent = clock(s[0]); $('#t1').textContent = clock(s[1]); $('#long').textContent = clock(L); $$('#how button').forEach((x) => x.setAttribute('aria-pressed', (x.dataset.value === 'drop') === drop));
+  const whole = s[0] < .05 && s[1] > L - .05; $('#go').textContent = drop ? `Remove ${long(s[1] - s[0])}` : `Keep ${long(s[1] - s[0])}`; $('#go').disabled = whole; const q = edges(); $('#quiet').disabled = drop || Math.abs(q[0] - s[0]) + Math.abs(q[1] - s[1]) < .05; playLook($('#play'), player.on); head();
+}
+const head = () => { $('#head').hidden = cur === null; if (cur !== null) $('#head').style.left = `${cur / dur() * 100}%`; };
+/* First and last moment that is as loud as speech for a quarter of a second, with a breath of room */
+let seen = null, found = null; function edges() { if (seen === d) return found; seen = d; const n = Math.floor(.05 * RATE), loud = []; for (let i = 0; i + n < d.length; i += n) { let m = 0; for (let k = i; k < i + n; k += 8) m += d[k] * d[k]; loud.push(Math.sqrt(m * 8 / n) > .03); } const runs = loud.map((_, i) => loud.slice(i, i + 5).filter(Boolean).length >= 4), a = runs.indexOf(true), b = runs.lastIndexOf(true); return found = a < 0 ? [0, dur()] : [Math.max(0, a * .05 - .15), Math.min(dur(), b * .05 + .45)]; }
+const set = (i, t) => { s = [...s]; s[i] = i ? clamp(t, s[0] + MIN, dur()) : clamp(t, 0, s[1] - MIN); player.stop(true); cur = null; draw(); };
+$$('.grip').forEach((g, i) => { let id = null, off = 0; const at = (e) => { const r = wv.getBoundingClientRect(); return (e.clientX - r.left) / r.width * dur(); };
+  g.addEventListener('pointerdown', (e) => { if (e.button || id !== null) return; id = e.pointerId; g.setPointerCapture(id); off = s[i] - at(e); hist.keep(); }); g.addEventListener('pointermove', (e) => { if (e.pointerId === id) set(i, at(e) + off); }); const up = (e) => { if (e.pointerId === id) id = null; }; g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
+  g.addEventListener('keydown', (e) => { const k = { ArrowLeft: -.1, ArrowDown: -.1, ArrowRight: .1, ArrowUp: .1, PageUp: 1, PageDown: -1 }[e.key]; if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); return set(i, e.key === 'Home' ? 0 : dur()); } if (k && !e.metaKey && !e.ctrlKey) { e.preventDefault(); set(i, s[i] + k * (e.shiftKey ? 10 : 1)); } }); });
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-nudge]'); if (b) { const [i, k] = b.dataset.nudge.split(',').map(Number); hist.keep(); set(i, s[i] + k); } });
+$('#quiet').onclick = () => { hist.keep(); s = edges(); draw(); ui.say(`Start ${clock(s[0])}, end ${clock(s[1])}`); };
+$('#how').addEventListener('ui:change', (e) => { hist.keep(); drop = e.detail.value === 'drop'; player.stop(true); cur = null; draw(); });
+/* Plays what will be left: with the middle out it plays the seconds before and after the join */
+function result() { const i = Math.floor(s[0] * RATE), j = Math.floor(s[1] * RATE); if (!drop) return d.slice(i, j); const o = new Float32Array(d.length - j + i); o.set(d.subarray(0, i)); o.set(d.subarray(j), i); for (let k = 0; k < 220; k++) { if (i - 1 - k >= 0) o[i - 1 - k] *= k / 220; if (i + k < o.length) o[i + k] *= k / 220; } return o; }
+function toggle() { if (player.on) return player.stop(); const o = result(), a = drop ? Math.max(0, s[0] - 2) : 0, real = (t) => drop ? (t < s[0] ? t : t + s[1] - s[0]) : t + s[0]; player.play(o, a, drop ? Math.min(o.length / RATE, s[0] + 2.5) : o.length / RATE, { tick: (t) => { cur = real(t); head(); }, end: () => { cur = null; draw(); } }); draw(); }
+$('#play').onclick = toggle; document.addEventListener('keydown', (e) => { if (e.key === ' ' && !typing(e) && !e.target.closest('button:not(.grip)')) { e.preventDefault(); toggle(); } });
+$('#go').onclick = () => { player.stop(true); hist.keep(); const n = long(drop ? s[1] - s[0] : dur() - s[1] + s[0]); d = result(); s = [0, dur()]; drop = false; cur = null; draw(); ui.toast(`${n} removed. The message is now ${clock(dur())} long.`, { action: 'Undo', onAction: hist.back }); };
+const state = ui.state || 'default'; if (state === 'remove-the-middle') { s = [4.9, 12.5]; drop = true; } if (state === 'untrimmed') s = [0, dur()]; if (state === 'after-trimming') { d = result(); s = [0, dur()]; }
+redraw(draw, wv); draw();
+</script>
+</body>
+</html>

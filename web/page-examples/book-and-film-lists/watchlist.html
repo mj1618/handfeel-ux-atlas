@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watchlist: want, now, done</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ui-page { padding-bottom: 96px; }
+.cover { --k: var(--c1); position: relative; display: block; flex: none; width: var(--w, 56px); aspect-ratio: 2 / 3; overflow: hidden; container-type: inline-size; border-radius: 2px var(--r-sm) var(--r-sm) 2px; text-align: left; }
+.cover.tint { background: color-mix(in oklab, var(--k) 22%, var(--surface)); color: var(--text); --ink: var(--k); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--k) 35%, var(--surface)); }
+.cover.deep { background: color-mix(in oklab, var(--k) 55%, var(--strong)); color: var(--on-strong); --ink: color-mix(in oklab, var(--k) 55%, var(--on-strong)); }
+.cover svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink); }
+.cover b { position: relative; display: block; padding: 11cqw 9cqw 0; font-size: max(11px, 11.5cqw); line-height: 1.18; font-weight: 600; overflow-wrap: break-word; }
+.stars { position: relative; display: inline-block; flex: none; width: calc(var(--s, 16px) * 5); height: var(--s, 16px); vertical-align: -3px; }
+.stars svg { position: absolute; inset: 0 auto 0 0; height: 100%; width: calc(var(--s, 16px) * 5); fill: var(--border); } .stars i { position: absolute; inset: 0 auto 0 0; overflow: hidden; } .stars i svg { fill: var(--text); }
+.rate { position: relative; display: inline-flex; --s: 32px; border-radius: var(--r-sm); } .rate:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
+.rate input { position: absolute; top: -6px; left: -8px; width: 160px; height: 44px; margin: 0; opacity: 0; cursor: pointer; appearance: none; } .rate input::-webkit-slider-thumb { appearance: none; width: 1px; height: 44px; } .rate input::-moz-range-thumb { width: 1px; height: 44px; border: 0; }
+.quick { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--sp-2); } .quick .ui-select { width: 112px; } .quick select { height: 100%; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(164px, 1fr)); gap: var(--sp-8) var(--sp-5); margin: 0; padding: 0; list-style: none; }
+.grid li { display: flex; flex-direction: column; min-width: 0; gap: var(--sp-2); }
+.txt .ui-btn { float: right; margin: -4px -6px 0 0; }
+.txt { flex: 1; min-width: 0; } .txt p { margin: 0; } .act { min-height: 40px; display: flex; align-items: center; } .act > .ui-btn { flex: 1; }
+.seen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; width: 100%; } .seen .rate { --s: 24px; } .seen .rate input { width: 120px; left: -6px; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+@media (max-width: 640px) { .quick { grid-template-columns: minmax(0, 1fr) auto; } .quick .ui-control, .quick > .ui-input { grid-column: 1 / -1; } .quick .ui-select { width: 100%; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-4); } .bar .ui-segment { width: 100%; } .seen { flex-wrap: nowrap; } .seen .rate { --s: 21px; } .seen .rate input { width: 105px; left: -5px; } .seen .ui-btn { padding-inline: 6px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <h1 class="ui-title" style="font-size:var(--fs-24)">My list</h1>
+  <div><form class="quick" id="quick" novalidate><input class="ui-input ui-input--xl" id="t" aria-label="Title to add" placeholder="Add a title, such as Low Tide from Priya" aria-describedby="terr" maxlength="90"><span class="ui-select"><select id="k" aria-label="Kind"><option>Film</option><option>Series</option><option>Book</option><option>Game</option></select></span><button class="ui-btn ui-btn--primary ui-btn--xl">Add</button></form><p class="ui-error" id="terr" hidden></p></div>
+  <div class="ui-stack">
+    <div class="ui-tabs" role="tablist" aria-label="Shelves" id="tabs"><button class="ui-tab" role="tab" aria-controls="panel" data-value="want">Want <span class="ui-tab__n"></span></button><button class="ui-tab" role="tab" aria-controls="panel" data-value="now">Started <span class="ui-tab__n"></span></button><button class="ui-tab" role="tab" aria-controls="panel" data-value="done">Done <span class="ui-tab__n"></span></button></div>
+    <div id="panel" class="ui-stack ui-stack--lg"><div class="bar"><span class="ui-segment" role="group" aria-label="Kind" id="kind"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="Film">Films</button><button aria-pressed="false" data-value="Series">Series</button><button aria-pressed="false" data-value="Book">Books</button><button aria-pressed="false" data-value="Game">Games</button></span></div><div id="out"></div></div>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = t => ui.escape(String(t));
+/* Covers are drawn: a colour, a light or deep ground, and one of ten motifs. */
+const MOTIF = [
+  '<circle cx="68" cy="84" r="13"/><path d="M0 122c20-14 34 2 52-8s34-14 48-2v38H0Z" opacity=".75"/><path d="M0 136c26-10 44 6 100-6v20H0Z"/>',
+  '<path d="M50 150a44 44 0 0 1 0-88 44 44 0 0 1 0 88Zm0-12a32 32 0 1 0 0-64 32 32 0 0 0 0 64Zm0-14a18 18 0 1 1 0-36 18 18 0 0 1 0 36Z" fill-rule="evenodd"/>',
+  '<path d="M8 150V96h22v54Zm26 0V78h26v72Zm30 0v-42h28v42Z"/><path d="M41 88h5v8h-5Zm9 0h5v8h-5Zm-9 16h5v8h-5Zm9 0h5v8h-5Z" fill="var(--g)"/>',
+  '<path d="M0 88q12-10 25 0t25 0 25 0 25 0v8q-12 10-25 0t-25 0-25 0-25 0Zm0 22q12-10 25 0t25 0 25 0 25 0v8q-12 10-25 0t-25 0-25 0-25 0Zm0 22q12-10 25 0t25 0 25 0 25 0v18H0Z"/>',
+  '<path d="M50 144C14 130 16 88 50 66c34 22 36 64 0 78Z"/><path d="M50 80v64M50 104l14-10M50 104l-14-10M50 122l16-11M50 122l-16-11" stroke="var(--g)" stroke-width="2.5" fill="none"/>',
+  '<path d="M46 74h8l34 76H66L50 96 34 150H12Z"/><path d="M36 112h28v4H36Zm-6 16h40v5H30Z" fill="var(--g)"/>',
+  '<path d="M22 72h56v64H22Z"/><path d="M27 77h21v25H27Zm25 0h21v25H52Zm-25 29h21v25H27Zm25 0h21v25H52Z" fill="var(--g)"/><path d="M16 136h68v6H16Z"/>',
+  '<circle cx="24" cy="82" r="3"/><circle cx="60" cy="74" r="4"/><circle cx="82" cy="96" r="3"/><circle cx="38" cy="106" r="5"/><circle cx="66" cy="118" r="3"/><circle cx="20" cy="130" r="3"/><circle cx="84" cy="134" r="5"/><path d="m24 82 36-8 22 22-16 22-28-12Z" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  '<path d="M50 68v50L24 118ZM54 78l22 40H54Z"/><path d="M14 124h72l-12 16H26Z"/>',
+  '<path d="M0 72 100 104v16L0 88Zm0 28 100 32v16L0 116Z"/><circle cx="76" cy="78" r="9"/>'];
+const cover = (b, w = '56px', title = false) => `<span class="cover ${b.d ? 'deep' : 'tint'}" style="--w:${w};--k:var(--c${b.k})" aria-hidden="true"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMax slice" fill="currentColor" style="--g:${b.d ? 'color-mix(in oklab, var(--k) 55%, var(--strong))' : 'color-mix(in oklab, var(--k) 22%, var(--surface))'}">${MOTIF[b.m]}</svg>${title ? `<b>${esc(b.t)}</b>` : ''}</span>`;
+/* Stars: shown in halves, given with a slider that lies over them, so keys and touch work. */
+const FIVE = `<svg viewBox="0 0 100 20" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<path transform="translate(${i * 20})" d="m10 1.8 2.5 5.3 5.8.8-4.2 4 1 5.8-5.1-2.8-5.1 2.8 1-5.8-4.2-4 5.8-.8Z"/>`).join('')}</svg>`;
+const starWords = r => r ? `${r} of 5 stars` : 'No rating';
+const stars = r => `<span class="stars" role="img" aria-label="${starWords(r)}">${FIVE}<i style="width:${r * 20}%">${FIVE}</i></span>`;
+const rate = (r, id, label = 'Your rating') => `<span class="ui-row"><span class="rate">${stars(r)}<input type="range" id="${id}" min="0" max="10" value="${r * 2}" aria-label="${label}" aria-valuetext="${starWords(r)}"></span><span class="ui-small ui-muted ui-num" data-says>${r || ''}</span></span>`;
+document.addEventListener('input', e => { const box = e.target.closest?.('.rate'); if (!box) return; const r = e.target.value / 2; $('.stars i', box).style.width = r * 20 + '%'; e.target.setAttribute('aria-valuetext', starWords(r)); box.nextElementSibling.textContent = r || ''; });
+const DAY = 864e5, dayText = iso => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; }, TODAY = ui.date.iso(ui.date.today());
+/* The combobox empties what was typed but not picked. A title typed by hand is kept instead. */
+const keepTyped = input => { let t = ''; input.addEventListener('input', () => { t = input.value; }); input.addEventListener('blur', () => setTimeout(() => { const box = input.closest('[data-ui-combo]'); if (!box.uiValue && t.trim() && !input.value) input.value = t; })); return () => { t = ''; }; };
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const it = (id, t, kind, k, d, m, s, info, more) => ({ id, t, kind, k, d, m, s, info, r: 0, ...more });
+const ITEMS = [
+  it('lisbon', 'Two Tickets to Lisbon', 'Film', 2, 1, 3, 'want', '1 h 52 min', { from: 'Priya' }),
+  it('relay', 'Cold Relay', 'Book', 3, 1, 7, 'want', '512 pages'),
+  it('signal', 'The Signal Room', 'Series', 1, 1, 1, 'want', '2 seasons', { from: 'Tom at work' }),
+  it('paper', 'Paper Boats', 'Film', 4, 0, 8, 'want', '1 h 34 min'),
+  it('north', 'North of Everything', 'Film', 6, 1, 0, 'want', '2 h 08 min', { from: 'Dad' }),
+  it('tiny', 'Tiny Harbour', 'Game', 5, 0, 2, 'want', 'about 12 hours'),
+  it('train', 'Letters from the Night Train', 'Book', 5, 1, 5, 'want', '246 pages'),
+  it('table', 'A Table by the Window and Other Reasons to Stay', 'Film', 3, 0, 6, 'want', '1 h 41 min', { from: 'Imogen' }),
+  it('harbour', 'Harbour Street', 'Series', 1, 0, 2, 'now', 'Season 2, episode 5'),
+  it('orchard', 'The Drowned Orchard', 'Book', 1, 1, 4, 'now', 'Page 212 of 368'),
+  it('lantern', 'The Lantern Keeper', 'Film', 4, 1, 1, 'done', '20 Dec', { r: 4.5 }),
+  it('linden', 'The House on Linden Row', 'Book', 5, 0, 6, 'done', '13 Dec', { r: 5 }),
+  it('salt', 'Salt and Thunder', 'Film', 1, 1, 3, 'done', '6 Dec', { r: 2.5 }),
+  it('fennel', 'Bakers of Fennel Lane', 'Series', 2, 0, 9, 'done', '22 Nov', { r: 4 }),
+  it('engine', 'The Quiet Engine', 'Film', 6, 0, 1, 'done', '8 Nov', { r: 3.5 })
+];
+const DONE = { Film: 'Seen it', Series: 'Seen it all', Book: 'Read it', Game: 'Finished it' }, SHELF = { want: 'Want', now: 'Started', done: 'Done' };
+let items, shelf = 'want', kind = 'all', fresh = new Map(), menuFor;
+const find = id => items.find(x => x.id === id);
+const here = () => items.filter(x => (x.s === shelf || fresh.has(x.id)) && (kind === 'all' || x.kind === kind));
+function counts() { $$('#tabs .ui-tab').forEach(t => { $('.ui-tab__n', t).textContent = items.filter(x => x.s === t.dataset.value).length; }); }
+const act = x => x.s === 'done' ? `<div class="seen">${fresh.has(x.id) ? `${rate(x.r, 'r-' + x.id, `Your rating for ${esc(x.t)}`).replace('<span class="ui-small ui-muted ui-num" data-says>', '<span class="ui-sr" data-says>')}<button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo="${x.id}">Undo</button>` : x.r ? stars(x.r) : '<span class="ui-small ui-muted">No rating</span>'}</div>` : `<button class="ui-btn" data-done="${x.id}" aria-label="${DONE[x.kind]}: ${esc(x.t)}"><i data-ui-icon="check sm"></i>${DONE[x.kind]}</button>`;
+const inner = x => `${cover(x, '100%', true)}<div class="txt"><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-more="${x.id}" aria-label="More for ${esc(x.t)}"><i data-ui-icon="more sm"></i></button><p class="ui-small">${x.kind}${x.info ? ', ' + x.info : ''}</p>${x.from ? `<p class="ui-small ui-muted">From ${esc(x.from)}</p>` : ''}</div><div class="act">${act(x)}</div>`;
+function draw() {
+  counts(); const l = here();
+  $('#out').innerHTML = l.length ? `<ul class="grid">${l.map(x => `<li data-card="${x.id}">${inner(x)}</li>`).join('')}</ul>` : `<div class="ui-empty">${items.length ? '' : '<i data-ui-art="shelf"></i>'}<h3>${items.length ? 'Nothing on this shelf' : 'Your list is empty'}</h3><p>${items.length ? 'Pick another kind or shelf.' : 'Write down the next title somebody tells you about, in the box above.'}</p></div>`;
+}
+/* The card stays where it is after a press: the stars come where the button was. It leaves with the next change of shelf. */
+function set(id, s) { const x = find(id); fresh.set(id, { s: x.s, info: x.info, r: x.r }); x.s = s; if (s === 'done') x.info = 'today'; counts(); const li = $(`[data-card="${id}"]`); li.innerHTML = inner(x); if (s === 'done') { $('.rate input', li).focus({ preventScroll: true }); ui.say(`${x.t} is under Done. You can give it stars.`); } }
+function undo(id) { const x = find(id); Object.assign(x, fresh.get(id)); fresh.delete(id); counts(); const li = $(`[data-card="${id}"]`); li.innerHTML = inner(x); ($('[data-done]', li) || $('[data-more]', li)).focus({ preventScroll: true }); }
+const turn = () => { fresh.clear(); draw(); };
+document.addEventListener('click', e => {
+  const d = e.target.closest('[data-done]'), u = e.target.closest('[data-undo]'), m = e.target.closest('[data-more]');
+  if (d) set(d.dataset.done, 'done'); if (u) undo(u.dataset.undo);
+  if (m) { const x = find(menuFor = m.dataset.more); $('#more').innerHTML = ['want', 'now', 'done'].filter(s => s !== x.s).map(s => `<button class="ui-menu__item" data-to="${s}"><i data-ui-icon="${{ want: 'bookmark', now: 'play', done: 'check' }[s]}"></i><span>Move to ${SHELF[s]}</span></button>`).join('') + '<div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-to="off"><i data-ui-icon="trash"></i><span>Take off my list</span></button>'; ui.show($('#more'), m, { align: 'end' }); }
+});
+$('#more').addEventListener('click', e => {
+  const to = e.target.closest('[data-to]')?.dataset.to; if (!to) return; ui.hide($('#more')); const x = find(menuFor), i = items.indexOf(x), was = { ...x };
+  if (to === 'done') return set(x.id, 'done');
+  if (to === 'off') items.splice(i, 1); else Object.assign(x, { s: to, info: x.s === 'done' ? '' : x.info });
+  fresh.delete(x.id); draw(); $('#tabs [aria-selected="true"]').focus(); ui.toast(to === 'off' ? `${x.t} is off your list` : `${x.t} is under ${SHELF[to]}`, { action: 'Undo', onAction() { if (to === 'off') items.splice(i, 0, x); Object.assign(x, was); draw(); } });
+});
+document.addEventListener('input', e => { if (e.target.id.startsWith('r-')) find(e.target.id.slice(2)).r = e.target.value / 2; });
+$('#tabs').addEventListener('ui:change', e => { shelf = e.detail.value; turn(); }); $('#kind').addEventListener('ui:change', e => { kind = e.detail.value; turn(); });
+$('#t').oninput = () => { $('#terr').hidden = true; $('#t').removeAttribute('aria-invalid'); };
+$('#quick').onsubmit = e => {
+  e.preventDefault(); const m = $('#t').value.trim().match(/^(.+?)(?:\s+from\s+(.+))?$/), whole = $('#t').value.trim();
+  const had = items.find(x => [whole, m?.[1]].some(t => t && x.t.toLowerCase() === t.toLowerCase()));
+  if (!m || had) { $('#terr').hidden = false; $('#terr').textContent = had ? `Already on your list, under ${SHELF[had.s]}.` : 'Write a title first.'; $('#t').setAttribute('aria-invalid', 'true'); $('#t').focus(); return; }
+  /* "from" can be part of a title, so only a name of one or two words, with a capital, counts as a person */
+  const person = m[2] && /^\p{Lu}[\p{L}'-]*( \p{L}+){0,2}$/u.test(m[2]) ? m[2] : '', t = person ? m[1] : whole;
+  const x = it('n' + Date.now(), t, $('#k').value, 1 + t.length % 6, t.length % 2, t.length % 10, 'want', '', { from: person }); items.unshift(x); $('#t').value = ''; fresh.clear(); shelf = 'want'; if (kind !== 'all' && kind !== x.kind) pick('all'); tab(); draw(); $('#t').focus();
+  ui.toast(`Added ${t}${person ? `, from ${person}` : ''}`, { action: 'Undo', onAction() { items.splice(items.indexOf(x), 1); draw(); } });
+};
+const tab = () => $$('#tabs .ui-tab').forEach(t => { const on = t.dataset.value === shelf; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+const pick = v => { kind = v; $$('#kind button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+document.addEventListener('ui:state', () => { const s = ui.state; items = s === 'empty' ? [] : structuredClone(ITEMS); fresh.clear(); shelf = s === 'started' ? 'now' : s === 'done' ? 'done' : 'want'; pick('all'); draw(); queueMicrotask(tab); if (s === 'just-seen') set('lisbon', 'done'); });
+</script>
+</body>
+</html>

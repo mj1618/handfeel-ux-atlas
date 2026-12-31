@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language exercise: listen, read, type and say</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, p { margin: 0; }
+.ex { max-width: 920px; min-height: 100vh; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 0; display: grid; grid-template-rows: auto 1fr auto; gap: var(--sp-6); }
+.ex h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.sub { color: var(--text-muted); }
+.is-good { color: var(--good); } .is-bad { color: var(--bad); }
+.foot { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 88px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); background: var(--bg); }
+.fb { min-width: 0; } .fb b { display: block; font-size: var(--fs-16); line-height: var(--lh-16); } .foot .acts { display: flex; gap: var(--sp-2); flex: none; } .foot .ui-btn { min-width: 120px; }
+.tile { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 16px; border: 1px solid var(--line-press); border-bottom-width: 3px; border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); font-weight: 500; line-height: 1.3; cursor: pointer; text-align: center; overflow-wrap: anywhere; }
+.tile:hover:not(:disabled) { background: color-mix(in oklab, var(--text) 4%, var(--surface)); } .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .ex { padding: var(--sp-5) var(--sp-4) 0; gap: var(--sp-5); } .foot { flex-direction: column; align-items: stretch; gap: var(--sp-3); min-height: 0; } .foot .acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; } .foot .ui-btn { min-height: 48px; } .fb:empty { display: none; } }
+.ex { max-width: 760px; }
+.bar { display: flex; align-items: center; gap: var(--sp-4); } .bar progress { flex: 1; } 
+.task { display: grid; gap: var(--sp-6); align-content: center; justify-items: center; text-align: center; } .task > * { max-width: 100%; }
+.task h1 { font-size: clamp(22px, 3.6vw, 28px); line-height: 1.25; }
+.say { display: flex; align-items: center; gap: var(--sp-3); }
+.play { display: grid; place-items: center; width: 104px; height: 104px; border: 0; border-radius: 28px; background: var(--primary); color: var(--on-primary); cursor: pointer; } .play svg { width: 48px; height: 48px; } .play:focus-visible, .slow:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .play.is-on { animation: beat 1s infinite; } @keyframes beat { 50% { box-shadow: 0 0 0 12px color-mix(in oklab, var(--accent) 18%, transparent); } }
+.slow { min-height: 56px; }
+.opts { display: grid; gap: var(--sp-2); width: min(100%, 520px); margin: 0; padding: 0; border: 0; } .opt { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 10px 16px; border: 1px solid var(--line-press); border-radius: 10px; background: var(--surface); font-size: var(--fs-16); text-align: left; cursor: pointer; } .opt:hover { background: color-mix(in oklab, var(--text) 4%, var(--surface)); } .opt:has(:checked) { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .opt.is-ok { border-color: var(--good); box-shadow: inset 0 0 0 1px var(--good); background: none; } .opt.is-no { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); background: none; }
+.vd { margin-left: auto; padding-left: 8px; font-size: var(--fs-13); font-weight: 600; white-space: nowrap; } .is-ok .vd { color: var(--good); } .is-no .vd { color: var(--bad); }
+.quote { font-size: clamp(24px, 4.4vw, 34px); line-height: 1.25; font-weight: 600; letter-spacing: -.015em; } .quote span.ok { color: var(--good); } .quote span.no { color: var(--bad); text-decoration: underline; text-underline-offset: 6px; }
+.task .ui-control { width: min(100%, 520px); } .task .ui-input { font-size: 18px; } .wide { width: min(100%, 520px); font-size: 18px; min-height: 52px; }
+</style>
+</head>
+<body>
+<main class="ex"><div class="bar"><progress class="ui-progress ui-progress--thick" id="prog" max="5" aria-label="Lesson"></progress><span class="sub ui-num" id="count"></span></div>
+  <section class="task" id="task"></section>
+  <div class="foot"><div class="fb" id="fb"></div><div class="acts"><button class="ui-btn ui-btn--lg" id="skip" hidden></button><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div></div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const mix = (a, seed = 7) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { seed = (seed * 9301 + 49297) % 233280; const j = Math.floor((seed / 233280) * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const tell = (head = '', text = '', kind = '') => { const f = el('fb'); f.innerHTML = head ? `<b class="${kind ? `is-${kind}` : ''}">${ui.escape(head)}</b><span class="sub">${ui.escape(text)}</span>` : ''; if (head) ui.say(`${head} ${text}`); };
+const LIST = [{ k: 'hear', h: 'What does the guest say?', es: '¿Dónde está el ascensor?', o: ['¿Dónde está el ascensor?', '¿Dónde está la escalera?', '¿Cuándo abre el ascensor?'], a: 0, en: 'Where is the lift?' }, { k: 'read', h: 'What does the guest want?', es: 'La ducha no funciona.', o: ['A clean towel', 'Somebody to repair the shower', 'A room with a bath'], a: 1, en: 'The shower does not work.' }, { k: 'type', h: 'Type what you hear', es: 'Quisiera otra habitación', ok: ['quisiera otra habitacion'], en: 'I would like another room.' }, { k: 'speak', h: 'Say it aloud', es: 'El ascensor está a la izquierda', en: 'The lift is on the left.' }, { k: 'write', h: 'Write it in Spanish', q: 'Here is your key.', es: 'Aquí tiene su llave', ok: ['aqui tiene su llave', 'aqui esta su llave'], en: '' }];
+let skipped = 0, queue, pos, phase, quiet, firstTry, tries, doneN, tm;
+const cur = () => LIST[queue[pos]], plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+function speak(slow) { const p = $('.play'); if (!p) return; clearTimeout(tm); p.classList.add('is-on'); tm = setTimeout(() => p.classList.remove('is-on'), slow ? 3200 : 1900); const v = window.speechSynthesis?.getVoices().find((x) => x.lang.startsWith('es')); if (v) { const u = new SpeechSynthesisUtterance(cur().es); u.voice = v; u.lang = v.lang; u.rate = slow ? .55 : .95; speechSynthesis.cancel(); speechSynthesis.speak(u); } }
+const sound = () => `<div class="say"><button class="play" aria-label="Play">${ui.icon('play')}</button><button class="ui-btn ui-btn--lg slow">Slowly</button></div>`;
+const opts = (t) => `<fieldset class="opts"><legend class="ui-sr">Answers</legend>${t.o.map((o, i) => `<label class="opt"><input class="ui-radio" type="radio" name="o" value="${i}"><span ${t.k === 'hear' && !quiet ? 'lang="es"' : ''}>${o}</span></label>`).join('')}</fieldset>`;
+function draw() { const t = cur(); phase = 'ask'; tries = 0; tell(); el('prog').value = doneN; el('count').textContent = `${Math.min(doneN + 1, 5)} of 5`; const s = el('skip'); s.hidden = !(['hear', 'type', 'speak'].includes(t.k)) || quiet; s.textContent = t.k === 'speak' ? 'I can’t speak now' : 'I can’t listen now';
+  let h = `<h1>${t.h}</h1>`; if (t.k === 'hear') h += (quiet ? `<p class="quote">${t.en}</p>` : sound()) + opts(t); if (t.k === 'read') h += `<p class="quote" lang="es">${t.es}</p>${opts(t)}`; if (t.k === 'type') h += `${quiet ? `<p class="quote">${t.en}</p>` : sound()}<input class="ui-input wide" id="in" lang="es" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${quiet ? 'In Spanish' : 'What you hear'}" placeholder="In Spanish, accents can wait">`;
+  if (t.k === 'write') h += `<p class="quote">${t.q}</p><input class="ui-input wide" id="in" lang="es" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="In Spanish" placeholder="In Spanish, accents can wait">`; if (t.k === 'speak') h += `<p class="quote" lang="es" id="words">${t.es.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</p><p class="sub">${t.en}</p><button class="play" id="mic" aria-label="Speak">${ui.icon('mic')}</button><p class="sub" id="ms">Press and speak. This example does not record.</p>`;
+  if (quiet && t.k === 'hear') h = h.replace(t.h, 'How does the guest say it?'); if (quiet && t.k === 'type') h = h.replace(t.h, 'Write it in Spanish');
+  el('task').innerHTML = h; ready(); }
+function ready() { const t = cur(), g = el('go'), ok = phase !== 'ask' || (t.o ? $('.opt :checked') : t.k === 'speak' ? false : el('in').value.trim()); g.textContent = phase === 'ask' ? 'Check' : phase === 'end' ? 'Do it again' : 'Continue'; ok ? g.removeAttribute('aria-disabled') : g.setAttribute('aria-disabled', 'true'); }
+function mark(ok, head, text) { phase = 'told'; if (ok) { doneN++; if (!LIST[queue[pos]].again) firstTry++; } else { cur().again = true; queue.push(queue[pos]); } el('skip').hidden = true; tell(head, text + (ok ? '' : ' It comes again at the end.'), ok ? 'good' : 'bad'); el('prog').value = doneN; ready(); el('go').focus({ preventScroll: true }); }
+function check() { const t = cur(); if (t.o) { const v = +$('.opt :checked').value; $$('.opt').forEach((o, i) => { o.classList.toggle('is-ok', i === t.a); o.classList.toggle('is-no', i === v && v !== t.a); $('input', o).disabled = true; if (i === t.a || i === v) o.insertAdjacentHTML('beforeend', `<span class="vd">${i === t.a ? 'Right answer' : 'Your answer'}</span>`); }); return mark(v === t.a, v === t.a ? 'Right' : 'Not quite', `“${t.es.replace(/\.$/, '')}” means “${t.en.replace(/\.$/, '')}”.`); }
+  const v = el('in').value.trim(), ok = t.ok.includes(plain(v)), exact = v.toLowerCase().replace(/[.!¡]/g, '') === t.es.toLowerCase(); el('in').readOnly = true; mark(ok, ok ? 'Right' : 'Not quite', ok && !exact && plain(v) === t.ok[0] ? `With its accent: ${t.es}.` : ok ? t.es + '.' : `The answer is: ${t.es}.`); }
+function mic() { if (phase !== 'ask' || $('#mic').classList.contains('is-on')) return; const m = $('#mic'), t = cur(); m.classList.add('is-on'); el('ms').textContent = 'Listening'; setTimeout(() => { if (cur() !== t || phase !== 'ask') return; m.classList.remove('is-on'); tries++; const sp = $$('#words span'); sp.forEach((s, i) => { s.className = tries === 1 && i === sp.length - 1 ? 'no' : 'ok'; }); if (tries === 1) { el('ms').textContent = 'We did not catch “izquierda”. Say it once more.'; ui.say(el('ms').textContent); } else { el('ms').textContent = ''; mark(true, 'We understood every word', ''); } }, 1800); }
+function next() { if (phase === 'end') return start(); pos++; if (pos >= queue.length) return end(); draw(); ($('#in') || $('.play') || $('.opt input'))?.focus({ preventScroll: true }); if (['hear', 'type'].includes(cur().k) && !quiet) speak(); }
+function end() { phase = 'end'; const bad = LIST.filter((t) => t.again); el('skip').hidden = true; tell(); el('prog').value = 5; el('count').textContent = 'Done'; el('task').innerHTML = `<h1 class="quote" tabindex="-1" style="outline:0">${firstTry} of ${5 - skipped} at the first try</h1>${bad.length ? `<div><p class="sub">These come back tomorrow</p>${bad.map((t) => `<p style="margin-top:8px"><b lang="es">${t.es}</b><br><span class="sub">${t.en || t.q}</span></p>`).join('')}</div>` : '<p class="sub">Nothing to repeat tomorrow.</p>'}`; ready(); $('#task h1').focus({ preventScroll: true }); }
+function start() { LIST.forEach((t) => { t.again = false; }); queue = [0, 1, 2, 3, 4]; pos = 0; firstTry = 0; skipped = 0; doneN = 0; quiet = false; draw(); }
+el('go').onclick = () => { if (el('go').getAttribute('aria-disabled')) return; phase === 'ask' ? check() : next(); };
+el('skip').onclick = () => { if (cur().k === 'speak') { doneN++; skipped++; return next(); } quiet = true; window.speechSynthesis?.cancel(); draw(); ui.toast('No sound for the next 15 minutes', { action: 'Turn on', onAction() { quiet = false; if (phase === 'ask') draw(); } }); ($('#in') || $('.opt input')).focus(); };
+el('task').addEventListener('click', (e) => { if (e.target.closest('#mic')) return mic(); if (e.target.closest('.slow')) return speak(true); if (e.target.closest('.play')) speak(); });
+el('task').addEventListener('input', ready); document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; const typing = e.target.matches('#in'); if (e.key === 'Enter' && (typing || e.target.matches('.opt input') || e.target === document.body)) { e.preventDefault(); el('go').click(); } if (!typing && phase === 'ask' && cur().o && $$('.opt input')[+e.key - 1]) { const r = $$('.opt input')[+e.key - 1]; r.checked = true; r.focus(); ready(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; start(); const to = (n) => { pos = n; doneN = n; firstTry = n; draw(); }; if (s === 'type-what-you-hear') to(2); if (s === 'say-it') to(3); if (s === 'wrong-answer') { to(1); $$('.opt input')[2].checked = true; check(); } if (s === 'without-sound') { quiet = true; to(0); } if (s === 'finished') { firstTry = 4; doneN = 5; LIST[1].again = true; end(); } });
+</script>
+</body>
+</html>

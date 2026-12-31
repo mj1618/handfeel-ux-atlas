@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.todo { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-press); } .todo li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 64px; padding: 12px 0; border-bottom: 1px solid var(--line); } .todo .ui-two { flex: 1 1 240px; } .todo .first .ui-two > span { font-size: 20px; line-height: 28px; font-weight: 600; } .todo .acts { display: flex; gap: 8px; }
+.map { display: block; width: 100%; height: 180px; border-radius: var(--r-lg); background: var(--surface-2); } .map .rd { stroke: var(--surface); stroke-width: 12; fill: none; } .map .mn { stroke-width: 20; } .map .pk { fill: color-mix(in oklab, var(--good) 14%, var(--surface-2)); } .map text { font-size: 11px; fill: var(--text); font-family: var(--font-ui); } .map .old { fill: none; stroke: var(--text-muted); stroke-dasharray: 4 4; }
+#papers > div { align-items: center; } .side { display: grid; gap: 28px; align-content: start; } .side p { margin: 0; } .where { display: grid; gap: 8px; } .drv { display: flex; align-items: center; gap: 12px; } .drv .ui-person { flex: 1; min-width: 0; }
+.svc { display: grid; gap: 6px; } .svc p { margin: 0; }
+.plate { padding: 2px 8px; border: 1px solid var(--line-press); border-radius: var(--r-sm); font-weight: 600; font-size: 14px; white-space: nowrap; }
+@media (max-width: 860px) { .side { order: 2; } .ui-pagehead__actions .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1120px;margin:0 auto">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#vehicles">Vehicles</a></li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Van 4</h1><span class="plate">FLT 204</span><span id="badge"></span></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="report" data-ui-dialog="fault">Report a fault</button></div>
+    <p class="ui-pagehead__lead">White panel van, 2021, diesel. <span class="ui-num">118,204 km</span></p></header>
+  <div class="ui-with-aside">
+    <div class="ui-stack ui-stack--lg" style="gap:32px">
+      <section aria-labelledby="h1"><div class="ui-heading"><h2 id="h1">Needs doing</h2></div><div id="todo"></div></section>
+      <section aria-labelledby="h2"><div class="ui-heading"><h2 id="h2">Service</h2></div><div class="svc" id="svc"></div></section>
+      <section aria-labelledby="h3"><div class="ui-heading"><h2 id="h3">Papers</h2></div><dl class="ui-dl ui-dl--rows" id="papers" style="margin:0"></dl></section>
+      <section aria-labelledby="h4"><div class="ui-heading"><h2 id="h4">History</h2><button class="ui-btn ui-btn--sm ui-btn--ghost" id="more" hidden>Show all</button></div><ol class="ui-timeline" id="hist"></ol></section>
+    </div>
+    <aside class="side"><section class="where" aria-labelledby="h5"><h2 class="ui-sr" id="h5">Where it is</h2><div id="map"></div><p id="place"></p></section>
+      <section aria-labelledby="h6"><div class="ui-heading"><h2 id="h6">Driver</h2></div><div class="drv" id="drv"></div></section></aside>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="hand" popover><div class="ui-menu__label">Hand Van 4 to</div><div id="people"></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="fault"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Report a fault on Van 4</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="f-w">What is wrong?</label><input class="ui-input" id="f-w" autocomplete="off" autofocus><p class="ui-error" id="f-e" hidden><i data-ui-icon="alert sm"></i><span>Write a few words, such as “Left indicator is out”</span></p></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="f-s"><span class="ui-choice__text"><span>Not safe to drive</span><span class="ui-small ui-muted">The van is taken off the road and Dana is told</span></span></label></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="f-go">Report fault</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="book"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="b-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="b-s">Workshop</label><span class="ui-select"><select id="b-s"><option>Northgate Motors</option><option>Preston Truck Service</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="b-d">Day</label><div class="ui-control" data-ui-date><input class="ui-input" id="b-d" data-value="2026-12-30" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div id="b-x"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="b-go">Book</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="renew"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="r-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="r-d">New end date</label><div class="ui-control" data-ui-date><input class="ui-input" id="r-d" data-value="2028-01-19" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><label class="ui-drop ui-drop--sm"><i data-ui-icon="upload"></i><b>Add the paper</b><input type="file" aria-label="Choose the paper"></label></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="r-go">Save</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const n0 = (n) => Math.round(n).toLocaleString('en-AU'), n1 = (n) => (Math.round(n * 10) / 10).toFixed(1), TODAY = '2026-12-28';
+const sd = (iso) => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3) + (iso.slice(0, 4) === '2026' || iso < '2027-06' ? '' : ' ' + iso.slice(0, 4)); };
+const plus = (iso, n) => ui.date.iso(ui.date.addDays(ui.date.fromIso(iso), n)), days = (a, b) => Math.round((ui.date.fromIso(b) - ui.date.fromIso(a)) / 864e5);
+const CAR = {
+  v2: { name: 'Van 2', plate: 'FLT 118', who: 'Ravi Menon', tank: 80, odo: 84860, usual: 9.4, step: 545, last: '2026-12-27' },
+  v4: { name: 'Van 4', plate: 'FLT 204', who: 'Dana Whitlock', tank: 80, odo: 118204, usual: 9.6, step: 520, last: '2026-12-26' },
+  v7: { name: 'Van 7', plate: 'FLT 331', who: 'Luca Ferraro', tank: 80, odo: 46120, usual: 9.2, step: 560, last: '2026-12-18' },
+  u1: { name: 'Ute 1', plate: 'FLT 052', who: 'Siobhan Keane', tank: 80, odo: 152480, usual: 10.8, step: 480, last: '2026-12-23' },
+  u3: { name: 'Ute 3', plate: 'FLT 276', who: 'Tomasz Zielinski', tank: 80, odo: 71950, usual: 10.4, step: 500, last: '2026-12-22' }
+};
+const SHOP = ['Coburg Fuel Stop', 'Ring Road Truck Stop', 'Preston Fuel', 'Harbour Road Fuel'];
+const PEOPLE = [['Dana Whitlock', 1], ['Ravi Menon', 2], ['Siobhan Keane', 3], ['Luca Ferraro', 4], ['Tomasz Zielinski', 5]];
+let S, act = null, full = false;
+const START = () => ({ who: 'Dana Whitlock', since: 'Since 3 February', off: false, signal: 'now',
+  todo: [{ id: 't1', kind: 'fault', what: 'Brakes grind when stopping', note: 'Reported by Dana yesterday, 4:10 pm' }],
+  papers: [['Insurance', '2027-01-19'], ['Registration', '2027-05-03'], ['Safety check', '2027-08-14']], svcAt: 120000, svcLast: 105000, booked: '',
+  hist: [['Fault reported: brakes grind', '27 Dec, Dana Whitlock'], ['Filled 67.1 litres, $132.94', '26 Dec, Preston Fuel'], ['New front tyres, $386.00', '4 Nov, Northgate Motors'], ['Service at 105,012 km, $540.00', '12 Jun, Northgate Motors'], ['Handed to Dana Whitlock', '3 Feb, from Luca Ferraro']] });
+const KMD = 74, left = () => S.svcAt - CAR.v4.odo, due = () => plus(TODAY, Math.round(left() / KMD));
+function draw() {
+  $('#badge').innerHTML = S.off ? '<span class="ui-badge ui-badge--bad">Off the road</span>' : '';
+  const soon = S.papers.filter(([, d]) => days(TODAY, d) <= 30).map(([p, d]) => ({ id: 'p-' + p, kind: 'paper', p, what: p + (d < TODAY ? ' has run out' : ' ends on ' + sd(d)), note: d < TODAY ? `Since ${sd(d)}` : `In ${days(TODAY, d)} days` })), T = [...S.todo, ...soon];
+  $('#todo').innerHTML = T.length ? `<ul class="todo">${T.map((t, i) => `<li class="${i ? '' : 'first'}"><span class="ui-two ui-two--wrap"><span>${esc(t.what)}</span><small>${esc(t.note)}</small></span><span class="acts">${t.kind === 'paper' ? `<button class="ui-btn ${i ? '' : 'ui-btn--primary'}" data-renew="${t.p}">Renew</button>` : t.booked ? `<button class="ui-btn" data-done="${t.id}">Mark as fixed</button>` : `<button class="ui-btn ${i ? '' : 'ui-btn--primary'}" data-book="${t.id}">Book a repair</button>`}</span></li>`).join('')}</ul>` : `<p class="ui-muted" style="margin:0">Nothing. No open faults, and no paper ends in the next 30 days.</p>`;
+  $('#svc').innerHTML = `<div class="ui-spread"><p><b>In ${n0(left())} km</b>, about ${sd(due())}</p>${S.booked ? `<span class="ui-status ui-status--part">Booked ${S.booked}</span>` : '<button class="ui-btn ui-btn--sm" data-book="svc">Book service</button>'}</div><progress class="ui-progress" max="15000" value="${15000 - left()}" aria-label="Kilometres since the last service"></progress><p class="ui-small ui-muted">At 120,000 km. The last one was at 105,012 km.</p>`;
+  $('#papers').innerHTML = S.papers.map(([p, d]) => `<div><dt>${p}</dt><dd>${d < TODAY ? `<span style="color:var(--bad)">Ran out ${sd(d)}</span>` : 'Until ' + sd(d) + (d > '2027-06' ? '' : ' 2027')}</dd><button class="ui-btn ui-btn--sm ui-btn--ghost" data-renew="${p}" aria-label="Renew ${p}">Renew</button></div>`).join('');
+  $('#hist').innerHTML = (full ? S.hist : S.hist.slice(0, 4)).map(([a, b]) => `<li class="is-done"><span>${esc(a)}</span><time>${esc(b)}</time></li>`).join(''); $('#more').hidden = full || S.hist.length <= 4;
+  const lost = S.signal === 'lost';
+  $('#map').innerHTML = `<svg class="map" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${lost ? 'Last known place' : 'Van 4'}: 14 Sutton Street, Coburg"><rect class="pk" x="206" y="16" width="86" height="58" rx="6"/><path class="rd mn" d="M-10 128 C90 118 210 126 340 96"/><path class="rd" d="M62 -10V190M184 -10V190M-10 44H190M184 160H340M250 90V190"/><text x="212" y="48">Sutton Park</text><text x="14" y="118">High Street</text>${lost ? '<circle class="old" cx="184" cy="84" r="34"/>' : ''}<g transform="translate(184 84)"><circle r="15" fill="var(--surface)"/><circle r="11" fill="${lost ? 'var(--text-muted)' : 'var(--accent)'}"/></g></svg>`;
+  $('#place').innerHTML = lost ? '<b>Last seen at 14 Sutton Street, Coburg</b><br><span class="ui-small" style="color:var(--bad)">No signal since yesterday, 5:52 pm</span>' : '<b>14 Sutton Street, Coburg</b><br><span class="ui-small ui-muted">Parked for 40 minutes. Updated 1 minute ago</span>';
+  const pp = PEOPLE.find((x) => x[0] === S.who);
+  $('#drv').innerHTML = `<span class="ui-person">${pp ? `<span class="ui-avatar ui-avatar--${pp[1]}">${pp[0].split(' ').map((x) => x[0]).join('')}</span>` : `<span class="ui-avatar ui-avatar--none">${ui.icon('user', 'sm')}</span>`}<span class="ui-two"><span>${S.who || 'Nobody'}</span><small>${S.since}</small></span></span><button class="ui-btn ui-btn--sm" data-ui-menu="hand" data-ui-align="end" id="hb">Hand over</button>`;
+  $('#people').innerHTML = [...PEOPLE.map((x) => x[0]), ''].map((x) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${x === S.who}" data-who="${x}">${ui.icon('check')}<span>${x || 'Nobody, back in the yard'}</span></button>`).join('');
+}
+const keep = () => { const w = JSON.stringify(S); return () => { S = JSON.parse(w); draw(); }; }, log = (a, b) => S.hist.unshift([a, 'Today, ' + b]);
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.book) { act = d.book; $('#b-t').textContent = act === 'svc' ? 'Book the 120,000 km service' : 'Book a repair'; const o = act === 'svc' ? S.todo.find((t) => t.kind === 'fault' && !t.booked) : !S.booked && { what: `Service, due in ${n0(left())} km` }; $('#b-x').innerHTML = o ? `<label class="ui-choice"><input class="ui-check" type="checkbox" id="b-b" checked><span class="ui-choice__text"><span>Do this in the same visit</span><span class="ui-small ui-muted">${esc(o.what)}</span></span></label>` : ''; ui.open('book', b); }
+  if (d.done) { const u = keep(), t = S.todo.find((x) => x.id === d.done); S.todo = S.todo.filter((x) => x !== t); if (!S.todo.some((x) => x.unsafe)) S.off = false; log('Fixed: ' + t.what.toLowerCase(), 'by you'); draw(); ui.settle($('#todo')); ui.toast('Marked as fixed', { action: 'Undo', onAction: u }); }
+  if (d.renew) { act = d.renew; $('#r-t').textContent = 'Renew ' + act.toLowerCase(); ui.open('renew', b); }
+  if ('who' in d && d.who !== S.who) { const u = keep(), was = S.who; ui.hide($('#hand')); S.who = d.who; S.since = d.who ? 'Since today' : 'In the yard since today'; log(d.who ? 'Handed to ' + d.who : 'Handed back', was ? 'from ' + was : 'from the yard'); draw(); $('#hb').focus(); ui.toast(d.who ? `Van 4 is now with ${d.who}` : 'Van 4 is back in the yard', { action: 'Undo', onAction: u }); }
+  if (b.id === 'more') { full = true; draw(); $('#h4').tabIndex = -1; $('#h4').focus(); }
+});
+$('#b-go').onclick = () => { if ($('#b-d').getAttribute('aria-invalid') === 'true') return $('#b-d').focus(); const day = sd($('#book [data-ui-date]').uiValue), sh = $('#b-s').value, both = $('#b-b')?.checked, u = keep(); if (act === 'svc' || both) S.booked = day; S.todo.forEach((t) => { if (t.id === act || (act === 'svc' && both && !t.booked)) { t.booked = day; t.note = `Booked for ${day}, ${sh}`; } }); ui.close('book'); draw(); ui.settle($('#todo')); ui.toast(`Booked for ${day} at ${sh}`, { action: 'Undo', onAction: u }); };
+$('#r-go').onclick = () => { if ($('#r-d').getAttribute('aria-invalid') === 'true') return $('#r-d').focus(); const v = $('#renew [data-ui-date]').uiValue, u = keep(); S.papers.find((p) => p[0] === act)[1] = v; S.papers.sort((a, b) => a[1] < b[1] ? -1 : 1); log(`${act} renewed until ${ui.date.text(ui.date.fromIso(v))}`, 'by you'); ui.close('renew'); draw(); ui.toast(act + ' renewed', { action: 'Undo', onAction: u }); };
+$('#fault').addEventListener('ui:open', () => { $('#f-w').value = ''; $('#f-s').checked = false; $('#f-e').hidden = true; });
+$('#f-go').onclick = () => { const w = $('#f-w').value.trim(); $('#f-e').hidden = !!w; if (!w) return $('#f-w').focus(); const u = keep(), un = $('#f-s').checked; S.todo[un ? 'unshift' : 'push']({ id: 'n' + Date.now(), kind: 'fault', what: w, note: 'Reported by you just now', unsafe: un }); if (un) S.off = true; log('Fault reported: ' + w.toLowerCase(), 'by you'); ui.close('fault'); draw(); ui.toast(un ? 'Van 4 is off the road. Dana has been told.' : 'Fault reported', { action: 'Undo', onAction: u }); };
+document.addEventListener('ui:state', () => { S = START(); full = false; const s = ui.state;
+  if (s === 'nothing-to-do') { S.todo = []; S.papers[0][1] = '2028-01-19'; S.papers.push(S.papers.shift()); S.hist.shift(); }
+  if (s === 'off-the-road') { S.off = true; S.todo[0].unsafe = true; S.todo[0].booked = '30 Dec'; S.todo[0].note = 'Not safe to drive. Booked for 30 Dec, Northgate Motors'; S.who = ''; S.since = 'In the yard since today'; }
+  if (s === 'no-signal') S.signal = 'lost'; if (s === 'paper-run-out') { S.todo = []; S.papers[0][1] = '2026-12-19'; } draw(); });
+</script>
+</body>
+</html>

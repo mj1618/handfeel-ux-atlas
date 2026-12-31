@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insurance agent home: figures first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); } .wrap > * { min-width: 0; }
+h1 { font-size: 26px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; } h2 { font-size: var(--fs-16); font-weight: 600; }
+.sub { color: var(--text-muted); margin-top: 4px; } .bad { color: var(--bad); } small { font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } }
+.ui-fig b { font-size: 24px; } .ui-fig small { display: block; margin-top: 2px; }
+.pane { display: grid; gap: var(--sp-6); } .say { font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+.bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; } .bar { display: grid; grid-template-rows: 20px 150px auto; gap: 6px; border: 0; background: none; color: inherit; font: inherit; padding: 6px 2px 8px; border-radius: var(--r-md); cursor: pointer; text-align: center; min-width: 0; } .bar:hover { background: var(--wash-1); } .bar[aria-pressed=true] { background: var(--wash-accent); }
+.bar i { height: 100%; align-self: end; justify-self: center; width: min(44px, 80%); display: flex; flex-direction: column; justify-content: flex-end; border-radius: 3px 3px 0 0; overflow: hidden; } .bar i u { display: block; background: color-mix(in oklab, var(--text) 26%, var(--surface)); } .bar i u.open { background: var(--accent); } .bar b { font-weight: 500; font-size: var(--fs-13); } .bar span { font-size: var(--fs-13); color: var(--text-muted); } .bar[aria-pressed=true] span { color: var(--text); font-weight: 600; }
+.leg { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: var(--fs-13); color: var(--text-muted); } .leg li::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: color-mix(in oklab, var(--text) 26%, var(--surface)); } .leg li:first-child::before { background: var(--accent); }
+.hb { display: grid; } .hb button { display: grid; grid-template-columns: 170px minmax(0, 1fr) 96px; gap: 16px; align-items: center; min-height: 44px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 0 8px; } .hb button:hover { background: var(--wash-1); } .hb button[aria-pressed=true] { background: var(--wash-accent); } .hb i { display: block; height: 14px; border-radius: 3px; background: color-mix(in oklab, var(--text) 26%, var(--surface)); } .hb [aria-pressed=true] i { background: var(--accent); } .hb .ui-num { text-align: right; }
+@media (max-width: 640px) { .bars { gap: 2px; } .bar { grid-template-rows: 20px 110px auto; } .bar b { font-size: var(--fs-12); } .hb button { grid-template-columns: 112px minmax(0, 1fr) 76px; gap: 10px; padding: 0 4px; } .say { font-size: 18px; } .ui-fig small { display: none; } .ui-fig { flex-basis: 104px; padding-inline: 12px; } .ui-fig b { font-size: 20px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Your clients and policies</h1>
+  <div class="ui-figs" role="tablist" aria-label="Figures" id="figs"></div>
+  <section class="pane" id="pane" aria-live="off"></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), E = ui.escape, cash = n => ui.money(n).replace('.00', ''), k = n => n >= 1000 ? `$${Math.round(n / 1000)}k` : cash(n);
+const P = [ // client, policy, insurer, premium, month of renewal, answer
+  ['Oyelaran Bakery', 'Business pack', 'Southgate Mutual', 3480, 'Jan', 0, '2 Jan'], ['Ruth and Daniel Okafor', 'Home and contents', 'Southgate Mutual', 1892, 'Jan', 0, '14 Jan'], ['Vikram Nair', 'Car', 'Tideway', 1120, 'Jan', 0, '19 Jan'], ['Marlow Street Dental', 'Business pack', 'Corran & Hale', 5240, 'Jan', 1, '8 Jan'], ['Priya Raghunathan', 'Home and contents', 'Tideway', 1385, 'Jan', 1, '22 Jan'], ['Lindqvist Removals', 'Two vans', 'Corran & Hale', 4260, 'Jan', 1, '28 Jan'],
+  ['Harrow Street Ceramics', 'Public liability', 'Southgate Mutual', 2150, 'Feb', 0, '3 Feb'], ['Bellbird Primary School', 'Buildings', 'Corran & Hale', 9870, 'Feb', 0, '17 Feb'], ['Margaux Fontaine', 'Home and contents', 'Southgate Mutual', 1640, 'Mar', 0, '1 Mar'], ['Tran Painting', 'Tools and van', 'Tideway', 2980, 'Mar', 1, '12 Mar'], ['Ailsa McKinnon', 'Car', 'Tideway', 940, 'Apr', 0, '6 Apr'], ['Loomis Floors', 'Business pack', 'Corran & Hale', 6120, 'May', 0, '20 May'], ['Okafor and Daughters', 'Public liability', 'Southgate Mutual', 1870, 'Jun', 0, '30 Jun']];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], FULL = { Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', May: 'May', Jun: 'June' };
+const LOST = [['Aug', 1, 'Kestrel Court Owners', 'Buildings', 7400, 'Price'], ['Sep', 2, 'Tom Adeyemi', 'Car', 980, 'Sold the car'], ['Oct', 1, 'Sato Imports', 'Goods in transit', 3100, 'Price'], ['Nov', 3, 'Brightside Cleaning', 'Public liability', 1450, 'Price'], ['Dec', 1, 'Rosa Iannelli', 'Home and contents', 1210, 'Moved away']];
+let tab, pick, none;
+const total = P.reduce((s, p) => s + p[3], 0), sum = a => a.reduce((s, p) => s + p[3], 0);
+function seed() { none = ui.state === 'first-day'; tab = { 'by-insurer': 'book', 'clients-lost': 'lost' }[ui.state] || 'renew'; pick = tab === 'renew' ? 'Jan' : null; figs(); draw(); }
+function figs() { const F = none ? [['renew', '0', 'Renewals to settle', 'until the end of January'], ['book', '$0', 'Premium a year', 'no policies yet'], ['lost', 'None', 'Clients lost', 'since August']] : [['renew', P.filter(p => p[4] === 'Jan' && !p[5]).length, 'Renewals to settle', 'of 6 in January'], ['book', cash(total), 'Premium a year', '$44,310 a year ago'], ['lost', '8', 'Clients lost', 'since August, 5 the year before']];
+  $('figs').innerHTML = F.map(f => `<button class="ui-fig" role="tab" data-value="${f[0]}" aria-controls="pane" aria-selected="${f[0] === tab}" tabindex="${f[0] === tab ? 0 : -1}"><b>${f[1]}</b><span>${f[2]}</span><small>${f[3]}</small></button>`).join(''); }
+const table = (rows, last) => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Client</th><th>Policy</th><th>${last}</th><th class="is-num">Premium a year</th></tr></thead><tbody>${rows.map(r => `<tr><td data-m="title"><b class="ui-strong">${E(r[0])}</b></td><td data-m="meta">${r[1]}</td><td data-m="status">${r[2]}</td><td class="is-num" data-m="end">${cash(r[3])}</td></tr>`).join('')}</tbody></table></div>`;
+function draw() { const el = $('pane');
+  if (none) { el.innerHTML = `<div class="ui-empty">${ui.art('people')}<h3>No policies yet</h3><p>Bring your clients in from a file, and the figures fill up at once.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" type="button" id="load">Bring in clients</button></div></div>`; return; }
+  if (tab === 'renew') { const big = Math.max(...MONTHS.map(m => sum(P.filter(p => p[4] === m)))), a = P.filter(p => p[4] === pick).sort((x, y) => x[5] - y[5] || y[3] - x[3]), op = a.filter(p => !p[5]);
+    el.innerHTML = `<p class="say" id="say">${op.length ? `${cash(sum(op))} renewing in ${FULL[pick]} has no answer yet` : `Everybody in ${FULL[pick]} has answered`}</p><div class="ui-stack ui-stack--sm"><div class="bars" role="group" aria-label="Premium by month of renewal">${MONTHS.map(m => { const q = P.filter(p => p[4] === m), o = sum(q.filter(p => !p[5])), d = sum(q) - o; return `<button class="bar" type="button" data-pick="${m}" aria-pressed="${m === pick}" aria-label="${FULL[m]}: ${cash(o + d)}, of that ${cash(o)} without an answer"><b class="ui-num">${k(o + d)}</b><i><u style="height:${d / big * 100}%"></u><u class="open" style="height:${o / big * 100}%"></u></i><span>${m}</span></button>`; }).join('')}</div><ul class="leg"><li>No answer yet</li><li>Agreed</li></ul></div>${table(a.map(p => [p[0], `${p[1]}, ${p[6]}`, p[5] ? '<span class="ui-status ui-status--done">Agreed</span>' : '<span class="ui-status">No answer</span>', p[3]]), 'Answer')}`; }
+  if (tab === 'book') { const by = {}; P.forEach(p => by[p[2]] = (by[p[2]] || 0) + p[3]); const L = Object.entries(by).sort((a, b) => b[1] - a[1]), big = L[0][1], a = P.filter(p => !pick || p[2] === pick).sort((x, y) => y[3] - x[3]);
+    el.innerHTML = `<p class="say" id="say">${Math.round(big / total * 100)}% of your premium is with ${L[0][0]}</p><div class="hb" role="group" aria-label="Premium by insurer">${L.map(l => `<button type="button" data-pick="${E(l[0])}" aria-pressed="${l[0] === pick}"><span>${E(l[0])}</span><i style="width:${l[1] / big * 100}%"></i><span class="ui-num">${cash(l[1])}</span></button>`).join('')}</div>${table(a.map(p => [p[0], p[1], p[2], p[3]]), 'Insurer')}`; }
+  if (tab === 'lost') { const big = 3, a = LOST.filter(l => !pick || l[0] === pick);
+    el.innerHTML = `<p class="say" id="say">Price was the reason for most who left</p><div class="ui-stack ui-stack--sm"><div class="bars" role="group" aria-label="Clients lost by month">${LOST.map(l => `<button class="bar" type="button" data-pick="${l[0]}" aria-pressed="${l[0] === pick}" aria-label="${l[0]}: ${l[1]} lost"><b>${l[1]}</b><i><u class="open" style="height:${l[1] / big * 100}%"></u></i><span>${l[0]}</span></button>`).join('')}</div><p class="ui-small ui-muted">The table shows the largest one of each month.</p></div>${table(a.map(l => [l[2], l[3], l[5], l[4]]), 'Reason')}`; } }
+$('figs').addEventListener('ui:change', e => { if (e.detail.value === tab) return; tab = e.detail.value; pick = tab === 'renew' ? 'Jan' : null; draw(); });
+$('pane').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (b) { const v = b.dataset.pick; pick = pick === v && tab !== 'renew' ? null : v; draw(); document.querySelector(`[data-pick="${CSS.escape(v)}"]`).focus(); ui.say($('say').textContent); } if (e.target.closest('#load')) { none = false; tab = 'renew'; pick = 'Jan'; figs(); draw(); ui.toast('13 policies brought in'); } });
+document.addEventListener('ui:state', seed);
+</script>
+</body>
+</html>

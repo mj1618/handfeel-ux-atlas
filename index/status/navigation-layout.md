@@ -212,7 +212,7 @@ Generated from `map/navigation-layout.json` and the files. Mapped: we know it ex
 | Shown only to some people or times `conditional-display` | component | 26 | built | `page-builders` | 1 of 4 | Shows a part by role, date or answer |
 | Next article loads by itself `endless-next-article` | flow | 26 | mapped |  | 0 of 3 | At the end of one piece the next one follows |
 | Floating bubble `floating-bubble` | component | 26 | mapped |  | 0 of 1 | A small button people can drag around the screen edge |
-| Two pages that scroll together `linked-scroll` | layout | 26 | mapped |  | 0 of 5 | Compares or translates two texts side by side at the same place |
+| Two pages that scroll together `linked-scroll` | layout | 26 | built | `file-comparison` | 1 of 5 | Compares or translates two texts side by side at the same place |
 | Pop-up of a menu bar or tray app `menu-app` | screen | 26 | mapped |  | 0 of 3 | A small window from an icon by the clock for one quick job |
 | Two apps at once `multitasking` | layout | 26 | reviewed | `offscreen-app-canvas` | 0 of 4 | Two apps share a screen, or one floats over the other |
 | New tab page `new-tab-page` | page | 26 | built | `app-home-pages` | 1 of 4 | Start page with search and the sites used most |

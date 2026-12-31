@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Departments and job titles</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ui-page { max-width: 960px; margin-inline: auto; }
+.dep td { padding-top: 24px; vertical-align: bottom; }
+.dep__in { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dep__in h2 { margin: 0; color: var(--text); font-weight: 600; font-size: 16px; line-height: 24px; }
+.dep__in > span { min-width: 0; } .dep__do { display: flex; gap: 4px; flex: none; }
+[data-edit] { min-height: 28px; text-align: left; }
+.only-p { display: none; }
+@media (max-width: 640px) { .ui-page { padding: 16px 16px 40px; } .ui-pagehead { display: grid; gap: 12px; } .ui-pagehead > * { grid-column: 1 / -1; } .ui-pagehead__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; } .only-p { display: inline; } #tools .ui-control { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Departments and job titles</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="add-d">Add department</button><button class="ui-btn ui-btn--primary" id="add-t">Add job title</button></div></header>
+  <div class="ui-toolbar" id="tools"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a job title or department" placeholder="Find a job title"></div></div>
+  <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Job title</th><th>Level</th><th>Pay a year</th><th class="is-num">People</th><th><span class="ui-sr">Actions</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p id="none" hidden></p>
+  <div class="ui-empty" id="empty" hidden><i data-ui-art="people"></i><h3>No departments yet</h3><p>Add the first one, then the jobs in it. Job ads, people and pay use these names.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="add-e">Add department</button></div></div>
+</main>
+<div class="ui-menu" id="dm" popover><button class="ui-menu__item" data-a="rename"><i data-ui-icon="edit"></i><span>Rename or change lead</span></button><button class="ui-menu__item ui-menu__item--danger" data-a="del"><i data-ui-icon="trash"></i><span>Delete department</span></button></div>
+<div class="ui-menu" id="tm" popover><button class="ui-menu__item" data-a="edit"><i data-ui-icon="edit"></i><span>Change</span></button><button class="ui-menu__item" data-a="copy"><i data-ui-icon="copy"></i><span>Copy as a new title</span></button><button class="ui-menu__item ui-menu__item--danger" data-a="del"><i data-ui-icon="trash"></i><span>Delete job title</span></button></div>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="td" aria-labelledby="td-t"><form method="dialog" id="tf"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="td-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="f-n">Job title</label><input class="ui-input" id="f-n" autocomplete="off" aria-describedby="f-e" autofocus><p class="ui-error" id="f-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="f-d">Department</label><span class="ui-select"><select id="f-d"></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="f-l">Level</label><span class="ui-select"><select id="f-l"></select></span><p class="ui-help">The level sets the pay band.</p></div>
+    <div id="f-w"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="f-s">Save</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="dd" aria-labelledby="dd-t"><form id="df"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dd-t"></h2></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="g-n">Name</label><input class="ui-input" id="g-n" autocomplete="off" autofocus aria-describedby="g-e"><p class="ui-error" id="g-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    <div class="ui-field"><label class="ui-label" for="g-l">Led by <span class="ui-label__hint">Optional</span></label><span class="ui-select"><select id="g-l"></select></span></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="mv" aria-labelledby="mv-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mv-t"></h2></div>
+  <div class="ui-dialog__body ui-stack"><p id="mv-p"></p><div class="ui-field"><label class="ui-label" for="mv-s">New job title</label><span class="ui-select"><select id="mv-s"></select></span></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it</button><button class="ui-btn ui-btn--danger" data-ui-close="move" id="mv-b"></button></div></dialog>
+<script>
+// Yearly pay in dollars. Bands belong to levels, levels to job titles.
+const BANDS = { 1: [58000, 74000], 2: [64000, 82000], 3: [74000, 98000], 4: [90000, 122000], 5: [108000, 148000] };
+const TITLES = [['cs1', 'Support agent', 'Customer support', 2], ['cs2', 'Senior support agent', 'Customer support', 3], ['cs3', 'Support manager', 'Customer support', 5],
+  ['wh1', 'Warehouse assistant', 'Warehouse', 1], ['wh2', 'Forklift driver', 'Warehouse', 2], ['wh3', 'Shift supervisor', 'Warehouse', 3], ['wh4', 'Warehouse manager', 'Warehouse', 5],
+  ['fi1', 'Accounts officer', 'Finance and people', 2], ['fi2', 'Accountant', 'Finance and people', 4], ['fi3', 'Finance manager', 'Finance and people', 5], ['hr1', 'HR officer', 'Finance and people', 3],
+  ['on1', 'Developer', 'Online shop', 4], ['on2', 'Buyer', 'Online shop', 3], ['on3', 'Product manager', 'Online shop', 5], ['on4', 'Data analyst', 'Online shop', 4],
+  ['ma1', 'Content writer', 'Marketing', 3], ['ma2', 'Designer', 'Marketing', 3], ['ma3', 'Marketing manager', 'Marketing', 5]];
+// name, title, pay now, rating (4 exceeded, 3 met, 2 partly met, 1 not met)
+const PEOPLE = `Aiko Tanaka|cs1|66200|4;Ben Marsh|cs1|71500|3;Chloe Dunne|cs1|63100|3;Farid Haddad|cs1|74800|2;Isla Petrov|cs1|69400|4;Jonas Weber|cs1|80600|3;Mei-Ling Alvarado-Konstantinidis|cs1|72300|3;Ravi Menon|cs2|88400|4;Sofia Brandt|cs2|79200|3;Tara Quinlan|cs2|96900|3;Grace Lindqvist|cs3|126000|4
+Adam Nowak|wh1|60400|3;Bianca Rossi|wh1|63800|3;Callum Reid|wh1|57200|3;Dina Yusuf|wh1|66100|4;Ewan Clarke|wh1|71900|2;Hugo Santos|wh1|59000|1;Kira Bell|wh1|68300|3;Leo Fontaine|wh1|72600|3;Nadia Aziz|wh1|61700|4;Omar Diallo|wh2|73600|3;Pete Lawson|wh2|78900|3;Rosa Jimenez|wh2|67500|4;Sam Okoro|wh3|84100|3;Vera Novak|wh3|91000|2;Tomasz Wierzbicki|wh4|119500|3
+Uma Iyer|fi1|70300|3;Will Tran|fi1|76400|3;Yara Haddad|fi2|104200|4;Priya Raghunathan|fi3|137800|3;Zoe Martin|hr1|83600|3
+Arlo Jensen|on1|98700|3;Dev Kapoor|on1|116900|4;Eliza Moore|on1|88600|3;Finn O\u2019Shea|on2|81300|3;Gia Costa|on2|93400|2;Malik Osei|on3|122700|3
+Hana Sato|ma1|78800|4;Jules Peeters|ma1|86700|3;Kofi Mensah|ma2|90200|3;Lena Hoffmann|ma3|115600|3`.split(/[;\n]/).map((r) => { const [n, t, p, g] = r.split('|'); const T = TITLES.find((x) => x[0] === t); return { n, t: T[1], d: T[2], l: T[3], p: +p, g: +g }; });
+const RATING = { 4: 'Exceeded', 3: 'Met', 2: 'Partly met', 1: 'Not met' };
+const usd = (n) => (n < 0 ? '\u2212$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-AU');
+const thou = (n) => '$' + (n / 1000).toLocaleString('en-AU', { maximumFractionDigits: 1 }) + 'k';
+const $ = (id) => document.getElementById(id), e = ui.escape;
+const band = (l) => `${usd(BANDS[l][0])} to ${usd(BANDS[l][1])}`;
+const LEAD = { 'Customer support': 'Grace Lindqvist', Warehouse: 'Tomasz Wierzbicki', 'Finance and people': 'Priya Raghunathan', 'Online shop': 'Malik Osei', Marketing: 'Lena Hoffmann' };
+let deps = Object.entries(LEAD).map(([n, lead]) => ({ n, lead })), titles = TITLES.map(([id, n, d, l]) => ({ id, n, d, l })), staff = PEOPLE.map((p) => ({ n: p.n, t: TITLES.find((x) => x[1] === p.t)[0] })), at = null, next = 1;
+const of = (t) => staff.filter((p) => p.t === t.id);
+const num = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+function draw(focus) {
+  const q = $('find').value.trim();
+  const html = deps.map((d) => {
+    const all = titles.filter((t) => t.d === d.n), hit = all.filter((t) => !q || ui.matches(t.n + ' ' + d.n, q));
+    if (q && !hit.length) return '';
+    const n = all.reduce((s, t) => s + of(t).length, 0);
+    return `<tr class="ui-table__group dep"><td colspan="5"><div class="dep__in"><span><h2>${ui.mark(d.n, q)}</h2><span class="ui-small ui-muted">${num(n, 'person', 'people')}${d.lead ? ', led by ' + e(d.lead) : ''}</span></span><span class="dep__do"><button class="ui-btn ui-btn--ghost ui-btn--sm" data-add="${e(d.n)}"><i data-ui-icon="plus sm"></i>Title<span class="ui-sr"> in ${e(d.n)}</span></button><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-menu="dm" data-dep="${e(d.n)}" aria-label="More for ${e(d.n)}"><i data-ui-icon="more"></i></button></span></div></td></tr>`
+      + (hit.map((t) => `<tr><td data-m="title"><button class="ui-link ui-link--quiet" data-edit="${t.id}">${ui.mark(t.n, q)}</button></td><td class="lvl">Level ${t.l}</td><td class="ui-num" data-m="meta"><span class="only-p">Level ${t.l}, </span>${band(t.l)}</td><td class="is-num" data-m="meta-end">${of(t).length ? num(of(t).length, '<span class="only-p">person</span>', '<span class="only-p">people</span>') : '<span class="ui-muted">Nobody</span>'}</td><td class="is-num" data-m="end"><button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-menu="tm" data-title="${t.id}" aria-label="More for ${e(t.n)}"><i data-ui-icon="more"></i></button></td></tr>`).join('') || '<tr><td colspan="5" data-m="title" class="ui-muted">No job titles yet</td></tr>');
+  }).join('');
+  $('rows').innerHTML = html;
+  $('empty').hidden = deps.length > 0; $('tools').hidden = !deps.length; $('wrap').hidden = !html; $('add-t').hidden = $('add-d').hidden = !deps.length;
+  $('none').hidden = !!html || !deps.length;
+  $('none').textContent = `No job title called \u201c${q}\u201d.`;
+  if (focus) document.querySelector(focus)?.focus();
+}
+const opts = (list, v) => list.map(([k, n]) => `<option value="${e(String(k))}"${String(k) === String(v) ? ' selected' : ''}>${e(n)}</option>`).join('');
+const bad = (id, input, text) => { $(id).hidden = !text; $(id).lastElementChild.textContent = text || ''; text ? $(input).setAttribute('aria-invalid', 'true') : $(input).removeAttribute('aria-invalid'); if (text) $(input).focus(); };
+function titleForm(t, dep, by) {
+  at = t && t.id ? t : null;
+  $('td-t').textContent = at ? 'Change job title' : 'Add job title';
+  $('f-n').value = t ? t.n : ''; bad('f-e', 'f-n', '');
+  $('f-d').innerHTML = opts(deps.map((d) => [d.n, d.n]), t ? t.d : dep);
+  $('f-l').innerHTML = opts([1, 2, 3, 4, 5].map((l) => [l, `Level ${l}, ${band(l)}`]), t ? t.l : 2);
+  const w = at ? of(at) : [];
+  $('f-w').innerHTML = w.length ? `<p class="ui-label" style="margin:0 0 4px">${num(w.length, 'person has', 'people have')} this title</p><p style="margin:0">${w.slice(0, 6).map((p) => e(p.n)).join(', ')}${w.length > 6 ? ' and ' + (w.length - 6) + ' more' : ''}</p>` : '';
+  $('f-s').textContent = at ? 'Save' : 'Add job title';
+  ui.open('td', by);
+}
+$('tf').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const n = $('f-n').value.trim(), d = $('f-d').value, same = titles.find((t) => t !== at && t.n.toLowerCase() === n.toLowerCase());
+  if (!n || same) return bad('f-e', 'f-n', n ? `${same.n} is already in ${same.d}` : 'Write the job title');
+  if (at) { Object.assign(at, { n, d, l: +$('f-l').value }); ui.toast('Saved', { kind: 'good' }); }
+  else { titles.push({ id: 'n' + next++, n, d, l: +$('f-l').value }); ui.toast(`${n} added to ${d}`, { kind: 'good' }); }
+  ui.close('td'); $('find').value = ''; draw();
+});
+let dep = null;
+function depForm(d, by) {
+  dep = d; $('dd-t').textContent = d ? 'Change department' : 'Add department'; $('g-n').value = d ? d.n : ''; bad('g-e', 'g-n', '');
+  $('g-l').innerHTML = opts([['', 'Nobody yet'], ...staff.map((p) => [p.n, p.n])], d ? d.lead : ''); ui.open('dd', by);
+}
+$('df').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const n = $('g-n').value.trim(), same = deps.find((d) => d !== dep && d.n.toLowerCase() === n.toLowerCase());
+  if (!n || same) return bad('g-e', 'g-n', n ? `There is already a department called ${same.n}` : 'Write a name');
+  if (dep) { titles.forEach((t) => { if (t.d === dep.n) t.d = n; }); dep.n = n; dep.lead = $('g-l').value; } else deps.push({ n, lead: $('g-l').value });
+  ui.close('dd'); draw(); ui.toast(dep ? 'Saved' : n + ' added', { kind: 'good' });
+});
+function delTitle(t, by) {
+  const w = of(t);
+  if (w.length) {
+    at = t; $('mv-t').textContent = `Move ${num(w.length, 'person', 'people')} first`;
+    $('mv-p').textContent = `${num(w.length, 'person is', 'people are')} a ${t.n}. Give them another title, then this one goes. Their pay stays as it is.`;
+    $('mv-s').innerHTML = opts([...titles].filter((x) => x !== t).sort((a, b) => (b.d === t.d) - (a.d === t.d)).map((x) => [x.id, `${x.n}, ${x.d}`]));
+    $('mv-b').textContent = `Move ${w.length} and delete`; ui.open('mv', by); return;
+  }
+  const i = titles.indexOf(t); titles.splice(i, 1); draw('#find');
+  ui.toast(t.n + ' deleted', { action: 'Undo', onAction() { titles.splice(i, 0, t); draw(); } });
+}
+$('mv').addEventListener('close', () => {
+  if ($('mv').returnValue !== 'move') return;
+  const w = of(at), to = titles.find((t) => t.id === $('mv-s').value), i = titles.indexOf(at), gone = at;
+  w.forEach((p) => { p.t = to.id; }); titles.splice(i, 1); draw('#find');
+  ui.toast(`${num(w.length, 'person', 'people')} moved to ${to.n}`, { action: 'Undo', onAction() { titles.splice(i, 0, gone); w.forEach((p) => { p.t = gone.id; }); draw(); } });
+});
+$('rows').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.edit) titleForm(titles.find((t) => t.id === b.dataset.edit), '', b);
+  if (b.dataset.add) titleForm(null, b.dataset.add, b);
+  if (b.dataset.title) at = titles.find((t) => t.id === b.dataset.title);
+  if (b.dataset.dep) dep = deps.find((d) => d.n === b.dataset.dep);
+}, true);
+$('tm').addEventListener('click', (ev) => { const a = ev.target.closest('[data-a]')?.dataset.a, t = at; if (!a) return; const by = document.querySelector(`[data-title="${t.id}"]`); ui.hide($('tm')); a === 'edit' ? titleForm(t, '', by) : a === 'copy' ? titleForm({ n: t.n + ' 2', d: t.d, l: t.l }, '', by) : delTitle(t, by); });
+$('dm').addEventListener('click', (ev) => {
+  const a = ev.target.closest('[data-a]')?.dataset.a, d = dep; if (!a) return; ui.hide($('dm'));
+  if (a === 'rename') return depForm(d, [...document.querySelectorAll('[data-dep]')].find((b) => b.dataset.dep === d.n));
+  const n = titles.filter((t) => t.d === d.n).length;
+  if (n) return ui.toast(`${d.n} still has ${num(n, 'job title', 'job titles')}. Move or delete them first.`, { kind: 'warn' });
+  const i = deps.indexOf(d); deps.splice(i, 1); draw(); ui.toast(d.n + ' deleted', { action: 'Undo', onAction() { deps.splice(i, 0, d); draw(); } });
+});
+$('add-t').addEventListener('click', (ev) => titleForm(null, deps[0].n, ev.currentTarget));
+[$('add-d'), $('add-e')].forEach((b) => b.addEventListener('click', () => depForm(null, b)));
+$('find').addEventListener('input', () => draw());
+document.addEventListener('ui:state', () => {
+  const s = ui.state;
+  if (s === 'no-departments') { deps = []; titles = []; }
+  if (s === 'nothing-found') $('find').value = 'Barista';
+  draw();
+  if (s === 'change-a-title') titleForm(titles[0], '', document.querySelector('[data-edit]'));
+  if (s === 'delete-with-people') delTitle(titles[0], document.querySelector('[data-edit]'));
+});
+</script>
+</body>
+</html>

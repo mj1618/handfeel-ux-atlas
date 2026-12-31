@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal document vault</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 24px 32px 64px; }
+.top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; } .top h1 { margin: 0; flex: 1 1 200px; font-size: var(--fs-24); line-height: var(--lh-24); } .top .ui-control { width: 260px; }
+.g { margin: 28px 0 0; font-size: var(--fs-16); padding-bottom: 6px; border-bottom: 1px solid var(--line-press); }
+.row { width: 100%; display: grid; grid-template-columns: 24px minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; align-items: center; min-height: 52px; padding: 6px 8px; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; } .row:hover { background: var(--wash-1); } .row > * { min-width: 0; overflow-wrap: anywhere; } .row b { font-weight: var(--fw-medium); } .row .p { color: var(--text-muted); } .row .soon { color: var(--bad); font-weight: var(--fw-strong); } .row .ui-icon { color: var(--text-muted); }
+.row.is-gap { cursor: default; background: none; color: var(--text-muted); grid-template-columns: 24px minmax(0, 1fr) auto; }
+.lock { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; } .lock > form { width: 100%; max-width: 320px; text-align: center; } .lock .ic { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); } .lock h1 { margin: 0 0 4px; font-size: var(--fs-20); } .lock p { margin: 0 0 20px; } .lock .ui-input { text-align: center; } .lock .ui-btn { margin-top: 12px; } .lock .ui-error { justify-content: center; margin: 8px 0 0; }
+.scan { position: relative; margin-bottom: 16px; border-radius: var(--r-md); overflow: hidden; background: var(--surface-2); } .scan svg { display: block; width: 100%; } .scan .cover { position: absolute; inset: 0; display: grid; place-items: center; background: var(--surface-2); }
+.secret { font-variant-numeric: tabular-nums; }
+@media (max-width: 719px) { .wrap { padding: 16px 16px 48px; } .top .ui-control { width: 100%; order: 3; } .top h1 { flex-basis: 120px; font-size: 22px; } #lk span { display: none; } .row { grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; padding: 10px 0; } .row > :nth-child(n+3) { grid-column: 2; font-size: var(--fs-13); } .row .e:empty { display: none; } .row.is-gap { grid-template-columns: 24px minmax(0, 1fr) auto; } .row.is-gap > :nth-child(3) { grid-column: 3; } }
+</style>
+</head>
+<body>
+<main class="lock" id="lock" hidden><form id="lf"><div class="ic"><i data-ui-icon="lock"></i></div><h1>Papers are locked</h1><p class="ui-muted" id="why">Enter your vault code</p><label class="ui-sr" for="code">Vault code, 4 digits</label><input class="ui-input ui-input--code ui-input--xl" id="code" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="ce"><p class="ui-error" id="ce" hidden><i data-ui-icon="alert sm"></i><span id="cet"></span></p><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block">Unlock</button><p class="ui-small ui-muted" style="margin:16px 0 0">In this demo the code is 2468</p></form></main>
+<main class="wrap" id="vault">
+  <header class="top"><h1>Important papers</h1><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a paper or a place" placeholder="Passport, tap, Ada"></div><button class="ui-btn" id="lk" aria-label="Lock"><i data-ui-icon="lock"></i><span>Lock</span></button><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>Add</button></header>
+  <div id="list"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="one"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="onet"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="oneb"></div></dialog>
+<dialog class="ui-dialog" id="add"><form id="addf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add to the vault</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="an">What is it?</label><input class="ui-input" id="an" autocomplete="off" autofocus placeholder="Birth certificate" aria-describedby="ane"><p class="ui-error" id="ane" hidden><i data-ui-icon="alert sm"></i><span>Give it a name, such as Birth certificate</span></p></div><div class="ui-field is-half"><label class="ui-label" for="ak">Kind</label><span class="ui-select"><select id="ak"></select></span></div><div class="ui-field is-half"><label class="ui-label" for="ae">Ends <span class="ui-label__hint">Optional</span></label><div class="ui-control" data-ui-date id="aec"><input class="ui-input" id="ae" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field"><label class="ui-label" for="ap">Where is the original?</label><input class="ui-input" id="ap" autocomplete="off" placeholder="Blue folder, study"></div><div class="ui-field"><label class="ui-drop ui-drop--sm"><i data-ui-icon="image"></i><b id="adt">Scan or photo</b><input type="file" aria-label="Choose a scan or photo"></label></div></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary">Add</button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date;
+const KINDS = [['Identity', 'user'], ['Insurance', 'shield'], ['Home and car', 'home'], ['Health', 'heart'], ['Family and last wishes', 'users'], ['Where things are', 'map-pin']];
+const DATA = [ // kind, name, person, number, ends, where the original is
+  [0, 'Passport', 'Ada Osei', 'XK4401923', '2027-02-14', 'Blue folder, study'], [0, 'Passport', 'Grace Osei', 'XK2290417', '2031-08-02', 'Blue folder, study'], [0, 'Birth certificate', 'Theo Osei', 'B-118804', '', 'Blue folder, study'],
+  [1, 'Home insurance', '', 'HS-7730129', '2027-06-30', 'No paper, digital only'], [1, 'Life insurance', 'Malik Osei', 'LF-309-551', '', 'Safe, bedroom'],
+  [2, 'House deed', '', 'D-55-2017', '', 'With the solicitor, Marrow & Finch'], [2, 'Car registration', '', 'QR8 41K', '2027-04-09', 'Glovebox'],
+  [3, 'Vaccination record', 'Ada Osei', '', '', 'Red envelope, kitchen'],
+  [5, 'Main water tap', '', '', '', 'Under the kitchen sink, turn right'], [5, 'Spare house key', '', '', '', 'With Ines, number 14'],
+];
+const GAPS = [[4, 'Will'], [4, 'Who decides if I cannot']];
+let papers, cur, tries, timer; const long = s => { const d = D.fromIso(s); return `${d.getDate()} ${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`; }, days = s => Math.round((D.fromIso(s) - D.today()) / 864e5);
+const ends = p => !p.ends ? '' : days(p.ends) <= 60 ? `<span class="soon">Ends in ${days(p.ends)} days</span>` : `<span class="p">Ends ${long(p.ends)}</span>`;
+function draw() { const q = $('q').value.trim(), l = papers.filter(p => !q || ui.matches(`${p.name} ${p.who} ${p.at} ${KINDS[p.k][0]}`, q));
+  $('list').innerHTML = KINDS.map(([k, icon], i) => { const x = l.filter(p => p.k === i), gaps = q ? [] : GAPS.filter(g => g[0] === i && !papers.some(p => p.name === g[1])); return x.length + gaps.length ? `<h2 class="g">${k}</h2>${x.map(p => `<button class="row" data-i="${p.i}">${ui.icon(icon)}<b>${ui.mark(p.name + (p.who ? `, ${p.who.split(' ')[0]}` : ''), q)}</b>${i === 5 ? `<span style="grid-column:3 / -1">${ui.mark(p.at, q)}</span>` : `<span class="e">${ends(p)}</span><span class="p">${ui.mark(p.at, q)}</span>`}</button>`).join('')}${gaps.map(g => `<div class="row is-gap">${ui.icon(icon)}<span>${g[1]}, not here yet</span><button class="ui-btn ui-btn--sm" data-gap="${g[1]}" aria-label="Add ${g[1]}">Add</button></div>`).join('')}` : ''; }).join('') || `<p class="ui-muted" style="margin-top:24px">Nothing called “${esc(q)}” in the vault.</p>`; }
+function scan(p) { return `<svg viewBox="0 0 320 200" role="img" aria-label="Scan of ${esc(p.name)}"><rect x="40" y="16" width="240" height="168" rx="8" fill="var(--surface)" stroke="var(--line-press)"/><rect x="60" y="56" width="60" height="76" rx="4" fill="color-mix(in oklab, var(--c1) 25%, var(--surface))"/><circle cx="90" cy="84" r="13" fill="color-mix(in oklab, var(--c1) 60%, var(--surface))"/><path d="M66 132c2-22 46-22 48 0z" fill="color-mix(in oklab, var(--c1) 60%, var(--surface))"/><text x="60" y="42" font-size="13" font-weight="600" fill="var(--text)">${esc(p.name)}</text><text x="136" y="72" font-size="12" fill="var(--text)">${esc(p.who || 'Osei family')}</text><text x="136" y="94" font-size="12" fill="var(--text)">${esc(p.no)}</text><text x="136" y="116" font-size="12" fill="var(--text-muted)">${p.ends ? `Ends ${long(p.ends)}` : ''}</text><path d="M60 152h200M60 164h200" stroke="var(--line-field)" stroke-width="3" stroke-dasharray="6 3"/></svg>`; }
+$('list').addEventListener('click', e => { const g = e.target.closest('[data-gap]'); if (g) return start(g.dataset.gap, 4); const b = e.target.closest('.row[data-i]'); if (!b) return; const p = cur = papers.find(x => x.i === +b.dataset.i); $('onet').textContent = p.name + (p.who ? `, ${p.who.split(' ')[0]}` : '');
+  $('oneb').innerHTML = `${p.no ? `<div class="scan">${scan(p)}<div class="cover" id="cover"><button class="ui-btn" id="showit"><i data-ui-icon="eye"></i>Show the paper</button></div></div>` : ''}<dl class="ui-dl ui-dl--rows"><div><dt>${p.k === 5 ? 'Where' : 'Original'}</dt><dd>${esc(p.at)}</dd></div>${p.no ? `<div><dt>Number</dt><dd class="secret" id="no">Hidden, ends in ${esc(p.no.slice(-3))}</dd><button class="ui-btn ui-btn--sm" data-ui-copy="${esc(p.no)}">Copy</button></div>` : ''}${p.ends ? `<div><dt>Ends</dt><dd>${long(p.ends)}</dd></div>` : ''}</dl>`; ui.open('one', b); });
+$('oneb').addEventListener('click', e => { if (!e.target.closest('#showit')) return; $('cover').remove(); $('no').textContent = cur.no; ui.say('Paper and number shown'); });
+function start(n = '', k = 0) { $('an').value = n; $('ak').value = k; $('ap').value = ''; $('aec').uiSet(''); $('adt').textContent = 'Scan or photo'; $('ane').hidden = true; $('an').removeAttribute('aria-invalid'); ui.open('add'); }
+$('new').addEventListener('click', () => start()); $('addf').addEventListener('ui:files', e => { $('adt').textContent = e.detail.files[0].name; });
+$('addf').addEventListener('submit', e => { e.preventDefault(); const n = $('an').value.trim(); $('ane').hidden = !!n; $('an').setAttribute('aria-invalid', !n); if (!n) return $('an').focus(); if ($('ae').getAttribute('aria-invalid') === 'true') return $('ae').focus(); papers.push({ i: Date.now(), k: +$('ak').value, name: n, who: '', no: '', ends: $('aec').uiValue || '', at: $('ap').value.trim() || 'Place not noted' }); $('q').value = ''; draw(); ui.close('add'); ui.toast(`${n} added to ${KINDS[$('ak').value][0]}`); });
+$('q').addEventListener('input', draw);
+function lock(why) { document.querySelectorAll('dialog[open]').forEach(d => d.close()); ui.toast.clear(); $('oneb').innerHTML = ''; $('list').innerHTML = ''; $('q').value = ''; $('vault').hidden = true; $('lock').hidden = false; $('why').textContent = why || 'Enter your vault code'; $('code').value = ''; $('ce').hidden = true; tries = 5; $('code').focus(); clearTimeout(timer); }
+function open() { $('lock').hidden = true; $('vault').hidden = false; draw(); idle(); }
+function idle() { clearTimeout(timer); if (!$('vault').hidden) timer = setTimeout(() => lock('Locked after 5 minutes without a press'), 3e5); }
+for (const ev of ['pointerdown', 'keydown']) document.addEventListener(ev, idle, { passive: true });
+$('lk').addEventListener('click', () => lock());
+$('lf').addEventListener('submit', e => { e.preventDefault(); if ($('code').disabled) return; if ($('code').value === '2468') { open(); ui.settle($('vault')); $('q').focus(); return; } tries--; $('ce').hidden = false; $('cet').textContent = tries ? `That is not the code. ${tries} ${tries === 1 ? 'try' : 'tries'} left.` : 'Too many tries. Wait 5 minutes.'; $('code').value = ''; $('code').disabled = !tries; $('code').focus(); });
+$('code').addEventListener('input', () => { if ($('code').value.length === 4) $('lf').requestSubmit(); });
+document.addEventListener('ui:state', () => { const s = ui.state; $('code').disabled = false; $('ak').innerHTML = KINDS.map(([k], i) => `<option value="${i}">${k}</option>`).join(''); papers = (s === 'just-started' ? DATA.slice(8) : DATA).map(([k, name, who, no, ends, at], i) => ({ i, k, name, who, no, ends, at }));
+  if (s === 'many') papers = Array.from({ length: 12 }, (_, n) => papers.map(p => ({ ...p, i: p.i + n * 100, name: n ? `${p.name}, older copy ${n}` : p.name, ends: n ? '' : p.ends }))).flat();
+  $('q').value = s === 'search' ? 'Ada' : ''; s === 'locked' ? lock() : open(); });
+</script>
+</body>
+</html>

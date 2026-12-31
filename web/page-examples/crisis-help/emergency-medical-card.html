@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency medical card</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.wrap { max-width: 1040px; margin: 0 auto; padding: 32px 32px 48px; }
+.wrap > header { margin-bottom: 24px; }
+h1 { font-size: 24px; line-height: 32px; margin: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 64px; align-items: start; }
+.sw { display: none; margin-bottom: 16px; }
+.phone { border-radius: 40px; border: 8px solid var(--strong); background: var(--strong); color: var(--on-strong); height: 640px; overflow: hidden; position: sticky; top: 24px; display: grid; }
+.scr { display: flex; flex-direction: column; min-height: 0; height: 100%; }
+.scr[hidden] { display: none; }
+.lock { align-items: center; padding: 72px 24px 24px; text-align: center; }
+.lock .time { font-size: 72px; line-height: 80px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lock .sp { flex: 1; }
+.pb { min-height: 52px; padding: 8px 20px; border-radius: 26px; border: 1px solid color-mix(in srgb, currentColor 45%, transparent); background: color-mix(in srgb, var(--on-strong) 14%, transparent); color: inherit; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; width: 100%; }
+.pb:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.pb--red { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.sos { padding: 56px 24px 24px; gap: 12px; }
+.sos h2 { margin: 0 0 12px; font-size: 24px; line-height: 32px; } .sos .sp { flex: 1; }
+.card { background: var(--surface); color: var(--text); }
+.card__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 12px 12px 20px; background: var(--bad); color: var(--surface); font-weight: 600; }
+.card__top button { border: 0; background: none; color: inherit; font: inherit; min-height: 44px; min-width: 44px; padding: 0 8px; cursor: pointer; }
+.card__top button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.card__in { overflow: auto; padding: 16px 20px 24px; display: grid; gap: 14px; align-content: start; flex: 1; }
+.card h2 { margin: 0; font-size: 20px; line-height: 28px; } .card p { margin: 0; overflow-wrap: anywhere; }
+.k { font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.v { font-size: 16px; line-height: 24px; } .big { font-size: 20px; line-height: 28px; font-weight: 600; }
+.al .v { color: var(--bad); font-weight: 600; font-size: 20px; line-height: 28px; }
+.ct { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
+.form { display: grid; gap: 20px; }
+.lab { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cons { display: grid; gap: 8px; } .cons__r { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 8px; }
+.demo-line { font-size: 13px; color: var(--text-muted); margin: 24px 0 0; }
+@media (max-width: 860px) {
+  .wrap { padding: 16px 16px 40px; } .wrap > header { margin-bottom: 16px; }
+  .two { grid-template-columns: minmax(0, 1fr); gap: 0; } .sw { display: inline-flex; }
+  .two.on-card .form, .two.on-form .phone { display: none; }
+  .phone { position: static; height: 620px; border-width: 0; border-radius: 24px; } .cons__r { grid-template-columns: minmax(0, 1fr); padding-bottom: 8px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1>Medical card</h1><p class="ui-muted" style="margin:4px 0 0">Helpers open it from your lock screen, without your code.</p></header>
+  <span class="ui-segment sw" role="group" aria-label="Show" id="sw"><button aria-pressed="true" data-value="card">What helpers see</button><button aria-pressed="false" data-value="form">Change it</button></span>
+  <div class="two on-card" id="two">
+    <form class="form" id="form">
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="show" checked><span class="ui-choice__text"><span><b>Show on the lock screen</b></span><span class="ui-small ui-muted" id="show-h">Anybody who holds the phone can read the card.</span></span></label>
+      <div class="ui-field"><label class="ui-label" for="allergy">Allergies</label><input class="ui-input" id="allergy"><p class="ui-help">With what happens: “Penicillin, cannot breathe”.</p></div>
+      <div class="ui-fields">
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="blood">Blood type</label><span class="ui-select"><select id="blood"><option value="">I do not know</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></span></div>
+        <div class="ui-field is-half is-keep"><label class="ui-label" for="lang">Languages</label><input class="ui-input" id="lang"></div></div>
+      <div class="ui-field"><label class="ui-label" for="cond">Conditions</label><input class="ui-input" id="cond"></div>
+      <div class="ui-field"><label class="ui-label" for="meds">Medicines</label><input class="ui-input" id="meds"></div>
+      <div class="ui-field"><label class="ui-label" for="note">What helpers must know</label><textarea class="ui-textarea" id="note" rows="2"></textarea></div>
+      <fieldset class="cons" style="border:0;margin:0;padding:0"><legend class="ui-label" style="padding:0;margin-bottom:8px">Call in an emergency</legend><div class="cons" id="cons"></div><div><button class="ui-btn ui-btn--sm" type="button" id="addc"><i data-ui-icon="plus sm"></i>Add a person</button></div></fieldset>
+    </form>
+    <section class="phone" aria-label="Your phone, locked">
+      <div class="scr lock" data-s="lock"><span style="font-size:16px">Monday 28 December</span><span class="time">9:41</span><span class="sp"></span><button class="pb" data-go="sos">Emergency</button></div>
+      <div class="scr sos" data-s="sos" hidden><h2>Emergency</h2><button class="pb pb--red" id="c000">Call 000</button><button class="pb" data-go="card" id="tocard">Medical card</button><p id="nocard" hidden style="margin:8px 0">No medical card on this phone.</p><span class="sp"></span><button class="pb" data-go="lock">Back</button></div>
+      <div class="scr card" data-s="card" hidden><div class="card__top"><span>Medical card</span><button data-go="sos" type="button">Close</button></div><div class="card__in" id="card" tabindex="0" role="region" aria-label="Medical card"></div></div>
+    </section>
+  </div>
+  <p class="demo-line">Example data, not medical advice. This demo contacts nobody.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const FULL = { allergy: 'Penicillin, cannot breathe', blood: 'O+', lang: 'English, Polish', cond: 'Type 1 diabetes, asthma', meds: 'Insulin, salbutamol inhaler', note: 'Insulin pump on the left hip. Leave it on.', cons: [['Tomasz Wierzbicki, husband', '0491 570 006'], ['Dr Amara Nwosu, doctor', '(03) 5550 0142']] };
+let d;
+const F = ['allergy', 'blood', 'lang', 'cond', 'meds', 'note'];
+function card() {
+  const e = ui.escape, part = (k, v, c = '') => v ? `<div class="${c}"><p class="k">${k}</p><p class="v">${e(v)}</p></div>` : '';
+  $('card').innerHTML = `<div><h2>Hanna Wierzbicka</h2><p>58 years, born 12 March 1968</p></div>
+    ${d.allergy ? part('Allergic to', d.allergy, 'al') : ''}
+    ${part('Must know', d.note)}${part('Conditions', d.cond)}${part('Medicines', d.meds)}
+    ${d.blood ? `<div><p class="k">Blood type, her own entry</p><p class="big">${e(d.blood)}</p></div>` : ''}${part('Speaks', d.lang)}
+    ${d.cons.some((c) => c[0].trim() && c[1].trim()) ? `<div><p class="k" style="margin-bottom:4px">Call</p>${d.cons.filter((c) => c[0].trim() && c[1].trim()).map((c) => `<div class="ct"><span class="ui-two ui-two--wrap"><span>${e(c[0])}</span><small>${e(c[1])}</small></span><button class="ui-btn" type="button" data-c="${e(c[0].split(',')[0])}" aria-label="Call ${e(c[0])}"><i data-ui-icon="phone"></i>Call</button></div>`).join('')}</div>` : ''}
+    ${F.every((f) => !d[f]) ? '<p class="ui-muted">Nothing filled in yet.</p>' : ''}`;
+}
+function scr(name, focus) {
+  document.querySelectorAll('[data-s]').forEach((s) => { s.hidden = s.dataset.s !== name; });
+  if (focus) (name === 'card' ? $('card') : document.querySelector(`[data-s="${name}"] button:not([hidden])`)).focus();
+}
+function on() {
+  const yes = $('show').checked;
+  $('tocard').hidden = !yes; $('nocard').hidden = yes;
+  $('show-h').textContent = yes ? 'Anybody who holds the phone can read the card.' : 'Helpers cannot see it. Only you can, after unlocking.';
+  scr(yes ? 'card' : 'sos');
+}
+function person(c) {
+  const r = document.createElement('div'); r.className = 'cons__r';
+  r.innerHTML = '<input class="ui-input" aria-label="Name and who it is" placeholder="Name, who it is"><input class="ui-input" inputmode="tel" aria-label="Phone number" placeholder="Phone number">';
+  [...r.children].forEach((i, n) => { i.value = c[n]; i.oninput = () => { c[n] = i.value; card(); }; });
+  $('cons').append(r); return r.firstChild;
+}
+function fill(data) { d = JSON.parse(JSON.stringify(data)); F.forEach((f) => { $(f).value = d[f]; }); $('cons').replaceChildren(); d.cons.forEach(person); card(); }
+F.forEach((f) => $(f).addEventListener('input', () => { d[f] = $(f).value.trim(); card(); }));
+$('form').addEventListener('submit', (e) => e.preventDefault());
+$('addc').addEventListener('click', () => { const c = ['', '']; d.cons.push(c); person(c).focus(); });
+$('show').addEventListener('change', on);
+$('c000').addEventListener('click', () => ui.toast('Calls 000. Not in this demo.'));
+document.querySelector('.phone').addEventListener('click', (e) => { const g = e.target.closest('[data-go]'), c = e.target.closest('[data-c]'); if (g) scr(g.dataset.go, true); if (c) ui.toast('Calls ' + c.dataset.c + '. Not in this demo.'); });
+const side = (v) => { $('two').className = 'two on-' + v; [...$('sw').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+$('sw').addEventListener('ui:change', (e) => side(e.detail.value));
+document.addEventListener('ui:state', () => {
+  const s = ui.state;
+  fill(s === 'nothing-filled-in' ? { allergy: '', blood: '', lang: '', cond: '', meds: '', note: '', cons: [['', '']] } : FULL);
+  $('show').checked = s !== 'not-on-the-lock-screen'; on();
+  side(s === 'changing-it' || s === 'nothing-filled-in' ? 'form' : 'card');
+  if (s === 'locked-phone') scr('lock');
+  if (s === 'changing-it') $('allergy').focus();
+});
+</script>
+</body>
+</html>

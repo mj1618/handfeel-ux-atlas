@@ -88,6 +88,7 @@ The panel is a sheet over most of the screen, with the field on top and rows of 
 - [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
 - [Switcher with All workspaces](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/all-or-one.md): Start with all companies in one list, or pick one to narrow the same page.
 - Alternative to [Client accounts table](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-accounts/clients-with-problems.md) in Client accounts: All clients in one table: what is wrong in each, on top, with the button that fixes it.
+- Alternative to [Company switcher with all companies](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-accounts/company-switcher.md) in Accounts for several companies: Press the company name to work in one set of books, or see several or all added up.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare a safety number</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } .cn { display: grid; grid-template-columns: 380px minmax(0, 1fr); height: 100dvh; background: var(--surface); } .cn :is(h1, h2, p, ol) { margin: 0; } .cn [hidden] { display: none !important; }
+  .chat { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; border-right: 1px solid var(--line); min-height: 0; min-width: 0; } .chat header { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--line); min-height: 64px; } .chat header .ui-two { flex: 1; min-width: 0; } .ok { color: var(--good); display: inline-flex; vertical-align: -4px; margin-left: 4px; }
+  .talk { padding: var(--sp-4); overflow: auto; } .foot { padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); display: grid; gap: var(--sp-3); } .foot form { display: flex; gap: var(--sp-2); } .foot .ui-input { flex: 1; min-width: 0; }
+  .cmp { overflow: auto; display: grid; align-content: center; justify-items: center; padding: var(--sp-8) var(--sp-5); min-width: 0; } .cmp > div { width: 100%; max-width: 560px; display: grid; gap: var(--sp-6); } .cmp h1 { font-size: 32px; line-height: 38px; letter-spacing: -.02em; } .cmp h1:focus { outline: 0; }
+  .lines { list-style: none; padding: 0; display: grid; gap: 4px; margin-inline: calc(var(--sp-3) * -1) !important; } .ln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 32px; align-items: center; width: 100%; min-height: 64px; padding: var(--sp-2) var(--sp-3); border: 0; border-radius: var(--r-md); background: none; font: 600 40px/48px var(--font-ui); font-variant-numeric: tabular-nums; letter-spacing: .03em; color: inherit; text-align: left; cursor: pointer; } .ln:hover { background: var(--wash-1); } .ln:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .ln.is-next { background: var(--wash-accent); } .ln[aria-pressed="true"] { color: var(--text-muted); font-weight: 400; } .ln .ui-icon { justify-self: end; width: 24px; height: 24px; color: var(--good); visibility: hidden; } .ln[aria-pressed="true"] .ui-icon { visibility: visible; }
+  .btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .badge { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; background: var(--good); color: var(--surface); } .badge .ui-icon { width: 44px; height: 44px; } .badge.is-bad { background: var(--bad); }
+  .cmp .toback { display: none; }
+  @media (max-width: 859px) { .cn { grid-template-columns: minmax(0, 1fr); } .cn.is-cmp .chat, .cn:not(.is-cmp) .cmp { display: none; } .cmp { align-content: start; padding: var(--sp-3) var(--sp-4) var(--sp-6); } .cmp > div { gap: var(--sp-5); } .cmp .toback { display: block; margin-left: -12px; } .cmp h1 { font-size: 26px; line-height: 32px; } .ln { font-size: 26px; line-height: 32px; min-height: 60px; } .btns .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="cn is-cmp" id="cn">
+  <section class="chat" aria-label="Chat with Malik"><header><span class="ui-avatar ui-avatar--1">MO</span><span class="ui-two"><span id="nm"></span><small id="ns"></small></span><button class="ui-btn ui-btn--sm" type="button" id="check">Check</button></header>
+    <div class="talk"><div class="ui-chat" id="talk"><span class="ui-chat__day">Today</span><div class="ui-bubble">Can you send me the new bank details for the invoices?</div><span class="ui-chat__meta">Malik, 9:12 am</span></div></div>
+    <div class="foot"><div class="ui-alert ui-alert--warn" id="warn" role="status" hidden><div class="ui-alert__body"><p class="ui-alert__title">Not sent yet</p><p>Malik's number changed on Sat 26 Dec. That is usually a new phone. Check that it is him.</p><div class="ui-row ui-row--wrap" style="padding-top:8px"><button class="ui-btn ui-btn--sm ui-btn--primary" type="button" id="again">Check now</button><button class="ui-btn ui-btn--sm" type="button" id="any">Send anyway</button></div></div></div><form id="fm"><input class="ui-input ui-input--lg" id="msg" aria-label="Message to Malik" placeholder="Message" autocomplete="off"><button class="ui-btn ui-btn--icon ui-btn--lg" aria-label="Send"><i data-ui-icon="send"></i></button></form></div></section>
+  <section class="cmp" aria-label="Safety number"><div id="v"></div></section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], s0 = ui.state;
+const OLD = ['30416 58827 09135', '77240 16593 48062', '25918 63307 81474', '09652 34781 50226'], NEW = ['30416 58827 09135', '77240 16593 48062', '61185 02943 77530', '84209 15576 39048'];
+let N = s0 === 'number-changed' ? NEW : OLD, state = { checked: 'yes', 'number-changed': 'changed' }[s0] || 'no', calling = false, held = '';
+const done = new Set();
+const V = {
+  lines: () => `<div><h1 tabindex="-1">Is this really Malik?</h1><p>Call him and read these numbers to each other. His phone must show the same.</p></div><ol class="lines" aria-label="Safety number, four lines">${N.map((l, i) => `<li><button class="ln" type="button" aria-pressed="${done.has(i)}" data-i="${i}">${l.split(' ').map((g) => `<span>${g}</span>`).join(' ')}${ui.icon('check')}</button></li>`).join('')}</ol><div class="btns"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-do="same">They match</button><button class="ui-btn ui-btn--xl" type="button" data-do="diff">Something differs</button><button class="ui-btn ui-btn--xl" type="button" data-do="call" aria-pressed="${calling}">${ui.icon('phone')}${calling ? 'Hang up' : 'Call Malik'}</button></div>`,
+  yes: () => `<span class="badge">${ui.icon('check')}</span><div><h1 tabindex="-1">This is Malik</h1><p>You checked today. We tell you if his number ever changes.</p></div><div class="btns"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-do="chat">Back to the chat</button><button class="ui-btn ui-btn--xl" type="button" data-do="undo">Remove the check</button></div>`,
+  diff: () => `<span class="badge is-bad">${ui.icon('alert')}</span><div><h1 tabindex="-1">Send nothing private here</h1><p>Somebody may be reading along. Ask Malik in person, or ring a number you had before. Do not use one from this chat.</p></div><div class="btns"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-do="again">Compare once more</button><button class="ui-btn ui-btn--xl" type="button" data-do="block">Block this chat</button></div>` };
+let view = 'lines';
+function mark() { const next = N.findIndex((_, i) => !done.has(i)); $$('.ln').forEach((b, i) => { b.setAttribute('aria-pressed', done.has(i)); b.classList.toggle('is-next', i === next); }); }
+function go(v, quiet) { view = v; $('#v').innerHTML = `<div class="toback"><button class="ui-btn ui-btn--ghost" type="button" data-do="chat">${ui.icon('arrow-left')}Malik</button></div>${V[v]()}`; if (v === 'lines') mark(); if (!quiet) { $('#v h1').focus({ preventScroll: true }); ui.settle($('#v')); } head(); }
+function head() { $('#nm').innerHTML = `Malik Osei${state === 'yes' ? `<span class="ok" role="img" aria-label="checked">${ui.icon('check-circle')}</span>` : ''}`; $('#ns').textContent = { yes: 'Checked today', no: 'Not checked yet', changed: 'His number changed', bad: 'Numbers differ' }[state]; $('#check').textContent = state === 'yes' ? 'See number' : 'Check'; }
+const chat = () => { $('#cn').classList.remove('is-cmp'); $('#msg').focus({ preventScroll: true }); }, open = (v) => { $('#cn').classList.add('is-cmp'); done.clear(); go(v); };
+$('#v').addEventListener('click', (e) => { const l = e.target.closest('.ln'); if (l) { const i = +l.dataset.i; if (done.has(i)) done.delete(i); else done.add(i); mark(); return; } const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return;
+  if (d === 'same') { state = 'yes'; $('#warn').hidden = true; if (held) { post(held); held = ''; $('#msg').value = ''; } go('yes'); } if (d === 'diff') { state = 'bad'; go('diff'); } if (d === 'undo') { state = 'no'; done.clear(); go('lines'); } if (d === 'again') { done.clear(); go('lines'); } if (d === 'chat') chat(); if (d === 'block') ui.toast('Chat blocked', { action: 'Undo', onAction() {} });
+  if (d === 'call') { calling = !calling; go('lines', true); $('[data-do="call"]').focus({ preventScroll: true }); ui.toast(calling ? 'Calling Malik. The numbers stay on the screen.' : 'Call ended'); } });
+$('#check').onclick = () => open('lines'); $('#again').onclick = () => open('lines');
+function post(t) { $('#talk').insertAdjacentHTML('beforeend', `<div class="ui-bubble ui-bubble--me">${ui.escape(t)}</div><span class="ui-chat__meta ui-chat__meta--me">Sent now</span>`); $('.talk').scrollTop = 9999; }
+$('#fm').addEventListener('submit', (e) => { e.preventDefault(); const t = $('#msg').value.trim(); if (!t) return; if (['changed', 'bad'].includes(state)) { held = t; $('#warn').hidden = false; return; } post(t); $('#msg').value = ''; });
+$('#any').onclick = () => { post(held || $('#msg').value); held = ''; state = 'no'; $('#warn').hidden = true; $('#msg').value = ''; head(); $('#msg').focus(); };
+if (s0 === 'half-way') { done.add(0); done.add(1); calling = true; } if (s0 === 'different') state = 'bad';
+go({ checked: 'yes', different: 'diff' }[s0] || 'lines', true); if (s0 === 'number-changed') { $('#cn').classList.remove('is-cmp'); $('#msg').value = held = 'Sure, here they are'; $('#warn').hidden = false; }
+</script>
+</body>
+</html>

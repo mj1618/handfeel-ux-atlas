@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money transfer tracker: steps and when it lands</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2, h3, dl, dd, ul, ol { margin: 0; } [hidden] { display: none !important; }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px 72px; max-width: 1000px; margin: 0 auto; padding: 48px 32px 64px; align-items: start; }
+.head { display: grid; gap: 4px; margin-bottom: 32px; } .head h1 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; } .head p { font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+.act { display: grid; gap: 12px; margin-bottom: 32px; padding: 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .act h2 { font-size: var(--fs-16); line-height: var(--lh-16); } .act .code { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .act ul { list-style: none; padding: 0; } .act li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); } .act li small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .act li > span:last-child { white-space: nowrap; }
+.ui-timeline { font-size: var(--fs-16); line-height: 24px; } .ui-timeline > li { padding-left: 36px; padding-bottom: 24px; } .ui-timeline > li::before { width: 14px; height: 14px; top: 5px; } .ui-timeline > li::after { left: 11px; top: 23px; } .ui-timeline .is-now b { font-weight: var(--fw-strong); } .ui-timeline p { font-size: var(--fs-14); color: var(--text-muted); max-width: 46ch; }
+.side { display: grid; gap: 20px; } .side dd { overflow-wrap: anywhere; } @media (min-width: 861px) { .side dd { text-align: right; } } .side .b { display: grid; gap: 8px; } .in { display: contents; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 24px 16px 40px; gap: 32px; } .head { margin-bottom: 24px; } .head h1 { font-size: 26px; line-height: 34px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div><div class="head" role="status"><p id="sub"></p><h1 id="h"></h1></div><div class="act" id="act" hidden></div><ol class="ui-timeline" id="line" aria-label="Steps of this transfer"></ol></div>
+<aside class="side" aria-label="This transfer"><dl class="ui-dl ui-dl--rows" id="dl"></dl><div class="b"><button class="ui-btn" data-ui-popover="share"><i data-ui-icon="external"></i>Share tracking with Marisol</button><button class="ui-btn ui-btn--ghost" id="stop" data-ui-dialog="cx">Cancel transfer</button></div></aside></main>
+<div class="ui-popover ui-popover--sheet" id="share" popover aria-label="Share tracking"><div class="ui-stack ui-stack--sm"><p><b>Marisol sees the steps and the day.</b><br>Not your account, and not the pickup code.</p><input class="ui-input" id="url" readonly value="https://pay.example/t/7QK4-M2" aria-label="Tracking link"><button class="ui-btn ui-btn--primary" data-ui-copy="#url">Copy link</button></div></div>
+<dialog class="ui-dialog ui-dialog--sm" id="cx"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Cancel this transfer?</h2></div><div class="ui-dialog__body"><p>500.00 AUD comes back to your account ending 2087, in 1 to 2 working days. Marisol gets nothing.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Keep it going</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Cancel transfer</button></div></dialog>
+<input type="file" id="file" accept="image/*,.pdf" hidden aria-label="Photo of a payslip">
+<script>
+const $ = id => document.getElementById(id), cash = (n, d = 2) => n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+const num = t => { t = t.replace(/[,\s$]/g, ''); return /^\d+\.?\d*$|^\.\d+$/.test(t) ? +t : NaN; };
+const ready = f => document.readyState === 'complete' ? f() : addEventListener('load', () => setTimeout(f), { once: true });
+const put = (el, html) => { if (el.now !== html) el.innerHTML = el.now = html; }; // a button that is redrawn under the pointer loses its click
+const PAID = ['You paid', 'Today, 1:48 pm'], GOT = ['We have your money', 'Today, 1:52 pm'], CH = ['Changed to 19,075.53 PHP', 'Today, 1:53 pm'], BK = "Marisol's bank", IN = 'In her account';
+// sub, headline, steps [title, time, note], index of the step it is at (-1 = all done), what to do, may still be cancelled
+const S = {
+  default: ['500.00 AUD to Marisol Reyes', 'Arrives today by about 6 pm', [PAID, GOT, CH, [`${BK} has it`, 'Since 2:05 pm', 'It pays in until 8 pm, Melbourne time. Most take 1 to 3 hours.'], [IN, 'Today by about 6 pm']], 3, '', 0],
+  'waiting-for-your-money': ['500.00 AUD to Marisol Reyes', 'Waiting for your money', [['You set it up', 'Today, 1:46 pm'], ['Your bank sends it to us', 'Usually within an hour', 'Nothing has arrived from your bank yet.'], ['We change it to PHP', 'Within a minute after that'], [BK, ''], [IN, 'About 4 hours after we have it']], 1, `<h2>Not paid yet?</h2><p>Pay 500.00 AUD to PayID <b>transfers@pay.example</b> with reference <b>7QK4M2</b>.</p><div><button class="ui-btn ui-btn--primary" data-ui-copy="7QK4M2">Copy reference</button></div>`, 1],
+  'needs-a-document': ['500.00 AUD to Marisol Reyes', 'Stopped until you send a payslip', [PAID, GOT, ['We check where the money comes from', 'Since 1:54 pm', 'The law asks us to, once you send more than usual. It is not about Marisol.'], ['We change it to PHP', 'About 2 hours after your photo'], [BK, ''], [IN, 'Tomorrow, if you send it today']], 2, `<h2>Send a payslip from the last 3 months</h2><p>A photo is fine. Your money is safe with us until then.</p><div><button class="ui-btn ui-btn--primary" id="up">${ui.icon('upload')}Choose a photo</button></div>`, 1],
+  late: ['500.00 AUD to Marisol Reyes', 'Late. Now expected tomorrow by 3 pm', [PAID, GOT, CH, [`${BK} has it`, 'Since 2:05 pm', 'It closed before paying in. It opens at 9 am there, noon in Melbourne.'], [IN, 'Tue 29 Dec by 3 pm. First said: today, 6 pm']], 3, '', 0],
+  'ready-to-collect': ['500.00 AUD to Marisol Reyes', 'Ready to collect until 27 January', [PAID, GOT, ['Changed to 18,859.50 PHP', 'Today, 1:53 pm'], ['Ready to collect', 'Since 2:20 pm'], ['Marisol has the cash', '']], 3, `<h2>Marisol shows this code and a photo ID</h2><p class="code">482 915 6037</p><p class="ui-small ui-muted">Give it to her only. Whoever has it can try to collect.</p><div><button class="ui-btn ui-btn--primary" data-ui-copy="482 915 6037">Copy the code</button></div><ul aria-label="Places near Marisol"><li><span>Colon Street Pawnshop<small>1.2 km from her</small></span><span>Open until 7 pm</span></li><li><span>Mabolo Supermarket, service desk<small>2.8 km</small></span><span>Open until 9 pm</span></li></ul>`, 1],
+  arrived: ['500.00 AUD to Marisol Reyes', '19,075.53 PHP has arrived', [PAID, GOT, CH, [`${BK} had it`, 'Today, 2:05 pm'], [IN, 'Today, 4:31 pm', 'Her bank confirmed it.']], -1, '', 2],
+  'sent-back': ['500.00 AUD to Marisol Reyes', 'Her bank sent it back', [PAID, GOT, CH, [`${BK} refused it`, 'Today, 3:12 pm', 'The account number does not exist.']], 3, `<h2>Correct the account number and we send it again</h2><p>Free, at the same rate. Or take your 500.00 AUD back.</p><form id="fix" class="ui-stack ui-stack--sm" novalidate><div class="ui-field"><label class="ui-label" for="acc">Marisol's account number</label><input class="ui-input" id="acc" inputmode="numeric" autocomplete="off" value="0045 1187 4417" aria-describedby="acc-e"><p class="ui-error" id="acc-e" hidden>${ui.icon('alert', 'sm')}<span></span></p></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary">Send it again</button><button class="ui-btn" type="button" data-ui-dialog="cx">Take the money back</button></div></form>`, 1] };
+let cur;
+function draw(k) {
+  const s = S[k]; cur = k; $('sub').textContent = s[0]; $('h').textContent = s[1]; $('act').hidden = !s[4]; $('act').innerHTML = s[4];
+  $('line').innerHTML = s[2].map((p, i) => { const now = i === s[3], c = s[3] < 0 || i < s[3] ? 'is-done' : now ? (k === 'sent-back' ? 'is-now is-bad' : 'is-now') : 'is-next'; return `<li class="${c}"${now ? ' aria-current="step"' : ''}>${now ? `<b>${p[0]}</b>` : `<span>${p[0]}</span>`}<time>${p[1]}</time>${p[2] ? `<p>${p[2]}</p>` : ''}</li>`; }).join('');
+  const pick = k === 'ready-to-collect'; $('dl').innerHTML = [['Marisol gets', `${pick ? '18,859.50' : '19,075.53'} PHP`], ['You sent', '500.00 AUD'], pick ? ['How', 'Cash pickup'] : ['Account', 'Ending 4471'], ['Reference', '7QK4M2']].map(r => `<div><dt>${r[0]}</dt><dd class="ui-num">${r[1]}</dd></div>`).join('');
+  $('stop').hidden = s[5] !== 1 || k === 'sent-back';
+}
+$('act').addEventListener('click', e => { if (e.target.closest('#up')) $('file').click(); });
+$('file').onchange = () => { if ($('file').files.length) got(); };
+function got() { const s = S['needs-a-document']; $('h').textContent = 'We are looking at your payslip'; $('act').innerHTML = `<h2>${ui.icon('check', 'sm')} Payslip received</h2><p>Somebody reads it within 2 hours. You get a message either way.</p>`; }
+$('act').addEventListener('input', () => { if ($('acc-e')) { $('acc-e').hidden = true; $('acc').removeAttribute('aria-invalid'); } });
+$('act').addEventListener('submit', e => { e.preventDefault(); const n = $('acc').value.replace(/\D/g, ''), m = n.length !== 12 ? `Write all 12 digits, this has ${n.length}` : n === '004511874417' ? 'This is the number the bank refused' : ''; if (m) { $('acc-e').hidden = false; $('acc-e').lastElementChild.textContent = m; $('acc').setAttribute('aria-invalid', 'true'); return $('acc').focus(); } draw('default'); $('dl').querySelectorAll('dd')[2].textContent = `Ending ${n.slice(-4)}`; ui.toast('Sent again, at the same rate', { kind: 'good' }); });
+$('cx').addEventListener('close', () => { if ($('cx').returnValue !== 'yes') return; $('cx').returnValue = ''; $('h').textContent = 'Cancelled. Your money is coming back'; $('act').hidden = true; $('stop').hidden = true; $('line').innerHTML = '<li class="is-done"><span>You cancelled it</span><time>Just now</time></li><li class="is-now" aria-current="step"><b>500.00 AUD goes back to your account</b><time>By Wednesday 30 December</time></li>'; });
+document.addEventListener('ui:state', () => draw(S[ui.state] ? ui.state : 'default')); draw(S[ui.state] ? ui.state : 'default');
+</script>
+</body>
+</html>

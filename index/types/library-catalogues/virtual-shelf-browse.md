@@ -74,3 +74,5 @@ The shelf is swiped and stops with a book in the middle. The arrow buttons go. R
 
 - [Library catalogue search with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues/catalogue-search-with-filters.md): Search by title, author or subject; each row says if the book is on the shelf.
 - [Book reader](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/book-reader.md) in File viewers, galleries and players: Text set in pages that fit the screen, with your own letter size and your place kept.
+- Alternative to [Book library with covers](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists/cover-grid.md) in Lists of books and films: Your books as covers or as a list, with the one you are reading and its page on top.
+- Alternative to [Bookshelf with spines](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists/spine-shelf.md) in Lists of books and films: Books stand on shelves with their spines out; pull one out, or drag it to another place.

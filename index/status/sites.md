@@ -401,7 +401,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Career guide page `occupation-guide-page` | page | 27 | mapped |  | 0 of 2 | What a job is like, what it pays, what to learn, and courses that lead to it |
 | Open day page `open-day-page` | page | 27 | built | `school-and-club-websites` | 2 of 3 | Dates to visit a school or place, with sign-up |
 | Pet shop and groomer website `pet-shop-groomer-website` | page | 27 | built | `garden-and-pet-shops` | 3 of 4 | Whole site: products, grooming by size, booking |
-| Print shop website `printing-website` | page | 27 | mapped |  | 0 of 2 | Whole site: products, files, price by amount |
+| Print shop website `printing-website` | page | 27 | built | `print-orders` | 2 of 2 | Whole site: products, files, price by amount |
 | New development website `property-developer-website` | page | 27 | mapped |  | 0 of 2 | One project: homes, plans, place, progress, enquiry |
 | Roofer website `roofer-website` | page | 27 | built | `trades-websites` | 2 of 3 | Repairs, new roofs, proof, inspection |
 | Tourist attraction website `tourist-attraction-website` | page | 27 | built | `leisure-and-attraction-websites` | 2 of 2 | What to see, tickets, times and the way there |
@@ -443,7 +443,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Self storage website `storage-website` | page | 25 | built | `coworking-and-storage-websites` | 3 of 3 | Whole site: sizes, prices, access, reserve |
 | Swimming pool and leisure centre website `swimming-pool-website` | page | 25 | built | `leisure-and-attraction-websites` | 2 of 2 | Opening times per pool, lessons, prices, how busy |
 | Travel blog `travel-blog` | page | 25 | built | `blog-index-pages` | 1 of 4 | Whole site: places on a map, stories, tips |
-| Auction house website `auction-website` | page | 24 | mapped |  | 0 of 3 | Whole site: sales, lots, bids, results |
+| Auction house website `auction-website` | page | 24 | built | `auction-houses` | 2 of 3 | Whole site: sales, lots, bids, results |
 | Shaped section divider `brand-divider-shape` | element | 24 | mapped |  | 0 of 10 | An edge that is not straight between two bands |
 | Car brand website `car-brand-website` | page | 24 | mapped |  | 0 of 2 | Models, build your own, test drive |
 | Vehicle tile `car-model-card` | section | 24 | mapped |  | 0 of 2 | One car model with badge, main facts and a way to build it |

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virus scan with progress ring and results by risk</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 24px 56px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+  h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; text-wrap: balance; } h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .bad { color: var(--bad); }
+  @media (max-width: 640px) { .wrap { padding: 24px 16px 40px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+.wrap { max-width: 720px; } .hero { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 36px; align-items: center; } .ring { position: relative; width: 176px; height: 176px; } .ring > svg { width: 100%; height: 100%; rotate: -90deg; } .ring circle { fill: none; stroke-width: 10; stroke: var(--surface-2); } .ring .v { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .25s linear; } .ring .v.good { stroke: var(--good); } .ring .v.bad { stroke: var(--bad); }
+  .mid { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; } .mid b { font-size: 32px; line-height: 40px; font-variant-numeric: tabular-nums; } .mid .ui-icon { width: 48px; height: 48px; } .mid.good { color: var(--good); } .mid.bad { color: var(--bad); }
+  .hero .ui-row { margin-top: 20px; flex-wrap: wrap; } .path { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 13px/20px var(--font-mono); color: var(--text-muted); margin-top: 6px; }
+  .grp h2 { font-size: 14px; line-height: 20px; font-weight: 600; padding: 16px 0 8px; } .item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); } .item b { overflow-wrap: anywhere; }
+  .work { display: grid; gap: 12px; } .pill { position: fixed; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; background: var(--surface-float); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); max-width: calc(100vw - 32px); } .pill .ui-progress { width: 90px; }
+  @media (max-width: 640px) { .hero { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 20px; } .hero > div { max-width: 100%; } .hero .ui-row { justify-content: center; } .pill { left: 16px; right: 16px; } .pill .ui-progress { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="scan">
+  <section class="hero"><div class="ring"><svg viewBox="0 0 176 176" aria-hidden="true"><circle cx="88" cy="88" r="80"/><circle class="v" id="v" cx="88" cy="88" r="80" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><div class="mid" id="mid"></div></div>
+    <div style="min-width:0"><h1 id="t" tabindex="-1"></h1><p class="lead" id="l"></p><span class="path" id="path"></span><div class="ui-row" id="acts"></div></div></section>
+  <div id="found"></div>
+</main>
+<main class="wrap" id="work" hidden><header><h1>Invoices</h1><p class="lead">You go on working. The scan speaks up only when it finds something.</p></header><ul class="ui-list ui-list--flush"><li class="ui-list__row"><span class="ui-two"><span>Bellbird Primary School</span><small>INV-2046</small></span><span class="ui-list__end ui-num">$4,290.00</span></li><li class="ui-list__row"><span class="ui-two"><span>Okafor and Daughters</span><small>INV-2045</small></span><span class="ui-list__end ui-num">$860.00</span></li></ul><div class="pill" id="pill" role="status"><span id="pt"></span><progress class="ui-progress" id="pp" max="100" aria-label="Scan"></progress><button class="ui-btn ui-btn--sm" id="see">Open</button></div></main>
+<script>
+const $ = (id) => document.getElementById(id); let pct, mode, timer, items, bg = false, clean = false, paused = false;
+const F = () => [
+  { r: 'high', n: 'invoice_dec.zip.exe', w: 'Steals saved passwords. In Downloads since 21 December.', act: 'Remove', did: 'Removed' },
+  { r: 'high', n: 'Coupon Buddy', w: 'Browser add-on that reads every page you open.', act: 'Remove', did: 'Removed' },
+  { r: 'low', n: 'Photo Viewer 9', w: 'Old version with a known weakness.', act: 'Update', did: 'Updated' }];
+const FILES = ['/Applications/Photo Viewer 9', '/Users/nadia/Downloads/invoice_dec.zip.exe', '/Library/Fonts/Harbour.otf', '/Users/nadia/Documents/Farrow/Quotes 2026.xlsx', '/System/Startup/sync-helper'];
+const btn = (id, t, c = '') => `<button class="ui-btn ${c}" data-a="${id}">${t}</button>`;
+function ring(p, k = '') { $('v').style.strokeDashoffset = 100 - p; $('v').setAttribute('class', 'v ' + k); $('mid').className = 'mid ' + k; }
+const seen = () => clean ? [] : items.filter((_, i) => pct > [22, 48, 80][i]);
+function head(t, l, acts, path = '') { $('t').textContent = t; $('l').textContent = l; if ($('acts').dataset.k !== acts) { $('acts').innerHTML = acts; $('acts').dataset.k = acts; } $('path').textContent = path; $('path').hidden = !path; }
+function draw() {
+  const left = items.filter((x) => !x.done);
+  if (mode === 'ready') { ring(0); $('mid').innerHTML = ui.icon('laptop'); head('Check this laptop', 'Last scan 12 December, nothing found. A quick scan takes about 4 minutes.', btn('start', 'Start scan', 'ui-btn--primary') + btn('full', 'Scan every file, 50 min')); $('found').innerHTML = ''; }
+  if (mode === 'scan') { const n = seen().length; ring(pct); $('mid').innerHTML = `<b>${Math.round(pct)}%</b><span class="ui-small ui-muted">${paused ? 'Paused' : `${Math.max(1, Math.ceil((100 - pct) / 25))} min left`}</span>`; head(n ? `${n} ${n === 1 ? 'problem' : 'problems'} so far` : 'Scanning this laptop', `${Math.round(pct * 412).toLocaleString('en-AU')} of 41,200 files. ${n ? 'You can mend them when the scan is done.' : 'Nothing found so far.'}`, btn('bg', 'Go on in the background', 'ui-btn--primary') + btn('pause', paused ? 'Go on' : 'Pause') + btn('stop', 'Stop', 'ui-btn--ghost'), FILES[Math.floor(pct / 3) % FILES.length]); list(seen(), false); }
+  if (mode === 'found') { const hi = left.filter((x) => x.r === 'high').length; ring(100, hi ? 'bad' : left.length ? '' : 'good'); $('mid').innerHTML = left.length ? `<b>${left.length}</b><span class="ui-small">to mend</span>` : ui.icon('shield'); head(left.length ? hi ? `${hi} dangerous ${hi === 1 ? 'thing' : 'things'} found` : 'One thing left, not urgent' : 'Everything found is mended', left.length ? 'Removed files go to quarantine for 30 days, where they can do no harm.' : 'Change the passwords you saved in the browser, because one program could read them.', left.length ? btn('all', left.length === 1 ? 'Mend it' : `Mend all ${left.length}`, 'ui-btn--primary') : btn('start', 'Scan again')); list(items, true); }
+  if (mode === 'clean') { ring(100, 'good'); $('mid').innerHTML = ui.icon('shield'); head('Nothing found', '41,200 files checked in 4 minutes. The next scan runs by itself on Monday at noon.', btn('start', 'Scan again')); $('found').innerHTML = ''; }
+  $('scan').hidden = bg; $('work').hidden = !bg; if (bg) { $('pp').hidden = mode !== 'scan'; $('pp').value = pct; const t = mode === 'scan' ? (seen().length ? `Scanning, ${seen().length} found` : 'Scanning') : mode === 'clean' ? 'Scan done, nothing found' : 'Scan done: 2 dangerous things'; if ($('pt').textContent !== t) $('pt').textContent = t; }
+}
+let drawn = '';
+function list(xs, can) { const h = [['high', 'Dangerous, remove now'], ['low', 'Worth mending']].map(([r, t]) => { const g = xs.filter((x) => x.r === r); return g.length ? `<section class="grp"><h2>${t}</h2>${g.map((x) => `<div class="item"><span><b>${x.n}</b><br><span class="ui-muted">${x.w}</span></span>${!can ? '' : x.done ? `<button class="ui-btn ui-btn--done" data-i="${items.indexOf(x)}" data-ui-tip="Press to undo" aria-label="${x.did}: ${x.n}. Undo">${ui.icon('check')}${x.did}</button>` : `<button class="ui-btn" data-i="${items.indexOf(x)}" aria-label="${x.act} ${x.n}">${x.act}</button>`}</div>`).join('')}</section>` : ''; }).join(''); if (h !== drawn || !$('found').innerHTML) { $('found').innerHTML = h; drawn = h; } }
+function tick() { clearInterval(timer); timer = setInterval(() => { if (mode !== 'scan') return clearInterval(timer); if (paused || (window.hf && hf.paused)) return; pct = Math.min(100, pct + .6); if (pct >= 100) { mode = clean ? 'clean' : 'found'; ui.say(clean ? 'Scan done, nothing found' : 'Scan done, 3 problems found'); } draw(); }, 250); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
+  if (a === 'start' || a === 'full') { items = F(); clean = mode === 'found'; pct = 0; mode = 'scan'; paused = false; draw(); $('t').focus(); ui.settle($('acts')); tick(); }
+  if (a === 'pause') { paused = !paused; draw(); $('acts').querySelector('[data-a=pause]').focus(); }
+  if (a === 'stop') { const p = pct; mode = 'ready'; draw(); $('t').focus(); ui.settle($('acts')); ui.toast('Scan stopped', { action: 'Go on', onAction() { pct = p; mode = 'scan'; draw(); tick(); } }); }
+  if (a === 'bg') { bg = true; draw(); $('see').focus(); }
+  if (b.id === 'see') { bg = false; draw(); $('t').focus(); ui.settle($('acts')); }
+  if (a === 'all') { b.setAttribute('aria-busy', 'true'); setTimeout(() => { items.forEach((x) => x.done = true); draw(); $('t').focus(); ui.settle($('acts')); }, 900); }
+  if (b.dataset.i != null) { const x = items[+b.dataset.i]; x.done = !x.done; draw(); $('found').querySelector(`[data-i="${b.dataset.i}"]`).focus(); ui.say(x.done ? x.did : 'Undone'); } });
+document.addEventListener('ui:state', () => { const s = ui.state; items = F(); bg = s === 'in-the-background'; clean = s === 'nothing-found'; paused = false; pct = 62; mode = { ready: 'ready', 'results-by-risk': 'found', 'nothing-found': 'clean', 'all-mended': 'found' }[s] || 'scan'; if (s === 'all-mended') items.forEach((x) => x.done = true); $('acts').dataset.k = ''; draw(); if (mode === 'scan') tick(); });
+</script>
+</body>
+</html>

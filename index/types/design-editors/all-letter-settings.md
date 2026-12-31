@@ -79,3 +79,4 @@ The text stays on top, the panel scrolls below it. Fields are 44 px high, names 
 
 - [On-canvas text editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/on-canvas-text-editing.md): Press a text in the picture and type right there: on one line, or in a box that wraps.
 - [Font pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md): Let someone find a font by its name, its look or its use.
+- Alternative to [Caption style panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions/caption-style-panel.md) in Video titles and caption styles: Set font, box, place and spoken word yourself, tested on the hardest pictures of the film.

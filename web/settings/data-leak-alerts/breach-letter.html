@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data breach letter to customers</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 24px 56px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+  h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; text-wrap: balance; } h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .bad { color: var(--bad); }
+  @media (max-width: 640px) { .wrap { padding: 24px 16px 40px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+body { background: var(--surface-2); } .wrap { padding-block: 24px 48px; gap: 16px; } .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  .mail { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px 40px 36px; } .from { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .text { display: grid; gap: 24px; max-width: 580px; } .text h2 { font-size: 16px; line-height: 24px; font-weight: 600; margin-bottom: 4px; } .text .short { font-size: 16px; line-height: 24px; } .text ul { padding-left: 20px; list-style: disc; } .text li { margin-top: 4px; } .text ol { padding-left: 20px; list-style: decimal; display: grid; gap: 8px; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px 24px; } .two h3 { font-size: 13px; line-height: 20px; font-weight: 500; color: var(--text-muted); } .two ul { list-style: none; padding: 0; }
+  .paper .from, .paper .onlymail { display: none; } .top { display: none; } .paper .top { display: grid; gap: 24px; margin-bottom: 24px; } .paper .mail { border-radius: 2px; padding: 56px 64px; }
+  @media (max-width: 640px) { .mail, .paper .mail { padding: 20px 16px 28px; } .wrap { padding: 12px 8px 32px; } .bar { padding-inline: 8px; } .from { grid-template-columns: auto minmax(0, 1fr); } .from time { grid-column: 2; } } @media print { .bar { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="w">
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Send as"><button aria-pressed="true" data-value="mail">Email</button><button aria-pressed="false" data-value="paper">Paper letter</button></span><button class="ui-btn ui-btn--ghost" id="print"><i data-ui-icon="printer"></i>Print</button></div>
+  <article class="mail">
+    <div class="from"><span class="ui-avatar ui-avatar--square ui-avatar--mark">P</span><span class="ui-two ui-two--wrap"><span>Parcelry</span><small>notice@parcelry.example to nadia@farrow.example</small></span><time class="ui-small ui-muted">5 Dec 2026, 9:10 am</time></div>
+    <div class="top"><p><b>Parcelry</b><br>PO Box 118, Fitzroy</p><p>Nadia Farrow<br>14 Ferndale Street<br>Brunswick</p><p>5 December 2026</p></div>
+    <div class="text" id="text"></div>
+  </article>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const K = {
+  default: { h: 'Your Parcelry password was stolen. Please change it today.', yes: ['Your password', 'Your name and email address', 'Your home address'], no: ['Card or bank details', 'What you ordered'], act: 'Change my password', dos: ['Change your password at parcelry.example. Type the address yourself if you do not trust this message.', 'Change it everywhere else you use the same one.', 'Be careful with messages about a delivery. We never ask for a payment by text message.'], doing: 'We closed the gap the same day, signed everyone out and told the privacy regulator. An outside firm is checking the rest of our systems.' },
+  'card-number-stolen': { h: 'Your card number was stolen from Parcelry. Please call your bank today.', yes: ['Your card number and its end date', 'Your name and email address'], no: ['The 3 digits on the back', 'Your password'], act: 'See how to block a card', dos: ['Call the number on the back of your card and ask for a new one.', 'Look through your last statements and report what you do not know.', 'You do not need to change your Parcelry password.'], doing: 'We closed the gap the same day, deleted all stored card numbers and told the banks and the privacy regulator.' },
+  'nothing-to-do': { h: 'Your email address was stolen from Parcelry. You do not need to change anything.', yes: ['Your email address'], no: ['Your password', 'Card or bank details', 'Your home address'], act: '', dos: ['Expect more junk mail for a while.', 'Be careful with messages in our name. We never ask for a password or a payment.'], doing: 'We closed the gap the same day and told the privacy regulator.' } };
+function draw(k) {
+  $('text').innerHTML = `<h1>${k.h}</h1><p>Dear Nadia,</p>
+  <section><h2>What happened</h2><p>On 3 December somebody got into our customer list and copied it. We noticed on 4 December. We are sorry.</p></section>
+  <section><h2>What was taken</h2><div class="two"><div><h3>Stolen</h3><ul>${k.yes.map((x) => `<li><b>${x}</b></li>`).join('')}</ul></div><div><h3>Not stolen</h3><ul>${k.no.map((x) => `<li>${x}</li>`).join('')}</ul></div></div></section>
+  <section><h2>What you can do</h2><ol>${k.dos.map((x) => `<li>${x}</li>`).join('')}</ol>${k.act ? `<p class="onlymail" style="margin-top:16px"><button class="ui-btn ui-btn--primary ui-btn--lg" id="act">${k.act}</button></p>` : ''}</section>
+  <section><h2>What we are doing</h2><p>${k.doing}</p></section>
+  <section><h2>Questions</h2><p>Call 555 0142, every day from 8 am to 8 pm. News about this is at <a class="ui-link" href="#news" id="news">parcelry.example/december</a>. Our next message comes by 19 December, also if we know nothing new.</p></section>
+  <p>Ruth Okafor<br><span class="ui-muted">Managing director, Parcelry</span></p>`;
+}
+const mode = (v) => { $('w').classList.toggle('paper', v === 'paper'); document.querySelectorAll('.ui-segment button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === v)); };
+document.addEventListener('ui:change', (e) => { if (e.target.closest('.ui-segment')) mode(e.detail.value); });
+$('text').addEventListener('click', (e) => { if (e.target.id === 'act') ui.toast('This opens your account at parcelry.example'); if (e.target.id === 'news') { e.preventDefault(); ui.toast('This opens the news page about the break-in'); } });
+$('print').onclick = () => window.print();
+document.addEventListener('ui:state', () => { draw(K[ui.state] || K.default); mode(ui.state === 'paper-letter' ? 'paper' : 'mail'); });
+</script>
+</body>
+</html>

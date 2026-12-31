@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synchronized scrolling</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+html, body { height: 100%; } body { background: var(--surface); display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+.bar { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding: 12px 24px; border-bottom: 1px solid var(--line); }
+.bar h1 { margin: 0; flex: 1 1 200px; font-size: var(--fs-20); line-height: var(--lh-20); }
+.view { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+.view > hr { grid-row: 1 / 3; grid-column: 2; margin: 0; border: 0; background: var(--line-press); }
+.cap { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 32px; border-bottom: 1px solid var(--line); min-width: 0; } .cap span { min-width: 0; }
+.pane { overflow: auto; padding: 0 32px; overscroll-behavior: contain; min-width: 0; } .pane:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.pane::after { content: ""; display: block; height: 60vh; }
+.sec h2 { font-size: var(--fs-16); line-height: var(--lh-16); margin: 0; padding: 20px 0 6px; } .sec p { margin: 0 0 12px; line-height: 1.6; max-width: 60ch; overflow-wrap: anywhere; } .sec.is-now h2 { color: var(--accent); }
+.gone { padding: 4px 10px; margin: 0; color: var(--text); background: color-mix(in oklab, var(--warn) 16%, var(--surface)); border-radius: var(--r-sm); font-size: var(--fs-13); }
+.rows { grid-column: 1 / -1; grid-row: 2; overflow: auto; } .r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-bottom: 1px solid var(--line); } .r > div { padding: 10px 32px; line-height: 1.6; overflow-wrap: anywhere; } .r > div + div { border-left: 1px solid var(--line-press); } .r:hover { background: var(--wash-1); } .r h2 { margin: 10px 0 0; font-size: var(--fs-16); } .r .who { display: none; }
+@media (max-width: 719px) {
+  .bar { padding: 12px 16px; } .bar h1 { flex-basis: 100%; } .bar .ui-choice { flex: 1; }
+  .view { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr); } .view > hr { display: none; } .cap { padding: 6px 16px; background: var(--surface-2); } #capB { grid-row: 3; } #a { grid-row: 2; } #b { grid-row: 4; } .pane { padding: 0 16px; } .pane::after { height: 40vh; }
+  .view.is-rows { grid-template-rows: minmax(0, 1fr); } .is-rows .cap { display: none; } .rows { grid-row: 1; } .r { grid-template-columns: 1fr; padding: 10px 0; } .r > div { padding: 4px 16px; } .r > div + div { border-left: 0; } .r .who { display: block; } .r.is-h > div + div { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="bar"><h1 id="ttl"></h1><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="link" checked data-ui-key="l"><span>Scroll together</span></label>
+  <span class="ui-segment" role="group" aria-label="Line up by" id="mode"><button aria-pressed="true" data-value="heading">By heading</button><button aria-pressed="false" data-value="row">Row by row</button><button aria-pressed="false" data-value="height">Same height</button></span></header>
+<main class="view" id="view"><div class="cap" id="capA"></div><hr><div class="cap" id="capB"></div><div class="pane" id="a" tabindex="0" role="region"></div><div class="pane" id="b" tabindex="0" role="region"></div><div class="rows" id="rows" tabindex="0" role="region" aria-label="Both files, row by row" hidden></div></main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape;
+const EN = [
+  ['1. Orders', ['An order is binding once we have confirmed it by email.', 'You can change or cancel an order until we start to pack it.']],
+  ['2. Prices', ['Prices are in Australian dollars and do not include delivery.', 'We tell you about a new price at least 30 days before it starts.']],
+  ['3. Payment', ['Invoices are due within 14 days of the invoice date.', 'You can pay by bank transfer or card.']],
+  ['4. Delivery', ['We deliver on weekdays between 8 am and 4 pm.', 'Somebody must be there to sign for the goods.']],
+  ['5. Returns', ['Unopened goods can come back within 30 days, in their original box.', 'Printed and engraved goods cannot be returned.']],
+  ['6. Faults', ['Tell us about a fault within 7 days and we replace the goods.']],
+  ['7. Privacy', ['We keep your contact details for as long as you are a customer.', 'We never pass them on for advertising.']],
+  ['8. Ending', ['Either side can end this agreement with 30 days notice in writing.', 'Open orders are still delivered and paid.']],
+];
+const NEW = [
+  EN[0], ['2. Prices', ['Prices are in Australian dollars and do not include delivery.', 'Prices stay the same for 12 months from the date of signing.', 'After that, a price may rise once a year. We write to you 60 days before and give the reason.', 'If you do not agree with a new price, you can end the agreement on the day it starts.']],
+  ['3. Payment', ['Invoices are due within 30 days of the invoice date.', 'You can pay by bank transfer, card or direct debit. Direct debit is taken on the due date.', 'If an invoice is more than 30 days late, we may stop deliveries until it is paid. We call you before we do.', 'Schools and councils may ask for one invoice a month.']],
+  ['4. Delivery', ['We deliver from Monday to Saturday between 7 am and 5 pm.', 'You get a message with a two-hour window on the evening before.', 'Somebody must be there to sign for the goods. If nobody is, we try once more on the next day, free of charge.']],
+  null, ['6. Faults', ['Tell us about a fault within 14 days and we replace the goods.', 'We collect the faulty goods at our cost.']],
+  ['7. Privacy', ['We keep your contact details for as long as you are a customer, and for one year after that.', 'We never pass them on for advertising.']], EN[7],
+];
+const DE = [
+  ['1. Bestellungen', ['Eine Bestellung ist verbindlich, sobald wir sie per E-Mail bestätigt haben.', 'Sie können eine Bestellung ändern oder stornieren, bis wir mit dem Verpacken beginnen.']],
+  ['2. Preise', ['Die Preise verstehen sich in australischen Dollar und ohne Lieferkosten.', 'Einen neuen Preis teilen wir Ihnen mindestens 30 Tage im Voraus mit.']],
+  ['3. Zahlung', ['Rechnungen sind innerhalb von 14 Tagen ab Rechnungsdatum fällig.', 'Sie können per Überweisung oder Karte bezahlen.']],
+  ['4. Lieferung', ['Wir liefern werktags zwischen 8 und 16 Uhr.', 'Es muss jemand da sein, der den Empfang der Ware quittiert.']],
+  ['5. Rückgabe', ['Ungeöffnete Ware kann innerhalb von 30 Tagen im Originalkarton zurückgegeben werden.', 'Bedruckte und gravierte Ware ist von der Rückgabe ausgeschlossen.']],
+  ['6. Mängel', ['Melden Sie uns einen Mangel innerhalb von 7 Tagen, und wir ersetzen die Ware.']],
+  ['7. Datenschutz', ['Wir speichern Ihre Kontaktdaten, solange Sie unser Kunde sind.', 'Zu Werbezwecken geben wir sie niemals weiter.']],
+  ['8. Kündigung', ['Jede Seite kann diese Vereinbarung mit einer Frist von 30 Tagen schriftlich kündigen.', 'Offene Bestellungen werden noch geliefert und bezahlt.']],
+];
+let A, B, names, mode, linked, lead, gap = 0;
+const other = p => p.id === 'a' ? $('b') : $('a');
+const paneHtml = (d, lang) => d.map((s, i) => s ? `<section class="sec" data-s="${i}" lang="${lang}"><h2>${s[0]}</h2>${s[1].map(p => `<p>${esc(p)}</p>`).join('')}</section>` : '').join('');
+function draw() {
+  $('ttl').textContent = names[2]; const l = names[3];
+  $('a').innerHTML = paneHtml(A, 'en'); $('b').innerHTML = paneHtml(B, l); $('a').setAttribute('aria-label', names[0]); $('b').setAttribute('aria-label', names[1]);
+  $('rows').innerHTML = A.map((s, i) => { const t = B[i] || ['', []], u = s || ['', []], n = Math.max(u[1].length, t[1].length);
+    return `<div class="r is-h"><div><h2>${u[0] || t[0]}</h2></div><div lang="${l}">${t[0] ? `<h2>${t[0]}</h2>` : ''}</div></div>` + Array.from({ length: n }, (_, k) => `<div class="r">${[[u, 0], [t, 1]].map(([x, j]) => `<div${j ? ` lang="${l}"` : ''}><span class="who ui-small ui-muted">${names[j]}</span>${x[1][k] ? esc(x[1][k]) : `<span class="ui-muted">Not in this file</span>`}</div>`).join('')}</div>`).join(''); }).join('');
+  layout();
+}
+function layout() { const r = mode === 'row'; $('rows').hidden = !r; $('a').hidden = $('b').hidden = r; $('view').classList.toggle('is-rows', r); $('link').closest('label').hidden = r; $('link').checked = linked; cap('a', ''); cap('b', ''); if (!r) { lead = $('a'); $('a').scrollTop = 0; $('b').scrollTop = 0; gap = 0; sync(); } }
+function cap(id, note) { const el = $(id === 'a' ? 'capA' : 'capB'), h = `<b class="ui-truncate">${names[id === 'a' ? 0 : 1]}</b>${note ? `<span class="gone">${note}</span>` : ''}`; if (el.innerHTML !== h) el.innerHTML = h; }
+function at(p) { const y = p.scrollTop + 1, l = [...p.children]; let s = l[0]; for (const x of l) if (x.offsetTop - p.offsetTop <= y) s = x; const top = s.offsetTop - p.offsetTop; return { s, id: +s.dataset.s, part: Math.min(1, Math.max(0, (y - 1 - top) / s.offsetHeight)) }; }
+function sync() {
+  if (mode === 'row' || !lead) return; const p = lead, o = other(p), here = at(p); let there = here.id, note = '';
+  if (linked && mode === 'height') o.scrollTop = p.scrollTop + (p.id === 'a' ? gap : -gap);
+  if (linked && mode === 'heading') { let t = o.querySelector(`[data-s="${here.id}"]`), part = here.part;
+    if (!t) { note = `“${here.s.querySelector('h2').textContent.replace(/^\d+\. /, '')}” is not in this file`; t = [...o.children].find(x => +x.dataset.s > here.id) || o.lastElementChild; part = 0; }
+    o.scrollTop = Math.round(t.offsetTop - o.offsetTop + part * t.offsetHeight); }
+  for (const q of [$('a'), $('b')]) { const n = at(q).id; [...q.children].forEach(x => x.classList.toggle('is-now', +x.dataset.s === n && !(note && q === o))); }
+  cap(p.id, ''); cap(o.id, note);
+}
+for (const p of [$('a'), $('b')]) { for (const ev of ['pointerenter', 'pointerdown', 'wheel', 'touchstart', 'keydown', 'focus']) p.addEventListener(ev, () => { lead = p; }, { passive: true }); p.addEventListener('scroll', () => { if (p === lead) sync(); }, { passive: true }); }
+$('link').addEventListener('change', e => { linked = e.target.checked; if (linked && mode === 'height') { gap = $('b').scrollTop - $('a').scrollTop; if (Math.abs(gap) > 4) ui.toast('Linked from here. The gap you made stays.', { action: 'Line up the tops', onAction() { gap = 0; sync(); } }); } if (linked) sync(); });
+$('mode').addEventListener('ui:change', e => { const s = at(mode === 'row' ? $('a') : lead).id; mode = e.detail.value; linked = true; layout(); if (mode !== 'row' && s) { $('a').scrollTop = $('a').querySelector(`[data-s="${s}"]`)?.offsetTop - $('a').offsetTop || 0; } });
+addEventListener('resize', () => sync());
+document.addEventListener('ui:state', () => { const s = ui.state, set = (m, l = true) => { mode = m; linked = l; document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === m)); };
+  A = EN; B = NEW; names = ['Terms 2025', 'Terms 2027', 'Terms of sale, old and new', 'en']; set('heading');
+  if (s === 'translation' || s === 'row-by-row') { B = DE; names = ['English', 'German', 'Terms of sale in two languages', 'de']; if (s === 'row-by-row') set('row'); } if (s === 'same-height') set('height'); if (s === 'unlinked') set('heading', false);
+  draw(); if (s === 'missing-part') requestAnimationFrame(() => { $('a').scrollTop = $('a').querySelector('[data-s="4"]').offsetTop - $('a').offsetTop + 8; sync(); });
+  if (s === 'unlinked') requestAnimationFrame(() => { $('b').scrollTop = 420; lead = $('b'); sync(); }); });
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waveform editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; border-bottom: 1px solid var(--line); }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 12px 16px; border-top: 1px solid var(--line); min-width: 0; }
+  .ed__foot > p { flex: 1 1 260px; margin: 0; min-width: 0; }
+  .slide { display: flex; align-items: center; gap: 12px; min-width: 0; font-size: var(--fs-14); }
+  .slide input { flex: 1; min-width: 0; width: 180px; min-height: 24px; accent-color: var(--primary); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } }
+  @media (max-width: 639px) { .slide input { min-height: 44px; } }
+  .desk { padding: 20px 24px 12px; min-width: 0; }
+  .wave { position: relative; height: 260px; background: var(--surface-2); border-radius: var(--r-md); touch-action: pan-y; cursor: text; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overflow: hidden; } .wave:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .wave canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sel { position: absolute; top: 0; bottom: 0; background: color-mix(in oklab, var(--accent) 16%, transparent); border-inline: 2px solid var(--accent); } .sel b { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); padding: 2px 8px; border-radius: var(--r-sm); background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .grab { position: absolute; top: 0; bottom: 0; width: 28px; cursor: ew-resize; touch-action: none; } .grab::after { content: ''; position: absolute; left: 7px; top: 50%; width: 14px; height: 36px; margin-top: -18px; border-radius: 7px; background: var(--surface); border: 2px solid var(--accent); } .grab--a { left: -15px; } .grab--b { right: -15px; }
+  .head { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; } .head::before { content: ''; position: absolute; top: 0; left: -4px; border: 5px solid transparent; border-top-color: var(--text); }
+  .words, .ticks { position: relative; height: 20px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); overflow: hidden; } .words { margin-top: 6px; color: var(--text); height: 40px; } .words span { position: absolute; padding-right: 8px; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } .ticks { font-size: var(--fs-12); font-variant-numeric: tabular-nums; } .ticks span { position: absolute; transform: translateX(-50%); }
+  .all { position: relative; height: 40px; margin: 4px 0 8px; border-radius: var(--r-sm); background: var(--surface-2); overflow: hidden; touch-action: none; cursor: grab; } .all canvas { width: 100%; height: 100%; display: block; } .all i { position: absolute; top: 0; bottom: 0; border: 2px solid var(--accent); border-radius: var(--r-sm); background: color-mix(in oklab, var(--accent) 10%, transparent); }
+  .ed__foot .time { min-width: 116px; font-variant-numeric: tabular-nums; } .acts { display: flex; gap: 8px; flex-wrap: wrap; } .end { margin-left: auto; display: flex; gap: 4px; } .note { padding: 0 24px 16px; margin: 0; min-height: 36px; }
+  .is-rec .sel { background: none; border-color: var(--bad); } .is-rec .grab { display: none; } .is-rec .head { background: var(--bad); } .is-rec .head::before { border-top-color: var(--bad); }
+  @media (max-width: 859px) { .desk { padding: 12px 16px 8px; } .wave { height: 220px; } .note { padding: 0 16px 16px; min-height: 52px; } } @media (max-width: 639px) { .acts { order: 3; flex: 1 1 100%; } .acts .ui-btn { flex: 1 1 40%; } .ed__foot #play { min-width: 104px; } .ed__foot .time { min-width: 0; } .words span:not(.fits) { visibility: hidden; } .words:not(:has(.fits)) { display: none; } }
+</style>
+</head>
+<body>
+<main class="ed" id="ed">
+  <header class="ed__top"><h1 class="ui-truncate">Welcome message</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--primary" id="save" type="button">Save</button></header>
+  <div class="desk"><div class="wave" id="wave" tabindex="0" role="group" aria-label="Sound wave" aria-describedby="keys"><canvas id="pic" aria-hidden="true"></canvas><div class="sel" id="sel" hidden><b id="len"></b><i class="grab grab--a" data-side="0"></i><i class="grab grab--b" data-side="1"></i></div><div class="head" id="head"></div></div>
+    <div class="words" id="words" aria-hidden="true"></div><div class="ticks" id="ticks" aria-hidden="true"></div><div class="all" id="all" hidden><canvas aria-hidden="true"></canvas><i></i></div></div>
+  <footer class="ed__foot" data-ui-foot><button class="ui-btn" id="play" type="button"></button><span class="time ui-num" id="time"></span>
+    <div class="acts" role="group" aria-label="Change the selected part"><button class="ui-btn" id="del" type="button" data-need><i data-ui-icon="trash"></i>Delete</button><button class="ui-btn" id="keep" type="button" data-need>Keep only this</button><button class="ui-btn" id="rec" type="button" data-need><i data-ui-icon="mic"></i>Record over</button><button class="ui-btn" id="more" type="button" data-ui-menu="ways">More<i data-ui-icon="chevron-down sm"></i></button></div>
+    <span class="end"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="out" type="button" data-ui-tip="Zoom out"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="in" type="button" data-ui-tip="Zoom in"><i data-ui-icon="plus"></i></button></span></footer>
+  <p class="note ui-small ui-muted" id="note" role="status"></p>
+  <p class="ui-sr" id="keys">Arrow keys move the playhead, with Shift they select. Space plays. Delete removes the selected part.</p>
+  <div class="ui-menu ui-menu--sheet" id="ways" popover>
+    <button class="ui-menu__item" data-do="cut" data-need><span>Cut</span><kbd data-ui-kbd="mod+x"></kbd></button><button class="ui-menu__item" data-do="copy" data-need><span>Copy</span><kbd data-ui-kbd="mod+c"></kbd></button><button class="ui-menu__item" data-do="paste"><span>Paste at the playhead</span><kbd data-ui-kbd="mod+v"></kbd></button><div class="ui-menu__sep"></div>
+    <button class="ui-menu__item" data-do="silence" data-need><span>Make silent</span></button><button class="ui-menu__item" data-do="in" data-need><span>Fade in</span></button><button class="ui-menu__item" data-do="out" data-need><span>Fade out</span></button><button class="ui-menu__item" data-do="up" data-need><span>Louder</span></button><button class="ui-menu__item" data-do="down" data-need><span>Quieter</span></button></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* Undo and redo over whole states. keep() is called before a change. */
+const past = [], ahead = [];
+function history(get, set) {
+  const paint = () => { if ($('#undo')) $('#undo').disabled = !past.length; if ($('#redo')) $('#redo').disabled = !ahead.length; };
+  const go = (a, b) => { if (!a.length) return; b.push(get()); set(a.pop()); paint(); };
+  if ($('#undo')) $('#undo').onclick = () => go(past, ahead);
+  if ($('#redo')) $('#redo').onclick = () => go(ahead, past);
+  paint();
+  return { keep() { past.push(get()); if (past.length > 40) past.shift(); ahead.length = 0; paint(); }, back: () => go(past, ahead) };
+}
+/* A made-up recording: a phone greeting with a noise at the start, a slip of the tongue and a click at the end. The voice is built from tones, so nothing is loaded. */
+const RATE = 44100, SAID = [[1.6, 2.7, 'Thanks for calling Harbour Supplies.'], [5.1, 3.5, 'We are open Monday to Friday, eight to five.'], [9.3, 2.6, 'Um, sorry, that is wrong. Once more.'], [12.9, 3.7, 'We are open Monday to Saturday, eight to five.'], [17.5, 3.8, 'Press 1 for orders, or stay on the line.']];
+const rand = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const VOWEL = { a: [730, 1090, 2440], e: [530, 1840, 2480], i: [340, 2150, 2900], o: [540, 900, 2400], u: [330, 880, 2240], y: [340, 2100, 2800] };
+function speak(out, t0, len, text, seed = 3) {
+  const rnd = rand(seed), syl = (text.toLowerCase().replace('1', 'wun').match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy ]*(?= |$))?/g) || ['a']), one = len / syl.length; let ph = 0;
+  const y = [[0, 0], [0, 0], [0, 0]]; let hp = 0;
+  syl.forEach((s, n) => {
+    const v = VOWEL[(s.match(/[aeiouy]/) || ['a'])[0]], hiss = /^[ ,.]*(s|f|th|h|c|ch)/.test(s) ? .28 : .07, stop = /[,.]/.test(s) ? .3 : 0, loud = .75 + rnd() * .4, from = Math.floor((t0 + n * one) * RATE), size = Math.floor(one * RATE);
+    const r = v.map((f, i) => { const bw = [80, 110, 170][i], R = Math.exp(-Math.PI * bw / RATE); return [2 * R * Math.cos(2 * Math.PI * f / RATE), -R * R, (1 - R) * [1, .6, .4][i]]; });
+    for (let i = 0; i < size && from + i < out.length; i++) {
+      const p = i / size, f0 = 122 * (1.14 - .26 * (n + p) / syl.length + .05 * Math.sin(p * 3.1 + n)); ph = (ph + f0 / RATE) % 1;
+      const body = p < stop ? 0 : Math.sin(Math.PI * clamp((p - Math.max(stop, hiss * .6)) / (1 - Math.max(stop, hiss * .6)), 0, 1)) ** .55, src = (ph < .55 ? Math.sin(Math.PI * ph / .55) ** 2 - .3 : -.3) * body, noise = (rnd() - .5); let sum = 0;
+      r.forEach((c, k) => { const q = y[k], z = src * c[2] * 9 + c[0] * q[0] + c[1] * q[1]; q[1] = q[0]; q[0] = z; sum += z; });
+      const air = noise - hp; hp = noise; out[from + i] += loud * (sum * .3 + (p > stop && p < stop + hiss ? air * .16 * Math.sin(Math.PI * (p - stop) / hiss) : 0));
+    }
+  });
+}
+function level(d, top = .82) { let m = 0; for (let i = 0; i < d.length; i++) m = Math.max(m, Math.abs(d[i])); for (let i = 0; i < d.length; i++) d[i] *= top / m; return d; }
+/* Even out loud and quiet syllables, as a phone does */
+function squash(d) { level(d, 2.6); for (let i = 0; i < d.length; i++) d[i] = Math.tanh(d[i]); return level(d); }
+function recording({ hum = .003, hiss = .004, said = SAID, secs = 24, knocks = true } = {}) {
+  const d = new Float32Array(Math.floor(secs * RATE)), rnd = rand(9); said.forEach(([t, l, s], i) => speak(d, t, l, s, i + 3)); squash(d);
+  for (let i = 0; i < d.length; i++) d[i] += hum * (Math.sin(i / RATE * 628) + .8 * Math.sin(i / RATE * 314)) + (rnd() - .5) * 2 * hiss;
+  if (knocks) [[.45, .5], [.72, .28], [22.7, .42], [22.86, .3]].forEach(([t, v]) => { for (let i = 0; i < 5000; i++) d[Math.floor(t * RATE) + i] += v * Math.exp(-i / 700) * (Math.sin(i * .021) * .7 + (rnd() - .5) * .7); });
+  return d;
+}
+const clock = (t, dec = 1) => { const n = 10 ** dec, v = Math.round(Math.max(0, t) * n) / n, m = Math.floor(v / 60); return `${m}:${(v - m * 60).toFixed(dec).padStart(dec ? 3 + dec : 2, '0')}`; };
+const long = (t) => `${(Math.round(t * 10) / 10).toFixed(1)} s`;
+/* Bars from the real samples. tone(t) gives the colour, gain(t) the loudness at that moment. */
+function wave(canvas, d, a, b, { tone = () => css('--text'), gain, scale = 1 } = {}) {
+  const w = canvas.clientWidth, h = canvas.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || !h) return; if (canvas.width !== Math.round(w * r) || canvas.height !== Math.round(h * r)) { canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); }
+  const g = canvas.getContext('2d'), n = Math.floor(w / 3), per = (b - a) * RATE / n; g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+  for (let i = 0; i < n; i++) { const s = Math.floor(a * RATE + i * per), e = Math.min(d.length, Math.floor(s + per) + 1), step = Math.max(1, Math.floor(per / 220)); if (s >= d.length || s < 0) continue; let m = 0; for (let k = s; k < e; k += step) { const v = Math.abs(d[k]); if (v > m) m = v; } const t = a + (i + .5) * (b - a) / n, z = Math.min(1, m * scale * (gain ? gain(t) : 1)), y = Math.max(1.5, z * h * .96); g.fillStyle = tone(t); g.fillRect(i * 3 + .5, (h - y) / 2, 2, y); }
+}
+/* One player. The hand on the screen follows the clock, so it moves even where a browser plays no sound. */
+const player = {
+  on: false, ctx: null, chain: null, node: null, t0: 0, from: 0, to: 0, loop: false,
+  open() { try { this.ctx ||= new AudioContext(); if (this.ctx.state === 'suspended') this.ctx.resume(); } catch { this.ctx = null; } return this.ctx; },
+  play(d, from, to, { loop = false, tick, end } = {}) {
+    this.stop(true); const c = this.open(); Object.assign(this, { on: true, from, to, loop, tick, end, t0: performance.now() });
+    if (c) { const a = Math.floor(from * RATE), n = Math.max(1, Math.floor(to * RATE) - a), buf = c.createBuffer(1, n, RATE); buf.copyToChannel(d.subarray(a, a + n), 0); this.node = c.createBufferSource(); this.node.buffer = buf; this.node.loop = loop; this.node.connect(this.chain ? this.chain(c) : c.destination); this.node.start(); }
+    const step = () => { if (!this.on) return; if (this.now() >= this.to && !this.loop) return this.stop(); this.tick?.(this.now()); this.raf = requestAnimationFrame(step); }; this.raf = requestAnimationFrame(step);
+  },
+  now() { const p = (performance.now() - this.t0) / 1000, l = this.to - this.from; return this.from + (this.loop ? p % l : p); },
+  stop(quiet) { if (!this.on) return; const t = Math.min(this.now(), this.to); this.on = false; cancelAnimationFrame(this.raf); try { this.node?.stop(); } catch { /* not started */ } this.node = null; if (!quiet) this.end?.(t); },
+};
+const playLook = (b, on, word = 'Play') => { b.innerHTML = `${ui.icon(on ? 'pause' : 'play')}<span>${on ? 'Pause' : word}</span>`; };
+const typing = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range' || e.target.closest?.('dialog, [popover]');
+const redraw = (fn, el) => { new ResizeObserver(fn).observe(el); window.hf?.on?.('theme', () => setTimeout(fn, 30)); };
+let d = recording(), marks = SAID.map(([t, l, s]) => ({ t, l, s })), sel = [4.95, 12.6], cur = 4.95, view = [0, 24], joins = [], clip = null, rec = null, note = '';
+const wv = $('#wave'), dur = () => d.length / RATE, X = (t) => (t - view[0]) / (view[1] - view[0]) * 100, idx = (t) => clamp(Math.round(t * RATE), 0, d.length);
+const hist = history(() => ({ d, marks, sel, cur, joins }), (s) => { const all = full(); ({ d, marks, sel, cur, joins } = s); player.stop(true); note = ''; fit(all); draw(); });
+const full = () => view[1] - view[0] >= dur() - .05, fit = (all) => { if (all) view = [0, dur()]; const w = Math.min(view[1] - view[0], dur()), a = clamp(view[0], 0, dur() - w); view = w >= dur() - .05 ? [0, dur()] : [a, a + w]; cur = clamp(cur, 0, dur()); };
+function draw() {
+  const ink = css('--text'), soft = css('--text-muted'), hot = css('--bad');
+  wave($('#pic'), d, view[0], view[1], { tone: (t) => rec && t >= rec.a && t < rec.t ? hot : rec && t >= rec.t && t < rec.b ? soft : sel && t >= sel[0] && t <= sel[1] || !sel ? ink : soft });
+  const g = $('#pic').getContext('2d'), w = wv.clientWidth; g.fillStyle = css('--accent'); joins.forEach((t) => { const x = X(t) / 100 * w; g.fillRect(x, 0, 1.5, 8); g.fillRect(x, wv.clientHeight - 8, 1.5, 8); });
+  $('#words').innerHTML = marks.map((m) => { const a = Math.max(m.t, view[0]), b = Math.min(m.t + m.l + .6, view[1]); return b - a > .3 ? `<span class="${(b - a) / (view[1] - view[0]) * w > 90 ? 'fits' : ''}" style="left:${X(a)}%;width:${(b - a) / (view[1] - view[0]) * 100}%">${ui.escape(m.s)}</span>` : ''; }).join('');
+  const span = view[1] - view[0], step = [.5, 1, 2, 5, 10].find((s) => span / s <= w / 70) || 10; let h = ''; for (let t = Math.ceil(view[0] / step) * step; t < view[1]; t += step) if (X(t) > 1.5 && X(t) < 98) h += `<span style="left:${X(t)}%">${clock(t, step < 1 ? 1 : 0)}</span>`; $('#ticks').innerHTML = h;
+  const zoomed = span < dur() - .05; $('#all').hidden = !zoomed; if (zoomed) { wave($('#all canvas'), d, 0, dur(), { tone: () => soft }); Object.assign($('#all i').style, { left: `${view[0] / dur() * 100}%`, width: `${span / dur() * 100}%` }); }
+  $('#out').disabled = !zoomed; $('#in').disabled = span <= 1.01; place();
+}
+function place() {
+  const s = $('#sel'); s.hidden = !sel; if (sel) { const a = Math.max(X(sel[0]), -2), b = Math.min(X(sel[1]), 102); s.style.left = `${a}%`; s.style.width = `${Math.max(0, b - a)}%`; $('#len').textContent = rec ? `${long(rec.t - rec.a)} of ${long(rec.b - rec.a)}` : long(sel[1] - sel[0]); }
+  $('#head').style.left = `${X(cur)}%`; $('#time').textContent = `${clock(cur)} of ${clock(dur())}`; $$('[data-need]').forEach((b) => { b.disabled = !sel || !!rec; }); $('[data-do=paste]').disabled = !clip; $('#more').disabled = !!rec;
+  $('#ed').classList.toggle('is-rec', !!rec); $('#save').disabled = !!rec; if (rec) $('#play').innerHTML = `${ui.icon('stop')}<span>Stop</span>`; else playLook($('#play'), player.on, sel ? 'Play part' : 'Play');
+  const text = rec ? 'Recording. It stops by itself at the end of the selected part.' : note || (sel ? 'Play the part before you delete it.' : 'Drag over the wave to select a part. Double-click selects one sentence.'); if ($('#note').textContent !== text) $('#note').textContent = text;
+}
+/* A cut never clicks: both sides are faded for 5 ms */
+const soften = (a, at) => { const n = 220; for (let i = 0; i < n; i++) { if (at - 1 - i >= 0) a[at - 1 - i] *= i / n; if (at + i < a.length) a[at + i] *= i / n; } return a; };
+function put(a, b, piece, words = []) { const i = idx(a), j = idx(b), o = new Float32Array(d.length - (j - i) + piece.length); o.set(d.subarray(0, i)); o.set(piece, i); o.set(d.subarray(j), i + piece.length); soften(o, i); if (piece.length) soften(o, i + piece.length); const by = piece.length / RATE - (b - a);
+  marks = [...marks.flatMap((m) => { const e = m.t + m.l; if (e <= a + .05) return [m]; if (m.t >= b - .05) return [{ ...m, t: m.t + by }]; if (m.t >= a - .05 && e <= b + .05) return []; return m.t < a ? [{ ...m, l: a - m.t }] : [{ ...m, t: a + piece.length / RATE, l: e - b }]; }), ...words.map((m) => ({ ...m, t: m.t + a }))].sort((x, y) => x.t - y.t);
+  joins = [...joins.filter((t) => t < a || t > b).map((t) => t > b ? t + by : t), a]; d = o; }
+const wordsIn = (a, b) => marks.filter((m) => m.t >= a - .1 && m.t + m.l <= b + .1).map((m) => ({ ...m, t: m.t - a }));
+function act(what) {
+  if (rec || (!sel && what !== 'paste') || (what === 'paste' && !clip)) return; player.stop(true); const whole = full(), [a, b] = sel || [cur, cur], n = long(b - a), none = new Float32Array(0);
+  if (what === 'copy') { clip = { d: d.slice(idx(a), idx(b)), w: wordsIn(a, b) }; note = `${n} copied. Move the playhead and paste.`; return draw(); }
+  hist.keep();
+  if (what === 'cut') clip = { d: d.slice(idx(a), idx(b)), w: wordsIn(a, b) };
+  if (what === 'delete' || what === 'cut') { put(a, b, none); sel = null; cur = a; note = `${n} ${what === 'cut' ? 'cut. Move the playhead and paste.' : 'deleted. Play over the join to hear it.'}`; cur = Math.max(0, a - (what === 'cut' ? 0 : 1.5)); }
+  if (what === 'paste') { const l = clip.d.length / RATE; put(a, b, clip.d, clip.w); sel = [a, a + l]; cur = a; note = `${long(l)} pasted`; }
+  if (what === 'keep') { const w = wordsIn(a, b); d = d.slice(idx(a), idx(b)); marks = w; joins = []; sel = null; cur = 0; view = [0, dur()]; note = `Only the selected ${n} are left`; }
+  const gain = { silence: () => 0, in: (p) => p, out: (p) => 1 - p, up: () => 1.41, down: () => .71 }[what];
+  if (gain) { d = d.slice(); const i = idx(a), j = idx(b); for (let k = i; k < j; k++) d[k] = clamp(d[k] * gain((k - i) / (j - i)), -1, 1); note = { silence: `${n} made silent`, in: 'Fades in over the selected part', out: 'Fades out over the selected part', up: '3 dB louder', down: '3 dB quieter' }[what]; }
+  fit(whole); draw();
+}
+/* Record over: the new take replaces the old one moment by moment. This demo makes up the voice instead of using the microphone. */
+function record() { player.stop(true); hist.keep(); note = ''; const [a, b] = sel, take = new Float32Array(Math.ceil((b - a) * RATE)); speak(take, .25, Math.min(3.7, Math.max(.6, b - a - .4)), 'We are open Monday to Saturday, eight to five.', 21); squash(take); rec = { a, b, t: a, take, t0: performance.now(), base: d }; d = d.slice(); const words = marks;
+  const step = () => { if (!rec) return; const t = Math.min(rec.b, rec.a + (performance.now() - rec.t0) / 1000), i = idx(rec.t), j = idx(t); d.set(rec.take.subarray(i - idx(rec.a), j - idx(rec.a)), i); rec.t = cur = t; marks = words.filter((m) => m.t + m.l <= a + .05 || m.t >= t); if (t >= rec.b) return stopRec(); draw(); requestAnimationFrame(step); }; step(); }
+function stopRec() { const { a, t, b } = rec; soften(d, idx(a)); soften(d, idx(t)); marks = [...marks, { t: a + .25, l: Math.min(3.7, t - a), s: 'New recording' }].sort((x, y) => x.t - y.t); joins = [...joins, a, t]; rec = null; sel = [a, t]; cur = a; note = t < b - .1 ? `Recorded over ${long(t - a)}. What came after it is unchanged.` : `Recorded over ${long(t - a)}`; draw(); $('#play').focus(); }
+function toggle() { if (rec) return stopRec(); if (player.on) return player.stop(); const a = sel ? (cur > sel[0] && cur < sel[1] - .05 ? cur : sel[0]) : cur >= dur() - .05 ? 0 : cur, b = sel ? sel[1] : dur(); player.play(d, a, b, { tick: (t) => { cur = t; if (t > view[1] || t < view[0]) { const w = view[1] - view[0]; view = [t, t + w]; fit(); draw(); } else place(); }, end: (t) => { cur = t >= b - .05 ? a : t; place(); } }); place(); }
+function zoom(k, at = sel ? (sel[0] + sel[1]) / 2 : cur) { const w = clamp((view[1] - view[0]) * k, 1, dur()), p = clamp((at - view[0]) / (view[1] - view[0]), 0, 1); view = [at - p * w, at - p * w + w]; if (view[0] < 0) view = [0, w]; if (view[1] > dur()) view = [dur() - w, dur()]; draw(); }
+/* Drag selects, a press sets the playhead, the two grips move the ends */
+let hold = null, anchor = null; const T = (e) => { const r = wv.getBoundingClientRect(); return clamp(view[0] + (e.clientX - r.left) / r.width * (view[1] - view[0]), 0, dur()); };
+wv.addEventListener('pointerdown', (e) => { if (e.button || rec || hold) return; const side = e.target.closest('.grab')?.dataset.side; anchor = null; hold = { id: e.pointerId, x: e.clientX, t: side ? sel[1 - side] : T(e), live: !!side }; wv.setPointerCapture(e.pointerId); player.stop(true); });
+wv.addEventListener('pointermove', (e) => { if (!hold || e.pointerId !== hold.id) return; if (!hold.live && Math.abs(e.clientX - hold.x) < 5) return; hold.live = true; const t = T(e); sel = [Math.min(t, hold.t), Math.max(t, hold.t)]; cur = sel[0]; note = ''; draw(); });
+wv.addEventListener('pointerup', (e) => { if (!hold || e.pointerId !== hold.id) return; if (!hold.live) { cur = hold.t; sel = null; note = ''; } else if (sel && sel[1] - sel[0] < .05) sel = null; hold = null; draw(); }); wv.addEventListener('pointercancel', () => { hold = null; draw(); });
+wv.addEventListener('dblclick', (e) => { const t = T(e), m = marks.find((k) => t >= k.t - .2 && t <= k.t + k.l + .2); if (!m || rec) return; sel = [Math.max(0, m.t - .15), Math.min(dur(), m.t + m.l + .15)]; cur = sel[0]; draw(); });
+wv.addEventListener('wheel', (e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoom(Math.exp(e.deltaY * .01), T(e)); } else if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && view[1] - view[0] < dur() - .05) { e.preventDefault(); const w = view[1] - view[0]; view[0] = clamp(view[0] + e.deltaX / wv.clientWidth * w, 0, dur() - w); view[1] = view[0] + w; draw(); } }, { passive: false });
+wv.addEventListener('keydown', (e) => { if (rec || e.metaKey || e.ctrlKey) return; const s = { ArrowLeft: -.1, ArrowRight: .1, Home: -99, End: 99 }[e.key]; if (s) { e.preventDefault(); player.stop(true); const n = clamp(cur + s, 0, dur()); if (e.shiftKey) { if (anchor === null) anchor = !sel ? cur : Math.abs(cur - sel[1]) < .01 ? sel[0] : sel[1]; cur = n; sel = Math.abs(cur - anchor) > .01 ? [Math.min(cur, anchor), Math.max(cur, anchor)] : null; } else { anchor = null; sel = null; cur = n; } note = ''; if (cur < view[0] || cur > view[1]) zoom(1, cur); draw(); } else if (e.key === 'Escape') { sel = null; anchor = null; draw(); } else if (e.key === '+' || e.key === '=') zoom(.6); else if (e.key === '-') zoom(1.7); });
+const all = $('#all'); let pan = false; const slide = (e) => { const r = all.getBoundingClientRect(), w = view[1] - view[0], a = clamp((e.clientX - r.left) / r.width * dur() - w / 2, 0, dur() - w); view = [a, a + w]; draw(); };
+all.addEventListener('pointerdown', (e) => { pan = true; all.setPointerCapture(e.pointerId); slide(e); }); all.addEventListener('pointermove', (e) => { if (pan) slide(e); }); ['pointerup', 'pointercancel'].forEach((n) => all.addEventListener(n, () => { pan = false; }));
+document.addEventListener('keydown', (e) => { if (typing(e)) return; if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); toggle(); } else if ((e.key === 'Delete' || e.key === 'Backspace') && sel) { e.preventDefault(); act('delete'); } else if (!rec && ui.isKey(e, 'mod+a')) { e.preventDefault(); sel = [0, dur()]; cur = 0; draw(); } else ['x:cut', 'c:copy', 'v:paste'].forEach((k) => { if (ui.isKey(e, `mod+${k[0]}`)) { e.preventDefault(); act(k.slice(2)); } }); });
+$('#play').onclick = toggle; $('#del').onclick = () => { act('delete'); wv.focus({ preventScroll: true }); }; $('#keep').onclick = () => { act('keep'); wv.focus({ preventScroll: true }); }; $('#rec').onclick = () => { record(); $('#play').focus(); }; $('#in').onclick = () => zoom(.5); $('#out').onclick = () => zoom(2);
+$('#ways').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) act(b.dataset.do); });
+$('#save').onclick = () => ui.toast(`Welcome message saved, ${clock(dur(), 0)} long`);
+const state = ui.state || 'default';
+if (state === 'nothing-selected') { sel = null; cur = 0; } if (state === 'zoomed-in') { sel = [9.1, 12.2]; cur = 9.1; view = [7, 15]; } if (state === 'after-a-cut') act('delete');
+redraw(draw, wv); draw(); if (state === 'recording') { sel = [12.6, 17]; record(); }
+</script>
+</body>
+</html>

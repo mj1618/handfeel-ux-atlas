@@ -81,3 +81,4 @@ A sheet of five fields at the bottom without a shade. The text above it goes on 
 
 - [Line spacing menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/paragraph-formatting/line-spacing-menu.md): Open a short menu: Single, 1.15, 1.5 or Double, and add or remove space around the paragraph.
 - [Spacing sliders](https://mj1618.github.io/handfeel-ux-atlas/index/types/paragraph-formatting/spacing-sliders.md): Two sliders, between lines and between paragraphs. Drag until all the text looks right.
+- Alternative to [Paragraph panel with hyphenation](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/paragraph-panel.md) in Page layout and typesetting: One panel for the chosen paragraph: alignment, indents, spacing, drop cap and hyphens.

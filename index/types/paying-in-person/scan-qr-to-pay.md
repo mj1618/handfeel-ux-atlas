@@ -80,3 +80,4 @@ It is a phone screen. On a wide window the counter with its codes lies beside it
 - [Show your own code to pay](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person/show-your-code.md): Your phone shows a code that changes every minute. The cashier scans it and the money goes.
 - [Tap to pay at a reader](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person/pay-at-reader.md): Pick a card, confirm with face or PIN, and hold the phone to the reader until the tick.
 - [Send or request money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money/send-or-request.md) in Sending and asking for money: Amount, person, then two buttons: Send or Request. Open requests stand beside it.
+- Alternative to [Scan the code to unlock](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-keys/scan-to-unlock.md) in Unlocking with your phone: Point the camera at the code on the handlebar, or type its number, then press Unlock.

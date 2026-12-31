@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online print designer</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 760px; margin-inline: auto; padding: 32px 24px 64px; display: grid; gap: 24px; }
+main > *, .g > *, .t > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .big:focus { outline: 0; }
+.h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } .big { font-size: 22px; line-height: 28px; } }
+/* This option */
+main { max-width: 1080px; }
+.two { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 32px 48px; align-items: start; } .two > * { min-width: 0; }
+.stage { background: oklch(.945 .008 85); border-radius: var(--r-lg); padding: 16px 16px 20px; display: grid; gap: 12px; justify-items: center; } .stage .fl { display: block; width: min(100%, 420px); height: auto; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.hit { fill: transparent; stroke: transparent; stroke-width: .8; cursor: move; touch-action: none; outline: none; } .hit:hover { stroke: oklch(.75 .12 255); } .hit.on, .hit:focus-visible { stroke: oklch(1 0 0); stroke-dasharray: 2 1.5; } .hit:focus-visible { stroke-width: 1.4; } .hit.bad { stroke: oklch(.7 .2 28); stroke-width: 1.4; }
+.lay { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .lay label { position: relative; border: 1px solid var(--line-press); border-radius: var(--r-md); padding: 6px; display: grid; gap: 4px; justify-items: center; cursor: pointer; text-align: center; } .lay input, .sw input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; } .lay .fl { width: 100%; height: auto; display: block; } .lay label:has(:checked), .sw label:has(:checked) { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); } .lay label:has(:focus-visible), .sw label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 5px; }
+.sw { display: flex; gap: 14px; } .sw label { position: relative; width: 36px; height: 36px; border-radius: 50%; } legend { font-weight: var(--fw-medium); margin-bottom: 8px; }
+.stat { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 40px; width: 100%; justify-content: center; color: oklch(.25 .02 85); } .stat > span { display: inline-flex; gap: 6px; align-items: center; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px 16px; justify-content: space-between; align-items: center; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .stage { order: -1; } .stage .fl { width: 236px; } main { padding-bottom: 96px; } .lay { max-width: 340px; } .sw label { width: 44px; height: 44px; }
+ #buy { position: fixed; inset: auto 16px 12px; z-index: 5; } main::after { content: ''; position: fixed; inset: auto 0 0; height: 72px; background: var(--surface); border-top: 1px solid var(--line); z-index: 4; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="bar"><h1 class="big">Design your flyer</h1><span class="acts"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="undo" data-ui-key="mod+z" aria-label="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="redo" data-ui-key="mod+shift+z" aria-label="Redo"><i data-ui-icon="redo"></i></button><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="buy" data-ui-foot>Order 500 for $68</button></span></div>
+  <div class="two">
+    <div class="g" style="gap:20px">
+      <fieldset><legend>Template</legend><div class="lay" id="lay"></div></fieldset>
+      <div class="ui-field"><label class="ui-label" for="w-head">Headline</label><textarea class="ui-textarea" id="w-head" data-w="head" rows="2" maxlength="60"></textarea></div>
+      <div class="ui-field"><label class="ui-label" for="w-offer">Offer</label><input class="ui-input" id="w-offer" data-w="offer" maxlength="40"></div>
+      <div class="ui-field"><label class="ui-label" for="w-contact">Phone and address</label><input class="ui-input" id="w-contact" data-w="contact" maxlength="60"></div>
+      <div class="ui-field"><label class="ui-label" for="sky">Photo</label><span class="ui-select"><select id="sky"></select></span></div>
+      <fieldset><legend>Colour</legend><div class="sw" id="sw"></div></fieldset>
+    </div>
+    <div class="stage"><div id="pic" style="display:contents"></div><div class="stat" id="stat" role="status"></div></div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, cash = n => n % 1 ? ui.money(n) : '$' + n.toLocaleString('en-AU');
+/* The flyer, drawn in millimetres: 148 x 210 when cut, 3 mm more on each side for the bleed. */
+const COL = { teal: ['Teal', 'oklch(.36 .06 200)'], blue: ['Blue', 'oklch(.36 .11 262)'], plum: ['Plum', 'oklch(.36 .1 350)'], green: ['Green', 'oklch(.36 .07 150)'] };
+const SKY = { dawn: ['Morning run', 'oklch(.9 .06 75)', 'oklch(.8 .13 60)', 'oklch(.72 .07 165)', 'oklch(.6 .07 170)'], dusk: ['Evening run', 'oklch(.82 .06 300)', 'oklch(.88 .1 50)', 'oklch(.55 .07 285)', 'oklch(.44 .07 280)'], sea: ['By the sea', 'oklch(.93 .03 220)', 'oklch(.93 .1 95)', 'oklch(.7 .09 230)', 'oklch(.86 .05 90)'] };
+const WORDS = { head: 'Back to running, without the pain', offer: 'First visit $45 in January', contact: '(03) 5550 0142  ·  12 Rathmore Street, Carlton' };
+let uid = 0;
+const FACE = "'Avenir Next', 'Segoe UI', Helvetica, Arial, sans-serif", pen = document.createElement('canvas').getContext('2d');
+const wide = (text, size) => { pen.font = `700 100px ${FACE}`; return pen.measureText(text).width * size / 100; };
+function wrap(text, size, width) { const out = ['']; text.trim().split(/\s+/).forEach(w => { const l = out.length - 1; if (out[l] && wide(out[l] + ' ' + w, size) > width) out.push(w); else out[l] += (out[l] ? ' ' : '') + w; }); return out; }
+const place = (layout = 'top') => layout === 'below' ? { head: [10, 26, 15], offer: [10, 78, 8], contact: [10, 95, 5.1] } : layout === 'plain' ? { head: [10, 62, 19], offer: [10, 150, 9], contact: [10, 197, 5.1] } : { head: [10, 140, 15], offer: [10, 183, 8], contact: [10, 199, 5.1] };
+function flyer(o = {}) {
+  const { colour = 'teal', sky = 'dawn', blur = false, bleed = true, layout = 'top', side = 'front', view = '-3 -3 154 216', shift = 0, label = 'Flyer for Linden Physio', cls = '' } = o, w = { ...WORDS, ...o.words }, at = { ...place(layout), ...o.at };
+  const id = 'f' + ++uid, [, s1, s2, s3, s4] = SKY[sky], c = COL[colour][1], b = bleed ? 3 : 0, wh = 'oklch(1 0 0)';
+  const box = `<clipPath id="${id}"><rect x="${-b}" y="${-b}" width="${148 + 2 * b}" height="${210 + 2 * b}"/></clipPath>`, y0 = layout === 'below' ? 100 : 0;
+  const text = (k, weight, fill) => { const [x, y, z] = at[k], ls = wrap(w[k], z, 148 - 8 - x); return `<text x="${x}" y="${y}" font-size="${z}" font-weight="${weight}" fill="${fill}" letter-spacing="${z > 12 ? -.3 : 0}">${ls.map((l, i) => `<tspan x="${x}" dy="${i ? z * 1.12 : 0}">${esc(l)}</tspan>`).join('')}</text>`; };
+  const photo = layout === 'plain' ? '' : `<g ${blur ? `filter="url(#${id}b)"` : ''}><g transform="translate(0 ${y0})"><rect x="-6" y="-6" width="160" height="${layout === 'below' ? 122 : 126}" fill="${s1}"/><circle cx="112" cy="34" r="15" fill="${s2}"/><path d="M-6 88Q30 62 74 80T154 70V120H-6Z" fill="${s3}"/><path d="M-6 104Q60 90 154 100V120H-6Z" fill="${s4}"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M73 51 58 56 54 68" stroke="oklch(.55 .08 45)" stroke-width="5.5"/><path d="M66 73 54 89 36 87" stroke="oklch(.3 .04 260)" stroke-width="8"/><path d="M36 87l-1-6" stroke="${wh}" stroke-width="5"/><path d="M74 50 67 72" stroke="oklch(.62 .19 30)" stroke-width="14"/><path d="M67 73 84 81 80 101" stroke="oklch(.34 .04 260)" stroke-width="8.5"/><path d="M80 103h7" stroke="${wh}" stroke-width="5"/><path d="M76 51 86 63 98 55" stroke="oklch(.62 .08 45)" stroke-width="5.5"/></g><circle cx="80" cy="35" r="7.5" fill="oklch(.62 .08 45)"/><path d="M72 34a8 8 0 0 1 15-3q-8-1-9 4l-6 5q-5 1-8 5 1-7 8-11Z" fill="oklch(.28 .03 40)"/></g></g>`;
+  const panel = layout === 'below' ? `<rect x="-3" y="-3" width="154" height="105" fill="${c}"/>` : layout === 'plain' ? `<rect x="-3" y="-3" width="154" height="216" fill="${c}"/><circle cx="130" cy="20" r="44" fill="oklch(1 0 0 / .1)"/>` : `<rect x="-3" y="117" width="154" height="96" fill="${c}"/>`;
+  const front = photo + panel + text('head', 700, wh) + text('offer', 700, 'oklch(.88 .12 85)') + text('contact', 500, wh);
+  const back = `<rect x="-3" y="-3" width="154" height="216" fill="oklch(.985 .005 90)"/><rect x="-3" y="-3" width="154" height="45" fill="${c}"/><text x="10" y="28" font-size="12" font-weight="700" fill="${wh}">Linden Physio</text><g font-size="6" fill="oklch(.25 .02 230)"><text x="10" y="60" font-weight="700" font-size="7.5">We help with</text>${['Knees, hips and ankles', 'Backs and necks', 'Coming back after an operation', 'Training for your first race'].map((t, i) => `<text x="10" y="${72 + i * 10}">${t}</text>`).join('')}<text x="10" y="128" font-weight="700" font-size="7.5">Open</text><text x="10" y="140">Monday to Friday, 7 am to 7 pm</text><text x="10" y="150">Saturday, 8 am to 1 pm</text></g><g transform="translate(0 162)"><rect x="-3" y="0" width="154" height="54" fill="oklch(.92 .02 200)"/><path d="M-3 20 151 32M50-0 62 54M110 0 100 54" stroke="${wh}" stroke-width="5"/><circle cx="57" cy="24.500" r="5" fill="oklch(.58 .2 28)"/></g>`;
+  return `<svg class="fl ${cls}" viewBox="${view}" role="img" aria-label="${esc(label)}" font-family="${FACE}"><defs>${box}<filter id="${id}b" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.3"/></filter></defs>${shift ? `<rect width="148" height="210" fill="${wh}"/>` : ''}<g transform="translate(${shift} ${shift})"><g clip-path="url(#${id})"><rect x="-3" y="-3" width="154" height="216" fill="${wh}"/>${side === 'back' ? back : front}</g></g>${o.over || ''}</svg>`;
+}
+const CUT = '0 0 148 210';
+/* Prices for A5 flyers on 130 g paper; other choices multiply them */
+const QTY = [100, 250, 500, 1000, 2500, 5000], BASE = [39, 52, 68, 94, 168, 279];
+const priceOf = (q, k = 1, extra = 0) => Math.round(BASE[QTY.indexOf(q)] * k) + extra;
+const each = (p, q) => p / q >= 1 ? cash(Math.round(p / q * 100) / 100) : (p / q * 100).toFixed(p / q < .1 ? 1 : 0) + 'c';
+const num = n => n.toLocaleString('en-AU');
+/* The flyer as parts people can press */
+const PART = { photo: ['Photo', 0, 0, 148, 116], head: ['Headline', 6, 123, 136, 40], offer: ['Offer', 6, 172, 130, 15], contact: ['Phone and address', 6, 191, 130, 13] };
+const parts = (marks, side) => side === 'back' ? '' : Object.entries(PART).map(([k, [n, x, y, w, h]]) => `<button type="button" class="part${marks[k] ? ' has' : ''}" data-part="${k}" aria-label="${n}${marks[k] ? ', ' + marks[k][1] : ''}" style="left:${x / 1.48}%;top:${y / 2.1}%;width:${w / 1.48}%;height:${h / 2.1}%">${marks[k] ? `<span>${marks[k][0]}</span>` : ''}</button>`).join('');
+const LAY = { top: 'Photo on top', below: 'Photo below', plain: 'No photo' }, NAME = { head: 'The headline', offer: 'The offer', contact: 'The phone number' };
+let d, past = [], next = [], on = '', drag = null, lastType = '';
+const start = () => ({ layout: 'top', colour: 'teal', sky: 'dawn', words: { ...WORDS }, at: {} });
+const pos = k => d.at[k] || place(d.layout)[k];
+const boxOf = k => { const [x, y, z] = pos(k), ls = wrap(d.words[k], z, 148 - 8 - x), w = Math.max(...ls.map(l => wide(l, z))); return { x, y: y - z * .8, w: Math.max(12, w), h: z * (1.02 + (ls.length - 1) * 1.12), n: ls.length }; };
+const out = k => { if (!d.words[k].trim()) return false; const b = boxOf(k); return b.x < 3 || b.y < 3 || b.x + b.w > 145 || b.y + b.h > 207; };
+const clash = () => { const ks = ['head', 'offer', 'contact'].filter(k => d.words[k].trim()); for (let i = 0; i < ks.length; i++) for (let j = i + 1; j < ks.length; j++) { const a = boxOf(ks[i]), b = boxOf(ks[j]); if (a.x < b.x + b.w && b.x < a.x + a.w && a.y + a.h > b.y + 1 && b.y + b.h > a.y + 1) return [ks[i], ks[j]]; } return null; };
+const save = tag => { if (tag && tag === lastType) return; lastType = tag || ''; past.push(JSON.stringify(d)); if (past.length > 60) past.shift(); next = []; };
+function draw() { const bad = ['head', 'offer', 'contact'].filter(out), c = clash(), over = ['head', 'offer', 'contact'].filter(k => d.words[k].trim()).map(k => { const b = boxOf(k); return `<rect class="hit ${on === k ? 'on' : ''} ${bad.includes(k) ? 'bad' : ''}" data-k="${k}" tabindex="0" role="button" aria-label="${NAME[k]}. Arrow keys move it" x="${b.x - 2}" y="${b.y - 1.5}" width="${b.w + 4}" height="${b.h + 3}" rx="1"/>`; }).join('') + (bad.length || drag ? '<rect x="3" y="3" width="142" height="204" fill="none" stroke="oklch(1 0 0)" stroke-width=".9" stroke-dasharray="3 2" pointer-events="none"/>' : '');
+  const f = document.activeElement?.dataset?.k; $('pic').innerHTML = flyer({ ...d, view: CUT, over, label: 'Your flyer' }).replace('role="img"', 'role="group"'); if (f) $('pic').querySelector(`[data-k=${f}]`)?.focus({ preventScroll: true });
+  const msg = bad.length ? [`${NAME[bad[0]]} is too close to the edge and may be cut off`, 'Move it in'] : c ? [`${NAME[c[0]]} and ${NAME[c[1]].toLowerCase()} overlap`, 'Move them apart'] : null, html = msg ? `<span>${ui.icon('alert', 'sm')}${msg[0]}</span><button class="ui-btn ui-btn--sm" type="button" id="fix">${msg[1]}</button>` : `<span>${ui.icon('check', 'sm')}Ready to print. Drag the words to move them.</span>`; if ($('stat').dataset.m !== html) { $('stat').dataset.m = html; $('stat').innerHTML = html; }
+  $('undo').disabled = !past.length; $('redo').disabled = !next.length; }
+function panel() { document.querySelectorAll('[data-w]').forEach(i => { if (i.value !== d.words[i.dataset.w]) i.value = d.words[i.dataset.w]; }); $('sky').value = d.sky; $('sky').disabled = d.layout === 'plain';
+  $('lay').innerHTML = Object.entries(LAY).map(([k, n]) => `<label><input type="radio" name="lay" value="${k}" ${d.layout === k ? 'checked' : ''} aria-label="${n}">${flyer({ ...d, at: {}, layout: k, view: CUT }).replace('role="img"', 'aria-hidden="true"')}<span class="ui-small">${n}</span></label>`).join('');
+  $('sw').innerHTML = Object.entries(COL).map(([k, [n, c]]) => `<label style="background:${c}"><input type="radio" name="col" value="${k}" ${d.colour === k ? 'checked' : ''} aria-label="${n}"></label>`).join(''); }
+$('sky').innerHTML = Object.entries(SKY).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join('');
+const redo = f => { const a = document.activeElement?.name, v = document.activeElement?.value; f(); panel(); draw(); if (a) document.querySelector(`[name=${a}][value="${v}"]`)?.focus(); };
+document.addEventListener('change', e => { const t = e.target; if (t.name === 'lay') redo(() => { save(); d.layout = t.value; d.at = {}; }); if (t.name === 'col') redo(() => { save(); d.colour = t.value; }); if (t.id === 'sky') redo(() => { save(); d.sky = t.value; }); });
+document.addEventListener('input', e => { const k = e.target.dataset.w; if (k) { save('w' + k); d.words[k] = e.target.value; draw(); } }); document.addEventListener('focusout', e => { if (e.target.dataset?.w) { lastType = ''; panel(); } });
+const move = (k, x, y) => { const z = pos(k)[2]; d.at[k] = [Math.max(-4, Math.min(120, x)), Math.max(4, Math.min(212, y)), z]; };
+$('pic').addEventListener('pointerdown', e => { const h = e.target.closest('.hit'); if (!h) { if (on) { on = ''; draw(); } return; } e.preventDefault(); const svg = h.ownerSVGElement, s = svg.getBoundingClientRect().width / 148, k = h.dataset.k, [x, y] = pos(k); on = k; save(); drag = { k, s, x, y, px: e.clientX, py: e.clientY, moved: false }; draw(); });
+addEventListener('pointermove', e => { if (!drag) return; const dx = (e.clientX - drag.px) / drag.s, dy = (e.clientY - drag.py) / drag.s; if (!drag.moved && Math.hypot(dx, dy) < 1) return; drag.moved = true; let x = drag.x + dx; const y = drag.y + dy; if (Math.abs(x - 10) < 1.5) x = 10; move(drag.k, x, y); draw(); });
+const end = () => { if (!drag) return; if (!drag.moved) { past.pop(); const i = $('w-' + drag.k); drag = null; draw(); if (innerWidth > 860) { i.focus({ preventScroll: true }); i.select(); } return; } drag = null; draw(); }; addEventListener('pointerup', end); addEventListener('pointercancel', end);
+$('pic').addEventListener('keydown', e => { const k = e.target.dataset?.k, m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!k) return; if (m) { e.preventDefault(); save('m' + k); const [x, y] = pos(k), n = e.shiftKey ? 5 : 1; on = k; move(k, x + m[0] * n, y + m[1] * n); draw(); } if (e.key === 'Enter') { e.preventDefault(); $('w-' + k).focus(); } });
+$('stat').onclick = e => { if (e.target.closest('#fix')) { save(); const bad = ['head', 'offer', 'contact'].filter(out); if (bad.length) bad.forEach(k => { const [x, y, z] = pos(k), b = boxOf(k); let nx = x, ny = y; if (b.x < 3) nx = 10; if (b.x + b.w > 145) nx = Math.max(10, x - (b.x + b.w - 138)); if (b.y < 3) ny = 10 + z * .8; if (b.y + b.h > 207) ny = y - (b.y + b.h - 201); d.at[k] = [nx, ny, z]; if (out(k)) d.at[k] = [10, ny, z * 130 / Math.max(130, boxOf(k).w)]; }); else { d.at = {}; const c = clash(); if (c) d.at[c[0]] = [pos(c[0])[0], pos(c[0])[1], pos(c[0])[2] * .72]; } draw(); $('undo').focus(); } };
+$('undo').onclick = () => { if (!past.length) return; next.push(JSON.stringify(d)); d = JSON.parse(past.pop()); lastType = ''; panel(); draw(); }; $('redo').onclick = () => { if (!next.length) return; past.push(JSON.stringify(d)); d = JSON.parse(next.pop()); lastType = ''; panel(); draw(); };
+$('buy').onclick = () => { const f = $('fix'); if (f) { ui.toast('Fix the warning under the flyer first', { kind: 'warn' }); f.focus(); return; } ui.toast('Flyer saved and added to the basket', { kind: 'good' }); };
+document.addEventListener('ui:state', () => { d = start(); past = []; next = []; on = ''; if (ui.state === 'too-close-to-the-edge') { d.at.contact = [10, 208, 5.1]; on = 'contact'; } if (ui.state === 'long-headline') d.words.head = 'Back to running, cycling and swimming without the pain'; if (ui.state === 'no-photo') { d.layout = 'plain'; d.colour = 'blue'; } panel(); draw(); });
+</script>
+</body>
+</html>

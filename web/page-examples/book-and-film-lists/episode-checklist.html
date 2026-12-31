@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode checklist by season</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ui-page { padding-bottom: 96px; }
+.cover { --k: var(--c1); position: relative; display: block; flex: none; width: var(--w, 56px); aspect-ratio: 2 / 3; overflow: hidden; container-type: inline-size; border-radius: 2px var(--r-sm) var(--r-sm) 2px; text-align: left; }
+.cover.tint { background: color-mix(in oklab, var(--k) 22%, var(--surface)); color: var(--text); --ink: var(--k); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--k) 35%, var(--surface)); }
+.cover.deep { background: color-mix(in oklab, var(--k) 55%, var(--strong)); color: var(--on-strong); --ink: color-mix(in oklab, var(--k) 55%, var(--on-strong)); }
+.cover svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink); }
+.cover b { position: relative; display: block; padding: 11cqw 9cqw 0; font-size: max(11px, 11.5cqw); line-height: 1.18; font-weight: 600; overflow-wrap: break-word; }
+.stars { position: relative; display: inline-block; flex: none; width: calc(var(--s, 16px) * 5); height: var(--s, 16px); vertical-align: -3px; }
+.stars svg { position: absolute; inset: 0 auto 0 0; height: 100%; width: calc(var(--s, 16px) * 5); fill: var(--border); } .stars i { position: absolute; inset: 0 auto 0 0; overflow: hidden; } .stars i svg { fill: var(--text); }
+.rate { position: relative; display: inline-flex; --s: 32px; border-radius: var(--r-sm); } .rate:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
+.rate input { position: absolute; top: -6px; left: -8px; width: 160px; height: 44px; margin: 0; opacity: 0; cursor: pointer; appearance: none; } .rate input::-webkit-slider-thumb { appearance: none; width: 1px; height: 44px; } .rate input::-moz-range-thumb { width: 1px; height: 44px; border: 0; }
+.head { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: var(--sp-6); align-items: center; } .head h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-3); }
+.next { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: 600; } .next + p { margin: 4px 0 0; }
+.season { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+.shead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; } .shead > button { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 0 var(--sp-4); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; outline-offset: -3px; } .shead > button:hover { background: var(--wash-1); }
+.shead b { font-size: var(--fs-16); } .shead svg { transition: transform var(--dur-1); } .shead [aria-expanded="true"] svg { transform: rotate(90deg); } .shead .ui-btn { margin-right: var(--sp-3); }
+.eps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .eps li + li { border-top: 1px solid var(--line); }
+.ep { display: grid; grid-template-columns: auto 28px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 52px; padding: var(--sp-2) var(--sp-4); } label.ep { cursor: pointer; } label.ep:hover { background: var(--wash-1); }
+.ep.on .t { color: var(--text-muted); } .ep .n { text-align: right; } .hole { width: 20px; text-align: center; color: var(--text-muted); }
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--wash-accent); } .ask b { flex: 1 1 200px; }
+@media (max-width: 640px) { .head { grid-template-columns: 88px minmax(0, 1fr); gap: var(--sp-4); } .nextbox { grid-column: 1 / -1; } .nextbox .ui-btn { width: 100%; } .ep { gap: var(--sp-2); grid-template-columns: auto 22px minmax(0, 1fr) auto; } .shead .ui-btn { margin-right: var(--sp-2); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="head"><span id="pic"></span><div class="ui-stack"><div class="top"><div><h1>Harbour Street</h1><p class="ui-muted" style="margin:4px 0 0" id="sum" aria-live="polite"></p></div><button class="ui-btn ui-btn--icon" data-ui-menu="whole" data-ui-align="end" aria-label="Whole show"><i data-ui-icon="more"></i></button></div><progress class="ui-progress ui-progress--thick" id="bar" aria-label="Episodes watched"></progress></div>
+  <section class="nextbox ui-spread" id="next" style="grid-column:1/-1" aria-label="Next episode"></section></header>
+  <div class="ui-stack" id="seasons"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="whole" popover><div class="ui-menu__label">Whole show</div><button class="ui-menu__item" id="allon"><i data-ui-icon="check"></i><span>Mark all as watched</span></button><button class="ui-menu__item" id="alloff"><i data-ui-icon="undo"></i><span>Mark all as not watched</span></button></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = t => ui.escape(String(t));
+/* Covers are drawn: a colour, a light or deep ground, and one of ten motifs. */
+const MOTIF = [
+  '<circle cx="68" cy="84" r="13"/><path d="M0 122c20-14 34 2 52-8s34-14 48-2v38H0Z" opacity=".75"/><path d="M0 136c26-10 44 6 100-6v20H0Z"/>',
+  '<path d="M50 150a44 44 0 0 1 0-88 44 44 0 0 1 0 88Zm0-12a32 32 0 1 0 0-64 32 32 0 0 0 0 64Zm0-14a18 18 0 1 1 0-36 18 18 0 0 1 0 36Z" fill-rule="evenodd"/>',
+  '<path d="M8 150V96h22v54Zm26 0V78h26v72Zm30 0v-42h28v42Z"/><path d="M41 88h5v8h-5Zm9 0h5v8h-5Zm-9 16h5v8h-5Zm9 0h5v8h-5Z" fill="var(--g)"/>',
+  '<path d="M0 88q12-10 25 0t25 0 25 0 25 0v8q-12 10-25 0t-25 0-25 0-25 0Zm0 22q12-10 25 0t25 0 25 0 25 0v8q-12 10-25 0t-25 0-25 0-25 0Zm0 22q12-10 25 0t25 0 25 0 25 0v18H0Z"/>',
+  '<path d="M50 144C14 130 16 88 50 66c34 22 36 64 0 78Z"/><path d="M50 80v64M50 104l14-10M50 104l-14-10M50 122l16-11M50 122l-16-11" stroke="var(--g)" stroke-width="2.5" fill="none"/>',
+  '<path d="M46 74h8l34 76H66L50 96 34 150H12Z"/><path d="M36 112h28v4H36Zm-6 16h40v5H30Z" fill="var(--g)"/>',
+  '<path d="M22 72h56v64H22Z"/><path d="M27 77h21v25H27Zm25 0h21v25H52Zm-25 29h21v25H27Zm25 0h21v25H52Z" fill="var(--g)"/><path d="M16 136h68v6H16Z"/>',
+  '<circle cx="24" cy="82" r="3"/><circle cx="60" cy="74" r="4"/><circle cx="82" cy="96" r="3"/><circle cx="38" cy="106" r="5"/><circle cx="66" cy="118" r="3"/><circle cx="20" cy="130" r="3"/><circle cx="84" cy="134" r="5"/><path d="m24 82 36-8 22 22-16 22-28-12Z" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  '<path d="M50 68v50L24 118ZM54 78l22 40H54Z"/><path d="M14 124h72l-12 16H26Z"/>',
+  '<path d="M0 72 100 104v16L0 88Zm0 28 100 32v16L0 116Z"/><circle cx="76" cy="78" r="9"/>'];
+const cover = (b, w = '56px', title = false) => `<span class="cover ${b.d ? 'deep' : 'tint'}" style="--w:${w};--k:var(--c${b.k})" aria-hidden="true"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMax slice" fill="currentColor" style="--g:${b.d ? 'color-mix(in oklab, var(--k) 55%, var(--strong))' : 'color-mix(in oklab, var(--k) 22%, var(--surface))'}">${MOTIF[b.m]}</svg>${title ? `<b>${esc(b.t)}</b>` : ''}</span>`;
+/* Stars: shown in halves, given with a slider that lies over them, so keys and touch work. */
+const FIVE = `<svg viewBox="0 0 100 20" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<path transform="translate(${i * 20})" d="m10 1.8 2.5 5.3 5.8.8-4.2 4 1 5.8-5.1-2.8-5.1 2.8 1-5.8-4.2-4 5.8-.8Z"/>`).join('')}</svg>`;
+const starWords = r => r ? `${r} of 5 stars` : 'No rating';
+const stars = r => `<span class="stars" role="img" aria-label="${starWords(r)}">${FIVE}<i style="width:${r * 20}%">${FIVE}</i></span>`;
+const rate = (r, id, label = 'Your rating') => `<span class="ui-row"><span class="rate">${stars(r)}<input type="range" id="${id}" min="0" max="10" value="${r * 2}" aria-label="${label}" aria-valuetext="${starWords(r)}"></span><span class="ui-small ui-muted ui-num" data-says>${r || ''}</span></span>`;
+document.addEventListener('input', e => { const box = e.target.closest?.('.rate'); if (!box) return; const r = e.target.value / 2; $('.stars i', box).style.width = r * 20 + '%'; e.target.setAttribute('aria-valuetext', starWords(r)); box.nextElementSibling.textContent = r || ''; });
+const DAY = 864e5, dayText = iso => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; }, TODAY = ui.date.iso(ui.date.today());
+/* The combobox empties what was typed but not picked. A title typed by hand is kept instead. */
+const keepTyped = input => { let t = ''; input.addEventListener('input', () => { t = input.value; }); input.addEventListener('blur', () => setTimeout(() => { const box = input.closest('[data-ui-combo]'); if (!box.uiValue && t.trim() && !input.value) input.value = t; })); return () => { t = ''; }; };
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const T = [['The First Ferry', 'Number Nineteen', 'A Room with a Lock', 'Low Season', 'What the Baker Saw', 'Sunday Trading', 'The Man from the Council', 'High Water'], ['Back on the Quay', 'Short Notice', 'The Other Sister', 'Lights Out on Pier Two', 'The Long Way Round', 'Second Post', 'Everybody Who Was at the Wedding and One Who Was Not', 'Slack Tide'], ['New Tenants', 'The Offer', 'Fog', 'A Fair Price', 'Closing Time', 'The Last Ferry']];
+const FROM = ['2024-10-07', '2025-10-06', '2026-12-14'];
+const show = T.map((l, s) => l.map((t, i) => ({ s, i, t, min: 44 + (t.length * 7) % 15, on: ui.date.iso(ui.date.addDays(ui.date.fromIso(FROM[s]), i * 7)), seen: '' })));
+const all = show.flat(), aired = e => e.on <= TODAY, open = new Set(); let ask = null;
+const code = e => `S${e.s + 1} E${e.i + 1}`, next = () => all.find(e => aired(e) && !e.seen);
+const before = e => { const at = all.indexOf(e); return all.slice(0, at).filter(x => !x.seen); };
+$('#pic').innerHTML = cover({ t: 'Harbour Street', k: 1, d: 1, m: 2 }, innerWidth < 640 ? '88px' : '132px');
+function row(e) {
+  if (!aired(e)) return `<li><div class="ep"><span class="hole"><i data-ui-icon="clock sm"></i></span><span class="n ui-num ui-muted">${e.i + 1}</span><span class="ui-muted">${e.t}</span><span class="ui-small ui-muted">On ${dayText(e.on)}</span></div></li>`;
+  const q = ask?.e === e ? `<div class="ask" role="group" aria-label="Earlier episodes"><b>Also mark the ${ask.n === 1 ? 'one' : ask.n} before it?</b><button class="ui-btn ui-btn--sm" id="askyes">Yes, mark ${ask.n === 1 ? 'it' : `all ${ask.n}`}</button><button class="ui-btn ui-btn--sm ui-btn--ghost" id="askno">Only this one</button></div>` : '';
+  return `<li><label class="ep ${e.seen ? 'on' : ''}"><input class="ui-check ui-check--lg" type="checkbox" data-e="${all.indexOf(e)}" ${e.seen ? 'checked' : ''} aria-label="${code(e)}, ${e.t}"><span class="n ui-num ui-muted">${e.i + 1}</span><span class="t">${e.t}</span><span class="ui-small ui-muted ui-num">${e.seen ? (e.seen === 'x' ? 'Watched' : dayText(e.seen)) : e.min + ' min'}</span></label>${q}</li>`;
+}
+function draw() {
+  const a = all.filter(aired), done = a.filter(e => e.seen).length, n = next(), soon = all.find(e => !aired(e));
+  $('#sum').textContent = `${done} of ${a.length} watched`; $('#bar').max = a.length; $('#bar').value = done; $('#allon').hidden = done === a.length; $('#alloff').hidden = !done;
+  $('#next').innerHTML = n ? `<div><p class="next">${done ? 'Next' : 'Start with'}: ${n.t}</p><p class="ui-muted">Season ${n.s + 1}, episode ${n.i + 1}, ${n.min} min</p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="mark">Mark as watched</button>` : `<div><p class="next">You are up to date</p><p class="ui-muted">${soon ? `${soon.t} is on ${dayText(soon.on)}` : 'That was the last one'}</p></div>`;
+  $('#seasons').innerHTML = show.map((l, s) => { const can = l.filter(aired), on = can.filter(e => e.seen).length, o = open.has(s), full = on === can.length;
+    return `<section class="season"><div class="shead"><button aria-expanded="${o}" aria-controls="s${s}" data-s="${s}"><i data-ui-icon="chevron-right sm"></i><b>Season ${s + 1}</b><span class="ui-muted ui-num">${full && can.length ? 'All watched' : `${on} of ${can.length}`}</span></button><button class="ui-btn ui-btn--sm ${full ? 'ui-btn--ghost' : ''}" data-all="${s}" aria-label="${full ? 'Mark season ' + (s + 1) + ' as not watched' : 'Mark season ' + (s + 1) + ' as watched'}">${full ? 'Unmark' : 'Mark season'}</button></div><ul class="eps" id="s${s}" ${o ? '' : 'hidden'}>${l.map(row).join('')}</ul></section>`; }).join('');
+}
+const set = (list, v) => { const was = list.map(e => [e, e.seen]); list.forEach(e => { if (v ? !e.seen : true) e.seen = v; }); ask = null; draw(); return () => { was.forEach(([e, s]) => { e.seen = s; }); ask = null; draw(); }; };
+function one(e, v, focus) {
+  const gap = v ? before(e) : []; set([e], v); if (gap.length) { ask = { e, n: gap.length, gap }; open.add(e.s); draw(); ui.settle($('.ask')); }
+  $('.ask')?.scrollIntoView({ block: 'nearest' });
+  $(focus || `[data-e="${all.indexOf(e)}"]`)?.focus({ preventScroll: true });
+}
+$('#seasons').addEventListener('change', e => { if (e.target.dataset.e) one(all[e.target.dataset.e], e.target.checked ? TODAY : ''); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.s) { const s = +b.dataset.s; open.has(s) ? open.delete(s) : open.add(s); draw(); $(`[data-s="${s}"]`).focus(); }
+  if (b.dataset.all) { const s = +b.dataset.all, can = show[s].filter(aired), full = can.every(x => x.seen), back = set(can, full ? '' : 'x'); $(`[data-all="${s}"]`).focus(); ui.toast(`Season ${s + 1} marked as ${full ? 'not ' : ''}watched`, { action: 'Undo', ms: 10000, onAction: back }); }
+  if (b.id === 'mark') { const n = next(); one(n, TODAY, '#mark'); ui.settle($('#next')); ui.toast(`${code(n)} watched`, { action: 'Undo', onAction() { set([n], ''); } }); }
+  if (b.id === 'askyes') { const { e: ep, gap } = ask; set(gap, 'x'); $(`[data-e="${all.indexOf(ep)}"]`)?.focus(); ui.say(`${gap.length + 1} episodes marked as watched`); }
+  if (b.id === 'askno') { const ep = ask.e; ask = null; draw(); $(`[data-e="${all.indexOf(ep)}"]`)?.focus(); }
+  if (b.id === 'allon' || b.id === 'alloff') { const on = b.id === 'allon', list = all.filter(aired); ui.hide($('#whole')); const n = list.filter(x => on ? !x.seen : x.seen).length, back = set(list, on ? 'x' : ''); ui.toast(`${many(n, 'episode')} marked as ${on ? '' : 'not '}watched`, { action: 'Undo', ms: 10000, onAction: back }); }
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state, n = { 'not-started': 0, 'up-to-date': 19 }[s] ?? 12; open.clear(); ask = null;
+  all.forEach((e, i) => { e.seen = aired(e) && i < n ? (i < 8 ? 'x' : ui.date.iso(ui.date.addDays(ui.date.today(), (i - 13) * 3))) : ''; });
+  open.add(n === 0 ? 0 : n > 12 ? 2 : 1); draw(); if (s === 'earlier-ones') one(all[14], TODAY);
+});
+</script>
+</body>
+</html>

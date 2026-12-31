@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leak watch for your accounts and family</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 24px 56px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+  h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; text-wrap: balance; } h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .bad { color: var(--bad); }
+  @media (max-width: 640px) { .wrap { padding: 24px 16px 40px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+.wrap { max-width: 1040px; } .panes { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .list h2 { font-size: 13px; line-height: 20px; font-weight: 600; padding: 16px 8px 6px; } .list section:first-child h2 { padding-top: 0; }
+  .acc { width: 100%; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 52px; padding: 8px; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .acc:hover { background: var(--wash-1); } .acc[aria-pressed=true] { background: var(--wash-accent); } .acc > span:nth-child(2) { overflow-wrap: anywhere; }
+  .acc .ui-icon { color: var(--text-muted); } .add { margin: 16px 0 0 8px; }
+  .leak { padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; } .detail h2 { font-size: 20px; line-height: 28px; font-weight: 600; overflow-wrap: anywhere; } .detail > * + * { margin-top: 16px; } #back { display: none; }
+  @media (max-width: 860px) { .panes { grid-template-columns: minmax(0, 1fr); gap: 0; } .panes[data-show=list] .detail, .panes[data-show=detail] .list, .panes[data-show=detail] ~ * { display: none; } #back { display: inline-flex; margin-left: -8px; } .acc { min-height: 56px; } .acc[aria-pressed=true] { background: none; } .wrap:has([data-show=detail]) > header { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header id="hd"><h1 id="t"></h1><p class="lead">We look for these addresses in new leaks every day.</p></header>
+  <div class="panes" id="panes" data-show="list"><div class="list"><div id="list"></div><button class="ui-btn add" data-ui-dialog="new"><i data-ui-icon="plus"></i>Watch another address</button></div><section class="detail" id="detail" aria-live="polite" tabindex="-1"></section></div>
+</main>
+<dialog class="ui-dialog" id="new"><form method="dialog" id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Watch another address</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-choices" role="radiogroup" aria-label="Whose is it?"><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="me" checked><span>It is mine</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="other"><span class="ui-choice__text"><span>Somebody I look after</span><span class="ui-small ui-muted">They have to agree first</span></span></label></div>
+    <div class="ui-field" id="nf" hidden><label class="ui-label" for="nm">Their name</label><input class="ui-input" id="nm"></div>
+    <div class="ui-field"><label class="ui-label" for="em">Email address</label><input class="ui-input" id="em" type="email" placeholder="name@company.example"><p class="ui-error" id="ee" hidden></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go">Send a code</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id);
+const L = (co, date, what, act) => ({ co, date, what, act });
+let acc, sel;
+const DATA = () => [
+  { id: 1, who: 'You', a: 'nadia@farrow.example', leaks: [L('Parcelry', '3 Dec 2026', 'Password, home address', 'Change password'), L('Tablebook', '9 Nov 2026', 'Password, card number', 'Change password')] },
+  { id: 2, who: 'You', a: 'nadia.farrow.old@postbox.example', leaks: [] },
+  { id: 3, who: 'You', a: 'Phone ending in 418', icon: 'phone', leaks: [] },
+  { id: 4, who: 'Daniel, your partner', name: 'Daniel', a: 'daniel@farrow.example', leaks: [L('Northgate Gym', '14 Jun 2025', 'Password')] },
+  { id: 5, who: 'Mia, 12', name: 'Mia', child: 1, a: 'mia@farrow.example', leaks: [L('Pixel Pals', '20 Dec 2026', 'Password, birthday', 'Change password')] },
+  { id: 6, who: 'George, your father', name: 'George', a: 'george@haleswood.example', wait: 1, leaks: [] }];
+const openN = (x) => x.leaks.filter((l) => !l.done).length;
+function list() {
+  const n = acc.filter((x) => x.who === 'You' || x.child).reduce((s, x) => s + openN(x), 0);
+  $('t').textContent = n ? `${n} ${n === 1 ? 'leak needs' : 'leaks need'} you` : 'No leaks need you';
+  const groups = [...new Set(acc.map((x) => x.who))];
+  $('list').innerHTML = groups.map((g) => `<section><h2>${ui.escape(g)}</h2>${acc.filter((x) => x.who === g).map((x) => { const k = openN(x); return `<button class="acc" data-id="${x.id}" aria-pressed="${x.id === sel}">${ui.icon(x.icon || 'mail')}<span>${ui.escape(x.a)}</span>${x.wait ? '<span class="ui-small ui-muted">Asked</span>' : k ? `<span class="ui-badge ui-badge--bad">${k} ${k === 1 ? 'leak' : 'leaks'}</span>` : '<span class="ui-small ui-muted">No leaks</span>'}</button>`; }).join('')}</section>`).join('');
+}
+function detail() {
+  const x = acc.find((y) => y.id === sel), own = x.who === 'You' || x.child; let h = `<button class="ui-btn ui-btn--ghost" id="back">${ui.icon('arrow-left')}All addresses</button><h2>${ui.escape(x.a)}</h2>`;
+  if (x.wait) h += `<p>${x.who === 'You' ? 'Open the link we sent to this address. We start watching then.' : `We asked ${ui.escape(x.name)} on 27 December. We start watching when ${ui.escape(x.name)} says yes.`}</p><div class="ui-row ui-row--wrap"><button class="ui-btn" data-act="again">Ask again</button><button class="ui-btn ui-btn--ghost" data-act="drop">Take back</button></div>`;
+  else if (!x.leaks.length) h += `<p>Not in any leak we know of. Checked today.</p><button class="ui-btn ui-btn--ghost" data-act="drop">Stop watching</button>`;
+  else {
+    h += `<div>${x.leaks.map((l, i) => `<div class="leak"><span><b>${l.co}</b> <span class="ui-small ui-muted">${l.date}</span><br><span>${l.what} leaked</span></span>${own ? `<button class="ui-btn ${l.done ? 'ui-btn--done' : i === x.leaks.findIndex((q) => !q.done) ? 'ui-btn--primary' : ''}" data-l="${i}" aria-label="${l.done ? 'Changed' : l.gone ? 'I have changed it' : l.act}: ${l.co}">${l.done ? ui.icon('check') + 'Changed' : l.gone ? 'I have changed it' : l.act}</button>` : ''}</div>`).join('')}</div>`;
+    if (!own) h += `<p class="ui-muted">Only ${x.name} can change this password. You see that something leaked, never the data itself.</p><button class="ui-btn ui-btn--primary" data-act="remind" ${x.sent ? 'aria-disabled="true"' : ''}>${x.sent ? ui.icon('check') + 'Reminder sent' : `Remind ${x.name}`}</button>`;
+    if (x.child) h += `<p class="ui-muted">Mia is a child on your plan, so her leaks count as yours. Change it together with her.</p>`;
+  }
+  $('detail').innerHTML = h;
+}
+function pick(id, move) { sel = id; list(); detail(); $('panes').dataset.show = move ? 'detail' : 'list'; if (move) matchMedia('(max-width: 860px)').matches ? $('detail').focus() : $('list').querySelector(`[data-id="${id}"]`).focus(); }
+$('list').onclick = (e) => { const b = e.target.closest('[data-id]'); if (b) pick(+b.dataset.id, true); };
+$('detail').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return; const x = acc.find((y) => y.id === sel);
+  if (b.id === 'back') { $('panes').dataset.show = 'list'; $('list').querySelector(`[data-id="${sel}"]`).focus(); return; }
+  if (b.dataset.l != null) { const l = x.leaks[+b.dataset.l]; const go = !l.done && !l.gone; if (go) l.gone = true; else { l.done = !l.done; l.gone = false; } if (go) ui.toast(`${l.co} opened in a new tab. Come back when it is changed.`, { replace: true }); list(); detail(); $('detail').querySelector(`[data-l="${b.dataset.l}"]`).focus(); ui.settle($('detail')); if (l.done) ui.toast(`${l.co}: marked as changed`, { replace: true, action: 'Undo', onAction() { l.done = false; list(); detail(); } }); }
+  if (b.dataset.act === 'remind' && !x.sent) { x.sent = true; detail(); $('detail').querySelector('[data-act]').focus(); ui.toast(`${x.name} gets an email about the ${x.leaks[0].co} leak`); }
+  if (b.dataset.act === 'again') ui.toast(`We asked ${x.name || 'you'} once more`);
+  if (b.dataset.act === 'drop') { const at = acc.indexOf(x); acc.splice(at, 1); pick(acc[0].id); $('list').querySelector('.acc').focus(); ui.toast(`${x.a} is no longer watched`, { action: 'Undo', onAction() { acc.splice(at, 0, x); pick(x.id); } }); }
+};
+const other = () => document.querySelector('[name=w]:checked').value === 'other';
+$('f').addEventListener('change', (e) => { if (e.target.name === 'w') { $('nf').hidden = !other(); $('go').textContent = other() ? 'Ask them' : 'Send a code'; } });
+$('f').addEventListener('submit', (e) => { e.preventDefault(); const v = $('em').value.trim(), er = $('ee'), bad = !/^\S+@\S+\.\S+$/.test(v) ? 'Write the whole address, such as name@company.example' : acc.some((x) => x.a === v) ? 'We already watch this address' : '';
+  er.hidden = !bad; er.textContent = bad; $('em').setAttribute('aria-invalid', !!bad); if (bad) return $('em').focus();
+  const nm = $('nm').value.trim() || v.split('@')[0], x = { id: Date.now(), who: other() ? nm : 'You', name: other() ? nm : '', a: v, wait: 1, leaks: [] };
+  acc.push(x); ui.close('new'); $('f').reset(); $('nf').hidden = true; $('go').textContent = 'Send a code'; pick(x.id, true); ui.toast(x.name ? `${x.name} gets an email and can say yes or no` : `We sent a link to ${v}`); });
+document.addEventListener('ui:state', () => { acc = DATA(); const s = ui.state; if (s === 'no-leaks') acc.forEach((x) => x.leaks = []); if (s === 'only-you') acc = acc.slice(0, 1); pick(s === 'family-member' ? 4 : s === 'waiting-for-yes' ? 6 : 1, s === 'family-member' || s === 'waiting-for-yes'); });
+</script>
+</body>
+</html>

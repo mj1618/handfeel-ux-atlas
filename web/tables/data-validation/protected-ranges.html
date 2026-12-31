@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protected ranges</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ui-page { padding-bottom: 88px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: var(--sp-6); align-items: start; }
+.panel { padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .panel h2 { margin: 0; font-size: var(--fs-16); }
+.sheet { background: var(--surface); } .sheet table { border-collapse: separate; border-spacing: 0; }
+.sheet th, .sheet td { border-right: 1px solid var(--line); white-space: nowrap; } .sheet :is(th, td):last-child { border-right: 0; } .sheet tbody th { font-weight: 400; text-align: left; }
+.sheet thead th { padding-block: 6px; vertical-align: bottom; }
+.sheet tbody :is(th, td) { position: relative; cursor: cell; user-select: none; -webkit-user-select: none; outline: 0; } .sheet td.wide { max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
+.sheet tbody .is-at { box-shadow: inset 0 0 0 2px var(--accent); }
+.sheet td.is-bad { background: color-mix(in oklab, var(--bad) 9%, var(--surface)); color: var(--bad); font-weight: var(--fw-medium); }
+.sheet td > input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 10px; border: 0; background: var(--surface); color: var(--text); font: inherit; box-shadow: inset 0 0 0 2px var(--accent); outline: 0; } .sheet td.is-num > input { text-align: right; } .sheet td > input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--bad); }
+.tell { max-width: 300px; padding: var(--sp-3) var(--sp-4); } .tell p { margin: 0; } .tell .ui-row { margin-top: var(--sp-3); }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
+@media (pointer: coarse), (max-width: 640px) { .sheet .ui-table--compact { --_row: 44px; } .sheet td > input { font-size: 16px; } }
+.sheet tbody th small { display: inline-block; min-width: 20px; color: var(--text-muted); } .sheet thead th small { display: block; color: var(--text-muted); font-weight: 400; }
+.sheet td.is-prot { background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in oklab, var(--text) 9%, transparent) 5px 6px); } .sheet td.is-shut { background: var(--surface-2); }
+.sheet tbody td.in-sel { background-color: var(--wash-accent); } .sheet td.is-lit { box-shadow: inset 0 0 0 1px var(--accent); }
+.prots { margin: 0 calc(-1 * var(--sp-3)); padding: 0; list-style: none; } .prots button { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; width: 100%; padding: var(--sp-3); border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .prots button:hover { background: var(--wash-1); }
+.as { display: flex; align-items: center; gap: var(--sp-2); } .as .ui-select { width: auto; }
+.people { padding-left: 28px; }
+@media (max-width: 860px) { .sheet { max-height: 300px; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Orders</h1></div><div class="ui-pagehead__actions"><label class="as"><span class="ui-small ui-muted">See it as</span><span class="ui-select"><select id="as"><option value="me">Me, the owner</option><option value="Malik Osei">Malik Osei</option><option value="Imogen Kerr">Imogen Kerr</option></select></span></label></div></header>
+  <div class="split"><div class="ui-tablewrap ui-tablewrap--scroll sheet"><table class="ui-table ui-table--compact ui-table--sticky" role="grid" aria-label="Orders" aria-multiselectable="true" id="t"></table></div><section class="panel" id="p" aria-label="Protected cells"></section></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = t => ui.escape(String(t ?? ''));
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const day = iso => { const d = ui.date.fromIso(iso); return d ? `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}` : String(iso ?? ''); };
+const o_ = (id, cust, status, qty, disc, by, price, carrier) => ({ id, cust, status, qty, disc, by, price, carrier });
+const ORDERS = [
+  o_('#4182', 'Margaux Oyelaran', 'New', 12, 0, '2026-12-30', 412.5, 'Northline'), o_('#4181', 'Bellbird Primary School', 'Packing', 640, 15, '2027-01-20', 4290, 'Northline'), o_('#4180', 'Okafor and Daughters', 'New', 24, 5, '2027-01-05', 1186, 'Swiftpost'),
+  o_('#4179', 'Harbour Bakery', 'Packing', 6, 0, '2026-12-29', 420, 'Pick-up'), o_('#4178', 'Theodora Papadimitriou-Whitlock', 'On hold', 2, 45, '2027-01-08', 96.4, 'Swiftpost'), o_('#4177', 'Lindqvist Interiors', 'New', 48, 10, '2027-01-12', 2310, 'Northline'),
+  o_('#4176', 'Pell Rowe Studio', 'Shipped', 30, 10, '2026-12-22', 1575, 'Northline'), o_('#4175', 'Ailsa McKinnon', 'Shipped', 1, 0, '2026-12-23', 318.4, 'Swiftpost'), o_('#4174', 'Corner House Cafe', 'Packing', 18, 5, '2027-01-04', 702, 'Pick-up'),
+  o_('#4173', 'Fairleigh Gardens', 'New', 80, 12, '2027-01-15', 3640, 'Northline'), o_('#4172', 'Rosa Marchetti', 'Shipped', 3, 0, '2026-12-19', 142, 'Pick-up'), o_('#4171', 'Merriford Libraries', 'On hold', 120, 20, '2027-02-02', 5480, 'Northline')
+];
+/* A small sheet. One cell is chosen; arrows move, typing or Enter edits, Escape gives the old value back. The demo decides what may go in. */
+function sheet(table, o) {
+  const s = { r: 0, c: 1, input: null }, rows = () => o.rows(), cols = o.cols, cell = (r, c) => table.tBodies[0]?.rows[r]?.cells[c];
+  const bubble = document.createElement('div'); bubble.className = 'ui-popover tell'; bubble.setAttribute('popover', 'manual'); bubble.setAttribute('role', 'alert'); document.body.append(bubble);
+  s.tell = (html, td) => { bubble.innerHTML = html; bubble.style.pointerEvents = /<button/.test(html) ? '' : 'none'; ui.show(bubble, td, { manual: true, side: innerWidth > 860 ? 'right' : undefined }); }; /* beside the cell, so the column stays readable */ s.hush = () => { if (bubble.matches(':popover-open')) ui.hide(bubble); };
+  const look = (td, r, c) => { const x = o.look(rows()[r], cols[c], r, c); td.className = [c ? '' : 'is-pin', cols[c].num ? 'is-num' : '', cols[c].wide ? 'wide' : '', x.cls || '', r === s.r && c === s.c ? 'is-at' : ''].join(' ').trim(); if (!s.input || s.input.parentElement !== td) td.innerHTML = x.html; td.tabIndex = r === s.r && c === s.c ? 0 : -1; td.toggleAttribute('aria-readonly', !!x.locked); if (x.locked) td.setAttribute('aria-readonly', 'true'); if (/is-bad/.test(x.cls || '')) td.setAttribute('aria-invalid', 'true'); else td.removeAttribute('aria-invalid'); };
+  s.head = () => { table.tHead.rows[0].innerHTML = cols.map((c, i) => `<th scope="col" class="${i ? '' : 'is-pin'} ${c.num ? 'is-num' : ''} ${o.headClass?.(c, i) || ''}">${o.head ? o.head(c, i) : c.name}</th>`).join(''); };
+  s.paint = () => { rows().forEach((_, r) => cols.forEach((_, c) => look(cell(r, c), r, c))); };
+  s.draw = () => { s.input = null; table.innerHTML = `<thead><tr></tr></thead><tbody>${rows().map(() => `<tr>${cols.map((_, c) => c ? '<td role="gridcell"></td>' : '<th scope="row"></th>').join('')}</tr>`).join('')}</tbody>`; s.head(); s.paint(); };
+  /* Brings a cell out from under the pinned first column and the edge */
+  s.reach = td => { const w = table.parentElement, pin = td.parentElement.cells[0].offsetWidth; if (!td.cellIndex) return; if (td.offsetLeft - pin < w.scrollLeft) w.scrollLeft = td.offsetLeft - pin; else if (td.offsetLeft + td.offsetWidth > w.scrollLeft + w.clientWidth) w.scrollLeft = td.offsetLeft + td.offsetWidth - w.clientWidth + 2; };
+  s.go = (r, c, focus = true) => { const was = cell(s.r, s.c), or = s.r, oc = s.c; s.r = Math.max(0, Math.min(rows().length - 1, r)); s.c = Math.max(0, Math.min(cols.length - 1, c)); if (was) look(was, or, oc); const td = cell(s.r, s.c); look(td, s.r, s.c); s.reach(td); if (focus) { td.focus({ preventScroll: true }); td.scrollIntoView({ block: 'nearest', inline: 'nearest' }); s.reach(td); } s.hush(); o.pick?.(rows()[s.r], cols[s.c], td); };
+  s.edit = (first) => {
+    const td = cell(s.r, s.c), row = rows()[s.r], col = cols[s.c]; if (s.input || (o.before && o.before(row, col, td, first) === false)) return; s.hush();
+    const i = document.createElement('input'), old = o.text(row, col); i.setAttribute('aria-label', `${col.name}, ${row.id}`); if (col.num) i.inputMode = 'decimal'; i.value = first ?? old; td.textContent = ''; td.append(i); s.input = i; i.focus(); if (first == null) i.select(); o.hint?.(row, col, td);
+    let over = false; const end = () => { over = true; s.input = null; s.hush(); s.paint(); };
+    const save = (r, c, force) => { const bad = i.value === old ? null : o.save(row, col, i.value.trim(), force); if (!bad) { end(); if (r != null) s.go(r, c); return true; } i.setAttribute('aria-invalid', 'true'); s.tell(`<p>${esc(bad.msg)}</p>${bad.soft ? '<div class="ui-row"><button class="ui-btn ui-btn--sm" data-force>Use it anyway</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-back>Put back</button></div>' : `<p class="ui-small ui-muted">Escape puts ${old === '' ? 'it back' : esc(old) + ' back'}</p>`}`, td); bubble.onpointerdown = e => e.preventDefault(); bubble.onclick = e => { if (e.target.closest('[data-force]')) save(s.r, s.c, true); if (e.target.closest('[data-back]')) { end(); s.go(s.r, s.c); } }; return false; };
+    i.addEventListener('input', () => { if (i.getAttribute('aria-invalid')) { i.removeAttribute('aria-invalid'); s.hush(); o.hint?.(row, col, td); } });
+    i.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); save(s.r + (e.shiftKey ? -1 : 1), s.c); } if (e.key === 'Tab') { e.preventDefault(); const n = s.step(e.shiftKey ? -1 : 1); save(...(n || [s.r, s.c])); } if (e.key === 'Escape') { e.preventDefault(); end(); s.go(s.r, s.c); } });
+    i.addEventListener('blur', e => { if (over || bubble.contains(e.relatedTarget)) return; const v = i.value; if (!save()) { end(); ui.toast(`${v || 'Empty'} was not accepted. ${old === '' ? 'The cell' : old} stays.`, { kind: 'bad' }); } });
+  };
+  s.step = d => { let r = s.r, c = s.c; for (;;) { c += d; if (c < 0 || c >= cols.length) { r += d; c = d > 0 ? 0 : cols.length - 1; } if (!rows()[r]) return null; if (!o.look(rows()[r], cols[c], r, c).locked) return [r, c]; } };
+  table.addEventListener('click', e => { const td = e.target.closest('tbody td, tbody th'); if (!td || s.input?.parentElement === td) return; const r = td.parentElement.rowIndex - 1, c = td.cellIndex, again = r === s.r && c === s.c && document.activeElement === td && s.armed; s.go(r, c); s.armed = true; if (again || o.one?.(cols[c]) || matchMedia('(pointer: coarse)').matches) s.edit(); });
+  table.addEventListener('dblclick', e => { if (e.target.closest('tbody td, tbody th')) s.edit(); });
+  table.addEventListener('keydown', e => {
+    if (s.input || !e.target.closest('tbody')) return; const m = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], Home: [0, -99], End: [0, 99], PageUp: [-6, 0], PageDown: [6, 0] }[e.key];
+    if (m) { e.preventDefault(); if (e.shiftKey && o.extend) o.extend(m); else s.go(s.r + m[0], s.c + m[1]); s.armed = true; }
+    else if (e.key === 'Tab') { const n = s.step(e.shiftKey ? -1 : 1); if (n) { e.preventDefault(); s.go(...n); } }
+    else if (e.key === 'Enter' || e.key === 'F2') { e.preventDefault(); s.edit(); } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); s.edit(''); } else if (e.key === 'Escape') s.hush();
+    else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); s.edit(e.key); }
+  });
+  $('.sheet')?.addEventListener('scroll', () => { if (!s.input) s.hush(); });
+  return s;
+}
+const C = { id: { id: 'id', name: 'Order' }, cust: { id: 'cust', name: 'Customer', wide: 1 }, status: { id: 'status', name: 'Status' }, qty: { id: 'qty', name: 'Quantity', num: 1 }, disc: { id: 'disc', name: 'Discount', num: 1 }, by: { id: 'by', name: 'Deliver by' }, price: { id: 'price', name: 'Price', num: 1 }, carrier: { id: 'carrier', name: 'Carrier' } };
+const show = (row, c) => { const v = row[c.id]; return v === '' || v == null ? '' : c.id === 'disc' ? `${v}%` : c.id === 'by' ? day(v) : c.id === 'price' || c.id === 'total' ? ui.money(v) : String(v); };
+/* Reads what was typed. undefined means it cannot be read as this kind. */
+const read = (id, t) => { if (t === '') return ''; if (id === 'qty') return /^-?[\d, ]+$/.test(t) ? +t.replace(/[, ]/g, '') : undefined; if (id === 'disc') return /^-?\d+([.]\d+)?\s*%?$/.test(t) ? parseFloat(t) : undefined; if (id === 'price') return /^-?\$?[\d,]+(\.\d+)?$/.test(t) ? +t.replace(/[$,]/g, '') : undefined; if (id === 'by') { let d = ui.date.parse(t); if (d && !/\d{4}|\d\/\d+\/\d/.test(t) && d < ui.date.addDays(ui.date.today(), -90)) d = ui.date.addMonths(d, 12); return d ? ui.date.iso(d) : undefined; } return t; };
+const PLAIN = { qty: 'Write a whole number, such as 12.', disc: 'Write a percentage, such as 10.', price: 'Write an amount, such as 420.50.', by: 'Write a date, such as 14 Jan 2027.' };
+const COLS = [C.id, C.cust, C.status, C.qty, C.disc, C.by, C.price], TEAM = [['Imogen Kerr', 'Finance'], ['Priya Raghunathan', 'Finance'], ['Malik Osei', 'Packing'], ['Rosa Marchetti', 'Orders']], L = i => String.fromCharCode(65 + i);
+let rows, prots, as, sel, form = null, lit = null, dragging = false;
+const norm = s => ({ r0: Math.min(s.r0, s.r1), r1: Math.max(s.r0, s.r1), c0: Math.min(s.c0, s.c1), c1: Math.max(s.c0, s.c1) });
+const inside = (s, r, c) => { const n = norm(s); return r >= n.r0 && r <= n.r1 && c >= n.c0 && c <= n.c1; };
+const addr = s => { const n = norm(s), a = L(n.c0) + (n.r0 + 2), b = L(n.c1) + (n.r1 + 2); return a === b ? a : `${a}:${b}`; };
+/* A1, A1:B4, a whole column C or C:D, or the name of a column */
+const parse = t => { t = t.trim(); const n = COLS.findIndex(c => c.name.toLowerCase() === t.toLowerCase()), H = rows.length - 1; if (n >= 0) return { r0: 0, r1: H, c0: n, c1: n }; const m = t.toUpperCase().replace(/\s/g, '').match(/^([A-Z])(\d*)(?::([A-Z])(\d*))?$/); if (!m) return null; const c0 = m[1].charCodeAt() - 65, c1 = m[3] ? m[3].charCodeAt() - 65 : c0, r0 = m[2] ? +m[2] - 2 : 0, r1 = m[4] ? +m[4] - 2 : m[3] || !m[2] ? H : r0; return [c0, c1].every(c => c < COLS.length) && [r0, r1].every(r => r >= 0 && r <= H) ? { r0, r1, c0, c1 } : null; };
+const over = (r, c) => prots.filter(p => inside(p.at, r, c)), may = p => as === 'me' || p.who === 'warn' || p.who === 'some' && p.people.includes(as);
+const g = sheet($('#t'), { cols: COLS, rows: () => rows, text: show,
+  head: (c, i) => `<small aria-hidden="true">${L(i)}</small>${c.name}`,
+  look: (r, c, ri, ci) => { const o = over(ri, ci), shut = o.some(p => !may(p)); return { locked: shut || !ci, cls: [o.length ? 'is-prot' : '', shut ? 'is-shut' : '', sel && inside(sel, ri, ci) && !(sel.r0 === sel.r1 && sel.c0 === sel.c1) ? 'in-sel' : '', lit && inside(lit, ri, ci) ? 'is-lit' : ''].join(' '), html: ci ? esc(show(r, c)) : `<small aria-hidden="true">${ri + 2}</small> ${esc(r.id)}` }; },
+  before: (r, c, td) => { if (c.id === 'id') return false; const p = over(rows.indexOf(r), COLS.indexOf(c)).find(x => !may(x)); if (p) { g.tell(`<p><b>${esc(p.name)} is protected</b></p><p class="ui-small ui-muted">${who(p)}</p>`, td); return false; } },
+  pick: (r, c) => { if (!dragging) { sel = { r0: g.r, r1: g.r, c0: Math.max(1, g.c), c1: Math.max(1, g.c) }; fresh(); } },
+  extend: m => { sel.r1 = Math.max(0, Math.min(rows.length - 1, sel.r1 + m[0])); sel.c1 = Math.max(1, Math.min(COLS.length - 1, sel.c1 + m[1])); fresh(); ui.say(addr(sel)); },
+  save: (r, c, t, force) => { const v = read(c.id, t); if (v === undefined) return { msg: PLAIN[c.id] }; const p = over(rows.indexOf(r), COLS.indexOf(c)).find(x => x.who === 'warn'); if (p && as !== 'me' && !force) return { msg: `${p.name} is protected. You can change it, but check first.`, soft: true }; r[c.id] = v; } });
+const who = p => p.who === 'me' ? 'Only the owner can change it' : p.who === 'warn' ? 'Everybody, after a warning' : p.people.length > 2 ? `${p.people[0]} and ${p.people.length - 1} more` : p.people.join(' and ');
+function fresh() { g.paint(); if (form) { if (document.activeElement !== $('#range')) { $('#range').value = addr(sel); form.at = { ...sel }; $('#rerr').hidden = true; if (!form.own) $('#nm').value = name(sel); } } else { const b = $('#new'); if (b) $('span', b).textContent = `Protect ${addr(sel)}`; } }
+const name = s => { const n = norm(s); return n.c0 === n.c1 ? COLS[n.c0].name : `${COLS[n.c0].name} to ${COLS[n.c1].name.toLowerCase()}`; };
+function panel() {
+  if (as !== 'me') { const n = prots.filter(p => !may(p)).length; $('#p').innerHTML = `<div class="ui-stack"><h2>What ${as.split(' ')[0]} sees</h2><p style="margin:0">${n ? `${n === 1 ? 'One part is' : `${n} parts are`} locked. The rest can be changed.` : 'Nothing is locked.'}</p><button class="ui-btn" id="backme">Back to the owner view</button></div>`; return; }
+  if (!form) { $('#p').innerHTML = `<div class="ui-stack"><h2>Protected cells</h2>${prots.length ? `<ul class="prots">${prots.map((p, i) => `<li><button data-i="${i}"><i data-ui-icon="lock"></i><span class="ui-two ui-two--wrap"><span>${esc(p.name)}</span><small>${esc(who(p))}</small></span><span class="ui-small ui-muted ui-num">${addr(p.at)}</span></button></li>`).join('')}</ul>` : '<p class="ui-muted" style="margin:0">Everybody can change everything. Select cells in the sheet, then protect them.</p>'}<button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="lock sm"></i><span>Protect ${addr(sel)}</span></button></div>`; return; }
+  const f = form, radio = (v, t) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="${v}" ${f.who === v ? 'checked' : ''}><span>${t}</span></label>`;
+  $('#p').innerHTML = `<form class="ui-stack" novalidate><h2>${f.i == null ? 'Protect cells' : 'Change protection'}</h2><div class="ui-field"><label class="ui-label" for="range">Cells</label><input class="ui-input" id="range" value="${addr(f.at)}" aria-describedby="rh" autocomplete="off"><p class="ui-help" id="rh">Select them in the sheet, or type G2:G13.</p><p class="ui-error" id="rerr" hidden>Write cells such as G2:G13, or the name of a column.</p></div><div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" value="${esc(f.name)}" maxlength="40"></div>
+    <fieldset class="ui-choices"><legend>Who may change them</legend>${radio('me', 'Only me')}${radio('some', 'Me and these people')}<div class="people ui-stack ui-stack--sm" id="people" ${f.who === 'some' ? '' : 'hidden'}>${TEAM.map(([n, t]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${n}" ${f.people.includes(n) ? 'checked' : ''}><span>${n} <span class="ui-small ui-muted">${t}</span></span></label>`).join('')}</div>${radio('warn', 'Everybody, after a warning')}</fieldset><p class="ui-error" id="perr" hidden>Tick at least one person, or choose Only me.</p>
+    <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary">${f.i == null ? 'Protect' : 'Save'}</button><button class="ui-btn" type="button" id="cancel">Cancel</button>${f.i == null ? '' : '<button class="ui-btn ui-btn--danger-quiet" type="button" id="off" style="margin-left:auto">Remove</button>'}</div></form>`;
+}
+const swap = (list, text) => { const was = prots; prots = list; form = null; lit = null; g.paint(); panel(); $('#new').focus(); ui.toast(text, { action: 'Undo', onAction() { prots = was; g.paint(); panel(); } }); };
+$('#p').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'new') { form = { i: null, at: { ...sel }, name: name(sel), who: 'some', people: ['Imogen Kerr'] }; lit = null; g.paint(); panel(); $('input[name=w]:checked').focus(); ui.settle($('#p')); } if (b.dataset.i) { const p = prots[b.dataset.i]; form = { ...structuredClone(p), i: +b.dataset.i, own: true }; sel = { ...p.at }; lit = p.at; g.paint(); panel(); $('#nm').focus(); } if (b.id === 'cancel') { form = null; lit = null; g.paint(); panel(); $('#new').focus(); } if (b.id === 'off') { const i = form.i; swap(prots.filter((_, j) => j !== i), `${form.name} is open to everybody`); } if (b.id === 'backme') { $('#as').value = 'me'; $('#as').onchange(); $('#as').focus(); } });
+$('#p').addEventListener('input', e => { if (e.target.id === 'nm') form.own = true; if (e.target.id === 'range') { const s = parse(e.target.value); $('#rerr').hidden = true; e.target.removeAttribute('aria-invalid'); if (s) { form.at = sel = s; if (!form.own) $('#nm').value = name(s); g.paint(); } } if (e.target.name === 'w') { form.who = e.target.value; $('#people').hidden = form.who !== 'some'; $('#perr').hidden = true; } });
+$('#p').addEventListener('mouseover', e => { if (form || as !== 'me') return; const b = e.target.closest('[data-i]'); lit = b ? prots[b.dataset.i].at : null; g.paint(); }); $('#p').addEventListener('mouseleave', () => { if (!form && lit) { lit = null; g.paint(); } });
+$('#p').addEventListener('submit', e => { e.preventDefault(); const s = parse($('#range').value); if (!s) { $('#rerr').hidden = false; $('#range').setAttribute('aria-invalid', 'true'); return $('#range').focus(); } const people = $$('#people :checked').map(x => x.value); if (form.who === 'some' && !people.length) { $('#perr').hidden = false; return $('#people input').focus(); } const p = { at: s, name: $('#nm').value.trim() || name(s), who: form.who, people }, l = [...prots]; form.i == null ? l.push(p) : l[form.i] = p; swap(l, `${p.name} protected`); });
+$('#as').onchange = () => { as = $('#as').value; form = null; lit = null; g.hush(); g.paint(); panel(); };
+/* Drag over cells with the mouse; on a phone the first press chooses one cell and the field takes the rest. */
+const at = e => { const td = e.target.closest?.('#t tbody td'); return td && [td.parentElement.rowIndex - 1, td.cellIndex]; };
+$('#t').addEventListener('mousedown', e => { const a = at(e); if (!a || g.input) return; if (e.shiftKey) { e.preventDefault(); sel.r1 = a[0]; sel.c1 = a[1]; dragging = true; fresh(); return; } dragging = [a[0], a[1]]; sel = { r0: a[0], r1: a[0], c0: a[1], c1: a[1] }; if (form && document.activeElement === $('#range')) $('#range').blur(); fresh(); });
+$('#t').addEventListener('mouseover', e => { const a = at(e); if (dragging && a && e.buttons) { sel.r1 = a[0]; sel.c1 = a[1]; fresh(); } }); addEventListener('mouseup', () => setTimeout(() => { dragging = false; }));
+$('#t').addEventListener('click', e => { const h = e.target.closest('thead th'); if (h && h.cellIndex) { sel = { r0: 0, r1: rows.length - 1, c0: h.cellIndex, c1: h.cellIndex }; if (document.activeElement === $('#range')) $('#range').blur(); fresh(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; rows = structuredClone(ORDERS); prots = s === 'nothing-protected' ? [] : [{ at: { r0: 0, r1: 11, c0: 6, c1: 6 }, name: 'Prices', who: 'some', people: ['Imogen Kerr', 'Priya Raghunathan'] }, { at: { r0: 6, r1: 7, c0: 1, c1: 5 }, name: 'Shipped orders', who: 'me', people: [] }]; as = s === 'as-malik' ? 'Malik Osei' : 'me'; $('#as').value = as; form = null; lit = null; sel = { r0: 0, r1: 11, c0: 4, c1: 4 }; g.r = 0; g.c = 4; if (s === 'protect-cells') form = { i: null, at: { ...sel }, name: 'Discount', who: 'some', people: ['Imogen Kerr'] }; g.draw(); panel(); g.reach($('#t').tBodies[0].rows[0].cells[4]); });
+</script>
+</body>
+</html>

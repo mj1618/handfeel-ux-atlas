@@ -81,3 +81,4 @@ The button is full width and 64 px high, under the thumb. The text above it stay
 - [Two-press confirm button](https://mj1618.github.io/handfeel-ux-atlas/index/types/buttons/press-again-to-confirm.md) in Buttons: The first press turns it red and asks. The second press does it.
 - [Add to cart, buy now and pay buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/cart-pay-buttons.md): Put a thing in the cart or pay for it, and be sure that it worked.
 - [Timed drop with countdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/drops-and-presales/timed-drop-with-countdown.md): A clock runs to the start. At zero the same button turns into Buy, without a reload.
+- Alternative to [Slide to bid](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/slide-to-bid.md) in Auction houses and live auctions: Slide the knob to the far end to bid. A plain touch does nothing.

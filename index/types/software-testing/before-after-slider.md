@@ -78,3 +78,4 @@ The same, over the full width. The handle is 44 px and stands in the middle of t
 - [Blink comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/blink-comparison.md): Before and after take turns in the same place. Whatever changed jumps.
 - [Side-by-side screenshot diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/side-by-side-diff.md): The page before and after next to each other, with a frame around what changed.
 - [Before and after comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/before-and-after.md) in Comparisons: One place at two moments; drag the divider or read the list of changes.
+- Alternative to [Overlay compare for drawings and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-comparison/overlay-compare.md) in Compare files and folders: Both pages on top of each other: what is only in the old one is red, only in the new one blue.

@@ -538,11 +538,11 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Case bar `case-bar` | component | 27 | built | `patient-records` | 1 of 1 | Name and key facts pinned above a record |
 | Checkout for services `checkout-for-services` | screen | 27 | built | `point-of-sale` | 1 of 1 | Services, goods, tip, pay |
 | Chronic condition diary `chronic-condition-diary` | screen | 27 | built | `home-health-readings` | 1 of 1 | Readings, food, pills by day |
-| Commission statement `commission-statement` | screen | 27 | mapped |  | 0 of 2 | By policy, split, clawback |
+| Commission statement `commission-statement` | screen | 27 | built | `insurance-agent-tools` | 2 of 2 | By policy, split, clawback |
 | Contract lifecycle board `contract-lifecycle-board` | screen | 27 | built | `contracts` | 1 of 1 | Draft, review, sign, active and renew |
 | Controlled document library `controlled-document-library` | screen | 27 | mapped |  | 0 of 0 | Current version, review date, copies |
 | Cost catalogue `cost-catalogue` | screen | 27 | built | `job-costing` | 1 of 1 | Items with units and current prices |
-| Crisis help screen `crisis-help-screen` | screen | 27 | mapped |  | 0 of 5 | Numbers and chat for danger right now |
+| Crisis help screen `crisis-help-screen` | screen | 27 | built | `crisis-help` | 6 of 6 | Numbers and chat for danger right now |
 | Customer equipment record `customer-equipment-record` | screen | 27 | built | `equipment-service-plans` | 1 of 1 | Models, age and service history at an address |
 | CV builder `cv-builder` | flow | 27 | built | `document-makers` | 1 of 2 | Sections, template and export |
 | Days since counter `days-since-counter` | component | 27 | built | `time-since-counters` | 3 of 3 | Time since a last event, with money or health gained |
@@ -592,30 +592,30 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Class list `class-roster` | screen | 26 | built | `student-records` | 1 of 4 | Who is in the class, with quick actions |
 | Client card `client-card` | screen | 26 | built | `customer-profiles` | 0 of 0 | Visits, likes, notes, photos |
 | Coach or mentor list `coach-or-mentor-list` | page | 26 | built | `staff-training` | 2 of 2 | People to learn from, by rate |
-| Consolidation workbench `consolidation-workbench` | screen | 26 | mapped |  | 0 of 2 | Combine companies, convert currency, remove internal sales |
-| Contract risk scan `contract-risk-scan` | flow | 26 | mapped |  | 0 of 0 | Mark hard terms in a contract |
+| Consolidation workbench `consolidation-workbench` | screen | 26 | built | `group-accounts` | 3 of 3 | Combine companies, convert currency, remove internal sales |
+| Contract risk scan `contract-risk-scan` | flow | 26 | built | `contract-checks` | 3 of 3 | Mark hard terms in a contract |
 | Contractor onboarding and invoices `contractor-onboarding-and-invoices` | screen | 26 | mapped |  | 0 of 0 | Papers, contract, hours and pay |
 | Customs clearance status and paperwork `customs-clearance-status-and-paperwork` | screen | 26 | built | `freight-shipping` | 1 of 1 | Which papers are missing, what is held and what it costs |
 | Deal room `deal-room` | screen | 26 | built | `client-portal-pages` | 1 of 1 | Shared page per deal with files, steps and people |
 | Debit note `debit-note` | page | 26 | built | `supplier-returns` | 2 of 2 | Claim back from a supplier |
 | Decision support card `decision-support-card` | component | 26 | mapped |  | 0 of 0 | Suggests screening or treatment due for this patient |
-| Departments and job titles `departments-and-job-titles` | page | 26 | mapped |  | 0 of 0 | Teams and positions |
+| Departments and job titles `departments-and-job-titles` | page | 26 | built | `salary-bands-and-raises` | 1 of 1 | Teams and positions |
 | Discharge planning checklist `discharge-planning-checklist` | section | 26 | built | `admission-and-discharge` | 2 of 2 | What must be done before the patient can leave |
 | Dispute and deduction case `dispute-and-deduction-case` | screen | 26 | built | `getting-paid` | 1 of 1 | Why a customer paid less, with proof and outcome |
 | Drawing viewer with pins `drawing-viewer-with-pins` | screen | 26 | built | `file-viewers` | 1 of 1 | Zoom a sheet, follow links to details, mark up |
 | Engagement letter signing `engagement-letter-signing` | flow | 26 | reviewed | `quotes` | 1 of 1 | Send terms, sign and pay deposit |
 | Engagement survey heat map `engagement-survey-heat-map` | screen | 26 | built | `form-responses` | 1 of 1 | Scores by team and question |
 | Exercise library `exercise-library` | screen | 26 | mapped |  | 0 of 3 | Movements to search by muscle and equipment |
-| Expiring stock list `expiring-stock-list` | screen | 26 | mapped |  | 0 of 0 | Stock running out of date |
+| Expiring stock list `expiring-stock-list` | screen | 26 | built | `expiring-and-blocked-stock` | 3 of 3 | Stock running out of date |
 | Fasting timer `fasting-timer` | screen | 26 | built | `time-since-counters` | 2 of 3 | Time fasted, stage of the body and end time |
 | Financial report pack `financial-report-pack` | page | 26 | built | `financial-reports` | 1 of 2 | Statements, notes and charts in one set to send each month |
 | Find a person in records `find-a-person-in-records` | flow | 26 | built | `patient-records` | 1 of 1 | Finds the right person by name, date or number |
 | Goal check-in `goal-check-in` | component | 26 | built | `goals-pages` | 1 of 1 | Update number, mood and note |
-| Guest profile `guest-profile` | screen | 26 | mapped |  | 0 of 0 | Stays, likes, flags |
-| Guest request `guest-request` | flow | 26 | mapped |  | 0 of 0 | Ask for towels, a taxi or a wake-up call |
+| Guest profile `guest-profile` | screen | 26 | built | `hotel-housekeeping-and-guests` | 1 of 1 | Stays, likes, flags |
+| Guest request `guest-request` | flow | 26 | built | `hotel-housekeeping-and-guests` | 2 of 2 | Ask for towels, a taxi or a wake-up call |
 | Health data import summary `health-data-import-summary` | flow | 26 | mapped |  | 0 of 3 | Bring outside records in and accept line by line |
 | Health plan finder `health-plan-finder` | flow | 26 | built | `health-plan-choice` | 2 of 2 | Compare health plans by doctor, drug and cost |
-| Hire bookings admin `hire-bookings-admin` | page | 26 | mapped |  | 0 of 0 | Who has what and until when |
+| Hire bookings admin `hire-bookings-admin` | page | 26 | built | `hire-shop-admin` | 3 of 3 | Who has what and until when |
 | Home monitoring dashboard `home-monitoring-dashboard` | screen | 26 | built | `home-health-readings` | 1 of 1 | Readings sent from home, sorted by risk |
 | Hospital and clinic list `hospital-and-clinic-list` | page | 26 | built | `store-finders` | 1 of 1 | Places with services |
 | Insurance claim tracker `insurance-claim-tracker` | screen | 26 | built | `claims-and-incidents` | 1 of 1 | Steps, person, next, money paid |
@@ -630,8 +630,8 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Manager PIN override `manager-pin-override` | component | 26 | built | `setting-changes` | 1 of 1 | A manager unlocks one action without signing in |
 | Meeting minutes with carry-over `meeting-minutes-with-carry-over` | screen | 26 | built | `meeting-notes` | 1 of 1 | Items stay open and numbered over meetings |
 | Member check-in `member-check-in` | flow | 26 | reviewed | `sign-in-on-kiosk` | 0 of 0 | Scan, photo, warning, welcome |
-| Money transfer tracker `money-transfer-tracker` | component | 26 | mapped |  | 0 of 2 | Steps a payment passes and when it lands |
-| Pay review grid `pay-review-grid` | screen | 26 | mapped |  | 0 of 2 | Raise by performance and place in band, in budget |
+| Money transfer tracker `money-transfer-tracker` | component | 26 | built | `international-transfers` | 2 of 2 | Steps a payment passes and when it lands |
+| Pay review grid `pay-review-grid` | screen | 26 | built | `salary-bands-and-raises` | 2 of 2 | Raise by performance and place in band, in budget |
 | Payee name check `payee-name-check` | component | 26 | built | `scheduled-payments` | 1 of 4 | Name matches account, close, or not |
 | Payment history `payment-history` | screen | 26 | reviewed | `transaction-history-pages` | 1 of 1 | What was paid and when |
 | Pillbox view `pillbox-view` | component | 26 | built | `patient-records` | 1 of 3 | Doses of the day in four parts of a box |
@@ -643,7 +643,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Retire a product `retire-product` | flow | 26 | built | `product-editors` | 1 of 3 | Stop selling: last order day, stock left, replacement and open orders |
 | RFP response library `rfp-response-library` | screen | 26 | built | `tenders` | 3 of 3 | Questions matched to old answers |
 | Room types and units setup `room-types-setup` | screen | 26 | built | `hotel-rates-and-rooms` | 2 of 2 | Types, beds, pictures and count |
-| Sale progress tracker `sale-progress-tracker` | screen | 26 | mapped |  | 0 of 0 | Steps from offer to keys with who holds it up |
+| Sale progress tracker `sale-progress-tracker` | screen | 26 | built | `selling-a-home` | 4 of 4 | Steps from offer to keys with who holds it up |
 | Service list item `service-list-item` | component | 26 | mapped |  | 0 of 0 | One service someone uses, with state and link |
 | Signing order `signing-order` | component | 26 | built | `signature-requests` | 0 of 0 | Who signs in what order |
 | Stock take handheld `stock-take-handheld` | screen | 26 | reviewed | `stock-control` | 1 of 1 | Scan, count, next, differences last |
@@ -653,18 +653,18 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Tender notice list `tender-notice-list` | screen | 26 | built | `tenders` | 3 of 3 | Notices, lots, due date, send bid |
 | Timed entry tickets `timed-entry-tickets` | screen | 26 | built | `ticket-pickers` | 0 of 0 | Day, slot, people |
 | Sign a wallet transaction `transaction-signing` | screen | 26 | built | `app-authorisation` | 1 of 4 | Show what an app asks before agreeing |
-| Transfer fee and rate breakdown `transfer-fee-and-rate-breakdown` | component | 26 | mapped |  | 0 of 2 | Shows fee, rate and arrival before sending abroad |
+| Transfer fee and rate breakdown `transfer-fee-and-rate-breakdown` | component | 26 | built | `international-transfers` | 2 of 2 | Shows fee, rate and arrival before sending abroad |
 | Move investments from another provider `transfer-investments-in` | flow | 26 | built | `start-investing` | 2 of 4 | Brings shares or a pension over from another firm: find it, choose all or part, follow it |
 | Unit availability board `unit-availability-board` | screen | 26 | built | `letting-a-home` | 3 of 3 | Vacant, notice, make-ready and let units |
 | Number plate manager `vehicle-list` | component | 26 | built | `parking-and-charging` | 1 of 1 | Saved vehicles and which is active |
-| Vehicle page `vehicle-page` | screen | 26 | mapped |  | 0 of 0 | Location, driver, faults, service, papers |
+| Vehicle page `vehicle-page` | screen | 26 | built | `fleet-vehicles` | 1 of 1 | Location, driver, faults, service, papers |
 | Vesting schedule `vesting-schedule` | component | 26 | built | `bank-overview-pages` | 1 of 3 | Shares earned to date and still to come |
 | Wallet of cards `wallet-of-cards` | component | 26 | reviewed | `wallet-card-stack` | 0 of 6 | Bank cards shown as a stack to choose from |
 | Workout summary `workout-summary` | screen | 26 | built | `workout-tracking` | 2 of 4 | Result of a session with map, splits and praise |
 | Buyer intent signal `buyer-intent-signal` | component | 25 | built | `target-accounts` | 2 of 2 | Topics a company reads now |
 | Channel mapping `channel-mapping` | screen | 25 | built | `hotel-rates-and-rooms` | 1 of 1 | Our rooms to their rooms |
 | Credit score page `credit-score-page` | screen | 25 | mapped |  | 0 of 7 | Accounts, late marks, fix error |
-| Emergency medical card `emergency-medical-card` | screen | 25 | mapped |  | 0 of 1 | Blood type, allergies and contacts from the lock screen |
+| Emergency medical card `emergency-medical-card` | screen | 25 | built | `crisis-help` | 1 of 1 | Blood type, allergies and contacts from the lock screen |
 | Growth chart `growth-chart` | component | 25 | built | `baby-trackers` | 1 of 3 | Child size against normal curves |
 | Heating schedule `heating-schedule` | component | 25 | mapped |  | 0 of 3 | Day blocks per room |
 | Medical image viewer `medical-image-viewer` | screen | 25 | built | `file-viewers` | 1 of 9 | Scroll slices, change contrast, zoom and measure |
@@ -695,22 +695,22 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Clinic timetable by doctor `clinic-timetable-by-doctor` | page | 24 | built | `timetables` | 1 of 1 | Which doctor is in when |
 | Clock in with PIN and photo `clock-in-with-pin-and-photo` | flow | 24 | reviewed | `time-tracking` | 1 of 1 | PIN, face, job |
 | Close the day `close-the-day` | component | 24 | mapped |  | 0 of 0 | Ends a log and shows a forecast |
-| Comparable sales report `comparable-sales-report` | screen | 24 | mapped |  | 0 of 2 | Similar sold homes adjusted line by line |
+| Comparable sales report `comparable-sales-report` | screen | 24 | built | `selling-a-home` | 2 of 2 | Similar sold homes adjusted line by line |
 | Contract amendment `contract-amendment` | flow | 24 | built | `contracts` | 1 of 4 | Change a signed contract by an added paper, and see what holds now |
-| Contract review against a playbook `contract-review-against-a-playbook` | screen | 24 | mapped |  | 0 of 0 | Terms found, risk and approved wording |
+| Contract review against a playbook `contract-review-against-a-playbook` | screen | 24 | built | `contract-checks` | 1 of 1 | Terms found, risk and approved wording |
 | Credit card bill `credit-card-bill` | section | 24 | mapped |  | 0 of 2 | New balance, smallest payment, last day to pay, and how long minimum payments would take |
 | Credit hold release `credit-hold-release` | screen | 24 | built | `customer-credit` | 1 of 1 | Orders stopped by credit limit, release or refuse |
 | Customer visit check-in `customer-visit-check-in` | flow | 24 | mapped |  | 0 of 0 | Arrive, tasks, photo, order, leave |
 | Dental treatment plan `dental-treatment-plan` | screen | 24 | built | `medical-billing` | 1 of 2 | Procedures by visit with fee, insurance part and patient part |
 | Employee tax form for pay `employee-tax-withholding-form` | flow | 24 | mapped |  | 0 of 3 | A worker says family, other jobs and extra sums, so the right tax is held back |
 | Energy rating label and certificate `energy-rating-label-and-certificate` | component | 24 | mapped |  | 0 of 0 | Energy grade of a home or device |
-| Fuel log `fuel-log` | screen | 24 | mapped |  | 0 of 2 | Fills, price and odd ones flagged |
+| Fuel log `fuel-log` | screen | 24 | built | `fleet-vehicles` | 3 of 3 | Fills, price and odd ones flagged |
 | Habit page `habit-page` | screen | 24 | built | `time-since-counters` | 1 of 1 | One habit: run of days, share done and calendar |
-| Hire items admin `hire-items-admin` | page | 24 | mapped |  | 0 of 0 | Things to hire and their state |
+| Hire items admin `hire-items-admin` | page | 24 | built | `hire-shop-admin` | 3 of 3 | Things to hire and their state |
 | Home care visit `home-care-visit` | screen | 24 | mapped |  | 0 of 0 | Tasks, clock in by place, notes, sign |
 | Home inspection report `home-inspection-report` | screen | 24 | built | `inspections` | 1 of 1 | Defects by area with photo and how serious |
-| Housekeeping board `housekeeping-board` | screen | 24 | mapped |  | 0 of 5 | Dirty, clean, checked, out of order |
-| Insurance agent home `insurance-agent-home` | page | 24 | mapped |  | 0 of 2 | First page of an insurance agent: clients, policies and work that need attention |
+| Housekeeping board `housekeeping-board` | screen | 24 | built | `hotel-housekeeping-and-guests` | 4 of 5 | Dirty, clean, checked, out of order |
+| Insurance agent home `insurance-agent-home` | page | 24 | built | `insurance-agent-tools` | 2 of 2 | First page of an insurance agent: clients, policies and work that need attention |
 | Insurance card capture `insurance-card-capture` | screen | 24 | built | `camera-capture` | 1 of 1 | Photo both sides, read the numbers |
 | Job feed for providers `job-feed-for-providers` | page | 24 | mapped |  | 0 of 0 | New jobs near to bid on |
 | Kitchen and cabinet planner `kitchen-and-cabinet-planner` | screen | 24 | mapped |  | 0 of 3 | Place units in a room, see price |
@@ -724,18 +724,18 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Loan servicing page `loan-servicing-page` | screen | 24 | mapped |  | 0 of 0 | Left, next, rate, pay extra |
 | Media plan `media-plan` | screen | 24 | built | `ad-spending` | 3 of 3 | Channel, dates, sum, reach |
 | Medication reconciliation `medication-reconciliation` | flow | 24 | built | `admission-and-discharge` | 2 of 2 | Compare home, hospital and discharge lists and decide each line |
-| Multi-company switcher and view `multi-company-switcher-and-view` | component | 24 | mapped |  | 0 of 0 | Work in several sets of books and see one or all |
+| Multi-company switcher and view `multi-company-switcher-and-view` | component | 24 | built | `group-accounts` | 1 of 1 | Work in several sets of books and see one or all |
 | Mutual action plan `mutual-action-plan` | component | 24 | reviewed | `crm-screen` | 1 of 1 | Steps both buyer and seller agree with dates |
 | Open bills list `open-bills-list` | component | 24 | mapped |  | 0 of 0 | Name, sum, time open |
 | Partly refused delivery `partly-refused-delivery` | component | 24 | built | `shipments` | 1 of 1 | The receiver takes some lines and refuses others: bill, credit and stock follow the accepted part |
 | Payroll journal posting preview `payroll-journal-posting-preview` | component | 24 | mapped |  | 0 of 0 | Shows which accounts a pay run will hit before it posts |
 | Payroll tax filings and payments `payroll-tax-filing` | screen | 24 | mapped |  | 0 of 3 | Reports and sums due to each tax office after a pay run, with dates and state |
-| Personal safety plan `personal-safety-plan` | screen | 24 | mapped |  | 0 of 1 | Personal warning signs, coping steps and people to call |
+| Personal safety plan `personal-safety-plan` | screen | 24 | built | `crisis-help` | 1 of 1 | Personal warning signs, coping steps and people to call |
 | Pet adoption listing `pet-adoption-listing` | screen | 24 | mapped |  | 0 of 5 | Pet cards, needs, apply |
 | Pet profile `pet-profile` | component | 24 | mapped |  | 0 of 0 | Name, species, breed, age, weight, microchip, photo |
 | Get a business phone number `phone-number-setup` | flow | 24 | mapped |  | 0 of 2 | Pick and register a number |
 | Pickup request `pickup-request` | screen | 24 | built | `sending-parcels` | 1 of 1 | Parcels, ready time, place |
-| Policy page `policy-page` | screen | 24 | mapped |  | 0 of 0 | Covered, not covered, dates, papers |
+| Policy page `policy-page` | screen | 24 | built | `insurance-agent-tools` | 2 of 2 | Covered, not covered, dates, papers |
 | Prescription fill queue `prescription-fill-queue` | screen | 24 | mapped |  | 0 of 2 | Check, label, count and hand over medicines |
 | Print proof approval `print-proof-approval` | component | 24 | reviewed | `approvals` | 1 of 2 | Says yes to a proof or marks changes |
 | Prior authorisation request `prior-authorisation-request` | flow | 24 | built | `medical-billing` | 1 of 1 | Ask the insurer for permission with evidence attached |
@@ -748,12 +748,12 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Recurring visit plan `recurring-visit-plan` | screen | 24 | built | `equipment-service-plans` | 1 of 1 | Regular visits, skips and season |
 | Hold an item for a buyer `reserve-stock-with-deposit` | component | 24 | built | `order-entry` | 1 of 2 | Takes one car, piece or lot off sale for a named person until a date, with or without a deposit |
 | Returned or bounced payment `returned-payment` | flow | 24 | built | `getting-paid` | 1 of 3 | A cheque or debit came back: reopen the invoice, add the fee, try again |
-| Salary structure `salary-structure` | page | 24 | mapped |  | 0 of 0 | Parts that make up pay |
+| Salary structure `salary-structure` | page | 24 | built | `salary-bands-and-raises` | 1 of 1 | Parts that make up pay |
 | School bus tracker and routes `school-bus-tracker-and-routes` | screen | 24 | built | `flight-and-ride-status` | 1 of 1 | Bus near, child on or off |
 | School fees `school-fees` | screen | 24 | built | `pay-invoice-pages` | 1 of 1 | Fees by class, parts, paid |
 | Scope change trail `scope-change-trail` | component | 24 | built | `work-requests` | 1 of 1 | What was added and its price |
 | Search homes by school `search-homes-by-school` | component | 24 | mapped |  | 0 of 2 | Narrows homes to those near schools of a chosen kind and rating, drawn on the map |
-| Send money abroad `send-money-abroad` | screen | 24 | mapped |  | 0 of 0 | Rate, fee, arrival, how to collect |
+| Send money abroad `send-money-abroad` | screen | 24 | built | `international-transfers` | 1 of 1 | Rate, fee, arrival, how to collect |
 | Shared decision aid `shared-decision-aid` | component | 24 | built | `prescriptions` | 1 of 3 | Benefits and harms side by side, often as 100 little people |
 | Showing scheduler `showing-scheduler` | screen | 24 | built | `letting-a-home` | 2 of 2 | Slots for buyers or renters to view |
 | Signed waivers list `signed-waivers` | screen | 24 | built | `form-responses` | 1 of 1 | Who signed and who did not |
@@ -761,7 +761,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Stamp duty calculator `stamp-duty-calculator` | component | 24 | reviewed | `checkers-calculators` | 1 of 1 | Tax by price band and buyer type |
 | Status counter `status-counter` | component | 24 | reviewed | `stat-tiles` | 1 of 2 | How many are critical, warning or fine |
 | Step counter `step-counter` | screen | 24 | built | `habit-and-fitness-trackers` | 1 of 4 | Steps today, by hour and to goal |
-| Stock held for a check `stock-quarantine` | screen | 24 | mapped |  | 0 of 2 | Goods that may not be sold or used until somebody clears them, with the reason and who decides |
+| Stock held for a check `stock-quarantine` | screen | 24 | built | `expiring-and-blocked-stock` | 3 of 3 | Goods that may not be sold or used until somebody clears them, with the reason and who decides |
 | Tableside pay handheld `tableside-pay-handheld` | flow | 24 | mapped |  | 0 of 0 | Bill, split, tip, pay and leave |
 | Transfer or merge tables `transfer-or-merge-tables` | component | 24 | mapped |  | 0 of 0 | Move or join bills between tables |
 | Treatment ordered by questionnaire `treatment-by-questionnaire` | flow | 24 | mapped |  | 0 of 3 | Health questions, a prescriber says yes, no or asks more, then delivery and regular reviews |

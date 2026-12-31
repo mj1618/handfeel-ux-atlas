@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparable sales on a map with cards</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); } .wrap > * { min-width: 0; }
+h1 { font-size: 26px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; } h2 { font-size: var(--fs-16); font-weight: 600; }
+.sub { color: var(--text-muted); margin-top: 4px; } .bad { color: var(--bad); } small { font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } }
+.wrap { max-width: 1200px; } .top { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 16px 48px; align-items: end; } .big { font-size: 36px; font-weight: 600; letter-spacing: -.025em; line-height: 1.15; }
+.ax { position: relative; height: 54px; } .ax::before { content: ""; position: absolute; inset: 22px 0 auto; height: 2px; background: var(--line-press); } .ax u { position: absolute; top: 18px; height: 10px; border-radius: 5px; background: var(--wash-accent); border: 1px solid var(--accent); } .ax i { position: absolute; top: 17px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface); transition: left var(--dur-2) var(--ease-out); } .ax i.hot { background: var(--text); transform: scale(1.35); } .ax span { position: absolute; bottom: 0; font-size: var(--fs-12); color: var(--text-muted); } .ax span:last-child { right: 0; }
+.body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; align-items: start; } .map { position: sticky; top: 16px; height: 560px; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface-2); } .map svg.bg { position: absolute; inset: 0; width: 100%; height: 100%; } .rd { stroke: var(--surface); stroke-width: 15; fill: none; stroke-linecap: round; } .rd.s { stroke-width: 9; } .pk { fill: color-mix(in oklab, var(--good) 14%, var(--surface-2)); } .wt { stroke: color-mix(in oklab, var(--info) 26%, var(--surface-2)); stroke-width: 16; fill: none; } .map text { font-size: 12px; fill: var(--text-muted); }
+.pin { position: absolute; transform: translate(-50%, -50%); height: 28px; padding: 0 9px; border-radius: 14px; border: 1px solid var(--line-field); background: var(--surface); color: var(--text); font: 600 13px/1 var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; } .pin::after { content: ""; position: absolute; inset: -8px; } .pin.on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .pin.hot { z-index: 3; outline: 3px solid var(--text); outline-offset: 1px; } .home { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 2px; font-size: var(--fs-13); font-weight: 600; pointer-events: none; z-index: 2; } .home b { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--strong); color: var(--on-strong); } .home span { background: var(--surface); padding: 1px 6px; border-radius: 4px; }
+.card { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 2px 8px; padding: 12px 10px 14px; border-bottom: 1px solid var(--line); cursor: pointer; } .card:hover, .card.hot { background: var(--wash-1); } .card .ui-check { grid-row: 1 / 4; margin-top: 2px; } .card b { font-weight: 600; } .card .pr { text-align: right; font-weight: 600; } .card p { font-size: var(--fs-13); color: var(--text-muted); } .card .r { text-align: right; } .card .df { grid-column: 2 / -1; color: var(--text); }
+@media (max-width: 860px) { .top, .body { grid-template-columns: minmax(0, 1fr); gap: 16px; } .map { position: relative; top: 0; height: 300px; } .big { font-size: 32px; } .pin { font-size: 12px; padding: 0 7px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 style="font-size:16px">14 Alder Street is worth about</h1><p class="big ui-num" id="big"></p><p class="sub" id="rng"></p></div><div class="ax" id="ax" role="img"></div></header>
+  <div class="ui-spread"><span class="ui-segment" role="group" aria-label="Sold in the last" id="t"><button type="button" data-value="3" aria-pressed="false">3 months</button><button type="button" data-value="6" aria-pressed="true">6 months</button><button type="button" data-value="12" aria-pressed="false">12 months</button></span><button class="ui-btn ui-btn--primary" type="button" id="send">Send to the sellers</button></div>
+  <div class="body"><div class="map" id="map"><svg class="bg" viewBox="0 0 600 560" preserveAspectRatio="none" aria-hidden="true"><path class="pk" d="M392 40h170v128H392z"/><path class="wt" d="M-10 470C120 430 180 520 320 500S520 440 620 480"/><path class="rd" d="M-10 214H610M212 -10V570M-10 372 610 350"/><path class="rd s" d="M96 214V366M352 -10V360M480 214V352M212 96H352M212 296H480M-10 96H212"/></svg><div id="pins"></div></div><div id="list" role="group" aria-label="Sold homes"></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, today = D.today(), M = n => ui.money(n).replace('.00', ''), K = n => n >= 1e6 ? `$${(n / 1e6).toFixed(2)}m` : `$${Math.round(n / 1000)}k`;
+// address, sold for, date, x %, y %, distance, as if yours, differences
+const C = [['9 Alder Street', 828000, '2026-11-12', 24, 38, '80 m', 860000, 'One bathroom fewer, 8 m² smaller'], ['22 Mill Lane', 946000, '2026-10-03', 58, 17, '350 m', 867000, 'One bedroom more, renovated, two garages'], ['5 Harrow Road', 791000, '2026-08-21', 80, 56, '450 m', 857000, 'One bathroom fewer, no garage'], ['40 Alder Street', 872000, '2026-12-04', 72, 38, '300 m', 874000, 'Nearly the same, 4 m² smaller'], ['17 Creek Road', 742000, '2026-09-28', 30, 66, '400 m', 829000, 'Needs work, two bedrooms'], ['31 Station Street', 1062000, '2026-09-14', 16, 17, '550 m', 895000, 'Much larger: 70 m² and one bedroom more'], ['3 Mill Lane', 815000, '2026-05-09', 47, 53, '200 m', 853000, 'One bathroom fewer, sold 8 months ago'], ['12 Park Avenue', 988000, '2026-03-17', 60, 5, '500 m', 889000, 'On the park, renovated, sold 9 months ago']].map((c, i) => ({ i, a: c[0], p: c[1], d: D.fromIso(c[2]), x: c[3], y: c[4], far: c[5], v: c[6], df: c[7] }));
+const LO = 800000, HI = 920000, px = v => (v - LO) / (HI - LO) * 100; let on, span, hot;
+const near = () => C.filter(c => (today - c.d) / 864e5 / 30.4 <= span), r3 = n => Math.round(n / 1000) * 1000;
+function build() { const N = near(); $('pins').innerHTML = `<div class="home" style="left:41%;top:39%"><b>${ui.icon('home')}</b><span>Your home</span></div>` + N.map(c => `<button class="pin" type="button" data-i="${c.i}" style="left:${c.x}%;top:${c.y}%">${K(c.p)}</button>`).join('');
+  $('list').innerHTML = N.length ? N.map(c => `<label class="card" data-i="${c.i}"><input class="ui-check" type="checkbox" data-i="${c.i}"><b>${c.a}</b><span class="pr ui-num">${M(c.p)}</span><p>Sold ${c.d.getDate()} ${D.MONTHS[c.d.getMonth()]}, ${c.far} away</p><p class="r ui-num">as yours ${M(c.v)}</p><p class="df">${c.df}</p></label>`).join('') : ''; fill(); }
+function fill() { const N = near(), A = N.filter(c => on.has(c.i)), v = A.map(c => c.v), mid = v.length ? r3(v.reduce((a, b) => a + b, 0) / v.length) : 0, a = Math.min(...v), b = Math.max(...v);
+  $('big').textContent = mid ? M(mid) : 'No price yet'; $('rng').textContent = v.length > 1 ? `Between ${M(a)} and ${M(b)}, from ${v.length} sold homes` : v.length ? 'From one home only. Tick two more.' : 'Tick the homes that are most like yours.'; $('send').disabled = !mid;
+  $('ax').innerHTML = (v.length > 1 ? `<u style="left:${px(a)}%;width:${px(b) - px(a)}%"></u>` : '') + A.map(c => `<i data-i="${c.i}" style="left:${px(c.v)}%"></i>`).join('') + `<span>${K(LO)}</span><span>${K(HI)}</span>`; $('ax').setAttribute('aria-label', `Prices as if each home were yours: ${v.map(K).join(', ') || 'none'}`);
+  document.querySelectorAll('.pin').forEach(p => { const c = C[p.dataset.i], o = on.has(c.i); p.classList.toggle('on', o); p.setAttribute('aria-pressed', o); p.setAttribute('aria-label', `${c.a}, sold for ${M(c.p)}`); }); document.querySelectorAll('.card input').forEach(x => x.checked = on.has(+x.dataset.i)); light(); }
+const light = () => document.querySelectorAll('.pin, .card, .ax i').forEach(x => x.classList.toggle('hot', hot !== null && x.dataset.i === String(hot)));
+const flip = i => { on.has(i) ? on.delete(i) : on.add(i); fill(); };
+$('pins').addEventListener('click', e => { const p = e.target.closest('.pin'); if (!p) return; hot = +p.dataset.i; flip(hot); const c = document.querySelector(`.card[data-i="${hot}"]`), r = c.getBoundingClientRect(); if (innerWidth > 860 && (r.bottom > innerHeight || r.top < 0)) c.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); ui.say(`${C[hot].a} ${on.has(hot) ? 'used' : 'left out'}. ${$('big').textContent}`); });
+$('list').addEventListener('change', e => { hot = +e.target.dataset.i; flip(hot); });
+for (const t of ['pins', 'list', 'ax']) { $(t).addEventListener('pointerover', e => { const x = e.target.closest('[data-i]'); if (x && e.pointerType === 'mouse') { hot = +x.dataset.i; light(); } }); $(t).addEventListener('focusin', e => { const x = e.target.closest('[data-i]'); if (x) { hot = +x.dataset.i; light(); } }); $(t).addEventListener('pointerleave', () => { hot = null; light(); }); }
+$('t').addEventListener('ui:change', e => { span = +e.detail.value; hot = null; build(); });
+$('send').addEventListener('click', () => ui.toast(`Report with ${near().filter(c => on.has(c.i)).length} homes and the map sent to Nadia and Paul Brandt`));
+function seed() { const s = ui.state; span = s === 'a-whole-year' ? 12 : 6; hot = s === 'one-home-picked' ? 1 : null; on = new Set(s === 'nothing-ticked' ? [] : s === 'a-whole-year' ? [0, 1, 2, 3, 6] : [0, 1, 2, 3]); $('t').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.value === span)); build(); }
+document.addEventListener('ui:state', seed);
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel entry form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 460px; margin: 0 auto; padding: 24px 16px 40px; display: grid; gap: 20px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .top h1 { margin: 0; font-size: 20px; line-height: 28px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .two > * { min-width: 0; }
+#odo { font-size: 24px; height: 56px; font-weight: 600; letter-spacing: .02em; }
+.res { min-height: 72px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); display: grid; gap: 4px; align-content: center; } .res p { margin: 0; } .res b { font-size: 16px; } .res.odd { background: color-mix(in oklab, var(--warn) 10%, var(--surface)); } .res .ui-btn { justify-self: start; margin-top: 8px; }
+.ok { display: grid; gap: 16px; justify-items: start; } .top[hidden] { display: none; } .ok h1 { margin: 0; font-size: 20px; line-height: 28px; outline: 0; } .ok .ui-dl { width: 100%; margin: 0; } .ok .ui-btn { width: 100%; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1>Add fill</h1><button class="ui-btn" id="vb" data-ui-menu="vm" data-ui-align="end"></button></div>
+  <div class="ui-menu ui-menu--sheet" id="vm" popover></div>
+  <form id="form" class="ui-stack ui-stack--lg" novalidate>
+    <div class="ui-field"><label class="ui-label" for="odo">Kilometres on the clock</label><input class="ui-input ui-input--num" id="odo" inputmode="numeric" autocomplete="off" aria-describedby="last"><p class="ui-help" id="last"></p></div>
+    <div class="two"><div class="ui-field"><label class="ui-label" for="lit">Litres</label><input class="ui-input ui-input--num" id="lit" inputmode="decimal" autocomplete="off"></div>
+      <div class="ui-field"><label class="ui-label" for="paid">Paid</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="paid" inputmode="decimal" autocomplete="off"></div></div></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="full" checked><span>The tank is full</span></label>
+    <div class="res" id="res" aria-live="polite"></div>
+    <div><input type="file" id="ph" accept="image/*" hidden aria-label="Photo of the receipt"><button class="ui-btn" type="button" id="phb"></button></div>
+    <p class="ui-error" id="err" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+    <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="save">Save fill</button>
+  </form>
+  <section class="ok" id="ok" hidden></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const n0 = (n) => Math.round(n).toLocaleString('en-AU'), n1 = (n) => (Math.round(n * 10) / 10).toFixed(1), TODAY = '2026-12-28';
+const sd = (iso) => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3) + (iso.slice(0, 4) === '2026' || iso < '2027-06' ? '' : ' ' + iso.slice(0, 4)); };
+const plus = (iso, n) => ui.date.iso(ui.date.addDays(ui.date.fromIso(iso), n)), days = (a, b) => Math.round((ui.date.fromIso(b) - ui.date.fromIso(a)) / 864e5);
+const CAR = {
+  v2: { name: 'Van 2', plate: 'FLT 118', who: 'Ravi Menon', tank: 80, odo: 84860, usual: 9.4, step: 545, last: '2026-12-27' },
+  v4: { name: 'Van 4', plate: 'FLT 204', who: 'Dana Whitlock', tank: 80, odo: 118204, usual: 9.6, step: 520, last: '2026-12-26' },
+  v7: { name: 'Van 7', plate: 'FLT 331', who: 'Luca Ferraro', tank: 80, odo: 46120, usual: 9.2, step: 560, last: '2026-12-18' },
+  u1: { name: 'Ute 1', plate: 'FLT 052', who: 'Siobhan Keane', tank: 80, odo: 152480, usual: 10.8, step: 480, last: '2026-12-23' },
+  u3: { name: 'Ute 3', plate: 'FLT 276', who: 'Tomasz Zielinski', tank: 80, odo: 71950, usual: 10.4, step: 500, last: '2026-12-22' }
+};
+const SHOP = ['Coburg Fuel Stop', 'Ring Road Truck Stop', 'Preston Fuel', 'Harbour Road Fuel'];
+const KEEP = { v7: { ...CAR.v7 }, v4: { ...CAR.v4 }, v2: { ...CAR.v2 } };
+let v = 'v7', photo = '', off = false, sure = false;
+const num = (s) => parseFloat($(s).value.replace(/[, $]/g, '')) || 0, c = () => CAR[v];
+const go = () => days(c().last, TODAY), exp = () => c().odo + go() * c().step / 7, odd = (n) => n > 0 && (n <= c().odo || n > c().odo + 1600);
+/* one wrong or two swapped digits: which number did they mean? */
+function meant(n) { const s = String(n), out = []; for (let i = 0; i < s.length; i++) { if (i < s.length - 1) out.push(s.slice(0, i) + s[i + 1] + s[i] + s.slice(i + 2)); for (let d = 0; d < 10; d++) out.push(s.slice(0, i) + d + s.slice(i + 1)); } const g = out.map(Number).filter((x) => !odd(x) && x > c().odo); return g.sort((a, b) => Math.abs(a - exp()) - Math.abs(b - exp()))[0]; }
+function check() {
+  const n = num('#odo'), l = num('#lit'), p = num('#paid'), km = n - c().odo, R = $('#res'); let h, bad = false;
+  if (odd(n) && !sure) { const m = meant(n); bad = true; h = `<p><b>${km <= 0 ? 'That is less than last time' : n0(km) + ' km since ' + sd(c().last) + '?'}</b></p>${m ? `<p>Did you mean ${n0(m)}?</p><button class="ui-btn" type="button" id="use" data-n="${m}">Use ${n0(m)}</button>` : '<p>Look at the clock again.</p>'}`; }
+  else if (l > c().tank && !sure) { bad = true; h = `<p><b>${n1(l)} litres do not fit</b></p><p>The tank of ${c().name} holds ${c().tank}. Did you fill a can as well?</p><button class="ui-btn" type="button" id="sure">Yes, a can as well</button>`; }
+  else if (n && l && km > 0) { const u = l / km * 100, hi = u > c().usual * 1.2, lo = u < c().usual * .8, full = $('#full').checked; h = `<p><b>${full ? n1(u) + ' litres per 100 km' : 'Counted with the next full tank'}</b></p><p class="ui-muted">${n0(km)} km since ${sd(c().last)}${p ? ', ' + ui.money(p / l) + ' a litre' : ''}. ${!full ? '' : hi ? `Usually ${n1(c().usual)}. Your manager will see this.` : lo ? `Usually ${n1(c().usual)}. Is a fill missing?` : 'As usual.'}</p>`; }
+  else h = `<p class="ui-muted">${n && !odd(n) ? n0(km) + ' km since ' + sd(c().last) : 'What you used shows here'}</p>`;
+  R.className = 'res' + (bad ? ' odd' : ''); if (R.innerHTML !== h) R.innerHTML = h; return !bad;
+}
+function draw() { $('#vb').innerHTML = `${c().name}, ${c().plate}${ui.icon('chevron-down', 'sm')}`; $('#vb').setAttribute('aria-label', `Vehicle: ${c().name}. Change`); $('#last').textContent = `${n0(c().odo)} on ${sd(c().last)}`; $('#vm').innerHTML = `<div class="ui-menu__label">Which one did you fill?</div>` + Object.keys(KEEP).map((k) => `<button class="ui-menu__item" type="button" role="menuitemradio" aria-checked="${k === v}" data-v="${k}">${ui.icon('check')}<span>${CAR[k].name}, ${CAR[k].plate}</span></button>`).join(''); $('#phb').innerHTML = photo ? `${ui.icon('check')}Receipt added` : `${ui.icon('image')}Add photo of the receipt`; check(); }
+let wait; for (const s of ['#odo', '#lit', '#paid']) { $(s).addEventListener('input', () => { sure = false; $('#err').hidden = true; clearTimeout(wait); wait = setTimeout(check, s === '#odo' ? 500 : 250); }); $(s).addEventListener('change', () => { const n = num(s); if (n) ui.write($(s), s === '#odo' ? n0(n) : s === '#paid' ? ui.money(n, '') : String(n)); clearTimeout(wait); setTimeout(check, 250); }); }
+$('#full').onchange = check;
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.v) { v = b.dataset.v; ui.hide($('#vm')); sure = false; draw(); $('#vb').focus(); } if (b.id === 'use') { ui.write($('#odo'), n0(+b.dataset.n)); check(); $('#lit').focus(); } if (b.id === 'sure') { sure = true; check(); $('#save').focus(); }
+  if (b.id === 'phb') $('#ph').click(); if (b.id === 'again') { set('', '', ''); $('#odo').focus(); } if (b.id === 'edit') { CAR[v] = { ...KEEP[v] }; const w = saved; set(...w); $('#odo').focus(); } });
+$('#ph').onchange = () => { photo = $('#ph').files[0]?.name || ''; draw(); };
+let saved;
+$('#form').onsubmit = (e) => { e.preventDefault(); const m = [['#odo', 'Type the kilometres on the clock'], ['#lit', 'Type the litres from the pump'], ['#paid', 'Type what you paid']].find(([s]) => !num(s)); $('#err').hidden = !m; if (m) { $('#err span').textContent = m[1]; return $(m[0]).focus(); } if (!check()) return ($('#use') || $('#sure') || $('#odo')).focus(); done(); };
+function done() { const n = num('#odo'), l = num('#lit'), km = n - c().odo; saved = [$('#odo').value, $('#lit').value, $('#paid').value]; $('#form').hidden = true; $('#ok').hidden = false; $('.top').hidden = true;
+  $('#ok').innerHTML = `<h1 tabindex="-1" id="okh">${off ? 'Saved on this phone' : 'Fill saved'}</h1>${off ? '<p class="ui-muted" style="margin:0">It is sent as soon as you have a signal. You can close this.</p>' : ''}<dl class="ui-dl ui-dl--rows"><div><dt>Vehicle</dt><dd>${c().name}</dd></div><div><dt>Kilometres</dt><dd class="ui-num">${n0(n)}</dd></div><div><dt>Fuel</dt><dd class="ui-num">${n1(l)} L, ${ui.money(num('#paid'))}</dd></div>${$('#full').checked && km > 0 ? `<div><dt>Per 100 km</dt><dd class="ui-num">${n1(l / km * 100)} L</dd></div>` : ''}</dl><button class="ui-btn ui-btn--lg" id="edit">Change it</button><button class="ui-btn ui-btn--lg ui-btn--ghost" id="again">Add another</button>`;
+  CAR[v].odo = n; CAR[v].last = TODAY; ui.settle($('#ok')); $('#okh').focus(); }
+function set(o, l, p) { $('#odo').value = o; $('#lit').value = l; $('#paid').value = p; sure = false; $('#err').hidden = true; $('#form').hidden = false; $('#ok').hidden = true; $('.top').hidden = false; draw(); }
+document.addEventListener('ui:state', () => { v = 'v7'; photo = ''; for (const k in KEEP) CAR[k] = { ...KEEP[k] }; const s = ui.state; off = s === 'no-signal'; $('#full').checked = s !== 'not-full';
+  if (s === 'empty') set('', '', ''); else if (s === 'typing-mistake') set('64,875', '69.1', '134.05'); else if (s === 'too-much-fuel') set('46,875', '94.6', '183.52'); else set('46,875', '69.1', '134.05'); if (s === 'saved' || off) done(); });
+</script>
+</body>
+</html>

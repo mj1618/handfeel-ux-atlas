@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparable sales adjustment grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); } .wrap > * { min-width: 0; }
+h1 { font-size: 26px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; } h2 { font-size: var(--fs-16); font-weight: 600; }
+.sub { color: var(--text-muted); margin-top: 4px; } .bad { color: var(--bad); } small { font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } }
+.wrap { max-width: 1160px; } .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 24px; align-items: end; } .big { font-size: 40px; font-weight: 600; letter-spacing: -.025em; line-height: 1.15; }
+.g { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; } .g th, .g td { padding: 10px 14px; text-align: right; vertical-align: top; border-bottom: 1px solid var(--line); font-weight: 400; } .g tr > :first-child { text-align: left; padding-left: 0; width: 236px; } .g .me { background: var(--surface-2); text-align: right; } .g thead th { vertical-align: bottom; border-bottom-color: var(--line-press); } .g thead b { display: block; font-weight: 600; line-height: 1.3; }
+.g .off { color: var(--text-muted); } .lab { display: flex; justify-content: space-between; align-items: center; gap: 8px; } .lab .ui-control { width: 124px; flex: none; } .lab .ui-input { text-align: right; min-width: 0; }
+.adj { border: 0; background: none; font: inherit; font-size: var(--fs-13); font-weight: 600; color: inherit; padding: 2px 4px; margin: 2px -4px 0 0; border-radius: var(--r-sm); cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-color: var(--line-field); } .adj:hover { background: var(--wash-2); } .adj.same { font-weight: 400; color: var(--text-muted); text-decoration: none; } .adj.own::after { content: " *"; } .off .adj { font-weight: 400; }
+.g tfoot td, .g tfoot th { border-bottom: 0; } .g .sum > * { font-size: 18px; font-weight: 600; border-top: 1px solid var(--line-press); } .use { display: inline-flex; gap: 8px; align-items: center; justify-content: flex-end; min-height: 32px; font-size: var(--fs-13); cursor: pointer; } #pick { display: none; }
+@media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); align-items: start; } .top .ui-btn { width: 100%; } #pick { display: flex; } #pick button { flex: 1; min-width: 0; padding: 0 6px; } .g tr > :first-child { width: 42%; padding-right: 8px; } .g th, .g td { padding: 10px 8px; } .g [data-c] { display: none; } .g[data-show="0"] [data-c="0"], .g[data-show="1"] [data-c="1"], .g[data-show="2"] [data-c="2"], .g[data-show="3"] [data-c="3"] { display: table-cell; } .lab { display: block; } .lab .ui-control { width: 100%; max-width: 124px; margin-top: 6px; } .adj { min-height: 32px; } .big { font-size: 34px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 style="font-size:16px">14 Alder Street is worth about</h1><p class="big ui-num" id="big"></p><p class="sub" id="rng"></p></div><button class="ui-btn ui-btn--primary" type="button" id="send">Send to the sellers</button></header>
+  <div class="ui-segment" role="group" aria-label="Compare with" id="pick"></div>
+  <table class="g" id="g" data-show="0"><thead id="th"></thead><tbody id="tb"></tbody><tfoot id="tf"></tfoot></table>
+  <p class="ui-small ui-muted">Better than your home: its price goes down. Worse: it goes up. Press an amount to change it. * is changed by hand.</p>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover><form id="pf" class="ui-stack"><div class="ui-field"><label class="ui-label" for="pa" id="pl"></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="pa" inputmode="text"></div><p class="ui-help" id="ph"></p><p class="ui-error" id="pe" hidden><i data-ui-icon="alert sm"></i><span>Write an amount, such as 12,000 or -12,000</span></p></div><div class="ui-row"><button class="ui-btn ui-btn--primary">Save</button><button class="ui-btn" type="button" id="reset">Use the rate</button></div></form></div>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, today = D.today(), M = n => ui.money(Math.round(n)).replace('.00', ''), S = n => (n > 0 ? '+' : '') + M(n), R3 = n => Math.round(n / 1000) * 1000;
+const F = [['beds', 'Bedrooms', 25000, 'a bedroom'], ['baths', 'Bathrooms', 18000, 'a bathroom'], ['m2', 'Inside, m²', 900, 'a square metre'], ['land', 'Land, m²', 150, 'a square metre'], ['cars', 'Garages', 15000, 'a garage'], ['cond', 'Condition', 30000, 'a step']], COND = ['Needs work', 'Good', 'Renovated'];
+const ME = { beds: 3, baths: 2, m2: 148, land: 420, cars: 1, cond: 1 }, RISE = .004;
+const C0 = () => [{ a: '9 Alder Street', p: 828000, d: '2026-11-12', beds: 3, baths: 1, m2: 140, land: 410, cars: 1, cond: 1, on: true }, { a: '22 Mill Lane', p: 946000, d: '2026-10-03', beds: 4, baths: 2, m2: 165, land: 450, cars: 2, cond: 2, on: true }, { a: '5 Harrow Road', p: 791000, d: '2026-08-21', beds: 3, baths: 1, m2: 132, land: 380, cars: 0, cond: 1, on: true }, { a: '31 Station Street', p: 1062000, d: '2026-09-14', beds: 4, baths: 3, m2: 218, land: 640, cars: 2, cond: 2, on: false }];
+let C, rate, own, at;
+const months = c => Math.round((today - D.fromIso(c.d)) / 864e5 / 30.4), auto = (c, k) => k === 'time' ? R3(c.p * RISE * months(c)) : (ME[k] - c[k]) * rate[k], adj = (c, i, k) => own[`${i}.${k}`] ?? auto(c, k), sum = (c, i) => ['time', ...F.map(f => f[0])].reduce((s, k) => s + adj(c, i, k), 0);
+const when = c => { const d = D.fromIso(c.d); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+function build() { $('th').innerHTML = `<tr><th><span class="ui-sr">Feature</span><small class="ui-muted">Worth each</small></th><th class="me" scope="col"><b>Your home</b><small>14 Alder Street</small></th>${C.map((c, i) => `<th data-c="${i}" scope="col"><b>${c.a}</b><label class="use"><input class="ui-check" type="checkbox" data-use="${i}"${c.on ? ' checked' : ''} aria-label="Use ${c.a}">Use</label></th>`).join('')}</tr>`;
+  const cell = (c, i, k, v) => `<td data-c="${i}">${v}<br><button class="adj" type="button" data-adj="${i}.${k}"></button></td>`;
+  $('tb').innerHTML = `<tr><th scope="row">Sold for</th><td class="me"></td>${C.map((c, i) => `<td data-c="${i}"><b class="ui-strong">${M(c.p)}</b></td>`).join('')}</tr><tr><th scope="row"><span class="ui-two ui-two--wrap"><span>Sold on</span><small>Prices rise 0.4% a month</small></span></th><td class="me">Today</td>${C.map((c, i) => cell(c, i, 'time', when(c))).join('')}</tr>` + F.map(f => `<tr><th scope="row"><div class="lab"><label for="r-${f[0]}">${f[1]}</label><div class="ui-control ui-control--sm"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="r-${f[0]}" data-rate="${f[0]}" inputmode="numeric" value="${rate[f[0]].toLocaleString('en-AU')}" aria-label="${f[1]}: ${f[3]} is worth"></div></div></th><td class="me">${f[0] === 'cond' ? COND[ME.cond] : ME[f[0]]}</td>${C.map((c, i) => cell(c, i, f[0], f[0] === 'cond' ? COND[c.cond] : c[f[0]])).join('')}</tr>`).join('');
+  $('tf').innerHTML = `<tr><th scope="row">All changes</th><td class="me"></td>${C.map((c, i) => `<td data-c="${i}" id="t${i}"></td>`).join('')}</tr><tr class="sum"><th scope="row">As if it were yours</th><td class="me" id="mid"></td>${C.map((c, i) => `<td data-c="${i}" id="s${i}"></td>`).join('')}</tr>`;
+  $('pick').innerHTML = C.map((c, i) => `<button type="button" data-value="${i}" aria-pressed="${i === 0}">${c.a.split(' ').slice(0, 2).join(' ')}</button>`).join(''); $('g').dataset.show = 0; fill(); }
+function fill() { document.querySelectorAll('[data-adj]').forEach(b => { const [i, k] = b.dataset.adj.split('.'), v = adj(C[i], +i, k); b.textContent = v ? S(v) : 'same'; b.classList.toggle('same', !v); b.classList.toggle('own', b.dataset.adj in own); b.setAttribute('aria-label', `${C[i].a}, ${k === 'time' ? 'time' : F.find(f => f[0] === k)[1]}: ${v ? S(v) : 'no change'}. Change it`); });
+  C.forEach((c, i) => { const t = sum(c, i), pc = Math.abs(t) / c.p * 100; $(`t${i}`).innerHTML = `${S(t)}<br><small class="${pc > 15 ? 'bad' : ''}">${pc > 15 ? `${pc.toFixed(0)}%, too different` : `${pc.toFixed(0)}% of its price`}</small>`; $(`s${i}`).textContent = M(R3(c.p + t)); document.querySelectorAll(`[data-c="${i}"]`).forEach(x => x.classList.toggle('off', !c.on)); });
+  const v = C.map((c, i) => [c, c.p + sum(c, i)]).filter(x => x[0].on).map(x => x[1]), avg = v.reduce((a, b) => a + b, 0) / v.length;
+  $('big').textContent = v.length ? M(R3(avg)) : 'No price yet'; $('mid').textContent = v.length ? M(R3(avg)) : ''; $('rng').textContent = v.length > 2 ? `Between ${M(R3(Math.min(...v)))} and ${M(R3(Math.max(...v)))}, from ${v.length} homes sold nearby` : v.length ? `From only ${v.length} home${v.length > 1 ? 's' : ''}. Use at least 3 for a price you can defend.` : 'Tick “Use” on at least one sold home.'; $('send').disabled = !v.length; }
+document.addEventListener('change', e => { const u = e.target.closest('[data-use]'), r = e.target.closest('[data-rate]'); if (u) { C[u.dataset.use].on = u.checked; fill(); ui.say($('rng').textContent); } if (r) { const n = +r.value.replace(/[$,\s]/g, ''); if (r.value.trim() && n >= 0) rate[r.dataset.rate] = n; ui.write(r, rate[r.dataset.rate].toLocaleString('en-AU')); fill(); } });
+$('tb').addEventListener('click', e => { const b = e.target.closest('[data-adj]'); if (!b) return; at = b.dataset.adj; const [i, k] = at.split('.'), v = adj(C[i], +i, k); $('pl').textContent = `${C[i].a}: ${k === 'time' ? 'time since the sale' : F.find(f => f[0] === k)[1].toLowerCase()}`; $('pa').value = v.toLocaleString('en-AU'); $('ph').textContent = `By the rate it is ${S(auto(C[i], k)) || '$0'}.`; $('pe').hidden = true; $('pa').removeAttribute('aria-invalid'); ui.show($('pop'), b); $('pa').focus(); $('pa').select(); });
+const done = () => { ui.hide($('pop')); fill(); document.querySelector(`[data-adj="${at}"]`).focus(); };
+$('pf').addEventListener('submit', e => { e.preventDefault(); const t = $('pa').value.replace(/[$,\s+]/g, '').replace('−', '-'), n = +t; if (!t || Number.isNaN(n)) { $('pe').hidden = false; $('pa').setAttribute('aria-invalid', 'true'); $('pa').focus(); return; } const [i, k] = at.split('.'); if (n === auto(C[i], k)) delete own[at]; else own[at] = n; done(); });
+$('reset').addEventListener('click', () => { delete own[at]; done(); });
+$('pick').addEventListener('ui:change', e => $('g').dataset.show = e.detail.value);
+$('send').addEventListener('click', () => ui.toast(`Report with ${C.filter(c => c.on).length} homes sent to Nadia and Paul Brandt`));
+function seed() { C = C0(); rate = Object.fromEntries(F.map(f => [f[0], f[2]])); own = {}; if (ui.state === 'one-too-different') C[3].on = true; if (ui.state === 'too-few') C.forEach((c, i) => c.on = i === 0); if (ui.state === 'changed-by-hand') own['1.cond'] = -45000; build(); if (ui.state === 'one-too-different') { $('pick').children[3].click(); } if (ui.state === 'changed-by-hand') $('pick').children[1].click(); }
+document.addEventListener('ui:state', seed);
+</script>
+</body>
+</html>

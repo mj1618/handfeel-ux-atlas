@@ -79,3 +79,4 @@ One ticket fills the width, with the code in the upper half. The full screen cov
 - [Loyalty card with barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/card-with-barcode.md) in Loyalty and membership cards: Your card on the screen; press it and the code fills the phone for the till.
 - [Transit ticket with time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets/time-left-ticket.md): A ring shows the time left on your ticket. The code for the inspector is beside it.
 - Alternative to [Moving ticket to show the driver](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets/moving-ticket.md): A running clock and a moving tram prove the ticket is live. No scanner needed.
+- Alternative to [Hold the phone to the lock](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-keys/hold-to-the-lock.md) in Unlocking with your phone: A key card on the phone: hold it near the lock and the door opens.

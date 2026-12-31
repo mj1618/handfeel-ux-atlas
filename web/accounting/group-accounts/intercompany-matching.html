@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intercompany matching</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.lay { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; align-items: start; }
+.pairs { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.pairs button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 52px; padding: 6px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pairs button:hover { background: var(--wash-1); } .pairs button[aria-current="true"] { background: var(--wash-2); } .pairs .ui-two { flex: 1; }
+.eq { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 0 0 20px; } .eq dt { color: var(--text-muted); font-size: 13px; } .eq dd { margin: 2px 0 0; font-size: 20px; line-height: 32px; font-variant-numeric: tabular-nums; } .eq .d dd { font-size: 24px; font-weight: 600; } .eq .d.bad dd { color: var(--bad); }
+.m { border-top: 1px solid var(--line-press); }
+.r, .hd { display: grid; grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1fr); align-items: center; border-bottom: 1px solid var(--line); }
+.hd { min-height: 40px; font-size: 13px; color: var(--text-muted); font-weight: 500; } .hd > *, .r > .sd { padding: 8px 12px; } 
+.r > .sd { display: flex; justify-content: space-between; gap: 12px; min-width: 0; min-height: 52px; align-items: center; }
+.r .mid { text-align: center; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .r .mid .ui-icon { vertical-align: -4px; }
+.r.off { background: color-mix(in oklab, var(--bad) 6%, var(--surface)); } .r.off .mid { color: var(--bad); font-weight: 600; }
+.r .act { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 12px 12px; } .r .act p { margin: 0; flex: 1 1 220px; }
+.foot { display: flex; align-items: center; justify-content: flex-end; gap: 16px; margin-top: 20px; } .foot p { margin: 0; } .foot p .ui-icon { display: inline-block; vertical-align: -3px; }
+.tot { font-weight: 600; } .psel { display: none; }
+@media (max-width: 860px) {
+  .lay { grid-template-columns: minmax(0, 1fr); gap: 20px; } .pairs { display: none; } .psel { display: block; }
+  .eq { grid-template-columns: 1fr 1fr; gap: 8px 16px; } .eq .d { grid-column: 1 / -1; order: -1; }
+}
+@media (max-width: 640px) {
+  .hd { display: none; } .r { grid-template-columns: minmax(0, 1fr); padding: 8px 0; } .r > .sd { min-height: 36px; padding: 4px 12px; } .r .sd::before { content: attr(data-l); flex: none; width: 92px; font-size: 13px; color: var(--text-muted); } .r .sd > :last-child { margin-left: auto; } .r .mid { text-align: right; padding: 2px 12px; } .r:not(.off):not(.fx) .mid { display: none; } .r.ok > .sd:last-of-type { display: none; } .r.ok { grid-template-columns: minmax(0, 1fr) auto; } .r.ok:not(.off):not(.fx) .mid { display: block; } .r.ok .sd::before { display: none; } .r .act { padding-top: 8px; } .r .act .ui-btn { flex: 1 1 auto; }
+  .foot { flex-direction: column; align-items: stretch; text-align: center; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Intercompany matching</h1></div><p class="ui-pagehead__lead">What the companies owe each other on 30 November 2026</p></header>
+  <div class="lay">
+    <nav aria-label="Pairs of companies"><ul class="pairs" id="pairs"></ul>
+      <div class="ui-field psel"><label class="ui-label" for="psel">Companies</label><span class="ui-select"><select id="psel"></select></span></div></nav>
+    <section aria-live="off" id="main"></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="acc"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="acc-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="acc-w">Why is there a difference?</label><input class="ui-input" id="acc-w" placeholder="On the way over the month end" autofocus><p class="ui-help">It stays in the group figures as “Intercompany difference” and comes back next month.</p><p class="ui-error" id="acc-e" hidden><i data-ui-icon="alert sm"></i><span>Write a reason for the auditor</span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="acc-s">Leave the difference</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const n0 = (n) => { const r = Math.round(n) || 0; return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('en-AU'); };
+/* Books at 30 November 2026, each in its own currency */
+const CO = {
+  mg: { name: 'Marlow Group', short: 'Group company', ini: 'MG', cur: 'AUD', share: 100, sales: 120000, cost: 0, run: 96000, bank: 84000, cust: 0, icr: 60000, stock: 0, equip: 0, shares: 380000, supp: 4200, icp: 0, loan: 0, cap: 450000, re: 45800 },
+  mo: { name: 'Marlow Office Supplies', short: 'Office Supplies', ini: 'MO', cur: 'AUD', share: 100, sales: 1842000, cost: 1106000, run: 548000, bank: 236000, cust: 318000, icr: 26100, stock: 412000, equip: 165000, shares: 112800, supp: 184600, icp: 58000, loan: 120000, cap: 300000, re: 419300 },
+  mp: { name: 'Marlow Print', short: 'Print', ini: 'MP', cur: 'AUD', share: 80, sales: 624000, cost: 287000, run: 251000, bank: 97000, cust: 104000, icr: 21400, stock: 58000, equip: 231000, shares: 0, supp: 61500, icp: 20000, loan: 90000, cap: 100000, re: 153900 },
+  mn: { name: 'Marlow New Zealand', short: 'New Zealand', ini: 'MN', cur: 'NZD', share: 100, sales: 510000, cost: 318000, run: 131000, bank: 88000, cust: 72000, icr: 0, stock: 96000, equip: 34000, shares: 0, supp: 38000, icp: 29000, loan: 0, cap: 120000, re: 42000 }
+};
+const IDS = ['mg', 'mo', 'mp', 'mn'];
+const START = () => [
+  { a: 'mp', b: 'mo', done: '', rows: [['INV-0842', '4 Nov', 6200, 6200], ['INV-0851', '11 Nov', 4510, 4510], ['INV-0858', '16 Nov', 2810, 2810], ['INV-0866', '23 Nov', 4840, 4480], ['INV-0871', '27 Nov', 3040, null]] },
+  { a: 'mo', b: 'mn', done: '', nz: .9, rows: [['INV-3310', '6 Nov', 12600, 14000], ['INV-3324', '17 Nov', 9000, 10000], ['INV-3341', '25 Nov', 4500, 5000]] },
+  { a: 'mg', b: 'mo', done: '', rows: [['FEE-10', '31 Oct', 20000, 20000], ['FEE-11', '30 Nov', 20000, 20000]] },
+  { a: 'mg', b: 'mp', done: '30 Nov', rows: [['FEE-10', '31 Oct', 10000, 10000], ['FEE-11', '30 Nov', 10000, 10000]] }
+].map((p) => ({ ...p, rows: p.rows.map(([doc, day, x, y]) => ({ doc, day, x, y, why: '' })) }));
+let P = START(), at = 0, accRow = null;
+const inA = (p, r) => r.y == null ? 0 : r.y * (p.nz || 1), diff = (p, r) => Math.round((r.x - inA(p, r)) * 100) / 100, open = (p) => p.rows.filter((r) => diff(p, r) && !r.why);
+const sum = (p, f) => p.rows.reduce((s, r) => s + f(r), 0), nm = (c) => CO[c].short;
+const stateOf = (p) => open(p).length ? `<span class="ui-count ui-count--bad">${open(p).length}</span>` : p.done ? ui.icon('check', 'sm') + '<span class="ui-sr">Eliminated</span>' : '';
+const line = (p) => open(p).length ? n0(sum(p, (r) => r.why ? 0 : diff(p, r))) + ' does not match' : p.done ? 'Eliminated' : 'All match';
+function draw(focus) {
+  const p = P[at], A = nm(p.a), B = nm(p.b), o = open(p), d = sum(p, (r) => diff(p, r)), left = p.rows.filter((r) => r.why);
+  $('#pairs').innerHTML = P.map((q, i) => `<li><button data-p="${i}" aria-current="${i === at}"><span class="ui-two ui-two--wrap"><span>${nm(q.a)} and ${nm(q.b)}</span><small>${line(q)}</small></span>${stateOf(q)}</button></li>`).join('');
+  $('#psel').innerHTML = P.map((q, i) => `<option value="${i}" ${i === at ? 'selected' : ''}>${nm(q.a)} and ${nm(q.b)}: ${line(q)}</option>`).join('');
+  $('#main').innerHTML = `<dl class="eq"><div><dt>${A} is owed</dt><dd>${n0(sum(p, (r) => r.x))}</dd></div><div><dt>${B} owes${p.nz ? ', at ' + p.nz.toFixed(2) : ''}</dt><dd>${n0(sum(p, (r) => inA(p, r)))}</dd></div><div class="d ${o.length ? 'bad' : ''}"><dt>Difference</dt><dd>${n0(d)}</dd></div></dl>
+  <div class="m"><div class="hd"><span>Invoice in ${A}</span><span></span><span>Bill in ${B}</span></div>
+  ${p.rows.map((r, i) => { const x = diff(p, r), off = x && !r.why; return `<div class="r ${x || p.nz ? '' : 'ok'} ${off ? 'off' : ''} ${r.why ? 'fx' : ''}" role="group" aria-label="${r.doc}">
+    <div class="sd" data-l="${A}"><span class="ui-two"><span>${r.doc}</span><small>${r.day}</small></span><span class="ui-num">${n0(r.x)}</span></div>
+    <div class="mid">${x ? n0(x) + (r.why ? ' left' : r.y == null ? ' missing' : ' apart') : ui.icon('check', 'sm') + '<span class="ui-sr">Match</span>'}</div>
+    <div class="sd" data-l="${B}">${r.y == null ? '<span class="ui-muted">No bill</span><span></span>' : `<span class="ui-two"><span>Bill for ${r.doc}</span><small>${r.fixed ? 'Corrected today' : r.made ? 'Draft made today' : r.day}</small></span><span class="ui-num" style="text-align:right">${p.nz ? 'NZ$' + n0(r.y) + `<br><span class="ui-small ui-muted">${n0(inA(p, r))}</span>` : n0(r.y)}</span>`}</div>
+    ${off && !p.done ? `<div class="act"><p>${r.y == null ? `${B} has not entered this invoice.` : `${B} typed ${n0(r.y)}. The invoice says <b>${n0(r.x)}</b>.`}</p><button class="ui-btn ui-btn--sm" data-acc="${i}">Leave it</button><button class="ui-btn ui-btn--sm ${r === o[0] ? 'ui-btn--primary' : ''}" data-fix="${i}">${r.y == null ? 'Create the bill' : 'Correct the bill to ' + n0(r.x)}</button></div>` : r.why ? `<div class="act"><p class="ui-small ui-muted">Left as a difference: ${esc(r.why)}</p></div>` : ''}</div>`; }).join('')}</div>
+  <div class="foot">${p.done ? `<p class="ui-muted">${ui.icon('check', 'sm')} Eliminated ${p.done}</p><button class="ui-btn" id="undo">Undo elimination</button>${P.some((q) => !q.done) ? '<button class="ui-btn ui-btn--primary" id="next">Next pair</button>' : ''}` : `<p class="ui-muted" id="fh">${o.length ? `Clear ${o.length === 1 ? 'the difference' : o.length + ' differences'} first` : 'Taken out of the group figures on both sides'}</p><button class="ui-btn ${o.length ? '' : 'ui-btn--primary'}" id="elim" aria-describedby="fh" ${o.length ? 'disabled' : ''}>Eliminate ${n0(sum(p, (r) => Math.min(r.x, inA(p, r))))}</button>`}</div>`;
+  if (focus) ($(focus) || $('#elim:not(:disabled)') || $('[data-fix]'))?.focus();
+}
+const go = (i) => { at = i; draw(); };
+$('#pairs').onclick = (e) => { const b = e.target.closest('button'); if (b) { go(+b.dataset.p); $(`[data-p="${at}"]`).focus(); } };
+$('#pairs').onkeydown = (e) => { const l = $$('#pairs button'), i = l.indexOf(document.activeElement), t = { ArrowDown: i + 1, ArrowUp: i - 1 }[e.key]; if (t != null) { e.preventDefault(); l[t]?.focus(); } };
+$('#psel').onchange = (e) => go(+e.target.value);
+$('#main').onclick = (e) => {
+  const b = e.target.closest('button'); if (!b) return; const p = P[at], i = b.dataset.fix ?? b.dataset.acc, r = p.rows[i];
+  if (b.dataset.fix) { const was = r.y, made = was == null; r.y = r.x; r[made ? 'made' : 'fixed'] = true; draw('[data-fix]'); ui.settle($('#main .foot')); ui.toast(made ? `Bill for ${r.doc} created in ${nm(p.b)}` : `Bill corrected to ${n0(r.x)}`, { action: 'Undo', onAction() { r.y = was; r.made = r.fixed = false; p.done = ''; draw(); } }); }
+  if (b.dataset.acc) { accRow = r; $('#acc-t').textContent = `Leave ${n0(diff(p, r))} open`; $('#acc-w').value = ''; $('#acc-e').hidden = true; ui.open('acc', b); }
+  if (b.id === 'elim') { ui.toast.clear(); p.done = 'today'; draw(); ui.settle($('#main .foot')); ($('#next') || $('#undo')).focus(); ui.say('Eliminated in the group figures'); }
+  if (b.id === 'undo') { p.done = ''; draw('#elim'); }
+  if (b.id === 'next') { at = P.findIndex((q) => !q.done); draw(); scrollTo(0, 0); $('[data-fix], #elim')?.focus({ preventScroll: true }); }
+};
+$('#acc-s').onclick = () => { const w = $('#acc-w').value.trim(); $('#acc-e').hidden = !!w; if (!w) return $('#acc-w').focus(); const r = accRow; r.why = w; ui.close('acc'); draw('[data-fix]'); ui.toast('Difference left open with a reason', { action: 'Undo', onAction() { r.why = ''; P[at].done = ''; draw(); } }); };
+$('#acc-w').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#acc-s').click(); } };
+document.addEventListener('ui:state', () => { P = START(); at = 0; const s = ui.state; if (s === 'two-currencies') at = 1; if (s === 'matched') P[0].rows.forEach((r) => { r.y = r.x; }); if (s === 'eliminated') { P.forEach((p) => { p.done = 'today'; p.rows.forEach((r) => { if (!p.nz) r.y = r.x; }); }); } if (s === 'left-open') P[0].rows.forEach((r) => { if (diff(P[0], r)) r.why = r.y == null ? 'On the way over the month end' : 'Print will send a corrected invoice'; }); draw(); });
+</script>
+</body>
+</html>

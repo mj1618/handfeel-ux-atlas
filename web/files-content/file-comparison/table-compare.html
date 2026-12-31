@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table compare by key column</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 32px 0; }
+.top h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .top p { margin: 4px 0 16px; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 8px; } .bar label { display: flex; align-items: center; gap: 8px; }
+.bar .ui-figs { min-width: 0; } .ui-alert { margin-bottom: 16px; }
+.old { color: var(--text-muted); text-decoration: line-through; margin-right: 8px; } .new { font-weight: var(--fw-strong); background: color-mix(in oklab, var(--warn) 24%, var(--surface)); border-radius: 3px; padding: 1px 4px; }
+.kind { white-space: nowrap; } tr.is-add { background: color-mix(in oklab, var(--good) 9%, var(--surface)); } tr.is-del { background: color-mix(in oklab, var(--bad) 7%, var(--surface)); }
+tr.is-del .cut { text-decoration: line-through; } tr.is-add td, tr.is-del td { background: none; } tr.is-off { background: none; }
+.foot { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: flex-end; gap: 16px; padding: 12px 0; background: var(--surface); border-top: 1px solid var(--line); } .foot p { margin: 0; } .foot p:empty { display: none; }
+.pick { display: none; }
+@media (max-width: 719px) { .wrap { padding: 16px 16px 0; } .top h1 { font-size: 22px; } .foot { flex-wrap: wrap; gap: 8px; } .foot p { flex: 1 1 100%; } .foot .ui-btn { flex: 1; } .bar label { width: 100%; } .bar .ui-select { flex: 1; } .pick { display: inline; } .lab { color: var(--text-muted); } }
+@media (min-width: 720px) { .lab { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><h1 id="ttl"></h1><p class="ui-muted">Our price list, and the file Kestrel Paper sent today</p></div>
+  <div class="ui-alert ui-alert--warn" id="dup" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">Two rows are called “Desk lamp”</p><p>Names are not unique, so these rows cannot be matched. The code is.</p></div><button class="ui-btn ui-btn--sm" id="bycode">Match by code</button></div>
+  <div class="bar" id="bar"><div class="ui-figs" role="tablist" aria-label="Show" id="figs"></div><label class="ui-small"><span>Match rows by</span><span class="ui-select ui-select--sm"><select id="key"><option value="code">Code</option><option value="name">Name</option></select></span></label></div>
+  <div id="box"><div class="ui-tablewrap" id="tw" role="tabpanel" aria-label="Rows"><table class="ui-table ui-table--reflow"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" id="all" aria-label="Accept all shown"></th><th>Code</th><th>Name</th><th class="is-num">Price</th><th class="is-num">Per box</th><th>Change</th></tr></thead><tbody id="body"></tbody></table></div></div>
+  <div class="ui-empty" id="none" hidden><p>All 46 rows have the same code, name, price and box size.</p><div class="ui-empty__actions"><button class="ui-btn">Compare other files</button></div></div>
+  <div class="foot" data-ui-foot id="foot"><p id="sum" aria-live="polite"></p><button class="ui-btn ui-btn--primary" id="go"></button></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape;
+const OLD = [['KP-1010', 'Copy paper A4, 80 g', 6.4, 5], ['KP-1022', 'Copy paper A3, 80 g', 12.9, 3], ['KP-2004', 'Envelopes C5, white', 18.5, 500], ['KP-2010', 'Envelopes DL with window', 21, 500], ['KP-3101', 'Lever arch file, blue', 4.2, 10], ['KP-3140', 'Ring binder, clear cover', 5.6, 10], ['KP-4007', 'Desk lamp', 48, 1], ['KP-5015', 'Sticky notes, yellow', 9.8, 12]];
+const NEW = [['KP-1010', 'Copy paper A4, 80 g', 6.9, 5], ['KP-1022', 'Copy paper A3, 80 g', 13.7, 3], ['KP-2004', 'Envelopes C5, white', 18.5, 500], ['KP-2010', 'Envelopes DL with window', 21, 250], ['KP-3101', 'Lever arch file, navy', 4.2, 10], ['KP-4007', 'Desk lamp', 48, 1], ['KP-4012', 'Desk lamp with clamp', 56.5, 1], ['KP-5015', 'Sticky notes, yellow', 9.8, 12], ['KP-5020', 'Sticky notes, four colours', 11.4, 12]];
+const FILL = Array.from({ length: 38 }, (_, i) => [`KP-${6000 + i * 7}`, `${['Ballpoint pen', 'Marker', 'Notebook A5', 'Paper clips', 'Stapler'][i % 5]}, ${['black', 'red', 'green', 'small', 'large', 'refill', 'soft grip', 'recycled'][Math.floor(i / 5)]}`, 2.5 + i % 9, 10]);
+const money = n => ui.money(n, ''); const KIND = { change: 'Changed', add: 'New', del: 'Gone', same: 'Same' };
+let a, b, rows, show, key;
+function compare() {
+  const k = key === 'code' ? 0 : 1, right = new Map(b.map(r => [r[k], r])), left = new Map(a.map(r => [r[k], r]));
+  rows = [...a.map(o => { const n = right.get(o[k]); return { o, n, kind: !n ? 'del' : o.every((v, i) => v === n[i]) ? 'same' : 'change' }; }), ...b.filter(n => !left.has(n[k])).map(n => ({ n, kind: 'add' }))];
+  rows.sort((x, y) => (x.o || x.n)[0] < (y.o || y.n)[0] ? -1 : 1); rows.forEach((r, i) => { r.i = i; r.take = r.kind !== 'same'; });
+}
+function cell(r, i, f = esc) { if (!r.o || !r.n) return `<span class="cut">${f((r.o || r.n)[i])}</span>`; return r.o[i] === r.n[i] ? f(r.n[i]) : `<span class="old"><span class="ui-sr">was </span>${f(r.o[i])}</span><span class="new"><span class="ui-sr">now </span>${f(r.n[i])}</span>`; }
+function note(r) { if (r.kind !== 'change' || r.o[2] === r.n[2]) return KIND[r.kind]; const p = (r.n[2] / r.o[2] - 1) * 100; return `${p > 0 ? '+' : '\u2212'}${Math.abs(p).toFixed(1)}%`; }
+function figs() { const c = k => rows.filter(r => r.kind === k).length, n = rows.length - c('same');
+  $('figs').innerHTML = [['diff', n, 'All differences'], ['change', c('change'), 'Changed'], ['add', c('add'), 'New'], ['del', c('del'), 'Gone'], ['same', c('same'), 'Same']].map(([k, v, w]) => `<button class="ui-fig" role="tab" aria-controls="tw" data-value="${k}" aria-selected="${k === show}"><b>${v}</b><span>${w}</span></button>`).join('');
+  $('ttl').textContent = n ? `${n} differences` : 'No differences'; }
+const shown = () => rows.filter(r => show === 'diff' ? r.kind !== 'same' : r.kind === show);
+function draw() {
+  $('body').innerHTML = shown().map(r => `<tr class="is-${r.kind}${r.take || r.kind === 'same' ? '' : ' is-off'}" data-i="${r.i}"><td class="is-check" data-m="check">${r.kind === 'same' ? '' : `<input class="ui-check" type="checkbox" ${r.take ? 'checked' : ''} aria-label="Accept ${esc((r.n || r.o)[1])}">`}</td><td class="ui-num" data-m="meta">${cell(r, 0)}</td><td data-m="title">${cell(r, 1)}</td><td class="is-num" data-m="end">${cell(r, 2, money)}</td><td class="is-num" data-m="meta-end">${cell(r, 3)}<span class="lab"> per box</span></td><td class="kind" data-m="status">${r.kind === 'add' || r.kind === 'del' ? `<span class="ui-badge ui-badge--${r.kind === 'add' ? 'good' : 'bad'}">${KIND[r.kind]}</span>` : `<span class="ui-muted ui-num">${note(r)}</span>`}</td></tr>`).join('') || '<tr><td colspan="6" data-m="title" class="ui-muted">None of these</td></tr>';
+  foot();
+}
+function foot() { const all = rows.filter(r => r.kind !== 'same'), n = all.filter(r => r.take).length, s = shown().filter(r => r.kind !== 'same'), t = s.filter(r => r.take).length;
+  $('all').checked = s.length > 0 && t === s.length; $('all').indeterminate = t > 0 && t < s.length; $('all').disabled = !s.length;
+  $('sum').textContent = n === all.length ? '' : `${all.length - n} left as they are in our list`; $('go').textContent = n ? `Accept ${n} ${n === 1 ? 'change' : 'changes'}` : 'Accept'; $('go').disabled = !n; }
+$('figs').addEventListener('ui:change', e => { show = e.detail.value; draw(); });
+$('body').addEventListener('change', e => { const tr = e.target.closest('tr'), r = rows[tr.dataset.i]; r.take = e.target.checked; tr.classList.toggle('is-off', !r.take); foot(); });
+$('all').addEventListener('change', e => { shown().forEach(r => { if (r.kind !== 'same') r.take = e.target.checked; }); draw(); });
+function match(k) { key = k; $('key').value = k; compare(); const names = a.concat().map(r => r[1]), twice = key === 'name' && names.length !== new Set(names).size; $('dup').hidden = !twice; $('foot').hidden = twice; $('box').hidden = twice; $('figs').hidden = twice; if (twice) $('ttl').textContent = 'These rows cannot be matched'; else { figs(); draw(); } }
+$('key').addEventListener('change', e => match(e.target.value)); $('bycode').addEventListener('click', () => { match('code'); $('key').focus(); });
+$('go').addEventListener('click', () => { const old = a, take = rows.filter(r => r.take && r.kind !== 'same'), n = take.length;
+  a = rows.map(r => r.take ? r.n : r.o).filter(Boolean); match(key); view(); ui.toast(`${n} ${n === 1 ? 'change' : 'changes'} accepted into our price list`, { action: 'Undo', ms: 10000, onAction() { a = old; match(key); view(); } }); });
+function view() { const none = rows.every(r => r.kind === 'same'); if (none) $('none').querySelector('p').textContent = `All ${rows.length} rows are the same now.`; if (none && ui.state === 'identical') $('none').querySelector('p').textContent = `All ${rows.length} rows have the same code, name, price and box size.`; for (const id of ['bar', 'box', 'foot']) $(id).hidden = none || (id !== 'bar' && !$('dup').hidden); $('none').hidden = !none; }
+document.addEventListener('ui:state', () => { const s = ui.state; show = 'diff'; a = OLD.concat(FILL); b = NEW.concat(FILL);
+  if (s === 'identical') b = a; if (s === 'same-name-twice') a = a.concat([['KP-4019', 'Desk lamp', 52, 1]]);
+  if (s === 'many') { const L = Array.from({ length: 400 }, (_, i) => [`KP-${10000 + i}`, `Shelf label ${i + 1}, ${i % 2 ? 'white' : 'yellow'}`, 1 + i % 13, 20]); a = a.concat(L); b = b.concat(L.map((r, i) => i % 3 ? r : [r[0], r[1], +(r[2] * 1.05).toFixed(2), r[3]])); }
+  match(s === 'same-name-twice' ? 'name' : 'code'); view(); });
+</script>
+</body>
+</html>

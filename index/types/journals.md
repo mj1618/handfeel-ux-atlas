@@ -79,6 +79,6 @@ Press and talk about your day; it is written down while you speak. Best for: On 
 
 ## Often used with it
 
-[Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Personal photo libraries](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md)
+[Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Personal photo libraries](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md), [Text and block editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors.md), [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md), [Lists of books and films](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=journals. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/journals.json

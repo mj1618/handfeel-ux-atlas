@@ -73,6 +73,7 @@ Starts with signs for keys and changes to three round buttons with the first tou
 - console: The bar at the bottom edge of every menu, always in the same corner. See [Settings in a console game](https://mj1618.github.io/handfeel-ux-atlas/components/console/settings-pages-on-console/component.json): Pages on the shoulder buttons; left and right change a value in place, with a picture of what it does. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/console/settings-pages-on-console/)
 - tv: The arrows and the centre button of the remote, drawn as a small remote.
 - phone: Round buttons on the picture instead of signs, larger than they look.
+- Equivalent to [Level complete with stars](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/level-complete.md) in Game scores and results: One to three stars, your time, and Next level. Each star says what it takes.
 
 ## Also consider
 

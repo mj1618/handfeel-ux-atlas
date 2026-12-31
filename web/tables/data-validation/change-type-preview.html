@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change a field's type with a preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ui-page { padding-bottom: 88px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: var(--sp-6); align-items: start; }
+.panel { padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .panel h2 { margin: 0; font-size: var(--fs-16); }
+.sheet { background: var(--surface); } .sheet table { border-collapse: separate; border-spacing: 0; }
+.sheet th, .sheet td { border-right: 1px solid var(--line); white-space: nowrap; } .sheet :is(th, td):last-child { border-right: 0; } .sheet tbody th { font-weight: 400; text-align: left; }
+.sheet thead th { padding-block: 6px; vertical-align: bottom; }
+.sheet tbody :is(th, td) { position: relative; cursor: cell; user-select: none; -webkit-user-select: none; outline: 0; } .sheet td.wide { max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
+.sheet tbody .is-at { box-shadow: inset 0 0 0 2px var(--accent); }
+.sheet td.is-bad { background: color-mix(in oklab, var(--bad) 9%, var(--surface)); color: var(--bad); font-weight: var(--fw-medium); }
+.sheet td > input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 10px; border: 0; background: var(--surface); color: var(--text); font: inherit; box-shadow: inset 0 0 0 2px var(--accent); outline: 0; } .sheet td.is-num > input { text-align: right; } .sheet td > input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--bad); }
+.tell { max-width: 300px; padding: var(--sp-3) var(--sp-4); } .tell p { margin: 0; } .tell .ui-row { margin-top: var(--sp-3); }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
+@media (pointer: coarse), (max-width: 640px) { .sheet .ui-table--compact { --_row: 44px; } .sheet td > input { font-size: 16px; } }
+.set { display: grid; gap: var(--sp-4); } .set .ui-segment { justify-self: start; } .line { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-4); align-items: center; } .line .ui-select { width: auto; }
+.res { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); } .res table { width: 100%; table-layout: fixed; } .res th, .res td { overflow-wrap: anywhere; } .res .o { width: 34%; } .res .a { width: 32px; padding-inline: 0; text-align: center; color: var(--text-muted); }
+.res tr.lost { background: color-mix(in oklab, var(--bad) 6%, var(--surface)); } .res td .ui-input { width: 100%; } .res td .ui-control { width: 100%; }
+.foot { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: var(--sp-2); padding: var(--sp-3) 0; background: var(--bg); border-top: 1px solid var(--line); } .foot .ui-btn { min-width: 0; }
+.done { display: grid; gap: var(--sp-4); }
+@media (max-width: 640px) { .res .o { display: none; } .line .ui-select { width: 100%; } .foot .ui-btn--primary { flex: 1; } .ui-segment { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow" id="work">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Change type</h1></div></header>
+  <section class="set"><div class="line"><label class="ui-label" for="col">Column</label><span class="ui-select"><select id="col"><option value="qty">Boxes</option><option value="by">Deliver by</option><option value="carrier">Carrier</option><option value="gift">Gift wrap</option></select></span><span class="ui-muted ui-small">Text now</span></div>
+    <span class="ui-segment" role="group" aria-label="New type" id="type"><button aria-pressed="false" data-value="num">Number</button><button aria-pressed="false" data-value="date">Date</button><button aria-pressed="false" data-value="choice">Choice</button><button aria-pressed="false" data-value="yes">Yes or no</button></span>
+    <div id="opt"></div></section>
+  <div class="ui-figs" role="tablist" aria-label="What happens to the values" id="figs"></div>
+  <div class="res" id="panel"><table class="ui-table"><thead><tr><th class="o">Order</th><th>Now</th><th class="a"></th><th id="newname"></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="foot" data-ui-foot><button class="ui-btn ui-btn--lg" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+</main>
+<main class="ui-page ui-page--narrow" id="after" hidden></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = t => ui.escape(String(t ?? ''));
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const day = iso => { const d = ui.date.fromIso(iso); return d ? `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}` : String(iso ?? ''); };
+const o_ = (id, cust, status, qty, disc, by, price, carrier) => ({ id, cust, status, qty, disc, by, price, carrier });
+const ORDERS = [
+  o_('#4182', 'Margaux Oyelaran', 'New', 12, 0, '2026-12-30', 412.5, 'Northline'), o_('#4181', 'Bellbird Primary School', 'Packing', 640, 15, '2027-01-20', 4290, 'Northline'), o_('#4180', 'Okafor and Daughters', 'New', 24, 5, '2027-01-05', 1186, 'Swiftpost'),
+  o_('#4179', 'Harbour Bakery', 'Packing', 6, 0, '2026-12-29', 420, 'Pick-up'), o_('#4178', 'Theodora Papadimitriou-Whitlock', 'On hold', 2, 45, '2027-01-08', 96.4, 'Swiftpost'), o_('#4177', 'Lindqvist Interiors', 'New', 48, 10, '2027-01-12', 2310, 'Northline'),
+  o_('#4176', 'Pell Rowe Studio', 'Shipped', 30, 10, '2026-12-22', 1575, 'Northline'), o_('#4175', 'Ailsa McKinnon', 'Shipped', 1, 0, '2026-12-23', 318.4, 'Swiftpost'), o_('#4174', 'Corner House Cafe', 'Packing', 18, 5, '2027-01-04', 702, 'Pick-up'),
+  o_('#4173', 'Fairleigh Gardens', 'New', 80, 12, '2027-01-15', 3640, 'Northline'), o_('#4172', 'Rosa Marchetti', 'Shipped', 3, 0, '2026-12-19', 142, 'Pick-up'), o_('#4171', 'Merriford Libraries', 'On hold', 120, 20, '2027-02-02', 5480, 'Northline')
+];
+/* A small sheet. One cell is chosen; arrows move, typing or Enter edits, Escape gives the old value back. The demo decides what may go in. */
+function sheet(table, o) {
+  const s = { r: 0, c: 1, input: null }, rows = () => o.rows(), cols = o.cols, cell = (r, c) => table.tBodies[0]?.rows[r]?.cells[c];
+  const bubble = document.createElement('div'); bubble.className = 'ui-popover tell'; bubble.setAttribute('popover', 'manual'); bubble.setAttribute('role', 'alert'); document.body.append(bubble);
+  s.tell = (html, td) => { bubble.innerHTML = html; bubble.style.pointerEvents = /<button/.test(html) ? '' : 'none'; ui.show(bubble, td, { manual: true, side: innerWidth > 860 ? 'right' : undefined }); }; /* beside the cell, so the column stays readable */ s.hush = () => { if (bubble.matches(':popover-open')) ui.hide(bubble); };
+  const look = (td, r, c) => { const x = o.look(rows()[r], cols[c], r, c); td.className = [c ? '' : 'is-pin', cols[c].num ? 'is-num' : '', cols[c].wide ? 'wide' : '', x.cls || '', r === s.r && c === s.c ? 'is-at' : ''].join(' ').trim(); if (!s.input || s.input.parentElement !== td) td.innerHTML = x.html; td.tabIndex = r === s.r && c === s.c ? 0 : -1; td.toggleAttribute('aria-readonly', !!x.locked); if (x.locked) td.setAttribute('aria-readonly', 'true'); if (/is-bad/.test(x.cls || '')) td.setAttribute('aria-invalid', 'true'); else td.removeAttribute('aria-invalid'); };
+  s.head = () => { table.tHead.rows[0].innerHTML = cols.map((c, i) => `<th scope="col" class="${i ? '' : 'is-pin'} ${c.num ? 'is-num' : ''} ${o.headClass?.(c, i) || ''}">${o.head ? o.head(c, i) : c.name}</th>`).join(''); };
+  s.paint = () => { rows().forEach((_, r) => cols.forEach((_, c) => look(cell(r, c), r, c))); };
+  s.draw = () => { s.input = null; table.innerHTML = `<thead><tr></tr></thead><tbody>${rows().map(() => `<tr>${cols.map((_, c) => c ? '<td role="gridcell"></td>' : '<th scope="row"></th>').join('')}</tr>`).join('')}</tbody>`; s.head(); s.paint(); };
+  /* Brings a cell out from under the pinned first column and the edge */
+  s.reach = td => { const w = table.parentElement, pin = td.parentElement.cells[0].offsetWidth; if (!td.cellIndex) return; if (td.offsetLeft - pin < w.scrollLeft) w.scrollLeft = td.offsetLeft - pin; else if (td.offsetLeft + td.offsetWidth > w.scrollLeft + w.clientWidth) w.scrollLeft = td.offsetLeft + td.offsetWidth - w.clientWidth + 2; };
+  s.go = (r, c, focus = true) => { const was = cell(s.r, s.c), or = s.r, oc = s.c; s.r = Math.max(0, Math.min(rows().length - 1, r)); s.c = Math.max(0, Math.min(cols.length - 1, c)); if (was) look(was, or, oc); const td = cell(s.r, s.c); look(td, s.r, s.c); s.reach(td); if (focus) { td.focus({ preventScroll: true }); td.scrollIntoView({ block: 'nearest', inline: 'nearest' }); s.reach(td); } s.hush(); o.pick?.(rows()[s.r], cols[s.c], td); };
+  s.edit = (first) => {
+    const td = cell(s.r, s.c), row = rows()[s.r], col = cols[s.c]; if (s.input || (o.before && o.before(row, col, td, first) === false)) return; s.hush();
+    const i = document.createElement('input'), old = o.text(row, col); i.setAttribute('aria-label', `${col.name}, ${row.id}`); if (col.num) i.inputMode = 'decimal'; i.value = first ?? old; td.textContent = ''; td.append(i); s.input = i; i.focus(); if (first == null) i.select(); o.hint?.(row, col, td);
+    let over = false; const end = () => { over = true; s.input = null; s.hush(); s.paint(); };
+    const save = (r, c, force) => { const bad = i.value === old ? null : o.save(row, col, i.value.trim(), force); if (!bad) { end(); if (r != null) s.go(r, c); return true; } i.setAttribute('aria-invalid', 'true'); s.tell(`<p>${esc(bad.msg)}</p>${bad.soft ? '<div class="ui-row"><button class="ui-btn ui-btn--sm" data-force>Use it anyway</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-back>Put back</button></div>' : `<p class="ui-small ui-muted">Escape puts ${old === '' ? 'it back' : esc(old) + ' back'}</p>`}`, td); bubble.onpointerdown = e => e.preventDefault(); bubble.onclick = e => { if (e.target.closest('[data-force]')) save(s.r, s.c, true); if (e.target.closest('[data-back]')) { end(); s.go(s.r, s.c); } }; return false; };
+    i.addEventListener('input', () => { if (i.getAttribute('aria-invalid')) { i.removeAttribute('aria-invalid'); s.hush(); o.hint?.(row, col, td); } });
+    i.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); save(s.r + (e.shiftKey ? -1 : 1), s.c); } if (e.key === 'Tab') { e.preventDefault(); const n = s.step(e.shiftKey ? -1 : 1); save(...(n || [s.r, s.c])); } if (e.key === 'Escape') { e.preventDefault(); end(); s.go(s.r, s.c); } });
+    i.addEventListener('blur', e => { if (over || bubble.contains(e.relatedTarget)) return; const v = i.value; if (!save()) { end(); ui.toast(`${v || 'Empty'} was not accepted. ${old === '' ? 'The cell' : old} stays.`, { kind: 'bad' }); } });
+  };
+  s.step = d => { let r = s.r, c = s.c; for (;;) { c += d; if (c < 0 || c >= cols.length) { r += d; c = d > 0 ? 0 : cols.length - 1; } if (!rows()[r]) return null; if (!o.look(rows()[r], cols[c], r, c).locked) return [r, c]; } };
+  table.addEventListener('click', e => { const td = e.target.closest('tbody td, tbody th'); if (!td || s.input?.parentElement === td) return; const r = td.parentElement.rowIndex - 1, c = td.cellIndex, again = r === s.r && c === s.c && document.activeElement === td && s.armed; s.go(r, c); s.armed = true; if (again || o.one?.(cols[c]) || matchMedia('(pointer: coarse)').matches) s.edit(); });
+  table.addEventListener('dblclick', e => { if (e.target.closest('tbody td, tbody th')) s.edit(); });
+  table.addEventListener('keydown', e => {
+    if (s.input || !e.target.closest('tbody')) return; const m = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], Home: [0, -99], End: [0, 99], PageUp: [-6, 0], PageDown: [6, 0] }[e.key];
+    if (m) { e.preventDefault(); if (e.shiftKey && o.extend) o.extend(m); else s.go(s.r + m[0], s.c + m[1]); s.armed = true; }
+    else if (e.key === 'Tab') { const n = s.step(e.shiftKey ? -1 : 1); if (n) { e.preventDefault(); s.go(...n); } }
+    else if (e.key === 'Enter' || e.key === 'F2') { e.preventDefault(); s.edit(); } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); s.edit(''); } else if (e.key === 'Escape') s.hush();
+    else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); s.edit(e.key); }
+  });
+  $('.sheet')?.addEventListener('scroll', () => { if (!s.input) s.hush(); });
+  return s;
+}
+const C = { id: { id: 'id', name: 'Order' }, cust: { id: 'cust', name: 'Customer', wide: 1 }, status: { id: 'status', name: 'Status' }, qty: { id: 'qty', name: 'Quantity', num: 1 }, disc: { id: 'disc', name: 'Discount', num: 1 }, by: { id: 'by', name: 'Deliver by' }, price: { id: 'price', name: 'Price', num: 1 }, carrier: { id: 'carrier', name: 'Carrier' } };
+const show = (row, c) => { const v = row[c.id]; return v === '' || v == null ? '' : c.id === 'disc' ? `${v}%` : c.id === 'by' ? day(v) : c.id === 'price' || c.id === 'total' ? ui.money(v) : String(v); };
+/* Reads what was typed. undefined means it cannot be read as this kind. */
+const read = (id, t) => { if (t === '') return ''; if (id === 'qty') return /^-?[\d, ]+$/.test(t) ? +t.replace(/[, ]/g, '') : undefined; if (id === 'disc') return /^-?\d+([.]\d+)?\s*%?$/.test(t) ? parseFloat(t) : undefined; if (id === 'price') return /^-?\$?[\d,]+(\.\d+)?$/.test(t) ? +t.replace(/[$,]/g, '') : undefined; if (id === 'by') { let d = ui.date.parse(t); if (d && !/\d{4}|\d\/\d+\/\d/.test(t) && d < ui.date.addDays(ui.date.today(), -90)) d = ui.date.addMonths(d, 12); return d ? ui.date.iso(d) : undefined; } return t; };
+const PLAIN = { qty: 'Write a whole number, such as 12.', disc: 'Write a percentage, such as 10.', price: 'Write an amount, such as 420.50.', by: 'Write a date, such as 14 Jan 2027.' };
+/* 24 orders whose facts were all typed as text, by several people. */
+const RAW = [['Margaux Oyelaran', '12', '30/12/2026', 'Northline', 'yes'], ['Bellbird Primary School', '6 boxes', '20/1/2027', 'northline', 'no'], ['Okafor and Daughters', '24', '5/1/2027', 'Swiftpost', ''], ['Harbour Bakery', '6', '29/12/2026', 'Pick-up', 'no'], ['Theodora Papadimitriou-Whitlock', '2 or 3', 'after new year', 'Swiftpost', 'Yes, blue'], ['Lindqvist Interiors', '48', '12/1/2027', 'North line', 'no'], ['Pell Rowe Studio', '30', '22/12/2026', 'Northline', 'n'], ['Ailsa McKinnon', '1', '23/12/2026', 'swiftpost', 'yes'], ['Corner House Cafe', '18 boxes', '4/1/2027', 'Pick up', 'no'], ['Fairleigh Gardens', '1,080', '15/1/2027', 'Northline', 'no'], ['Rosa Marchetti', '3', '19/12/2026', 'Pick-up', 'Y'], ['Merriford Libraries', 'about 120', '2/2/2027', 'Northline', 'no'], ['Greta Solheim', 'ten', '7/1/2027', 'Swiftpost', 'yes'], ['Osei Motors', '', '', '', ''], ['The Glass House', '14', '11 Jan 2027', 'Northline', 'no'], ['Hana Mori', '4', '8/1/2027', 'Swiftpost', 'maybe'], ['Tamsin and Co', '36', '14/1/2027', 'Northline', 'no'], ['Quayside Hotel', '60', '18/1/2027', 'NORTHLINE', 'no'], ['Edmund Fairleigh', '5', '6/1/2027', 'Pick-up', 'yes'], ['Haddow Bookshop', '22', '31/2/2027', 'Swiftpost', 'no'], ['Saskia de Wit', '7', '9/1/2027', 'Swiftpost', 'no'], ['Union Street Dental', '16', '13/1/2027', 'Northline', 'no'], ['Callum Reyes', '9', '5/1/2027', 'Pick-up', 'no'], ['Abernathy Farm Shop', 'see email', '21/1/2027', 'Northline', '']].map(([cust, qty, by, carrier, gift], i) => ({ id: '#' + (4182 - i), cust, qty, by, carrier, gift }));
+/* Each answer: v the new value (null = cannot be read), how: same, changed, lost, blank. */
+const num = (t, digits) => { if (!t.trim()) return { v: '', how: 'blank' }; const n = t.trim().replace(/(\d),(?=\d{3}\b)/g, '$1'); if (/^-?\d+(\.\d+)?$/.test(n)) return { v: +n, how: n === t ? 'same' : 'changed' }; const all = n.match(/\d+(\.\d+)?/g); return digits && all?.length === 1 ? { v: +all[0], how: 'changed' } : { v: null, how: 'lost' }; };
+const date = (t, us) => { if (!t.trim()) return { v: '', how: 'blank' }; const m = t.trim().match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/), w = t.trim().match(/^(\d{1,2}) ([a-z]{3})[a-z]* (\d{4})$/i); let y, mo, d; if (m) [d, mo, y] = us ? [+m[2], +m[1], +m[3]] : [+m[1], +m[2], +m[3]]; else if (w) { d = +w[1]; mo = ui.date.MONTHS.findIndex(x => x.slice(0, 3).toLowerCase() === w[2].toLowerCase()) + 1; y = +w[3]; } else return { v: null, how: 'lost' }; const x = new Date(y, mo - 1, d); return x.getMonth() === mo - 1 && x.getDate() === d ? { v: ui.date.iso(x), how: 'same' } : { v: null, how: 'lost' }; };
+const NAME = { qty: 'Boxes', by: 'Deliver by', carrier: 'Carrier', gift: 'Gift wrap' }, TYPE = { num: 'Number', date: 'Date', choice: 'Choice', yes: 'Yes or no' }, BEST = { qty: 'num', by: 'date', carrier: 'choice', gift: 'yes' };
+let col, type, digits, us, merge, fixed, tab, res;
+const plain = t => t.toLowerCase().replace(/[\s-]/g, '');
+function one(t, all) {
+  if (type === 'num') return num(t, digits); if (type === 'date') return date(t, us); if (!t.trim()) return { v: '', how: 'blank' };
+  if (type === 'choice') { if (!merge) return { v: t, how: 'same' }; const v = all.get(plain(t)); return { v, how: v === t ? 'same' : 'changed' }; }
+  const y = t.trim().toLowerCase(); return /^(y|yes|true|1)$/.test(y) ? { v: 'Yes', how: y === 'yes' ? 'same' : 'changed' } : /^(n|no|false|0)$/.test(y) ? { v: 'No', how: y === 'no' ? 'same' : 'changed' } : { v: null, how: 'lost' };
+}
+function work() {
+  /* The spelling used most often wins, for a choice */
+  const n = new Map(), best = new Map(); RAW.forEach(r => n.set(r[col], (n.get(r[col]) || 0) + 1)); [...n].forEach(([t, k]) => { const p = plain(t); if (!best.has(p) || n.get(best.get(p)) < k) best.set(p, t); });
+  res = RAW.map((r, i) => { const x = one(r[col], best); return { i, now: r[col], ...x, fix: x.how === 'lost' ? fixed.get(i) : undefined }; });
+}
+const text = v => v === '' || v == null ? '' : type === 'date' ? day(v) : type === 'num' ? v.toLocaleString('en-AU') : v;
+const parse = t => { t = t.trim(); if (!t) return { ok: true }; if (type === 'num') { const x = num(t, false); return x.v == null ? {} : { ok: true, v: x.v }; } if (type === 'date') { const d = ui.date.parse(t); return d ? { ok: true, v: ui.date.iso(d) } : {}; } return { ok: true, v: t }; };
+const lost = () => res.filter(x => x.how === 'lost' && x.fix === undefined).length;
+function button() { const l = lost(); $('#go').textContent = l ? `Change type, empty ${l}` : 'Change type'; }
+function figs() { const c = { lost: res.filter(x => x.how === 'lost').length, changed: res.filter(x => x.how === 'changed').length, all: res.length }, left = lost(); if (tab === 'lost' && !c.lost) tab = c.changed ? 'changed' : 'all';
+  $('#figs').innerHTML = [['lost', left, left === 0 && c.lost ? 'Will be lost, all fixed' : 'Will be lost'], ['changed', c.changed, 'Rewritten'], ['all', c.all, 'All values']].map(([k, n, t]) => `<button class="ui-fig ${k === 'lost' && n ? 'ui-fig--bad' : ''}" role="tab" data-value="${k}" aria-controls="panel" aria-selected="${tab === k}" tabindex="${tab === k ? 0 : -1}"><b>${n}</b><span>${t}</span></button>`).join(''); button(); }
+function rows() {
+  const l = res.filter(x => tab === 'all' || x.how === tab), order = { lost: 0, changed: 1, same: 2, blank: 3 }; l.sort((a, b) => order[a.how] - order[b.how]);
+  $('#newname').textContent = TYPE[type];
+  $('#rows').innerHTML = l.map(x => `<tr class="${x.how === 'lost' ? 'lost' : ''}"><td class="o"><span class="ui-two"><span>${esc(RAW[x.i].cust)}</span><small>${RAW[x.i].id}</small></span></td><td>${esc(x.now) || '<span class="ui-muted">Empty</span>'}</td><td class="a">${ui.icon('arrow-right', 'sm')}</td><td>${x.how === 'lost' ? (type === 'yes' ? `<span class="ui-select ui-select--sm"><select data-i="${x.i}" aria-label="New value for ${esc(x.now)}">${['', 'Yes', 'No'].map(v => `<option value="${v}" ${x.fix === v ? 'selected' : ''}>${v || 'Empty'}</option>`).join('')}</select></span>` : `<input class="ui-input ui-input--sm" data-i="${x.i}" placeholder="Empty" value="${esc(text(x.fix))}" aria-label="New value for ${esc(x.now)}">`) : x.how === 'blank' ? '<span class="ui-muted">Empty</span>' : `<span class="ui-num ${x.how === 'changed' ? 'ui-strong' : ''}">${esc(text(x.v))}</span>`}</td></tr>`).join('') || '<tr><td colspan="4">Nothing here</td></tr>';
+}
+function opt() {
+  const box = (id, on, t) => `<label class="ui-choice"><input class="ui-check" type="checkbox" id="${id}" ${on ? 'checked' : ''}><span>${t}</span></label>`;
+  $('#opt').innerHTML = type === 'num' ? box('digits', digits, 'Take the number out of text, such as 6 from “6 boxes”') : type === 'choice' ? box('merge', merge, 'Join spellings that differ only in capitals, spaces and hyphens') : type === 'date' ? `<div class="line"><label class="ui-label" for="us">5/1/2027 is</label><span class="ui-select"><select id="us"><option value="0">5 January</option><option value="1" ${us ? 'selected' : ''}>1 May</option></select></span></div>` : '';
+}
+const draw = () => { work(); figs(); rows(); };
+const reset = (c, t) => { col = c; type = t; digits = merge = true; us = false; fixed = new Map(); tab = 'lost'; $('#col').value = c; $$('#type button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === t)); opt(); draw(); };
+$('#col').onchange = e => reset(e.target.value, BEST[e.target.value]); $('#type').addEventListener('ui:change', e => reset(col, e.detail.value));
+$('#opt').onchange = e => { if (e.target.id === 'us') us = e.target.value === '1'; else if (e.target.id === 'digits') digits = e.target.checked; else merge = e.target.checked; tab = 'lost'; draw(); ui.say(`${lost()} will be lost`); };
+$('#figs').addEventListener('ui:change', e => { tab = e.detail.value; rows(); });
+$('#rows').addEventListener('change', e => { const i = +e.target.dataset.i, p = parse(e.target.value), x = res.find(r => r.i === i); if (!p.ok) { e.target.setAttribute('aria-invalid', 'true'); e.target.title = ''; ui.toast(type === 'num' ? 'Write a number, such as 12' : 'Write a date, such as 14 Jan 2027', { kind: 'bad', replace: 'bad' }); return; } e.target.removeAttribute('aria-invalid'); if (p.v === undefined) fixed.delete(i); else fixed.set(i, p.v); x.fix = fixed.get(i); if (p.v !== undefined && e.target.tagName === 'INPUT') ui.write(e.target, text(p.v)); const n = lost(), b = $('#figs [data-value="lost"]'); $('b', b).textContent = n; b.classList.toggle('ui-fig--bad', !!n); button(); });
+$('#rows').addEventListener('keydown', e => { if (e.key !== 'Enter' || !e.target.dataset.i) return; e.preventDefault(); const l = $$('#rows [data-i]'), n = l[l.indexOf(e.target) + (e.shiftKey ? -1 : 1)]; (n || $('#go')).focus(); });
+$('#go').onclick = () => {
+  const bad = $('#rows [aria-invalid="true"]'); if (bad) return bad.focus();
+  const n = lost(), out = res.map(x => ({ ...x, end: x.fix ?? x.v ?? '' })); $('#work').hidden = true; $('#after').hidden = false;
+  $('#after').innerHTML = `<div class="done"><div class="ui-spread"><div><h1 class="ui-title" tabindex="-1" id="ok">${NAME[col]} is now ${type === 'yes' ? 'yes or no' : 'a ' + TYPE[type].toLowerCase()}</h1><p class="ui-muted" style="margin:4px 0 0">${n ? `${many(n, 'value')} ${n === 1 ? 'is' : 'are'} empty now. The old text is kept for 30 days.` : 'No value was lost.'}</p></div><button class="ui-btn ui-btn--lg" id="undo"><i data-ui-icon="undo"></i>Undo</button></div><div class="res"><table class="ui-table ui-table--compact"><thead><tr><th>Order</th><th class="${type === 'num' ? 'is-num' : ''}">${NAME[col]}</th></tr></thead><tbody>${out.slice(0, 12).map(x => `<tr><td>${RAW[x.i].id}</td><td class="${type === 'num' ? 'is-num' : ''}">${x.end === '' ? `<span class="ui-muted">Empty${x.now ? `, was “${esc(x.now)}”` : ''}</span>` : esc(text(x.end))}</td></tr>`).join('')}</tbody></table></div></div>`; $('#ok').focus(); ui.settle($('#after')); scrollTo(0, 0);
+  $('#undo').onclick = () => { $('#after').hidden = true; $('#work').hidden = false; $('#go').focus(); ui.toast(`${NAME[col]} is text again`); };
+};
+$('#cancel').onclick = () => { reset(col, BEST[col]); scrollTo(0, 0); ui.toast('Nothing was changed'); };
+document.addEventListener('ui:state', () => { const s = ui.state; $('#after').hidden = true; $('#work').hidden = false; if (s === 'to-date') { reset('by', 'date'); us = true; opt(); draw(); } else if (s === 'to-choice') reset('carrier', 'choice'); else if (s === 'nearly-all-lost') reset('qty', 'yes'); else reset('qty', 'num'); if (s === 'done') { $('#go').click(); $('#ok').blur(); } });
+</script>
+</body>
+</html>

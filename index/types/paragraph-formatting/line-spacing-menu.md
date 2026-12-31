@@ -79,3 +79,4 @@ The menu is a sheet at the bottom with rows of 44 px. The text scrolls so that t
 
 - [Paragraph dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/paragraph-formatting/paragraph-dialog.md): Type exact points before and after, and choose a line rule. The text changes while you type.
 - [Spacing sliders](https://mj1618.github.io/handfeel-ux-atlas/index/types/paragraph-formatting/spacing-sliders.md): Two sliders, between lines and between paragraphs. Drag until all the text looks right.
+- Alternative to [Paragraph panel with hyphenation](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/paragraph-panel.md) in Page layout and typesetting: One panel for the chosen paragraph: alignment, indents, spacing, drop cap and hyphens.

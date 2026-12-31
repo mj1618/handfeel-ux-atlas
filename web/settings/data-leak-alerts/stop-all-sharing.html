@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop all sharing at once</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 24px 56px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+  h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; text-wrap: balance; } h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .bad { color: var(--bad); }
+  @media (max-width: 640px) { .wrap { padding: 24px 16px 40px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+.wrap { max-width: 640px; } .top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; } .top > div { min-width: 0; } .top .ui-btn { flex: none; }
+  .rows { border-top: 1px solid var(--line); } .rows li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 60px; padding: 10px 0; border-bottom: 1px solid var(--line); } .rows .ui-icon { color: var(--text-muted); } .rows .ok .ui-icon { color: var(--good); } .rows .no > span > .ui-icon { color: var(--bad); }
+  .go { display: grid; gap: 12px; } .calm { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 24px; text-align: center; } .calm b { font-size: 32px; line-height: 40px; }
+</style>
+</head>
+<body>
+<main class="wrap" id="page">
+  <header class="top"><div><h1 id="t" tabindex="-1"></h1><p class="lead" id="l"></p></div><button class="ui-btn" id="leave" data-ui-tip="Shows the weather instead" data-ui-tip-side="bottom">Leave quickly</button></header>
+  <ul class="rows" id="rows"></ul>
+  <div class="go" id="go"></div>
+</main>
+<div class="calm" id="calm" hidden><p class="ui-muted">Melbourne</p><b>19°, light cloud</b><p>Rain from 4 pm, clear tomorrow.</p><button class="ui-link ui-link--quiet ui-small" id="ret">More</button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="sure"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Stop everything now?</h2></div><div class="ui-dialog__body"><p>Other people can notice that your location and albums are gone. If that could put you in danger, talk to somebody you trust first.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Not yet</button><button class="ui-btn ui-btn--danger" data-ui-close="stop">Stop everything</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id); let run = 0, failFirst = false;
+const R = [['users', 'Stop sharing with 4 people', 'Location, albums, calendar, notes', '4 people get nothing any more'], ['apps', 'Take back what 6 apps may see', 'Location, contacts, photos', '6 apps lost their access'], ['laptop', 'Sign out 3 other devices', 'All but this one', '3 devices signed out'], ['key', 'Change the door code', 'The new one is shown only to you', 'New door code: 7 3 9 1']];
+const row = (r, s) => `<li class="${s === 'ok' ? 'ok' : s === 'no' ? 'no' : ''}">${s === 'run' ? '<span class="ui-spinner ui-spinner--sm" role="img" aria-label="Working"></span>' : `<span>${ui.icon(s === 'ok' ? 'check-circle' : s === 'no' ? 'x-circle' : r[0])}</span>`}<span><b>${s === 'ok' ? r[3] : r[1]}</b><br><span class="ui-small ui-muted">${s === 'no' ? 'The lock did not answer. The old code still works.' : r[2]}</span></span>${s === 'no' ? '<button class="ui-btn ui-btn--primary" id="retry">Try again</button>' : ''}</li>`;
+function ready() { run++; $('t').textContent = 'Stop all sharing'; $('l').textContent = 'One press cuts off every person, app and device at once.'; $('rows').innerHTML = R.map((r) => row(r)).join(''); $('go').innerHTML = `<button class="ui-btn ui-btn--danger ui-btn--xl ui-btn--block" id="stop">Stop everything now</button><p class="ui-small ui-muted">Your files, photos and messages stay. You can share again later, one by one.</p>`; }
+function end(fail, focus) { $('t').textContent = fail ? 'Stopped, except for the door code' : 'Everything is stopped'; $('l').textContent = fail ? 'One thing still needs you.' : 'Nobody gets anything from you now.'; $('rows').innerHTML = R.map((r, i) => row(r, fail && i === 3 ? 'no' : 'ok')).join(''); $('go').innerHTML = `<h2 class="ui-label">So it stays that way</h2><div class="ui-row ui-row--wrap"><button class="ui-btn ${fail ? '' : 'ui-btn--primary'}" data-n="A new password">Change your password</button><button class="ui-btn" data-n="Your emergency contacts">Check emergency contacts</button></div>`; if (focus) $('t').focus(); }
+function go() { const me = ++run; $('t').textContent = 'Stopping...'; $('l').textContent = 'This takes a few seconds. You can leave this page.'; $('go').innerHTML = ''; $('t').focus(); let i = 0; const step = () => { if (me !== run) return; if (i === R.length) return end(failFirst, true); $('rows').innerHTML = R.map((r, k) => row(r, k < i ? 'ok' : k === i ? 'run' : '')).join(''); ui.say(R[i][1]); i++; setTimeout(step, 800); }; step(); }
+$('go').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'stop') ui.open('sure', b); if (b.dataset.n) ui.toast(`${b.dataset.n}: this opens the next page`); };
+$('sure').addEventListener('close', () => { if ($('sure').returnValue === 'stop') go(); $('sure').returnValue = ''; });
+$('rows').onclick = (e) => { const b = e.target.closest('#retry'); if (!b) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { end(false, true); }, 1000); };
+const leave = () => { $('page').hidden = true; $('calm').hidden = false; document.title = 'Weather'; $('ret').focus(); };
+$('leave').onclick = leave; $('ret').onclick = () => { $('page').hidden = false; $('calm').hidden = true; document.title = 'Stop all sharing at once'; $('leave').focus(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]') && !$('page').hidden) leave(); });
+document.addEventListener('ui:state', () => { const s = ui.state; $('page').hidden = s === 'left-quickly'; $('calm').hidden = s !== 'left-quickly'; ready(); if (s === 'all-stopped') end(false); if (s === 'one-failed') end(true); });
+</script>
+</body>
+</html>

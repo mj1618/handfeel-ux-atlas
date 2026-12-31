@@ -365,15 +365,15 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Weekly offers flyer `weekly-flyer` | page | 27 | mapped |  | 0 of 3 | This week's paper leaflet on a screen |
 | Replacement sent before the old one is back `advance-replacement` | flow | 26 | built | `returns-refunds` | 1 of 3 | The new one ships now against a card hold; it is charged only if the old one does not come back |
 | Amenity picker `amenity-picker` | component | 26 | built | `choice-lists` | 1 of 2 | Tick what a place offers |
-| Auction lots list `auction-lots` | page | 26 | mapped |  | 1 of 3 | All lots of a sale, with estimates and end times |
-| Bike or scooter unlock `bike-unlock` | flow | 26 | mapped |  | 0 of 5 | Find, scan, ride and park a shared bike |
+| Auction lots list `auction-lots` | page | 26 | built | `auction-houses` | 3 of 3 | All lots of a sale, with estimates and end times |
+| Bike or scooter unlock `bike-unlock` | flow | 26 | built | `phone-keys` | 3 of 5 | Find, scan, ride and park a shared bike |
 | Bring in bookings from mail `booking-import` | flow | 26 | built | `my-bookings-pages` | 1 of 3 | Forward or connect mail so bookings appear in the trip |
 | Card message with a gift `bouquet-card` | component | 26 | built | `product-personalisers` | 1 of 4 | Write the words that go with flowers or a present |
 | Card drawn while typing `card-picture` | component | 26 | reviewed | `payment-fields` | 1 of 1 | A picture of the card fills in as you type |
 | Cashback and card offers `cashback-offers` | section | 26 | built | `loyalty-cards` | 1 of 4 | Turn on offers that pay back when you use a card there |
 | Energy and legal labels `energy-label` | element | 26 | built | `text-marks` | 1 of 5 | Rating marks and notices a law asks for beside a product |
 | Warehouse partner link `fulfilment-partner` | page | 26 | built | `shipments` | 1 of 1 | Send orders to an outside warehouse |
-| Live auction room `live-auction` | screen | 26 | mapped |  | 0 of 5 | Bid against a room and an auctioneer in real time |
+| Live auction room `live-auction` | screen | 26 | built | `auction-houses` | 4 of 5 | Bid against a room and an auctioneer in real time |
 | Live shopping `live-shopping` | screen | 26 | built | `live-stream-pages` | 1 of 4 | Watch a live show and buy what is shown |
 | Multi-city trip builder `multi-city` | component | 26 | built | `travel-search-forms` | 1 of 3 | Several legs in one search |
 | My festival or fair schedule `my-schedule-builder` | screen | 26 | built | `event-pages` | 1 of 4 | Choose shows and see clashes |
@@ -400,13 +400,13 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | I am here for my order `drive-through-arrival` | flow | 24 | built | `queues-check-in` | 1 of 4 | Tell the shop you arrived and where you stand |
 | Fare rules `fare-rules` | component | 24 | built | `fare-choices` | 2 of 6 | Can I change or cancel, what it costs and by when, in plain words with the full rules behind |
 | Accept a gift sent as a link `gift-link-claim` | flow | 24 | mapped |  | 0 of 3 | The receiver opens it, picks size or something else, and gives address and day |
-| Have it made for you `made-for-you-order` | flow | 24 | mapped |  | 0 of 2 | Hand over your files, a person makes the draft, you change or approve it before it is final |
+| Have it made for you `made-for-you-order` | flow | 24 | built | `print-orders` | 1 of 3 | Hand over your files, a person makes the draft, you change or approve it before it is final |
 | Member perks to claim `member-perks-claim` | page | 24 | mapped |  | 0 of 1 | Extras that come with a paid plan, each to be claimed with a code or button in time |
 | Member perks delivery tracker `member-perks-tracker` | screen | 24 | mapped |  | 0 of 3 | Shows which paying members are owed which perk, to tick off when sent |
-| Mobile key `mobile-key` | screen | 24 | mapped |  | 0 of 4 | Open a room or car with the phone |
+| Mobile key `mobile-key` | screen | 24 | built | `phone-keys` | 4 of 5 | Open a room or car with the phone |
 | What is at home `pantry-list` | screen | 24 | mapped |  | 0 of 6 | Food in the house, with dates |
 | Presale code and fan sign-up `presale-access` | flow | 24 | built | `drops-and-presales` | 3 of 3 | Early tickets for those with a code or who signed up |
-| Print artwork upload and check `print-artwork-upload` | flow | 24 | mapped |  | 0 of 3 | Send print files and hear if size, bleed or resolution is wrong |
+| Print artwork upload and check `print-artwork-upload` | flow | 24 | built | `print-orders` | 3 of 3 | Send print files and hear if size, bleed or resolution is wrong |
 | Find it for the customer `seller-assist` | screen | 24 | built | `point-of-sale` | 1 of 2 | Staff look up stock, other shops and past buys on the floor |
 | Send a replacement order `send-replacement` | component | 24 | built | `returns-refunds` | 1 of 3 | Lost or broken: send it again free, tied to the first order |
 | Serial and batch capture at sale `serial-capture` | component | 24 | built | `order-handling` | 1 of 3 | Record which exact piece was sold |

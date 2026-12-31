@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date check round</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > div { min-width: 0; }
+.head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+.late { color: var(--bad); } .soon { color: var(--warn); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 72px; gap: 20px; } .head h1 { font-size: 22px; } }
+.wrap { max-width: 960px; } .two { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; align-items: start; }
+.side h2 { font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-medium); margin: 20px 0 4px; } .side section:first-child h2 { margin-top: 0; } .side button { display: flex; gap: 10px; width: 100%; align-items: flex-start; text-align: left; border: 0; background: none; color: inherit; font: inherit; padding: 9px 10px; border-radius: var(--r-md); cursor: pointer; } .side button:hover { background: var(--wash-1); } .side button[aria-current] { background: var(--wash-2); font-weight: var(--fw-medium); } .side small { display: block; color: var(--text-muted); font-weight: var(--fw-regular); } .side .ui-icon { flex: none; margin-top: 2px; color: var(--good); } .side .o { width: 16px; height: 16px; flex: none; margin-top: 2px; border: 1.5px solid var(--line-field); border-radius: 50%; }
+.card { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 32px; display: grid; gap: 24px; } .card h2 { font-size: var(--fs-20); line-height: var(--lh-20); } .date { background: var(--surface-2); border-radius: var(--r-md); padding: 16px 20px; } .date b { display: block; font-size: 40px; line-height: 48px; letter-spacing: -.02em; } .date.past b { color: var(--bad); }
+.cnt { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; } .cnt .ui-stepper { width: 180px; } .go { display: grid; gap: 8px; } .go .ui-btn { white-space: normal; height: auto; min-height: 48px; padding-block: 10px; }
+.sumr li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); } .sumr span:last-child { text-align: right; }
+.prog { display: grid; gap: 6px; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .side { display: none; } .card { border: 0; padding: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1 id="h">Date check</h1><p id="lead"></p></div></header>
+<div class="prog" id="prog"><progress class="ui-progress" id="pr" max="8" value="0" aria-label="Products checked"></progress></div>
+<div class="two" id="two"><nav class="side" id="side" aria-label="Products to check"></nav><div id="card"></div></div>
+<div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>No dates to check today</h3><p>Nothing in the shop runs out within 7 days. The next round is on Saturday.</p></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="other"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Which date is on the pack?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="nd">Best before</label><div class="ui-control" data-ui-date id="ndb"><input class="ui-input" id="nd" data-min="2026-11-01"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ndgo">Use this date</button></div></dialog>
+<script>
+/* ==== One food shop and its batches, the same in every option. ==== */
+const TODAY = '2026-12-28', $ = (id) => document.getElementById(id), esc = ui.escape, D = (iso) => ui.date.fromIso(iso);
+const num = (n) => n.toLocaleString('en-AU'), days = (iso) => Math.round((D(iso) - D(TODAY)) / 864e5);
+const day = (iso) => { const d = D(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const left = (iso) => { const n = days(iso); return n < -1 ? `${-n} days ago` : n === -1 ? 'Yesterday' : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${n} days`; };
+const packs = (n) => `${num(n)} ${n === 1 ? 'pack' : 'packs'}`;
+const STOCK = [
+  ['salmon', 'Smoked salmon, 200 g', 'L6120', '2026-12-27', 6, 'Fridge 2', 14.5, 8.2, 2], ['dip', 'Beetroot dip, 250 g', 'L6098', '2026-12-26', 9, 'Fridge 2', 6.9, 3.1, 2],
+  ['pies', 'Chicken pies, 2 pack', 'L6204', '2026-12-28', 9, 'Fridge 1', 11.9, 6.4, 3], ['milk', 'Full cream milk, 2 L', 'L6231', '2026-12-30', 24, 'Fridge 1', 4.8, 3.2, 11],
+  ['yoghurt', 'Greek yoghurt, 1 kg', 'L6177', '2026-12-31', 38, 'Fridge 1', 8.5, 4.6, 6], ['pesto', 'Basil pesto, 190 g', 'L6015', '2027-01-02', 22, 'Fridge 2', 7.9, 3.9, 2],
+  ['crumpets', 'Sourdough crumpets, 6 pack', 'L6240', '2027-01-03', 30, 'Bakery shelf', 6.5, 2.8, 5], ['halloumi', 'Halloumi, 250 g', 'L5520', '2027-01-08', 45, 'Fridge 2', 9.8, 5.4, 2],
+  ['oat', 'Oat milk, barista, 1 L', 'L3309', '2027-01-18', 60, 'Aisle 3', 4.2, 2.3, 5], ['stock', 'Slow-cooked chicken stock, low salt, family size, 1 L', 'L4471', '2027-01-22', 26, 'Aisle 2', 8.6, 4.1, 1],
+  ['choc', 'Dark chocolate with sea salt, 100 g', 'L2876', '2027-02-14', 84, 'Aisle 4', 5.4, 2.4, 3], ['oil', 'Chilli oil, 250 ml', 'L7043', '2027-03-20', 40, 'Aisle 2', 12.5, 5.8, 1],
+].map(([id, name, batch, date, qty, place, price, cost, rate]) => ({ id, name, batch, date, qty, place, price, cost, rate }));
+const PLACES = ['Fridge 1', 'Fridge 2', 'Bakery shelf'], list = PLACES.flatMap((p) => STOCK.filter((x) => x.place === p && days(x.date) <= 7).sort((a, b) => a.date.localeCompare(b.date))).map((x) => ({ ...x, n: x.qty, done: null }));
+let i = 0; const rule = (x) => { const n = days(x.date); return n < 0 ? 'off' : n <= 1 ? 'half' : n <= 3 ? 'third' : 'front'; };
+const verb = (x, n = x.n) => !n ? 'None left' : { off: `Take ${n} off the shelf`, half: `Put half-price stickers on ${n}`, third: `Put 30% off stickers on ${n}`, front: `Move ${n} to the front` }[rule(x)], did = (x) => !x.n ? 'None left' : { off: `${x.n} taken off`, half: `${x.n} at half price`, third: `${x.n} at 30% off`, front: `${x.n} moved to the front` }[rule(x)];
+const why = (x) => ({ off: 'Past the date: it must not be sold.', half: 'Runs out today or tomorrow.', third: 'Runs out in 2 or 3 days.', front: 'Still has a few days. Older packs go in front.' })[rule(x)];
+function side() { $('side').innerHTML = PLACES.map((p) => `<section><h2>${p}</h2>${list.filter((x) => x.place === p).map((x) => `<button data-id="${x.id}" ${list[i] === x ? 'aria-current="step"' : ''}>${x.done ? ui.icon('check', 'sm') : '<span class="o"></span>'}<span>${esc(x.name)}${x.done ? `<small>${x.done}</small>` : ''}</span></button>`).join('')}</section>`).join(''); }
+function draw(focus) { const n = list.filter((x) => x.done).length, x = list[i]; $('pr').max = list.length; $('pr').value = n; side();
+  if (!x) { $('h').textContent = 'Date check done'; const s = (r) => list.filter((y) => rule(y) === r).reduce((a, y) => a + y.n, 0), w = list.filter((y) => rule(y) === 'off').reduce((a, y) => a + y.n * y.cost, 0); $('lead').textContent = `${list.length} products checked. Nothing more to do until tomorrow.`; $('card').innerHTML = `<div class="card"><h2 tabindex="-1">What changed</h2><ul class="sumr"><li><span>Taken off the shelf</span><span><b>${packs(s('off'))}</b><br><span class="ui-muted">${ui.money(w)} at cost</span></span></li><li><span>Half price</span><b>${packs(s('half'))}</b></li><li><span>30% off</span><b>${packs(s('third'))}</b></li><li><span>Moved to the front</span><b>${packs(s('front'))}</b></li></ul></div>`; }
+  else { $('h').textContent = `Date check: ${x.place}`; $('lead').textContent = `${n + (x.done ? 0 : 1)} of ${list.length} products`; $('card').innerHTML = `<div class="card"><h2 tabindex="-1">${esc(x.name)}</h2><div class="date ${days(x.date) < 0 ? 'past' : ''}"><span>Look for this date</span><b>${day(x.date)}</b><span class="ui-muted">${why(x)}</span></div><div class="ui-field"><label class="ui-label" for="q">How many have it? <span class="ui-label__hint">The system says ${x.qty}</span></label><div class="cnt"><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer">${ui.icon('minus', 'sm')}</button><input class="ui-input" id="q" type="number" min="0" max="999" value="${x.n}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more">${ui.icon('plus', 'sm')}</button></div><button class="ui-btn" id="zero">None left</button></div></div><div class="go"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">${verb(x)}</button><button class="ui-btn ui-btn--ghost ui-btn--block" id="wrong">The pack has another date</button></div></div>`; }
+  if (focus) $('card').querySelector('h2')?.focus({ preventScroll: true }); }
+function save(n) { const x = list[i], at = i, was = { ...x }; x.n = n; x.done = did(x); const next = list.findIndex((y) => !y.done); i = next < 0 ? list.length : next; draw(true); ui.settle($('card')); ui.toast(`${x.name}: ${x.done.toLowerCase()}`, { action: 'Undo', onAction() { Object.assign(x, was); i = at; draw(true); } }); }
+$('card').addEventListener('input', (e) => { if (e.target.id !== 'q') return; const x = list[i], n = Math.max(0, Math.floor(+e.target.value || 0)); x.n = n; $('go').textContent = verb(x); });
+$('card').addEventListener('keydown', (e) => { if (e.target.id === 'q' && e.key === 'Enter') { e.preventDefault(); save(list[i].n); } });
+$('card').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'go') save(list[i].n); if (b.id === 'zero') save(0); if (b.id === 'wrong') { ui.open('other'); $('ndb').uiSet(list[i].date); } });
+$('ndgo').onclick = () => { const v = $('ndb').uiValue; if (!v) return $('nd').focus(); list[i].date = v; ui.close('other'); draw(); };
+$('side').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b) { i = list.findIndex((x) => x.id === b.dataset.id); draw(true); } });
+const upto = (id) => { i = list.findIndex((x) => x.id === id); list.slice(0, i).forEach((x) => { x.done = did(x); }); };
+if (ui.state === 'past-the-date') upto('dip'); if (ui.state === 'last-one') upto('crumpets'); if (ui.state === 'finished') { list.forEach((x) => { x.done = did(x); }); i = list.length; } if (ui.state === 'nothing-to-check') { $('none').hidden = false; $('two').hidden = $('prog').hidden = true; $('lead').textContent = 'Monday 28 December'; } else draw(); if (ui.state === 'other-date') addEventListener('load', () => $('wrong').click());
+</script>
+</body>
+</html>

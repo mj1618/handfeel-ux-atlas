@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fee and rate breakdown: from what you send to what arrives</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2, h3, dl, dd, ul, ol { margin: 0; } [hidden] { display: none !important; }
+body { background: var(--surface-2); }
+.wrap { max-width: 640px; margin: 0 auto; padding: 40px 16px 48px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px 32px 32px; }
+.amt { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; } .amt label, .amt .l { font-weight: var(--fw-medium); }
+.amt .in { display: flex; align-items: baseline; gap: 8px; width: 236px; padding: 6px 14px; border: 1px solid var(--line-field); border-radius: var(--r-lg); } .in:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .in.bad { border-color: var(--bad); }
+.in input { min-width: 0; width: 100%; border: 0; outline: 0; padding: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-24); line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; text-align: right; }
+.lines { margin: 16px 0; border-left: 2px solid var(--line-press); margin-left: 9px; display: grid; } .lines > div { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding: 10px 0 10px 28px; } .lines dd { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .lines dt small, .lines .was { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+.lines .sg { position: absolute; left: -11px; top: 11px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); border: 1px solid var(--line-press); font-size: 13px; line-height: 1; font-weight: var(--fw-strong); } .lines .mid { font-weight: var(--fw-medium); }
+.out { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; padding-top: 4px; } .out .big { font-size: var(--fs-32); line-height: 44px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .out .big small { font-size: var(--fs-16); letter-spacing: 0; }
+.cost { margin: 16px 0 0; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; } .cost b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .cost p { grid-column: 1 / -1; } .cost.warn b { color: var(--warn); }
+.pay { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-bottom: 20px; } #when { text-align: right; } .go { margin-top: 20px; } .held { text-align: center; margin-top: 10px; } s { color: var(--text-muted); margin-right: 6px; }
+@media (max-width: 640px) { body { background: var(--surface); } .wrap { padding: 16px 16px 32px; } .card { border: 0; padding: 0; } .amt { grid-template-columns: 1fr; } .amt .in { width: 100%; } .pay .ui-segment { width: 100%; } .pay .ui-segment button { flex: 1; } .out { display: block; } #when { text-align: left; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="card">
+  <h1 class="ui-title" style="margin-bottom:20px">Send money to the Philippines</h1>
+  <div class="pay"><span class="ui-label">Pay with</span><span class="ui-segment" id="pay" role="group" aria-label="Pay with"><button type="button" data-value="bank" aria-pressed="true">Bank transfer</button><button type="button" data-value="card" aria-pressed="false">Card</button></span></div>
+  <div class="amt"><label for="amt">You send</label><span class="in" id="in"><input id="amt" inputmode="decimal" autocomplete="off" aria-describedby="err"><span class="ui-muted">AUD</span></span></div>
+  <p class="ui-error" id="err" style="margin-top:8px" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+  <dl class="lines" id="lines"></dl>
+  <div class="out"><span class="ui-label" style="margin:0">Marisol gets</span><output class="big" id="get" aria-live="polite"></output></div>
+  <p class="ui-muted" id="when"></p>
+  <div class="cost" id="cost"></div>
+  <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block go" id="go" type="button"></button>
+  <p class="ui-small ui-muted held" id="held"></p>
+</div></main>
+<script>
+const $ = id => document.getElementById(id), cash = (n, d = 2) => n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+const num = t => { t = t.replace(/[,\s$]/g, ''); return /^\d+\.?\d*$|^\.\d+$/.test(t) ? +t : NaN; };
+const ready = f => document.readyState === 'complete' ? f() : addEventListener('load', () => setTimeout(f), { once: true });
+const put = (el, html) => { if (el.now !== html) el.innerHTML = el.now = html; }; // a button that is redrawn under the pointer loses its click
+let pay = 'bank', free = false, rate = 38.42, old = 0; const MKT = 38.6;
+function sum(quiet) {
+  const n = num($('amt').value), err = isNaN(n) ? 'Write an amount, such as 500' : n < 5 ? 'Send at least 5 AUD' : n > 20000 ? 'The most in one go is 20,000 AUD' : '', v = err ? 0 : n, card = pay === 'card' ? v * .009 : 0, fee = free ? 0 : 3.5, conv = Math.max(0, v - fee - card), got = conv * rate, hid = conv * (MKT - rate) / MKT, tot = fee + card + hid, pc = v ? tot / v * 100 : 0;
+  $('err').hidden = !err || quiet; $('err').lastElementChild.textContent = err; $('in').classList.toggle('bad', !!err && !quiet); $('amt').setAttribute('aria-invalid', !!err && !quiet);
+  const row = (sg, a, sub, b, c = '') => `<div class="${c}"><dt><span class="sg" aria-hidden="true">${sg}</span>${a}${sub ? `<small>${sub}</small>` : ''}</dt><dd>${b}</dd></div>`;
+  $('lines').innerHTML = row('−', 'Transfer fee', free ? 'Your first transfer is free' : '', free ? '<s>3.50</s>0.00 AUD' : `${cash(fee)} AUD`) + (card ? row('−', 'Card fee', '0.9%. None with a bank transfer', `${cash(card)} AUD`) : '') + row('=', 'We change', '', v ? `${cash(conv)} AUD` : '–', 'mid') + row('×', 'Our rate', `The market rate is ${MKT.toFixed(2)}`, `${old ? `<s>${old}</s>` : ''}${rate} PHP`);
+  $('get').innerHTML = `${v ? cash(got) : '–'} <small>PHP</small>`; $('when').textContent = pay === 'card' ? 'In a few minutes' : 'Today by about 6 pm';
+  const w = pc > 5; $('cost').className = 'cost' + (w ? ' warn' : ''); $('cost').innerHTML = `<b>What it really costs</b><b>${v ? cash(tot) + ' AUD' : '–'}</b><p class="ui-small ui-muted">${v ? `Fees of ${cash(fee + card)} and ${cash(hid)} in the rate. ${pc.toFixed(1)}% of what you send.${w ? ' Sending more at once costs less.' : ''}` : 'Write an amount to see it.'}</p>`;
+  put($('go'), old ? 'Go on with the new rate' : v ? `Send ${cash(v)} AUD` : 'Send'); $('held').textContent = old ? 'The held rate ended at 2:00 pm. Marisol gets a little less.' : 'This rate is held until tomorrow, 2:00 pm'; return !err;
+}
+$('pay').addEventListener('ui:change', e => { pay = e.detail.value; sum(); }); $('amt').oninput = () => sum(!$('amt').value); $('amt').onchange = () => { if (isNaN(num($('amt').value))) return setTimeout(sum, 250); if (sum()) ui.write($('amt'), cash(num($('amt').value))); };
+$('go').onclick = () => { if (!sum()) return $('amt').focus(); if (old) { old = 0; sum(); return ui.settle($('go')); } const t = $('amt').value; ui.toast(`${t} AUD is on its way to Marisol`, { kind: 'good', action: 'Undo', onAction() { ui.toast('Cancelled. Nothing was taken.'); } }); };
+function show(s) { pay = s === 'by-card' ? 'card' : 'bank'; free = s === 'first-one-free'; old = s === 'rate-has-moved' ? 38.42 : 0; rate = old ? 38.17 : 38.42; $('amt').value = s === 'small-amount' ? '40.00' : '500.00'; [...$('pay').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.value === pay)); sum(); }
+document.addEventListener('ui:state', () => show(ui.state)); show(ui.state);
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build the sentence from word tiles</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, p { margin: 0; }
+.ex { max-width: 920px; min-height: 100vh; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 0; display: grid; grid-template-rows: auto 1fr auto; gap: var(--sp-6); }
+.ex h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.sub { color: var(--text-muted); }
+.is-good { color: var(--good); } .is-bad { color: var(--bad); }
+.foot { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 88px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); background: var(--bg); }
+.fb { min-width: 0; } .fb b { display: block; font-size: var(--fs-16); line-height: var(--lh-16); } .foot .acts { display: flex; gap: var(--sp-2); flex: none; } .foot .ui-btn { min-width: 120px; }
+.tile { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 16px; border: 1px solid var(--line-press); border-bottom-width: 3px; border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); font-weight: 500; line-height: 1.3; cursor: pointer; text-align: center; overflow-wrap: anywhere; }
+.tile:hover:not(:disabled) { background: color-mix(in oklab, var(--text) 4%, var(--surface)); } .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .ex { padding: var(--sp-5) var(--sp-4) 0; gap: var(--sp-5); } .foot { flex-direction: column; align-items: stretch; gap: var(--sp-3); min-height: 0; } .foot .acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; } .foot .ui-btn { min-height: 48px; } .fb:empty { display: none; } }
+.play { display: grid; gap: var(--sp-8); align-content: center; justify-items: center; }
+.ask { font-size: clamp(24px, 4vw, 32px); line-height: 1.25; font-weight: 600; text-align: center; letter-spacing: -.015em; }
+.line, .bank { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); width: 100%; } .line { min-height: 136px; align-content: start; padding: var(--sp-3) 0; background: linear-gradient(var(--line-press), var(--line-press)) 0 68px / 100% 1px no-repeat, linear-gradient(var(--line-press), var(--line-press)) 0 135px / 100% 1px no-repeat; }
+.line .tile, .bank .tile { min-height: 48px; } .line { row-gap: 18px; }
+.tile { touch-action: none; user-select: none; -webkit-user-select: none; } .hole { min-height: 48px; border-radius: 10px; background: var(--surface-2); color: transparent; padding: 8px 17px; font-size: var(--fs-16); font-weight: 500; user-select: none; }
+.tile.is-ok::before { content: '✓'; margin-right: 6px; } .tile.is-no::before { content: '✕'; margin-right: 6px; }
+.tile.is-ok { border-color: color-mix(in oklab, var(--good) 45%, var(--line)); color: var(--good); } .tile.is-no { border-color: var(--bad); color: var(--bad); } .tile.is-drag { opacity: .55; }
+@media (max-width: 640px) { .play { gap: var(--sp-6); align-content: start; } }
+</style>
+</head>
+<body>
+<main class="ex"><header><h1>Say it in Spanish</h1><p class="sub">Press the words in the right order. Two are not needed.</p></header>
+  <div class="play"><p class="ask" id="ask"></p><div class="line" id="line" role="group" aria-label="Your sentence"></div><div class="bank" id="bank" role="group" aria-label="Words"></div></div>
+  <div class="foot"><div class="fb" id="fb"></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Check</button></div></div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const mix = (a, seed = 7) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { seed = (seed * 9301 + 49297) % 233280; const j = Math.floor((seed / 233280) * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const tell = (head = '', text = '', kind = '') => { const f = el('fb'); f.innerHTML = head ? `<b class="${kind ? `is-${kind}` : ''}">${ui.escape(head)}</b><span class="sub">${ui.escape(text)}</span>` : ''; if (head) ui.say(`${head} ${text}`); };
+const T = [{ en: 'What time is breakfast?', es: 'A qué hora es el desayuno', x: ['está', 'la'], show: '¿A qué hora es el desayuno?', why: 'Times and events take es, not está.' }, { en: 'Your room is on the third floor.', es: 'Su habitación está en el tercer piso', x: ['es', 'tres'], show: 'Su habitación está en el tercer piso.', why: 'Places take está: where something is.' }];
+let n, words, line, phase;
+const W = () => T[n].es.split(' '), mk = (i, c) => `<button class="tile ${c || ''}" data-i="${i}" lang="es">${words[i]}</button>`;
+function draw(focus) { el('line').innerHTML = line.map((i, k) => mk(i, phase === 'play' ? '' : words[i] === W()[k] ? 'is-ok' : 'is-no')).join(''); el('bank').innerHTML = words.map((w, i) => (line.includes(i) ? `<span class="hole" aria-hidden="true">${w}</span>` : mk(i))).join(''); if (phase !== 'play') $$('.tile').forEach((t) => t.setAttribute('aria-disabled', 'true'));
+  const b = el('go'); b.textContent = phase === 'play' ? 'Check' : phase === 'right' ? 'Next sentence' : 'Try again'; phase === 'play' && !line.length ? b.setAttribute('aria-disabled', 'true') : b.removeAttribute('aria-disabled'); if (focus !== undefined) ($(`.tile[data-i="${focus}"]`) || el('go')).focus({ preventScroll: true }); }
+function start(k) { n = k % T.length; words = mix([...W(), ...T[n].x], 11 + n); line = []; phase = 'play'; el('ask').textContent = T[n].en; tell(); draw(); }
+const toggle = (i, kb) => { if (phase !== 'play') return; const was = line.indexOf(i); if (was >= 0) line.splice(was, 1); else line.push(i); ui.say(line.map((x) => words[x]).join(' ') || 'Empty'); const nx = kb && was < 0 ? words.findIndex((_, x) => x > i && !line.includes(x)) : -1; draw(kb ? (was >= 0 ? i : nx >= 0 ? nx : words.findIndex((_, x) => !line.includes(x))) : undefined); };
+el('go').onclick = () => { if (el('go').getAttribute('aria-disabled')) return; if (phase === 'right') { start(n + 1); $('.bank .tile').focus(); return; } if (phase === 'wrong') { phase = 'play'; line = line.filter((i, k) => words[i] === W()[k] && line.slice(0, k + 1).every((x, m) => words[x] === W()[m])); tell(); draw(); return; }
+  const ok = line.map((i) => words[i]).join(' ') === T[n].es; phase = ok ? 'right' : 'wrong'; draw(); if (ok) tell('Right', T[n].show, 'good'); else tell('Not yet', line.length < W().length ? `${W().length} words are needed, you have ${line.length}.` : line.some((i) => T[n].x.includes(words[i])) ? T[n].why : `The words are right, the order is not. Look at number ${line.findIndex((i, k) => words[i] !== W()[k]) + 1}.`, 'bad'); };
+let drag, block = 0; const play = $('.play');
+play.addEventListener('pointerdown', (e) => { const t = e.target.closest('.line .tile'); if (t && phase === 'play') drag = { i: +t.dataset.i, x: e.clientX, y: e.clientY }; });
+window.addEventListener('pointermove', (e) => { if (!drag) return; if (!drag.far && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return; drag.far = true; const o = $$('.line .tile').find((t) => { const b = t.getBoundingClientRect(); return e.clientX > b.left && e.clientX < b.right && e.clientY > b.top - 8 && e.clientY < b.bottom + 8; }); if (o && +o.dataset.i !== drag.i) { const from = line.indexOf(drag.i), to = line.indexOf(+o.dataset.i), b = o.getBoundingClientRect(); if (from < to ? e.clientX > b.left + b.width / 2 : e.clientX < b.left + b.width / 2) { line.splice(from, 1); line.splice(to, 0, drag.i); draw(); } } $(`.line [data-i="${drag.i}"]`)?.classList.add('is-drag'); });
+const stop = () => { if (drag?.far) { block = Date.now(); $$('.is-drag').forEach((t) => t.classList.remove('is-drag')); } drag = null; }; window.addEventListener('pointerup', stop); window.addEventListener('pointercancel', stop);
+play.addEventListener('click', (e) => { const t = e.target.closest('.tile'); if (t && Date.now() - block > 60) toggle(+t.dataset.i, e.detail === 0); });
+play.addEventListener('keydown', (e) => { const t = e.target.closest('.line .tile'); if (!t || phase !== 'play') return; const i = +t.dataset.i, k = line.indexOf(i), d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d && line[k + d] !== undefined) { e.preventDefault(); [line[k], line[k + d]] = [line[k + d], line[k]]; ui.say(line.map((x) => words[x]).join(' ')); draw(i); } if (e.key === 'Backspace') { e.preventDefault(); toggle(i, true); } });
+const lay = (s) => { s.split(' ').forEach((w) => { line.push(words.findIndex((x, i) => x === w && !line.includes(i))); }); draw(); };
+document.addEventListener('ui:state', () => { const s = ui.state; start(0); if (s === 'half-built') lay('A qué hora'); if (s === 'wrong-word') { lay('A qué hora está el desayuno'); el('go').click(); } if (s === 'right') { lay(T[0].es); el('go').click(); } });
+</script>
+</body>
+</html>

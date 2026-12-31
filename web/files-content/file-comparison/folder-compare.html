@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folder compare</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 32px 0; }
+.top { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; margin-bottom: 12px; } .top h1 { margin: 0; flex: 1 1 260px; font-size: var(--fs-24); line-height: var(--lh-24); }
+.g { display: grid; grid-template-columns: minmax(0, 1fr) 148px minmax(0, 1fr); gap: 0 16px; align-items: center; }
+.heads { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--line-press); min-height: 44px; font-weight: var(--fw-strong); }
+.heads span { display: flex; align-items: center; gap: 8px; }
+.dir { margin: 20px 0 4px; font-size: var(--fs-13); font-weight: var(--fw-strong); display: flex; gap: 8px; align-items: center; }
+.row { border-bottom: 1px solid var(--line); min-height: 56px; padding: 6px 0; } .row b { font-weight: var(--fw-strong); }
+.row .f { min-width: 0; overflow-wrap: anywhere; } .row small { display: block; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .row small b { color: var(--text); }
+.act { width: 100%; justify-content: center; } .act.is-ask { border-color: var(--warn); }
+.none { color: var(--text-muted); font-size: var(--fs-13); } .sm { display: none; }
+.is-same .f { color: var(--text-muted); }
+.more { margin: 16px 0; }
+.foot { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: flex-end; gap: 16px; padding: 12px 0; background: var(--surface); border-top: 1px solid var(--line); } .foot p { margin: 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .two h3 { margin: 0 0 8px; font-size: var(--fs-14); } .two p { margin: 0 0 6px; } mark { background: color-mix(in oklab, var(--warn) 24%, var(--surface-float)); color: var(--text); }
+@media (max-width: 719px) {
+  .wrap { padding: 16px 16px 0; } .top h1 { flex-basis: 100%; font-size: 22px; } .top .ui-select { width: 100%; }
+  .heads { display: none; } .row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; } .row .f { grid-column: 1; } .row .act { grid-column: 2; grid-row: 1 / span 2; width: auto; } .row .f:first-child .nm { font-weight: var(--fw-medium); }
+  .row .f.is-r .nm, .none { display: none; } .sm { display: inline; } .is-only-r .f:first-child { display: none; } .is-only-r .f.is-r .nm { display: inline; font-weight: var(--fw-medium); }
+  .foot { flex-wrap: wrap; gap: 8px; } .foot p { flex-basis: 100%; } .foot .ui-btn { flex: 1; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><h1 id="ttl"></h1><span class="ui-select" id="waybox"><select id="way" aria-label="Which way to copy"><option value="both">Newest wins, both ways</option><option value="r">Make Shared drive like Laptop</option><option value="l">Make Laptop like Shared drive</option></select></span></div>
+  <div id="work"><div class="g heads"><span><i data-ui-icon="laptop"></i>Laptop</span><span></span><span><i data-ui-icon="cloud"></i>Shared drive</span></div><div id="rows"></div>
+  <button class="ui-btn ui-btn--ghost more" id="more" aria-expanded="false"></button>
+  <div class="foot" data-ui-foot><p id="sum" aria-live="polite"></p><button class="ui-btn ui-btn--primary" id="go"></button></div></div>
+  <div class="ui-empty" id="none" hidden></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="acts" popover><div class="ui-menu__label" id="acname"></div><div id="aclist"></div></div>
+<dialog class="ui-dialog ui-dialog--lg" id="see"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="seet"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="two" id="two"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close="l">Keep Laptop’s</button><button class="ui-btn" data-ui-close="r">Keep Shared drive’s</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape;
+// folder, name, on the laptop, on the shared drive: [day, size], last = changed on both since the last copy
+const DATA = [
+  ['', 'Price list 2027.xlsx', ['2026-12-28', '84 KB'], ['2026-12-14', '81 KB']],
+  ['', 'Terms of sale.docx', ['2026-12-21', '46 KB'], ['2026-12-22', '47 KB'], 1],
+  ['', 'Order form.pdf', null, ['2026-12-18', '210 KB']],
+  ['Photos', 'Desk lamp, front.jpg', ['2026-12-19', '3.1 MB'], null],
+  ['Photos', 'Desk lamp, side.jpg', ['2026-12-19', '2.9 MB'], null],
+  ['Photos', 'Filing cabinet.jpg', ['2026-11-30', '2.2 MB'], ['2026-12-20', '4.6 MB']],
+  ...['Company details.docx', 'Logo.svg', 'Delivery areas.pdf'].map(n => ['', n, ['2026-10-02', '38 KB'], ['2026-10-02', '38 KB']]),
+  ...['Office chair.jpg', 'Standing desk.jpg', 'Whiteboard.jpg', 'Paper tray.jpg', 'Notice board.jpg'].map(n => ['Photos', n, ['2026-11-04', '2.4 MB'], ['2026-11-04', '2.4 MB']]),
+];
+const day = s => { const d = ui.date.fromIso(s); return s === '2026-12-28' ? 'Today' : `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const files = (n, w = 'file') => `${n} ${w}${n === 1 ? '' : 's'}`;
+const WHAT = { docx: ['Delivery is free from <mark>$250</mark>.', 'Delivery is free from <mark>$300</mark>.', 'Orders before 2 pm leave the same day.'], xlsx: ['Copy paper A4: <mark>$6.90</mark>', 'Copy paper A4: <mark>$6.40</mark>', '46 other rows are the same.'], jpg: ['<mark>1600 by 1200</mark> pixels', '<mark>3200 by 2400</mark> pixels', 'Taken on 12 November.'] };
+let rows, showSame, cur;
+const isSame = r => r.l && r.r && r.l[0] === r.r[0] && r.l[1] === r.r[1];
+function suggest(r) {
+  if (isSame(r)) return 'same'; const w = $('way').value;
+  if (w === 'r') return r.l ? 'r' : 'delr'; if (w === 'l') return r.r ? 'l' : 'dell';
+  return r.clash ? 'ask' : !r.r ? 'r' : !r.l ? 'l' : r.l[0] > r.r[0] ? 'r' : 'l';
+}
+const LOOK = { r: ['Copy', 'arrow-right', 'Copy to Shared drive'], l: ['Copy', 'arrow-left', 'Copy to Laptop'], both: ['Keep both', 'copy', 'Keep both files'], skip: ['Leave', 'minus', 'Leave as it is'], ask: ['Choose', 'alert', 'Choose'], delr: ['Delete', 'trash', 'Delete from Shared drive'], dell: ['Delete', 'trash', 'Delete from Laptop'] };
+function cell(r, k) { const f = r[k], o = r[k === 'l' ? 'r' : 'l'], newer = f && o && f[0] > o[0];
+  return `<div class="f${k === 'r' ? ' is-r' : ''}">${f ? `<span class="nm">${esc(r.name)}</span><small><span class="sm">${k === 'l' ? 'Laptop' : 'Shared drive'}: </span>${newer ? `<b>${day(f[0])}, newer</b>` : day(f[0])}, ${f[1]}${o || isSame(r) ? '' : `<span class="sm">, only here</span>`}</small>` : '<span class="none">Not here</span>'}</div>`; }
+function act(r) { const [w, icon, long] = LOOK[r.act]; return `<button class="ui-btn act${r.act === 'ask' ? ' is-ask' : ''}" data-i="${r.i}" data-ui-menu="acts" aria-label="${long}, ${esc(r.name)}. Change">${r.act === 'l' ? ui.icon(icon, 'sm') + w : w + ui.icon(icon, 'sm')}</button>`; }
+function draw() {
+  const diff = rows.filter(r => r.act !== 'same'), same = rows.length - diff.length, list = showSame ? rows : diff, dirs = [...new Set(rows.map(r => r.dir))];
+  $('ttl').textContent = `${files(diff.length)} differ${diff.length === 1 ? 's' : ''}`;
+  $('rows').innerHTML = dirs.map(d => { const l = list.filter(r => r.dir === d); return l.length ? `<h2 class="dir">${ui.icon('folder', 'sm')}${d || 'Price list 2027'}</h2>${l.map(r => `<div class="g row${r.act === 'same' ? ' is-same' : ''}${!r.l ? ' is-only-r' : ''}">${cell(r, 'l')}${r.act === 'same' ? '<span class="none" style="text-align:center">Same</span>' : act(r)}${cell(r, 'r')}</div>`).join('')}` : ''; }).join('');
+  $('more').hidden = !same; $('more').textContent = showSame ? 'Hide files that are the same' : `Show ${files(same)} that ${same === 1 ? 'is' : 'are'} the same`; $('more').setAttribute('aria-expanded', showSame);
+  foot(); const none = !diff.length; $('work').hidden = none; $('waybox').hidden = none; $('none').hidden = !none;
+  if (none) { $('ttl').textContent = 'Both folders are the same'; $('none').innerHTML = `<p>${files(rows.length)} on Laptop and on Shared drive.</p><div class="ui-empty__actions"><button class="ui-btn">Compare other folders</button></div>`; }
+}
+function foot() {
+  const c = k => rows.filter(r => r.act === k).length, r = c('r') + c('both'), l = c('l') + c('both'), del = c('delr') + c('dell'), n = c('r') + c('l') + c('both');
+  $('sum').innerHTML = [r && `${r} to Shared drive`, l && `${l} to Laptop`, c('ask') && `<b>${c('ask')} to choose</b>`].filter(Boolean).join(', ') || 'Nothing to do';
+  $('go').textContent = [n && `Copy ${files(n)}`, del && `${n ? 'delete' : 'Delete'} ${n ? del : files(del)}`].filter(Boolean).join(', ') || 'Copy'; $('go').disabled = !(n + del); $('go').className = `ui-btn ${del ? 'ui-btn--danger' : 'ui-btn--primary'}`;
+}
+function set(r, a) { r.act = a; const b = document.querySelector(`.act[data-i="${r.i}"]`), t = document.createElement('div'); t.innerHTML = act(r); b.className = t.firstChild.className; b.innerHTML = t.firstChild.innerHTML; b.setAttribute('aria-label', t.firstChild.getAttribute('aria-label')); foot(); }
+$('rows').addEventListener('click', e => { const b = e.target.closest('.act'); if (b) fill(rows[b.dataset.i]); }, true);
+$('rows').addEventListener('keydown', e => { const b = e.target.closest('.act'); if (b) fill(rows[b.dataset.i]); }, true);
+function fill(r) { cur = r; $('acname').textContent = r.name;
+  const o = [r.l && 'r', r.r && 'l', r.l && r.r && 'both', 'skip', !r.r && 'dell', !r.l && 'delr'].filter(Boolean);
+  $('aclist').innerHTML = (r.l && r.r ? `<button class="ui-menu__item" data-see>${ui.icon('eye')}<span>See what differs</span></button><div class="ui-menu__sep"></div>` : '') + o.map(k => `<button class="ui-menu__item${k.startsWith('del') ? ' ui-menu__item--danger' : ''}" data-a="${k}">${ui.icon(LOOK[k][1])}<span>${LOOK[k][2]}</span></button>`).join(''); }
+$('aclist').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) set(cur, b.dataset.a); else if (e.target.closest('[data-see]')) { $('seet').textContent = cur.name; { const w = WHAT[cur.name.split('.').pop()] || WHAT.docx; $('two').innerHTML = `<div><h3>Laptop</h3><p>${w[0]}</p><p>${w[2]}</p></div><div><h3>Shared drive</h3><p>${w[1]}</p><p>${w[2]}</p></div>`; } ui.open('see'); } });
+$('see').addEventListener('close', () => { const v = $('see').returnValue; if (v) set(cur, v === 'l' ? 'r' : 'l'); });
+$('way').addEventListener('change', () => { rows.forEach(r => { r.act = suggest(r); }); draw(); });
+$('more').addEventListener('click', () => { showSame = !showSame; draw(); });
+$('go').addEventListener('click', () => {
+  const before = rows.map(r => ({ ...r })), b = $('go'), n = rows.filter(r => ['r', 'l', 'both'].includes(r.act)).length, del = rows.filter(r => r.act.startsWith('del')).length; b.setAttribute('aria-busy', 'true');
+  setTimeout(() => { b.removeAttribute('aria-busy');
+    rows = rows.flatMap(r => { if (r.act === 'r') { r.r = r.l; } else if (r.act === 'l') { r.l = r.r; } else if (r.act.startsWith('del')) return []; else if (r.act === 'both') { const i = r.name.lastIndexOf('.'); return [{ ...r, r: r.l, clash: 0 }, { ...r, name: `${r.name.slice(0, i)} (Shared drive)${r.name.slice(i)}`, l: r.r, clash: 0 }]; } return [r]; }).map((r, i) => ({ ...r, i }));
+    rows.forEach(r => { if (isSame(r)) r.act = 'same'; }); draw(); ui.settle($('work'));
+    ui.toast([n && `${files(n)} copied`, del && `${files(del)} deleted`].filter(Boolean).join(', '), { action: 'Undo', ms: 10000, onAction() { rows = before; draw(); } });
+  }, 900);
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; let src = DATA; showSame = false; $('way').value = 'both';
+  if (s === 'identical') src = DATA.map(([d, n, l, r]) => [d, n, l || r, l || r]);
+  if (s === 'many') src = Array.from({ length: 15 }, (_, k) => DATA.map(([d, n, l, r, c]) => [k ? `Archive ${2026 - k}` : d, k ? n.replace('.', `, ${2026 - k}.`) : n, l, r, c])).flat();
+  rows = src.map(([dir, name, l, r, clash], i) => ({ dir, name, l, r, clash, i })); rows.forEach(r => { r.act = suggest(r); }); draw();
+  if (s === 'not-connected') { $('ttl').textContent = 'Shared drive cannot be reached'; $('work').hidden = true; $('waybox').hidden = true; $('none').hidden = false; $('none').innerHTML = `<p>Nothing was compared and nothing was changed. Check that you are online.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="again">Try again</button></div>`; }
+});
+$('none').addEventListener('click', e => { if (e.target.closest('#again')) { e.target.setAttribute('aria-busy', 'true'); setTimeout(() => ui.setState('default'), 900); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playbook review</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 760px; margin-inline: auto; padding: 32px 24px 64px; display: grid; gap: 24px; }
+main > *, .g > *, .t > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .big:focus { outline: 0; }
+.h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } .big { font-size: 22px; line-height: 28px; } }
+/* This option */
+main { max-width: 1120px; }
+.ui-table td { vertical-align: top; padding-block: 12px; line-height: 24px; } .ui-table tbody tr { cursor: pointer; } .ui-table tbody tr:hover { background: var(--wash-1); }
+.term { all: unset; min-height: 24px; font-weight: var(--fw-strong); cursor: pointer; border-radius: 3px; } .term:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.res { white-space: nowrap; }
+.rule { display: none; }
+.quote { padding: 12px 14px; background: var(--surface-2); border-radius: var(--r-md); }
+.opt { display: grid; gap: 4px; }
+.top { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-start; } .top .t { flex: 1 1 380px; }
+.dlg-h { font-size: var(--fs-13); font-weight: var(--fw-strong); }
+@media (max-width: 700px) { .ui-table, .ui-table tbody { display: block; } .ui-table thead { display: none; } .ui-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; height: auto; padding: 12px 0; border-bottom: 1px solid var(--line); } .ui-table td { display: block; height: auto; padding: 0; border: 0; } .ui-table td:nth-child(2) { grid-row: 3; grid-column: 1 / -1; color: var(--text-muted); font-size: var(--fs-13); } .ui-table td:nth-child(3) { grid-row: 2; grid-column: 1 / -1; } .rule { display: inline; } .term { min-height: 24px; display: inline-block; } .top .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><div class="t"><h1 class="big" id="head"></h1><p id="lead">IT support agreement from Northgate IT, checked against your playbook “Buying services”.</p></div>
+    <button class="ui-btn ui-btn--primary" type="button" id="done"></button></header>
+  <div class="ui-figs" role="tablist" aria-label="Show terms" id="figs">
+    <button class="ui-fig" role="tab" data-value="open" aria-controls="tab"><b id="n-open"></b><span>To decide</span></button>
+    <button class="ui-fig" role="tab" data-value="set" aria-controls="tab"><b id="n-set"></b><span>Decided</span></button>
+    <button class="ui-fig" role="tab" data-value="ok" aria-controls="tab"><b id="n-ok"></b><span>Within the rules</span></button>
+  </div>
+  <div id="tab"><table class="ui-table" id="table"><thead><tr><th style="width:18%">Term</th><th style="width:29%">Your rule</th><th style="width:33%">In this contract</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table><p id="none" class="q" hidden style="padding:24px 0"></p></div>
+  <p class="q">Example contract, not legal advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="term" aria-labelledby="term-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="term-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body g" id="term-b" style="gap:20px"></div><div class="ui-dialog__foot" id="term-f"></div></dialog>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, cash = n => '$' + Math.round(n).toLocaleString('en-AU');
+/* The contract: 13 clauses. */
+const CL = [
+  [1, 'Services', 'The Supplier provides remote and on-site IT support for up to 22 people, Monday to Friday, 8 am to 6 pm.'],
+  [2, 'Response times', 'The Supplier answers urgent requests within 2 working hours and all others by the end of the next working day.'],
+  [3, 'Fees', 'The Customer pays $1,480 a month plus GST. The Supplier may change the fees at any time by giving 14 days’ notice.'],
+  [4, 'Payment', 'Invoices are due 14 days after the invoice date. Late amounts carry interest of 2% a month.'],
+  [5, 'Term and renewal', 'This Agreement starts on 1 February 2027 and runs for 36 months. It then renews for further periods of 36 months unless the Customer gives notice at least 120 days before the end.'],
+  [6, 'Ending early', 'The Supplier may end this Agreement on 30 days’ notice. If the Customer ends it early, the Customer pays all fees for the rest of the term.'],
+  [7, 'Customer data', 'The Supplier may access Customer data as far as needed to provide the Services.'],
+  [8, 'Confidentiality', 'Each party keeps the other’s confidential information private and uses it only for this Agreement.'],
+  [9, 'Liability', 'The Supplier’s total liability is limited to the fees paid in the month before the claim.'],
+  [10, 'Claims by others', 'The Customer covers the Supplier against any claim connected with the Services.'],
+  [11, 'Insurance', 'The Supplier holds public liability insurance of $10 million and professional indemnity insurance of $2 million.'],
+  [12, 'Disputes', 'The parties meet within 10 working days to settle a dispute before either goes to court.'],
+  [13, 'Law', 'The law of Victoria, Australia, applies.']
+];
+/* What the check found, worst first. old: the words to replace; '' means the term is missing after clause `at`. */
+const FOUND = [
+  { id: 'leave', hard: true, at: 6, title: 'You pay for all 3 years, even if you leave', short: 'Up to $53,280. They can leave with 30 days’ notice.', old: 'The Supplier may end this Agreement on 30 days’ notice. If the Customer ends it early, the Customer pays all fees for the rest of the term.', use: 'Either party may end this Agreement on 60 days’ written notice. No fees are payable for the time after it ends.', why: 'Leaving after one year would still cost 24 months of fees: $35,520.' },
+  { id: 'price', hard: true, at: 3, title: 'They can raise the price at any time', short: 'By any amount, with 14 days’ notice.', old: 'The Supplier may change the fees at any time by giving 14 days’ notice.', use: 'The Supplier may raise the fees once a year, by at most 5%, with 60 days’ notice.', why: 'You could not leave after a rise, because leaving costs the rest of the term.' },
+  { id: 'liab', hard: true, at: 9, title: 'They pay back one month at most', short: '$1,480, whatever their mistake costs you.', old: 'limited to the fees paid in the month before the claim.', use: 'limited to the fees payable for 12 months.', full: 'The Supplier’s total liability is limited to the fees payable for 12 months.', why: 'If their mistake stops your bookings for a week, you carry the loss. Twelve months of fees would be $17,760.' },
+  { id: 'renew', at: 5, title: 'It renews for another 3 years by itself', short: 'Unless you give notice by 3 October 2029.', old: 'It then renews for further periods of 36 months unless the Customer gives notice at least 120 days before the end.', use: 'It then continues from month to month until either party gives 30 days’ notice.', why: 'The first term ends on 31 January 2030. Miss the date in October and you owe another $53,280.' },
+  { id: 'data', at: 7, title: 'Nothing says you get your data back', short: 'This term is missing.', old: '', use: 'When this Agreement ends, the Supplier returns all Customer data in a common format within 14 days, then deletes its copies.', why: 'They will hold your backups and passwords. Without this term you have to ask and hope.' },
+  { id: 'claims', at: 10, title: 'You cover them against every claim', short: 'Even when the mistake is theirs.', old: 'The Customer covers the Supplier against any claim connected with the Services.', use: 'Each party covers the other against claims caused by its own breach of this Agreement.', why: 'It should go both ways, and only for what each side does wrong.' }
+];
+const say = f => f.full || f.use;
+const clause = n => CL.find(c => c[0] === n);
+/* The reply, the same in every option */
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="reply" data-ui-strict aria-labelledby="reply-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="reply-t">Reply to Northgate IT</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div>
+<div class="ui-dialog__body g"><p class="q">To Mia Torres, mia@northgate-it.example</p><div class="ui-field"><label class="ui-label" for="reply-x">Message</label><textarea class="ui-textarea" id="reply-x" rows="15"></textarea></div></div>
+<div class="ui-dialog__foot"><button class="ui-btn" id="reply-c" type="button">${ui.icon('copy')}Copy</button><button class="ui-btn ui-btn--primary" id="reply-s" type="button">Send reply</button></div></dialog>`);
+let afterSend = () => {};
+function writeReply(items, by, then) {
+  $('reply-x').value = `Hi Mia\n\nThank you for the IT support agreement. Before we sign, we would like ${items.length === 1 ? 'one change' : items.length + ' changes'}:\n\n` + items.map((f, i) => `${i + 1}. Clause ${f.at}, ${clause(f.at)[1]}${f.old === '' ? ' (please add)' : ''}\n“${say(f)}”`).join('\n\n') + '\n\nCould you send us a new copy?\n\nKind regards\nPriya Raman\nLinden Physio';
+  afterSend = then || (() => {}); ui.open('reply', by);
+}
+$('reply-s').onclick = () => { ui.close('reply'); ui.toast('Reply sent to Mia Torres', { kind: 'good' }); afterSend(); };
+$('reply-c').onclick = e => { const b = e.currentTarget, x = $('reply-x'); x.select(); try { document.execCommand('copy'); } catch {} b.lastChild.data = 'Copied'; ui.say('Copied'); setTimeout(() => { b.lastChild.data = 'Copy'; }, 2000); };
+/* id, term, rule, found, result, clause, standard words, fallback words */
+const F = id => FOUND.find(f => f.id === id);
+const T = [
+  ['leave', 'Ending early', 'We can leave with 60 days’ notice', 'We pay the rest of the 3 years', 'out', 6, F('leave').use, 'The Customer may end this Agreement after the first 12 months on 60 days’ written notice, without a fee.'],
+  ['price', 'Price rises', 'Once a year, 5% at most', 'Any time, any amount, 14 days’ notice', 'out', 3, F('price').use, 'The Supplier may raise the fees once a year. If the rise is above 5%, the Customer may leave on 30 days’ notice.'],
+  ['liab', 'Limit on what they pay', '12 months of fees or more', '1 month of fees', 'out', 9, 'The Supplier’s total liability is limited to the fees payable for 12 months.', 'The Supplier’s total liability is limited to the fees payable for 6 months.'],
+  ['renew', 'Renewal', 'Month to month after the first term', '3 more years unless we stop it 120 days before', 'out', 5, F('renew').use, 'It then renews for 12 months unless either party gives 60 days’ notice.'],
+  ['data', 'Getting data back', 'Returned within 14 days', 'Not in the contract', 'miss', 7, F('data').use, 'When this Agreement ends, the Supplier returns all Customer data within 30 days.'],
+  ['claims', 'Claims by others', 'No rule yet', 'We cover them against every claim', 'none', 10, F('claims').use, ''],
+  ['pay', 'Time to pay', '30 days, 14 at least', '14 days', 'fall', 4],
+  ['resp', 'Urgent requests', 'Answered within 4 hours', 'Within 2 working hours', 'ok', 2],
+  ['conf', 'Confidentiality', 'Holds for both sides', 'Holds for both sides', 'ok', 8],
+  ['ins', 'Insurance', 'Public liability of $5 million or more', '$10 million', 'ok', 11],
+  ['disp', 'Disputes', 'Talk before court', 'Meet within 10 working days', 'ok', 12],
+  ['law', 'Law', 'Victoria', 'Victoria', 'ok', 13]
+];
+const RES = { out: '<span class="ui-badge ui-badge--bad">Breaks the rule</span>', miss: '<span class="ui-badge ui-badge--bad">Missing</span>', none: '<span class="ui-badge ui-badge--outline">No rule</span>', fall: 'Fallback met', ok: 'Meets the rule' };
+const DEC = { std: 'Your standard words', fb: 'Your fallback words', keep: 'Accepted, Dana must agree' };
+const said = t => dec[t[0]].how === 'std' && !t[7] ? 'Suggested words' : DEC[dec[t[0]].how];
+let dec = {}, tab = 'open', openId = '', sent = false;
+const group = t => ['ok', 'fall'].includes(t[4]) ? 'ok' : dec[t[0]] ? 'set' : 'open';
+function draw() {
+  const n = k => T.filter(t => group(t) === k).length, o = n('open'), keep = Object.values(dec).some(d => d.how === 'keep'), chg = Object.values(dec).filter(d => d.how !== 'keep').length;
+  ['open', 'set', 'ok'].forEach(k => { $('n-' + k).textContent = n(k); });
+  $('head').textContent = sent ? 'With Dana Whitlock for a yes' : o ? `${o} of ${T.length} terms need${o === 1 ? 's' : ''} your decision` : n('set') ? 'Every term is decided' : `All ${T.length} terms are within your rules`;
+  $('done').textContent = sent ? 'Sent to Dana' : keep ? 'Ask Dana to agree' : chg ? `Send ${chg} change${chg > 1 ? 's' : ''} to Northgate IT` : n('set') || o ? 'Send changes' : 'Go to signing';
+  $('done').setAttribute('aria-disabled', sent); $('done').hidden = o > 0;
+  const list = T.filter(t => group(t) === tab);
+  $('rows').innerHTML = list.map(t => `<tr data-id="${t[0]}"><td><button class="term" type="button">${t[1]}</button></td><td><span class="rule">Your rule: </span>${esc(t[2])}</td><td>${esc(t[3])}</td><td class="res">${dec[t[0]] ? said(t) : RES[t[4]]}</td></tr>`).join('');
+  $('table').hidden = !list.length; $('none').hidden = !!list.length; $('none').textContent = tab === 'open' ? 'Nothing left to decide.' : 'Nothing decided yet.';
+}
+function openTerm(id, by) { openId = id; const t = T.find(x => x[0] === id), d = dec[id] || {}, ok = ['ok', 'fall'].includes(t[4]); $('term-t').textContent = t[1];
+  $('term-b').innerHTML = `<div class="t"><p class="dlg-h">${t[4] === 'miss' ? 'Not in the contract' : `Clause ${t[5]} says`}</p><p class="quote">${t[4] === 'miss' ? 'Nothing says what happens to your data when the contract ends.' : esc(clause(t[5])[2])}</p></div><div class="t"><p class="dlg-h">Your rule</p><p>${esc(t[2])}</p></div>` + (ok ? `<p>${t[4] === 'fall' ? 'It is not your first choice, but the playbook allows it.' : 'Nothing to do.'}</p>` :
+  `<fieldset class="ui-choices"><legend class="dlg-h">What do you want?</legend>${[['std', t[7] ? 'Use your standard words' : 'Suggested words', t[6]], ...(t[7] ? [['fb', 'Use your fallback words', t[7]]] : []), ['keep', 'Accept their words', 'Dana Whitlock, Head of Finance, must agree.']].map(([v, a, b]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="how" value="${v}" ${(d.how || 'std') === v ? 'checked' : ''}><span class="ui-choice__text"><b>${a}</b><span class="ui-small ui-muted">${esc(b)}</span></span></label>`).join('')}</fieldset>
+  <div class="ui-field" id="why-f" ${d.how === 'keep' ? '' : 'hidden'}><label class="ui-label" for="why">Why is it fine this time?</label><textarea class="ui-textarea" id="why" rows="2" aria-describedby="why-e">${esc(d.why || '')}</textarea><p class="ui-error" id="why-e" hidden>${ui.icon('alert', 'sm')}<span>Dana needs a reason</span></p></div>`);
+  $('term-f').innerHTML = ok ? '<button class="ui-btn" data-ui-close>Close</button>' : `${dec[id] ? '<button class="ui-btn ui-btn--ghost is-start" type="button" id="clear">Decide again</button>' : ''}<button class="ui-btn ui-btn--primary" type="button" id="save">Save decision</button>`;
+  ui.open('term', by); }
+$('rows').onclick = e => { const r = e.target.closest('tr'); if (r) openTerm(r.dataset.id, r.querySelector('.term')); };
+$('term-b').onchange = e => { if (e.target.name === 'how') { $('why-f').hidden = e.target.value !== 'keep'; if (e.target.value === 'keep') $('why').focus(); } };
+$('term-f').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'clear') { delete dec[openId]; sent = false; ui.close('term'); draw(); }
+  if (b.id === 'save') { const how = document.querySelector('[name=how]:checked').value, why = $('why').value.trim(); if (how === 'keep' && !why) { $('why-e').hidden = false; $('why').setAttribute('aria-invalid', 'true'); $('why').focus(); return; }
+    const id = openId, was = dec[id]; dec[id] = { how, why }; sent = false; ui.close('term'); draw(); ui.settle($('rows')); const nx = document.querySelector('.term'); if (nx) nx.focus(); else $('figs').querySelector('[aria-selected=true]').focus();
+    ui.toast(`${T.find(t => t[0] === id)[1]}: ${said(T.find(t => t[0] === id)).toLowerCase().replace('dana', 'Dana')}`, { action: 'Undo', onAction() { if (was) dec[id] = was; else delete dec[id]; draw(); } }); } };
+$('figs').addEventListener('ui:change', e => { tab = e.detail.value; draw(); });
+$('done').onclick = e => { const b = e.currentTarget; if (b.getAttribute('aria-disabled') === 'true') return;
+  const v = Object.values(dec); if (v.some(d => d.how === 'keep')) { sent = true; draw(); ui.toast('Dana Whitlock was asked to agree', { kind: 'good', action: 'Take back', onAction() { sent = false; draw(); } }); return; }
+  if (!v.length) { ui.toast('Opened for signing'); return; }
+  writeReply(T.filter(t => dec[t[0]]).map(t => ({ at: t[5], old: t[4] === 'miss' ? '' : 'x', use: dec[t[0]].how === 'fb' ? t[7] : t[6] })), b); };
+const KEEP = T.map(t => [...t]);
+document.addEventListener('ui:state', () => { T.forEach((t, i) => { t.splice(0, t.length, ...KEEP[i]); }); dec = {}; sent = false; let to = 'open';
+  if (ui.state === 'decided') { dec = { leave: { how: 'std' }, price: { how: 'std' }, liab: { how: 'fb' }, renew: { how: 'std' }, data: { how: 'std' }, claims: { how: 'std' } }; to = 'set'; }
+  if (ui.state === 'waiting-for-approval') { dec = { leave: { how: 'std' }, price: { how: 'std' }, liab: { how: 'keep', why: 'Our own insurance covers it' }, renew: { how: 'std' }, data: { how: 'std' }, claims: { how: 'std' } }; sent = true; to = 'set'; }
+  if (ui.state === 'all-within-rules') { T.forEach(t => { if (!['ok', 'fall'].includes(t[4])) { t[4] = 'ok'; t[3] = t[2] === 'No rule yet' ? 'Each side covers its own mistakes' : t[2]; if (t[0] === 'claims') t[2] = 'Each side covers its own mistakes'; } }); to = 'ok'; }
+  tab = to; draw(); addEventListener('load', () => sel(to), { once: true }); if (document.readyState === 'complete') sel(to); });
+function sel(v) { const b = $('figs').querySelector(`[data-value=${v}]`); if (b.getAttribute('aria-selected') !== 'true') b.click(); }
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insurance agent home: work due first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); } .wrap > * { min-width: 0; }
+h1 { font-size: 26px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; } h2 { font-size: var(--fs-16); font-weight: 600; }
+.sub { color: var(--text-muted); margin-top: 4px; } .bad { color: var(--bad); } small { font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 16px 32px; align-items: end; }
+.grp > h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .grp > h2 span { font-weight: 400; color: var(--text-muted); font-size: var(--fs-14); margin-left: 8px; }
+.job { border-bottom: 1px solid var(--line); } .job__row { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto 168px; gap: 24px; align-items: center; padding: 12px 0; min-height: 72px; }
+.job__when b { display: block; font-weight: 600; } .job__when small, .job__who small { display: block; } .job__who b { font-size: var(--fs-16); font-weight: 600; } .job__who p { margin-top: 2px; } .job__prem { text-align: right; } .job__prem small { display: block; } .job__row > .ui-btn { width: 100%; }
+.job.is-open { background: var(--wash-1); margin-inline: -16px; padding-inline: 16px; border-radius: var(--r-md); border-color: transparent; }
+.in { padding: 4px 0 20px 140px; display: grid; gap: var(--sp-4); } .in .tel { font-size: 24px; font-weight: 600; text-decoration: none; color: inherit; letter-spacing: -.01em; } .in .tel:hover { text-decoration: underline; } .out { display: flex; flex-wrap: wrap; gap: 8px; } .in p { max-width: 62ch; }
+.person { padding: 16px 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); display: grid; gap: 12px; } .person li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); }
+.later summary { cursor: pointer; font-weight: 500; min-height: 44px; display: flex; align-items: center; gap: 8px; } .later summary::-webkit-details-marker { display: none; } .later[open] summary .ui-icon { transform: rotate(90deg); } .later li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 24px; padding: 10px 0; border-top: 1px solid var(--line); }
+@media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } .job__row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .job__who { grid-column: 1 / -1; grid-row: 2; } .job__when { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } .job__prem { grid-row: 1; grid-column: 2; } .job__prem small { display: none; } .job__row > .ui-btn { grid-column: 1 / -1; margin-top: 8px; } .in { padding-left: 0; } .out .ui-btn { flex: 1 1 40%; } .later li { grid-template-columns: 92px minmax(0, 1fr); gap: 12px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 id="title"></h1><p class="sub" id="sub"></p></div>
+    <div class="ui-combo" data-ui-combo id="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" placeholder="Find a client" aria-label="Find a client"></div><div class="ui-listbox" role="listbox" aria-label="Clients" id="names"></div></div></header>
+  <section class="person" id="person" aria-live="polite" hidden></section>
+  <div id="work" class="ui-stack ui-stack--lg"></div>
+  <details class="later" id="later"><summary><i data-ui-icon="chevron-right sm"></i><span id="latern"></span></summary><ul id="laterlist"></ul></details>
+</main>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, today = D.today(), day = s => D.fromIso(s), days = d => Math.round((d - today) / 864e5), E = ui.escape;
+const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], short = d => `${DN[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`, inDays = n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`, cash = n => ui.money(n).replace('.00', '');
+const CALL = [['ok', 'Agreed to renew'], ['later', 'No answer, try tomorrow'], ['lost', 'Goes elsewhere']];
+const JOBS = () => [
+  { id: 'fontaine', g: 'stop', by: '2026-12-30', who: 'Margaux Fontaine', what: 'Her card was declined. The home cover stops.', prem: 1640, tel: '0491 570 156', act: 'Call Margaux', last: 'Text sent on 26 December. No reply yet.', out: [['ok', 'She has paid'], ['later', 'No answer, try tomorrow'], ['lost', 'Wants to cancel']] },
+  { id: 'bakery', g: 'stop', by: '2027-01-02', who: 'Oyelaran Bakery', what: 'Business cover ends. No answer to the renewal.', prem: 3480, tel: '0491 570 157', act: 'Call the bakery', last: 'Renewal offer sent on 4 December: $3,480, that is $210 more than last year.', out: CALL },
+  { id: 'okafor', g: 'renew', by: '2027-01-14', who: 'Ruth and Daniel Okafor', what: 'Home cover ends. The price goes up by 18%.', prem: 1892, tel: '0491 570 158', act: 'Call the Okafors', last: 'They have a claim from November for water damage. The new price is $1,892, last year it was $1,604.', out: CALL },
+  { id: 'nair', g: 'renew', by: '2027-01-19', who: 'Vikram Nair', what: 'Car cover ends. Offer not sent yet.', prem: 1120, act: 'Send the offer', mail: 'Your car cover for 2027: $1,120 for the year, $18 less than now. Nothing else changes.', done: 'Offer sent to Vikram Nair' },
+  { id: 'harrow', g: 'ask', by: '2026-12-29', who: 'Harrow Street Ceramics', what: 'Needs proof of cover for a trade fair.', prem: 2150, act: 'Send the certificate', mail: 'Certificate of currency, public liability, $10 million, until 30 June 2027.', done: 'Certificate sent to Harrow Street Ceramics' },
+  { id: 'lind', g: 'ask', by: '2026-12-31', who: 'Lindqvist Removals', what: 'Bought a second van. Add it to the policy.', prem: 4260, act: 'Add the van', mail: 'Ford Transit, 2024, first used on 31 December. Adds $640 to the year.', done: 'Van sent to the insurer to be added' }];
+const LATER = () => [['2026-12-29', 'Southgate Mutual', 'Answer on the Okafor water claim'], ['2026-12-31', 'Priya Raghunathan', 'Sends photos of the new kitchen'], ['2027-01-04', 'Marlow Dental', 'Decides between two quotes']];
+const G = { stop: ['Without cover soon', 'Call these first'], renew: ['Renewals, next 30 days', ''], ask: ['Asked for something', ''] };
+const CLIENTS = { fontaine: ['Margaux Fontaine', '0491 570 156', [['Home and contents', 'HP-20733', '30 Dec, payment failed']]], bakery: ['Oyelaran Bakery', '0491 570 157', [['Business pack', 'BP-11820', 'ends 2 Jan 2027'], ['Delivery van', 'CV-30417', 'ends 9 May 2027']]], okafor: ['Ruth and Daniel Okafor', '0491 570 158', [['Home and contents', 'HP-20418', 'ends 14 Jan 2027'], ['Car', 'CV-28850', 'ends 3 Aug 2027']]], nair: ['Vikram Nair', '0491 570 159', [['Car', 'CV-29116', 'ends 19 Jan 2027']]], marlow: ['Marlow Dental', '0491 570 110', [['No policy yet', 'Two quotes sent', '18 Dec']]] };
+let J, L, open;
+function seed() { J = ui.state === 'nothing-due' ? [] : JOBS(); L = LATER(); open = ui.state === 'call-open' ? 'okafor' : null; $('person').hidden = true; draw(); }
+const isBad = j => days(day(j.by)) <= 5 && j.g === 'stop';
+function row(j, first) { const n = days(day(j.by)), on = open === j.id;
+  return `<li class="job${on ? ' is-open' : ''}" id="j-${j.id}"><div class="job__row"><div class="job__when"><b class="${isBad(j) ? 'bad' : ''}">${inDays(n)[0].toUpperCase() + inDays(n).slice(1)}</b><small>${short(day(j.by))}</small></div><div class="job__who"><b>${E(j.who)}</b><p>${E(j.what)}</p></div><div class="job__prem ui-num">${cash(j.prem)}<small>a year</small></div><button class="ui-btn${first ? ' ui-btn--primary' : ''}" type="button" data-open="${j.id}" aria-expanded="${on}">${on ? 'Close' : j.act}</button></div>${on ? inside(j) : ''}</li>`; }
+const inside = j => j.tel ? `<div class="in"><a class="tel ui-num" href="tel:${j.tel.replace(/ /g, '')}">${j.tel}</a><p>${E(j.last)}</p><div role="group" aria-label="How did the call go?"><p class="ui-strong" style="margin-bottom:8px">How did the call go?</p><div class="out">${j.out.map(o => `<button class="ui-btn" type="button" data-out="${o[0]}" data-j="${j.id}">${o[1]}</button>`).join('')}</div></div></div>`
+  : `<div class="in"><p>${E(j.mail)}</p><div class="out"><button class="ui-btn ui-btn--primary" type="button" data-out="sent" data-j="${j.id}">${j.act}</button></div></div>`;
+function draw() { const n = J.length, s = J.filter(j => j.g === 'stop').length;
+  $('title').textContent = s ? `${s} client${s > 1 ? 's are' : ' is'} about to lose cover` : n ? `${n} thing${n > 1 ? 's' : ''} to do` : 'Nothing is due today'; $('sub').textContent = s ? `Monday 28 December. ${n - s} more to do after that.` : n ? 'Nobody loses cover this week.' : 'The next renewal is on 2 February.';
+  let first = !open; $('work').innerHTML = n ? Object.keys(G).map(g => { const a = J.filter(j => j.g === g).sort((x, y) => x.by < y.by ? -1 : 1); return a.length ? `<section class="grp"><h2>${G[g][0]}${G[g][1] ? `<span>${G[g][1]}</span>` : ''}</h2><ul>${a.map(j => { const f = first; first = false; return row(j, f); }).join('')}</ul></section>` : ''; }).join('') : `<div class="ui-empty">${ui.art('done')}<h3>All clients are covered</h3><p>Calls you put off and answers you wait for come back here on their day.</p></div>`;
+  $('latern').textContent = `Waiting for others (${L.length})`; $('laterlist').innerHTML = L.slice().sort((a, b) => a[0] < b[0] ? -1 : 1).map(l => `<li><span>${short(day(l[0]))}</span><span><b class="ui-strong">${E(l[1])}</b><br>${E(l[2])}</span></li>`).join(''); }
+$('work').addEventListener('click', e => { const o = e.target.closest('[data-open]'), a = e.target.closest('[data-out]');
+  if (o) { open = open === o.dataset.open ? null : o.dataset.open; draw(); const b = document.querySelector(`[data-open="${o.dataset.open}"]`); b.focus(); if (open) ui.settle(document.querySelector('.in')); }
+  if (a) { const j = J.find(x => x.id === a.dataset.j), was = [J, L], i = J.indexOf(j), k = a.dataset.out; J = J.filter(x => x !== j); if (k === 'later') L = [...L, ['2026-12-29', j.who, 'No answer today. Call again.']]; open = null; draw();
+    const t = { ok: j.g === 'stop' && j.id === 'fontaine' ? `${j.who} has paid. The cover goes on.` : `${j.who}: renewal agreed`, later: `${j.who} comes back tomorrow`, lost: `${j.who}: marked as leaving`, sent: j.done }[k];
+    const u = ui.toast(t, { action: 'Undo', ms: 10000, onAction() { [J, L] = was; draw(); document.querySelector(`[data-open="${j.id}"]`).focus(); } }); const all = document.querySelectorAll('[data-open]'); (all[Math.min(i, all.length - 1)] || $('later').firstElementChild).focus({ preventScroll: true }); ui.settle($('work')); } });
+$('names').innerHTML = Object.keys(CLIENTS).map(k => `<div class="ui-option" role="option" data-value="${k}"><span class="ui-two"><span>${E(CLIENTS[k][0])}</span><small>${CLIENTS[k][2].map(p => p[0]).join(', ')}</small></span></div>`).join('');
+$('find').addEventListener('ui:change', e => { const c = CLIENTS[e.detail.value]; $('person').hidden = !c; if (c) $('person').innerHTML = `<div class="ui-spread"><div><h2>${E(c[0])}</h2><a class="ui-link" href="tel:${c[1].replace(/ /g, '')}">${c[1]}</a></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="shut" aria-label="Close ${E(c[0])}">${ui.icon('x')}</button></div><ul>${c[2].map(p => `<li><span><b class="ui-strong">${p[0]}</b><br><small>${p[1]}</small></span><span>${p[2]}</span></li>`).join('')}</ul>`; });
+$('person').addEventListener('click', e => { if (e.target.closest('#shut')) { $('person').hidden = true; $('find').uiSet(null); $('find').querySelector('input').focus(); } });
+document.addEventListener('ui:state', seed);
+</script>
+</body>
+</html>

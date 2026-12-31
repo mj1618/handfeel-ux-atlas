@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharing check person by person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 24px 56px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+  h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; text-wrap: balance; } h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .bad { color: var(--bad); }
+  @media (max-width: 640px) { .wrap { padding: 24px 16px 40px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+.wrap { max-width: 960px; } .panes { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 40px; align-items: start; margin-top: -8px; }
+  .who { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 60px; padding: 8px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .who:hover { background: var(--wash-1); } .who[aria-pressed=true] { background: var(--wash-accent); } .who small { white-space: normal; }
+  .detail > * + * { margin-top: 16px; } .detail h2 { font-size: 20px; line-height: 28px; font-weight: 600; } .thing { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 60px; padding: 8px 0; border-top: 1px solid var(--line); cursor: pointer; } .things { border-bottom: 1px solid var(--line); } .thing > .ui-icon { color: var(--text-muted); } .off b { color: var(--text-muted); font-weight: 400; }
+  #back { display: none; } @media (max-width: 860px) { .panes { grid-template-columns: minmax(0, 1fr); } .panes[data-show=list] .detail, .panes[data-show=detail] .list, .hide { display: none; } #back { display: inline-flex; margin-left: -8px; } .who[aria-pressed=true] { background: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header id="hd"><h1 id="t">Who gets what from you</h1><p class="lead">Go through them one by one. Turning something off works at once.</p></header>
+  <div class="ui-tabs" id="tabs" role="tablist" aria-label="Shared with"><button class="ui-tab" role="tab" aria-controls="panes" data-value="people">People <span class="ui-tab__n" id="n1"></span></button><button class="ui-tab" role="tab" aria-controls="panes" data-value="apps">Apps <span class="ui-tab__n" id="n2"></span></button></div>
+  <div class="panes" id="panes" data-show="list"><div class="list" id="list"></div><section class="detail" id="detail" tabindex="-1"></section></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id); let all, tab, sel;
+const T = (icon, name, note) => ({ icon, name, note, on: true });
+const DATA = () => ({ people: [
+  { id: 'ross', n: 'Ross Devlin', sub: 'Lived with you until March', c: 2, last: 1, t: [T('map-pin', 'Your location', 'All the time, since May 2024'), T('home', 'Door code', 'Used 2 days ago'), T('calendar', 'Your calendar', 'Every entry, with places')] },
+  { id: 'dan', n: 'Daniel Farrow', sub: 'Your partner', c: 1, t: [T('map-pin', 'Your location', 'All the time'), T('image', 'Photo album "Home"', '212 photos'), T('calendar', 'Your calendar', 'Only free and busy'), T('home', 'Door code', 'Used today')] },
+  { id: 'mei', n: 'Mei Tanaka', sub: 'Colleague', c: 3, t: [T('file', 'Notes "Fair stand"', 'Can change them')] },
+  { id: 'geo', n: 'George Hale', sub: 'Your father', c: 4, t: [T('image', 'Photo album "Mia"', '86 photos')] }],
+  apps: [
+  { id: 'wx', n: 'Skycast Weather', sub: 'Not opened since August', app: 1, t: [T('map-pin', 'Your location', 'All the time, also when closed')] },
+  { id: 'run', n: 'Stride Running', sub: 'Opened yesterday', app: 1, t: [T('map-pin', 'Your location', 'Only while you use it'), T('heart', 'Heart rate', 'Read 31 times this week')] },
+  { id: 'scan', n: 'Quick Scanner', sub: 'Not opened since March', app: 1, t: [T('user', 'Contacts', 'All 318 of them'), T('image', 'Photos', 'All of them')] }] });
+const on = (x) => x.t.filter((t) => t.on), low = (s) => s.replace(/^Your /, '').replace(/^./, (c) => c.toLowerCase()).replace(/ ".*"/, '');
+const says = (x) => on(x).length ? on(x).map((t, i) => i ? low(t.name) : low(t.name).replace(/^./, (c) => c.toUpperCase())).join(', ') : 'Gets nothing from you';
+function list() {
+  $('n1').textContent = all.people.filter((x) => on(x).length).length; $('n2').textContent = all.apps.filter((x) => on(x).length).length;
+  $('list').innerHTML = all[tab].map((x) => `<button class="who" data-id="${x.id}" aria-pressed="${x.id === sel}"><span class="ui-avatar ${x.app ? 'ui-avatar--square' : 'ui-avatar--' + x.c}">${x.n.split(' ').map((w) => w[0]).join('')}</span><span class="ui-two"><span>${x.n}</span><small>${says(x)}</small></span>${x.ok ? `<span class="ui-muted" title="Checked">${ui.icon('check', 'sm')}<span class="ui-sr">Checked</span></span>` : ''}</button>`).join('');
+}
+function detail() {
+  const x = all[tab].find((y) => y.id === sel), n = on(x).length, i = all[tab].indexOf(x), next = [...all[tab].slice(i + 1), ...all[tab].slice(0, i)].find((y) => !y.ok);
+  $('detail').innerHTML = `<button class="ui-btn ui-btn--ghost" id="back">${ui.icon('arrow-left')}Everyone</button><header><h2>${x.n}</h2><p class="ui-muted">${x.sub}</p></header>
+  <div class="things">${x.t.map((t, k) => `<label class="thing ${t.on ? '' : 'off'}">${ui.icon(t.icon)}<span><b>${t.name}</b><br><span class="ui-small ui-muted">${t.on ? t.note : 'Stopped just now'}</span></span><input class="ui-switch" type="checkbox" role="switch" data-k="${k}" ${t.on ? 'checked' : ''} aria-label="${t.name}"></label>`).join('')}</div>
+  <div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="ok">${x.ok ? 'Checked' : n === x.t.length ? 'Keep all' : n ? 'Keep the rest' : 'Done'}${next ? ', next' : ''}</button><button class="ui-btn ui-btn--danger-quiet" id="stop" ${n ? '' : 'disabled'}>Stop all with ${x.n.split(' ')[0]}</button></div>
+  <p class="ui-small ui-muted">${x.app ? 'The app may ask you again when you open it.' : `${x.n.split(' ')[0]} gets no message, but can notice that it is gone.`}</p>`;
+}
+function pick(id, move) { sel = id; list(); detail(); $('panes').dataset.show = move ? 'detail' : 'list'; const narrow = matchMedia('(max-width: 860px)').matches; $('tabs').classList.toggle('hide', !!move); $('hd').classList.toggle('hide', !!move); if (move) (narrow ? $('detail') : $('list').querySelector(`[data-id="${id}"]`)).focus({ preventScroll: true }); if (move && narrow) scrollTo(0, 0); }
+$('list').onclick = (e) => { const b = e.target.closest('[data-id]'); if (b) pick(b.dataset.id, true); };
+$('detail').addEventListener('change', (e) => { const k = e.target.dataset.k; if (k == null) return; const x = all[tab].find((y) => y.id === sel); x.t[k].on = e.target.checked; list(); detail(); $('detail').querySelector(`[data-k="${k}"]`).focus(); ui.say(`${x.t[k].name} ${x.t[k].on ? 'shared again' : 'stopped'}`); });
+$('detail').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const x = all[tab].find((y) => y.id === sel);
+  if (b.id === 'back') { const id = sel; pick(id); $('list').querySelector(`[data-id="${id}"]`).focus(); }
+  if (b.id === 'stop') { const was = x.t.map((t) => t.on); x.t.forEach((t) => t.on = false); list(); detail(); $('ok').focus(); ui.settle($('detail')); ui.toast(`${x.n} gets nothing from you any more`, { action: 'Undo', ms: 10000, onAction() { x.t.forEach((t, i) => t.on = was[i]); list(); detail(); } }); }
+  if (b.id === 'ok') { x.ok = true; const i = all[tab].indexOf(x), next = [...all[tab].slice(i + 1), ...all[tab].slice(0, i)].find((y) => !y.ok); if (next) { pick(next.id, true); ui.settle($('detail')); } else { pick(x.id); ui.toast(tab === 'people' ? 'All people checked. The apps are next.' : 'All apps checked', { action: tab === 'people' ? 'Go to apps' : undefined, onAction: () => document.querySelector('[data-value=apps]').click() }); } } });
+$('tabs').addEventListener('ui:change', (e) => { if (!all || e.detail.value === tab) return; tab = e.detail.value; pick(all[tab][0].id); });
+document.addEventListener('ui:state', () => { const s = ui.state; all = DATA(); tab = 'people'; if (s === 'nothing-shared') [...all.people, ...all.apps].forEach((x) => x.t.forEach((t) => t.on = false)); if (s === 'half-checked') { all.people[0].ok = true; all.people[0].t.forEach((t) => t.on = false); all.people[1].ok = true; } if (s === 'apps') { tab = 'apps'; queueMicrotask(() => document.querySelector('[data-value=apps]').setAttribute('aria-selected', 'true')); document.querySelector('[data-value=apps]').setAttribute('aria-selected', 'true'); } pick(s === 'half-checked' ? 'mei' : all[tab][0].id); $('t').textContent = s === 'nothing-shared' ? 'Nobody gets anything from you' : 'Who gets what from you'; });
+</script>
+</body>
+</html>

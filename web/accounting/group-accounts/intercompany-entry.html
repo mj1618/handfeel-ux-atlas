@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intercompany entry</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 920px; margin: 0 auto; }
+.who { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: end; }
+.f { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.books { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .book { min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 20px; }
+.book h3 { margin: 0; font-size: 16px; line-height: 24px; } .book table { width: 100%; border-collapse: collapse; margin-top: 8px; } .book td, .book th { padding: 8px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; } .book thead th { border: 0; color: var(--text-muted); font-size: 13px; font-weight: 500; } .book .is-num { text-align: right; padding-left: 12px; width: 92px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#dt { outline: 0; } .end { display: flex; align-items: center; justify-content: flex-end; gap: 12px; } .end p { margin: 0; flex: 1; }
+@media (max-width: 720px) { .f, .books { grid-template-columns: minmax(0, 1fr); gap: 16px; } .end { flex-wrap: wrap; } .end p { flex: 1 0 100%; } .end .ui-btn { flex: 1; } .who { grid-template-columns: minmax(0, 1fr); } #swap { justify-self: start; } }
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Intercompany entry</h1></div><p class="ui-pagehead__lead">Type it once. It is booked in both companies.</p></header>
+  <div id="done" hidden></div>
+  <form id="form" class="ui-stack ui-stack--lg" novalidate>
+    <div class="who">
+      <div class="ui-field"><label class="ui-label" for="from" id="l-from"></label><span class="ui-select"><select id="from"></select></span></div>
+      <button class="ui-btn ui-btn--icon ui-btn--lg" type="button" id="swap" aria-label="Swap the two companies"><i data-ui-icon="refresh"></i></button>
+      <div class="ui-field"><label class="ui-label" for="to" id="l-to"></label><span class="ui-select"><select id="to"></select></span></div>
+    </div>
+    <div class="f">
+      <div class="ui-field"><label class="ui-label" for="what">What for</label><span class="ui-select"><select id="what"><option value="paid">Paid a bill for the other</option><option value="fee">Management fee</option><option value="loan">Loan</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="sum" id="l-sum"></label><input class="ui-input ui-input--num" id="sum" inputmode="decimal" autocomplete="off"><p class="ui-error" id="e-sum" hidden><i data-ui-icon="alert sm"></i><span>Type an amount above 0</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="day">Date</label><div class="ui-control" data-ui-date><input class="ui-input" id="day" data-value="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    </div>
+    <div class="ui-field"><label class="ui-label" for="txt">Description</label><input class="ui-input" id="txt" autocomplete="off"></div>
+    <div class="books" id="books" aria-live="polite"></div>
+    <div class="end"><p class="ui-small ui-muted" id="hint"></p><button class="ui-btn" type="reset">Clear</button><button class="ui-btn ui-btn--primary" id="post"></button></div>
+  </form>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const n0 = (n) => { const r = Math.round(n) || 0; return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('en-AU'); };
+/* Books at 30 November 2026, each in its own currency */
+const CO = {
+  mg: { name: 'Marlow Group', short: 'Group company', ini: 'MG', cur: 'AUD', share: 100, sales: 120000, cost: 0, run: 96000, bank: 84000, cust: 0, icr: 60000, stock: 0, equip: 0, shares: 380000, supp: 4200, icp: 0, loan: 0, cap: 450000, re: 45800 },
+  mo: { name: 'Marlow Office Supplies', short: 'Office Supplies', ini: 'MO', cur: 'AUD', share: 100, sales: 1842000, cost: 1106000, run: 548000, bank: 236000, cust: 318000, icr: 26100, stock: 412000, equip: 165000, shares: 112800, supp: 184600, icp: 58000, loan: 120000, cap: 300000, re: 419300 },
+  mp: { name: 'Marlow Print', short: 'Print', ini: 'MP', cur: 'AUD', share: 80, sales: 624000, cost: 287000, run: 251000, bank: 97000, cust: 104000, icr: 21400, stock: 58000, equip: 231000, shares: 0, supp: 61500, icp: 20000, loan: 90000, cap: 100000, re: 153900 },
+  mn: { name: 'Marlow New Zealand', short: 'New Zealand', ini: 'MN', cur: 'NZD', share: 100, sales: 510000, cost: 318000, run: 131000, bank: 88000, cust: 72000, icr: 0, stock: 96000, equip: 34000, shares: 0, supp: 38000, icp: 29000, loan: 0, cap: 120000, re: 42000 }
+};
+const IDS = ['mg', 'mo', 'mp', 'mn'];
+const KIND = {
+  paid: ['Company that paid', 'Company it was for', (a, b) => [[['Owed by ' + b, 1], ['Bank', 0]], [['Running costs', 1], ['Owed to ' + a, 0]]], 'Freight, November'],
+  fee: ['Company that charges', 'Company that pays', (a, b) => [[['Owed by ' + b, 1], ['Management fees earned', 0]], [['Management fees paid', 1], ['Owed to ' + a, 0]]], 'Management fee, December'],
+  loan: ['Company that lends', 'Company that borrows', (a, b) => [[['Loan to ' + b, 1], ['Bank', 0]], [['Bank', 1], ['Loan from ' + a, 0]]], 'Loan for a new cutter']
+};
+const RATE = .9, WEAK = 'mp'; let closed = false, noRight = false, no = 118;
+const val = () => parseFloat($('#sum').value.replace(/[, $]/g, '')) || 0, f2 = (n) => ui.money(n, '');
+$('#from').innerHTML = $('#to').innerHTML = IDS.map((c) => `<option value="${c}">${CO[c].name}</option>`).join('');
+const conv = (n, a, b) => CO[a].cur === CO[b].cur ? n : CO[a].cur === 'AUD' ? n / RATE : n * RATE;
+function draw() {
+  const a = $('#from').value, b = $('#to').value, k = KIND[$('#what').value], n = val(), other = conv(n, a, b), sides = k[2](CO[a].short, CO[b].short), far = noRight && b === WEAK;
+  $('#l-from').textContent = k[0]; $('#l-to').textContent = k[1]; $('#l-sum').textContent = 'Amount in ' + CO[a].cur;
+  const book = (c, rows, v, extra) => `<section class="book"><h3>${CO[c].name}</h3><p class="ui-small ui-muted" style="margin:0">${extra}</p><table><thead><tr><th>Account</th><th class="is-num">Debit</th><th class="is-num">Credit</th></tr></thead><tbody>${rows.map(([t, d]) => `<tr><td>${t}</td><td class="is-num">${d && v ? f2(v) : ''}</td><td class="is-num">${!d && v ? f2(v) : ''}</td></tr>`).join('')}</tbody></table></section>`;
+  const cur = (c) => CO[c].cur === 'NZD' ? 'In New Zealand dollars' : 'In Australian dollars';
+  $('#books').innerHTML = book(a, sides[0], n, cur(a)) + book(b, sides[1], other, far ? 'You cannot post here. Print gets it as a proposal.' : CO[a].cur !== CO[b].cur ? `${cur(b)}, at ${RATE.toFixed(2)}` : cur(b));
+  const t = far ? 'Post and send to Print' : 'Post in both companies'; if ($('#post').textContent !== t) $('#post').textContent = t;
+  $('#hint').textContent = far ? 'Jo Larkin at Print accepts it before it is booked there' : 'The two sides always match, so nothing is left to clear at month end';
+}
+let last = ['mg', 'mo'];
+const keepApart = (ch) => { if ($('#from').value === $('#to').value) (ch === 'from' ? $('#to') : $('#from')).value = ch === 'from' ? last[0] : last[1]; last = [$('#from').value, $('#to').value]; draw(); };
+$('#from').onchange = () => keepApart('from'); $('#to').onchange = () => keepApart('to');
+$('#swap').onclick = () => { const a = $('#from').value; $('#from').value = $('#to').value; $('#to').value = a; last = [$('#from').value, a]; draw(); };
+let typed = false; $('#txt').oninput = () => { typed = !!$('#txt').value; };
+$('#what').onchange = () => { if (!typed) $('#txt').value = KIND[$('#what').value][3]; draw(); };
+$('#sum').oninput = () => { $('#e-sum').hidden = true; $('#sum').removeAttribute('aria-invalid'); draw(); };
+$('#sum').onchange = () => { if (val() > 0) ui.write($('#sum'), f2(val())); };
+$('#form').addEventListener('reset', (e) => { e.preventDefault(); set('mg', 'mo', 'paid', '', KIND.paid[3]); $('#sum').focus(); });
+$('#form').onsubmit = (e) => {
+  e.preventDefault(); if (!(val() > 0)) { $('#e-sum').hidden = false; $('#sum').setAttribute('aria-invalid', true); return $('#sum').focus(); }
+  if ($('#day').getAttribute('aria-invalid') === 'true') return $('#day').focus();
+  finish();
+};
+function finish() {
+  const a = $('#from').value, b = $('#to').value, n = val(), far = noRight && b === WEAK, id = 'IC-0' + ++no;
+  $('#done').innerHTML = `<div class="ui-alert ${far ? '' : 'ui-alert--good'}">${ui.icon(far ? 'send' : 'check-circle')}<div class="ui-alert__body"><p class="ui-alert__title" tabindex="-1" id="dt">${id}: ${f2(n)} ${far ? 'booked in ' + CO[a].short + ', waiting for ' + CO[b].short : 'booked in both companies'}</p><p>${esc($('#txt').value || $('#what').selectedOptions[0].textContent)}. ${CO[a].name} and ${CO[b].name}.</p></div><button class="ui-btn ui-btn--sm" type="button" id="rev">Undo in both</button></div>`;
+  $('#done').hidden = false; const was = [a, b, $('#what').value, $('#sum').value, $('#txt').value];
+  $('#rev').onclick = () => { $('#done').hidden = true; no--; set(...was); $('#sum').focus(); ui.toast(id + ' taken back in both companies'); };
+  set('mg', 'mo', 'paid', '', KIND.paid[3]); ui.settle($('#form')); $('#dt').focus(); scrollTo(0, 0);
+}
+function set(a, b, w, s, t) { $('#from').value = a; $('#to').value = b; last = [a, b]; $('#what').value = w; $('#sum').value = s; $('#txt').value = t; typed = false; $('#e-sum').hidden = true; $('#sum').removeAttribute('aria-invalid'); draw(); }
+document.addEventListener('ui:state', () => { const s = ui.state; noRight = s === 'no-access'; no = 118; $('#done').hidden = true;
+  if (s === 'two-currencies') set('mo', 'mn', 'paid', '1,350.00', 'Freight, November'); else if (s === 'no-access') set('mg', 'mp', 'fee', '10,000.00', 'Management fee, December'); else if (s === 'empty') set('mg', 'mo', 'paid', '', KIND.paid[3]); else set('mg', 'mo', 'paid', '2,480.00', KIND.paid[3]);
+  if (s === 'posted') finish(); });
+</script>
+</body>
+</html>

@@ -75,3 +75,4 @@ The button goes under the heading at full width; device numbers are left out. No
 
 - [Device inventory](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-access-rules/device-inventory.md): A table of every company device with its user, state and last contact, problems on top.
 - [Security score with next step](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/security-score.md) in Company security settings: One figure for how safe the company is, and the most useful fix with its button.
+- Alternative to [Bulk device actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/bulk-device-actions.md) in Company devices looked after from afar: Tick many devices, choose one action, then see for each whether it worked.

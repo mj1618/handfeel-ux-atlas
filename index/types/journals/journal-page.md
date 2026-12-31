@@ -84,3 +84,4 @@ The list comes first, with today on top. A day opens as a full page with an arro
 - [Five-year diary](https://mj1618.github.io/handfeel-ux-atlas/index/types/journals/five-year-diary.md): One line a day; under it stand the lines from the same date in earlier years.
 - [Daily notes with linked pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/notes-apps/daily-notes-with-links.md) in Notes: One page per day, today on top. Type [[ to link a name, and its page collects every mention.
 - Alternative to [Journal calendar and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/journals/calendar-and-map.md): Days with an entry are filled with their photo; switch to a map to look by place.
+- Alternative to [Film diary with ratings](https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists/film-diary.md) in Lists of books and films: Every film you saw, by date, with half stars and a note; seeing it again is a new entry.

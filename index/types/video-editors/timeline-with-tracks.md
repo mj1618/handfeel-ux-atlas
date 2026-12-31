@@ -75,11 +75,11 @@ Starts zoomed in four times. The panel with the words stands under the time line
 - tablet: The best touch version: pinch to zoom, hold a clip to lift it.
 - phone: One track at a time; the line stays in the middle and the film slides under it.
 - desktop: More tracks, and J, K, L for playing.
+- Equivalent to [Title editor on the video](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions/title-editor.md) in Video titles and caption styles: Type on the film, drag the words to their place, and pull a bar to set how long they stay.
 
 ## Also consider
 
 - [Caption list beside the video](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/caption-list.md): All captions as a list of lines with times. Correct the words while the video shows them.
 - [Cut on the sound wave](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/sound-wave-cutter.md): Drag across the wave to remove any piece. Long silences go with one press.
+- Alternative to [Fade handles and volume line](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing/fade-handles.md) in Sound editing: Drag the corner squares to fade in and out. Pull the line down to make a part quieter.
 - Alternative to [Video template with your photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/photos-into-a-ready-film.md): The film with its music and cuts is finished. Fill the numbered places with your photos.
-- Alternative to [Play, step and shuttle controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/keys-and-shuttle-wheel.md): Go back, stop and forward with J, K and L, faster each press, or turn a wheel picture by picture.
-- Alternative to [Storyboard to video](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-video-and-music/storyboard.md) in AI video and music makers: Plan a film as a row of scenes. Change one, and only that scene is made again.

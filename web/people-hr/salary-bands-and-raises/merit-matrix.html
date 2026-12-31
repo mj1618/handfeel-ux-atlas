@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merit matrix</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.bud { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; }
+.bud b { font-size: 24px; line-height: 32px; font-variant-numeric: tabular-nums; } .bud.over b { color: var(--bad); } .bud .ui-small { grid-column: 1 / -1; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; align-items: start; }
+.mx { width: 100%; border-collapse: separate; border-spacing: 6px; table-layout: fixed; margin: -6px; }
+.mx th { font-weight: 500; text-align: left; font-size: 14px; } .mx thead th { padding: 4px 8px; vertical-align: bottom; } .mx tbody th { width: 110px; } .mx thead td { width: 110px; font-size: 13px; color: var(--text-muted); vertical-align: bottom; padding: 4px 0; }
+.mx small { display: block; font-weight: 400; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.c { padding: 10px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--accent) calc(var(--h) * 3%), var(--surface)); box-shadow: inset 0 0 0 1px var(--line); }
+.c.on { box-shadow: inset 0 0 0 2px var(--accent); } .c.bad { box-shadow: inset 0 0 0 2px var(--warn); }
+.c .ui-input { font-size: 20px; font-weight: 600; } .c .ui-control { background: var(--surface); }
+.c button { border: 0; background: none; font: inherit; font-size: 13px; color: var(--text); padding: 6px 0 0; min-height: 32px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; } .c > span:last-child { display: block; font-size: 13px; color: var(--text); padding-top: 6px; min-height: 32px; }
+.side h2 { margin: 0 0 4px; font-size: 16px; line-height: 24px; } .side ul { list-style: none; margin: 12px 0 0; padding: 0; } .side li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); } .side p { margin: 0; }
+.side li > span:last-child { text-align: right; flex: none; overflow: visible; }
+.sh { display: none; }
+@media (max-width: 860px) {
+  .ui-page { padding: 16px 16px 40px; } .two { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .bud { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+@media (max-width: 640px) {
+  .mx { border-spacing: 4px; margin: -4px; width: calc(100% + 8px); } .mx tbody th, .mx thead td { width: 62px; font-size: 13px; } .mx thead th { font-size: 13px; padding: 4px 2px; } .mx small, .lg { display: none; } .sh { display: inline; }
+  .c { padding: 4px; } .c .ui-control { padding-inline: 2px; } .c .ui-input { font-size: 16px; padding-inline: 4px; min-width: 0; } .c .ui-control__affix { padding: 0 2px 0 0; } .c button { min-height: 44px; padding: 0; width: 100%; } .c > span:last-child { min-height: 44px; padding: 12px 0 0; text-align: center; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Raises for 2027</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="send">Give to managers</button></div>
+    <p class="ui-pagehead__lead">One percentage for each rating and place in the pay band. Managers get it as their guide.</p></header>
+  <div class="bud" id="bud"><b id="left" aria-live="polite"></b><progress class="ui-progress ui-progress--thick" id="bar" aria-label="Budget used"></progress><button class="ui-btn" id="fit">Fit to the budget</button><span class="ui-small ui-muted" id="used"></span></div>
+  <div class="ui-alert ui-alert--warn" id="odd" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title"></p></div></div>
+  <div class="two"><table class="mx"><thead><tr id="head"></tr></thead><tbody id="mx"></tbody></table><aside class="side" id="side" aria-live="polite"></aside></div>
+</main>
+<script>
+// Yearly pay in dollars. Bands belong to levels, levels to job titles.
+const BANDS = { 1: [58000, 74000], 2: [64000, 82000], 3: [74000, 98000], 4: [90000, 122000], 5: [108000, 148000] };
+const TITLES = [['cs1', 'Support agent', 'Customer support', 2], ['cs2', 'Senior support agent', 'Customer support', 3], ['cs3', 'Support manager', 'Customer support', 5],
+  ['wh1', 'Warehouse assistant', 'Warehouse', 1], ['wh2', 'Forklift driver', 'Warehouse', 2], ['wh3', 'Shift supervisor', 'Warehouse', 3], ['wh4', 'Warehouse manager', 'Warehouse', 5],
+  ['fi1', 'Accounts officer', 'Finance and people', 2], ['fi2', 'Accountant', 'Finance and people', 4], ['fi3', 'Finance manager', 'Finance and people', 5], ['hr1', 'HR officer', 'Finance and people', 3],
+  ['on1', 'Developer', 'Online shop', 4], ['on2', 'Buyer', 'Online shop', 3], ['on3', 'Product manager', 'Online shop', 5], ['on4', 'Data analyst', 'Online shop', 4],
+  ['ma1', 'Content writer', 'Marketing', 3], ['ma2', 'Designer', 'Marketing', 3], ['ma3', 'Marketing manager', 'Marketing', 5]];
+// name, title, pay now, rating (4 exceeded, 3 met, 2 partly met, 1 not met)
+const PEOPLE = `Aiko Tanaka|cs1|66200|4;Ben Marsh|cs1|71500|3;Chloe Dunne|cs1|63100|3;Farid Haddad|cs1|74800|2;Isla Petrov|cs1|69400|4;Jonas Weber|cs1|80600|3;Mei-Ling Alvarado-Konstantinidis|cs1|72300|3;Ravi Menon|cs2|88400|4;Sofia Brandt|cs2|79200|3;Tara Quinlan|cs2|96900|3;Grace Lindqvist|cs3|126000|4
+Adam Nowak|wh1|60400|3;Bianca Rossi|wh1|63800|3;Callum Reid|wh1|57200|3;Dina Yusuf|wh1|66100|4;Ewan Clarke|wh1|71900|2;Hugo Santos|wh1|59000|1;Kira Bell|wh1|68300|3;Leo Fontaine|wh1|72600|3;Nadia Aziz|wh1|61700|4;Omar Diallo|wh2|73600|3;Pete Lawson|wh2|78900|3;Rosa Jimenez|wh2|67500|4;Sam Okoro|wh3|84100|3;Vera Novak|wh3|91000|2;Tomasz Wierzbicki|wh4|119500|3
+Uma Iyer|fi1|70300|3;Will Tran|fi1|76400|3;Yara Haddad|fi2|104200|4;Priya Raghunathan|fi3|137800|3;Zoe Martin|hr1|83600|3
+Arlo Jensen|on1|98700|3;Dev Kapoor|on1|116900|4;Eliza Moore|on1|88600|3;Finn O\u2019Shea|on2|81300|3;Gia Costa|on2|93400|2;Malik Osei|on3|122700|3
+Hana Sato|ma1|78800|4;Jules Peeters|ma1|86700|3;Kofi Mensah|ma2|90200|3;Lena Hoffmann|ma3|115600|3`.split(/[;\n]/).map((r) => { const [n, t, p, g] = r.split('|'); const T = TITLES.find((x) => x[0] === t); return { n, t: T[1], d: T[2], l: T[3], p: +p, g: +g }; });
+const RATING = { 4: 'Exceeded', 3: 'Met', 2: 'Partly met', 1: 'Not met' };
+const usd = (n) => (n < 0 ? '\u2212$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-AU');
+const thou = (n) => '$' + (n / 1000).toLocaleString('en-AU', { maximumFractionDigits: 1 }) + 'k';
+const $ = (id) => document.getElementById(id);
+const COL = [['Below the band', 'Below', 'Under the minimum'], ['Lower third', 'Lower', 'New in the job'], ['Middle third', 'Middle', 'The market rate'], ['Upper third', 'Upper', 'Paid above market']];
+const START = { 4: [8, 6, 5, 3], 3: [5, 4, 3, 2], 2: [2, 1, 0, 0], 1: [0, 0, 0, 0] };
+let m = JSON.parse(JSON.stringify(START)), on = [3, 1], sent = false;
+const third = (p) => { const [a, z] = BANDS[p.l], t = (p.p - a) / (z - a); return t < 0 ? 0 : t < 1 / 3 ? 1 : t < 2 / 3 ? 2 : 3; };
+const who = (g, c) => PEOPLE.filter((p) => p.g === g && third(p) === c);
+const PAY = PEOPLE.reduce((s, p) => s + p.p, 0), BUDGET = Math.round(PAY * .036 / 1000) * 1000;
+const cost = (x = m) => PEOPLE.reduce((s, p) => s + p.p * x[p.g][third(p)] / 100, 0);
+$('head').innerHTML = '<td>Rating</td>' + COL.map((c) => `<th scope="col"><span class="lg">${c[0]}</span><span class="sh">${c[1]}</span><small>${c[2]}</small></th>`).join('');
+$('mx').innerHTML = [4, 3, 2, 1].map((g) => `<tr><th scope="row">${RATING[g]}<small>${((k) => `${k} ${k === 1 ? 'person' : 'people'}`)(PEOPLE.filter((p) => p.g === g).length)}</small></th>${COL.map((c, i) => { const n = who(g, i).length; return `<td class="c" data-g="${g}" data-c="${i}"><span class="ui-control"><input class="ui-input ui-input--num" inputmode="decimal" autocomplete="off" aria-label="Raise in percent: ${RATING[g]}, ${c[0].toLowerCase()}"><span class="ui-control__affix">%</span></span>${n ? `<button type="button" aria-label="Show ${n} ${n === 1 ? 'person' : 'people'}: ${RATING[g]}, ${c[0].toLowerCase()}">${n}<span class="lg"> ${n === 1 ? 'person' : 'people'}</span></button>` : '<span><span class="lg">Nobody</span><span class="sh">0</span></span>'}</td>`; }).join('')}</tr>`).join('');
+const cell = (g, c) => document.querySelector(`[data-g="${g}"][data-c="${c}"]`), txt = (v) => v.toLocaleString('en-AU', { maximumFractionDigits: 1 });
+function calc(skip) {
+  const used = cost(), left = BUDGET - used, over = left < -.5; let odd = '';
+  [4, 3, 2, 1].forEach((g) => COL.forEach((_, c) => {
+    const el = cell(g, c), f = el.querySelector('input'), up = g < 4 && m[g][c] > m[g + 1][c];
+    if (f !== skip && f.value !== txt(m[g][c])) f.value = txt(m[g][c]);
+    el.style.setProperty('--h', Math.min(m[g][c], 8)); el.classList.toggle('on', on[0] === g && on[1] === c); el.classList.toggle('bad', up);
+    if (up && !odd) odd = `${COL[c][0]}: \u201c${RATING[g]}\u201d gets more than \u201c${RATING[g + 1]}\u201d`;
+  }));
+  $('bud').classList.toggle('over', over); $('left').textContent = over ? `${usd(-left)} over budget` : `${usd(left)} left`;
+  $('bar').max = BUDGET; $('bar').value = Math.min(used, BUDGET); $('bar').classList.toggle('ui-progress--bad', over);
+  $('used').textContent = `${usd(used)} of ${usd(BUDGET)} a year, ${txt(used / PAY * 100)}% more pay for 40 people`.replace('40', PEOPLE.length);
+  $('odd').hidden = !odd; $('odd').querySelector('p').textContent = odd;
+  const [g, c] = on, ps = who(g, c);
+  $('side').innerHTML = `<h2>${RATING[g]}, ${COL[c][0].toLowerCase()}</h2><p class="ui-muted">${ps.length ? `${txt(m[g][c])}% costs ${usd(ps.reduce((s, p) => s + p.p * m[g][c] / 100, 0))} a year` : 'Nobody is here now. Managers still see the figure.'}</p><ul>${ps.map((p) => `<li><span class="ui-two ui-two--wrap"><span>${ui.escape(p.n)}</span><small>${p.t}</small></span><span class="ui-two"><span class="ui-num">${usd(p.p * (1 + m[g][c] / 100))}</span><small class="ui-num">now ${usd(p.p)}</small></span></li>`).join('')}</ul>`;
+}
+const at = (el) => { const t = el.closest('.c'); return t && [+t.dataset.g, +t.dataset.c]; };
+$('mx').addEventListener('focusin', (e) => { const p = at(e.target); if (p && e.target.matches('input')) { on = p; calc(e.target); } });
+$('mx').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; on = at(b); calc(); if (innerWidth <= 860) $('side').scrollIntoView({ block: 'nearest' }); });
+$('mx').addEventListener('input', (e) => { const [g, c] = at(e.target), v = parseFloat(e.target.value.replace(',', '.')); m[g][c] = Math.min(25, Math.max(0, v || 0)); calc(e.target); });
+$('mx').addEventListener('change', (e) => { const [g, c] = at(e.target); if (e.target.value !== txt(m[g][c])) ui.write(e.target, txt(m[g][c])); });
+$('mx').addEventListener('keydown', (e) => {
+  const d = { ArrowDown: -1, Enter: -1, ArrowUp: 1 }[e.key]; if (!d || !e.target.matches('input')) return;
+  e.preventDefault(); const [g, c] = at(e.target), n = cell(g + d, c)?.querySelector('input'); if (n) { n.focus(); n.select(); }
+});
+$('fit').addEventListener('click', () => {
+  const was = JSON.parse(JSON.stringify(m)), now = cost(); if (!now) return;
+  const f = BUDGET / now; [4, 3, 2, 1].forEach((g) => { m[g] = m[g].map((v) => Math.floor(v * f * 10 + 1e-6) / 10); }); calc();
+  ui.toast(`All figures ${f < 1 ? 'lowered' : 'raised'} by ${txt(Math.abs(1 - f) * 100)}%`, { action: 'Undo', onAction() { m = was; calc(); } });
+});
+function lock() { sent = true; $('mx').querySelectorAll('input').forEach((f) => { f.readOnly = true; }); $('fit').hidden = true; $('send').textContent = 'Take it back'; $('send').classList.remove('ui-btn--primary'); document.querySelector('.ui-pagehead__lead').textContent = 'With 5 managers since today. They fill in their people until Friday 8 January.'; }
+$('send').addEventListener('click', () => {
+  if (sent) { sent = false; $('mx').querySelectorAll('input').forEach((f) => { f.readOnly = false; }); $('fit').hidden = false; $('send').textContent = 'Give to managers'; $('send').classList.add('ui-btn--primary'); document.querySelector('.ui-pagehead__lead').textContent = 'One percentage for each rating and place in the pay band. Managers get it as their guide.'; return; }
+  if (cost() > BUDGET + .5) { ui.toast('This is over the budget. Lower some figures, or press Fit to the budget.', { kind: 'bad' }); $('fit').focus(); return; }
+  lock(); ui.toast('5 managers have it as their guide', { kind: 'good' });
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state; m = JSON.parse(JSON.stringify(START));
+  if (s === 'over-budget') { m[4] = [9, 8, 6, 4]; m[3] = [6, 5, 4, 3]; }
+  if (s === 'wrong-order') { m[3][2] = 5.5; m[3][3] = 1; on = [3, 2]; }
+  calc(); if (s === 'with-managers') lock();
+});
+</script>
+</body>
+</html>

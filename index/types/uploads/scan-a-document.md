@@ -84,6 +84,7 @@ This is a phone tool first. The camera fills the width, pages stand under it in 
 - tablet: Camera on the left, pages on the right.
 - kiosk: A camera above a marked area; the page is taken as soon as the hand is gone.
 - Equivalent to [Document tray to file later](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/tray-to-file-later.md) in File managers: Files land unsorted in a tray; look at each one, give it a name and folder, and the next opens.
+- Equivalent to [Corner handles with a magnifier](https://mj1618.github.io/handfeel-ux-atlas/index/types/scan-clean-up/adjust-corners.md) in Scan clean-up: Drag the four corners onto the paper. A magnifier shows the spot under your finger.
 - Equivalent to [Old photo repair](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/old-photo-repair.md) in Image editors: One press mends scratches and adds colour; compare with the original and refuse any repair.
 
 ## Also consider

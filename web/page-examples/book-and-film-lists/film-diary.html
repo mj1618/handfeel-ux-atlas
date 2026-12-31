@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film diary with ratings</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ui-page { padding-bottom: 96px; }
+.cover { --k: var(--c1); position: relative; display: block; flex: none; width: var(--w, 56px); aspect-ratio: 2 / 3; overflow: hidden; container-type: inline-size; border-radius: 2px var(--r-sm) var(--r-sm) 2px; text-align: left; }
+.cover.tint { background: color-mix(in oklab, var(--k) 22%, var(--surface)); color: var(--text); --ink: var(--k); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--k) 35%, var(--surface)); }
+.cover.deep { background: color-mix(in oklab, var(--k) 55%, var(--strong)); color: var(--on-strong); --ink: color-mix(in oklab, var(--k) 55%, var(--on-strong)); }
+.cover svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink); }
+.cover b { position: relative; display: block; padding: 11cqw 9cqw 0; font-size: max(11px, 11.5cqw); line-height: 1.18; font-weight: 600; overflow-wrap: break-word; }
+.stars { position: relative; display: inline-block; flex: none; width: calc(var(--s, 16px) * 5); height: var(--s, 16px); vertical-align: -3px; }
+.stars svg { position: absolute; inset: 0 auto 0 0; height: 100%; width: calc(var(--s, 16px) * 5); fill: var(--border); } .stars i { position: absolute; inset: 0 auto 0 0; overflow: hidden; } .stars i svg { fill: var(--text); }
+.rate { position: relative; display: inline-flex; --s: 32px; border-radius: var(--r-sm); } .rate:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
+.rate input { position: absolute; top: -6px; left: -8px; width: 160px; height: 44px; margin: 0; opacity: 0; cursor: pointer; appearance: none; } .rate input::-webkit-slider-thumb { appearance: none; width: 1px; height: 44px; } .rate input::-moz-range-thumb { width: 1px; height: 44px; border: 0; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+.month { margin: var(--sp-6) 0 0; padding-bottom: var(--sp-2); font-size: var(--fs-16); font-weight: 600; border-bottom: 1px solid var(--line-press); display: flex; justify-content: space-between; } .month:first-child { margin-top: 0; } .month span { font-weight: 400; font-size: var(--fs-13); }
+.log { margin: 0; padding: 0; list-style: none; } .log li + li { border-top: 1px solid var(--line); }
+.film { display: grid; grid-template-columns: 48px 56px minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; width: 100%; padding: var(--sp-3) var(--sp-2); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); outline-offset: -2px; } .film:hover { background: var(--wash-1); }
+.d { text-align: center; } .d b { display: block; font-size: var(--fs-24); line-height: 28px; } .film .t { font-size: var(--fs-16); line-height: 22px; font-weight: 600; } .film p { margin: 2px 0 0; } .film .stars { --s: 20px; }
+.again { display: inline-flex; gap: 4px; align-items: center; } .again svg { width: 14px; height: 14px; }
+@media (max-width: 640px) { .film { grid-template-columns: 36px 48px minmax(0, 1fr); gap: var(--sp-3); padding-inline: 0; } .film > .stars { grid-column: 3; --s: 18px; margin-top: calc(-1 * var(--sp-2)); } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Film diary</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="new"><i data-ui-icon="plus"></i>Log a film</button></div></header>
+  <div class="bar" id="bar"><span class="ui-segment" role="group" aria-label="Order" id="by"><button aria-pressed="true" data-value="date">By date</button><button aria-pressed="false" data-value="stars">By rating</button></span><span class="ui-muted ui-small" id="sum"></span></div>
+  <div id="out"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="log" data-ui-strict><button class="ui-sheet__grip" type="button"></button><form id="f" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ttl">Log a film</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg">
+    <div class="ui-field"><label class="ui-label" for="film">Film</label><div class="ui-combo" data-ui-combo data-ui-create="Add “{}” by hand" id="combo"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="film" autofocus placeholder="Title"></div><div class="ui-listbox" role="listbox" aria-label="Films" id="films"></div></div><p class="ui-error" id="ferr" hidden>Pick a film or write its title.</p></div>
+    <div class="ui-field"><label class="ui-label" for="when">Watched on</label><div class="ui-control" data-ui-date id="date"><input class="ui-input" id="when" data-value="2026-12-28" data-max="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="derr" hidden>This day is still to come. Pick today or earlier.</p></div>
+    <div class="ui-field"><label class="ui-label" for="rt">Rating <span class="ui-label__hint">Optional</span></label><span id="ratebox"></span></div>
+    <label class="ui-choice"><input class="ui-check" type="checkbox" id="again"><span class="ui-choice__text"><span>I had seen it before</span><span class="ui-small ui-muted" id="last" hidden></span></span></label>
+    <div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint">Optional, only you see it</span></label><textarea class="ui-textarea" id="note" rows="2" maxlength="280"></textarea></div>
+  </div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="del">Delete entry</button><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = t => ui.escape(String(t));
+/* Covers are drawn: a colour, a light or deep ground, and one of ten motifs. */
+const MOTIF = [
+  '<circle cx="68" cy="84" r="13"/><path d="M0 122c20-14 34 2 52-8s34-14 48-2v38H0Z" opacity=".75"/><path d="M0 136c26-10 44 6 100-6v20H0Z"/>',
+  '<path d="M50 150a44 44 0 0 1 0-88 44 44 0 0 1 0 88Zm0-12a32 32 0 1 0 0-64 32 32 0 0 0 0 64Zm0-14a18 18 0 1 1 0-36 18 18 0 0 1 0 36Z" fill-rule="evenodd"/>',
+  '<path d="M8 150V96h22v54Zm26 0V78h26v72Zm30 0v-42h28v42Z"/><path d="M41 88h5v8h-5Zm9 0h5v8h-5Zm-9 16h5v8h-5Zm9 0h5v8h-5Z" fill="var(--g)"/>',
+  '<path d="M0 88q12-10 25 0t25 0 25 0 25 0v8q-12 10-25 0t-25 0-25 0-25 0Zm0 22q12-10 25 0t25 0 25 0 25 0v8q-12 10-25 0t-25 0-25 0-25 0Zm0 22q12-10 25 0t25 0 25 0 25 0v18H0Z"/>',
+  '<path d="M50 144C14 130 16 88 50 66c34 22 36 64 0 78Z"/><path d="M50 80v64M50 104l14-10M50 104l-14-10M50 122l16-11M50 122l-16-11" stroke="var(--g)" stroke-width="2.5" fill="none"/>',
+  '<path d="M46 74h8l34 76H66L50 96 34 150H12Z"/><path d="M36 112h28v4H36Zm-6 16h40v5H30Z" fill="var(--g)"/>',
+  '<path d="M22 72h56v64H22Z"/><path d="M27 77h21v25H27Zm25 0h21v25H52Zm-25 29h21v25H27Zm25 0h21v25H52Z" fill="var(--g)"/><path d="M16 136h68v6H16Z"/>',
+  '<circle cx="24" cy="82" r="3"/><circle cx="60" cy="74" r="4"/><circle cx="82" cy="96" r="3"/><circle cx="38" cy="106" r="5"/><circle cx="66" cy="118" r="3"/><circle cx="20" cy="130" r="3"/><circle cx="84" cy="134" r="5"/><path d="m24 82 36-8 22 22-16 22-28-12Z" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  '<path d="M50 68v50L24 118ZM54 78l22 40H54Z"/><path d="M14 124h72l-12 16H26Z"/>',
+  '<path d="M0 72 100 104v16L0 88Zm0 28 100 32v16L0 116Z"/><circle cx="76" cy="78" r="9"/>'];
+const cover = (b, w = '56px', title = false) => `<span class="cover ${b.d ? 'deep' : 'tint'}" style="--w:${w};--k:var(--c${b.k})" aria-hidden="true"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMax slice" fill="currentColor" style="--g:${b.d ? 'color-mix(in oklab, var(--k) 55%, var(--strong))' : 'color-mix(in oklab, var(--k) 22%, var(--surface))'}">${MOTIF[b.m]}</svg>${title ? `<b>${esc(b.t)}</b>` : ''}</span>`;
+/* Stars: shown in halves, given with a slider that lies over them, so keys and touch work. */
+const FIVE = `<svg viewBox="0 0 100 20" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<path transform="translate(${i * 20})" d="m10 1.8 2.5 5.3 5.8.8-4.2 4 1 5.8-5.1-2.8-5.1 2.8 1-5.8-4.2-4 5.8-.8Z"/>`).join('')}</svg>`;
+const starWords = r => r ? `${r} of 5 stars` : 'No rating';
+const stars = r => `<span class="stars" role="img" aria-label="${starWords(r)}">${FIVE}<i style="width:${r * 20}%">${FIVE}</i></span>`;
+const rate = (r, id, label = 'Your rating') => `<span class="ui-row"><span class="rate">${stars(r)}<input type="range" id="${id}" min="0" max="10" value="${r * 2}" aria-label="${label}" aria-valuetext="${starWords(r)}"></span><span class="ui-small ui-muted ui-num" data-says>${r || ''}</span></span>`;
+document.addEventListener('input', e => { const box = e.target.closest?.('.rate'); if (!box) return; const r = e.target.value / 2; $('.stars i', box).style.width = r * 20 + '%'; e.target.setAttribute('aria-valuetext', starWords(r)); box.nextElementSibling.textContent = r || ''; });
+const DAY = 864e5, dayText = iso => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; }, TODAY = ui.date.iso(ui.date.today());
+/* The combobox empties what was typed but not picked. A title typed by hand is kept instead. */
+const keepTyped = input => { let t = ''; input.addEventListener('input', () => { t = input.value; }); input.addEventListener('blur', () => setTimeout(() => { const box = input.closest('[data-ui-combo]'); if (!box.uiValue && t.trim() && !input.value) input.value = t; })); return () => { t = ''; }; };
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const fm = (id, t, y, k, d, m) => ({ id, t, y, k, d, m });
+const FILMS = [fm('lantern', 'The Lantern Keeper', 2019, 4, 1, 1), fm('salt', 'Salt and Thunder', 2025, 1, 1, 3), fm('engine', 'The Quiet Engine', 2018, 6, 0, 1), fm('paper', 'Paper Boats', 2023, 4, 0, 8), fm('lisbon', 'Two Tickets to Lisbon', 2024, 2, 1, 3), fm('north', 'North of Everything', 2022, 6, 1, 0), fm('observatory', 'Midnight at the Observatory', 2021, 3, 1, 7), fm('table', 'A Table by the Window and Other Reasons to Stay', 2020, 3, 0, 6), fm('proj', 'The Last Projectionist', 2017, 5, 0, 2), fm('fifth', 'Fifth Floor, No Lift', 2025, 2, 0, 2)];
+const LOG = [['lantern', '2026-12-20', 4.5, 1, 'Even better the second time. The storm scene.'], ['salt', '2026-12-06', 2.5, 0, 'Loud.'], ['observatory', '2026-12-05', 4, 0, ''], ['engine', '2026-11-08', 3.5, 0, 'Slow start, then I could not look away.'], ['table', '2026-11-01', 5, 0, 'Watched with Mum.'], ['fifth', '2026-10-17', 3, 0, ''], ['proj', '2026-10-03', 4, 0, ''], ['lantern', '2025-11-29', 4, 0, '']].map(([f, on, r, again, note], i) => ({ id: 'e' + i, f, on, r, again: !!again, note }));
+let log, by = 'date', edit = null, touched = false, films = [...FILMS];
+const film = id => films.find(f => f.id === id);
+const row = e => { const f = film(e.f), d = ui.date.fromIso(e.on); return `<li><button class="film" data-e="${e.id}" aria-label="${esc(f.t)}, ${dayText(e.on)}, ${starWords(e.r)}. Edit"><span class="d"><b class="ui-num">${d.getDate()}</b><span class="ui-small ui-muted">${by === 'date' ? ui.date.DAYS[d.getDay()].slice(0, 3) : ui.date.MONTHS[d.getMonth()].slice(0, 3)}</span></span>${cover(f, '100%')}<span><span class="t">${esc(f.t)}</span> <span class="ui-muted ui-num">${f.y || ''}</span>${e.again || e.note ? `<p class="ui-small ui-muted">${e.again ? `<span class="again">${ui.icon('refresh', 'sm')}Seen again.</span> ` : ''}${esc(e.note)}</p>` : ''}</span>${stars(e.r)}</button></li>`; };
+function draw() {
+  $('#bar').hidden = !log.length;
+  if (!log.length) { $('#out').innerHTML = '<div class="ui-empty"><i data-ui-art="calendar"></i><h3>No films yet</h3><p>Log the last one you saw. It takes a title and a date.</p></div>'; return; }
+  const l = [...log].sort((a, b) => (by === 'stars' ? b.r - a.r : 0) || b.on.localeCompare(a.on)), year = log.filter(e => e.on.startsWith('2026')); $('#sum').textContent = `${many(year.length, 'film')} in 2026`;
+  const key = e => { if (by === 'stars') return starWords(e.r); const d = ui.date.fromIso(e.on); return `${ui.date.MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+  $('#out').innerHTML = [...Map.groupBy(l, key)].map(([k, g]) => `<h2 class="month">${k}</h2><ul class="log">${g.map(row).join('')}</ul>`).join('');
+}
+const before = () => { const f = $('#combo').uiValue, on = $('#date').uiValue || TODAY; return f && log.filter(e => e.f === f && e.id !== edit?.id && e.on < on).sort((a, b) => b.on.localeCompare(a.on))[0]; };
+/* A film that is already in the diary ticks "seen before" itself, until the person touches the box. */
+function hint() { const b = before(); $('#last').hidden = !b; if (b) $('#last').textContent = `Last time: ${dayText(b.on)}, ${b.r ? starWords(b.r) : 'no rating'}`; if (!touched) $('#again').checked = !!b; }
+function form(e) {
+  edit = e; touched = !!e; $('#ttl').textContent = e ? film(e.f).t : 'Log a film'; $('#del').hidden = !e; $('#ferr').hidden = true; $('#film').removeAttribute('aria-invalid');
+  $('#films').innerHTML = films.map(f => `<div class="ui-option" role="option" data-value="${f.id}" data-label="${esc(f.t)}"><span class="ui-two"><span>${esc(f.t)}</span><small>${f.y || 'Added by you'}</small></span></div>`).join(''); $('#combo').uiRefresh();
+  $('#combo').uiSet(e ? e.f : ''); if (!e) $('#film').value = ''; forget(); $('#date').uiSet(e ? e.on : TODAY); $('#ratebox').innerHTML = rate(e ? e.r : 0, 'rt'); $('#again').checked = !!e?.again; $('#note').value = e?.note || ''; hint(); ui.open('log');
+}
+$('#new').onclick = () => form(null); $('#out').addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (b) form(log.find(x => x.id === b.dataset.e)); });
+$('#by').addEventListener('ui:change', e => { by = e.detail.value; draw(); });
+$('#combo').addEventListener('ui:change', () => { $('#ferr').hidden = true; $('#film').removeAttribute('aria-invalid'); hint(); }); $('#date').addEventListener('ui:change', e => { $('#derr').hidden = true; if (!e.detail.bad) $('#when').removeAttribute('aria-invalid'); hint(); }); $('#again').onchange = () => { touched = true; };
+const forget = keepTyped($('#film'));
+$('#f').onsubmit = e => {
+  e.preventDefault(); if ($('#when').getAttribute('aria-invalid') === 'true') return $('#when').focus();
+  if ($('#date').uiValue > TODAY) { $('#derr').hidden = false; $('#when').setAttribute('aria-invalid', 'true'); return $('#when').focus(); }
+  const typed = $('#film').value.trim(); let f = $('#combo').uiValue; if (!f && !typed) { $('#ferr').hidden = false; $('#film').setAttribute('aria-invalid', 'true'); return $('#film').focus(); }
+  if (!film(f)) { const t = f || typed, have = films.find(x => x.t.toLowerCase() === t.toLowerCase()); if (have) f = have.id; else { f = 'own' + films.length; films.push(fm(f, t, 0, 1 + t.length % 6, t.length % 2, t.length % 10)); } }
+  const was = structuredClone(log), v = { f, on: $('#date').uiValue || TODAY, r: $('#rt').value / 2, again: $('#again').checked, note: $('#note').value.trim() };
+  if (edit) Object.assign(log.find(x => x.id === edit.id), v); else log.push({ id: 'n' + Date.now(), ...v });
+  const fresh = !edit; ui.close('log'); draw(); ui.toast(fresh ? `${film(f).t} is in your diary` : 'Entry changed', { action: 'Undo', onAction() { log = was; draw(); } });
+};
+$('#del').onclick = () => { const was = structuredClone(log), t = film(edit.f).t; log = log.filter(x => x.id !== edit.id); ui.close('log'); draw(); ui.toast(`Deleted ${t}`, { action: 'Undo', ms: 10000, onAction() { log = was; draw(); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state; log = s === 'empty' ? [] : structuredClone(LOG); by = s === 'by-rating' ? 'stars' : 'date'; $$('#by button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === by)); draw(); if (s === 'log-a-film') setTimeout(() => { form(null); $('#combo').uiSet('lantern'); touched = false; hint(); }, 60); if (s === 'edit') setTimeout(() => form(log[4]), 60); });
+</script>
+</body>
+</html>

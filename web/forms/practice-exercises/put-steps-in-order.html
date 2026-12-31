@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Put steps in order</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, p { margin: 0; }
+.ex { max-width: 920px; min-height: 100vh; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 0; display: grid; grid-template-rows: auto 1fr auto; gap: var(--sp-6); }
+.ex h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.sub { color: var(--text-muted); }
+.is-good { color: var(--good); } .is-bad { color: var(--bad); }
+.foot { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 88px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); background: var(--bg); }
+.fb { min-width: 0; } .fb b { display: block; font-size: var(--fs-16); line-height: var(--lh-16); } .foot .acts { display: flex; gap: var(--sp-2); flex: none; } .foot .ui-btn { min-width: 120px; }
+.tile { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 16px; border: 1px solid var(--line-press); border-bottom-width: 3px; border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); font-weight: 500; line-height: 1.3; cursor: pointer; text-align: center; overflow-wrap: anywhere; }
+.tile:hover:not(:disabled) { background: color-mix(in oklab, var(--text) 4%, var(--surface)); } .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .ex { padding: var(--sp-5) var(--sp-4) 0; gap: var(--sp-5); } .foot { flex-direction: column; align-items: stretch; gap: var(--sp-3); min-height: 0; } .foot .acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; } .foot .ui-btn { min-height: 48px; } .fb:empty { display: none; } }
+.list { list-style: none; margin: 0 auto; padding: 0; width: 100%; max-width: 680px; display: grid; gap: var(--sp-2); align-content: center; }
+.step { display: grid; grid-template-columns: 28px 32px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 60px; padding: 6px 8px 6px 16px; border: 1px solid var(--line-press); border-radius: 10px; background: var(--surface); }
+.step b { font-size: var(--fs-16); text-align: center; } .step .t { font-size: var(--fs-16); line-height: 1.35; font-weight: 500; }
+.grip { display: grid; place-items: center; width: 32px; height: 44px; color: var(--text-muted); cursor: grab; touch-action: none; }
+.step.is-drag { position: relative; z-index: 3; box-shadow: var(--shadow); border-color: var(--accent); } .ud { display: flex; }
+.step.is-ok { border-color: color-mix(in oklab, var(--good) 45%, var(--line)); } .step.is-ok b, .step.is-ok .grip { color: var(--good); } .step.is-ok .ud { visibility: hidden; } .step.is-ok .grip { cursor: default; } .step.is-no { border-color: var(--bad); } .step.is-no b { color: var(--bad); }
+@media (max-width: 640px) { .list { align-content: start; } .step { grid-template-columns: 20px 28px minmax(0, 1fr) auto; gap: var(--sp-2); padding: 6px 2px 6px 10px; } .step .t { font-size: 15px; } .ud { flex-direction: row; } .ud .ui-btn { min-width: 40px; width: 40px; } }
+</style>
+</head>
+<body>
+<main class="ex"><header><h1>Put the check-in in order</h1><p class="sub">First thing on top. Drag a line, or use the arrows.</p></header>
+  <ol class="list" id="list"></ol>
+  <div class="foot"><div class="fb" id="fb"></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Check</button></div></div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const mix = (a, seed = 7) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { seed = (seed * 9301 + 49297) % 233280; const j = Math.floor((seed / 233280) * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const tell = (head = '', text = '', kind = '') => { const f = el('fb'); f.innerHTML = head ? `<b class="${kind ? `is-${kind}` : ''}">${ui.escape(head)}</b><span class="sub">${ui.escape(text)}</span>` : ''; if (head) ui.say(`${head} ${text}`); };
+const S = ['Greet the guest and ask for the name', 'Find the booking', 'Ask for the passport or ID card', 'Take the card for the deposit', 'Hand over the key and say the floor', 'Offer help with the luggage'], FROM = [2, 0, 4, 1, 5, 3];
+let order, phase, fixed;
+const draw = (focus, dir) => { el('list').innerHTML = order.map((i, k) => { const f = fixed.includes(i), no = phase === 'wrong' && !f; return `<li class="step ${f ? 'is-ok' : no ? 'is-no' : ''}" data-i="${i}"><b class="ui-num">${k + 1}</b><span class="grip" aria-hidden="true">${ui.icon(f ? 'check' : 'grip')}</span><span class="t">${S[i]}</span><span class="ud"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-d="-1" aria-label="Move up: ${S[i]}" ${k === 0 || f ? 'aria-disabled="true"' : ''}>${ui.icon('arrow-up')}</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-d="1" aria-label="Move down: ${S[i]}" ${k === order.length - 1 || f ? 'aria-disabled="true"' : ''}>${ui.icon('arrow-down')}</button></span></li>`; }).join(''); if (focus !== undefined) $(`[data-i="${focus}"] [data-d="${dir}"]`)?.focus({ preventScroll: true }); el('go').textContent = phase === 'right' ? 'Start again' : 'Check'; };
+function start() { order = [...FROM]; phase = 'play'; fixed = []; tell(); draw(); }
+function shift(i, d) { const from = order.indexOf(i); let to = from + d; while (order[to] !== undefined && fixed.includes(order[to])) to += d; if (order[to] === undefined) return false; [order[from], order[to]] = [order[to], order[from]]; if (phase === 'wrong') { phase = 'play'; tell(); } return true; }
+el('list').onclick = (e) => { const b = e.target.closest('[data-d]'); if (!b || b.getAttribute('aria-disabled')) return; const i = +b.closest('.step').dataset.i, d = +b.dataset.d; if (shift(i, d)) { draw(i, d); ui.say(`Now number ${order.indexOf(i) + 1}`); } };
+el('go').onclick = () => { if (phase === 'right') return start(); fixed = order.filter((i, k) => i === k); const n = fixed.length; phase = n === S.length ? 'right' : 'wrong'; draw(); if (phase === 'right') tell('All in order', 'The deposit comes before the key, always.', 'good'); else { const at = order.findIndex((i, k) => i !== k); tell(n ? `${n} of ${S.length} stand right` : 'None stands right yet', `They stay. Think again about number ${at + 1}.`, 'bad'); } };
+let drag; el('list').addEventListener('pointerdown', (e) => { const g = e.target.closest('.grip'), r = g?.closest('.step'); if (!r || r.classList.contains('is-ok')) return; e.preventDefault(); drag = { i: +r.dataset.i, y: e.clientY, r }; r.classList.add('is-drag'); });
+window.addEventListener('pointermove', (e) => { if (!drag) return; let dy = e.clientY - drag.y; for (const d of [-1, 1]) { const k = order.indexOf(drag.i); let t = k + d; while (order[t] !== undefined && fixed.includes(order[t])) t += d; if (order[t] === undefined) continue; const rows = $$('.step'), gap = rows[t].offsetTop - rows[k].offsetTop; if (d * dy > Math.abs(gap) / 2 && shift(drag.i, d)) { draw(); drag.y += gap; dy = e.clientY - drag.y; } } drag.r = $(`[data-i="${drag.i}"]`); drag.r.classList.add('is-drag'); drag.r.style.transform = `translateY(${dy}px)`; });
+const stop = () => { if (!drag) return; const i = drag.i; drag = null; draw(); ui.say(`Now number ${order.indexOf(i) + 1}`); }; window.addEventListener('pointerup', stop); window.addEventListener('pointercancel', stop);
+document.addEventListener('ui:state', () => { const s = ui.state; start(); if (s === 'some-right') { order = [0, 2, 1, 3, 5, 4]; el('go').click(); } if (s === 'all-right') { order = S.map((_, i) => i); el('go').click(); } });
+</script>
+</body>
+</html>

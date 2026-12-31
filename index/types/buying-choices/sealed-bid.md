@@ -79,3 +79,4 @@ The same steps, one column.
 - [Auction page](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/auction-page.md): Write the most you would pay. The page bids for you in small steps until time runs out.
 - [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
 - [Make an offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/make-an-offer.md): Press an amount below the price, send it, and the seller says yes, no, or names another.
+- Alternative to [Highest bids left before the sale](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/absentee-bids-with-a-limit.md) in Auction houses and live auctions: Write your highest bid beside each marked lot, say “only one of these”, and set a total limit.

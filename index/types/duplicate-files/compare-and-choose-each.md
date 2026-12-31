@@ -79,3 +79,4 @@ Full page. Two boxes side by side with the picture on top, the result under them
 - [Replace or keep both dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-files/name-conflict-dialog.md): A dialog shows both files with date and size: replace, keep both or skip.
 - [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
+- Alternative to [Folder compare](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-comparison/folder-compare.md) in Compare files and folders: Two folders in two columns. The button between them says which way each file is copied.

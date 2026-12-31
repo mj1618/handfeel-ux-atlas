@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glyph alternates on a letter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; }
+body { min-height: 100vh; background: var(--surface-2); }
+.gw { display: inline-block; height: 1.14em; vertical-align: -.28em; overflow: visible; }
+.desk { min-height: 100vh; padding: 24px; display: grid; justify-items: center; align-content: start; gap: 16px; }
+.bar { display: flex; align-items: center; gap: 4px; width: 100%; max-width: 860px; } .bar h1 { margin: 0; flex: 1; font-size: var(--fs-16); line-height: var(--lh-16); }
+.page.ui-paper { width: 100%; max-width: 860px; margin: 0; padding: 64px 72px 72px; border-radius: 0; box-shadow: 0 0 0 1px var(--line), var(--shadow) }
+.hl { display: flex; flex-wrap: wrap; column-gap: .3em; font-size: 104px; line-height: 1.3; color: var(--text); margin: 0; } .wd { display: inline-flex; }
+.lt { position: relative; padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1.3; cursor: default; border-radius: 4px; } .lt .gw { vertical-align: middle; display: block; margin-block: .08em; }
+.lt.has { cursor: pointer; } .lt.has::after { content: ''; position: absolute; left: 50%; bottom: -3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--line-field); } .lt.has.ch::after { background: var(--accent); }
+.lt.has:hover { background: var(--wash-1); } .lt.on { background: color-mix(in oklab, var(--accent) 14%, var(--surface)); } .lt:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pop { display: grid; gap: 10px; } .tiles { display: flex; gap: 8px; flex-wrap: wrap; } .tiles button { display: grid; justify-items: center; align-content: end; gap: 8px; min-width: 92px; padding: 14px 10px 8px; border: 0; border-radius: var(--r-md); box-shadow: 0 0 0 1px var(--line-press); background: none; color: var(--text); font: 13px var(--font-ui); cursor: pointer; } .tiles button .gw { font-size: 52px; } .tiles button:hover { background: var(--wash-1); } .tiles [aria-checked=true] { box-shadow: 0 0 0 2px var(--accent); font-weight: 600; }
+.tiles button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sub { margin: 40px 0 0; font-size: 18px; line-height: 28px; color: var(--text-muted); max-width: 32em; }
+@media (max-width: 640px) { .desk { padding: 12px; } .page.ui-paper { padding: 28px 22px 32px; } .hl { font-size: 58px; line-height: 1.45; } .lt { line-height: 1.45; min-height: 44px; } .sub { margin-top: 24px; font-size: 16px; line-height: 24px; } .tiles button { min-width: 84px; } }
+</style>
+</head>
+<body>
+<main class="desk">
+  <div class="bar"><h1>Booklet cover</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z"><i data-ui-icon="undo"></i></button><button class="ui-btn" id="plain">Back to plain</button><button class="ui-btn" data-ui-popover="words" data-ui-align="end">Edit words</button></div>
+  <section class="page ui-paper" aria-label="Cover"><h2 class="ui-sr" id="sr"></h2><div class="hl" id="hl" role="toolbar" aria-label="Letters of the heading. Left and right to move, Enter to see other forms"></div><p class="sub">Welcome to Pellrowe. A booklet for your first three months.</p></section>
+</main>
+<div class="ui-popover" id="pop" popover aria-label="Other forms"><div class="pop"><div class="tiles" id="tiles" role="radiogroup"></div><button class="ui-btn ui-btn--sm" id="every" style="justify-self:start" hidden></button></div></div>
+<div class="ui-popover" id="words" popover><div class="ui-field"><label class="ui-label" for="w">Heading</label><input class="ui-input" id="w" maxlength="44" autocomplete="off"></div></div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* A small font of our own, drawn as strokes, so that the letter forms look the same on every computer.
+   Each letter is [width, path]; the baseline is 0 and small letters are 50 high. In a product these forms are inside the font file. */
+const O = 'M6-25a20 25 0 1 0 40 0a20 25 0 1 0-40 0', CO = 'M6-35a29 35 0 1 0 58 0a29 35 0 1 0-58 0', PP = 'M8 0V-70H28q20 0 20 19T28-32H8';
+const G = {
+  a: [50, 'M9-42q5-8 17-8q16 0 16 17V0M42-29H25q-18 0-18 15T22 0q14 0 20-13'], b: [52, O + 'M6-74V0'], c: [46, 'M42-40a20 25 0 1 0 0 30'], d: [53, O + 'M46-74V0'], e: [51, 'M6-26H46a20 25 0 1 0-4 16'], f: [30, 'M29-73q-15-4-15 14V0M4-48H27'], g: [53, O + 'M46-50V4q0 18-19 18q-12 0-18-7'], h: [50, 'M7-74V0M7-28q0-22 18-22T43-28V0'], i: [14, 'M7-50V0M7-68v.1'], j: [17, 'M10-50V8q0 14-12 14M10-68v.1'], k: [43, 'M7-74V0M37-50L7-20M17-30L39 0'], l: [14, 'M7-74V0'], m: [78, 'M7-50V0M7-30q0-20 16-20T39-30V0M39-30q0-20 16-20T71-30V0'], n: [50, 'M7-50V0M7-28q0-22 18-22T43-28V0'], o: [52, O], p: [52, O + 'M6-50V22'], q: [53, O + 'M46-50V22'], r: [30, 'M7-50V0M7-28q2-22 20-21'], s: [43, 'M36-42q-5-8-15-8q-13 0-13 12q0 9 14 13t15 13q0 12-16 12q-11 0-15-9'], t: [30, 'M14-66V-13q0 13 14 13M4-48H27'], u: [50, 'M7-50V-22q0 22 18 22T43-22M43-50V0'], v: [46, 'M5-50L23 0L41-50'], w: [66, 'M5-50L19 0L33-46L47 0L61-50'], x: [44, 'M6-50L38 0M38-50L6 0'], y: [47, 'M5-50L24-2M43-50L22 10q-5 12-16 12'], z: [44, 'M6-50H38L6 0H38'],
+  A: [60, 'M5 0L30-70L55 0M13-23H47'], B: [54, 'M8-70V0M8-70H27q18 0 18 16T27-37H8M27-37q21 0 21 18T27 0H8'], C: [62, 'M58-56a29 35 0 1 0 0 42'], D: [62, 'M8-70V0H24q32 0 32-35T24-70z'], E: [50, 'M44-70H8V0H45M8-36H40'], F: [47, 'M43-70H8V0M8-36H37'], G: [66, 'M57-57a29 35 0 1 0 1 43V-33H38'], H: [58, 'M8-70V0M50-70V0M8-36H50'], I: [16, 'M8-70V0'], J: [41, 'M33-70V-20q0 20-15 20T4-16'], K: [51, 'M8-70V0M45-70L8-30M21-44L47 0'], L: [45, 'M8-70V0H41'], M: [72, 'M8 0V-70L36-20L64-70V0'], N: [58, 'M8 0V-70L50 0V-70'], O: [70, CO], P: [52, PP], Q: [71, CO + 'M42-20L63 3'], R: [54, PP + 'M27-32L49 0'], S: [53, 'M45-57q-4-14-19-14q-18 0-18 17q0 14 19 18t20 19q0 18-20 18q-17 0-22-14'], T: [54, 'M4-70H50M27-70V0'], U: [58, 'M8-70V-24q0 24 21 24T50-24V-70'], V: [58, 'M5-70L29 0L53-70'], W: [86, 'M5-70L24 0L43-62L62 0L81-70'], X: [56, 'M6-70L50 0M50-70L6 0'], Y: [56, 'M5-70L28-34L51-70M28-34V0'], Z: [54, 'M6-70H48L6 0H48'],
+  0: [48, 'M6-35a18 35 0 1 0 36 0a18 35 0 1 0-36 0'], 1: [34, 'M9-56L25-70V0'], 2: [48, 'M8-54q2-16 17-16q16 0 16 17q0 10-12 22L7 0H42'], 3: [48, 'M8-60q5-10 17-10q15 0 15 16T22-37M22-37q20 0 20 18T24 0Q10 0 6-12'], 4: [49, 'M34 0V-70L5-18H44'], 5: [48, 'M38-70H13L10-38q6-6 15-6q17 0 17 21T24 0Q10 0 6-11'], 6: [49, 'M35-70Q8-52 8-22a17 22 0 1 0 34 0a17 22 0 1 0-34 0'], 7: [46, 'M6-70H41L18 0'], 8: [50, 'M10-53a15 17 0 1 0 30 0a15 17 0 1 0-30 0M7-18a18 18 0 1 0 36 0a18 18 0 1 0-36 0'], 9: [49, 'M14 0Q41-18 41-48a17 22 0 1 0-34 0a17 22 0 1 0 34 0'],
+  '.': [15, 'M7-2v.1'], ',': [15, 'M9-3L5 9'], ':': [15, 'M7-2v.1M7-42v.1'], '-': [32, 'M6-26H26'], '$': [53, 'M45-55q-4-12-19-12q-18 0-18 15q0 13 19 17t20 17q0 16-20 16q-17 0-22-12M26-78V9'], '/': [36, 'M4 8L32-76'], "'": [14, 'M7-72V-58'], '?': [44, 'M7-56q2-15 16-15q15 0 15 15q0 10-9 15t-8 16M21-2v.1'], '&': [58, 'M53 0L17-46q-7-10 0-18q9-10 18-2q8 9-2 18L14-33q-10 8-8 18Q9 0 25 0q21 0 25-30'],
+};
+/* other forms of one letter, and joined letters */
+const ALT = {
+  a: [['Round', [53, O + 'M46-50V0']]], e: [['Slanted bar', [51, 'M7-18L45-33a20 25 0 1 0-3 23']]], g: [['Two loops', [52, 'M8-34a16 16 0 1 0 32 0a16 16 0 1 0-32 0M37-45L48-51M13-21q-9 6-5 12q3 4 16 4q22 0 22 12q0 11-20 11T6 9q0-7 8-11']]], l: [['With a tail', [23, 'M7-74V-13q0 13 13 13']]], y: [['Round', [50, 'M7-50V-22q0 22 18 22T43-22M43-50V4q0 18-18 18q-12 0-17-7']]], t: [['Straight foot', [29, 'M14-66V0M4-48H25']]],
+  R: [['Long leg', [58, PP + 'M27-32Q38 12 72 5']], ['Closed foot', [56, PP + 'M27-32q20 0 20 20V0']]], Q: [['Long tail', [71, CO + 'M30-6Q52 20 100 9']]], W: [['Wide arms', [92, 'M-12-54Q-10-72 9-70L28 0L46-62L64 0L82-70Q98-73 102-58']], ['Round', [88, 'M6-70V-20q0 20 19 20T44-20V-52M44-20q0 20 19 20T82-20V-70']]], '&': [['Like Et', [58, 'M42-59q-5-12-18-12q-16 0-16 15q0 16 20 17q-23 0-23 19T25 0q17 0 20-17V-50M34-39H54']]], w: [['Round', [70, 'M6-50V-18q0 18 14 18T35-18V-42M35-18q0 18 14 18T64-18V-50']]],
+};
+const ARCH = (a, b) => `M${a}-62Q${(a + b) / 2}-92 ${b}-74V-60`;
+const JOIN = { liga: { ffi: [77, 'M28-73q-14-4-14 14V0M70-71q-30-7-30 14V0M4-48H70V0'], ff: [56, 'M28-73q-14-4-14 14V0M55-73q-15-4-15 14V0M4-48H53'], fi: [48, 'M41-71q-27-7-27 14V0M4-48H41V0'], fl: [48, 'M14 0V-57q0-17 14-17T41-58V0M4-48H27'], tt: [55, 'M14-66V-13q0 13 13 13M39-66V-13q0 13 14 13M4-48H52'], Th: [100, 'M4-70H57M27-70V0M57-74V0M57-28q0-22 18-22T93-28V0'] }, dlig: { st: [73, null, 's', 't', 24, 57], ct: [74, null, 'c', 't', 27, 58] } };
+const KERN = { We: -7, Wa: -7, Wi: -3, Yo: -9, To: -10, Te: -10, Pa: -5, Pe: -5, Ra: -2, 've': -2, 'y.': -8, 'y,': -8, 'r.': -6, 'r,': -6, 'f.': -4 };
+const one = (g, x = 0, s = 1, y = 0, sw = 8, sy = s) => `<path transform="translate(${x} ${y}) scale(${s} ${sy})" stroke-width="${(sw / Math.sqrt(s * sy)).toFixed(1)}" d="${g[1]}"/>`;
+const joined = (k, x) => { const j = JOIN.liga[k] || JOIN.dlig[k]; return j[1] ? one(j, x) : one(G[j[2]], x) + one(G[j[3]], x + G[j[2]][0]) + one([0, ARCH(j[4], j[5])], x, 1, 0, 6); };
+/* turns a word into drawn letters. f holds the features that are on; used collects how often each one changed something */
+function shape(word, f = {}, used = {}) {
+  let x = 0, d = ''; const hit = (k) => { used[k] = (used[k] || 0) + 1; }, put = (g, s = 1, y = 0, sw = 8, sy = s, w) => { d += one(g, x, s, y, sw, sy); x += (w ?? g[0] * s) + 2; }, n = word.length;
+  for (let i = 0; i < n; i++) {
+    const c = word[i], rest = word.slice(i), fr = /^(\d)\/(\d)(?!\d)/.exec(rest);
+    if (fr && !/\d/.test(word[i - 1] || '')) { hit('frac'); if (f.frac) { put(G[fr[1]], .56, -31, 7); x -= 6; put(G['/'], .86, 2, 6.5); x -= 6; put(G[fr[2]], .56, 0, 7); i += 2; continue; } }
+    if (/[a-z]/.test(c)) hit('smcp'); if (f.smcp && /[a-z]/.test(c)) { put(G[c.toUpperCase()], .73, 0, 7.6); x += 1.5; continue; }
+    const j = ['ffi', 'ff', 'fi', 'fl', 'tt', 'Th'].find((k) => rest.startsWith(k)), r = ['st', 'ct'].find((k) => rest.startsWith(k));
+    if (j) { hit('liga'); if (f.liga) { d += joined(j, x); x += JOIN.liga[j][0] + 2; i += j.length - 1; continue; } } if (r) { hit('dlig'); if (f.dlig) { d += joined(r, x); x += JOIN.dlig[r][0] + 2; i++; continue; } }
+    if (/\d/.test(c)) {
+      hit('onum'); hit('tnum'); let g = G[c]; if (c === '0') { hit('zero'); if (f.zero) g = [48, g[1] + 'M16-20L32-50']; } const w = f.tnum ? 49 : g[0], pad = (w - g[0]) / 2; x += pad;
+      if (!f.onum || /[68]/.test(c)) put(g, 1, 0, 8, 1, g[0] + pad); else if (/[012]/.test(c)) put(g, 1, 0, 8, 50 / 70, g[0] + pad); else put(g, 1, 20, 8, 1, g[0] + pad); continue;
+    }
+    const s = { a: 'ss01', g: 'ss02', y: 'ss03', l: 'ss04' }[c], sw = /[RQW&]/.test(c); if (s) hit(s); if (sw) hit('swsh'); const g = (s && f[s]) || (sw && f.swsh) ? ALT[c][0][1] : G[c]; if (!g) { x += 24; continue; }
+    put(g); x += KERN[c + (word[i + 1] || '')] || 0;
+  }
+  return [x, d];
+}
+const drawWord = (word, f, used) => { const [w, d] = shape(word, f, used); return `<svg class="gw" viewBox="0 -86 ${w.toFixed(1)} 114" style="width:${(w / 100).toFixed(3)}em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`; };
+const drawLine = (text, f, used) => text.split(' ').map((w) => drawWord(w, f, used)).join(' ');
+/* pick[i] is the form chosen for letter i: a number for another form, 'join' for a letter that is joined to the next one */
+let text = 'Really good first days & weeks', pick = {}, on = null, cur = 0, past = []; if (ui.state === 'decorated') pick = { 0: 1, 7: 1, 12: 'join', 15: 'join', 23: 1 };
+const JOINS = ['ff', 'fi', 'fl', 'tt', 'Th', 'st', 'ct'];
+const joinAt = (i) => JOINS.find((j) => text.startsWith(j, i));
+const forms = (i) => { const c = text[i], l = [['Usual', null]]; (ALT[c] || []).forEach(([n], k) => l.push([n, k + 1])); if (joinAt(i)) l.push([`Joined ${joinAt(i)}`, 'join']); if (joinAt(i - 1) && pick[i - 1] !== 'join') l.push([`Joined ${joinAt(i - 1)}`, 'back']); return l; };
+const glyph = (i, v = pick[i]) => { const c = text[i], wrap = (w, d) => `<svg class="gw" viewBox="0 -86 ${w} 114" style="width:${w / 100}em" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`; if (v === 'join' || v === 'back') { const j = joinAt(v === 'back' ? i - 1 : i); return wrap((JOIN.liga[j] || JOIN.dlig[j])[0], joined(j, 0)); } const g = v ? ALT[c][v - 1][1] : G[c]; return g ? wrap(g[0], one(g)) : ''; };
+const nameOf = (i) => { const f = forms(i).find((x) => x[1] === (pick[i] ?? null)); return pick[i] === 'join' ? `${joinAt(i)}, joined` : `${text[i]}${f && f[1] ? ', ' + f[0].toLowerCase() : ''}`; };
+function draw(focus) {
+  let i = 0; $('sr').textContent = text; $('hl').innerHTML = text.split(' ').map((w) => { let o = ''; const end = i + w.length; while (i < end) { const n = forms(i).length > 1, j = pick[i] === 'join'; o += `<button class="lt${n || j ? ' has' : ''}${pick[i] ? ' ch' : ''}${on === i ? ' on' : ''}" data-i="${i}" tabindex="${i === cur ? 0 : -1}" aria-label="${esc(nameOf(i))}" ${n || j ? `aria-haspopup="dialog" aria-expanded="${on === i}"` : 'aria-disabled="true"'}>${glyph(i)}</button>`; i += j ? 2 : 1; } i++; return `<span class="wd">${o}</span>`; }).join('');
+  $('undo').disabled = !past.length; $('plain').disabled = !Object.keys(pick).length; if (focus) $('hl').querySelector(`[data-i="${cur}"]`)?.focus({ preventScroll: true });
+}
+const keep = () => past.push(JSON.stringify([text, pick]));
+const undo = () => { if (!past.length) return; ui.hide($('pop')); on = null; [text, pick] = JSON.parse(past.pop()); draw(); ui.say('Undone'); };
+function tiles() {
+  const i = on, v = pick[i] ?? null; $('tiles').setAttribute('aria-label', `Forms of ${nameOf(i)}`); $('tiles').innerHTML = forms(i).map(([n, k]) => `<button role="radio" data-v="${k ?? ''}" aria-checked="${k === v}" tabindex="${k === v ? 0 : -1}">${glyph(i, k)}${esc(n)}</button>`).join('');
+  const c = text[i], same = [...text].map((x, k) => k).filter((k) => text[k] === c && k !== i && pick[k] !== 'join' && pick[k - 1] !== 'join' && (pick[k] ?? null) !== v); $('every').hidden = typeof v === 'string' || !same.length || !ALT[c]; $('every').textContent = `Use for every ${c}`; $('every').onclick = () => { keep(); same.forEach((k) => { if (v) pick[k] = v; else delete pick[k]; }); draw(); tiles(); $('tiles').querySelector('[aria-checked=true]').focus(); ui.say(`Changed ${same.length} more`); };
+}
+function open(i) { if (forms(i).length < 2 && pick[i] !== 'join') return; if (on === i) { ui.hide($('pop')); return; } ui.hide($('pop')); on = cur = i; draw(true); tiles(); ui.show($('pop'), $('hl').querySelector(`[data-i="${i}"]`)); $('tiles').querySelector('[aria-checked=true]').focus(); }
+function choose(v) { keep(); let i = on; if (v === 'back') { i = on = cur = on - 1; v = 'join'; } if (v == null) delete pick[i]; else { pick[i] = v; if (v === 'join') delete pick[i + 1]; } draw(); tiles(); ui.place($('pop'), $('hl').querySelector(`[data-i="${i}"]`)); $('tiles').querySelector('[aria-checked=true]').focus(); }
+$('tiles').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { const v = b.dataset.v; choose(v === '' ? null : /^\d/.test(v) ? +v : v); } });
+$('tiles').addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], l = [...$('tiles').children]; if (d) { e.preventDefault(); l[(l.indexOf(document.activeElement) + d + l.length) % l.length].focus(); } });
+$('pop').addEventListener('toggle', (e) => { if (e.newState === 'closed' && on != null) { on = null; draw(document.activeElement === document.body || $('pop').contains(document.activeElement)); } });
+$('hl').addEventListener('pointerdown', (e) => { const b = e.target.closest('.lt'); if (b) e.preventDefault(); });
+$('hl').addEventListener('click', (e) => { const b = e.target.closest('.lt'); if (b) { cur = +b.dataset.i; open(cur); } });
+$('hl').addEventListener('keydown', (e) => { const l = [...$('hl').querySelectorAll('.lt')], k = l.indexOf(e.target), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = l[Math.min(l.length - 1, Math.max(0, k + d))]; l[k].tabIndex = -1; n.tabIndex = 0; n.focus(); cur = +n.dataset.i; } if (e.key === 'ArrowDown') { e.preventDefault(); open(+e.target.dataset.i); } if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); const n = e.key === 'Home' ? l[0] : l.at(-1); cur = +n.dataset.i; draw(true); } });
+$('plain').onclick = () => { keep(); pick = {}; draw(); ui.toast('All letters are plain again', { action: 'Undo', onAction: undo }); };
+/* new words keep the forms of the letters that did not change, counted from both ends */
+$('words').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') { $('w').value = text; keep(); } else if (JSON.stringify([text, pick]) === past.at(-1)) { past.pop(); $('undo').disabled = !past.length; } });
+$('w').addEventListener('input', () => { const t = $('w').value.replace(/\s+/g, ' ').trimStart() || ' '; let a = 0, b = 0; while (a < Math.min(t.length, text.length) && t[a] === text[a]) a++; while (b < Math.min(t.length, text.length) - a && t[t.length - 1 - b] === text[text.length - 1 - b]) b++; const n = {}; for (const [k, v] of Object.entries(pick)) { if (+k < a) n[k] = v; else if (+k >= text.length - b) n[+k + t.length - text.length] = v; } text = t; pick = n; for (const k in pick) if (pick[k] === 'join' && !joinAt(+k)) delete pick[k]; cur = 0; draw(); });
+$('undo').onclick = undo; document.addEventListener('keydown', (e) => { if (ui.isKey(e, 'mod+z') && e.target.id !== 'w') { e.preventDefault(); undo(); } });
+draw(); if (ui.state === 'open') addEventListener('load', () => open(0));
+</script>
+</body>
+</html>

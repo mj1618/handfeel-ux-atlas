@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Books grouped by series</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ui-page { padding-bottom: 96px; }
+.cover { --k: var(--c1); position: relative; display: block; flex: none; width: var(--w, 56px); aspect-ratio: 2 / 3; overflow: hidden; container-type: inline-size; border-radius: 2px var(--r-sm) var(--r-sm) 2px; text-align: left; }
+.cover.tint { background: color-mix(in oklab, var(--k) 22%, var(--surface)); color: var(--text); --ink: var(--k); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--k) 35%, var(--surface)); }
+.cover.deep { background: color-mix(in oklab, var(--k) 55%, var(--strong)); color: var(--on-strong); --ink: color-mix(in oklab, var(--k) 55%, var(--on-strong)); }
+.cover svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink); }
+.cover b { position: relative; display: block; padding: 11cqw 9cqw 0; font-size: max(11px, 11.5cqw); line-height: 1.18; font-weight: 600; overflow-wrap: break-word; }
+.stars { position: relative; display: inline-block; flex: none; width: calc(var(--s, 16px) * 5); height: var(--s, 16px); vertical-align: -3px; }
+.stars svg { position: absolute; inset: 0 auto 0 0; height: 100%; width: calc(var(--s, 16px) * 5); fill: var(--border); } .stars i { position: absolute; inset: 0 auto 0 0; overflow: hidden; } .stars i svg { fill: var(--text); }
+.rate { position: relative; display: inline-flex; --s: 32px; border-radius: var(--r-sm); } .rate:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
+.rate input { position: absolute; top: -6px; left: -8px; width: 160px; height: 44px; margin: 0; opacity: 0; cursor: pointer; appearance: none; } .rate input::-webkit-slider-thumb { appearance: none; width: 1px; height: 44px; } .rate input::-moz-range-thumb { width: 1px; height: 44px; border: 0; }
+.ser { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: var(--sp-4) var(--sp-8); align-items: center; padding: var(--sp-6) 0; } .ser + .ser { border-top: 1px solid var(--line); }
+.ser h2 { margin: 0; font-size: var(--fs-13); line-height: var(--lh-13); font-weight: 400; color: var(--text-muted); } .ser h3 { margin: 4px 0 0; font-size: var(--fs-20); line-height: var(--lh-20); } .ser p { margin: 4px 0 var(--sp-3); }
+.row { display: flex; align-items: flex-end; gap: var(--sp-4); margin: 0; padding: 6px; list-style: none; overflow-x: auto; scrollbar-width: thin; } .row li { flex: none; width: 92px; } .row li.is-next { width: 124px; }
+.vol { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; outline-offset: 3px; } .is-next .cover { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+.gap { display: grid; align-content: space-between; aspect-ratio: 2 / 3; padding: 10px; border: 1.5px dashed var(--line-field); border-radius: var(--r-sm); color: var(--text-muted); font-size: 12px; line-height: 15px; overflow-wrap: anywhere; } .is-next .gap { border-color: var(--accent); }
+.st { display: flex; align-items: center; gap: 4px; min-height: 24px; margin-top: 6px; white-space: nowrap; } .st svg { flex: none; }
+@media (max-width: 640px) { .ser { grid-template-columns: minmax(0, 1fr); } .row { margin-inline: calc(-1 * var(--sp-4)); padding-inline: var(--sp-4); } .ser .ui-btn--lg, .ser .main { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>My series</h1></div><div class="ui-pagehead__actions"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="done"><span>Show finished</span></label></div></header>
+  <div id="out"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = t => ui.escape(String(t));
+/* Covers are drawn: a colour, a light or deep ground, and one of ten motifs. */
+const MOTIF = [
+  '<circle cx="68" cy="84" r="13"/><path d="M0 122c20-14 34 2 52-8s34-14 48-2v38H0Z" opacity=".75"/><path d="M0 136c26-10 44 6 100-6v20H0Z"/>',
+  '<path d="M50 150a44 44 0 0 1 0-88 44 44 0 0 1 0 88Zm0-12a32 32 0 1 0 0-64 32 32 0 0 0 0 64Zm0-14a18 18 0 1 1 0-36 18 18 0 0 1 0 36Z" fill-rule="evenodd"/>',
+  '<path d="M8 150V96h22v54Zm26 0V78h26v72Zm30 0v-42h28v42Z"/><path d="M41 88h5v8h-5Zm9 0h5v8h-5Zm-9 16h5v8h-5Zm9 0h5v8h-5Z" fill="var(--g)"/>',
+  '<path d="M0 88q12-10 25 0t25 0 25 0 25 0v8q-12 10-25 0t-25 0-25 0-25 0Zm0 22q12-10 25 0t25 0 25 0 25 0v8q-12 10-25 0t-25 0-25 0-25 0Zm0 22q12-10 25 0t25 0 25 0 25 0v18H0Z"/>',
+  '<path d="M50 144C14 130 16 88 50 66c34 22 36 64 0 78Z"/><path d="M50 80v64M50 104l14-10M50 104l-14-10M50 122l16-11M50 122l-16-11" stroke="var(--g)" stroke-width="2.5" fill="none"/>',
+  '<path d="M46 74h8l34 76H66L50 96 34 150H12Z"/><path d="M36 112h28v4H36Zm-6 16h40v5H30Z" fill="var(--g)"/>',
+  '<path d="M22 72h56v64H22Z"/><path d="M27 77h21v25H27Zm25 0h21v25H52Zm-25 29h21v25H27Zm25 0h21v25H52Z" fill="var(--g)"/><path d="M16 136h68v6H16Z"/>',
+  '<circle cx="24" cy="82" r="3"/><circle cx="60" cy="74" r="4"/><circle cx="82" cy="96" r="3"/><circle cx="38" cy="106" r="5"/><circle cx="66" cy="118" r="3"/><circle cx="20" cy="130" r="3"/><circle cx="84" cy="134" r="5"/><path d="m24 82 36-8 22 22-16 22-28-12Z" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  '<path d="M50 68v50L24 118ZM54 78l22 40H54Z"/><path d="M14 124h72l-12 16H26Z"/>',
+  '<path d="M0 72 100 104v16L0 88Zm0 28 100 32v16L0 116Z"/><circle cx="76" cy="78" r="9"/>'];
+const cover = (b, w = '56px', title = false) => `<span class="cover ${b.d ? 'deep' : 'tint'}" style="--w:${w};--k:var(--c${b.k})" aria-hidden="true"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMax slice" fill="currentColor" style="--g:${b.d ? 'color-mix(in oklab, var(--k) 55%, var(--strong))' : 'color-mix(in oklab, var(--k) 22%, var(--surface))'}">${MOTIF[b.m]}</svg>${title ? `<b>${esc(b.t)}</b>` : ''}</span>`;
+/* Stars: shown in halves, given with a slider that lies over them, so keys and touch work. */
+const FIVE = `<svg viewBox="0 0 100 20" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<path transform="translate(${i * 20})" d="m10 1.8 2.5 5.3 5.8.8-4.2 4 1 5.8-5.1-2.8-5.1 2.8 1-5.8-4.2-4 5.8-.8Z"/>`).join('')}</svg>`;
+const starWords = r => r ? `${r} of 5 stars` : 'No rating';
+const stars = r => `<span class="stars" role="img" aria-label="${starWords(r)}">${FIVE}<i style="width:${r * 20}%">${FIVE}</i></span>`;
+const rate = (r, id, label = 'Your rating') => `<span class="ui-row"><span class="rate">${stars(r)}<input type="range" id="${id}" min="0" max="10" value="${r * 2}" aria-label="${label}" aria-valuetext="${starWords(r)}"></span><span class="ui-small ui-muted ui-num" data-says>${r || ''}</span></span>`;
+document.addEventListener('input', e => { const box = e.target.closest?.('.rate'); if (!box) return; const r = e.target.value / 2; $('.stars i', box).style.width = r * 20 + '%'; e.target.setAttribute('aria-valuetext', starWords(r)); box.nextElementSibling.textContent = r || ''; });
+const DAY = 864e5, dayText = iso => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; }, TODAY = ui.date.iso(ui.date.today());
+/* The combobox empties what was typed but not picked. A title typed by hand is kept instead. */
+const keepTyped = input => { let t = ''; input.addEventListener('input', () => { t = input.value; }); input.addEventListener('blur', () => setTimeout(() => { const box = input.closest('[data-ui-combo]'); if (!box.uiValue && t.trim() && !input.value) input.value = t; })); return () => { t = ''; }; };
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const v = (id, t, k, d, m, s, out) => ({ id, t, k, d, m, s, out });
+const SERIES = [
+  { n: 'Saltmarsh Mysteries', a: 'Nora Haddow', b: [v('ferry', 'The Ferry Keeper', 1, 0, 8, 'read'), v('low', 'Low Water', 1, 1, 3, 'read'), v('orchard', 'The Drowned Orchard', 1, 1, 4, 'now'), v('tide', 'Winter Tide', 1, 0, 0, 'none'), v('cross', 'The Last Crossing', 1, 1, 7, 'none', '2027-02-09')] },
+  { n: 'Kestrel Station', a: 'Tomas Lindqvist', b: [v('station', 'Kestrel Station', 3, 0, 1, 'read'), v('orbit', 'The Long Orbit', 3, 1, 0, 'read'), v('relay', 'Cold Relay', 3, 1, 7, 'have')] },
+  { n: 'The Orchard Street Diaries', a: 'June Abernathy', b: [v('o1', 'Upstairs, Downhill', 5, 0, 2, 'read'), v('o2', 'The Piano Year', 5, 1, 9, 'none'), v('o3', 'What We Told the Landlord', 5, 0, 6, 'have'), v('o4', 'Leaving Orchard Street', 5, 1, 5, 'none')] },
+  { n: 'Inspector Vale', a: 'Edith Marlowe', b: [v('street', 'A Quiet Street', 2, 1, 2, 'read'), v('key', 'The Second Key', 2, 0, 9, 'read'), v('reply', 'No Reply', 2, 1, 5, 'read')] }
+];
+const SAY = { none: 'Not on my shelf', wish: 'On my wish list', have: 'On my shelf', now: 'Reading', read: 'Read' };
+let list, vol; const later = b => b.out && b.out > TODAY, next = s => s.b.find(b => b.s !== 'read');
+const find = id => list.flatMap(s => s.b).find(b => b.id === id);
+const lead = s => { const n = next(s); return !n ? 9 : later(n) ? 5 : { now: 0, have: 1, wish: 2, none: 2 }[n.s]; };
+function ser(s) {
+  const n = next(s), i = s.b.indexOf(n) + 1, read = s.b.filter(b => b.s === 'read').length;
+  const line = !n ? 'All read' : later(n) ? `Out on ${dayText(n.out)}` : { now: `Reading book ${i}`, have: `Book ${i} is on your shelf`, wish: `Book ${i} is on your wish list`, none: `You do not have book ${i} yet` }[n.s];
+  const btn = !n ? '' : later(n) ? (n.s === 'wish' ? '' : 'wish') : { now: 'read', have: 'now', wish: 'have', none: 'wish' }[n.s], word = { read: 'I finished it', now: 'Start reading', have: 'I have it now', wish: 'Put on wish list' }[btn];
+  return `<section class="ser" data-ser="${esc(s.n)}"><div><h2>${esc(s.n)}, ${read} of ${s.b.length} read</h2><h3>${n ? esc(n.t) : 'Finished'}</h3><p class="ui-muted">${line}</p>${btn ? `<button class="ui-btn main ${btn === 'read' || btn === 'now' ? 'ui-btn--soft' : ''}" data-id="${n.id}" data-to="${btn}" aria-label="${word}: ${esc(n.t)}">${word}</button>` : ''}</div>
+    <ol class="row" tabindex="-1">${s.b.map((b, j) => `<li class="${b === n ? 'is-next' : ''}"><button class="vol" data-vol="${b.id}" aria-label="Book ${j + 1}, ${esc(b.t)}, ${later(b) ? 'out on ' + dayText(b.out) : SAY[b.s]}. Change">${b.s === 'none' || b.s === 'wish' ? `<span class="gap"><span>${esc(b.t)}</span></span>` : cover(b, '100%', true)}<span class="st ui-small ${b.s === 'read' ? '' : 'ui-muted'}">${j + 1} ${b.s === 'read' ? ui.icon('check', 'sm') : b.s === 'now' ? 'Reading' : later(b) ? 'Out ' + dayText(b.out).split(' ').slice(0, 2).join(' ') : b.s === 'wish' ? 'Wish list' : b.s === 'none' ? 'Missing' : ''}</span></button></li>`).join('')}</ol></section>`;
+}
+let order = [];
+function draw(resort = true) {
+  if (resort) order = [...list].sort((a, b) => lead(a) - lead(b)); const l = order.filter(s => $('#done').checked || next(s) || s.keep);
+  $('#out').innerHTML = l.length ? l.map(ser).join('') : '<div class="ui-empty"><i data-ui-art="shelf"></i><h3>No series on the go</h3><p>As soon as you own one book of a series, the whole series stands here in order.</p></div>';
+  $$('.row').forEach(r => { const n = $('.is-next', r); if (n && r.scrollWidth > r.clientWidth) r.scrollLeft = Math.max(0, n.offsetLeft - r.offsetLeft - 70); });
+}
+/* The series stays where it is after a press; only the marked book moves on. */
+function set(id, to) { const b = find(id), s = list.find(x => x.b.includes(b)), was = b.s; b.s = to; s.keep = true; draw(false); const box = $(`[data-ser="${CSS.escape(s.n)}"]`); ui.settle(box); ($('.main', box) || $(`[data-vol="${id}"]`))?.focus({ preventScroll: true }); ui.toast(`${b.t}: ${SAY[to].toLowerCase()}`, { action: 'Undo', onAction() { b.s = was; draw(false); } }); }
+document.addEventListener('click', e => {
+  const m = e.target.closest('.main'), o = e.target.closest('[data-vol]'), i = e.target.closest('[data-set]');
+  if (m) set(m.dataset.id, m.dataset.to);
+  if (o) { const b = find(vol = o.dataset.vol), can = later(b) ? ['none', 'wish'] : Object.keys(SAY); $('#menu').innerHTML = `<div class="ui-menu__label">${esc(b.t)}</div>` + can.map(s => `<button class="ui-menu__item" role="menuitemradio" aria-checked="${b.s === s}" data-set="${s}"><i data-ui-icon="check"></i><span>${SAY[s]}</span></button>`).join(''); ui.show($('#menu'), o); }
+  if (i) { ui.hide($('#menu')); if (find(vol).s !== i.dataset.set) set(vol, i.dataset.set); }
+});
+$('#done').onchange = () => { list.forEach(s => { s.keep = false; }); draw(); };
+document.addEventListener('ui:state', () => { const s = ui.state; list = s === 'empty' ? [] : structuredClone(SERIES); $('#done').checked = s === 'with-finished'; draw(); if (s === 'just-finished') { find('orchard').s = 'read'; list[0].keep = true; draw(false); } });
+</script>
+</body>
+</html>

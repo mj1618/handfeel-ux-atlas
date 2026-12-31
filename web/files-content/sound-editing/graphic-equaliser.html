@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphic equaliser</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; border-bottom: 1px solid var(--line); }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 12px 16px; border-top: 1px solid var(--line); min-width: 0; }
+  .ed__foot > p { flex: 1 1 260px; margin: 0; min-width: 0; }
+  .slide { display: flex; align-items: center; gap: 12px; min-width: 0; font-size: var(--fs-14); }
+  .slide input { flex: 1; min-width: 0; width: 180px; min-height: 24px; accent-color: var(--primary); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } }
+  @media (max-width: 639px) { .slide input { min-height: 44px; } }
+  .ed { max-width: 860px; } .desk { padding: 24px 24px 12px; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 8px; }
+  .scale { position: relative; height: 260px; margin-top: 28px; font-size: var(--fs-12); color: var(--text-muted); font-variant-numeric: tabular-nums; } .scale span { position: absolute; right: 0; transform: translateY(-50%); white-space: nowrap; }
+  .bands { position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .band { position: relative; display: grid; justify-items: center; min-width: 0; border-radius: var(--r-md); outline-offset: -2px; cursor: ns-resize; } .band:focus-visible { outline: 3px solid var(--accent); } .band output { height: 28px; line-height: 20px; font-size: var(--fs-14); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .band output.is-zero { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .rail { position: relative; width: 100%; height: 260px; } .rail::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .rail::after { content: ''; position: absolute; inset: 50% 0 auto; height: 1px; background: var(--line-press); }
+  .meter { position: absolute; left: 50%; bottom: 0; width: 24px; margin-left: -12px; height: 100%; transform-origin: bottom; transform: scaleY(0); background: var(--wash-3); border-radius: 3px; }
+  .fill { position: absolute; left: 50%; width: 6px; margin-left: -3px; background: var(--primary); z-index: 1; } .knob { position: absolute; left: 50%; width: 30px; height: 18px; margin: -9px 0 0 -15px; border-radius: 6px; background: var(--surface); border: 2px solid var(--primary); box-shadow: var(--shadow); z-index: 2; } .band:hover .knob { background: var(--wash-accent); }
+  .band b { margin-top: 8px; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); font-variant-numeric: tabular-nums; } .is-off .fill, .is-off .knob { border-color: var(--line-press); } .is-off .fill { background: var(--line-press); }
+  .legend { grid-column: 2; display: flex; justify-content: space-between; font-size: var(--fs-13); color: var(--text-muted); padding: 0 8px 4px; } .ed__foot > p { color: var(--text-muted); }
+  @media (max-width: 639px) { .desk { grid-template-columns: minmax(0, 1fr); padding: 16px 8px 8px; } .scale { display: none; } .legend { grid-column: 1; } .band output { font-size: var(--fs-13); } .band b { font-size: var(--fs-12); } .knob { width: 28px; margin-left: -14px; height: 22px; margin-top: -11px; } .ed__top { flex-wrap: wrap; } .ed__top h1 { flex: 1 1 60%; } .ed__top #sounds-b { flex: 1; justify-content: space-between; } .ed__foot > p { flex-basis: 100%; min-height: 20px; } }
+</style>
+</head>
+<body>
+<main class="ed" id="ed">
+  <header class="ed__top"><h1 class="ui-truncate">Equaliser</h1><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="on" checked><span>On</span></label>
+    <button class="ui-btn" id="sounds-b" type="button" data-ui-menu="sounds" data-ui-align="end"><span id="name"></span><i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn ui-btn--ghost" id="flat" type="button">Reset</button></header>
+  <div class="desk"><div class="scale" aria-hidden="true"><span style="top:0">+12</span><span style="top:50%">0 dB</span><span style="top:100%">−12</span></div><div class="bands" id="bands" role="group" aria-label="Ten ranges of tone"></div><div class="legend" aria-hidden="true"><span>Bass</span><span>Voice</span><span>Treble</span></div></div>
+  <footer class="ed__foot" data-ui-foot><button class="ui-btn" id="play" type="button"></button><p class="ui-small" id="note" role="status"></p></footer>
+  <div class="ui-menu ui-menu--sheet" id="sounds" popover></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* Undo and redo over whole states. keep() is called before a change. */
+const past = [], ahead = [];
+function history(get, set) {
+  const paint = () => { if ($('#undo')) $('#undo').disabled = !past.length; if ($('#redo')) $('#redo').disabled = !ahead.length; };
+  const go = (a, b) => { if (!a.length) return; b.push(get()); set(a.pop()); paint(); };
+  if ($('#undo')) $('#undo').onclick = () => go(past, ahead);
+  if ($('#redo')) $('#redo').onclick = () => go(ahead, past);
+  paint();
+  return { keep() { past.push(get()); if (past.length > 40) past.shift(); ahead.length = 0; paint(); }, back: () => go(past, ahead) };
+}
+/* A made-up recording: a phone greeting with a noise at the start, a slip of the tongue and a click at the end. The voice is built from tones, so nothing is loaded. */
+const RATE = 44100, SAID = [[1.6, 2.7, 'Thanks for calling Harbour Supplies.'], [5.1, 3.5, 'We are open Monday to Friday, eight to five.'], [9.3, 2.6, 'Um, sorry, that is wrong. Once more.'], [12.9, 3.7, 'We are open Monday to Saturday, eight to five.'], [17.5, 3.8, 'Press 1 for orders, or stay on the line.']];
+const rand = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const VOWEL = { a: [730, 1090, 2440], e: [530, 1840, 2480], i: [340, 2150, 2900], o: [540, 900, 2400], u: [330, 880, 2240], y: [340, 2100, 2800] };
+function speak(out, t0, len, text, seed = 3) {
+  const rnd = rand(seed), syl = (text.toLowerCase().replace('1', 'wun').match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy ]*(?= |$))?/g) || ['a']), one = len / syl.length; let ph = 0;
+  const y = [[0, 0], [0, 0], [0, 0]]; let hp = 0;
+  syl.forEach((s, n) => {
+    const v = VOWEL[(s.match(/[aeiouy]/) || ['a'])[0]], hiss = /^[ ,.]*(s|f|th|h|c|ch)/.test(s) ? .28 : .07, stop = /[,.]/.test(s) ? .3 : 0, loud = .75 + rnd() * .4, from = Math.floor((t0 + n * one) * RATE), size = Math.floor(one * RATE);
+    const r = v.map((f, i) => { const bw = [80, 110, 170][i], R = Math.exp(-Math.PI * bw / RATE); return [2 * R * Math.cos(2 * Math.PI * f / RATE), -R * R, (1 - R) * [1, .6, .4][i]]; });
+    for (let i = 0; i < size && from + i < out.length; i++) {
+      const p = i / size, f0 = 122 * (1.14 - .26 * (n + p) / syl.length + .05 * Math.sin(p * 3.1 + n)); ph = (ph + f0 / RATE) % 1;
+      const body = p < stop ? 0 : Math.sin(Math.PI * clamp((p - Math.max(stop, hiss * .6)) / (1 - Math.max(stop, hiss * .6)), 0, 1)) ** .55, src = (ph < .55 ? Math.sin(Math.PI * ph / .55) ** 2 - .3 : -.3) * body, noise = (rnd() - .5); let sum = 0;
+      r.forEach((c, k) => { const q = y[k], z = src * c[2] * 9 + c[0] * q[0] + c[1] * q[1]; q[1] = q[0]; q[0] = z; sum += z; });
+      const air = noise - hp; hp = noise; out[from + i] += loud * (sum * .3 + (p > stop && p < stop + hiss ? air * .16 * Math.sin(Math.PI * (p - stop) / hiss) : 0));
+    }
+  });
+}
+function level(d, top = .82) { let m = 0; for (let i = 0; i < d.length; i++) m = Math.max(m, Math.abs(d[i])); for (let i = 0; i < d.length; i++) d[i] *= top / m; return d; }
+/* Even out loud and quiet syllables, as a phone does */
+function squash(d) { level(d, 2.6); for (let i = 0; i < d.length; i++) d[i] = Math.tanh(d[i]); return level(d); }
+function recording({ hum = .003, hiss = .004, said = SAID, secs = 24, knocks = true } = {}) {
+  const d = new Float32Array(Math.floor(secs * RATE)), rnd = rand(9); said.forEach(([t, l, s], i) => speak(d, t, l, s, i + 3)); squash(d);
+  for (let i = 0; i < d.length; i++) d[i] += hum * (Math.sin(i / RATE * 628) + .8 * Math.sin(i / RATE * 314)) + (rnd() - .5) * 2 * hiss;
+  if (knocks) [[.45, .5], [.72, .28], [22.7, .42], [22.86, .3]].forEach(([t, v]) => { for (let i = 0; i < 5000; i++) d[Math.floor(t * RATE) + i] += v * Math.exp(-i / 700) * (Math.sin(i * .021) * .7 + (rnd() - .5) * .7); });
+  return d;
+}
+const clock = (t, dec = 1) => { const n = 10 ** dec, v = Math.round(Math.max(0, t) * n) / n, m = Math.floor(v / 60); return `${m}:${(v - m * 60).toFixed(dec).padStart(dec ? 3 + dec : 2, '0')}`; };
+const long = (t) => `${(Math.round(t * 10) / 10).toFixed(1)} s`;
+/* Bars from the real samples. tone(t) gives the colour, gain(t) the loudness at that moment. */
+function wave(canvas, d, a, b, { tone = () => css('--text'), gain, scale = 1 } = {}) {
+  const w = canvas.clientWidth, h = canvas.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || !h) return; if (canvas.width !== Math.round(w * r) || canvas.height !== Math.round(h * r)) { canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); }
+  const g = canvas.getContext('2d'), n = Math.floor(w / 3), per = (b - a) * RATE / n; g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+  for (let i = 0; i < n; i++) { const s = Math.floor(a * RATE + i * per), e = Math.min(d.length, Math.floor(s + per) + 1), step = Math.max(1, Math.floor(per / 220)); if (s >= d.length || s < 0) continue; let m = 0; for (let k = s; k < e; k += step) { const v = Math.abs(d[k]); if (v > m) m = v; } const t = a + (i + .5) * (b - a) / n, z = Math.min(1, m * scale * (gain ? gain(t) : 1)), y = Math.max(1.5, z * h * .96); g.fillStyle = tone(t); g.fillRect(i * 3 + .5, (h - y) / 2, 2, y); }
+}
+/* One player. The hand on the screen follows the clock, so it moves even where a browser plays no sound. */
+const player = {
+  on: false, ctx: null, chain: null, node: null, t0: 0, from: 0, to: 0, loop: false,
+  open() { try { this.ctx ||= new AudioContext(); if (this.ctx.state === 'suspended') this.ctx.resume(); } catch { this.ctx = null; } return this.ctx; },
+  play(d, from, to, { loop = false, tick, end } = {}) {
+    this.stop(true); const c = this.open(); Object.assign(this, { on: true, from, to, loop, tick, end, t0: performance.now() });
+    if (c) { const a = Math.floor(from * RATE), n = Math.max(1, Math.floor(to * RATE) - a), buf = c.createBuffer(1, n, RATE); buf.copyToChannel(d.subarray(a, a + n), 0); this.node = c.createBufferSource(); this.node.buffer = buf; this.node.loop = loop; this.node.connect(this.chain ? this.chain(c) : c.destination); this.node.start(); }
+    const step = () => { if (!this.on) return; if (this.now() >= this.to && !this.loop) return this.stop(); this.tick?.(this.now()); this.raf = requestAnimationFrame(step); }; this.raf = requestAnimationFrame(step);
+  },
+  now() { const p = (performance.now() - this.t0) / 1000, l = this.to - this.from; return this.from + (this.loop ? p % l : p); },
+  stop(quiet) { if (!this.on) return; const t = Math.min(this.now(), this.to); this.on = false; cancelAnimationFrame(this.raf); try { this.node?.stop(); } catch { /* not started */ } this.node = null; if (!quiet) this.end?.(t); },
+};
+const playLook = (b, on, word = 'Play') => { b.innerHTML = `${ui.icon(on ? 'pause' : 'play')}<span>${on ? 'Pause' : word}</span>`; };
+const typing = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range' || e.target.closest?.('dialog, [popover]');
+const redraw = (fn, el) => { new ResizeObserver(fn).observe(el); window.hf?.on?.('theme', () => setTimeout(fn, 30)); };
+/* Filters for the sums on the screen and for the sound: the same five kinds, worked out the same way */
+const DB = 12, BANDS = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000], hz = (f) => f >= 1000 ? `${+(f / 1000).toFixed(f % 1000 && f < 10000 ? 1 : 0)}k` : `${Math.round(f)}`, dbText = (g) => `${g > 0 ? '+' : g < 0 ? '−' : ''}${Math.abs(Math.round(g * 10) / 10)}`;
+function coef({ kind = 'peaking', f, g = 0, q = 1.1 }) {
+  const A = 10 ** (g / 40), w = 2 * Math.PI * Math.min(f, RATE * .49) / RATE, c = Math.cos(w), s = Math.sin(w), al = s / (2 * q), sh = s * Math.SQRT1_2, k = 2 * Math.sqrt(A) * sh;
+  return { peaking: [1 + al * A, -2 * c, 1 - al * A, 1 + al / A, -2 * c, 1 - al / A], highpass: [(1 + c) / 2, -1 - c, (1 + c) / 2, 1 + al, -2 * c, 1 - al], lowpass: [(1 - c) / 2, 1 - c, (1 - c) / 2, 1 + al, -2 * c, 1 - al],
+    lowshelf: [A * (A + 1 - (A - 1) * c + k), 2 * A * (A - 1 - (A + 1) * c), A * (A + 1 - (A - 1) * c - k), A + 1 + (A - 1) * c + k, -2 * (A - 1 + (A + 1) * c), A + 1 + (A - 1) * c - k], highshelf: [A * (A + 1 + (A - 1) * c + k), -2 * A * (A - 1 + (A + 1) * c), A * (A + 1 + (A - 1) * c - k), A + 1 - (A - 1) * c + k, 2 * (A - 1 - (A + 1) * c), A + 1 - (A - 1) * c - k] }[kind];
+}
+const answer = (list, f) => list.reduce((sum, p) => { const [b0, b1, b2, a0, a1, a2] = coef(p), w = 2 * Math.PI * f / RATE, c1 = Math.cos(w), c2 = Math.cos(2 * w), s1 = Math.sin(w), s2 = Math.sin(2 * w), n = (b0 + b1 * c1 + b2 * c2) ** 2 + (b1 * s1 + b2 * s2) ** 2, m = (a0 + a1 * c1 + a2 * c2) ** 2 + (a1 * s1 + a2 * s2) ** 2; return sum + 10 * Math.log10(Math.max(1e-9, n / m)); }, 0);
+const FREQ = Array.from({ length: 121 }, (_, i) => 20 * 1000 ** (i / 120));
+/* What is made louder could distort, so everything comes down by the highest point */
+const spare = (list) => Math.max(0, ...FREQ.map((f) => answer(list, f)));
+const SOUND = recording({ said: [[.3, 2.7, SAID[0][2]], [3.6, 3.5, SAID[3][2]], [7.6, 3.7, SAID[4][2]]], secs: 11.8, hum: .035, hiss: .012, knocks: false });
+/* Playing goes through real filters that glide to new values, so a change is heard at once */
+const eq = { list: [], on: true, nodes: [], out: null, look: null,
+  chain(c) { eq.out = c.createGain(); eq.look = c.createAnalyser(); eq.look.fftSize = 4096; eq.look.smoothingTimeConstant = .75; eq.nodes = []; eq.start = c.createGain(); eq.out.connect(eq.look); eq.look.connect(c.destination); eq.wire(c); return eq.start; },
+  wire(c) { eq.start.disconnect(); eq.nodes.forEach((n) => n.disconnect()); eq.nodes = eq.list.map((p) => { const n = c.createBiquadFilter(); n.type = p.kind || 'peaking'; return n; }); [eq.start, ...eq.nodes, eq.out].reduce((a, b) => { a.connect(b); return b; }); eq.tune(true); },
+  tune(now) { const c = player.ctx; if (!eq.out || !c) return; if (eq.nodes.length !== eq.list.length || eq.list.some((p, i) => eq.nodes[i].type !== (p.kind || 'peaking'))) return eq.wire(c); const to = (a, v) => now ? a.setValueAtTime(v, c.currentTime) : a.setTargetAtTime(v, c.currentTime, .03); eq.list.forEach((p, i) => { const cut = /pass/.test(p.kind || ''); to(eq.nodes[i].frequency, eq.on || !cut ? p.f : p.kind === 'highpass' ? 10 : 21000); to(eq.nodes[i].Q, cut ? 20 * Math.log10(p.q || .7) : p.q || 1.1); to(eq.nodes[i].gain, eq.on ? p.g || 0 : 0); }); to(eq.out.gain, eq.on ? 10 ** (-spare(eq.list) / 20) : 1); },
+};
+const toggleSound = (draw, tick) => { if (player.on) { player.stop(); return; } player.chain = eq.chain; player.play(SOUND, 0, SOUND.length / RATE, { loop: true, tick, end: () => draw() }); draw(); };
+/* Ready sounds, one number for every slider */
+const READY = [['flat', 'Flat', 'As recorded', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]], ['voice', 'Clear voice', 'Words are easier to follow', [-9, -7, -4, -2, 0, 1, 3, 4, 2, 0]], ['rumble', 'Less rumble', 'Takes out hum, wind and traffic', [-12, -11, -7, -2, 0, 0, 0, 0, 0, 0]], ['hiss', 'Less hiss', 'Softens noise and sharp S sounds', [0, 0, 0, 0, 0, 0, -1, -4, -8, -10]], ['warm', 'Warm', 'Fuller and softer', [0, 2, 4, 3, 1, 0, -1, -2, -3, -3]], ['bass', 'More bass', 'Deep tones louder', [6, 6, 5, 2, 0, 0, 0, 0, 0, 0]], ['treble', 'More treble', 'High tones louder', [0, 0, 0, 0, 0, 1, 2, 4, 6, 6]], ['phone', 'Phone line', 'How callers hear it', [-12, -12, -12, -6, 0, 3, 4, 1, -12, -12]]];
+const bandList = (v) => v.map((g, i) => ({ f: BANDS[i], g, q: 1.1 }));
+let v = [...READY[1][3]], name = 'Clear voice', mine = []; const box = $('#bands'), H = 260;
+box.innerHTML = BANDS.map((f, i) => `<div class="band" tabindex="0" role="slider" data-i="${i}" aria-label="${f >= 1000 ? `${f / 1000} kilohertz` : `${f} hertz`}" aria-orientation="vertical" aria-valuemin="-12" aria-valuemax="12"><output aria-hidden="true"></output><span class="rail"><i class="meter"></i><i class="fill"></i><i class="knob"></i></span><b aria-hidden="true">${hz(f)}</b></div>`).join('');
+const cols = $$('.band');
+function draw() {
+  cols.forEach((c, i) => { const g = v[i], y = (DB - g) / 24 * 100; $('.knob', c).style.top = `${y}%`; Object.assign($('.fill', c).style, { top: `${Math.min(y, 50)}%`, height: `${Math.abs(y - 50)}%` }); const o = $('output', c); o.textContent = dbText(g); o.classList.toggle('is-zero', !g); c.setAttribute('aria-valuenow', g); c.setAttribute('aria-valuetext', `${dbText(g)} decibels`); });
+  $('#ed').classList.toggle('is-off', !eq.on); $('#on').checked = eq.on; $('#name').textContent = name; $('#flat').disabled = v.every((g) => !g); eq.list = bandList(v); eq.tune(); playLook($('#play'), player.on);
+  const s = spare(eq.list), t = !eq.on ? 'Off. You hear the recording as it is.' : s > .9 ? `Everything is ${Math.round(s)} dB quieter, so nothing distorts.` : ''; if ($('#note').textContent !== t) $('#note').textContent = t; if (!player.on) meters(null);
+}
+function menu() { $('#sounds').innerHTML = [...READY, ...mine].map(([, n]) => `<button class="ui-menu__item" role="menuitemradio" type="button" data-n="${ui.escape(n)}" aria-checked="${n === name}"><i data-ui-icon="check"></i><span>${ui.escape(n)}</span></button>`).join('') + (name === 'My own' ? '<div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" data-save><i data-ui-icon="plus"></i><span>Save these settings</span></button>' : ''); ui.enhance?.($('#sounds')); }
+/* A slider that was moved belongs to nobody's ready sound any more, unless the numbers match one */
+function set(list, n) { v = list; name = n || [...READY, ...mine].find((r) => r[3].every((g, i) => g === v[i]))?.[1] || 'My own'; if (!eq.on) eq.on = true; draw(); menu(); }
+const put = (i, g) => { const x = [...v]; x[i] = clamp(Math.round(g), -DB, DB); set(x); };
+let id = null, own = -1, last = null; const at = (e) => { const r = box.getBoundingClientRect(), k = $('.rail').getBoundingClientRect(); return [clamp(Math.floor((e.clientX - r.left) / r.width * 10), 0, 9), DB - (e.clientY - k.top) / H * 24]; };
+/* On a knob: only this slider. Beside a knob: draw across the sliders in one stroke. */
+box.addEventListener('pointerdown', (e) => { if (e.button || id !== null) return; const [i, g] = at(e); id = e.pointerId; box.setPointerCapture(id); own = Math.abs(g - v[i]) < 1.6 ? i : -1; last = [i, g]; cols[i].focus({ preventScroll: true }); if (own < 0) put(i, g); });
+box.addEventListener('pointermove', (e) => { if (e.pointerId !== id) return; const [i, g] = at(e); if (own >= 0) return put(own, g); const x = [...v], [j, h] = last, n = Math.max(1, Math.abs(i - j)); for (let k = 0; k <= n; k++) { const c = Math.round(mix(j, i, k / n)); if (k || n === 1) x[c] = clamp(Math.round(mix(h, g, k / n)), -DB, DB); } last = [i, g]; set(x); });
+['pointerup', 'pointercancel'].forEach((n) => box.addEventListener(n, (e) => { if (e.pointerId === id) id = null; })); box.addEventListener('dblclick', (e) => put(at(e)[0], 0));
+box.addEventListener('keydown', (e) => { const i = +e.target.dataset.i, s = { ArrowUp: 1, ArrowDown: -1, PageUp: 3, PageDown: -3 }[e.key]; if (e.metaKey || e.ctrlKey) return; if (s) { e.preventDefault(); put(i, v[i] + s); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); put(i, e.key === 'Home' ? -DB : DB); } else if (e.key === '0' || e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); put(i, 0); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); cols[clamp(i + (e.key === 'ArrowLeft' ? -1 : 1), 0, 9)].focus(); } });
+/* Grey bars behind the sliders: how loud each range is right now, after the change */
+let bins = null; function meters() { const a = eq.look; if (!player.on || !a) return $$('.meter').forEach((m) => { m.style.transform = 'scaleY(0)'; }); bins ||= new Float32Array(a.frequencyBinCount); a.getFloatFrequencyData(bins); const w = RATE / a.fftSize; $$('.meter').forEach((m, i) => { let t = -120; for (let k = Math.max(1, Math.floor(BANDS[i] / 1.41 / w)); k <= Math.min(bins.length - 1, BANDS[i] * 1.41 / w); k++) t = Math.max(t, bins[k]); m.style.transform = `scaleY(${clamp((t + 95) / 75, 0, 1).toFixed(3)})`; }); }
+$('#play').onclick = () => toggleSound(draw, meters); document.addEventListener('keydown', (e) => { if (e.key === ' ' && !typing(e) && !e.target.closest('button, input')) { e.preventDefault(); $('#play').click(); } });
+$('#on').onchange = (e) => { eq.on = e.target.checked; draw(); }; $('#flat').onclick = () => { const was = v, n = name; set([...READY[0][3]]); ui.toast('All sliders are back at 0', { action: 'Undo', onAction: () => set(was, n) }); };
+$('#sounds').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ui.hide($('#sounds')); if ('save' in b.dataset) { const n = `My sound ${mine.length + 1}`; mine.push([n, n, '', [...v]]); set([...v], n); ui.toast(`Saved as ${n}. You find it in the list.`); } else { const r = [...READY, ...mine].find((x) => x[1] === b.dataset.n); set([...r[3]], r[1]); } });
+const state = ui.state || 'default'; if (state === 'flat') set([...READY[0][3]]); else if (state === 'my-own') set([-6, -4, 0, 3, 5, 2, 0, 4, 7, 3]); else if (state === 'off') { eq.on = false; draw(); menu(); } else { draw(); menu(); }
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collection checklist with gaps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 32px 64px; }
+.top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .top h1 { margin: 0; flex: 1 1 260px; font-size: var(--fs-24); line-height: var(--lh-24); }
+.bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 16px 0 20px; } .bar .ui-figs { min-width: 0; } .quick { display: flex; gap: 8px; } .quick .ui-input { width: 210px; }
+.ui-tabs { margin-top: 12px; }
+.g { margin: 24px 0 10px; font-size: var(--fs-14); display: flex; gap: 8px; } .g span { color: var(--text-muted); font-weight: 400; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.slot { position: relative; width: 100%; height: 100%; min-height: 128px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding: 8px 4px; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; } .slot:hover { background: var(--wash-1); } .slot svg.pic { width: 64px; height: 60px; margin-bottom: auto; } .slot b { font-variant-numeric: tabular-nums; } .slot small { font-size: 12px; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+.slot.no { border: 1.5px dashed var(--line-field); background: none; color: var(--text-muted); } .slot.no .plus { margin: auto; } .slot.no b { font-size: var(--fs-20); }
+.slot .x { position: absolute; right: 6px; top: 6px; background: var(--strong); color: var(--on-strong); border-radius: 99px; font-size: 12px; font-weight: 600; padding: 1px 7px; }
+.pop { display: grid; gap: 12px; min-width: 220px; } .pop h3 { margin: 0; font-size: var(--fs-14); }
+@media (max-width: 719px) { .wrap { padding: 16px 16px 48px; } .top .ui-btn { flex: 1; } .top h1 { flex-basis: 100%; font-size: 22px; } .quick { width: 100%; } .quick .ui-input { flex: 1; width: auto; } .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .bar .ui-figs { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><h1 id="ttl"></h1><button class="ui-btn" id="copy"><i data-ui-icon="copy"></i><span>Copy the missing list</span></button></header>
+  <div class="ui-tabs" role="tablist" aria-label="Collections" id="sets"></div>
+  <div id="panel"><div class="bar"><div class="ui-figs" role="tablist" aria-label="Show" id="figs"></div><form class="quick" id="quick"><label class="ui-sr" for="nums">Add by number</label><input class="ui-input" id="nums" autocomplete="off" placeholder="New ones: 7, 12, 31"><button class="ui-btn ui-btn--lg">Add</button></form></div><div id="list"></div></div>
+</main>
+<div class="ui-popover" id="pop" popover><div class="pop"><h3 id="popt"></h3><div class="ui-field"><label class="ui-label" for="cnt">How many</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="cnt" type="number" min="0" max="99"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div><div class="ui-field"><label class="ui-label" for="cond">Condition of the best one</label><span class="ui-select"><select id="cond"><option>Like new</option><option>Good</option><option>Worn</option></select></span></div></div></div>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape;
+const TEAMS = ['Harbour City', 'North Ridge', 'Lakeside', 'Old Mill'], LAST = 'Adeyemi Brandt Castillo Dunne Eriksen Fofana Garcia Hughes Ito Jansen Kowalski Lindqvist Moreau Novak Okoro Petrov Quinn Rossi Santos Tanaka Ueda Vargas Weber Xu Yilmaz Zeller Abbott Bianchi Clarke Diaz Evans Fischer Grant Hoang Ivers Jovanovic Kaya Larsen Mensah Nguyen'.split(' ');
+const SETS = () => [
+  { name: 'Football cards 2026', one: 'card', items: LAST.map((n, i) => ({ no: i + 1, name: n, group: TEAMS[Math.floor(i / 10)], c: Math.floor(i / 10) + 1, n: [7, 12, 18, 23, 24, 31, 36, 39].includes(i + 1) ? 0 : [3, 15, 28].includes(i + 1) ? 3 : i === 8 ? 2 : 1, cond: 'Good' })) },
+  { name: 'One dollar coins', one: 'coin', items: Array.from({ length: 20 }, (_, i) => ({ no: 2007 + i, name: '', group: i < 13 ? '2007 to 2019' : '2020 to 2026', c: 0, n: [2, 9, 16].includes(i) ? 0 : i === 12 ? 2 : 1, cond: 'Worn' })) },
+];
+let sets, cur, show, it;
+const pic = x => x.c ? `<svg class="pic" viewBox="0 0 64 60" aria-hidden="true"><path d="M22 8l-14 8 5 12 6-3v28h26V25l6 3 5-12-14-8c-3 6-17 6-20 0z" fill="color-mix(in oklab, var(--c${x.c}) 62%, var(--surface))"/><path d="M26 12v43M38 12v43" stroke="var(--surface)" stroke-width="3" opacity=".7"/></svg>` : `<svg class="pic" viewBox="0 0 64 60" aria-hidden="true"><circle cx="32" cy="30" r="25" fill="color-mix(in oklab, var(--c4) 55%, var(--surface))"/><circle cx="32" cy="30" r="20" fill="none" stroke="color-mix(in oklab, var(--c4) 75%, var(--text))" stroke-width="1.5"/><text x="32" y="37" text-anchor="middle" font-size="20" font-weight="700" fill="var(--text)">1</text></svg>`;
+const S = () => sets[cur], miss = s => s.items.filter(x => !x.n), dbl = s => s.items.filter(x => x.n > 1);
+function slot(x) { const w = `${S().one[0].toUpperCase() + S().one.slice(1)} ${x.no}${x.name ? `, ${x.name}` : ''}`; return `<li><button class="slot${x.n ? '' : ' no'}" data-no="${x.no}" ${x.n ? 'aria-haspopup="dialog"' : ''} aria-label="${w}, ${x.n ? (x.n > 1 ? `have ${x.n}` : 'have it') : 'missing. Press when you have it'}">${x.n ? pic(x) : `<span class="plus">${ui.icon('plus')}</span>`}${x.n > 1 ? `<span class="x">${x.n}</span>` : ''}<b>${x.no}</b>${x.name ? `<small>${x.name}</small>` : ''}</button></li>`; }
+function head() { const s = S(), m = miss(s).length; $('ttl').textContent = m ? `${m} ${s.one}${m === 1 ? '' : 's'} missing` : 'This set is complete'; $('copy').hidden = !m;
+  const v = [[s.items.length - m, `of ${s.items.length}`], [m, 'Missing'], [dbl(s).length, 'To swap']]; $('figs').querySelectorAll('.ui-fig').forEach((b, i) => { b.firstChild.textContent = v[i][0]; b.lastChild.textContent = v[i][1]; }); }
+function list() { const l = S().items.filter(x => show === 'miss' ? !x.n : show === 'swap' ? x.n > 1 : true), groups = [...new Set(l.map(x => x.group))];
+  $('list').innerHTML = groups.map(g => { const all = S().items.filter(x => x.group === g); return `<h2 class="g">${g} <span>${all.filter(x => x.n).length} of ${all.length}</span></h2><ul class="grid">${l.filter(x => x.group === g).map(slot).join('')}</ul>`; }).join('') || `<p class="ui-muted">${show === 'miss' ? 'Nothing is missing.' : 'You have no doubles.'}</p>`; }
+function one(x) { const b = document.querySelector(`.slot[data-no="${x.no}"]`); if (!b) return; const had = document.activeElement === b; b.closest('li').outerHTML = slot(x); if (had) document.querySelector(`.slot[data-no="${x.no}"]`).focus(); const h = document.querySelector(`.slot[data-no="${x.no}"]`).closest('ul').previousElementSibling.querySelector('span'), all = S().items.filter(y => y.group === x.group); h.textContent = `${all.filter(y => y.n).length} of ${all.length}`; }
+function draw() { $('sets').innerHTML = sets.map((s, i) => `<button class="ui-tab" role="tab" aria-controls="panel" data-value="${i}" aria-selected="${i === cur}">${s.name}</button>`).join(''); $('figs').innerHTML = ['all', 'miss', 'swap'].map(k => `<button class="ui-fig" role="tab" aria-controls="list" data-value="${k}" aria-selected="${k === show}"><b></b><span></span></button>`).join(''); head(); list(); }
+$('sets').addEventListener('ui:change', e => { cur = +e.detail.value; show = 'all'; $('figs').querySelectorAll('.ui-fig').forEach((b, i) => b.setAttribute('aria-selected', !i)); head(); list(); });
+$('figs').addEventListener('ui:change', e => { show = e.detail.value; list(); });
+$('list').addEventListener('click', e => { const b = e.target.closest('.slot'); if (!b) return; const x = S().items.find(y => y.no === +b.dataset.no);
+  if (!x.n) { x.n = 1; one(x); head(); ui.settle(document.querySelector(`.slot[data-no="${x.no}"]`)); ui.toast(`${x.no}${x.name ? `, ${x.name}` : ''} added`, { action: 'Undo', onAction() { x.n = 0; show === 'miss' ? list() : one(x); head(); } }); return; }
+  it = x; $('popt').textContent = `${x.no}${x.name ? `, ${x.name}` : ''}`; $('cnt').value = x.n; $('cond').value = x.cond; ui.show($('pop'), b); });
+$('cnt').addEventListener('input', () => { if ($('cnt').value === '') return; it.n = Math.max(0, +$('cnt').value); one(it); head(); }); $('cond').addEventListener('change', e => { it.cond = e.target.value; });
+$('quick').addEventListener('submit', e => { e.preventDefault(); const nos = ($('nums').value.match(/\d+/g) || []).map(Number); if (!nos.length) return $('nums').focus(); const hit = nos.map(n => S().items.find(x => x.no === n)).filter(Boolean), no = nos.filter(n => !S().items.some(x => x.no === n)), fresh = [...new Set(hit)].filter(x => !x.n).length;
+  hit.forEach(x => { x.n++; }); list(); head(); $('nums').value = no.join(', '); $('nums').focus(); const w = [fresh && `${fresh} new`, hit.length - fresh && `${hit.length - fresh} to swap`, no.length && `${no.join(', ')} not in this set`].filter(Boolean).join(', '); ui.toast(w, hit.length ? { action: 'Undo', onAction() { hit.forEach(x => { x.n--; }); list(); head(); } } : { kind: 'bad' }); });
+$('copy').addEventListener('click', async () => { const s = S(), t = `${s.name}, missing: ${miss(s).map(x => x.no).join(', ')}${dbl(s).length ? `. To swap: ${dbl(s).map(x => x.no).join(', ')}` : ''}`; try { await navigator.clipboard.writeText(t); } catch {} ui.toast(`Copied: ${t}`, { width: 420, replace: true }); });
+document.addEventListener('ui:state', () => { const s = ui.state; sets = SETS(); cur = s === 'coins' ? 1 : 0; show = s === 'missing-only' ? 'miss' : 'all'; if (s === 'complete') sets[0].items.forEach(x => { x.n = x.n || 1; }); if (s === 'just-started') sets[0].items.forEach(x => { x.n = 0; }); draw(); });
+</script>
+</body>
+</html>

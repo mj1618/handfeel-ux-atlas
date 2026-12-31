@@ -84,3 +84,4 @@ The three buttons stand under the picture, zoom matters most here. Before and Af
 - [Before and after slider](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/before-after-slider.md): Both versions lie on top of each other. Drag the line to uncover one or the other.
 - [Highlighted difference](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/highlighted-diff.md): The page fades and only what changed is bright. Answer one change after the other.
 - [Side-by-side screenshot diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/side-by-side-diff.md): The page before and after next to each other, with a frame around what changed.
+- Alternative to [Overlay compare for drawings and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-comparison/overlay-compare.md) in Compare files and folders: Both pages on top of each other: what is only in the old one is red, only in the new one blue.

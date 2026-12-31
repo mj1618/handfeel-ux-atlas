@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service and renewal reminders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.late { color: var(--bad); font-weight: 600; } td .ui-btn { white-space: nowrap; } .ui-table td[data-m="end"] { width: 1%; }
+@media (max-width: 640px) { #list td[data-m="meta"] .ui-two.ui-two { display: block; white-space: normal; } #list td[data-m="meta"] .ui-two.ui-two > * { display: inline; white-space: normal; } #list td[data-m="meta"] small::before { content: " · "; } #kind { width: 100%; } #kind button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1000px;margin:0 auto">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Due for vehicles</h1></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-toolbar"><span class="ui-segment" role="group" aria-label="Show" id="kind"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="work">Workshop</button><button aria-pressed="false" data-value="paper">Papers</button></span></div>
+  <div class="ui-tablewrap" id="list"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="book"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="b-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p class="ui-muted" style="margin:0" id="b-n"></p><div id="b-m"></div>
+    <div class="ui-field"><label class="ui-label" for="b-s">Workshop</label><span class="ui-select"><select id="b-s"><option>Northgate Motors</option><option>Preston Truck Service</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="b-d">Day</label><div class="ui-control" data-ui-date><input class="ui-input" id="b-d" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="b-h"></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="b-go">Book</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="done"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack" id="d-b"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="d-go">Save</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const n0 = (n) => Math.round(n).toLocaleString('en-AU'), n1 = (n) => (Math.round(n * 10) / 10).toFixed(1), TODAY = '2026-12-28';
+const sd = (iso) => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3) + (iso.slice(0, 4) === '2026' || iso < '2027-06' ? '' : ' ' + iso.slice(0, 4)); };
+const plus = (iso, n) => ui.date.iso(ui.date.addDays(ui.date.fromIso(iso), n)), days = (a, b) => Math.round((ui.date.fromIso(b) - ui.date.fromIso(a)) / 864e5);
+const CAR = {
+  v2: { name: 'Van 2', plate: 'FLT 118', who: 'Ravi Menon', tank: 80, odo: 84860, usual: 9.4, step: 545, last: '2026-12-27' },
+  v4: { name: 'Van 4', plate: 'FLT 204', who: 'Dana Whitlock', tank: 80, odo: 118204, usual: 9.6, step: 520, last: '2026-12-26' },
+  v7: { name: 'Van 7', plate: 'FLT 331', who: 'Luca Ferraro', tank: 80, odo: 46120, usual: 9.2, step: 560, last: '2026-12-18' },
+  u1: { name: 'Ute 1', plate: 'FLT 052', who: 'Siobhan Keane', tank: 80, odo: 152480, usual: 10.8, step: 480, last: '2026-12-23' },
+  u3: { name: 'Ute 3', plate: 'FLT 276', who: 'Tomasz Zielinski', tank: 80, odo: 71950, usual: 10.4, step: 500, last: '2026-12-22' }
+};
+const SHOP = ['Coburg Fuel Stop', 'Ring Road Truck Stop', 'Preston Fuel', 'Harbour Road Fuel'];
+const START = () => [
+  { v: 'u1', what: 'Registration', kind: 'paper', day: '2026-12-20', every: 12 }, { v: 'v2', what: 'Service', kind: 'work', km: 85000, step: 15000 }, { v: 'v7', what: 'Safety check', kind: 'work', day: '2027-01-06', every: 12 },
+  { v: 'v4', what: 'Insurance', kind: 'paper', day: '2027-01-19', every: 12 }, { v: 'v4', what: 'Service', kind: 'work', km: 120000, step: 15000 }, { v: 'v4', what: 'Timing belt', kind: 'work', km: 121000, step: 120000 },
+  { v: 'u3', what: 'Tyres', kind: 'work', km: 75500, step: 45000 }, { v: 'v2', what: 'Insurance', kind: 'paper', day: '2027-02-19', every: 12 }, { v: 'u3', what: 'Registration', kind: 'paper', day: '2027-03-02', every: 12 }, { v: 'v7', what: 'Service', kind: 'work', km: 60000, step: 15000 }].map((x, i) => ({ ...x, id: 'r' + i }));
+let R, kind = 'all', cur = null;
+const per = (v) => CAR[v].step / 7, due = (r) => r.day || plus(TODAY, Math.max(0, Math.round((r.km - CAR[r.v].odo) / per(r.v)))), left = (r) => days(TODAY, due(r)), late = (r) => r.km ? r.km < CAR[r.v].odo : due(r) < TODAY;
+const when = (r) => r.km ? (late(r) ? `${n0(CAR[r.v].odo - r.km)} km over` : `In ${n0(r.km - CAR[r.v].odo)} km`) : late(r) ? `${-left(r)} days late` : left(r) === 0 ? 'Today' : `In ${left(r)} days`;
+const second = (r) => r.km ? (late(r) ? `Was due at ${n0(r.km)} km` : `about ${sd(due(r))}, at ${n0(r.km)} km`) : (late(r) ? 'Ran out ' : '') + sd(due(r));
+function draw(focus) {
+  const l = R.filter((r) => kind === 'all' || r.kind === kind).sort((a, b) => due(a).localeCompare(due(b)) || late(b) - late(a)), g = [['Overdue', l.filter(late)], ['Next 30 days', l.filter((r) => !late(r) && left(r) <= 30)], ['Later', l.filter((r) => !late(r) && left(r) > 30)]];
+  const o = R.filter(late).length, s = R.filter((r) => !late(r) && left(r) <= 30).length; $('#lead').textContent = R.length ? (o ? `${o} overdue, ` : 'Nothing overdue, ') + `${s} in the next 30 days` : '';
+  $('#list').innerHTML = !l.length ? `<div class="ui-empty"><h3>Nothing to remember yet</h3><p>Add a service every so many kilometres, or a paper with an end date, on the page of a vehicle.</p></div>` : `<table class="ui-table ui-table--reflow ui-table--roomy"><thead><tr><th>What</th><th>Due</th><th>Vehicle</th><th><span class="ui-sr">Action</span></th></tr></thead><tbody>${g.filter((x) => x[1].length).map(([t, a]) => `<tr class="ui-table__group"><td colspan="4"><b>${t}</b> ${a.length}</td></tr>${a.map((r) => `<tr><td data-m="title"><b style="font-weight:600">${CAR[r.v].name}: ${r.what.toLowerCase()}</b></td><td data-m="meta"><span class="ui-two ui-two--wrap"><span class="${late(r) ? 'late' : ''}">${when(r)}</span><small>${second(r)}</small></span></td><td><span class="ui-two"><span>${CAR[r.v].plate}</span><small>${CAR[r.v].who}</small></span></td><td data-m="end">${r.booked ? `<span class="ui-row"><span class="ui-status ui-status--part">${r.booked}</span><button class="ui-btn" data-d="${r.id}">Done</button></span>` : r.kind === 'paper' ? `<button class="ui-btn ${late(r) ? 'ui-btn--primary' : ''}" data-d="${r.id}">Renew</button>` : `<button class="ui-btn ${late(r) ? 'ui-btn--primary' : ''}" data-b="${r.id}">Book</button>`}</td></tr>`).join('')}`).join('')}</tbody></table>`;
+  if (focus) $('#list [data-b], #list [data-d]')?.focus();
+}
+const by = (id) => R.find((r) => r.id === id), keep = () => { const w = JSON.stringify(R); return () => { R = JSON.parse(w); draw(); }; };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.b) { cur = by(b.dataset.b); const more = R.filter((r) => r !== cur && r.v === cur.v && r.kind === 'work' && !r.booked && Math.abs(days(due(cur), due(r))) <= 30); $('#b-t').textContent = `Book ${cur.what.toLowerCase()} for ${CAR[cur.v].name}`; $('#b-n').textContent = `${when(cur)}, ${second(cur)}. Driven by ${CAR[cur.v].who}.`;
+    $('#b-m').innerHTML = more.length ? `<fieldset class="ui-choices"><legend>Do in the same visit</legend>${more.map((r) => `<label class="ui-choice"><input class="ui-check" type="checkbox" checked value="${r.id}"><span class="ui-choice__text"><span>${r.what}</span><span class="ui-small ui-muted">${when(r)}, ${second(r)}</span></span></label>`).join('')}</fieldset>` : '';
+    const best = [plus(due(cur), -5), plus(TODAY, 1)].sort().pop(); ui.open('book', b); $('#book [data-ui-date]').uiSet(best); hint(); }
+  if (b.dataset.d) { cur = by(b.dataset.d); const p = cur.kind === 'paper', c = CAR[cur.v]; $('#d-t').textContent = p ? `Renew ${cur.what.toLowerCase()} for ${c.name}` : `${cur.what} done on ${c.name}`; const nx = (cur.day || TODAY).replace(/^\d+/, (y) => +y + 1);
+    $('#d-b').innerHTML = cur.day ? `<div class="ui-field"><label class="ui-label" for="d-d">${p ? 'New end date' : 'Next one due'}</label><div class="ui-control" data-ui-date><input class="ui-input" id="d-d" data-value="${nx}" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div></div>` : `<div class="ui-field"><label class="ui-label" for="d-k">Kilometres when it was done</label><input class="ui-input ui-input--num" id="d-k" inputmode="numeric" value="${n0(c.odo)}"><p class="ui-help" id="d-h"></p></div>`;
+    const k = $('#d-k'); if (k) { const h = () => { const n = +k.value.replace(/\D/g, ''); $('#d-h').textContent = n > 0 ? `The next one is due at ${n0(n + cur.step)} km` : 'Type the number on the clock'; }; k.oninput = h; h(); } ui.open('done', b); }
+});
+const hint = () => { const v = $('#book [data-ui-date]').uiValue; $('#b-h').textContent = v && v > due(cur) && !late(cur) ? `That is after it is due, ${cur.km ? 'about ' : ''}${sd(due(cur))}` : ''; };
+$('#book').addEventListener('ui:change', hint);
+$('#b-go').onclick = () => { const v = $('#book [data-ui-date]').uiValue; if (!v) return $('#b-d').focus(); const u = keep(), ids = [cur.id, ...$$('#b-m input:checked').map((x) => x.value)]; R.forEach((r) => { if (ids.includes(r.id)) r.booked = `Booked ${sd(v)}`; }); ui.close('book'); draw(true); ui.settle($('#list')); ui.toast(`${CAR[cur.v].name} booked for ${sd(v)}${ids.length > 1 ? ', ' + ids.length + ' jobs in one visit' : ''}`, { action: 'Undo', ms: 10000, onAction: u }); };
+$('#d-go').onclick = () => { const u = keep(); let t; if (cur.day) { const v = $('#done [data-ui-date]').uiValue; if (!v) return $('#d-d').focus(); cur.day = v; t = ui.date.text(ui.date.fromIso(v)); } else { const n = +$('#d-k').value.replace(/\D/g, ''); if (!(n > 0)) return $('#d-k').focus(); cur.km = n + cur.step; t = n0(cur.km) + ' km'; } cur.booked = ''; ui.close('done'); draw(true); ui.settle($('#list')); ui.toast(`${CAR[cur.v].name}: next ${cur.what.toLowerCase()} at ${t}`.replace('at ' + t, (cur.day ? 'on ' : 'at ') + t), { action: 'Undo', ms: 10000, onAction: u }); };
+$('#kind').addEventListener('ui:change', (e) => { kind = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => { R = START(); kind = 'all'; const s = ui.state; if (s === 'nothing-overdue') { R[0].day = '2027-12-20'; } if (s === 'booked') { R[1].booked = 'Booked 29 Dec'; R[4].booked = R[5].booked = 'Booked 15 Jan'; } if (s === 'empty') R = []; draw(); if (s === 'same-visit') setTimeout(() => $('[data-b="r4"]').click(), 60); });
+</script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consolidation worksheet</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.ws td, .ws th { padding-inline: 10px; }
+.ws td.is-num { padding: 0; }
+.ws th { vertical-align: bottom; padding-block: 6px; } .ws th.is-num { white-space: normal; min-width: 104px; }
+.ws th small { display: block; font-weight: 400; color: var(--text-muted); font-size: 12px; }
+.cell { display: block; width: 100%; min-height: 36px; padding: 0 10px; border: 0; background: none; color: inherit; font: inherit; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; cursor: pointer; }
+.cell:hover { background: var(--wash-1); } .cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .cell[aria-expanded="true"] { background: var(--wash-2); }
+.ws .g { background: var(--surface-2); font-weight: 600; }
+.ws .rm { border-left: 1px solid var(--line); }
+.ws tr.sum td { font-weight: 600; border-top: 1px solid var(--line-press); }
+.ws .open .cell { color: var(--bad); }
+.ws td:first-child { min-width: 190px; }
+.pick { display: none; }
+#why { width: min(380px, calc(100vw - 16px)); } #why h3 { margin: 0 0 8px; font-size: 14px; }
+#why .ui-dl { margin: 0; } #why dt { flex: 1; } #why dd { text-align: right; } #why p { margin: 8px 0 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) {
+  .pick { display: block; } .ws .c { display: none; } .ws .c.on { display: table-cell; }
+  .ws th.is-num { min-width: 0; } .ws td:first-child { min-width: 0; } .ws .cell { min-height: 44px; } .ws .rm { border-left: 0; }
+  .ui-pagehead__title { flex: 1 0 100%; } .ui-pagehead__actions { flex-wrap: wrap; } #approve { order: -1; flex: 1 0 100%; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Marlow Group, November 2026</h1><span id="badge"></span></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" data-ui-dialog="rates">Exchange rates</button><button class="ui-btn" id="new-el">Add elimination</button><button class="ui-btn ui-btn--primary" id="approve">Approve group figures</button></div>
+    <p class="ui-pagehead__lead">Year to 30 November, in Australian dollars</p>
+  </header>
+  <div id="note"></div>
+  <div class="ui-toolbar">
+    <span class="ui-segment" role="group" aria-label="Statement" id="view"><button aria-pressed="true" data-value="pl">Profit and loss</button><button aria-pressed="false" data-value="bs">Balance sheet</button></span>
+  </div>
+  <div class="ui-field pick"><label class="ui-label" for="col">Show beside the group</label><span class="ui-select"><select id="col"></select></span></div>
+  <div class="ui-tablewrap ui-tablewrap--scroll" id="wrap" tabindex="-1" role="region" aria-label="Consolidation worksheet"></div>
+</main>
+<div class="ui-popover" id="why" popover></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="rates"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Exchange rates for New Zealand</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p class="ui-muted" style="margin:0">Australian dollars for one New Zealand dollar.</p>
+    <div class="ui-field"><label class="ui-label" for="r-avg">Average rate</label><input class="ui-input ui-input--num" id="r-avg" inputmode="decimal" aria-describedby="h-avg"><p class="ui-help" id="h-avg">For sales and costs, over the year</p></div>
+    <div class="ui-field"><label class="ui-label" for="r-end">Closing rate</label><input class="ui-input ui-input--num" id="r-end" inputmode="decimal" aria-describedby="h-end"><p class="ui-help" id="h-end">For what it owns and owes on 30 November</p></div>
+    <div class="ui-field"><label class="ui-label" for="r-old">Historical rate</label><input class="ui-input ui-input--num" id="r-old" inputmode="decimal" aria-describedby="h-old"><p class="ui-help" id="h-old">For share capital and earlier profits</p></div>
+    <p class="ui-error" id="r-err" hidden><i data-ui-icon="alert sm"></i><span>A rate is a number above 0, such as 0.92</span></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="r-save">Use these rates</button></div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="pair"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">3,400 is in one set of books only</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><table class="ui-table"><thead><tr><th>Document</th><th class="is-num">Print sold</th><th class="is-num">Office Supplies bought</th></tr></thead>
+    <tbody><tr><td>INV-0871</td><td class="is-num">3,040</td><td class="is-num">No bill</td></tr><tr><td>INV-0866</td><td class="is-num">4,840</td><td class="is-num">4,480</td></tr></tbody></table></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" data-ui-close="fix">Correct both in Office Supplies</button></div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="el"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Add elimination</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack">
+    <div class="ui-field"><label class="ui-label" for="e-kind">What to remove</label><span class="ui-select"><select id="e-kind"><option value="sale">A sale between two companies</option><option value="fee">A fee between two companies</option><option value="owed">Money one owes the other</option><option value="stock">Internal profit still in stock</option></select></span><p class="ui-help" id="e-what"></p></div>
+    <div class="ui-field"><label class="ui-label" for="e-sum">Amount in AUD</label><input class="ui-input ui-input--num" id="e-sum" inputmode="decimal"><p class="ui-error" id="e-err" hidden><i data-ui-icon="alert sm"></i><span>Type an amount above 0</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="e-why">Reason</label><input class="ui-input" id="e-why" placeholder="Paper sold to New Zealand in November"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="e-save">Add elimination</button></div>
+</dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const n0 = (n) => { const r = Math.round(n) || 0; return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('en-AU'); };
+/* Books at 30 November 2026, each in its own currency */
+const CO = {
+  mg: { name: 'Marlow Group', short: 'Group company', ini: 'MG', cur: 'AUD', share: 100, sales: 120000, cost: 0, run: 96000, bank: 84000, cust: 0, icr: 60000, stock: 0, equip: 0, shares: 380000, supp: 4200, icp: 0, loan: 0, cap: 450000, re: 45800 },
+  mo: { name: 'Marlow Office Supplies', short: 'Office Supplies', ini: 'MO', cur: 'AUD', share: 100, sales: 1842000, cost: 1106000, run: 548000, bank: 236000, cust: 318000, icr: 26100, stock: 412000, equip: 165000, shares: 112800, supp: 184600, icp: 58000, loan: 120000, cap: 300000, re: 419300 },
+  mp: { name: 'Marlow Print', short: 'Print', ini: 'MP', cur: 'AUD', share: 80, sales: 624000, cost: 287000, run: 251000, bank: 97000, cust: 104000, icr: 21400, stock: 58000, equip: 231000, shares: 0, supp: 61500, icp: 20000, loan: 90000, cap: 100000, re: 153900 },
+  mn: { name: 'Marlow New Zealand', short: 'New Zealand', ini: 'MN', cur: 'NZD', share: 100, sales: 510000, cost: 318000, run: 131000, bank: 88000, cust: 72000, icr: 0, stock: 96000, equip: 34000, shares: 0, supp: 38000, icp: 29000, loan: 0, cap: 120000, re: 42000 }
+};
+const IDS = ['mg', 'mo', 'mp', 'mn'];
+let rate = { avg: .92, end: .9, old: .94 }, view = 'pl', fixed = false, approved = false, waiting = false, added = [], shownCol = 'rm';
+const RATE = { sales: 'avg', cost: 'avg', run: 'avg', cap: 'old', re: 'old' }, RNAME = { avg: 'average rate', end: 'closing rate', old: 'historical rate' };
+const kindOf = (r) => RATE[r] || 'end';
+const PL = [['sales', 'Sales'], ['cost', 'Cost of goods sold'], ['run', 'Wages and running costs'], ['profit', 'Profit', 1], ['nciP', 'Of which other owners of Print, 20%']];
+const BS = [['bank', 'Bank'], ['cust', 'Customers owe us'], ['icr', 'Owed by group companies'], ['stock', 'Stock'], ['equip', 'Equipment'], ['shares', 'Shares in group companies'], ['assets', 'Assets', 1],
+  ['supp', 'We owe suppliers'], ['icp', 'Owed to group companies'], ['loan', 'Bank loans'], ['cap', 'Share capital'], ['re', 'Earlier profits'], ['prof', 'Profit this year'], ['cta', 'Exchange difference'], ['nci', 'Other owners of Print'], ['funds', 'Debts and equity', 1]];
+const ASSET = ['bank', 'cust', 'icr', 'stock', 'equip', 'shares'], FUND = ['supp', 'icp', 'loan', 'cap', 're', 'prof', 'cta', 'nci'];
+const local = (c, r) => (CO[c][r] || 0) + (fixed && c === 'mo' ? { cost: 3400, icp: 3400 }[r] || 0 : 0);
+function own(c, r) {
+  if (r === 'profit' || r === 'prof') return own(c, 'sales') - own(c, 'cost') - own(c, 'run');
+  if (r === 'assets') return ASSET.reduce((s, x) => s + own(c, x), 0);
+  if (r === 'funds') return FUND.reduce((s, x) => s + own(c, x), 0);
+  if (r === 'cta') return CO[c].cur === 'AUD' ? 0 : own(c, 'assets') - ['supp', 'icp', 'loan', 'cap', 're', 'prof'].reduce((s, x) => s + own(c, x), 0);
+  if (r === 'nci' || r === 'nciP') return 0;
+  return local(c, r) * (CO[c].cur === 'NZD' ? rate[kindOf(r)] : 1);
+}
+function elims() {
+  const x = fixed ? 3400 : 0, owedNZ = own('mn', 'icp'), pp = own('mp', 'prof');
+  const buyNZ = 100000 * rate.avg;
+  return [
+    { what: 'Print sold to Office Supplies', d: { sales: -(144600 + x), cost: -(144600 + x) } },
+    { what: 'Office Supplies sold to New Zealand', d: { sales: -buyNZ, cost: -buyNZ } },
+    { what: 'Management fees', d: { sales: -120000, run: -120000 } },
+    { what: 'Money owed between companies', d: { icr: -(104100 + x), icp: -(78000 + x + owedNZ), cta: owedNZ - 26100 } },
+    { what: 'Internal profit in New Zealand’s stock', d: { cost: 6000, stock: -6000 } },
+    { what: 'Shares against share capital', d: { shares: -492800, cap: -400000 - 120000 * rate.old, nci: 20000, cta: 120000 * rate.old - 112800 } },
+    { what: 'Other owners of Print, 20%', d: { re: -.2 * CO.mp.re, prof: -.2 * pp, nci: .2 * (CO.mp.re + pp) } }, ...added];
+}
+const KIND = { sale: [{ sales: -1, cost: -1 }, 'Lowers sales and cost of goods sold by the same amount'], fee: [{ sales: -1, run: -1 }, 'Lowers sales and running costs by the same amount'], owed: [{ icr: -1, icp: -1 }, 'Lowers what is owed by and owed to group companies'], stock: [{ cost: 1, stock: -1 }, 'Lowers stock and profit until the goods are sold outside'] };
+function rm(r) {
+  const s = (k) => elims().reduce((t, e) => t + (e.d[k] || 0), 0);
+  if (r === 'profit') return s('sales') - s('cost') - s('run');
+  if (r === 'prof') return s('prof') + rm('profit');
+  if (r === 'nciP') return .2 * own('mp', 'prof');
+  if (r === 'assets') return ASSET.reduce((t, x) => t + rm(x), 0);
+  if (r === 'funds') return FUND.reduce((t, x) => t + rm(x), 0);
+  return s(r);
+}
+const added_ = (r) => IDS.reduce((s, c) => s + own(c, r), 0), group = (r) => added_(r) + rm(r);
+const COLS = [...IDS.map((c) => [c, CO[c].short, CO[c].cur === 'NZD' ? () => 'NZD at ' + (view === 'pl' ? rate.avg : rate.end).toFixed(2) : () => CO[c].share < 100 ? 'We own ' + CO[c].share + '%' : '']), ['add', 'Added up', () => ''], ['rm', 'Eliminations', () => '']];
+const val = (col, r) => col === 'add' ? added_(r) : col === 'rm' ? rm(r) : col === 'g' ? group(r) : own(col, r);
+function draw(keep) {
+  const rows = view === 'pl' ? PL : BS;
+  const cell = (col, r, label) => { const v = val(col, r), late = waiting && col === 'mn'; return `<td class="is-num ${col === 'g' ? 'g' : 'c ' + col} ${col === shownCol ? 'on' : ''} ${col === 'g' && (r === 'icr' || r === 'icp') && Math.round(v) ? 'open' : ''}"><button class="cell" tabindex="-1" aria-haspopup="dialog" data-ui-popover="why" data-c="${col}" data-r="${r}" aria-label="${esc(label)}, ${col === 'g' ? 'Group' : COLS.find((x) => x[0] === col)[1]}: ${n0(v)}">${late ? '<span class="ui-muted">' + n0(v) + '</span>' : Math.round(v) ? n0(v) : '<span class="ui-muted">0</span>'}</button></td>`; };
+  $('#wrap').innerHTML = `<table class="ui-table ui-table--compact ws"><thead><tr><th class="is-pin">Account</th>${COLS.map(([id, nm, sub]) => `<th class="is-num c ${id} ${id === shownCol ? 'on' : ''}">${nm}<small>${waiting && id === 'mn' ? 'Books still open' : sub()}</small></th>`).join('')}<th class="is-num g">Group</th></tr></thead><tbody>${rows.map(([r, l, sum]) => `<tr class="${sum ? 'sum' : ''}"><td class="is-pin">${l}</td>${COLS.map(([id]) => cell(id, r, l)).join('')}${cell('g', r, l)}</tr>`).join('')}</tbody></table>`;
+  const f = keep && $(`.cell[data-c="${keep[0]}"][data-r="${keep[1]}"]`) || $$('.cell').find((x) => x.offsetParent); f.tabIndex = 0; if (keep) f.focus();
+  $('#col').innerHTML = COLS.map(([id, nm]) => `<option value="${id}" ${id === shownCol ? 'selected' : ''}>${nm}</option>`).join('');
+  $('#badge').innerHTML = approved ? '<span class="ui-badge ui-badge--good">Approved</span>' : '';
+  $('#approve').hidden = approved || !fixed || waiting; $('#new-el').hidden = approved;
+  $('[data-ui-dialog="rates"]').hidden = approved;
+  $('#note').innerHTML = waiting ? `<div class="ui-alert ui-alert--warn">${ui.icon('clock')}<div class="ui-alert__body"><p class="ui-alert__title">New Zealand has not closed November</p><p>Its figures can still change. Tane Rewiti said by Wednesday.</p></div><button class="ui-btn ui-btn--sm" id="remind">Remind Tane</button></div>`
+    : approved ? `<div class="ui-alert">${ui.icon('lock')}<div class="ui-alert__body"><p>Approved by you today. The figures are locked.</p></div><button class="ui-btn ui-btn--sm" id="reopen">Open again</button></div>`
+    : fixed ? '' : `<div class="ui-alert ui-alert--bad">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">3,400 between Print and Office Supplies does not match</p><p>Clear it before you approve the group figures.</p></div><button class="ui-btn ui-btn--primary" data-ui-dialog="pair">See the difference</button></div>`;
+}
+const LABEL = Object.fromEntries([...PL, ...BS].map(([r, l]) => [r, l])), line = (a, b, s) => `<div ${s ? 'class="ui-strong"' : ''}><dt>${a}</dt><dd class="ui-num">${b}</dd></div>`;
+function why(c, r) {
+  const head = `<h3>${LABEL[r]}, ${c === 'g' ? 'group' : COLS.find((x) => x[0] === c)[1]}</h3>`, v = val(c, r);
+  if (c === 'g') return head + `<dl class="ui-dl ui-dl--rows">${IDS.map((x) => line(CO[x].short, n0(own(x, r)))).join('')}${line('Eliminations', n0(rm(r)))}${line('Group', n0(v), 1)}</dl>${(r === 'icr' || r === 'icp') && Math.round(v) ? '<p class="ui-error">This must be 0. Print has invoices that Office Supplies has not booked.</p>' : ''}`;
+  if (c === 'add') return head + `<dl class="ui-dl ui-dl--rows">${IDS.map((x) => line(CO[x].short, n0(own(x, r)))).join('')}${line('Added up', n0(v), 1)}</dl>`;
+  if (c === 'rm') {
+    const list = r === 'profit' || r === 'assets' || r === 'funds' ? (r === 'profit' ? ['sales', 'cost', 'run'] : r === 'assets' ? ASSET : FUND).filter((x) => Math.round(rm(x))).map((x) => [LABEL[x], rm(x)]) : elims().filter((e) => Math.round(e.d[r] || 0)).map((e) => [e.what, e.d[r]]);
+    if (r === 'prof' && Math.round(rm('profit'))) list.push(['From the profit and loss', rm('profit')]);
+    if (r === 'nciP') list.push(['20% of the profit of Print', v]);
+    return head + (list.length ? `<dl class="ui-dl ui-dl--rows">${list.map(([a, b]) => line(esc(a), n0(b))).join('')}${line('Eliminations', n0(v), 1)}</dl>` : '<p class="ui-muted">Nothing between the companies here.</p>');
+  }
+  if (CO[c].cur === 'NZD' && !['profit', 'prof', 'assets', 'funds', 'cta', 'nci', 'nciP'].includes(r)) return head + `<dl class="ui-dl ui-dl--rows">${line('In its books, NZD', n0(local(c, r)))}${line('× ' + RNAME[kindOf(r)], rate[kindOf(r)].toFixed(2))}${line('In AUD', n0(v), 1)}</dl>`;
+  if (r === 'cta' && c === 'mn') return head + `<p>Own and owed are converted at ${rate.end}, share capital and earlier profits at ${rate.old}, this year’s profit at ${rate.avg}. The gap is ${n0(v)}.</p>`;
+  if (CO[c].cur === 'NZD' && Math.round(v)) return head + `<p>The sum of the converted lines: ${n0(v)}.</p>`;
+  return head + `<p>${n0(v)}, as in its own books.</p>`;
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('.cell'); if (b) { $('#why').innerHTML = why(b.dataset.c, b.dataset.r); $$('.cell[tabindex="0"]').forEach((x) => { x.tabIndex = -1; }); b.tabIndex = 0; } }, true);
+$('#wrap').addEventListener('keydown', (e) => {
+  const b = e.target.closest('.cell'); if (!b || !/^Arrow|Home|End/.test(e.key)) return; const td = b.parentElement, tr = td.parentElement; let to;
+  const vis = (t) => t && getComputedStyle(t).display !== 'none', side = (t, d) => { do t = t[d]; while (t && !vis(t)); return t; };
+  if (e.key === 'ArrowRight') to = side(td, 'nextElementSibling'); if (e.key === 'ArrowLeft') to = side(td, 'previousElementSibling');
+  if (e.key === 'ArrowDown') to = tr.nextElementSibling?.children[td.cellIndex]; if (e.key === 'ArrowUp') to = tr.previousElementSibling?.children[td.cellIndex];
+  if (e.key === 'End') to = tr.lastElementChild; if (e.key === 'Home') to = [...tr.children].find((t) => vis(t) && $('.cell', t));
+  const c = to && $('.cell', to); e.preventDefault(); if (c) { b.tabIndex = -1; c.tabIndex = 0; c.focus(); }
+});
+$('#view').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+$('#col').onchange = (e) => { shownCol = e.target.value; draw(); };
+$('#pair').addEventListener('close', () => { if ($('#pair').returnValue !== 'fix') return; $('#pair').returnValue = ''; fixed = true; draw(); $('#approve').focus(); ui.toast('One bill added and one corrected in Office Supplies', { action: 'Undo', ms: 10000, onAction() { fixed = false; approved = false; draw(); } }); });
+$('#rates').addEventListener('ui:open', () => { for (const k in rate) $('#r-' + k).value = rate[k]; $('#r-err').hidden = true; });
+$('#r-save').onclick = () => { const v = {}, old = rate; for (const k in rate) v[k] = +$('#r-' + k).value.replace(',', '.'); const bad = Object.keys(v).find((k) => !(v[k] > 0)); $('#r-err').hidden = !bad; if (bad) return $('#r-' + bad).focus(); rate = v; ui.close('rates'); draw(); ui.toast('New Zealand converted again', { action: 'Undo', onAction() { rate = old; draw(); } }); };
+const hint = () => { $('#e-what').textContent = KIND[$('#e-kind').value][1]; }; $('#e-kind').onchange = hint; hint();
+$('#new-el').onclick = (e) => { $('#e-sum').value = $('#e-why').value = ''; $('#e-err').hidden = true; ui.open('el', e.currentTarget); };
+$('#e-save').onclick = () => { const s = parseFloat($('#e-sum').value.replace(/[, $]/g, '')); $('#e-err').hidden = s > 0; if (!(s > 0)) return $('#e-sum').focus();
+  const it = { what: $('#e-why').value.trim() || $('#e-kind').selectedOptions[0].textContent, d: Object.fromEntries(Object.entries(KIND[$('#e-kind').value][0]).map(([k, x]) => [k, x * s])) }; added.push(it); ui.close('el'); draw(); ui.toast(`Elimination of ${n0(s)} added`, { action: 'Undo', onAction() { added = added.filter((x) => x !== it); draw(); } }); };
+$('#approve').onclick = () => { approved = true; draw(); $('#reopen').focus(); ui.settle($('#note')); ui.say('Group figures approved'); };
+$('#note').addEventListener('click', (e) => { if (e.target.closest('#reopen')) { approved = false; draw(); $('#approve').focus(); } if (e.target.closest('#remind')) { e.target.closest('#remind').outerHTML = '<span class="ui-small ui-muted">Reminder sent</span>'; ui.say('Reminder sent'); } });
+document.addEventListener('ui:state', () => { fixed = ['matched', 'approved', 'waiting'].includes(ui.state); approved = ui.state === 'approved'; waiting = ui.state === 'waiting'; view = ui.state === 'balance-sheet' ? 'bs' : 'pl'; $$('#view button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === view)); added = []; draw(); });
+</script>
+</body>
+</html>

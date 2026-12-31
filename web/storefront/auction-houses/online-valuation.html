@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online valuation: what is mine worth</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.sub { color: var(--text-muted); }
+.is-good { color: var(--good); } .is-bad { color: var(--bad); }
+.art { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: var(--r-md); background: var(--surface-2); }
+.a-w { fill: color-mix(in oklab, var(--accent-2) 48%, var(--surface-2)); } .a-d { fill: color-mix(in oklab, var(--accent-2) 50%, var(--text)); } .a-k { fill: var(--text); }
+.a-f { fill: color-mix(in oklab, var(--accent) 55%, var(--surface-2)); } .a-g { fill: color-mix(in oklab, var(--accent) 80%, var(--text)); } .a-l { fill: var(--surface); }
+.a-s { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; } .a-t { fill: none; stroke: color-mix(in oklab, var(--accent-2) 50%, var(--text)); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.a-o { fill: color-mix(in oklab, var(--text) 9%, transparent); }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: var(--sp-12); align-items: start; }
+.form { display: grid; gap: var(--sp-6); }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-2); }
+.shot { position: relative; display: grid; place-items: center; align-content: center; gap: 4px; aspect-ratio: 4 / 3; border: 1px dashed var(--line-field); border-radius: var(--r-md); background: var(--surface); text-align: center; cursor: pointer; overflow: hidden; padding: 4px; }
+.shot:hover { background: var(--wash-1); } .shot input { position: absolute; inset: 0; opacity: 0; cursor: pointer; } .shot:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.shot img, .shot .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .shot.is-full { border-style: solid; border-color: var(--line); } .shot em { position: absolute; left: 6px; bottom: 6px; padding: 1px 8px; border-radius: var(--r-sm); background: var(--surface); font-style: normal; font-size: var(--fs-13); display: none; } .shot.is-full em { display: block; } .shot.is-full > span, .shot.is-full > .ui-icon { display: none; }
+.guess { display: grid; gap: var(--sp-5); padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.big { font-size: 36px; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; }
+.sim { list-style: none; margin: 0; padding: 0; } .sim li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-top: 1px solid var(--line); }
+.ans { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: var(--sp-10); align-items: center; } .ans > div:last-child { display: grid; gap: var(--sp-5); justify-items: start; } .ans .big { font-size: clamp(36px, 5vw, 52px); }
+#ad > div { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+@media (max-width: 860px) { .wrap, .ans { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .form { display: contents; } .form > * { order: 2; } .form > :first-child { order: 0; } .guess { order: 1; } .sim li:nth-child(n + 3) { display: none; } .guess { padding: var(--sp-4); } .ans > div:first-child { max-width: 240px; } .shots { gap: var(--sp-2); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div id="ask" class="ui-stack ui-stack--lg"><header class="ui-stack ui-stack--sm"><h1>What is mine worth?</h1><p class="sub">Free. A specialist looks at it and answers within 3 working days.</p></header>
+    <div class="wrap"><form class="form" id="form" novalidate>
+      <div class="ui-field"><label class="ui-label" for="what">What is it?</label><input class="ui-input" id="what" placeholder="Such as teak sideboard" autocomplete="off"><p class="ui-error" id="whate" hidden>Say in a few words what it is.</p></div>
+      <div><p class="ui-label" id="pl">Pictures</p><div class="shots" id="shots" role="group" aria-labelledby="pl"></div><p class="ui-help" id="ph" style="margin-top:6px">Daylight, no flash. The front is enough to start.</p></div>
+      <div class="ui-fields"><div class="ui-field is-half"><label class="ui-label" for="size">Width or height <span class="ui-label__hint">Optional</span></label><div class="ui-control"><input class="ui-input ui-input--num" id="size" inputmode="numeric"><span class="ui-control__affix">cm</span></div></div><div class="ui-field is-half"><label class="ui-label" for="mail">Your email</label><input class="ui-input" id="mail" type="email" autocomplete="email"><p class="ui-error" id="maile" hidden>Add an address such as name@company.example.</p></div></div>
+      <div><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Ask for an estimate</button></div>
+    </form>
+    <aside class="guess" id="guess" aria-live="polite"></aside></div></div>
+  <div id="sent" class="ui-empty" hidden><i data-ui-icon="check-circle"></i><h3>We have it</h3><p id="sentp"></p><div class="ui-empty__actions"><button class="ui-btn" id="again">Ask about another thing</button></div></div>
+  <div id="answer" class="ans" hidden><div></div><div><div><p class="sub" id="al"></p><p class="big ui-num" id="ab"></p></div><p id="at"></p><dl class="ui-dl ui-dl--rows" id="ad" style="width:100%;max-width:460px"></dl><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="yes"></button><button class="ui-btn ui-btn--lg" id="no"></button></div><p class="sub" id="done" role="status"></p></div></div>
+</main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const usd = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+const step = (p) => (p < 200 ? 10 : p < 500 ? 20 : p < 1000 ? 50 : p < 3000 ? 100 : 200);
+const next = (p) => p + step(p), FEE = 1.2;
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.max(0, s % 60)).padStart(2, '0')}`;
+const ART = {
+  sideboard: '<path class="a-t" d="M34 80l-4 20M126 80l4 20"/><rect class="a-w" x="18" y="46" width="124" height="36" rx="2"/><path class="a-d" d="M18 46h124v4H18z"/><path class="a-s" d="M59 52v28M101 52v28M52 66h1M66 66h1M108 66h1"/><path class="a-f" d="M34 46c-3-10 2-12 2-20h6c0 8 5 10 2 20z"/>',
+  lamp: '<path class="a-s" d="M80 100V38"/><path class="a-w" d="M62 40l8-22h20l8 22z"/><path class="a-d" d="M64 98h32v4H64z"/>',
+  lounge: '<path class="a-t" d="M70 74l-8 26M70 74l22 26M66 74h12"/><path class="a-d" d="M30 26c4-3 9-2 11 2l16 34 38 4c5 1 6 9 0 9H54c-4 0-7-2-9-6L28 34c-2-3-1-6 2-8z"/><path class="a-k" d="M38 28c3-2 6 0 7 3l15 26 34 5c4 1 4 5 0 5H58c-3 0-5-2-7-5L37 35c-2-3-1-6 1-7z"/><path class="a-t" d="M118 82v18M108 100h20"/><rect class="a-k" x="102" y="72" width="34" height="9" rx="4"/>',
+  chairs: '<path class="a-t" d="M36 24v76M36 66h34v34M96 24v76M96 66h34v34"/><path class="a-w" d="M34 24h7l3 22h-9zM94 24h7l3 22h-9z"/><rect class="a-f" x="35" y="60" width="38" height="7" rx="3"/><rect class="a-f" x="95" y="60" width="38" height="7" rx="3"/>',
+  table: '<ellipse class="a-l" cx="80" cy="50" rx="56" ry="9"/><path class="a-s" d="M24 50c0 5 25 9 56 9s56-4 56-9-25-9-56-9-56 4-56 9z"/><path class="a-l" d="M74 59h12c0 22 4 32 22 39H52c18-7 22-17 22-39z"/><path class="a-s" d="M74 59c0 22-4 32-22 39h56c-18-7-22-17-22-39"/>',
+  pendant: '<path class="a-s" d="M80 0v34"/><path class="a-f" d="M44 78c0-26 16-42 36-42s36 16 36 42z"/><path class="a-g" d="M72 30h16v8H72z"/><ellipse class="a-l" cx="80" cy="78" rx="36" ry="5"/>',
+  desk: '<path class="a-t" d="M32 58l-6 42M128 58l6 42"/><rect class="a-w" x="18" y="40" width="124" height="18" rx="2"/><path class="a-d" d="M18 40h124v4H18z"/><path class="a-s" d="M80 45v12M48 51h6M106 51h6"/><rect class="a-g" x="96" y="26" width="26" height="14" rx="1"/>',
+  rug: '<path class="a-f" d="M38 30h84l22 66H16z"/><path class="a-l" d="M52 42h56l12 42H40z"/><path class="a-g" d="M80 46l14 17-14 17-14-17z"/><path class="a-s" d="M18 98v4M30 98v4M42 98v4M54 98v4M66 98v4M80 98v4M94 98v4M106 98v4M118 98v4M130 98v4M142 98v4"/>',
+  clock: '<circle class="a-d" cx="80" cy="58" r="40"/><circle class="a-l" cx="80" cy="58" r="33"/><path class="a-s" d="M80 58V36M80 58l16 10M80 28v3M80 85v3M50 58h3M107 58h3"/>',
+  vase: '<path class="a-g" d="M72 20h16c0 14 20 24 20 50 0 18-10 30-28 30S52 88 52 70c0-26 20-36 20-50z"/><path class="a-l" d="M53 62c16 6 38 6 54 0l1 8c-16 7-40 7-56 0z"/><path class="a-k" d="M70 18h20v4H70z"/>',
+  bookcase: '<rect class="a-d" x="40" y="12" width="80" height="90"/><path class="a-w" d="M45 17h70v22H45zM45 44h70v24H45zM45 73h70v24H45z"/><path class="a-g" d="M50 20h5v19h-5zM64 22h6v17h-6zM52 50h6v18h-6zM92 80h14v17H92z"/><path class="a-l" d="M57 18h5v21h-5zM60 48h5v20h-5zM84 50h20v18H84z"/><path class="a-k" d="M72 24h4v15h-4zM50 78h6v19h-6z"/>',
+  sofa: '<path class="a-t" d="M32 88l-3 12M128 88l3 12"/><rect class="a-g" x="22" y="38" width="116" height="40" rx="8"/><rect class="a-f" x="30" y="62" width="50" height="16" rx="4"/><rect class="a-f" x="80" y="62" width="50" height="16" rx="4"/><path class="a-g" d="M14 54c0-6 14-6 14 0v24h104V54c0-6 14-6 14 0v34H14z"/>',
+};
+const pic = (k, label) => `<svg class="art" viewBox="0 0 160 120" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><ellipse class="a-o" cx="80" cy="103" rx="66" ry="4"/>${ART[k]}</svg>`;
+const LOTS = [
+  { n: 1, k: 'sideboard', name: 'Teak sideboard, Denmark, 1962', type: 'Storage', lo: 1200, hi: 1800, bid: 1100, bids: 9 },
+  { n: 2, k: 'lamp', name: 'Brass floor lamp', type: 'Lighting', lo: 180, hi: 260, bid: 200, bids: 6 },
+  { n: 3, k: 'lounge', name: 'Leather lounge chair and footstool', type: 'Seating', lo: 2400, hi: 3200, bid: 2600, bids: 14 },
+  { n: 4, k: 'chairs', name: 'Six oak dining chairs', type: 'Seating', lo: 600, hi: 900, bid: 550, bids: 5 },
+  { n: 5, k: 'table', name: 'Round pedestal table, white, 120 cm', type: 'Tables', lo: 500, hi: 700, bid: 460, bids: 4 },
+  { n: 6, k: 'pendant', name: 'Blue glass pendant lamp', type: 'Lighting', lo: 150, hi: 220, bid: 130, bids: 3 },
+  { n: 7, k: 'desk', name: 'Writing desk with two drawers', type: 'Tables', lo: 800, hi: 1100, bid: 850, bids: 8 },
+  { n: 8, k: 'rug', name: 'Wool rug, 200 by 300 cm', type: 'Rugs and objects', lo: 400, hi: 600, bid: 0, bids: 0 },
+  { n: 9, k: 'clock', name: 'Station wall clock, working', type: 'Rugs and objects', lo: 120, hi: 180, bid: 170, bids: 11 },
+  { n: 10, k: 'vase', name: 'Tall stoneware vase, signed under the foot by a maker nobody could name', type: 'Rugs and objects', lo: 90, hi: 140, bid: 80, bids: 2 },
+  { n: 11, k: 'bookcase', name: 'Bookcase with adjustable shelves', type: 'Storage', lo: 700, hi: 950, bid: 650, bids: 7 },
+  { n: 12, k: 'sofa', name: 'Two-seat sofa, new cover', type: 'Seating', lo: 1000, hi: 1400, bid: 900, bids: 6 },
+];
+const est = (l) => `${usd(l.lo)} to ${usd(l.hi).slice(1)}`;
+const PAST = [['sideboard', 'Teak sideboard, 180 cm', 'October 2026', 1500], ['sideboard', 'Danish teak sideboard, sliding doors', 'June 2026', 1700], ['sideboard', 'Teak sideboard, worn top', 'March 2026', 900], ['clock', 'Railway wall clock', 'December 2026', 410], ['clock', 'Station clock, repainted', 'August 2026', 160], ['lounge', 'Leather lounge chair', 'November 2026', 3400], ['lounge', 'Lounge chair, torn leather', 'May 2026', 1300], ['chairs', 'Six oak dining chairs', 'September 2026', 780], ['chairs', 'Four dining chairs, teak', 'April 2026', 520], ['lamp', 'Brass floor lamp', 'July 2026', 230], ['pendant', 'Glass pendant lamp', 'October 2026', 180], ['desk', 'Teak desk with drawers', 'November 2026', 1150], ['desk', 'Small writing desk', 'February 2026', 640], ['sofa', 'Two-seat sofa', 'December 2026', 1450]];
+const SHOTS = ['Front', 'Back', 'Label or mark'], WORDS = /\b(a|an|the|old|my|from|with|and|of|cm)\b/gi;
+const MADE = /^(teak|oak|brass|glass|leather|wood|wooden|danish|black|white)$/;
+const words = () => el('what').value.toLowerCase().replace(WORDS, ' ').split(/[^a-z]+/).filter((w) => w.length > 2);
+let full;
+el('shots').innerHTML = SHOTS.map((s, i) => `<label class="shot">${ui.icon('plus')}<span>${s}</span><em>${s}</em><input type="file" accept="image/*" aria-label="Picture: ${s}" data-i="${i}"></label>`).join('');
+el('shots').onchange = (e) => { const f = e.target.files[0]; if (!f) return; const b = e.target.closest('.shot'); $('img, .art', b)?.remove(); if (!f.type.startsWith('image/')) { el('ph').className = 'ui-error'; el('ph').textContent = `${f.name} is not a picture. Choose a JPG, PNG or HEIC file.`; return; } const im = new Image(); im.alt = ''; im.src = URL.createObjectURL(f); b.append(im); b.classList.add('is-full'); full.add(+e.target.dataset.i); tidy(); };
+function tidy() { el('ph').className = 'ui-help'; el('ph').textContent = full.size === 0 ? 'Daylight, no flash. The front is enough to start.' : full.size < 3 ? 'A picture of the back or a label makes the estimate closer.' : 'All three. That is what our specialists need.'; }
+function similar() { const ws = words(), hit = (p, w) => p[1].toLowerCase().includes(w.replace(/s$/, '')), kind = ws.filter((w) => !MADE.test(w)); return PAST.filter((p) => kind.some((w) => hit(p, w))).map((p) => [p, ws.filter((w) => hit(p, w)).length]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]).filter((x, i, a) => x[1] >= a[0][1]).slice(0, 4).map((x) => x[0]); }
+let last; function guess() { const s = similar(), v = el('what').value.trim(), key = v.length < 3 || words().every((w) => MADE.test(w)) ? '' : s.map((p) => p[1]).join() || 'none'; if (key === last) return; last = key; const p = s.map((x) => x[3]);
+  el('guess').innerHTML = !key ? '<div><h2 class="ui-title">What similar things sold for</h2><p class="sub">Say what it is, and past prices show here at once.</p></div>' : !s.length ? '<div><h2 class="ui-title">Nothing similar sold here lately</h2><p class="sub">That can be good or bad. Send the pictures and a specialist will tell you.</p></div>'
+    : `<div><p class="sub">${s.length > 1 ? 'Similar ones' : 'A similar one'} sold for</p><p class="big ui-num">${s.length > 1 ? `${usd(Math.min(...p))} to ${usd(Math.max(...p)).slice(1)}` : usd(p[0])}</p><p class="sub">Not an estimate of yours. Condition makes most of the difference.</p></div><ul class="sim">${s.map((x) => `<li>${pic(x[0])}<span class="ui-two ui-two--wrap"><span>${x[1]}</span><small>${x[2]}</small></span><b class="ui-num">${usd(x[3])}</b></li>`).join('')}</ul>`; }
+el('what').oninput = () => { el('whate').hidden = true; el('what').removeAttribute('aria-invalid'); guess(); };
+el('form').onsubmit = (e) => { e.preventDefault(); const w = !el('what').value.trim(), m = !/^\S+@\S+\.\S+$/.test(el('mail').value.trim()); el('whate').hidden = !w; el('maile').hidden = !m; [['what', w], ['mail', m]].forEach(([i, b]) => (b ? el(i).setAttribute('aria-invalid', 'true') : el(i).removeAttribute('aria-invalid')));
+  if (w) return el('what').focus(); if (!full.has(0)) { el('ph').className = 'ui-error'; el('ph').textContent = 'Add at least a picture of the front.'; $('#shots input').focus(); return; } if (m) return el('mail').focus(); el('send').setAttribute('aria-busy', 'true'); setTimeout(() => { el('send').removeAttribute('aria-busy'); view('sent'); ui.settle(el('again')); ui.say('We have it'); }, 600); };
+function view(v) { ['ask', 'sent', 'answer'].forEach((x) => { el(x).hidden = x !== v; }); el('sentp').textContent = `The answer comes to ${el('mail').value || 'you'} by Thursday 31 December.`; }
+const clear = () => { full = new Set(); ['what', 'size', 'mail'].forEach((i) => { el(i).value = ''; el(i).removeAttribute('aria-invalid'); }); ['whate', 'maile'].forEach((i) => { el(i).hidden = true; }); $$('.shot').forEach((b) => { b.classList.remove('is-full'); $('img, .art', b)?.remove(); $('input', b).value = ''; }); tidy(); last = null; guess(); };
+el('again').onclick = () => { clear(); view('ask'); el('what').focus(); };
+let no; el('yes').onclick = () => { if (no) { clear(); view('ask'); el('what').focus(); return; } el('yes').hidden = el('no').hidden = true; el('done').textContent = 'It is in the sale. We call tomorrow to agree on a day to collect it.'; };
+el('no').onclick = () => { if (no) { el('no').hidden = true; el('done').textContent = 'The list of three dealers is in your email.'; return; } el('yes').hidden = el('no').hidden = true; el('done').textContent = 'That is fine. The estimate stays in your email and holds for six months.'; };
+document.addEventListener('ui:state', () => { const s = ui.state; clear(); no = s === 'not-for-auction'; el('done').textContent = ''; el('yes').hidden = el('no').hidden = false;
+  if (s === 'similar-things' || s === 'sent') { el('what').value = 'Teak sideboard'; el('size').value = '180'; el('mail').value = 'tomas@harbourbakery.example'; const b = $('.shot'); b.insertAdjacentHTML('beforeend', pic('sideboard')); b.classList.add('is-full'); full.add(0); tidy(); guess(); }
+  if (s === 'nothing-similar') { el('what').value = 'Brass telescope'; guess(); }
+  $('#answer > div').innerHTML = pic(no ? 'rug' : 'sideboard', no ? 'Your rug' : 'Your sideboard');
+  el('al').textContent = no ? 'Your wool rug' : 'Our estimate for your teak sideboard'; el('ab').textContent = no ? 'Not one for our sales' : '$1,200 to 1,800'; el('at').textContent = no ? 'It is a good rug, but rugs of this kind sell for less than collecting it would cost you. A local dealer will pay more.' : 'Danish, early 1960s, by the look of the legs and the back. The ring on the top costs it about $200.';
+  el('ad').hidden = no; el('ad').innerHTML = [['You receive, after our 15%', '$1,020 to 1,530'], ['We do not sell it below', '$1,000'], ['Next sale it fits', 'Wednesday 10 March']].map((r) => `<div><dt>${r[0]}</dt><dd class="ui-num">${r[1]}</dd></div>`).join('');
+  el('yes').textContent = no ? 'Ask about another thing' : 'Put it in the sale'; el('no').textContent = no ? 'Send me dealers nearby' : 'Not now'; view(s === 'sent' ? 'sent' : s === 'estimate-is-back' || no ? 'answer' : 'ask'); });
+</script>
+</body>
+</html>

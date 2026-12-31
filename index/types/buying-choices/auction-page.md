@@ -90,3 +90,4 @@ State and field directly under the picture, the list of bids last. The field and
 - [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md): Show how long is left, and what happens then.
 - Alternative to [Make an offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/make-an-offer.md): Press an amount below the price, send it, and the seller says yes, no, or names another.
 - Alternative to [My bids and offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/buying-choices/my-bids.md): All your bids and offers on one page, sorted by what you have to do next.
+- Alternative to [Auction lots list](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/auction-lots-list.md) in Auction houses and live auctions: All lots as pictures in number order, each with estimate, highest bid and time left.

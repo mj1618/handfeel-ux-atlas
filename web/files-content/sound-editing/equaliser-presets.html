@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equaliser presets with bass and treble</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; border-bottom: 1px solid var(--line); }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 12px 16px; border-top: 1px solid var(--line); min-width: 0; }
+  .ed__foot > p { flex: 1 1 260px; margin: 0; min-width: 0; }
+  .slide { display: flex; align-items: center; gap: 12px; min-width: 0; font-size: var(--fs-14); }
+  .slide input { flex: 1; min-width: 0; width: 180px; min-height: 24px; accent-color: var(--primary); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } }
+  @media (max-width: 639px) { .slide input { min-height: 44px; } }
+  .ed { max-width: 860px; } .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 20px 24px; }
+  .tone { position: relative; display: grid; gap: 2px; align-content: start; padding: 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; min-width: 0; } .tone:hover { background: var(--wash-1); } .tone:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .tone:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .tone input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .tone svg { width: 100%; height: 56px; margin-bottom: 6px; } .tone path { fill: none; stroke: var(--text-muted); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; } .tone .zero { stroke: var(--line-press); stroke-width: 1; } .tone:has(:checked) path:not(.zero) { stroke: var(--accent); } .tone b { font-weight: var(--fw-strong); } .tone small { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 40px; padding: 4px 24px 20px; } .two .slide span { min-width: 48px; } .two output { min-width: 32px; text-align: right; font-variant-numeric: tabular-nums; } .ed__foot #ab { margin-left: auto; }
+  @media (max-width: 859px) { .grid { padding: 16px; gap: 8px; } .two { padding: 4px 16px 16px; grid-template-columns: 1fr; } } @media (max-width: 639px) { .grid { grid-template-columns: 1fr 1fr; } .tone { grid-template-columns: 1fr; padding: 10px 12px; } .tone svg { height: 32px; margin-bottom: 2px; } .tone small { display: none; } .ed__foot { position: sticky; bottom: 0; background: var(--surface); } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1 class="ui-truncate">Sound of the welcome message</h1><button class="ui-btn ui-btn--primary" id="save" type="button">Save</button></header>
+  <div class="grid" id="grid" role="radiogroup" aria-label="Ready sounds"></div>
+  <div class="two"><label class="slide"><span>Bass</span><input type="range" id="bass" min="-10" max="10" value="0"><output></output></label><label class="slide"><span>Treble</span><input type="range" id="treble" min="-10" max="10" value="0"><output></output></label></div>
+  <footer class="ed__foot" data-ui-foot><button class="ui-btn" id="play" type="button"></button><span class="ui-segment" role="group" aria-label="Compare" id="ab"><button type="button" data-value="before" aria-pressed="false">Before</button><button type="button" data-value="after" aria-pressed="true">After</button></span></footer>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* Undo and redo over whole states. keep() is called before a change. */
+const past = [], ahead = [];
+function history(get, set) {
+  const paint = () => { if ($('#undo')) $('#undo').disabled = !past.length; if ($('#redo')) $('#redo').disabled = !ahead.length; };
+  const go = (a, b) => { if (!a.length) return; b.push(get()); set(a.pop()); paint(); };
+  if ($('#undo')) $('#undo').onclick = () => go(past, ahead);
+  if ($('#redo')) $('#redo').onclick = () => go(ahead, past);
+  paint();
+  return { keep() { past.push(get()); if (past.length > 40) past.shift(); ahead.length = 0; paint(); }, back: () => go(past, ahead) };
+}
+/* A made-up recording: a phone greeting with a noise at the start, a slip of the tongue and a click at the end. The voice is built from tones, so nothing is loaded. */
+const RATE = 44100, SAID = [[1.6, 2.7, 'Thanks for calling Harbour Supplies.'], [5.1, 3.5, 'We are open Monday to Friday, eight to five.'], [9.3, 2.6, 'Um, sorry, that is wrong. Once more.'], [12.9, 3.7, 'We are open Monday to Saturday, eight to five.'], [17.5, 3.8, 'Press 1 for orders, or stay on the line.']];
+const rand = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const VOWEL = { a: [730, 1090, 2440], e: [530, 1840, 2480], i: [340, 2150, 2900], o: [540, 900, 2400], u: [330, 880, 2240], y: [340, 2100, 2800] };
+function speak(out, t0, len, text, seed = 3) {
+  const rnd = rand(seed), syl = (text.toLowerCase().replace('1', 'wun').match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy ]*(?= |$))?/g) || ['a']), one = len / syl.length; let ph = 0;
+  const y = [[0, 0], [0, 0], [0, 0]]; let hp = 0;
+  syl.forEach((s, n) => {
+    const v = VOWEL[(s.match(/[aeiouy]/) || ['a'])[0]], hiss = /^[ ,.]*(s|f|th|h|c|ch)/.test(s) ? .28 : .07, stop = /[,.]/.test(s) ? .3 : 0, loud = .75 + rnd() * .4, from = Math.floor((t0 + n * one) * RATE), size = Math.floor(one * RATE);
+    const r = v.map((f, i) => { const bw = [80, 110, 170][i], R = Math.exp(-Math.PI * bw / RATE); return [2 * R * Math.cos(2 * Math.PI * f / RATE), -R * R, (1 - R) * [1, .6, .4][i]]; });
+    for (let i = 0; i < size && from + i < out.length; i++) {
+      const p = i / size, f0 = 122 * (1.14 - .26 * (n + p) / syl.length + .05 * Math.sin(p * 3.1 + n)); ph = (ph + f0 / RATE) % 1;
+      const body = p < stop ? 0 : Math.sin(Math.PI * clamp((p - Math.max(stop, hiss * .6)) / (1 - Math.max(stop, hiss * .6)), 0, 1)) ** .55, src = (ph < .55 ? Math.sin(Math.PI * ph / .55) ** 2 - .3 : -.3) * body, noise = (rnd() - .5); let sum = 0;
+      r.forEach((c, k) => { const q = y[k], z = src * c[2] * 9 + c[0] * q[0] + c[1] * q[1]; q[1] = q[0]; q[0] = z; sum += z; });
+      const air = noise - hp; hp = noise; out[from + i] += loud * (sum * .3 + (p > stop && p < stop + hiss ? air * .16 * Math.sin(Math.PI * (p - stop) / hiss) : 0));
+    }
+  });
+}
+function level(d, top = .82) { let m = 0; for (let i = 0; i < d.length; i++) m = Math.max(m, Math.abs(d[i])); for (let i = 0; i < d.length; i++) d[i] *= top / m; return d; }
+/* Even out loud and quiet syllables, as a phone does */
+function squash(d) { level(d, 2.6); for (let i = 0; i < d.length; i++) d[i] = Math.tanh(d[i]); return level(d); }
+function recording({ hum = .003, hiss = .004, said = SAID, secs = 24, knocks = true } = {}) {
+  const d = new Float32Array(Math.floor(secs * RATE)), rnd = rand(9); said.forEach(([t, l, s], i) => speak(d, t, l, s, i + 3)); squash(d);
+  for (let i = 0; i < d.length; i++) d[i] += hum * (Math.sin(i / RATE * 628) + .8 * Math.sin(i / RATE * 314)) + (rnd() - .5) * 2 * hiss;
+  if (knocks) [[.45, .5], [.72, .28], [22.7, .42], [22.86, .3]].forEach(([t, v]) => { for (let i = 0; i < 5000; i++) d[Math.floor(t * RATE) + i] += v * Math.exp(-i / 700) * (Math.sin(i * .021) * .7 + (rnd() - .5) * .7); });
+  return d;
+}
+const clock = (t, dec = 1) => { const n = 10 ** dec, v = Math.round(Math.max(0, t) * n) / n, m = Math.floor(v / 60); return `${m}:${(v - m * 60).toFixed(dec).padStart(dec ? 3 + dec : 2, '0')}`; };
+const long = (t) => `${(Math.round(t * 10) / 10).toFixed(1)} s`;
+/* Bars from the real samples. tone(t) gives the colour, gain(t) the loudness at that moment. */
+function wave(canvas, d, a, b, { tone = () => css('--text'), gain, scale = 1 } = {}) {
+  const w = canvas.clientWidth, h = canvas.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || !h) return; if (canvas.width !== Math.round(w * r) || canvas.height !== Math.round(h * r)) { canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); }
+  const g = canvas.getContext('2d'), n = Math.floor(w / 3), per = (b - a) * RATE / n; g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+  for (let i = 0; i < n; i++) { const s = Math.floor(a * RATE + i * per), e = Math.min(d.length, Math.floor(s + per) + 1), step = Math.max(1, Math.floor(per / 220)); if (s >= d.length || s < 0) continue; let m = 0; for (let k = s; k < e; k += step) { const v = Math.abs(d[k]); if (v > m) m = v; } const t = a + (i + .5) * (b - a) / n, z = Math.min(1, m * scale * (gain ? gain(t) : 1)), y = Math.max(1.5, z * h * .96); g.fillStyle = tone(t); g.fillRect(i * 3 + .5, (h - y) / 2, 2, y); }
+}
+/* One player. The hand on the screen follows the clock, so it moves even where a browser plays no sound. */
+const player = {
+  on: false, ctx: null, chain: null, node: null, t0: 0, from: 0, to: 0, loop: false,
+  open() { try { this.ctx ||= new AudioContext(); if (this.ctx.state === 'suspended') this.ctx.resume(); } catch { this.ctx = null; } return this.ctx; },
+  play(d, from, to, { loop = false, tick, end } = {}) {
+    this.stop(true); const c = this.open(); Object.assign(this, { on: true, from, to, loop, tick, end, t0: performance.now() });
+    if (c) { const a = Math.floor(from * RATE), n = Math.max(1, Math.floor(to * RATE) - a), buf = c.createBuffer(1, n, RATE); buf.copyToChannel(d.subarray(a, a + n), 0); this.node = c.createBufferSource(); this.node.buffer = buf; this.node.loop = loop; this.node.connect(this.chain ? this.chain(c) : c.destination); this.node.start(); }
+    const step = () => { if (!this.on) return; if (this.now() >= this.to && !this.loop) return this.stop(); this.tick?.(this.now()); this.raf = requestAnimationFrame(step); }; this.raf = requestAnimationFrame(step);
+  },
+  now() { const p = (performance.now() - this.t0) / 1000, l = this.to - this.from; return this.from + (this.loop ? p % l : p); },
+  stop(quiet) { if (!this.on) return; const t = Math.min(this.now(), this.to); this.on = false; cancelAnimationFrame(this.raf); try { this.node?.stop(); } catch { /* not started */ } this.node = null; if (!quiet) this.end?.(t); },
+};
+const playLook = (b, on, word = 'Play') => { b.innerHTML = `${ui.icon(on ? 'pause' : 'play')}<span>${on ? 'Pause' : word}</span>`; };
+const typing = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range' || e.target.closest?.('dialog, [popover]');
+const redraw = (fn, el) => { new ResizeObserver(fn).observe(el); window.hf?.on?.('theme', () => setTimeout(fn, 30)); };
+/* Filters for the sums on the screen and for the sound: the same five kinds, worked out the same way */
+const DB = 12, BANDS = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000], hz = (f) => f >= 1000 ? `${+(f / 1000).toFixed(f % 1000 && f < 10000 ? 1 : 0)}k` : `${Math.round(f)}`, dbText = (g) => `${g > 0 ? '+' : g < 0 ? '−' : ''}${Math.abs(Math.round(g * 10) / 10)}`;
+function coef({ kind = 'peaking', f, g = 0, q = 1.1 }) {
+  const A = 10 ** (g / 40), w = 2 * Math.PI * Math.min(f, RATE * .49) / RATE, c = Math.cos(w), s = Math.sin(w), al = s / (2 * q), sh = s * Math.SQRT1_2, k = 2 * Math.sqrt(A) * sh;
+  return { peaking: [1 + al * A, -2 * c, 1 - al * A, 1 + al / A, -2 * c, 1 - al / A], highpass: [(1 + c) / 2, -1 - c, (1 + c) / 2, 1 + al, -2 * c, 1 - al], lowpass: [(1 - c) / 2, 1 - c, (1 - c) / 2, 1 + al, -2 * c, 1 - al],
+    lowshelf: [A * (A + 1 - (A - 1) * c + k), 2 * A * (A - 1 - (A + 1) * c), A * (A + 1 - (A - 1) * c - k), A + 1 + (A - 1) * c + k, -2 * (A - 1 + (A + 1) * c), A + 1 + (A - 1) * c - k], highshelf: [A * (A + 1 + (A - 1) * c + k), -2 * A * (A - 1 + (A + 1) * c), A * (A + 1 + (A - 1) * c - k), A + 1 - (A - 1) * c + k, 2 * (A - 1 - (A + 1) * c), A + 1 - (A - 1) * c - k] }[kind];
+}
+const answer = (list, f) => list.reduce((sum, p) => { const [b0, b1, b2, a0, a1, a2] = coef(p), w = 2 * Math.PI * f / RATE, c1 = Math.cos(w), c2 = Math.cos(2 * w), s1 = Math.sin(w), s2 = Math.sin(2 * w), n = (b0 + b1 * c1 + b2 * c2) ** 2 + (b1 * s1 + b2 * s2) ** 2, m = (a0 + a1 * c1 + a2 * c2) ** 2 + (a1 * s1 + a2 * s2) ** 2; return sum + 10 * Math.log10(Math.max(1e-9, n / m)); }, 0);
+const FREQ = Array.from({ length: 121 }, (_, i) => 20 * 1000 ** (i / 120));
+/* What is made louder could distort, so everything comes down by the highest point */
+const spare = (list) => Math.max(0, ...FREQ.map((f) => answer(list, f)));
+const SOUND = recording({ said: [[.3, 2.7, SAID[0][2]], [3.6, 3.5, SAID[3][2]], [7.6, 3.7, SAID[4][2]]], secs: 11.8, hum: .035, hiss: .012, knocks: false });
+/* Playing goes through real filters that glide to new values, so a change is heard at once */
+const eq = { list: [], on: true, nodes: [], out: null, look: null,
+  chain(c) { eq.out = c.createGain(); eq.look = c.createAnalyser(); eq.look.fftSize = 4096; eq.look.smoothingTimeConstant = .75; eq.nodes = []; eq.start = c.createGain(); eq.out.connect(eq.look); eq.look.connect(c.destination); eq.wire(c); return eq.start; },
+  wire(c) { eq.start.disconnect(); eq.nodes.forEach((n) => n.disconnect()); eq.nodes = eq.list.map((p) => { const n = c.createBiquadFilter(); n.type = p.kind || 'peaking'; return n; }); [eq.start, ...eq.nodes, eq.out].reduce((a, b) => { a.connect(b); return b; }); eq.tune(true); },
+  tune(now) { const c = player.ctx; if (!eq.out || !c) return; if (eq.nodes.length !== eq.list.length || eq.list.some((p, i) => eq.nodes[i].type !== (p.kind || 'peaking'))) return eq.wire(c); const to = (a, v) => now ? a.setValueAtTime(v, c.currentTime) : a.setTargetAtTime(v, c.currentTime, .03); eq.list.forEach((p, i) => { const cut = /pass/.test(p.kind || ''); to(eq.nodes[i].frequency, eq.on || !cut ? p.f : p.kind === 'highpass' ? 10 : 21000); to(eq.nodes[i].Q, cut ? 20 * Math.log10(p.q || .7) : p.q || 1.1); to(eq.nodes[i].gain, eq.on ? p.g || 0 : 0); }); to(eq.out.gain, eq.on ? 10 ** (-spare(eq.list) / 20) : 1); },
+};
+const toggleSound = (draw, tick) => { if (player.on) { player.stop(); return; } player.chain = eq.chain; player.play(SOUND, 0, SOUND.length / RATE, { loop: true, tick, end: () => draw() }); draw(); };
+/* Ready sounds, one number for every slider */
+const READY = [['flat', 'Flat', 'As recorded', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]], ['voice', 'Clear voice', 'Words are easier to follow', [-9, -7, -4, -2, 0, 1, 3, 4, 2, 0]], ['rumble', 'Less rumble', 'Takes out hum, wind and traffic', [-12, -11, -7, -2, 0, 0, 0, 0, 0, 0]], ['hiss', 'Less hiss', 'Softens noise and sharp S sounds', [0, 0, 0, 0, 0, 0, -1, -4, -8, -10]], ['warm', 'Warm', 'Fuller and softer', [0, 2, 4, 3, 1, 0, -1, -2, -3, -3]], ['bass', 'More bass', 'Deep tones louder', [6, 6, 5, 2, 0, 0, 0, 0, 0, 0]], ['treble', 'More treble', 'High tones louder', [0, 0, 0, 0, 0, 1, 2, 4, 6, 6]], ['phone', 'Phone line', 'How callers hear it', [-12, -12, -12, -6, 0, 3, 4, 1, -12, -12]]];
+const bandList = (v) => v.map((g, i) => ({ f: BANDS[i], g, q: 1.1 }));
+let pick = 'voice', bass = 0, treble = 0; const curve = (list) => `M${FREQ.filter((_, i) => i % 3 === 0).map((f, i, a) => `${(i / (a.length - 1) * 200).toFixed(1)} ${(28 - clamp(answer(list, f), -14, 14) * 1.8).toFixed(1)}`).join('L')}`;
+$('#grid').innerHTML = READY.map(([id, n, s, v]) => `<label class="tone"><svg viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true"><path class="zero" d="M0 28H200"/><path d="${curve(bandList(v))}"/></svg><b>${n}</b><small>${s}</small><input type="radio" name="tone" value="${id}" aria-label="${n}. ${s}"></label>`).join('');
+const list = () => [...bandList(READY.find((r) => r[0] === pick)[3]), { kind: 'lowshelf', f: 200, g: bass }, { kind: 'highshelf', f: 3000, g: treble }];
+function draw() { eq.list = list(); eq.tune(); $(`[value=${pick}]`).checked = true; [['#bass', bass], ['#treble', treble]].forEach(([k, g]) => { const e = $(k); e.value = g; e.setAttribute('aria-valuetext', `${dbText(g)} decibels`); e.nextElementSibling.textContent = dbText(g); }); $$('#grid .tone').forEach((t) => { const on = $('input', t).checked, r = READY.find((x) => x[0] === $('input', t).value); $('path:last-of-type', t).setAttribute('d', curve(on ? eq.list : bandList(r[3]))); }); $$('#ab button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.value === 'after') === eq.on)); playLook($('#play'), player.on, 'Listen'); }
+$('#grid').addEventListener('change', (e) => { pick = e.target.value; eq.on = true; draw(); });
+/* A press on a sound plays it at once. Arrow keys choose quietly until Listen is on. */
+$('#grid').addEventListener('click', (e) => { if (e.target.matches('input') && e.detail > 0 && !player.on) { pick = e.target.value; eq.on = true; toggleSound(draw); } });
+$('#bass').oninput = (e) => { bass = +e.target.value; eq.on = true; draw(); }; $('#treble').oninput = (e) => { treble = +e.target.value; eq.on = true; draw(); };
+[$('#bass'), $('#treble')].forEach((r) => r.addEventListener('dblclick', () => { r.value = 0; r.dispatchEvent(new Event('input')); }));
+$('#ab').addEventListener('ui:change', (e) => { eq.on = e.detail.value === 'after'; draw(); }); $('#play').onclick = () => toggleSound(draw);
+$('#save').onclick = () => { player.stop(); ui.toast(`Saved with “${READY.find((r) => r[0] === pick)[1]}”${bass || treble ? ' and your bass and treble' : ''}. The recording itself is unchanged.`); };
+const state = ui.state || 'default'; if (state === 'as-recorded') pick = 'flat'; if (state === 'bass-and-treble') { pick = 'flat'; bass = -6; treble = 5; } if (state === 'before') eq.on = false; draw();
+</script>
+</body>
+</html>

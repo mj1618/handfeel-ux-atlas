@@ -78,6 +78,6 @@ Video on top, fields below. Start and End stay beside each other, and the two "S
 ## Also consider
 
 - [Trim handles on a film strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/film-strip-trimmer.md): Pull the two ends of a strip of small pictures to cut the start and the end.
+- Alternative to [Trim handles](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing/trim-handles.md) in Sound editing: Pull the two ends inwards and keep the middle, or remove the middle.
 - Alternative to [Clip from chosen lines](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/clip-from-chosen-lines.md): Mark lines in the text of a long recording and get a short clip of them with captions.
 - Alternative to [Suggested clips from a long video](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/suggested-clips.md): Get the best short parts of a recording with a reason for each. Play, trim, then keep or drop.
-- Alternative to [Play, step and shuttle controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/keys-and-shuttle-wheel.md): Go back, stop and forward with J, K and L, faster each press, or turn a wheel picture by picture.

@@ -184,20 +184,20 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Figure with its source `figure-with-source` | element | 26 | reviewed | `proof-sections` | 2 of 2 | Says where a number comes from and how it was worked out |
 | Hourly forecast `hourly-forecast` | component | 26 | built | `stat-tiles` | 1 of 4 | The next hours with sky, warmth and rain |
 | Share of a list by state `item-ranges` | element | 26 | reviewed | `bar-share-charts` | 1 of 2 | A thin line over a list shows how many are in each state |
-| Personal document vault `personal-document-vault` | screen | 26 | mapped |  | 0 of 3 | Keeps own papers, notes and where things are in one locked place that trusted people can reach |
+| Personal document vault `personal-document-vault` | screen | 26 | built | `home-inventory` | 2 of 3 | Keeps own papers, notes and where things are in one locked place that trusted people can reach |
 | Process flow with states `process-flow` | component | 26 | built | `status-trackers` | 1 of 2 | Steps and branches of a process, with where it stands |
-| Locked cells `protected-range` | component | 26 | mapped |  | 0 of 3 | Shows and sets which cells or columns may not be changed. Hides in editable tables |
+| Locked cells `protected-range` | component | 26 | built | `data-validation` | 2 of 4 | Shows and sets which cells or columns may not be changed. Hides in editable tables |
 | Split one record into two `split-record` | flow | 26 | mapped |  | 0 of 3 | One record holds two people or matters: choose what goes to the new one and what stays |
 | Apply a template to something that exists `apply-template-to-existing` | component | 25 | mapped |  | 0 of 3 | Put a template on a task, page or project already begun, without losing what is there |
 | Stack of cards `card-stack` | component | 25 | reviewed | `wallet-card-stack` | 0 of 7 | A pile of cards, one in front, to flick through or fan out |
 | Cases that share the same facts `cases-that-share-facts` | component | 25 | built | `case-files` | 1 of 2 | Lists other cases or alerts with matching facts, such as the same address or number, and shows which ones |
-| Change a field's type `change-field-type` | component | 24 | mapped |  | 0 of 3 | Turn text into a number, date or choice and see which values will not survive |
+| Change a field's type `change-field-type` | component | 24 | built | `data-validation` | 2 of 4 | Turn text into a number, date or choice and see which values will not survive |
 | How sure a value is `data-confidence` | element | 24 | built | `numbers-as-text` | 2 of 3 | Marks figures that are estimated, incomplete or uncertain |
-| Limits for a cell `data-validation-rules` | screen | 24 | mapped |  | 0 of 3 | Limits what may be typed in a column |
+| Limits for a cell `data-validation-rules` | screen | 24 | built | `data-validation` | 2 of 4 | Limits what may be typed in a column |
 | Duplicate matching rules `duplicate-rules` | screen | 24 | mapped |  | 0 of 3 | Say when two records count as the same, and which value survives a join |
-| File and folder compare `file-compare` | screen | 24 | mapped |  | 1 of 4 | Two files or folders with what is only in one or changed |
+| File and folder compare `file-compare` | screen | 24 | built | `file-comparison` | 5 of 5 | Two files or folders with what is only in one or changed |
 | Picture with title as one unit `lockup` | element | 24 | built | `cards` | 1 of 4 | Picture, title and subtitle that light up and act as one |
-| List of things owned `personal-inventory` | screen | 24 | mapped |  | 0 of 4 | Things with state, value, place and papers |
+| List of things owned `personal-inventory` | screen | 24 | built | `home-inventory` | 4 of 4 | Things with state, value, place and papers |
 | Strength of a search match `search-match-strength` | element | 24 | mapped |  | 0 of 4 | Shows how well each found item fits the search, from strong to weak |
 | Show hidden files `show-hidden-files` | element | 24 | mapped |  | 0 of 0 | Switch system and dot files in a file list on or off |
 | Price ticker `stock-ticker` | component | 24 | mapped |  | 0 of 5 | Live prices of shares, coins or currencies |

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sort into groups</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, p { margin: 0; }
+.ex { max-width: 920px; min-height: 100vh; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 0; display: grid; grid-template-rows: auto 1fr auto; gap: var(--sp-6); }
+.ex h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.sub { color: var(--text-muted); }
+.is-good { color: var(--good); } .is-bad { color: var(--bad); }
+.foot { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 88px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); background: var(--bg); }
+.fb { min-width: 0; } .fb b { display: block; font-size: var(--fs-16); line-height: var(--lh-16); } .foot .acts { display: flex; gap: var(--sp-2); flex: none; } .foot .ui-btn { min-width: 120px; }
+.tile { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 16px; border: 1px solid var(--line-press); border-bottom-width: 3px; border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); font-weight: 500; line-height: 1.3; cursor: pointer; text-align: center; overflow-wrap: anywhere; }
+.tile:hover:not(:disabled) { background: color-mix(in oklab, var(--text) 4%, var(--surface)); } .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .ex { padding: var(--sp-5) var(--sp-4) 0; gap: var(--sp-5); } .foot { flex-direction: column; align-items: stretch; gap: var(--sp-3); min-height: 0; } .foot .acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; } .foot .ui-btn { min-height: 48px; } .fb:empty { display: none; } }
+.play { display: grid; gap: var(--sp-6); align-content: center; }
+.tray { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: center; align-content: center; min-height: 112px; }
+.boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
+.box { position: relative; display: flex; flex-direction: column; min-height: 232px; padding: var(--sp-3); border: 2px dashed var(--line-field); border-radius: var(--r-lg); }
+.box.can { border-color: var(--accent); background: var(--wash-accent); } .box.over { border-style: solid; }
+.put { position: absolute; inset: 0; border: 0; border-radius: var(--r-lg); background: none; cursor: default; } .can .put { cursor: pointer; } .put:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.box h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: 600; text-align: center; margin-bottom: var(--sp-3); pointer-events: none; }
+.in { position: relative; display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: center; pointer-events: none; } .in > * { pointer-events: auto; }
+.tile { touch-action: none; user-select: none; -webkit-user-select: none; min-height: 44px; } .tile.is-on { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile.is-ok { border-color: color-mix(in oklab, var(--good) 45%, var(--line)); color: var(--good); } .tile.is-no { border-color: var(--bad); color: var(--bad); }
+.tile.is-ok::before { content: '✓'; margin-right: 6px; } .tile.is-no::before { content: '✕'; margin-right: 6px; }
+.tile.is-drag { position: fixed; z-index: 9; pointer-events: none; box-shadow: var(--shadow); margin: 0; }
+@media (max-width: 640px) { .play { align-content: start; gap: var(--sp-4); } .boxes { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); } .box { min-height: 92px; } .box h2 { margin-bottom: var(--sp-2); } .tray { min-height: 60px; } .tile { padding: 8px 12px; } }
+</style>
+</head>
+<body>
+<main class="ex"><header><h1>Where does the guest need it?</h1><p class="sub" id="how">Drag each word into its box. Or press a word, then a box.</p></header>
+  <div class="play"><div class="tray" id="tray" role="group" aria-label="Words to sort"></div><div class="boxes" id="boxes"></div></div>
+  <div class="foot"><div class="fb" id="fb"></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Check</button></div></div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const mix = (a, seed = 7) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { seed = (seed * 9301 + 49297) % 233280; const j = Math.floor((seed / 233280) * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const tell = (head = '', text = '', kind = '') => { const f = el('fb'); f.innerHTML = head ? `<b class="${kind ? `is-${kind}` : ''}">${ui.escape(head)}</b><span class="sub">${ui.escape(text)}</span>` : ''; if (head) ui.say(`${head} ${text}`); };
+const G = ['In the room', 'At breakfast', 'When paying'], W = [['la toalla', 0, 'towel'], ['el pan', 1, 'bread'], ['la tarjeta', 2, 'card'], ['la almohada', 0, 'pillow'], ['el recibo', 2, 'receipt'], ['el zumo', 1, 'juice'], ['la ducha', 0, 'shower'], ['la propina', 2, 'tip'], ['la cuchara', 1, 'spoon']];
+let at, on, phase;
+el('boxes').innerHTML = G.map((g, i) => `<section class="box" data-g="${i}"><button class="put" aria-label="${g}"></button><h2>${g}</h2><div class="in"></div></section>`).join('');
+const tiles = W.map((w, i) => { const b = document.createElement('button'); b.className = 'tile'; b.dataset.i = i; b.lang = 'es'; b.textContent = w[0]; return b; });
+function put(i, g) { at[i] = g; (g < 0 ? el('tray') : $(`.box[data-g="${g}"] .in`)).append(tiles[i]); }
+const pick = (t) => { on?.classList.remove('is-on'); on = t; t?.classList.add('is-on'); tiles.forEach((x) => x.setAttribute('aria-pressed', x === t)); $$('.box').forEach((b) => b.classList.toggle('can', !!t)); };
+const left = () => at.filter((g) => g < 0).length;
+function move(t, g) { const i = +t.dataset.i; if (phase !== 'play' && at[i] === W[i][1]) return; if (phase === 'wrong') unmark(); put(i, g); pick(null); t.classList.remove('is-no'); ui.say(g < 0 ? `${W[i][0]} taken back` : `${W[i][0]}: ${G[g]}`); foot(); }
+function unmark() { phase = 'play'; tiles.forEach((t) => t.classList.remove('is-no')); tell(); }
+function foot() { const b = el('go'), n = left(); if (phase === 'play') { b.textContent = 'Check'; n ? b.setAttribute('aria-disabled', 'true') : b.removeAttribute('aria-disabled'); if (n && n < W.length) { el('fb').innerHTML = `<span class="sub">${n} left</span>`; } else if (!n) el('fb').innerHTML = ''; } }
+function check() { el('go').removeAttribute('aria-disabled'); const bad = W.map((w, i) => i).filter((i) => at[i] !== W[i][1]); tiles.forEach((t, i) => { t.classList.toggle('is-ok', !bad.includes(i)); t.classList.toggle('is-no', bad.includes(i)); if (!bad.includes(i)) t.setAttribute('aria-disabled', 'true'); });
+  if (!bad.length) { phase = 'done'; tell('All nine are right', '', 'good'); el('go').textContent = 'Start again'; } else { phase = 'wrong'; tell(`${W.length - bad.length} of ${W.length} are right`, bad.map((i) => `${W[i][0]} is the ${W[i][2]}`).join(', '), 'bad'); el('go').textContent = bad.length === 1 ? 'Move that one again' : `Move those ${bad.length} again`; } }
+el('go').onclick = () => { if (el('go').getAttribute('aria-disabled')) { tell('Sort every word first', `${left()} left`); return; } if (phase === 'play') return check(); if (phase === 'wrong') { const b = W.map((w, i) => i).filter((i) => at[i] !== W[i][1]); unmark(); b.forEach((i) => put(i, -1)); foot(); tiles[b[0]].focus(); return; } start(); tiles[0].focus(); };
+function start() { phase = 'play'; at = W.map(() => -1); tiles.forEach((t, i) => { t.className = 'tile'; t.removeAttribute('aria-disabled'); put(i, -1); }); pick(null); tell(); foot(); }
+let drag, block = 0;
+document.addEventListener('pointerdown', (e) => { const t = e.target.closest('.tile'); if (!t || t.classList.contains('is-ok')) return; const b = t.getBoundingClientRect(); drag = { t, x: e.clientX, y: e.clientY, dx: e.clientX - b.left, dy: e.clientY - b.top, w: b.width, far: false }; });
+const over = (e) => document.elementFromPoint(e.clientX, e.clientY)?.closest('.box, .tray');
+document.addEventListener('pointermove', (e) => { if (!drag) return; const d = drag; if (!d.far && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) { d.far = true; pick(d.t); d.t.classList.add('is-drag'); d.t.style.width = d.w + 'px'; } if (d.far) { d.t.style.left = e.clientX - d.dx + 'px'; d.t.style.top = e.clientY - d.dy + 'px'; const o = over(e); $$('.box').forEach((b) => b.classList.toggle('over', b === o)); } });
+const end = (e, ok) => { if (!drag) return; const d = drag; drag = null; if (!d.far) return; const o = ok && over(e); d.t.classList.remove('is-drag'); d.t.style.cssText = ''; $$('.box').forEach((b) => b.classList.remove('over')); block = Date.now(); if (o) move(d.t, o.dataset.g === undefined ? -1 : +o.dataset.g); else pick(null); };
+document.addEventListener('pointerup', (e) => end(e, true)); document.addEventListener('pointercancel', (e) => end(e, false));
+document.addEventListener('click', (e) => { if (Date.now() - block < 60) return; const t = e.target.closest('.tile'), b = e.target.closest('.box'); if (t && !t.classList.contains('is-ok')) { if (on && on !== t && b) return move(on, +b.dataset.g); if (on === t) return pick(null); pick(t); return; } if (b && on) { const n = tiles[at.findIndex((g, i) => g < 0 && tiles[i] !== on)]; const kb = e.detail === 0; move(on, +b.dataset.g); if (kb) (n || el('go')).focus(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') return pick(null); const g = +e.key - 1, t = e.target.closest?.('.tile'); if (t && !t.classList.contains('is-ok') && g >= 0 && g < G.length) { const n = tiles[at.findIndex((x, i) => x < 0 && tiles[i] !== t)]; move(t, g); (n || el('go')).focus(); } });
+document.addEventListener('ui:state', () => { const s = ui.state; start(); if (s === 'word-chosen') { put(0, 0); put(1, 1); pick(tiles[2]); foot(); } if (s === 'two-wrong' || s === 'all-right') { W.forEach((w, i) => put(i, w[1])); if (s === 'two-wrong') { put(4, 0); put(8, 0); } check(); } });
+</script>
+</body>
+</html>

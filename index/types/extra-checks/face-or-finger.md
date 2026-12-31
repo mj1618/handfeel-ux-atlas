@@ -91,3 +91,4 @@ A sheet from below, close to the sensor. Face needs no press at all. In an app u
 - [Create a passkey after sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in/create-a-passkey.md) in Sign-in: Right after signing in, one offer: replace password and code with one touch next time.
 - [Step-up authentication](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/just-before-it-matters.md): A dialog asks you to confirm it is you, only when you do something risky.
 - [One-time code input](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/one-code-field.md): Type or paste the 6 digits we texted you, and you are signed in.
+- Alternative to [Locked chats folder with a code](https://mj1618.github.io/handfeel-ux-atlas/index/types/private-messaging/locked-chats-folder.md) in Private messages, calls and addresses: Chats you lock move to one folder that opens with four digits or your finger.

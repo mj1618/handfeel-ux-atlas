@@ -96,3 +96,4 @@ The bubble is a bar at the bottom, on top of the keyboard, as wide as the screen
 - [Links](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-links.md): Show what is a link, say where it leads, and take people there.
 - [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md): Let someone open any page or record, or start an action, without going through menus.
 - Alternative to [Embed a video, map or page](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/embed-from-elsewhere.md): Paste an address, and it becomes a player, a map, a card or a plain link.
+- Alternative to [Cross-reference to a heading or figure](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-values-in-documents/cross-reference.md) in Live values in documents: “See Figure 2” that points to the figure itself, and changes when the figure moves.

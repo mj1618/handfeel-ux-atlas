@@ -77,3 +77,4 @@ The panel is a low sheet at the bottom. Both sliders are in reach of the thumb a
 
 - [Line spacing menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/paragraph-formatting/line-spacing-menu.md): Open a short menu: Single, 1.15, 1.5 or Double, and add or remove space around the paragraph.
 - [Fields for design values](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields.md): Set a size, angle, opacity, gradient or curve while you watch the drawing change.
+- Alternative to [Paragraph panel with hyphenation](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/paragraph-panel.md) in Page layout and typesetting: One panel for the chosen paragraph: alignment, indents, spacing, drop cap and hyphens.

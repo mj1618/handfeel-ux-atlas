@@ -11,11 +11,11 @@ For somebody starting a product. These types have options made for that kind of 
 ## Accounting: invoices, bills, bank, reports
 
 - Screens: approvals, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, pay-runs, stock-dashboards, working-with-suppliers
-- Parts: invoice-editors, bank-reconciliation, chart-of-accounts, tax-returns, closing-the-books, correct-transactions, recurring-journals, supplier-returns
+- Parts: invoice-editors, chart-of-accounts, tax-returns, closing-the-books, correct-transactions, recurring-journals, group-accounts, supplier-returns
 
 ## CRM: contacts, deals, quotes
 
-- Screens: customer-profiles, support-inboxes, report-library-pages, quotes, customer-lists, crm-screen, review-management, automation-runs
+- Screens: customer-profiles, support-inboxes, report-library-pages, quotes, customer-lists, crm-screen, automation-runs, insurance-agent-tools
 - Parts: pipelines, campaigns, lead-handling, sales-targets, call-centre, target-accounts, tenders, turnaround-reports
 
 ## Help desk: inbox, tickets, help centre
@@ -30,7 +30,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Booking: appointments, reservations, calendars
 
-- Screens: baskets, local-business-pages, my-bookings-pages, page-builders, point-of-sale, rewards-referrals, availability-results-pages, booking-reports
+- Screens: baskets, local-business-pages, page-builders, point-of-sale, rewards-referrals, availability-results-pages, booking-reports, phone-keys
 - Parts: travel-search-forms, ticket-pickers, traveller-details, queues-check-in, court-and-equipment-booking, guest-check-in, place-facts-and-photos, treatment-bookings
 
 ## Banking: accounts, payments, cards
@@ -41,7 +41,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## HR: staff, leave, rosters, pay
 
 - Screens: team-wiki-pages, pay-runs, hiring, hr-screen, job-board-pages, course-home-pages, candidate-pages, attendance
-- Parts: change-history, leave, performance-reviews, staff-news, quizzes, course-builders, staff-recognition, staff-training
+- Parts: leave, performance-reviews, staff-news, quizzes, course-builders, staff-training, practice-exercises, salary-bands-and-raises
 
 ## Analytics: reports, charts, metrics
 
@@ -51,7 +51,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Content: articles, pages, media
 
 - Screens: content-screen, page-builders, video-pages, site-settings, draft-previews, streaming-homes, music-libraries, journals
-- Parts: text-editors, share-dialogs, content-moderation, image-editors, media-players, design-editors, rulers-and-guides, meal-planners
+- Parts: text-editors, share-dialogs, image-editors, media-players, design-editors, rulers-and-guides, meal-planners, book-and-film-lists
 
 ## Health: patients, records, appointments
 
@@ -61,14 +61,14 @@ For somebody starting a product. These types have options made for that kind of 
 ## Education: courses, lessons, students
 
 - Screens: event-pages, page-builders, video-pages, hiring, education-screen, course-home-pages, lesson-pages, encyclopedia-pages
-- Parts: share-dialogs, content-moderation, campaigns, media-players, quizzes, course-builders, student-records, parent-portals
+- Parts: share-dialogs, content-moderation, campaigns, media-players, quizzes, student-records, parent-portals, practice-exercises
 
 ## Property: listings, tenants, viewings
 
 - Screens: project-home-pages, file-viewers, quotes, saved-items-pages, map-search-pages, listing-detail-pages, review-management, property-screen
-- Parts: getting-paid, inspections, job-sheets, place-facts-and-photos, price-history-and-advice, letting-a-home, equipment-service-plans, hotel-rates-and-rooms
+- Parts: getting-paid, inspections, job-sheets, place-facts-and-photos, letting-a-home, selling-a-home, hotel-housekeeping-and-guests, hotel-rates-and-rooms
 
 ## Logistics: shipments, routes, warehouse
 
-- Screens: product-pages, order-handling, shop-orders-screen, my-bookings-pages, availability-results-pages, stock-dashboards, logistics-screen, working-with-suppliers
-- Parts: address-fields, stock-control, purchase-requests, inspections, parcel-tracking, sending-parcels, freight-shipping, production-orders
+- Screens: order-handling, my-bookings-pages, availability-results-pages, stock-dashboards, logistics-screen, working-with-suppliers, phone-keys, expiring-and-blocked-stock
+- Parts: stock-control, purchase-requests, inspections, parcel-tracking, sending-parcels, freight-shipping, production-orders, hire-shop-admin

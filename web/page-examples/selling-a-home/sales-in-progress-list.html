@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales in progress list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); } .wrap > * { min-width: 0; }
+h1 { font-size: 26px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; } h2 { font-size: var(--fs-16); font-weight: 600; }
+.sub { color: var(--text-muted); margin-top: 4px; } .bad { color: var(--bad); } small { font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } }
+.wrap { max-width: 1160px; } .s { border-bottom: 1px solid var(--line); } .s__row { display: grid; grid-template-columns: minmax(0, 1.2fr) 168px minmax(0, 1.5fr) 92px 148px; gap: 24px; align-items: center; min-height: 76px; padding: 10px 0; } .s__row small { display: block; } .s__row > .ui-btn { width: 100%; } .hd { min-height: 0; padding: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); border-bottom: 1px solid var(--line-press); }
+.nm { border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; padding: 0; min-height: 44px; display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; align-items: center; } .nm b { font-weight: 600; font-size: var(--fs-16); display: block; } .nm:hover b { text-decoration: underline; text-underline-offset: 3px; } .nm .ui-icon { color: var(--text-muted); transition: transform var(--dur-1); } .nm[aria-expanded=true] .ui-icon { transform: rotate(90deg); }
+.pg { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; } .pg i { height: 8px; border-radius: 2px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .pg i.d { background: color-mix(in oklab, var(--text) 45%, var(--surface)); box-shadow: none; } .pg i.n { background: var(--accent); box-shadow: none; } .pg i.l { background: var(--bad); box-shadow: none; } .pg + small { margin-top: 5px; } .why b { font-weight: 600; } .kd { text-align: right; }
+.in { padding: 0 0 18px 24px; display: grid; gap: 10px; max-width: 640px; } .in li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 4px 0; } .in li span:first-child { color: var(--text-muted); } .out { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 860px) { .hd { display: none !important; } .s__row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; padding: 14px 0; } .s__row > :nth-child(2) { grid-column: 1 / -1; grid-row: 3; } .why { grid-column: 1 / -1; grid-row: 2; } .kd { grid-row: 1; grid-column: 2; } .s__row > .ui-btn { grid-column: 1 / -1; } .s__row > span:last-child { display: none; } .in { padding-left: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 id="h"></h1><p class="sub" id="sub">Slowest first, measured against how long the step usually takes.</p></header>
+  <div class="ui-figs" role="tablist" aria-label="Sales" id="figs"></div>
+  <section id="list" aria-label="Sales in progress"></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, today = D.today(), day = s => D.fromIso(s), sh = s => { const d = day(s); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const ST = ['Offer', 'Contract', 'Inspection', 'Loan', 'Papers', 'Keys'];
+// home, price, step now, who holds it up, what is missing, days waited, usual days, keys, action, notes
+const S0 = () => [['8 Mill Lane', 1120000, 3, 'Buyer’s bank', 'Loan not approved', 19, 9, '2027-01-15', 'Call the bank', [['24 Dec', 'Bank: one payslip is missing'], ['18 Dec', 'Buyer sent the papers']]], ['Unit 4, 60 Station Street', 512000, 4, 'Marsh & Co', 'Draft transfer not sent', 16, 10, '2027-01-08', 'Call Marsh & Co', [['21 Dec', 'Left a message, nobody rang back']]], ['27 Orchard Row', 735000, 2, 'Sellers', 'Have not chosen a day for the inspection', 9, 5, '2027-02-12', 'Call the sellers', [['19 Dec', 'Three days offered by email']]], ['14 Alder Street', 858000, 3, 'Buyer’s bank', 'Loan is being checked', 6, 9, '2027-01-29', '', [['24 Dec', 'Bank: answer by 30 December']]], ['3 Creek Road', 640000, 4, 'Corran Legal', 'Checks the title', 4, 10, '2027-01-22', '', [['23 Dec', 'Draft transfer sent']]], ['19 Kestrel Court', 589000, 1, 'Buyer', 'Reads the contract', 3, 7, '2027-02-19', '', [['25 Dec', 'Contract sent']]], ['51 Harrow Road', 926000, 5, 'You', 'Last walk through on 6 January, 10 am', 2, 7, '2027-01-07', '', [['26 Dec', 'Money is with the solicitors']]], ['2 Park Avenue', 1385000, 0, 'Sellers', 'Decide between two offers', 1, 3, '2027-02-26', '', [['27 Dec', 'Second offer came in']]]].map((s, i) => ({ i, a: s[0], p: s[1], st: s[2], who: s[3], what: s[4], d: s[5], u: s[6], k: s[7], act: s[8], log: s[9] }));
+let S, show, open;
+const late = s => !s.chased && s.d > s.u, jan = s => s.k < '2027-02-01';
+function figs() { const F = [['all', S.length, 'In progress'], ['late', S.filter(late).length, 'Need a call'], ['jan', S.filter(jan).length, 'Keys in January']]; $('figs').innerHTML = F.map(f => `<button class="ui-fig${f[0] === 'late' && f[1] ? ' ui-fig--bad' : ''}" role="tab" data-value="${f[0]}" aria-controls="list" aria-selected="${f[0] === show}" tabindex="${f[0] === show ? 0 : -1}"><b>${f[1]}</b><span>${f[2]}</span></button>`).join(''); }
+function draw() { const c = S.filter(late).length; $('h').textContent = c ? `${c} sale${c > 1 ? 's need' : ' needs'} a call today` : S.length ? 'Every sale is moving' : 'No sales in progress'; $('figs').hidden = $('sub').hidden = !S.length;
+  const L = S.filter(s => show === 'all' || (show === 'late' ? late(s) : jan(s))).sort((a, b) => late(b) - late(a) || b.d / b.u - a.d / a.u); let first = true;
+  $('list').innerHTML = !S.length ? `<div class="ui-empty">${ui.art('people')}<h3>Nothing under offer</h3><p>A sale appears here as soon as an offer is accepted.</p></div>` : L.length ? `<div class="s__row hd"><span style="padding-left:24px">Home</span><span>How far</span><span>Who holds it up</span><span class="kd">Keys</span><span></span></div><ul>${L.map(s => { const l = late(s), on = open === s.i, f = l && first; if (l) first = false; return `<li class="s"><div class="s__row"><button class="nm" type="button" data-open="${s.i}" aria-expanded="${on}">${ui.icon('chevron-right', 'sm')}<span><b>${s.a}</b><small class="ui-num">${ui.money(s.p).replace('.00', '')}</small></span></button><div><div class="pg" role="img" aria-label="Step ${s.st + 1} of 6">${ST.map((x, i) => `<i class="${i < s.st ? 'd' : i === s.st ? l ? 'l' : 'n' : ''}"></i>`).join('')}</div><small>${ST[s.st]}, ${s.st + 1} of 6</small></div><div class="why"><b>${s.who}</b> <span class="${l ? 'bad' : 'ui-muted'}">${s.d} day${s.d > 1 ? 's' : ''}, usually ${s.u}</span><br>${s.what}</div><span class="kd ui-num">${sh(s.k)}</span>${l ? `<button class="ui-btn${f ? ' ui-btn--primary' : ''}" type="button" data-call="${s.i}">${s.act}</button>` : s.chased ? `<span class="ui-status ui-status--done">Called today</span>` : '<span></span>'}</div>${on ? `<div class="in"><ul>${s.log.map(x => `<li><span>${x[0]}</span><span>${x[1]}</span></li>`).join('')}</ul>${l ? `<div role="group" aria-label="How did the call go?"><p class="ui-strong" style="margin-bottom:8px">${s.who}: <a class="ui-link" href="tel:0491570${150 + s.i}">0491 570 ${150 + s.i}</a>. How did it go?</p><div class="out"><button class="ui-btn" type="button" data-res="ok" data-i="${s.i}">Done by Thursday</button><button class="ui-btn" type="button" data-res="no" data-i="${s.i}">No answer</button><button class="ui-btn" type="button" data-res="week" data-i="${s.i}">Needs another week</button></div></div>` : ''}</div>` : ''}</li>`; }).join('')}</ul>` : `<div class="ui-empty"><h3>Nobody to call</h3><p>No sale waits longer than usual.</p></div>`; }
+$('list').addEventListener('click', e => { const o = e.target.closest('[data-open], [data-call]'), r = e.target.closest('[data-res]');
+  if (o) { const i = +(o.dataset.open ?? o.dataset.call), c = 'call' in o.dataset; open = open === i && !c ? null : i; draw(); const t = c ? document.querySelector(`[data-i="${i}"]`) : null; (t || document.querySelector(`[data-open="${i}"]`)).focus(); if (c) ui.settle(document.querySelector('.in')); }
+  if (r) { const s = S[r.dataset.i], was = { ...s, log: [...s.log] }, k = r.dataset.res; s.log = [['28 Dec', { ok: `${s.who}: done by Thursday`, no: 'No answer. Try again tomorrow', week: `${s.who}: needs another week` }[k]], ...s.log]; s.chased = true; if (k === 'week') s.k = D.iso(D.addDays(day(s.k), 7)); open = null; figs(); draw(); const b = document.querySelector('[data-call]') || document.querySelector('[data-open]'); b && b.focus({ preventScroll: true }); ui.settle($('list'));
+    ui.toast({ ok: `${s.a}: comes back on Friday if nothing arrived`, no: `${s.a}: comes back tomorrow`, week: `${s.a}: keys moved to ${sh(s.k)}` }[k], { action: 'Undo', ms: 10000, onAction() { S[s.i] = was; figs(); draw(); document.querySelector(`[data-open="${s.i}"]`).focus(); } }); } });
+$('figs').addEventListener('ui:change', e => { show = e.detail.value; open = null; draw(); });
+function seed() { const s = ui.state; S = s === 'nothing-in-progress' ? [] : S0(); show = 'all'; open = s === 'call-open' ? 0 : null; if (s === 'all-moving') S.forEach(x => { if (x.d > x.u) x.d = 2; }); figs(); draw(); }
+document.addEventListener('ui:state', seed);
+</script>
+</body>
+</html>

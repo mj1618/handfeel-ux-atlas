@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hide my email at sign-up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); } .he { display: grid; grid-template-columns: minmax(0, 1fr) 480px; min-height: 100dvh; } .he :is(h1, h2, p) { margin: 0; } .he [hidden] { display: none !important; }
+  .fm { display: grid; align-content: center; justify-items: center; padding: var(--sp-8) var(--sp-5); min-width: 0; } .fm > * { width: 100%; max-width: 440px; } .fm h1 { font-size: 32px; line-height: 38px; letter-spacing: -.02em; padding-bottom: var(--sp-6); } .fm h1:focus { outline: 0; } .fm form { display: grid; gap: var(--sp-5); }
+  .sug { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; margin-top: 6px; background: var(--surface-float); box-shadow: var(--shadow); } .sug button { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: var(--sp-3); align-items: center; width: 100%; padding: var(--sp-3); min-height: 68px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .sug button + button { border-top: 1px solid var(--line); } .sug button:is(:hover, .is-on) { background: var(--wash-accent); } .sug button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: var(--r-lg); } .sug .ui-two--wrap small { overflow-wrap: anywhere; } .sug .ui-icon { justify-self: center; }
+  .used { display: flex; align-items: flex-start; gap: var(--sp-2); padding-top: 6px; } .used span { flex: 1; min-width: 0; }
+  .see { background: var(--surface-2); display: grid; align-content: center; gap: var(--sp-3); padding: var(--sp-8); min-width: 0; } .box { background: var(--surface); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: 4px; } .box b { font-size: 20px; line-height: 28px; overflow-wrap: anywhere; } .see > .ui-icon { justify-self: center; rotate: 90deg; } .box.is-raw b { color: var(--bad); }
+  @media (max-width: 859px) { .he { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } .fm { padding: var(--sp-6) var(--sp-4); align-content: start; } .fm h1 { font-size: 26px; line-height: 32px; padding-bottom: var(--sp-4); } .see { padding: var(--sp-5) var(--sp-4) var(--sp-8); align-content: start; } .box { padding: var(--sp-4); } .box b { font-size: 16px; line-height: 22px; } }
+</style>
+</head>
+<body>
+<main class="he"><section class="fm" aria-label="Sign up"><h1 id="h" tabindex="-1">Create your Fernhill Books account</h1><form id="f" novalidate>
+  <div class="ui-field"><label class="ui-label" for="n">Name</label><input class="ui-input ui-input--xl" id="n" value="Imogen Kerr" autocomplete="name"></div>
+  <div class="ui-field"><label class="ui-label" for="m">Email</label><input class="ui-input ui-input--xl" id="m" type="email" autocomplete="off" spellcheck="false" aria-controls="sug" aria-describedby="m-e used"><div class="sug" id="sug" role="group" aria-label="Which address"></div><div class="used ui-small" id="used" hidden></div><p class="ui-error" id="m-e" hidden></p></div>
+  <div class="ui-field"><label class="ui-label" for="p">Password</label><input class="ui-input ui-input--xl" id="p" type="password" autocomplete="new-password"></div>
+  <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go">Create account</button></form></section>
+  <section class="see" aria-label="Who sees what" aria-live="polite"><div class="box" id="shop"><span class="ui-muted">Fernhill Books sees</span><b id="a"></b></div><i data-ui-icon="arrow-right"></i><div class="box"><span class="ui-muted">You read their mail at</span><b>imogen@kerr.example</b></div></section></main>
+<script>
+const $ = (s) => document.querySelector(s), s0 = ui.state, own = 'imogen@kerr.example', W = ['quiet.maple.27', 'amber.kettle.61', 'north.pencil.08', 'soft.harbour.94', 'plain.window.35'];
+let i = 0, open = false, done = false, refuses = s0 === 'site-says-no'; const alias = () => `${W[i % W.length]}@relay.example`, m = $('#m');
+function sug() { $('#sug').hidden = !open; $('#sug').innerHTML = `<button type="button" data-u="hide" class="is-on">${ui.icon('eye-off')}<span class="ui-two ui-two--wrap"><b>Hide my email</b><small>${alias()} forwards to you</small></span></button><button type="button" data-u="own">${ui.icon('mail')}<span class="ui-two ui-two--wrap"><span>Use my own address</span><small>${own}</small></span></button>`; }
+function draw() { const v = m.value.trim(), hid = v.endsWith('@relay.example'); $('#used').hidden = !hid || !$('#m-e').hidden; if (hid) $('#used').innerHTML = `${ui.icon('eye-off', 'sm')}<span>Hidden address, made for this shop only</span><button class="ui-link" type="button" id="next">Another one</button>`; $('#a').textContent = v || (open ? alias() : 'Nothing yet'); $('#shop').classList.toggle('is-raw', v === own); sug(); }
+const say = (t) => { const e = $('#m-e'); e.hidden = !t; if (t) { e.innerHTML = `${ui.icon('alert', 'sm')}<span>${t}</span>`; m.setAttribute('aria-invalid', 'true'); } else m.removeAttribute('aria-invalid'); };
+function use(k) { ui.write(m, k === 'hide' ? alias() : own); open = false; say(''); draw(); }
+m.addEventListener('focus', () => { if (!m.value && !open) { open = true; draw(); } }); m.addEventListener('input', () => { open = !m.value; say(''); draw(); }); m.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' && open) { e.preventDefault(); $('#sug button').focus(); } if (e.key === 'Escape' && open) { open = false; draw(); } });
+$('#sug').addEventListener('keydown', (e) => { const b = [...document.querySelectorAll('#sug button')], n = b.indexOf(e.target); if (e.key === 'ArrowDown') { e.preventDefault(); b[Math.min(1, n + 1)].focus(); } if (e.key === 'ArrowUp') { e.preventDefault(); (n ? b[0] : m).focus(); } if (e.key === 'Escape') { open = false; draw(); $('#p').focus(); } });
+$('#sug').addEventListener('click', (e) => { const b = e.target.closest('[data-u]'); if (b) { use(b.dataset.u); $('#p').focus({ preventScroll: true }); } }); $('#used').addEventListener('click', (e) => { if (e.target.closest('#next')) { i++; ui.write(m, alias()); open = false; draw(); $('#next').focus(); } });
+$('#f').addEventListener('submit', (e) => { e.preventDefault(); const v = m.value.trim(); if (!v || !/^\S+@\S+\.\S+$/.test(v)) { say(v ? 'Add the part after the @' : 'Choose an address or type one'); draw(); m.focus(); return; } if (refuses && v.endsWith('@relay.example')) { no(); return; } finish(); });
+function no() { say(`Fernhill Books does not take relay addresses. <button class="ui-link" type="button" onclick="i++; altDomain()">Use one at your own domain</button>`); draw(); m.focus({ preventScroll: true }); }
+function altDomain() { ui.write(m, 'imogen.books@kerr-post.example'); refuses = false; open = false; say(''); $('#used').hidden = false; $('#used').innerHTML = `${ui.icon('eye-off', 'sm')}<span>Also hidden, at your own domain</span>`; $('#a').textContent = m.value; sug(); $('#p').focus({ preventScroll: true }); }
+function finish() { const v = m.value.trim(), hid = v !== own; $('#h').textContent = 'Your account is ready'; $('#f').innerHTML = hid ? `<p>Order mail from Fernhill Books arrives in your normal inbox. When you reply, they still see only the hidden address.</p><p>Tired of their mail? Turn the address off and nothing gets through.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" onclick="ui.toast('To the shop')">Start shopping</button><button class="ui-btn ui-btn--xl" type="button" onclick="ui.toast('Your hidden addresses open')">See my hidden addresses</button></div>` : '<p>Fernhill Books has your own address.</p><div><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" onclick="ui.toast(\'To the shop\')">Start shopping</button></div>'; $('#h').focus({ preventScroll: true }); ui.settle($('#f')); }
+addEventListener('load', () => { if (s0 === 'default') { open = true; draw(); } if (s0 === 'hidden') use('hide'); if (s0 === 'own-address') use('own'); if (s0 === 'site-says-no') { use('hide'); no(); } if (s0 === 'signed-up') { use('hide'); finish(); } }); open = s0 === 'default'; draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hold the phone to the lock</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { margin: 0; }
+  .st { display: grid; grid-template-columns: minmax(0, 1fr) 440px; min-height: 100dvh; background: var(--surface); } .st :is(h1, h2, p) { margin: 0; } .st [hidden] { display: none !important; }
+  .hall { position: relative; display: grid; grid-template-rows: 1fr auto; background: var(--surface-2); padding: var(--sp-8) var(--sp-8) 0; min-width: 0; }
+  .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)); gap: var(--sp-10); justify-content: center; align-items: end; }
+  .door { position: relative; height: min(560px, 74dvh); border: 1px solid var(--line-press); border-bottom: 0; background: var(--surface); padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; border-radius: var(--r-sm) var(--r-sm) 0 0; overflow: hidden; }
+  .door:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .door { --lt: 44%; }
+  .door b { position: absolute; left: 24px; top: 40px; font-size: 32px; line-height: 36px; font-variant-numeric: tabular-nums; }
+  .lock { position: absolute; right: 18px; top: var(--lt); width: 54px; height: 128px; border-radius: 27px; background: color-mix(in oklab, var(--text) 78%, var(--surface)); display: grid; justify-items: center; align-content: space-between; padding: 14px 0 12px; }
+  .lamp { width: 14px; height: 14px; border-radius: 50%; background: color-mix(in oklab, var(--surface) 38%, var(--text)); transition: background var(--dur-2); }
+  .grip { position: absolute; right: 38px; top: calc(var(--lt) + 58px); width: 74px; height: 16px; border-radius: 8px; background: color-mix(in oklab, var(--text) 45%, var(--surface)); transform-origin: right center; transition: rotate var(--dur-3) var(--ease-out); }
+  .lock .ui-icon { color: var(--surface); }
+  .is-near .lamp { background: var(--warn); } .is-open .lamp { background: var(--good); box-shadow: 0 0 0 5px color-mix(in oklab, var(--good) 35%, transparent); } .is-no .lamp { background: var(--bad); box-shadow: 0 0 0 5px color-mix(in oklab, var(--bad) 35%, transparent); }
+  .is-open .grip { rotate: -24deg; }
+  .floor { height: 56px; margin: 0 calc(var(--sp-8) * -1); border-top: 2px solid var(--line-press); display: grid; place-items: center; padding: 0 var(--sp-4); text-align: center; }
+  .side { display: grid; place-items: center; padding: var(--sp-6); border-left: 1px solid var(--line); }
+  .phone { width: 100%; max-width: 340px; min-height: 600px; display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-6) var(--sp-4) var(--sp-4); border: 8px solid var(--text); border-radius: 40px; background: var(--surface); box-shadow: var(--shadow); cursor: grab; touch-action: none; position: relative; z-index: 3; box-sizing: border-box; }
+  .phone.is-held { cursor: grabbing; } .phone.is-back { transition: translate var(--dur-3) var(--ease-out); }
+  .key { flex: 1; display: grid; align-content: space-between; gap: var(--sp-6); padding: var(--sp-5); border-radius: 20px; background: var(--strong); color: var(--on-strong); min-height: 300px; user-select: none; -webkit-user-select: none; }
+  .key .num { font-size: 80px; line-height: 84px; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .key .say { display: grid; gap: var(--sp-3); justify-items: start; } .key .say b { font-size: var(--fs-20); line-height: 26px; } .key .say .ui-icon { width: 40px; height: 40px; }
+  .key.is-good { background: var(--good); color: var(--surface); } .key.is-bad { background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 2px var(--bad); } .key.is-off { background: var(--surface-2); color: var(--text); }
+  .phone .ui-btn { touch-action: manipulation; }
+  .code { font-size: 48px; line-height: 56px; font-weight: 600; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+  .wave path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  @media (prefers-reduced-motion: no-preference) { .is-wait .wave path { animation: w 1.2s infinite; } .is-wait .wave path:nth-child(2) { animation-delay: .15s; } .is-wait .wave path:nth-child(3) { animation-delay: .3s; } @keyframes w { 50% { opacity: .25; } } }
+  @media (max-width: 859px) {
+    .st { grid-template-columns: minmax(0, 1fr); grid-template-rows: 236px 1fr; } .hall { padding: var(--sp-4) var(--sp-4) 0; } .doors { gap: var(--sp-5); } .door { height: 180px; } .door b { left: 14px; top: 14px; font-size: 24px; line-height: 28px; } .door { --lt: 34px; } .lock { right: 14px; } .grip { right: 34px; width: 60px; } .floor { height: 38px; margin: 0 calc(var(--sp-4) * -1); }
+    .side { border: 0; padding: 0; place-items: stretch; } .phone { max-width: none; border: 0; border-radius: 0; box-shadow: none; min-height: 0; padding: var(--sp-4); } .key { min-height: 260px; }
+  }
+</style>
+</head>
+<body>
+<main class="st">
+  <section class="hall" aria-label="The hallway">
+    <div class="doors">
+      <button class="door" type="button" data-door="412" aria-label="Hold the phone to the lock of 412"><b>412</b><span class="lock"><span class="lamp"></span><i data-ui-icon="key"></i></span><span class="grip"></span></button>
+      <button class="door" type="button" data-door="414" aria-label="Hold the phone to the lock of 414"><b>414</b><span class="lock"><span class="lamp"></span><i data-ui-icon="key"></i></span><span class="grip"></span></button>
+    </div>
+    <p class="floor ui-small">Drag the phone to a lock, or press a door</p>
+  </section>
+  <section class="side" aria-label="Your phone"><div class="phone" id="phone">
+    <div class="ui-spread"><h1 class="ui-title">Alder House</h1><span class="ui-small ui-muted" id="till">Until Thu 31 Dec, 11 am</span></div>
+    <div class="key" id="key"><span class="num">412</span><div class="say" id="say" role="status"></div></div>
+    <div id="foot" class="ui-stack ui-stack--sm"></div>
+  </div></section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], phone = $('#phone'), key = $('#key');
+const wave = '<svg class="ui-icon wave" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 7.2a5 5 0 0 1 0 5.6"/><path d="M9.8 5a8.4 8.4 0 0 1 0 10"/><path d="M13.1 2.9a12 12 0 0 1 0 14.2"/></svg>';
+let view = 'ready', dead = ui.state === 'no-answer', misses = 0, timer, busy = false;
+const V = {
+  ready: ['', wave, 'Hold near the lock', 'No need to open the app or unlock the phone.', ['code']],
+  wait: ['is-wait', wave, 'Keep holding', '', []],
+  open: ['is-good', ui.icon('check'), 'Unlocked', 'Push the handle now. It locks again in 5 seconds.', []],
+  wrong: ['is-bad', ui.icon('x'), 'This is 414. Yours is 412', 'One door to the left.', ['code']],
+  miss: ['is-bad', ui.icon('alert'), 'The lock did not answer', 'Hold the top edge of the phone flat on the lock, and wait for the light.', ['code', 'desk']],
+  early: ['is-off', ui.icon('clock'), 'Works from 2:00 pm', 'Your room is being cleaned. We tell you if it is ready sooner.', ['desk']],
+  off: ['is-off', ui.icon('alert'), 'Keys are switched off', 'This phone cannot talk to locks until contactless is on.', ['on', 'code']],
+  ended: ['is-off', ui.icon('clock'), 'This key has ended', 'You checked out on Thu 31 Dec at 10:42 am.', ['desk']],
+  code: ['is-off', '', '', '', ['back', 'desk']] };
+const F = { code: ['Use a door code', 'code'], desk: ['Call reception', 'desk'], on: ['Turn on contactless', 'on', 'ui-btn--primary'], back: ['Back to the key', 'back'] };
+function show(v) {
+  view = v; const [cls, icon, title, text, foot] = V[v]; key.className = `key ${cls}`;
+  $('#say').innerHTML = v === 'code' ? '<span class="code">5826</span><b>Type this on the lock, then #</b><span>Works once, for the next 10 minutes.</span>' : `${icon}<b>${title}</b>${text ? `<span>${text}</span>` : ''}`;
+  $('#foot').innerHTML = foot.map((f) => `<button class="ui-btn ui-btn--lg ui-btn--block ${F[f][2] || ''}" type="button" data-do="${F[f][1]}">${F[f][0]}</button>`).join('');
+}
+function hold(n) {
+  if (busy || ['early', 'off', 'ended'].includes(view)) { if (!busy) lamp(n, 'is-no'); return; }
+  busy = true; clearTimeout(timer); show('wait'); lamp(n, 'is-near');
+  timer = setTimeout(() => {
+    if (n !== '412') { lamp(n, 'is-no'); show('wrong'); busy = false; return; }
+    if (dead && misses++ < 1) { lamp(n, 'is-no'); show('miss'); busy = false; return; }
+    lamp(n, 'is-open'); show('open'); busy = false; timer = setTimeout(() => { lamp(); show('ready'); }, 5000);
+  }, dead && !misses ? 1800 : 600);
+}
+function lamp(n, c) { $$('.door').forEach((d) => { d.classList.remove('is-near', 'is-open', 'is-no'); if (d.dataset.door === n && c) d.classList.add(c); }); if (c === 'is-no') setTimeout(() => $(`[data-door="${n}"]`).classList.remove('is-no'), 1600); }
+$$('.door').forEach((d) => d.addEventListener('click', () => hold(d.dataset.door)));
+$('#foot').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; clearTimeout(timer); lamp(); busy = false; const d = b.dataset.do;
+  if (d === 'desk') { ui.toast('Calling reception'); return; } show(d === 'code' ? 'code' : 'ready'); ui.settle($('#foot')); $('#foot button')?.focus({ preventScroll: true }); });
+let from = null, hit, dwell; const touch = () => { dwell = 0; clearTimeout(timer); busy = false; hold(hit.dataset.door); };
+phone.addEventListener('pointerdown', (e) => { if (e.target.closest('button') || e.button) return; from = [e.clientX, e.clientY]; hit = undefined; phone.setPointerCapture(e.pointerId); phone.classList.add('is-held'); phone.classList.remove('is-back'); });
+phone.addEventListener('pointermove', (e) => { if (!from) return; phone.style.translate = `${e.clientX - from[0]}px ${e.clientY - from[1]}px`;
+  const p = phone.getBoundingClientRect(), small = innerWidth < 860, near = $$('.door').find((d) => { const l = d.querySelector('.lock').getBoundingClientRect(), x = small ? e.clientX : p.left + p.width / 2; return Math.abs(x - (l.left + l.width / 2)) < (small ? 80 : 110) && (small ? p.top < l.bottom - 10 : p.top < l.bottom + 40 && p.bottom > l.top); });
+  if (near !== hit) { hit = near; clearTimeout(dwell); dwell = near && setTimeout(touch, 280); } });   /* passing a door on the way does not count */
+const drop = () => { if (!from) return; from = null; if (dwell) { clearTimeout(dwell); touch(); } phone.classList.remove('is-held'); phone.classList.add('is-back'); phone.style.translate = ''; }; phone.addEventListener('pointerup', drop); phone.addEventListener('pointercancel', drop);
+const START = { default: 'ready', unlocked: 'open', 'wrong-door': 'wrong', 'no-answer': 'miss', 'door-code': 'code', 'before-check-in': 'early', 'contactless-off': 'off', ended: 'ended' };
+show(START[ui.state] || 'ready'); if (ui.state === 'unlocked') lamp('412', 'is-open'); if (ui.state === 'no-answer') misses = 1; if (ui.state === 'ended') $('#till').textContent = 'Ended';
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reset or erase a device</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pg { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) clamp(16px, 4vw, 40px) var(--sp-16); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; } .pg--narrow { max-width: 860px; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h2, h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } p { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+/* This screen */
+.ways { display: grid; gap: 12px; } .way { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px; padding: 18px; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); cursor: pointer; align-items: start; } .way:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.way b { font-size: 18px; line-height: 24px; font-weight: 600; } .way .ui-muted { display: block; } .way .ui-radio { margin-top: 2px; }
+.keep { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); } .keep li { padding: 14px 12px; display: grid; gap: 2px; } .keep li + li { border-left: 1px solid var(--line); } .keep b { font-size: var(--fs-16); display: flex; gap: 6px; align-items: center; } .keep .is-gone b { color: var(--bad); } .keep span { font-size: var(--fs-13); color: var(--text-muted); }
+.acts { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } #to-f { max-width: 380px; } .run { display: grid; gap: var(--sp-6); } .run .ui-progress { width: 100%; height: 12px; }
+.st { list-style: none; margin: 0; padding: 0; display: grid; } .st li { display: flex; gap: 12px; align-items: center; min-height: 48px; border-top: 1px solid var(--line); color: var(--text-muted); } .st li.is-now { color: var(--text); font-weight: 600; } .st .ui-spinner, .st .ui-icon, .st i { flex: none; width: 20px; height: 20px; } .st li .ui-num { margin-left: auto; font-weight: 400; }
+@media (max-width: 640px) { .keep { grid-template-columns: 1fr 1fr; } .keep li:nth-child(3) { border-left: 0; } .keep li:nth-child(n+3) { border-top: 1px solid var(--line); } .way { padding: 14px; } .acts .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="pg pg--narrow">
+  <section id="set" class="ui-stack ui-stack--lg">
+    <header class="ui-stack ui-stack--sm"><h1 id="head" tabindex="-1">What should happen to this laptop?</h1><p class="ui-muted">Priya Raman's laptop, LT-014. Last backup today, 1:30 pm.</p></header>
+    <div class="ui-alert ui-alert--warn" id="power" hidden><i data-ui-icon="plug"></i><div class="ui-alert__body"><p class="ui-alert__title">Plug it in first</p><p>18% battery is not enough. It must not stop half way.</p></div><button class="ui-btn ui-btn--sm" id="plugged">It is plugged in</button></div>
+    <div class="ways" role="radiogroup" aria-label="What should happen" id="ways"></div>
+    <div class="ui-field" id="to-f" hidden><label class="ui-label" for="to">Move everything to</label><span class="ui-select"><select id="to"><option>LT-061, new, on the desk in Fitzroy</option><option>LT-062, new, in the warehouse</option></select></span></div>
+    <ul class="keep" id="keep" aria-live="polite"></ul>
+    <div class="acts"><button class="ui-btn ui-btn--lg" id="go"></button><p class="ui-muted" id="long"></p></div>
+  </section>
+  <section id="run" class="run" hidden><header class="ui-stack ui-stack--sm"><h1 id="run-t" tabindex="-1"></h1><p class="ui-muted" id="run-p"></p></header><progress class="ui-progress" id="bar" max="100" aria-label="Progress"></progress><ol class="st" id="st"></ol><div class="acts"><button class="ui-btn" id="cancel">Cancel</button><button class="ui-btn ui-btn--primary" id="done" hidden>Done</button></div></section>
+</main>
+<dialog class="ui-dialog" id="sure" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title">Erase everything on LT-014?</h2></div><div class="ui-dialog__body ui-stack"><p>214 files are newer than the last backup. <b>Nobody can get them back.</b></p><div class="ui-field"><label class="ui-label" for="num">Type LT-014 to go on</label><input class="ui-input" id="num" autocomplete="off" autofocus></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep it as it is</button><button class="ui-btn ui-btn--danger" id="erase" disabled>Erase everything</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const ICON = { Laptop: 'laptop', Phone: 'mobile', Tablet: 'tablet', 'Card reader': 'card' };
+let jobs = []; const later = (ms, fn) => { const t = setTimeout(fn, ms); jobs.push(t); return t; }, calmDown = () => { jobs.forEach(clearTimeout); jobs = []; };
+/* ---- this screen ---- */
+const W = {
+  keep: { name: 'Start fresh, keep the files', what: 'It is slow or something is broken. Priya keeps using it.', btn: 'Reset laptop', long: 'About 40 minutes', stays: [1, 0, 0, 1], doing: 'Resetting', end: 'Ready for Priya', after: 'Her files are where they were. Company apps install by themselves.', steps: ['Set files aside', 'Remove apps and settings', 'Install the system again', 'Put files back'] },
+  erase: { name: 'Erase everything', what: 'Somebody else gets it, or it is sold or recycled.', btn: 'Erase laptop', long: 'About 2 hours', stays: [0, 0, 0, 0], doing: 'Erasing', end: 'Ready for the next person', after: 'Nothing of Priya is left on it. It starts with "Hello".', steps: ['Sign out of all accounts', 'Delete files, apps and settings', 'Overwrite the disk', 'Install the system again'] },
+  move: { name: 'Move to a new one, then erase', what: 'Priya gets another laptop and wants everything there.', btn: 'Start moving', long: 'About 3 hours. You confirm before anything is erased.', stays: [2, 2, 2, 2], doing: 'Moving', end: 'Priya can go on with LT-061', after: 'LT-014 is erased and ready for the next person.', steps: ['Copy files', 'Copy apps and settings', 'Priya checks the new laptop', 'Erase LT-014'] } };
+const THINGS = [['Files', '48 GB, 214 not backed up'], ['Apps', '12 apps, 51 GB'], ['Settings', 'Wi-Fi, printers, desktop'], ['Account', 'Priya stays signed in']], SAY = ['Deleted', 'Stays', 'Moves'];
+let way = 'keep', at = 0, pct = 0, going = false;
+$('#ways').innerHTML = Object.entries(W).map(([k, w]) => `<label class="way"><input class="ui-radio" type="radio" name="w" value="${k}"><span><b>${w.name}</b><span class="ui-muted">${w.what}</span></span></label>`).join('');
+function draw() {
+  const w = W[way]; $$('#ways input').forEach((i) => { i.checked = i.value === way; }); $('#to-f').hidden = way !== 'move';
+  $('#keep').innerHTML = THINGS.map(([n, d], i) => `<li class="${w.stays[i] ? '' : 'is-gone'}"><span>${n}</span><b>${ui.icon(['trash', 'check', 'arrow-right'][w.stays[i]], 'sm')}${SAY[w.stays[i]]}</b><span>${i === 3 && !w.stays[i] ? 'Signed out' : d}</span></li>`).join('');
+  $('#go').textContent = w.btn; $('#go').className = `ui-btn ui-btn--lg ${way === 'erase' ? 'ui-btn--danger' : 'ui-btn--primary'}`; $('#long').textContent = w.long; $('#go').disabled = !$('#power').hidden;
+}
+function steps() {
+  const w = W[way], end = at >= 4, wait = way === 'move' && at === 2;
+  $('#run-t').textContent = end ? w.end : wait ? 'Is everything there on LT-061?' : `${w.doing} ${way === 'move' ? 'to LT-061' : 'LT-014'}`; $('#run-p').textContent = end ? w.after : wait ? 'Let Priya look first. After this, LT-014 is erased for good.' : 'Leave it plugged in. You can close this page.';
+  $('#st').innerHTML = w.steps.map((s, i) => `<li class="${i === at ? 'is-now' : ''}">${i < at ? ui.icon('check') : i === at && !wait ? '<span class="ui-spinner ui-spinner--sm"></span>' : '<i></i>'}<span>${s}</span>${i === at && !wait ? '<span class="ui-num" id="pc"></span>' : ''}</li>`).join('');
+  $('#bar').hidden = end; $('#cancel').hidden = end || (way === 'erase' ? at > 0 : way === 'keep' ? at > 0 : at > 2); const d = $('#done'); d.hidden = !(end || wait); d.textContent = wait ? 'Yes, erase LT-014' : 'Done'; d.className = `ui-btn ${wait ? 'ui-btn--danger' : 'ui-btn--primary'}`; paint();
+}
+const paint = () => { $('#bar').value = at * 25 + pct / 4; const p = $('#pc'); if (p) p.textContent = `${pct}%`; };
+function go() { if (!going) return; if (way === 'move' && at === 2) { steps(); $('#run-t').focus(); return; } pct += 10; if (pct >= 100) { pct = 0; at++; steps(); if (at >= 4) { going = false; $('#run-t').focus(); return; } } else paint(); later(170, go); }
+function start() { at = pct = 0; going = true; $('#set').hidden = true; $('#run').hidden = false; steps(); $('#run-t').focus(); ui.settle($('#run')); later(300, go); }
+$('#ways').onchange = (e) => { way = e.target.value; draw(); };
+$('#go').onclick = () => { if (way === 'erase') { $('#num').value = ''; $('#erase').disabled = true; ui.open('sure', $('#go')); } else start(); };
+$('#num').oninput = () => { $('#erase').disabled = $('#num').value.trim().toUpperCase() !== 'LT-014'; }; $('#num').onkeydown = (e) => { if (e.key === 'Enter' && !$('#erase').disabled) $('#erase').click(); };
+$('#erase').onclick = () => { ui.close('sure'); start(); }; $('#plugged').onclick = () => { $('#power').hidden = true; draw(); $('#go').focus(); };
+function reset(say) { calmDown(); going = false; $('#set').hidden = false; $('#run').hidden = true; draw(); $('#head').focus(); if (say) ui.toast(say); }
+$('#cancel').onclick = () => reset('Cancelled. Nothing was deleted.');
+$('#done').onclick = () => { if (at === 2) { at = 3; steps(); ui.settle($('#run')); later(200, go); $('#run-t').focus(); } else { way = 'keep'; reset(); } };
+document.addEventListener('ui:state', () => {
+  calmDown(); const s = ui.state; going = false; way = { 'erase-everything': 'erase', erasing: 'erase', 'move-first': 'move', 'check-before-erase': 'move', finished: 'erase' }[s] || 'keep'; $('#power').hidden = s !== 'battery-low'; draw();
+  const r = { erasing: 2, 'check-before-erase': 2, finished: 4 }[s]; $('#set').hidden = !!r; $('#run').hidden = !r; if (r) { at = r; pct = s === 'erasing' ? 40 : 0; steps(); }
+});
+</script>
+</body>
+</html>

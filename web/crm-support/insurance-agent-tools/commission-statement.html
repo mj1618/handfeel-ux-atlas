@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commission statement</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); } .wrap > * { min-width: 0; }
+h1 { font-size: 26px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; } h2 { font-size: var(--fs-16); font-weight: 600; }
+.sub { color: var(--text-muted); margin-top: 4px; } .bad { color: var(--bad); } small { font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; } .net { font-size: 40px; font-weight: 600; letter-spacing: -.025em; line-height: 1.15; } .per { display: flex; gap: 4px; align-items: center; } .per b { min-width: 124px; text-align: center; font-weight: 500; }
+.sum { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; font-size: var(--fs-16); } .sum span { white-space: nowrap; } .sum small { display: block; } .neg { display: none; } .sum > div { white-space: nowrap; } .sum > b { color: var(--text-muted); font-weight: 400; align-self: start; }
+.miss { display: grid; gap: 0; } .miss h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .miss li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 24px; align-items: center; min-height: 60px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+#tb td { padding-block: 6px; } td .open { border: 0; background: none; font: inherit; color: inherit; padding: 0; text-align: left; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; min-height: 40px; } .open .ui-icon { color: var(--text-muted); flex: none; transition: transform var(--dur-1); } .open[aria-expanded=true] .ui-icon { transform: rotate(90deg); } .open:hover b { text-decoration: underline; text-underline-offset: 3px; } .open small { display: block; } .open b { font-weight: 600; }
+.calc { max-width: 460px; padding: 4px 0 12px 24px; } tfoot td { font-weight: 600; border-top: 1px solid var(--line-press); }
+@media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } .miss li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .miss li .ui-btn { grid-column: 1 / -1; } .calc { padding-left: 0; } .calc .ui-totals { width: 100%; } } @media (max-width: 640px) { .net { font-size: 34px; } .sum { display: grid; gap: 0; } .sum > b { display: none; } .neg { display: inline; } .sum > div { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); } .sum > div small { order: -1; font-size: var(--fs-14); } tfoot { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 style="font-size:16px" id="h">Your commission for December 2026</h1><p class="net ui-num" id="net"></p><p class="sub" id="when"></p></div>
+    <div class="per"><button class="ui-btn ui-btn--icon" type="button" id="prev" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><b id="mon"></b><button class="ui-btn ui-btn--icon" type="button" id="next" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button></div></header>
+  <div class="sum" id="sum" aria-label="How the sum is made"></div>
+  <section class="miss" id="miss"></section>
+  <section class="ui-stack"><div class="ui-spread"><h2>By policy</h2><span class="ui-segment" role="group" aria-label="Show" id="seg"><button type="button" aria-pressed="true" data-value="all">All</button><button type="button" aria-pressed="false" data-value="split">Shared</button><button type="button" aria-pressed="false" data-value="back">Taken back</button></span></div>
+    <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Client and policy</th><th>Insurer</th><th class="is-num">Price of policy</th><th class="is-num">Commission</th><th class="is-num">Your share</th><th class="is-num">You get</th></tr></thead><tbody id="tb"></tbody><tfoot><tr><td colspan="5">Total</td><td class="is-num" id="tot"></td></tr></tfoot></table></div></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), E = ui.escape, M = n => ui.money(n), D = ui.date;
+// client, policy, insurer, premium, rate %, share %, shared with, taken back { after months }
+const DEC = [['Marlow Street Dental', 'Business pack', 'Corran & Hale', 5240, 15, 100], ['Lindqvist Removals', 'Two vans', 'Corran & Hale', 4260, 12, 60, 'Malik Osei'], ['Loomis Floors', 'Business pack', 'Corran & Hale', 6120, 15, 50, 'Malik Osei'], ['Harrow Street Ceramics', 'Public liability', 'Southgate Mutual', 2150, 17.5, 100], ['Priya Raghunathan', 'Home and contents', 'Tideway', 1385, 20, 100], ['Tran Painting', 'Tools and van', 'Tideway', 2980, 12.5, 100], ['Tom Adeyemi', 'Car', 'Tideway', 980, 12, 100, '', 5], ['Sato Imports', 'Goods in transit', 'Southgate Mutual', 3100, 15, 60, 'Malik Osei', 4]];
+const NOV = [['Bellbird Primary School', 'Buildings', 'Corran & Hale', 9870, 12, 100], ['Ailsa McKinnon', 'Car', 'Tideway', 940, 12, 100], ['Okafor and Daughters', 'Public liability', 'Southgate Mutual', 1870, 17.5, 100], ['Rosa Iannelli', 'Home and contents', 'Tideway', 1210, 20, 100, '', 9]];
+const MISS = [['Oyelaran Bakery', 'Business pack, started 2 November', 522], ['Margaux Fontaine', 'Home and contents, started 1 December', 328]];
+const cents = n => Math.round(n * 100) / 100; let m, show, open, asked;
+const calc = r => { const full = cents(r[3] * r[4] / 100), mine = cents(full * r[5] / 100), back = r[7] ? cents(mine * (12 - r[7]) / 12) : 0; return { full, mine, back, get: r[7] ? -back : mine }; };
+const rows = () => m ? DEC : NOV;
+function seed() { m = ui.state === 'month-before' ? 0 : 1; show = ui.state === 'taken-back' ? 'back' : 'all'; open = ui.state === 'taken-back' ? 7 : null; asked = new Set(); $('seg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === show)); draw(); }
+function draw() { const R = rows().map(calc), good = rows().map((r, i) => [r, R[i]]).filter(x => !x[0][7]), full = good.reduce((s, x) => s + x[1].full, 0), mine = good.reduce((s, x) => s + x[1].mine, 0), back = R.reduce((s, x) => s + x.back, 0), net = mine - back;
+  $('h').textContent = `Your commission for ${m ? 'December' : 'November'} 2026`; $('net').textContent = M(net); $('when').textContent = m ? 'Paid on 5 January to the account ending 4471' : 'Paid on 4 December to the account ending 4471'; $('mon').textContent = m ? 'December 2026' : 'November 2026'; $('next').disabled = !!m; $('prev').disabled = !m;
+  const neg = '<span class="neg">−</span>', part = (a, b) => `<div><span class="ui-num">${a}</span><small>${b}</small></div>`; $('sum').innerHTML = part(M(full), 'Commission') + (full - mine > .001 ? `<b>−</b>${part(neg + M(full - mine), 'Share of others')}` : '') + (back ? `<b>−</b>${part(neg + M(back), 'Taken back')}` : '') + `<b>=</b>${part(`<b class="ui-strong">${M(net)}</b>`, 'You get')}`;
+  $('miss').hidden = !m; $('miss').innerHTML = m ? `<h2>Not on the statement, but due: ${M(850)}</h2><ul>${MISS.map((x, i) => `<li><span class="ui-two ui-two--wrap"><span class="ui-strong">${x[0]}</span><small>${x[1]}</small></span><span class="ui-num">${M(x[2])}</span>${asked.has(i) ? `<button class="ui-btn ui-btn--done" type="button" aria-disabled="true" data-i="${i}">${ui.icon('check')}Asked today</button>` : `<button class="ui-btn" type="button" data-ask="${i}" data-i="${i}" aria-label="Ask Southgate Mutual about ${x[0]}">Ask the insurer</button>`}</li>`).join('')}</ul>` : '';
+  body(); }
+function body() { const list = rows().map((r, i) => [r, calc(r), i]).filter(([r]) => show === 'all' || (show === 'split' ? r[5] < 100 : r[7]));
+  $('tb').innerHTML = list.length ? list.map(([r, c, i]) => { const on = open === i; return `<tr><td data-m="title"><button class="open" type="button" data-open="${i}" aria-expanded="${on}">${ui.icon('chevron-right', 'sm')}<span><b>${E(r[0])}</b><small>${r[1]}</small></span></button></td><td data-m="meta">${E(r[2])}</td><td class="is-num">${M(r[3])}</td><td class="is-num">${r[4]}%</td><td class="is-num">${r[5]}%</td><td class="is-num${c.get < 0 ? ' bad' : ''}" data-m="end">${M(c.get)}${r[7] ? '<br><small class="bad">taken back</small>' : ''}</td></tr>${on ? `<tr class="ui-table__expand"><td colspan="6" data-m="title">${how(r, c)}</td></tr>` : ''}`; }).join('') : `<tr><td colspan="6" data-m="title"><p class="ui-muted" style="padding:16px 0">No ${show === 'split' ? 'shared policies' : 'commission taken back'} this month.</p></td></tr>`;
+  $('tot').textContent = M(list.reduce((s, x) => s + x[1].get, 0)); }
+const how = (r, c) => `<div class="calc"><dl class="ui-totals"><dt>${r[4]}% of ${M(r[3])}</dt><dd>${M(c.full)}</dd>${r[5] < 100 ? `<dt>${E(r[6])} gets ${100 - r[5]}%</dt><dd>${M(c.mine - c.full)}</dd>` : ''}${r[7] ? `<dt>You were paid</dt><dd>${M(c.mine)}</dd><dt>You keep ${r[7]} of 12 months</dt><dd>${M(c.mine - c.back)}</dd>` : ''}<div class="ui-totals__sum"><dt>${r[7] ? 'Taken back' : 'You get'}</dt><dd>${M(c.get)}</dd></div></dl>${r[7] ? `<p class="ui-small ui-muted" style="margin-top:8px">The client ended the policy after ${r[7]} months, so commission for the other ${12 - r[7]} goes back.</p>` : ''}</div>`;
+$('tb').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return; const i = +b.dataset.open; open = open === i ? null : i; body(); $('tb').querySelector(`[data-open="${i}"]`).focus(); });
+$('seg').addEventListener('ui:change', e => { show = e.detail.value; open = null; body(); });
+$('miss').addEventListener('click', e => { const b = e.target.closest('[data-ask]'); if (!b) return; const i = +b.dataset.ask; asked.add(i); draw(); $('miss').querySelector(`[data-i="${i}"]`).focus(); ui.toast(`Question about ${MISS[i][0]} sent to Southgate Mutual`, { action: 'Undo', onAction() { asked.delete(i); draw(); $('miss').querySelector(`[data-i="${i}"]`).focus(); } }); });
+const go = n => { m = n; open = null; draw(); $(n ? 'prev' : 'next').focus(); }; $('prev').addEventListener('click', () => go(0)); $('next').addEventListener('click', () => go(1));
+document.addEventListener('ui:state', seed);
+</script>
+</body>
+</html>

@@ -89,3 +89,4 @@ The map takes the top 42%. List, vehicle and ride use the lower part, with the m
 - [Map of free chargers](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/free-chargers-map.md) in Parking and car charging: Each pin says how many chargers are free. The list puts the nearest free ones first.
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
 - [Where to first, then choose a car](https://mj1618.github.io/handfeel-ux-atlas/index/types/ride-booking/where-to-first.md): "Where to?" with your usual places, then cars with price, wait and arrival.
+- Alternative to [Map of bikes with charge left](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-keys/bike-map.md) in Unlocking with your phone: Each pin shows the charge left. Pick one, keep it for ten minutes, ring it to find it.

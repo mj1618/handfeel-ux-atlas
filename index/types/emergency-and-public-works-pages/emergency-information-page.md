@@ -85,3 +85,4 @@ One column: title, call buttons at full width, steps, other areas, updates, then
 - [Today in town](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/today-in-town.md) in Council and government websites: What is open, moved or closed today, what is on, and any other day of the week.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
 - Alternative to [Recovery help by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/recovery-help-by-topic.md): After the emergency: eight needs, and for each the help there is, for whom and until when.
+- Alternative to [Crisis help page](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help/crisis-help-page.md) in Crisis help and safety plans: One page with the emergency number on top, then call, text or chat with a person now.

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App catalogue for staff</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pg { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) clamp(16px, 4vw, 40px) var(--sp-16); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; } .pg--narrow { max-width: 860px; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h2, h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } p { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+/* This screen */
+.top { display: grid; gap: var(--sp-4); } .top .ui-control { max-width: 520px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; } section { display: grid; gap: 12px; }
+.app { display: grid; grid-template-rows: 1fr auto; gap: 16px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; } .app > div:first-child { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: start; }
+.app h3 { overflow-wrap: anywhere; } .app p { font-size: var(--fs-14); color: var(--text-muted); } .app .ui-btn { min-width: 104px; } .app .end { display: flex; gap: 12px; align-items: center; min-height: 36px; } .app .ui-progress { flex: 1; } .app .end p { flex: 1; } .app .is-bad { color: var(--bad); }
+.logo { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; color: var(--surface); background: color-mix(in oklab, var(--k) 82%, var(--text)); } .logo .ui-icon { width: 28px; height: 28px; }
+@media (max-width: 960px) { .grid { grid-template-columns: 1fr 1fr; } } @media (max-width: 640px) { .grid { grid-template-columns: 1fr; gap: 0; } .app { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 14px 0; gap: 10px; } .logo { width: 48px; height: 48px; } .app > div:first-child { grid-template-columns: 48px minmax(0, 1fr); } .app .end { padding-left: 62px; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="top"><h1>Apps for your work</h1><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Name, or what it should do" aria-label="Find an app" data-ui-key="/"></div></header>
+  <div id="list" class="ui-stack ui-stack--lg"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" data-ui-strict><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><form class="ui-dialog__body ui-stack" id="form"><p id="ask-p"></p><div class="ui-field"><label class="ui-label" for="why">What do you need it for?</label><textarea class="ui-textarea" id="why" rows="3" autofocus aria-describedby="why-e"></textarea><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>One sentence is enough. Without it Daniel has to ask you.</span></p></div></form><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send" form="form">Send request</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const ICON = { Laptop: 'laptop', Phone: 'mobile', Tablet: 'tablet', 'Card reader': 'card' };
+let jobs = []; const later = (ms, fn) => { const t = setTimeout(fn, ms); jobs.push(t); return t; }, calmDown = () => { jobs.forEach(clearTimeout); jobs = []; };
+/* ---- this screen ---- */
+const APPS = [
+  { id: 'cal', n: 'Roster', d: 'See your shifts and swap them', i: 'calendar', k: '--c1', team: 1, words: 'shift schedule', s: 'have' }, { id: 'stock', n: 'Stock Count', d: 'Count shelves with the camera', i: 'barcode', k: '--c2', team: 1, words: 'inventory scan' }, { id: 'label', n: 'Label Maker', d: 'Print price and shelf labels', i: 'tag', k: '--c3', team: 1, words: 'print price barcode' },
+  { id: 'photo', n: 'Photo Desk Pro', d: 'Cut out and retouch product photos', i: 'image', k: '--c4', pay: 38, words: 'picture edit crop' }, { id: 'draw', n: 'Floor Planner', d: 'Draw how a shop is laid out', i: 'grid', k: '--c5', pay: 24, words: 'plan layout store' }, { id: 'pdf', n: 'Paper Tools', d: 'Join, split and sign PDF files', i: 'file', k: '--c6', words: 'pdf sign merge' },
+  { id: 'rec', n: 'Screen Recorder', d: 'Record your screen with your voice', i: 'video', k: '--c1', words: 'capture film' }, { id: 'vpn', n: 'Remote Access for people who work from home or on the road', d: 'Reach shared folders from outside', i: 'shield', k: '--c2', words: 'vpn folder', s: 'need' }, { id: 'trans', n: 'Translator', d: 'Translate messages from suppliers', i: 'globe', k: '--c3', words: 'language' }];
+let st = {}, cur = null, asked = '';
+const end = (a) => { const s = st[a.id];
+  if (s === 'have') return `<button class="ui-btn" data-act="open">Open</button><p>${a.fresh ? 'Installed just now' : ''}</p>`;
+  if (s === 'need') return `<button class="ui-btn" data-act="open">Open</button><p>Everybody has this one</p>`;
+  if (typeof s === 'number') return `<progress class="ui-progress" max="100" value="${s}" aria-label="Installing ${a.n}"></progress><button class="ui-btn ui-btn--sm" data-act="stop">Stop</button>`;
+  if (s === 'failed') return '<button class="ui-btn" data-act="get">Try again</button><p class="is-bad">Not installed. You need 2 GB more space.</p>';
+  if (s === 'asked') return '<button class="ui-btn" data-act="back">Take back</button><p>Asked. Daniel answers within a day.</p>';
+  if (s === 'no') return '<button class="ui-btn" data-act="ask">Ask again</button><p>Daniel said: "Paper Tools can do this."</p>';
+  return a.pay ? `<button class="ui-btn" data-act="ask">Ask for it</button><p>$${a.pay} a month</p>` : '<button class="ui-btn" data-act="get">Install</button>'; };
+const card = (a, q) => `<li class="app" data-id="${a.id}"><div><span class="logo" style="--k:var(${a.k})">${ui.icon(a.i)}</span><div><h3>${ui.mark(a.n, q)}</h3><p>${ui.mark(a.d, q)}</p></div></div><div class="end">${end(a)}</div></li>`;
+function draw() {
+  const q = $('#q').value.trim(), hit = APPS.filter((a) => ui.matches(`${a.n} ${a.d} ${a.words}`, q));
+  $('#list').innerHTML = q ? hit.length ? `<section><h2>${many(hit.length, 'app')} for "${esc(q)}"</h2><ul class="grid">${hit.map((a) => card(a, q)).join('')}</ul></section>` : `<section style="justify-items:start"><h2>No app for "${esc(q)}"</h2><p class="ui-muted">Somebody in IT can look for one.</p>${asked === q ? '<p>Asked. Daniel answers within a day.</p>' : `<button class="ui-btn ui-btn--primary" data-act="new">Ask for "${esc(q)}"</button>`}</section>`
+    : [['For your team', APPS.filter((a) => a.team)], ['Everything else', APPS.filter((a) => !a.team)]].map(([h, l]) => `<section><h2>${h}</h2><ul class="grid">${l.map((a) => card(a, '')).join('')}</ul></section>`).join('');
+}
+/* Only the end of one card is drawn again, so the rest and the focus stay. */
+function part(a, focus) { const e = $(`[data-id="${a.id}"] .end`); if (!e) return; if (typeof st[a.id] === 'number' && $('progress', e)) { $('progress', e).value = st[a.id]; return; } e.innerHTML = end(a); if (focus) $('button', e)?.focus({ preventScroll: true }); }
+function install(a) { st[a.id] = 0; part(a, true); const go = () => { if (typeof st[a.id] !== 'number') return; st[a.id] += 12; if (st[a.id] >= 100) { const here = document.activeElement?.closest?.(`[data-id="${a.id}"]`); if (a.full) st[a.id] = 'failed'; else { st[a.id] = 'have'; a.fresh = true; } part(a, here); ui.say(a.full ? `${a.n} could not be installed` : `${a.n} is installed`); return; } part(a); later(260, go); }; later(260, go); }
+$('#list').onclick = (e) => {
+  const act = e.target.closest('[data-act]')?.dataset.act; if (!act) return; const a = APPS.find((x) => x.id === e.target.closest('[data-id]')?.dataset.id);
+  if (act === 'get') install(a); if (act === 'stop') { st[a.id] = ''; part(a, true); } if (act === 'open') ui.toast(`${a.n} opens`);
+  if (act === 'back') { st[a.id] = ''; part(a, true); ui.toast('Request taken back'); }
+  if (act === 'ask' || act === 'new') { cur = a || null; $('#ask-t').textContent = `Ask for ${a ? a.n : $('#q').value.trim()}`; $('#ask-p').textContent = a ? `It costs the company $${a.pay} a month. Daniel Osei decides, usually within a day. It then installs by itself.` : 'Daniel Osei looks for a safe app and answers within a day.'; $('#why').value = ''; $('#why-e').hidden = true; $('#why').removeAttribute('aria-invalid'); ui.open('ask', e.target); }
+};
+$('#form').onsubmit = (e) => { e.preventDefault(); if (!$('#why').value.trim()) { $('#why-e').hidden = false; $('#why').setAttribute('aria-invalid', 'true'); $('#why').focus(); return; }
+  if (cur) st[cur.id] = 'asked'; else asked = $('#q').value.trim(); ui.close('ask'); if (cur) part(cur, true); else { draw(); $('#q').focus(); } ui.toast('Request sent to Daniel Osei', { kind: 'good' }); };
+$('#why').oninput = () => { $('#why-e').hidden = true; $('#why').removeAttribute('aria-invalid'); };
+$('#q').oninput = draw;
+document.addEventListener('ui:state', () => {
+  calmDown(); const s = ui.state; APPS.forEach((a) => { st[a.id] = a.s || ''; a.fresh = false; a.full = s === 'no-space' && a.id === 'stock'; }); asked = ''; $('#q').value = s === 'nothing-found' ? 'mind map' : '';
+  if (s === 'asked') st.photo = 'asked'; if (s === 'refused') st.photo = 'no'; if (s === 'no-space') st.stock = 'failed'; if (s === 'installing') st.stock = 48; draw(); if (s === 'installing' && !hf.preview) { st.stock = 48; }
+});
+</script>
+</body>
+</html>

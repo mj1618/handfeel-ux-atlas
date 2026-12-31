@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hint, then solution</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, p { margin: 0; }
+.ex { max-width: 920px; min-height: 100vh; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 0; display: grid; grid-template-rows: auto 1fr auto; gap: var(--sp-6); }
+.ex h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.sub { color: var(--text-muted); }
+.is-good { color: var(--good); } .is-bad { color: var(--bad); }
+.foot { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 88px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); background: var(--bg); }
+.fb { min-width: 0; } .fb b { display: block; font-size: var(--fs-16); line-height: var(--lh-16); } .foot .acts { display: flex; gap: var(--sp-2); flex: none; } .foot .ui-btn { min-width: 120px; }
+.tile { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 16px; border: 1px solid var(--line-press); border-bottom-width: 3px; border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); font-weight: 500; line-height: 1.3; cursor: pointer; text-align: center; overflow-wrap: anywhere; }
+.tile:hover:not(:disabled) { background: color-mix(in oklab, var(--text) 4%, var(--surface)); } .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .ex { padding: var(--sp-5) var(--sp-4) 0; gap: var(--sp-5); } .foot { flex-direction: column; align-items: stretch; gap: var(--sp-3); min-height: 0; } .foot .acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; } .foot .ui-btn { min-height: 48px; } .fb:empty { display: none; } }
+.ex { max-width: 720px; }
+.play { display: grid; gap: var(--sp-6); align-content: center; }
+.ask { font-size: clamp(24px, 4.4vw, 34px); line-height: 1.25; font-weight: 600; letter-spacing: -.015em; }
+.wide { font-size: 20px; min-height: 56px; }
+@media (max-width: 640px) { .wide { font-size: 17px; } .hints li { grid-template-columns: 64px minmax(0, 1fr) !important; } }
+.hints { list-style: none; margin: 0; padding: 0; } .hints li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-3) 0; border-top: 1px solid var(--line); font-size: var(--fs-16); line-height: 1.5; } .hints li > span:first-child { color: var(--text-muted); } .hints li:last-child { animation: in .3s var(--ease-out); } @keyframes in { from { opacity: 0; transform: translateY(-6px); } }
+.ans b { font-size: 20px; } .ans small { display: block; font-size: var(--fs-14); color: var(--text-muted); }
+.pts { display: flex; justify-content: space-between; gap: var(--sp-4); align-items: baseline; }
+</style>
+</head>
+<body>
+<main class="ex"><header class="pts"><h1>Write it in Spanish</h1><p class="ui-num sub" id="pts"></p></header>
+  <div class="play"><p class="ask" id="ask"></p><input class="ui-input wide" id="in" lang="es" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="ask" placeholder="Type it here"><ol class="hints" id="hints" aria-live="polite"></ol></div>
+  <div class="foot"><div class="fb" id="fb"></div><div class="acts"><button class="ui-btn ui-btn--lg" id="hint"></button><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Check</button></div></div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const mix = (a, seed = 7) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { seed = (seed * 9301 + 49297) % 233280; const j = Math.floor((seed / 233280) * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const tell = (head = '', text = '', kind = '') => { const f = el('fb'); f.innerHTML = head ? `<b class="${kind ? `is-${kind}` : ''}">${ui.escape(head)}</b><span class="sub">${ui.escape(text)}</span>` : ''; if (head) ui.say(`${head} ${text}`); };
+const T = [{ q: 'I would like a room for two nights.', es: 'Quisiera una habitación para dos noches', ok: ['quisiera una habitacion para dos noches', 'querria una habitacion para dos noches', 'me gustaria una habitacion para dos noches', 'quisiera una habitacion por dos noches'], h: ['Start with one polite word for “I would like”. It comes from <i lang="es">querer</i>.', '<span lang="es">Quisiera una ________ para dos ______.</span>'], why: ['<i lang="es">Quisiera</i> is politer than <i lang="es">quiero</i>.', '<i lang="es">Noche</i> gets an s after <i lang="es">dos</i>.'], say: [['quiero', 'Quiero is understood, but it sounds like an order. Look for the polite form.'], ['noche ', 'One night or two? Look at the last word.'], ['un habitacion', 'Habitación is a la-word.']] },
+  { q: 'I would like a table for four people.', es: 'Quisiera una mesa para cuatro personas', ok: ['quisiera una mesa para cuatro personas', 'querria una mesa para cuatro personas', 'me gustaria una mesa para cuatro personas'], h: ['It begins like the sentence about the room.', '<span lang="es">Quisiera una ____ para cuatro ________.</span>'], why: ['Only the thing and the number change.', '<i lang="es">Persona</i> gets an s after <i lang="es">cuatro</i>.'], say: [['quiero', 'Quiero is understood, but it sounds like an order. Look for the polite form.'], ['un mesa', 'Mesa is a la-word.']] }];
+let n, used, phase; const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim(), worth = () => Math.max(0, 3 - used);
+function draw() { const t = T[n]; el('ask').textContent = t.q; el('pts').textContent = phase === 'ask' ? (worth() === 1 ? 'Worth 1 point' : `Worth ${worth()} points`) : phase === 'right' ? `${worth()} of 3 points` : '0 of 3 points';
+  const items = t.h.slice(0, Math.min(used, 2)).map((h, i) => `<li><span>Hint ${i + 1}</span><span>${h}</span></li>`); if (used > 2) items.push(`<li class="ans"><span>Answer</span><span><b lang="es">${t.es}.</b>${t.why.map((w) => `<small>${w}</small>`).join('')}</span></li>`); if (el('hints').children.length !== items.length || !items.length) el('hints').innerHTML = items.join('');
+  const h = el('hint'); h.hidden = phase !== 'ask'; h.textContent = used === 0 ? 'Give me a hint' : used === 1 ? 'One more hint' : 'Show the answer'; el('go').textContent = phase === 'ask' ? 'Check' : phase === 'shown' ? 'Try a similar one' : 'Next sentence'; el('in').readOnly = phase !== 'ask'; el('in').hidden = phase === 'shown'; }
+function start(k) { n = k % T.length; used = 0; phase = 'ask'; el('in').value = ''; el('in').removeAttribute('aria-invalid'); el('hints').innerHTML = ''; tell(); draw(); }
+el('hint').onclick = () => { used++; if (used > 2) { phase = 'shown'; el('in').value = ''; tell('Read it once, aloud', 'This sentence comes back tomorrow.'); draw(); ui.settle(el('go')); el('go').focus({ preventScroll: true }); return; } tell(used === 1 ? 'First hint' : 'Second hint', worth() === 1 ? 'Now worth 1 point. The next step is the answer.' : 'Now worth 2 points.'); draw(); el('in').focus({ preventScroll: true }); };
+function check() { const v = plain(el('in').value), t = T[n]; if (!v) { tell('Type your answer first', 'A part of it is fine. Checking costs nothing.'); return el('in').focus(); }
+  if (t.ok.includes(v)) { phase = 'right'; el('in').removeAttribute('aria-invalid'); tell(used ? 'Right, with help' : 'Right', used ? 'It comes back in three days.' : `${t.es}.`, 'good'); draw(); ui.settle(el('go'), 300); el('go').focus({ preventScroll: true }); return; }
+  const c = t.say.find(([w]) => (v + ' ').includes(w)), a = plain(t.es).split(' '), w = v.split(' '), i = a.findIndex((x, k) => x !== w[k]); el('in').setAttribute('aria-invalid', 'true'); tell('Not yet', c ? c[1] : i > 0 ? `The first ${i === 1 ? 'word is' : i + ' words are'} right. Look at what comes after “${w[i - 1]}”.` : 'The first word is not the one we look for.', 'bad'); el('in').focus({ preventScroll: true }); }
+el('go').onclick = () => { if (phase === 'ask') return check(); start(n + 1); el('in').focus(); };
+el('in').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); el('go').click(); } }; el('in').oninput = () => { if (el('in').hasAttribute('aria-invalid')) { el('in').removeAttribute('aria-invalid'); tell(); } };
+document.addEventListener('ui:state', () => { const s = ui.state; start(0); if (s === 'wrong-answer') { el('in').value = 'Quiero una habitación para dos noches'; check(); } const h = { 'first-hint': 1, 'second-hint': 2, solution: 3, 'right-with-help': 1 }[s] || 0; for (let i = 0; i < h; i++) el('hint').click(); if (s === 'right-with-help') { el('in').value = T[0].es; check(); } });
+</script>
+</body>
+</html>

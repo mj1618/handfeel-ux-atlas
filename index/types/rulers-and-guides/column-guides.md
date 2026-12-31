@@ -75,3 +75,4 @@ The picture stays on top, the fields below, two a row.
 - [Ruler guides](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides/ruler-guides.md): Drag a line out of the ruler. Things stick to it, and its number can be typed.
 - [Visible grid with snapping](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/visible-grid.md) in Canvas, whiteboard and drawing editors: Squares, dots, columns or isometric lines behind the work, and things jump onto them.
 - [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md): Make a web page without code, and put it online.
+- Alternative to [Page layout editor with linked text frames](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-layout-and-typesetting/page-layout-editor.md) in Page layout and typesetting: Boxes of text and pictures on two facing pages. Text that does not fit runs on into the next box.

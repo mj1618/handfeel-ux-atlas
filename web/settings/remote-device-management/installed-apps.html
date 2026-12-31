@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installed apps list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pg { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) clamp(16px, 4vw, 40px) var(--sp-16); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; } .pg--narrow { max-width: 860px; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h2, h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } p { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+/* This screen */
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: end; } .space { display: grid; gap: 8px; } .space b { font-size: 28px; letter-spacing: -.02em; line-height: 1.1; } .space .ui-progress { width: min(360px, 100%); height: 10px; }
+.tools { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; } .tools .ui-control { flex: 0 1 260px; }
+.apps { list-style: none; margin: 0; padding: 0; } .apps li { display: grid; grid-template-columns: 24px 40px minmax(0, 1fr) minmax(120px, 260px) 84px 40px; gap: 14px; align-items: center; min-height: 64px; border-top: 1px solid var(--line); padding: 6px 8px; margin-inline: -8px; } .apps li:last-child { border-bottom: 1px solid var(--line); } .apps li.is-on { background: var(--wash-accent); }
+.logo { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; color: var(--surface); background: color-mix(in oklab, var(--k) 82%, var(--text)); }
+.size { height: 12px; border-radius: 3px; background: color-mix(in oklab, var(--accent) 60%, var(--surface)); min-width: 3px; } .gb { text-align: right; font-weight: 600; } .busy { display: flex; gap: 8px; align-items: center; } .is-bad { color: var(--bad); }
+.go { position: sticky; bottom: 0; z-index: 3; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px 16px; border-radius: 14px; background: var(--strong); color: var(--on-strong); } .go b { margin-right: auto; font-size: var(--fs-16); }
+@media (max-width: 640px) { .apps li { grid-template-columns: 24px 40px minmax(0, 1fr) auto 40px; gap: 10px; } .size { display: none; } .tools .ui-control { flex: 1 1 100%; } .go b { flex: 1 0 100%; } .go .ui-btn { flex: 1; } .tools .ui-segment { width: 100%; } .tools .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="pg pg--narrow">
+  <header class="head"><div><h1>Apps on Priya's laptop</h1><p class="ui-muted">LT-014</p></div><div class="space"><b class="ui-num" id="free"></b><progress class="ui-progress" id="bar" max="512" aria-label="Space used"></progress></div></header>
+  <div class="tools"><div class="ui-segment" role="group" aria-label="Order" id="order"><button aria-pressed="true" data-value="size">Largest first</button><button aria-pressed="false" data-value="old">Not used for long</button></div><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Find an app" aria-label="Find an app"></div></div>
+  <div><ul class="apps" id="list"></ul><p class="ui-muted" id="none" hidden></p></div>
+  <div class="go" id="go" hidden data-ui-foot><b id="n" class="ui-num" aria-live="polite"></b><button class="ui-btn" id="clear">Clear</button><button class="ui-btn ui-btn--primary" id="rm">Remove</button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="menu" popover><div class="ui-menu__label" id="m-n"></div><button class="ui-menu__item" data-do="repair"><i data-ui-icon="settings"></i><span class="ui-two"><span>Repair</span><small>Keeps its files and settings</small></span></button><button class="ui-menu__item" data-do="reset"><i data-ui-icon="refresh"></i><span class="ui-two"><span>Reset</span><small>Like new, settings are gone</small></span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="remove"><i data-ui-icon="trash"></i><span>Remove</span></button></div>
+<dialog class="ui-dialog" id="sure"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2></div><div class="ui-dialog__body ui-stack ui-stack--sm"><p id="sure-p"></p><p class="ui-muted">Files made with them stay in Documents. Priya can install them again from the app catalogue.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--danger" id="sure-go"></button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const ICON = { Laptop: 'laptop', Phone: 'mobile', Tablet: 'tablet', 'Card reader': 'card' };
+let jobs = []; const later = (ms, fn) => { const t = setTimeout(fn, ms); jobs.push(t); return t; }, calmDown = () => { jobs.forEach(clearTimeout); jobs = []; };
+/* ---- this screen ---- */
+const BASE = [['Photo Desk Pro', 14.2, 212, 'image', 4], ['Film Cutter', 9.8, 340, 'video', 5], ['Shared Folders', 8.1, 0, 'folder', 1], ['Floor Planner', 6.4, 21, 'grid', 2], ['Roster', 3.9, 0, 'calendar', 1], ['Stock Count', 2.6, 1, 'barcode', 6], ['Team Chat', 2.2, 0, 'chat', 3], ['Screen Recorder', 1.7, 118, 'video', 2], ['Paper Tools', .9, 6, 'file', 6], ['Label Maker', .6, 95, 'tag', 3], ['Device Protection', .5, 0, 'shield', 1, 1], ['Remote Help', .3, 48, 'monitor', 5, 1]].map(([n, gb, days, i, k, must], id) => ({ id, n, gb, days, i, k, must }));
+let apps = [], order = 'size', sel = new Set(), cur = null;
+const used = (d) => d === 0 ? 'Used today' : d === 1 ? 'Used yesterday' : d < 60 ? `Used ${d} days ago` : `Not used for ${Math.round(d / 30)} months`;
+const gb = (x) => x < 1 ? `${Math.round(x * 1000)} MB` : `${x.toFixed(1)} GB`, sum = () => apps.filter((a) => sel.has(a.id)).reduce((t, a) => t + a.gb, 0);
+const line = (a) => a.busy ? `<span class="busy"><span class="ui-spinner ui-spinner--sm"></span>${a.busy}</span>` : a.bad ? `<span class="is-bad">${a.bad}</span>` : a.note || (a.must ? `Needed by the company. ${used(a.days)}` : used(a.days));
+function draw() {
+  const q = $('#q').value, l = apps.filter((a) => ui.matches(a.n, q)).sort((a, b) => order === 'size' ? b.gb - a.gb : b.days - a.days), top = Math.max(...apps.map((a) => a.gb), 1);
+  $('#list').innerHTML = l.map((a) => `<li data-id="${a.id}" class="${sel.has(a.id) ? 'is-on' : ''}">${a.must ? ui.icon('lock') : `<input class="ui-check" type="checkbox" ${sel.has(a.id) ? 'checked' : ''} ${a.busy ? 'disabled' : ''} aria-label="Select ${a.n}">`}<span class="logo" style="--k:var(--c${a.k})">${ui.icon(a.i)}</span><span class="ui-two ui-two--wrap"><span>${ui.mark(a.n, q)}</span><small>${line(a)}</small></span><i class="size" style="width:${a.gb / top * 100}%"></i><span class="gb ui-num">${gb(a.gb)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="menu" data-ui-align="end" aria-label="More for ${a.n}" ${a.busy ? 'disabled' : ''}>${ui.icon('more')}</button></li>`).join('');
+  $('#none').hidden = !!l.length; $('#none').textContent = q ? `No app called "${q}" on this laptop.` : 'No apps yet.'; foot();
+}
+function foot() { const f = 512 - 346 - apps.reduce((t, a) => t + a.gb, 0); $('#free').textContent = `${Math.round(f)} GB free`; $('#bar').value = 512 - f; $('#go').hidden = !sel.size; $('#n').textContent = `${many(sel.size, 'app')}, ${gb(sum())}`; $('#rm').textContent = `Remove ${many(sel.size, 'app')}`; }
+$('#list').addEventListener('click', (e) => { const li = e.target.closest('li'); if (!li) return; const id = +li.dataset.id; if (e.target.closest('[data-ui-menu]')) { cur = id; const a = apps.find((x) => x.id === id); $('#m-n').textContent = a.n; $('#menu [data-do="remove"]').hidden = !!a.must; $('#menu .ui-menu__sep').hidden = !!a.must; } }, true);
+$('#list').onchange = (e) => { const li = e.target.closest('li'), id = +li.dataset.id; e.target.checked ? sel.add(id) : sel.delete(id); li.classList.toggle('is-on', sel.has(id)); foot(); };
+$('#order').addEventListener('ui:change', (e) => { order = e.detail.value; draw(); }); $('#q').oninput = draw; $('#clear').onclick = () => { sel.clear(); draw(); $('#order button').focus(); };
+let ids = []; function ask(list, by) { ids = list; const l = apps.filter((a) => list.includes(a.id)), t = l.length === 1 ? l[0].n : many(l.length, 'app'); $('#sure-t').textContent = `Remove ${t}?`; $('#sure-p').textContent = `${l.length > 1 ? l.map((a) => a.n).join(', ') + '. ' : ''}Frees ${gb(l.reduce((s, a) => s + a.gb, 0))}.`; $('#sure-go').textContent = `Remove ${t}`; ui.open('sure', by); }
+$('#rm').onclick = (e) => ask([...sel], e.target);
+$('#sure-go').onclick = () => { ui.close('sure'); const list = [...ids]; sel.clear(); apps.forEach((a) => { if (list.includes(a.id)) { a.busy = 'Removing'; a.bad = ''; } }); draw(); $('#order button').focus();
+  list.forEach((id, i) => later(900 + i * 600, () => { apps = apps.filter((a) => a.id !== id); draw(); if (i === list.length - 1) ui.toast(`${many(list.length, 'app')} removed. ${$('#free').textContent}.`, { kind: 'good' }); })); };
+$('#menu').onclick = (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; const a = apps.find((x) => x.id === cur); ui.hide($('#menu')); if (d === 'remove') return ask([a.id], $(`[data-id="${a.id}"] [data-ui-menu]`));
+  a.busy = d === 'repair' ? 'Repairing' : 'Resetting'; a.bad = a.note = ''; draw(); later(1600, () => { a.busy = ''; if (ui.state === 'repair-failed' && d === 'repair') a.bad = 'Repair did not help. Try Reset.'; else a.note = d === 'repair' ? 'Repaired just now' : 'Reset just now'; draw(); ui.say(`${a.n}: ${a.bad || a.note}`); }); };
+document.addEventListener('ui:state', () => {
+  calmDown(); const s = ui.state; apps = BASE.map((a) => ({ ...a })); sel = new Set(); $('#q').value = s === 'nothing-found' ? 'Solitaire' : ''; order = s === 'not-used' || s === 'selected' ? 'old' : 'size';
+  $$('#order button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === order)); if (s === 'selected') sel = new Set([0, 1, 7]); if (s === 'repair-failed') apps[3].bad = 'Repair did not help. Try Reset.'; if (s === 'removing') { apps[0].busy = 'Removing'; } draw();
+});
+</script>
+</body>
+</html>

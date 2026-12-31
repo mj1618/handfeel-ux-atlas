@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic book layout</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; }
+body { min-height: 100vh; background: var(--surface-2); }
+.top { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); } .top h1 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); min-width: 0; } .top .gap { flex: 1; } .top output { white-space: nowrap; }
+.work { display: grid; grid-template-columns: 216px minmax(0, 1fr) 264px; min-height: calc(100vh - 57px); }
+.chap { background: var(--surface); border-right: 1px solid var(--line); padding: 20px 12px; } .chap h2, .side h2 { margin: 0 0 10px; font-size: var(--fs-16); line-height: var(--lh-16); } .chap h2 { padding-inline: 8px; }
+.chap ol { list-style: none; margin: 0 0 16px; padding: 0; } .chap li button { display: flex; gap: 8px; width: 100%; padding: 7px 8px; border: 0; border-radius: var(--r-md); background: none; color: var(--text); font: 14px/20px var(--font-ui); text-align: left; cursor: pointer; } .chap li button:hover { background: var(--wash-1); } .chap li button[aria-current] { background: var(--wash-accent); font-weight: 600; } .chap li span { margin-left: auto; color: var(--text-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.stagebox { min-width: 0; padding: 20px 20px 16px; display: grid; align-content: start; justify-items: center; gap: 14px; }
+.stage { position: relative; } .spread { position: absolute; left: 0; top: 0; display: flex; transform-origin: 0 0; }
+.page.ui-paper { position: relative; flex: none; max-width: none; margin: 0; padding: 0; border-radius: 0; box-shadow: 0 0 0 1px var(--line), var(--shadow); display: block; overflow: hidden; } .page.gone { visibility: hidden; }
+.win { position: absolute; overflow: hidden; } .col { position: relative; }
+.col { font-family: Georgia, 'Times New Roman', serif; color: var(--text); text-align: justify; hyphens: auto; overflow-wrap: break-word; }
+.col > * { margin: 0; } .col p { text-indent: 1.3em; } .col .f { text-indent: 0; }
+.col h3 { font-weight: 600; line-height: inherit; font-size: 1em; text-align: left; font-family: var(--font-ui); padding-top: calc(var(--lh) * 1px); }
+.col h2 { height: calc(var(--lh) * 6px); display: flex; flex-direction: column; justify-content: center; text-align: center; font-weight: 400; font-size: 1.9em; line-height: 1.15; } .col h2 small { font-size: .5em; color: var(--text-muted); margin-bottom: 6px; }
+.classic .f::first-letter { float: left; font-size: calc(var(--lh) * 3px * .98); line-height: calc(var(--lh) * 3px * .82); padding: calc(var(--lh) * .34px) 6px 0 0; }
+.modern .col h2 { text-align: left; font-family: var(--font-ui); font-weight: 700; letter-spacing: -.02em; font-size: 2.2em; justify-content: flex-start; } .modern .col h2 small { font-size: 1.1em; color: var(--text-muted); margin: 0; line-height: 1.1; }
+.plain .col { font-family: var(--font-ui); text-align: left; hyphens: manual; font-size: .95em; } .plain .col p { text-indent: 0; } .plain .col p + p { padding-top: calc(var(--lh) * 1px); } .plain .col h2 { text-align: left; font-weight: 600; justify-content: flex-end; padding-bottom: calc(var(--lh) * 1px); font-size: 1.7em; } .plain .col h2 small { display: none; }
+.rh, .no { position: absolute; font-size: 11px; color: var(--text-muted); font-family: Georgia, serif; } .modern .rh, .modern .no, .plain .rh, .plain .no { font-family: var(--font-ui); } .classic .rh { font-style: italic; left: 0; right: 0; text-align: center; }
+.title { position: absolute; inset: 24% 14% auto; text-align: center; font-family: Georgia, serif; } .title b { display: block; font-size: 38px; line-height: 44px; font-weight: 400; } .title span { display: block; margin-top: 16px; font-size: 15px; } .modern .title, .plain .title { text-align: left; font-family: var(--font-ui); } .modern .title b { font-weight: 700; letter-spacing: -.02em; }
+.toc { list-style: none; margin: 0; padding: 0; } .toc li { display: flex; gap: 8px; text-align: left; } .toc i { flex: 1; border-bottom: 1px dotted var(--line-field); margin-bottom: 6px; } .toc li:first-child { font-size: 1.5em; line-height: 2; }
+.blank { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-muted); font-size: 13px; }
+.foot { display: flex; align-items: center; gap: 8px; } .foot output { min-width: 128px; text-align: center; font-size: var(--fs-13); }
+.side { background: var(--surface); border-left: 1px solid var(--line); padding: 20px; display: grid; gap: 20px; align-content: start; }
+.styles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .styles button { padding: 0; border: 0; background: none; color: var(--text); font: 13px var(--font-ui); cursor: pointer; display: grid; gap: 6px; } .styles .ui-paper { display: grid; align-content: start; height: 98px; margin: 0; padding: 12px 8px; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); overflow: hidden; text-align: left; width: auto; } .styles [aria-checked=true] .ui-paper { box-shadow: 0 0 0 2px var(--accent); } .styles [aria-checked=true] { font-weight: 600; } .styles b { font-size: 17px; line-height: 18px; margin-bottom: 8px; } .styles em { display: block; height: 3px; margin-bottom: 4px; background: var(--line-field); opacity: .6; }
+.side .ui-label { margin-bottom: 6px; display: block; }
+#words { min-height: 46vh; font: 15px/1.6 Georgia, serif; } #measure { position: absolute; visibility: hidden; left: -9999px; top: 0; }
+@media (max-width: 1040px) { .work { grid-template-columns: minmax(0, 1fr) 264px; } .chap { display: none; } }
+@media (max-width: 860px) { .work { display: block; } .top { gap: 8px; } .side { border: 0; border-top: 1px solid var(--line); padding: 16px; gap: 16px; } .stagebox { padding: 14px 16px; } .chap { display: block; border: 0; border-top: 1px solid var(--line); padding: 16px 8px; } .chap li button { min-height: 44px; align-items: center; } .work { display: flex; flex-direction: column; } .chap { order: 3; } }
+</style>
+</head>
+<body>
+<header class="top"><h1>Working at Pellrowe</h1><span class="gap"></span><output id="count" class="ui-small ui-muted" aria-live="polite"></output><button class="ui-btn ui-btn--primary" id="pdf">Export</button></header>
+<main class="work" id="work">
+  <nav class="chap" aria-labelledby="ct"><h2 id="ct">Chapters</h2><ol id="chap"></ol><button class="ui-btn" id="editB"><i data-ui-icon="edit"></i>Edit chapter</button></nav>
+  <section class="stagebox" id="sb" aria-label="Preview"><div class="stage" id="stage"><div class="spread" id="spread"></div></div><div class="foot"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Pages before"><i data-ui-icon="chevron-left"></i></button><output id="where"></output><button class="ui-btn ui-btn--icon" id="next" aria-label="Pages after"><i data-ui-icon="chevron-right"></i></button></div></section>
+  <aside class="side" aria-label="Book settings">
+    <div><h2 id="st">Book style</h2><div class="styles" id="styles" role="radiogroup" aria-labelledby="st"></div></div>
+    <div><span class="ui-label" id="l1">Page size</span><span class="ui-segment" role="group" aria-labelledby="l1" data-set="size"><button data-value="pocket" aria-pressed="false">Pocket</button><button data-value="a5" aria-pressed="true">A5</button><button data-value="large" aria-pressed="false">Large</button></span></div>
+    <div><span class="ui-label" id="l2">Text size</span><span class="ui-segment" role="group" aria-labelledby="l2" data-set="text"><button data-value="10" aria-pressed="false">10 pt</button><button data-value="11" aria-pressed="true">11 pt</button><button data-value="12.5" aria-pressed="false">12.5 pt</button></span></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="right" checked><span class="ui-choice__text"><span>Chapters start on a right page</span><span class="ui-small ui-muted">Leaves a page blank where needed</span></span></label>
+  </aside>
+</main>
+<div id="measure" class="ui-paper" aria-hidden="true"></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="edit"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="editT"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="words">Text</label><textarea autofocus class="ui-textarea" id="words" aria-describedby="wh"></textarea><p class="ui-help" id="wh">Start a line with ## for a heading. The pages follow as you type.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const STORY = `Your first day starts at nine at the front desk. Priya Raghunathan meets you there, gives you a key card and walks you round both floors. Nobody expects you to remember every name.
+## Monday and Tuesday
+Your laptop is ready on your desk, with your email, calendar and chat already set up. If something is missing, the help desk on the first floor is open from eight to five. Bring a photo for your card.
+In the afternoon you sit with your team. They show you the projects you will work on and who decides what.
+## Wednesday
+Wednesday is for people. You have four short meetings with colleagues from sales, the warehouse, accounts and support. Each takes thirty minutes and has one question: what do you need from us, and what do we need from you?
+Lunch is on us. The kitchen on the second floor has a long table, and most people eat there around half past twelve.
+## Thursday and Friday
+Now you start on something real. Your team has picked a small job that can be finished in two days. It will be used, so it matters.
+On Friday at three you talk with your manager. What was clear, what was not, and what would have helped on Monday? We change this booklet after nearly every one of these talks.
+## After the first week
+You will not know everything, and that is fine. The guide on the intranet answers most questions.`;
+const CH = [
+  { t: 'Welcome', x: `This book tells you how we work, who does what and where to find things. It is short, so that you can read it in one evening.
+Pellrowe began in 1988 with two people, one van and a rented garage. Today we are a hundred and forty people in one building at Station Street, and the van is still in the yard.
+You will hear that everybody here is on first-name terms. That is true from your first morning, and it includes the owner.
+If something in this book is wrong or out of date, write to the front desk. They change it the same week.` },
+  { t: 'Your first week', x: STORY },
+  { t: 'The office', x: `The building is open from seven in the morning to eight in the evening. Your key card opens the front door, the bicycle room and your own floor.
+## Where things are
+The front desk, the help desk and the post room are on the first floor. Sales and accounts share the second floor with the kitchen. The warehouse has its own entrance on Mill Lane, and visitors always sign in there as well.
+## Meeting rooms
+There are six rooms. Each has a small screen beside the door that shows who has it and until when. Book a room in the calendar, and give it back if you no longer need it. A room that stays empty for ten minutes is free for anybody.
+## Working from home
+Most teams have two days a week that they agree on together. Tell your team in the morning where you are, and keep the calendar up to date. Nobody checks when your light is green.
+If you need a second screen or a better chair at home, ask the help desk. There is a budget for it, and it is there to be used.` },
+  { t: 'Time off', x: `Ask for time off in the staff portal. Your manager answers within two working days, and you see at once who else is away.
+## When you are ill
+Call or write to your manager before nine. You do not have to say what is wrong. Come back when you are well, and not a day earlier.
+## Longer breaks
+After three years you can take up to three months without pay. People have used it to build a house, to look after a parent and to walk across Tasmania. Speak to your manager half a year ahead, so that somebody can learn your work.` },
+  { t: 'Getting paid', x: `Your pay arrives on the fifteenth of each month. If that is a weekend, it comes on the Friday before.
+The payslip is in the staff portal from the twelfth. Look at it once in the first month, and ask Imogen Kent if a line is not clear. She prefers a question in June to a correction in December.
+## Expenses
+Take a photo of the receipt on the day and add it in the app. Anything up to fifty dollars is paid back with your next pay without a second look. Above that, your manager agrees first.` },
+  { t: 'If something goes wrong', x: `Mistakes happen every week. Say so early, to the person it affects, and say what you will do about it. Nobody has lost a job here for that.
+If it is about a person, speak to your manager or to somebody from the staff council. Their names and numbers are beside the coffee machine on every floor. What you say stays with them.
+In an emergency leave the building first and meet at the sign in the yard. Your team counts who is there.` }];
+const STY = { classic: 'Classic', modern: 'Modern', plain: 'Plain' }, SIZE = { pocket: [330, 510], a5: [444, 630], large: [510, 720] }, PT = 1.058;
+let set = { style: 'classic', size: 'a5', text: 11, right: true }, book = [], starts = [], cols = [], cur = 1, view = 0, z = 1; if (ui.state === 'plain-pocket') set = { style: 'plain', size: 'pocket', text: 11, right: false };
+const phone = matchMedia('(max-width: 860px)');
+const geo = () => { const [w, h] = SIZE[set.size], fs = Math.round(set.text * PT * 1.22 * 10) / 10, lh = Math.round(fs * 1.42), top = 54, mx = w < 400 ? 34 : 46, n = Math.floor((h - top - 50) / lh); return { w, h, fs, lh, top, mx, n }; };
+const html = (c, i) => { let f = true; return `<h2><small>${set.style === 'modern' ? i + 1 : 'Chapter ' + (i + 1)}</small>${esc(c.t)}</h2>` + c.x.split('\n').filter((l) => l.trim()).map((l) => { if (l.startsWith('## ')) { f = false; return `<h3>${esc(l.slice(3))}</h3>`; } const o = `<p${f ? ' class="f"' : ''}>${esc(l)}</p>`; f = false; return o; }).join(''); };
+/* every block is a whole number of lines high, so a page is simply a window of n lines on one long column. Breaks move up until no single line is left alone */
+function paginate() {
+  const g = geo(); $('measure').className = 'ui-paper ' + set.style; book = [{ k: 'title' }, { k: 'blank' }, { k: 'toc' }]; starts = []; cols = CH.map(html);
+  CH.forEach((c, ci) => {
+    if (set.right && book.length % 2) book.push({ k: 'blank' }); starts.push(book.length + 1);
+    $('measure').innerHTML = `<div class="col" style="--lh:${g.lh};width:${g.w - g.mx * 2}px;font-size:${g.fs}px;line-height:${g.lh}px">${cols[ci]}</div>`; const L = [];
+    for (const b of $('measure').firstChild.children) { const n = Math.round(b.getBoundingClientRect().height / g.lh), pad = (b.tagName === 'H3' || (set.style === 'plain' && b.previousElementSibling?.tagName === 'P' && b.tagName === 'P')) ? 1 : 0, real = n - pad; for (let i = 0; i < n; i++) { const r = i - pad; L.push({ air: i < pad, ok: b.tagName === 'P' ? (pad ? i === 0 : r === 0 && b.previousElementSibling?.tagName === 'P') || (r >= (b.className === 'f' && set.style === 'classic' ? 3 : 2) && real - r >= 2) : b.tagName === 'H3' && i === 0 }); } }
+    let from = 0; while (from < L.length) { while (L[from]?.air) from++; let to = Math.min(L.length, from + g.n); if (to < L.length) { let t = to; while (t > from + g.n - 7 && !L[t].ok) t--; if (L[t].ok) to = t; } book.push({ k: 'text', c: ci, from, to, open: from === 0 }); from = to; }
+  });
+  if (book.length % 2) book.push({ k: 'blank' });
+}
+const pageHtml = (i) => {
+  const g = geo(), p = book[i], n = i + 1, odd = n % 2, size = `width:${g.w}px;height:${g.h}px`; if (!p) return `<div class="page ui-paper gone" style="${size}"></div>`;
+  const col = `--lh:${g.lh};width:${g.w - g.mx * 2}px;font-size:${g.fs}px;line-height:${g.lh}px`, box = `left:${g.mx}px;top:${g.top}px;width:${g.w - g.mx * 2}px;`, num = `<span class="no" style="bottom:22px;${odd ? 'right' : 'left'}:${g.mx}px">${n}</span>`;
+  const inside = p.k === 'title' ? '<div class="title"><b>Working at Pellrowe</b><span>A handbook for everybody who works here</span></div>' : p.k === 'blank' ? '<span class="blank">Blank page</span>'
+    : p.k === 'toc' ? `<ol class="toc col" style="position:absolute;${box}${col}"><li>Contents</li>${CH.map((c, j) => `<li style="line-height:${g.lh * 1.5}px">${esc(c.t)}<i></i>${starts[j]}</li>`).join('')}</ol>`
+    : `${p.open ? '' : `<span class="rh" style="top:24px;${set.style === 'classic' ? '' : (odd ? 'right' : 'left') + ':' + g.mx + 'px'}">${odd ? esc(CH[p.c].t) : 'Working at Pellrowe'}</span>`}<div class="win" style="${box}height:${(p.to - p.from) * g.lh}px"><div class="col" style="${col};margin-top:${-p.from * g.lh}px">${cols[p.c]}</div></div>${num}`;
+  return `<section class="page ui-paper ${set.style}" style="${size}" aria-label="Page ${n}">${inside}</section>`; };
+const views = () => phone.matches ? book.map((_, i) => [i]) : Array.from({ length: Math.floor(book.length / 2) + 1 }, (_, i) => [i * 2 - 1, i * 2]);
+function show() {
+  const g = geo(), v = views(); view = Math.max(0, Math.min(v.length - 1, view)); const at = v[view], n = phone.matches ? 1 : 2, w = $('sb').clientWidth - (phone.matches ? 32 : 40), h = phone.matches ? 480 : Math.max(460, innerHeight - 150);
+  z = Math.min(w / (g.w * n), h / g.h, 1.15); $('spread').style.transform = `scale(${z})`; $('stage').style.cssText = `width:${g.w * n * z}px;height:${g.h * z}px`; $('spread').innerHTML = at.map(pageHtml).join('');
+  const real = at.filter((i) => book[i]).map((i) => i + 1); $('where').textContent = `${real.length > 1 ? 'Pages ' + real.join('–') : 'Page ' + real[0]} of ${book.length}`; $('prev').disabled = !view; $('next').disabled = view === v.length - 1; $('count').textContent = `${book.length} pages`;
+  const c = at.map((i) => book[i]?.c).filter((x) => x != null).at(-1); if (c != null) cur = c; [...$('chap').children].forEach((li, i) => li.firstChild.toggleAttribute('aria-current', i === c));
+}
+const list = () => { $('chap').innerHTML = CH.map((c, i) => `<li><button data-i="${i}">${esc(c.t)}<span>${starts[i]}</span></button></li>`).join(''); };
+const goPage = (n) => { view = views().findIndex((v) => v.includes(n - 1)); show(); };
+/* after a change of size the same place in the book stays in view */
+const again = () => { const p = book[views()[view].find((i) => book[i]?.k === 'text')], c = p?.c, line = p?.from, was = starts.length && p ? (book.indexOf(p) - starts[c] + 1) / Math.max(1, book.filter((x) => x.c === c).length) : 0; paginate(); list(); if (p) goPage(starts[c] + Math.floor(was * book.filter((x) => x.c === c).length + .01)); else show(); };
+$('styles').innerHTML = Object.entries(STY).map(([k, n]) => `<button role="radio" data-k="${k}"><span class="ui-paper" style="font-family:${k === 'classic' ? 'Georgia, serif' : 'var(--font-ui)'};text-align:${k === 'classic' ? 'center' : 'left'}"><b style="font-weight:${k === 'classic' ? 400 : k === 'modern' ? 700 : 600}">${k === 'modern' ? `<span style="color:var(--text-muted)">1</span> Aa` : 'Aa'}</b>${'<em></em>'.repeat(5)}<em style="width:60%"></em></span>${n}</button>`).join('');
+const mark = () => [...$('styles').children].forEach((b) => { const on = b.dataset.k === set.style; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+const style = (k) => { set.style = k; mark(); again(); $('styles').querySelector(`[data-k=${k}]`).focus(); };
+$('styles').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) style(b.dataset.k); });
+$('styles').addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], k = Object.keys(STY); if (d) { e.preventDefault(); style(k[(k.indexOf(set.style) + d + 3) % 3]); } });
+document.querySelectorAll('[data-set]').forEach((s) => { const k = s.dataset.set; [...s.children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === String(set[k]))); s.addEventListener('ui:change', (e) => { const n = book.length; set[k] = k === 'text' ? +e.detail.value : e.detail.value; again(); if (book.length !== n) ui.say(`${book.length} pages, before ${n}`); }); });
+$('right').checked = set.right; $('right').addEventListener('change', () => { set.right = $('right').checked; again(); });
+$('chap').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { cur = +b.dataset.i; goPage(starts[cur]); if (phone.matches) scrollTo({ top: 0, behavior: 'smooth' }); } });
+$('prev').onclick = () => { view--; show(); }; $('next').onclick = () => { view++; show(); };
+document.addEventListener('keydown', (e) => { if (e.target.closest('input, textarea, dialog, [role=radiogroup], .ui-segment')) return; if (e.key === 'PageDown' && !$('next').disabled) { e.preventDefault(); $('next').click(); } if (e.key === 'PageUp' && !$('prev').disabled) { e.preventDefault(); $('prev').click(); } });
+$('editB').onclick = () => { $('editT').textContent = CH[cur].t; $('words').value = CH[cur].x; ui.open('edit'); };
+$('words').addEventListener('input', () => { CH[cur].x = $('words').value; again(); });
+$('pdf').onclick = () => { $('pdf').setAttribute('aria-busy', 'true'); setTimeout(() => { $('pdf').removeAttribute('aria-busy'); ui.toast(`Exported working-at-pellrowe.pdf, ${book.length} pages`); }, 700); };
+let was = phone.matches; addEventListener('resize', () => { const p = was !== phone.matches && starts[cur]; was = phone.matches; if (p) goPage(p); else show(); });
+paginate(); mark(); list(); goPage(starts[1] + (phone.matches ? 0 : 1));
+</script>
+</body>
+</html>

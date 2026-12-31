@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helpline finder by country</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.call-num { font-size: 40px; line-height: 48px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 0; }
+.demo-line { font-size: 13px; color: var(--text-muted); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 24px; }
+h1 { font-size: 24px; line-height: 32px; margin: 0; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: end; }
+.sos { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 12px 12px 20px; border-radius: var(--r-lg); background: color-mix(in oklab, var(--bad) 9%, var(--surface)); }
+.sos p { margin: 0; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line); }
+.row h3 { margin: 0; font-size: 16px; line-height: 24px; }
+.row p { margin: 0; }
+.row__do { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+#list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 640px) {
+  .wrap { padding: 16px 16px 40px; gap: 20px; }
+  .top, .row { grid-template-columns: minmax(0, 1fr); }
+  .row { gap: 12px; padding: 16px 0; }
+  .row__do { justify-content: flex-start; }
+  .row__do .ui-btn { flex: 1 1 auto; }
+  .sos { padding-left: 16px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Find a helpline</h1>
+  <div class="top">
+    <div class="ui-field"><label class="ui-label" for="country">Where are you?</label>
+      <div class="ui-combo" data-ui-combo id="cc"><div class="ui-control ui-control--xl"><i data-ui-icon="map-pin"></i><input class="ui-input" id="country" placeholder="Type a country" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show countries"><i data-ui-icon="up-down sm"></i></button></div>
+        <div class="ui-listbox" role="listbox" aria-label="Countries" id="opts"></div></div></div>
+    <div class="ui-field"><label class="ui-label" for="topic">What is it about? <span class="ui-label__hint">Optional</span></label>
+      <span class="ui-select"><select id="topic" style="height:var(--h-xl)"><option value="">Anything</option><option value="s">Thoughts of suicide</option><option value="v">Violence at home, or sexual violence</option><option value="y">I am under 25</option></select></span></div>
+  </div>
+  <div class="sos" id="sos"><p><b>Life in danger?</b><br><span id="sos-t"></span></p><button class="ui-btn ui-btn--danger ui-btn--xl" id="sos-b"></button></div>
+  <section aria-labelledby="n"><div class="ui-spread" style="margin-bottom:12px"><h2 class="ui-title" id="n" aria-live="polite"></h2>
+    <span class="ui-segment" role="group" aria-label="How do you want to talk?" id="how"><button aria-pressed="true" data-value="all">Any way</button><button aria-pressed="false" data-value="call">Call</button><button aria-pressed="false" data-value="text">Text</button><button aria-pressed="false" data-value="chat">Chat</button></span></div>
+    <ul id="list"></ul></section>
+  <p class="demo-line">Real numbers, read on 31 December 2026 and shown with plain names. This demo contacts nobody.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="call" aria-labelledby="call-t" style="--w:420px">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="call-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--sm"><p class="call-num" id="call-n"></p><p id="call-p"></p><p class="demo-line">On a phone this opens the dialler or your messages. This demo contacts nobody.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" id="call-c"><i data-ui-icon="copy"></i>Copy number</button><button class="ui-btn ui-btn--primary" data-ui-close autofocus>Done</button></div>
+</dialog>
+<script>
+// Any button with data-call or data-text shows the number large enough to dial from another phone.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-call], [data-text]');
+  if (!b) return;
+  const text = b.dataset.text, n = text || b.dataset.call;
+  document.getElementById('call-t').textContent = (text ? 'Text ' : 'Call ') + (b.dataset.name || 'this number');
+  document.getElementById('call-n').textContent = n;
+  document.getElementById('call-p').textContent = b.dataset.say || (text ? 'Send any word to start. Somebody writes back.' : 'Dial it on any phone. You can hang up at any time.');
+  document.getElementById('call-c').onclick = () => { try { navigator.clipboard?.writeText(n).catch(() => {}); } catch {} ui.toast('Number copied'); };
+  ui.open('call', b);
+});
+// topics: s suicide, v violence, y young people. The first line of a country answers to anything.
+const C = {
+  au: { n: 'Australia', sos: '000', l: [
+    ['Crisis line', 'For everybody, about anything', 'svy', '13 11 14', '0477 13 11 14', 1],
+    ['Children and young people', 'From 5 to 25 years', 'sy', '1800 55 1800', '', 1],
+    ['Violence and sexual violence', 'For you, or somebody you worry about', 'v', '1800 737 732', '0458 737 732', 1],
+    ['Men', 'Relationships, anger, thoughts of suicide', 's', '1300 78 99 78', '', 0]] },
+  ie: { n: 'Ireland', sos: '112', l: [
+    ['Listening line', 'For everybody, about anything', 'svy', '116 123', '', 0],
+    ['Suicide crisis line', 'For you, or somebody you worry about', 's', '1800 247 247', '51444', 0],
+    ['Text line', 'For everybody, by message only', 'sy', '', '50808', 0],
+    ['Women, violence at home', 'In more than 240 languages', 'v', '1800 341 900', '', 0]] },
+  nz: { n: 'New Zealand', sos: '111', l: [
+    ['Need to talk?', 'For everybody, about anything', 'svy', '1737', '1737', 0],
+    ['Violence at home', 'Puts you through to a refuge near you', 'v', '0800 733 843', '', 0],
+    ['Sexual violence', 'You can stay anonymous', 'v', '0800 044 334', '4334', 0]] },
+  gb: { n: 'United Kingdom', sos: '999', l: [
+    ['Listening line', 'For everybody, about anything', 'svy', '116 123', '', 0],
+    ['Children and young people', 'Until your 19th birthday', 'y', '0800 1111', '', 1]] },
+  us: { n: 'United States', sos: '911', l: [
+    ['Suicide and crisis line', 'For everybody, about anything', 'svy', '988', '988', 1],
+    ['Violence at home', 'For everybody, also for friends and family', 'v', '1-800-799-7233', '', 1],
+    ['LGBTQ+ young people', 'Text START to the number', 'sy', '1-866-488-7386', '678-678', 1]] },
+};
+const $ = (id) => document.getElementById(id);
+const OTHER = ['Canada', 'France', 'Germany', 'India', 'Japan', 'Singapore', 'South Africa'];
+$('opts').innerHTML = Object.entries(C).map(([k, c]) => `<div class="ui-option" role="option" data-value="${k}" aria-selected="${k === 'au'}"><span class="ui-option__text">${c.n}</span></div>`).join('')
+  + OTHER.map((n) => `<div class="ui-option" role="option" data-value="x:${n}"><span class="ui-option__text">${n}</span></div>`).join('');
+let at = 'au', how = 'all';
+function draw() {
+  const c = C[at], topic = $('topic').value;
+  $('sos').hidden = !c; $('how').hidden = !c;
+  if (!c) {
+    const name = at.slice(2);
+    $('n').textContent = name ? 'No checked lines for ' + name : 'Choose a country';
+    $('list').innerHTML = name ? '<li class="row"><div><h3>Call the emergency number where you are</h3><p class="ui-muted">In many countries 112 works from a mobile phone.</p></div></li>' : '<li class="row"><p class="ui-muted">Type its name above. Then the numbers for that place stand here.</p></li><li class="row"><div><h3>Life in danger?</h3><p class="ui-muted">In many countries 112 works from a mobile phone.</p></div></li>';
+    return;
+  }
+  $('sos-t').textContent = 'Police, fire or ambulance.';
+  $('sos-b').textContent = 'Call ' + c.sos; $('sos-b').dataset.call = c.sos; $('sos-b').dataset.name = 'police, fire or ambulance'; $('sos-b').dataset.say = 'Say which one you need, and where you are.';
+  const can = { call: 3, text: 4, chat: 5 }[how];
+  let rows = c.l.filter((r) => !topic || r[2].includes(topic));
+  if (topic) rows.sort((a, b) => a[2].length - b[2].length);
+  const hit = can ? rows.filter((r) => r[can]) : rows;
+  $('n').textContent = hit.length ? (hit.length === 1 ? '1 line' : hit.length + ' lines') + ' in ' + c.n + ', open now' : 'No line for this takes ' + ({ text: 'texts', chat: 'chats' }[how] || 'calls');
+  $('list').innerHTML = (hit.length ? hit : rows).map((r, i) => {
+    const call = r[3] && `<button class="ui-btn${i ? '' : ' ui-btn--primary'}" data-call="${r[3]}" data-name="${r[0].toLowerCase()}"><i data-ui-icon="phone"></i>Call ${r[3]}</button>`;
+    const text = r[4] && `<button class="ui-btn${i || r[3] ? '' : ' ui-btn--primary'}" data-text="${r[4]}" data-name="${r[0].toLowerCase()}" aria-label="Text ${r[4]}, ${r[0]}"><i data-ui-icon="chat"></i>Text</button>`;
+    const chat = r[5] && `<button class="ui-btn" data-web="${r[0]}" aria-label="Chat, ${r[0]}"><i data-ui-icon="laptop"></i>Chat</button>`;
+    return `<li class="row"><div><h3>${r[0]}</h3><p class="ui-muted">${r[1]}</p></div><div class="row__do">${call || ''}${text || ''}${chat || ''}</div></li>`;
+  }).join('');
+}
+$('cc').addEventListener('ui:change', (e) => { at = e.detail.value || ''; draw(); });
+$('topic').addEventListener('change', draw);
+$('how').addEventListener('ui:change', (e) => { how = e.detail.value; draw(); });
+$('list').addEventListener('click', (e) => { if (e.target.closest('[data-web]')) ui.toast('Opens their chat in a new tab. Not in this demo.'); });
+function put(country, topic, way) {
+  at = country; how = way; $('topic').value = topic;
+  [...$('how').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === way));
+  $('cc').uiSet?.(country); draw();
+}
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  const s = ui.state;
+  put(s === 'no-checked-lines' ? 'x:Singapore' : s === 'country-not-known' ? '' : 'au', s === 'one-topic' ? 'v' : '', 'all');
+}));
+addEventListener('load', () => { if (!ui.state || ui.state !== 'country-not-known') $('cc').uiSet?.(at); });
+draw();
+</script>
+</body>
+</html>

@@ -76,3 +76,4 @@ The gauge stands on top at 320 px, the deals below as rows 56 px high.
 - [Savings goals with progress rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/progress-rings.md) in Savings goals: One card per goal: a ring with the percentage, the amount, and when you get there.
 - [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md): See every open deal, what it needs next, and what will come in.
 - Alternative to [Commission plan with tiers](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/commission-tiers.md): Set the rates in rows, and try one sale beside them to see who gets how much.
+- Alternative to [Commission statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-agent-tools/commission-statement.md) in Insurance agent tools: What you get this month, how the sum is made, and one row per policy with split and clawback.

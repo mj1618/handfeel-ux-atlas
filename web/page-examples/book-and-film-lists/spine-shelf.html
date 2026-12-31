@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookshelf with spines</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ui-page { padding-bottom: 96px; }
+.cover { --k: var(--c1); position: relative; display: block; flex: none; width: var(--w, 56px); aspect-ratio: 2 / 3; overflow: hidden; container-type: inline-size; border-radius: 2px var(--r-sm) var(--r-sm) 2px; text-align: left; }
+.cover.tint { background: color-mix(in oklab, var(--k) 22%, var(--surface)); color: var(--text); --ink: var(--k); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--k) 35%, var(--surface)); }
+.cover.deep { background: color-mix(in oklab, var(--k) 55%, var(--strong)); color: var(--on-strong); --ink: color-mix(in oklab, var(--k) 55%, var(--on-strong)); }
+.cover svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink); }
+.cover b { position: relative; display: block; padding: 11cqw 9cqw 0; font-size: max(11px, 11.5cqw); line-height: 1.18; font-weight: 600; overflow-wrap: break-word; }
+.stars { position: relative; display: inline-block; flex: none; width: calc(var(--s, 16px) * 5); height: var(--s, 16px); vertical-align: -3px; }
+.stars svg { position: absolute; inset: 0 auto 0 0; height: 100%; width: calc(var(--s, 16px) * 5); fill: var(--border); } .stars i { position: absolute; inset: 0 auto 0 0; overflow: hidden; } .stars i svg { fill: var(--text); }
+.rate { position: relative; display: inline-flex; --s: 32px; border-radius: var(--r-sm); } .rate:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
+.rate input { position: absolute; top: -6px; left: -8px; width: 160px; height: 44px; margin: 0; opacity: 0; cursor: pointer; appearance: none; } .rate input::-webkit-slider-thumb { appearance: none; width: 1px; height: 44px; } .rate input::-moz-range-thumb { width: 1px; height: 44px; border: 0; }
+.shelf { display: flex; flex-direction: column; } .shelf h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-16); }
+.case { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+.row { position: relative; display: flex; align-items: flex-end; gap: 3px; min-height: 262px; padding: 24px 12px 0; overflow-x: auto; scrollbar-width: thin; background: var(--surface-2); border-radius: var(--r-md) var(--r-md) 0 0; }
+.plank { height: 12px; border-radius: 0 0 3px 3px; background: color-mix(in oklab, var(--c4) 45%, var(--surface-2)); }
+.spine { --k: var(--c1); position: relative; flex: none; width: var(--wd); height: var(--ht); padding: 0; border: 0; border-radius: 3px 3px 0 0; font: inherit; cursor: pointer; touch-action: pan-x pan-y; outline-offset: 2px; transition: transform var(--dur-2) var(--ease-out); overflow: hidden; }
+.spine.deep { background: color-mix(in oklab, var(--k) 55%, var(--strong)); color: var(--on-strong); --ink: color-mix(in oklab, var(--k) 55%, var(--on-strong)); } .spine.tint { background: color-mix(in oklab, var(--k) 20%, var(--surface)); color: var(--text); --ink: var(--k); }
+.spine::before, .spine::after { content: ""; position: absolute; inset: 10px 0 auto; height: 3px; background: var(--ink); } .spine::after { inset: auto 0 12px; height: 8px; }
+.spine span { position: absolute; inset: 20px 0 28px; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; text-align: center; font-size: 13px; line-height: 15px; font-weight: 600; overflow: hidden; }
+.spine:hover { transform: translateY(-6px); } .spine[aria-selected="true"] { transform: translateY(-16px); } .spine.is-drag { transform: none; box-shadow: 0 0 0 2px var(--accent); } .spine.dim { filter: saturate(.15); } .spine.dim span { visibility: hidden; }
+.pull { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: var(--sp-5); align-items: center; padding: var(--sp-5) 0 0; } .pull h3 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .pull p { margin: 4px 0 0; }
+.bar { display: flex; gap: var(--sp-2); flex-wrap: wrap; } .bar .ui-control { width: 220px; } .bar .ui-select { width: auto; }
+.ghost { position: fixed; z-index: 9; margin: 0; pointer-events: none; box-shadow: var(--shadow); rotate: 3deg; }
+@media (max-width: 640px) { .bar, .bar .ui-control { width: 100%; } .bar .ui-select { width: 100%; } .pull { grid-template-columns: 84px minmax(0, 1fr); } .pull > :last-child { grid-column: 1 / -1; } .pull .ui-btn { width: 100%; } .row { margin-inline: calc(-1 * var(--sp-4)); border-radius: 0; padding-inline: var(--sp-4); } .plank { margin-inline: calc(-1 * var(--sp-4)); border-radius: 0; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>My bookshelf</h1></div><div class="ui-pagehead__actions bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a book" placeholder="Find a book"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><span class="ui-select"><select id="sort" aria-label="Stand them by"><option value="own">My own order</option><option value="a">By author</option><option value="k">By colour</option><option value="h">By height</option></select></span></div></header>
+  <div class="case" id="case"></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="to" popover></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = t => ui.escape(String(t));
+/* Covers are drawn: a colour, a light or deep ground, and one of ten motifs. */
+const MOTIF = [
+  '<circle cx="68" cy="84" r="13"/><path d="M0 122c20-14 34 2 52-8s34-14 48-2v38H0Z" opacity=".75"/><path d="M0 136c26-10 44 6 100-6v20H0Z"/>',
+  '<path d="M50 150a44 44 0 0 1 0-88 44 44 0 0 1 0 88Zm0-12a32 32 0 1 0 0-64 32 32 0 0 0 0 64Zm0-14a18 18 0 1 1 0-36 18 18 0 0 1 0 36Z" fill-rule="evenodd"/>',
+  '<path d="M8 150V96h22v54Zm26 0V78h26v72Zm30 0v-42h28v42Z"/><path d="M41 88h5v8h-5Zm9 0h5v8h-5Zm-9 16h5v8h-5Zm9 0h5v8h-5Z" fill="var(--g)"/>',
+  '<path d="M0 88q12-10 25 0t25 0 25 0 25 0v8q-12 10-25 0t-25 0-25 0-25 0Zm0 22q12-10 25 0t25 0 25 0 25 0v8q-12 10-25 0t-25 0-25 0-25 0Zm0 22q12-10 25 0t25 0 25 0 25 0v18H0Z"/>',
+  '<path d="M50 144C14 130 16 88 50 66c34 22 36 64 0 78Z"/><path d="M50 80v64M50 104l14-10M50 104l-14-10M50 122l16-11M50 122l-16-11" stroke="var(--g)" stroke-width="2.5" fill="none"/>',
+  '<path d="M46 74h8l34 76H66L50 96 34 150H12Z"/><path d="M36 112h28v4H36Zm-6 16h40v5H30Z" fill="var(--g)"/>',
+  '<path d="M22 72h56v64H22Z"/><path d="M27 77h21v25H27Zm25 0h21v25H52Zm-25 29h21v25H27Zm25 0h21v25H52Z" fill="var(--g)"/><path d="M16 136h68v6H16Z"/>',
+  '<circle cx="24" cy="82" r="3"/><circle cx="60" cy="74" r="4"/><circle cx="82" cy="96" r="3"/><circle cx="38" cy="106" r="5"/><circle cx="66" cy="118" r="3"/><circle cx="20" cy="130" r="3"/><circle cx="84" cy="134" r="5"/><path d="m24 82 36-8 22 22-16 22-28-12Z" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  '<path d="M50 68v50L24 118ZM54 78l22 40H54Z"/><path d="M14 124h72l-12 16H26Z"/>',
+  '<path d="M0 72 100 104v16L0 88Zm0 28 100 32v16L0 116Z"/><circle cx="76" cy="78" r="9"/>'];
+const cover = (b, w = '56px', title = false) => `<span class="cover ${b.d ? 'deep' : 'tint'}" style="--w:${w};--k:var(--c${b.k})" aria-hidden="true"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMax slice" fill="currentColor" style="--g:${b.d ? 'color-mix(in oklab, var(--k) 55%, var(--strong))' : 'color-mix(in oklab, var(--k) 22%, var(--surface))'}">${MOTIF[b.m]}</svg>${title ? `<b>${esc(b.t)}</b>` : ''}</span>`;
+/* Stars: shown in halves, given with a slider that lies over them, so keys and touch work. */
+const FIVE = `<svg viewBox="0 0 100 20" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<path transform="translate(${i * 20})" d="m10 1.8 2.5 5.3 5.8.8-4.2 4 1 5.8-5.1-2.8-5.1 2.8 1-5.8-4.2-4 5.8-.8Z"/>`).join('')}</svg>`;
+const starWords = r => r ? `${r} of 5 stars` : 'No rating';
+const stars = r => `<span class="stars" role="img" aria-label="${starWords(r)}">${FIVE}<i style="width:${r * 20}%">${FIVE}</i></span>`;
+const rate = (r, id, label = 'Your rating') => `<span class="ui-row"><span class="rate">${stars(r)}<input type="range" id="${id}" min="0" max="10" value="${r * 2}" aria-label="${label}" aria-valuetext="${starWords(r)}"></span><span class="ui-small ui-muted ui-num" data-says>${r || ''}</span></span>`;
+document.addEventListener('input', e => { const box = e.target.closest?.('.rate'); if (!box) return; const r = e.target.value / 2; $('.stars i', box).style.width = r * 20 + '%'; e.target.setAttribute('aria-valuetext', starWords(r)); box.nextElementSibling.textContent = r || ''; });
+const DAY = 864e5, dayText = iso => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; }, TODAY = ui.date.iso(ui.date.today());
+/* The combobox empties what was typed but not picked. A title typed by hand is kept instead. */
+const keepTyped = input => { let t = ''; input.addEventListener('input', () => { t = input.value; }); input.addEventListener('blur', () => setTimeout(() => { const box = input.closest('[data-ui-combo]'); if (!box.uiValue && t.trim() && !input.value) input.value = t; })); return () => { t = ''; }; };
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const bk = (id, t, a, k, d, m, p, s, more) => ({ id, t, a, k, d, m, p, s, r: 0, at: 0, col: [], ...more });
+const BOOKS = [
+  bk('orchard', 'The Drowned Orchard', 'Nora Haddow', 1, 1, 4, 368, 'now', { at: 212, ser: 'Saltmarsh Mysteries', n: 3 }),
+  bk('cities', 'How Cities Breathe', 'Priya Venkataraman', 2, 0, 2, 284, 'now', { at: 40, col: ['Work'] }),
+  bk('relay', 'Cold Relay', 'Tomas Lindqvist', 3, 1, 7, 512, 'want', { ser: 'Kestrel Station', n: 3, col: ['Holiday reading'] }),
+  bk('train', 'Letters from the Night Train', 'Marcus Delacroix', 5, 1, 5, 246, 'want', { col: ['Holiday reading'] }),
+  bk('drafts', 'Thinking in Drafts', 'Hana Mori', 4, 0, 9, 198, 'want', { col: ['Work'] }),
+  bk('attic', 'Everything We Kept in the Attic and Other Stories', 'Greta Solheim', 6, 0, 6, 322, 'want', { col: ['Borrowed'] }),
+  bk('birds', 'A Field Guide to Ordinary Birds', 'Oona Bright', 6, 1, 4, 410, 'want', { col: ['Borrowed'] }),
+  bk('ferry', 'The Ferry Keeper', 'Nora Haddow', 1, 0, 8, 312, 'read', { r: 4.5, fin: '2026-08-16', ser: 'Saltmarsh Mysteries', n: 1, col: ['Favourites'] }),
+  bk('low', 'Low Water', 'Nora Haddow', 1, 1, 3, 340, 'read', { r: 4, fin: '2026-11-02', ser: 'Saltmarsh Mysteries', n: 2 }),
+  bk('linden', 'The House on Linden Row', 'Ida Kowalczyk', 5, 0, 6, 296, 'read', { r: 5, fin: '2026-12-13', col: ['Favourites'] }),
+  bk('station', 'Kestrel Station', 'Tomas Lindqvist', 3, 0, 1, 468, 'read', { r: 3.5, fin: '2026-05-24', ser: 'Kestrel Station', n: 1 }),
+  bk('orbit', 'The Long Orbit', 'Tomas Lindqvist', 3, 1, 0, 496, 'read', { r: 4, fin: '2026-07-05', ser: 'Kestrel Station', n: 2 }),
+  bk('bread', 'Bread, Slowly', 'Lucien Marchetti', 4, 1, 1, 224, 'read', { r: 4, fin: '2026-04-11', col: ['Cooking', 'Favourites'] }),
+  bk('street', 'A Quiet Street', 'Edith Marlowe', 2, 1, 2, 276, 'read', { r: 3, fin: '2026-01-18', ser: 'Inspector Vale', n: 1 }),
+  bk('key', 'The Second Key', 'Edith Marlowe', 2, 0, 9, 288, 'read', { r: 3.5, fin: '2026-02-07', ser: 'Inspector Vale', n: 2 }),
+  bk('reply', 'No Reply', 'Edith Marlowe', 2, 1, 5, 301, 'read', { r: 2.5, fin: '2026-03-01', ser: 'Inspector Vale', n: 3 }),
+  bk('rain', 'The Weight of Rain', 'Saskia de Wit', 1, 1, 9, 264, 'read', { r: 4.5, fin: '2026-10-09', col: ['Favourites'] }),
+  bk('small', 'Small Decisions', 'Wendell Okoro', 6, 0, 1, 212, 'read', { r: 3, fin: '2026-09-20', col: ['Work'] })
+];
+const more = (id, t, a, k, d, m, p, s, r, fin, fav) => bk(id, t, a, k, d, m, p, s, { r, fin, col: fav ? ['Favourites'] : [] });
+BOOKS.push(more('glass', 'The Glass Ferry', 'June Abernathy', 5, 0, 8, 388, 'want'), more('maps', 'Maps for People Who Get Lost', 'Callum Reyes', 2, 1, 7, 240, 'want'), more('winter', 'Winter Tide', 'Nora Haddow', 1, 0, 3, 355, 'want'), more('monday', 'Every Other Monday', 'Bea Tamsin', 4, 1, 6, 304, 'want'), more('salt', 'Salt Roads', 'Amara Osei-Bonsu', 3, 0, 9, 430, 'want'),
+  more('soup', 'Forty Good Soups', 'Lucien Marchetti', 4, 0, 1, 276, 'read', 4, '2026-02-22'), more('piano', 'The Piano Year', 'June Abernathy', 5, 1, 9, 318, 'read', 3.5, '2026-06-14'), more('winter2', 'A Short History of Waiting', 'Edmund Fairleigh', 1, 0, 6, 294, 'read', 3, '2026-08-30'), more('north', 'North by Night Bus', 'Callum Reyes', 6, 1, 0, 262, 'read', 4, '2026-09-06'), more('clay', 'Clay and Weather', 'Saskia de Wit', 2, 1, 4, 348, 'read', 4.5, '2026-10-25'), more('neigh', 'The Neighbours Upstairs', 'Ida Kowalczyk', 3, 1, 2, 402, 'read', 2.5, '2026-11-22'),
+  more('light', 'All the Light Switches', 'Bea Tamsin', 4, 1, 7, 286, 'read', 5, '2025-05-18', 1), more('sea', 'What the Sea Gave Back', 'Nora Haddow', 1, 1, 3, 448, 'read', 5, '2024-08-11', 1), more('garden', 'A Garden for One', 'Greta Solheim', 6, 1, 4, 236, 'read', 4.5, '2025-04-06', 1), more('atlas', 'The Unfinished Atlas', 'Amara Osei-Bonsu', 2, 0, 7, 520, 'read', 5, '2023-12-27', 1), more('ten', 'Ten Kinds of Quiet', 'Hana Mori', 3, 0, 9, 212, 'read', 4.5, '2025-09-14', 1));
+const SHELVES = ['To read', 'Read this year', 'Favourites'];
+let shelves, at = '', sort = 'own';
+const find = id => shelves.flat().find(b => b.id === id), where = id => shelves.findIndex(s => s.some(b => b.id === id));
+const high = b => 186 + (b.t.length * 13 + b.m * 7) % 46, wide = b => Math.round(Math.min(64, Math.max(b.t.length > 38 ? 56 : 34, b.p / 8)));
+const seen = s => sort === 'own' ? s : [...s].sort((a, b) => sort === 'a' ? a.a.split(' ').at(-1).localeCompare(b.a.split(' ').at(-1)) : sort === 'k' ? a.k - b.k || a.d - b.d : high(b) - high(a));
+const hit = b => ui.matches(`${b.t} ${b.a}`, $('#q').value);
+function draw() {
+  const left = $$('.row').map(r => r.scrollLeft);
+  $('#case').innerHTML = SHELVES.map((n, i) => `<section class="shelf"><h2 id="h${i}">${n} <span class="ui-muted ui-num" style="font-weight:400">${shelves[i].length}</span></h2><div class="row" role="listbox" aria-orientation="horizontal" aria-labelledby="h${i}" data-shelf="${i}">${seen(shelves[i]).map(b => `<button class="spine ${b.d ? 'deep' : 'tint'} ${hit(b) ? '' : 'dim'}" role="option" data-id="${b.id}" aria-selected="${b.id === at}" aria-label="${esc(b.t)}, ${esc(b.a)}" style="--k:var(--c${b.k});--wd:${wide(b)}px;--ht:${high(b)}px"><span>${esc(b.t)}</span></button>`).join('') || '<p class="ui-muted" style="margin:auto">Empty. Drag a book here, or use Move.</p>'}</div><div class="plank"></div><div data-pull="${i}">${where(at) === i ? pull(find(at)) : ''}</div></section>`).join('');
+  $$('.row').forEach((r, i) => { r.scrollLeft = left[i] || 0; const o = $$('.spine', r), t = o.find(x => x.dataset.id === at) || o[0]; o.forEach(x => { x.tabIndex = x === t ? 0 : -1; }); });
+}
+const pull = b => `<div class="pull">${cover(b, '100%', true)}<div><h3>${esc(b.t)}</h3><p class="ui-muted">${esc(b.a)}, ${b.p} pages</p><p>${b.s === 'read' ? `${stars(b.r)} <span class="ui-small ui-muted">${dayText(b.fin)}</span>` : b.s === 'now' ? `Page ${b.at} of ${b.p}` : ''}</p></div><button class="ui-btn" id="move" aria-haspopup="menu">Move<i data-ui-icon="chevron-down sm"></i></button></div>`;
+const take = (id, focus = true) => { at = at === id && focus !== 'keep' ? '' : id; draw(); if (focus) $(`[data-id="${id}"]`)?.focus({ preventScroll: true }); $(`[data-id="${id}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
+/* Moving counts in the order you see, so the shelf is first fixed in that order. */
+function put(id, shelf, pos, say = true) {
+  const was = [shelves.map(s => [...s]), sort], b = find(id); if (sort !== 'own') { shelves = shelves.map(seen); sort = 'own'; $('#sort').value = 'own'; }
+  const from = where(id), i = shelves[from].indexOf(b); shelves[from].splice(i, 1); shelves[shelf].splice(from === shelf && pos > i ? pos - 1 : pos, 0, b); draw(); $(`[data-id="${id}"]`).focus({ preventScroll: true });
+  const place = `${b.t}, ${shelves[shelf].indexOf(b) + 1} of ${shelves[shelf].length} on ${SHELVES[shelf]}`; if (say && from !== shelf) ui.toast(`Moved to ${SHELVES[shelf]}`, { action: 'Undo', onAction() { [shelves, sort] = was; $('#sort').value = sort; draw(); } }); else ui.say(place);
+}
+let drag = null, moved = false;
+$('#case').addEventListener('pointerdown', e => { const s = e.target.closest('.spine'); moved = false; if (s && e.pointerType === 'mouse' && e.button === 0) drag = { id: s.dataset.id, x: e.clientX, y: e.clientY }; });
+addEventListener('pointermove', e => {
+  if (!drag) return; if (!drag.g) { if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return; const s = $(`[data-id="${drag.id}"]`), r = s.getBoundingClientRect(); drag.g = s.cloneNode(true); drag.g.removeAttribute('data-id'); drag.g.classList.add('ghost'); drag.g.setAttribute('aria-hidden', 'true'); drag.dx = drag.x - r.left; drag.dy = drag.y - r.top; document.body.append(drag.g); s.classList.add('is-drag'); moved = true; }
+  drag.g.style.left = e.clientX - drag.dx + 'px'; drag.g.style.top = e.clientY - drag.dy + 'px';
+  const row = document.elementFromPoint(e.clientX, e.clientY)?.closest('.row'), s = $(`[data-id="${drag.id}"]`); if (!row) return; const next = $$('.spine', row).filter(x => x !== s).find(x => { const r = x.getBoundingClientRect(); return e.clientX < r.left + r.width / 2; }); if (next !== s.nextElementSibling || s.parentElement !== row) row.insertBefore(s, next || null);
+});
+const drop = () => { if (drag?.g) { const s = $(`[data-id="${drag.id}"]`), row = s.parentElement, i = +row.dataset.shelf, others = $$('.spine', row).map(x => x.dataset.id), from = where(drag.id); drag.g.remove(); const id = drag.id; drag = null; const old = seen(shelves[i]).findIndex(b => b.id === id); let pos = others.indexOf(id); if (from === i && pos >= old) pos++; put(id, i, pos); } drag = null; };
+addEventListener('pointerup', drop); addEventListener('pointercancel', () => { drag?.g?.remove(); drag = null; draw(); });
+$('#case').addEventListener('click', e => { const s = e.target.closest('.spine'); if (s && !moved) take(s.dataset.id); if (e.target.closest('#move')) { const i = where(at); $('#to').innerHTML = SHELVES.map((n, j) => j === i ? '' : `<button class="ui-menu__item" data-to="${j}"><span>To ${n}</span></button>`).join('') + '<div class="ui-menu__sep"></div><button class="ui-menu__item" data-by="-1"><i data-ui-icon="arrow-left"></i><span>One to the left</span></button><button class="ui-menu__item" data-by="1"><i data-ui-icon="arrow-right"></i><span>One to the right</span></button>'; ui.show($('#to'), $('#move'), { align: 'end' }); } });
+const by = (id, n) => { const i = where(id), p = seen(shelves[i]).findIndex(b => b.id === id), to = p + n; if (to >= 0 && to < shelves[i].length) put(id, i, n > 0 ? to + 1 : to); };
+$('#to').addEventListener('click', e => { const b = e.target.closest('[data-to]'), n = e.target.closest('[data-by]'); if (b) { ui.hide($('#to')); put(at, +b.dataset.to, shelves[b.dataset.to].length); } if (n) { by(at, +n.dataset.by); } });
+$('#case').addEventListener('keydown', e => {
+  const s = e.target.closest('.spine'); if (!s) return; const n = { ArrowLeft: -1, ArrowRight: 1, Home: -99, End: 99 }[e.key], up = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!n && !up) return; e.preventDefault(); const id = s.dataset.id, i = where(id);
+  if (e.altKey) { if (n) by(id, n); else if (shelves[i + up]) put(id, i + up, shelves[i + up].length); return; }
+  const l = $$('.spine', up ? $$('.row')[i + up] || s.parentElement : s.parentElement), p = up ? Math.min(l.length - 1, $$('.spine', s.parentElement).indexOf(s)) : Math.max(0, Math.min(l.length - 1, l.indexOf(s) + n)), t = l[p]; if (t) { s.tabIndex = -1; t.tabIndex = 0; t.focus(); }
+});
+$('#sort').onchange = e => { sort = e.target.value; draw(); }; $('#q').oninput = () => { const one = $('#q').value ? shelves.flat().filter(hit) : []; $$('.spine').forEach(s => s.classList.toggle('dim', !hit(find(s.dataset.id)))); ui.say($('#q').value ? many(one.length, 'book') + ' found' : ''); if (one.length) $(`[data-id="${one[0].id}"]`).scrollIntoView({ block: 'nearest', inline: 'center' }); };
+document.addEventListener('ui:state', () => {
+  const s = ui.state, b = structuredClone(BOOKS), fav = b.filter(x => x.col.includes('Favourites')); shelves = s === 'empty-shelf' ? [[], b.filter(x => x.s === 'read' && !fav.includes(x)), fav] : [b.filter(x => x.s !== 'read'), b.filter(x => x.s === 'read' && !fav.includes(x)), fav];
+  sort = s === 'by-colour' ? 'k' : 'own'; $('#sort').value = sort; $('#q').value = s === 'searching' ? 'haddow' : ''; at = s === 'default' ? 'relay' : ''; draw();
+});
+</script>
+</body>
+</html>

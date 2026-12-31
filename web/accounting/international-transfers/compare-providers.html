@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare providers by what arrives</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2, h3, dl, dd, ul, ol { margin: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 40px 32px 48px; }
+.ask { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; margin-bottom: 32px; } .ask .ui-field { width: 190px; }
+.hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; } .hd h1 { font-size: var(--fs-24); line-height: var(--lh-24); }
+.r, .th { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.5fr) 110px 100px minmax(0, 1.2fr) 100px; gap: 4px 20px; align-items: center; padding: 16px; border-bottom: 1px solid var(--line); } .th { padding-block: 8px; color: var(--text-muted); font-size: var(--fs-13); } .n { text-align: right; font-variant-numeric: tabular-nums; }
+.rows { list-style: none; padding: 0; } .get b { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .get small, .r small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .r.top { background: var(--wash-accent); border-radius: var(--r-lg); border-color: transparent; } .r .nm { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .r .ui-btn { justify-self: end; } .lb { display: none; }
+.r.no { color: var(--text-muted); } .foot { margin-top: 16px; }
+@media (max-width: 860px) { .wrap { padding: 20px 16px 32px; } .ask { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; } .ask .ui-field { width: auto; } .th { display: none; } .hd .ui-segment { width: 100%; } .hd .ui-segment button { flex: 1; } .r { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 12px; } .r.top { margin-inline: -4px; } .nm { grid-column: 1; grid-row: 1; } .get { grid-column: 1; grid-row: 2; text-align: left; } .r .ui-btn { grid-column: 2; grid-row: 1 / span 2; } .fe, .ra, .ar { text-align: left; grid-column: 1 / -1; font-size: var(--fs-13); color: var(--text-muted); } .fe, .ra { display: none; } .mb { display: inline !important; } }
+.mb { display: none; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ask"><div class="ui-field"><label class="ui-label" for="amt">You send</label><div class="ui-control"><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off"><span class="ui-control__affix">AUD</span></div></div><div class="ui-field"><label class="ui-label" for="way">They get it as</label><span class="ui-select"><select id="way"><option value="bank">Bank deposit</option><option value="cash">Cash pickup</option></select></span></div></div>
+  <div class="hd"><h1 id="h" aria-live="polite"></h1><span class="ui-segment" id="sort" role="group" aria-label="Sort by"><button type="button" data-value="most" aria-pressed="true">Most arrives</button><button type="button" data-value="fast" aria-pressed="false">Fastest</button></span></div>
+  <div class="th" aria-hidden="true"><span>Provider</span><span class="n">They get, PHP</span><span class="n">Fee, AUD</span><span class="n">Rate</span><span>Arrives</span><span></span></div>
+  <ol class="rows" id="rows"></ol>
+  <p class="ui-small ui-muted foot">Every price includes the fee and the rate. Checked today, 2:05 pm. We earn nothing from your choice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="go" aria-labelledby="go-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="go-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p id="go-b"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Back to the list</button><button class="ui-btn ui-btn--primary" data-ui-close="go" id="go-y"></button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), cash = (n, d = 2) => n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+const num = t => { t = t.replace(/[,\s$]/g, ''); return /^\d+\.?\d*$|^\.\d+$/.test(t) ? +t : NaN; };
+const ready = f => document.readyState === 'complete' ? f() : addEventListener('load', () => setTimeout(f), { once: true });
+const put = (el, html) => { if (el.now !== html) el.innerHTML = el.now = html; }; // a button that is redrawn under the pointer loses its click
+// name, kind, bank [fee, part of the amount, rate, minutes, words], cash [...]
+const A = [['Kestrel Transfer', 'App and web', [3.5, 0, 38.42, 240, 'Today by about 6 pm'], [5, 0, 38.1, 60, 'In about an hour']], ['Passage', 'App only', [1.2, .006, 38.55, 1500, 'Tomorrow by 3 pm']], ['Quickhand Cash', '1,900 shops', [4.9, 0, 37.8, 10, 'In a few minutes'], [4.9, 0, 37.8, 10, 'In a few minutes']], ['Northline Pay', 'App and web', [0, 0, 37.95, 30, 'In half an hour'], [2, 0, 37.7, 30, 'In half an hour']], ['Harbour and District Savings Bank', 'Your bank', [0, 0, 36.7, 4320, 'Thursday 31 December']]];
+let by = 'most', gone = '', wait = false;
+function draw() {
+  const v = num($('amt').value), bad = isNaN(v) || v < 20; $('amt').setAttribute('aria-invalid', bad); if (bad) { $('h').textContent = 'Write an amount from 20 AUD'; return; }
+  if (wait) { $('h').textContent = 'Asking 5 providers'; put($('rows'), '<li class="r"><span class="ui-skel" style="width:70%"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel"></span><span class="ui-skel"></span></li>'.repeat(5)); return; }
+  const w = $('way').value === 'cash' ? 3 : 2, l = A.filter(a => a[w]).map(a => ({ n: a[0], k: a[1], fee: a[w][0] + v * a[w][1], rate: a[w][2], min: a[w][3], when: a[w][4], off: a[0] === gone })).map(p => ({ ...p, get: (v - p.fee) * p.rate }));
+  l.sort((a, b) => a.off - b.off || (by === 'most' ? b.get - a.get : a.min - b.min || b.get - a.get)); const top = Math.max(...l.filter(p => !p.off).map(p => p.get)), f = l[0];
+  $('h').textContent = by === 'most' ? `Most arrives with ${f.n}` : `Fastest with ${f.n}`;
+  put($('rows'), l.map((p, i) => p.off ? `<li class="r no"><span class="nm">${p.n}</span><span class="ui-small get">No price right now</span><span class="fe"></span><span class="ra"></span><span class="ar"></span><button class="ui-btn" data-again>Ask again</button></li>` : `<li class="r ${i ? '' : 'top'}"><span class="nm">${p.n}<small>${p.k}</small></span><span class="n get"><b>${cash(p.get, 0)}</b><span class="mb"> PHP</span><small>${top - p.get < 1 ? 'the most' : cash(top - p.get, 0) + ' less'}</small></span><span class="n fe"><span class="ui-sr">Fee </span>${cash(p.fee)}</span><span class="n ra"><span class="ui-sr">Rate </span>${p.rate.toFixed(2)}</span><span class="ar">${p.when}<span class="mb">, fee ${cash(p.fee)}, rate ${p.rate.toFixed(2)}</span></span><button class="ui-btn ${i ? '' : 'ui-btn--primary'}" data-n="${p.n}" aria-label="Choose ${p.n}">Choose</button></li>`).join(''));
+}
+$('amt').oninput = draw; $('amt').onchange = () => { const n = num($('amt').value); if (n >= 20) ui.write($('amt'), cash(n)); }; $('way').onchange = draw; $('sort').addEventListener('ui:change', e => { by = e.detail.value; draw(); });
+$('rows').onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('again' in b.dataset) { b.setAttribute('aria-busy', 'true'); setTimeout(() => { gone = ''; draw(); ui.say('Price received'); }, 600); return; } $('go-t').textContent = `Go on at ${b.dataset.n}`; $('go-b').textContent = `Their page opens with ${$('amt').value} AUD to the Philippines filled in. Look at what arrives once more there: their price can change within minutes.`; $('go-y').textContent = 'Open their page'; ui.open('go'); };
+$('go').addEventListener('close', () => { if ($('go').returnValue === 'go') ui.toast('Their page opens in a new tab', { kind: 'info' }); $('go').returnValue = ''; });
+function show(s) { by = s === 'fastest' ? 'fast' : 'most'; gone = s === 'one-without-price' ? 'Passage' : ''; wait = s === 'loading'; $('way').value = s === 'cash-pickup' ? 'cash' : 'bank'; $('amt').value = s === 'larger-amount' ? '3,000.00' : '500.00'; [...$('sort').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.value === by)); draw(); }
+document.addEventListener('ui:state', () => show(ui.state)); show(ui.state);
+</script>
+</body>
+</html>

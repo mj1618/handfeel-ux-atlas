@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crisis button on every page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.call-num { font-size: 40px; line-height: 48px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 0; }
+.demo-line { font-size: 13px; color: var(--text-muted); }
+.site { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.site__in { max-width: 960px; margin: 0 auto; padding: 0 32px; min-height: 64px; display: flex; align-items: center; gap: 24px; }
+.site__in > b { font-size: 16px; }
+.site nav { display: flex; gap: 16px; flex: 1; }
+.page { max-width: 960px; margin: 0 auto; padding: 32px 32px 64px; display: grid; gap: 20px; }
+.page h1 { margin: 0; font-size: 24px; line-height: 32px; }
+.way { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; text-align: left; height: auto; min-height: 60px; padding: 8px 16px; white-space: normal; justify-content: start; font-size: 16px; }
+.way b { font-variant-numeric: tabular-nums; }
+#crisis .ui-dialog__body { display: grid; gap: 8px; }
+.short { display: none; }
+@media (max-width: 860px) {
+  .site__in { padding: 8px 16px; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; }
+  .site nav { order: 3; flex-basis: 100%; overflow-x: auto; margin-inline: -12px; }
+  .page { padding: 20px 16px 48px; }
+}
+</style>
+</head>
+<body>
+<header class="site"><div class="site__in">
+  <b>Fernleigh Health</b>
+  <nav aria-label="Main"><a class="ui-tab" href="#appointments">Appointments</a><a class="ui-tab" href="#results">Results</a><a class="ui-tab" href="#message">Write to us</a></nav>
+  <button class="ui-btn ui-btn--danger-quiet" id="crisis-b" data-ui-dialog="crisis"><i data-ui-icon="phone"></i>In crisis? Get help</button>
+</div></header>
+<main class="page" id="page">
+  <section data-page="appointments" class="ui-stack"><h1>Your appointments</h1>
+    <div class="ui-card"><ul class="ui-list">
+      <li class="ui-list__row"><span class="ui-two"><span>Dr Amara Nwosu, check-up</span><small>Monday 4 January, 9:20 am</small></span><span class="ui-list__end"><button class="ui-btn ui-btn--sm">Change</button></span></li>
+      <li class="ui-list__row"><span class="ui-two"><span>Blood test</span><small>Thursday 14 January, 8:00 am</small></span><span class="ui-list__end"><button class="ui-btn ui-btn--sm">Change</button></span></li></ul></div>
+    <div><button class="ui-btn">Book an appointment</button></div></section>
+  <section data-page="results" class="ui-stack" hidden><h1>Your results</h1>
+    <div class="ui-card"><ul class="ui-list">
+      <li class="ui-list__row"><span class="ui-two"><span>Iron</span><small>Taken 9 December</small></span><span class="ui-list__end">In the usual range</span></li>
+      <li class="ui-list__row"><span class="ui-two"><span>Chest X-ray</span><small>Taken 2 November</small></span><span class="ui-list__end">Nothing found</span></li></ul></div></section>
+  <section data-page="message" class="ui-stack" hidden><h1>Write to us</h1>
+    <p class="ui-muted">We answer on working days, within two days.</p>
+    <div class="ui-field"><label class="ui-label" for="msg">Your message</label><textarea class="ui-textarea" id="msg" rows="6"></textarea></div>
+    <div><button class="ui-btn" id="sendm">Send message</button></div></section>
+</main>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="crisis" aria-labelledby="crisis-t">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="crisis-t">Somebody is there now</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <button class="ui-btn ui-btn--primary way" autofocus data-call="13 11 14" data-name="the crisis line"><i data-ui-icon="phone"></i><span>Call <b>13 11 14</b></span></button>
+    <button class="ui-btn way" data-text="0477 13 11 14" data-name="the crisis line"><i data-ui-icon="chat"></i><span>Text <b>0477 13 11 14</b></span></button>
+    <button class="ui-btn way" data-chat><i data-ui-icon="laptop"></i><span>Chat online</span></button>
+    <button class="ui-btn ui-btn--danger-quiet way" data-call="000" data-name="police, fire or ambulance" data-say="Say which one you need, and where you are."><i data-ui-icon="alert"></i><span>Life in danger? Call <b>000</b></span></button>
+    <p class="ui-small ui-muted" style="margin:8px 0 0">Free and private, day and night. Not run by this clinic: we are not told that you called.</p>
+    <p class="demo-line" style="margin:0">Real numbers for Australia. This demo contacts nobody.</p>
+  </div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="call" aria-labelledby="call-t" style="--w:420px">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="call-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--sm"><p class="call-num" id="call-n"></p><p id="call-p"></p><p class="demo-line">On a phone this opens the dialler or your messages. This demo contacts nobody.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" id="call-c"><i data-ui-icon="copy"></i>Copy number</button><button class="ui-btn ui-btn--primary" data-ui-close autofocus>Done</button></div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="chat" aria-labelledby="chat-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="chat-t">Chat</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close the chat"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <div id="chat-wait" class="ui-stack"><div class="ui-row"><span class="ui-spinner" role="img" aria-label="Waiting"></span><b>Finding somebody for you</b></div><p>There are 2 people before you. That is about 3 minutes.</p><p>Not able to wait? Call instead, somebody answers sooner.</p><div><button class="ui-btn" data-call="13 11 14" data-name="the crisis line"><i data-ui-icon="phone"></i>Call 13 11 14</button></div></div>
+    <div id="chat-log" class="ui-chat" role="log" aria-label="Messages" hidden></div>
+  </div>
+  <form class="ui-dialog__foot" id="chat-f" hidden><input class="ui-input" id="chat-i" aria-label="Your message" placeholder="Write a message" autocomplete="off" style="flex:1;min-width:0"><button class="ui-btn ui-btn--primary">Send</button></form>
+</dialog>
+<script>
+// Any button with data-call or data-text shows the number large enough to dial from another phone.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-call], [data-text]');
+  if (!b) return;
+  const text = b.dataset.text, n = text || b.dataset.call;
+  document.getElementById('call-t').textContent = (text ? 'Text ' : 'Call ') + (b.dataset.name || 'this number');
+  document.getElementById('call-n').textContent = n;
+  document.getElementById('call-p').textContent = b.dataset.say || (text ? 'Send any word to start. Somebody writes back.' : 'Dial it on any phone. You can hang up at any time.');
+  document.getElementById('call-c').onclick = () => { try { navigator.clipboard?.writeText(n).catch(() => {}); } catch {} ui.toast('Number copied'); };
+  ui.open('call', b);
+});
+const chat = { on: false, step: 0, timer: 0 };
+const chatEl = (id) => document.getElementById('chat-' + id);
+function chatSay(text, me, extra = '') {
+  chatEl('log').insertAdjacentHTML('beforeend', `<div class="ui-bubble${me ? ' ui-bubble--me' : ''}">${ui.escape(text)}</div>${extra}`);
+  chatEl('log').lastElementChild.scrollIntoView({ block: 'nearest' });
+}
+function chatJoin() {
+  if (chat.on) return;
+  chat.on = true;
+  chatEl('wait').hidden = true; chatEl('log').hidden = false; chatEl('f').hidden = false;
+  chatEl('t').textContent = 'Chat with Jo';
+  chatSay('Hi, I am Jo. I am glad you wrote. What is happening for you right now?');
+  if (document.getElementById('chat').open) chatEl('i').focus();
+}
+function chatOpen(by) { ui.open('chat', by); if (!chat.on) { clearTimeout(chat.timer); chat.timer = setTimeout(chatJoin, 2600); } }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-chat]'); if (b) chatOpen(b); });
+chatEl('f').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const text = chatEl('i').value.trim();
+  if (!text) return;
+  chatSay(text, true); chatEl('i').value = '';
+  chat.step += 1;
+  setTimeout(() => {
+    if (chat.step === 1) chatSay('Thank you for telling me. Are you somewhere safe at the moment?');
+    else if (/^(no|not)\b/i.test(text)) chatSay('Then please call 000 now. I stay here with you.', false, '<div><button class="ui-btn ui-btn--danger" data-call="000" data-name="police, fire or ambulance">Call 000</button></div>');
+    else chatSay('Take your time. I am still here.');
+  }, 1100);
+});
+const pages = [...document.querySelectorAll('[data-page]')];
+function go(name) {
+  pages.forEach((p) => { p.hidden = p.dataset.page !== name; });
+  document.querySelectorAll('.site nav a').forEach((a) => (a.hash === '#' + name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+}
+document.querySelector('.site nav').addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); go(a.hash.slice(1)); } });
+document.getElementById('sendm').addEventListener('click', () => {
+  const m = document.getElementById('msg');
+  if (!m.value.trim()) { m.focus(); return; }
+  m.value = ''; ui.toast('Message sent', { kind: 'good' });
+});
+document.addEventListener('ui:state', () => {
+  if (ui.state === 'closed') { ui.close('crisis'); go('appointments'); return; }
+  if (ui.state === 'half-written-message') { go('message'); document.getElementById('msg').value = 'Hello, since the new tablets I sleep badly and last week I'; return; }
+  go('appointments');
+  ui.open('crisis', document.getElementById('crisis-b'));
+});
+</script>
+</body>
+</html>

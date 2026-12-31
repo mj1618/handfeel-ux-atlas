@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulk device actions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pg { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) clamp(16px, 4vw, 40px) var(--sp-16); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; } .pg--narrow { max-width: 860px; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h2, h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } p { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+/* This screen */
+.pick { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; } .pick .ui-control { flex: 1 1 220px; max-width: 320px; }
+.dev { display: flex; align-items: center; gap: 12px; min-width: 0; } .dev > .ui-icon { flex: none; color: var(--text-muted); }
+.res { display: flex; gap: 8px; align-items: center; } .res.is-bad { color: var(--bad); } .res.is-ok { color: var(--text-muted); }
+.go { position: sticky; bottom: 0; z-index: 3; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 12px 16px; border-radius: 14px; background: var(--strong); color: var(--on-strong); } .go b { margin-right: auto; font-size: var(--fs-16); }
+.sum { display: grid; gap: 10px; } .sum .ui-progress { width: 100%; height: 10px; } .sum .ui-spread { align-items: center; }
+.names { margin: 0; padding-left: 20px; columns: 2; } tbody tr { cursor: pointer; }
+@media (max-width: 640px) { .names { columns: 1; } .go { margin: 0 -4px; padding: 12px; } .go b { flex: 1 0 100%; } .go .ui-btn { flex: 1 1 28%; padding-inline: 6px; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <header><h1 id="head" tabindex="-1"></h1></header>
+  <div class="sum" id="sum" hidden><progress class="ui-progress" id="bar"></progress><div class="ui-spread"><p id="line" role="status"></p><div class="ui-row"><button class="ui-btn" id="again" hidden></button><button class="ui-btn ui-btn--primary" id="back">Back to devices</button></div></div></div>
+  <div class="pick" id="pick"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" placeholder="Person, place or number" aria-label="Find a device"></div>
+    <div class="ui-segment" role="group" aria-label="Kind" id="kind"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="Tablet">Tablets</button><button aria-pressed="false" data-value="Laptop">Laptops</button><button aria-pressed="false" data-value="Phone">Phones</button></div></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th class="is-check"><input class="ui-check" type="checkbox" id="every" aria-label="Select all shown"></th><th>Device</th><th>Place</th><th id="th">Last seen</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="ui-muted" id="none" hidden>No device matches. <button class="ui-link" id="clear">Show all devices</button></p>
+  <div class="go" id="go" hidden data-ui-foot><b id="n" aria-live="polite"></b><button class="ui-btn" data-do="Restart">Restart</button><button class="ui-btn" data-do="Lock">Lock</button><button class="ui-btn" data-do="Update">Update</button><button class="ui-btn" data-do="Erase">Erase</button><button class="ui-btn" id="nothing">Clear</button></div>
+</main>
+<dialog class="ui-dialog" id="sure"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2></div><div class="ui-dialog__body ui-stack"><p id="sure-p"></p><ul class="names" id="sure-l"></ul><div class="ui-field" id="sure-f"><label class="ui-label" for="cnt" id="sure-n"></label><input class="ui-input" id="cnt" inputmode="numeric" autocomplete="off"></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--primary" id="sure-go"></button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const ICON = { Laptop: 'laptop', Phone: 'mobile', Tablet: 'tablet', 'Card reader': 'card' };
+let jobs = []; const later = (ms, fn) => { const t = setTimeout(fn, ms); jobs.push(t); return t; }, calmDown = () => { jobs.forEach(clearTimeout); jobs = []; };
+/* ---- this screen ---- */
+const D = [['Tablet', 1, 'Shop floor', 'Fitzroy', 2], ['Tablet', 2, 'Front counter', 'Fitzroy', 4], ['Tablet', 3, 'Shop floor', 'Brunswick', 1], ['Tablet', 4, 'Front counter', 'Brunswick', 6], ['Tablet', 5, 'Shop floor', 'Geelong', 3], ['Tablet', 6, 'Front counter', 'Geelong', 2900], ['Tablet', 7, 'Packing bench', 'Warehouse', 8], ['Tablet', 8, 'Goods in', 'Warehouse', 5],
+  ['Laptop', 14, 'Priya Raman', 'Fitzroy', 4], ['Laptop', 22, 'Daniel Osei', 'Warehouse', 95], ['Laptop', 9, 'Wilhelmina van der Straaten-Okonkwo', 'Fitzroy', 1500], ['Phone', 31, 'Omar Haddad', 'Geelong', 12], ['Phone', 18, 'Tom Baker', 'Brunswick', 40], ['Phone', 40, 'Lena Vogel', 'Fitzroy', 25]]
+  .map(([kind, n, who, place, min]) => ({ id: `${{ Tablet: 'TB', Laptop: 'LT', Phone: 'PH' }[kind]}-${String(n).padStart(3, '0')}`, kind, who, place, min }));
+const ago = (m) => m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : m < 2880 ? 'Yesterday' : `${Math.round(m / 1440)} days ago`, off = (d) => d.min > 1440;
+const PAST = { Restart: 'Restarted', Lock: 'Locked', Update: 'Updated', Erase: 'Erased' }, NOW = { Restart: 'Restarting', Lock: 'Locking', Update: 'Updating', Erase: 'Erasing' };
+let sel = new Set(), what = null, res = {}, kind = 'all', failing = 'TB-007';
+const shown = () => what ? D.filter((d) => d.id in res).sort((a, b) => ORDER(a) - ORDER(b)) : D.filter((d) => (kind === 'all' || d.kind === kind) && ui.matches(`${d.id} ${d.who} ${d.place} ${d.kind}`, $('#q').value));
+const ORDER = (d) => ({ bad: 0, wait: 1, run: 2, queue: 3, ok: 4 }[res[d.id]]);
+const RES = { queue: () => '<span class="res ui-muted">Next</span>', run: () => `<span class="res"><span class="ui-spinner ui-spinner--sm"></span>${NOW[what]}</span>`, ok: () => `<span class="res is-ok">${ui.icon('check', 'sm')}${PAST[what]}</span>`, wait: () => `<span class="res">${ui.icon('clock', 'sm')}Waits until it is online</span>`, bad: () => `<span class="res is-bad">${ui.icon('alert', 'sm')}No answer</span>` };
+function draw() {
+  const l = shown(); $('#pick').hidden = !!what; $('#sum').hidden = !what; $('#th').textContent = what ? 'Result' : 'Last seen'; $('#every').hidden = !!what;
+  $('#rows').innerHTML = l.map((d) => `<tr data-id="${d.id}" ${sel.has(d.id) && !what ? 'aria-selected="true"' : ''}><td class="is-check" data-m="check">${what ? '' : `<input class="ui-check" type="checkbox" ${sel.has(d.id) ? 'checked' : ''} aria-label="Select ${d.id}, ${esc(d.who)}">`}</td><td data-m="title"><span class="dev">${ui.icon(ICON[d.kind])}<span class="ui-two ui-two--wrap"><span>${esc(d.who)}</span><small>${d.id}</small></span></span></td><td data-m="meta">${d.place}</td><td data-m="${what ? 'status' : 'end'}">${what ? RES[res[d.id]]() : off(d) ? `<span class="ui-status">Offline, ${ago(d.min).toLowerCase()}</span>` : ago(d.min)}</td></tr>`).join('');
+  $('#none').hidden = !!l.length; if (!what) bar(); else total();
+}
+function bar() {
+  const l = shown(), on = l.filter((d) => sel.has(d.id)).length, e = $('#every'); e.checked = !!l.length && on === l.length; e.indeterminate = on > 0 && on < l.length;
+  $('#go').hidden = !sel.size; $('#n').textContent = `${many(sel.size, 'device')} selected`; $('#head').textContent = 'Devices';
+}
+function total() {
+  const v = Object.values(res), c = (k) => v.filter((x) => x === k).length, busy = c('run') + c('queue'), ok = c('ok'), w = c('wait'), b = c('bad'); $('#go').hidden = true;
+  $('#head').textContent = busy ? `${NOW[what]} ${many(v.length, 'device')}` : b ? `${many(b, 'device')} did not answer` : `${ok} of ${many(v.length, 'device')} ${PAST[what].toLowerCase()}`;
+  $('#bar').max = v.length; $('#bar').value = v.length - busy; $('#bar').setAttribute('aria-label', 'Devices finished');
+  $('#line').textContent = [`${ok} ${PAST[what].toLowerCase()}`, w && `${w} offline, ${w === 1 ? 'follows' : 'follow'} when online`, b && `${b} failed`].filter(Boolean).join('. ') + '.'; $('#again').hidden = busy || !b; $('#again').textContent = `Try ${many(b, 'device')} again`; $('#again').classList.toggle('ui-btn--primary', !!b); $('#back').classList.toggle('ui-btn--primary', !busy && !b); $('#bar').hidden = !busy;
+}
+function start(name, ids) {
+  what = name; ids.forEach((id) => { res[id] = 'queue'; }); draw(); $('#head').focus();
+  ids.forEach((id, i) => { later(200 + i * 260, () => { res[id] = 'run'; draw(); }); later(1000 + i * 340, () => { res[id] = off(D.find((d) => d.id === id)) ? 'wait' : id === failing ? 'bad' : 'ok'; draw(); if (i === ids.length - 1) ui.say($('#line').textContent); }); });
+}
+$('#rows').onclick = (e) => { const r = e.target.closest('tr'); if (!r || what) return; const id = r.dataset.id; sel.has(id) ? sel.delete(id) : sel.add(id); const c = $('input', r); c.checked = sel.has(id); r.toggleAttribute('aria-selected', sel.has(id)); if (sel.has(id)) r.setAttribute('aria-selected', 'true'); bar(); };
+$('#every').onchange = (e) => { shown().forEach((d) => e.target.checked ? sel.add(d.id) : sel.delete(d.id)); draw(); };
+$('#q').oninput = draw; $('#kind').addEventListener('ui:change', (e) => { kind = e.detail.value; draw(); });
+$('#clear').onclick = () => { $('#q').value = ''; kind = 'all'; $$('#kind button').forEach((b, i) => b.setAttribute('aria-pressed', !i)); draw(); $('#q').focus(); };
+$('#nothing').onclick = () => { sel.clear(); draw(); $('#every').focus(); };
+let ask = null;
+$('#go').onclick = (e) => {
+  const a = e.target.closest('[data-do]')?.dataset.do; if (!a) return; ask = a; const l = D.filter((d) => sel.has(d.id)), n = l.length, o = l.filter(off).length, er = a === 'Erase';
+  $('#sure-t').textContent = `${a} ${many(n, 'device')}?`; $('#sure-p').innerHTML = `${{ Restart: 'People get 5 minutes to save their work.', Lock: 'Nobody can use them until you unlock them.', Update: 'Takes about 20 minutes each. They restart once.', Erase: 'Everything on them is deleted. <b>You cannot get it back.</b>' }[a]}${o ? ` ${o === 1 ? 'One is offline and follows' : `${o} are offline and follow`} when online.` : ''}`;
+  $('#sure-l').innerHTML = l.slice(0, 6).map((d) => `<li>${esc(d.who)}, ${d.place}</li>`).join('') + (n > 6 ? `<li>and ${n - 6} more</li>` : ''); $('#sure-f').hidden = !er; $('#sure-n').textContent = `Type ${n} to go on`; $('#cnt').value = '';
+  const b = $('#sure-go'); b.textContent = `${a} ${many(n, 'device')}`; b.disabled = er; b.className = `ui-btn ${er ? 'ui-btn--danger' : 'ui-btn--primary'}`; ui.open('sure', e.target);
+};
+$('#cnt').oninput = () => { $('#sure-go').disabled = $('#cnt').value.trim() !== String(sel.size); };
+$('#sure-go').onclick = () => { ui.close('sure'); res = {}; start(ask, D.filter((d) => sel.has(d.id)).map((d) => d.id)); };
+$('#again').onclick = () => { failing = ''; start(what, Object.keys(res).filter((k) => res[k] === 'bad')); };
+$('#back').onclick = () => { calmDown(); what = null; res = {}; sel.clear(); draw(); $('#head').focus(); };
+document.addEventListener('ui:state', () => {
+  calmDown(); const s = ui.state, tabs = D.filter((d) => d.kind === 'Tablet').map((d) => d.id); what = null; res = {}; failing = 'TB-007'; $('#q').value = s === 'nothing-found' ? 'Hobart' : ''; sel = new Set(s === 'none-selected' || s === 'nothing-found' ? [] : tabs);
+  if (s === 'result') { what = 'Restart'; tabs.forEach((id) => { res[id] = id === 'TB-006' ? 'wait' : id === 'TB-007' ? 'bad' : 'ok'; }); }
+  draw();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crisis help shown after certain words</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.call-num { font-size: 40px; line-height: 48px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 0; }
+.demo-line { font-size: 13px; color: var(--text-muted); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 20px; }
+h1 { font-size: 20px; line-height: 28px; margin: 0; }
+.help { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); padding: 24px; display: grid; gap: 16px; }
+.help h2 { margin: 0; font-size: 24px; line-height: 32px; }
+.help p { margin: 0; }
+.help__do { display: flex; flex-wrap: wrap; gap: 8px; }
+.brief { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-block: 1px solid var(--line); }
+.hits { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.hits a { font-size: 16px; line-height: 24px; }
+.hits p { margin: 0; color: var(--text-muted); }
+.post { padding: 16px 0; border-top: 1px solid var(--line); }
+.post p { margin: 8px 0 0; }
+@media (max-width: 640px) { .wrap { padding: 16px 16px 40px; } .help { padding: 16px; } .help h2 { font-size: 20px; line-height: 28px; } .help__do .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="ui-tabs" role="tablist" aria-label="Fernleigh Health community"><button class="ui-tab" role="tab" aria-controls="p-search" id="t-search">Search</button><button class="ui-tab" role="tab" aria-controls="p-post" id="t-post">Write a post</button></div>
+
+  <div id="p-search" class="ui-stack ui-stack--lg">
+    <form id="sf" role="search"><div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="Search the community" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></form>
+    <div id="s-help" aria-live="polite"></div>
+    <ul class="hits" id="hits"></ul>
+  </div>
+
+  <div id="p-post" class="ui-stack ui-stack--lg" hidden>
+    <form id="pf" class="ui-stack"><div class="ui-field"><label class="ui-label" for="post">What do you want to say?</label><textarea class="ui-textarea" id="post" rows="4"></textarea></div><div><button class="ui-btn" id="postb">Post</button></div></form>
+    <div id="p-help" aria-live="polite" tabindex="-1"></div>
+    <div id="posts"><div class="post"><b>Malik</b> <span class="ui-muted">Yesterday</span><p>Two weeks of short walks after lunch. I sleep better, which I did not expect.</p></div></div>
+  </div>
+  <p class="demo-line">Real numbers for Australia. This demo contacts nobody.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="call" aria-labelledby="call-t" style="--w:420px">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="call-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--sm"><p class="call-num" id="call-n"></p><p id="call-p"></p><p class="demo-line">On a phone this opens the dialler or your messages. This demo contacts nobody.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" id="call-c"><i data-ui-icon="copy"></i>Copy number</button><button class="ui-btn ui-btn--primary" data-ui-close autofocus>Done</button></div>
+</dialog>
+<dialog class="ui-dialog ui-dialog--drawer" id="chat" aria-labelledby="chat-t">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="chat-t">Chat</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close the chat"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body">
+    <div id="chat-wait" class="ui-stack"><div class="ui-row"><span class="ui-spinner" role="img" aria-label="Waiting"></span><b>Finding somebody for you</b></div><p>There are 2 people before you. That is about 3 minutes.</p><p>Not able to wait? Call instead, somebody answers sooner.</p><div><button class="ui-btn" data-call="13 11 14" data-name="the crisis line"><i data-ui-icon="phone"></i>Call 13 11 14</button></div></div>
+    <div id="chat-log" class="ui-chat" role="log" aria-label="Messages" hidden></div>
+  </div>
+  <form class="ui-dialog__foot" id="chat-f" hidden><input class="ui-input" id="chat-i" aria-label="Your message" placeholder="Write a message" autocomplete="off" style="flex:1;min-width:0"><button class="ui-btn ui-btn--primary">Send</button></form>
+</dialog>
+<script>
+// Any button with data-call or data-text shows the number large enough to dial from another phone.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-call], [data-text]');
+  if (!b) return;
+  const text = b.dataset.text, n = text || b.dataset.call;
+  document.getElementById('call-t').textContent = (text ? 'Text ' : 'Call ') + (b.dataset.name || 'this number');
+  document.getElementById('call-n').textContent = n;
+  document.getElementById('call-p').textContent = b.dataset.say || (text ? 'Send any word to start. Somebody writes back.' : 'Dial it on any phone. You can hang up at any time.');
+  document.getElementById('call-c').onclick = () => { try { navigator.clipboard?.writeText(n).catch(() => {}); } catch {} ui.toast('Number copied'); };
+  ui.open('call', b);
+});
+const chat = { on: false, step: 0, timer: 0 };
+const chatEl = (id) => document.getElementById('chat-' + id);
+function chatSay(text, me, extra = '') {
+  chatEl('log').insertAdjacentHTML('beforeend', `<div class="ui-bubble${me ? ' ui-bubble--me' : ''}">${ui.escape(text)}</div>${extra}`);
+  chatEl('log').lastElementChild.scrollIntoView({ block: 'nearest' });
+}
+function chatJoin() {
+  if (chat.on) return;
+  chat.on = true;
+  chatEl('wait').hidden = true; chatEl('log').hidden = false; chatEl('f').hidden = false;
+  chatEl('t').textContent = 'Chat with Jo';
+  chatSay('Hi, I am Jo. I am glad you wrote. What is happening for you right now?');
+  if (document.getElementById('chat').open) chatEl('i').focus();
+}
+function chatOpen(by) { ui.open('chat', by); if (!chat.on) { clearTimeout(chat.timer); chat.timer = setTimeout(chatJoin, 2600); } }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-chat]'); if (b) chatOpen(b); });
+chatEl('f').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const text = chatEl('i').value.trim();
+  if (!text) return;
+  chatSay(text, true); chatEl('i').value = '';
+  chat.step += 1;
+  setTimeout(() => {
+    if (chat.step === 1) chatSay('Thank you for telling me. Are you somewhere safe at the moment?');
+    else if (/^(no|not)\b/i.test(text)) chatSay('Then please call 000 now. I stay here with you.', false, '<div><button class="ui-btn ui-btn--danger" data-call="000" data-name="police, fire or ambulance">Call 000</button></div>');
+    else chatSay('Take your time. I am still here.');
+  }, 1100);
+});
+const $ = (id) => document.getElementById(id);
+// Somebody speaks about themselves: the full panel. The subject only: one line.
+const SELF = /\b(want(ed)? to die|kill(ing)? myself|end(ing)? (my life|it all)|hurt(ing)? myself|cut(ting)? myself|(don'?t|do not) want to (be here|live|be alive|wake up)|better off without me|no reason to live|not worth living)\b/i;
+const TOPIC = /\b(suicid\w*|self[- ]?harm\w*|overdos\w*)\b/i;
+const level = (t) => { t = t.replace(/[\u2018\u2019]/g, "'"); return SELF.test(t) ? 2 : TOPIC.test(t) ? 1 : 0; };
+const full = (h, p) => `<section class="help" aria-label="Help now"><h2>${h}</h2><p>${p}</p><div class="help__do">
+  <button class="ui-btn ui-btn--primary ui-btn--xl" data-call="13 11 14" data-name="the crisis line"><i data-ui-icon="phone"></i>Call 13 11 14</button>
+  <button class="ui-btn ui-btn--xl" data-text="0477 13 11 14" data-name="the crisis line"><i data-ui-icon="chat"></i>Text</button>
+  <button class="ui-btn ui-btn--xl" data-chat><i data-ui-icon="laptop"></i>Chat</button></div>
+  <p class="ui-small">In danger now? <button class="ui-btn ui-btn--link" data-call="000" data-name="police, fire or ambulance">Call 000</button></p></section>`;
+const brief = '<div class="brief"><span>Is this about you, or somebody you know?</span><button class="ui-btn" data-call="13 11 14" data-name="the crisis line"><i data-ui-icon="phone"></i>Talk to somebody: 13 11 14</button></div>';
+const A = [
+  ['Getting through a bad night', 'Small things that helped other people here until the morning.', 'help night bad sleep here live die myself'],
+  ['How to tell a friend that you are not okay', 'Three ways to start, with the words to use.', 'help friend die myself live tell'],
+  ['Supporting somebody after a suicide attempt', 'What to say, what to leave out, and looking after yourself.', 'suicide support friend prevention'],
+  ['Suicide prevention: ask the question', 'Asking directly does not put the idea in anybody\u2019s head.', 'suicide prevention training help'],
+  ['When a deadline is killing you', 'Splitting work into parts when there is too much of it.', 'deadline killing work stress'],
+  ['Sleeping badly: what to try first', 'Light, times and screens, in the order to change them.', 'sleep bad night tired'],
+];
+function search() {
+  const q = $('q').value.trim(), l = level(q);
+  $('s-help').innerHTML = l === 2 ? full('You do not have to be alone with this', 'Somebody trained is there now. Free and private, day and night.') : l === 1 ? brief : '';
+  const words = q.toLowerCase().split(/\W+/).filter((w) => w.length > 2);
+  let hits = A.filter((a) => l === 2 ? /\bmyself\b/.test(a[2]) : words.some((w) => (a[0] + ' ' + a[2]).toLowerCase().includes(w)));
+  $('hits').innerHTML = !q ? '<li class="ui-muted">Search 1,200 posts and guides.</li>' : hits.map((a) => `<li><a class="ui-link" href="#x">${a[0]}</a><p>${a[1]}</p></li>`).join('') || `<li class="ui-muted">Nothing found for \u201c${ui.escape(q)}\u201d.</li>`;
+}
+$('sf').addEventListener('submit', (e) => { e.preventDefault(); search(); });
+$('q').addEventListener('input', () => { clearTimeout(search.t); search.t = setTimeout(search, 350); });
+$('hits').addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); });
+$('pf').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const t = $('post').value.trim();
+  if (!t) { $('post').focus(); return; }
+  const l = level(t), held = l === 2;
+  $('posts').insertAdjacentHTML('afterbegin', `<div class="post"><b>You</b> <span class="ui-muted">Just now${held ? '. Only you and our team see this for now' : ''}</span><p>${ui.escape(t)}</p></div>`);
+  $('post').value = '';
+  $('p-help').innerHTML = held ? full('Thank you for saying it', 'Your words are kept. Somebody from our team writes to you within the hour. You can talk to a person now.') : l ? brief : '';
+  if (held) $('p-help').focus(); else ui.toast('Posted');
+});
+document.addEventListener('ui:state', () => {
+  const s = ui.state;
+  $('q').value = { 'ordinary-search': 'deadline killing me', 'only-the-subject': 'suicide prevention' }[s] || "I don't want to be here anymore";
+  search();
+  if (s === 'after-a-post') queueMicrotask(() => { $('t-post').click(); $('post').value = 'They would be better off without me.'; $('pf').requestSubmit(); });
+});
+</script>
+</body>
+</html>

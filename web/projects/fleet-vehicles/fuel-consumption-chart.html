@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel consumption chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.lay { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: start; }
+.cars { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; } .cars button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 6px 12px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .cars button:hover { background: var(--wash-1); } .cars button[aria-current="true"] { background: var(--wash-2); } .cars .ui-two { flex: 1; } .cars b { font-variant-numeric: tabular-nums; font-weight: 600; } .cars .up small { color: var(--bad); }
+.say { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.01em; } .sub { margin: 4px 0 0; color: var(--text-muted); }
+.plot { position: relative; margin-top: 20px; } .plot svg { display: block; width: 100%; height: 300px; touch-action: pan-y; cursor: pointer; border-radius: var(--r-md); } .plot svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.band { fill: var(--surface-2); } .ln { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; } .dt { fill: var(--text); } .dt.hi { fill: var(--bad); } .sel { fill: none; stroke: var(--accent); stroke-width: 2; } .cur { stroke: var(--accent); } .ev { stroke: var(--line-press); stroke-dasharray: 3 3; } .plot text { font: 12px var(--font-ui); fill: var(--text-muted); font-variant-numeric: tabular-nums; }
+.pt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 12px 0; border-block: 1px solid var(--line); margin-top: 8px; min-height: 60px; } .pt p { margin: 0; flex: 1 1 240px; } .pt .nav { display: flex; gap: 4px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: flex-start; } .top > div { flex: 1 1 320px; }
+.cs { display: none; }
+@media (max-width: 860px) { .lay { grid-template-columns: minmax(0, 1fr); gap: 20px; } .cars { display: none; } .cs { display: block; } .plot svg { height: 240px; } .say { font-size: 20px; line-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1120px;margin:0 auto">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Fuel consumption</h1></div><p class="ui-pagehead__lead">Litres per 100 km at every fill since July. Lower is better.</p></header>
+  <div class="lay"><nav aria-label="Vehicles"><ul class="cars" id="cars"></ul><div class="ui-field cs"><label class="ui-label" for="cs">Vehicle</label><span class="ui-select"><select id="cs"></select></span></div></nav>
+    <section id="main"><div class="top"><div aria-live="polite"><p class="say" id="say"></p><p class="sub" id="sub"></p></div><span id="act"></span></div><div class="plot" id="plot"></div><div class="pt" id="pt"></div></section></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const n0 = (n) => Math.round(n).toLocaleString('en-AU'), n1 = (n) => (Math.round(n * 10) / 10).toFixed(1), TODAY = '2026-12-28';
+const sd = (iso) => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3) + (iso.slice(0, 4) === '2026' || iso < '2027-06' ? '' : ' ' + iso.slice(0, 4)); };
+const plus = (iso, n) => ui.date.iso(ui.date.addDays(ui.date.fromIso(iso), n)), days = (a, b) => Math.round((ui.date.fromIso(b) - ui.date.fromIso(a)) / 864e5);
+const CAR = {
+  v2: { name: 'Van 2', plate: 'FLT 118', who: 'Ravi Menon', tank: 80, odo: 84860, usual: 9.4, step: 545, last: '2026-12-27' },
+  v4: { name: 'Van 4', plate: 'FLT 204', who: 'Dana Whitlock', tank: 80, odo: 118204, usual: 9.6, step: 520, last: '2026-12-26' },
+  v7: { name: 'Van 7', plate: 'FLT 331', who: 'Luca Ferraro', tank: 80, odo: 46120, usual: 9.2, step: 560, last: '2026-12-18' },
+  u1: { name: 'Ute 1', plate: 'FLT 052', who: 'Siobhan Keane', tank: 80, odo: 152480, usual: 10.8, step: 480, last: '2026-12-23' },
+  u3: { name: 'Ute 3', plate: 'FLT 276', who: 'Tomasz Zielinski', tank: 80, odo: 71950, usual: 10.4, step: 500, last: '2026-12-22' }
+};
+const SHOP = ['Coburg Fuel Stop', 'Ring Road Truck Stop', 'Preston Fuel', 'Harbour Road Fuel'];
+/* Every tank since July, worked back from the last one */
+const FILLS = Object.entries(CAR).flatMap(([v, c], k) => {
+  let s = 7 + k * 13, out = [], odo = c.odo, day = c.last; const rnd = () => (s = (s * 73 + 41) % 997) / 997;
+  for (let i = 0; i < 24; i++) {
+    const km = Math.round(c.step * (.86 + rnd() * .28)), hot = v === 'v4' && day >= '2026-11-09' ? 1.24 + rnd() * .06 : 1, use = c.usual * hot * (.96 + rnd() * .08);
+    out.push({ id: v + i, v, day, odo, l: Math.round(km * use) / 100, p: 1.89 + Math.round(rnd() * 12) / 100, at: SHOP[Math.floor(rnd() * 4)] }); odo -= km; day = plus(day, -(6 + Math.floor(rnd() * 3)));
+  } return out;
+});
+const EVENT = { v4: ['2026-11-04', 'New front tyres'], u1: ['2026-09-15', 'Service'], v2: ['2026-10-08', 'Service'] };
+let car = 'v4', at = 0, sent = {}, few = false, DATA = {};
+function load() { for (const v in CAR) { const l = FILLS.filter((f) => f.v === v).reverse(); let p = l.map((f, i) => i && ({ ...f, km: f.odo - l[i - 1].odo, u: f.l / (f.odo - l[i - 1].odo) * 100 })).filter(Boolean).filter((f) => f.day >= '2026-07-01'); if (few && v === 'v7') p = p.slice(-2); DATA[v] = p; } }
+const avg = (l) => l.reduce((s, f) => s + f.l, 0) / l.reduce((s, f) => s + f.km, 0) * 100;
+function facts(v) { const p = DATA[v], base = CAR[v].usual, last = p.slice(-4), now = avg(last), up = p.length > 4 && now > base * 1.1; let i = p.length; while (up && i > 0 && p[i - 1].u > base * 1.1) i--; return { base, now, up, since: up ? p[i] : null, pc: Math.round((now / base - 1) * 100), p }; }
+function draw(newCar) {
+  const f = facts(car), c = CAR[car], order = Object.keys(CAR).sort((a, b) => facts(b).up - facts(a).up || c.name.localeCompare(a));
+  if (newCar) at = f.p.length - 1;
+  $('#cars').innerHTML = order.map((v) => { const x = facts(v); return `<li><button data-v="${v}" aria-current="${v === car}" class="${x.up ? 'up' : ''}"><span class="ui-two"><span>${CAR[v].name}</span><small>${x.p.length < 5 ? 'Too few fills yet' : x.up ? x.pc + '% more than usual' : 'As usual'}</small></span><b>${n1(x.now)}</b></button></li>`; }).join('');
+  $('#cs').innerHTML = order.map((v) => { const x = facts(v); return `<option value="${v}" ${v === car ? 'selected' : ''}>${CAR[v].name}, ${n1(x.now)}${x.up ? ', ' + x.pc + '% more' : ''}</option>`; }).join('');
+  const month = f.up ? (f.now - f.base) / 100 * c.step * 4.3 * 1.95 : 0;
+  $('#say').textContent = f.p.length < 5 ? `${c.name} has only ${f.p.length} fills so far` : f.up ? `${c.name} uses ${f.pc}% more since ${sd(f.since.day)}` : `${c.name} uses as much as usual`;
+  $('#sub').textContent = f.p.length < 5 ? 'After five fills you see what is usual for it.' : f.up ? `${n1(f.now)} instead of ${n1(f.base)} litres. That is about $${n0(month)} more a month.` : `${n1(f.now)} litres per 100 km over the last four fills.`;
+  $('#act').innerHTML = !f.up ? '' : sent[car] ? `<span class="ui-status ui-status--part">Workshop told today</span>` : '<button class="ui-btn ui-btn--primary" id="tell">Tell the workshop</button>';
+  plot(f); point(f);
+}
+let G = null;
+function plot(f) {
+  const el = $('#plot'), W = Math.max(280, el.clientWidth), H = innerWidth <= 860 ? 240 : 300, L = 30, R = 14, T = 22, B = 26, d0 = '2026-07-01', span = days(d0, TODAY), lo = 7, hi = 14.5;
+  const x = (d) => L + days(d0, d) / span * (W - L - R), y = (u) => T + (hi - Math.min(hi, u)) / (hi - lo) * (H - T - B), P = f.p, ev = EVENT[car], ex = ev && x(ev[0]), mon = [7, 8, 9, 10, 11, 12].filter((m) => W > 480 || m % 2);
+  G = { x, P, W }; const s = P[at], foc = document.activeElement?.closest?.('#plot svg');
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" tabindex="0" role="slider" aria-label="Fills of ${CAR[car].name}" aria-valuemin="1" aria-valuemax="${P.length}" aria-valuenow="${at + 1}" aria-valuetext="${sd(s.day)}, ${n1(s.u)} litres per 100 km">${P.length > 4 ? `<rect class="band" x="${L}" width="${W - L - R}" y="${y(f.base * 1.1)}" height="${y(f.base * .9) - y(f.base * 1.1)}"/><text x="${L + 6}" y="${y(f.base * .9) + 15}">Usual, ${n1(f.base * .9)} to ${n1(f.base * 1.1)}</text>` : ''}
+   ${[8, 10, 12, 14].map((v) => `<text x="0" y="${y(v) + 4}">${v}</text>`).join('')}${mon.map((m) => `<text x="${x(`2026-${String(m).padStart(2, '0')}-01`)}" y="${H - 6}">${ui.date.MONTHS[m - 1].slice(0, 3)}</text>`).join('')}
+   ${ev ? `<line class="ev" x1="${ex}" x2="${ex}" y1="${T}" y2="${H - B}"/><text x="${ex - 6}" y="${T + 2}" text-anchor="end">${ev[1]}, ${sd(ev[0])}</text>` : ''}
+   <polyline class="ln" points="${P.map((p) => x(p.day) + ',' + y(p.u)).join(' ')}"/>${P.map((p) => `<circle class="dt ${p.u > f.base * 1.1 ? 'hi' : ''}" r="4" cx="${x(p.day)}" cy="${y(p.u)}"/>`).join('')}<circle class="sel" r="9" cx="${x(s.day)}" cy="${y(s.u)}"/></svg>`;
+  if (foc) $('svg', el).focus();
+}
+function point(f) { const s = f.p[at]; $('#pt').innerHTML = `<p><b>${sd(s.day)}: ${n1(s.u)} litres per 100 km</b><br><span class="ui-small ui-muted">${n1(s.l)} L after ${n0(s.km)} km, ${s.at}, ${CAR[car].who}</span></p><span class="nav"><button class="ui-btn ui-btn--icon" data-m="-1" aria-label="Fill before" ${at ? '' : 'disabled'}>${ui.icon('chevron-left')}</button><button class="ui-btn ui-btn--icon" data-m="1" aria-label="Next fill" ${at < f.p.length - 1 ? '' : 'disabled'}>${ui.icon('chevron-right')}</button></span>`; }
+const move = (i) => { const f = facts(car); at = Math.max(0, Math.min(f.p.length - 1, i)); plot(f); point(f); };
+const near = (e) => { const r = $('#plot svg').getBoundingClientRect(), px = (e.clientX - r.left) / r.width * G.W; let b = 0; G.P.forEach((p, i) => { if (Math.abs(G.x(p.day) - px) < Math.abs(G.x(G.P[b].day) - px)) b = i; }); return b; };
+$('#plot').addEventListener('pointerdown', (e) => move(near(e)));
+$('#plot').addEventListener('mousedown', (e) => { e.preventDefault(); $('#plot svg').focus({ preventScroll: true }); });
+$('#plot').addEventListener('pointermove', (e) => { const i = near(e); if (i !== at) move(i); });
+$('#plot').addEventListener('keydown', (e) => { const t = { ArrowLeft: at - 1, ArrowDown: at - 1, ArrowRight: at + 1, ArrowUp: at + 1, Home: 0, End: 999 }[e.key]; if (t != null) { e.preventDefault(); move(t); } });
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.v) { car = b.dataset.v; draw(true); $(`[data-v="${car}"]`).focus(); } if (b.dataset.m) { const m = b.dataset.m; move(at + +m); ($(`[data-m="${m}"]:not(:disabled)`) || $('[data-m]:not(:disabled)'))?.focus(); }
+  if (b.id === 'tell') { const v = car; sent[v] = 1; draw(); ui.toast(`${CAR[v].name} is on the workshop’s list, with this chart`, { action: 'Undo', onAction() { delete sent[v]; draw(); } }); } });
+$('#cs').onchange = (e) => { car = e.target.value; draw(true); };
+addEventListener('resize', () => plot(facts(car)));
+document.addEventListener('ui:state', () => { const s = ui.state; few = s === 'few-fills'; sent = s === 'workshop-told' ? { v4: 1 } : {}; car = s === 'as-usual' ? 'u1' : few ? 'v7' : 'v4'; load(); draw(true); });
+</script>
+</body>
+</html>

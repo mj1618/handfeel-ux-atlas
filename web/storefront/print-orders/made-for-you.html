@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Have it made for you</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 760px; margin-inline: auto; padding: 32px 24px 64px; display: grid; gap: 24px; }
+main > *, .g > *, .t > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .big:focus { outline: 0; }
+.h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } .big { font-size: 22px; line-height: 28px; } }
+/* This option */
+main { max-width: 1040px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; align-items: start; } .two > * { min-width: 0; }
+.sheet { position: relative; width: min(100%, 400px); box-shadow: 0 2px 14px oklch(.2 .02 85 / .2); } .sheet .fl { display: block; width: 100%; height: auto; }
+.part { position: absolute; border: 2px solid transparent; border-radius: 4px; background: none; padding: 0; cursor: pointer; } .part:hover, .part[aria-current=true] { border-color: oklch(.55 .19 255); background: oklch(.55 .19 255 / .1); box-shadow: 0 0 0 1.5px oklch(1 0 0); } .part:focus-visible { outline: 3px solid oklch(.55 .19 255); outline-offset: 2px; } .part span { position: absolute; right: -11px; top: -11px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: oklch(.45 .19 262); color: oklch(1 0 0); font-size: 13px; font-weight: 600; } .part[data-part=photo] span { right: 8px; top: 8px; }
+.stage { background: oklch(.945 .008 85); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 16px; justify-items: center; }
+.brief { max-width: 600px; } .eg { margin: 0; color: oklch(.4 .02 85); font-size: var(--fs-13); } .eg .sheet { width: min(100%, 300px); } .fs li { display: flex; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); } .fs span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.panel { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 18px; display: grid; gap: 16px; } .panel > * { min-width: 0; }
+.nt li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); align-items: start; } .nt i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: oklch(.45 .19 262); color: oklch(1 0 0); font-size: 13px; font-weight: 600; }
+.msg { max-width: 460px; } .msg .ui-bubble { max-width: 100%; } .lk { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; cursor: pointer; background: var(--surface); color: var(--text); border: 1px solid var(--line-press); border-radius: var(--r-md); padding: 10px; margin-top: 10px; width: 100%; } .lk:hover { background: var(--wash-1); } .lk:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .lk .fl { width: 72px; height: auto; display: block; }
+@media (max-width: 860px) { #bw > .brief { display: grid; } #bw > .eg { display: none; } .two > .g.brief > .t { order: 0; } .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .two > .g { display: contents; } .two > .g > header, .two > .g > .t { order: -1; } .sheet { width: min(100%, 250px); } .stage { padding: 14px; } .wide { width: 100%; } }
+</style>
+</head>
+<body>
+<main id="v"></main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, cash = n => n % 1 ? ui.money(n) : '$' + n.toLocaleString('en-AU');
+/* The flyer, drawn in millimetres: 148 x 210 when cut, 3 mm more on each side for the bleed. */
+const COL = { teal: ['Teal', 'oklch(.36 .06 200)'], blue: ['Blue', 'oklch(.36 .11 262)'], plum: ['Plum', 'oklch(.36 .1 350)'], green: ['Green', 'oklch(.36 .07 150)'] };
+const SKY = { dawn: ['Morning run', 'oklch(.9 .06 75)', 'oklch(.8 .13 60)', 'oklch(.72 .07 165)', 'oklch(.6 .07 170)'], dusk: ['Evening run', 'oklch(.82 .06 300)', 'oklch(.88 .1 50)', 'oklch(.55 .07 285)', 'oklch(.44 .07 280)'], sea: ['By the sea', 'oklch(.93 .03 220)', 'oklch(.93 .1 95)', 'oklch(.7 .09 230)', 'oklch(.86 .05 90)'] };
+const WORDS = { head: 'Back to running, without the pain', offer: 'First visit $45 in January', contact: '(03) 5550 0142  ·  12 Rathmore Street, Carlton' };
+let uid = 0;
+const FACE = "'Avenir Next', 'Segoe UI', Helvetica, Arial, sans-serif", pen = document.createElement('canvas').getContext('2d');
+const wide = (text, size) => { pen.font = `700 100px ${FACE}`; return pen.measureText(text).width * size / 100; };
+function wrap(text, size, width) { const out = ['']; text.trim().split(/\s+/).forEach(w => { const l = out.length - 1; if (out[l] && wide(out[l] + ' ' + w, size) > width) out.push(w); else out[l] += (out[l] ? ' ' : '') + w; }); return out; }
+const place = (layout = 'top') => layout === 'below' ? { head: [10, 26, 15], offer: [10, 78, 8], contact: [10, 95, 5.1] } : layout === 'plain' ? { head: [10, 62, 19], offer: [10, 150, 9], contact: [10, 197, 5.1] } : { head: [10, 140, 15], offer: [10, 183, 8], contact: [10, 199, 5.1] };
+function flyer(o = {}) {
+  const { colour = 'teal', sky = 'dawn', blur = false, bleed = true, layout = 'top', side = 'front', view = '-3 -3 154 216', shift = 0, label = 'Flyer for Linden Physio', cls = '' } = o, w = { ...WORDS, ...o.words }, at = { ...place(layout), ...o.at };
+  const id = 'f' + ++uid, [, s1, s2, s3, s4] = SKY[sky], c = COL[colour][1], b = bleed ? 3 : 0, wh = 'oklch(1 0 0)';
+  const box = `<clipPath id="${id}"><rect x="${-b}" y="${-b}" width="${148 + 2 * b}" height="${210 + 2 * b}"/></clipPath>`, y0 = layout === 'below' ? 100 : 0;
+  const text = (k, weight, fill) => { const [x, y, z] = at[k], ls = wrap(w[k], z, 148 - 8 - x); return `<text x="${x}" y="${y}" font-size="${z}" font-weight="${weight}" fill="${fill}" letter-spacing="${z > 12 ? -.3 : 0}">${ls.map((l, i) => `<tspan x="${x}" dy="${i ? z * 1.12 : 0}">${esc(l)}</tspan>`).join('')}</text>`; };
+  const photo = layout === 'plain' ? '' : `<g ${blur ? `filter="url(#${id}b)"` : ''}><g transform="translate(0 ${y0})"><rect x="-6" y="-6" width="160" height="${layout === 'below' ? 122 : 126}" fill="${s1}"/><circle cx="112" cy="34" r="15" fill="${s2}"/><path d="M-6 88Q30 62 74 80T154 70V120H-6Z" fill="${s3}"/><path d="M-6 104Q60 90 154 100V120H-6Z" fill="${s4}"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M73 51 58 56 54 68" stroke="oklch(.55 .08 45)" stroke-width="5.5"/><path d="M66 73 54 89 36 87" stroke="oklch(.3 .04 260)" stroke-width="8"/><path d="M36 87l-1-6" stroke="${wh}" stroke-width="5"/><path d="M74 50 67 72" stroke="oklch(.62 .19 30)" stroke-width="14"/><path d="M67 73 84 81 80 101" stroke="oklch(.34 .04 260)" stroke-width="8.5"/><path d="M80 103h7" stroke="${wh}" stroke-width="5"/><path d="M76 51 86 63 98 55" stroke="oklch(.62 .08 45)" stroke-width="5.5"/></g><circle cx="80" cy="35" r="7.5" fill="oklch(.62 .08 45)"/><path d="M72 34a8 8 0 0 1 15-3q-8-1-9 4l-6 5q-5 1-8 5 1-7 8-11Z" fill="oklch(.28 .03 40)"/></g></g>`;
+  const panel = layout === 'below' ? `<rect x="-3" y="-3" width="154" height="105" fill="${c}"/>` : layout === 'plain' ? `<rect x="-3" y="-3" width="154" height="216" fill="${c}"/><circle cx="130" cy="20" r="44" fill="oklch(1 0 0 / .1)"/>` : `<rect x="-3" y="117" width="154" height="96" fill="${c}"/>`;
+  const front = photo + panel + text('head', 700, wh) + text('offer', 700, 'oklch(.88 .12 85)') + text('contact', 500, wh);
+  const back = `<rect x="-3" y="-3" width="154" height="216" fill="oklch(.985 .005 90)"/><rect x="-3" y="-3" width="154" height="45" fill="${c}"/><text x="10" y="28" font-size="12" font-weight="700" fill="${wh}">Linden Physio</text><g font-size="6" fill="oklch(.25 .02 230)"><text x="10" y="60" font-weight="700" font-size="7.5">We help with</text>${['Knees, hips and ankles', 'Backs and necks', 'Coming back after an operation', 'Training for your first race'].map((t, i) => `<text x="10" y="${72 + i * 10}">${t}</text>`).join('')}<text x="10" y="128" font-weight="700" font-size="7.5">Open</text><text x="10" y="140">Monday to Friday, 7 am to 7 pm</text><text x="10" y="150">Saturday, 8 am to 1 pm</text></g><g transform="translate(0 162)"><rect x="-3" y="0" width="154" height="54" fill="oklch(.92 .02 200)"/><path d="M-3 20 151 32M50-0 62 54M110 0 100 54" stroke="${wh}" stroke-width="5"/><circle cx="57" cy="24.500" r="5" fill="oklch(.58 .2 28)"/></g>`;
+  return `<svg class="fl ${cls}" viewBox="${view}" role="img" aria-label="${esc(label)}" font-family="${FACE}"><defs>${box}<filter id="${id}b" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.3"/></filter></defs>${shift ? `<rect width="148" height="210" fill="${wh}"/>` : ''}<g transform="translate(${shift} ${shift})"><g clip-path="url(#${id})"><rect x="-3" y="-3" width="154" height="216" fill="${wh}"/>${side === 'back' ? back : front}</g></g>${o.over || ''}</svg>`;
+}
+const CUT = '0 0 148 210';
+/* Prices for A5 flyers on 130 g paper; other choices multiply them */
+const QTY = [100, 250, 500, 1000, 2500, 5000], BASE = [39, 52, 68, 94, 168, 279];
+const priceOf = (q, k = 1, extra = 0) => Math.round(BASE[QTY.indexOf(q)] * k) + extra;
+const each = (p, q) => p / q >= 1 ? cash(Math.round(p / q * 100) / 100) : (p / q * 100).toFixed(p / q < .1 ? 1 : 0) + 'c';
+const num = n => n.toLocaleString('en-AU');
+/* The flyer as parts people can press */
+const PART = { photo: ['Photo', 0, 0, 148, 116], head: ['Headline', 6, 123, 136, 40], offer: ['Offer', 6, 172, 130, 15], contact: ['Phone and address', 6, 191, 130, 13] };
+const parts = (marks, side) => side === 'back' ? '' : Object.entries(PART).map(([k, [n, x, y, w, h]]) => `<button type="button" class="part${marks[k] ? ' has' : ''}" data-part="${k}" aria-label="${n}${marks[k] ? ', ' + marks[k][1] : ''}" style="left:${x / 1.48}%;top:${y / 2.1}%;width:${w / 1.48}%;height:${h / 2.1}%">${marks[k] ? `<span>${marks[k][0]}</span>` : ''}</button>`).join('');
+let view = 'brief', files = [], brief = {}, own = {}, asks = {}, part = '', how = 'own', round = 1, sky = 'dawn', err = false;
+const SAY = 'We open a second clinic in Carlton. First visit is $45 in January. Our phone is (03) 5550 0142.';
+const words = () => ({ ...(round > 1 ? { offer: 'First visit $45 until 28 February' } : {}), ...own });
+const art = (o = {}) => flyer({ view: CUT, words: words(), sky, label: 'Draft by Mara', ...o });
+const step = n => `<ol class="ui-steps" aria-label="How it works">${['Tell us', 'Mara makes a draft', 'Change or approve'].map((t, i) => `<li ${i < n ? 'class="is-done"' : i === n ? 'aria-current="step"' : ''}>${t}</li>`).join('')}</ol>`;
+const V = {
+  brief: () => `<div class="two" id="bw"><form class="brief g" style="gap:20px" id="bf" novalidate><div class="t"><h1 class="big">Have your flyer made, $49</h1><p>A designer sends you a draft by tomorrow, 5 pm. Nothing is printed until you approve it.</p></div>${step(0)}
+<div class="ui-field"><label class="ui-label" for="say">What must it say?</label><textarea class="ui-textarea" id="say" rows="4" placeholder="What it is about, dates, prices, phone number" ${err ? 'aria-invalid="true"' : ''} aria-describedby="say-e">${esc(brief.say || '')}</textarea><p class="ui-error" id="say-e" ${err ? '' : 'hidden'}>${ui.icon('alert', 'sm')}<span>Write at least what the flyer is about</span></p></div>
+<div class="ui-field"><span class="ui-label" id="fl-l">Logo and photos <span class="ui-label__hint">Optional</span></span><ul class="fs" id="fs"></ul><label class="ui-drop ui-drop--sm">${ui.icon('upload')}<b>Add files</b><span>any kind, any size</span><input type="file" multiple aria-labelledby="fl-l"></label></div>
+<div class="ui-field"><label class="ui-label" for="like">How should it feel?</label><span class="ui-select"><select id="like"><option>Warm and friendly</option><option>Calm and medical</option><option>Bold and sporty</option><option>Mara can choose</option></select></span></div>
+<div><button class="ui-btn ui-btn--primary ui-btn--lg wide">Send to a designer</button></div></form><figure class="stage eg"><div class="sheet">${flyer({ view: CUT, sky: 'sea', colour: 'blue', words: { head: 'Beach run for all ages', offer: 'Free trial on 9 January', contact: '(03) 5550 0177  ·  Meet at the pier' }, label: 'Example of a draft: a flyer for a running club' })}</div><figcaption>A draft Mara made for a running club</figcaption></figure></div>`,
+  sent: () => `<div class="brief g" style="gap:20px"><div class="t"><h1 class="big" tabindex="-1">Mara is making your ${round > 1 ? 'changes' : 'draft'}</h1><p>You get a message with a link by tomorrow, 5 pm. Nothing to do until then.</p></div>${step(1)}<div class="ui-chat msg"><div class="ui-bubble ui-bubble--me">${esc(brief.say || SAY)}</div><span class="ui-chat__meta ui-chat__meta--me">Sent today, 11:20 am${files.length ? `, ${files.length} file${files.length > 1 ? 's' : ''}` : ''}</span></div><div class="acts"><button class="ui-btn" type="button" id="skip">Skip to tomorrow</button></div></div>`,
+  message: () => `<div class="brief g" style="gap:20px"><h1 class="big" tabindex="-1">Your ${round > 1 ? 'second ' : ''}draft is ready</h1>${step(1)}<div class="ui-chat msg"><span class="ui-chat__day">Tomorrow, 3:40 pm</span><div class="ui-bubble">Hi Priya, here is your flyer${round > 1 ? ' with the changes you asked for' : ''}. Change the words yourself, or tell me what to do.<button class="lk" type="button" id="see">${art({ label: 'Small picture of the draft' })}<span class="ui-two ui-two--wrap"><b>Look at the draft</b><small>Flyer, A5, front and back</small></span></button></div><span class="ui-chat__meta">Mara Lindqvist, designer</span></div></div>`,
+  draft: () => { const n = Object.keys(asks).length, marks = {}; Object.keys(asks).forEach((k, i) => { marks[k] = [i + 1, 'you asked Mara']; }); return `<div class="two"><div class="stage"><div class="sheet" id="sheet">${art()}${parts(marks)}</div></div><div class="g" style="gap:20px"><div class="t"><h1 class="big" tabindex="-1">${n ? `${n} thing${n > 1 ? 's' : ''} for Mara to change` : `Your ${round > 1 ? 'second ' : ''}draft from Mara`}</h1><p>${n ? 'Add more, or send them together.' : 'Press any part of the flyer to change it.'}</p></div>
+<div id="pn"></div><ul class="nt" id="nt" ${n ? '' : 'hidden'}>${Object.entries(asks).map(([k, t], i) => `<li><i>${i + 1}</i><span><b>${PART[k][0]}</b><br>${esc(t)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-del="${k}" aria-label="Remove: ${PART[k][0]}">${ui.icon('x', 'sm')}</button></li>`).join('')}</ul>
+<div class="g" id="end">${n ? (round > 2 ? '<p>Both rounds of changes are used. More changes cost $20 a round.</p>' : '') + `<div><button class="ui-btn ui-btn--primary ui-btn--lg wide" type="button" id="send">Send to Mara</button></div><p class="q">${round > 2 ? 'You pay $20 when you send.' : `Round ${round} of 2, included in the price.`}</p>` : `<div><button class="ui-btn ui-btn--primary ui-btn--lg wide" type="button" id="ok">Approve and print 500</button></div><p class="q">$68 for printing, $49 for the design: $117 in all. You cannot change it after this.</p>`}</div></div></div>`; },
+  done: () => `<div class="two"><div class="stage"><div class="sheet">${art({ label: 'Your approved flyer' })}</div></div><div class="g" style="gap:20px"><div class="t"><h1 class="big" tabindex="-1">Approved. 500 flyers are being printed.</h1><p>They are with you on Tuesday 5 January. You paid $117.</p></div><div><button class="ui-btn" type="button" id="dl">${ui.icon('download')}Download the design</button></div></div></div>`
+};
+function draw(focus) { $('v').innerHTML = V[view](); if (view === 'brief') { fs(); if (brief.like) $('like').value = brief.like; } if (view === 'draft') pn(); if (focus) { scrollTo(0, 0); $('v').querySelector('h1').focus?.(); ui.settle($('v')); } }
+const go = v => { view = v; part = ''; draw(true); };
+function fs() { $('fs').innerHTML = files.map((f, i) => `<li>${ui.icon('file')}<span>${esc(f)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-f="${i}" aria-label="Remove ${esc(f)}">${ui.icon('x', 'sm')}</button></li>`).join(''); }
+function pn() { const p = $('pn'); $('end').hidden = !!part; $('nt').hidden = !!part || !Object.keys(asks).length; document.querySelectorAll('[data-part]').forEach(b => b.setAttribute('aria-current', b.dataset.part === part)); if (!part) { p.innerHTML = ''; return; } const cur = words()[part] || WORDS[part];
+  p.innerHTML = `<form class="panel" id="pf"><h2 class="h">${PART[part][0]}</h2><span class="ui-segment" role="group" aria-label="Who changes it" id="who" style="justify-self:start"><button type="button" data-value="own" aria-pressed="${how === 'own'}">Change it myself</button><button type="button" data-value="ask" aria-pressed="${how === 'ask'}">Ask Mara</button></span><div id="fld"></div><div class="acts"><button class="ui-btn ui-btn--primary" id="save"></button><button class="ui-btn ui-btn--ghost" type="button" id="cancel">Cancel</button></div></form>`; fld(cur); }
+function fld(cur) { cur = cur || words()[part] || WORDS[part]; $('fld').innerHTML = how === 'ask' ? `<div class="ui-field"><label class="ui-label" for="x">What should Mara do?</label><textarea class="ui-textarea" id="x" rows="3">${esc(asks[part] || '')}</textarea></div>` : part === 'photo' ? `<div class="ui-field"><label class="ui-label" for="x">Photo</label><span class="ui-select"><select id="x">${Object.entries(SKY).map(([k, [n]]) => `<option value="${k}" ${k === sky ? 'selected' : ''}>${n}</option>`).join('')}</select></span></div>` : `<div class="ui-field"><label class="ui-label" for="x">Words</label><textarea class="ui-textarea" id="x" rows="2" maxlength="60">${esc(cur)}</textarea></div>`; $('save').textContent = how === 'ask' ? 'Add to my list' : 'Use it'; }
+let was;
+const back = () => { const p = part; part = ''; draw(); $('v').querySelector(`[data-part=${p}]`).focus({ preventScroll: true }); };
+const live = () => { const t = $('sheet').querySelector('.fl'); t.outerHTML = art(); };
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const id = b.id;
+  if (b.dataset.part) { if (part) { own = was.own; sky = was.sky; live(); } was = { own: { ...own }, sky }; part = b.dataset.part; how = asks[part] ? 'ask' : 'own'; pn(); $('x').focus({ preventScroll: innerWidth > 860 }); if (innerWidth <= 860) $('pf').scrollIntoView({ block: 'end' }); }
+  if (b.dataset.f) { files.splice(+b.dataset.f, 1); fs(); document.querySelector('.ui-drop input').focus(); } if (b.dataset.del) { const k = b.dataset.del, t = asks[k]; delete asks[k]; draw(); ui.toast('Removed from the list', { action: 'Undo', onAction() { asks[k] = t; if (view === 'draft') draw(); } }); $('v').querySelector('h1').focus(); }
+  if (id === 'skip') go('message'); if (id === 'see') go('draft'); if (id === 'cancel') { own = was.own; sky = was.sky; back(); } if (id === 'send') { round++; if (asks.offer) delete own.offer; asks = {}; go('sent'); } if (id === 'ok') go('done'); if (id === 'dl') ui.toast('linden-flyer.pdf downloaded'); });
+document.addEventListener('ui:change', e => { if (e.target.closest?.('#who')) { how = e.detail.value; if (how === 'ask') { own = { ...was.own }; sky = was.sky; live(); } fld(); $('x').focus(); } });
+document.addEventListener('input', e => { if (e.target.id === 'say') { brief.say = e.target.value; if (err && brief.say.trim()) { err = false; e.target.removeAttribute('aria-invalid'); $('say-e').hidden = true; } } if (e.target.id === 'x' && how === 'own') { if (part === 'photo') sky = e.target.value; else own[part] = e.target.value; live(); } }); document.addEventListener('change', e => { if (e.target.id === 'like') brief.like = e.target.value; });
+document.addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'bf') { if (!(brief.say || '').trim()) { err = true; $('say').setAttribute('aria-invalid', 'true'); $('say-e').hidden = false; $('say').focus(); return; } round = 1; go('sent'); }
+  if (e.target.id === 'pf') { const t = $('x').value.trim(); if (!t) { $('x').focus(); return; } const p = part; if (how === 'ask') asks[p] = t; else if (p !== 'photo') own[p] = t; const mine = how === 'own'; back(); if (mine) { const w = was; ui.toast(`${PART[p][0]} changed`, { action: 'Undo', onAction() { own = w.own; sky = w.sky; if (view === 'draft') draw(); } }); } } });
+document.addEventListener('ui:files', e => { files.push(...[...e.detail.files].map(f => f.name)); fs(); });
+document.addEventListener('ui:state', () => { const s = ui.state; brief = { say: s === 'nothing-written' ? '' : SAY }; files = s === 'nothing-written' ? [] : ['linden-logo.png', 'runner.jpg']; own = {}; asks = s === 'asked-for-changes' ? { photo: 'Can we see more of the sky?', offer: 'Please write “until 28 February”.' } : {}; round = s === 'second-draft' ? 2 : 1; part = ''; sky = 'dawn'; err = s === 'nothing-written'; view = { message: 'message', draft: 'draft', 'asked-for-changes': 'draft', 'second-draft': 'draft', approved: 'done' }[s] || 'brief'; draw(); });
+</script>
+</body>
+</html>

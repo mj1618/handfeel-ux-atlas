@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal safety plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.call-num { font-size: 40px; line-height: 48px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 0; }
+.demo-line { font-size: 13px; color: var(--text-muted); }
+html { --bar-bottom: 84px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 32px 32px 128px; display: grid; gap: 24px; }
+h1 { font-size: 32px; line-height: 40px; margin: 0; }
+.lead { margin: 4px 0 0; font-size: 16px; line-height: 24px; color: var(--text-muted); }
+.head__do { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 4px 16px; padding: 20px 0; border-top: 1px solid var(--line); }
+.no { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.steps h2 { margin: 0; padding: 4px 0; font-size: 16px; line-height: 24px; }
+.items { list-style: none; margin: 0; padding: 0; font-size: 16px; line-height: 24px; }
+.items li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0; min-width: 0; }
+.items li > span { min-width: 0; overflow-wrap: anywhere; }
+.items__do { display: flex; gap: 8px; flex: none; }
+.foot { position: fixed; inset: auto 0 0 0; background: var(--surface); border-top: 1px solid var(--line); z-index: 4; }
+.foot__in { max-width: 760px; margin: 0 auto; padding: 12px 32px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.foot__in div { display: flex; gap: 8px; }
+.one { min-height: calc(100dvh - 200px); display: grid; align-content: center; gap: 24px; }
+.one h1:focus { outline: none; }
+.one .items { font-size: 20px; line-height: 28px; } .one .items li { padding: 12px 0; border-top: 1px solid var(--line); }
+.one__do { display: flex; flex-wrap: wrap; gap: 8px; }
+.ed { display: grid; gap: 8px; }
+.ed__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } .ed__row.has-no { grid-template-columns: minmax(0, 1fr) 150px auto; }
+.ideas { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) {
+  .wrap { padding: 20px 16px 120px; } h1 { font-size: 24px; line-height: 32px; }
+  .steps > li { gap: 4px 12px; } .foot__in { padding: 12px 16px; } .foot__in > span { display: none; } .foot__in div, .foot .ui-btn { flex: 1; }
+  .one__do .ui-btn { flex: 1 1 100%; } .head__do .ui-btn { flex: 1; } .head__do .ui-btn--primary { flex: 1 1 100%; }
+  .ed__row.has-no { grid-template-columns: minmax(0, 1fr) auto; } .ed__row.has-no .no-in { grid-row: 2; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div id="v-plan"><header><h1>My safety plan</h1><p class="lead">Start at step 1. If it does not help enough, go to the next.</p>
+      <div class="head__do"><button class="ui-btn ui-btn--primary ui-btn--lg" id="walk">Take me through it</button><button class="ui-btn ui-btn--lg" id="edit"><i data-ui-icon="edit"></i>Change</button><button class="ui-btn ui-btn--lg" data-ui-dialog="share"><i data-ui-icon="users"></i>Share</button></div></header>
+    <ol class="steps" id="steps" style="margin-top:24px"></ol></div>
+  <div id="v-one" class="one" hidden></div>
+  <div id="v-edit" hidden><header class="ui-spread"><div><h1 id="ed-h">Change my plan</h1><p class="lead" id="ed-p">In your own words. Everything is saved as you type.</p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="done">Done</button></header><ol class="steps" id="edsteps" style="margin-top:24px"></ol></div>
+  <p class="demo-line">Example data, not medical advice. The crisis line and 000 are real numbers for Australia. This demo contacts nobody.</p>
+</main>
+<div class="foot" data-ui-foot><div class="foot__in"><span><b>Not safe right now?</b></span><div><button class="ui-btn ui-btn--lg" data-call="13 11 14" data-name="the crisis line"><i data-ui-icon="phone"></i>Call 13 11 14</button><button class="ui-btn ui-btn--lg ui-btn--danger-quiet" data-call="000" data-name="police, fire or ambulance"><i data-ui-icon="phone"></i>Call 000</button></div></div></div>
+
+<dialog class="ui-dialog ui-dialog--sheet" id="share" aria-labelledby="sh-t"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sh-t">Who may see your plan?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--sm"><div id="sh-l" class="ui-stack ui-stack--sm"></div><p class="ui-small ui-muted">They can read it, not change it. They see later changes too, until you take them off here.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" id="print"><i data-ui-icon="printer"></i>Print</button><button class="ui-btn ui-btn--primary" data-ui-close="save">Save</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="call" aria-labelledby="call-t" style="--w:420px">
+  <button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="call-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--sm"><p class="call-num" id="call-n"></p><p id="call-p"></p><p class="demo-line">On a phone this opens the dialler or your messages. This demo contacts nobody.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" id="call-c"><i data-ui-icon="copy"></i>Copy number</button><button class="ui-btn ui-btn--primary" data-ui-close autofocus>Done</button></div>
+</dialog>
+<script>
+// Any button with data-call or data-text shows the number large enough to dial from another phone.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-call], [data-text]');
+  if (!b) return;
+  const text = b.dataset.text, n = text || b.dataset.call;
+  document.getElementById('call-t').textContent = (text ? 'Text ' : 'Call ') + (b.dataset.name || 'this number');
+  document.getElementById('call-n').textContent = n;
+  document.getElementById('call-p').textContent = b.dataset.say || (text ? 'Send any word to start. Somebody writes back.' : 'Dial it on any phone. You can hang up at any time.');
+  document.getElementById('call-c').onclick = () => { try { navigator.clipboard?.writeText(n).catch(() => {}); } catch {} ui.toast('Number copied'); };
+  ui.open('call', b);
+});
+const $ = (id) => document.getElementById(id);
+// Six steps, always in this order. "people" steps hold a name and a number.
+const STEPS = [
+  { t: 'Signs that it is getting bad', ask: 'Do you notice any of these?', yes: 'Yes, go to step 2', ideas: ['I stop answering messages', 'I cannot sleep', 'I drink more than usual'], items: [['I stop answering messages'], ['I lie awake until 2 or 3 in the morning'], ['I think that nothing will ever change']] },
+  { t: 'Things I can do by myself', ask: 'Try one of these now', ideas: ['Take a walk', 'Have a long shower', 'Listen to music'], items: [['Walk to the river and back'], ['A long shower with the radio on'], ['Play the piano with headphones']] },
+  { t: 'People and places that take my mind off it', ask: 'Go somewhere, or see somebody', people: 1, ideas: ['A caf\u00e9', 'The library', 'A friend'], items: [['The caf\u00e9 next to the library, open until 10 pm', ''], ['Malik, for a game or a film', '0491 570 006']] },
+  { t: 'People I can tell', ask: 'Tell one of them how you are', people: 1, ideas: ['A friend', 'Somebody in my family'], items: [['Ines, my sister', '0491 570 156'], ['Tom, at any hour', '0491 570 157']] },
+  { t: 'Professionals', ask: 'Call somebody who does this every day', people: 1, ideas: ['My doctor', 'My therapist'], items: [['Dr Amara Nwosu, weekdays 9 to 5', '(03) 5550 0142'], ['Crisis line, day and night', '13 11 14']] },
+  { t: 'Making my home safer', ask: 'Put distance between you and what could hurt you', ideas: ['Somebody keeps my medicines', 'I am not alone tonight'], items: [['Tom keeps my spare medicines'], ['I sleep at Ines\u2019s place when it is a step 4 day']] },
+];
+const FULL = JSON.stringify(STEPS.map((s) => s.items));
+let shared = ['Ines, my sister'];
+const only = (id) => ['v-plan', 'v-one', 'v-edit'].forEach((v) => { $(v).hidden = v !== id; });
+const items = (s, i) => `<ul class="items">${s.items.filter((x) => x[0].trim()).map((x) => `<li><span>${ui.escape(x[0])}</span>${x[1] ? `<span class="items__do"><button class="ui-btn" data-call="${ui.escape(x[1])}" data-name="${ui.escape(x[0].split(',')[0])}" aria-label="Call ${ui.escape(x[0])}"><i data-ui-icon="phone"></i>Call</button>${i === 2 || i === 3 ? `<button class="ui-btn ui-btn--icon" data-text="${ui.escape(x[1])}" data-say="Your message is ready: I am not doing well. Can you call me?" data-name="${ui.escape(x[0].split(',')[0])}" aria-label="Text ${ui.escape(x[0])}"><i data-ui-icon="chat"></i></button>` : ''}</span>` : ''}</li>`).join('') || '<li><span class="ui-muted">Nothing here yet</span></li>'}</ul>`;
+function plan(focus) {
+  only('v-plan');
+  $('steps').innerHTML = STEPS.map((s, i) => `<li><span class="no" aria-hidden="true">${i + 1}</span><div><h2>${s.t}</h2>${items(s, i)}</div></li>`).join('');
+  if (focus) { scrollTo(0, 0); $(focus).focus(); }
+}
+function one(i) {
+  only('v-one');
+  const s = STEPS[i], last = i === 5;
+  $('v-one').innerHTML = `<div><p class="ui-muted" style="margin:0 0 4px">Step ${i + 1} of 6. ${s.t}</p><h1 tabindex="-1">${s.ask}</h1></div>${items(s, i)}
+    <div class="one__do">${last ? '<button class="ui-btn ui-btn--primary ui-btn--xl" data-call="13 11 14" data-name="the crisis line">Still not safe: call 13 11 14</button>' : `<button class="ui-btn ui-btn--primary ui-btn--xl" data-to="${i + 1}">${s.yes || 'Not enough: next step'}</button>`}<button class="ui-btn ui-btn--xl" data-to="ok">${i ? 'This helps' : 'No, I am all right'}</button></div>
+    <p class="ui-small" style="margin:0"><button class="ui-btn ui-btn--link" data-to="${i ? i - 1 : 'plan'}">${i ? 'Back to step ' + i : 'Back to the whole plan'}</button></p>`;
+  scrollTo(0, 0); $('v-one').querySelector('h1').focus(); ui.settle($('v-one').querySelector('.one__do'));
+}
+function ok() {
+  $('v-one').innerHTML = '<div><h1 tabindex="-1">Good. Stay with it for a while.</h1><p class="lead">Your plan is here whenever you need it again.</p></div><div class="one__do"><button class="ui-btn ui-btn--xl" data-to="plan">Back to my plan</button></div>';
+  $('v-one').querySelector('h1').focus();
+}
+$('walk').addEventListener('click', () => one(0));
+$('v-one').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; const to = b.dataset.to; to === 'plan' ? plan('walk') : to === 'ok' ? ok() : one(+to); });
+
+// Editing: rows are made once and never drawn again while somebody types.
+function row(box, s, x) {
+  const r = document.createElement('div');
+  r.className = 'ed__row' + (s.people ? ' has-no' : '');
+  r.innerHTML = `<input class="ui-input" aria-label="${s.t}">${s.people ? '<input class="ui-input no-in" inputmode="tel" aria-label="Phone number" placeholder="Phone number">' : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Remove"><i data-ui-icon="x sm"></i></button>`;
+  const [a, b] = r.querySelectorAll('input');
+  a.value = x[0]; if (b) b.value = x[1] || '';
+  a.oninput = () => { x[0] = a.value; }; if (b) b.oninput = () => { x[1] = b.value; };
+  a.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); r.closest('li').querySelector('[data-add]').click(); } };
+  r.querySelector('button').onclick = () => {
+    const at = s.items.indexOf(x), next = r.nextElementSibling; s.items.splice(at, 1); r.remove();
+    box.parentElement.querySelector('[data-add]').focus();
+    if (x[0].trim()) ui.toast('Removed', { action: 'Undo', onAction() { s.items.splice(at, 0, x); box.insertBefore(r, next && next.isConnected ? next : null); a.focus(); } });
+  };
+  box.append(r); return a;
+}
+function edit(first) {
+  only('v-edit');
+  $('ed-h').textContent = first ? 'Make your safety plan' : 'Change my plan';
+  $('ed-p').textContent = first ? 'About 15 minutes, best on a calm day and with somebody you trust. You can stop after any step.' : 'In your own words. Everything is saved as you type.';
+  $('edsteps').replaceChildren(...STEPS.map((s, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="no" aria-hidden="true">${i + 1}</span><div class="ed"><h2>${s.t}</h2><div class="ed" data-rows></div><div class="ideas"><button class="ui-btn ui-btn--sm" data-add type="button"><i data-ui-icon="plus sm"></i>Add</button></div></div>`;
+    const box = li.querySelector('[data-rows]'), ideas = li.querySelector('.ideas');
+    s.items.forEach((x) => row(box, s, x));
+    ideas.querySelector('[data-add]').onclick = () => { const x = ['', '']; s.items.push(x); row(box, s, x).focus(); };
+    if (s.items.length < 2) s.ideas.forEach((t) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ui-btn ui-btn--sm ui-btn--soft'; b.textContent = t; b.onclick = () => { const x = [t, '']; s.items.push(x); const a = row(box, s, x); b.remove(); a.focus(); }; ideas.append(b); });
+    return li;
+  }));
+  scrollTo(0, 0);
+}
+$('edit').addEventListener('click', () => { edit(false); $('done').focus(); });
+$('done').addEventListener('click', () => { STEPS.forEach((s) => { s.items = s.items.filter((x) => x[0].trim()); }); plan('edit'); });
+
+$('share').addEventListener('ui:open', () => { $('sh-l').innerHTML = [...STEPS[3].items, STEPS[4].items[0]].filter(Boolean).map((x) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${ui.escape(x[0])}"${shared.includes(x[0]) ? ' checked' : ''}><span>${ui.escape(x[0])}</span></label>`).join('') || '<p>Add somebody in step 4 or 5 first.</p>'; });
+$('share').addEventListener('close', () => { if ($('share').returnValue !== 'save') return; shared = [...$('sh-l').querySelectorAll(':checked')].map((c) => c.value); ui.toast(shared.length ? 'Shared with ' + shared.map((n) => n.split(',')[0]).join(' and ') : 'Nobody else sees your plan'); });
+$('print').addEventListener('click', () => ui.toast('Prints one page to fold into a wallet'));
+document.addEventListener('ui:state', () => {
+  const s = ui.state;
+  JSON.parse(FULL).forEach((x, i) => { STEPS[i].items = s === 'first-time' ? [] : x; });
+  if (s === 'first-time') { STEPS[4].items = [['Crisis line, day and night', '13 11 14']]; edit(true); }
+  else if (s === 'one-step-at-a-time') one(1); else if (s === 'changing-it') edit(false); else plan();
+});
+</script>
+</body>
+</html>

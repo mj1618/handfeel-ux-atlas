@@ -83,3 +83,5 @@ The video stays at the top while the page scrolls. Under it the title, the tabs,
 - [Full-screen live with chat and gifts](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages/chat-over-video.md): The upright video fills the screen; chat, hearts and gifts lie over it.
 - [Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md): See whether this is the right thing, choose the version, and buy it.
 - [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md): Watch or listen to a recording, find a moment in it again, and go on to the next one.
+- Alternative to [Live auction with video and bid button](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/live-auction-room.md) in Auction houses and live auctions: Watch the auctioneer on video. One big button always holds the next bid.
+- Alternative to [Slide to bid](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/slide-to-bid.md) in Auction houses and live auctions: Slide the knob to the far end to bid. A plain touch does nothing.

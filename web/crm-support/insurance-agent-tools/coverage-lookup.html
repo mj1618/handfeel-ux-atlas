@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coverage lookup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); } .wrap > * { min-width: 0; }
+h1 { font-size: 26px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; } h2 { font-size: var(--fs-16); font-weight: 600; }
+.sub { color: var(--text-muted); margin-top: 4px; } .bad { color: var(--bad); } small { font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } }
+.wrap { max-width: 760px; } .ask .ui-control { width: 100%; } .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ans { display: grid; gap: var(--sp-5); } .v { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 16px; align-items: start; } .v .ui-icon { width: 36px; height: 36px; } .v h2 { font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; } .v p { grid-column: 2; font-size: var(--fs-16); line-height: 1.5; } .v--yes .ui-icon { color: var(--good); } .v--no .ui-icon { color: var(--bad); } .v--ask .ui-icon { color: var(--warn); }
+.q { padding: 16px 20px; border-radius: var(--r-lg); background: var(--surface-2); display: grid; gap: 12px; } .q .ui-row { gap: 8px; }
+.nums { display: flex; flex-wrap: wrap; border-block: 1px solid var(--line); } .nums > div { padding: 12px 24px 12px 0; margin-right: 24px; } .nums dt { font-size: var(--fs-13); color: var(--text-muted); } .nums dd { font-size: 18px; font-weight: 600; }
+.quote { font-size: var(--fs-14); line-height: 1.6; } .quote blockquote { margin: 6px 0 0; padding-left: 16px; border-left: 2px solid var(--line-press); } .hist li { border-top: 1px solid var(--line); } .hist button { width: 100%; display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 44px; padding: 8px 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .hist button:hover span:first-child { text-decoration: underline; }
+.act { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) { .v { grid-template-columns: 32px minmax(0, 1fr); gap: 4px 12px; } .v .ui-icon { width: 28px; height: 28px; } .v h2 { font-size: 22px; } .v p { grid-column: 1 / -1; } .act .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1>What happened?</h1><p class="sub">Checks the policies of Ruth and Daniel Okafor: home and contents, car.</p></header>
+  <form class="ask" id="ask" role="search"><div class="ui-row"><div class="ui-control ui-control--xl" style="flex:1;min-width:0"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Pipe burst, phone stolen, tree on the car" aria-label="What happened?" autocomplete="off" enterkeyhint="search"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div><button class="ui-btn ui-btn--primary ui-btn--xl" id="go">Check</button></div>
+    <div class="chips" id="chips"></div></form>
+  <section class="ans" id="ans" aria-live="polite"></section>
+  <section class="hist" id="hist" hidden><h2 style="padding-bottom:8px">Asked on this call</h2><ul id="hl"></ul></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), E = ui.escape;
+// verdict: yes, no, ask (depends on an answer), none
+const T = [
+  { id: 'pipe', words: 'pipe burst water leak kitchen flood floor sink wet washing machine tap bathroom', name: 'Water from a pipe', q: 'Did it happen suddenly, or over weeks?', opts: ['Suddenly', 'Over weeks'], r: [{ v: 'yes', t: 'Covered', s: 'Drying, repairs and damaged contents are paid. Finding the leak is paid up to $2,000.', n: [['They pay', '$500'], ['Up to', '$620,000']], c: 'We pay for loss or damage caused by water or liquid that escapes suddenly from a fixed pipe, tank or appliance.', p: 'Section 2, page 14' }, { v: 'no', t: 'Not covered', s: 'Damage that built up slowly is excluded. The pipe itself is not paid either.', c: 'We do not pay for damage that happened gradually, even if you did not know about it.', p: 'Section 2, page 15' }] },
+  { id: 'flood', words: 'river creek flood flooded rising water street drain', name: 'Flood', r: [{ v: 'no', t: 'Not covered', s: 'Water that rises from a river, creek or drain is excluded. It can be added for $310 a year, from the day it is added.', c: 'We do not pay for loss or damage caused by flood, unless your schedule shows the flood option.', p: 'Section 2, page 13' }] },
+  { id: 'phone', words: 'phone laptop stolen theft lost bike bag burglary break-in broken jewellery ring', name: 'Something stolen', q: 'Where was it?', opts: ['At home', 'Somewhere else'], r: [{ v: 'yes', t: 'Covered', s: 'After a break-in, with a police report within 7 days. One piece of jewellery is paid up to $2,500.', n: [['They pay', '$500'], ['Up to', '$85,000']], c: 'We pay for contents stolen from your home when there are signs that somebody forced their way in.', p: 'Section 3, page 19' }, { v: 'no', t: 'Not covered', s: 'Things taken outside the home are not insured. It can be added for $96 a year.', c: 'Contents are covered only while they are inside your home or its locked outbuildings.', p: 'Section 3, page 22' }] },
+  { id: 'tree', words: 'tree branch storm car hail windscreen wind roof', name: 'Tree or storm', q: 'What was hit?', opts: ['The car', 'The house'], r: [{ v: 'yes', t: 'Covered by the car policy', s: 'No loss of the no-claim discount, because nobody was at fault.', n: [['They pay', '$750'], ['Up to', 'Value of the car']], c: 'We pay for damage to your car caused by storm, hail or falling objects.', p: 'Car policy, section 1, page 6' }, { v: 'yes', t: 'Covered', s: 'Repairs, and taking away the tree when it hit the building.', n: [['They pay', '$500'], ['Up to', '$620,000']], c: 'We pay for loss or damage to your home caused by storm, and for removing trees that damaged it.', p: 'Section 2, page 12' }] },
+  { id: 'guest', words: 'visitor guest hurt slipped injured bite bitten', name: 'Visitor hurt', r: [{ v: 'yes', t: 'Covered', s: 'When the Okafors are at fault. Ask them not to admit anything before the insurer has called.', n: [['They pay', 'Nothing'], ['Up to', '$20 million']], c: 'We pay amounts you are legally liable to pay for injury to other people that happens at your home.', p: 'Section 5, page 30' }] }];
+const IC = { yes: 'check-circle', no: 'x-circle', ask: 'help', none: 'help' }, CH = ['Burst pipe', 'Phone stolen', 'Tree on the car', 'River flood', 'Visitor hurt'];
+$('chips').innerHTML = CH.map(c => `<button class="ui-btn ui-btn--sm" type="button">${c}</button>`).join('');
+let cur, pick, asked, hist = [];
+const find = t => { const w = t.toLowerCase().match(/[a-z]{3,}/g) || []; let best, top = 0; T.forEach(x => { const k = x.words.split(' '), s = w.filter(a => k.some(b => b === a || (a.length > 4 && b.startsWith(a.slice(0, 5))))).length + (/river|creek|flood/.test(t.toLowerCase()) && x.id === 'flood' ? .5 : 0); if (s > top) { top = s; best = x; } }); return best; };
+function check(t) { t = t.trim(); if (!t) { $('q').focus(); return; } asked = t; cur = find(t); pick = cur && !cur.q ? 0 : null; draw(); note(); }
+function note() { const r = cur && pick !== null ? cur.r[pick].t : cur ? 'Answer the question' : 'Ask the insurer'; hist = [[asked, r, pick], ...hist.filter(h => h[0] !== asked)].slice(0, 5); const o = hist.slice(1); $('hist').hidden = !o.length; $('hl').innerHTML = o.map(h => `<li><button type="button" data-again="${E(h[0])}" data-p="${h[2] ?? ''}"><span>${E(h[0])}</span><span class="ui-muted">${h[1]}</span></button></li>`).join(''); }
+const qbox = () => `<div class="q"><p class="ui-strong" id="qq">${cur.q}</p><div class="ui-row ui-row--wrap" role="group" aria-labelledby="qq">${cur.opts.map((o, i) => `<button class="ui-btn ui-btn--toggle" type="button" data-p="${i}" aria-pressed="${pick === i}">${o}</button>`).join('')}</div></div>`;
+function draw() { const a = $('ans'); if (!asked) { a.innerHTML = ''; return; }
+  if (!cur) { a.innerHTML = `<div class="v v--ask">${ui.icon('help')}<h2>The policy does not say</h2><p>Nothing in the 48 pages fits “${E(asked)}”. Do not promise anything. Southgate Mutual usually answers the same day.</p></div><div class="act"><button class="ui-btn ui-btn--primary" type="button" data-do="insurer">Ask the insurer</button></div>`; return; }
+  if (pick === null) { a.innerHTML = `<div class="v v--ask">${ui.icon('help')}<h2>It depends</h2><p>Ask this first:</p></div>${qbox()}`; return; }
+  const r = cur.r[pick]; a.innerHTML = `<div class="v v--${r.v}">${ui.icon(IC[r.v])}<h2>${r.t}</h2><p>${r.s}</p></div>${r.n ? `<dl class="nums">${r.n.map(n => `<div><dt>${n[0]}</dt><dd class="ui-num">${n[1]}</dd></div>`).join('')}</dl>` : ''}<div class="act">${r.v === 'yes' ? '<button class="ui-btn ui-btn--primary" type="button" data-do="claim">Start a claim</button>' : ''}<button class="ui-btn" type="button" data-do="send">Email this answer</button></div>${cur.q ? qbox() : ''}<div class="quote"><b class="ui-strong">${r.p}</b><blockquote>${r.c}</blockquote></div><p class="ui-small ui-muted">The insurer decides each claim. This shows what the policy says.</p>`; }
+$('ask').addEventListener('submit', e => { e.preventDefault(); check($('q').value); });
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('q').value = b.textContent; $('q').dispatchEvent(new Event('input', { bubbles: true })); check(b.textContent); } });
+$('ans').addEventListener('click', e => { const p = e.target.closest('[data-p]'), d = e.target.closest('[data-do]'); if (p) { pick = +p.dataset.p; draw(); note(); $('ans').querySelector(`[data-p="${pick}"]`).focus(); } if (d) { const k = d.dataset.do; d.classList.add('ui-btn--done'); d.classList.remove('ui-btn--primary'); d.setAttribute('aria-disabled', 'true'); d.textContent = { claim: 'Claim started', send: 'Emailed', insurer: 'Question sent' }[k]; if (k === 'claim') ui.toast('Claim CL-5521 started for the Okafors, with your question and this page'); if (k === 'send') ui.toast('Sent to ruth@okafor.example, with the page from the policy'); if (k === 'insurer') ui.toast('Sent to Southgate Mutual. The answer comes to your work list.'); d.dataset.do = ''; } });
+$('hl').addEventListener('click', e => { const b = e.target.closest('[data-again]'); if (b) { $('q').value = b.dataset.again; const p = b.dataset.p; asked = b.dataset.again; cur = find(asked); pick = p === '' ? null : +p; draw(); note(); $('q').focus(); } });
+function seed() { const s = ui.state; hist = []; $('hist').hidden = true; asked = ''; cur = null; const t = { 'not-covered': 'River flood', 'one-question-first': 'Phone stolen', 'policy-does-not-say': 'Food spoiled in a power cut' }[s] || 'Pipe burst under the sink'; $('q').value = t; asked = t; cur = find(t); pick = !cur ? null : s === 'default' ? 0 : cur.q ? null : 0; draw(); note(); }
+document.addEventListener('ui:state', seed);
+</script>
+</body>
+</html>

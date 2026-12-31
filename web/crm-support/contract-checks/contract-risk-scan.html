@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contract risk scan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 760px; margin-inline: auto; padding: 32px 24px 64px; display: grid; gap: 24px; }
+main > *, .g > *, .t > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .big:focus { outline: 0; }
+.h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } .big { font-size: 22px; line-height: 28px; } }
+/* This option */
+.sum { display: grid; gap: 8px; }
+.risk { border-top: 1px solid var(--line); } .risk:last-child { border-bottom: 1px solid var(--line); }
+.top { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px 0; }
+.top .ui-check { margin-top: 1px; }
+.open { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 12px; width: 100%; min-height: 44px; align-items: center; cursor: pointer; border-radius: var(--r-md); }
+.open:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; } .open:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.open b { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); display: block; } .open span span { color: var(--text-muted); } .open .ui-icon { transition: rotate var(--dur-2); } .open[aria-expanded=true] .ui-icon { rotate: 180deg; }
+.more { padding: 0 0 20px 36px; display: grid; gap: 16px; }
+.words { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .words > * { min-width: 0; } .words h4 { margin: 0 0 4px; font-size: var(--fs-13); font-weight: var(--fw-strong); } .words p { text-wrap: pretty; }
+.foot { position: sticky; bottom: 0; margin-inline: -8px; padding: 12px 8px; background: var(--surface); border-top: 1px solid var(--line); }
+.norm li { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.file { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.read { max-width: 420px; }
+@media (max-width: 640px) { .words { grid-template-columns: 1fr; gap: 12px; } .more { padding-left: 0; } .norm li { grid-template-columns: 1fr; } .foot .ui-btn--primary { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <section id="v-upload" class="g" hidden>
+    <h1 class="big">Check a contract before you sign</h1>
+    <p>Get the hard terms in plain words, and what to ask for instead.</p>
+    <label class="ui-drop"><i data-ui-icon="upload"></i><b>Drop the contract here</b><span>or choose a PDF, a Word file or photos of the pages</span><input type="file" id="file" multiple aria-label="Choose the contract"></label>
+    <div><button class="ui-btn" type="button" id="sample">Try it with an example contract</button></div>
+  </section>
+  <section id="v-read" class="g read" hidden>
+    <h1 class="big" tabindex="-1" id="read-t">Reading the contract</h1>
+    <progress class="ui-progress" id="bar" max="13" value="5" aria-label="Clauses read"></progress>
+    <p class="q" id="read-n">Clause 5 of 13</p>
+    <div><button class="ui-btn" type="button" id="stop">Cancel</button></div>
+  </section>
+  <section id="v-bad" class="g" hidden>
+    <h1 class="big">Page 3 is too blurred to read</h1>
+    <p>Clauses 9 to 13 are on it, and they often hold the hard terms. Nothing is judged until every page can be read.</p>
+    <div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="again">Add page 3 again</button><button class="ui-btn" type="button" id="other">Choose another file</button></div>
+  </section>
+  <section id="v-clean" class="g" hidden>
+    <h1 class="big">No hard terms found</h1>
+    <p>All 13 clauses are of the usual kind, and nothing that should be there is missing. Read the price and the dates once more yourself.</p>
+    <dl class="ui-dl ui-dl--rows"><div><dt>You pay</dt><dd>$1,480 a month plus GST</dd></div><div><dt>It runs</dt><dd>From 1 February 2027, month to month</dd></div><div><dt>To leave</dt><dd>60 days’ notice, no fee</dd></div></dl>
+    <div class="acts"><button class="ui-btn ui-btn--primary" type="button" id="sign">Go to signing</button><button class="ui-btn" type="button" id="other2">Check another contract</button></div>
+  </section>
+  <div id="v-report" class="g" style="gap:24px">
+    <header class="sum">
+      <h1 class="big" tabindex="-1" id="head">Change 3 terms before you sign</h1>
+      <p>IT support agreement from Northgate IT. 3 years at $1,480 a month: $53,280 in all, plus GST.</p>
+    </header>
+    <section class="g" aria-labelledby="h1"><h2 class="h" id="h1">Hard on you</h2><ul id="hard"></ul></section>
+    <section class="g" aria-labelledby="h2"><h2 class="h" id="h2">Worth asking for</h2><ul id="soft"></ul></section>
+    <div><button class="ui-btn ui-btn--ghost ui-btn--fold" type="button" data-ui-toggle="norm" aria-expanded="false" style="margin-left:-12px">8 clauses are normal<i data-ui-icon="chevron-down sm"></i></button><ul class="norm" id="norm" hidden></ul></div>
+    <div class="foot" data-ui-foot><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="write">Write a reply asking for 3 changes</button><button class="ui-btn ui-btn--ghost" type="button" id="new">Check another contract</button></div></div>
+    <p class="q">Example contract, not legal advice.</p>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, cash = n => '$' + Math.round(n).toLocaleString('en-AU');
+/* The contract: 13 clauses. */
+const CL = [
+  [1, 'Services', 'The Supplier provides remote and on-site IT support for up to 22 people, Monday to Friday, 8 am to 6 pm.'],
+  [2, 'Response times', 'The Supplier answers urgent requests within 2 working hours and all others by the end of the next working day.'],
+  [3, 'Fees', 'The Customer pays $1,480 a month plus GST. The Supplier may change the fees at any time by giving 14 days’ notice.'],
+  [4, 'Payment', 'Invoices are due 14 days after the invoice date. Late amounts carry interest of 2% a month.'],
+  [5, 'Term and renewal', 'This Agreement starts on 1 February 2027 and runs for 36 months. It then renews for further periods of 36 months unless the Customer gives notice at least 120 days before the end.'],
+  [6, 'Ending early', 'The Supplier may end this Agreement on 30 days’ notice. If the Customer ends it early, the Customer pays all fees for the rest of the term.'],
+  [7, 'Customer data', 'The Supplier may access Customer data as far as needed to provide the Services.'],
+  [8, 'Confidentiality', 'Each party keeps the other’s confidential information private and uses it only for this Agreement.'],
+  [9, 'Liability', 'The Supplier’s total liability is limited to the fees paid in the month before the claim.'],
+  [10, 'Claims by others', 'The Customer covers the Supplier against any claim connected with the Services.'],
+  [11, 'Insurance', 'The Supplier holds public liability insurance of $10 million and professional indemnity insurance of $2 million.'],
+  [12, 'Disputes', 'The parties meet within 10 working days to settle a dispute before either goes to court.'],
+  [13, 'Law', 'The law of Victoria, Australia, applies.']
+];
+/* What the check found, worst first. old: the words to replace; '' means the term is missing after clause `at`. */
+const FOUND = [
+  { id: 'leave', hard: true, at: 6, title: 'You pay for all 3 years, even if you leave', short: 'Up to $53,280. They can leave with 30 days’ notice.', old: 'The Supplier may end this Agreement on 30 days’ notice. If the Customer ends it early, the Customer pays all fees for the rest of the term.', use: 'Either party may end this Agreement on 60 days’ written notice. No fees are payable for the time after it ends.', why: 'Leaving after one year would still cost 24 months of fees: $35,520.' },
+  { id: 'price', hard: true, at: 3, title: 'They can raise the price at any time', short: 'By any amount, with 14 days’ notice.', old: 'The Supplier may change the fees at any time by giving 14 days’ notice.', use: 'The Supplier may raise the fees once a year, by at most 5%, with 60 days’ notice.', why: 'You could not leave after a rise, because leaving costs the rest of the term.' },
+  { id: 'liab', hard: true, at: 9, title: 'They pay back one month at most', short: '$1,480, whatever their mistake costs you.', old: 'limited to the fees paid in the month before the claim.', use: 'limited to the fees payable for 12 months.', full: 'The Supplier’s total liability is limited to the fees payable for 12 months.', why: 'If their mistake stops your bookings for a week, you carry the loss. Twelve months of fees would be $17,760.' },
+  { id: 'renew', at: 5, title: 'It renews for another 3 years by itself', short: 'Unless you give notice by 3 October 2029.', old: 'It then renews for further periods of 36 months unless the Customer gives notice at least 120 days before the end.', use: 'It then continues from month to month until either party gives 30 days’ notice.', why: 'The first term ends on 31 January 2030. Miss the date in October and you owe another $53,280.' },
+  { id: 'data', at: 7, title: 'Nothing says you get your data back', short: 'This term is missing.', old: '', use: 'When this Agreement ends, the Supplier returns all Customer data in a common format within 14 days, then deletes its copies.', why: 'They will hold your backups and passwords. Without this term you have to ask and hope.' },
+  { id: 'claims', at: 10, title: 'You cover them against every claim', short: 'Even when the mistake is theirs.', old: 'The Customer covers the Supplier against any claim connected with the Services.', use: 'Each party covers the other against claims caused by its own breach of this Agreement.', why: 'It should go both ways, and only for what each side does wrong.' }
+];
+const say = f => f.full || f.use;
+const clause = n => CL.find(c => c[0] === n);
+/* The reply, the same in every option */
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="reply" data-ui-strict aria-labelledby="reply-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="reply-t">Reply to Northgate IT</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div>
+<div class="ui-dialog__body g"><p class="q">To Mia Torres, mia@northgate-it.example</p><div class="ui-field"><label class="ui-label" for="reply-x">Message</label><textarea class="ui-textarea" id="reply-x" rows="15"></textarea></div></div>
+<div class="ui-dialog__foot"><button class="ui-btn" id="reply-c" type="button">${ui.icon('copy')}Copy</button><button class="ui-btn ui-btn--primary" id="reply-s" type="button">Send reply</button></div></dialog>`);
+let afterSend = () => {};
+function writeReply(items, by, then) {
+  $('reply-x').value = `Hi Mia\n\nThank you for the IT support agreement. Before we sign, we would like ${items.length === 1 ? 'one change' : items.length + ' changes'}:\n\n` + items.map((f, i) => `${i + 1}. Clause ${f.at}, ${clause(f.at)[1]}${f.old === '' ? ' (please add)' : ''}\n“${say(f)}”`).join('\n\n') + '\n\nCould you send us a new copy?\n\nKind regards\nPriya Raman\nLinden Physio';
+  afterSend = then || (() => {}); ui.open('reply', by);
+}
+$('reply-s').onclick = () => { ui.close('reply'); ui.toast('Reply sent to Mia Torres', { kind: 'good' }); afterSend(); };
+$('reply-c').onclick = e => { const b = e.currentTarget, x = $('reply-x'); x.select(); try { document.execCommand('copy'); } catch {} b.lastChild.data = 'Copied'; ui.say('Copied'); setTimeout(() => { b.lastChild.data = 'Copy'; }, 2000); };
+const views = ['upload', 'read', 'bad', 'clean', 'report'];
+const show = v => { views.forEach(x => { $('v-' + x).hidden = x !== v; }); scrollTo(0, 0); };
+const row = (f, i) => `<li class="risk"><div class="top"><input class="ui-check ui-check--lg" type="checkbox" data-id="${f.id}" ${f.hard ? 'checked' : ''} aria-label="Ask to change: ${esc(f.title)}">
+<button class="open" type="button" aria-expanded="${f.hard && !i}" aria-controls="m-${f.id}"><span><b>${esc(f.title)}</b><span>${esc(f.short)}</span></span>${ui.icon('chevron-down')}</button></div>
+<div class="more" id="m-${f.id}" ${f.hard && !i ? '' : 'hidden'}><p>${esc(f.why)}</p><div class="words"><div><h4>${f.old ? 'Clause ' + f.at + ' says' : 'The contract says'}</h4><p>${f.old ? esc(clause(f.at)[2]) : 'Nothing about this.'}</p></div><div><h4>Ask for</h4><p>${esc(say(f))}</p></div></div></div></li>`;
+$('hard').innerHTML = FOUND.filter(f => f.hard).map(row).join(''); $('soft').innerHTML = FOUND.filter(f => !f.hard).map(row).join('');
+$('norm').innerHTML = CL.filter(c => !FOUND.some(f => f.at === c[0] && f.old)).map(c => `<li><b>${c[0]}. ${c[1]}</b><span>${esc(c[2])}</span></li>`).join('');
+const picked = () => FOUND.filter(f => document.querySelector(`[data-id=${f.id}]`).checked);
+function count() { const n = picked().length; $('write').textContent = n ? `Write a reply asking for ${n} change${n > 1 ? 's' : ''}` : 'Tick what you want changed'; $('write').toggleAttribute('aria-disabled', !n); if (!n) $('write').setAttribute('aria-disabled', 'true'); }
+document.addEventListener('change', e => { if (e.target.dataset.id) count(); });
+document.addEventListener('click', e => { const b = e.target.closest('.open'); if (!b) return; const on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); $(b.getAttribute('aria-controls')).hidden = !on; });
+$('write').onclick = e => { const p = picked(); if (p.length) writeReply(p, e.currentTarget); };
+let tick;
+function read(from = 0) { show('read'); let n = from; clearInterval(tick); const step = () => { $('bar').value = n; $('read-n').textContent = `Clause ${Math.max(1, n)} of 13`; }; step(); $('read-t').focus(); tick = setInterval(() => { n++; step(); if (n >= 13) { clearInterval(tick); show('report'); $('head').focus(); } }, 170); }
+const fresh = () => { clearInterval(tick); $('file').value = ''; show('upload'); $('file').focus(); };
+document.addEventListener('ui:files', () => read()); $('sample').onclick = () => read(); $('again').onclick = () => read(8);
+$('stop').onclick = $('other').onclick = $('other2').onclick = $('new').onclick = fresh;
+$('sign').onclick = () => ui.toast('Opened for signing');
+document.addEventListener('ui:state', () => { clearInterval(tick); show({ upload: 'upload', reading: 'read', unreadable: 'bad', clean: 'clean' }[ui.state] || 'report'); });
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove marks from a scan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; border-bottom: 1px solid var(--line); }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 12px 16px; border-top: 1px solid var(--line); min-width: 0; }
+  .ed__foot > p { flex: 1 1 260px; margin: 0; min-width: 0; }
+  .slide { display: flex; align-items: center; gap: 12px; min-width: 0; font-size: var(--fs-14); }
+  .slide input { flex: 1; min-width: 0; width: 180px; min-height: 24px; accent-color: var(--primary); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } }
+  @media (max-width: 639px) { .slide input { min-height: 44px; } }
+  .view { height: 640px; overflow: auto; background: var(--surface-2); padding: 24px; display: grid; justify-items: center; align-items: start; }
+  .page { position: relative; width: 100%; max-width: 700px; box-shadow: var(--shadow); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } .page canvas { display: block; width: 100%; } .page.is-brush { touch-action: none; cursor: none; }
+  .mark { position: absolute; border: 2.5px dashed var(--accent); border-radius: var(--r-lg); background: none; padding: 0; cursor: pointer; min-height: 32px; } .mark:hover, .mark:focus-visible { background: color-mix(in oklab, var(--accent) 14%, transparent); border-style: solid; }
+  .mark span { position: absolute; left: 50%; top: 0; transform: translate(-50%, -60%); display: flex; align-items: center; gap: 4px; white-space: nowrap; padding: 4px 10px 4px 6px; border-radius: 99px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); box-shadow: var(--shadow); } .mark.is-edge span { left: -2px; transform: translate(0, -60%); }
+  .page.is-brush .mark { display: none; }
+  .tip { position: absolute; border-radius: 50%; border: 2px solid var(--surface); outline: 2px solid var(--accent); transform: translate(-50%, -50%); pointer-events: none; background: color-mix(in oklab, var(--accent) 18%, transparent); }
+  .opts { display: flex; align-items: center; gap: 8px 24px; flex-wrap: wrap; flex: 1 1 360px; min-width: 0; min-height: 36px; } .opts .slide { flex: 0 1 260px; } .opts p { margin: 0; }
+  @media (max-width: 859px) { .view { padding: 16px; height: 520px; } } @media (max-width: 639px) { .opts, .ed__foot .ui-segment { flex: 1 1 100%; } .ed__foot .ui-segment button { flex: 1; } .opts { min-height: 96px; align-content: center; } .opts .slide { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1 class="ui-truncate">Invoice, page 1</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--primary" id="save" type="button">Save</button></header>
+  <div class="view" id="view"><div class="page" id="page"><canvas id="pic" role="img" aria-label="Scanned invoice"></canvas></div></div>
+  <footer class="ed__foot" data-ui-foot>
+    <span class="ui-segment" role="group" aria-label="How" id="how"><button type="button" data-value="found" aria-pressed="true">Found marks</button><button type="button" data-value="brush" aria-pressed="false">Brush</button></span>
+    <div class="opts" id="o-found"><p class="ui-strong" id="count" role="status"></p><button class="ui-btn" id="all" type="button">Remove all</button></div>
+    <div class="opts" id="o-brush" hidden><label class="slide"><span>Size</span><input type="range" id="size" min="12" max="90" value="44"></label><label class="ui-choice"><input class="ui-check" type="checkbox" id="text" checked><span>Keep the writing</span></label></div></footer>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* Undo and redo over whole states. keep() is called before a change. */
+const past = [], ahead = [];
+function history(get, set) {
+  const paint = () => { if ($('#undo')) $('#undo').disabled = !past.length; if ($('#redo')) $('#redo').disabled = !ahead.length; };
+  const go = (a, b) => { if (!a.length) return; b.push(get()); set(a.pop()); paint(); };
+  if ($('#undo')) $('#undo').onclick = () => go(past, ahead);
+  if ($('#redo')) $('#redo').onclick = () => go(ahead, past);
+  paint();
+  return { keep() { past.push(get()); if (past.length > 40) past.shift(); ahead.length = 0; paint(); }, back: () => go(past, ahead) };
+}
+/* The picture is made here, pixel by pixel: a flat page, then a photo of it on a desk. Straightening works on the photo only. */
+const rgb = (r, g, b, a = 1) => `rgb(${r} ${g} ${b} / ${a})`, SANS = 'Arial, Helvetica, sans-serif', HAND = '"Bradley Hand", "Segoe Print", "Comic Sans MS", cursive';
+const sheet = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const pixels = (c) => c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height);
+const show = (canvas, img) => { canvas.width = img.width; canvas.height = img.height; canvas.getContext('2d').putImageData(img, 0, 0); };
+const rand = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const INK = rgb(34, 36, 42), GREY = rgb(98, 102, 110), PEN = rgb(28, 62, 158), RED = rgb(188, 38, 44), TEAL = rgb(12, 112, 116);
+function writer(g) { return (t, x, y, size, o = {}) => { g.font = `${o.w || 400} ${size}px ${o.f || SANS}`; g.fillStyle = o.c || INK; g.textAlign = o.a || 'left'; g.fillText(t, x, y, o.max); }; }
+/* A supplier invoice, 744 by 1052 */
+function invoice() {
+  const c = sheet(744, 1052), g = c.getContext('2d'), t = writer(g), line = (y, w = 1, k = GREY) => { g.fillStyle = k; g.fillRect(64, y, 616, w); };
+  g.fillStyle = rgb(252, 251, 248); g.fillRect(0, 0, 744, 1052);
+  g.fillStyle = TEAL; g.fillRect(64, 64, 44, 44); t('H', 86, 97, 30, { w: 700, a: 'center', c: rgb(255, 255, 255) });
+  t('Harbour Supplies', 122, 84, 22, { w: 700 }); t('18 Wharf Street, Fremantle', 122, 106, 15, { c: GREY });
+  t('Tax invoice', 680, 86, 26, { w: 700, a: 'right' }); t('INV-2046', 680, 110, 17, { a: 'right' });
+  t('Bill to', 64, 168, 14, { c: GREY }); t('Northside Kitchen', 64, 190, 18, { w: 700 }); t('4 Carrington Road, Marrickville', 64, 212, 15);
+  t('Date', 480, 168, 14, { c: GREY }); t('14 December 2026', 480, 190, 16); t('Due', 480, 216, 14, { c: GREY }); t('13 January 2027', 480, 238, 16, { w: 700 });
+  line(272, 2, INK); t('Item', 64, 298, 14, { w: 700 }); t('Qty', 510, 298, 14, { w: 700, a: 'right' }); t('Amount', 680, 298, 14, { w: 700, a: 'right' }); line(312);
+  [['Kraft carton, 300 × 200 × 150 mm', '250', '215.00'], ['Packing tape, clear, 48 mm', '36', '86.40'], ['Shipping labels, roll of 500', '4', '74.00'], ['Bubble wrap, 500 mm × 50 m', '3', '94.50'], ['Tissue paper, white, 480 sheets', '2', '38.90'], ['Delivery, Tuesday morning', '1', '18.00']].forEach(([a, b, d], i) => { const y = 344 + i * 38; t(a, 64, y, 17); t(b, 510, y, 17, { a: 'right' }); t(d, 680, y, 17, { a: 'right' }); line(y + 13, 1, rgb(205, 206, 208)); });
+  t('Subtotal', 510, 596, 16, { a: 'right' }); t('526.80', 680, 596, 16, { a: 'right' }); t('GST 10%', 510, 624, 16, { a: 'right' }); t('52.68', 680, 624, 16, { a: 'right' });
+  g.fillStyle = INK; g.fillRect(380, 642, 300, 2); t('Total', 510, 674, 22, { w: 700, a: 'right' }); t('$579.48', 680, 674, 22, { w: 700, a: 'right' });
+  t('Pay by bank transfer', 64, 760, 16, { w: 700 }); t('Account name: Harbour Supplies', 64, 784, 15); t('Please write INV-2046 as the reference.', 64, 806, 15);
+  t('Questions? accounts@harboursupplies.example', 64, 990, 14, { c: GREY }); t('Page 1 of 1', 680, 990, 14, { c: GREY, a: 'right' });
+  g.save(); g.translate(150, 590); g.rotate(-.12); g.strokeStyle = RED; g.lineWidth = 4; g.strokeRect(-84, -36, 220, 72); t('RECEIVED', 26, -4, 28, { w: 700, a: 'center', c: RED }); t('16 DEC 2026', 26, 22, 18, { w: 700, a: 'center', c: RED }); g.restore();
+  t('Checked, 1 carton short', 420, 850, 25, { f: HAND, c: PEN }); g.strokeStyle = PEN; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(430, 900); g.bezierCurveTo(470, 850, 476, 940, 510, 890); g.bezierCurveTo(530, 860, 540, 930, 566, 892); g.bezierCurveTo(590, 868, 600, 912, 650, 884); g.stroke();
+  return c;
+}
+/* Corners are top left, top right, bottom right, bottom left. Gives the way from (0..1, 0..1) into the photo, and back. */
+function toQuad(q) {
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q, dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, den = dx1 * dy2 - dx2 * dy1;
+  const g = (sx * dy2 - dx2 * sy) / den, h = (dx1 * sy - sx * dy1) / den; return [x1 - x0 + g * x1, x3 - x0 + h * x3, x0, y1 - y0 + g * y1, y3 - y0 + h * y3, y0, g, h, 1];
+}
+const turnBack = ([a, b, c, d, e, f, g, h, i]) => [e * i - f * h, c * h - b * i, b * f - c * e, f * g - d * i, a * i - c * g, c * d - a * f, d * h - e * g, b * g - a * h, a * e - b * d];
+function pick(img, x, y, out, o) {
+  const { width: w, height: h, data: d } = img; x = clamp(x, 0, w - 1.001); y = clamp(y, 0, h - 1.001); const a = x | 0, b = y | 0, fx = x - a, fy = y - b, i = 4 * (b * w + a), j = i + 4 * w;
+  for (let k = 0; k < 3; k++) out[o + k] = (d[i + k] * (1 - fx) + d[i + 4 + k] * fx) * (1 - fy) + (d[j + k] * (1 - fx) + d[j + 4 + k] * fx) * fy;
+}
+/* Paper at q on a wooden desk, warm light from the top left, a soft shadow across it, and grain */
+function photograph(page, W, H, back, o = {}) {
+  const src = pixels(page), out = new ImageData(W, H), d = out.data, rnd = rand(7), p = [0, 0, 0], sw = src.width - 1, sh = src.height - 1;
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) {
+    const [u, v, shade = 1] = back(x, y), on = u >= 0 && u <= 1 && v >= 0 && v <= 1; let r, g, b;
+    if (on) { pick(src, u * sw, v * sh, p, 0); [r, g, b] = p; } else { const n = Math.sin(y * .11 + Math.sin(x * .006) * 5) * 5 + Math.sin(y * .043 + x * .002) * 9, near = u > -.03 && u < 1.035 && v > -.02 && v < 1.03 ? .62 : 1; r = (104 + n) * near; g = (78 + n * .8) * near; b = (60 + n * .6) * near; }
+    const far = clamp((x / W * .5 + y / H * .8), 0, 1.3), s = x * .55 + y - (o.shadow || H * .92), dark = s > 0 ? 1 - .3 * clamp(s / 110, 0, 1) : 1, L = (1.03 - far * .3) * dark * shade, z = (rnd() - .5) * 11;
+    d[i] = r * L + z; d[i + 1] = g * L * .965 + z; d[i + 2] = b * L * .87 + z; d[i + 3] = 255;
+  }
+  return out;
+}
+const photoOf = (page, q, W = 1000, H = 1240) => { const m = turnBack(toQuad(q)); return photograph(page, W, H, (x, y) => { const w = m[6] * x + m[7] * y + m[8]; return [(m[0] * x + m[1] * y + m[2]) / w, (m[3] * x + m[4] * y + m[5]) / w]; }); };
+function straighten(photo, q, W = 744, H = 1052) {
+  const m = toQuad(q), out = new ImageData(W, H), d = out.data;
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) { const u = .004 + .992 * x / (W - 1), v = .003 + .994 * y / (H - 1), w = m[6] * u + m[7] * v + 1; pick(photo, (m[0] * u + m[1] * v + m[2]) / w, (m[3] * u + m[4] * v + m[5]) / w, d, i); d[i + 3] = 255; }
+  return out;
+}
+/* How bright the bare paper is around every pixel: the brightest part of each block, spread to its neighbours and smoothed. */
+function paperLight(img, S = 18) {
+  const { width: W, height: H, data: d } = img, w = Math.ceil(W / S), h = Math.ceil(H / S); let g = new Float32Array(w * h * 3);
+  for (let b = 0; b < h; b++) for (let a = 0; a < w; a++) { const v = []; for (let y = b * S; y < Math.min(H, b * S + S); y += 3) for (let x = a * S; x < Math.min(W, a * S + S); x += 3) { const i = 4 * (y * W + x); v.push([d[i] + d[i + 1] + d[i + 2], i]); } v.sort((p, q) => q[0] - p[0]); const n = Math.max(1, v.length >> 2); for (let k = 0; k < n; k++) for (let c = 0; c < 3; c++) g[3 * (b * w + a) + c] += d[v[k][1] + c] / n; }
+  const near = (f) => { const o = new Float32Array(g.length); for (let b = 0; b < h; b++) for (let a = 0; a < w; a++) for (let c = 0; c < 3; c++) { const v = []; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) if (a + i >= 0 && a + i < w && b + j >= 0 && b + j < h) v.push(g[3 * ((b + j) * w + a + i) + c]); o[3 * (b * w + a) + c] = f(v); } g = o; };
+  near((v) => Math.max(...v)); near((v) => v.reduce((p, q) => p + q) / v.length); near((v) => v.reduce((p, q) => p + q) / v.length);
+  return (x, y, out) => { const fx = clamp(x / S - .5, 0, w - 1.001), fy = clamp(y / S - .5, 0, h - 1.001), a = fx | 0, b = fy | 0, s = fx - a, t = fy - b; for (let c = 0; c < 3; c++) { const i = 3 * (b * w + a) + c, j = i + 3 * w; out[c] = (g[i] * (1 - s) + g[i + 3] * s) * (1 - t) + (g[j] * (1 - s) + g[j + 3] * s) * t; } };
+}
+/* look: original, colour, grey, black. dark: 0 to 100, how dark the writing gets */
+function filter(img, look, dark = 50, light = paperLight(img)) {
+  if (look === 'original') return img;
+  const { width: W, height: H, data: s } = img, out = new ImageData(W, H), d = out.data, l = [0, 0, 0], lo = .1 + dark * .006, hi = .8 + dark * .002, cut = .58 + dark * .0034;
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) {
+    light(x, y, l); let r = s[i] / l[0], g = s[i + 1] / l[1], b = s[i + 2] / l[2]; const m = r * .3 + g * .59 + b * .11;
+    if (look === 'black') r = g = b = clamp((m - cut + .05) * 10, 0, 1);
+    else { const k = clamp((m - lo) / (hi - lo), 0, 1); if (look === 'grey') r = g = b = k; else { const hue = clamp((Math.max(r, g, b) - Math.min(r, g, b) - .1) * 4, 0, 1), t = mix(k, m * (1.1 - dark * .004), hue); if (k > .97 && hue < .5) r = g = b = 1; else { const sat = .25 + hue * 1.1; r = t + (r - m) * sat; g = t + (g - m) * sat; b = t + (b - m) * sat; } } }
+    d[i] = r * 255; d[i + 1] = g * 255; d[i + 2] = b * 255; d[i + 3] = 255;
+  }
+  return out;
+}
+const W = 744, H = 1052;
+/* The flat, whitened page with what a real scan brings along: a coffee ring, a thumb at the edge and two punched holes */
+const dirty = (() => { const c = invoice(), g = c.getContext('2d'); g.globalCompositeOperation = 'multiply';
+  const n = rand(11); for (let a = 0; a < 6.3; a += .012) { g.fillStyle = rgb(176, 126, 74, .07 + n() * .12); g.beginPath(); g.arc(440 + Math.cos(a) * (78 + n() * 7), 222 + Math.sin(a) * (76 + n() * 7), 4 + n() * 3, 0, 7); g.fill(); }
+  g.globalCompositeOperation = 'source-over'; const s = g.createRadialGradient(4, 890, 8, 0, 896, 66); s.addColorStop(0, rgb(232, 186, 160)); s.addColorStop(.75, rgb(212, 158, 130)); s.addColorStop(1, rgb(190, 136, 110)); g.fillStyle = s; g.beginPath(); g.ellipse(-8, 890, 60, 46, .1, 0, 7); g.fill();
+  [430, 640].forEach((y) => { g.fillStyle = rgb(120, 116, 112); g.beginPath(); g.arc(26, y, 11, 0, 7); g.fill(); }); return pixels(c); })();
+const MARKS = [{ id: 'ring', name: 'Coffee stain', box: [350, 134, 180, 176] }, { id: 'holes', name: 'Punched holes', box: [6, 410, 40, 250], all: true, edge: true }, { id: 'thumb', name: 'Thumb', box: [0, 838, 62, 104], all: true, edge: true }];
+let strokes = [], how = 'found', size = 44, text = true, tip = null;
+const page = $('#page');
+/* Paper goes back over the mark. With "Keep the writing", dark strokes stay and only their dirty surroundings go. */
+function wipe(d, i, amount, all) { const m = d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11, hue = Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]), dark = all ? 1 : clamp((m - 105) / 45, 0, 1), k = amount * dark; if (!all && dark < 1 && hue < 70) for (let c = 0; c < 3; c++) d[i + c] = mix(d[i + c], m * .8, .5 * amount); [252, 251, 248].forEach((p, c) => { d[i + c] = mix(d[i + c], p, k); }); }
+function apply(d, s) {
+  if (s.mark) { const [x, y, w, h] = s.mark.box; for (let b = y; b < y + h; b++) for (let a = x; a < x + w; a++) wipe(d, 4 * (b * W + a), 1, s.mark.all); return; }
+  const m = new Float32Array(W * H), r = s.size / 2; s.pts.forEach(([x, y]) => { for (let b = Math.max(0, y - r | 0); b < Math.min(H, y + r + 1); b++) for (let a = Math.max(0, x - r | 0); a < Math.min(W, x + r + 1); a++) { const v = clamp((r - Math.hypot(a - x, b - y)) / 3, 0, 1), i = b * W + a; if (v > m[i]) m[i] = v; } });
+  for (let i = 0; i < m.length; i++) if (m[i]) wipe(d, 4 * i, m[i], !s.text);
+}
+let base = null, baseN = -1;
+function paint() { const n = Math.max(0, strokes.length - 1); if (baseN !== n) { base = new Uint8ClampedArray(dirty.data); strokes.slice(0, n).forEach((s) => apply(base, s)); baseN = n; } const d = new Uint8ClampedArray(base); if (strokes[n]) apply(d, strokes[n]); show($('#pic'), new ImageData(d, W, H)); }
+const left = () => MARKS.filter((m) => !strokes.some((s) => s.mark === m));
+function draw() {
+  paint(); $$('.mark', page).forEach((b) => { b.hidden = !left().some((m) => m.id === b.dataset.id); }); page.classList.toggle('is-brush', how === 'brush');
+  const n = left().length; $('#count').textContent = n ? `${n} ${n === 1 ? 'mark' : 'marks'} found` : 'No marks left'; $('#all').hidden = n < 2; $('#o-found').hidden = how !== 'found'; $('#o-brush').hidden = how !== 'brush'; $$('#how button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === how));
+}
+const hist = history(() => strokes, (s) => { strokes = s; baseN = -1; draw(); });
+MARKS.forEach((m) => { const [x, y, w, h] = m.box; page.insertAdjacentHTML('beforeend', `<button type="button" class="mark${m.edge ? ' is-edge' : ''}" data-id="${m.id}" aria-label="Remove ${m.name.toLowerCase()}" style="left:${x / W * 100}%;top:${y / H * 100}%;width:${w / W * 100}%;height:${h / H * 100}%"><span>${ui.icon('x', 'sm')}${m.name}</span></button>`); });
+page.addEventListener('click', (e) => { const b = e.target.closest('.mark'); if (!b) return; hist.keep(); const m = MARKS.find((k) => k.id === b.dataset.id); strokes = [...strokes, { mark: m }]; draw(); ui.say(`${m.name} removed`); ($('.mark:not([hidden])', page) || $('#undo')).focus({ preventScroll: true }); });
+$('#all').onclick = () => { const n = left().length; hist.keep(); strokes = [...strokes, ...left().map((mark) => ({ mark }))]; draw(); $('#undo').focus({ preventScroll: true }); ui.toast(`${n} marks removed`, { action: 'Undo', onAction: hist.back }); };
+$('#how').addEventListener('ui:change', (e) => { how = e.detail.value; ring(null); draw(); });
+$('#size').oninput = (e) => { size = +e.target.value; }; $('#text').onchange = (e) => { text = e.target.checked; };
+/* Brush: a ring of its real size follows the pointer; the paper comes back while you paint */
+function ring(p) { if (!tip) { tip = document.createElement('span'); tip.className = 'tip'; page.append(tip); } tip.hidden = !p; if (p) { const k = page.clientWidth / W; Object.assign(tip.style, { left: `${p[0] * k}px`, top: `${p[1] * k}px`, width: `${size * k}px`, height: `${size * k}px` }); } }
+let id = null; const spot = (e) => { const r = page.getBoundingClientRect(), k = W / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
+page.addEventListener('pointerdown', (e) => { if (how !== 'brush' || e.button || id !== null) return; id = e.pointerId; page.setPointerCapture(id); hist.keep(); strokes = [...strokes, { size, text, pts: [spot(e)] }]; ring(spot(e)); paint(); });
+page.addEventListener('pointermove', (e) => { if (how !== 'brush') return; const p = spot(e); ring(p); if (e.pointerId !== id) return; const s = strokes[strokes.length - 1], q = s.pts[s.pts.length - 1], n = Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / (s.size / 5)); for (let i = 1; i <= n; i++) s.pts.push([mix(q[0], p[0], i / n), mix(q[1], p[1], i / n)]); if (n) paint(); });
+const up = (e) => { if (e.pointerId !== id) return; id = null; if (e.pointerType === 'touch') ring(null); draw(); }; page.addEventListener('pointerup', up); page.addEventListener('pointercancel', up); page.addEventListener('pointerleave', () => { if (id === null) ring(null); });
+$('#save').onclick = () => ui.toast('Clean page saved. The scan before is kept, so you can go back.');
+const state = ui.state || 'default'; if (state === 'brush') { how = 'brush'; strokes = [{ size: 44, text: true, pts: Array.from({ length: 40 }, (_, i) => [440 + 80 * Math.cos(-2.2 + i * .07), 222 + 78 * Math.sin(-2.2 + i * .07)]) }]; }
+if (state === 'nothing-left') strokes = MARKS.map((mark) => ({ mark }));
+draw(); if (state === 'brush') requestAnimationFrame(() => ring(strokes[0].pts[39]));
+</script>
+</body>
+</html>

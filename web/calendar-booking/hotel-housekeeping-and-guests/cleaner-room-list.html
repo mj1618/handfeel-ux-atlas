@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A cleaner's own list: the room to do now, then the next ones</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2, h3, dl, dd, ul, ol { margin: 0; } [hidden] { display: none !important; }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px 56px; max-width: 1040px; margin: 0 auto; padding: 32px; align-items: start; }
+.now { padding: 28px 32px; border-radius: 16px; background: var(--surface-2); display: grid; gap: 4px; } .now .n { font-size: 64px; line-height: 68px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .now h1 { font-size: var(--fs-20); line-height: 28px; } .now ul { list-style: none; padding: 0; margin: 16px 0 4px; display: grid; gap: 10px; } .now li { display: flex; gap: 10px; align-items: flex-start; } .now li .ui-icon { flex: none; color: var(--text-muted); } .now li.bad { font-weight: var(--fw-medium); } .now li.bad .ui-icon { color: var(--bad); } .now .run { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.btns { display: grid; gap: 10px; margin-top: 20px; } .btns .go { min-height: 56px; font-size: var(--fs-16); } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .two .ui-btn { min-height: 48px; white-space: normal; }
+.next h2 { font-size: var(--fs-16); line-height: 24px; padding-bottom: 8px; } .q { list-style: none; padding: 0; border-top: 1px solid var(--line); } .q button { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 0 8px; align-items: center; width: 100%; min-height: 60px; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .q button:hover { background: var(--wash-1); } .q b { font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .q small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .q .t { font-size: var(--fs-13); font-weight: var(--fw-medium); white-space: nowrap; } .fin { margin-top: 14px; color: var(--text-muted); font-size: var(--fs-13); }
+.why { display: grid; gap: 8px; } .why .ui-btn { min-height: 52px; justify-content: flex-start; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 0 0 32px; gap: 24px; } .now { border-radius: 0; padding: 20px 16px 20px; } .next { padding: 0 16px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><section class="now" id="now" aria-label="Room to clean now"></section><section class="next" id="next" aria-label="Rooms after this one"></section></main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="skip" aria-labelledby="skip-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="skip-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body why" id="why"><button class="ui-btn" data-w="Do not disturb, back at 1 pm">Do not disturb sign</button><button class="ui-btn" data-w="Guest inside, back at 1 pm">Guest is still inside</button><button class="ui-btn" data-w="Guest wants no cleaning" data-x>Guest wants no cleaning today</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="broke" aria-labelledby="broke-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="broke-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body why" id="parts"></div></dialog>
+<script>
+const $ = id => document.getElementById(id), many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, ready = f => document.readyState === 'complete' ? f() : addEventListener('load', () => setTimeout(f), { once: true });
+// room, state (D dirty, W being cleaned, C clean, K checked, O out of order), guest (L left today, S stays, E empty), next arrival, cleaner
+const ST = { D: 'Dirty', W: 'Being cleaned', C: 'Clean', K: 'Checked', O: 'Out of order' }, STAFF = { A: 'Amara Diallo', L: 'Linh Pham', J: 'Jonas Weber', S: 'Sofia Costa' };
+const make = () => '101KE--,102KE3-,103DS-A,104CS-A,105DL2A,106KE--,107DS-A,108KE4-,201DL2L,202WS-L,203KE3-,204CL2L,205DS-L,206DL--,207KE--,208OE--,209DL3-,210KE--,301KE5-,302DS-J,303DL2J,304WL3J,305CS-J,306DS--,307KE--,308DL--,309KE3-,310CS-S,401DL2-,402DS--,403KE--,404OE--,405WS-S,406DL4-,407KE--,408CS-S'.split(',').map(t => ({ n: +t.slice(0, 3), st: t[3], g: t[4], a: t[5] === '-' ? 0 : +t[5], w: t[6] === '-' ? '' : t[6] }));
+const GUEST = { L: 'Guest has left', S: 'Guest stays on', E: 'Empty' };
+const LIST = [[303, 'L', 2, ['Extra bed for a child'], 1], [302, 'S', 0, ['2 bath towels more']], [306, 'S', 0, []], [308, 'L', 0, []], [401, 'L', 2, ['Cot in the room', 'No feather pillows: allergy'], 1]]; $('parts').innerHTML = ['Light', 'Water or toilet', 'Heating or cooling', 'TV or phone', 'Furniture', 'Something else'].map(t => `<button class="ui-btn" data-p="${t}">${t}</button>`).join('');
+let Q, done, since, broken, tick;
+const kind = q => q[1] === 'L' ? 'Full clean' : 'Daily clean', len = q => q[1] === 'L' ? 45 : 20;
+function draw() {
+  const q = Q[0]; clearInterval(tick); if (!q) { $('now').innerHTML = `<h1>All ${done.length} rooms are done</h1><p class="ui-muted">Reception and the head housekeeper see it. Bring the trolley back to the linen room.</p>`; $('next').innerHTML = ''; return list(); }
+  const notes = [...q[3].map(t => /allergy/.test(t) ? `<li class="bad">${ui.icon('alert')}<span>${t}</span></li>` : `<li>${ui.icon('plus')}<span>${t}</span></li>`), ...broken.filter(b => b[0] === q[0]).map(b => `<li>${ui.icon('info')}<span>Reported: ${b[1].toLowerCase()}</span></li>`)];
+  $('now').innerHTML = `<p class="n">${q[0]}</p><h1>${kind(q)}${q[2] ? `, ready by ${q[2]} pm` : ''}</h1><p class="run" id="run">${since ? '' : `${q[5] ? q[5] + '. ' : q[1] === 'L' ? 'Guest has left. ' : 'Guest stays on. '}About ${len(q)} minutes`}</p>${notes.length ? `<ul>${notes.join('')}</ul>` : ''}<div class="btns"><button class="ui-btn ui-btn--primary ui-btn--xl go" id="go">${since ? 'Room is clean' : 'Start cleaning'}</button><div class="two"><button class="ui-btn" id="no">Cannot clean now</button><button class="ui-btn" id="br">Something is broken</button></div></div>`;
+  if (since) { const t = () => { const m = Math.floor((Date.now() - since) / 60000); $('run').textContent = m ? `Cleaning for ${many(m, 'minute')}, usually ${len(q)}` : `Started just now, usually ${len(q)} minutes`; }; t(); tick = setInterval(t, 10000); } list();
+}
+function list() { const l = Q.slice(1); $('next').innerHTML = (l.length ? `<h2>Then ${many(l.length, 'room')}</h2><ul class="q">${l.map(q => `<li><button data-n="${q[0]}" aria-label="Do room ${q[0]} next"><b>${q[0]}</b><span>${kind(q)}<small>${q[5] || (q[1] === 'L' ? 'Guest has left' : 'Guest stays on')}</small></span><span class="t">${q[2] ? `by ${q[2]} pm` : ''}</span></button></li>`).join('')}</ul>` : '') + (done.length ? `<p class="fin">Done: ${done.join(', ')}</p>` : ''); }
+function focusGo() { ui.settle($('now')); $('go')?.focus({ preventScroll: true }); if (innerWidth <= 860) scrollTo({ top: 0 }); }
+$('now').onclick = e => { const b = e.target.closest('button'); if (!b) return; const q = Q[0]; if (b.id === 'go') { if (!since) { since = Date.now(); draw(); return focusGo(); } since = 0; Q.shift(); done.push(q[0]); draw(); focusGo(); ui.toast(`Room ${q[0]} is clean`, { kind: 'good', at: 'top', action: 'Undo', onAction() { done.pop(); Q.unshift(q); since = Date.now(); draw(); } }); } if (b.id === 'no') { $('skip-t').textContent = `Room ${q[0]}: why not now?`; ui.open('skip'); } if (b.id === 'br') { $('broke-t').textContent = `Room ${q[0]}: what is broken?`; ui.open('broke'); } };
+$('why').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; ui.close('skip'); skip(b.dataset.w, 'x' in b.dataset); };
+function skip(w, gone, quiet) { const old = [...Q], s = since, q = [...Q.shift()]; since = 0; q[5] = w; if (!gone) Q.push(q); draw(); if (!quiet) { focusGo(); ui.toast(gone ? `Room ${q[0]} is off your list` : `Room ${q[0]} is now last`, { at: 'top', action: 'Undo', onAction() { Q = old; since = s; draw(); } }); } }
+$('parts').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; ui.close('broke'); broken.push([Q[0][0], b.dataset.p]); draw(); ui.toast('The repair team has it. Go on cleaning.', { kind: 'good', at: 'top' }); };
+$('next').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; if (since) return ui.toast(`Finish room ${Q[0][0]} first`, { kind: 'warn', at: 'top' }); const i = Q.findIndex(q => q[0] === +b.dataset.n); Q.unshift(...Q.splice(i, 1)); draw(); focusGo(); };
+function show(s) { Q = LIST.map(q => [...q]); done = [304, 305]; since = 0; broken = []; if (s === 'cleaning') since = Date.now() - 12 * 60000; if (s === 'do-not-disturb') { Q.unshift(...Q.splice(2, 1)); skip('Do not disturb, back at 1 pm', false, true); } if (s === 'broken-reported') { since = Date.now() - 5 * 60000; broken = [[303, 'Heating or cooling']]; } if (s === 'all-done') { done = [304, 305, 303, 302, 306, 308, 401]; Q = []; } draw(); if (s === 'cannot-clean') ready(() => $('no').click()); }
+document.addEventListener('ui:state', () => show(ui.state)); show(ui.state);
+</script>
+</body>
+</html>

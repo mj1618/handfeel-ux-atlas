@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaked data alert with steps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 24px 56px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+  h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; text-wrap: balance; } h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; }
+  [tabindex="-1"]:focus { outline: 0; }
+  .bad { color: var(--bad); }
+  @media (max-width: 640px) { .wrap { padding: 24px 16px 40px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } }
+.what { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px 24px; padding-block: 16px; border-block: 1px solid var(--line); } .what li { display: flex; gap: 10px; align-items: flex-start; } .what .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); } .what .is-worst .ui-icon { color: var(--bad); }
+  .steps > li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px 14px; padding: 16px 0; border-bottom: 1px solid var(--line); } .steps > li:last-child { border-bottom: 0; }
+  .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; background: var(--surface-2); } .is-now .n { background: var(--strong); color: var(--on-strong); } .is-done .n { background: none; color: var(--good); }
+  .steps h3 { font-size: 14px; line-height: 28px; font-weight: 500; } .is-now h3 { font-size: 16px; font-weight: 600; } .steps > .is-done { grid-template-columns: 28px minmax(0, 1fr) auto; padding-block: 8px; align-items: center; } .is-done h3 { line-height: 20px; color: var(--text-muted); font-weight: 400; }
+  .do { display: grid; gap: 12px; padding-top: 2px; } .do .ui-row { flex-wrap: wrap; } .sites { display: grid; gap: 4px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header id="head"></header>
+  <ul class="what" id="what" aria-label="What leaked"></ul>
+  <section aria-labelledby="todo"><div class="ui-heading"><h2 id="todo">What to do now</h2><span class="ui-small ui-muted ui-num" id="count" role="status"></span></div><ol class="steps" id="steps"></ol></section>
+  <section id="end" hidden tabindex="-1"><div class="ui-alert ui-alert--good"><i data-ui-icon="check-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" id="end-t">Nothing more to do</p><p id="end-p">We keep watching your email address and tell you if it turns up again.</p></div></div></section>
+  <div class="foot"><button class="ui-btn ui-btn--link" id="why">How do you know this?</button><button class="ui-btn ui-btn--link" id="mine">I have no Parcelry account</button></div>
+</main>
+<dialog class="ui-dialog" id="how"><div class="ui-dialog__head"><h2 class="ui-dialog__title">How we found it</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p>Somebody copied the customer list of Parcelry on 3 December and put it online. On 28 December it was added to the collections of leaked data we check, and nadia@farrow.example is in it.</p><p>We do not see your password, only that it is in the list. We cannot take the list offline.</p></div></dialog>
+<script>
+let st, done, opened;
+const DATA = {
+  pw: { title: 'Your Parcelry password has leaked', lead: 'Parcelry was broken into on 3 December. Your account, nadia@farrow.example, is in the stolen list.',
+    what: [['lock', 'Password', 'Anyone can read it', 1], ['mail', 'Email address', 'nadia@farrow.example'], ['home', 'Home address', '14 Ferndale Street']],
+    steps: [
+      { t: 'Change your Parcelry password', p: 'Until you do, anyone with the list can sign in as you.', go: 'Open Parcelry', ok: 'I have changed it' },
+      { t: 'Change it where you used it again', p: 'You saved the same password for these two. Thieves try it there next.', sites: ['Tablebook', 'Harbour Power'] },
+      { t: 'Turn on two-step sign-in at Parcelry', p: 'Then a stolen password alone is not enough.', go: 'Open Parcelry security', ok: 'It is on', skip: 'Skip this' }] },
+  nopw: { title: 'Your address leaked at Parcelry', lead: 'Parcelry was broken into on 3 December. Your password was not in the stolen list, so you do not need to change it.',
+    what: [['mail', 'Email address', 'nadia@farrow.example'], ['home', 'Home address', '14 Ferndale Street'], ['phone', 'Phone number', 'Ends in 418']],
+    steps: [{ t: 'Watch out for fake delivery messages', p: 'They may use your real name and address. Parcelry never asks for a payment or a password by text message.', ok: 'Understood' }] } };
+const $ = (id) => document.getElementById(id);
+function start(name) {
+  const d = name === 'no-password' ? DATA.nopw : DATA.pw; st = d; done = new Map(); opened = new Set(); sites = new Set();
+  if (name === 'part-done') { done.set(0, 'done'); sites.add('Tablebook'); }
+  if (name === 'all-done') d.steps.forEach((_, i) => done.set(i, 'done'));
+  $('head').innerHTML = `<h1>${d.title}</h1><p class="lead">${d.lead}</p>`;
+  $('what').innerHTML = d.what.map(([i, a, b, w]) => `<li class="${w ? 'is-worst' : ''}">${ui.icon(i)}<span><b class="${w ? 'bad' : ''}">${a}</b><br><span class="ui-small ui-muted">${b}</span></span></li>`).join('');
+  $('mine').hidden = false; draw();
+}
+let sites = new Set();
+function draw(focus) {
+  const now = st.steps.findIndex((_, i) => !done.has(i)), n = st.steps.length;
+  $('head').querySelector('h1').textContent = now === -1 && st === DATA.pw ? 'You have dealt with the Parcelry leak' : st.title;
+  const w = $('what').firstElementChild, pw = st === DATA.pw; if (pw) { w.classList.toggle('is-worst', !done.has(0)); w.querySelector('b').classList.toggle('bad', !done.has(0)); w.querySelector('.ui-small').textContent = done.has(0) ? 'Changed, the old one is useless' : 'Anyone can read it'; }
+  $('count').textContent = `${done.size} of ${n} done`;
+  $('steps').innerHTML = st.steps.map((s, i) => {
+    const is = done.has(i) ? 'done' : i === now ? 'now' : 'next', skipped = done.get(i) === 'skipped';
+    let body = '';
+    if (is === 'now') {
+      body = `<p class="ui-muted">${s.p}</p>`;
+      if (s.sites) body += `<div class="sites">${s.sites.map((x) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-site="${x}" ${sites.has(x) ? 'checked' : ''}><span>${x} is changed</span></label>`).join('')}</div>`;
+      else if (s.go) body += opened.has(i)
+        ? `<p role="status">It opened in a new tab. Come back here when it is done.</p><div class="ui-row"><button class="ui-btn ui-btn--primary" data-ok="${i}">${s.ok}</button><button class="ui-btn" data-go="${i}">Open it again</button></div>`
+        : `<div class="ui-row"><button class="ui-btn ui-btn--primary" data-go="${i}">${s.go}${ui.icon('external', 'sm')}</button><button class="ui-btn" data-ok="${i}">${s.ok}</button>${s.skip ? `<button class="ui-btn ui-btn--ghost" data-skip="${i}">${s.skip}</button>` : ''}</div>`;
+      else body += `<div class="ui-row"><button class="ui-btn ui-btn--primary" data-ok="${i}">${s.ok}</button></div>`;
+    } else if (is === 'done') body = `<button class="ui-btn ui-btn--link back" data-back="${i}" aria-label="Not done yet: ${s.t}">Not done yet</button>`;
+    return `<li class="is-${is}" ${is === 'now' ? 'aria-current="step"' : ''}><span class="n">${is === 'done' ? ui.icon(skipped ? 'minus' : 'check') : i + 1}</span><h3 tabindex="-1">${s.t}${skipped ? ' (skipped)' : ''}<span class="ui-sr">${is === 'done' ? ', done' : ''}</span></h3>${is === 'done' ? body : body ? `<span></span><div class="do">${body}</div>` : ''}</li>`;
+  }).join('');
+  $('end').hidden = now !== -1;
+  if ([...done.values()].includes('skipped')) { $('end-t').textContent = 'The passwords are changed'; $('end-p').textContent = 'Two-step sign-in is still off. You can turn it on later under Security.'; }
+  else { $('end-t').textContent = 'Nothing more to do'; $('end-p').textContent = 'We keep watching your email address and tell you if it turns up again.'; }
+  if (focus) { const to = now === -1 ? $('end') : $('steps').querySelector('.is-now h3'); to.focus({ preventScroll: true }); to.scrollIntoView({ block: 'nearest' }); ui.settle($('steps')); }
+}
+$('steps').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.go) { opened.add(+d.go); draw(); $('steps').querySelector(`[data-ok="${d.go}"]`).focus(); ui.settle($('steps')); }
+  if (d.ok) { done.set(+d.ok, 'done'); draw(true); }
+  if (d.skip) { done.set(+d.skip, 'skipped'); draw(true); }
+  if (d.back) { done.delete(+d.back); if (+d.back === 1) sites.clear(); draw(true); }
+});
+$('steps').addEventListener('change', (e) => { const s = e.target.dataset.site; if (!s) return; e.target.checked ? sites.add(s) : sites.delete(s); if (sites.size === 2) { done.set(1, 'done'); draw(true); } });
+$('why').onclick = (e) => ui.open('how', e.currentTarget);
+$('mine').onclick = () => { const b = $('mine'); b.hidden = true; ui.toast('Thank you. Somebody may have used your email address there, so it is worth asking Parcelry to delete it.', { action: 'Undo', onAction() { b.hidden = false; b.focus(); }, ms: 10000 }); };
+document.addEventListener('ui:state', () => start(ui.state));
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timed auction, the clock starts again after a bid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.sub { color: var(--text-muted); }
+.is-good { color: var(--good); } .is-bad { color: var(--bad); }
+.art { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: var(--r-md); background: var(--surface-2); }
+.a-w { fill: color-mix(in oklab, var(--accent-2) 48%, var(--surface-2)); } .a-d { fill: color-mix(in oklab, var(--accent-2) 50%, var(--text)); } .a-k { fill: var(--text); }
+.a-f { fill: color-mix(in oklab, var(--accent) 55%, var(--surface-2)); } .a-g { fill: color-mix(in oklab, var(--accent) 80%, var(--text)); } .a-l { fill: var(--surface); }
+.a-s { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; } .a-t { fill: none; stroke: color-mix(in oklab, var(--accent-2) 50%, var(--text)); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.a-o { fill: color-mix(in oklab, var(--text) 9%, transparent); }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); justify-content: space-between; align-items: end; } .top > div { flex: 1 1 320px; }
+.lots { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: 88px minmax(0, 1fr) 170px 128px 156px; gap: var(--sp-5); align-items: center; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.nm { font-weight: 600; } .nm span { color: var(--text-muted); font-weight: 400; }
+.bid b { font-size: var(--fs-20); line-height: var(--lh-20); }
+.clk { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; } .clk.is-soon { color: var(--bad); }
+.tb { display: grid; gap: 6px; } .tb progress { width: 100%; }
+.row .ui-btn { width: 100%; }
+.is-closed .clk { font-size: var(--fs-16); }
+.again { animation: pop 1.6s var(--ease-out); border-radius: var(--r-md); } @keyframes pop { 0%, 40% { background: var(--wash-accent); } }
+@media (max-width: 860px) { .row { grid-template-columns: 76px minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-3); } .row .art { width: 76px; } .pc { grid-row: span 2; align-self: start; } .nmw { grid-column: 2 / -1; } .bid { grid-column: 2; } .tb { text-align: right; } .tb progress { display: none; } .act { grid-column: 1 / -1; } .clk { font-size: var(--fs-20); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><div><h1 id="h"></h1><p class="sub" id="lead"></p></div>
+    <span class="ui-segment" role="group" aria-label="Show" id="show"><button aria-pressed="true" data-value="all">All lots</button><button aria-pressed="false" data-value="mine">Lots I bid on</button></span></header>
+  <ol class="lots" id="lots"></ol>
+  <section id="donew" hidden><h2 class="ui-heading">Closed</h2><ol class="lots" id="done"></ol></section>
+  <div class="ui-empty" id="none" hidden><h3>You have not bid yet</h3><p>Bid on a lot and it stays here until it closes.</p></div>
+</main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const usd = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+const step = (p) => (p < 200 ? 10 : p < 500 ? 20 : p < 1000 ? 50 : p < 3000 ? 100 : 200);
+const next = (p) => p + step(p), FEE = 1.2;
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.max(0, s % 60)).padStart(2, '0')}`;
+const ART = {
+  sideboard: '<path class="a-t" d="M34 80l-4 20M126 80l4 20"/><rect class="a-w" x="18" y="46" width="124" height="36" rx="2"/><path class="a-d" d="M18 46h124v4H18z"/><path class="a-s" d="M59 52v28M101 52v28M52 66h1M66 66h1M108 66h1"/><path class="a-f" d="M34 46c-3-10 2-12 2-20h6c0 8 5 10 2 20z"/>',
+  lamp: '<path class="a-s" d="M80 100V38"/><path class="a-w" d="M62 40l8-22h20l8 22z"/><path class="a-d" d="M64 98h32v4H64z"/>',
+  lounge: '<path class="a-t" d="M70 74l-8 26M70 74l22 26M66 74h12"/><path class="a-d" d="M30 26c4-3 9-2 11 2l16 34 38 4c5 1 6 9 0 9H54c-4 0-7-2-9-6L28 34c-2-3-1-6 2-8z"/><path class="a-k" d="M38 28c3-2 6 0 7 3l15 26 34 5c4 1 4 5 0 5H58c-3 0-5-2-7-5L37 35c-2-3-1-6 1-7z"/><path class="a-t" d="M118 82v18M108 100h20"/><rect class="a-k" x="102" y="72" width="34" height="9" rx="4"/>',
+  chairs: '<path class="a-t" d="M36 24v76M36 66h34v34M96 24v76M96 66h34v34"/><path class="a-w" d="M34 24h7l3 22h-9zM94 24h7l3 22h-9z"/><rect class="a-f" x="35" y="60" width="38" height="7" rx="3"/><rect class="a-f" x="95" y="60" width="38" height="7" rx="3"/>',
+  table: '<ellipse class="a-l" cx="80" cy="50" rx="56" ry="9"/><path class="a-s" d="M24 50c0 5 25 9 56 9s56-4 56-9-25-9-56-9-56 4-56 9z"/><path class="a-l" d="M74 59h12c0 22 4 32 22 39H52c18-7 22-17 22-39z"/><path class="a-s" d="M74 59c0 22-4 32-22 39h56c-18-7-22-17-22-39"/>',
+  pendant: '<path class="a-s" d="M80 0v34"/><path class="a-f" d="M44 78c0-26 16-42 36-42s36 16 36 42z"/><path class="a-g" d="M72 30h16v8H72z"/><ellipse class="a-l" cx="80" cy="78" rx="36" ry="5"/>',
+  desk: '<path class="a-t" d="M32 58l-6 42M128 58l6 42"/><rect class="a-w" x="18" y="40" width="124" height="18" rx="2"/><path class="a-d" d="M18 40h124v4H18z"/><path class="a-s" d="M80 45v12M48 51h6M106 51h6"/><rect class="a-g" x="96" y="26" width="26" height="14" rx="1"/>',
+  rug: '<path class="a-f" d="M38 30h84l22 66H16z"/><path class="a-l" d="M52 42h56l12 42H40z"/><path class="a-g" d="M80 46l14 17-14 17-14-17z"/><path class="a-s" d="M18 98v4M30 98v4M42 98v4M54 98v4M66 98v4M80 98v4M94 98v4M106 98v4M118 98v4M130 98v4M142 98v4"/>',
+  clock: '<circle class="a-d" cx="80" cy="58" r="40"/><circle class="a-l" cx="80" cy="58" r="33"/><path class="a-s" d="M80 58V36M80 58l16 10M80 28v3M80 85v3M50 58h3M107 58h3"/>',
+  vase: '<path class="a-g" d="M72 20h16c0 14 20 24 20 50 0 18-10 30-28 30S52 88 52 70c0-26 20-36 20-50z"/><path class="a-l" d="M53 62c16 6 38 6 54 0l1 8c-16 7-40 7-56 0z"/><path class="a-k" d="M70 18h20v4H70z"/>',
+  bookcase: '<rect class="a-d" x="40" y="12" width="80" height="90"/><path class="a-w" d="M45 17h70v22H45zM45 44h70v24H45zM45 73h70v24H45z"/><path class="a-g" d="M50 20h5v19h-5zM64 22h6v17h-6zM52 50h6v18h-6zM92 80h14v17H92z"/><path class="a-l" d="M57 18h5v21h-5zM60 48h5v20h-5zM84 50h20v18H84z"/><path class="a-k" d="M72 24h4v15h-4zM50 78h6v19h-6z"/>',
+  sofa: '<path class="a-t" d="M32 88l-3 12M128 88l3 12"/><rect class="a-g" x="22" y="38" width="116" height="40" rx="8"/><rect class="a-f" x="30" y="62" width="50" height="16" rx="4"/><rect class="a-f" x="80" y="62" width="50" height="16" rx="4"/><path class="a-g" d="M14 54c0-6 14-6 14 0v24h104V54c0-6 14-6 14 0v34H14z"/>',
+};
+const pic = (k, label) => `<svg class="art" viewBox="0 0 160 120" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><ellipse class="a-o" cx="80" cy="103" rx="66" ry="4"/>${ART[k]}</svg>`;
+const LOTS = [
+  { n: 1, k: 'sideboard', name: 'Teak sideboard, Denmark, 1962', type: 'Storage', lo: 1200, hi: 1800, bid: 1100, bids: 9 },
+  { n: 2, k: 'lamp', name: 'Brass floor lamp', type: 'Lighting', lo: 180, hi: 260, bid: 200, bids: 6 },
+  { n: 3, k: 'lounge', name: 'Leather lounge chair and footstool', type: 'Seating', lo: 2400, hi: 3200, bid: 2600, bids: 14 },
+  { n: 4, k: 'chairs', name: 'Six oak dining chairs', type: 'Seating', lo: 600, hi: 900, bid: 550, bids: 5 },
+  { n: 5, k: 'table', name: 'Round pedestal table, white, 120 cm', type: 'Tables', lo: 500, hi: 700, bid: 460, bids: 4 },
+  { n: 6, k: 'pendant', name: 'Blue glass pendant lamp', type: 'Lighting', lo: 150, hi: 220, bid: 130, bids: 3 },
+  { n: 7, k: 'desk', name: 'Writing desk with two drawers', type: 'Tables', lo: 800, hi: 1100, bid: 850, bids: 8 },
+  { n: 8, k: 'rug', name: 'Wool rug, 200 by 300 cm', type: 'Rugs and objects', lo: 400, hi: 600, bid: 0, bids: 0 },
+  { n: 9, k: 'clock', name: 'Station wall clock, working', type: 'Rugs and objects', lo: 120, hi: 180, bid: 170, bids: 11 },
+  { n: 10, k: 'vase', name: 'Tall stoneware vase, signed under the foot by a maker nobody could name', type: 'Rugs and objects', lo: 90, hi: 140, bid: 80, bids: 2 },
+  { n: 11, k: 'bookcase', name: 'Bookcase with adjustable shelves', type: 'Storage', lo: 700, hi: 950, bid: 650, bids: 7 },
+  { n: 12, k: 'sofa', name: 'Two-seat sofa, new cover', type: 'Seating', lo: 1000, hi: 1400, bid: 900, bids: 6 },
+];
+const est = (l) => `${usd(l.lo)} to ${usd(l.hi).slice(1)}`;
+let lots, show = 'all', ask, askT;
+const say = (l) => (l.shut ? (l.lead === 'You' ? '<span class="is-good">You won</span>' : l.me ? 'Sold to somebody else' : 'Sold') : l.lead === 'You' ? '<span class="is-good">You lead</span>' : l.me ? '<span class="is-bad">Outbid</span>' : `${l.bids} bids`);
+const line = (l) => `<li class="row ${l.shut ? 'is-closed' : ''}" data-n="${l.n}"><div class="pc">${pic(l.k)}</div><div class="nmw"><p class="nm"><span>${l.n}</span>&ensp;${ui.escape(l.name)}</p><p class="sub ui-small">Estimate ${est(l)}</p></div><div class="bid"><b class="ui-num"></b><p class="ui-small st"></p></div><div class="tb"><span class="clk ui-num"></span>${l.shut ? '' : '<progress class="ui-progress" max="60" aria-hidden="true"></progress>'}</div><div class="act">${l.shut ? '' : '<button class="ui-btn ui-num"></button>'}</div></li>`;
+const mine = (l) => show === 'all' || l.me;
+function layout() { const o = lots.filter((l) => !l.shut && mine(l)), c = lots.filter((l) => l.shut && mine(l)).reverse().sort((a, b) => !!b.me - !!a.me); el('lots').innerHTML = o.map(line).join(''); el('done').innerHTML = c.map(line).join(''); el('donew').hidden = !c.length; el('none').hidden = !!(o.length || c.length); lots.forEach(fill); head(); }
+function fill(l) { const r = $(`.row[data-n="${l.n}"]`); if (!r) return; const set = (s, v, h) => { const e = $(s, r); if (e && e[h ? 'innerHTML' : 'textContent'] !== v) e[h ? 'innerHTML' : 'textContent'] = v; };
+  set('.bid b', usd(l.bid)); set('.st', say(l), true); set('.clk', l.shut ? 'Closed' : clock(l.left)); $('.clk', r).classList.toggle('is-soon', !l.shut && l.left <= 20); const p = $('progress', r); if (p) { p.value = Math.min(60, l.left); p.style.visibility = l.left > 60 ? 'hidden' : ''; }
+  const b = $('.act button', r); if (b) { const t = l.shut ? 'Closed' : ask === l.n ? `Confirm ${usd(next(l.bid))}` : l.lead === 'You' ? 'You lead' : `Bid ${usd(next(l.bid))}`; if (b.textContent !== t) b.textContent = t; b.className = `ui-btn ui-num ${ask === l.n || l.me && l.lead !== 'You' && !l.shut ? 'ui-btn--primary' : l.shut || l.lead === 'You' ? 'ui-btn--soft' : ''}`; l.shut || l.lead === 'You' ? b.setAttribute('aria-disabled', 'true') : b.removeAttribute('aria-disabled'); } }
+function head() { const o = lots.filter((l) => l.me && !l.shut), out = o.filter((l) => l.lead !== 'You'), w = lots.filter((l) => l.shut && l.lead === 'You'), all = lots.every((l) => l.shut);
+  const t = all ? `The sale is over. You won ${w.length || 'no'} ${w.length === 1 ? 'lot' : 'lots'}` : out.length ? `You are outbid on ${out.length === 1 ? 'lot ' + out[0].n : out.length + ' lots'}` : o.length ? `You lead on ${o.length === 1 ? 'lot ' + o[0].n : o.length + ' lots'}` : 'Design and furniture, closing now'; if (el('h').textContent !== t) el('h').textContent = t;
+  const s = all ? (w.length ? `To pay: ${usd(w.reduce((a, l) => a + l.bid, 0) * FEE)} with the 20% fee.` : 'The next sale is on Wednesday 13 January.') : 'Lots close one after another. A bid in the last minute gives that lot a full minute again.'; if (el('lead').textContent !== s) el('lead').textContent = s; }
+function place(l, who) { l.bid = next(l.bid); l.bids++; l.lead = who; if (who === 'You') l.me = true; if (l.left < 60) { l.left = 60; const r = $(`.row[data-n="${l.n}"] .tb`); if (r) { r.classList.remove('again'); void r.offsetWidth; r.classList.add('again'); } } if (ask === l.n) ask = 0; fill(l); head(); if (l.me && who !== 'You') ui.say(`Outbid on lot ${l.n}`); }
+el('lots').onclick = (e) => { const b = e.target.closest('.act button'); if (!b || b.getAttribute('aria-disabled')) return; const l = lots.find((x) => x.n === +b.closest('.row').dataset.n); clearTimeout(askT);
+  if (ask === l.n) { ask = 0; place(l, 'You'); ui.say(`You lead on lot ${l.n}`); return; } const old = ask; ask = l.n; if (old) fill(lots.find((x) => x.n === old)); fill(l); ui.settle(b, 300); askT = setTimeout(() => { ask = 0; fill(l); }, 5000); };
+el('show').addEventListener('ui:change', (e) => { show = e.detail.value; layout(); });
+setInterval(() => { if (hf.paused) return; let moved = false; lots.forEach((l) => { if (l.shut) return; l.left--; if (l.left <= 0) { l.shut = true; l.gone = Date.now(); fill(l); head(); if (l.me) ui.say(l.lead === 'You' ? `You won lot ${l.n}` : `Lot ${l.n} went to somebody else`); return; }
+    if (l.lead !== 'You' && !l.me && ask !== l.n && l.left % 37 === 0 && l.bid < l.hi * .8) place(l, 'x'); else if (l.me && l.lead === 'You' && l.left === 48 && l.bid < l.hi * .9) place(l, 'x'); else fill(l); });
+  const busy = el('lots').matches(':hover, :focus-within'); if (!busy && lots.some((l) => l.shut && $(`#lots [data-n="${l.n}"]`) && Date.now() - l.gone > 3000)) layout(); }, 1000);
+document.addEventListener('ui:state', () => { const s = ui.state; ask = 0; show = 'all'; $$('#show button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'all'));
+  lots = LOTS.map((l, i) => ({ ...l, bid: l.bid || 400, bids: l.bids || 1, left: 24 + i * 60, lead: 'x' })); const at = (n, o) => Object.assign(lots.find((l) => l.n === n), o);
+  if (s !== 'default') at(3, { me: true, lead: 'You', bid: 2800, left: 150 });
+  if (s === 'outbid') at(3, { lead: 'x', bid: 2900, left: 60 }); if (s === 'clock-started-again') { at(1, { me: true, lead: 'You', bid: 1200, left: 60 }); }
+  if (s === 'all-closed') { lots.forEach((l) => { l.shut = true; l.gone = 0; }); at(1, { me: true, lead: 'x', bid: 1600 }); }
+  layout(); if (s === 'clock-started-again') $('.row[data-n="1"] .tb').classList.add('again'); });
+</script>
+</body>
+</html>

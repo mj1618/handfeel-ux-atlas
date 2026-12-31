@@ -83,3 +83,4 @@ Only the list. A result opens its conversation full width with a back button tha
 - [Search and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes.md): Let someone type a few words and get to the right thing.
 - [Filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/table-filters.md): Narrow a long list, and always see which filters are on.
 - Alternative to [Channel directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools/channel-directory.md): A searchable list of rooms with purpose, people and activity, and a Join button in the row.
+- Alternative to [Hidden chats, found by secret code](https://mj1618.github.io/handfeel-ux-atlas/index/types/private-messaging/hidden-until-searched.md) in Private messages, calls and addresses: No folder in the list. Type your secret code in the search field and the chats appear.

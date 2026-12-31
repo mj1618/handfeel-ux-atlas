@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home inventory by room</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.art { display: block; background: var(--surface-2); border-radius: var(--r-md); } .art .a { fill: color-mix(in oklab, var(--c1) 65%, var(--surface)); } .art .b { fill: color-mix(in oklab, var(--c1) 32%, var(--surface)); } .art .d { fill: color-mix(in oklab, var(--text) 72%, var(--surface)); } .art .w { fill: var(--surface); stroke: var(--text-muted); stroke-width: 1.5; } .art .l { fill: none; stroke: color-mix(in oklab, var(--text) 72%, var(--surface)); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 24px 32px 96px; }
+.top { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; } .top > div { flex: 1 1 300px; } .top h1 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-medium); color: var(--text-muted); } .top b { display: block; font-size: var(--fs-32); line-height: 1.2; } 
+.cols { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
+.rooms { position: sticky; top: 16px; align-self: start; } .rooms .ui-nav__item { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .rooms .ui-nav__item:hover { background: var(--wash-1); } .rooms .ui-nav__item[aria-current] { background: var(--wash-2); font-weight: var(--fw-strong); } .rooms .ui-nav__item span:last-child { margin-left: auto; color: var(--text-muted); font-size: var(--fs-13); }
+.head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; } .head h2 { margin: 0; font-size: var(--fs-20); } .head .ui-control { width: 240px; }
+.sub { margin: 20px 0 8px; font-size: var(--fs-14); display: flex; justify-content: space-between; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px 16px; list-style: none; margin: 0; padding: 0; }
+.thing { position: relative; display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; border-radius: var(--r-md); } .thing:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; } .thing .art { width: 100%; aspect-ratio: 3/2; } .thing:hover .art { box-shadow: 0 0 0 1px var(--line-field); }
+.thing .n { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-weight: var(--fw-medium); } .thing .n > span:first-child { overflow-wrap: anywhere; min-width: 0; } .thing small { color: var(--text-muted); font-size: var(--fs-13); }
+.thing .ui-check { position: absolute; left: 10px; top: 10px; pointer-events: none; } .thing[aria-checked=true] .art { box-shadow: 0 0 0 2px var(--accent); }
+.foot { position: fixed; inset: auto 0 0; z-index: 5; display: flex; justify-content: center; background: var(--surface); border-top: 1px solid var(--line); } .foot > div { flex: 1; max-width: 1160px; padding: 12px 32px; display: flex; gap: 12px; align-items: center; } .foot p { flex: 1; margin: 0; }
+.big .art { width: 100%; aspect-ratio: 2/1; margin-bottom: 16px; } .ui-paper { overflow-x: auto; } .paper-t { width: 100%; border-collapse: collapse; } .paper-t td, .paper-t th { text-align: left; padding: 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; } .paper-t .r { text-align: right; padding-left: 12px; }
+@media (max-width: 719px) { .wrap { padding: 16px 16px 96px; } .cols { grid-template-columns: minmax(0, 1fr); gap: 16px; } .top .ui-btn { flex: 1; } .rooms { position: static; min-width: 0; margin-inline: -16px; overflow-x: auto; scrollbar-width: none; } .rooms .ui-nav { display: flex; gap: 4px; padding: 0 16px; width: max-content; } .rooms .ui-nav__item { width: auto; white-space: nowrap; } .rooms .ui-nav__item span:last-child { display: none; } .grid { grid-template-columns: 1fr 1fr; gap: 16px 12px; } .thing .n { flex-direction: column; gap: 0; } .head .ui-control { width: 100%; } .foot > div { padding: 12px 16px; flex-wrap: wrap; } .foot p { flex-basis: 100%; } .foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1>What we paid for our things</h1><b class="ui-num" id="sum"></b><span class="ui-muted" id="cnt"></span></div><button class="ui-btn" id="claim">List for the insurer</button><button class="ui-btn ui-btn--primary" data-ui-dialog="add"><i data-ui-icon="plus"></i>Add a thing</button></header>
+  <div class="cols" id="cols"><nav class="rooms" aria-label="Rooms"><ul class="ui-nav" id="rooms"></ul></nav>
+    <section><div class="head"><h2 id="room"></h2><div class="ui-control ui-control--sm"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a thing in any room" placeholder="Find a thing"></div></div><div id="list"></div></section></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="box"></i><h3>Start with one room</h3><p>Stand in the living room and add the five things that cost the most.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="add">Add a thing</button></div></div>
+</main>
+<div class="foot" id="foot" data-ui-foot hidden><div><p aria-live="polite" id="fsum"></p><button class="ui-btn" id="stop">Cancel</button><button class="ui-btn ui-btn--primary" id="make">Make the list</button></div></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="one"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="onet"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body big"><div id="onea"></div><dl class="ui-dl ui-dl--rows" id="oned"></dl><div class="ui-field" style="margin-top:16px"><label class="ui-label" for="mv">Room</label><span class="ui-select"><select id="mv"></select></span></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" id="rm">No longer ours</button></div></dialog>
+<dialog class="ui-dialog" id="add"><form id="addf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a thing</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="an">What is it?</label><input class="ui-input" id="an" autofocus autocomplete="off" placeholder="Bookshelf" aria-describedby="ane"><p class="ui-error" id="ane" hidden><i data-ui-icon="alert sm"></i><span>Give it a name, such as Bookshelf</span></p></div><div class="ui-field is-half is-keep"><label class="ui-label" for="ap">Paid <span class="ui-label__hint">Optional</span></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="ap" inputmode="decimal"></div></div><div class="ui-field is-half is-keep"><label class="ui-label" for="ar">Room</label><span class="ui-select"><select id="ar"></select></span></div><div class="ui-field"><label class="ui-drop ui-drop--sm" id="ad"><i data-ui-icon="image"></i><b id="adt">Photo and receipt</b><input type="file" multiple aria-label="Choose photo and receipt"></label></div></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="submit" value="next">Add, then another</button><button class="ui-btn ui-btn--primary" type="submit" value="done">Add</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="paper"><div class="ui-dialog__head"><h2 class="ui-dialog__title">List for the insurer</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><article class="ui-paper" id="pp"></article></div><div class="ui-dialog__foot"><button class="ui-btn" onclick="print()"><i data-ui-icon="printer"></i>Print</button><button class="ui-btn ui-btn--primary" id="dl"><i data-ui-icon="download"></i>Download PDF</button></div></dialog>
+<script>
+// Pictures drawn for the demo
+const ART = {
+  sofa: '<rect class="a" x="22" y="26" width="76" height="26" rx="8"/><rect class="b" x="14" y="38" width="92" height="22" rx="7"/><path class="l" d="M60 40v18M24 60v7M96 60v7"/>',
+  tv: '<rect class="d" x="20" y="16" width="80" height="46" rx="3"/><rect class="b" x="24" y="20" width="72" height="38"/><path class="l" d="M44 70h32M60 62v8"/>',
+  laptop: '<rect class="d" x="32" y="20" width="56" height="37" rx="3"/><rect class="b" x="36" y="24" width="48" height="29"/><path class="a" d="M22 59h76l-5 8H27z"/>',
+  washer: '<rect class="w" x="36" y="10" width="48" height="62" rx="4"/><circle class="d" cx="60" cy="46" r="17"/><circle class="b" cx="60" cy="46" r="12"/><path class="l" d="M42 20h14M74 20h3"/>',
+  fridge: '<rect class="w" x="40" y="6" width="40" height="68" rx="4"/><path class="l" d="M40 30h40M46 14v9M46 37v14"/>',
+  bike: '<g class="l"><circle cx="34" cy="50" r="16"/><circle cx="86" cy="50" r="16"/><path d="M34 50l16-24h24l12 24M50 26l12 24 12-24M34 50h28M44 22h12M72 20h10"/></g>',
+  machine: '<path class="d" d="M38 14h44v16H54v28h28v10H38z"/><path class="b" d="M58 42h18v14H58z"/><path class="l" d="M66 30v6"/>',
+  drill: '<path class="a" d="M28 24h44v18H50l-4 26H32l4-26h-8z"/><path class="l" d="M72 33h22"/><rect class="d" x="28" y="62" width="22" height="8" rx="2"/>',
+  bed: '<rect class="a" x="16" y="18" width="8" height="50" rx="2"/><rect class="b" x="24" y="42" width="78" height="16" rx="3"/><rect class="w" x="28" y="32" width="24" height="11" rx="4"/><path class="l" d="M98 58v10"/>',
+  ring: '<circle cx="60" cy="48" r="18" fill="none" stroke="var(--c4)" stroke-width="5"/><path class="b" d="M50 22l5-8h10l5 8-10 10z"/>',
+  camera: '<path class="d" d="M26 26h18l6-8h20l6 8h18v40H26z"/><circle class="w" cx="60" cy="45" r="14"/><circle class="b" cx="60" cy="45" r="9"/>',
+  vacuum: '<path class="l" d="M40 14l14 46M34 12h10"/><rect class="a" x="46" y="28" width="12" height="26" rx="5" transform="rotate(-17 52 41)"/><path class="d" d="M42 60h34v8H42z"/>',
+};
+const art = k => `<svg class="art" viewBox="0 0 120 80" aria-hidden="true">${ART[k]}</svg>`;
+
+const $ = id => document.getElementById(id), esc = ui.escape, money = n => ui.money(n).replace('.00', '');
+const ROOMS = ['Living room', 'Kitchen', 'Laundry', 'Bedroom', 'Study', 'Garage'];
+const DATA = [ // name, room, picture, paid, bought, shop, serial, receipt
+  ['Three-seat sofa', 0, 'sofa', 2450, 'March 2023', 'Fernhill Furniture', '', 1], ['Television, 55 inch', 0, 'tv', 1290, 'November 2024', 'Volt & Co', 'TV55-80417', 1], ['Camera with two lenses', 0, 'camera', 1840, 'June 2022', 'Lens Lane', 'C7-229104', 1],
+  ['Fridge', 1, 'fridge', 1680, 'January 2025', 'Volt & Co', 'FR-55120', 1], ['Coffee machine', 1, 'machine', 890, 'August 2025', 'Volt & Co', 'CM-10932', 1],
+  ['Washing machine', 2, 'washer', 1120, 'February 2024', 'Volt & Co', 'WM-73301', 1], ['Cordless vacuum cleaner', 2, 'vacuum', 640, 'May 2025', 'Volt & Co', 'VC-4410', 0],
+  ['Double bed', 3, 'bed', 1950, 'October 2021', 'Fernhill Furniture', '', 1], ['Engagement ring', 3, 'ring', 4200, 'April 2016', 'Adler Jewellers', '', 0],
+  ['Laptop', 4, 'laptop', 2199, 'July 2025', 'Volt & Co', 'LP-903318', 1],
+  ['City bicycle', 5, 'bike', 1150, 'September 2023', 'Spoke Works', 'SW-20871', 1], ['Drill with two batteries', 5, 'drill', 260, 'March 2020', 'Hammer Barn', '', 0],
+];
+let things, room, cur, picking, picked;
+const sum = l => l.reduce((a, t) => a + (t.paid || 0), 0), many = n => `${n} ${n === 1 ? 'thing' : 'things'}`;
+function card(t) { return `<li><button class="thing" data-i="${t.i}" ${picking ? `role="checkbox" aria-checked="${picked.has(t.i)}"` : ''}>${picking ? `<input class="ui-check" type="checkbox" tabindex="-1" aria-hidden="true" ${picked.has(t.i) ? 'checked' : ''}>` : ''}${t.art ? art(t.art) : `<svg class="art" viewBox="0 0 120 80" aria-hidden="true"><text x="60" y="46" text-anchor="middle" font-size="12" fill="var(--text-muted)">No photo yet</text></svg>`}<span class="n"><span>${esc(t.name)}</span><span class="ui-num">${t.paid ? money(t.paid) : 'No price'}</span></span><small>${t.rec ? t.when : `${t.when}, no receipt`}</small></button></li>`; }
+function draw() {
+  $('sum').textContent = money(sum(things)); const used = ROOMS.filter((_, i) => things.some(t => t.room === i)).length; $('cnt').textContent = `${many(things.length)} in ${used} ${used === 1 ? 'room' : 'rooms'}`;
+  $('rooms').innerHTML = [['All rooms', -1], ...ROOMS.map((r, i) => [r, i])].map(([r, i]) => { const l = i < 0 ? things : things.filter(t => t.room === i); return `<li><button class="ui-nav__item" data-r="${i}" ${i === room ? 'aria-current="page"' : ''}><span>${r}</span><span class="ui-num">${money(sum(l))}</span></button></li>`; }).join('');
+  items(); $('cols').hidden = !things.length; $('none').hidden = !!things.length; $('claim').hidden = !things.length || picking; document.querySelector('.top .ui-btn--primary').hidden = picking || !things.length;
+}
+function items() { const q = $('q').value.trim(), l = things.filter(t => q ? ui.matches(`${t.name} ${t.shop} ${t.serial}`, q) : room < 0 || t.room === room);
+  $('room').textContent = q ? `${many(l.length)} found` : room < 0 ? 'All rooms' : ROOMS[room];
+  $('list').innerHTML = !l.length ? `<p class="ui-muted">${q ? `Nothing called “${esc(q)}”.` : 'Nothing in this room yet.'}</p>` : room < 0 || q ? ROOMS.map((r, i) => { const x = l.filter(t => t.room === i); return x.length ? `<h3 class="sub"><span>${r}</span></h3><ul class="grid">${x.map(card).join('')}</ul>` : ''; }).join('') : `<ul class="grid">${l.map(card).join('')}</ul>`; foot(); }
+function foot() { $('foot').hidden = !picking; if (!picking) return; const l = things.filter(t => picked.has(t.i)); $('fsum').innerHTML = l.length ? `<b>${many(l.length)}, ${money(sum(l))}</b>` : 'Tick what was damaged or stolen'; $('make').disabled = !l.length; }
+$('rooms').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; room = +b.dataset.r; $('q').value = ''; const x = $('rooms').parentNode.scrollLeft; draw(); $('rooms').parentNode.scrollLeft = x; $('rooms').querySelector(`[data-r="${room}"]`).focus(); });
+$('q').addEventListener('input', items);
+$('list').addEventListener('click', e => { const b = e.target.closest('.thing'); if (!b) return; const t = things.find(x => x.i === +b.dataset.i);
+  if (picking) { picked.has(t.i) ? picked.delete(t.i) : picked.add(t.i); const on = picked.has(t.i); b.setAttribute('aria-checked', on); b.querySelector('input').checked = on; return foot(); }
+  cur = t; $('onet').textContent = t.name; $('onea').innerHTML = t.art ? art(t.art) : ''; $('oned').innerHTML = [['Paid', t.paid ? money(t.paid) : 'Not known'], ['Bought', `${t.when}${t.shop ? `, ${esc(t.shop)}` : ''}`], t.serial && ['Serial number', t.serial, `<button class="ui-btn ui-btn--sm" data-ui-copy="${t.serial}">Copy</button>`], ['Receipt', t.rec ? 'Receipt.pdf' : 'None yet', t.rec ? '' : '<button class="ui-btn ui-btn--sm" id="addrec">Add</button>']].filter(Boolean).map(([a, v, x]) => `<div><dt>${a}</dt><dd>${v}</dd>${x || ''}</div>`).join(''); $('mv').value = t.room; ui.open('one', b); });
+$('oned').addEventListener('click', e => { if (!e.target.closest('#addrec')) return; cur.rec = 1; const d = e.target.closest('div'); d.querySelector('dd').textContent = 'Receipt.pdf'; e.target.remove(); items(); ui.say('Receipt added'); $('mv').focus(); });
+$('mv').addEventListener('change', e => { cur.room = +e.target.value; draw(); ui.say(`Moved to ${ROOMS[cur.room]}`); });
+$('rm').addEventListener('click', () => { const old = things; things = things.filter(t => t !== cur); ui.close('one'); draw(); ui.toast(`${cur.name} removed`, { action: 'Undo', onAction() { things = old; draw(); } }); });
+$('add').addEventListener('ui:open', () => { $('ar').value = room < 0 ? $('ar').value : room; });
+$('ad').addEventListener('ui:files', e => { $('adt').textContent = e.detail.files.length === 1 ? e.detail.files[0].name : `${e.detail.files.length} files`; });
+$('addf').addEventListener('submit', e => { e.preventDefault(); const n = $('an').value.trim(), bad = !n; $('an').setAttribute('aria-invalid', bad); $('ane').hidden = !bad; if (bad) return $('an').focus();
+  things = things.concat({ i: Date.now(), name: n, room: +$('ar').value, paid: parseFloat($('ap').value.replace(/[^\d.]/g, '')) || 0, when: 'Added today', shop: '', serial: '', rec: $('adt').textContent !== 'Photo and receipt' }); room = +$('ar').value; draw(); $('an').value = ''; $('ap').value = ''; $('adt').textContent = 'Photo and receipt';
+  if (e.submitter?.value === 'next') $('an').focus(); else ui.close('add'); ui.toast(`${n} added to ${ROOMS[room]}`); });
+$('an').addEventListener('input', () => { $('an').removeAttribute('aria-invalid'); $('ane').hidden = true; });
+function pick(on) { picking = on; picked = new Set(); if (on) { room = -1; $('q').value = ''; } draw(); }
+$('claim').addEventListener('click', () => { pick(true); $('list').querySelector('.thing').focus(); }); $('stop').addEventListener('click', () => { pick(false); $('claim').focus(); });
+$('make').addEventListener('click', () => { const l = things.filter(t => picked.has(t.i)), no = l.filter(t => !t.rec).length; $('pp').innerHTML = `<h3 class="ui-title">Osei family, 28 December 2026</h3><table class="paper-t"><thead><tr><th>Thing</th><th>Bought</th><th class="r">Paid</th></tr></thead><tbody>${ROOMS.map((r, i) => l.filter(t => t.room === i).map((t, k) => `${k ? '' : `<tr><th colspan="3">${r}</th></tr>`}<tr><td>${esc(t.name)}${t.serial ? `<br><span class="ui-small">${t.serial}</span>` : ''}</td><td>${t.when}${t.rec ? '' : '<br><span class="ui-small">No receipt</span>'}</td><td class="r ui-num">${money(t.paid)}</td></tr>`).join('')).join('')}</tbody><tfoot><tr><th colspan="2">Total</th><th class="r ui-num">${money(sum(l))}</th></tr></tfoot></table><p class="ui-small">${l.filter(t => t.art).length} photos and ${l.length - no} ${l.length - no === 1 ? 'receipt' : 'receipts'} follow on the next pages.</p>`; ui.open('paper'); });
+$('dl').addEventListener('click', () => { ui.close('paper'); pick(false); ui.toast('Things for the insurer.pdf saved'); });
+document.addEventListener('ui:state', () => { const s = ui.state; room = -1; picking = false; picked = new Set(); $('q').value = '';
+  $('ar').innerHTML = $('mv').innerHTML = ROOMS.map((r, i) => `<option value="${i}">${r}</option>`).join('');
+  things = (s === 'empty' ? [] : DATA).map(([name, room, art, paid, when, shop, serial, rec], i) => ({ i, name, room, art, paid, when, shop, serial, rec }));
+  if (s === 'many') things = Array.from({ length: 15 }, (_, k) => things.map(t => ({ ...t, i: t.i + k * 100, name: k ? `${t.name}, ${['old', 'spare', 'from Grandma, with the original box and papers'][k % 3]}` : t.name }))).flat();
+  if (s === 'insurer-list') { pick(true); [5, 6].forEach(i => picked.add(i)); } draw(); });
+</script>
+</body>
+</html>

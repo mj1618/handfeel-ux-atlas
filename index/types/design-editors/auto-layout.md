@@ -82,3 +82,4 @@ The group on top, the panel below it. Bars have 44 px to press. The panel does e
 - [Spacing handles (smart selection)](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/spacing-handles.md): Drag the bar between two pictures and all gaps change. Drag a dot to swap places.
 - [Align and distribute](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/align-and-distribute.md): Choose several things and press Left, Middle or Bottom to line them up, or space them out.
 - [Page builders and publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders.md): Make a web page without code, and put it online.
+- Alternative to [Resize constraints](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-screen-design/resize-constraints.md) in App screen design tools: Say which edges a part holds on to, in a small picture or two menus, and pull the screen to test it.

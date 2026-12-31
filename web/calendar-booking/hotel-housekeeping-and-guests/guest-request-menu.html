@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest requests: press what you need, see when it comes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2, h3, dl, dd, ul, ol { margin: 0; } [hidden] { display: none !important; }
+body { background: var(--surface-2); }
+.wrap { max-width: 720px; margin: 0 auto; padding: 32px 16px 48px; display: grid; gap: 24px; } h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; } .rm { color: var(--text-muted); }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } .tile { display: grid; align-content: center; justify-items: center; gap: 10px; min-height: 124px; padding: 12px 8px; border: 1px solid var(--line-press); border-radius: 16px; background: var(--surface); color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: center; cursor: pointer; } .tile:hover { border-color: var(--text-muted); } .tile svg { width: 28px; height: 28px; color: var(--accent); }
+.mine h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: 8px; } .mine ul { list-style: none; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; } .mine li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 14px 16px; border-top: 1px solid var(--line); } .mine li:first-child { border-top: 0; } .mine b { font-weight: var(--fw-strong); } .mine small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .mine .late small { color: var(--warn); }
+.ask { display: grid; gap: 20px; } .ask .ui-segment { justify-self: start; max-width: 100%; } .ask .ui-stepper { justify-self: start; } .ask fieldset { border: 0; padding: 0; margin: 0; } .ask .price { color: var(--text-muted); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 32px; gap: 20px; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile { min-height: 100px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div><p class="rm">Larkfield Hotel, room 305</p><h1>What can we do for you?</h1></div><section class="mine" id="mine" aria-live="polite" hidden></section><div class="tiles" id="tiles"></div><p class="ui-small ui-muted">Rather talk? Press 9 on the room phone. In an emergency too.</p></main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="dlg" aria-labelledby="dt"><button class="ui-sheet__grip" type="button"></button><form id="f" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ask" id="ask"></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="send"></button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id), ready = f => document.readyState === 'complete' ? f() : addEventListener('load', () => setTimeout(f), { once: true });
+const svg = p => `<svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const T = { towels: ['Towels', svg('<path d="M5 3h10v14H5zM5 12h10M5 14.5h10"/>')], bed: ['Pillows and blankets', svg('<path d="M3 7c3-2 11-2 14 0 1 2 1 4 0 6-3 2-11 2-14 0-1-2-1-4 0-6z"/>')], taxi: ['Taxi', svg('<path d="M3 14v-3l2-4.5h10l2 4.5v3zM8 6.5V4h4v2.5M3.5 11h13M6 14v2M14 14v2"/>')], wake: ['Wake-up call', ui.icon('clock')], clean: ['Clean my room', ui.icon('sparkle')], broken: ['Something is broken', ui.icon('alert')], late: ['Leave later', ui.icon('logout')], other: ['Something else', ui.icon('chat')] };
+let L, kind;
+$('tiles').innerHTML = Object.entries(T).map(([k, t]) => `<button class="tile" data-k="${k}">${t[1]}<span>${t[0]}</span></button>`).join('');
+const seg = (id, label, o, on) => `<div class="ui-field"><span class="ui-label" id="${id}-l">${label}</span><span class="ui-segment" id="${id}" role="group" aria-labelledby="${id}-l">${o.map((x, i) => `<button type="button" data-value="${x}" aria-pressed="${i === (on || 0)}">${x}</button>`).join('')}</span></div>`;
+const step = (id, label, v, max) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="${id}" type="number" min="1" max="${max}" value="${v}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div>`;
+const time = (id, label, v) => `<div class="ui-field"><label class="ui-label" for="${id}">${label}</label><div class="ui-combo" data-ui-time="15"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="${id}" data-value="${v}"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>`;
+const text = (label, hint) => `<div class="ui-field"><label class="ui-label" for="tx">${label}</label><textarea class="ui-textarea" id="tx" placeholder="${hint}" aria-describedby="tx-e"></textarea><p class="ui-error" id="tx-e" hidden>${ui.icon('alert', 'sm')}<span>Tell us in a few words</span></p></div>`;
+const val = id => $(id).querySelector('[aria-pressed=true]').dataset.value, at = id => $(id).value;
+// form, words on the button, [what, when]
+const F = { towels: [() => step('n', 'Bath towels', 2, 8), 'Bring them', () => [`${at('n')} bath ${at('n') === '1' ? 'towel' : 'towels'}`, 'Here by 11:40 am']], bed: [() => seg('w', 'What would you like?', ['Pillow', 'Pillow, no feathers', 'Blanket']) + step('n', 'How many', 1, 4), 'Bring it', () => [`${at('n')} × ${val('w').toLowerCase()}`, 'Here by 11:40 am']],
+  taxi: [() => `<div class="ui-field"><label class="ui-label" for="to">Where to</label><input class="ui-input" id="to" value="Airport" autocomplete="off"></div>` + time('t', 'Pick up at', '3:00 pm') + step('n', 'People', 2, 8) + '<p class="price">To the airport about 45 minutes and $60. You pay the driver.</p>', 'Order taxi', () => [`Taxi at ${at('t')}${at('to') ? ', ' + at('to').toLowerCase() : ''}`, 'We confirm within 10 minutes']],
+  wake: [() => time('t', 'Call me tomorrow at', '6:30 am') + '<label class="ui-choice"><input class="ui-check" type="checkbox" id="twice" checked><span>Call again 10 minutes later</span></label>', 'Set wake-up call', () => [`Wake-up call, ${at('t')}`, $('twice').checked ? 'Tomorrow, and again 10 minutes later' : 'Tomorrow']],
+  clean: [() => seg('w', 'When?', ['Now', 'After 1 pm', 'After 3 pm']), 'Ask for cleaning', () => ['Clean the room', val('w') === 'Now' ? 'Here by noon' : `Today ${val('w').toLowerCase()}`]], broken: [() => text('What is broken?', 'The bathroom light flickers'), 'Report it', () => [at('tx').trim(), 'Somebody looks at it by noon']],
+  late: [() => seg('w', 'Leave tomorrow at', ['Noon', '2 pm', '4 pm']) + '<p class="price">Until noon is free. 2 pm costs $20, 4 pm costs $40.</p>', 'Ask reception', () => [`Leave at ${val('w').toLowerCase()}`, 'Reception answers within 15 minutes']], other: [() => text('What do you need?', 'A cot for our son tonight'), 'Send to reception', () => [at('tx').trim(), 'Reception answers within 15 minutes']] };
+function ask(k) { kind = k; $('dt').textContent = T[k][0]; $('ask').innerHTML = F[k][0](); ui.enhance?.($('ask')); $('send').textContent = F[k][1]; $('ask').querySelector('input, textarea')?.setAttribute('autofocus', ''); ui.open('dlg'); }
+$('tiles').onclick = e => { const b = e.target.closest('[data-k]'); if (b) ask(b.dataset.k); };
+$('ask').addEventListener('input', () => { if ($('tx-e')) { $('tx-e').hidden = true; $('tx').removeAttribute('aria-invalid'); } });
+$('f').onsubmit = e => { e.preventDefault(); if ($('tx') && !$('tx').value.trim()) { $('tx-e').hidden = false; $('tx').setAttribute('aria-invalid', 'true'); return $('tx').focus(); } const bad = $('ask').querySelector('[aria-invalid=true]'); if (bad) return bad.focus(); const r = F[kind][2](); L.unshift([r[0], r[1], 'new', kind]); ui.close('dlg'); draw(); scrollTo({ top: 0 }); ui.say(`${r[0]}. ${r[1]}`); };
+function draw() { $('mine').hidden = !L.length; $('mine').innerHTML = `<h2>${L.some(r => r[2] !== 'done') ? 'On the way' : 'Did everything come?'}</h2><ul>` + L.map((r, i) => `<li class="${r[2]}"><span><b>${ui.escape(r[0])}</b><small>${r[1]}</small></span>${r[2] === 'done' ? `<button class="ui-btn ui-btn--sm" data-no="${i}">Did not come</button>` : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-x="${i}">Cancel</button>`}</li>`).join('') + '</ul>'; }
+$('mine').onclick = e => { const x = e.target.closest('[data-x]'), no = e.target.closest('[data-no]'); if (x) { const i = +x.dataset.x, r = L.splice(i, 1)[0]; draw(); ui.toast(`Cancelled: ${r[0]}`, { action: 'Undo', onAction() { L.splice(i, 0, r); draw(); } }); } if (no) { const r = L[+no.dataset.no]; r[1] = 'Sorry. We bring it at once'; r[2] = 'late'; draw(); } };
+function show(s) { if ($('dlg').open) ui.close('dlg'); L = { 'on-the-way': [['2 bath towels', 'Linh is bringing them, here by 11:40 am', 'new'], ['Wake-up call, 6:30 am', 'Tomorrow, and again 10 minutes later', 'new']], 'taking-longer': [['2 bath towels', 'Sorry, later than we said: now by 11:55 am', 'late']], brought: [['2 bath towels', 'Brought at 11:36 am', 'done']] }[s] || []; draw(); if (['towels', 'taxi'].includes(s)) ready(() => ask(s)); if (s === 'wake-up-call') ready(() => ask('wake')); }
+document.addEventListener('ui:state', () => show(ui.state)); show(ui.state);
+</script>
+</body>
+</html>

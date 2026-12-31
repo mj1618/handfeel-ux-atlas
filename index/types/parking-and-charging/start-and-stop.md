@@ -78,3 +78,4 @@ The same, with the button as wide as the screen. It suits one hand on the way to
 - [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md): Record how long work took, correct it easily, and get it approved.
 - Alternative to [My number plates](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/my-number-plates.md): The cars of a household in a list; one is used for parking, and paying for the wrong one is caught.
 - Alternative to [Where I parked](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/where-i-parked.md): Keeps the spot with level, space and photo, and leads you back to the car on foot.
+- Alternative to [Ride screen with parking photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-keys/ride-and-park.md) in Unlocking with your phone: Time and cost while you ride, racks on the map, then lock, photo and receipt.

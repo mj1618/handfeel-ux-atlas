@@ -73,3 +73,4 @@ Tap anywhere on the track to jump. The bar stays at the bottom edge, with Start 
 
 - [Loading screen with tips](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/loading-tips.md): Names what is coming, shows a real bar, and gives one tip at a time to read.
 - [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
+- Alternative to [Instant retry](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/instant-retry.md) in Game scores and results: You fail, the score stays for a moment, and the same press starts again at once.

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group structure tree</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 1000px; margin: 0 auto; }
+.tt td:first-child { min-width: 0; }
+.nm { display: flex; align-items: center; gap: 6px; padding-left: calc((var(--d) - 1) * 26px); min-width: 0; }
+.nm .tg { flex: none; width: 28px; } .nm .sp { flex: none; width: 28px; }
+.nm button.nmb { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 28px; min-width: 0; } .nm button.nmb:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tt tr.co td { font-weight: 600; } .tt tr.leaf td { color: var(--text-muted); } .tt tr.top td { border-bottom-color: var(--line-press); } .tt tr.top td.is-num { font-size: 16px; }
+.tt .sh { white-space: nowrap; font-weight: 400; }
+.tt .bad td { color: var(--bad); }
+.fig { display: none; }
+.dl2 { margin: 0; }
+@media (max-width: 700px) {
+  .fig { display: block; } .tt .c:not(.on) { display: none; } .tt .sh { display: none; } .nm { padding-left: calc((var(--d) - 1) * 14px); } .nm .tg, .nm .sp { width: 32px; margin-left: -8px; } .nm button.nmb { min-height: 44px; } .tt td { padding-inline: 8px; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page wrap">
+  <header class="ui-pagehead">
+    <div class="ui-pagehead__title"><h1>Group structure</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="all"></button><button class="ui-btn" id="add">Add company</button></div>
+    <p class="ui-pagehead__lead">Year to 30 November 2026, in Australian dollars</p>
+  </header>
+  <div class="ui-field fig"><span class="ui-segment" role="group" aria-label="Figure" id="fig"><button aria-pressed="false" data-value="sales">Sales</button><button aria-pressed="true" data-value="profit">Profit</button><button aria-pressed="false" data-value="ours">Our part</button></span></div>
+  <div class="ui-tablewrap" id="tree"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="co"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="co-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack" id="co-b"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="co-s">Save</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const n0 = (n) => { const r = Math.round(n) || 0; return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('en-AU'); };
+/* Books at 30 November 2026, each in its own currency */
+const CO = {
+  mg: { name: 'Marlow Group', short: 'Group company', ini: 'MG', cur: 'AUD', share: 100, sales: 120000, cost: 0, run: 96000, bank: 84000, cust: 0, icr: 60000, stock: 0, equip: 0, shares: 380000, supp: 4200, icp: 0, loan: 0, cap: 450000, re: 45800 },
+  mo: { name: 'Marlow Office Supplies', short: 'Office Supplies', ini: 'MO', cur: 'AUD', share: 100, sales: 1842000, cost: 1106000, run: 548000, bank: 236000, cust: 318000, icr: 26100, stock: 412000, equip: 165000, shares: 112800, supp: 184600, icp: 58000, loan: 120000, cap: 300000, re: 419300 },
+  mp: { name: 'Marlow Print', short: 'Print', ini: 'MP', cur: 'AUD', share: 80, sales: 624000, cost: 287000, run: 251000, bank: 97000, cust: 104000, icr: 21400, stock: 58000, equip: 231000, shares: 0, supp: 61500, icp: 20000, loan: 90000, cap: 100000, re: 153900 },
+  mn: { name: 'Marlow New Zealand', short: 'New Zealand', ini: 'MN', cur: 'NZD', share: 100, sales: 510000, cost: 318000, run: 131000, bank: 88000, cust: 72000, icr: 0, stock: 96000, equip: 34000, shares: 0, supp: 38000, icp: 29000, loan: 0, cap: 120000, re: 42000 }
+};
+const IDS = ['mg', 'mo', 'mp', 'mn'];
+const START = () => ({ mg: { up: null, share: 100 }, mo: { up: 'mg', share: 100 }, mn: { up: 'mo', share: 100 }, mp: { up: 'mg', share: 80 } });
+/* what is removed where the two companies first meet */
+const PAIRS = [['mo', 'mn', 'Goods sold to New Zealand', 92000, 0], ['mo', 'mn', 'Internal profit still in stock', 0, 6000], ['mp', 'mo', 'Print work for Office Supplies', 144600, 0], ['mg', 'mo', 'Management fee', 80000, 0], ['mg', 'mp', 'Management fee', 40000, 0]];
+let S = START(), open = new Set(['mg', 'mo']), fig = 'profit', cur = null, extra = {}, only = false;
+const X = (id) => CO[id] || extra[id], kids = (id) => Object.keys(S).filter((k) => S[k].up === id), k = (id) => X(id).cur === 'NZD' ? .92 : 1;
+const own = (id) => { const c = X(id); return { sales: c.sales * k(id), profit: (c.sales - c.cost - c.run) * k(id) }; };
+const chain = (id) => id ? [id, ...chain(S[id].up)] : [], meet = (a, b) => S[a] && S[b] && chain(a).find((x) => chain(b).includes(x));
+const between = (id) => PAIRS.filter(([a, b]) => meet(a, b) === id);
+function all(id) { const t = own(id); let ours = t.profit; for (const c of kids(id)) { const s = all(c); t.sales += s.sales; t.profit += s.profit; ours += s.ours * S[c].share / 100; } for (const [, , , s, p] of between(id)) { t.sales -= s; t.profit -= p; ours -= p; } return { ...t, ours }; }
+const td = (v) => ['sales', 'profit', 'ours'].map((f) => `<td class="is-num c ${f === fig ? 'on' : ''}">${v[f] == null ? '' : n0(v[f])}</td>`).join('');
+function rows(id, d) {
+  const c = X(id), ch = kids(id), o = open.has(id), has = ch.length > 0, t = all(id); if (d > 1) t.ours *= S[id].share / 100;
+  let h = `<tr class="co ${d === 1 ? 'top' : ''}" role="row" aria-level="${d}" ${has ? `aria-expanded="${o}"` : ''}><td><div class="nm" style="--d:${d}">${has ? `<button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-btn--fold tg" data-tg="${id}" aria-expanded="${o}" aria-label="${o ? 'Close' : 'Open'} ${esc(c.name)}">${ui.icon(o ? 'chevron-down' : 'chevron-right', 'sm')}</button>` : '<span class="sp"></span>'}<button class="nmb" data-co="${id}">${esc(c.name)}${has && d > 1 ? `<span class="ui-muted" style="font-weight:400"> and ${ch.length === 1 ? esc(X(ch[0]).short) : ch.length + ' companies'}</span>` : ''}</button>${c.late ? '<span class="ui-badge ui-badge--warn">Books open</span>' : ''}</div></td><td class="sh">${d === 1 ? '' : S[id].share + '%'}</td>${td(t)}</tr>`;
+  if (has && o) {
+    h += `<tr class="leaf" role="row" aria-level="${d + 1}"><td><div class="nm" style="--d:${d + 1}"><span class="sp"></span><span>${esc(c.name)} alone</span></div></td><td class="sh"></td>${td({ ...own(id), ours: own(id).profit })}</tr>`;
+    h += ch.map((x) => rows(x, d + 1)).join('');
+    const b = between(id); if (b.length) { const s = b.reduce((n, x) => n - x[3], 0), p = b.reduce((n, x) => n - x[4], 0); h += `<tr class="leaf" role="row" aria-level="${d + 1}"><td><div class="nm" style="--d:${d + 1}"><span class="sp"></span><button class="nmb" data-bt="${id}">Between them, removed</button></div></td><td class="sh"></td>${td({ sales: s, profit: p, ours: p })}</tr>`; }
+  } return h;
+}
+function draw(sel) {
+  $('#tree').innerHTML = `<table class="ui-table tt" role="treegrid" aria-label="Group structure"><thead><tr><th>Company</th><th class="sh">Owned</th><th class="is-num c ${fig === 'sales' ? 'on' : ''}">Sales</th><th class="is-num c ${fig === 'profit' ? 'on' : ''}">Profit</th><th class="is-num c ${fig === 'ours' ? 'on' : ''}">Our part of profit</th></tr></thead><tbody>${rows('mg', 1)}</tbody></table>${only ? '<div class="ui-empty"><h3>Only one company so far</h3><p>Add the companies it owns, and their figures add up here.</p></div>' : ''}`;
+  const par = Object.keys(S).filter((x) => kids(x).length), every = par.every((x) => open.has(x)); $('#all').textContent = every ? 'Close all' : 'Open all'; $('#all').hidden = !par.length;
+  if (sel) $(sel)?.focus();
+}
+const back = () => ({ S: JSON.parse(JSON.stringify(S)), extra: { ...extra }, only });
+const undo = (b) => () => { ({ S, extra, only } = b); draw(); };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.tg) { open.has(d.tg) ? open.delete(d.tg) : open.add(d.tg); draw(`[data-tg="${d.tg}"]`); }
+  else if (b.id === 'all') { const par = Object.keys(S).filter((x) => kids(x).length); open = par.every((x) => open.has(x)) ? new Set() : new Set(par); draw(); }
+  else if (d.co) edit(d.co, b); else if (b.id === 'add') edit(null, b);
+  else if (d.bt) { cur = null; $('#co-t').textContent = 'Removed between them'; $('#co-s').hidden = true; $('#co-b').innerHTML = `<p class="ui-muted" style="margin:0">Counted in both companies, so taken out once where they meet: ${esc(X(d.bt).name)}.</p><dl class="ui-dl ui-dl--rows">${between(d.bt).map(([a, c, w, s, p]) => `<div><dt>${w}<br><span class="ui-small ui-muted">${esc(X(a).short)} and ${esc(X(c).short)}</span></dt><dd class="ui-num">${s ? 'Sales ' + n0(-s) : 'Profit ' + n0(-p)}</dd></div>`).join('')}</dl>`; ui.open('co', b); }
+});
+$('#fig').addEventListener('ui:change', (e) => { fig = e.detail.value; draw(); });
+function edit(id, by) {
+  cur = id; const c = id ? X(id) : null, top = id === 'mg', t = id && all(id), o = id && own(id); $('#co-s').hidden = top; $('#co-s').textContent = id ? 'Save' : 'Add company';
+  $('#co-t').textContent = id ? c.name : 'Add company';
+  const ups = Object.keys(S).filter((x) => !id || !chain(x).includes(id));
+  $('#co-b').innerHTML = `${id ? `<dl class="ui-dl ui-dl--rows dl2"><div><dt>Keeps its books in</dt><dd>${c.cur === 'NZD' ? 'New Zealand dollars, at 0.92' : 'Australian dollars'}</dd></div><div><dt>Profit alone</dt><dd class="ui-num">${n0(o.profit)}</dd></div>${kids(id).length ? `<div><dt>Profit with its companies</dt><dd class="ui-num">${n0(t.profit)}</dd></div>` : ''}</dl>` : `<div class="ui-field"><label class="ui-label" for="c-n">Company name</label><input class="ui-input" id="c-n" autofocus><p class="ui-error" id="c-ne" hidden>${ui.icon('alert', 'sm')}<span>Type the name of the company</span></p></div>`}
+   ${top ? '<p class="ui-muted">The top of the group. Everything else adds up to it.</p>' : `<div class="ui-field"><label class="ui-label" for="c-up">Owned by</label><span class="ui-select"><select id="c-up">${ups.map((x) => `<option value="${x}" ${id && S[id].up === x ? 'selected' : ''}>${esc(X(x).name)}</option>`).join('')}</select></span></div>
+   <div class="ui-field"><label class="ui-label" for="c-s">Share owned</label><div class="ui-control"><input class="ui-input ui-input--num" id="c-s" inputmode="decimal" value="${id ? S[id].share : 100}" aria-describedby="c-h c-e"><span class="ui-control__affix">%</span></div><p class="ui-help" id="c-h"></p><p class="ui-error" id="c-e" hidden>${ui.icon('alert', 'sm')}<span>A share is between 1 and 100</span></p></div>`}`;
+  if (!top) { const h = () => { const v = +$('#c-s').value; $('#c-h').textContent = v > 50 && v < 100 ? `All its sales are counted. ${100 - v}% of the profit belongs to others.` : v > 0 && v <= 50 ? 'At half or less, ask your accountant if its sales may be counted at all.' : 'All its sales and profit are counted.'; }; $('#c-s').oninput = h; h(); }
+  ui.open('co', by);
+}
+$('#co-s').onclick = () => {
+  const v = +$('#c-s').value.replace(',', '.'), nm = $('#c-n')?.value.trim(); if ($('#c-n')) { $('#c-ne').hidden = !!nm; if (!nm) return $('#c-n').focus(); }
+  $('#c-e').hidden = v >= 1 && v <= 100; if (!(v >= 1 && v <= 100)) return $('#c-s').focus();
+  const b = back(); let id = cur; if (!id) { id = 'x' + Date.now(); extra[id] = { name: nm, short: nm, cur: 'AUD', sales: 0, cost: 0, run: 0 }; only = false; }
+  S[id] = { up: $('#c-up').value, share: v }; open.add(S[id].up); ui.close('co'); draw(`[data-co="${id}"]`); ui.toast(cur ? `${X(id).name} saved` : `${nm} added`, { action: 'Undo', onAction: undo(b) });
+};
+$('#tree').addEventListener('keydown', (e) => { const b = e.target.closest('[data-tg], [data-co]'); if (!b || !['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return; const id = b.dataset.tg || b.dataset.co; e.preventDefault();
+  if (e.key === 'ArrowRight' && kids(id).length && !open.has(id)) { open.add(id); draw(`[data-co="${id}"]`); } else if (e.key === 'ArrowLeft' && open.has(id)) { open.delete(id); draw(`[data-co="${id}"]`); }
+  else if (/Up|Down/.test(e.key)) { const l = $$('.nmb'), i = l.indexOf($('.nmb', b.closest('tr'))); l[i + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); } });
+document.addEventListener('ui:state', () => { S = START(); open = new Set(['mg', 'mo']); CO.mn.late = ui.state === 'books-open'; only = false; if (ui.state === 'closed') open = new Set(['mg']); if (ui.state === 'one-company') { S = { mg: { up: null, share: 100 } }; only = true; } if (ui.state === 'share-changed') S.mp.share = 60; draw(); });
+</script>
+</body>
+</html>

@@ -86,3 +86,5 @@ One column: rules first, then Try a sale over the full width. “Up to” is lef
 - [Target list with pace mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/target-list.md): One bar per person, with a mark where they should be today. Furthest behind is first.
 - [Quota gauge](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/quota-gauge.md): A half circle fills up to your target. Tick open deals to see how far they get you.
 - [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md): Pay everybody the right amount on time, and explain each amount.
+- Alternative to [Commission statement](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-agent-tools/commission-statement.md) in Insurance agent tools: What you get this month, how the sum is made, and one row per policy with split and clawback.
+- Alternative to [Commission calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-agent-tools/commission-calculator.md) in Insurance agent tools: Set price, share and number of policies, then slide to the month the client leaves.

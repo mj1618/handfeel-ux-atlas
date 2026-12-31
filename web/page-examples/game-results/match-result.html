@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match result with a scoreboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+/* --lift keeps the ground above whatever stands at the bottom edge */
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); margin-top: -1px; background: var(--ground); z-index: -1; }
+.gs-pic .cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); }
+.gs-pic .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.gs-pic .h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); }
+.gs-pic .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); }
+.gs-pic .h3 { fill: var(--ground); }
+.gs-pic .t1 { fill: color-mix(in oklab, var(--v) 80%, var(--text)); }
+.gs-pic .t2 { fill: color-mix(in oklab, var(--text) 45%, var(--sky)); }
+.gs-pic .t3 { fill: color-mix(in oklab, var(--surface) 75%, var(--sky)); }
+.gs-pic .t4 { fill: none; stroke: color-mix(in oklab, var(--text) 45%, var(--sky)); stroke-width: 6; }
+.pip-b { fill: var(--accent-2); } .pip-e { fill: var(--on-accent-2); } .pip-m { fill: none; stroke: var(--on-accent-2); stroke-width: 3; stroke-linecap: round; }
+.pip-l { fill: color-mix(in oklab, var(--c6) 80%, var(--text)); } .pip-s { fill: color-mix(in oklab, var(--text) 22%, transparent); }
+.gs h1, .gs h2 { margin: 0; letter-spacing: -.03em; line-height: 1.05; text-wrap: balance; }
+.gs-play { position: fixed; inset: 0; z-index: 20; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(12vh, 48px) 24px 24px; text-align: center; }
+.gs-play[hidden] { display: none; }
+.gs-play p { margin: 0; font-size: var(--fs-16); } .gs-play h2 { font-size: clamp(32px, 6vw, 56px); font-weight: 800; }
+@keyframes hop { 50% { transform: translateY(-34px); } }
+.pip--run { animation: hop .7s var(--ease-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .pip--run { animation: none; } }
+.gs p { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+.star { fill: color-mix(in oklab, var(--surface) 55%, transparent); stroke: color-mix(in oklab, var(--text) 60%, var(--sky, var(--surface))); stroke-width: 1; stroke-linejoin: round; flex: none; } .star.on { fill: oklch(from var(--c4) .8 .16 h); stroke: oklch(from var(--c4) .5 .12 h); }
+/* This screen */
+.match { min-height: 100dvh; display: grid; grid-template-columns: minmax(280px, 5fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 56px); align-items: center; width: min(1120px, 100%); margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px); }
+.you { display: grid; gap: 14px; } .you h1 { font-size: clamp(56px, 9vw, 120px); font-weight: 850; letter-spacing: -.05em; line-height: .95; }
+.you > p { font-size: 20px; text-wrap: balance; }
+.rank { display: grid; gap: 8px; padding: 16px 18px; background: var(--surface); border-radius: 16px; } .rank .ui-spread { font-size: var(--fs-16); } .rank .ui-progress { height: 10px; width: 100%; }
+.acts { display: flex; gap: 12px; } .acts .ui-btn { flex: 1; min-width: 0; } .wait { min-height: 24px; }
+.board { background: var(--surface); border-radius: 20px; padding: 8px; display: grid; } .board h2 { font-size: 16px; padding: 12px 12px 6px; letter-spacing: 0; display: flex; justify-content: space-between; }
+.row { display: grid; grid-template-columns: 30px 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 52px; padding: 4px 12px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; font-size: 16px; text-align: left; width: 100%; cursor: pointer; }
+.row:hover { background: var(--wash-1); } .row > b:first-child { text-align: right; } .row.is-me { background: var(--text); color: var(--surface); font-weight: 700; } .row svg { width: 34px; height: 40px; } .row .ui-small { color: inherit; }
+.row .nm { overflow-wrap: anywhere; line-height: 1.25; } .teams { display: grid; gap: 4px; }
+@media (max-width: 860px) { .match { grid-template-columns: 1fr; align-items: start; align-content: start; padding-bottom: 120px; gap: 18px; } .you { text-align: center; } .you h1 { font-size: 72px; } .rank { text-align: left; } .bar { position: fixed; inset: auto 0 0; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); z-index: 5; } .row { min-height: 48px; } }
+</style>
+</head>
+<body>
+<main class="gs" id="screen">
+  <div class="match">
+    <section class="you" aria-labelledby="head"><h1 id="head" tabindex="-1"></h1><p id="line"></p>
+      <div class="rank" id="rank"></div>
+      <div class="bar"><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" id="again">Race again</button><button class="ui-btn ui-btn--xl" id="quit">Leave</button></div><p class="wait ui-small" id="wait" role="status"></p></div></section>
+    <section class="board" id="board" aria-label="Scoreboard"></section>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="who" popover><div class="ui-menu__label" id="who-n"></div><button class="ui-menu__item" id="add"><i data-ui-icon="user-plus"></i><span>Add as a friend</span></button><button class="ui-menu__item" id="mute"><i data-ui-icon="bell-off"></i><span>Mute</span></button><button class="ui-menu__item ui-menu__item--danger" id="report"><i data-ui-icon="flag"></i><span>Report</span></button></div>
+<section class="gs gs-play" id="play" aria-label="Level" hidden></section>
+<script>
+const NAMES = ['First Steps', 'Low Bridge', 'Duck Pond', 'Stone Wall', 'Old Windmill', 'Orchard', 'Mill Road', 'Windy Ridge', 'Rope Bridge', 'Owl Wood', 'Cliff Path', 'Lookout Tower'];
+const THINGS = ['trees', 'bridge', 'pond', 'wall', 'mill', 'trees', 'wall', 'mill', 'bridge', 'trees', 'pond', 'tower'];
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---- drawing ---- */
+const PIP = '<ellipse class="pip-s" rx="36" ry="6"/><g class="pip-g"><path class="pip-b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="pip-l" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/><circle class="pip-e" cx="2" cy="-44" r="5"/><circle class="pip-e" cx="20" cy="-44" r="5"/><path class="pip-m" d="M5-29q6 6 12 0"/></g>';
+const hillY = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+function thing(kind, x, y) {
+  const tree = (dx, r) => `<path class="t2" d="M${x + dx - 4} ${y + 10}v-${r * 1.6}h8v${r * 1.6}z"/><circle class="t1" cx="${x + dx}" cy="${y - r * 1.7}" r="${r}"/>`;
+  if (kind === 'mill') return `<path class="t3" d="M${x - 26} ${y + 14}l9-104h34l9 104z"/><path class="t2" d="M${x - 20} ${y - 88}a20 20 0 0 1 40 0z"/><g transform="translate(${x} ${y - 88}) rotate(24)"><path class="t2" d="M-4-74h22v60h-22zM4 74h-22v-60h22zM74-4v22h-60v-22zM-74 4v-22h60v22z"/></g>`;
+  if (kind === 'tower') return `<path class="t3" d="M${x - 24} ${y + 14}v-140h48v140z"/><path class="t2" d="M${x - 34} ${y - 124}l34-44 34 44z"/><path class="t2" d="M${x - 8} ${y - 96}h16v26h-16z"/>`;
+  if (kind === 'bridge') return `<path class="t4" d="M${x - 110} ${y - 8}q110 60 220 0M${x - 110} ${y - 48}q110 60 220 0M${x - 110} ${y - 60}v70M${x + 110} ${y - 60}v70M${x - 40} ${y - 24}v40M${x + 40} ${y - 24}v40"/>`;
+  if (kind === 'pond') return `<ellipse class="t3" cx="${x}" cy="${y + 40}" rx="120" ry="20"/>${tree(130, 28)}`;
+  if (kind === 'wall') return `<path class="t2" d="M${x - 110} ${y + 16}v-46h44v-14h40v14h52v-14h40v14h44v46z"/>${tree(-150, 32)}`;
+  return tree(-70, 32) + tree(0, 44) + tree(66, 30);
+}
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, kind = 'mill', x = 880, pip = null, box = '0 0 1200 700', extra = '', sun = 760 + seed * 37 % 200, fit = 'xMidYMax' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  const back = hillY(470, 34, 210, seed), mid = hillY(545, 26, 170, seed * 1.7);
+  return `<svg class="gs-pic" viewBox="${box}" preserveAspectRatio="${fit} slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="250" r="54"/>${cloud(sun - 330, 200, 1)}${cloud(sun + 190, 330, .7)}${hill('h1', back)}${hill('h2', mid)}${thing(kind, x, mid(x))}${hill('h3', hillY(628, 5, 240, seed))}${extra}${pip === null ? '' : `<g transform="translate(${pip} 634)">${PIP}</g>`}</svg>`;
+}
+
+const STAR = (on) => `<svg class="star ${on ? 'on' : ''}" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/></svg>`;
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const calm = () => still.matches || hf.preview;
+const back = (html) => $('#screen').insertAdjacentHTML('afterbegin', html);
+
+/* ---- playing a level: a small stand-in, so that every button leads somewhere ---- */
+let cameFrom;
+function play(name, seed = 1, { note = 'You are playing', finish } = {}) {
+  cameFrom = document.activeElement;
+  const el = $('#play');
+  el.innerHTML = `${scene({ seed, pip: 600, kind: THINGS[(seed - 1) % 12] })}<p>${note}</p><h2 tabindex="-1">${ui.escape(name)}</h2><div class="ui-row">${finish ? '<button class="ui-btn ui-btn--xl" id="finish">Finish the level</button>' : ''}<button class="ui-btn ui-btn--xl" id="leave">Leave the level</button></div>`;
+  $('.pip-g', el).classList.add('pip--run');
+  el.hidden = false; $('main').inert = true; $('h2', el).focus(); ui.settle(el);
+  const out = () => { el.hidden = true; $('main').inert = false; };
+  $('#leave').onclick = () => { out(); if (cameFrom?.isConnected) cameFrom.focus(); };
+  if (finish) $('#finish').onclick = () => { out(); finish(); };
+}
+const free = (e) => $('#play').hidden && !document.querySelector('dialog[open]') && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey;
+
+/* ---- a real controller: the D-pad works as arrow keys, the lower button as Enter, the right one as Escape ---- */
+const PAD = { 0: 'Enter', 1: 'Escape', 12: 'ArrowUp', 13: 'ArrowDown', 14: 'ArrowLeft', 15: 'ArrowRight' };
+let padOn = false; const held = {};
+function readPad() {
+  for (const g of navigator.getGamepads()) if (g) g.buttons.forEach((b, i) => {
+    const k = `${g.index}/${i}`;
+    if (b.pressed !== !!held[k]) { held[k] = b.pressed; document.dispatchEvent(new CustomEvent('pad', { detail: { button: i, down: b.pressed, id: g.id } })); }
+    if (!b.pressed || held[k] === 'sent' || !PAD[i]) return;
+    held[k] = 'sent';
+    const el = document.activeElement || document.body, go = el.dispatchEvent(new KeyboardEvent('keydown', { key: PAD[i], bubbles: true, cancelable: true }));
+    if (go && PAD[i] === 'Enter' && el.matches('button, a')) el.click();
+  });
+  requestAnimationFrame(readPad);
+}
+addEventListener('gamepadconnected', () => { if (!padOn) { padOn = true; readPad(); } });
+/* ---- this screen ---- */
+const FACE = (c) => `<svg viewBox="-36 -98 72 102" aria-hidden="true" style="--accent-2:var(--c${c});--on-accent-2:var(--surface)">${PIP}</svg>`;
+const NTH = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
+const PEOPLE = [['Mia', 61.4, 1], ['You', 62.8, 2], ['Jonas', 64.1, 3], ['theOneAndOnlyMossyWindmill', 66.9, 4], ['Aiko', 67.2, 5], ['Sam', 70.5, 6], ['Priya', 74.0, 1], ['Leo', null, 3]];
+let who = null, tick = 0, secs = 0, ready = 0, saidHi = new Set();
+const t = (s) => s === null ? 'Left' : `1:${(s - 60).toFixed(1).padStart(4, '0')}`;
+const row = (p, i, end) => p[0] === 'You' ? `<div class="row is-me"><b class="ui-num">${i}</b>${FACE(p[2])}<span class="nm">You</span><span class="ui-num">${end}</span></div>`
+  : `<button class="row" data-ui-menu="who" data-ui-align="end" data-n="${p[0]}" aria-label="${i ? `${NTH[i - 1]}, ` : ''}${p[0]}, ${end}. Add, mute or report"><b class="ui-num">${i}</b>${FACE(p[2])}<span class="nm">${p[0]}${saidHi.has(p[0]) ? '<br><span class="ui-small">Friend request sent</span>' : ''}</span><span class="ui-num">${end}</span></button>`;
+function draw() {
+  const s = ui.state, team = s === 'victory' || s === 'defeat', gone = s === 'disconnected';
+  let place = 2, change = 18, pts = 64;
+  if (s === 'victory') change = 25; if (s === 'defeat') { change = -12; pts = 34; } if (gone) { place = 8; change = 0; pts = 46; }
+  $('#head').textContent = s === 'victory' ? 'Victory' : s === 'defeat' ? 'Defeat' : gone ? '8th' : NTH[place - 1];
+  $('#line').textContent = s === 'victory' ? 'Your team won 3 to 1' : s === 'defeat' ? 'Your team lost 1 to 3' : gone ? 'Your connection dropped in the second lap.' : 'of 8 in the Meadow race, 1.4 seconds behind Mia';
+  $('#rank').innerHTML = `<div class="ui-spread"><b>Silver 2</b><b class="ui-num">${change > 0 ? '+' : change < 0 ? '\u2212' : ''}${Math.abs(change)} points</b></div><progress class="ui-progress" max="100" value="${pts}" aria-label="Points in Silver 2"></progress><span class="ui-small">${gone ? 'No points lost, because the connection failed' : `${100 - pts} points to Silver 1`}</span>`;
+  $('#again').textContent = team ? 'Play again' : 'Race again';
+  if (team) {
+    const us = [['You', 14, 2], ['Jonas', 11, 3], ['Aiko', 9, 5], ['Sam', 6, 6]], them = [['Mia', 12, 1], ['theOneAndOnlyMossyWindmill', 8, 4], ['Priya', 5, 1], ['Leo', 3, 3]], won = s === 'victory';
+    const T = (n, sc, l) => `<div><h2><span>${n}</span><span class="ui-num">${sc}</span></h2>${l.map((p) => row(p, '', `${p[1]} flags`)).join('')}</div>`;
+    $('#board').innerHTML = `<div class="teams">${won ? T('Your team', 3, us) + T('Other team', 1, them) : T('Other team', 3, them) + T('Your team', 1, us)}</div>`;
+  } else {
+    const list = gone ? [...PEOPLE.filter((p) => p[0] !== 'You' && p[0] !== 'Leo'), ['Leo', 78.2, 3], ['You', null, 2]] : PEOPLE;
+    $('#board').innerHTML = list.map((p, i) => row(p, i + 1, t(p[1]))).join('');
+  }
+}
+$('#board').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) { who = b.dataset.n; $('#who-n').textContent = who; } }, true);
+$('#add').onclick = () => { saidHi.add(who); ui.hide($('#who')); draw(); ui.toast(`Friend request sent to ${who}`, { action: 'Undo', onAction() { saidHi.delete(who); draw(); } }); };
+$('#mute').onclick = () => { ui.hide($('#who')); ui.toast(`${who} is muted`, { action: 'Undo' }); };
+$('#report').onclick = () => { ui.hide($('#who')); ui.toast(`${who} is reported. We look at it within a day.`); };
+/* Race again: say who is ready, start when all are or when the time is up, and let people step back until then. */
+function stop() { clearInterval(tick); tick = 0; $('#again').textContent = ui.state === 'victory' || ui.state === 'defeat' ? 'Play again' : 'Race again'; $('#again').classList.add('ui-btn--primary'); $('#wait').textContent = ''; }
+$('#again').onclick = () => {
+  if (tick) return stop();
+  secs = 8; ready = 3; $('#again').textContent = 'Not ready'; $('#again').classList.remove('ui-btn--primary');
+  const say = () => { $('#wait').textContent = `${ready} of 7 are ready. Starts in ${secs} s.`; }; say();
+  tick = setInterval(() => { if (hf.paused) return; secs--; ready = Math.min(7, ready + (secs % 2)); if (secs <= 0) { stop(); play('Meadow race', 7, { note: 'Next race' }); $('#leave').textContent = 'Leave the race'; } else say(); }, 1000);
+};
+$('#quit').onclick = () => { stop(); play('Meadow', 3, { note: 'Main menu' }); $('#leave').textContent = 'Back to the result'; };
+addEventListener('keydown', (e) => { if (free(e) && e.key === 'Enter' && !e.target.closest('button')) { e.preventDefault(); $('#again').click(); } });
+back(scene({ seed: 7, kind: 'wall', x: 260, sun: 900 }));
+document.addEventListener('ui:state', () => { stop(); draw(); });
+</script>
+</body>
+</html>

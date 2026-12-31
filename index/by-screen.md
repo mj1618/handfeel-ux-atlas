@@ -39,6 +39,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - closed-or-not-eligible-pages (deadline passed; no longer accepting responses): checkers-calculators, multi-step-forms
 - health-record-pages (test results; medical history): timelines, trend-charts, description-lists, small-screen-tables, share-dialogs
 - windows-and-panels (split view; side by side): side-panels, list-and-detail, launchers, tabs, saved-views, menus
+- game-results (level complete; victory screen): game-setup-screens, badges-and-streaks
 - game-screens (hud; heads-up display): keyboard-focus, quizzes, badges-and-streaks
 - home-health-readings (blood pressure log; HBPM): trend-charts, reminders, number-fields, stat-tiles
 - standalone-web-apps (Web apps without the browser around them; PWA window): back-and-history, share-dialogs
@@ -122,6 +123,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - goals-pages (Goals and project progress; OKR): gantt, kanban, budgets-forecasts, bar-share-charts, stat-tiles
 - property-screen (Property: homes, rents and repairs; rental management): list-and-detail, kanban, triage-queues, getting-paid, status-trackers, record-pages, maps, payment-fields
 - project-portfolios (portfolio of projects; programme overview): gantt, hours-reports, table-filters
+- fleet-vehicles (Company vehicles and fuel; vehicle page): maps, expense-logs, asset-registers, inspections, company-cards
 
 ## Files and content
 
@@ -158,6 +160,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - code-package-pages (npm page; library page): code-blocks, security-vulnerabilities, tabs
 - journals (diary; journal): photo-libraries, text-editors, calendars
 - design-system-sites (component docs; component library site): component-previews, design-tokens-and-styles, colour-pickers
+- page-layout-and-typesetting (desktop publishing; DTP): font-pickers, page-setup, rulers-and-guides, paragraph-formatting, printed-documents, export-presets, design-tokens-and-styles
 - encyclopedia-pages (reference entry; species page): pan-and-zoom, library-catalogues, sync-presence
 
 ## Forms
@@ -212,6 +215,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - help-desk-screen (support inbox; ticket page): support-inboxes, message-threads, message-composers, customer-profiles, triage-queues, returns-refunds, dashboards, chat-widgets
 - review-management (Answering the reviews you receive; customer reviews inbox): ratings, triage-queues, transactional-emails, campaigns
 - case-files (matter management; benefit case file): timelines, kanban, multi-step-forms, enquiry-forms, contracts, team-schedulers
+- insurance-agent-tools (broker dashboard; agency home): insurance-and-loans, sales-targets, claims-and-incidents
 
 ## Calendar and booking
 
@@ -227,6 +231,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - calendar-sharing (Sharing calendars and booking links; free/busy sharing): booking-forms, working-hours, calendars, share-dialogs
 - venue-hire (Venue hire, linked bookings and event tickets; hall booking): repeat-rules, ticket-pickers, seat-maps, discounts, food-menus, comparisons
 - online-events (virtual event platform; virtual stage lobby): polls, message-threads
+- phone-keys (Unlocking with your phone; mobile key): maps, device-permission-prompts, payment-fields, small-marks
 
 ## Shop admin
 
@@ -234,6 +239,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - shop-orders-screen (Shop admin order; fulfilment screen): list-and-detail, order-handling, returns-refunds, stock-control, data-tables, bulk-actions, status-labels, index-pages
 - point-of-sale (POS; till): returns-refunds, stock-control, discounts, payment-fields, number-fields, getting-paid, customer-credit, treatment-bookings
 - logistics-screen (dispatch screen; delivery management): maps, team-schedulers, status-trackers, order-handling, stock-control, triage-queues, alert-watch, sync-presence
+- expiring-and-blocked-stock (expiry dashboard; expired goods list): stock-control, price-lists, discounts, production-orders, inspections
 
 ## Accounting
 

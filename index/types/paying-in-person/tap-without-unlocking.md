@@ -75,3 +75,4 @@ It is a lock screen. On a narrow window the gate is the bar on top; press it.
 
 - [Tap to pay at a reader](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person/pay-at-reader.md): Pick a card, confirm with face or PIN, and hold the phone to the reader until the tick.
 - [Show your own code to pay](https://mj1618.github.io/handfeel-ux-atlas/index/types/paying-in-person/show-your-code.md): Your phone shows a code that changes every minute. The cashier scans it and the money goes.
+- Alternative to [Hold the phone to the lock](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-keys/hold-to-the-lock.md) in Unlocking with your phone: A key card on the phone: hold it near the lock and the door opens.

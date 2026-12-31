@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gear list with weights</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 32px 64px; }
+.top { display: flex; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 16px; } .top > div { flex: 1 1 300px; } .top h1 { margin: 0; font-size: var(--fs-14); font-weight: var(--fw-medium); color: var(--text-muted); } .top b { font-size: var(--fs-32); line-height: 1.2; margin-right: 8px; } .top b.is-over { color: var(--bad); }
+.parts { display: flex; gap: 8px 24px; flex-wrap: wrap; margin: 0 0 24px; } .parts div { display: flex; gap: 8px; } .parts dt { color: var(--text-muted); } .parts dd { margin: 0; font-weight: var(--fw-strong); }
+.limit { position: relative; height: 12px; border-radius: 99px; background: var(--surface-2); display: flex; overflow: hidden; margin: 0 0 12px; gap: 2px; } .limit span { transition: width var(--dur-2) var(--ease-out); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; }
+.g { display: flex; align-items: center; gap: 8px; margin: 0; padding: 20px 0 6px; font-size: var(--fs-14); border-bottom: 1px solid var(--line-press); } .g:first-child { padding-top: 0; } .g i { width: 10px; height: 10px; border-radius: 3px; } .g span { margin-left: auto; font-weight: var(--fw-strong); }
+.it { display: grid; grid-template-columns: minmax(0, 1fr) auto 96px 64px 32px; gap: 8px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--line); } .it .n { overflow-wrap: anywhere; } .it .w { text-align: right; } .it .ui-stepper { width: 96px; } .it.is-pack { grid-template-columns: minmax(0, 1fr) 64px; } .it label { display: flex; gap: 12px; align-items: center; min-height: 44px; } .it.is-in .n { color: var(--text-muted); text-decoration: line-through; }
+.kind { min-width: 92px; justify-content: space-between; }
+.own { align-self: start; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; } .own h2 { margin: 0 0 8px; font-size: var(--fs-16); } .own ul { list-style: none; margin: 8px 0 0; padding: 0; } .own li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; border-bottom: 1px solid var(--line); min-height: 48px; } .own li span { overflow-wrap: anywhere; } .own li small { color: var(--text-muted); }
+@media (max-width: 859px) { .cols { grid-template-columns: minmax(0, 1fr); } .own { position: static; max-height: none; } }
+@media (max-width: 719px) { .wrap { padding: 16px 16px 48px; } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; } .it { grid-template-columns: minmax(0, 1fr) 72px 44px; padding: 8px 0; gap: 4px 8px; } .it .n { grid-column: 1; } .it .w { grid-column: 2; grid-row: 1; } .it .rm { grid-column: 3; grid-row: 1; } .it .kind { grid-column: 1; justify-self: start; } .it .ui-stepper { grid-column: 2 / 4; width: 116px; } .it.is-pack { grid-template-columns: minmax(0, 1fr) auto; padding: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 id="trip"></h1><b class="ui-num" id="sum"></b><span class="ui-muted" id="lim"></span></div><span class="ui-segment" role="group" aria-label="Mode" id="mode"><button aria-pressed="true" data-value="plan">Plan</button><button aria-pressed="false" data-value="pack">Pack</button></span></header>
+  <div class="limit" id="bar" role="img"></div>
+  <dl class="parts" id="parts"></dl>
+  <div class="cols" id="cols"><section aria-label="In this list" id="list"></section>
+    <aside class="own" id="own"><h2>Your other gear</h2><div class="ui-control ui-control--sm"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find or add gear" placeholder="Find or add gear"></div><ul id="more"></ul></aside></div>
+</main>
+<div class="ui-menu" id="kinds" popover><button class="ui-menu__item" role="menuitemradio" data-k="pack"><i data-ui-icon="check"></i><span class="ui-two"><span>In the pack</span><small>You carry it all the way</small></span></button><button class="ui-menu__item" role="menuitemradio" data-k="worn"><i data-ui-icon="check"></i><span class="ui-two"><span>Worn</span><small>On your body, not in the pack</small></span></button><button class="ui-menu__item" role="menuitemradio" data-k="used"><i data-ui-icon="check"></i><span class="ui-two"><span>Used up</span><small>Food, water, fuel: gets lighter</small></span></button></div>
+<dialog class="ui-dialog ui-dialog--sm" id="add"><form id="addf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">New gear</h2></div><div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="an">Name</label><input class="ui-input" id="an" required autocomplete="off"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="aw">Weight</label><div class="ui-control"><input class="ui-input ui-input--num" id="aw" inputmode="numeric" autofocus><span class="ui-control__affix">g</span></div></div><div class="ui-field is-half is-keep"><label class="ui-label" for="ac">Kind</label><span class="ui-select"><select id="ac"></select></span></div></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add to list</button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, CATS = ['Tent and sleeping', 'Clothes', 'Cooking', 'Food and water', 'Tools'];
+const DATA = [ // name, kind, grams, how many (0 = at home), pack / worn / used
+  ['Tent, two people', 0, 1980, 1], ['Sleeping bag', 0, 940, 1], ['Sleeping mat', 0, 420, 1], ['Rain jacket', 1, 310, 1], ['Fleece', 1, 280, 1], ['Walking shoes', 1, 860, 1, 'worn'], ['Socks', 1, 60, 3], ['Stove', 2, 180, 1], ['Pot, 1 litre', 2, 210, 1], ['Gas, small', 2, 230, 1, 'used'], ['Dinner, dried', 3, 160, 2, 'used'], ['Water, 1 litre', 3, 1000, 2, 'used'], ['Head torch', 4, 85, 1], ['First aid kit', 4, 240, 1],
+  ['Down jacket', 1, 390, 0], ['Pillow', 0, 95, 0], ['Folding chair', 4, 890, 0], ['Power bank', 4, 350, 0], ['Walking poles', 4, 480, 0, 'worn'], ['Coffee press', 2, 150, 0], ['Tent, one person', 0, 1120, 0],
+];
+const KIND = { pack: 'In pack', worn: 'Worn', used: 'Used up' }, LIMIT = 10000;
+const kg = g => !g ? '0 kg' : `${(g / 1000).toFixed(g >= 100 ? 1 : 2)} kg`, w = g => g >= 1000 ? `${(g / 1000).toFixed(2)} kg` : `${g} g`;
+let gear, mode, cur; const inn = () => gear.filter(g => g.n), T = l => l.reduce((a, g) => a + g.g * g.n, 0);
+function totals() { const l = inn(), pack = T(l.filter(g => g.k !== 'worn')), over = pack > LIMIT, max = Math.max(LIMIT, pack), left = l.filter(g => !g.done).length;
+  if (mode === 'pack') { $('sum').textContent = left ? `${left} left to pack` : 'All packed'; $('sum').className = ''; $('lim').textContent = `${l.length - left} of ${l.length} done`; }
+  else { $('sum').textContent = kg(pack); $('sum').className = `ui-num${over ? ' is-over' : ''}`; $('lim').textContent = over ? `on your back, ${kg(pack - LIMIT)} over your limit` : `on your back, ${kg(LIMIT - pack)} under your limit`; }
+  $('bar').innerHTML = CATS.map((_, i) => `<span class="ui-s${i + 1}" style="background:var(--c${i + 1});width:${T(l.filter(g => g.c === i && g.k !== 'worn')) / max * 100}%"></span>`).join(''); $('bar').setAttribute('aria-label', CATS.map((c, i) => `${c} ${kg(T(l.filter(g => g.c === i && g.k !== 'worn')))}`).join(', '));
+  $('parts').innerHTML = [['Without food and fuel', T(l.filter(g => g.k === 'pack'))], ['Food, water, fuel', T(l.filter(g => g.k === 'used'))], ['Worn', T(l.filter(g => g.k === 'worn'))]].map(([a, b]) => `<div><dt>${a}</dt><dd class="ui-num">${kg(b)}</dd></div>`).join('');
+  $('bar').hidden = $('parts').hidden = mode === 'pack'; CATS.forEach((_, i) => { const h = $('g' + i); if (h) h.textContent = kg(T(l.filter(g => g.c === i))); }); }
+function list() { const l = inn(); $('list').innerHTML = CATS.map((c, i) => { const x = l.filter(g => g.c === i); return x.length ? `<h2 class="g">${mode === 'pack' ? '' : `<i style="background:var(--c${i + 1})"></i>`}${c}<span class="ui-num" id="g${i}"></span></h2>${x.map(g => mode === 'pack' ? `<div class="it is-pack${g.done ? ' is-in' : ''}" data-i="${g.i}"><label><input class="ui-check ui-check--lg" type="checkbox" ${g.done ? 'checked' : ''}><span class="n">${esc(g.name)}${g.n > 1 ? `, ${g.n} times` : ''}</span></label><span class="w ui-num ui-muted">${w(g.g * g.n)}</span></div>` : `<div class="it" data-i="${g.i}"><span class="n">${esc(g.name)}</span><button class="ui-btn ui-btn--ghost ui-btn--sm kind" data-ui-menu="kinds" aria-label="${esc(g.name)}: ${KIND[g.k]}. Change"><span>${KIND[g.k]}</span><i data-ui-icon="chevron-down sm"></i></button><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" type="number" min="1" max="20" value="${g.n}" aria-label="How many: ${esc(g.name)}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div><span class="w ui-num">${w(g.g * g.n)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm rm" aria-label="Leave ${esc(g.name)} at home"><i data-ui-icon="x sm"></i></button></div>`).join('')}` : ''; }).join('') || `<div class="ui-empty"><h3>Nothing in this list yet</h3><p>Add from your gear and watch the weight.</p></div>`; }
+function other() { const q = $('q').value.trim(), l = gear.filter(g => !g.n && (!q || ui.matches(g.name, q))), known = gear.some(g => g.name.toLowerCase() === q.toLowerCase());
+  $('more').innerHTML = l.map(g => `<li><span>${ui.mark(g.name, q)}</span><small class="ui-num">${w(g.g)}</small><button class="ui-btn ui-btn--sm ui-btn--icon" data-add="${g.i}" aria-label="Add ${esc(g.name)}"><i data-ui-icon="plus sm"></i></button></li>`).join('') + (q && !known ? `<li><button class="ui-btn ui-btn--link" data-new>Add “${esc(q)}” as new gear</button></li>` : q && !l.length ? '<li><span class="ui-muted">Already in the list</span></li>' : ''); }
+function draw() { list(); totals(); other(); $('own').hidden = mode === 'pack'; $('cols').style.gridTemplateColumns = mode === 'pack' ? 'minmax(0, 640px)' : ''; }
+const G = e => gear.find(g => g.i === +e.target.closest('.it').dataset.i);
+$('list').addEventListener('input', e => { if (e.target.type !== 'number' || !+e.target.value) return; const g = G(e); g.n = +e.target.value; e.target.closest('.it').querySelector('.w').textContent = w(g.g * g.n); totals(); });
+$('list').addEventListener('change', e => { if (e.target.type === 'number' && !+e.target.value) { e.target.value = G(e).n; return; } if (e.target.type !== 'checkbox') return; const g = G(e); g.done = e.target.checked; e.target.closest('.it').classList.toggle('is-in', g.done); totals(); });
+$('list').addEventListener('click', e => { const k = e.target.closest('.kind'); if (k) return; if (!e.target.closest('.rm')) return; const g = G(e), n = g.n; g.n = 0; draw(); ui.settle($('list')); $('q').focus({ preventScroll: true }); ui.toast(`${g.name} stays at home, ${w(g.g * n)} less`, { action: 'Undo', onAction() { g.n = n; draw(); } }); });
+$('list').addEventListener('pointerdown', e => { if (e.target.closest('.kind')) mark(G(e)); }); $('list').addEventListener('focusin', e => { if (e.target.closest('.kind')) mark(G(e)); });
+function mark(g) { cur = g; $('kinds').querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b.dataset.k === g.k)); }
+$('kinds').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; cur.k = b.dataset.k; const el = document.querySelector(`.it[data-i="${cur.i}"] .kind`); el.firstElementChild.textContent = KIND[cur.k]; el.setAttribute('aria-label', `${cur.name}: ${KIND[cur.k]}. Change`); totals(); });
+$('more').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) { const g = gear.find(x => x.i === +b.dataset.add), li = [...$('more').children].indexOf(b.closest('li')); g.n = 1; draw(); ui.settle($('more')); ($('more').children[Math.min(li, $('more').children.length - 1)]?.querySelector('button') || $('q')).focus({ preventScroll: true }); ui.say(`${g.name} added`); return; } if (e.target.closest('[data-new]')) { $('an').value = $('q').value.trim(); $('aw').value = ''; ui.open('add'); } });
+$('q').addEventListener('input', other);
+$('addf').addEventListener('submit', e => { e.preventDefault(); const g = parseInt($('aw').value.replace(/\D/g, ''), 10) || 0; if (!g) { $('aw').setAttribute('aria-invalid', 'true'); $('aw').focus(); return; } $('aw').removeAttribute('aria-invalid'); gear.push({ i: gear.length, name: $('an').value.trim(), c: +$('ac').value, g, n: 1, k: 'pack' }); $('q').value = ''; ui.close('add'); draw(); });
+$('mode').addEventListener('ui:change', e => { mode = e.detail.value; draw(); });
+document.addEventListener('ui:state', () => { const s = ui.state; $('ac').innerHTML = CATS.map((c, i) => `<option value="${i}">${c}</option>`).join(''); $('q').value = ''; $('trip').textContent = 'Weekend walk, 9 to 10 January'; mode = s === 'packing' ? 'pack' : 'plan'; document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === mode));
+  gear = DATA.map(([name, c, g, n, k = 'pack'], i) => ({ i, name, c, g, n: s === 'empty' ? 0 : n, k, done: s === 'packing' && i < 6 })); if (s === 'over-the-limit') [14, 16, 17, 19].forEach(i => { gear[i].n = 1; });
+  if (s === 'over-the-limit') gear.find(g => g.name.startsWith('Water')).n = 3; draw(); });
+</script>
+</body>
+</html>

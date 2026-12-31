@@ -94,7 +94,7 @@ Each change is a block: topic, values, meaning, then Decline and Accept across t
 - [Compare versions side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/compare-versions.md) in Change history and audit logs: Each version is a column and each field a row, so differences show along the row.
 - Alternative to [Changes since last approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/changes-since-last-approval.md) in Approvals: A repeat request shows only what differs from the last yes. If nothing does, it is one line.
 - Alternative to [What changed since your last visit](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-summaries/what-changed-summary.md) in AI summaries: Shows only what is new or different since you last looked, with the old value crossed out.
-- Alternative to [What changed since you last read](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness/changed-since-you-read.md) in Last updated and content freshness: A short list of what is new for you, with each change marked in the text.
+- Alternative to [Table compare by key column](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-comparison/table-compare.md) in Compare files and folders: Both tables in one. Changed cells show old and new, and new or gone rows are marked.
 
 ## Tested by agents, not by people
 

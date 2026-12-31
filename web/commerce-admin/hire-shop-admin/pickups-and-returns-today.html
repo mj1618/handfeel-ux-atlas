@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick-ups and returns by day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > div { min-width: 0; }
+.head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+.late { color: var(--bad); } .soon { color: var(--warn); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 72px; gap: 20px; } .head h1 { font-size: 22px; } }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; } .cols > section { min-width: 0; } .cols h2 { font-size: var(--fs-20); display: flex; gap: 10px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--line-press); } .cols h2 .ui-count { margin-left: auto; }
+.v > li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 12px; padding: 16px 0; border-bottom: 1px solid var(--line); } .v .t { font-weight: var(--fw-strong); font-size: var(--fs-16); font-variant-numeric: tabular-nums; } .v .who { font-weight: var(--fw-strong); font-size: var(--fs-16); } .v .it { color: var(--text-muted); } .v .in { display: grid; gap: 2px; min-width: 0; } .v .act { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; } .v .done .t, .v .done .who { color: var(--text-muted); font-weight: var(--fw-regular); } .v .note { color: var(--bad); }
+.steps { display: grid; gap: 4px; margin-top: 10px; padding: 12px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); } .steps .ui-btn { margin-top: 8px; justify-self: start; } .nav { display: flex; gap: 8px; align-items: center; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; } .v > li { grid-template-columns: 82px minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1 id="h"></h1><p id="lead"></p></div><div class="nav"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Day before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn" id="today">Today</button><button class="ui-btn ui-btn--icon" id="next" aria-label="Next day"><i data-ui-icon="chevron-right"></i></button></div></header>
+<div class="cols" id="cols"><section><h2><i data-ui-icon="arrow-right"></i>Going out <span class="ui-count" id="no"></span></h2><ul class="v" id="go"></ul></section><section><h2><i data-ui-icon="arrow-left"></i>Coming back <span class="ui-count" id="nb"></span></h2><ul class="v" id="bk"></ul></section></div>
+</main>
+<script>
+/* ==== One tool hire shop, the same in every option. Monday 28 December, 10:20 am. ==== */
+const TODAY = '2026-12-28', NOW = '10:20 am', $ = (id) => document.getElementById(id), esc = ui.escape, D = (iso) => ui.date.fromIso(iso), add = (iso, n) => ui.date.iso(ui.date.addDays(D(iso), n));
+const days = (iso) => Math.round((D(iso) - D(TODAY)) / 864e5), wd = (iso) => ui.date.DAYS[D(iso).getDay()].slice(0, 3), day = (iso) => `${wd(iso)} ${D(iso).getDate()} ${ui.date.MONTHS[D(iso).getMonth()].slice(0, 3)}`;
+const near = (iso) => ({ '-1': 'Yesterday', 0: 'Today', 1: 'Tomorrow' })[days(iso)] || day(iso);
+const KINDS = [['FS', 'Floor sander', 68, 200], ['CC', 'Carpet cleaner', 45, 150], ['PW', 'Pressure washer', 62, 150], ['GN', 'Generator, 3 kVA', 75, 300], ['MD', 'Mini digger, 1.5 t', 240, 800], ['ST', 'Scaffold tower, 5 m', 90, 400]].map(([id, name, rate, deposit]) => ({ id, name, rate, deposit }));
+const UNITS = ['FS-01', 'FS-02', 'FS-03', 'FS-04', 'CC-01', 'CC-02', 'CC-03', 'PW-01', 'PW-02', 'PW-03', 'GN-01', 'GN-02', 'MD-01', 'MD-02', 'ST-01', 'ST-02'], kind = (u) => KINDS.find((k) => k.id === u.slice(0, 2)), nameOf = (u) => kind(u).name.split(',')[0];
+/* state: out = with the customer, next = booked, back = returned */
+const BOOK = [
+  ['2231', 'Ridgeway Joinery', '0491 570 156', ['FS-02'], '2026-12-24', '2026-12-27', '5:00 pm', 'out'], ['2235', 'Priya Raghunathan', '0491 570 157', ['CC-01'], '2026-12-26', '2026-12-28', '12:00 pm', 'out'],
+  ['2236', 'Okafor and Daughters Builders', '0491 570 158', ['PW-01', 'GN-02'], '2026-12-21', '2026-12-28', '4:00 pm', 'out'], ['2240', 'Tomas Lindqvist', '0491 570 159', ['MD-01'], '2026-12-27', '2026-12-29', '5:00 pm', 'out'],
+  ['2238', 'Bellbird Primary School', '0491 570 110', ['ST-01'], '2026-12-22', '2026-12-30', '3:00 pm', 'out'], ['2233', 'Hassan Yilmaz', '0491 570 313', ['FS-01'], '2026-12-26', '2027-01-02', '12:00 pm', 'out'],
+  ['2241', 'Harbour Bakery', '0491 570 737', ['CC-03'], '2026-12-28', '2026-12-30', '5:00 pm', 'next', '11:00 am'], ['2243', 'Delroy James', '0491 571 266', ['GN-01'], '2026-12-28', '2026-12-31', '5:00 pm', 'next', '1:30 pm'],
+  ['2242', 'Marguerite Fontaine-Abernathy', '0491 571 491', ['FS-02'], '2026-12-28', '2026-12-30', '5:00 pm', 'next', '2:00 pm'], ['2245', 'Northside Community Garden', '0491 571 804', ['MD-02'], '2026-12-29', '2026-12-31', '5:00 pm', 'next', '8:00 am'],
+  ['2247', 'Aisha Rahman', '0491 572 549', ['CC-01'], '2026-12-30', '2027-01-02', '12:00 pm', 'next', '9:00 am'], ['2248', 'Okafor and Daughters Builders', '0491 570 158', ['PW-02'], '2026-12-30', '2027-01-05', '4:00 pm', 'next', '8:00 am'],
+  ['2250', 'Ridgeway Joinery', '0491 570 156', ['PW-03'], '2027-01-02', '2027-01-06', '5:00 pm', 'next', '8:30 am'], ['2252', 'Bellbird Primary School', '0491 570 110', ['ST-02'], '2027-01-04', '2027-01-08', '3:00 pm', 'next', '8:00 am'],
+].map(([id, who, tel, units, from, to, by, state, at]) => ({ id, who, tel, units, from, to, by, state, at }));
+const items = (b) => b.units.map((u) => `${nameOf(u)} ${u}`).join(', '), isLate = (b) => b.state === 'out' && days(b.to) < 0, nights = (b) => Math.max(1, Math.round((D(b.to) - D(b.from)) / 864e5)), price = (b) => b.units.reduce((s, u) => s + kind(u).rate, 0) * nights(b), deposit = (b) => b.units.reduce((s, u) => s + kind(u).deposit, 0);
+let list = BOOK.map((b) => ({ ...b })), at = TODAY, open = null, ticks = {}; const get = (id) => list.find((b) => b.id === id), mins = (t) => { const [, h, m, p] = t.match(/(\d+):(\d+) (.)/); return (h % 12 + (p === 'p' ? 12 : 0)) * 60 + +m; };
+const blocked = (b) => list.find((o) => o !== b && o.state === 'out' && isLate(o) && o.units.some((u) => b.units.includes(u))), STEP = { go: (b) => ['Photo ID seen', `${ui.money(deposit(b)).replace('.00', '')} deposit taken`, 'Showed how it works'], bk: (b) => [...b.units.map((u) => `${nameOf(u)} ${u} is here`), 'Cable and parts are all here', 'Looks undamaged'] };
+if (ui.state === 'all-done') list.forEach((b) => { if (b.state === 'out' && days(b.to) <= 0) b.state = 'back'; else if (b.state === 'next' && b.from === TODAY) { b.state = 'out'; b.units = b.units.map((u) => u === 'FS-02' ? 'FS-04' : u); } }); if (ui.state === 'quiet-day') at = '2027-01-03';
+function row(b, k) { const done = k === 'go' ? b.state !== 'next' : b.state === 'back', x = k === 'go' && !done && blocked(b), late = k === 'bk' && isLate(b), t = k === 'go' ? b.at : late ? near(b.to) : b.by, isOpen = open === b.id + k, s = STEP[k](b), tk = ticks[b.id + k] ||= s.map(() => false), can = at === TODAY || late;
+  return `<li class="${done ? 'done' : ''}" data-id="${b.id}" data-k="${k}"><span class="t ${late ? 'late' : ''}">${t}</span><div class="in"><span class="who">${esc(b.who)}</span><span class="it">${esc(items(b))}</span>${late ? `<span class="late">Was due ${b.by}. Phone ${b.tel}</span>` : ''}${x ? `<span class="note">${b.units[0]} is still with ${esc(x.who)}</span>` : ''}${done ? `<span class="ui-status ui-status--done">${k === 'go' ? 'Handed out' : 'Taken back'}</span>` : isOpen ? `<div class="steps">${s.map((w, i) => `<label class="ui-choice"><input class="ui-check" type="checkbox" data-i="${i}" ${tk[i] ? 'checked' : ''}><span>${esc(w)}</span></label>`).join('')}<button class="ui-btn ui-btn--primary" data-finish ${tk.every(Boolean) ? '' : 'disabled'}>${k === 'go' ? 'Hand out' : 'Take back'}</button></div>` : can ? `<div class="act">${x ? '<button class="ui-btn" data-swap="FS-04">Give FS-04 instead</button>' : `<button class="ui-btn" data-start>${k === 'go' ? 'Hand out' : 'Take back'}</button>`}</div>` : ''}</div></li>`; }
+function draw() { const o = list.filter((b) => b.at && b.from === at).sort((a, b) => mins(a.at) - mins(b.at)), c = list.filter((b) => b.to === at || (at === TODAY && days(b.to) < 0 && b.from < TODAY)).sort((a, b) => a.to.localeCompare(b.to) || mins(a.by) - mins(b.by)), n = o.filter((b) => b.state === 'next').length, m = c.filter((b) => b.state !== 'back').length;
+  $('h').textContent = `${near(at) === day(at) ? '' : `${near(at)}, `}${day(at)}`; $('lead').textContent = at !== TODAY ? `${o.length} going out, ${c.length} coming back` : n + m ? `${n} still to go out, ${m} to come back. It is ${NOW}.` : 'Everything for today is done.'; $('no').textContent = n; $('nb').textContent = m; $('no').hidden = !n; $('nb').hidden = !m; $('today').disabled = at === TODAY;
+  $('go').innerHTML = o.map((b) => row(b, 'go')).join('') || '<li><span></span><span class="ui-muted">Nothing goes out</span></li>'; $('bk').innerHTML = c.map((b) => row(b, 'bk')).join('') || '<li><span></span><span class="ui-muted">Nothing is due back</span></li>'; }
+const at1 = (id, k, s) => document.querySelector(`li[data-id="${id}"][data-k="${k}"] ${s}`)?.focus({ preventScroll: true });
+$('cols').addEventListener('change', (e) => { const li = e.target.closest('li'); if (!e.target.dataset.i) return; const t = ticks[li.dataset.id + li.dataset.k]; t[e.target.dataset.i] = e.target.checked; li.querySelector('[data-finish]').disabled = !t.every(Boolean); });
+$('cols').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const li = b.closest('li'), { id, k } = li.dataset, x = get(id);
+  if (b.dataset.start !== undefined) { open = id + k; draw(); at1(id, k, 'input'); } if (b.dataset.swap) { const old = x.units; x.units = [b.dataset.swap]; draw(); at1(id, k, 'button'); ui.toast(`${x.who} gets ${b.dataset.swap}`, { action: 'Undo', onAction() { x.units = old; draw(); } }); }
+  if (b.dataset.finish !== undefined) { const was = x.state; x.state = k === 'go' ? 'out' : 'back'; open = null; draw(); const nx = $(k).querySelector('button'); nx?.focus({ preventScroll: true }); ui.settle($('cols')); ui.toast(k === 'go' ? `${items(x)}: with ${x.who} until ${day(x.to)}` : `${items(x)} ${x.units.length > 1 ? 'are' : 'is'} back`, { action: 'Undo', ms: 8000, onAction() { x.state = was; open = id + k; draw(); } }); } });
+$('cols').addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { const li = e.target.closest('li'); if (!li) return; open = null; draw(); at1(li.dataset.id, li.dataset.k, 'button'); } });
+const to = (iso) => { at = iso; open = null; draw(); }; $('prev').onclick = () => to(add(at, -1)); $('next').onclick = () => to(add(at, 1)); $('today').onclick = () => { to(TODAY); $('next').focus(); };
+if (ui.state === 'handing-out') { open = '2241go'; ticks['2241go'] = [true, true, false]; } draw();
+</script>
+</body>
+</html>

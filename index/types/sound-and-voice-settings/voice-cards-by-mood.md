@@ -69,3 +69,4 @@ Two columns. The sentence stays in view at the bottom.
 
 - [Voice list with samples to play](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/voice-list-with-samples.md): Every voice has a play button. Find one by language, name or tone.
 - [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md): Set up an AI assistant: what it is for, what it may read and do, and whether it answers well.
+- Alternative to [Equaliser presets with bass and treble](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing/equaliser-presets.md) in Sound editing: Press a ready sound such as Clear voice and hear it at once. Bass and treble for the rest.

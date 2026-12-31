@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); } .wrap > * { min-width: 0; }
+h1 { font-size: 26px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; } h2 { font-size: var(--fs-16); font-weight: 600; }
+.sub { color: var(--text-muted); margin-top: 4px; } .bad { color: var(--bad); } small { font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 24px; align-items: start; } .head .ui-btn { margin-top: 4px; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); } .facts > div { padding: 14px 20px; } .facts > div:first-child { padding-left: 0; } .facts > div + div { border-left: 1px solid var(--line); } .facts dt { font-size: var(--fs-13); color: var(--text-muted); } .facts dd { font-size: 20px; font-weight: 600; margin-top: 2px; }
+.cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: start; } .cover h2 { display: flex; gap: 8px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--line-press); font-size: 18px; } .yes h2 .ui-icon { color: var(--good); } .no h2 .ui-icon { color: var(--bad); }
+.it { border-bottom: 1px solid var(--line); } .it summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; gap: 12px; align-items: center; min-height: 48px; padding: 6px 0; } .it summary::-webkit-details-marker { display: none; } .it summary:hover > span:first-child { text-decoration: underline; text-underline-offset: 3px; } .it summary .ui-icon { color: var(--text-muted); transition: transform var(--dur-1); } .it[open] summary .ui-icon { transform: rotate(90deg); } .it p { padding: 0 28px 14px 0; color: var(--text-muted); } .it p b { color: var(--text); font-weight: 500; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; } .two h2 { padding-bottom: 10px; border-bottom: 1px solid var(--line-press); } .paper { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 56px; border-bottom: 1px solid var(--line); } .paper .ui-icon { color: var(--text-muted); } .dates { padding-top: 16px; }
+.chg { display: grid; } .chg div { display: grid; grid-template-columns: minmax(0, 1.4fr) 110px 110px; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); } .chg .ui-num { text-align: right; } .chg .hd { border: 0; color: var(--text-muted); font-size: var(--fs-13); } .chg dd, .chg dt { margin: 0; }
+@media (max-width: 860px) { .head { grid-template-columns: minmax(0, 1fr); } .head .ui-btn { width: 100%; } .facts { grid-template-columns: 1fr 1fr; } .facts > div { padding: 12px 0; } .facts > div:nth-child(even) { padding-left: 16px; } .facts > div:nth-child(3) { border-left: 0; } .facts > div:nth-child(n+3) { border-top: 1px solid var(--line); } .cover, .two { grid-template-columns: minmax(0, 1fr); } .chg div { grid-template-columns: minmax(0, 1fr) 76px 76px; gap: 10px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><p class="ui-small ui-muted" style="margin-bottom:4px">Ruth and Daniel Okafor, 14 Alder Street</p><h1>Home and contents</h1><p id="until" style="margin-top:6px"></p></div><button class="ui-btn ui-btn--primary" type="button" id="main"></button></header>
+  <div id="note"></div>
+  <dl class="facts"><div><dt>House, up to</dt><dd class="ui-num">$620,000</dd></div><div><dt>Contents, up to</dt><dd class="ui-num">$85,000</dd></div><div><dt>They pay per claim</dt><dd class="ui-num">$500</dd></div><div><dt>Price a year</dt><dd class="ui-num">$1,604</dd></div></dl>
+  <div class="cover"><section class="yes"><h2><i data-ui-icon="check-circle"></i>Covered</h2><div id="yes"></div></section><section class="no"><h2><i data-ui-icon="x-circle"></i>Not covered</h2><div id="no"></div></section></div>
+  <div class="two"><section><h2>Papers</h2><ul id="papers"></ul></section><section><h2>Dates</h2><ol class="ui-timeline dates" id="dates"></ol></section></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="paper"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><article class="ui-paper" id="pb"></article></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" type="button" id="send">Email to the Okafors</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="renew"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Renew from 14 January 2027</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="chg"><div class="hd"><span>What changes</span><span class="ui-num">Now</span><span class="ui-num">New</span></div><div><span>Price a year</span><span class="ui-num">$1,604</span><b class="ui-num">$1,892</b></div><div><span>House, up to</span><span class="ui-num">$620,000</span><b class="ui-num">$650,000</b></div><div><span>They pay per water claim</span><span class="ui-num">$500</span><b class="ui-num">$1,000</b></div></div><p class="ui-muted" style="margin-top:16px">Everything else stays. The price rose because of the water claim in November.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">They agreed, renew for $1,892</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), E = ui.escape;
+const YES = [['Fire and smoke', 'full sum', 'House and contents, also when a neighbour’s fire spreads.', 'Section 2, page 11'], ['Storm', 'full sum', 'Wind, hail and rain that comes in through damage the storm made.', 'Section 2, page 12'], ['Burst pipes', '$500 to pay', 'Damage from water that escapes suddenly. Finding the leak is paid up to $2,000.', 'Section 2, page 14'], ['Theft', 'up to $85,000', 'After a break-in. Needs a police report within 7 days.', 'Section 3, page 19'], ['Jewellery and watches', 'up to $2,500 each', 'Dearer pieces only when listed by name. None are listed.', 'Section 3, page 21'], ['Visitors hurt at home', 'up to $20 million', 'When a visitor is hurt and the Okafors are at fault.', 'Section 5, page 30']];
+const NO = [['Flood', 'can be added', 'Water that rises from a river, creek or drain. Adding it costs $310 a year.', 'Section 2, page 13'], ['Slow leaks', '', 'Damage that built up over weeks, such as a shower that was never sealed.', 'Section 2, page 15'], ['Things taken outside the home', 'can be added', 'A laptop left in a car or a bike at the station. Adding it costs $96 a year.', 'Section 3, page 22'], ['Wear and rust', '', 'Things that simply got old.', 'Section 7, page 41'], ['Empty for over 60 days', '', 'Theft and water damage are not covered while nobody lives there for more than 60 days.', 'Section 7, page 42']];
+const PAPERS = [['Certificate', 'Proof for the bank, 1 page', 'This confirms that 14 Alder Street is insured for $620,000 (house) and $85,000 (contents) until 14 January 2027.'], ['Policy schedule', 'What this client has, 3 pages', 'House up to $620,000. Contents up to $85,000. $500 to pay per claim. No valuables listed.'], ['Policy wording', 'The full rules, 48 pages', 'Section 2: What is covered in your home. Section 3: Your belongings. Section 5: People hurt at your home. Section 7: What is never covered.'], ['Claim from November', 'Water damage in the kitchen, $6,240 paid', 'Pipe under the kitchen sink burst on 9 November 2026. Paid on 2 December: $6,240 after the $500 the client pays.']];
+const it = (a, ic) => a.map(x => `<details class="it"><summary><span>${x[0]}</span><small class="ui-num">${x[1]}</small>${ui.icon('chevron-right', 'sm')}</summary><p>${x[2]} <b>${x[3]}</b></p></details>`).join('');
+$('yes').innerHTML = it(YES); $('no').innerHTML = it(NO);
+$('papers').innerHTML = PAPERS.map((p, i) => `<li class="paper">${ui.icon('file')}<span class="ui-two ui-two--wrap"><span>${p[0]}</span><small>${p[1]}</small></span><button class="ui-btn ui-btn--sm" type="button" data-paper="${i}" aria-label="Open ${p[0]}">Open</button></li>`).join('');
+let st, cur;
+function seed(s) { st = typeof s === 'string' ? s : { renewed: 'renewed', 'cover-stopped': 'stopped' }[ui.state] || 'on'; const u = $('until'), m = $('main');
+  u.innerHTML = st === 'renewed' ? '<b class="ui-strong">Covered until 14 January 2028</b>. The new price and sum count from 14 January 2027.' : st === 'stopped' ? '<b class="ui-strong bad">Not covered since 20 December</b>' : '<b class="ui-strong">Covered until 14 January 2027</b>, 17 days left'; m.hidden = st === 'renewed'; m.textContent = st === 'stopped' ? 'Start the cover again' : 'See the renewal, $1,892';
+  document.querySelectorAll('.facts dd').forEach((x, i) => x.textContent = [st === 'renewed' ? '$650,000' : '$620,000', '$85,000', '$500', st === 'renewed' ? '$1,892' : '$1,604'][i]);
+  $('note').innerHTML = st === 'stopped' ? `<div class="ui-alert ui-alert--bad">${ui.icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">The payment of $401 was not made</p><p>Nothing below is covered until it is. What happened since 20 December stays without cover.</p></div></div>` : ''; $('note').hidden = st !== 'stopped';
+  const d = st === 'stopped' ? [['is-done', 'Cover started', '14 January 2026'], ['is-done', 'Payment missed', '6 December 2026'], ['is-now', 'Cover stopped', '20 December 2026']] : [['is-done', 'Cover started', '14 January 2026'], ['is-done', 'Claim paid, $6,240', '2 December 2026'], ['is-done', 'Renewal offer sent', '14 December 2026'], st === 'renewed' ? ['is-done', 'Renewed for $1,892', 'Today'] : ['is-now', 'Cover ends', '14 January 2027, 11:59 pm']]; if (st === 'renewed') d.push(['is-next', 'Next renewal', '14 January 2028']);
+  $('dates').innerHTML = d.map(x => `<li class="${x[0]}"><span>${x[1]}</span><time>${x[2]}</time></li>`).join(''); }
+document.addEventListener('ui:state', () => { seed(); document.querySelectorAll('.it').forEach((x, i) => x.open = ui.state === 'clause-open' && (i === 2 || i === 6)); });
+$('main').addEventListener('click', e => { if (st === 'stopped') { seed('on'); ui.toast('Payment link for $401 sent. Cover starts again from today when it is paid.', { action: 'Undo', onAction() { seed('stopped'); $('main').focus(); } }); } else ui.open('renew', e.currentTarget); });
+$('renew').addEventListener('close', () => { if ($('renew').returnValue !== 'yes') return; seed('renewed'); ui.toast('Renewed for $1,892 until 14 January 2028', { action: 'Undo', ms: 10000, onAction() { seed('on'); $('main').focus(); } }); });
+$('papers').addEventListener('click', e => { const b = e.target.closest('[data-paper]'); if (!b) return; cur = PAPERS[b.dataset.paper]; $('pt').textContent = cur[0]; $('pb').innerHTML = `<p class="ui-small ui-muted">Southgate Mutual, policy HP-20418</p><h3 class="ui-title" style="margin:8px 0 12px">${cur[0]}</h3><p>${cur[2]}</p>`; ui.open('paper', b); });
+$('send').addEventListener('click', () => { ui.close('paper'); ui.toast(`${cur[0]} emailed to ruth@okafor.example`); });
+</script>
+</body>
+</html>

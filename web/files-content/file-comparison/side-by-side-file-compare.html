@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side-by-side file compare</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 32px 0; }
+.top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.top h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); flex: 1 1 300px; }
+.step { display: flex; align-items: center; gap: 4px; }
+.heads, .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; }
+.heads { position: sticky; top: 0; z-index: 2; background: var(--surface); border-bottom: 1px solid var(--line); padding: 8px 0; }
+.heads > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; padding-left: 16px; }
+.pair { margin: 0; padding: 0; border: 0; min-width: 0; scroll-margin: 88px; }
+.same p { margin: 0; padding: 10px 16px; color: var(--text-muted); overflow-wrap: anywhere; }
+.diff { margin: 10px 0; }
+.side { position: relative; display: flex; gap: 12px; padding: 12px 16px; border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
+.side:hover { background: var(--wash-1); } .side:has(:checked) { background: var(--wash-accent); border-color: var(--accent); }
+.side:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .side .ui-radio { flex: none; margin-top: 1px; }
+.side mark { background: color-mix(in oklab, var(--warn) 24%, var(--surface)); color: var(--text); border-radius: 3px; padding: 1px 2px; }
+.who { display: none; } .diff.is-now .side { box-shadow: 0 0 0 1px var(--line-field); }
+.fold { display: block; width: 100%; margin: 8px 0; }
+.foot { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: flex-end; gap: 16px; padding: 12px 4px; margin-inline: -4px; margin-top: 16px; background: var(--surface); border-top: 1px solid var(--line); }
+.foot p { margin: 0; }
+.done { max-width: 720px; margin: 0 auto; padding: 32px 16px; } .done .ui-paper { margin-top: 24px; } .done p { overflow-wrap: anywhere; }
+@media (max-width: 719px) {
+  .wrap { padding: 16px 16px 0; } .top h1 { font-size: 22px; flex-basis: 100%; } .step { width: 100%; } .step span { flex: 1; text-align: center; }
+  .heads { gap: 8px; } .heads > div { padding: 0; flex-direction: column; align-items: stretch; } .heads small { display: none; }
+  .same { grid-template-columns: 1fr; } .same p { padding: 8px 0; } .same p + p { display: none; }
+  .diff { grid-template-columns: 1fr; gap: 8px; margin: 12px 0 20px; } .who { display: block; } .foot .ui-btn { flex: 1; }
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="work">
+  <div class="top"><h1 id="ttl"></h1><div class="step" id="step"><button class="ui-btn ui-btn--icon" id="prev" data-ui-tip="Difference before" data-ui-tip-side="bottom" data-ui-key="p"><i data-ui-icon="arrow-up"></i></button><span class="ui-num" id="pos"></span><button class="ui-btn ui-btn--icon" id="next" data-ui-tip="Next difference" data-ui-tip-side="bottom" data-ui-key="n"><i data-ui-icon="arrow-down"></i></button></div></div>
+  <div class="heads" id="heads"><div><span class="ui-two"><b>Our terms.docx</b><small>12 December</small></span><button class="ui-btn ui-btn--sm" data-all="0">Keep all of ours</button></div><div><span class="ui-two"><b>Bellbird terms.docx</b><small>Today, 9:05 am</small></span><button class="ui-btn ui-btn--sm" data-all="1">Keep all of theirs</button></div></div>
+  <div id="rows"></div>
+  <div class="ui-empty" id="none" hidden></div>
+  <div class="foot" data-ui-foot id="foot"><p id="count" class="ui-num" aria-live="polite"></p><button class="ui-btn ui-btn--primary" id="save">Save as a new file</button></div>
+</main>
+<main class="done" id="done" hidden><h1 class="ui-title" tabindex="-1" id="donet">Agreed terms.docx is saved</h1><p class="ui-muted" id="donep"></p><button class="ui-btn" id="back">Go back and change it</button><article class="ui-paper" id="paper"></article></main>
+<script>
+const $ = id => document.getElementById(id);
+const BASE = [
+  ['Orders', 'An order is binding once we have confirmed it by email.', 0],
+  ['Prices', 'Prices are in Australian dollars and do not include delivery.', 0],
+  ['Payment', 'Invoices are due within 14 days of the invoice date.', 'Invoices are due within 45 days of the invoice date.'],
+  ['Late payment', 'We may pause deliveries while an invoice is overdue.', 'We may pause deliveries while an invoice is more than 30 days overdue.'],
+  ['Delivery', 'We deliver on weekdays between 8 am and 4 pm.', 0],
+  ['Access', 'Somebody must be there to sign for the goods.', 0],
+  ['Partial delivery', 'We may send an order in several parts.', 0],
+  ['Risk', 'The goods are your responsibility from the moment you sign.', 0],
+  ['Returns', 'Unopened goods can come back within 30 days, in their original box.', 'Unopened goods can come back within 60 days, in any box.'],
+  ['Made to order', 'Printed and engraved goods cannot be returned.', null],
+  ['Faults', 'Tell us about a fault within 7 days and we replace the goods.', 0],
+  ['Price rises', null, 'Prices stay the same for 12 months from the date of signing.'],
+  ['Ending', 'Either side can end this agreement with 30 days notice in writing.', 0],
+];
+let rows, diffs, now, open;
+function words(a, b) { // marks the words that are not in the other text
+  const A = a.split(' '), B = b.split(' '), t = Array.from({ length: A.length + 1 }, () => Array(B.length + 1).fill(0));
+  for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--) t[i][j] = A[i] === B[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  const x = [], y = []; let i = 0, j = 0;
+  while (i < A.length || j < B.length) A[i] === B[j] ? (x.push([A[i++], 0]), y.push([B[j++], 0])) : j >= B.length || (i < A.length && t[i + 1][j] >= t[i][j + 1]) ? x.push([A[i++], 1]) : y.push([B[j++], 1]);
+  const out = l => l.map(([w, m], k) => { const s = ui.escape(w); return (k && !(m && l[k - 1][1]) ? ' ' : '') + (m && !(k && l[k - 1][1]) ? '<mark>' : '') + (m && k && l[k - 1][1] ? ' ' : '') + s + (m && !(l[k + 1] && l[k + 1][1]) ? '</mark>' : ''); }).join('');
+  return [out(x), out(y)];
+}
+const WHO = ['Ours', 'Theirs'];
+function draw() {
+  let html = '', run = [];
+  const flush = () => { const long = run.length > 2 && !open.has(run[0].i); if (long) html += `<button class="ui-btn ui-btn--ghost fold" data-open="${run[0].i}">Show ${run.length} paragraphs that are the same</button>`; else html += run.map(r => `<div class="pair same"><p><b>${r.t}.</b> ${ui.escape(r.a)}</p><p><b>${r.t}.</b> ${ui.escape(r.b)}</p></div>`).join(''); run = []; };
+  for (const r of rows) {
+    if (!r.n) { run.push(r); continue; }
+    flush();
+    const both = r.a !== null && r.b !== null ? words(r.a, r.b) : [r.a, r.b].map((s, k) => s === null ? `<span class="ui-muted">Not in ${k ? 'their' : 'our'} file</span>` : `<mark>${ui.escape(s)}</mark>`);
+    html += `<fieldset class="pair diff" data-i="${r.i}"><legend class="ui-sr">Difference ${r.n}: ${r.t}</legend>${both.map((s, k) => `<label class="side"><input class="ui-radio" type="radio" name="d${r.i}" value="${k}" ${r.pick === k ? 'checked' : ''}><span><span class="who ui-small ui-muted">${WHO[k]}</span><b>${r.t}.</b> ${s}</span></label>`).join('')}</fieldset>`;
+  }
+  flush(); $('rows').innerHTML = html; tell();
+}
+function tell() {
+  const left = diffs.filter(d => d.pick === undefined).length;
+  $('pos').textContent = now < 0 ? `${diffs.length} in all` : `${now + 1} of ${diffs.length}`;
+  $('count').textContent = left ? `${diffs.length - left} of ${diffs.length} chosen` : 'All chosen';
+  document.querySelectorAll('.diff').forEach(f => f.classList.toggle('is-now', !!diffs[now] && +f.dataset.i === diffs[now].i));
+}
+function go(n) { if (!diffs.length) return; now = (n + diffs.length) % diffs.length; const f = document.querySelector(`.diff[data-i="${diffs[now].i}"]`); tell(); f.scrollIntoView({ block: 'center', behavior: 'smooth' }); (f.querySelector(':checked') || f.querySelector('input')).focus({ preventScroll: true }); }
+$('next').addEventListener('click', () => go(now + 1)); $('prev').addEventListener('click', () => go(now < 0 ? diffs.length - 1 : now - 1));
+$('rows').addEventListener('change', e => { const d = rows[e.target.closest('.diff').dataset.i]; d.pick = +e.target.value; now = diffs.indexOf(d); tell(); });
+$('rows').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return; open.add(+b.dataset.open); draw(); });
+$('heads').addEventListener('click', e => { const b = e.target.closest('[data-all]'); if (!b) return; const old = diffs.map(d => d.pick), k = +b.dataset.all; const set = v => { diffs.forEach((d, i) => { d.pick = v[i]; }); draw(); }; set(diffs.map(() => k)); ui.toast.clear(); ui.toast(k ? 'All of theirs kept' : 'All of ours kept', { action: 'Undo', onAction: () => set(old) }); });
+$('save').addEventListener('click', () => {
+  const left = diffs.findIndex(d => d.pick === undefined);
+  if (left >= 0) { go(left); ui.toast(`Choose a side here first. ${diffs.filter(d => d.pick === undefined).length} left.`); return; }
+  const text = rows.map(r => [r.t, r.n && r.pick ? r.b : r.a]).filter(r => r[1] !== null), n = diffs.filter(d => d.pick).length;
+  $('donep').textContent = `${diffs.length - n} from ours, ${n} from theirs. Both files are still there.`;
+  $('paper').innerHTML = `<h2 class="ui-title">Terms of sale</h2>${text.map(([t, s]) => `<p><b>${t}.</b> ${ui.escape(s)}</p>`).join('')}`;
+  ui.toast.clear(); $('work').hidden = true; $('done').hidden = false; scrollTo(0, 0); ui.settle($('done')); $('donet').focus();
+});
+$('back').addEventListener('click', () => { $('done').hidden = true; $('work').hidden = false; ui.settle($('work')); $('save').focus(); });
+document.addEventListener('ui:state', () => {
+  let src = BASE; const s = ui.state;
+  if (s === 'identical') src = BASE.map(([t, a, b]) => [t, a ?? b, 0]);
+  if (s === 'many') src = Array.from({ length: 8 }, (_, k) => BASE.map(([t, a, b]) => [k ? `${t}, schedule ${k}` : t, a, b])).flat();
+  rows = src.map(([t, a, b], i) => ({ t, a, b: b === 0 ? a : b, i })); diffs = rows.filter(r => r.a !== r.b); diffs.forEach((d, k) => { d.n = k + 1; });
+  now = -1; open = new Set(); draw();
+  const bad = s === 'unreadable', off = bad || !diffs.length;
+  $('ttl').textContent = bad ? 'Bellbird terms.pdf cannot be compared yet' : off ? 'No differences' : `${diffs.length} differences`;
+  for (const id of ['step', 'heads', 'rows', 'foot']) $(id).hidden = off; $('none').hidden = !off;
+  $('none').innerHTML = bad ? `<p>It is a scan, a picture of the pages. Its words have to be read first.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="read">Read the words</button><button class="ui-btn">Choose another file</button></div>` : `<p>Our terms.docx and Bellbird terms.docx say the same, word for word.</p><div class="ui-empty__actions"><button class="ui-btn">Compare other files</button></div>`;
+  $('done').hidden = true; $('work').hidden = false;
+});
+$('none').addEventListener('click', e => { if (!e.target.closest('#read')) return; e.target.setAttribute('aria-busy', 'true'); setTimeout(() => ui.setState('default'), 1200); });
+</script>
+</body>
+</html>

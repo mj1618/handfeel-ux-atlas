@@ -82,3 +82,4 @@ A bar at the bottom: the score, the next thing, See list. The list opens as a sh
 - [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md): Help a new account do the few things that make the product useful.
 - [Last updated and content freshness](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-freshness.md): Let someone see whether a page, price or guide can be trusted today.
 - Alternative to [Search and share preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings/search-and-share-preview.md) in Website settings and menus: Title, description and picture at the left. The search result and share cards at the right.
+- Alternative to [AI design feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-screen-design/ai-design-feedback.md) in App screen design tools: An AI marks what may not work on the screen, says why, and shows the fix before you keep it.

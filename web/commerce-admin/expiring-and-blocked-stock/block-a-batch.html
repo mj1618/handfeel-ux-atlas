@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block a batch everywhere</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > div { min-width: 0; }
+.head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+.late { color: var(--bad); } .soon { color: var(--warn); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 72px; gap: 20px; } .head h1 { font-size: 22px; } }
+.wrap { max-width: 880px; } .find { display: flex; gap: 8px; align-items: end; max-width: 460px; } .find .ui-field { flex: 1; min-width: 0; }
+.hero { display: grid; gap: 4px; } .hero h2 { font-size: var(--fs-20); line-height: var(--lh-20); } .hero .big { font-size: 40px; line-height: 48px; letter-spacing: -.02em; font-weight: var(--fw-strong); } .hero.done .big { color: var(--good); }
+.pl { border-top: 1px solid var(--line-press); } .pl li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .pl .n { font-size: var(--fs-20); font-weight: var(--fw-strong); text-align: right; font-variant-numeric: tabular-nums; } .pl small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .pl small.open { color: var(--bad); } .pl .gone .n { color: var(--text-muted); font-weight: var(--fw-regular); }
+.do { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 20px; } .do .go { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+@media (max-width: 640px) { #out > .hero { order: -2; } #out > .do { order: -1; } .do { grid-template-columns: minmax(0, 1fr); } .do .go .ui-btn { width: 100%; } .pl li { grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; } .pl li > :nth-child(3) { grid-column: 2; justify-self: start; } .pl li > :nth-child(3):empty { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1>Block a batch</h1><p>Type the number printed on the pack. Nothing is blocked until you say so.</p></div></header>
+<form class="find" id="f"><div class="ui-field"><label class="ui-label" for="b">Batch number</label><div class="ui-control"><i data-ui-icon="barcode"></i><input class="ui-input" id="b" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="L7043"></div></div><button class="ui-btn ui-btn--lg">Find</button></form>
+<div id="out" class="ui-stack ui-stack--lg" aria-live="polite"></div>
+</main>
+<script>
+/* ==== One food shop and its batches, the same in every option. ==== */
+const TODAY = '2026-12-28', $ = (id) => document.getElementById(id), esc = ui.escape, D = (iso) => ui.date.fromIso(iso);
+const num = (n) => n.toLocaleString('en-AU'), days = (iso) => Math.round((D(iso) - D(TODAY)) / 864e5);
+const day = (iso) => { const d = D(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const left = (iso) => { const n = days(iso); return n < -1 ? `${-n} days ago` : n === -1 ? 'Yesterday' : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${n} days`; };
+const packs = (n) => `${num(n)} ${n === 1 ? 'pack' : 'packs'}`;
+const STOCK = [
+  ['salmon', 'Smoked salmon, 200 g', 'L6120', '2026-12-27', 6, 'Fridge 2', 14.5, 8.2, 2], ['dip', 'Beetroot dip, 250 g', 'L6098', '2026-12-26', 9, 'Fridge 2', 6.9, 3.1, 2],
+  ['pies', 'Chicken pies, 2 pack', 'L6204', '2026-12-28', 9, 'Fridge 1', 11.9, 6.4, 3], ['milk', 'Full cream milk, 2 L', 'L6231', '2026-12-30', 24, 'Fridge 1', 4.8, 3.2, 11],
+  ['yoghurt', 'Greek yoghurt, 1 kg', 'L6177', '2026-12-31', 38, 'Fridge 1', 8.5, 4.6, 6], ['pesto', 'Basil pesto, 190 g', 'L6015', '2027-01-02', 22, 'Fridge 2', 7.9, 3.9, 2],
+  ['crumpets', 'Sourdough crumpets, 6 pack', 'L6240', '2027-01-03', 30, 'Bakery shelf', 6.5, 2.8, 5], ['halloumi', 'Halloumi, 250 g', 'L5520', '2027-01-08', 45, 'Fridge 2', 9.8, 5.4, 2],
+  ['oat', 'Oat milk, barista, 1 L', 'L3309', '2027-01-18', 60, 'Aisle 3', 4.2, 2.3, 5], ['stock', 'Slow-cooked chicken stock, low salt, family size, 1 L', 'L4471', '2027-01-22', 26, 'Aisle 2', 8.6, 4.1, 1],
+  ['choc', 'Dark chocolate with sea salt, 100 g', 'L2876', '2027-02-14', 84, 'Aisle 4', 5.4, 2.4, 3], ['oil', 'Chilli oil, 250 ml', 'L7043', '2027-03-20', 40, 'Aisle 2', 12.5, 5.8, 1],
+].map(([id, name, batch, date, qty, place, price, cost, rate]) => ({ id, name, batch, date, qty, place, price, cost, rate }));
+const BATCH = { L7043: { name: 'Chilli oil, 250 ml', unit: 'jars', from: 'Red Lantern Foods, received 14 Dec', where: [['shelf', 40, 'On the shelf', 'Aisle 2, Fitzroy shop'], ['store', 120, 'In the online warehouse', 'Rack C, level 2'], ['orders', 14, 'Packed in 3 open orders', 'Not collected by the courier yet'], ['geelong', 24, 'In the Geelong shop', 'Arrived on 21 Dec']], sold: 58, people: 41 }, L6177: { name: 'Greek yoghurt, 1 kg', unit: 'tubs', from: 'Kyrenia Dairy, received 19 Dec', where: [['shelf', 38, 'On the shelf', 'Fridge 1, Fitzroy shop']], sold: 22, people: 19 } };
+let id = null, on = null, called = false; const REASON = ['Supplier recall', 'Packs leak or are damaged', 'Wrong label or allergen', 'Customer complaint'];
+const total = (b) => b.where.reduce((s, w) => s + w[1], 0);
+const AFTER = { shelf: ['The till refuses it now', 'Take it off the shelf'], store: ['Pickers can no longer choose it'], orders: ['3 orders paused. Take the jars out of the parcels'], geelong: ['No answer from their till yet. Last online 9:12 am'] };
+function draw() { const o = $('out'); if (!id) { o.innerHTML = '<p class="ui-muted">Try L7043 or L6177.</p>'; return; } const b = BATCH[id]; if (!b) { o.innerHTML = `<div class="ui-empty">${ui.icon('search')}<h3>No batch ${esc(id)}</h3><p>Check the number: it starts with L and has four digits. It stands next to the best before date.</p></div>`; return; }
+  const t = total(b), wait = on && b.where.some((w) => w[0] === 'geelong') && !called, sure = t - (wait ? 24 : 0);
+  o.innerHTML = `<div class="hero ${on && !wait ? 'done' : ''}"><h2 tabindex="-1">${esc(b.name)}, batch ${id}</h2><p class="big">${on ? `${sure} of ${t} blocked` : `${t} can still be sold`}</p><p class="ui-muted">${on ? `${esc(on.why)}. Blocked by you at 10:20 am. ${esc(on.who)} decides what happens next.` : esc(b.from)}</p></div>
+  <ul class="pl">${b.where.map(([k, n, w, s]) => `<li><span class="n">${n}</span><span>${w}<small class="${on && k === 'geelong' && !called ? 'open' : ''}">${on ? (k === 'geelong' && called ? 'Confirmed by phone at 10:22 am' : AFTER[k][0]) : s}</small></span><span>${on ? k === 'geelong' && !called ? '<button class="ui-btn ui-btn--sm" data-call>They confirmed by phone</button>' : `<span class="ui-status ui-status--done">Blocked</span>` : ''}</span></li>`).join('')}<li class="gone"><span class="n">${b.sold}</span><span>Already sold<small>${on ? `Cannot be blocked. ${b.people} customers left an address` : `To ${b.people} customers we can write to`}</small></span><span>${on ? '<button class="ui-btn ui-btn--sm" data-list>Copy addresses</button>' : ''}</span></li></ul>
+  ${on ? '<div class="ui-row"><button class="ui-btn" data-free>Unblock the batch</button></div>' : `<form class="do" id="go"><div class="ui-field"><label class="ui-label" for="why">Reason</label><span class="ui-select"><select id="why">${REASON.map((r) => `<option>${r}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="who">Who decides later</label><span class="ui-select"><select id="who"><option>Marta Nowak</option><option>Imogen Kerr</option></select></span></div><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg">Block all ${t} ${b.unit}</button><span class="ui-muted">You can undo this.</span></div></form>`}`; }
+const title = () => $('out').querySelector('h2')?.focus({ preventScroll: true });
+$('f').addEventListener('submit', (e) => { e.preventDefault(); const v = $('b').value.trim().toUpperCase().replace(/\s/g, ''); if (!v) return $('b').focus(); id = /^\d/.test(v) ? `L${v}` : v; on = null; called = false; draw(); title(); });
+$('out').addEventListener('submit', (e) => { e.preventDefault(); on = { why: $('why').value, who: $('who').value }; draw(); ui.settle($('out')); title(); ui.toast(`${BATCH[id].name.split(',')[0]} is blocked`, { action: 'Undo', ms: 9000, onAction() { on = null; called = false; draw(); title(); } }); });
+$('out').addEventListener('click', (e) => { if (e.target.closest('[data-call]')) { called = true; draw(); title(); ui.toast('Geelong is blocked too'); } if (e.target.closest('[data-list]')) { navigator.clipboard?.writeText('41 addresses').catch(() => {}); ui.toast(`${BATCH[id].people} addresses copied`); } if (e.target.closest('[data-free]')) { const was = [on, called]; on = null; called = false; draw(); title(); ui.toast('The batch can be sold again', { action: 'Undo', onAction() { [on, called] = was; draw(); title(); } }); } });
+if (ui.state !== 'type-a-number') { id = ui.state === 'not-found' ? 'L7034' : 'L7043'; $('b').value = id; } if (['blocked', 'all-confirmed'].includes(ui.state)) on = { why: 'Supplier recall', who: 'Marta Nowak' }; called = ui.state === 'all-confirmed'; draw();
+</script>
+</body>
+</html>

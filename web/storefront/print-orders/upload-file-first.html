@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload a file first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 760px; margin-inline: auto; padding: 32px 24px 64px; display: grid; gap: 24px; }
+main > *, .g > *, .t > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .big:focus { outline: 0; }
+.h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } .big { font-size: 22px; line-height: 28px; } }
+/* This option */
+main { max-width: 860px; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: end; }
+.li label { position: relative; display: grid; grid-template-columns: 24px 92px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 12px; border-top: 1px solid var(--line); cursor: pointer; } .li li:last-child label { border-bottom: 1px solid var(--line); } .li label:hover { background: var(--wash-1); } .li label:has(:checked) { background: var(--wash-accent); }
+.th { height: 92px; display: grid; place-items: center; } .th .fl, .th img { display: block; max-width: 100%; box-shadow: 0 0 0 1px var(--line), 0 2px 6px oklch(.2 .02 85 / .16); object-fit: cover; }
+.li b { font-size: var(--fs-16); line-height: 22px; display: block; } .pr { text-align: right; } .pr b { font-variant-numeric: tabular-nums; }
+.foot { position: sticky; bottom: 0; padding: 14px 0; background: var(--surface); border-top: 1px solid var(--line); }
+.big-drop .ui-drop { padding-block: 72px; }
+@media (max-width: 640px) { .top { grid-template-columns: minmax(0, 1fr); } .li label { grid-template-columns: 24px 56px minmax(0, 1fr) auto; gap: 10px; padding-inline: 4px; } .th { height: auto; zoom: .62; } .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <section id="v-up" class="g big-drop" style="gap:20px" hidden><div class="t"><h1 class="big">Drop your file and see what it can become</h1><p>We read its size and show the products that fit, with prices.</p></div>
+    <label class="ui-drop" id="drop"><i data-ui-icon="upload"></i><b>Drop your file here</b><span>PDF, JPG or PNG, up to 50 MB</span><input type="file" id="file" accept=".pdf,image/*" aria-label="Choose your file"></label><p class="ui-error" id="bad" role="alert" hidden><i data-ui-icon="alert sm"></i><span></span></p>
+    <div><button class="ui-btn" type="button" id="eg">Use an example file</button></div></section>
+  <section id="v-fit" class="g" style="gap:20px">
+    <div class="top"><div class="t"><h1 class="big" id="head" tabindex="-1"></h1><p id="about"></p></div><div class="ui-field"><label class="ui-label" for="qty">How many</label><span class="ui-select"><select id="qty"></select></span></div></div>
+    <ul class="li" id="li" role="radiogroup" aria-label="What to print it as"></ul>
+    <div class="foot acts" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go"></button><button class="ui-btn ui-btn--ghost" type="button" id="new">Use another file</button></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, cash = n => n % 1 ? ui.money(n) : '$' + n.toLocaleString('en-AU');
+/* The flyer, drawn in millimetres: 148 x 210 when cut, 3 mm more on each side for the bleed. */
+const COL = { teal: ['Teal', 'oklch(.36 .06 200)'], blue: ['Blue', 'oklch(.36 .11 262)'], plum: ['Plum', 'oklch(.36 .1 350)'], green: ['Green', 'oklch(.36 .07 150)'] };
+const SKY = { dawn: ['Morning run', 'oklch(.9 .06 75)', 'oklch(.8 .13 60)', 'oklch(.72 .07 165)', 'oklch(.6 .07 170)'], dusk: ['Evening run', 'oklch(.82 .06 300)', 'oklch(.88 .1 50)', 'oklch(.55 .07 285)', 'oklch(.44 .07 280)'], sea: ['By the sea', 'oklch(.93 .03 220)', 'oklch(.93 .1 95)', 'oklch(.7 .09 230)', 'oklch(.86 .05 90)'] };
+const WORDS = { head: 'Back to running, without the pain', offer: 'First visit $45 in January', contact: '(03) 5550 0142  ·  12 Rathmore Street, Carlton' };
+let uid = 0;
+const FACE = "'Avenir Next', 'Segoe UI', Helvetica, Arial, sans-serif", pen = document.createElement('canvas').getContext('2d');
+const wide = (text, size) => { pen.font = `700 100px ${FACE}`; return pen.measureText(text).width * size / 100; };
+function wrap(text, size, width) { const out = ['']; text.trim().split(/\s+/).forEach(w => { const l = out.length - 1; if (out[l] && wide(out[l] + ' ' + w, size) > width) out.push(w); else out[l] += (out[l] ? ' ' : '') + w; }); return out; }
+const place = (layout = 'top') => layout === 'below' ? { head: [10, 26, 15], offer: [10, 78, 8], contact: [10, 95, 5.1] } : layout === 'plain' ? { head: [10, 62, 19], offer: [10, 150, 9], contact: [10, 197, 5.1] } : { head: [10, 140, 15], offer: [10, 183, 8], contact: [10, 199, 5.1] };
+function flyer(o = {}) {
+  const { colour = 'teal', sky = 'dawn', blur = false, bleed = true, layout = 'top', side = 'front', view = '-3 -3 154 216', shift = 0, label = 'Flyer for Linden Physio', cls = '' } = o, w = { ...WORDS, ...o.words }, at = { ...place(layout), ...o.at };
+  const id = 'f' + ++uid, [, s1, s2, s3, s4] = SKY[sky], c = COL[colour][1], b = bleed ? 3 : 0, wh = 'oklch(1 0 0)';
+  const box = `<clipPath id="${id}"><rect x="${-b}" y="${-b}" width="${148 + 2 * b}" height="${210 + 2 * b}"/></clipPath>`, y0 = layout === 'below' ? 100 : 0;
+  const text = (k, weight, fill) => { const [x, y, z] = at[k], ls = wrap(w[k], z, 148 - 8 - x); return `<text x="${x}" y="${y}" font-size="${z}" font-weight="${weight}" fill="${fill}" letter-spacing="${z > 12 ? -.3 : 0}">${ls.map((l, i) => `<tspan x="${x}" dy="${i ? z * 1.12 : 0}">${esc(l)}</tspan>`).join('')}</text>`; };
+  const photo = layout === 'plain' ? '' : `<g ${blur ? `filter="url(#${id}b)"` : ''}><g transform="translate(0 ${y0})"><rect x="-6" y="-6" width="160" height="${layout === 'below' ? 122 : 126}" fill="${s1}"/><circle cx="112" cy="34" r="15" fill="${s2}"/><path d="M-6 88Q30 62 74 80T154 70V120H-6Z" fill="${s3}"/><path d="M-6 104Q60 90 154 100V120H-6Z" fill="${s4}"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M73 51 58 56 54 68" stroke="oklch(.55 .08 45)" stroke-width="5.5"/><path d="M66 73 54 89 36 87" stroke="oklch(.3 .04 260)" stroke-width="8"/><path d="M36 87l-1-6" stroke="${wh}" stroke-width="5"/><path d="M74 50 67 72" stroke="oklch(.62 .19 30)" stroke-width="14"/><path d="M67 73 84 81 80 101" stroke="oklch(.34 .04 260)" stroke-width="8.5"/><path d="M80 103h7" stroke="${wh}" stroke-width="5"/><path d="M76 51 86 63 98 55" stroke="oklch(.62 .08 45)" stroke-width="5.5"/></g><circle cx="80" cy="35" r="7.5" fill="oklch(.62 .08 45)"/><path d="M72 34a8 8 0 0 1 15-3q-8-1-9 4l-6 5q-5 1-8 5 1-7 8-11Z" fill="oklch(.28 .03 40)"/></g></g>`;
+  const panel = layout === 'below' ? `<rect x="-3" y="-3" width="154" height="105" fill="${c}"/>` : layout === 'plain' ? `<rect x="-3" y="-3" width="154" height="216" fill="${c}"/><circle cx="130" cy="20" r="44" fill="oklch(1 0 0 / .1)"/>` : `<rect x="-3" y="117" width="154" height="96" fill="${c}"/>`;
+  const front = photo + panel + text('head', 700, wh) + text('offer', 700, 'oklch(.88 .12 85)') + text('contact', 500, wh);
+  const back = `<rect x="-3" y="-3" width="154" height="216" fill="oklch(.985 .005 90)"/><rect x="-3" y="-3" width="154" height="45" fill="${c}"/><text x="10" y="28" font-size="12" font-weight="700" fill="${wh}">Linden Physio</text><g font-size="6" fill="oklch(.25 .02 230)"><text x="10" y="60" font-weight="700" font-size="7.5">We help with</text>${['Knees, hips and ankles', 'Backs and necks', 'Coming back after an operation', 'Training for your first race'].map((t, i) => `<text x="10" y="${72 + i * 10}">${t}</text>`).join('')}<text x="10" y="128" font-weight="700" font-size="7.5">Open</text><text x="10" y="140">Monday to Friday, 7 am to 7 pm</text><text x="10" y="150">Saturday, 8 am to 1 pm</text></g><g transform="translate(0 162)"><rect x="-3" y="0" width="154" height="54" fill="oklch(.92 .02 200)"/><path d="M-3 20 151 32M50-0 62 54M110 0 100 54" stroke="${wh}" stroke-width="5"/><circle cx="57" cy="24.500" r="5" fill="oklch(.58 .2 28)"/></g>`;
+  return `<svg class="fl ${cls}" viewBox="${view}" role="img" aria-label="${esc(label)}" font-family="${FACE}"><defs>${box}<filter id="${id}b" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.3"/></filter></defs>${shift ? `<rect width="148" height="210" fill="${wh}"/>` : ''}<g transform="translate(${shift} ${shift})"><g clip-path="url(#${id})"><rect x="-3" y="-3" width="154" height="216" fill="${wh}"/>${side === 'back' ? back : front}</g></g>${o.over || ''}</svg>`;
+}
+const CUT = '0 0 148 210';
+/* Prices for A5 flyers on 130 g paper; other choices multiply them */
+const QTY = [100, 250, 500, 1000, 2500, 5000], BASE = [39, 52, 68, 94, 168, 279];
+const priceOf = (q, k = 1, extra = 0) => Math.round(BASE[QTY.indexOf(q)] * k) + extra;
+const each = (p, q) => p / q >= 1 ? cash(Math.round(p / q * 100) / 100) : (p / q * 100).toFixed(p / q < .1 ? 1 : 0) + 'c';
+const num = n => n.toLocaleString('en-AU');
+/* The flyer as parts people can press */
+const PART = { photo: ['Photo', 0, 0, 148, 116], head: ['Headline', 6, 123, 136, 40], offer: ['Offer', 6, 172, 130, 15], contact: ['Phone and address', 6, 191, 130, 13] };
+const parts = (marks, side) => side === 'back' ? '' : Object.entries(PART).map(([k, [n, x, y, w, h]]) => `<button type="button" class="part${marks[k] ? ' has' : ''}" data-part="${k}" aria-label="${n}${marks[k] ? ', ' + marks[k][1] : ''}" style="left:${x / 1.48}%;top:${y / 2.1}%;width:${w / 1.48}%;height:${h / 2.1}%">${marks[k] ? `<span>${marks[k][0]}</span>` : ''}</button>`).join('');
+/* name, width, height in mm, price factor */
+const FORM = [['Business card', 85, 55, .7], ['A6 postcard', 105, 148, .95], ['Bookmark flyer', 99, 210, .9], ['A5 flyer', 148, 210, 1], ['A4 flyer', 210, 297, 1.5], ['A3 poster', 297, 420, 3], ['A2 poster', 420, 594, 4.8], ['Square flyer', 148, 148, .95]];
+const EG = { name: 'linden-flyer.pdf', w: 154, h: 216, pages: 2, px: 1819, bleed: true };
+const low = t => /^A\d/.test(t) ? t : t.toLowerCase();
+let f = EG, pick = 0, fits = [], qty = 500;
+$('qty').innerHTML = QTY.map(n => `<option value="${n}" ${n === qty ? 'selected' : ''}>${num(n)}</option>`).join('');
+function match() { const r = [];
+  FORM.forEach(([name, w, h, k]) => { const [W, H] = (f.w > f.h) === (w > h) ? [w, h] : [h, w], fw = f.w - (f.bleed ? 6 : 0), fh = f.h - (f.bleed ? 6 : 0), off = Math.abs(fw / fh / (W / H) - 1); if (off > .035 && !f.any) return;
+    const z = Math.max(W / fw, H / fh), dpi = f.px ? f.px / (f.w * z / 25.4) : 300, same = !f.pixels && Math.abs(z - 1) < .02; r.push({ name, W, H, k, z, dpi, same, soft: dpi < 150, cut: off > .035, rank: same ? 0 : (dpi < 150 ? 10 : 1) + Math.abs(Math.log(z)) }); });
+  return r.sort((a, b) => a.rank - b.rank).slice(0, 4); }
+const note = x => x.soft ? '<span class="ui-row" style="gap:4px">' + ui.icon('alert', 'sm') + 'Pictures will look blurred at this size</span>' : x.cut ? 'Another shape: some of the edge is cut off' : x.same ? 'Same size as your file' : f.pixels ? 'Sharp at this size' : x.z > 1 ? 'Your file enlarged, still sharp' : 'Your file made smaller: small text gets smaller too';
+function draw() { fits = match(); const n = fits[0]; if (pick >= fits.length) pick = 0;
+  $('head').textContent = n && !n.cut && !n.soft ? `Your file fits ${n.name[0] === 'A' ? 'an' : 'a'} ${low(n.name)}` : n && n.soft ? 'Your file is too small to print well' : 'Your file has an unusual shape';
+  $('about').textContent = `${f.name}, ${f.pixels || `${Math.round(f.w - (f.bleed ? 6 : 0))} × ${Math.round(f.h - (f.bleed ? 6 : 0))} mm`}${f.pages ? `, ${f.pages} page${f.pages > 1 ? 's' : ''}` : ''}`;
+  $('li').innerHTML = fits.map((x, i) => { const s = Math.min(92 / x.W, 92 * Math.sqrt(Math.min(1, x.H / 420)) / x.H), st = `style="height:${Math.round(x.H * s)}px;width:${Math.round(x.W * s)}px"`; return `<li><label><input class="ui-radio" type="radio" name="p" value="${i}" ${i === pick ? 'checked' : ''}><span class="th">${f.url ? `<img alt="" src="${f.url}" ${st}>` : flyer({ view: CUT }).replace('<svg ', `<svg ${st} preserveAspectRatio="xMidYMid slice" `).replace('role="img"', 'aria-hidden="true"')}</span><span><b>${x.name}</b><span class="q">${note(x)}</span></span><span class="pr"><b data-t="${i}"></b><span class="q" data-e="${i}"></span></span></label></li>`; }).join(''); money(); }
+function money() { const two = f.pages > 1 ? 1 : .87; fits.forEach((x, i) => { const p = priceOf(qty, x.k * two); document.querySelector(`[data-t="${i}"]`).textContent = cash(p); document.querySelector(`[data-e="${i}"]`).textContent = each(p, qty) + ' each'; }); const x = fits[pick]; $('go').textContent = `Order ${num(qty)} for ${cash(priceOf(qty, x.k * two))}`; }
+const show = up => { $('v-up').hidden = !up; $('v-fit').hidden = up; scrollTo(0, 0); };
+const fail = t => { $('bad').hidden = false; $('bad').lastElementChild.textContent = t; $('drop').classList.add('is-bad'); };
+const use = x => { f = x; pick = 0; $('bad').hidden = true; $('drop').classList.remove('is-bad'); draw(); show(false); $('head').focus(); };
+async function read(file) {
+  if (file.type.startsWith('image/')) { const url = URL.createObjectURL(file), im = new Image(); im.onload = () => { const w = im.naturalWidth, h = im.naturalHeight; use({ name: file.name, url, px: w, w: w / 300 * 25.4, h: h / 300 * 25.4, pixels: `${num(w)} × ${num(h)} pixels`, any: !FORM.some(([, a, b]) => Math.abs(Math.max(w, h) / Math.min(w, h) / (Math.max(a, b) / Math.min(a, b)) - 1) < .035) }); }; im.onerror = () => fail('This picture cannot be opened. Save it again as JPG or PNG.'); im.src = url; return; }
+  if (/\.pdf$/i.test(file.name)) { const t = new TextDecoder('latin1').decode(await file.arrayBuffer()), m = t.match(/\/(?:TrimBox|MediaBox)\s*\[\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)/); if (!m) { fail('We could not read the page size of this PDF. Save it again without a password.'); return; }
+    const w = (m[3] - m[1]) / 72 * 25.4, h = (m[4] - m[2]) / 72 * 25.4, bleed = FORM.some(([, a, b]) => [[a, b], [b, a]].some(([x, y]) => Math.abs(w - x - 6) < 2 && Math.abs(h - y - 6) < 2)); const near = FORM.some(([, a, b]) => Math.abs(Math.max(w, h) / Math.min(w, h) / (Math.max(a, b) / Math.min(a, b)) - 1) < .035); use({ name: file.name, w, h, bleed, pages: (t.match(/\/Type\s*\/Page\b(?!s)/g) || []).length, any: !near && !bleed }); return; }
+  fail(`We cannot print ${file.name}. Save it as a PDF, JPG or PNG and drop it again.`); }
+document.addEventListener('ui:files', e => { const x = e.detail.files[0]; if (x) read(x); }); $('eg').onclick = () => use(EG); $('new').onclick = () => { $('file').value = ''; show(true); $('file').focus(); };
+$('li').onchange = e => { pick = +e.target.value; money(); }; $('qty').onchange = e => { qty = +e.target.value; money(); }; $('go').onclick = () => { const x = fits[pick]; ui.toast(`${num(qty)} in the basket: ${low(x.name)}`, { kind: 'good' }); };
+document.addEventListener('ui:state', () => { const s = ui.state; f = EG; pick = 0; $('bad').hidden = true; if (s === 'small-picture') f = { name: 'flyer-from-website.png', w: 50, h: 71, px: 480, pages: 1, pixels: '480 × 681 pixels' }; if (s === 'unusual-shape') f = { name: 'menu-long.pdf', w: 120, h: 300, pages: 1, any: true }; draw(); show(s === 'upload' || s === 'wrong-file'); if (s === 'wrong-file') fail('We cannot print flyer-final.docx. Save it as a PDF, JPG or PNG and drop it again.'); });
+</script>
+</body>
+</html>

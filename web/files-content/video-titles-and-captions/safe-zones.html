@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe zones for titles and captions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.film { --ink: oklch(0.17 0.012 60); --white: oklch(0.99 0.003 80); position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: var(--ink); color: var(--white); container: film / size; user-select: none; -webkit-user-select: none; }
+.film > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cap { position: absolute; left: 50%; translate: -50% 0; margin: 0; text-align: center; line-height: 1.32; text-wrap: balance; pointer-events: none; }
+.cap .ln { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.cap .w { display: inline-block; white-space: pre; }
+.tr { display: flex; align-items: center; gap: 12px; } .tr .ui-range { flex: 1; min-width: 60px; } .tr output { min-width: 98px; color: var(--text-muted); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+body { margin: 0; } main { max-width: 1240px; margin: 0 auto; padding: 20px 24px 24px; display: grid; gap: 18px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; } .head h1 { margin: 0; font-size: 20px; line-height: 28px; flex: 1 1 200px; } .head .ui-choice { min-height: 36px; align-items: center; }
+.shapes { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 10fr) minmax(0, 17fr); gap: 28px; align-items: start; }
+.sh { display: grid; gap: 10px; min-width: 0; } .sh h2 { margin: 0; font-size: 16px; line-height: 24px; } .sh .st { display: flex; gap: 6px; align-items: flex-start; font-size: 14px; line-height: 20px; min-height: 20px; } .sh .st .ui-icon { flex: none; width: 16px; height: 20px; color: var(--good); } .sh.is-bad .st { font-weight: 600; } .sh.is-bad .st .ui-icon { color: var(--bad); }
+.film { border-radius: var(--r-lg); touch-action: pan-y; } .film[data-s=up] { aspect-ratio: 9 / 16; } .film[data-s=sq] { aspect-ratio: 1; }
+.app { position: absolute; inset: 0; pointer-events: none; color: var(--white); font-size: 3.7cqw; line-height: 1.35; text-shadow: 0 0 4px oklch(0 0 0 / .55); } .app > * { position: absolute; } .app .ui-icon { width: 100%; height: 100%; filter: drop-shadow(0 0 2px oklch(0 0 0 / .6)); } .app b { font-weight: 600; }
+.zone { position: absolute; background: repeating-linear-gradient(-45deg, oklch(0.62 0.21 25 / .5) 0 5px, oklch(0.62 0.21 25 / .3) 5px 10px); pointer-events: none; opacity: 0; } .film.is-drag .zone, .film.is-bad .zone.is-hit { opacity: 1; }
+.it { position: absolute; translate: -50% -50%; text-align: center; cursor: grab; touch-action: none; border-radius: 4px; padding: .2em .3em; line-height: 1.25; text-wrap: balance; font-weight: 750; z-index: 3; outline: 0; } .it::after { content: ''; position: absolute; inset: -3px; border-radius: 6px; border: 2px solid transparent; } .it:hover::after { border-color: var(--white); } .it:focus-visible::after { border-color: var(--white); box-shadow: 0 0 0 2px var(--ink); } .it.is-hit::after { border-color: oklch(0.62 0.21 25); box-shadow: 0 0 0 2px var(--white); } .film.is-drag .it.is-up { cursor: grabbing; }
+.it span { -webkit-text-stroke: .16em var(--ink); paint-order: stroke fill; } .it.t { font-family: Georgia, serif; } .it.t span { -webkit-text-stroke: 0; background: oklch(0.34 0.05 165); padding: .1em .4em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.mid { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid var(--white); z-index: 4; }
+[hidden] { display: none !important; }
+@media (max-width: 860px) { main { padding: 16px 16px 24px; } .head h1 { flex-basis: 100%; } .head .ui-btn--primary { flex: 1; } .shapes { grid-template-columns: minmax(0, 1fr); gap: 28px; } .sh[data-s=up] .film { width: min(100%, 270px); justify-self: center; } .sh[data-s=sq] .film { width: min(100%, 300px); justify-self: center; } }
+.sh .tr { margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="head"><h1>Is anything covered?</h1><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="see" checked><span>Show the app's buttons</span></label><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-key="mod+z" data-ui-tip="Undo"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--primary" id="fix"></button></header>
+  <div class="shapes" id="shapes"></div>
+</main>
+<script>
+/* ---- the film, the same in every option of this type: 24 seconds about a bakery that takes orders on the phone ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const LEN = 24, SCENES = [0, 6.2, 15.9, LEN], MIDDLE = [500, 800, 640];
+const SAID = [[0.6, 3, 'Every loaf we sell is ordered the night before.'], [3.4, 6, 'That used to mean forty phone calls.'], [6.5, 9.2, 'Now our customers order on their phone,'], [9.4, 12.4, 'and at five in the morning I open one list.'],
+  [12.8, 15.6, 'I know exactly what to bake.'], [16.2, 19.2, 'We throw away almost nothing now.'], [19.6, 23.2, 'And I have my evenings back.']];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), r1 = (v) => Math.round(v * 10) / 10;
+const clock = (s) => { s = r1(s); const m = Math.floor(s / 60); return `${m}:${(s - m * 60).toFixed(1).padStart(4, '0')}`; };
+const lineAt = (t) => SAID.findIndex((s) => t >= s[0] && t < s[1]), sceneAt = (t) => (t < SCENES[1] ? 0 : t < SCENES[2] ? 1 : 2);
+/* when each word is spoken: the time of the line, shared out by the length of the words */
+const WORDS = SAID.map(([a, b, s]) => { const w = s.split(' '), all = w.reduce((n, x) => n + x.length + 2, 0); let at = a; return w.map((x) => { const from = at; at += (b - a - 0.15) * (x.length + 2) / all; return { x, from, to: at }; }); });
+const loaf = (x, y, k = 1, c = 0.62) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-46 18c-8-34 14-46 46-46s54 12 46 46z" fill="oklch(${c} 0.11 62)"/><path d="M-26-16l10 20M-4-22l8 22M20-20l6 18" stroke="oklch(${c + 0.2} 0.07 75)" stroke-width="6" stroke-linecap="round"/></g>`;
+const row = (n, x, y, d, k, c) => Array.from({ length: n }, (_, i) => loaf(x + i * d, y, k, c + (i % 3) * 0.035)).join('');
+const PIC = [
+  () => `<rect width="1280" height="720" fill="oklch(0.94 0.025 225)"/><rect y="610" width="1280" height="110" fill="oklch(0.83 0.012 80)"/><rect y="610" width="1280" height="8" fill="oklch(0.73 0.012 80)"/>
+    <rect x="150" y="60" width="760" height="554" fill="oklch(0.955 0.022 85)"/><rect x="150" y="60" width="760" height="22" fill="oklch(0.88 0.03 85)"/><rect x="910" y="150" width="370" height="464" fill="oklch(0.87 0.04 40)"/><path d="M970 220h90v120h-90zM1130 220h90v120h-90zM970 420h90v194h-90zM1130 420h90v120h-90z" fill="oklch(0.78 0.035 230)"/>
+    <rect x="215" y="112" width="630" height="70" rx="4" fill="oklch(0.34 0.05 165)"/><text x="530" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="oklch(0.96 0.02 85)">Harbour Bakery</text>
+    <rect x="215" y="262" width="400" height="260" fill="oklch(0.42 0.06 60)"/><rect x="225" y="272" width="380" height="240" fill="oklch(0.86 0.09 80)"/><path d="M225 356h380M225 444h380" stroke="oklch(0.5 0.07 55)" stroke-width="9"/>${row(4, 278, 334, 92, 0.72, 0.58)}${row(4, 278, 422, 92, 0.72, 0.62)}${row(4, 278, 494, 92, 0.72, 0.56)}
+    <rect x="675" y="262" width="170" height="352" fill="oklch(0.34 0.05 165)"/><rect x="697" y="286" width="126" height="190" fill="oklch(0.86 0.09 80)"/><circle cx="820" cy="510" r="7" fill="oklch(0.86 0.09 80)"/>
+    <path d="M196 208h670l26 62H170z" fill="oklch(0.97 0.012 80)"/><path d="M196 208h67l-9 62h-84zM330 208h67l-3 62h-72zM464 208h67v62h-67zM598 208h67l5 62h-72zM732 208h67l11 62h-73z" fill="oklch(0.62 0.14 35)"/>
+    <path d="M240 590h54l-8 40h-38zM600 590h54l-8 40h-38z" fill="oklch(0.55 0.1 40)"/><path d="M267 592c-34-14-40-50-22-70 4 24 14 30 22 40 6-14 14-22 28-32 6 28-4 52-28 62zM627 592c-34-14-40-50-22-70 4 24 14 30 22 40 6-14 14-22 28-32 6 28-4 52-28 62z" fill="oklch(0.52 0.09 150)"/>`,
+  () => `<rect width="1280" height="720" fill="oklch(0.3 0.035 175)"/><rect y="560" width="1280" height="160" fill="oklch(0.25 0.03 175)"/>
+    <path d="M40 250h330M40 400h330M1010 210h270M1010 350h270M1010 490h270" stroke="oklch(0.44 0.05 60)" stroke-width="14"/>${row(3, 100, 226, 104, 0.95, 0.5)}${row(3, 100, 376, 104, 0.95, 0.46)}${row(3, 1062, 186, 104, 0.95, 0.52)}${row(3, 1062, 326, 104, 0.95, 0.48)}${row(3, 1062, 466, 104, 0.95, 0.5)}
+    <path d="M556 0v70M1000 0v50" stroke="oklch(0.16 0.01 175)" stroke-width="4"/><path d="M516 110c0-26 18-42 40-42s40 16 40 42z" fill="oklch(0.62 0.12 50)"/><ellipse cx="556" cy="112" rx="26" ry="8" fill="oklch(0.95 0.08 90)"/>
+    <g transform="translate(800 330)"><path d="M-210 400c0-170 70-226 210-226s210 56 210 226z" fill="oklch(0.9 0.02 85)"/><path d="M-120 400c-6-110 10-170 26-214l40 30h108l40-30c16 44 32 104 26 214z" fill="oklch(0.62 0.13 38)"/><path d="M-40 110h80v78q-40 44-80 0z" fill="oklch(0.6 0.075 52)"/>
+      <g class="head"><path d="M-98 6c-10-96 26-140 98-140s108 44 98 140c-2 40 4 66-14 86h-168c-18-20-12-46-14-86z" fill="oklch(0.24 0.02 40)"/><ellipse cy="26" rx="76" ry="96" fill="oklch(0.68 0.08 55)"/><path d="M-80 14c0-60 28-90 82-90 50 0 80 26 78 90-18-38-44-56-78-54-34-4-62 12-82 54z" fill="oklch(0.24 0.02 40)"/><circle cx="8" cy="-140" r="38" fill="oklch(0.24 0.02 40)"/><circle cx="-28" cy="22" r="6.500" fill="oklch(0.2 0.02 40)"/><circle cx="28" cy="22" r="6.500" fill="oklch(0.2 0.02 40)"/><path d="M-42 4q14-9 28-2M14 2q14-7 28 2" stroke="oklch(0.3 0.03 40)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0 28v20q-6 4-10 2" stroke="oklch(0.55 0.08 50)" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse class="mouth" cy="72" rx="21" ry="4" fill="oklch(0.42 0.11 28)"/></g></g>`,
+  () => `<rect width="1280" height="720" fill="oklch(0.33 0.045 55)"/><path d="M0 144h1280M0 288h1280M0 432h1280M0 576h1280" stroke="oklch(0.28 0.04 55)" stroke-width="5"/><path d="M80 60h260M700 210h300M160 360h180M900 500h260M380 650h300" stroke="oklch(0.37 0.045 55)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M60 330c10-110 110-190 230-180s190 100 180 210-120 200-240 180S50 440 60 330z" fill="oklch(0.88 0.02 85)"/>${loaf(210, 290, 1.5, 0.6)}${loaf(330, 370, 1.5, 0.56)}${loaf(200, 430, 1.4, 0.64)}
+    <g transform="rotate(5 680 340)"><rect x="560" y="90" width="250" height="490" rx="32" fill="oklch(0.18 0.01 260)"/><rect x="573" y="104" width="224" height="462" rx="20" fill="oklch(0.985 0.004 90)"/><text x="595" y="152" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="oklch(0.25 0.02 260)">Orders for today</text><g class="rows">${['24 Sourdough', '18 Rye', '40 Rolls', '12 Fruit loaf', '9 Baguettes'].map((s, i) => `<g transform="translate(0 ${i * 74})"><path d="M595 180h180" stroke="oklch(0.88 0.005 260)" stroke-width="2"/><text x="595" y="222" font-family="Arial, sans-serif" font-size="20" fill="oklch(0.3 0.02 260)">${s}</text><circle cx="764" cy="215" r="11" fill="${i < 3 ? 'oklch(0.55 0.12 155)' : 'oklch(0.9 0.005 260)'}"/></g>`).join('')}</g></g>
+    ${loaf(980, 220, 1.6, 0.6)}${loaf(1130, 330, 1.7, 0.55)}${loaf(960, 470, 1.6, 0.63)}<path d="M1090 520l130 90" stroke="oklch(0.75 0.01 90)" stroke-width="16" stroke-linecap="round"/><path d="M1080 512l40 28" stroke="oklch(0.25 0.03 50)" stroke-width="24" stroke-linecap="round"/>`];
+/* one picture box. ratio: width / height; upright and square ones show the part around the middle of the scene */
+class Film {
+  constructor(el, ratio = 16 / 9) { this.el = el; this.w = Math.min(1280, 720 * ratio); this.n = -1; this.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); this.svg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); this.svg.setAttribute('aria-hidden', 'true'); el.prepend(this.svg); }
+  static left(n, w) { return clamp(MIDDLE[n] - w / 2, 0, 1280 - w); }
+  show(t) {
+    const n = sceneAt(t); if (n !== this.n) { this.n = n; this.svg.setAttribute('viewBox', `${Film.left(n, this.w)} 0 ${this.w} 720`); this.svg.innerHTML = `<g class="pan">${PIC[n]()}</g>`; }
+    const p = (t - SCENES[n]) / (SCENES[n + 1] - SCENES[n]); this.svg.firstChild.setAttribute('transform', `translate(${-p * 18} ${-p * 14}) scale(${1 + p * 0.04})`);
+    if (n === 1) { $('.mouth', this.svg).setAttribute('ry', lineAt(t) >= 0 ? 3 + 10 * Math.abs(Math.sin(t * 8)) : 3); $('.head', this.svg).setAttribute('transform', `translate(0 ${Math.sin(t * 1.6) * 5}) rotate(${Math.sin(t * 0.9) * 2})`); }
+  }
+}
+/* how light the film is behind the words: every scene is drawn small once and its points are read */
+const LIGHT = [], lin = (v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const lumOf = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b), ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+const lightReady = Promise.all(PIC.map((f, i) => new Promise((done) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = 320; c.height = 180; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, 320, 180); const d = x.getImageData(0, 0, 320, 180).data; LIGHT[i] = Float32Array.from({ length: 57600 }, (_, k) => lumOf(d[k * 4], d[k * 4 + 1], d[k * 4 + 2])); done(); }; im.onerror = done; im.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="320" height="180">${f()}</svg>`); })));
+/* x y w h in parts of the visible picture (0 to 1); gives the darkest and lightest part, without the outer twentieth */
+function behind(t, x, y, w, h, wide = 1280) {
+  const n = sceneAt(t), L = LIGHT[n]; if (!L) return [0, 0]; const l = Film.left(n, wide), a = [];
+  const x0 = clamp(Math.floor((l + x * wide) / 4), 0, 319), x1 = clamp(Math.ceil((l + (x + w) * wide) / 4), x0 + 1, 320), y0 = clamp(Math.floor(y * 180), 0, 179), y1 = clamp(Math.ceil((y + h) * 180), y0 + 1, 180);
+  for (let j = y0; j < y1; j++) for (let i = x0; i < x1; i++) a.push(L[j * 320 + i]); a.sort((p, q) => p - q); return [a[Math.floor(a.length * 0.05)], a[Math.floor((a.length - 1) * 0.95)]];
+}
+/* time: one clock for all pictures on the page */
+const T = { t: 0, on: false, hear: [], to: null,
+  go(t) { T.t = clamp(t, 0, LEN); T.hear.forEach((f) => f(T.t)); },
+  play(on = !T.on, to = null) { if (on && T.t >= LEN - 0.05) T.t = 0; T.on = on; T.to = to; T.last = 0; if (on) requestAnimationFrame(T.step); T.go(T.t); $$('[data-play]').forEach((b) => { b.innerHTML = ui.icon(on ? 'pause' : 'play'); b.setAttribute('aria-label', on ? 'Pause' : 'Play'); }); },
+  step(now) { if (!T.on) return; if (T.last && !hf.paused) T.t += Math.min(0.1, (now - T.last) / 1000); T.last = now; const end = T.to ?? LEN; if (T.t >= end) { T.t = end; T.play(false); return; } T.go(T.t); requestAnimationFrame(T.step); } };
+function transport() {
+  const r = $('#seek'), o = $('#clock'); $$('[data-play]').forEach((b) => { b.innerHTML = ui.icon('play'); b.setAttribute('aria-label', 'Play'); b.onclick = () => T.play(); });
+  if (r) { r.max = LEN; r.step = 0.1; r.oninput = () => { T.on && T.play(false); T.go(+r.value); }; }
+  T.hear.push((t) => { if (r && Math.abs(r.value - t) > 0.04) r.value = r1(t); r?.setAttribute('aria-valuetext', clock(t)); if (o) o.textContent = `${clock(t)} of ${clock(LEN)}`; });
+  document.addEventListener('keydown', (e) => { if (e.key === ' ' && !e.target.closest('input:not([type=range]), textarea, button, select, a, [contenteditable], [role=group], [role=slider], [role=radio], dialog')) { e.preventDefault(); T.play(); } });
+}
+/* ---- a caption in any style ---- */
+const FACE = { plain: 'var(--font-ui)', round: '"Arial Rounded MT Bold", "Nunito", "Varela Round", var(--font-ui)', serif: 'Georgia, "Times New Roman", serif', narrow: '"Arial Narrow", "Liberation Sans Narrow", Impact, sans-serif', type: 'var(--font-mono)' };
+const INK = { white: 'oklch(0.99 0.003 80)', black: 'oklch(0.17 0.012 60)', yellow: 'oklch(0.88 0.17 95)', green: 'oklch(0.85 0.19 145)', orange: 'oklch(0.76 0.16 55)', pink: 'oklch(0.75 0.17 0)', blue: 'oklch(0.8 0.11 225)' };
+const LUM = { white: 0.97, black: 0.01, yellow: 0.73, green: 0.63, orange: 0.44, pink: 0.42, blue: 0.53 };
+const PLAIN = { font: 'plain', size: 4.6, weight: 700, caps: false, color: 'white', behind: 'box', box: 'black', strength: 80, word: 'none', accent: 'yellow', bottom: 7, width: 80 };
+/* el: <p class="cap">. The words are made once per line; after that only classes and styles change. keys: words that stand out, as "line:word" */
+function caption(el, t, S, { line = lineAt(t), keys = new Set(), k = 1 } = {}) {
+  const C = { ...PLAIN, ...S }, single = C.word === 'single'; el.hidden = line < 0; if (line < 0) return; const W = WORDS[line];
+  if (el.dataset.l !== String(line)) { el.dataset.l = line; el.innerHTML = `<span class="ln">${W.map((w) => `<span class="w">${ui.escape(w.x)}</span>`).join(' ')}</span>`; }
+  const ln = el.firstChild, now = t < W[0].from ? 0 : W.findLastIndex((w) => t >= w.from), rgb = (name, p) => `color-mix(in oklab, ${INK[name]} ${p}%, transparent)`;
+  el.style.cssText = `width:${C.width}%;bottom:${C.bottom}%;font-family:${FACE[C.font]};font-weight:${C.weight};font-size:${C.size * k * (single ? 1.5 : 1)}cqw;color:${INK[C.color]};text-transform:${C.caps ? 'uppercase' : 'none'}`;
+  ln.style.cssText = C.behind === 'box' ? `background:${rgb(C.box, C.strength)};padding:.12em .42em;border-radius:.16em` : C.behind === 'shadow' ? `text-shadow:0 .04em .1em ${rgb('black', C.strength)},0 0 .5em ${rgb('black', C.strength)}` : C.behind === 'outline' ? `-webkit-text-stroke:.16em ${INK[C.color === 'black' ? 'white' : 'black']};paint-order:stroke fill` : '';
+  [...ln.children].forEach((w, i) => { const cur = i === now, key = keys.has(`${line}:${i}`); let s = '';
+    if (key) s += `color:${INK[C.accent]};font-size:1.2em;`;
+    if (C.word === 'colour' && cur) s += `color:${INK[C.accent]};`;
+    if (C.word === 'box' && cur) s += `background:${INK[C.accent]};color:${INK.black};border-radius:.18em;box-shadow:0 0 0 .1em ${INK[C.accent]};-webkit-text-stroke:0;text-shadow:none;`;
+    if (C.word === 'dim' && !cur && !key) s += 'opacity:.5;';
+    if (C.word === 'grow' && cur) s += `color:${INK[C.accent]};scale:1.14;`;
+    if (C.word === 'build' && i > now) s += 'visibility:hidden;';
+    if (single && !cur) s += 'display:none;'; w.style.cssText = s; });
+}
+/* the smallest contrast between the letters and what is behind them, over one line */
+function capContrast(line, S, box = [0.12, 0.8, 0.76, 0.13]) {
+  const C = { ...PLAIN, ...S }, t = (SAID[line][0] + SAID[line][1]) / 2, [lo, hi] = behind(t, ...box), me = LUM[C.color], p = C.strength / 100;
+  if (C.behind === 'outline') return ratio(me, C.color === 'black' ? LUM.white : LUM.black); const mix = (v) => (C.behind === 'box' ? v * (1 - p) ** 2.2 + LUM[C.box] * p : C.behind === 'shadow' ? v * (1 - p * 0.72) ** 2.2 : v); return Math.min(ratio(me, mix(lo)), ratio(me, mix(hi)));
+}
+/* ---- end of the shared part ---- */
+
+/* what the app draws over the film, in percent of the picture: left, top, width, height. w: the name in the message */
+const Z = {
+  short: [[0, 0, 100, 12, 'the tabs at the top'], [82, 46, 18, 36, 'the buttons at the side'], [0, 80, 100, 20, 'the text of the post']],
+  story: [[0, 0, 100, 13, 'the name at the top'], [0, 87, 100, 13, 'the reply field']],
+  ad: [[0, 0, 100, 14, 'the name at the top'], [82, 40, 18, 25, 'the buttons at the side'], [0, 65, 100, 35, 'the text and button of the ad']],
+  sq: [[84, 84, 16, 16, 'the sound button'], [82, 0, 18, 15, 'the picture number']], wide: [[0, 84, 100, 16, 'the player bar']] };
+const ic = (n, l, t, w, r = 1) => `<span style="left:${l}%;top:${t}%;width:${w}%;aspect-ratio:${r}">${ui.icon(n)}</span>`, tx = (s, l, t, more = '') => `<span style="left:${l}%;top:${t}%;${more}">${s}</span>`;
+const APP = {
+  short: tx('<b>For you</b>', 40, 5, 'font-size:4.6cqw') + ic('search', 87, 5, 7) + ic('heart', 85.5, 48, 9) + tx('412', 85, 53.500, 'width:10%;text-align:center') + ic('chat', 85.5, 58, 9) + tx('36', 85, 63.5, 'width:10%;text-align:center') + ic('send', 85.5, 68, 9) + ic('more', 85.5, 76, 9) + tx('<b>harbour.bakery</b>', 5, 83, 'font-size:4.6cqw') + tx('Fresh every morning, ordered the night before', 5, 87, 'width:74%'),
+  story: tx('', 4, 2.5, 'right:4%;height:.6%;background:currentColor;border-radius:9px') + tx('<b>harbour.bakery</b> 2 h', 6, 6, 'font-size:4.4cqw') + ic('x', 87, 5.5, 8) + tx('Send a message', 5, 90, 'width:66%;padding:2.4% 4%;border:1.5px solid;border-radius:99px') + ic('heart', 84, 90.5, 9),
+  ad: tx('<b>harbour.bakery</b><br>Advert', 6, 5, 'font-size:4.4cqw') + ic('heart', 85.5, 42, 9) + ic('chat', 85.5, 50, 9) + ic('send', 85.5, 58, 9) + tx('Order bread for your café by 8 pm and we bring it before you open.', 5, 70, 'width:80%;font-size:4.2cqw') + tx('<b>Order now</b>', 5, 84, 'width:90%;padding:3% 0;text-align:center;border-radius:8px;background:oklch(0.99 0.003 80);color:oklch(0.17 0.012 60);text-shadow:none;font-size:4.6cqw'),
+  sq: tx('1/3', 87, 4.5, 'padding:1% 3%;border-radius:99px;background:oklch(0.17 0.012 60 / .8);translate:-20% 0') + `<span style="left:87%;top:87%;width:9%;aspect-ratio:1;border-radius:50%;background:oklch(0.17 0.012 60 / .8);padding:1.8%;box-sizing:border-box">${ui.icon('mic')}</span>`,
+  wide: tx('', 0, 80, 'right:0;bottom:0;background:linear-gradient(transparent, oklch(0.1 0 0 / .75))') + tx('', 2.5, 88, 'right:2.5%;height:1%;background:oklch(1 0 0 / .45);border-radius:9px') + tx('', 2.5, 88, 'width:36%;height:1%;background:currentColor;border-radius:9px') + ic('play', 2.5, 91, 3) + tx('0:08 / 0:24', 7, 91.3, 'font-size:1.9cqw') + ic('maximize', 94, 91, 3) };
+const NAMES = { up: 'Upright 9:16', sq: 'Square 1:1', wide: 'Wide 16:9' }, R = { up: 9 / 16, sq: 1, wide: 16 / 9 };
+/* x and y are the middle of the words, w the width of a line, s the size, all in percent of the picture */
+const START = { up: { t: [50, 8.5, 80, 9], c: [50, 84, 86, 6.4] }, sq: { t: [50, 14, 60, 7.4], c: [50, 87, 88, 5.2] }, wide: { t: [25, 16, 40, 5], c: [50, 88, 76, 3.8] } };
+const copy = (o) => JSON.parse(JSON.stringify(o)); let P = copy(START), use = 'short', past = [], drag = null; const el = {};
+$('#shapes').innerHTML = Object.keys(NAMES).map((k) => `<section class="sh" data-s="${k}" aria-label="${NAMES[k]}"><div class="ui-spread"><h2>${NAMES[k]}</h2>${k === 'up' ? '<span class="ui-select ui-select--sm"><select id="use" aria-label="Where it is shown"><option value="short">Short video</option><option value="story">Story</option><option value="ad">Paid ad</option></select></span>' : ''}</div><div class="film" data-s="${k}"><div class="zones"></div><div class="app" aria-hidden="true"></div><div class="it t" tabindex="0" role="button" data-i="t"><span>Baked to order</span></div><div class="it c" tabindex="0" role="button" data-i="c"><span></span></div></div><p class="st" role="status" style="margin:0"></p></section>`).join('');
+$('.sh[data-s=wide]').insertAdjacentHTML('beforeend', `<div class="tr"><button class="ui-btn ui-btn--icon" data-play></button><input class="ui-range" type="range" id="seek" value="0" aria-label="Place in the video, for all three"><output id="clock"></output></div>`);
+for (const k of Object.keys(NAMES)) { const b = $(`.sh[data-s=${k}]`); el[k] = { b, f: $('.film', b), film: new Film($('.film', b), R[k]), t: $('.it.t', b), c: $('.it.c', b), st: $('.st', b) }; }
+const zones = (k) => (k === 'up' ? Z[use] : Z[k]);
+/* the box around the letters, not around the whole line width */
+function box(k, i) { const F = el[k].f.getBoundingClientRect(), r = el[k][i].getBoundingClientRect(); return [(r.left - F.left) / F.width * 100, (r.top - F.top) / F.height * 100, r.width / F.width * 100, r.height / F.height * 100]; }
+const hitBy = (b, z) => b[0] < z[0] + z[2] && b[0] + b[2] > z[0] && b[1] < z[1] + z[3] && b[1] + b[3] > z[1];
+const place = (k, i) => { const [x, y, w, s] = P[k][i], e = el[k][i]; e.style.cssText = `left:${x}%;top:${y}%;max-width:${w}cqw;width:max-content;font-size:${s}cqw`; const g = e.firstChild.getBoundingClientRect().width, pad = parseFloat(getComputedStyle(e).paddingLeft) * 2; if (g) e.style.width = Math.ceil(g + pad + 1) + 'px'; };
+function hits(k) { const out = []; for (const i of ['t', 'c']) { if (el[k][i].hidden) continue; const b = box(k, i), z = zones(k).filter((q) => hitBy(b, q)); if (z.length) out.push([i, z]); else if (b[0] < 0 || b[1] < 0 || b[0] + b[2] > 100 || b[1] + b[3] > 100) out.push([i, []]); } return out; }
+const WHAT = { t: 'title', c: 'caption' }; let bad = 0;
+function draw() {
+  bad = 0; for (const k of Object.keys(el)) { place(k, 't'); place(k, 'c'); const h = hits(k), e = el[k], z = zones(k); bad += h.length;
+    const zh = z.map((q) => `<i class="zone${h.some((x) => x[1].includes(q)) ? ' is-hit' : ''}" style="left:${q[0]}%;top:${q[1]}%;width:${q[2]}%;height:${q[3]}%"></i>`).join(''); if (e.zh !== zh) { e.zh = zh; $('.zones', e.b).innerHTML = zh; } const a = APP[k === 'up' ? use : k]; if (e.a !== a) { e.a = a; $('.app', e.b).innerHTML = a; } $('.app', e.b).hidden = !$('#see').checked;
+    e.b.classList.toggle('is-bad', !!h.length); e.f.classList.toggle('is-bad', !!h.length);
+    for (const i of ['t', 'c']) { const x = h.find((q) => q[0] === i); e[i].classList.toggle('is-hit', !!x); e[i].setAttribute('aria-label', `${WHAT[i]} in ${NAMES[k]}, ${x ? 'covered' : 'clear'}. Arrow keys move it`); }
+    const say = h.length ? h.map(([i, q]) => `The ${WHAT[i]} is ${q.length ? 'under ' + q[0][4] : 'cut off at the edge'}`).join('. ') : 'Nothing is covered', s = `${ui.icon(h.length ? 'alert' : 'check', 'sm')}<span>${say}</span>`; if (e.s !== s) { e.s = s; e.st.innerHTML = s; } }
+  const f = $('#fix'), w = bad ? `Move ${bad} clear` : 'Make 3 videos'; if (f.textContent !== w) f.textContent = w; $('#undo').disabled = !past.length;
+}
+/* the nearest free place, up or down. A narrower line is worth it only when it saves a longer way */
+function clear(k, i) {
+  const old = [...P[k][i]], free = () => { place(k, i); const b = box(k, i), o = i === 't' ? 'c' : 't', q = el[k][o].hidden ? null : box(k, o); return b[0] >= 5 && b[0] + b[2] <= 95 && b[1] >= 3 && b[1] + b[3] <= 97 && !zones(k).some((z) => hitBy([b[0] - 1, b[1] - 1.5, b[2] + 2, b[3] + 3], z)) && !(q && hitBy(b, [q[0], q[1] - 1, q[2], q[3] + 2])); };
+  let best = null; for (const [w, dx, cost] of [[old[2], 0, 0], [76, 0, 6], [62, 0, 12], [70, -9, 10], [62, -9, 14]]) for (let d = 0; d < 90; d++) { if (best && d + cost >= best[0]) break; for (const s of [-1, 1]) { P[k][i] = [clamp(old[0] + dx, 5, 95), old[1] + d * s, Math.min(w, old[2]), old[3]]; if (free()) { best = [d + cost, P[k][i]]; break; } } }
+  if (best) { P[k][i] = best[1]; return true; }
+  P[k][i] = old; return false;
+}
+const mark = () => { past.push(JSON.stringify(P)); if (past.length > 80) past.shift(); };
+$('#fix').onclick = () => { if (!bad) return ui.toast('3 videos are being made: upright, square and wide'); mark(); let n = 0; for (const k of Object.keys(el)) for (const [i] of hits(k)) n += clear(k, i); draw(); ui.settle($('#fix')); ui.toast(n === 1 ? 'Moved 1 text' : `Moved ${n} texts`, { action: 'Undo', onAction: undo }); };
+const undo = () => { if (past.length) { P = JSON.parse(past.pop()); draw(); } }; $('#undo').onclick = undo;
+$('#see').onchange = draw; $('#use').onchange = (e) => { use = e.target.value; draw(); };
+$('#shapes').addEventListener('pointerdown', (e) => { const it = e.target.closest('.it'); if (!it || e.button) return; const k = it.closest('.film').dataset.s, F = el[k].f.getBoundingClientRect(); drag = { k, i: it.dataset.i, it, F, x: e.clientX, y: e.clientY, at: [...P[k][it.dataset.i]], went: false }; it.setPointerCapture(e.pointerId); });
+$('#shapes').addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.went) { if (Math.hypot(dx, dy) < 4) return; mark(); drag.went = true; el[drag.k].f.classList.add('is-drag'); drag.it.classList.add('is-up'); } let x = drag.at[0] + dx / drag.F.width * 100; const y = clamp(drag.at[1] + dy / drag.F.height * 100, 0, 100), snap = !e.altKey && Math.abs(x - 50) < 2; if (snap) x = 50; P[drag.k][drag.i][0] = clamp(x, 0, 100); P[drag.k][drag.i][1] = y; $('.mid', el[drag.k].f)?.remove(); if (snap) el[drag.k].f.insertAdjacentHTML('beforeend', '<i class="mid"></i>'); draw(); });
+const drop = () => { if (!drag) return; el[drag.k].f.classList.remove('is-drag'); drag.it.classList.remove('is-up'); $('.mid', el[drag.k].f)?.remove(); drag = null; }; for (const n of ['pointerup', 'pointercancel']) $('#shapes').addEventListener(n, drop);
+$('#shapes').addEventListener('keydown', (e) => { const it = e.target.closest('.it'), d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!it || !d) return; e.preventDefault(); const k = it.closest('.film').dataset.s, p = P[k][it.dataset.i], n = e.shiftKey ? 5 : 1; mark(); p[0] = clamp(p[0] + d[0] * n, 0, 100); p[1] = clamp(p[1] + d[1] * n, 0, 100); draw(); });
+let line = -1;
+function show(t) { const l = lineAt(t); for (const k of Object.keys(el)) { el[k].film.show(t); if (l !== line) { el[k].c.hidden = l < 0; if (l >= 0) el[k].c.firstChild.textContent = SAID[l][2]; } } if (l !== line) { line = l; draw(); } }
+if (ui.state === 'story') use = 'story'; if (ui.state === 'paid-ad') use = 'ad'; $('#use').value = use;
+transport(); T.hear.push(show); T.go(8); if (ui.state === 'all-clear') { for (const k of Object.keys(el)) for (const [i] of hits(k)) clear(k, i); } if (ui.state === 'buttons-hidden') $('#see').checked = false; draw(); addEventListener('resize', draw);
+</script>
+</body>
+</html>

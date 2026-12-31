@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page layout editor</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; }
+body { min-height: 100vh; background: var(--surface-2); }
+.top { display: flex; align-items: center; gap: 4px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top h1 { margin: 0 12px 0 0; font-size: var(--fs-16); line-height: var(--lh-16); min-width: 0; }
+.top .gap { flex: 1; }
+.work { min-height: calc(100vh - 57px); display: grid; grid-template-columns: minmax(0, 1fr) 272px; }
+.stagebox { position: relative; padding: 20px 24px 16px; min-width: 0; }
+.stage { position: relative; margin: 0 auto; }
+.spread { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: flex; touch-action: none; }
+.page.ui-paper { position: relative; flex: none; width: 444px; height: 630px; max-width: none; margin: 0; padding: 0; border-radius: 0; box-shadow: 0 0 0 1px var(--line), var(--shadow); display: block; }
+.page .no { position: absolute; bottom: 20px; font-size: 11px; color: var(--text-muted); } .page .no.l { left: 42px; } .page .no.r { right: 42px; }
+.guides { position: absolute; inset: 42px 42px 48px; border-inline: 1px solid color-mix(in oklab, var(--accent) 26%, var(--surface)); pointer-events: none; }
+.guides i { position: absolute; top: 0; bottom: 0; width: 18px; left: calc(50% - 9px); border-inline: inherit; }
+.fr { position: absolute; cursor: move; outline: calc(1px / var(--z)) solid color-mix(in oklab, var(--text) 24%, var(--surface)); outline-offset: 0; color: var(--text); }
+.is-clean .fr:not(.on) { outline-color: transparent; } .is-clean .guides { display: none; }
+.fr.on { outline: calc(2px / var(--z)) solid var(--accent); z-index: 3; } .fr:focus-visible { outline: calc(2px / var(--z)) solid var(--accent); }
+.fr.empty { background: var(--surface-2); } .fr.empty::before { content: 'Empty text frame'; position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-size: 13px; color: var(--text-muted); }
+.is-loaded .fr.empty { outline: calc(2px / var(--z)) dashed var(--accent); background: color-mix(in oklab, var(--accent) 9%, var(--surface)); cursor: copy; } .is-loaded .fr.empty::before { content: 'Put the text here'; color: var(--accent); font-weight: 600; }
+.is-loaded .page, .is-draw .page, .is-loaded .fr, .is-draw .fr { cursor: crosshair; }
+.tx { position: absolute; inset: 0; overflow: hidden; column-fill: auto; font: 14.4px/19px Georgia, 'Times New Roman', serif; overflow-wrap: break-word; pointer-events: none; }
+.tx p { margin: 0; } .tx p + p:not(.cont) { text-indent: 1.1em; } .tx h3 { margin: 0; padding-top: 9.5px; font: 600 14px/28.5px var(--font-ui); break-after: avoid; } .tx h3:first-child { padding-top: 0; line-height: 19px; } .tx h3 + p { text-indent: 0 !important; }
+.tx.big { font: 700 41px/46px var(--font-ui); letter-spacing: -.02em; } .tx.big p { text-indent: 0 !important; }
+.fr svg:not(.ui-icon) { display: block; width: 100%; height: 100%; pointer-events: none; }
+.h { position: absolute; width: calc(9px / var(--z)); height: calc(9px / var(--z)); margin: calc(-4.5px / var(--z)); background: var(--surface); border: calc(1.5px / var(--z)) solid var(--accent); touch-action: none; }
+.h::after { content: ''; position: absolute; inset: calc(-7px / var(--z)); }
+.port { position: absolute; right: calc(-1px / var(--z)); bottom: calc(18px / var(--z)); transform: translateX(50%) scale(calc(1 / var(--z))); width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 1.5px solid var(--accent); background: var(--surface); color: var(--accent); display: grid; place-items: center; cursor: pointer; z-index: 5; }
+.port.over { border-color: var(--bad); background: var(--bad); color: var(--surface); width: 34px; height: 34px; }
+.port::after { content: ''; position: absolute; inset: -6px; }
+.thr { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; z-index: 4; } .thr path { fill: none; stroke: var(--accent); stroke-width: calc(1.5px / var(--z)); stroke-dasharray: 5 4; }
+.snap { position: absolute; background: var(--accent); z-index: 6; pointer-events: none; }
+.ghost { position: absolute; border: calc(1.5px / var(--z)) solid var(--accent); background: color-mix(in oklab, var(--accent) 10%, transparent); pointer-events: none; z-index: 6; }
+.foot { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; }
+.foot output { min-width: 108px; text-align: center; font-size: var(--fs-13); }
+.note { position: absolute; z-index: 8; left: 50%; top: 8px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 16px; border-radius: 12px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-14); box-shadow: var(--shadow); width: max-content; max-width: calc(100% - 24px); }
+.note .ui-btn { flex: none; }
+.side { background: var(--surface); border-left: 1px solid var(--line); padding: 20px; }
+.side h2 { margin: 0 0 4px; font-size: var(--fs-16); line-height: var(--lh-16); } .side > div > p { margin: 0 0 16px; }
+.xy { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; } .xy .ui-label { font-weight: 400; color: var(--text-muted); }
+.sec { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; display: grid; gap: 12px; justify-items: start; } .sec p { margin: 0; }
+.bad { color: var(--bad); font-weight: 600; }
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; } .pics button { padding: 0; border: 0; border-radius: 6px; overflow: hidden; aspect-ratio: 3/2; cursor: pointer; background: none; box-shadow: 0 0 0 1px var(--line); } .pics button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--accent); } .pics svg { display: block; width: 100%; height: 100%; }
+#measure { position: absolute; visibility: hidden; left: -9999px; top: 0; }
+#words { min-height: 46vh; font: 15px/1.6 Georgia, serif; }
+@media (max-width: 860px) {
+  .top { padding: 6px 8px; gap: 0; } .top h1 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .work { display: block; } .stagebox { padding: 12px 16px; } .side { border: 0; border-top: 1px solid var(--line); padding: 16px 16px 24px; }
+  .wide { display: none; } .top .ui-btn:not(.ui-btn--icon) { padding-inline: 9px; }
+  .h::after { inset: calc(-15px / var(--z)); } .note { padding-left: 12px; font-size: 13px; }
+  .xy { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .xy .ui-input { padding-inline: 6px; } .pics { grid-template-columns: repeat(4, 1fr); }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Welcome booklet</h1>
+  <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z"><i data-ui-icon="undo"></i></button>
+  <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Redo" data-ui-tip-key="mod+shift+z" data-ui-key="mod+shift+z"><i data-ui-icon="redo"></i></button>
+  <button class="ui-btn ui-btn--ghost" id="tText" aria-pressed="false" data-ui-key="t"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3zM7 7h6M10 7v7"/></svg><span>Text<span class="wide"> frame</span></span></button>
+  <button class="ui-btn ui-btn--ghost" id="tPic" aria-pressed="false" data-ui-key="p"><i data-ui-icon="image"></i>Picture</button>
+  <span class="gap"></span>
+  <button class="ui-btn ui-btn--ghost ui-btn--icon" id="clean" aria-pressed="false" data-ui-tip="Hide frames" data-ui-tip-key="w" data-ui-key="w"><i data-ui-icon="eye"></i></button>
+  <button class="ui-btn ui-btn--primary" id="pdf">Export</button>
+</header>
+<main class="work">
+  <section class="stagebox" id="sb" aria-label="Pages">
+    <div class="note" id="note" role="status" hidden><span id="noteT"></span><button class="ui-btn ui-btn--sm" id="noteB">New page</button></div>
+    <div class="stage" id="stage"><div class="spread" id="spread"></div></div>
+    <div class="foot"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Pages before"><i data-ui-icon="chevron-left"></i></button><output id="where"></output><button class="ui-btn ui-btn--icon" id="next" aria-label="Pages after"><i data-ui-icon="chevron-right"></i></button></div>
+  </section>
+  <aside class="side" id="side" aria-label="Chosen frame"></aside>
+</main>
+<div id="measure" class="ui-paper" aria-hidden="true"></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="edit"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Edit text</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="words">All the text in these linked frames</label><textarea autofocus class="ui-textarea" id="words" aria-describedby="wh"></textarea><p class="ui-help" id="wh">Start a line with ## for a heading.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" data-ui-close>Done</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="warn"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="warnT"></h2></div><div class="ui-dialog__body"><p id="warnP"></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close="go">Export anyway</button><button class="ui-btn ui-btn--primary" data-ui-close="show" autofocus>Show me</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* drawn pictures, in shades of the accent on paper */
+const tone = (p) => `color-mix(in oklab, var(--accent) ${p}%, var(--surface))`, svg = (alt, inside) => `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${alt}">${inside}</svg>`;
+const box = (x, y, w, h, p, r = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${tone(p)}"/>`, dot = (x, y, r, p) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${tone(p)}"/>`;
+const grid = (x, y, nx, ny, w, h, gx, gy, p) => Array.from({ length: nx * ny }, (_, i) => box(x + (i % nx) * (w + gx), y + Math.floor(i / nx) * (h + gy), w, h, p, 1)).join('');
+const PICS = {
+  office: { name: 'The office', alt: 'The office from the street', art: svg('The office from the street', box(0, 0, 300, 200, 14) + dot(248, 38, 15, 4) + box(20, 84, 66, 90, 34) + grid(30, 94, 3, 5, 12, 9, 6, 6, 16) + box(92, 40, 128, 134, 62) + grid(104, 52, 5, 5, 16, 13, 6, 7, 20) + box(142, 150, 28, 24, 88) + box(226, 104, 74, 70, 44) + grid(236, 114, 4, 3, 10, 9, 6, 7, 18) + box(0, 174, 300, 26, 26) + dot(70, 158, 17, 78) + box(68, 160, 4, 18, 90) + dot(238, 162, 13, 78) + box(236, 164, 4, 14, 90)) },
+  desk: { name: 'A desk', alt: 'A desk with a laptop and a lamp', art: svg('A desk with a laptop and a lamp', box(0, 0, 300, 200, 12) + box(28, 24, 82, 66, 4, 2) + box(67, 24, 4, 66, 24) + box(28, 55, 82, 4, 24) + box(0, 146, 300, 12, 66) + box(26, 158, 9, 42, 52) + box(264, 158, 9, 42, 52) + box(118, 84, 88, 56, 82, 5) + box(124, 90, 76, 44, 20, 2) + box(106, 140, 112, 6, 88, 3) + `<path d="M252 146V96l-26-24" fill="none" stroke="${tone(80)}" stroke-width="5" stroke-linecap="round"/><path d="M210 86l18-24 14 11z" fill="${tone(60)}"/>` + box(60, 124, 20, 22, 48, 3) + dot(64, 112, 11, 74) + dot(77, 108, 12, 64)) },
+  team: { name: 'The team', alt: 'Four people from the team', art: svg('Four people from the team', box(0, 0, 300, 200, 16) + [[54, 82, 24], [118, 66, 56], [184, 78, 38], [248, 70, 72]].map(([x, y, p]) => `<path d="M${x - 38} 200v-${132 - y}q0-32 38-32t38 32v${132 - y}z" fill="${tone(p)}"/>${dot(x, y, 22, Math.min(92, p + 20))}`).join('')) },
+  kitchen: { name: 'The kitchen', alt: 'The long table in the kitchen', art: svg('The long table in the kitchen', box(0, 0, 300, 200, 10) + [60, 150, 240].map((x) => box(x - 1, 0, 2, 40, 50) + `<path d="M${x - 20} 58q20-36 40 0z" fill="${tone(70)}"/>`).join('') + box(24, 118, 252, 12, 62, 2) + box(44, 130, 8, 60, 46) + box(248, 130, 8, 60, 46) + [72, 124, 176, 228].map((x) => box(x - 14, 150, 28, 7, 80, 2) + box(x - 11, 157, 4, 34, 80) + box(x + 7, 157, 4, 34, 80)).join('') + box(92, 102, 14, 16, 36, 3) + box(150, 98, 34, 20, 26, 9) + box(206, 104, 12, 14, 50, 3)) },
+};
+const STORY = `Your first day starts at nine at the front desk. Priya Raghunathan meets you there, gives you a key card and walks you round both floors. Nobody expects you to remember every name.
+## Monday and Tuesday
+Your laptop is ready on your desk, with your email, calendar and chat already set up. If something is missing, the help desk on the first floor is open from eight to five. Bring a photo for your card.
+In the afternoon you sit with your team. They show you the projects you will work on and who decides what.
+## Wednesday
+Wednesday is for people. You have four short meetings with colleagues from sales, the warehouse, accounts and support. Each takes thirty minutes and has one question: what do you need from us, and what do we need from you?
+Lunch is on us. The kitchen on the second floor has a long table, and most people eat there around half past twelve.
+## Thursday and Friday
+Now you start on something real. Your team has picked a small job that can be finished in two days. It will be used, so it matters.
+On Friday at three you talk with your manager. What was clear, what was not, and what would have helped on Monday? We change this booklet after nearly every one of these talks.
+## After the first week
+You will not know everything, and that is fine. The guide on the intranet answers most questions.`;
+/* sizes are in millimetres; a page is A5, 148 by 210. On screen 1 mm is 3 px, then the whole spread is scaled to fit */
+const M = 3, PW = 148, PH = 210, PAGES = 6, EDGE = [14, 71, 77, 134], round = (n) => Math.round(n * 2) / 2, clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+let doc = { n: 9, frames: [
+  { id: 1, p: 1, k: 'text', x: 14, y: 30, w: 120, h: 32, story: 'cover', big: 1 }, { id: 2, p: 1, k: 'pic', x: 0, y: 84, w: 148, h: 126, pic: 'office' },
+  { id: 3, p: 2, k: 'text', x: 14, y: 14, w: 120, h: 17, story: 'title', big: 1 }, { id: 4, p: 2, k: 'pic', x: 14, y: 36, w: 120, h: 60, pic: 'desk' },
+  { id: 5, p: 2, k: 'text', x: 14, y: 103, w: 120, h: 89, cols: 2, story: 'main', next: 6 }, { id: 6, p: 3, k: 'text', x: 14, y: 14, w: 57, h: 116, cols: 1 },
+  { id: 7, p: 3, k: 'text', x: 77, y: 14, w: 57, h: 116, cols: 1, story: 'free' }, { id: 8, p: 3, k: 'pic', x: 14, y: 137, w: 120, h: 55, pic: 'team' },
+], stories: { cover: 'Welcome to Pellrowe', title: 'Your first week', main: STORY, free: '' } };
+if (ui.state === 'fits') { doc.frames[5].next = 7; delete doc.frames[6].story; }
+let on = ui.state === 'fits' ? null : 6, spread = 0, tool = null, loaded = null, past = [], next = [], z = 1, flowed = {}, over = {}, snapLines = [];
+const phone = matchMedia('(max-width: 860px)');
+const F = (id) => doc.frames.find((f) => f.id === id), before = (f) => doc.frames.find((x) => x.next === f.id), first = (f) => { let a = f; while (before(a)) a = before(a); return a; };
+const chain = (f) => { const c = []; for (let a = first(f); a; a = a.next && F(a.next)) c.push(a); return c; };
+const isEmpty = (f) => f.k === 'text' && !f.next && !before(f) && !(doc.stories[f.story] || '').trim();
+const views = () => phone.matches ? Array.from({ length: PAGES }, (_, i) => [i + 1]) : [[1], [2, 3], [4, 5], [6]];
+const viewOf = (p) => views().findIndex((v) => v.includes(p));
+const keep = () => { past.push(JSON.stringify(doc)); next = []; };
+const go = (a, b, word) => { if (!a.length) return; b.push(JSON.stringify(doc)); doc = JSON.parse(a.pop()); if (!F(on)) on = null; loaded = null; draw(); ui.say(word); };
+
+/* text runs through a chain of frames: each takes as many words as fit, found by halving */
+const tokens = (t) => t.split('\n').filter((l) => l.trim()).flatMap((l, p) => { const h = l.startsWith('## '), w = (h ? l.slice(3) : l).trim().split(/\s+/); return w.map((x, i) => ({ x, p, h, a: i === 0 })); });
+const setText = (tk, i, j) => { let out = '', open = -1, h = false; for (let k = i; k < j; k++) { const t = tk[k]; if (t.p !== open) { if (open >= 0) out += h ? '</h3>' : '</p>'; h = t.h; out += h ? '<h3>' : `<p${t.a ? '' : ' class="cont"'}>`; open = t.p; } else out += ' '; out += esc(t.x); } return open < 0 ? '' : out + (h ? '</h3>' : '</p>'); };
+const shape = (el, f, big) => { el.className = 'tx' + (big ? ' big' : ''); el.style.cssText = `width:${f.w * M}px;height:${f.h * M}px;` + (f.cols > 1 ? `columns:${f.cols};column-gap:18px;` : ''); };
+function flow() {
+  flowed = {}; over = {}; const m = document.createElement('div'); $('measure').replaceChildren(m);
+  for (const f0 of doc.frames) {
+    if (f0.k !== 'text' || before(f0)) continue;
+    const tk = tokens(doc.stories[f0.story] || ''), c = chain(f0); let i = 0;
+    for (const f of c) {
+      shape(m, f, f0.big); let lo = i, hi = tk.length;
+      const fits = (j) => { m.innerHTML = setText(tk, i, j); return m.scrollHeight <= m.clientHeight + 1 && m.scrollWidth <= m.clientWidth + 1; };
+      if (!fits(hi)) { while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (fits(mid)) lo = mid; else hi = mid; } hi = lo; while (hi > i && tk[hi - 1].h) hi--; }
+      flowed[f.id] = setText(tk, i, hi); i = hi;
+    }
+    if (tk.length > i) over[c.at(-1).id] = tk.length - i;
+  }
+}
+const ws = (n) => n === 1 ? '1 word' : `${n} words`, dont = (n) => ws(n) + (n === 1 ? ' does not fit' : ' do not fit');
+const label = (f) => f.k === 'pic' ? 'Picture' : isEmpty(f) ? 'Empty text frame' : 'Text frame';
+const SVGNS = '<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg>';
+const HAND = [['nw', 0, 0], ['n', .5, 0], ['ne', 1, 0], ['e', 1, .5], ['se', 1, 1], ['s', .5, 1], ['sw', 0, 1], ['w', 0, .5]];
+function drawPages(light) {
+  const v = views()[spread = clamp(spread, 0, views().length - 1)], w = $('sb').clientWidth - (phone.matches ? 32 : 48), space = phone.matches ? 560 : Math.max(480, innerHeight - 150);
+  const slots = phone.matches ? 1 : 2; z = Math.min(w / (PW * M * slots), space / (PH * M)); const sp = $('spread');
+  sp.style.cssText = `transform:scale(${z});--z:${z}`; $('stage').style.cssText = `width:${v.length * PW * M * z}px;height:${PH * M * z}px`;
+  const foc = document.activeElement?.closest?.('.fr')?.dataset.id;
+  sp.innerHTML = v.map((p, i) => `<section class="page ui-paper" data-p="${p}" aria-label="Page ${p}"><div class="guides"><i></i></div>${doc.frames.filter((f) => f.p === p).map((f) => {
+    const c = f.k === 'text' && chain(f), sel = f.id === on, more = over[f.id];
+    const head = f.k === 'text' && first(f).big;
+    return `<div class="fr${sel ? ' on' : ''}${isEmpty(f) ? ' empty' : ''}" data-id="${f.id}" tabindex="0" role="group" aria-label="${label(f)}, page ${p}${f.next ? ', goes on on page ' + F(f.next).p : ''}${more ? ', ' + dont(more) : ''}" style="left:${f.x * M}px;top:${f.y * M}px;width:${f.w * M}px;height:${f.h * M}px">${f.k === 'pic' ? PICS[f.pic].art : `<div class="tx${head ? ' big' : ''}" style="${f.cols > 1 ? `columns:${f.cols};column-gap:18px` : ''}">${flowed[f.id] || ''}</div>`}${sel ? HAND.map(([k, x, y]) => `<span class="h" data-h="${k}" style="left:${x * 100}%;top:${y * 100}%;cursor:${k}-resize"></span>`).join('') : ''}${more ? `<button class="port over" data-port="${f.id}" aria-label="${dont(more)}. Choose where they go on"><i data-ui-icon="plus sm"></i></button>` : sel && f.next ? `<button class="port" data-goto="${f.next}" aria-label="Goes on on page ${F(f.next).p}">${SVGNS}</button>` : ''}</div>`; }).join('')}${p > 1 && p < PAGES ? `<span class="no ${i || p % 2 ? 'r' : 'l'}">${p}</span>` : ''}</section>`).join('')
+    + (F(on)?.k === 'text' ? threads(chain(F(on)), v) : '') + snapLines.map((s) => `<i class="snap" style="${s}"></i>`).join('');
+  if (foc && !light) sp.querySelector(`[data-id="${foc}"]`)?.focus({ preventScroll: true });
+  document.body.classList.toggle('is-loaded', !!loaded); document.body.classList.toggle('is-draw', !!tool);
+  $('where').textContent = v.length > 1 ? `Pages ${v[0]}–${v[1]} of ${PAGES}` : `Page ${v[0]} of ${PAGES}`; $('prev').disabled = !spread; $('next').disabled = spread === views().length - 1;
+}
+const threads = (c, v) => { const at = (f, end) => { const i = v.indexOf(f.p); return i < 0 ? null : [(i * PW + f.x + (end ? f.w : 0)) * M, (f.y + (end ? f.h : 0)) * M]; }; const d = c.slice(1).map((f, i) => { const a = at(c[i], 1), b = at(f); return a && b ? `M${a}C${a[0] + 40} ${a[1]} ${b[0] - 40} ${b[1]} ${b}` : ''; }).join(''); return d && `<svg class="thr" width="1" height="1" aria-hidden="true"><path d="${d}"/></svg>`; };
+function drawSide() {
+  const f = F(on), s = $('side'); if (!f) { const all = Object.entries(over); s.innerHTML = `<div><h2>Booklet</h2><p class="ui-muted">6 pages, A5, 148 × 210 mm. Press a frame to change it.</p>${all.length ? `<div class="sec"><p class="bad">${dont(all[0][1])} on page ${F(+all[0][0]).p}</p><button class="ui-btn" data-a="show">Show me</button></div>` : '<div class="sec"><p>All text fits.</p></div>'}</div>`; return; }
+  const c = f.k === 'text' ? chain(f) : [], i = c.indexOf(f), more = over[f.id];
+  s.innerHTML = `<div><h2>${label(f)}</h2><p class="ui-muted">Page ${f.p}${c.length > 1 ? `, part ${i + 1} of ${c.length}` : ''}</p>
+  <div class="xy">${[['x', 'Left'], ['y', 'Top'], ['w', 'Width'], ['h', 'Height']].map(([k, n]) => `<div class="ui-field"><label class="ui-label" for="v-${k}">${n}</label><input class="ui-input ui-input--num" id="v-${k}" data-v="${k}" inputmode="decimal" value="${f[k]}" aria-label="${n} in millimetres"></div>`).join('')}</div>
+  ${f.k === 'pic' ? `<div class="pics" role="group" aria-label="Picture">${Object.entries(PICS).map(([k, p]) => `<button data-pic="${k}" aria-pressed="${k === f.pic}" aria-label="${p.name}">${p.art}</button>`).join('')}</div>` : `<span class="ui-segment" role="group" aria-label="Columns">${[1, 2].map((n) => `<button data-value="${n}" aria-pressed="${(f.cols || 1) === n}">${n === 1 ? '1 column' : '2 columns'}</button>`).join('')}</span>
+  <div class="sec">${more ? `<p class="bad">${dont(more)}</p><button class="ui-btn" data-a="load">Continue in another frame</button>` : f.next ? `<p>Goes on on page ${F(f.next).p}</p><button class="ui-btn" data-a="cut">Break the link</button>` : `<p class="ui-muted">${isEmpty(f) ? 'No text yet.' : 'The text ends here.'}</p>`}<button class="ui-btn" data-a="edit">Edit text</button></div>`}
+  <div class="sec"><button class="ui-btn ui-btn--danger-quiet" data-a="del">Delete frame</button></div></div>`;
+}
+const draw = () => { flow(); drawPages(); drawSide(); $('undo').disabled = !past.length; $('redo').disabled = !next.length; const n = loaded && over[loaded]; $('note').hidden = !loaded && !tool; $('noteB').hidden = !loaded; if (loaded) $('noteT').textContent = `${ws(n)} to place. Press an empty frame or draw one.`; else if (tool) $('noteT').textContent = tool === 'pic' ? 'Draw a box for the picture.' : 'Draw a box for the text.'; $('tText').setAttribute('aria-pressed', tool === 'text'); $('tPic').setAttribute('aria-pressed', tool === 'pic'); };
+const choose = (id, focus) => { on = id; if (id && viewOf(F(id).p) !== spread) spread = viewOf(F(id).p); draw(); if (focus) $('spread').querySelector(`[data-id="${id}"]`)?.focus({ preventScroll: true }); };
+const load = (id) => { loaded = id; tool = null; on = null; draw(); const e = $('spread').querySelector('.empty'); if (e) e.focus({ preventScroll: true }); };
+const link = (id) => { const from = F(loaded), to = F(id); keep(); delete to.story; from.next = id; loaded = null; choose(id, true); const n = over[chain(to).at(-1).id]; ui.toast(n ? `Still ${dont(n)}` : 'All the text fits now', { action: 'Undo', onAction: () => go(past, next, 'Undone') }); };
+const add = (p, r, k) => { const f = { id: ++doc.n, p, k, ...r, ...(k === 'pic' ? { pic: 'kitchen' } : { cols: r.w > 90 ? 2 : 1 }) }; if (k === 'text' && !loaded) { f.story = 's' + f.id; doc.stories[f.story] = ''; } doc.frames.push(f); return f; };
+function place(p, r) { // a box was drawn, or the page was pressed once
+  if (r.w < 6 || r.h < 6) { const c = r.x + r.w / 2 > 74 ? 77 : 14; r = { x: c, y: clamp(round(r.y), 14, 180), w: 57, h: clamp(192 - round(r.y), 12, 178) }; }
+  if (loaded) { const f = add(p, r, 'text'); const from = loaded; past.push(null); past.pop(); f.story = 'tmp'; loaded = from; link(f.id); } else { keep(); const f = add(p, r, tool); tool = null; choose(f.id, true); }
+}
+/* pointer */
+let act = null; const sp = $('spread');
+const at = (e) => { const r = sp.getBoundingClientRect(); return [(e.clientX - r.left) / z / M, (e.clientY - r.top) / z / M]; };
+sp.addEventListener('pointerdown', (e) => {
+  if (e.button || e.target.closest('button')) return; const el = e.target.closest('.fr'), pg = e.target.closest('.page'); if (!pg && !el) return;
+  const [x, y] = at(e), v = views()[spread], i = clamp(Math.floor(x / PW), 0, v.length - 1);
+  if (loaded && el && isEmpty(F(+el.dataset.id))) { e.preventDefault(); link(+el.dataset.id); return; }
+  if (tool || loaded) { e.preventDefault(); act = { k: 'draw', x: x - i * PW, y, i, p: v[i], r: { x: x - i * PW, y, w: 0, h: 0 } }; const g = document.createElement('i'); g.className = 'ghost'; g.id = 'ghost'; sp.append(g); }
+  else if (!el) { choose(null); return; }
+  else { const id = +el.dataset.id, h = e.target.dataset.h; if (on !== id) choose(id, true); else el.focus({ preventScroll: true }); act = { k: h || 'move', x, y, f: { ...F(id) }, id, was: JSON.stringify(doc), moved: false }; }
+  sp.setPointerCapture(e.pointerId);
+});
+const snap = (f, p, edges) => { snapLines = []; const v = views()[spread], i = v.indexOf(p), others = doc.frames.filter((o) => o.p === p && o.id !== f.id), out = {};
+  for (const [ax, list, size] of [['x', [0, ...EDGE, PW, ...others.flatMap((o) => [o.x, o.x + o.w])], 'w'], ['y', [0, 14, 192, PH, ...others.flatMap((o) => [o.y, o.y + o.h])], 'h']]) { let best = null; for (const [name, val] of [['a', f[ax]], ['b', f[ax] + f[size]]]) if (edges[ax]?.includes(name)) for (const t of list) { const d = t - val; if (Math.abs(d) <= 1.6 && (!best || Math.abs(d) < Math.abs(best.d))) best = { d, t, name }; } if (best) { out[ax] = best; snapLines.push(ax === 'x' ? `left:${(i * PW + best.t) * M}px;top:0;width:${1 / z}px;height:${PH * M}px` : `top:${best.t * M}px;left:${i * PW * M}px;height:${1 / z}px;width:${PW * M}px`); } }
+  return out; };
+sp.addEventListener('pointermove', (e) => {
+  if (!act) return; let [x, y] = at(e);
+  if (act.k === 'draw') { x = clamp(x - act.i * PW, 0, PW); y = clamp(y, 0, PH); act.r = { x: round(Math.min(x, act.x)), y: round(Math.min(y, act.y)), w: round(Math.abs(x - act.x)), h: round(Math.abs(y - act.y)) }; const r = act.r; $('ghost').style.cssText = `left:${(act.i * PW + r.x) * M}px;top:${r.y * M}px;width:${r.w * M}px;height:${r.h * M}px`; return; }
+  const dx = x - act.x, dy = y - act.y; if (!act.moved && Math.hypot(dx, dy) * M * z < 4) return; act.moved = true;
+  const f = F(act.id), o = act.f, v = views()[spread];
+  if (act.k === 'move') { let nx = v.indexOf(o.p) * PW + o.x + dx; const i = clamp(Math.floor((nx + o.w / 2) / PW), 0, v.length - 1); f.p = v[i]; f.x = round(clamp(nx - i * PW, 6 - o.w, PW - 6)); f.y = round(clamp(o.y + dy, 6 - o.h, PH - 6)); const s = snap(f, f.p, { x: 'ab', y: 'ab' }); if (s.x) f.x += s.x.d; if (s.y) f.y += s.y.d; }
+  else { const k = act.k; let l = o.x, t = o.y, r = o.x + o.w, b = o.y + o.h; if (k.includes('w')) l = Math.min(l + dx, r - 8); if (k.includes('e')) r = Math.max(r + dx, l + 8); if (k.includes('n')) t = Math.min(t + dy, b - 6); if (k.includes('s')) b = Math.max(b + dy, t + 6); const s = snap({ id: f.id, x: l, y: t, w: r - l, h: b - t }, f.p, { x: k.includes('w') ? 'a' : k.includes('e') ? 'b' : '', y: k.includes('n') ? 'a' : k.includes('s') ? 'b' : '' }); if (s.x) { if (s.x.name === 'a') l += s.x.d; else r += s.x.d; } if (s.y) { if (s.y.name === 'a') t += s.y.d; else b += s.y.d; } Object.assign(f, { x: round(l), y: round(t), w: round(r - l), h: round(b - t) }); }
+  if (!act.raf) act.raf = requestAnimationFrame(() => { if (act) { act.raf = 0; flow(); drawPages(true); fill(); } });
+});
+const fill = () => { const f = F(on); if (f) document.querySelectorAll('[data-v]').forEach((i) => { i.value = f[i.dataset.v]; }); };
+const end = (e) => { if (!act) return; const a = act; act = null; snapLines = []; if (a.k === 'draw') { $('ghost')?.remove(); if (e.type === 'pointercancel') return; place(a.p, a.r); } else if (a.moved) { if (e.type === 'pointercancel') doc = JSON.parse(a.was); else { past.push(a.was); next = []; } draw(); $('spread').querySelector('.fr.on')?.focus({ preventScroll: true }); } };
+sp.addEventListener('pointerup', end); sp.addEventListener('pointercancel', end);
+sp.addEventListener('dblclick', (e) => { const el = e.target.closest('.fr'); if (el && F(+el.dataset.id).k === 'text') edit(); });
+sp.addEventListener('focusin', (e) => { const el = e.target.closest('.fr'); if (el && e.target === el && el.matches(':focus-visible') && !loaded && !act && on !== +el.dataset.id) choose(+el.dataset.id, true); });
+sp.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.port) load(+b.dataset.port); else if (b.dataset.goto) choose(+b.dataset.goto, true); });
+/* keys on a frame: arrows move, with Alt they size, Enter edits, Delete removes */
+let nudged = 0;
+sp.addEventListener('keydown', (e) => {
+  const el = e.target.closest('.fr'); if (!el || e.target !== el) return; const f = F(+el.dataset.id), d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (loaded && e.key === 'Enter' && isEmpty(f)) { e.preventDefault(); link(f.id); return; }
+  if (loaded) return;
+  if (d) { e.preventDefault(); if (Date.now() - nudged > 900) keep(); nudged = Date.now(); const n = e.shiftKey ? 5 : 1; if (e.altKey) { f.w = clamp(f.w + d[0] * n, 8, PW); f.h = clamp(f.h + d[1] * n, 6, PH); } else { f.x = clamp(f.x + d[0] * n, 6 - f.w, PW - 6); f.y = clamp(f.y + d[1] * n, 6 - f.h, PH - 6); } draw(); }
+  else if (e.key === 'Enter' && f.k === 'text') { e.preventDefault(); edit(); } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); del(); }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (loaded || tool) && !document.querySelector('dialog[open]')) { const l = loaded; loaded = tool = null; if (l) choose(l, true); else draw(); } });
+function del() { const f = F(on), b = f.k === 'text' && before(f), n = f.next && F(f.next); keep(); if (f.k === 'text') { if (b) b.next = f.next; else if (n) n.story = f.story; if (first(f).big && n) n.big = 1; } doc.frames = doc.frames.filter((x) => x !== f); if (b && !b.next) delete b.next; on = b ? b.id : n ? n.id : null; draw(); ui.toast(b || n ? 'Frame deleted. The text stays' : 'Frame deleted', { action: 'Undo', onAction: () => go(past, next, 'Undone') }); }
+function edit() { const s = first(F(on)); if (!s.story) return; $('words').value = doc.stories[s.story] || ''; $('edit').dataset.s = s.story; keep(); $('edit').dataset.was = past.at(-1); ui.open('edit'); }
+$('words').addEventListener('input', () => { doc.stories[$('edit').dataset.s] = $('words').value; flow(); drawPages(true); });
+$('edit').addEventListener('close', () => { if (JSON.stringify(doc) === past.at(-1)) past.pop(); draw(); });
+$('side').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a, f = F(on);
+  if (b.dataset.pic) { keep(); f.pic = b.dataset.pic; draw(); $('side').querySelector(`[data-pic="${f.pic}"]`).focus(); }
+  if (a === 'load') load(on); if (a === 'edit') edit(); if (a === 'del') del(); if (a === 'show') choose(+Object.keys(over)[0], true);
+  if (a === 'cut') { keep(); const n = F(f.next); delete f.next; n.story = 's' + ++doc.n; doc.stories[n.story] = ''; draw(); ui.toast('Link broken', { action: 'Undo', onAction: () => go(past, next, 'Undone') }); $('side').querySelector('[data-a=load], [data-a=edit]')?.focus(); }
+});
+$('side').addEventListener('ui:change', (e) => { const f = F(on); if (!f || !e.detail.value || +e.detail.value === (f.cols || 1)) return; keep(); f.cols = +e.detail.value; draw(); $('side').querySelector('.ui-segment [aria-pressed=true]').focus(); });
+$('side').addEventListener('change', (e) => { const k = e.target.dataset.v; if (!k) return; const f = F(on), n = parseFloat(e.target.value.replace(',', '.')); if (!Number.isFinite(n)) { e.target.value = f[k]; return; } keep(); f[k] = round({ x: clamp(n, 6 - f.w, PW - 6), y: clamp(n, 6 - f.h, PH - 6), w: clamp(n, 8, PW), h: clamp(n, 6, PH) }[k]); flow(); drawPages(true); fill(); });
+$('undo').onclick = () => go(past, next, 'Undone'); $('redo').onclick = () => go(next, past, 'Done again');
+$('tText').onclick = () => { tool = tool === 'text' ? null : 'text'; loaded = null; draw(); }; $('tPic').onclick = () => { tool = tool === 'pic' ? null : 'pic'; loaded = null; draw(); };
+$('clean').onclick = () => { const c = document.body.classList.toggle('is-clean'); $('clean').setAttribute('aria-pressed', c); if (c) { on = null; draw(); } };
+$('noteB').onclick = () => { const p = Math.min(PAGES, F(loaded).p + 1 + (F(loaded).p % 2 ? 0 : 1)); place(p, { x: 14, y: 14, w: 120, h: 178 }); };
+$('prev').onclick = () => { spread--; on = null; draw(); }; $('next').onclick = () => { spread++; on = null; draw(); };
+const done = () => { $('pdf').setAttribute('aria-busy', 'true'); setTimeout(() => { $('pdf').removeAttribute('aria-busy'); ui.toast('Exported welcome-booklet.pdf, 6 pages'); }, 700); };
+$('pdf').onclick = () => { const a = Object.entries(over)[0]; if (!a) return done(); $('warnT').textContent = `${ws(a[1])} would be missing`; $('warnP').textContent = `The text on page ${F(+a[0]).p} is longer than its frame. The end of it, ${ws(a[1])}, would not be printed.`; ui.open('warn'); };
+$('warn').addEventListener('close', () => { if ($('warn').returnValue === 'go') done(); if ($('warn').returnValue === 'show') choose(+Object.keys(over)[0], true); });
+let was = phone.matches; const fit = () => { const p = views()[0] && was !== phone.matches ? (on ? F(on).p : 2) : null; was = phone.matches; if (p) spread = viewOf(p); draw(); };
+addEventListener('resize', () => { if (!document.activeElement?.matches('input, textarea')) fit(); else drawPages(true); });
+spread = viewOf(phone.matches && on ? F(on).p : 2); draw();
+</script>
+</body>
+</html>

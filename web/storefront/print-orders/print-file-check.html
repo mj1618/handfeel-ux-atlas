@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print file check with fixes</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 760px; margin-inline: auto; padding: 32px 24px 64px; display: grid; gap: 24px; }
+main > *, .g > *, .t > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .big:focus { outline: 0; }
+.h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } .big { font-size: 22px; line-height: 28px; } }
+/* This option */
+main { max-width: 1080px; }
+.two { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 32px 56px; align-items: start; } .two > * { min-width: 0; }
+.stage { display: grid; gap: 14px; justify-items: center; background: oklch(.945 .008 85); border-radius: var(--r-lg); padding: 16px 20px 20px; position: sticky; top: 20px; } .stage .fl { width: min(100%, 360px); height: auto; display: block; } .stage .cap { color: oklch(.4 .02 85); font-size: var(--fs-13); text-align: center; text-wrap: balance; min-height: 40px; }
+.stage:has([data-value=cut][aria-pressed=true]) { background: oklch(.8 .012 85); } .stage:has([data-value=cut][aria-pressed=true]) .cap { color: oklch(.25 .02 85); } .mk circle { fill: oklch(.5 .19 28); } .mk text { fill: oklch(1 0 0); font-weight: 700; } .mk rect { fill: none; stroke: oklch(.5 .19 28); }
+.is { border-top: 1px solid var(--line); padding: 16px 0 18px; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px 12px; } .is:last-child { border-bottom: 1px solid var(--line); }
+.no { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-13); font-weight: var(--fw-strong); background: oklch(.5 .19 28); color: oklch(1 0 0); } .no.ok { background: none; color: var(--good); }
+.is h3 { font-size: var(--fs-16); line-height: 24px; } .is .acts { margin-top: 8px; }
+.okl li { display: flex; gap: 8px; padding: 4px 0; align-items: center; } .okl .ui-icon { color: var(--good); }
+.wait { max-width: 420px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .two > .g { display: contents; } .two > .g > header, .two > .g > .t { order: -1; } .stage { position: static; } .stage .fl { width: 210px; } #use { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="g wait" id="v-wait" hidden><h1 class="big">Checking linden-flyer.pdf</h1><progress class="ui-progress" aria-label="Checking the file"></progress><p class="q">Size, edges, pictures, text and colours. About 10 seconds.</p></section>
+  <div class="two" id="v-main">
+    <div class="stage"><span class="ui-segment" role="group" aria-label="Show"><button type="button" aria-pressed="true" data-value="file">Your file</button><button type="button" aria-pressed="false" data-value="cut">After cutting</button></span><div id="pic" style="display:contents"></div><p class="cap" id="cap"></p></div>
+    <div class="g" style="gap:20px"><header class="t"><h1 class="big" id="head" tabindex="-1"></h1><p id="lead"></p></header>
+      <ul id="list"></ul>
+      <div class="acts"><button class="ui-btn ui-btn--lg" type="button" id="use">Use this file</button><label class="ui-btn ui-btn--ghost ui-btn--lg" id="other-l">Upload another file<input class="ui-sr" type="file" id="other"></label></div>
+      <section class="g" style="gap:4px"><h2 class="h">Already right</h2><ul class="okl" id="ok"></ul></section></div>
+  </div>
+</main>
+<dialog class="ui-dialog" id="asis"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Print it with these faults?</h2></div><div class="ui-dialog__body"><ul id="asis-l" style="list-style:disc;padding-left:20px;display:grid;gap:6px"></ul></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go back and fix</button><button class="ui-btn" data-ui-close="yes">Print it as it is</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, cash = n => n % 1 ? ui.money(n) : '$' + n.toLocaleString('en-AU');
+/* The flyer, drawn in millimetres: 148 x 210 when cut, 3 mm more on each side for the bleed. */
+const COL = { teal: ['Teal', 'oklch(.36 .06 200)'], blue: ['Blue', 'oklch(.36 .11 262)'], plum: ['Plum', 'oklch(.36 .1 350)'], green: ['Green', 'oklch(.36 .07 150)'] };
+const SKY = { dawn: ['Morning run', 'oklch(.9 .06 75)', 'oklch(.8 .13 60)', 'oklch(.72 .07 165)', 'oklch(.6 .07 170)'], dusk: ['Evening run', 'oklch(.82 .06 300)', 'oklch(.88 .1 50)', 'oklch(.55 .07 285)', 'oklch(.44 .07 280)'], sea: ['By the sea', 'oklch(.93 .03 220)', 'oklch(.93 .1 95)', 'oklch(.7 .09 230)', 'oklch(.86 .05 90)'] };
+const WORDS = { head: 'Back to running, without the pain', offer: 'First visit $45 in January', contact: '(03) 5550 0142  ·  12 Rathmore Street, Carlton' };
+let uid = 0;
+const FACE = "'Avenir Next', 'Segoe UI', Helvetica, Arial, sans-serif", pen = document.createElement('canvas').getContext('2d');
+const wide = (text, size) => { pen.font = `700 100px ${FACE}`; return pen.measureText(text).width * size / 100; };
+function wrap(text, size, width) { const out = ['']; text.trim().split(/\s+/).forEach(w => { const l = out.length - 1; if (out[l] && wide(out[l] + ' ' + w, size) > width) out.push(w); else out[l] += (out[l] ? ' ' : '') + w; }); return out; }
+const place = (layout = 'top') => layout === 'below' ? { head: [10, 26, 15], offer: [10, 78, 8], contact: [10, 95, 5.1] } : layout === 'plain' ? { head: [10, 62, 19], offer: [10, 150, 9], contact: [10, 197, 5.1] } : { head: [10, 140, 15], offer: [10, 183, 8], contact: [10, 199, 5.1] };
+function flyer(o = {}) {
+  const { colour = 'teal', sky = 'dawn', blur = false, bleed = true, layout = 'top', side = 'front', view = '-3 -3 154 216', shift = 0, label = 'Flyer for Linden Physio', cls = '' } = o, w = { ...WORDS, ...o.words }, at = { ...place(layout), ...o.at };
+  const id = 'f' + ++uid, [, s1, s2, s3, s4] = SKY[sky], c = COL[colour][1], b = bleed ? 3 : 0, wh = 'oklch(1 0 0)';
+  const box = `<clipPath id="${id}"><rect x="${-b}" y="${-b}" width="${148 + 2 * b}" height="${210 + 2 * b}"/></clipPath>`, y0 = layout === 'below' ? 100 : 0;
+  const text = (k, weight, fill) => { const [x, y, z] = at[k], ls = wrap(w[k], z, 148 - 8 - x); return `<text x="${x}" y="${y}" font-size="${z}" font-weight="${weight}" fill="${fill}" letter-spacing="${z > 12 ? -.3 : 0}">${ls.map((l, i) => `<tspan x="${x}" dy="${i ? z * 1.12 : 0}">${esc(l)}</tspan>`).join('')}</text>`; };
+  const photo = layout === 'plain' ? '' : `<g ${blur ? `filter="url(#${id}b)"` : ''}><g transform="translate(0 ${y0})"><rect x="-6" y="-6" width="160" height="${layout === 'below' ? 122 : 126}" fill="${s1}"/><circle cx="112" cy="34" r="15" fill="${s2}"/><path d="M-6 88Q30 62 74 80T154 70V120H-6Z" fill="${s3}"/><path d="M-6 104Q60 90 154 100V120H-6Z" fill="${s4}"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M73 51 58 56 54 68" stroke="oklch(.55 .08 45)" stroke-width="5.5"/><path d="M66 73 54 89 36 87" stroke="oklch(.3 .04 260)" stroke-width="8"/><path d="M36 87l-1-6" stroke="${wh}" stroke-width="5"/><path d="M74 50 67 72" stroke="oklch(.62 .19 30)" stroke-width="14"/><path d="M67 73 84 81 80 101" stroke="oklch(.34 .04 260)" stroke-width="8.5"/><path d="M80 103h7" stroke="${wh}" stroke-width="5"/><path d="M76 51 86 63 98 55" stroke="oklch(.62 .08 45)" stroke-width="5.5"/></g><circle cx="80" cy="35" r="7.5" fill="oklch(.62 .08 45)"/><path d="M72 34a8 8 0 0 1 15-3q-8-1-9 4l-6 5q-5 1-8 5 1-7 8-11Z" fill="oklch(.28 .03 40)"/></g></g>`;
+  const panel = layout === 'below' ? `<rect x="-3" y="-3" width="154" height="105" fill="${c}"/>` : layout === 'plain' ? `<rect x="-3" y="-3" width="154" height="216" fill="${c}"/><circle cx="130" cy="20" r="44" fill="oklch(1 0 0 / .1)"/>` : `<rect x="-3" y="117" width="154" height="96" fill="${c}"/>`;
+  const front = photo + panel + text('head', 700, wh) + text('offer', 700, 'oklch(.88 .12 85)') + text('contact', 500, wh);
+  const back = `<rect x="-3" y="-3" width="154" height="216" fill="oklch(.985 .005 90)"/><rect x="-3" y="-3" width="154" height="45" fill="${c}"/><text x="10" y="28" font-size="12" font-weight="700" fill="${wh}">Linden Physio</text><g font-size="6" fill="oklch(.25 .02 230)"><text x="10" y="60" font-weight="700" font-size="7.5">We help with</text>${['Knees, hips and ankles', 'Backs and necks', 'Coming back after an operation', 'Training for your first race'].map((t, i) => `<text x="10" y="${72 + i * 10}">${t}</text>`).join('')}<text x="10" y="128" font-weight="700" font-size="7.5">Open</text><text x="10" y="140">Monday to Friday, 7 am to 7 pm</text><text x="10" y="150">Saturday, 8 am to 1 pm</text></g><g transform="translate(0 162)"><rect x="-3" y="0" width="154" height="54" fill="oklch(.92 .02 200)"/><path d="M-3 20 151 32M50-0 62 54M110 0 100 54" stroke="${wh}" stroke-width="5"/><circle cx="57" cy="24.500" r="5" fill="oklch(.58 .2 28)"/></g>`;
+  return `<svg class="fl ${cls}" viewBox="${view}" role="img" aria-label="${esc(label)}" font-family="${FACE}"><defs>${box}<filter id="${id}b" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.3"/></filter></defs>${shift ? `<rect width="148" height="210" fill="${wh}"/>` : ''}<g transform="translate(${shift} ${shift})"><g clip-path="url(#${id})"><rect x="-3" y="-3" width="154" height="216" fill="${wh}"/>${side === 'back' ? back : front}</g></g>${o.over || ''}</svg>`;
+}
+const CUT = '0 0 148 210';
+/* Prices for A5 flyers on 130 g paper; other choices multiply them */
+const QTY = [100, 250, 500, 1000, 2500, 5000], BASE = [39, 52, 68, 94, 168, 279];
+const priceOf = (q, k = 1, extra = 0) => Math.round(BASE[QTY.indexOf(q)] * k) + extra;
+const each = (p, q) => p / q >= 1 ? cash(Math.round(p / q * 100) / 100) : (p / q * 100).toFixed(p / q < .1 ? 1 : 0) + 'c';
+const num = n => n.toLocaleString('en-AU');
+/* The flyer as parts people can press */
+const PART = { photo: ['Photo', 0, 0, 148, 116], head: ['Headline', 6, 123, 136, 40], offer: ['Offer', 6, 172, 130, 15], contact: ['Phone and address', 6, 191, 130, 13] };
+const parts = (marks, side) => side === 'back' ? '' : Object.entries(PART).map(([k, [n, x, y, w, h]]) => `<button type="button" class="part${marks[k] ? ' has' : ''}" data-part="${k}" aria-label="${n}${marks[k] ? ', ' + marks[k][1] : ''}" style="left:${x / 1.48}%;top:${y / 2.1}%;width:${w / 1.48}%;height:${h / 2.1}%">${marks[k] ? `<span>${marks[k][0]}</span>` : ''}</button>`).join('');
+const ISS = {
+  bleed: { t: 'White edges may show after cutting', d: 'Your colour stops exactly at the cut line. It should run 3 mm past it, because the knife is never exact.', fix: 'Extend the colour by 3 mm', done: 'The colour now runs 3 mm past the cut', risk: 'A thin white edge on some flyers' },
+  photo: { t: 'The photo will look blurred', d: 'It has 96 dots per inch at this size. For a sharp print it needs 300.', fix: 'Choose a larger photo', done: 'New photo, 320 dots per inch', risk: 'A blurred photo', file: true, keep: 'Print it blurred' },
+  phone: { t: 'The phone number may be cut off', d: 'It is 1 mm from the edge. Keep words at least 3 mm inside the cut line.', fix: 'Move it to a safe place', done: 'The phone number is now 9 mm from the edge', risk: 'The phone number cut at the bottom' }
+};
+const KEYS = Object.keys(ISS); let st = {}, mode = 'file', wrong = false, used = false;
+const open = () => KEYS.filter(k => !st[k]);
+function art() { const cut = mode === 'cut', no = !st.bleed, badPhone = !st.phone, at = badPhone ? { contact: [10, 208.6, 5.1] } : {};
+  const marks = cut ? '' : `<rect x="0" y="0" width="148" height="210" fill="none" stroke="oklch(1 0 0)" stroke-width="1.2"/><rect x="0" y="0" width="148" height="210" fill="none" stroke="oklch(.25 .02 260)" stroke-width=".6" stroke-dasharray="3 2.5"/>` + [['bleed', 0, 24], ['photo', 36, 62], ['phone', 138, 203]].map(([k, x, y]) => st[k] ? '' : `<g class="mk"><circle cx="${x}" cy="${y}" r="6.5"/><text x="${x}" y="${y + 2.7}" font-size="7.5" text-anchor="middle">${KEYS.indexOf(k) + 1}</text></g>`).join('');
+  return flyer({ bleed: !no, blur: !st.photo || st.photo === 'keep', at, view: cut ? CUT : '-9 -9 166 228', shift: cut ? 1.5 : 0, over: marks, label: cut ? 'The flyer as it comes back, cut slightly off' : 'Your file with the cut line and the faults marked' }); }
+function draw() { const o = open(), n = o.length; $('pic').innerHTML = art();
+  $('cap').textContent = mode === 'cut' ? (n && (o.includes('bleed') || o.includes('phone')) ? 'If the knife slips a little, you get this.' : 'Even if the knife slips a little, nothing is lost.') : 'The dashed line is where we cut.';
+  $('head').textContent = wrong ? 'This file is for A4, you ordered A5' : used ? 'Your file is in the order' : n ? `Fix ${n} thing${n > 1 ? 's' : ''} before we print` : 'Ready to print';
+  $('lead').textContent = wrong ? 'It has the same shape, so it can be made smaller. The smallest text would then be 5 points high, which is hard to read.' : 'linden-flyer.pdf, for 500 A5 flyers';
+  $('list').innerHTML = wrong ? `<li class="is"><span class="no">1</span><div><h3>Choose what to do</h3><div class="acts"><button class="ui-btn" type="button" data-w="4">Print it on A4, $34 more</button><button class="ui-btn" type="button" data-w="5">Make it smaller, A5</button></div></div></li>` : KEYS.map((k, i) => row(k, i)).join('');
+  const good = ['2 pages, front and back', 'All letters are in the file', 'Colours changed to printing colours']; if (!wrong) good.unshift('A5, the size you ordered'); $('ok').innerHTML = good.map(t => `<li>${ui.icon('check', 'sm')}${t}</li>`).join('');
+  $('use').classList.toggle('ui-btn--primary', !n && !wrong && !used); $('use').hidden = wrong; $('use').textContent = used ? 'In the order' : n ? 'Print it as it is' : 'Use this file'; $('use').setAttribute('aria-disabled', used); }
+function row(k, i) { const x = ISS[k]; return st[k] ? `<li class="is" data-k="${k}"><span class="no ok">${ui.icon('check')}</span><div><h3 style="font-weight:var(--fw-regular);font-size:14px">${st[k] === 'keep' ? 'You chose to print it blurred' : x.done}</h3><button class="ui-btn ui-btn--link" type="button" data-undo>Undo</button></div></li>`
+  : `<li class="is" data-k="${k}"><span class="no">${i + 1}</span><div><h3>${x.t}</h3><p>${x.d}</p><div class="acts">${x.file ? `<button class="ui-btn" type="button" data-pick>${x.fix}</button>` : `<button class="ui-btn" type="button" data-fix>${x.fix}</button>`}${x.keep ? `<button class="ui-btn ui-btn--ghost" type="button" data-keep>${x.keep}</button>` : ''}</div></div></li>`; }
+const pick = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*', hidden: true }); document.body.append(pick);
+function set(k, v) { if (v) st[k] = v; else delete st[k]; used = false; draw(); const li = document.querySelector(`[data-k=${k}]`); ui.settle(li); li.querySelector('button').focus({ preventScroll: true }); ui.say($('head').textContent); }
+$('list').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.w) { wrong = false; st = { bleed: 'fix', photo: 'fix', phone: 'fix' }; draw(); $('head').focus(); ui.toast(b.dataset.w === '4' ? 'The order is now 500 A4 flyers, $102' : 'The file was made smaller'); return; }
+  const k = b.closest('li').dataset.k; if ('undo' in b.dataset) set(k, ''); if ('fix' in b.dataset) set(k, 'fix'); if ('keep' in b.dataset) set(k, 'keep'); if ('pick' in b.dataset) menu(b); };
+document.body.insertAdjacentHTML('beforeend', `<div class="ui-popover ui-popover--sheet" id="ph" popover><div class="g" style="gap:8px"><p class="ui-strong">A larger photo</p><button class="ui-btn ui-btn--block" type="button" id="ph-a">Original from your phone, 4,032 × 3,024</button><button class="ui-btn ui-btn--block" type="button" id="ph-b">Choose from this computer</button></div></div>`);
+let by; const menu = b => { by = b; ui.show($('ph'), b); };
+$('ph-a').onclick = () => { ui.hide($('ph')); set('photo', 'fix'); }; $('ph-b').onclick = () => { ui.hide($('ph')); pick.click(); };
+pick.onchange = async () => { const im = await createImageBitmap(pick.files[0]).catch(() => 0), dpi = im ? Math.round(im.width / (154 / 25.4)) : 0; pick.value = ''; if (dpi >= 200) { ISS.photo.done = `New photo, ${dpi} dots per inch`; set('photo', 'fix'); } else ui.toast(im ? `That photo is too small as well: ${dpi} dots per inch` : 'That file is not a photo we can open', { kind: 'bad' }); };
+document.querySelector('.ui-segment').addEventListener('ui:change', e => { mode = e.detail.value; draw(); });
+$('use').onclick = () => { if (used) return; const o = open(); if (!o.length) { used = true; draw(); ui.toast('File added to the order', { kind: 'good' }); return; } $('asis-l').innerHTML = o.map(k => `<li>${ISS[k].risk}</li>`).join(''); ui.open('asis', $('use')); };
+$('asis').addEventListener('close', () => { if ($('asis').returnValue === 'yes') { used = true; draw(); } });
+$('other').onchange = () => { $('v-main').hidden = true; $('v-wait').hidden = false; setTimeout(() => { st = { bleed: 'fix', photo: 'fix', phone: 'fix' }; wrong = used = false; $('v-main').hidden = false; $('v-wait').hidden = true; draw(); $('head').focus(); }, 1200); };
+document.addEventListener('ui:state', () => { const s = ui.state; st = s === 'ready' ? { bleed: 'fix', photo: 'fix', phone: 'fix' } : {}; if (s === 'wrong-size') st = { bleed: 'fix', photo: 'fix', phone: 'fix' }; wrong = s === 'wrong-size'; used = false; $('v-wait').hidden = s !== 'checking'; $('v-main').hidden = s === 'checking'; draw(); });
+</script>
+</body>
+</html>

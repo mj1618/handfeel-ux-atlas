@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel log</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.odd td { background: none; } .odd { background: color-mix(in oklab, var(--warn) 6%, var(--surface)); } .why { font-weight: 600; } 
+.big { font-size: 20px; line-height: 28px; font-weight: 600; margin: 0; } .ui-dialog__body p { margin: 0; }
+.un { display: none; } @media (max-width: 760px) { .un { display: inline; } .lg { display: none; } } .now td { background: var(--wash-2); font-weight: 600; } #d-b .ui-table td, #d-b .ui-table th { padding-inline: 8px; }
+.ui-toolbar .ui-select { width: 190px; }
+.ft { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1120px;margin:0 auto">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Fuel log</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="new">Add fill</button></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div class="ui-toolbar"><span class="ui-select"><select id="car" aria-label="Vehicle"></select></span></div>
+  <div class="ui-tablewrap" id="list"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="d"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="d-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="d-b"></div><div class="ui-dialog__foot" id="d-f"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="add"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add fill</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="a-v">Vehicle</label><span class="ui-select"><select id="a-v"></select></span></div><div class="ui-field"><label class="ui-label" for="a-o">Kilometres on the clock</label><input class="ui-input ui-input--num" id="a-o" inputmode="numeric"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="a-l">Litres</label><input class="ui-input ui-input--num" id="a-l" inputmode="decimal"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="a-c">Paid</label><input class="ui-input ui-input--num" id="a-c" inputmode="decimal"></div><p class="ui-error" id="a-e" hidden><i data-ui-icon="alert sm"></i><span>Fill in all three numbers</span></p></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="a-s">Add fill</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const n0 = (n) => Math.round(n).toLocaleString('en-AU'), n1 = (n) => (Math.round(n * 10) / 10).toFixed(1), TODAY = '2026-12-28';
+const sd = (iso) => { const d = ui.date.fromIso(iso); return d.getDate() + ' ' + ui.date.MONTHS[d.getMonth()].slice(0, 3) + (iso.slice(0, 4) === '2026' || iso < '2027-06' ? '' : ' ' + iso.slice(0, 4)); };
+const plus = (iso, n) => ui.date.iso(ui.date.addDays(ui.date.fromIso(iso), n)), days = (a, b) => Math.round((ui.date.fromIso(b) - ui.date.fromIso(a)) / 864e5);
+const CAR = {
+  v2: { name: 'Van 2', plate: 'FLT 118', who: 'Ravi Menon', tank: 80, odo: 84860, usual: 9.4, step: 545, last: '2026-12-27' },
+  v4: { name: 'Van 4', plate: 'FLT 204', who: 'Dana Whitlock', tank: 80, odo: 118204, usual: 9.6, step: 520, last: '2026-12-26' },
+  v7: { name: 'Van 7', plate: 'FLT 331', who: 'Luca Ferraro', tank: 80, odo: 46120, usual: 9.2, step: 560, last: '2026-12-18' },
+  u1: { name: 'Ute 1', plate: 'FLT 052', who: 'Siobhan Keane', tank: 80, odo: 152480, usual: 10.8, step: 480, last: '2026-12-23' },
+  u3: { name: 'Ute 3', plate: 'FLT 276', who: 'Tomasz Zielinski', tank: 80, odo: 71950, usual: 10.4, step: 500, last: '2026-12-22' }
+};
+const SHOP = ['Coburg Fuel Stop', 'Ring Road Truck Stop', 'Preston Fuel', 'Harbour Road Fuel'];
+/* Every tank since July, worked back from the last one */
+const FILLS = Object.entries(CAR).flatMap(([v, c], k) => {
+  let s = 7 + k * 13, out = [], odo = c.odo, day = c.last; const rnd = () => (s = (s * 73 + 41) % 997) / 997;
+  for (let i = 0; i < 24; i++) {
+    const km = Math.round(c.step * (.86 + rnd() * .28)), hot = v === 'v4' && day >= '2026-11-09' ? 1.24 + rnd() * .06 : 1, use = c.usual * hot * (.96 + rnd() * .08);
+    out.push({ id: v + i, v, day, odo, l: Math.round(km * use) / 100, p: 1.89 + Math.round(rnd() * 12) / 100, at: SHOP[Math.floor(rnd() * 4)] }); odo -= km; day = plus(day, -(6 + Math.floor(rnd() * 3)));
+  } return out;
+});
+let F, car = 'all', cur = null;
+const START = () => { const f = FILLS.map((x) => ({ ...x })), at = (id) => f.find((x) => x.id === id);
+  Object.assign(at('u30'), { l: 96.2 }); at('v20').odo = 48860; at('v20').hint = 84860; const d = at('v70'); f.push({ ...d, id: 'dup', l: d.l, time: '7:46 am' }); d.time = '7:41 am'; return f; };
+const cost = (f) => f.l * f.p, of = (v) => F.filter((f) => f.v === v).sort((a, b) => b.day.localeCompare(a.day) || (a.id === 'dup' ? -1 : b.id === 'dup' ? 1 : 0)), before = (f) => { const l = of(f.v); return l[l.indexOf(f) + 1]; };
+const km = (f) => { const p = before(f); return p ? f.odo - p.odo : null; }, use = (f) => { const k = km(f); return k > 0 ? f.l / k * 100 : null; };
+const high = (f) => { const k = km(f); return k > 0 && k < 2000 && f.l <= CAR[f.v].tank && use(f) > CAR[f.v].usual * 1.2; };
+function odd(f) {
+  if (f.ok) return null; const c = CAR[f.v], k = km(f), u = use(f);
+  if (f.l > c.tank) return { k: 'litres', t: `${n1(f.l)} L, but the tank holds ${c.tank} L` };
+  if (k === 0) return { k: 'twice', t: 'Same pump, five minutes apart' };
+  if (k !== null && (k < 0 || k > 2000)) return { k: 'km', t: k < 0 ? 'Fewer kilometres than last time' : n0(k) + ' km since last time' };
+  if (high(f) && !of(f.v).some((x) => x.day > f.day && high(x))) return { k: 'use', t: `${n1(u)} L per 100 km, usually ${n1(c.usual)}` };
+  return null;
+}
+const shown = () => F.filter((f) => f.day >= '2026-12-01' && (car === 'all' || f.v === car));
+function row(f) {
+  const o = odd(f), c = CAR[f.v], u = use(f), k = km(f);
+  return `<tr class="${o ? 'odd' : ''}"><td data-m="title"><button class="ui-link ui-link--quiet" data-f="${f.id}" style="text-align:left"><span class="ui-two ui-two--wrap"><span>${o ? `<span class="why">${o.t}</span>` : c.name}</span><small>${o ? c.name + ', ' : ''}${c.who}${f.note ? '. ' + esc(f.note) : ''}</small></span></button></td><td data-m="meta">${sd(f.day)}</td><td class="is-num">${n1(f.l)}</td><td class="is-num">${ui.money(f.p)}</td><td class="is-num">${k > 0 && k < 2000 ? n0(k) : '<span class="ui-muted">?</span>'}</td><td class="is-num" data-m="meta-end">${u && k < 2000 && k > 0 ? n1(u) : '<span class="ui-muted lg">?</span>'}${u && k < 2000 && k > 0 ? '<span class="un"> L/100 km</span>' : ''}</td><td class="is-num" data-m="end">${ui.money(cost(f))}</td></tr>`;
+}
+function draw() {
+  const l = shown().sort((a, b) => b.day.localeCompare(a.day)), o = l.filter(odd), r = l.filter((f) => !odd(f)), t = l.reduce((s, f) => s + cost(f), 0), li = l.reduce((s, f) => s + f.l, 0);
+  $('#lead').innerHTML = l.length ? `December: <b class="ui-num">${ui.money(t)}</b> for ${n0(li)} litres` : 'December';
+  $('#list').innerHTML = !l.length ? `<div class="ui-empty"><h3>No fills in December</h3><p>Card payments turn up here the next morning. Cash fills are added by hand.</p></div>` : `<table class="ui-table ui-table--reflow"><thead><tr><th>Vehicle</th><th>Date</th><th class="is-num">Litres</th><th class="is-num">Per litre</th><th class="is-num">Km since</th><th class="is-num">L per 100 km</th><th class="is-num">Paid</th></tr></thead><tbody>${o.length ? `<tr class="ui-table__group"><td colspan="7"><b>${o.length} to check</b></td></tr>${o.map(row).join('')}${r.length ? `<tr class="ui-table__group"><td colspan="7"><b>The rest</b> ${r.length} fills</td></tr>` : ''}` : ''}${r.map(row).join('')}</tbody></table>`;
+}
+function detail(f, by) {
+  cur = f; const o = odd(f), c = CAR[f.v], l = of(f.v), i = l.indexOf(f), first = c.who.split(' ')[0];
+  $('#d-t').textContent = `${c.name}, ${sd(f.day)}`;
+  const help = { litres: 'Often a can was filled as well, or the card paid for another vehicle.', km: 'Probably a typing mistake at the pump. Everything after it is worked out from this number.', twice: 'The card machine often sends a payment again.', use: 'It has been like this since the middle of November. Low tyres, brakes or a leak are the usual reasons.' };
+  $('#d-b').innerHTML = `${o ? `<p class="big">${o.t}</p><p class="ui-muted">${help[o.k]}</p>` : ''}
+  ${o?.k === 'km' ? `<div class="ui-field"><label class="ui-label" for="fx">Kilometres on the clock</label><input class="ui-input ui-input--num" id="fx" inputmode="numeric" value="${n0(f.hint || f.odo)}"><p class="ui-help" id="fxh"></p></div>` : ''}
+  <dl class="ui-dl ui-dl--rows" style="margin:0"><div><dt>Paid</dt><dd class="ui-num">${ui.money(cost(f))}, ${n1(f.l)} L at ${ui.money(f.p)}</dd></div><div><dt>Where</dt><dd>${f.at}${f.time ? ', ' + f.time : ''}</dd></div><div><dt>Driver</dt><dd>${c.who}</dd></div></dl>
+  <div><div class="ui-heading"><h3 style="font-size:14px">This one and the four before</h3></div><table class="ui-table ui-table--compact"><thead><tr><th>Date</th><th class="is-num">Km on the clock</th><th class="is-num">Litres</th><th class="is-num">L/100 km</th></tr></thead><tbody>${l.slice(i, i + 5).map((x) => `<tr class="${x === f ? 'now' : ''}"><td>${sd(x.day)}</td><td class="is-num">${n0(x.odo)}</td><td class="is-num">${n1(x.l)}</td><td class="is-num">${use(x) && km(x) < 2000 ? n1(use(x)) : '?'}</td></tr>`).join('')}</tbody></table></div>`;
+  const main = { km: ['fix', 'Save this reading'], twice: ['drop', 'Remove the second one'], litres: ['ask', 'Ask ' + first], use: ['shop', 'Report to the workshop'] }[o?.k];
+  $('#d-f').innerHTML = o ? `<button class="ui-btn" data-do="ok">It is right</button>${o.k === 'km' ? `<button class="ui-btn" data-do="ask">Ask ${first}</button>` : ''}<button class="ui-btn ui-btn--primary" data-do="${main[0]}">${main[1]}</button>` : '<button class="ui-btn" data-ui-close>Close</button>';
+  if ($('#fx')) { const h = () => { const p = before(f), n = +$('#fx').value.replace(/\D/g, ''), k = n - p.odo; $('#fxh').textContent = k > 0 && k < 2000 ? `${n0(k)} km since last time, ${n1(f.l / k * 100)} L per 100 km` : `Last time it was ${n0(p.odo)}`; }; $('#fx').oninput = h; h(); }
+  if (by) ui.open('d', by);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const f = cur;
+  if (b.dataset.f) return detail(F.find((x) => x.id === b.dataset.f), b);
+  if (b.id === 'new') { $('#a-v').innerHTML = Object.entries(CAR).map(([k, c]) => `<option value="${k}">${c.name}, ${c.who}</option>`).join(''); if (car !== 'all') $('#a-v').value = car; ['#a-o', '#a-l', '#a-c'].forEach((s) => { $(s).value = ''; }); $('#a-e').hidden = true; return ui.open('add', b); }
+  const w = b.dataset.do; if (!w) return; const was = JSON.stringify(F); let say;
+  if (w === 'fix') { const n = +$('#fx').value.replace(/\D/g, ''); if (!(n > before(f).odo)) return $('#fx').focus(); f.odo = n; f.note = 'Kilometres corrected'; say = 'Reading corrected to ' + n0(n); }
+  if (w === 'drop') { F = F.filter((x) => x.id !== 'dup'); say = 'Second payment removed'; }
+  if (w === 'ok') { f.ok = true; f.note = 'Checked'; say = 'Marked as right'; }
+  if (w === 'ask') { f.ok = true; f.note = `Waiting for an answer from ${CAR[f.v].who.split(' ')[0]}`; say = `${CAR[f.v].who} has been asked`; }
+  if (w === 'shop') { f.ok = true; f.note = 'Workshop looks at it'; say = `${CAR[f.v].name} reported to the workshop`; }
+  ui.close('d'); draw(); ui.settle($('#list')); const nx = $('.odd [data-f]'); (nx || $('#car')).focus(); ui.toast(say, { action: 'Undo', ms: 10000, onAction() { F = JSON.parse(was); draw(); } });
+});
+$('#a-s').onclick = () => { const v = ['#a-o', '#a-l', '#a-c'].map((s) => parseFloat($(s).value.replace(/[, $]/g, ''))), bad = v.findIndex((x) => !(x > 0)); $('#a-e').hidden = bad < 0; if (bad >= 0) return $(['#a-o', '#a-l', '#a-c'][bad]).focus(); const f = { id: 'n' + Date.now(), v: $('#a-v').value, day: TODAY, odo: v[0], l: v[1], p: v[2] / v[1], at: 'Added by hand' }; F.push(f); ui.close('add'); draw(); ui.toast(odd(f) ? 'Added, please check it' : 'Fill added', { action: 'Undo', onAction() { F = F.filter((x) => x !== f); draw(); } }); };
+$('#car').onchange = (e) => { car = e.target.value; draw(); };
+document.addEventListener('ui:state', () => { F = START(); car = 'all'; const s = ui.state; if (s === 'all-checked') F = F.filter((f) => f.id !== 'dup').map((f) => ({ ...f, odo: f.hint || f.odo, ok: true })); if (s === 'one-vehicle') car = 'v4'; if (s === 'empty') F = [];
+  $('#car').innerHTML = '<option value="all">All vehicles</option>' + Object.entries(CAR).map(([k, c]) => `<option value="${k}" ${k === car ? 'selected' : ''}>${c.name}</option>`).join(''); draw(); if (s === 'reading-typo') queueMicrotask(() => setTimeout(() => detail(F.find((f) => f.id === 'v20'), $('[data-f="v20"]')))); });
+</script>
+</body>
+</html>

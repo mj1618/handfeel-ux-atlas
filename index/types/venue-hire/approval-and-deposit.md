@@ -80,3 +80,4 @@ The list fills the screen. A request opens over it, with “All requests” to g
 - [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md): Let someone say yes, no or ask a question, and know what happens next.
 - [Venue hire enquiry form](https://mj1618.github.io/handfeel-ux-atlas/index/types/venue-hire/venue-enquiry-form.md): Describe the event, see a guide price, send the request and wait for a yes.
 - [Bookings list for staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-booking-lists.md): See all bookings, find one, and deal with what needs an answer.
+- Alternative to [Return check with deposit](https://mj1618.github.io/handfeel-ux-atlas/index/types/hire-shop-admin/return-check.md) in Running a hire shop: Four yes-or-no checks. The deposit to give back and where the item goes follow from them.

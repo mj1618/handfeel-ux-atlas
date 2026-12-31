@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match the pairs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, p { margin: 0; }
+.ex { max-width: 920px; min-height: 100vh; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 0; display: grid; grid-template-rows: auto 1fr auto; gap: var(--sp-6); }
+.ex h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.sub { color: var(--text-muted); }
+.is-good { color: var(--good); } .is-bad { color: var(--bad); }
+.foot { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 88px; padding: var(--sp-4) 0; border-top: 1px solid var(--line); background: var(--bg); }
+.fb { min-width: 0; } .fb b { display: block; font-size: var(--fs-16); line-height: var(--lh-16); } .foot .acts { display: flex; gap: var(--sp-2); flex: none; } .foot .ui-btn { min-width: 120px; }
+.tile { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 16px; border: 1px solid var(--line-press); border-bottom-width: 3px; border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-16); font-weight: 500; line-height: 1.3; cursor: pointer; text-align: center; overflow-wrap: anywhere; }
+.tile:hover:not(:disabled) { background: color-mix(in oklab, var(--text) 4%, var(--surface)); } .tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .ex { padding: var(--sp-5) var(--sp-4) 0; gap: var(--sp-5); } .foot { flex-direction: column; align-items: stretch; gap: var(--sp-3); min-height: 0; } .foot .acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; } .foot .ui-btn { min-height: 48px; } .fb:empty { display: none; } }
+.pairs { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-3) clamp(56px, 16vw, 180px); align-content: center; }
+.pairs svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .lines path { fill: none; stroke: var(--good); stroke-width: 3; stroke-linecap: round; } .lines .is-try { stroke: var(--accent); stroke-dasharray: 2 7; } .lines .is-no { stroke: var(--bad); }
+.tile { min-height: 64px; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; } .tile.is-on { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile.is-no { border-color: var(--bad); color: var(--bad); animation: no .3s; } @keyframes no { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.tile:disabled { border-color: color-mix(in oklab, var(--good) 40%, var(--line)); border-bottom-width: 1px; color: var(--good); cursor: default; }
+</style>
+</head>
+<body>
+<main class="ex"><header><h1>Match the pairs</h1><p class="sub">Press a word, then what it means. Or draw a line.</p></header>
+  <div class="pairs" id="pairs"><svg class="lines" id="lines" aria-hidden="true"></svg></div>
+  <div class="foot"><div class="fb" id="fb"></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="next" hidden></button></div></div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const mix = (a, seed = 7) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { seed = (seed * 9301 + 49297) % 233280; const j = Math.floor((seed / 233280) * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const tell = (head = '', text = '', kind = '') => { const f = el('fb'); f.innerHTML = head ? `<b class="${kind ? `is-${kind}` : ''}">${ui.escape(head)}</b><span class="sub">${ui.escape(text)}</span>` : ''; if (head) ui.say(`${head} ${text}`); };
+const SETS = { a: [['la llave', 'the key'], ['el piso', 'the floor'], ['el equipaje', 'the luggage'], ['la cuenta', 'the bill'], ['el desayuno', 'breakfast']],
+  long: [['¿A qué hora es la salida?', 'What time is check-out?'], ['El aire acondicionado no funciona', 'The air conditioning does not work'], ['¿Me puede despertar a las seis y media?', 'Can you wake me at half past six?'], ['Quisiera cambiar de habitación', 'I would like to change rooms']] };
+let set = [], on, done = new Set(), miss = new Set(), first, last;
+const L = () => $$('.tile[data-s="l"]'), R = () => $$('.tile[data-s="r"]');
+function start(list) { set = list; on = null; done = new Set(); miss = new Set(); $$('.tile').forEach((t) => t.remove()); const r = mix(set.map((_, i) => i), set.length + 4); set.forEach((_, i) => { [['l', i, 0], ['r', r[i], 1]].forEach(([s, k, t]) => { const b = document.createElement('button'); b.className = 'tile'; b.dataset.s = s; b.dataset.k = k; b.textContent = set[k][t]; if (s === 'l') b.lang = 'es'; b.setAttribute('aria-pressed', 'false'); el('pairs').append(b); }); }); el('next').hidden = true; tell(); draw(); }
+const tile = (s, k) => $(`.tile[data-s="${s}"][data-k="${k}"]`);
+const at = (t) => { const p = el('pairs').getBoundingClientRect(), b = t.getBoundingClientRect(); return [t.dataset.s === 'l' ? b.right - p.left + 4 : b.left - p.left - 4, b.top - p.top + b.height / 2]; };
+const curve = (a, b, c) => `<path class="${c}" d="M${a[0]} ${a[1]}C${(a[0] + b[0]) / 2} ${a[1]} ${(a[0] + b[0]) / 2} ${b[1]} ${b[0]} ${b[1]}"/>`;
+function draw(extra = '') { el('lines').innerHTML = [...done].map((k) => curve(at(tile('l', k)), at(tile('r', k)), '')).join('') + extra; }
+const pick = (t) => { if (on) { on.classList.remove('is-on'); on.setAttribute('aria-pressed', 'false'); } on = t; if (t) { t.classList.add('is-on'); t.setAttribute('aria-pressed', 'true'); } };
+function join(a, b) { const l = a.dataset.s === 'l' ? a : b, r = l === a ? b : a, k = +l.dataset.k; pick(null);
+  if (l.dataset.k === r.dataset.k) { done.add(k); [l, r].forEach((t) => { t.disabled = true; }); draw(); tell(`${set[k][0]} = ${set[k][1]}`, `${done.size} of ${set.length}`, 'good');
+    if (done.size === set.length) { const m = miss.size; tell(m ? `All matched. ${m === 1 ? '1 word' : m + ' words'} took more than one try` : 'All matched at the first try', m ? `Look again at ${[...miss].map((x) => set[x][0]).join(', ')}` : '', 'good'); el('next').hidden = false; el('next').textContent = m > 1 ? `Practise those ${m} again` : 'Play again'; ui.settle(el('next')); el('next').focus({ preventScroll: true }); } else if (document.activeElement === document.body) (L().find((t) => !t.disabled) || {}).focus?.({ preventScroll: true }); }
+  else { miss.add(k); [l, r].forEach((t) => { t.classList.remove('is-no'); void t.offsetWidth; t.classList.add('is-no'); }); draw(curve(at(l), at(r), 'is-no')); tell('Not a pair', `“${set[k][0]}” does not mean “${set[+r.dataset.k][1]}”`, 'bad'); setTimeout(() => { [l, r].forEach((t) => t.classList.remove('is-no')); draw(); }, 900); } }
+const press = (t) => { if (t.disabled) return; if (!on) return pick(t); if (on === t) return pick(null); if (on.dataset.s === t.dataset.s) return pick(t); join(on, t); };
+let drag; const box = el('pairs');
+box.addEventListener('pointerdown', (e) => { const t = e.target.closest('.tile'); if (!t || t.disabled) return; drag = { t, x: e.clientX, y: e.clientY, far: false }; });
+window.addEventListener('pointermove', (e) => { if (!drag) return; if (!drag.far && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 10) { drag.far = true; pick(drag.t); } if (drag.far) { const p = box.getBoundingClientRect(); draw(curve(at(drag.t), [e.clientX - p.left, e.clientY - p.top], 'is-try')); } });
+window.addEventListener('pointerup', (e) => { if (!drag) return; const d = drag; drag = null; if (!d.far) return; const t = document.elementFromPoint(e.clientX, e.clientY)?.closest('.tile'); last = Date.now(); draw(); if (t && t !== d.t && !t.disabled && t.dataset.s !== d.t.dataset.s) join(d.t, t); else pick(null); });
+window.addEventListener('pointercancel', () => { drag = null; pick(null); draw(); });
+box.addEventListener('click', (e) => { const t = e.target.closest('.tile'); if (t && !(last && Date.now() - last < 60)) press(t); });
+box.addEventListener('keydown', (e) => { const t = e.target.closest('.tile'), d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!t) return; if (e.key === 'Escape') return pick(null); const col = (t.dataset.s === 'l' ? L() : R()); if (d) { e.preventDefault(); let i = col.indexOf(t); do { i += d; } while (col[i] && col[i].disabled); col[i]?.focus(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { const o = e.key === 'ArrowLeft' ? L() : R(); e.preventDefault(); (o[col.indexOf(t)]?.disabled ? o.find((x) => !x.disabled) : o[col.indexOf(t)])?.focus(); } });
+el('next').onclick = () => { const m = [...miss].map((k) => set[k]); start(m.length > 1 ? m : first); L()[0].focus(); };
+new ResizeObserver(() => draw()).observe(box);
+document.addEventListener('ui:state', () => { const s = ui.state; first = s === 'long-phrases' ? SETS.long : SETS.a; start(first); if (s === 'one-chosen') { [0].forEach((k) => join(tile('l', k), tile('r', k))); pick(tile('l', 2)); tell(); } if (s === 'not-a-pair') { join(tile('l', 1), tile('r', 3)); } if (s === 'all-matched') { join(tile('l', 1), tile('r', 3)); join(tile('l', 2), tile('r', 4)); first.forEach((_, k) => join(tile('l', k), tile('r', k))); } });
+</script>
+</body>
+</html>

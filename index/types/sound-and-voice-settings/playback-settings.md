@@ -73,3 +73,4 @@ The buttons for quality and speed go under their label, over the full width.
 - [Playback settings for one show](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-and-voice-settings/settings-for-one-show.md): Speed, skipped intro and silence for this show only. The way back is beside each.
 - [Playback speed control](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players/playback-speed.md) in Music and podcast players: Set the speed with buttons or a slider, skip the silence, and it is remembered for each show.
 - [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md): Play sound or film, with controls, captions and a way back to where you stopped.
+- Alternative to [Graphic equaliser](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing/graphic-equaliser.md) in Sound editing: Ten sliders from bass to treble. Push one up to make that range louder.

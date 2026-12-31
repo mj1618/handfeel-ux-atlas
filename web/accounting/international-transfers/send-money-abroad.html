@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send money abroad: amount, how they get it, who</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2, h3, dl, dd, ul, ol { margin: 0; } [hidden] { display: none !important; }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0 64px; max-width: 1080px; margin: 0 auto; padding: 40px 32px 64px; align-items: start; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin-bottom: 24px; } h2 { font-size: var(--fs-16); line-height: var(--lh-16); margin: 32px 0 12px; }
+.top { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .top .ui-input { font-weight: var(--fw-strong); }
+.ways { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; }
+.way { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 14px 16px; border-top: 1px solid var(--line); cursor: pointer; } .way:first-child { border-top: 0; } .way:hover { background: var(--wash-1); } .way:has(:checked) { background: var(--wash-accent); } .way:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--r-lg); } .way input:focus-visible { outline: 0; }
+.way .ui-icon { color: var(--text-muted); } .way b { font-weight: var(--fw-strong); } .way small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .way .got { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.new { display: grid; gap: 16px; margin-top: 16px; }
+.sum { position: sticky; top: 40px; padding: 24px; border-radius: 16px; background: var(--surface-2); display: grid; gap: 4px; }
+.sum .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .sum .big small { font-size: var(--fs-16); letter-spacing: 0; } .sum .when { font-weight: var(--fw-medium); } .sum .cost { margin: 12px 0 20px; }
+.done { max-width: 480px; margin: 0 auto; padding: 72px 24px; display: grid; gap: 12px; } .done h1 { margin: 0; outline: 0; } .done .ok { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--good); background: color-mix(in oklab, var(--good) 14%, var(--surface)); } .code { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .box { padding: 16px 20px; border-radius: var(--r-lg); background: var(--surface-2); }
+@media (max-width: 860px) { .wrap { display: block; padding: 20px 16px 180px; } .top { gap: 12px; } .top .c { grid-column: 1 / -1; } .top .a { grid-column: 1 / -1; } .sum { position: fixed; z-index: 5; inset: auto 0 0; padding: 12px 16px 16px; border-radius: 0; border-top: 1px solid var(--line); background: var(--surface); grid-template-columns: minmax(0, 1fr); gap: 0; } .sum .big { font-size: var(--fs-24); line-height: 32px; } .sum .cost { display: none; } .sum .when { margin-bottom: 10px; } .way { gap: 4px 10px; padding: 12px; } }
+@media (max-width: 420px) { .way > .ui-icon { display: none; } .way { grid-template-columns: auto minmax(0, 1fr) auto; } }
+</style>
+</head>
+<body>
+<main>
+<form class="wrap" id="f" novalidate>
+  <div><h1>Send money abroad</h1>
+    <div class="top">
+      <div class="ui-field c"><label class="ui-label" for="land">To</label><span class="ui-select"><select id="land"></select></span></div>
+      <div class="ui-field a"><label class="ui-label" for="amt">You send</label><div class="ui-control"><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" aria-describedby="amt-e"><span class="ui-control__affix">AUD</span></div><p class="ui-error" id="amt-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+    </div>
+    <h2 id="how">How they get it</h2>
+    <div class="ways" id="ways" role="radiogroup" aria-labelledby="how"></div>
+    <h2>Who gets it</h2>
+    <div class="ui-field"><label class="ui-sr" for="who">Recipient</label><span class="ui-select"><select id="who"></select></span></div>
+    <div class="new" id="new" hidden><div class="ui-field"><label class="ui-label" for="nn">Full name, as on their ID</label><input class="ui-input" id="nn" autocomplete="off" aria-describedby="nn-e"><p class="ui-error" id="nn-e" hidden><i data-ui-icon="alert sm"></i><span>Write their first and last name</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="nd" id="nl"></label><input class="ui-input" id="nd" autocomplete="off" aria-describedby="nd-e"><p class="ui-error" id="nd-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+  </div>
+  <aside class="sum" aria-label="What arrives"><p class="ui-muted" id="s-who"></p><p class="big" id="s-get" aria-live="polite"></p><p class="when" id="s-when"></p><p class="ui-small ui-muted cost" id="s-cost"></p><button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block">Check and send</button></aside>
+</form>
+<section class="done" id="done" hidden></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="rev" aria-labelledby="rev-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rev-t" style="margin:0"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><dl class="ui-dl ui-dl--rows" id="rev-b"></dl></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Change something</button><button class="ui-btn ui-btn--primary" id="pay"></button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), cash = (n, d = 2) => n.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d });
+const num = t => { t = t.replace(/[,\s$]/g, ''); return /^\d+\.?\d*$|^\.\d+$/.test(t) ? +t : NaN; };
+const ready = f => document.readyState === 'complete' ? f() : addEventListener('load', () => setTimeout(f), { once: true });
+const put = (el, html) => { if (el.now !== html) el.innerHTML = el.now = html; }; // a button that is redrawn under the pointer loses its click
+const WAY = { bank: ['bank', 'Bank account', 'Account number'], wallet: ['mobile', 'Mobile wallet', 'Mobile number of the wallet'], cash: ['cash', 'Cash pickup', 'Their mobile number'], home: ['home', 'Cash to the door', 'Street, town and mobile number'] };
+const T = { ph: ['Philippines', 'PHP', 2, { bank: [3.5, 38.42, 'Today by about 6 pm'], wallet: [3.5, 38.42, 'In a few minutes'], cash: [5, 38.1, 'In about an hour, 640 places'], home: [9, 38.1, 'Wednesday 30 December'] }], vn: ['Vietnam', 'VND', 0, { bank: [3.5, 17040, 'Tomorrow by noon'], cash: [6, 16890, 'In about an hour, 210 places'], home: [9, 16890, 'Thursday 31 December'] }], in: ['India', 'INR', 2, { bank: [2.9, 57.36, 'In a few minutes'], cash: [5, 56.8, 'In about an hour, 900 places'] }], pt: ['Portugal', 'EUR', 2, { bank: [2.4, .5984, 'Tomorrow by noon'] }] };
+const P = { ph: [['Marisol Reyes', { bank: 'Account ending 4471', wallet: 'Wallet 0917 555 0142', cash: '0917 555 0142', home: '18 Acacia Street, Cebu City' }], ['Rogelio Santos', { bank: 'Account ending 0926', cash: '0998 555 0177' }]], vn: [['Tran Thi Bich Ngoc', { bank: 'Account ending 8810', cash: '091 555 0136', home: '42 Le Loi, Hue' }]], in: [], pt: [['Beatriz Figueiredo de Vasconcelos', { bank: 'Account ending 3302' }]] };
+let way = 'bank', v = 500; const MAX = 5000;
+const gets = w => Math.max(0, v - T[$('land').value][3][w][0]) * T[$('land').value][3][w][1];
+$('land').innerHTML = Object.entries(T).map(([k, t]) => `<option value="${k}">${t[0]}</option>`).join('');
+function people(keep) { const l = P[$('land').value].filter(p => p[1][way]), old = keep && $('who').value; $('who').innerHTML = l.map(p => `<option value="${p[0]}">${p[0]}, ${p[1][way]}</option>`).join('') + '<option value="new">Somebody new</option>'; if (old && [...$('who').options].some(o => o.value === old)) $('who').value = old; }
+function ways() { const t = T[$('land').value]; if (!t[3][way]) way = 'bank'; $('ways').innerHTML = Object.keys(t[3]).map(k => `<label class="way"><input class="ui-radio" type="radio" name="w" value="${k}" ${k === way ? 'checked' : ''}>${ui.icon(WAY[k][0])}<span><b>${WAY[k][1]}</b><small>${t[3][k][2]}</small></span><span class="got"><span data-g="${k}"></span><small>${t[1]}</small></span></label>`).join(''); }
+function sum(quiet) {
+  const t = T[$('land').value], m = t[3][way], n = num($('amt').value), isNew = $('who').value === 'new', first = isNew ? ($('nn').value.trim().split(' ')[0] || 'They') : $('who').value.split(' ')[0];
+  const err = isNaN(n) ? 'Write an amount, such as 500' : n < 20 ? 'Send at least 20 AUD' : n > MAX ? `Your limit is ${cash(MAX, 0)} AUD a day` : '';
+  v = isNaN(n) ? 0 : n; $('amt-e').hidden = quiet || !err; $('amt-e').lastElementChild.textContent = err; $('amt').setAttribute('aria-invalid', !quiet && !!err);
+  document.querySelectorAll('[data-g]').forEach(e => e.textContent = v ? cash(gets(e.dataset.g), t[2]) : '–');
+  $('s-who').textContent = first === 'They' ? 'They get' : `${first} gets`; $('s-get').innerHTML = `${v ? cash(gets(way), t[2]) : '–'} <small>${t[1]}</small>`; $('s-when').textContent = m[2].split(',')[0]; $('s-cost').textContent = `${cash(m[0])} AUD fee, taken from what you send. 1 AUD = ${m[1].toLocaleString('en-AU')} ${t[1]}`;
+  $('new').hidden = !isNew; $('nl').textContent = WAY[way][2]; return !err;
+}
+$('land').onchange = () => { ways(); people(); sum(); }; $('who').onchange = () => { sum(); if ($('who').value === 'new') $('nn').focus(); };
+$('ways').onchange = e => { way = e.target.value; people(true); sum(); };
+$('amt').oninput = () => sum(num($('amt').value) <= MAX || !$('amt').value); $('amt').onchange = () => { if (sum()) ui.write($('amt'), cash(v)); }; $('nn').oninput = () => { $('nn-e').hidden = true; $('nn').removeAttribute('aria-invalid'); sum(); }; $('nd').oninput = () => { $('nd-e').hidden = true; $('nd').removeAttribute('aria-invalid'); };
+const person = () => $('who').value === 'new' ? [$('nn').value.trim(), $('nd').value.trim()] : [$('who').value, P[$('land').value].find(p => p[0] === $('who').value)[1][way]];
+$('f').onsubmit = e => { e.preventDefault(); if (!sum()) return $('amt').focus();
+  if ($('who').value === 'new') { const bn = !/\S+\s+\S+/.test($('nn').value.trim()), bd = $('nd').value.trim().length < 6; for (const [i, b] of [['nn', bn], ['nd', bd]]) { $(i + '-e').hidden = !b; $(i).setAttribute('aria-invalid', b); } $('nd-e').lastElementChild.textContent = `Write the ${WAY[way][2].toLowerCase()}`; if (bn || bd) return $(bn ? 'nn' : 'nd').focus(); }
+  review(); };
+function review() { const t = T[$('land').value], m = t[3][way], p = person(); $('rev-t').textContent = `Send ${cash(v)} AUD to ${p[0]}?`; $('rev-b').innerHTML = [[`${p[0].split(' ')[0]} gets`, `<b>${cash(gets(way), t[2])} ${t[1]}</b>`], [WAY[way][1], ui.escape(p[1])], ['Arrives', m[2].split(',')[0]], ['You pay', `${cash(v)} AUD, with the fee of ${cash(m[0])}`], ['From', 'Everyday account, ending 2087']].map(r => `<div><dt>${ui.escape(r[0])}</dt><dd>${r[1]}</dd></div>`).join(''); $('pay').textContent = `Send ${cash(v)} AUD`; ui.open('rev'); }
+$('pay').onclick = () => { $('pay').setAttribute('aria-busy', 'true'); setTimeout(() => { $('pay').removeAttribute('aria-busy'); ui.close('rev'); sent(); }, 700); };
+function sent() { const t = T[$('land').value], p = person(), f = ui.escape(p[0].split(' ')[0]); $('f').hidden = true; $('done').hidden = false;
+  $('done').innerHTML = `<span class="ok">${ui.icon('check')}</span><h1 tabindex="-1">${cash(v)} AUD is on its way to ${ui.escape(p[0])}</h1><p>${f} gets ${cash(gets(way), t[2])} ${t[1]}. ${T[$('land').value][3][way][2].split(',')[0]}.</p>${way === 'cash' ? `<div class="box"><p class="ui-small ui-muted">Pickup code. Only for ${f}</p><p class="code">482 915 6037</p><p class="ui-small">${f} shows this code and an ID with a photo.</p></div>` : ''}<div class="ui-row ui-row--wrap" style="margin-top:12px">${way === 'cash' ? '<button class="ui-btn ui-btn--primary" data-ui-copy="482 915 6037">Copy the code</button>' : ''}<button class="ui-btn" id="undo">Cancel this transfer</button><button class="ui-btn ui-btn--ghost" id="again">Send another</button></div>`;
+  $('done').querySelector('h1').focus({ preventScroll: true }); $('again').onclick = () => { $('done').hidden = true; $('f').hidden = false; $('amt').focus(); }; $('undo').onclick = () => { $('again').click(); ui.toast(`Cancelled. ${cash(v)} AUD stays in your account.`, { kind: 'good' }); }; }
+function show(s) { $('done').hidden = true; $('f').hidden = false; $('land').value = s === 'bank-only' ? 'pt' : 'ph'; way = s === 'cash-pickup' || s === 'sent' ? 'cash' : 'bank'; $('amt').value = s === 'over-the-limit' ? '6,200.00' : '500.00'; $('nn').value = $('nd').value = ''; v = 500; ways(); people(); if (s === 'new-recipient') { $('who').value = 'new'; ready(() => scrollTo(0, 400)); } sum(); if (s === 'review') ready(review); if (s === 'sent') sent(); }
+document.addEventListener('ui:state', () => show(ui.state)); show(ui.state);
+</script>
+</body>
+</html>

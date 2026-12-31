@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sale progress tracker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); } .wrap > * { min-width: 0; }
+h1 { font-size: 26px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; } h2 { font-size: var(--fs-16); font-weight: 600; }
+.sub { color: var(--text-muted); margin-top: 4px; } .bad { color: var(--bad); } small { font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } }
+.wrap { max-width: 860px; } .top { display: grid; gap: 6px; } .top h1 { font-size: 32px; } .top .line { font-size: var(--fs-16); max-width: 72ch; } .bar { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
+.keys { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 20px; border-radius: var(--r-lg); background: var(--surface-2); } .keys b { font-size: 18px; font-weight: 600; } .keys small { display: block; }
+.st { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 16px; padding-bottom: 28px; } .st:last-child { padding-bottom: 0; } .st:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: var(--line-press); } .st.done:not(:last-child)::before { background: var(--accent); }
+.dot { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--line-press); display: grid; place-items: center; font-weight: 600; font-size: var(--fs-13); color: var(--text-muted); background: var(--surface); } .done .dot { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } .now .dot { border-color: var(--accent); color: var(--text); box-shadow: 0 0 0 4px var(--wash-accent); } .late .dot { border-color: var(--bad); box-shadow: 0 0 0 4px color-mix(in oklab, var(--bad) 14%, var(--surface)); }
+.st h2 { line-height: 1.3; } .st .who { color: var(--text-muted); } .st time { color: var(--text-muted); padding-top: 4px; white-space: nowrap; } .st:not(.now):not(.done) h2 { font-weight: 400; } .st .in { grid-column: 2 / -1; margin-top: 10px; display: grid; gap: 12px; } .st .in p { max-width: 60ch; } .st > div { padding-top: 4px; } .acts { display: flex; flex-wrap: wrap; gap: 8px; } .hist { color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .top h1 { font-size: 26px; } .st { grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; } .st time { grid-column: 2; padding: 0; } .keys { grid-template-columns: auto minmax(0, 1fr); } .acts .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="bar"><p class="ui-muted">Sale of 14 Alder Street</p><span class="ui-segment" role="group" aria-label="Who looks at this page" id="role"><button type="button" data-value="seller" aria-pressed="true">Seller</button><button type="button" data-value="buyer" aria-pressed="false">Buyer</button><button type="button" data-value="agent" aria-pressed="false">Agent</button></span></div>
+  <header class="top"><h1 id="h"></h1><p class="line" id="l"></p></header>
+  <div class="keys" id="keys"></div>
+  <ol id="steps"></ol>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="move"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">When will it be done?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="nd">New date</label><div class="ui-control" data-ui-date id="ndb"><input class="ui-input" id="nd" data-value="2027-01-08" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><p id="eff"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="mv">Change and tell everybody</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), D = ui.date, today = D.today(), day = s => D.fromIso(s), n = d => Math.round((d - today) / 864e5), DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], long = d => `${DN[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`, sh = d => `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`;
+const S0 = () => [
+  { t: 'Offer accepted', who: 'both', by: '2026-12-12', done: 1, why: '$858,000 agreed.' }, { t: 'Contract signed', who: 'both', by: '2026-12-18', done: 1, why: 'Deposit of $42,900 is with the agent.' }, { t: 'Building inspection', who: 'inspector', by: '2026-12-22', done: 1, why: 'One loose gutter. The seller has repaired it.' },
+  { t: 'Loan approved', who: 'bank', by: '2026-12-30', why: 'The bank has valued the home and checks Priya’s income. Nothing else can start before that.', last: 'Owen rang the bank on 24 December. They were waiting for one payslip.', out: 'Tideway Bank has said yes.' },
+  { t: 'Papers for the change of owner', who: 'solicitors', by: '2027-01-20', why: 'Both solicitors prepare the transfer and agree the final sum.', out: 'Both solicitors have signed.' }, { t: 'Last look and keys', who: 'both', by: '2027-01-29', why: 'Priya walks through the empty home. Then the money moves and Owen hands over the keys.', out: 'Owen has handed over the keys.' }];
+const WHO = { seller: { both: 'You and Priya', inspector: 'Inspector', bank: 'Priya’s bank', solicitors: 'Both solicitors' }, buyer: { both: 'You and the Brandts', inspector: 'Inspector', bank: 'Your bank', solicitors: 'Both solicitors' }, agent: { both: 'Sellers and buyer', inspector: 'Inspector', bank: 'Tideway Bank', solicitors: 'Marsh & Co, Corran Legal' } };
+const say = t => role === 'buyer' ? t.replace('Priya’s income', 'your income').replace('Priya walks', 'You walk') : role === 'seller' ? t.replace('The seller has', 'You have') : t;
+let S, role, open, sent, fell;
+const cur = () => S.findIndex(s => !s.done);
+function head() { const i = cur(), s = S[i], b = role === 'buyer', a = role === 'agent';
+  if (fell) return ['The sale has stopped', a ? 'Tideway Bank said no on 28 December. The Brandts can take another offer from today.' : b ? 'Your bank said no to the loan. Owen will ring you today about the deposit.' : 'Priya’s bank said no to the loan. Owen will ring you today about the next buyer.'];
+  if (!s) return ['Sold. The keys are handed over', a ? 'Send the final account to the Brandts.' : 'Nothing is left to do.'];
+  const d = n(day(s.by)), late = d < 0, due = late ? `was due on ${long(day(s.by))}, ${-d} day${d < -1 ? 's' : ''} ago` : `is due on ${long(day(s.by))}`;
+  if (s.who === 'bank') return b ? (sent ? ['Waiting for your bank', `Your payslip is with them. The answer ${due}.`] : ['Your bank needs your December payslip', `Without it the loan is not approved. It ${due}.`]) : [a ? 'Waiting for Tideway Bank' : 'Waiting for the buyer’s bank', `The loan approval ${due}. ${a ? (sent ? 'Priya sent her payslip today.' : 'Priya still has to send a payslip.') : 'You have nothing to do.'}`];
+  if (s.who === 'solicitors') return ['Waiting for the solicitors', `The papers ${late ? 'were' : 'are'} due on ${long(day(s.by))}. ${a ? 'Marsh & Co has sent its half.' : 'You sign them once, about a week before.'}`];
+  return [`Keys on ${long(day(s.by))}`, a ? 'Book the last walk through the home.' : b ? 'Bring your ID to the last look at the home.' : 'The home has to be empty by then.']; }
+function draw() { const i = cur(), H = head(), k = S.at(-1), late = i >= 0 && !fell && n(day(S[i].by)) < 0; $('h').textContent = H[0]; $('l').textContent = H[1];
+  $('keys').hidden = i < 0 || fell; const moved = k.by !== '2027-01-29'; $('keys').innerHTML = `${ui.icon('key')}<span><b>Keys on ${long(day(k.by))}</b><small class="${moved ? 'bad' : ''}">${moved ? 'Was Friday 29 January' : late ? 'At risk while the bank is late' : `In ${n(day(k.by))} days`}</small></span>`;
+  $('steps').innerHTML = S.map((s, x) => { const now = x === i, lt = now && late, on = open === x || (now && open === null); return `<li class="st ${s.done ? 'done' : now ? 'now' : ''}${lt || (now && fell) ? ' late' : ''}"${now ? ' aria-current="step"' : ''}><span class="dot">${s.done ? ui.icon('check', 'sm') : now && fell ? ui.icon('x', 'sm') : x + 1}</span><div><h2>${s.t}${s.done ? '<span class="ui-sr"> done</span>' : ''}</h2><p class="who">${s.done ? say(s.out || s.why) : WHO[role][s.who]}</p></div><time class="${lt ? 'bad' : ''}">${s.done ? sh(day(s.by)) : `by ${sh(day(s.by))}`}</time>${now && !fell ? `<div class="in"><p>${say(s.why)}</p>${s.last ? `<p class="hist">${s.last}</p>` : ''}${acts(s)}</div>` : ''}</li>`; }).join(''); }
+function acts(s) { const a = []; if (role === 'agent') a.push('<button class="ui-btn ui-btn--primary" type="button" data-do="done">Mark as done</button><button class="ui-btn" type="button" data-do="move">It will be later</button>'); if (role === 'buyer' && s.who === 'bank') a.push(sent ? `<button class="ui-btn ui-btn--done" type="button" aria-disabled="true">${ui.icon('check')}Payslip sent</button>` : '<button class="ui-btn ui-btn--primary" type="button" data-do="slip">Send the payslip</button>'); if (role !== 'agent') a.push('<button class="ui-btn" type="button" data-do="ask">Ask Owen, your agent</button>'); return `<div class="acts">${a.join('')}</div>`; }
+const undo = (t, was) => ui.toast(t, { action: 'Undo', ms: 10000, onAction() { S = was; draw(); foc(); } }), foc = () => { const b = document.querySelector('.acts .ui-btn'); b && b.focus(); }, copy = () => S.map(s => ({ ...s }));
+$('steps').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; const k = b.dataset.do, i = cur();
+  if (k === 'done') { const was = copy(); S[i].done = 1; S[i].by = D.iso(today); draw(); foc(); ui.settle($('steps')); undo(`${was[i].t}: done. Everybody has been told.`, was); }
+  if (k === 'move') { $('ndb').uiSet(D.iso(D.addDays(day(S[i].by) > today ? day(S[i].by) : today, 9))); eff(); ui.open('move', b); }
+  if (k === 'slip') { sent = true; draw(); $('steps').querySelector('.acts .ui-btn').focus(); ui.toast('Payslip sent to your bank. Owen has been told.', { action: 'Undo', onAction() { sent = false; draw(); foc(); } }); }
+  if (k === 'ask') ui.toast('Owen has your question. He usually calls back within two hours.'); });
+const shift = () => { const v = $('ndb').uiValue; if (!v) return null; let g = Math.round((day(v) - day(S[cur()].by)) / 864e5); return Math.max(0, g); };
+function eff() { const g = shift(), i = cur(); $('mv').disabled = g === null; if (g === null) return; const slack = 5, k = day(S.at(-1).by); let m = i === S.length - 1 ? g : Math.max(0, g - slack); if (m) while ([0, 6].includes(D.addDays(k, m).getDay())) m++; $('eff').textContent = m ? `The keys move from ${sh(day(S.at(-1).by))} to ${sh(D.addDays(day(S.at(-1).by), m))}.` : `The keys stay on ${long(day(S.at(-1).by))}.`; return m; }
+$('ndb').addEventListener('ui:change', eff);
+$('mv').addEventListener('click', () => { const was = copy(), i = cur(), g = shift(), m = eff(); S = S.map((s, x) => x < i ? s : x === i ? { ...s, by: $('ndb').uiValue } : { ...s, by: D.iso(D.addDays(day(s.by), m)) }); ui.close('move'); draw(); undo(m ? `Keys are now on ${long(day(S.at(-1).by))}. Everybody has been told.` : 'New date saved. The keys stay where they are.', was); });
+$('role').addEventListener('ui:change', e => { role = e.detail.value; draw(); });
+function seed() { const s = ui.state; S = S0(); role = s === 'agent-sees' ? 'agent' : s === 'your-turn' ? 'buyer' : 'seller'; open = null; sent = false; fell = s === 'sale-stopped'; if (s === 'step-late') S[3].by = '2026-12-23'; if (s === 'sold') S.forEach(x => x.done = 1); $('role').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === role)); draw(); }
+document.addEventListener('ui:state', seed);
+</script>
+</body>
+</html>

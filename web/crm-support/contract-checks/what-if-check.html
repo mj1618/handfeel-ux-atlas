@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What-if check</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 760px; margin-inline: auto; padding: 32px 24px 64px; display: grid; gap: 24px; }
+main > *, .g > *, .t > * { min-width: 0; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure, blockquote { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+.big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.01em; text-wrap: balance; } .big:focus { outline: 0; }
+.h { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.g { display: grid; gap: 12px; } .t { display: grid; gap: 4px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+[hidden] { display: none !important; }
+@media (max-width: 640px) { main { padding: 20px 16px 40px; } .big { font-size: 22px; line-height: 28px; } }
+/* This option */
+main { max-width: 1040px; }
+.two { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px; align-items: start; } .two > * { min-width: 0; }
+.qs { display: grid; } .qs button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 52px; padding: 8px 12px; border-radius: var(--r-md); cursor: pointer; }
+.qs button:hover { background: var(--wash-1); } .qs button[aria-current=true] { background: var(--wash-accent); font-weight: var(--fw-strong); } .qs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .qs span:last-child { font-variant-numeric: tabular-nums; color: var(--text-muted); font-weight: var(--fw-regular); }
+.ans { display: grid; gap: 24px; } .fig { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.bars { display: grid; gap: 14px; } .b { display: grid; gap: 4px; } .b > div:first-child { display: flex; justify-content: space-between; gap: 12px; } .tr { height: 14px; border-radius: 4px; background: var(--surface-2); } .tr i { display: block; height: 100%; min-width: 2px; border-radius: 4px; background: var(--text); transition: width var(--dur-1); } .b.new .tr i { background: var(--accent); }
+.ctl label { display: flex; justify-content: space-between; gap: 12px; } .words { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 12px; }
+#pick { display: none; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 20px; } .qs { display: none; } #pick { display: grid; } .fig { font-size: 34px; line-height: 40px; } #out { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="t"><h1 class="big">What happens under this contract if…</h1><p class="q">IT support agreement with Northgate IT, not signed yet</p></header>
+  <div class="two">
+    <nav class="qs" id="qs" aria-label="Situations"></nav>
+    <div class="ui-field" id="pick"><label class="ui-label" for="sel">Situation</label><span class="ui-select"><select id="sel"></select></span></div>
+    <section class="ans" aria-labelledby="aq">
+      <div class="ui-field ctl" id="ctl"><label class="ui-label" for="r"><span id="r-l"></span><b id="r-v"></b></label><input class="ui-range" type="range" id="r"></div>
+      <div class="t"><h2 class="h" id="aq"></h2><p class="fig" id="fig"></p><p id="say"></p></div>
+      <div class="bars" id="bars"></div>
+      <div class="words"><p id="cl"></p><div id="chg"><label class="ui-choice"><input class="ui-check" type="checkbox" id="ask"><span class="ui-choice__text"><span>Ask for this change</span><span class="ui-small ui-muted" id="ask-w"></span></span></label></div></div>
+      <div><button class="ui-btn ui-btn--primary" type="button" id="out" hidden>Write a reply</button></div>
+    </section>
+  </div>
+  <p class="q">Worked out from the words of an example contract, plus GST. Not legal advice.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, cash = n => '$' + Math.round(n).toLocaleString('en-AU');
+/* The contract: 13 clauses. */
+const CL = [
+  [1, 'Services', 'The Supplier provides remote and on-site IT support for up to 22 people, Monday to Friday, 8 am to 6 pm.'],
+  [2, 'Response times', 'The Supplier answers urgent requests within 2 working hours and all others by the end of the next working day.'],
+  [3, 'Fees', 'The Customer pays $1,480 a month plus GST. The Supplier may change the fees at any time by giving 14 days’ notice.'],
+  [4, 'Payment', 'Invoices are due 14 days after the invoice date. Late amounts carry interest of 2% a month.'],
+  [5, 'Term and renewal', 'This Agreement starts on 1 February 2027 and runs for 36 months. It then renews for further periods of 36 months unless the Customer gives notice at least 120 days before the end.'],
+  [6, 'Ending early', 'The Supplier may end this Agreement on 30 days’ notice. If the Customer ends it early, the Customer pays all fees for the rest of the term.'],
+  [7, 'Customer data', 'The Supplier may access Customer data as far as needed to provide the Services.'],
+  [8, 'Confidentiality', 'Each party keeps the other’s confidential information private and uses it only for this Agreement.'],
+  [9, 'Liability', 'The Supplier’s total liability is limited to the fees paid in the month before the claim.'],
+  [10, 'Claims by others', 'The Customer covers the Supplier against any claim connected with the Services.'],
+  [11, 'Insurance', 'The Supplier holds public liability insurance of $10 million and professional indemnity insurance of $2 million.'],
+  [12, 'Disputes', 'The parties meet within 10 working days to settle a dispute before either goes to court.'],
+  [13, 'Law', 'The law of Victoria, Australia, applies.']
+];
+/* What the check found, worst first. old: the words to replace; '' means the term is missing after clause `at`. */
+const FOUND = [
+  { id: 'leave', hard: true, at: 6, title: 'You pay for all 3 years, even if you leave', short: 'Up to $53,280. They can leave with 30 days’ notice.', old: 'The Supplier may end this Agreement on 30 days’ notice. If the Customer ends it early, the Customer pays all fees for the rest of the term.', use: 'Either party may end this Agreement on 60 days’ written notice. No fees are payable for the time after it ends.', why: 'Leaving after one year would still cost 24 months of fees: $35,520.' },
+  { id: 'price', hard: true, at: 3, title: 'They can raise the price at any time', short: 'By any amount, with 14 days’ notice.', old: 'The Supplier may change the fees at any time by giving 14 days’ notice.', use: 'The Supplier may raise the fees once a year, by at most 5%, with 60 days’ notice.', why: 'You could not leave after a rise, because leaving costs the rest of the term.' },
+  { id: 'liab', hard: true, at: 9, title: 'They pay back one month at most', short: '$1,480, whatever their mistake costs you.', old: 'limited to the fees paid in the month before the claim.', use: 'limited to the fees payable for 12 months.', full: 'The Supplier’s total liability is limited to the fees payable for 12 months.', why: 'If their mistake stops your bookings for a week, you carry the loss. Twelve months of fees would be $17,760.' },
+  { id: 'renew', at: 5, title: 'It renews for another 3 years by itself', short: 'Unless you give notice by 3 October 2029.', old: 'It then renews for further periods of 36 months unless the Customer gives notice at least 120 days before the end.', use: 'It then continues from month to month until either party gives 30 days’ notice.', why: 'The first term ends on 31 January 2030. Miss the date in October and you owe another $53,280.' },
+  { id: 'data', at: 7, title: 'Nothing says you get your data back', short: 'This term is missing.', old: '', use: 'When this Agreement ends, the Supplier returns all Customer data in a common format within 14 days, then deletes its copies.', why: 'They will hold your backups and passwords. Without this term you have to ask and hope.' },
+  { id: 'claims', at: 10, title: 'You cover them against every claim', short: 'Even when the mistake is theirs.', old: 'The Customer covers the Supplier against any claim connected with the Services.', use: 'Each party covers the other against claims caused by its own breach of this Agreement.', why: 'It should go both ways, and only for what each side does wrong.' }
+];
+const say = f => f.full || f.use;
+const clause = n => CL.find(c => c[0] === n);
+/* The reply, the same in every option */
+document.body.insertAdjacentHTML('beforeend', `<dialog class="ui-dialog ui-dialog--lg ui-dialog--full" id="reply" data-ui-strict aria-labelledby="reply-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="reply-t">Reply to Northgate IT</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close">${ui.icon('x')}</button></div>
+<div class="ui-dialog__body g"><p class="q">To Mia Torres, mia@northgate-it.example</p><div class="ui-field"><label class="ui-label" for="reply-x">Message</label><textarea class="ui-textarea" id="reply-x" rows="15"></textarea></div></div>
+<div class="ui-dialog__foot"><button class="ui-btn" id="reply-c" type="button">${ui.icon('copy')}Copy</button><button class="ui-btn ui-btn--primary" id="reply-s" type="button">Send reply</button></div></dialog>`);
+let afterSend = () => {};
+function writeReply(items, by, then) {
+  $('reply-x').value = `Hi Mia\n\nThank you for the IT support agreement. Before we sign, we would like ${items.length === 1 ? 'one change' : items.length + ' changes'}:\n\n` + items.map((f, i) => `${i + 1}. Clause ${f.at}, ${clause(f.at)[1]}${f.old === '' ? ' (please add)' : ''}\n“${say(f)}”`).join('\n\n') + '\n\nCould you send us a new copy?\n\nKind regards\nPriya Raman\nLinden Physio';
+  afterSend = then || (() => {}); ui.open('reply', by);
+}
+$('reply-s').onclick = () => { ui.close('reply'); ui.toast('Reply sent to Mia Torres', { kind: 'good' }); afterSend(); };
+$('reply-c').onclick = e => { const b = e.currentTarget, x = $('reply-x'); x.select(); try { document.execCommand('copy'); } catch {} b.lastChild.data = 'Copied'; ui.say('Copied'); setTimeout(() => { b.lastChild.data = 'Copy'; }, 2000); };
+const M = 1480, Y = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const Q = [
+  { id: 'leave', q: 'You want to leave early', range: [1, 35, 1, 12], label: 'You leave after', unit: v => Y(v, 'month'), now: v => (36 - v) * M, then: v => Math.min(2, 36 - v) * M, max: 35 * M, head: 'You still pay', say: v => `Fees for the ${Y(36 - v, 'month')} that are left, with no support.` },
+  { id: 'price', q: 'They raise the price', range: [1, 40, 1, 15], label: 'They raise it by', unit: v => v + '%', now: v => M * 12 * v / 100, then: v => M * 12 * Math.min(5, v) / 100, max: M * 12 * .4, head: 'You pay more, each year', say: () => 'Starting 14 days after they tell you. You cannot leave because of it.' },
+  { id: 'liab', q: 'Their mistake costs you money', range: [1000, 60000, 1000, 20000], label: 'It costs you', unit: cash, now: v => Math.max(0, v - M), then: v => Math.max(0, v - 12 * M), max: 60000, head: 'You carry', say: v => `They pay back ${cash(Math.min(v, M))}, one month of fees, and no more.` },
+  { id: 'renew', q: 'You forget to cancel', now: () => 36 * M, then: () => M, max: 36 * M, head: 'You owe', say: () => 'After 3 October 2029 it renews for 3 more years.' },
+  { id: 'data', q: 'You need your data back', head: 'You need your data back', none: 'Not in the contract', say: () => 'They have no duty to hand it over, and no date to do it by.' },
+  { id: 'late', q: 'You pay an invoice late', range: [1, 90, 1, 14], label: 'You pay late by', unit: v => Y(v, 'day'), now: v => M * .02 * v / 30, max: M * .02 * 3, head: 'You pay extra', say: () => 'Interest of 2% a month on one invoice of $1,480. This is a usual term.', at: 4, fine: true }
+];
+let cur = 0, val = {}, ask = new Set();
+Q.forEach(q => { if (q.range) val[q.id] = q.range[3]; });
+const f = q => FOUND.find(x => x.id === q.id), small = n => n < 100 ? ui.money(n) : cash(n);
+function list() { $('qs').innerHTML = Q.map((q, i) => `<button type="button" data-i="${i}" aria-current="${i === cur}"><span>${q.q}</span><span>${q.none ? 'Not said' : small(q.now(val[q.id]))}</span></button>`).join(''); $('sel').innerHTML = Q.map((q, i) => `<option value="${i}" ${i === cur ? 'selected' : ''}>${q.q}</option>`).join(''); }
+function answer() { const q = Q[cur], v = val[q.id], n = q.none ? null : q.now(v);
+  if (q.range) { $('r-v').textContent = q.unit(v); $('r').setAttribute('aria-valuetext', q.unit(v)); }
+  $('fig').textContent = q.none || small(n); $('say').textContent = q.say(v);
+  $('bars').hidden = !q.then; if (q.then) { const t = q.then(v); $('bars').innerHTML = `<div class="b"><div><span>As it is written</span><b class="ui-num">${small(n)}</b></div><div class="tr"><i style="width:${n / q.max * 100}%"></i></div></div><div class="b new"><div><span>With the change below</span><b class="ui-num">${small(t)}</b></div><div class="tr"><i style="width:${t / q.max * 100}%"></i></div></div>`; }
+  const c = $('qs').querySelector(`[data-i="${cur}"] span:last-child`); if (c && !q.none) c.textContent = small(n); }
+function open() { const q = Q[cur], x = f(q); $('ctl').hidden = !q.range; if (q.range) { const [a, b, s] = q.range, r = $('r'); r.min = a; r.max = b; r.step = s; r.value = val[q.id]; r.dispatchEvent(new Event('input', { bubbles: true })); $('r-l').textContent = q.label; }
+  $('aq').textContent = q.head; const c = clause(x ? x.at : q.at); $('cl').innerHTML = x && !x.old ? '<b>No clause</b> says anything about it.' : `<b>Clause ${c[0]}:</b> “${esc(x ? x.old.replace(/^limited/, '… limited') : 'Late amounts carry interest of 2% a month.')}”`;
+  $('chg').hidden = !x; if (x) { $('ask').checked = ask.has(q.id); $('ask-w').textContent = say(x); } answer(); }
+function btn() { const n = ask.size; $('out').hidden = !n; if (n) $('out').textContent = `Write a reply asking for ${n} change${n > 1 ? 's' : ''}`; }
+const go = i => { cur = i; $('qs').querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', j === i)); $('sel').value = i; open(); };
+$('qs').onclick = e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); };
+$('qs').onkeydown = e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); go((cur + d + Q.length) % Q.length); $('qs').children[cur].focus(); };
+$('sel').onchange = e => go(+e.target.value);
+$('r').oninput = e => { val[Q[cur].id] = +e.target.value; answer(); };
+$('ask').onchange = e => { ask[e.target.checked ? 'add' : 'delete'](Q[cur].id); btn(); };
+$('out').onclick = e => { writeReply(FOUND.filter(x => ask.has(x.id)), e.currentTarget, () => { ask.clear(); $('ask').checked = false; btn(); }); };
+document.addEventListener('ui:state', () => { ask = new Set(); cur = { 'not-in-the-contract': 4, 'normal-term': 5, 'changes-picked': 2 }[ui.state] || 0; if (ui.state === 'changes-picked') ask = new Set(['leave', 'liab']); list(); open(); btn(); });
+</script>
+</body>
+</html>

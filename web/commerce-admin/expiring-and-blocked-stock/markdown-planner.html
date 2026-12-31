@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown planner for expiring stock</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > div { min-width: 0; }
+.head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+.late { color: var(--bad); } .soon { color: var(--warn); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 72px; gap: 20px; } .head h1 { font-size: 22px; } }
+.sum { display: flex; gap: 8px 48px; flex-wrap: wrap; align-items: end; } .sum b { display: block; font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .sum span { color: var(--text-muted); } .sum .ok b { color: var(--good); } .sum .btn { margin-left: auto; }
+.plan > li { display: grid; grid-template-columns: minmax(0, 1.2fr) auto minmax(0, 1fr); gap: 8px 32px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); } .plan { border-top: 1px solid var(--line-press); }
+.nm b { display: block; font-weight: var(--fw-strong); } .nm small, .res small { color: var(--text-muted); font-size: var(--fs-13); }
+.bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--surface-2); margin: 6px 0 2px; } .bar i { background: var(--c1); transition: width var(--dur-2) var(--ease-out); } .bar u { flex: 1; background: var(--bad); } .bar.none u { flex: 0; } .res b.bad { color: var(--bad); }
+.pick .ui-segment button { flex-direction: column; } .tip { font-size: var(--fs-13); color: var(--text-muted); margin-top: 4px; } .ui-accordion { border-top: 0; } .ui-accordion li { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; }
+@media (max-width: 860px) { .plan > li { grid-template-columns: minmax(0, 1fr); gap: 10px; } .pick .ui-segment { display: flex; } .pick .ui-segment button { flex: 1; } .sum { gap: 8px 28px; } .sum .btn { margin: 8px 0 0; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div><h1>Mark down before the date</h1><p>Choose a price. See how much would still be left on the last day.</p></div></header>
+<section class="sum" id="sum" aria-live="polite"></section>
+<ul class="plan" id="plan"></ul>
+<div class="ui-accordion" id="fine"></div>
+<div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>Everything sells in time</h3><p>No product with a date in the next two weeks is likely to be left over at its normal price.</p></div>
+<div class="ui-savebar" id="bar" hidden><p id="barw"></p><button class="ui-btn" id="undo">Discard</button><button class="ui-btn ui-btn--primary" id="save"></button></div>
+</main>
+<script>
+/* ==== One food shop and its batches, the same in every option. ==== */
+const TODAY = '2026-12-28', $ = (id) => document.getElementById(id), esc = ui.escape, D = (iso) => ui.date.fromIso(iso);
+const num = (n) => n.toLocaleString('en-AU'), days = (iso) => Math.round((D(iso) - D(TODAY)) / 864e5);
+const day = (iso) => { const d = D(iso); return `${ui.date.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const left = (iso) => { const n = days(iso); return n < -1 ? `${-n} days ago` : n === -1 ? 'Yesterday' : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `${n} days`; };
+const packs = (n) => `${num(n)} ${n === 1 ? 'pack' : 'packs'}`;
+const STOCK = [
+  ['salmon', 'Smoked salmon, 200 g', 'L6120', '2026-12-27', 6, 'Fridge 2', 14.5, 8.2, 2], ['dip', 'Beetroot dip, 250 g', 'L6098', '2026-12-26', 9, 'Fridge 2', 6.9, 3.1, 2],
+  ['pies', 'Chicken pies, 2 pack', 'L6204', '2026-12-28', 9, 'Fridge 1', 11.9, 6.4, 3], ['milk', 'Full cream milk, 2 L', 'L6231', '2026-12-30', 24, 'Fridge 1', 4.8, 3.2, 11],
+  ['yoghurt', 'Greek yoghurt, 1 kg', 'L6177', '2026-12-31', 38, 'Fridge 1', 8.5, 4.6, 6], ['pesto', 'Basil pesto, 190 g', 'L6015', '2027-01-02', 22, 'Fridge 2', 7.9, 3.9, 2],
+  ['crumpets', 'Sourdough crumpets, 6 pack', 'L6240', '2027-01-03', 30, 'Bakery shelf', 6.5, 2.8, 5], ['halloumi', 'Halloumi, 250 g', 'L5520', '2027-01-08', 45, 'Fridge 2', 9.8, 5.4, 2],
+  ['oat', 'Oat milk, barista, 1 L', 'L3309', '2027-01-18', 60, 'Aisle 3', 4.2, 2.3, 5], ['stock', 'Slow-cooked chicken stock, low salt, family size, 1 L', 'L4471', '2027-01-22', 26, 'Aisle 2', 8.6, 4.1, 1],
+  ['choc', 'Dark chocolate with sea salt, 100 g', 'L2876', '2027-02-14', 84, 'Aisle 4', 5.4, 2.4, 3], ['oil', 'Chilli oil, 250 ml', 'L7043', '2027-03-20', 40, 'Aisle 2', 12.5, 5.8, 1],
+].map(([id, name, batch, date, qty, place, price, cost, rate]) => ({ id, name, batch, date, qty, place, price, cost, rate }));
+/* How much faster a product sells at a lower price. Example figures. */
+const FASTER = { 0: 1, 20: 1.5, 30: 1.9, 50: 2.8 }, CUTS = [0, 20, 30, 50];
+let list = STOCK.filter((x) => days(x.date) >= 0 && days(x.date) <= 14).map((x) => ({ ...x, cut: 0, live: 0 })); list.splice(4, 0, { id: 'kefir', name: 'Mango kefir, 750 ml', batch: 'L6302', date: '2027-01-04', qty: 16, place: 'Fridge 1', price: 7.2, cost: 3.6, rate: null, cut: 0, live: 0 });
+if (ui.state === 'nothing-left-over') list = list.filter((x) => ['milk', 'crumpets'].includes(x.id));
+function at(x, c) { if (x.rate === null) return { sold: null }; const sold = Math.min(x.qty, Math.floor(x.rate * FASTER[c] * (days(x.date) + 1))); return { sold, over: x.qty - sold, takes: sold * x.price * (1 - c / 100) }; }
+const best = (x) => x.rate === null ? null : CUTS.reduce((b, c) => at(x, c).takes > at(x, b).takes + .005 ? c : b, 0), need = (x) => x.rate === null || at(x, 0).over > 0;
+const res = (x) => { const r = at(x, x.cut); if (r.sold === null) return `<b>Not known yet</b><div class="bar none"></div><small>New product: no sales to go by</small>`; return `<b class="${r.over ? 'bad' : ''}">${r.over ? `${r.over} left over` : 'Sells out in time'}</b><div class="bar ${r.over ? '' : 'none'}" aria-hidden="true"><i style="width:${r.sold / x.qty * 100}%"></i><u></u></div><small>${r.sold} of ${x.qty} sold, ${ui.money(r.takes)}</small>`; };
+function first() { const l = list.filter(need).sort((a, b) => (b.rate === null ? -1 : at(b, 0).over * b.cost) - (a.rate === null ? -1 : at(a, 0).over * a.cost)), f = list.filter((x) => !need(x));
+  $('plan').innerHTML = l.map((x) => { const b = best(x); return `<li data-id="${x.id}"><div class="nm"><b>${esc(x.name)}</b><small>${x.qty} in stock, last day ${day(x.date)}</small></div><div class="pick"><span class="ui-segment" role="group" aria-label="Price of ${esc(x.name)}">${CUTS.map((c) => `<button data-value="${c}" aria-pressed="${c === x.cut}" aria-label="${c ? `${c}% off, ` : 'Full price, '}${ui.money(x.price * (1 - c / 100))}">${ui.money(x.price * (1 - c / 100))}</button>`).join('')}</span><p class="tip">${b === null ? 'Suggestion from tomorrow' : `Suggested: ${ui.money(x.price * (1 - b / 100))}, ${b}% off`}</p></div><div class="res"></div></li>`; }).join('');
+  $('plan').hidden = !l.length; $('none').hidden = !!l.length; $('sum').hidden = !l.length; $('fine').hidden = !f.length || !l.length; $('fine').innerHTML = `<details><summary>${f.length} products sell in time at full price</summary><ul>${f.map((x) => `<li><span>${esc(x.name)}</span><span class="ui-muted">${x.qty} left until ${day(x.date)}</span></li>`).join('')}</ul></details>`; draw(); }
+function draw() { list.forEach((x) => { const li = $('plan').querySelector(`[data-id="${x.id}"]`); if (!li) return; li.querySelector('.res').innerHTML = res(x); li.querySelectorAll('.ui-segment button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === x.cut)); });
+  const k = list.filter((x) => need(x) && x.rate !== null), over = k.reduce((s, x) => s + at(x, x.cut).over, 0), cost = k.reduce((s, x) => s + at(x, x.cut).over * x.cost, 0), takes = k.reduce((s, x) => s + at(x, x.cut).takes, 0), full = k.reduce((s, x) => s + at(x, 0).takes, 0), all = k.every((x) => x.cut === best(x));
+  $('sum').innerHTML = `<div class="${over ? '' : 'ok'}"><b>${packs(over)}</b><span>likely thrown away, ${ui.money(cost)} at cost</span></div><div><b>${ui.money(takes)}</b><span>${takes > full + .01 ? `from sales, ${ui.money(takes - full)} more than at full price` : 'from sales until the last day'}</span></div>${all ? '' : `<div class="btn"><button class="ui-btn ${list.some((x) => x.cut !== x.live) ? '' : 'ui-btn--primary'} ui-btn--block" id="sug">Use suggested prices</button></div>`}`;
+  const ch = list.filter((x) => x.cut !== x.live).length; $('bar').hidden = !ch; $('barw').textContent = `${ch} new ${ch === 1 ? 'price' : 'prices'} not in the shop yet`; $('save').textContent = `Change ${ch} ${ch === 1 ? 'price' : 'prices'}`; }
+$('plan').addEventListener('ui:change', (e) => { const li = e.target.closest('li'); list.find((x) => x.id === li.dataset.id).cut = +e.detail.value; draw(); });
+$('sum').addEventListener('click', (e) => { if (!e.target.closest('#sug')) return; const was = list.map((x) => x.cut); list.forEach((x) => { if (need(x) && x.rate !== null) x.cut = best(x); }); draw(); $('save').focus({ preventScroll: true }); ui.toast('Suggested prices filled in', { action: 'Undo', onAction() { list.forEach((x, i) => { x.cut = was[i]; }); draw(); } }); });
+$('undo').onclick = () => { list.forEach((x) => { x.cut = x.live; }); draw(); $('plan').querySelector('[aria-pressed="true"]')?.focus(); };
+$('save').onclick = () => { const was = list.map((x) => x.live), n = list.filter((x) => x.cut !== x.live).length; list.forEach((x) => { x.live = x.cut; }); draw(); $('plan').querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true }); ui.toast(`${n} ${n === 1 ? 'price is' : 'prices are'} live in the shop and at the till`, { kind: 'good', action: 'Undo', ms: 8000, onAction() { list.forEach((x, i) => { x.live = was[i]; }); draw(); } }); };
+if (['suggested', 'saved'].includes(ui.state)) list.forEach((x) => { if (need(x) && x.rate !== null) { x.cut = best(x); if (ui.state === 'saved') x.live = x.cut; } }); first();
+</script>
+</body>
+</html>

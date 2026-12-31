@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device page with remote actions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pg { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) clamp(16px, 4vw, 40px) var(--sp-16); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; } .pg--narrow { max-width: 860px; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h2, h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } p { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+/* This screen */
+.two { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+.lap { position: relative; } .scr { position: relative; aspect-ratio: 16 / 10.4; border-radius: 14px 14px 0 0; border: 10px solid var(--text); background: color-mix(in oklab, var(--accent) 22%, var(--surface)); display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; padding: 12px; overflow: hidden; }
+.scr b { font-size: 20px; line-height: 1.2; } .scr p { font-size: var(--fs-13); max-width: 24em; } .scr .ui-icon { width: 36px; height: 36px; } .scr.is-dark { background: var(--text); color: var(--surface); }
+.foot-l { height: 14px; margin: 0 -14px; border-radius: 0 0 14px 14px; background: color-mix(in oklab, var(--text) 45%, var(--surface)); }
+.map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.facts { margin-top: var(--sp-5); }
+.acts { display: grid; border-top: 1px solid var(--line); } .act { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 4px var(--sp-5); align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); min-height: 76px; } .act .ui-btn { width: 100%; }
+.act b { font-size: var(--fs-16); font-weight: 600; } .act p { color: var(--text-muted); font-size: var(--fs-14); } .act .is-wait { color: var(--text); display: flex; gap: 8px; align-items: center; } .act .is-bad { color: var(--bad); }
+.top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.past { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; } .past li { display: flex; justify-content: space-between; gap: 16px; color: var(--text-muted); font-size: var(--fs-14); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .lap { width: min(300px, 86%); margin: 0 auto; } .facts { display: none; } .act { grid-template-columns: minmax(0, 1fr) 112px; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="ui-stack ui-stack--sm"><div class="top"><h1 id="name"></h1><span id="state"></span></div><p class="ui-muted" id="sub"></p></header>
+  <div class="two">
+    <div><div class="lap"><div class="scr" id="scr" role="img"></div><div class="foot-l"></div></div>
+      <dl class="ui-dl ui-dl--rows facts"><div><dt>Battery</dt><dd id="bat">64%</dd></div><div><dt>Free space</dt><dd>118 GB</dd></div><div><dt>System</dt><dd>Up to date</dd></div></dl></div>
+    <div><div class="acts" id="acts"></div><h2 style="margin-top:var(--sp-6)">Done before</h2><ul class="past" id="past"></ul></div>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="lockd"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Lock this laptop</h2></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="msg">Message on the locked screen</label><input class="ui-input" id="msg" maxlength="80" value="Property of Tallow Stores. Please call 03 5550 0142."></div><p class="ui-small ui-muted">Whatever is open stays open behind the lock.</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="lock-go">Lock laptop</button></div></dialog>
+<dialog class="ui-dialog" id="erased" data-ui-strict><div class="ui-dialog__head"><h2 class="ui-dialog__title">Erase Priya's laptop?</h2></div><div class="ui-dialog__body ui-stack"><p>Everything on LT-014 is deleted: files, apps and accounts. <b>You cannot get it back.</b> 214 files are not in the backup yet.</p><div class="ui-field"><label class="ui-label" for="num">Type LT-014 to go on</label><input class="ui-input" id="num" autocomplete="off" autofocus></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Keep it</button><button class="ui-btn ui-btn--danger" id="erase-go" disabled>Erase laptop</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const ICON = { Laptop: 'laptop', Phone: 'mobile', Tablet: 'tablet', 'Card reader': 'card' };
+let jobs = []; const later = (ms, fn) => { const t = setTimeout(fn, ms); jobs.push(t); return t; }, calmDown = () => { jobs.forEach(clearTimeout); jobs = []; };
+/* ---- this screen ---- */
+let on = true, locked = false, map = false, job = null, erased = false, msg = '', past = [], fail = false;
+const A = [
+  { id: 'ring', name: 'Play a sound', what: 'Rings for a minute, also when it is muted.', btn: 'Play', doing: 'Ringing', ms: 2400, done: 'Sound played' },
+  { id: 'find', name: 'Find it', what: 'Shows on a map where it is now. Priya is told.', btn: 'Find', doing: 'Asking for its place', ms: 1100, done: 'Found near Smith Street, Fitzroy' },
+  { id: 'lock', name: 'Lock', what: 'Nobody can use it until you unlock it.', btn: 'Lock', doing: 'Locking', ms: 1000, done: 'Locked' },
+  { id: 'restart', name: 'Restart', what: 'Priya gets 5 minutes to save her work.', btn: 'Restart', doing: 'Restarting', ms: 2600, done: 'Restarted' },
+  { id: 'erase', name: 'Erase', what: 'Deletes everything on it for good.', btn: 'Erase', doing: 'Erasing', ms: 2600, done: 'Erased', bad: true }];
+const get = (id) => A.find((a) => a.id === id);
+function screen() {
+  const s = $('#scr'), ring = job?.id === 'ring' && on; s.classList.toggle('is-dark', !on || erased || (job?.id === 'restart' && on));
+  const v = erased ? ['', 'Hello', 'Ready for the next person'] : job?.id === 'restart' && on ? ['refresh', 'Restarting', ''] : map ? null : locked ? ['lock', 'Locked', msg] : !on ? ['offline', 'Offline', 'Last seen yesterday, 5:12 pm'] : ring ? ['bell', 'Ringing', ''] : ['user', 'Priya Raman', 'In use now'];
+  s.innerHTML = v ? `${v[0] ? ui.icon(v[0]) : ''}<b>${v[1]}</b>${v[2] ? `<p>${esc(v[2])}</p>` : ''}` : '<svg class="map" viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="var(--surface-2)"/><path d="M-10 60 330 30M-10 130 330 112M80-10 110 210M200-10 236 210M-10 190 330 170" stroke="var(--surface)" stroke-width="14"/><path d="M120 66l72-6 10 42-74 5z" fill="color-mix(in oklab, var(--good) 28%, var(--surface))"/><circle cx="168" cy="116" r="44" fill="color-mix(in oklab, var(--accent) 22%, transparent)"/><circle cx="168" cy="116" r="11" fill="var(--accent)" stroke="var(--surface)" stroke-width="4"/></svg>';
+  s.setAttribute('aria-label', v ? `The laptop shows: ${v[1]}. ${v[2]}` : 'Map: near Smith Street, Fitzroy, within 40 metres');
+}
+function draw() {
+  $('#name').textContent = "Priya Raman's laptop";
+  $('#state').innerHTML = erased ? '<span class="ui-badge">Erased</span>' : !on ? '<span class="ui-badge ui-badge--warn">Offline since yesterday</span>' : locked ? '<span class="ui-badge">Locked</span>' : '<span class="ui-status ui-status--done">Online</span>';
+  $('#sub').textContent = 'LT-014, Fitzroy office'; $('#bat').textContent = on ? '64%' : '64% yesterday';
+  A.forEach((a) => {
+    const row = $(`[data-a="${a.id}"]`), mine = job?.id === a.id, un = a.id === 'lock' && locked && !mine;
+    const text = mine ? (on ? `<span class="ui-spinner ui-spinner--sm"></span>${un ? '' : a.doing}` : `${ui.icon('clock', 'sm')}Waits until the laptop is online`) : fail === a.id ? 'It did not answer. Nothing was changed.' : a.id === 'find' && map ? a.done : un ? 'Locked at 2:14 pm' : a.what;
+    const p = $('p', row); p.innerHTML = text; p.className = mine ? 'is-wait' : fail === a.id ? 'is-bad' : '';
+    const b = $('button', row), label = mine && !on ? 'Cancel' : un ? 'Unlock' : fail === a.id ? 'Try again' : a.id === 'find' && map ? 'Hide map' : a.btn; if (b.textContent !== label) b.textContent = label;
+    b.disabled = erased || !!(job && (on || !(mine || a.id === 'erase'))); b.setAttribute('aria-label', `${label}${label === a.btn && a.id === 'find' ? ' the laptop' : ''}: ${a.name}`);
+  });
+  $('#past').innerHTML = past.map(([a, b]) => `<li><span>${a}</span><span class="ui-num">${b}</span></li>`).join(''); screen();
+}
+function send(id) {
+  job = { id }; fail = false; if (id !== 'find') map = false; draw(); const a = get(id);
+  if (!on) { ui.toast(`${a.name} is sent when the laptop is online`); return; }
+  later(a.ms, () => { job = null; if (ui.state === 'no-answer' && id === 'restart') { fail = 'restart'; past.unshift(['Restart failed, no answer', '2:14 pm']); draw(); ui.say('It did not answer'); return; }
+    if (id === 'lock') locked = true; if (id === 'find') map = true; if (id === 'erase') { erased = true; locked = false; } if (id === 'restart') locked = false;
+    past.unshift([a.done + ' by you', '2:14 pm']); draw(); ui.say(a.done); });
+}
+$('#acts').innerHTML = A.map((a) => `<div class="act" data-a="${a.id}"><div><b>${a.name}</b><p></p></div><button class="ui-btn ${a.bad ? 'ui-btn--danger-quiet' : ''}"></button></div>`).join('');
+$('#acts').onclick = (e) => {
+  const id = e.target.closest('button') && e.target.closest('.act').dataset.a; if (!id) return;
+  if (job?.id === id && !on) { job = null; draw(); ui.toast('Cancelled. Nothing was sent.'); return; }
+  if (id === 'find' && map) { map = false; return draw(); }
+  if (id === 'lock' && locked) { locked = false; past.unshift(['Unlocked by you', '2:16 pm']); draw(); ui.say('Unlocked'); return; }
+  if (id === 'lock') return ui.open('lockd', e.target); if (id === 'erase') { $('#num').value = ''; $('#erase-go').disabled = true; return ui.open('erased', e.target); }
+  send(id);
+};
+$('#lock-go').onclick = () => { msg = $('#msg').value.trim(); ui.close('lockd'); send('lock'); };
+$('#num').oninput = () => { $('#erase-go').disabled = $('#num').value.trim().toUpperCase() !== 'LT-014'; };
+$('#num').onkeydown = (e) => { if (e.key === 'Enter' && !$('#erase-go').disabled) $('#erase-go').click(); };
+$('#erase-go').onclick = () => { ui.close('erased'); send('erase'); };
+document.addEventListener('ui:state', () => {
+  calmDown(); const s = ui.state; on = s !== 'offline'; locked = s === 'locked'; msg = $('#msg').value; map = s === 'found'; erased = s === 'erased'; fail = s === 'no-answer' ? 'restart' : false; job = s === 'offline' ? { id: 'lock' } : null;
+  past = [['Restarted by Daniel', '19 Dec'], ['Moved to Priya Raman', '3 Nov']]; draw();
+});
+</script>
+</body>
+</html>

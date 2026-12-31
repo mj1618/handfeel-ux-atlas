@@ -92,3 +92,5 @@ The map on top at a fixed height, devices and actions below. Both dialogs come u
 - [Active sessions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security/where-you-are-signed-in.md): See every device you are signed in on, and sign out any of them with one press.
 - [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md): Let others see where you are, only as exactly and as long as you want.
 - [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
+- Alternative to [Device page with remote actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/device-remote-actions.md) in Company devices looked after from afar: One device with a live picture, and beside it Lock, Find, Restart and Erase in plain words.
+- Alternative to [Reset or erase a device](https://mj1618.github.io/handfeel-ux-atlas/index/types/remote-device-management/reset-or-erase.md) in Company devices looked after from afar: Three plain choices, and below them what stays and what is deleted.

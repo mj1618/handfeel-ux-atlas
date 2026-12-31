@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closing checklist by person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); display: grid; gap: var(--sp-6); } .wrap > * { min-width: 0; }
+h1 { font-size: 26px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; } h2 { font-size: var(--fs-16); font-weight: 600; }
+.sub { color: var(--text-muted); margin-top: 4px; } .bad { color: var(--bad); } small { font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } }
+.wrap { max-width: 1160px; } .top { display: flex; justify-content: space-between; gap: 12px 24px; align-items: end; flex-wrap: wrap; }
+.cols { columns: 3; column-gap: 40px; } .p { break-inside: avoid; margin-bottom: 32px; } .p header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--line-press); } .p h2 { line-height: 1.3; } .p header small { display: block; } .p.late header { border-bottom: 2px solid var(--bad); }
+.p li { border-bottom: 1px solid var(--line); } .p .ui-choice { min-height: 52px; padding: 8px 0; align-items: start; } .p li.ok .ui-choice__text > span:first-child { color: var(--text-muted); text-decoration: line-through; } .p .wait { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; min-height: 52px; padding: 8px 0; color: var(--text-muted); } .cols .ui-empty { column-span: all; }
+@media (max-width: 1000px) { .cols { columns: 2; } } @media (max-width: 700px) { .cols { columns: 1; } .top .ui-segment { width: 100%; } .top .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><p class="ui-muted">Sale of 14 Alder Street, keys on Friday 29 January</p><h1 id="h"></h1></div><span class="ui-segment" role="group" aria-label="Show" id="seg"><button type="button" data-value="open" aria-pressed="true">Still open</button><button type="button" data-value="all" aria-pressed="false">Everything</button></span></header>
+  <div class="cols" id="cols"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="rem"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="rt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg" rows="13"></textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="go">Send</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), E = ui.escape, D = ui.date, today = D.today(), day = s => D.fromIso(s), n = d => Math.round((day(d) - today) / 864e5), sh = s => { const d = day(s); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const P = { buyer: ['Priya Raghunathan', 'Buyer', 'Priya'], bank: ['Tideway Bank', 'Buyer’s bank', 'Tideway'], sell: ['Nadia and Paul Brandt', 'Sellers', 'Nadia and Paul'], ssol: ['Marsh & Co', 'Sellers’ solicitor', 'Marsh & Co'], bsol: ['Corran Legal', 'Buyer’s solicitor', 'Corran Legal'], me: ['You', 'Agent', ''] };
+const T0 = () => [['buyer', 'Send the December payslip to the bank', '2026-12-23'], ['buyer', 'Insure the home from the day of the keys', '2027-01-15'], ['buyer', 'Pay the rest of the deposit', '2026-12-18', 1], ['bank', 'Approve the loan', '2026-12-30', 0, 0], ['bank', 'Pay out the loan', '2027-01-29', 0, 3], ['bank', 'Value the home', '2026-12-21', 1], ['sell', 'Give the electricity and gas readings', '2027-01-28'], ['sell', 'Repair the loose gutter', '2026-12-22', 1], ['sell', 'Sign the contract', '2026-12-18', 1], ['ssol', 'Ask the old bank what is left of the loan', '2026-12-24'], ['ssol', 'Send the draft transfer', '2027-01-08'], ['bsol', 'Check the title for old rights of way', '2027-01-06'], ['bsol', 'Agree the final sum', '2027-01-20', 0, 10], ['me', 'Book the last walk through the home', '2027-01-22'], ['me', 'Collect all three sets of keys', '2027-01-28'], ['me', 'Pass the inspection report on', '2026-12-22', 1]].map((t, i) => ({ i, p: t[0], t: t[1], by: t[2], ok: !!t[3], after: t[4] ?? null }));
+let T, show, asked, who;
+const low = t => t[0].toLowerCase() + t.slice(1), blocked = t => t.after !== null && !T[t.after].ok, late = t => !t.ok && n(t.by) < 0, due = t => n(t.by) < 0 ? `<span class="bad">${-n(t.by)} days late</span>` : n(t.by) < 3 ? `by ${sh(t.by)}, in ${n(t.by)} days` : `by ${sh(t.by)}`;
+function draw() { let first = true; const L = T.filter(late), o = T.filter(t => !t.ok); $('h').textContent = !o.length ? 'Everything is done' : L.length ? `${[...new Set(L.map(t => P[t.p][0]))].join(' and ')} ${new Set(L.map(t => t.p)).size > 1 ? 'are' : 'is'} late` : `Nobody is late, ${o.length} thing${o.length > 1 ? 's' : ''} to go`;
+  const key = p => { const a = T.filter(t => t.p === p && !t.ok); return a.length ? Math.min(...a.map(t => n(t.by))) : 999; };
+  $('cols').innerHTML = Object.keys(P).filter(p => show === 'all' || key(p) < 999).sort((a, b) => key(a) - key(b)).map(p => { const a = T.filter(t => t.p === p), op = a.filter(t => !t.ok), lt = op.some(late), top = lt && first && !asked.has(p), list = a.filter(t => show === 'all' || !t.ok || t.just).sort((x, y) => x.ok - y.ok || (x.by < y.by ? -1 : 1));
+    if (top) first = false;
+    return `<section class="p${lt ? ' late' : ''}"><header><div><h2>${P[p][0]}</h2><small>${P[p][1]}${op.length ? '' : ', all done'}</small></div>${p !== 'me' && op.some(t => !blocked(t)) ? asked.has(p) ? `<button class="ui-btn ui-btn--sm ui-btn--done" type="button" aria-disabled="true" data-r="${p}">${ui.icon('check')}Asked</button>` : `<button class="ui-btn ui-btn--sm${top ? ' ui-btn--primary' : ''}" type="button" data-rem="${p}" data-r="${p}" aria-label="Remind ${P[p][0]}">Remind</button>` : ''}</header><ul>${list.map(t => blocked(t) ? `<li><div class="wait">${ui.icon('lock', 'sm')}<span>${t.t}<br><small>After: ${low(T[t.after].t)}</small></span></div></li>` : `<li class="${t.ok ? 'ok' : ''}"><label class="ui-choice"><input class="ui-check" type="checkbox" data-t="${t.i}"${t.ok ? ' checked' : ''}><span class="ui-choice__text"><span>${t.t}</span><small>${t.ok ? 'Done' : due(t)}</small></span></label></li>`).join('')}</ul></section>`; }).join('') || `<div class="ui-empty">${ui.art('done')}<h3>All 16 things are done</h3><p>Hand over the keys on Friday 29 January at 2 pm.</p></div>`; }
+$('cols').addEventListener('change', e => { const c = e.target.closest('[data-t]'); if (!c) return; const t = T[c.dataset.t]; t.ok = c.checked; t.just = c.checked; draw(); const b = document.querySelector(`[data-t="${t.i}"]`); b && b.focus({ preventScroll: true }); if (t.ok) { const f = T.filter(x => x.after === t.i && !x.ok); ui.toast(f.length ? `Done. ${P[f[0].p][0]} can now: ${low(f[0].t)}` : 'Done', { action: 'Undo', onAction() { t.ok = t.just = false; draw(); document.querySelector(`[data-t="${t.i}"]`).focus(); } }); } });
+$('cols').addEventListener('click', e => { const b = e.target.closest('[data-rem]'); if (!b) return; who = b.dataset.rem; const a = T.filter(t => t.p === who && !t.ok && !blocked(t)).sort((x, y) => x.by < y.by ? -1 : 1); $('rt').textContent = `Remind ${P[who][0]}`; $('msg').value = `Hello ${P[who][2]},\n\nfor the sale of 14 Alder Street we still need:\n\n${a.map(t => `- ${t.t}, ${late(t) ? 'was due' : 'by'} ${sh(t.by)}`).join('\n')}\n\nThe keys are planned for 29 January.\n\nThank you,\nOwen Field`; ui.open('rem', b); });
+$('go').addEventListener('click', () => { asked.add(who); ui.close('rem'); draw(); requestAnimationFrame(() => document.querySelector(`[data-r="${who}"]`).focus()); ui.toast(`One message sent to ${P[who][0]}`); });
+$('seg').addEventListener('ui:change', e => { show = e.detail.value; T.forEach(t => t.just = false); draw(); });
+function seed() { const s = ui.state; T = T0(); show = s === 'everything' ? 'all' : 'open'; asked = new Set(); if (s === 'nobody-late') [0, 3, 9].forEach(i => T[i].ok = true); if (s === 'all-done') T.forEach(t => t.ok = true); $('seg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === show)); draw(); }
+document.addEventListener('ui:state', seed);
+</script>
+</body>
+</html>

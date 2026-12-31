@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salary bands by level</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ui-page { max-width: 1040px; margin-inline: auto; } .ui-pagehead__lead { max-width: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 13px; color: var(--text-muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; } .legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--text); } .legend i.o { background: var(--warn); border-radius: 2px; }
+.lv, .axis { display: grid; grid-template-columns: 200px minmax(0, 1fr) 112px; gap: 0 24px; }
+.lv { width: 100%; padding: 12px 0; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; align-items: center; cursor: pointer; }
+.lv:hover { background: var(--wash-1); } .lv:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.lv b { font-size: 16px; line-height: 24px; } .lv > span:first-child { min-width: 0; } .lv small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.lv__end { text-align: right; font-size: 13px; color: var(--text-muted); }
+.track { position: relative; height: 52px; }
+.bar { position: absolute; top: 14px; height: 24px; border-radius: 6px; background: color-mix(in oklab, var(--accent) 24%, var(--surface)); }
+.bar::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--accent); }
+.dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 1.5px var(--surface); z-index: 3; pointer-events: none; }
+.dot.o { background: var(--warn); border-radius: 2px; }
+.axis { font-size: 13px; color: var(--text-muted); } .axis div { position: relative; height: 24px; } .axis span { position: absolute; transform: translateX(-50%); }
+.grip { position: absolute; top: 2px; width: 44px; height: 48px; margin-left: -22px; display: grid; place-items: center; cursor: ew-resize; touch-action: none; border-radius: 8px; z-index: 2; }
+.grip::before { content: ''; width: 10px; height: 32px; border-radius: 5px; background: var(--primary); box-shadow: 0 0 0 2px var(--surface); }
+.grip:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.open { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 4px 0 24px; }
+.open__f { display: grid; gap: 12px; align-content: start; }
+.out { list-style: none; margin: 8px 0 0; padding: 0; } .out li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
+.open p { margin: 0; }
+@media (max-width: 760px) {
+  .ui-page { padding: 16px 16px 40px; }
+  .lv, .axis { grid-template-columns: minmax(0, 1fr) auto; } .lv .track { grid-column: 1 / -1; grid-row: 2; } .axis div { grid-column: 1 / -1; } .axis > i { display: none; }
+  .open { grid-template-columns: minmax(0, 1fr); gap: 16px; } .open__f { grid-template-columns: 1fr 1fr; }
+  .dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Salary bands</h1></div>
+    <div class="ui-pagehead__actions"><span class="ui-select"><select id="dep" aria-label="Department"></select></span></div>
+    <p class="ui-pagehead__lead" id="lead" aria-live="polite"></p></header>
+  <div><div class="legend"><span><i></i>One person</span><span><i class="o"></i>Paid outside the band</span></div>
+    <div id="rows" style="margin-top:12px"></div><div class="axis"><i></i><div id="axis"></div></div></div>
+  <div class="ui-savebar" id="save" hidden><p>New bands start on 1 January 2027</p><button class="ui-btn" id="undo">Discard</button><button class="ui-btn ui-btn--primary" id="ok">Save bands</button></div>
+</main>
+<script>
+// Yearly pay in dollars. Bands belong to levels, levels to job titles.
+const BANDS = { 1: [58000, 74000], 2: [64000, 82000], 3: [74000, 98000], 4: [90000, 122000], 5: [108000, 148000] };
+const TITLES = [['cs1', 'Support agent', 'Customer support', 2], ['cs2', 'Senior support agent', 'Customer support', 3], ['cs3', 'Support manager', 'Customer support', 5],
+  ['wh1', 'Warehouse assistant', 'Warehouse', 1], ['wh2', 'Forklift driver', 'Warehouse', 2], ['wh3', 'Shift supervisor', 'Warehouse', 3], ['wh4', 'Warehouse manager', 'Warehouse', 5],
+  ['fi1', 'Accounts officer', 'Finance and people', 2], ['fi2', 'Accountant', 'Finance and people', 4], ['fi3', 'Finance manager', 'Finance and people', 5], ['hr1', 'HR officer', 'Finance and people', 3],
+  ['on1', 'Developer', 'Online shop', 4], ['on2', 'Buyer', 'Online shop', 3], ['on3', 'Product manager', 'Online shop', 5], ['on4', 'Data analyst', 'Online shop', 4],
+  ['ma1', 'Content writer', 'Marketing', 3], ['ma2', 'Designer', 'Marketing', 3], ['ma3', 'Marketing manager', 'Marketing', 5]];
+// name, title, pay now, rating (4 exceeded, 3 met, 2 partly met, 1 not met)
+const PEOPLE = `Aiko Tanaka|cs1|66200|4;Ben Marsh|cs1|71500|3;Chloe Dunne|cs1|63100|3;Farid Haddad|cs1|74800|2;Isla Petrov|cs1|69400|4;Jonas Weber|cs1|80600|3;Mei-Ling Alvarado-Konstantinidis|cs1|72300|3;Ravi Menon|cs2|88400|4;Sofia Brandt|cs2|79200|3;Tara Quinlan|cs2|96900|3;Grace Lindqvist|cs3|126000|4
+Adam Nowak|wh1|60400|3;Bianca Rossi|wh1|63800|3;Callum Reid|wh1|57200|3;Dina Yusuf|wh1|66100|4;Ewan Clarke|wh1|71900|2;Hugo Santos|wh1|59000|1;Kira Bell|wh1|68300|3;Leo Fontaine|wh1|72600|3;Nadia Aziz|wh1|61700|4;Omar Diallo|wh2|73600|3;Pete Lawson|wh2|78900|3;Rosa Jimenez|wh2|67500|4;Sam Okoro|wh3|84100|3;Vera Novak|wh3|91000|2;Tomasz Wierzbicki|wh4|119500|3
+Uma Iyer|fi1|70300|3;Will Tran|fi1|76400|3;Yara Haddad|fi2|104200|4;Priya Raghunathan|fi3|137800|3;Zoe Martin|hr1|83600|3
+Arlo Jensen|on1|98700|3;Dev Kapoor|on1|116900|4;Eliza Moore|on1|88600|3;Finn O\u2019Shea|on2|81300|3;Gia Costa|on2|93400|2;Malik Osei|on3|122700|3
+Hana Sato|ma1|78800|4;Jules Peeters|ma1|86700|3;Kofi Mensah|ma2|90200|3;Lena Hoffmann|ma3|115600|3`.split(/[;\n]/).map((r) => { const [n, t, p, g] = r.split('|'); const T = TITLES.find((x) => x[0] === t); return { n, t: T[1], d: T[2], l: T[3], p: +p, g: +g }; });
+const RATING = { 4: 'Exceeded', 3: 'Met', 2: 'Partly met', 1: 'Not met' };
+const usd = (n) => (n < 0 ? '\u2212$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-AU');
+const thou = (n) => '$' + (n / 1000).toLocaleString('en-AU', { maximumFractionDigits: 1 }) + 'k';
+const $ = (id) => document.getElementById(id), LO = 52000, HI = 156000, x = (v) => (v - LO) / (HI - LO) * 100;
+let saved = JSON.parse(JSON.stringify(BANDS)), b = JSON.parse(JSON.stringify(BANDS)), open = 2, dep = '';
+const NAMES = {}; TITLES.forEach((t) => { (NAMES[t[3]] ||= []).push(t[1]); });
+const inDep = (l) => PEOPLE.filter((p) => p.l === l && (!dep || p.d === dep));
+const out = (p) => p.p < b[p.l][0] ? 'below' : p.p > b[p.l][1] ? 'above' : '';
+$('dep').innerHTML = '<option value="">All departments</option>' + [...new Set(TITLES.map((t) => t[2]))].map((d) => `<option>${d}</option>`).join('');
+$('axis').innerHTML = [60, 80, 100, 120, 140].map((k) => `<span style="left:${x(k * 1000)}%">$${k}k</span>`).join('');
+$('rows').innerHTML = [1, 2, 3, 4, 5].map((l) => `<div data-l="${l}"><div class="lv" role="button" tabindex="0" aria-expanded="false" aria-controls="o${l}"><span><b>Level ${l}</b><small>${NAMES[l][0]}${NAMES[l].length > 1 ? ' and ' + (NAMES[l].length - 1) + ' more' : ''}</small></span><span class="track"><span class="bar"></span><span class="dots"></span></span><span class="lv__end ui-num"></span></div><div class="open" id="o${l}" hidden></div></div>`).join('');
+const rowOf = (l) => document.querySelector(`[data-l="${l}"]`);
+function paint(l) {
+  const r = rowOf(l), [a, z] = b[l], ps = inDep(l).sort((m, n) => m.p - n.p);
+  const bar = r.querySelector('.bar'); bar.style.left = x(a) + '%'; bar.style.width = x(z) - x(a) + '%';
+  let last = -9, n = 0;
+  r.querySelector('.dots').innerHTML = ps.map((p) => { const at = x(p.p); n = at - last < 1.6 ? n + 1 : 0; last = at; return `<i class="dot${out(p) ? ' o' : ''}" style="left:${at}%;top:${26 + [0, 9, -9, 16][n % 4]}px" title="${ui.escape(p.n)}, ${usd(p.p)}"></i>`; }).join('');
+  r.querySelector('.lv__end').textContent = `${thou(a)} to ${thou(z)}`;
+  r.querySelector('.lv').setAttribute('aria-label', `Level ${l}, ${usd(a)} to ${usd(z)}, ${ps.length} people, ${ps.filter(out).length} outside the band`);
+  r.querySelectorAll('.grip').forEach((g) => { const i = +g.dataset.i; g.style.left = x(b[l][i]) + '%'; g.setAttribute('aria-valuenow', b[l][i]); g.setAttribute('aria-valuetext', usd(b[l][i])); });
+  if (open === l) detail(l);
+  const all = PEOPLE.filter((p) => (!dep || p.d === dep) && out(p)), low = all.filter((p) => out(p) === 'below');
+  $('lead').innerHTML = all.length ? `<b style="color:var(--text)">${all.length} ${all.length === 1 ? 'person is' : 'people are'} paid outside the band.</b> ${low.length ? `${low.length === all.length ? 'Lifting ' + (low.length === 1 ? 'this person' : 'them') : 'Lifting the ' + low.length + ' below'} to the minimum costs ${usd(low.reduce((s, p) => s + b[p.l][0] - p.p, 0))} a year.` : ''}` : '<b style="color:var(--text)">Everybody is paid inside the band.</b>';
+  $('save').hidden = JSON.stringify(b) === JSON.stringify(saved);
+}
+function detail(l) {
+  const o = $('o' + l), ps = inDep(l), list = ps.filter(out), [a, z] = b[l], up = b[l + 1];
+  if (!o.firstChild) {
+    o.innerHTML = `<div class="open__f">${['Minimum', 'Maximum'].map((t, i) => `<div class="ui-field"><label class="ui-label" for="i${i}">${t}</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="i${i}" inputmode="numeric"></div></div>`).join('')}</div><div data-say></div>`;
+    [0, 1].forEach((i) => { const f = o.querySelector('#i' + i); f.onchange = () => { const v = Math.round(+f.value.replace(/[^\d.]/g, '') * (/k\s*$/i.test(f.value) ? 1000 : 1)); if (v) set(l, i, v); ui.write(f, b[l][i].toLocaleString('en-AU')); }; });
+  }
+  [0, 1].forEach((i) => { const f = o.querySelector('#i' + i), t = b[l][i].toLocaleString('en-AU'); if (document.activeElement !== f && f.value !== t) f.value = t; });
+  o.querySelector('[data-say]').innerHTML = `<p>Middle ${usd((a + z) / 2)}. The top is ${Math.round((z / a - 1) * 100)}% above the bottom.${up ? (up[0] < z ? ` Overlaps level ${l + 1} by ${usd(z - up[0])}.` : ` <b>Gap of ${usd(up[0] - z)} to level ${l + 1}.</b>`) : ''}</p>
+    ${list.length ? `<ul class="out">${list.map((p) => `<li><span>${ui.escape(p.n)}<span class="ui-muted">, ${p.t}</span></span><span class="ui-num">${usd(Math.abs(out(p) === 'below' ? b[l][0] - p.p : p.p - b[l][1]))} ${out(p)}</span></li>`).join('')}</ul>` : `<p class="ui-muted" style="margin-top:8px">${ps.length ? `All ${ps.length} people are inside this band.` : 'Nobody here in this department.'}</p>`}`;
+}
+function set(l, i, v) { b[l][i] = Math.max(i ? b[l][0] + 4000 : LO, Math.min(i ? HI : b[l][1] - 4000, v)); paint(l); }
+function pick(l) {
+  open = open === l ? 0 : l;
+  [1, 2, 3, 4, 5].forEach((n) => { const r = rowOf(n), yes = n === open; r.querySelector('.lv').setAttribute('aria-expanded', yes); const o = $('o' + n); o.hidden = !yes; o.replaceChildren(); r.querySelectorAll('.grip').forEach((g) => g.remove());
+    if (yes) { r.querySelector('.track').insertAdjacentHTML('beforeend', [0, 1].map((i) => `<span class="grip" role="slider" tabindex="0" data-i="${i}" aria-label="${i ? 'Maximum' : 'Minimum'} of level ${n}" aria-valuemin="${LO}" aria-valuemax="${HI}"></span>`).join('')); paint(n); } });
+}
+$('rows').addEventListener('click', (e) => { if (e.target.closest('.grip')) return; const r = e.target.closest('.lv'); if (r) pick(+r.parentElement.dataset.l); });
+$('rows').addEventListener('keydown', (e) => {
+  const g = e.target.closest('.grip');
+  if (g) { const d = { ArrowLeft: -500, ArrowDown: -500, ArrowRight: 500, ArrowUp: 500, PageUp: 5000, PageDown: -5000 }[e.key]; if (d) { e.preventDefault(); set(open, +g.dataset.i, b[open][+g.dataset.i] + d); } return; }
+  if (e.target.classList.contains('lv') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(+e.target.parentElement.dataset.l); }
+});
+$('rows').addEventListener('pointerdown', (e) => {
+  const g = e.target.closest('.grip'); if (!g) return;
+  e.preventDefault(); g.focus(); g.setPointerCapture(e.pointerId);
+  const box = g.parentElement.getBoundingClientRect(), off = e.clientX - (g.getBoundingClientRect().left + 22), l = open;
+  g.onpointermove = (m) => set(l, +g.dataset.i, Math.round((LO + (m.clientX - off - box.left) / box.width * (HI - LO)) / 500) * 500);
+  g.onpointerup = g.onpointercancel = () => { g.onpointermove = null; };
+});
+$('dep').addEventListener('change', () => { dep = $('dep').value; [1, 2, 3, 4, 5].forEach(paint); });
+$('undo').addEventListener('click', () => { b = JSON.parse(JSON.stringify(saved)); [1, 2, 3, 4, 5].forEach(paint); });
+$('ok').addEventListener('click', () => { saved = JSON.parse(JSON.stringify(b)); paint(1); ui.toast('Bands saved. They start on 1 January 2027.', { kind: 'good' }); });
+document.addEventListener('ui:state', () => {
+  const s = ui.state;
+  if (s === 'one-department') { $('dep').value = dep = 'Warehouse'; open = 0; pick(1); }
+  if (s === 'band-changed') { b[2] = [67000, 86000]; }
+  if (s === 'all-closed') { open = 0; b[1][0] = 58000; }
+  if (!s || s === 'default' || s === 'band-changed') { open = 0; pick(2); }
+  [1, 2, 3, 4, 5].forEach(paint);
+});
+</script>
+</body>
+</html>

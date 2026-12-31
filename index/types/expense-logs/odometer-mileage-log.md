@@ -78,3 +78,5 @@ Start and End side by side with the number keyboard, then the reason and a full-
 
 - [Mileage from a map route](https://mj1618.github.io/handfeel-ux-atlas/index/types/expense-logs/mileage-from-a-map-route.md): Pick where you started and went; the map gives the distance and the amount to claim.
 - [Automatic trips, swiped as work or personal](https://mj1618.github.io/handfeel-ux-atlas/index/types/expense-logs/automatic-trip-tracking.md): The phone records every trip; swipe right for work and left for personal.
+- Alternative to [Fuel log](https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles/fuel-log.md) in Company vehicles and fuel: A table of all fills. The odd ones stand on top with the reason, and open to be checked.
+- Alternative to [Fuel entry form](https://mj1618.github.io/handfeel-ux-atlas/index/types/fleet-vehicles/fuel-entry-form.md) in Company vehicles and fuel: The driver types kilometres, litres and money at the pump, and is told at once if a number looks wrong.

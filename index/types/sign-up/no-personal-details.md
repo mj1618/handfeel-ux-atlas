@@ -83,3 +83,4 @@ The number stands in two lines of two groups. The three buttons stay side by sid
 - [Try first, sign up later](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/after-the-first-use.md): Use the product without an account. Enter an email to save your work.
 - [Email-only sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/email-only.md): Type your email, open the link we send, and you are in. No password.
 - [Recovery codes](https://mj1618.github.io/handfeel-ux-atlas/index/types/extra-checks/recovery-codes.md) in Second factor and extra checks: Ten codes to keep on paper. Each one signs you in once when your phone is gone.
+- Alternative to [Hide my email at sign-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/private-messaging/hide-my-email.md) in Private messages, calls and addresses: The email field offers a made-up address that forwards to you, before you type your own.

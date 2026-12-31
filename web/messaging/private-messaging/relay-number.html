@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay number to copy</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { margin: 0; background: var(--surface); } .rn { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; min-height: 100dvh; padding: var(--sp-8) var(--sp-5); } .rn :is(h1, h2, p, ol) { margin: 0; } .rn [hidden] { display: none !important; } .rn > div { width: 100%; max-width: 760px; display: grid; gap: var(--sp-8); }
+  .hd h1 { font-size: 24px; line-height: 30px; } .num { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-4) var(--sp-6); } .num b { font-size: 72px; line-height: 80px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .num b.is-off { color: var(--text-muted); font-weight: 400; text-decoration: line-through; text-decoration-thickness: 3px; }
+  .way { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 32px 1fr 32px 1fr; align-items: center; } .way li { min-width: 0; display: grid; gap: 2px; justify-items: center; text-align: center; padding: var(--sp-4) var(--sp-2); background: var(--surface-2); border-radius: var(--r-lg); } .way li.ar { background: none; padding: 0; } .way li.is-mid { background: var(--strong); color: var(--on-strong); } .way b { font-variant-numeric: tabular-nums; } .way .is-mid small { color: inherit; } .way small { font-size: var(--fs-13); color: var(--text-muted); }
+  .facts > div { align-items: center; }
+  @media (max-width: 859px) { .rn { align-content: start; padding: var(--sp-6) var(--sp-4); } .rn > div { gap: var(--sp-6); } .num b { font-size: 46px; line-height: 54px; } .num .ui-btn { flex: 1 1 100%; } .way { grid-template-columns: minmax(0, 1fr); justify-items: stretch; } .way li { padding: var(--sp-3); } .way li.ar { padding: 4px; } .way li.ar .ui-icon { rotate: 90deg; } }
+</style>
+</head>
+<body>
+<main class="rn"><div>
+  <div class="hd"><h1 id="h"></h1><p class="ui-muted" id="sub"></p></div>
+  <div class="num" id="num" role="status"></div>
+  <ol class="way" id="way" aria-label="How the call travels"><li><b id="me"></b><small>You, hidden from Dario</small></li><li class="ar" aria-hidden="true"><i data-ui-icon="arrow-right"></i></li><li class="is-mid"><b>03 5550 0142</b><small>Both of you see this</small></li><li class="ar" aria-hidden="true"><i data-ui-icon="arrow-right"></i></li><li><b>Dario's phone</b><small>Hidden from you</small></li></ol>
+  <dl class="ui-dl ui-dl--rows facts" id="facts"><div><dt>Ring from</dt><dd id="from"></dd><button class="ui-btn ui-btn--sm" type="button" data-ui-dialog="ph" id="chg">Change</button></div><div><dt>Works until</dt><dd>30 minutes after delivery, about 7:10 pm</dd></div></dl>
+  <div id="after"></div>
+</div></main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="ph"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">Which phone will you ring from?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Phone" id="phs"></div><div class="ui-field" id="nf" style="padding-top:16px" hidden><label class="ui-label" for="nn">Its number</label><input class="ui-input" id="nn" type="tel" autocomplete="tel" placeholder="0491 570 000" aria-describedby="nn-h nn-e"><p class="ui-help" id="nn-h">Dario never sees it.</p><p class="ui-error" id="nn-e" hidden><i data-ui-icon="alert sm"></i><span>Type all 10 digits</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="button" id="ok">Use this phone</button></div></dialog>
+<script>
+const $ = (s) => document.querySelector(s), s0 = ui.state; let phone = '156', list = [['156', 'Mobile ending 156'], ['018', 'Office ending 018']], copied = s0 === 'copied', t;
+const dead = s0 === 'ended', none = s0 === 'no-number', wrong = s0 === 'not-put-through', help = '03 5550 0100';
+function draw() {
+  $('#h').textContent = none ? 'Ring our help line to reach Dario' : dead ? 'This number no longer works' : 'Ring Dario, your courier'; $('#sub').textContent = `Order 4182 from Harbour Bakery, ${dead ? 'delivered at 6:40 pm' : 'arrives in 8 minutes'}`;
+  $('#num').innerHTML = dead ? `<b class="is-off">03 5550 0142</b>` : `<b>${none ? help : '03 5550 0142'}</b><button class="ui-btn ${copied ? 'ui-btn--done' : 'ui-btn--primary'} ui-btn--xl" type="button" id="cp">${ui.icon(copied ? 'check' : 'copy')}${copied ? 'Copied' : 'Copy number'}</button>`;
+  $('#way').hidden = dead || none; $('#facts').hidden = dead || none; $('#me').textContent = `Your phone, ..${phone}`; $('#from').textContent = list.find((x) => x[0] === phone)[1];
+  $('#after').innerHTML = dead ? `<p>It stopped at 7:10 pm, half an hour after delivery. Next time it may belong to somebody else's order, so do not save it.</p><p style="padding-top:16px"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" data-help>Something is missing</button></p>` : none ? '<p>We could not make a private number for this order. Say “order 4182” and we put you through. Dario still does not see your number.</p>' : wrong ? '<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">A call just now was not put through</p><p>It came from a phone ending 018. Is that you? Then change the phone to ring from.</p></div><button class="ui-btn ui-btn--sm" type="button" id="mine">It was me</button></div>' : ''; }
+$('#num').addEventListener('click', (e) => { if (!e.target.closest('#cp')) return; const n = none ? help : '03 5550 0142'; navigator.clipboard?.writeText(n).catch(() => {}); copied = true; draw(); $('#cp').focus(); ui.say('Number copied'); clearTimeout(t); t = setTimeout(() => { copied = false; const had = document.activeElement?.id === 'cp'; draw(); if (had) $('#cp').focus(); }, 4000); });
+$('#after').addEventListener('click', (e) => { if (e.target.closest('[data-help]')) ui.toast('Tell us what is missing'); if (e.target.closest('#mine')) { phone = '018'; draw(); $('#after').innerHTML = ''; $('#chg').focus(); ui.toast('Changed. Ring again from the phone ending 018.'); } });
+const rows = () => { $('#phs').innerHTML = [...list, ['new', 'Another phone']].map(([v, n]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="p" value="${v}" ${v === phone ? 'checked autofocus' : ''}><span>${n}</span></label>`).join(''); $('#nf').hidden = true; };
+$('#ph').addEventListener('ui:open', rows); $('#phs').addEventListener('change', (e) => { $('#nf').hidden = e.target.value !== 'new'; if (e.target.value === 'new') $('#nn').focus(); }); $('#nn').addEventListener('input', () => { $('#nn-e').hidden = true; $('#nn').removeAttribute('aria-invalid'); }); $('#nn').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#ok').click(); } });
+$('#ok').onclick = () => { let v = $('[name=p]:checked').value; if (v === 'new') { const n = $('#nn').value.replace(/\D/g, ''); if (n.length < 10) { $('#nn-e').hidden = false; $('#nn').setAttribute('aria-invalid', 'true'); $('#nn').focus(); return; } v = n.slice(-3); if (!list.some((x) => x[0] === v)) list.push([v, `Phone ending ${v}`]); $('#nn').value = ''; } phone = v; ui.close('ph'); draw(); ui.toast(`Ring from the phone ending ${v}`); };
+draw(); if (s0 === 'change-phone') addEventListener('load', () => { rows(); ui.open('ph', $('#chg')); });
+</script>
+</body>
+</html>

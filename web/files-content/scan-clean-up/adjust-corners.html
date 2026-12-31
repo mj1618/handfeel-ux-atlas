@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner handles with a magnifier</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; border-bottom: 1px solid var(--line); }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 12px 16px; border-top: 1px solid var(--line); min-width: 0; }
+  .ed__foot > p { flex: 1 1 260px; margin: 0; min-width: 0; }
+  .slide { display: flex; align-items: center; gap: 12px; min-width: 0; font-size: var(--fs-14); }
+  .slide input { flex: 1; min-width: 0; width: 180px; min-height: 24px; accent-color: var(--primary); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } }
+  @media (max-width: 639px) { .slide input { min-height: 44px; } }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; padding: 20px 24px 24px; align-items: start; justify-items: center; background: var(--surface-2); }
+  .two h2 { justify-self: stretch; font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-medium); color: var(--text-muted); margin: 0 0 -14px; }
+  .box { position: relative; width: 100%; max-width: 484px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .box > .photo { display: block; width: 100%; border-radius: var(--r-md); }
+  .box > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .under { fill: none; stroke: var(--surface); stroke-width: 5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .veil { fill: var(--scrim); fill-rule: evenodd; } .edge { fill: none; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; } .is-bad .edge { stroke: var(--bad); stroke-dasharray: 7 5; }
+  .h { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; display: grid; place-items: center; border-radius: 50%; }
+  .h::before { content: ''; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); box-shadow: var(--shadow); }
+  .h--side::before { width: 26px; height: 10px; border-radius: 6px; transform: rotate(var(--turn)); border-width: 2px; }
+  .h:active { cursor: grabbing; } .h.is-live::before { opacity: 0; } .is-bad .h::before { border-color: var(--bad); } .h:focus-visible { outline: 3px solid var(--accent); outline-offset: -4px; }
+  .loupe { position: absolute; width: 144px; height: 144px; margin: -72px 0 0 -72px; border-radius: 50%; border: 3px solid var(--surface); box-shadow: var(--shadow); pointer-events: none; z-index: 3; }
+  .out { width: 100%; display: grid; place-items: center; min-width: 0; } .out canvas { display: block; max-width: 100%; max-height: 600px; box-shadow: var(--shadow); }
+  .is-done .two { grid-template-columns: 1fr; } .is-done .edit { display: none; }
+  @media (max-width: 639px) { .ed__foot .ui-btn .ui-icon { display: none; } .ed__foot { gap: 8px; } }
+  @media (max-width: 859px) { .two { grid-template-columns: 1fr; padding: 16px; gap: 0; } .two h2, .out { display: none; } .is-done .out { display: grid; } .ed__foot .ui-btn { flex: 1 1 auto; padding-inline: 10px; } .ed__foot > p { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="ed" id="ed">
+  <header class="ed__top"><h1 class="ui-truncate" id="title">Adjust the page</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon edit" id="undo" type="button" data-ui-tip="Undo" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon edit" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--primary" id="done" type="button">Done</button>
+  </header>
+  <div class="two">
+    <h2 class="edit">Photo</h2><h2 class="edit">Straightened page</h2>
+    <div class="box edit" id="box"><canvas class="photo" id="photo" role="img" aria-label="Photo of an invoice lying at an angle on a desk"></canvas><svg viewBox="0 0 1000 1240" preserveAspectRatio="none" aria-hidden="true"><path class="veil" id="veil"/><path class="under" id="under"/><path class="edge" id="edge"/></svg></div>
+    <div class="out"><canvas id="out" role="img" aria-label="The straightened page"></canvas></div>
+  </div>
+  <footer class="ed__foot" data-ui-foot><p class="ui-small" id="hint" role="status"></p>
+    <button class="ui-btn edit" id="find" type="button"><i data-ui-icon="maximize"></i>Find the page</button>
+    <button class="ui-btn edit" id="whole" type="button"><i data-ui-icon="image"></i>Whole photo</button>
+    <button class="ui-btn" id="turn" type="button"><i data-ui-icon="refresh"></i>Rotate</button></footer>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* Undo and redo over whole states. keep() is called before a change. */
+const past = [], ahead = [];
+function history(get, set) {
+  const paint = () => { if ($('#undo')) $('#undo').disabled = !past.length; if ($('#redo')) $('#redo').disabled = !ahead.length; };
+  const go = (a, b) => { if (!a.length) return; b.push(get()); set(a.pop()); paint(); };
+  if ($('#undo')) $('#undo').onclick = () => go(past, ahead);
+  if ($('#redo')) $('#redo').onclick = () => go(ahead, past);
+  paint();
+  return { keep() { past.push(get()); if (past.length > 40) past.shift(); ahead.length = 0; paint(); }, back: () => go(past, ahead) };
+}
+/* The picture is made here, pixel by pixel: a flat page, then a photo of it on a desk. Straightening works on the photo only. */
+const rgb = (r, g, b, a = 1) => `rgb(${r} ${g} ${b} / ${a})`, SANS = 'Arial, Helvetica, sans-serif', HAND = '"Bradley Hand", "Segoe Print", "Comic Sans MS", cursive';
+const sheet = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const pixels = (c) => c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height);
+const show = (canvas, img) => { canvas.width = img.width; canvas.height = img.height; canvas.getContext('2d').putImageData(img, 0, 0); };
+const rand = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const INK = rgb(34, 36, 42), GREY = rgb(98, 102, 110), PEN = rgb(28, 62, 158), RED = rgb(188, 38, 44), TEAL = rgb(12, 112, 116);
+function writer(g) { return (t, x, y, size, o = {}) => { g.font = `${o.w || 400} ${size}px ${o.f || SANS}`; g.fillStyle = o.c || INK; g.textAlign = o.a || 'left'; g.fillText(t, x, y, o.max); }; }
+/* A supplier invoice, 744 by 1052 */
+function invoice() {
+  const c = sheet(744, 1052), g = c.getContext('2d'), t = writer(g), line = (y, w = 1, k = GREY) => { g.fillStyle = k; g.fillRect(64, y, 616, w); };
+  g.fillStyle = rgb(252, 251, 248); g.fillRect(0, 0, 744, 1052);
+  g.fillStyle = TEAL; g.fillRect(64, 64, 44, 44); t('H', 86, 97, 30, { w: 700, a: 'center', c: rgb(255, 255, 255) });
+  t('Harbour Supplies', 122, 84, 22, { w: 700 }); t('18 Wharf Street, Fremantle', 122, 106, 15, { c: GREY });
+  t('Tax invoice', 680, 86, 26, { w: 700, a: 'right' }); t('INV-2046', 680, 110, 17, { a: 'right' });
+  t('Bill to', 64, 168, 14, { c: GREY }); t('Northside Kitchen', 64, 190, 18, { w: 700 }); t('4 Carrington Road, Marrickville', 64, 212, 15);
+  t('Date', 480, 168, 14, { c: GREY }); t('14 December 2026', 480, 190, 16); t('Due', 480, 216, 14, { c: GREY }); t('13 January 2027', 480, 238, 16, { w: 700 });
+  line(272, 2, INK); t('Item', 64, 298, 14, { w: 700 }); t('Qty', 510, 298, 14, { w: 700, a: 'right' }); t('Amount', 680, 298, 14, { w: 700, a: 'right' }); line(312);
+  [['Kraft carton, 300 × 200 × 150 mm', '250', '215.00'], ['Packing tape, clear, 48 mm', '36', '86.40'], ['Shipping labels, roll of 500', '4', '74.00'], ['Bubble wrap, 500 mm × 50 m', '3', '94.50'], ['Tissue paper, white, 480 sheets', '2', '38.90'], ['Delivery, Tuesday morning', '1', '18.00']].forEach(([a, b, d], i) => { const y = 344 + i * 38; t(a, 64, y, 17); t(b, 510, y, 17, { a: 'right' }); t(d, 680, y, 17, { a: 'right' }); line(y + 13, 1, rgb(205, 206, 208)); });
+  t('Subtotal', 510, 596, 16, { a: 'right' }); t('526.80', 680, 596, 16, { a: 'right' }); t('GST 10%', 510, 624, 16, { a: 'right' }); t('52.68', 680, 624, 16, { a: 'right' });
+  g.fillStyle = INK; g.fillRect(380, 642, 300, 2); t('Total', 510, 674, 22, { w: 700, a: 'right' }); t('$579.48', 680, 674, 22, { w: 700, a: 'right' });
+  t('Pay by bank transfer', 64, 760, 16, { w: 700 }); t('Account name: Harbour Supplies', 64, 784, 15); t('Please write INV-2046 as the reference.', 64, 806, 15);
+  t('Questions? accounts@harboursupplies.example', 64, 990, 14, { c: GREY }); t('Page 1 of 1', 680, 990, 14, { c: GREY, a: 'right' });
+  g.save(); g.translate(150, 590); g.rotate(-.12); g.strokeStyle = RED; g.lineWidth = 4; g.strokeRect(-84, -36, 220, 72); t('RECEIVED', 26, -4, 28, { w: 700, a: 'center', c: RED }); t('16 DEC 2026', 26, 22, 18, { w: 700, a: 'center', c: RED }); g.restore();
+  t('Checked, 1 carton short', 420, 850, 25, { f: HAND, c: PEN }); g.strokeStyle = PEN; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(430, 900); g.bezierCurveTo(470, 850, 476, 940, 510, 890); g.bezierCurveTo(530, 860, 540, 930, 566, 892); g.bezierCurveTo(590, 868, 600, 912, 650, 884); g.stroke();
+  return c;
+}
+/* Corners are top left, top right, bottom right, bottom left. Gives the way from (0..1, 0..1) into the photo, and back. */
+function toQuad(q) {
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q, dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3, den = dx1 * dy2 - dx2 * dy1;
+  const g = (sx * dy2 - dx2 * sy) / den, h = (dx1 * sy - sx * dy1) / den; return [x1 - x0 + g * x1, x3 - x0 + h * x3, x0, y1 - y0 + g * y1, y3 - y0 + h * y3, y0, g, h, 1];
+}
+const turnBack = ([a, b, c, d, e, f, g, h, i]) => [e * i - f * h, c * h - b * i, b * f - c * e, f * g - d * i, a * i - c * g, c * d - a * f, d * h - e * g, b * g - a * h, a * e - b * d];
+function pick(img, x, y, out, o) {
+  const { width: w, height: h, data: d } = img; x = clamp(x, 0, w - 1.001); y = clamp(y, 0, h - 1.001); const a = x | 0, b = y | 0, fx = x - a, fy = y - b, i = 4 * (b * w + a), j = i + 4 * w;
+  for (let k = 0; k < 3; k++) out[o + k] = (d[i + k] * (1 - fx) + d[i + 4 + k] * fx) * (1 - fy) + (d[j + k] * (1 - fx) + d[j + 4 + k] * fx) * fy;
+}
+/* Paper at q on a wooden desk, warm light from the top left, a soft shadow across it, and grain */
+function photograph(page, W, H, back, o = {}) {
+  const src = pixels(page), out = new ImageData(W, H), d = out.data, rnd = rand(7), p = [0, 0, 0], sw = src.width - 1, sh = src.height - 1;
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) {
+    const [u, v, shade = 1] = back(x, y), on = u >= 0 && u <= 1 && v >= 0 && v <= 1; let r, g, b;
+    if (on) { pick(src, u * sw, v * sh, p, 0); [r, g, b] = p; } else { const n = Math.sin(y * .11 + Math.sin(x * .006) * 5) * 5 + Math.sin(y * .043 + x * .002) * 9, near = u > -.03 && u < 1.035 && v > -.02 && v < 1.03 ? .62 : 1; r = (104 + n) * near; g = (78 + n * .8) * near; b = (60 + n * .6) * near; }
+    const far = clamp((x / W * .5 + y / H * .8), 0, 1.3), s = x * .55 + y - (o.shadow || H * .92), dark = s > 0 ? 1 - .3 * clamp(s / 110, 0, 1) : 1, L = (1.03 - far * .3) * dark * shade, z = (rnd() - .5) * 11;
+    d[i] = r * L + z; d[i + 1] = g * L * .965 + z; d[i + 2] = b * L * .87 + z; d[i + 3] = 255;
+  }
+  return out;
+}
+const photoOf = (page, q, W = 1000, H = 1240) => { const m = turnBack(toQuad(q)); return photograph(page, W, H, (x, y) => { const w = m[6] * x + m[7] * y + m[8]; return [(m[0] * x + m[1] * y + m[2]) / w, (m[3] * x + m[4] * y + m[5]) / w]; }); };
+function straighten(photo, q, W = 744, H = 1052) {
+  const m = toQuad(q), out = new ImageData(W, H), d = out.data;
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) { const u = .004 + .992 * x / (W - 1), v = .003 + .994 * y / (H - 1), w = m[6] * u + m[7] * v + 1; pick(photo, (m[0] * u + m[1] * v + m[2]) / w, (m[3] * u + m[4] * v + m[5]) / w, d, i); d[i + 3] = 255; }
+  return out;
+}
+/* How bright the bare paper is around every pixel: the brightest part of each block, spread to its neighbours and smoothed. */
+function paperLight(img, S = 18) {
+  const { width: W, height: H, data: d } = img, w = Math.ceil(W / S), h = Math.ceil(H / S); let g = new Float32Array(w * h * 3);
+  for (let b = 0; b < h; b++) for (let a = 0; a < w; a++) { const v = []; for (let y = b * S; y < Math.min(H, b * S + S); y += 3) for (let x = a * S; x < Math.min(W, a * S + S); x += 3) { const i = 4 * (y * W + x); v.push([d[i] + d[i + 1] + d[i + 2], i]); } v.sort((p, q) => q[0] - p[0]); const n = Math.max(1, v.length >> 2); for (let k = 0; k < n; k++) for (let c = 0; c < 3; c++) g[3 * (b * w + a) + c] += d[v[k][1] + c] / n; }
+  const near = (f) => { const o = new Float32Array(g.length); for (let b = 0; b < h; b++) for (let a = 0; a < w; a++) for (let c = 0; c < 3; c++) { const v = []; for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) if (a + i >= 0 && a + i < w && b + j >= 0 && b + j < h) v.push(g[3 * ((b + j) * w + a + i) + c]); o[3 * (b * w + a) + c] = f(v); } g = o; };
+  near((v) => Math.max(...v)); near((v) => v.reduce((p, q) => p + q) / v.length); near((v) => v.reduce((p, q) => p + q) / v.length);
+  return (x, y, out) => { const fx = clamp(x / S - .5, 0, w - 1.001), fy = clamp(y / S - .5, 0, h - 1.001), a = fx | 0, b = fy | 0, s = fx - a, t = fy - b; for (let c = 0; c < 3; c++) { const i = 3 * (b * w + a) + c, j = i + 3 * w; out[c] = (g[i] * (1 - s) + g[i + 3] * s) * (1 - t) + (g[j] * (1 - s) + g[j + 3] * s) * t; } };
+}
+/* look: original, colour, grey, black. dark: 0 to 100, how dark the writing gets */
+function filter(img, look, dark = 50, light = paperLight(img)) {
+  if (look === 'original') return img;
+  const { width: W, height: H, data: s } = img, out = new ImageData(W, H), d = out.data, l = [0, 0, 0], lo = .1 + dark * .006, hi = .8 + dark * .002, cut = .58 + dark * .0034;
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) {
+    light(x, y, l); let r = s[i] / l[0], g = s[i + 1] / l[1], b = s[i + 2] / l[2]; const m = r * .3 + g * .59 + b * .11;
+    if (look === 'black') r = g = b = clamp((m - cut + .05) * 10, 0, 1);
+    else { const k = clamp((m - lo) / (hi - lo), 0, 1); if (look === 'grey') r = g = b = k; else { const hue = clamp((Math.max(r, g, b) - Math.min(r, g, b) - .1) * 4, 0, 1), t = mix(k, m * (1.1 - dark * .004), hue); if (k > .97 && hue < .5) r = g = b = 1; else { const sat = .25 + hue * 1.1; r = t + (r - m) * sat; g = t + (g - m) * sat; b = t + (b - m) * sat; } } }
+    d[i] = r * 255; d[i + 1] = g * 255; d[i + 2] = b * 255; d[i + 3] = 255;
+  }
+  return out;
+}
+/* A round magnifier beside the finger, never under it. lines: paths in photo pixels to draw on top. */
+function magnify(box, photoCanvas, x, y, lines, on) {
+  let el = $('.loupe', box); if (!el) { el = document.createElement('canvas'); el.className = 'loupe'; el.width = el.height = 288; el.setAttribute('aria-hidden', 'true'); box.append(el); }
+  const k = box.clientWidth / photoCanvas.width, px = x * k, py = y * k, zoom = 2.6 * k * 2, half = 144 / zoom, g = el.getContext('2d');
+  el.style.left = `${clamp(px, 72, box.clientWidth - 72)}px`; el.style.top = `${py > 170 ? py - 104 : py + 104}px`; el.hidden = false;
+  g.fillStyle = css('--strong'); g.fillRect(0, 0, 288, 288); g.drawImage(photoCanvas, x - half, y - half, half * 2, half * 2, 0, 0, 288, 288);
+  g.lineWidth = 3; g.strokeStyle = css(on ? '--good' : '--accent'); lines.forEach((l) => { g.beginPath(); l.forEach(([a, b], i) => g[i ? 'lineTo' : 'moveTo']((a - x + half) * zoom, (b - y + half) * zoom)); g.stroke(); });
+  g.lineWidth = 2; g.strokeStyle = rgb(255, 255, 255); g.beginPath(); g.moveTo(144, 124); g.lineTo(144, 164); g.moveTo(124, 144); g.lineTo(164, 144); g.stroke();
+}
+const hideLoupe = (box) => { const l = $('.loupe', box); if (l) l.hidden = true; };
+/* Drag and arrow keys for one handle. move(x, y) gets photo pixels; keys get steps. */
+function draggable(h, box, wide, { start, move, end, at }) {
+  let id = null, off = [0, 0], still = 0; const spot = (e) => { const r = box.getBoundingClientRect(), k = wide / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
+  h.addEventListener('pointerdown', (e) => { if (e.button || id !== null) return; id = e.pointerId; h.setPointerCapture(id); const p = spot(e), c = at(); off = [c[0] - p[0], c[1] - p[1]]; start(); move(...c, e); });
+  h.addEventListener('pointermove', (e) => { if (e.pointerId !== id) return; const p = spot(e); move(p[0] + off[0], p[1] + off[1], e); });
+  const up = (e) => { if (e.pointerId !== id) return; id = null; end(); }; h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+  h.addEventListener('keydown', (e) => { const s = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!s || e.metaKey || e.ctrlKey) return; e.preventDefault(); if (!still) start(); const n = e.shiftKey ? 12 : 2, c = at(); move(c[0] + s[0] * n, c[1] + s[1] * n, { altKey: true, keys: true }); clearTimeout(still); still = setTimeout(() => { still = 0; end(); }, 900); });
+  h.addEventListener('blur', () => { if (still) { clearTimeout(still); still = 0; end(); } });
+}
+const PAPER = [[206, 138], [792, 190], [872, 1106], [112, 1040]], FOUND = [[206, 138], [792, 190], [790, 966], [112, 1040]], WHOLE = [[0, 0], [1000, 0], [1000, 1240], [0, 1240]];
+const NAMES = ['Top left corner', 'Top right corner', 'Bottom right corner', 'Bottom left corner'], SIDES = ['Top edge', 'Right edge', 'Bottom edge', 'Left edge'];
+const photo = photoOf(invoice(), PAPER), box = $('#box'), copy = (a) => a.map((p) => [...p]);
+show($('#photo'), photo);
+let q = copy(FOUND), turn = 0, good = null, live = null, mode = 'start', handles = [];
+const hist = history(() => ({ q: copy(q), turn, mode }), (s) => { ({ turn, mode } = s); q = copy(s.q); hideLoupe(box); draw(true); });
+/* All four turns go the same way and the page is not a sliver */
+const fits = (a) => a.every((p, i) => { const b = a[(i + 1) % 4], c = a[(i + 2) % 4]; return (b[0] - p[0]) * (c[1] - b[1]) - (b[1] - p[1]) * (c[0] - b[0]) > 9000; });
+const mid = (i) => { const a = q[i], b = q[(i + 1) % 4]; return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
+function draw(sharp) {
+  const ok = fits(q), line = `M${q.map((p) => p.join(' ')).join('L')}Z`; box.classList.toggle('is-bad', !ok); $('#edge').setAttribute('d', line); $('#under').setAttribute('d', line); $('#veil').setAttribute('d', `M0 0H1000V1240H0Z${line}`);
+  handles.forEach((h, i) => { const p = i < 4 ? q[i] : mid(i - 4); h.style.left = `${p[0] / 10}%`; h.style.top = `${p[1] / 12.4}%`; if (i > 3) { const a = q[i - 4], b = q[(i - 3) % 4]; h.style.setProperty('--turn', `${Math.atan2(b[1] - a[1], b[0] - a[0])}rad`); } });
+  if (ok) good = copy(q); $('#done').disabled = !ok; result(sharp);
+  $('#hint').textContent = !ok ? 'These corners do not make a page. Drag them back to the paper, or press Find the page.' : mode === 'done' ? 'The page is straight.' : mode === 'none' ? 'No page found in this photo. Drag the corners to the edges of the paper.' : mode === 'whole' ? 'The whole photo is kept.' : 'Drag the corners to the corners of the paper.';
+}
+function result(sharp) {
+  const side = turn % 2, W = sharp ? 744 : 372, H = sharp ? 1052 : 526, flat = sheet(W, H), out = $('#out'); show(flat, straighten(photo, good || WHOLE, W, H)); out.width = side ? H : W; out.height = side ? W : H;
+  out.style.aspectRatio = `${out.width} / ${out.height}`; out.style.width = side ? 'min(100%, 600px)' : 'min(100%, 424px)'; const g = out.getContext('2d'); g.translate(out.width / 2, out.height / 2); g.rotate(turn * Math.PI / 2); g.drawImage(flat, -W / 2, -H / 2);
+}
+const lens = (i, on) => magnify(box, $('#photo'), ...(i < 4 ? q[i] : mid(i - 4)), [[...q, q[0]]], on);
+[...NAMES, ...SIDES].forEach((name, i) => {
+  const h = document.createElement('button'); h.type = 'button'; h.className = `h${i > 3 ? ' h--side' : ''}`; h.setAttribute('aria-label', name); h.setAttribute('aria-describedby', 'keys'); box.append(h); handles.push(h);
+  draggable(h, box, 1000, { at: () => i < 4 ? [...q[i]] : mid(i - 4), start: () => { hist.keep(); mode = 'mine'; h.classList.add('is-live'); live = i; },
+    move(x, y, e) {
+      let on = false;
+      if (i < 4) { x = clamp(x, 0, 1000); y = clamp(y, 0, 1240); const p = PAPER[i]; if (!e.altKey && Math.hypot(p[0] - x, p[1] - y) < 13) { [x, y] = p; on = true; } q[i] = [x, y]; }
+      else { const c = mid(i - 4), k = i - 4; let dx = x - c[0], dy = y - c[1]; [k, (k + 1) % 4].forEach((n) => { dx = clamp(dx, -q[n][0], 1000 - q[n][0]); dy = clamp(dy, -q[n][1], 1240 - q[n][1]); }); [k, (k + 1) % 4].forEach((n) => { q[n] = [q[n][0] + dx, q[n][1] + dy]; }); }
+      draw(false); lens(i, on);
+    },
+    end: () => { h.classList.remove('is-live'); live = null; hideLoupe(box); draw(true); } });
+});
+box.insertAdjacentHTML('beforeend', '<span class="ui-sr" id="keys">Arrow keys move it, with Shift in larger steps.</span>');
+$('#find').onclick = () => { hist.keep(); q = copy(PAPER); mode = 'mine'; draw(true); ui.say('Page found'); };
+$('#whole').onclick = () => { hist.keep(); q = copy(WHOLE); mode = 'whole'; draw(true); };
+$('#turn').onclick = () => { if (mode !== 'done') hist.keep(); turn = (turn + 1) % 4; draw(true); ui.say('Turned a quarter to the right'); };
+let was = 'mine';
+function finish(on) { if (on) was = mode; mode = on ? 'done' : was; $('#ed').classList.toggle('is-done', on); $('#title').textContent = on ? 'Invoice, page 1' : 'Adjust the page'; const b = $('#done'); b.textContent = on ? 'Adjust again' : 'Done'; b.classList.toggle('ui-btn--primary', !on); draw(true); }
+$('#done').onclick = () => finish(mode !== 'done');
+const state = ui.state || 'default';
+if (state === 'not-found') { q = copy(WHOLE); mode = 'none'; }
+if (state === 'crossed') { good = copy(PAPER); q = copy(PAPER); q[1] = [170, 700]; }
+draw(true);
+if (state === 'dragging') requestAnimationFrame(() => { q[2] = [846, 1076]; draw(true); handles[2].classList.add('is-live'); lens(2, false); });
+if (state === 'done') { q = copy(PAPER); finish(true); }
+</script>
+</body>
+</html>

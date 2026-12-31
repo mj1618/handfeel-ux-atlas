@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auction lots list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.sub { color: var(--text-muted); }
+.is-good { color: var(--good); } .is-bad { color: var(--bad); }
+.art { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: var(--r-md); background: var(--surface-2); }
+.a-w { fill: color-mix(in oklab, var(--accent-2) 48%, var(--surface-2)); } .a-d { fill: color-mix(in oklab, var(--accent-2) 50%, var(--text)); } .a-k { fill: var(--text); }
+.a-f { fill: color-mix(in oklab, var(--accent) 55%, var(--surface-2)); } .a-g { fill: color-mix(in oklab, var(--accent) 80%, var(--text)); } .a-l { fill: var(--surface); }
+.a-s { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; } .a-t { fill: none; stroke: color-mix(in oklab, var(--accent-2) 50%, var(--text)); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.a-o { fill: color-mix(in oklab, var(--text) 9%, transparent); }
+.bar { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.bar .ui-control { flex: 1 1 200px; max-width: 320px; } .bar .end { margin-left: auto; }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-8) var(--sp-5); }
+.lot { position: relative; display: grid; gap: var(--sp-3); align-content: start; min-width: 0; }
+.open { display: grid; gap: var(--sp-3); align-content: start; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); min-width: 0; }
+.open:hover h2 { text-decoration: underline; }
+.lot h2 { font-size: var(--fs-14); line-height: var(--lh-14); font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.no { color: var(--text-muted); font-weight: 400; }
+.fig { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); } .fig b { font-size: var(--fs-16); }
+.txt { display: grid; gap: 2px; min-width: 0; }
+.mark { position: absolute; top: 6px; right: 6px; background: var(--surface); }
+.mark[aria-pressed="true"] { color: var(--accent); } .mark[aria-pressed="true"] svg { fill: currentColor; }
+.soon { color: var(--bad); font-weight: 600; }
+.big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.dgrid { display: grid; gap: var(--sp-5); }
+.quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
+@media (max-width: 1000px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 0; } .lot { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0; }
+  .open { grid-template-columns: 108px minmax(0, 1fr); } .txt { padding-right: 40px; } .mark { top: 8px; right: -8px; border: 0; } .mark, .mark[aria-pressed="true"] { background: none; } .bar .ui-control { max-width: none; flex-basis: 100%; } .bar .end { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-stack ui-stack--sm"><h1>Design and furniture</h1><p class="sub" id="lead"></p></header>
+  <div class="bar">
+    <div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Name or lot number" aria-label="Find a lot"></div>
+    <span class="ui-select"><select id="type" aria-label="Kind"><option value="">All kinds</option><option>Storage</option><option>Seating</option><option>Tables</option><option>Lighting</option><option>Rugs and objects</option></select></span>
+    <button class="ui-btn ui-btn--toggle" id="mine" data-ui-press aria-pressed="false"><i data-ui-icon="heart"></i><span id="minen"></span></button>
+    <span class="ui-segment end" role="group" aria-label="Order" id="sort"><button aria-pressed="true" data-value="n">Lot number</button><button aria-pressed="false" data-value="t">Ending soon</button></span>
+  </div>
+  <ul class="grid" id="grid"></ul>
+  <div class="ui-empty" id="none" hidden><h3 id="noneh"></h3><p id="nonep"></p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all lots</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="lot" aria-labelledby="dt">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="dgrid">
+    <div id="dpic"></div>
+    <div><p class="sub" id="dlab"></p><p class="big ui-num" id="dbid"></p><p id="dstate"></p></div>
+    <form class="dgrid" id="form" novalidate>
+      <div class="ui-field"><label class="ui-label" for="max">The most you would pay</label>
+        <div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="max" inputmode="numeric" aria-describedby="maxh"></div>
+        <p class="ui-help" id="maxh"></p></div>
+      <div class="quick" id="quick" role="group" aria-label="Quick amounts"></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="send">Place bid</button>
+    </form></div></div>
+</dialog>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const usd = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+const step = (p) => (p < 200 ? 10 : p < 500 ? 20 : p < 1000 ? 50 : p < 3000 ? 100 : 200);
+const next = (p) => p + step(p), FEE = 1.2;
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.max(0, s % 60)).padStart(2, '0')}`;
+const ART = {
+  sideboard: '<path class="a-t" d="M34 80l-4 20M126 80l4 20"/><rect class="a-w" x="18" y="46" width="124" height="36" rx="2"/><path class="a-d" d="M18 46h124v4H18z"/><path class="a-s" d="M59 52v28M101 52v28M52 66h1M66 66h1M108 66h1"/><path class="a-f" d="M34 46c-3-10 2-12 2-20h6c0 8 5 10 2 20z"/>',
+  lamp: '<path class="a-s" d="M80 100V38"/><path class="a-w" d="M62 40l8-22h20l8 22z"/><path class="a-d" d="M64 98h32v4H64z"/>',
+  lounge: '<path class="a-t" d="M70 74l-8 26M70 74l22 26M66 74h12"/><path class="a-d" d="M30 26c4-3 9-2 11 2l16 34 38 4c5 1 6 9 0 9H54c-4 0-7-2-9-6L28 34c-2-3-1-6 2-8z"/><path class="a-k" d="M38 28c3-2 6 0 7 3l15 26 34 5c4 1 4 5 0 5H58c-3 0-5-2-7-5L37 35c-2-3-1-6 1-7z"/><path class="a-t" d="M118 82v18M108 100h20"/><rect class="a-k" x="102" y="72" width="34" height="9" rx="4"/>',
+  chairs: '<path class="a-t" d="M36 24v76M36 66h34v34M96 24v76M96 66h34v34"/><path class="a-w" d="M34 24h7l3 22h-9zM94 24h7l3 22h-9z"/><rect class="a-f" x="35" y="60" width="38" height="7" rx="3"/><rect class="a-f" x="95" y="60" width="38" height="7" rx="3"/>',
+  table: '<ellipse class="a-l" cx="80" cy="50" rx="56" ry="9"/><path class="a-s" d="M24 50c0 5 25 9 56 9s56-4 56-9-25-9-56-9-56 4-56 9z"/><path class="a-l" d="M74 59h12c0 22 4 32 22 39H52c18-7 22-17 22-39z"/><path class="a-s" d="M74 59c0 22-4 32-22 39h56c-18-7-22-17-22-39"/>',
+  pendant: '<path class="a-s" d="M80 0v34"/><path class="a-f" d="M44 78c0-26 16-42 36-42s36 16 36 42z"/><path class="a-g" d="M72 30h16v8H72z"/><ellipse class="a-l" cx="80" cy="78" rx="36" ry="5"/>',
+  desk: '<path class="a-t" d="M32 58l-6 42M128 58l6 42"/><rect class="a-w" x="18" y="40" width="124" height="18" rx="2"/><path class="a-d" d="M18 40h124v4H18z"/><path class="a-s" d="M80 45v12M48 51h6M106 51h6"/><rect class="a-g" x="96" y="26" width="26" height="14" rx="1"/>',
+  rug: '<path class="a-f" d="M38 30h84l22 66H16z"/><path class="a-l" d="M52 42h56l12 42H40z"/><path class="a-g" d="M80 46l14 17-14 17-14-17z"/><path class="a-s" d="M18 98v4M30 98v4M42 98v4M54 98v4M66 98v4M80 98v4M94 98v4M106 98v4M118 98v4M130 98v4M142 98v4"/>',
+  clock: '<circle class="a-d" cx="80" cy="58" r="40"/><circle class="a-l" cx="80" cy="58" r="33"/><path class="a-s" d="M80 58V36M80 58l16 10M80 28v3M80 85v3M50 58h3M107 58h3"/>',
+  vase: '<path class="a-g" d="M72 20h16c0 14 20 24 20 50 0 18-10 30-28 30S52 88 52 70c0-26 20-36 20-50z"/><path class="a-l" d="M53 62c16 6 38 6 54 0l1 8c-16 7-40 7-56 0z"/><path class="a-k" d="M70 18h20v4H70z"/>',
+  bookcase: '<rect class="a-d" x="40" y="12" width="80" height="90"/><path class="a-w" d="M45 17h70v22H45zM45 44h70v24H45zM45 73h70v24H45z"/><path class="a-g" d="M50 20h5v19h-5zM64 22h6v17h-6zM52 50h6v18h-6zM92 80h14v17H92z"/><path class="a-l" d="M57 18h5v21h-5zM60 48h5v20h-5zM84 50h20v18H84z"/><path class="a-k" d="M72 24h4v15h-4zM50 78h6v19h-6z"/>',
+  sofa: '<path class="a-t" d="M32 88l-3 12M128 88l3 12"/><rect class="a-g" x="22" y="38" width="116" height="40" rx="8"/><rect class="a-f" x="30" y="62" width="50" height="16" rx="4"/><rect class="a-f" x="80" y="62" width="50" height="16" rx="4"/><path class="a-g" d="M14 54c0-6 14-6 14 0v24h104V54c0-6 14-6 14 0v34H14z"/>',
+};
+const pic = (k, label) => `<svg class="art" viewBox="0 0 160 120" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><ellipse class="a-o" cx="80" cy="103" rx="66" ry="4"/>${ART[k]}</svg>`;
+const LOTS = [
+  { n: 1, k: 'sideboard', name: 'Teak sideboard, Denmark, 1962', type: 'Storage', lo: 1200, hi: 1800, bid: 1100, bids: 9 },
+  { n: 2, k: 'lamp', name: 'Brass floor lamp', type: 'Lighting', lo: 180, hi: 260, bid: 200, bids: 6 },
+  { n: 3, k: 'lounge', name: 'Leather lounge chair and footstool', type: 'Seating', lo: 2400, hi: 3200, bid: 2600, bids: 14 },
+  { n: 4, k: 'chairs', name: 'Six oak dining chairs', type: 'Seating', lo: 600, hi: 900, bid: 550, bids: 5 },
+  { n: 5, k: 'table', name: 'Round pedestal table, white, 120 cm', type: 'Tables', lo: 500, hi: 700, bid: 460, bids: 4 },
+  { n: 6, k: 'pendant', name: 'Blue glass pendant lamp', type: 'Lighting', lo: 150, hi: 220, bid: 130, bids: 3 },
+  { n: 7, k: 'desk', name: 'Writing desk with two drawers', type: 'Tables', lo: 800, hi: 1100, bid: 850, bids: 8 },
+  { n: 8, k: 'rug', name: 'Wool rug, 200 by 300 cm', type: 'Rugs and objects', lo: 400, hi: 600, bid: 0, bids: 0 },
+  { n: 9, k: 'clock', name: 'Station wall clock, working', type: 'Rugs and objects', lo: 120, hi: 180, bid: 170, bids: 11 },
+  { n: 10, k: 'vase', name: 'Tall stoneware vase, signed under the foot by a maker nobody could name', type: 'Rugs and objects', lo: 90, hi: 140, bid: 80, bids: 2 },
+  { n: 11, k: 'bookcase', name: 'Bookcase with adjustable shelves', type: 'Storage', lo: 700, hi: 950, bid: 650, bids: 7 },
+  { n: 12, k: 'sofa', name: 'Two-seat sofa, new cover', type: 'Seating', lo: 1000, hi: 1400, bid: 900, bids: 6 },
+];
+const est = (l) => `${usd(l.lo)} to ${usd(l.hi).slice(1)}`;
+let lots, order = 'n', cur;
+const reset = () => { lots = LOTS.map((l) => ({ ...l, left: 5400 + l.n * 60, mark: [3, 7].includes(l.n), max: 0, lead: false })); };
+const closed = () => ui.state === 'closed';
+const left = (s) => (s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min` : s >= 600 ? `${Math.floor(s / 60)} min` : clock(s));
+const state = (l) => (!l.max ? '' : l.lead ? `<span class="is-good">${closed() ? 'You won' : 'You lead'}</span>` : `<span class="is-bad">${closed() ? 'Lost' : 'Outbid'}</span>`);
+const time = (l) => (closed() ? '' : `<span class="ui-num ${l.left < 600 ? 'soon' : 'sub'}" data-t="${l.n}">${left(l.left)}</span>`);
+function draw() {
+  const q = el('q').value.trim(), type = el('type').value, mine = el('mine').getAttribute('aria-pressed') === 'true';
+  const list = lots.filter((l) => (!q || (/^\d+$/.test(q) ? String(l.n) === q : ui.matches(l.name, q))) && (!type || l.type === type) && (!mine || l.mark || l.max)).sort((a, b) => (order === 't' ? a.left - b.left : a.n - b.n));
+  el('grid').innerHTML = list.map((l) => `<li class="lot"><button class="open" data-n="${l.n}">${pic(l.k)}<span class="txt"><h2><span class="no">${l.n}</span>&ensp;${ui.escape(l.name)}</h2><span class="sub ui-small">Estimate ${est(l)}</span><span class="fig"><span>${l.bids ? `<b class="ui-num">${usd(l.bid)}</b>` : closed() ? 'Not sold' : `From <b class="ui-num">${usd(l.lo * .7)}</b>`} ${state(l)}</span>${time(l)}</span></span></button><button class="ui-btn ui-btn--icon mark" data-mark="${l.n}" aria-pressed="${l.mark}" aria-label="Save lot ${l.n}">${ui.icon('heart')}</button></li>`).join('');
+  el('grid').hidden = !list.length; el('none').hidden = !!list.length;
+  el('noneh').textContent = mine && !q ? 'No saved lots yet' : `No lot matches ${q ? `“${q}”` : 'these filters'}`;
+  el('nonep').textContent = mine && !q ? 'Press the heart on a lot to find it here on the day.' : 'Try one word, such as chair, or a lot number.';
+  count();
+}
+const count = () => { el('minen').textContent = `My lots (${lots.filter((l) => l.mark || l.max).length})`; };
+function show(n, keep) {
+  cur = lots.find((l) => l.n === n); const l = cur, min = l.bids ? next(l.bid) : l.lo * .7;
+  el('dt').textContent = `Lot ${l.n}`; el('dpic').innerHTML = pic(l.k, ui.escape(l.name)) + `<h3 style="margin-top:12px">${ui.escape(l.name)}</h3><p class="sub">Estimate ${est(l)}</p>`;
+  el('dlab').textContent = closed() ? 'Sold for' : l.bids ? `Highest bid, ${l.bids} ${l.bids === 1 ? 'bid' : 'bids'}` : 'No bids yet, starts at'; el('dbid').textContent = closed() && !l.bids ? 'Not sold' : usd(l.bids ? l.bid : min);
+  el('dstate').innerHTML = !l.max ? '' : l.lead ? `<b class="is-good">You lead.</b> We bid for you up to ${usd(l.max)}.` : `<b class="is-bad">Outbid.</b> Somebody offered more than your ${usd(l.max)}.`;
+  el('form').hidden = closed();
+  el('quick').innerHTML = [min, next(min), next(next(min))].map((v) => `<button type="button" class="ui-btn ui-num" data-v="${v}">${usd(v)}</button>`).join('');
+  if (!keep) { el('max').value = ''; help(); }
+}
+const num = () => +el('max').value.replace(/[^\d.]/g, '') || 0, least = () => (cur.lead ? cur.max + step(cur.max) : cur.bids ? next(cur.bid) : cur.lo * .7);
+function help(err) {
+  const v = num(), h = el('maxh'); el('max').toggleAttribute('aria-invalid', !!err); if (err) el('max').setAttribute('aria-invalid', 'true');
+  h.className = err ? 'ui-error' : 'ui-help'; h.textContent = err || (v ? `At most ${usd(v * FEE)} with the 20% buyer’s fee. We bid only as much as it takes.` : `${usd(least())} or more. We bid only as much as it takes.`);
+}
+el('max').oninput = () => help();
+el('quick').onclick = (e) => { const b = e.target.closest('[data-v]'); if (!b) return; ui.write(el('max'), b.dataset.v); help(); el('send').focus(); };
+el('form').onsubmit = (e) => { e.preventDefault(); const v = num(), l = cur;
+  if (v < least()) { help(l.lead ? `You already lead with ${usd(l.max)}. Enter more than that.` : `Enter ${usd(least())} or more.`); el('max').focus(); return; }
+  const secret = l.lead ? 0 : l.hi * .9; l.bids++; l.max = v; l.mark = true;
+  if (v > secret) { if (!l.lead) l.bid = Math.max(least(), secret && l.bids > 3 ? Math.min(v, next(l.bid)) : least()); l.lead = true; } else { l.bid = Math.min(v + step(v), secret); l.lead = false; }
+  show(l.n); draw(); ui.say(l.lead ? 'You lead' : 'Outbid'); };
+el('grid').onclick = (e) => { const m = e.target.closest('[data-mark]'), o = e.target.closest('[data-n]');
+  if (m) { const l = lots.find((x) => x.n === +m.dataset.mark); l.mark = !l.mark; m.setAttribute('aria-pressed', l.mark); count(); if (el('mine').getAttribute('aria-pressed') === 'true') { draw(); ui.toast(`Lot ${l.n} removed from My lots`, { action: 'Undo', onAction() { l.mark = true; draw(); } }); } return; }
+  if (o) { show(+o.dataset.n); ui.open('lot', o); } };
+el('q').oninput = draw; el('type').onchange = draw; el('mine').addEventListener('click', () => setTimeout(draw));
+el('sort').addEventListener('ui:change', (e) => { order = e.detail.value; draw(); });
+el('clear').onclick = () => { el('q').value = ''; el('type').value = ''; el('mine').setAttribute('aria-pressed', 'false'); draw(); el('q').focus(); };
+setInterval(() => { if (hf.paused || closed()) return; lots.forEach((l) => { if (l.left > 0) l.left--; }); $$('[data-t]').forEach((t) => { const l = lots.find((x) => x.n === +t.dataset.t), s = left(l.left); if (t.textContent !== s) t.textContent = s; t.className = `ui-num ${l.left < 600 ? 'soon' : 'sub'}`; }); }, 1000);
+document.addEventListener('ui:state', () => { reset(); const s = ui.state, press = (id, on) => el(id).setAttribute('aria-pressed', on); order = 'n';
+  el('q').value = s === 'nothing-found' ? 'piano' : ''; press('mine', s === 'my-lots');
+  const set = (n, o) => Object.assign(lots.find((l) => l.n === n), o);
+  if (s === 'my-lots' || s === 'closed') { set(3, { max: 3000, lead: true, bid: 2700 }); set(7, { max: 900, bid: 950 }); set(9, { mark: true }); }
+  if (s === 'ending-soon') { lots.forEach((l) => { l.left = 40 + ((l.n * 7) % 12) * 130; }); order = 't'; }
+  $$('#sort button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === order));
+  el('lead').textContent = s === 'closed' ? 'Closed on Monday 28 December. Prices are without the buyer’s fee.' : 'Online only. The first lot closes today at 6:00 pm, then one every minute.';
+  draw(); if (s === 'lot-open') { show(7); queueMicrotask(() => ui.open('lot')); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live auction with video and bid button</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: 600; }
+.sub { color: var(--text-muted); }
+.is-good { color: var(--good); } .is-bad { color: var(--bad); }
+.art { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: var(--r-md); background: var(--surface-2); }
+.a-w { fill: color-mix(in oklab, var(--accent-2) 48%, var(--surface-2)); } .a-d { fill: color-mix(in oklab, var(--accent-2) 50%, var(--text)); } .a-k { fill: var(--text); }
+.a-f { fill: color-mix(in oklab, var(--accent) 55%, var(--surface-2)); } .a-g { fill: color-mix(in oklab, var(--accent) 80%, var(--text)); } .a-l { fill: var(--surface); }
+.a-s { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; } .a-t { fill: none; stroke: color-mix(in oklab, var(--accent-2) 50%, var(--text)); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.a-o { fill: color-mix(in oklab, var(--text) 9%, transparent); }
+.room { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--sp-6) var(--sp-8); align-items: start; }
+.video { position: relative; border-radius: var(--r-lg); overflow: hidden; background: var(--strong); }
+.video svg.scene { display: block; width: 100%; height: auto; }
+.v-wall { fill: color-mix(in oklab, var(--accent) 30%, var(--text)); } .v-floor { fill: color-mix(in oklab, var(--accent) 18%, var(--text)); } .v-skin { fill: color-mix(in oklab, var(--accent-2) 45%, var(--surface-2)); }
+.v-arm { transform-origin: 238px 96px; transition: transform .35s var(--ease-out); } .is-warn .v-arm { transform: rotate(-24deg); } .is-sold .v-arm { transform: rotate(20deg); }
+html[data-theme="plain-dark"] .v-wall, html[data-theme="plain-dark"] .v-floor { fill: color-mix(in oklab, var(--accent) 22%, var(--surface)); }
+.live { position: absolute; top: 12px; left: 12px; } .snd { position: absolute; right: 12px; bottom: 12px; }
+.say { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 84px); padding: 6px 12px; border-radius: var(--r-md); background: var(--strong); color: var(--on-strong); font-weight: 600; }
+.panel { display: grid; gap: var(--sp-5); }
+.panel h1 { font-size: var(--fs-20); line-height: var(--lh-20); }
+.price { font-size: 48px; line-height: 1.05; font-weight: 600; letter-spacing: -.02em; }
+.who { min-height: 24px; font-weight: 600; }
+.go { min-height: 64px; font-size: var(--fs-20); }
+.feed { list-style: none; margin: 0; padding: 0; display: grid; } .feed li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 6px 0; border-top: 1px solid var(--line); color: var(--text-muted); } .feed li:first-child { color: var(--text); font-weight: 600; }
+.next { grid-column: 1; min-width: 0; } .strip { list-style: none; margin: var(--sp-3) 0 0; padding: 0 0 4px; display: grid; grid-auto-flow: column; grid-auto-columns: 148px; gap: var(--sp-3); overflow-x: auto; }
+.strip b { display: block; margin-top: 6px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 861px) { .panel { grid-column: 2; grid-row: 1 / span 2; } }
+@media (max-width: 860px) {
+  .room { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); } .ui-page { padding-bottom: 130px; } .video { margin: calc(var(--sp-4) * -1) calc(var(--sp-4) * -1) 0; border-radius: 0; }
+  .panel { gap: var(--sp-3); } .price { font-size: 40px; } .bar { position: fixed; inset: auto 0 0; z-index: 4; padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); } .go { min-height: 56px; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide"><div class="room" id="room">
+  <div class="video" id="video"><svg class="scene" viewBox="0 0 320 180" role="img" aria-label="The auctioneer at the desk, beside a picture of the lot"><path class="v-wall" d="M0 0h320v180H0z"/><path class="v-floor" d="M0 150h320v30H0z"/><rect class="a-l" x="22" y="22" width="164" height="122" rx="3"/><g id="screen" transform="translate(24 24)"></g><g><path class="a-k" d="M208 150c0-40 8-58 30-58s30 18 30 58z"/><path class="a-l" d="M231 92h14l-7 18z"/><circle class="v-skin" cx="238" cy="72" r="15"/><path class="a-d" d="M222 70c0-14 8-20 17-20s16 7 15 20c-6-3-8-7-10-10-6 5-14 6-22 10z"/><g class="v-arm"><path d="M252 100l22 16" stroke="var(--text)" stroke-width="10" stroke-linecap="round"/><circle class="v-skin" cx="276" cy="117" r="5"/><path d="M276 117l12-10" stroke="var(--accent-2)" stroke-width="3" stroke-linecap="round"/><rect class="a-w" x="284" y="97" width="8" height="14" rx="2" transform="rotate(-40 288 104)"/></g></g><path class="a-w" d="M204 128h84l-8 52h-68z"/><path class="a-d" d="M198 122h96v8h-96z"/></svg>
+    <span class="live ui-badge ui-badge--bad">Live</span><p class="say" id="say" aria-live="polite"></p><button class="ui-btn ui-btn--icon snd" id="snd" aria-pressed="false" aria-label="Sound on"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8v4h3l4 3.5v-11L7 8zM14 8l4 4M18 8l-4 4"/></svg></button></div>
+  <section class="panel">
+    <div><h1 id="name"></h1><p class="sub" id="est"></p></div>
+    <div><p class="sub" id="lab"></p><p class="price ui-num" id="price"></p><p class="who" id="who"></p></div>
+    <div class="bar"><button class="ui-btn ui-btn--primary ui-btn--block go ui-num" id="go"></button><p class="ui-small sub" id="note" style="margin-top:8px"></p></div>
+    <ol class="feed" id="feed" aria-label="Bids so far"></ol>
+  </section>
+  <section class="next"><h2 class="ui-heading">Coming up</h2><ul class="strip" id="strip" tabindex="0" aria-label="Next lots"></ul></section>
+</div></main>
+<script>
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const usd = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+const step = (p) => (p < 200 ? 10 : p < 500 ? 20 : p < 1000 ? 50 : p < 3000 ? 100 : 200);
+const next = (p) => p + step(p), FEE = 1.2;
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.max(0, s % 60)).padStart(2, '0')}`;
+const ART = {
+  sideboard: '<path class="a-t" d="M34 80l-4 20M126 80l4 20"/><rect class="a-w" x="18" y="46" width="124" height="36" rx="2"/><path class="a-d" d="M18 46h124v4H18z"/><path class="a-s" d="M59 52v28M101 52v28M52 66h1M66 66h1M108 66h1"/><path class="a-f" d="M34 46c-3-10 2-12 2-20h6c0 8 5 10 2 20z"/>',
+  lamp: '<path class="a-s" d="M80 100V38"/><path class="a-w" d="M62 40l8-22h20l8 22z"/><path class="a-d" d="M64 98h32v4H64z"/>',
+  lounge: '<path class="a-t" d="M70 74l-8 26M70 74l22 26M66 74h12"/><path class="a-d" d="M30 26c4-3 9-2 11 2l16 34 38 4c5 1 6 9 0 9H54c-4 0-7-2-9-6L28 34c-2-3-1-6 2-8z"/><path class="a-k" d="M38 28c3-2 6 0 7 3l15 26 34 5c4 1 4 5 0 5H58c-3 0-5-2-7-5L37 35c-2-3-1-6 1-7z"/><path class="a-t" d="M118 82v18M108 100h20"/><rect class="a-k" x="102" y="72" width="34" height="9" rx="4"/>',
+  chairs: '<path class="a-t" d="M36 24v76M36 66h34v34M96 24v76M96 66h34v34"/><path class="a-w" d="M34 24h7l3 22h-9zM94 24h7l3 22h-9z"/><rect class="a-f" x="35" y="60" width="38" height="7" rx="3"/><rect class="a-f" x="95" y="60" width="38" height="7" rx="3"/>',
+  table: '<ellipse class="a-l" cx="80" cy="50" rx="56" ry="9"/><path class="a-s" d="M24 50c0 5 25 9 56 9s56-4 56-9-25-9-56-9-56 4-56 9z"/><path class="a-l" d="M74 59h12c0 22 4 32 22 39H52c18-7 22-17 22-39z"/><path class="a-s" d="M74 59c0 22-4 32-22 39h56c-18-7-22-17-22-39"/>',
+  pendant: '<path class="a-s" d="M80 0v34"/><path class="a-f" d="M44 78c0-26 16-42 36-42s36 16 36 42z"/><path class="a-g" d="M72 30h16v8H72z"/><ellipse class="a-l" cx="80" cy="78" rx="36" ry="5"/>',
+  desk: '<path class="a-t" d="M32 58l-6 42M128 58l6 42"/><rect class="a-w" x="18" y="40" width="124" height="18" rx="2"/><path class="a-d" d="M18 40h124v4H18z"/><path class="a-s" d="M80 45v12M48 51h6M106 51h6"/><rect class="a-g" x="96" y="26" width="26" height="14" rx="1"/>',
+  rug: '<path class="a-f" d="M38 30h84l22 66H16z"/><path class="a-l" d="M52 42h56l12 42H40z"/><path class="a-g" d="M80 46l14 17-14 17-14-17z"/><path class="a-s" d="M18 98v4M30 98v4M42 98v4M54 98v4M66 98v4M80 98v4M94 98v4M106 98v4M118 98v4M130 98v4M142 98v4"/>',
+  clock: '<circle class="a-d" cx="80" cy="58" r="40"/><circle class="a-l" cx="80" cy="58" r="33"/><path class="a-s" d="M80 58V36M80 58l16 10M80 28v3M80 85v3M50 58h3M107 58h3"/>',
+  vase: '<path class="a-g" d="M72 20h16c0 14 20 24 20 50 0 18-10 30-28 30S52 88 52 70c0-26 20-36 20-50z"/><path class="a-l" d="M53 62c16 6 38 6 54 0l1 8c-16 7-40 7-56 0z"/><path class="a-k" d="M70 18h20v4H70z"/>',
+  bookcase: '<rect class="a-d" x="40" y="12" width="80" height="90"/><path class="a-w" d="M45 17h70v22H45zM45 44h70v24H45zM45 73h70v24H45z"/><path class="a-g" d="M50 20h5v19h-5zM64 22h6v17h-6zM52 50h6v18h-6zM92 80h14v17H92z"/><path class="a-l" d="M57 18h5v21h-5zM60 48h5v20h-5zM84 50h20v18H84z"/><path class="a-k" d="M72 24h4v15h-4zM50 78h6v19h-6z"/>',
+  sofa: '<path class="a-t" d="M32 88l-3 12M128 88l3 12"/><rect class="a-g" x="22" y="38" width="116" height="40" rx="8"/><rect class="a-f" x="30" y="62" width="50" height="16" rx="4"/><rect class="a-f" x="80" y="62" width="50" height="16" rx="4"/><path class="a-g" d="M14 54c0-6 14-6 14 0v24h104V54c0-6 14-6 14 0v34H14z"/>',
+};
+const pic = (k, label) => `<svg class="art" viewBox="0 0 160 120" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'}><ellipse class="a-o" cx="80" cy="103" rx="66" ry="4"/>${ART[k]}</svg>`;
+const LOTS = [
+  { n: 1, k: 'sideboard', name: 'Teak sideboard, Denmark, 1962', type: 'Storage', lo: 1200, hi: 1800, bid: 1100, bids: 9 },
+  { n: 2, k: 'lamp', name: 'Brass floor lamp', type: 'Lighting', lo: 180, hi: 260, bid: 200, bids: 6 },
+  { n: 3, k: 'lounge', name: 'Leather lounge chair and footstool', type: 'Seating', lo: 2400, hi: 3200, bid: 2600, bids: 14 },
+  { n: 4, k: 'chairs', name: 'Six oak dining chairs', type: 'Seating', lo: 600, hi: 900, bid: 550, bids: 5 },
+  { n: 5, k: 'table', name: 'Round pedestal table, white, 120 cm', type: 'Tables', lo: 500, hi: 700, bid: 460, bids: 4 },
+  { n: 6, k: 'pendant', name: 'Blue glass pendant lamp', type: 'Lighting', lo: 150, hi: 220, bid: 130, bids: 3 },
+  { n: 7, k: 'desk', name: 'Writing desk with two drawers', type: 'Tables', lo: 800, hi: 1100, bid: 850, bids: 8 },
+  { n: 8, k: 'rug', name: 'Wool rug, 200 by 300 cm', type: 'Rugs and objects', lo: 400, hi: 600, bid: 0, bids: 0 },
+  { n: 9, k: 'clock', name: 'Station wall clock, working', type: 'Rugs and objects', lo: 120, hi: 180, bid: 170, bids: 11 },
+  { n: 10, k: 'vase', name: 'Tall stoneware vase, signed under the foot by a maker nobody could name', type: 'Rugs and objects', lo: 90, hi: 140, bid: 80, bids: 2 },
+  { n: 11, k: 'bookcase', name: 'Bookcase with adjustable shelves', type: 'Storage', lo: 700, hi: 950, bid: 650, bids: 7 },
+  { n: 12, k: 'sofa', name: 'Two-seat sofa, new cover', type: 'Seating', lo: 1000, hi: 1400, bid: 900, bids: 6 },
+];
+const est = (l) => `${usd(l.lo)} to ${usd(l.hi).slice(1)}`;
+let i, price, lead, t, phase, feed, cap, changed = 0, off, won;
+const L = () => LOTS[i], RIVALS = ['Room', 'Online 318', 'Phone', 'Online 552'];
+const from = (w) => (w === 'Room' ? 'the room' : w === 'Phone' ? 'a phone bidder' : `online bidder ${w.slice(7)}`);
+let rv = 0;
+const bid = (who, p) => { price = p; lead = who; t = 0; phase = 'open'; changed = Date.now(); feed.unshift([who, p]); draw(); };
+function open(n) { i = n % LOTS.length; feed = []; price = Math.round(L().lo * .8 / 10) * 10; cap = L().hi * 1.05; lead = 'Room'; t = 0; phase = 'open'; feed = [['Room', price]]; draw(); }
+function draw() {
+  const l = L(), me = lead === 'You', n = next(price), v = el('video');
+  v.className = `video ${phase === 'warn' ? 'is-warn' : phase === 'sold' ? 'is-sold' : ''}`; if (v.dataset.k !== l.k) { v.dataset.k = l.k; el('screen').innerHTML = ART[l.k]; }
+  el('name').textContent = `Lot ${l.n}. ${l.name}`; el('est').textContent = `Estimate ${est(l)}`; el('lab').textContent = phase === 'sold' ? 'Sold for' : 'Highest bid'; el('price').textContent = usd(price);
+  const had = feed.some((f) => f[0] === 'You'); el('who').textContent = phase === 'sold' ? (me ? 'Sold to you' : `Sold to ${from(lead)}`) : me ? 'You are the highest bidder' : had ? `Outbid by ${from(lead)}` : `With ${from(lead)}`; el('who').className = `who ${me ? 'is-good' : had && phase !== 'sold' ? 'is-bad' : ''}`;
+  const s = off ? 'The sound is gone too. We are trying again.' : phase === 'sold' ? 'Sold' : phase === 'warn' ? 'Fair warning, last chance' : me ? `${usd(price)} with you online` : `${usd(price)}, any more?`; if (el('say').textContent !== s) el('say').textContent = s;
+  const g = el('go'), dis = off || me || phase === 'sold'; const txt = off ? 'Connecting again' : phase === 'sold' ? `Lot ${LOTS[(i + 1) % LOTS.length].n} is next` : me ? 'You lead' : `Bid ${usd(n)}`;
+  if (g.textContent !== txt) g.textContent = txt; g.className = `ui-btn ui-btn--block go ui-num ${dis ? 'ui-btn--soft' : 'ui-btn--primary'}`; dis ? g.setAttribute('aria-disabled', 'true') : g.removeAttribute('aria-disabled');
+  el('note').textContent = off ? 'Your last bid still counts. Call 03 5550 0142 to bid by phone.' : phase === 'sold' ? (me ? `You pay ${usd(price * FEE)} with the 20% fee. The invoice comes tonight.` : 'It starts by itself in a few seconds.') : me ? `If it stays, you pay ${usd(price * FEE)} with the 20% fee` : `You pay ${usd(n * FEE)} with the 20% fee. One press is a binding bid.`;
+  el('feed').innerHTML = feed.slice(0, 5).map((f) => `<li><span>${f[0]}</span><span class="ui-num">${usd(f[1])}</span></li>`).join('');
+  const key = String(i); if (el('strip').dataset.i !== key) { el('strip').dataset.i = key; el('strip').innerHTML = Array.from({ length: 6 }, (_, k) => LOTS[(i + 1 + k) % LOTS.length]).map((x) => `<li>${pic(x.k)}<b>${x.n}&ensp;${ui.escape(x.name)}</b><span class="sub ui-small">${est(x)}</span></li>`).join(''); }
+}
+el('go').onclick = () => { if (el('go').getAttribute('aria-disabled')) return; if (Date.now() - changed < 500) { el('note').textContent = `The price has just gone up. Press again to bid ${usd(next(price))}.`; return; } bid('You', next(price)); ui.say('You are the highest bidder'); };
+el('snd').onclick = () => { const on = el('snd').getAttribute('aria-pressed') !== 'true'; el('snd').setAttribute('aria-pressed', on); el('snd').querySelector('path').setAttribute('d', on ? 'M4 8v4h3l4 3.5v-11L7 8zM14 7.5c1.500 1.500 1.500 3.500 0 5M16.500 5.500c2.500 2.500 2.500 6.500 0 9' : 'M4 8v4h3l4 3.5v-11L7 8zM14 8l4 4M18 8l-4 4'); };
+setInterval(() => { if (hf.paused || off) return; t++;
+  if (phase === 'sold') { if (t >= 7) open(i + 1); return; }
+  const wants = next(price) <= (lead === 'You' ? cap : L().hi * .72);
+  if (phase === 'open' && wants && t >= 5) return bid(RIVALS[rv++ % 4] === lead ? RIVALS[rv++ % 4] : RIVALS[(rv - 1) % 4], next(price));
+  if (phase === 'open' && t >= 9) { phase = 'warn'; t = 0; return draw(); }
+  if (phase === 'warn' && t >= 6) { phase = 'sold'; t = 0; draw(); ui.say(lead === 'You' ? 'Sold to you' : 'Sold'); } }, 1000);
+document.addEventListener('ui:state', () => { const s = ui.state; off = false; open(2); price = 2200; feed = [['Room', 2200], ['Online 318', 2100], ['Room', 2000]]; const add = (...a) => { a.forEach(([w, p]) => { feed.unshift([w, p]); lead = w; price = p; }); };
+  if (s === 'leading') add(['You', 2300]); if (s === 'outbid') add(['You', 2300], ['Phone', 2400]); if (s === 'fair-warning') { add(['You', 2300], ['Phone', 2400]); phase = 'warn'; t = -6; }
+  if (s === 'won') { add(['Phone', 2700], ['You', 2800]); phase = 'sold'; t = -8; } if (s === 'lost') { add(['You', 3200], ['Phone', 3400]); phase = 'sold'; t = -8; } if (s === 'connection-lost') { add(['You', 2300]); off = true; }
+  changed = 0; draw(); });
+</script>
+</body>
+</html>

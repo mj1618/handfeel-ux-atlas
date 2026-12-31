@@ -88,3 +88,4 @@ The card is the screen, without a frame. Show answer and the three ratings are a
 - [Results with targeted practice](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/results-with-targeted-practice.md): The result lists topics, weakest first. One button starts a short round on that topic.
 - [Card-by-card lesson](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/card-by-card-lesson.md) in Lesson pages: One small step fills the screen; press Continue, and answer a question now and then.
 - Alternative to [Fill the gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/fill-the-gaps.md): The answer goes into the sentence: choose it, type it or drag it. Each gap is marked alone.
+- Alternative to [Match the pairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises/match-the-pairs.md) in Practice exercises: Two columns. Press a word, then what belongs to it, and a line joins them at once.

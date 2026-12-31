@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooms per cleaner: share out the day's rooms</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2, h3, dl, dd, ul, ol { margin: 0; } [hidden] { display: none !important; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 24px 100px; } .top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 20px; } .top h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin-right: auto; }
+.cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: stretch; } .col { min-width: 0; padding: 12px; border-radius: var(--r-lg); background: var(--surface-2); border: 1px solid transparent; min-height: 480px; } .col.none { background: var(--surface); border: 1px dashed var(--line-field); } .col.over { border: 1px solid var(--accent); background: var(--wash-accent); }
+.hd { display: grid; gap: 6px; margin-bottom: 12px; min-height: 68px; align-content: start; } .hd h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); display: flex; align-items: center; gap: 8px; } .hd p { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .hd .much { color: var(--bad); font-weight: var(--fw-medium); }
+.cards { display: grid; gap: 6px; } .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; width: 100%; padding: 9px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: grab; touch-action: manipulation; user-select: none; -webkit-user-select: none; } .card:hover { border-color: var(--text-muted); } .card b { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); } .card span { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .card small { grid-column: 1 / -1; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .card .ar { color: var(--text); font-weight: var(--fw-medium); } .card[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .card.drag { opacity: .4; }
+.fin { margin-top: 8px; font-size: var(--fs-13); color: var(--text-muted); }
+.bar { position: fixed; z-index: 6; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 32px); padding: 10px 12px 10px 18px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); }
+@media (max-width: 1000px) { .cols { grid-template-columns: minmax(0, 1fr); } .col { min-height: 0; } .hd { min-height: 0; } .cards { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } } @media (max-width: 640px) { .wrap { padding: 20px 16px 200px; } .top h1 { width: 100%; } .top .ui-btn { flex: 1 1 0; } .bar { left: 0; right: 0; bottom: 0; transform: none; width: auto; max-width: none; border-radius: 16px 16px 0 0; padding: 14px 16px 16px; } .bar p { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="top"><h1 id="h" aria-live="polite"></h1><button class="ui-btn" id="ill" data-ui-menu="away">Somebody is away</button><button class="ui-btn ui-btn--primary" id="auto">Share out evenly</button></div><div class="cols" id="cols"></div></main>
+<div class="ui-menu ui-menu--sheet" id="away" popover></div>
+<div class="bar" id="bar" role="group" aria-label="Give the chosen rooms to somebody" hidden><p id="what" aria-live="polite"></p><button class="ui-btn ui-btn--ghost" id="clr">Clear</button><button class="ui-btn ui-btn--primary" data-ui-menu="give">Give to<i data-ui-icon="chevron-down sm"></i></button></div>
+<div class="ui-menu ui-menu--sheet" id="give" popover></div>
+<script>
+const $ = id => document.getElementById(id), many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, ready = f => document.readyState === 'complete' ? f() : addEventListener('load', () => setTimeout(f), { once: true });
+// room, state (D dirty, W being cleaned, C clean, K checked, O out of order), guest (L left today, S stays, E empty), next arrival, cleaner
+const ST = { D: 'Dirty', W: 'Being cleaned', C: 'Clean', K: 'Checked', O: 'Out of order' }, STAFF = { A: 'Amara Diallo', L: 'Linh Pham', J: 'Jonas Weber', S: 'Sofia Costa' };
+const make = () => '101KE--,102KE3-,103DS-A,104CS-A,105DL2A,106KE--,107DS-A,108KE4-,201DL2L,202WS-L,203KE3-,204CL2L,205DS-L,206DL--,207KE--,208OE--,209DL3-,210KE--,301KE5-,302DS-J,303DL2J,304WL3J,305CS-J,306DS--,307KE--,308DL--,309KE3-,310CS-S,401DL2-,402DS--,403KE--,404OE--,405WS-S,406DL4-,407KE--,408CS-S'.split(',').map(t => ({ n: +t.slice(0, 3), st: t[3], g: t[4], a: t[5] === '-' ? 0 : +t[5], w: t[6] === '-' ? '' : t[6] }));
+const GUEST = { L: 'Guest has left', S: 'Guest stays on', E: 'Empty' };
+const DAY = 240, mins = r => r.g === 'L' ? 45 : 20, hm = m => m < 60 ? `${m} min` : `${m / 60 | 0} h${m % 60 ? ` ${m % 60}` : ''}`, first = k => STAFF[k].split(' ')[0];
+let R, sel = new Set(), away = new Set(), drag = null; const todo = () => R.filter(r => 'DW'.includes(r.st)), sum = k => todo().filter(r => r.w === k).reduce((s, r) => s + mins(r), 0), staff = () => Object.keys(STAFF).filter(k => !away.has(k));
+function draw() {
+  const free = todo().filter(r => !r.w).length; $('h').textContent = free ? `${many(free, 'room')} without a cleaner` : 'Every room has a cleaner'; $('auto').hidden = !free;
+  const card = r => `<button class="card" draggable="true" data-n="${r.n}" aria-pressed="${sel.has(r.n)}"><b>${r.n}</b><span>${mins(r)} min</span><small>${r.st === 'W' ? 'Being cleaned' : r.g === 'L' ? 'Full clean' : 'Daily clean'}${r.a ? `, <span class="ar">by ${r.a} pm</span>` : ''}</small></button>`;
+  $('cols').innerHTML = ['', ...staff()].map(k => { const l = todo().filter(r => r.w === k).sort((a, b) => (b.st === 'W') - (a.st === 'W') || (a.a || 9) - (b.a || 9) || a.n - b.n), m = sum(k), d = R.filter(r => r.w === k && k && r.st === 'C').length; return `<section class="col ${k ? '' : 'none'}" data-k="${k}" aria-label="${k ? STAFF[k] : 'Nobody yet'}"${!k && !l.length ? ' hidden' : ''}><div class="hd"><h2>${k ? STAFF[k] : 'Nobody yet'}</h2><p class="${m > DAY && k ? 'much' : ''}">${k ? m > DAY ? `${hm(m - DAY)} too much` : `${hm(m)} of ${hm(DAY)}` : hm(m)}</p>${k ? `<progress class="ui-progress ${m > DAY ? 'ui-progress--bad' : ''}" max="${DAY}" value="${Math.min(m, DAY)}" aria-label="Work for ${first(k)}"></progress>` : ''}</div><div class="cards">${l.map(card).join('')}</div>${d ? `<p class="fin">${many(d, 'room')} done</p>` : ''}</section>`; }).join('');
+  $('cols').style.gridTemplateColumns = innerWidth > 1000 ? `repeat(${staff().length + (free ? 1 : 0)}, minmax(0, 1fr))` : ''; bar();
+}
+function bar() { const l = todo().filter(r => sel.has(r.n)); $('bar').hidden = !l.length; $('what').textContent = `${many(l.length, 'room')}, ${hm(l.reduce((s, r) => s + mins(r), 0))}`; }
+function give(ns, k) { const old = R.map(r => r.w); R.forEach(r => { if (ns.includes(r.n)) r.w = k; }); sel.clear(); draw(); const m = sum(k); ui.toast(k ? `${many(ns.length, 'room')} for ${first(k)}` : `${many(ns.length, 'room')} without a cleaner`, { action: 'Undo', onAction() { R.forEach((r, i) => r.w = old[i]); draw(); } }); }
+function share() { todo().filter(r => !r.w).sort((a, b) => mins(b) - mins(a) || a.n - b.n).forEach(r => { r.w = staff().sort((a, b) => (sum(a) - (R.some(x => x.w === a && (x.n / 100 | 0) === (r.n / 100 | 0)) ? 30 : 0)) - (sum(b) - (R.some(x => x.w === b && (x.n / 100 | 0) === (r.n / 100 | 0)) ? 30 : 0)))[0]; }); }
+$('auto').onclick = () => { const old = R.map(r => r.w); share(); sel.clear(); draw(); ui.toast('Shared out by time, floors kept together', { kind: 'good', action: 'Undo', onAction() { R.forEach((r, i) => r.w = old[i]); draw(); } }); };
+$('cols').onclick = e => { const b = e.target.closest('.card'); if (!b) return; const n = +b.dataset.n; sel.has(n) ? sel.delete(n) : sel.add(n); b.setAttribute('aria-pressed', sel.has(n)); bar(); }; $('clr').onclick = () => { sel.clear(); draw(); };
+$('cols').addEventListener('dragstart', e => { const b = e.target.closest('.card'); if (!b) return; const n = +b.dataset.n; drag = sel.has(n) ? [...sel] : [n]; e.dataTransfer.setData('text/plain', n); e.dataTransfer.effectAllowed = 'move'; b.classList.add('drag'); });
+$('cols').addEventListener('dragover', e => { const c = e.target.closest('.col'); if (!c || !drag) return; e.preventDefault(); document.querySelectorAll('.over').forEach(x => x !== c && x.classList.remove('over')); c.classList.add('over'); });
+$('cols').addEventListener('drop', e => { const c = e.target.closest('.col'); if (c && drag) { e.preventDefault(); give(drag, c.dataset.k); } }); addEventListener('dragend', () => { drag = null; document.querySelectorAll('.over, .drag').forEach(x => x.classList.remove('over', 'drag')); });
+$('give').addEventListener('beforetoggle', e => { if (e.newState !== 'open') return; const m = todo().filter(r => sel.has(r.n)).reduce((s, r) => s + mins(r), 0); $('give').innerHTML = staff().map(k => `<button class="ui-menu__item" data-k="${k}"><span>${STAFF[k]}</span><span class="ui-menu__end">${hm(sum(k) + m)}</span></button>`).join('') + '<div class="ui-menu__sep"></div><button class="ui-menu__item" data-k=""><span>Nobody yet</span></button>'; });
+$('give').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { ui.hide($('give')); give([...sel], b.dataset.k); } };
+const men = () => $('away').innerHTML = Object.keys(STAFF).map(k => `<button class="ui-menu__item" role="menuitemcheckbox" aria-checked="${away.has(k)}" data-k="${k}">${ui.icon('check')}<span>${STAFF[k]}</span></button>`).join('');
+function leave(k) { if (away.has(k)) { away.delete(k); return draw(); } if (staff().length === 1) return ui.toast('Somebody has to clean', { kind: 'warn' }); const old = R.map(r => r.w); let n = 0; R.forEach(r => { if (r.w === k && r.st !== 'C') { r.w = ''; if (r.st === 'W') r.st = 'D'; n++; } }); away.add(k); draw(); return [n, old]; }
+$('away').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; ui.hide($('away')); const x = leave(b.dataset.k); men(); if (x) ui.toast(`${first(b.dataset.k)} is away. ${many(x[0], 'room')} back to nobody`); };
+function show(s) { R = make(); sel.clear(); away.clear(); if (s === 'shared-out') share(); if (s === 'too-much') R.forEach(r => { if (!r.w) r.w = 'A'; }); if (s === 'somebody-is-away') leave('J'); if (s === 'rooms-chosen') [206, 209].forEach(n => sel.add(n)); men(); draw(); }
+addEventListener('resize', draw); document.addEventListener('ui:state', () => show(ui.state)); show(ui.state);
+</script>
+</body>
+</html>

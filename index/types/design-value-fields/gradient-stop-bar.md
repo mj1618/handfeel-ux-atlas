@@ -86,3 +86,4 @@ Drawing on top at 170 px, then the bar over the whole width. Pins have a 36 by 4
 - [Swatch palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/preset-swatches.md) in Colour pickers: A small grid of ready colours. Press one and it is chosen.
 - [Colour field with hex input and picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers/full-picker.md) in Colour pickers: Type or paste a colour code, or press the square and drag to a colour.
 - Alternative to [Curve editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-value-fields/curve-with-points.md): Pull points on a line and watch light, colour or speed change with it.
+- Alternative to [Fill settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/fill-and-stroke-settings/fill-types.md) in Fill and stroke settings: Pick solid, gradient, picture or pattern as a small tile, and see only its settings.

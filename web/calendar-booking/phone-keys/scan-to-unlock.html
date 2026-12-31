@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan the code to unlock a bike</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } .sc { display: grid; grid-template-columns: minmax(0, 1fr) 420px; height: 100dvh; background: var(--surface); } .sc :is(h1, h2, p) { margin: 0; } .sc [hidden] { display: none !important; }
+  .cam { --ink: light-dark(var(--text), var(--bg)); --pap: light-dark(var(--surface), var(--text)); position: relative; overflow: hidden; background: color-mix(in oklab, var(--ink) 62%, var(--pap)); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; } .cam:active { cursor: grabbing; } .cam:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .scene { position: absolute; left: 50%; top: 50%; width: 1500px; height: 1100px; margin: -550px 0 0 -750px; pointer-events: none; } .scene .dk { fill: color-mix(in oklab, var(--ink) 92%, var(--pap)); } .scene .md { fill: color-mix(in oklab, var(--ink) 48%, var(--pap)); } .scene .lt { fill: color-mix(in oklab, var(--ink) 34%, var(--pap)); } .scene .pl { fill: var(--pap); } .scene text { font: 600 34px var(--font-ui); fill: var(--ink); text-anchor: middle; letter-spacing: .08em; } .scene svg { color: var(--ink); }
+  .cam.is-light { background: color-mix(in oklab, var(--ink) 36%, var(--pap)); }
+  .frame { position: absolute; left: 50%; top: 50%; width: 260px; height: 260px; margin: -130px 0 0 -130px; pointer-events: none; color: var(--pap); } .frame path { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; } .cam.is-hit .frame { color: color-mix(in oklab, var(--good) 45%, var(--pap)); }
+  .shade { position: absolute; left: 50%; top: 50%; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 24px; box-shadow: 0 0 0 2000px color-mix(in oklab, var(--ink) 58%, transparent); pointer-events: none; }
+  .tip { position: absolute; left: 50%; translate: -50% 0; width: max-content; max-width: calc(100% - 32px); bottom: var(--sp-5); padding: 6px 14px; border-radius: var(--r-md); text-align: center; background: var(--ink); color: var(--pap); font-weight: 500; pointer-events: none; } .torch { position: absolute; right: var(--sp-4); top: var(--sp-4); }
+  .offc { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--sp-3); padding: var(--sp-5); text-align: center; background: var(--surface-2); color: var(--text); cursor: default; }
+  .do { display: grid; align-content: center; padding: var(--sp-8); overflow: auto; min-width: 0; } .do > div { display: grid; gap: var(--sp-5); } .do h1 { font-size: 32px; line-height: 38px; letter-spacing: -.02em; } .do h1:focus { outline: 0; } .do .ui-input--code { text-align: left; }
+  .num { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2); align-items: end; } .btns { display: grid; gap: var(--sp-2); }
+  .big { width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; background: var(--good); color: var(--surface); } .big .ui-icon { width: 44px; height: 44px; } .big.is-wait { background: var(--surface-2); color: var(--text); } .big.is-bad { background: var(--surface); color: var(--bad); box-shadow: inset 0 0 0 3px var(--bad); } .big .ui-spinner { width: 36px; height: 36px; }
+  @media (max-width: 859px) { .sc { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(300px, 1fr) auto; height: auto; min-height: 100dvh; } .do { padding: var(--sp-5) var(--sp-4); } .do h1 { font-size: 24px; line-height: 30px; } .do > div { gap: var(--sp-4); } .shade, .frame { width: 200px; height: 200px; margin: -100px 0 0 -100px; }  .tip { bottom: var(--sp-3); } .big { width: 64px; height: 64px; } .big .ui-icon { width: 32px; height: 32px; } }
+</style>
+</head>
+<body>
+<main class="sc">
+  <section class="cam" id="cam" tabindex="0" role="group" aria-label="Camera. Arrow keys move it until the code is in the frame.">
+    <div class="scene" id="scene"><svg viewBox="0 0 1500 1100" width="1500" height="1100" aria-hidden="true"><path class="md" d="M0 860h1500v240H0z"/><rect class="dk" x="350" y="250" width="800" height="34" rx="17"/><rect class="lt" x="270" y="244" width="170" height="46" rx="23"/><rect class="lt" x="1060" y="244" width="170" height="46" rx="23"/><path class="dk" d="M715 270h70l26 830H689z"/><path class="md" d="M440 300q-10 110 90 130l170 60v22l-180-52q-120-30-104-160zM1060 300q10 110-90 130l-170 60v22l180-52q120-30 104-160z"/><rect class="dk" x="590" y="372" width="320" height="372" rx="30"/><rect class="pl" x="608" y="390" width="284" height="336" rx="16"/><text x="750" y="706">4471</text></svg><div id="qr" style="position:absolute;left:626px;top:402px;width:248px;height:248px"></div></div>
+    <div class="shade"></div><svg class="frame" viewBox="0 0 260 260" aria-hidden="true"><path d="M4 54V28A24 24 0 0 1 28 4h26M206 4h26a24 24 0 0 1 24 24v26M256 206v26a24 24 0 0 1-24 24h-26M54 256H28a24 24 0 0 1-24-24v-26"/></svg>
+    <p class="tip" id="tip">Move until the code is in the frame</p>
+    <button class="ui-btn torch" type="button" id="torch" aria-pressed="false"><i data-ui-icon="bulb"></i>Light</button>
+    <div class="offc" id="off" hidden><b>The camera is not allowed</b><p>Allow it in the phone's settings, or type the number.</p><button class="ui-btn" type="button" id="allow">Allow camera</button></div>
+  </section>
+  <section class="do"><div id="do"></div></section>
+</main>
+<script>
+const esc = ui.escape;
+/* Text to QR code: bytes, error correction level M or H, versions 1 to 9 */
+const qr = (text, high) => { /* high: level H, for a code with a logo on it */
+  const data = [...new TextEncoder().encode(text)], EC = high ? [0, 17, 28, 22, 16, 22, 28, 26, 26, 24] : [0, 10, 16, 26, 18, 24, 16, 18, 22, 22], BL = high ? [0, 1, 1, 2, 4, 4, 4, 5, 6, 8] : [0, 1, 1, 1, 2, 2, 4, 4, 4, 5], ALL = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292];
+  let v = 1; while (v < 10 && data.length + 2 > ALL[v] - EC[v] * BL[v]) v++; if (v > 9) return null;
+  const cap = ALL[v] - EC[v] * BL[v], n = 17 + 4 * v, bits = [], put = (x, len) => { for (let i = len; i--;) bits.push(x >> i & 1); };
+  put(4, 4); put(data.length, 8); data.forEach((b) => put(b, 8)); put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  for (let i = 0; bits.length < cap * 8; i++) put(i % 2 ? 17 : 236, 8);
+  const bytes = Array.from({ length: cap }, (_, i) => parseInt(bits.slice(i * 8, i * 8 + 8).join(''), 2));
+  const mul = (a, b) => { let r = 0; for (; b; b >>= 1) { if (b & 1) r ^= a; a = a << 1 ^ (a > 127 ? 285 : 0); } return r; };
+  let gen = [1], root = 1; for (let i = 0; i < EC[v]; i++) { const next = [...gen, 0]; gen.forEach((g, j) => { next[j + 1] ^= mul(g, root); }); gen = next; root = mul(root, 2); }
+  const parts = [], fix = [], short = Math.floor(cap / BL[v]); let at = 0;
+  for (let b = 0; b < BL[v]; b++) { const len = short + (b >= BL[v] - cap % BL[v] ? 1 : 0), part = bytes.slice(at, at += len), rest = [...part, ...Array(EC[v]).fill(0)]; part.forEach((_, i) => { const f = rest[i]; if (f) gen.forEach((g, j) => { rest[i + j] ^= mul(g, f); }); }); parts.push(part); fix.push(rest.slice(len)); }
+  const out = []; for (const [set, len] of [[parts, short + 1], [fix, EC[v]]]) for (let i = 0; i < len; i++) set.forEach((p) => { if (i < p.length) out.push(p[i]); });
+  const m = Array.from({ length: n }, () => Array(n).fill(null)), set = (x, y, on) => { if (m[y] && x >= 0 && x < n) m[y][x] = on ? 1 : 0; };
+  for (const [a, b] of [[3, 3], [n - 4, 3], [3, n - 4]]) for (let y = -4; y < 5; y++) for (let x = -4; x < 5; x++) { const d = Math.max(Math.abs(x), Math.abs(y)); set(a + x, b + y, d !== 2 && d < 4); }
+  const mid = v < 2 ? [] : v < 7 ? [6, n - 7] : [6, (n - 1) / 2, n - 7];
+  for (const a of mid) for (const b of mid) if (m[b][a] === null) for (let y = -2; y < 3; y++) for (let x = -2; x < 3; x++) set(a + x, b + y, Math.max(Math.abs(x), Math.abs(y)) !== 1);
+  for (let i = 8; i < n - 8; i++) { set(i, 6, i % 2 === 0); set(6, i, i % 2 === 0); }
+  if (v > 6) { let r = v; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >> 11) * 7973; const w = v << 12 | r; for (let i = 0; i < 18; i++) { set(n - 11 + i % 3, Math.floor(i / 3), w >> i & 1); set(Math.floor(i / 3), n - 11 + i % 3, w >> i & 1); } }
+  let r = (high ? 2 : 0) << 3; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >> 9) * 1335; const f = ((high ? 2 : 0) << 13 | r) ^ 21522, bit = (i) => f >> i & 1;
+  for (let i = 0; i < 6; i++) set(8, i, bit(i)); set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+  for (let i = 0; i < 8; i++) set(n - 1 - i, 8, bit(i)); for (let i = 8; i < 15; i++) set(8, n - 15 + i, bit(i)); set(8, n - 8, 1);
+  let k = 0; for (let right = n - 1; right > 0; right -= 2) { if (right === 6) right = 5; for (let s = 0; s < n; s++) for (let j = 0; j < 2; j++) { const x = right - j, y = (right + 1 & 2) ? s : n - 1 - s, up = !(right + 1 & 2); const yy = up ? n - 1 - s : s; if (m[yy][x] === null) { m[yy][x] = (out[k >> 3] >> (7 - (k & 7)) & 1) ^ ((x + yy) % 2 === 0 ? 1 : 0); k++; } } }
+  return m;
+};
+/* four empty squares on every side belong to the code: without them many cameras do not see it */
+const draw = (m, label, logo) => { const n = m.length, s = n + 8, w = Math.round(n * 0.2) | 1, at = (s - w) / 2; let d = ''; m.forEach((r, y) => r.forEach((c, x) => { if (c && !(logo && x + 4 >= at - 1 && x + 4 < at + w + 1 && y + 4 >= at - 1 && y + 4 < at + w + 1)) d += `M${x + 4} ${y + 4}h1v1h-1z`; }));
+  return `<svg viewBox="0 0 ${s} ${s}" shape-rendering="crispEdges" role="img" aria-label="${esc(label)}"><path d="${d}" fill="currentColor"/>${logo ? `<g shape-rendering="auto"><rect x="${at}" y="${at}" width="${w}" height="${w}" rx="1" fill="currentColor"/><path d="M${at + w * 0.3} ${at + w * 0.22}v${w * 0.56}M${at + w * 0.7} ${at + w * 0.22}v${w * 0.56}M${at + w * 0.3} ${at + w * 0.5}h${w * 0.4}" stroke="Canvas" stroke-width="${w * 0.13}" fill="none"/></g>` : ''}</svg>`; };
+
+const $ = (s) => document.querySelector(s), s0 = ui.state, cam = $('#cam'), B = { 4471: { c: 82, km: 38 }, 5120: { c: 56, km: 26 }, 4938: { c: 97, km: 45, used: 1 } };
+let at = [170, -60], phase = 'scan', id = '4471', jam = s0 === 'did-not-open';
+const plate = (n) => { $('#qr').innerHTML = draw(qr(`https://bikes.example/b/${n}`), `Code of bike ${n}`); $('#scene text').textContent = n; }; plate('4471');
+const zoom = () => (innerWidth < 860 ? .72 : 1), move = () => { $('#scene').style.transform = `translate(${at[0] * zoom()}px, ${at[1] * zoom()}px) scale(${zoom()})`; };
+const aim = [0, 24];
+function check() { if (phase === 'scan' && Math.hypot(at[0] - aim[0], at[1] - aim[1]) < 34) hit(); }
+function hit() { at = [...aim]; move(); cam.classList.add('is-hit'); id = '4471'; phase = 'hit'; $('#tip').textContent = 'Bike 4471'; setTimeout(() => go('found'), 350); }
+const btn = (d, t, p) => `<button class="ui-btn ${p ? 'ui-btn--primary' : ''} ui-btn--xl" type="button" data-do="${d}">${t}</button>`;
+const VIEW = {
+  scan: () => `<h1 tabindex="-1">Scan the code on the handlebar</h1><form class="num" id="nf" novalidate><div class="ui-field"><label class="ui-label" for="n">Or type the number below it</label><input class="ui-input ui-input--xl ui-input--code" id="n" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" aria-describedby="n-e"></div><button class="ui-btn ui-btn--xl">Find</button><p class="ui-error" id="n-e" hidden style="grid-column:1/-1"></p></form>`,
+  found: () => `<div><h1 tabindex="-1">Bike ${id}</h1><p>${B[id].c}% charge, goes about ${B[id].km} km</p></div><p class="ui-muted">$1.00 to start, then $0.30 a minute.<br>Card ending 4471 pays when you finish.</p><div class="btns">${btn('unlock', 'Unlock', 1)}${btn('scan', 'Not this bike')}</div>`.replace('ending 4471', 'ending 2210'),
+  unlocking: () => '<span class="big is-wait"><span class="ui-spinner" aria-hidden="true"></span></span><div><h1 tabindex="-1">Unlocking</h1><p>Listen for the click at the back wheel.</p></div>',
+  unlocked: () => `<span class="big">${ui.icon('check')}</span><div><h1 tabindex="-1">Unlocked</h1><p>Pull the lock out of the rack and ride.</p></div><p class="ui-muted">If something is wrong with the bike, give it back in the next minute. It costs nothing.</p><div class="btns">${btn('ride', 'Start riding', 1)}${btn('wrong', 'Something is wrong')}</div>`,
+  jam: () => `<span class="big is-bad">${ui.icon('lock')}</span><div><h1 tabindex="-1">The lock did not open</h1><p>You have paid nothing. Wiggle the back wheel, the spokes may press on the lock.</p></div><div class="btns">${btn('unlock', 'Try again', 1)}${btn('scan', 'Take another bike')}</div>`,
+  used: () => `<div><h1 tabindex="-1">Bike ${id} is kept for somebody</h1><p>It is free again in 6 minutes. Bike 5120 is 20 m away, with 56% charge.</p></div><div class="btns">${btn('scan', 'Scan another bike', 1)}</div>` };
+function go(p, quiet) { phase = p; plate(p === 'scan' ? '4471' : id); $('#do').innerHTML = VIEW[p](); cam.classList.toggle('is-hit', p !== 'scan'); $('#tip').textContent = p === 'scan' ? 'Move until the code is in the frame' : `Bike ${id}`; if (!quiet) { $('#do h1').focus({ preventScroll: true }); ui.settle($('#do')); } if (p === 'scan') { at = [170, -60]; move(); } }
+function unlock() { go('unlocking'); setTimeout(() => { if (jam) { jam = false; go('jam'); } else go('unlocked'); }, 1600); }
+$('#do').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (d === 'unlock') unlock(); if (d === 'scan') { go('scan'); } if (d === 'ride') ui.toast('Ride started'); if (d === 'wrong') { go('scan'); ui.toast(`Bike ${id} is locked again and reported. Nothing to pay.`); } });
+const err = (t) => { const e = $('#n-e'); e.hidden = false; e.innerHTML = `${ui.icon('alert', 'sm')}<span>${t}</span>`; $('#n').setAttribute('aria-invalid', 'true'); $('#n').focus(); };
+$('#do').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#n').value.trim(); if (v.length < 4) { err('The number has 4 digits'); return; } if (!B[v]) { err(`There is no bike ${ui.escape(v)}. Bike 4471 is right beside you: is it that one?`); return; } id = v; go(B[v].used ? 'used' : 'found'); });
+$('#do').addEventListener('input', () => { const e = $('#n-e'); if (e) { e.hidden = true; $('#n').removeAttribute('aria-invalid'); } });
+let from = null, far = false; cam.addEventListener('pointerdown', (e) => { if (e.target.closest('button, .offc') || phase !== 'scan') return; from = [e.clientX / zoom() - at[0], e.clientY / zoom() - at[1], e.clientX, e.clientY]; far = false; cam.setPointerCapture(e.pointerId); });
+cam.addEventListener('pointermove', (e) => { if (!from || phase !== 'scan') return; if (Math.hypot(e.clientX - from[2], e.clientY - from[3]) > 5) far = true; at = [Math.max(-420, Math.min(420, e.clientX / zoom() - from[0])), Math.max(-240, Math.min(260, e.clientY / zoom() - from[1]))]; move(); check(); });
+cam.addEventListener('pointerup', (e) => { if (from && !far && phase === 'scan') { const r = $('#qr').getBoundingClientRect(); if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) hit(); } from = null; }); cam.addEventListener('pointercancel', () => { from = null; });
+cam.addEventListener('keydown', (e) => { if (e.target !== cam || phase !== 'scan') return; const k = { ArrowLeft: [30, 0], ArrowRight: [-30, 0], ArrowUp: [0, 30], ArrowDown: [0, -30] }[e.key]; if (!k) return; e.preventDefault(); at = [at[0] + k[0], at[1] + k[1]]; move(); check(); });
+$('#torch').onclick = (e) => { const o = cam.classList.toggle('is-light'); e.currentTarget.setAttribute('aria-pressed', o); }; $('#allow').onclick = () => { $('#off').hidden = true; cam.focus(); };
+addEventListener('resize', move);
+const S = { found: 'found', unlocked: 'unlocked', 'did-not-open': 'jam', 'kept-for-somebody': 'used' }[s0]; if (s0 === 'kept-for-somebody') id = '4938'; if (S) at = [...aim]; if (s0 === 'did-not-open') jam = false; go(S || 'scan', true); move();
+if (s0 === 'camera-off') $('#off').hidden = false; if (s0 === 'unknown-number') { $('#n').value = '4417'; err('There is no bike 4417. Bike 4471 is right beside you: is it that one?'); }
+</script>
+</body>
+</html>

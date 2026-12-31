@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drop-down list in cells</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ui-page { padding-bottom: 88px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 344px; gap: var(--sp-6); align-items: start; }
+.panel { padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .panel h2 { margin: 0; font-size: var(--fs-16); }
+.sheet { background: var(--surface); } .sheet table { border-collapse: separate; border-spacing: 0; }
+.sheet th, .sheet td { border-right: 1px solid var(--line); white-space: nowrap; } .sheet :is(th, td):last-child { border-right: 0; } .sheet tbody th { font-weight: 400; text-align: left; }
+.sheet thead th { padding-block: 6px; vertical-align: bottom; }
+.sheet tbody :is(th, td) { position: relative; cursor: cell; user-select: none; -webkit-user-select: none; outline: 0; } .sheet td.wide { max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
+.sheet tbody .is-at { box-shadow: inset 0 0 0 2px var(--accent); }
+.sheet td.is-bad { background: color-mix(in oklab, var(--bad) 9%, var(--surface)); color: var(--bad); font-weight: var(--fw-medium); }
+.sheet td > input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 10px; border: 0; background: var(--surface); color: var(--text); font: inherit; box-shadow: inset 0 0 0 2px var(--accent); outline: 0; } .sheet td.is-num > input { text-align: right; } .sheet td > input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--bad); }
+.tell { max-width: 300px; padding: var(--sp-3) var(--sp-4); } .tell p { margin: 0; } .tell .ui-row { margin-top: var(--sp-3); }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); } }
+@media (pointer: coarse), (max-width: 640px) { .sheet .ui-table--compact { --_row: 44px; } .sheet td > input { font-size: 16px; } }
+.pick { display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 116px; width: 100%; } .pick svg { color: var(--text-muted); }
+.tag { --k: var(--text-muted); display: inline-flex; align-items: center; gap: 6px; } .tag::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--k); }
+.k0 { --k: var(--text-muted); } .k1 { --k: var(--c1); } .k2 { --k: var(--c2); } .k3 { --k: var(--c3); } .k4 { --k: var(--c4); } .k5 { --k: var(--c5); } .k6 { --k: var(--c6); }
+#list { width: 248px; } #list .ui-control { margin: var(--sp-2); width: auto; } #list .ui-listbox { max-height: 260px; overflow: auto; } #list .foot { border-top: 1px solid var(--line); padding: 6px; } #list .foot .ui-btn { width: 100%; justify-content: flex-start; } #list .none { margin: 0; padding: var(--sp-2) var(--sp-4) var(--sp-3); }
+.vals { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; } .val { display: grid; grid-template-columns: 24px minmax(0, 1fr) 76px auto; gap: var(--sp-2); align-items: center; } .val .ui-num { text-align: right; }
+.val.gone { grid-template-columns: minmax(0, 1fr) auto; padding: var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); } .val .ui-row { gap: 0; }
+@media (max-width: 640px) { .val { grid-template-columns: 14px minmax(0, 1fr) auto; } .val > .ui-num { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Orders</h1></div></header>
+  <div class="ui-tablewrap ui-tablewrap--scroll sheet"><table class="ui-table ui-table--compact" role="grid" aria-label="Orders" id="t"></table></div>
+</main>
+<div class="ui-popover ui-popover--flush" id="list" popover aria-label="Pick a value"><div class="ui-control ui-control--sm"><i data-ui-icon="search sm"></i><input class="ui-input" id="find" role="combobox" aria-expanded="true" aria-controls="opts" aria-label="Type to find" placeholder="Type to find" autocomplete="off"></div><div class="ui-listbox" role="listbox" id="opts" aria-label="Values"></div><div class="none" id="none" hidden></div><div class="foot"><button class="ui-btn ui-btn--ghost" id="editlist"><i data-ui-icon="edit sm"></i>Edit this list</button></div></div>
+<dialog class="ui-dialog" id="ed" data-ui-strict><form id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="edt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><ul class="vals" id="vals"></ul><p class="ui-error" id="err" hidden></p><button class="ui-btn" type="button" id="plus" style="justify-self:start;align-self:flex-start"><i data-ui-icon="plus sm"></i>Add a value</button></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save list</button></div></form></dialog>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = t => ui.escape(String(t ?? ''));
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const day = iso => { const d = ui.date.fromIso(iso); return d ? `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}` : String(iso ?? ''); };
+const o_ = (id, cust, status, qty, disc, by, price, carrier) => ({ id, cust, status, qty, disc, by, price, carrier });
+const ORDERS = [
+  o_('#4182', 'Margaux Oyelaran', 'New', 12, 0, '2026-12-30', 412.5, 'Northline'), o_('#4181', 'Bellbird Primary School', 'Packing', 640, 15, '2027-01-20', 4290, 'Northline'), o_('#4180', 'Okafor and Daughters', 'New', 24, 5, '2027-01-05', 1186, 'Swiftpost'),
+  o_('#4179', 'Harbour Bakery', 'Packing', 6, 0, '2026-12-29', 420, 'Pick-up'), o_('#4178', 'Theodora Papadimitriou-Whitlock', 'On hold', 2, 45, '2027-01-08', 96.4, 'Swiftpost'), o_('#4177', 'Lindqvist Interiors', 'New', 48, 10, '2027-01-12', 2310, 'Northline'),
+  o_('#4176', 'Pell Rowe Studio', 'Shipped', 30, 10, '2026-12-22', 1575, 'Northline'), o_('#4175', 'Ailsa McKinnon', 'Shipped', 1, 0, '2026-12-23', 318.4, 'Swiftpost'), o_('#4174', 'Corner House Cafe', 'Packing', 18, 5, '2027-01-04', 702, 'Pick-up'),
+  o_('#4173', 'Fairleigh Gardens', 'New', 80, 12, '2027-01-15', 3640, 'Northline'), o_('#4172', 'Rosa Marchetti', 'Shipped', 3, 0, '2026-12-19', 142, 'Pick-up'), o_('#4171', 'Merriford Libraries', 'On hold', 120, 20, '2027-02-02', 5480, 'Northline')
+];
+/* A small sheet. One cell is chosen; arrows move, typing or Enter edits, Escape gives the old value back. The demo decides what may go in. */
+function sheet(table, o) {
+  const s = { r: 0, c: 1, input: null }, rows = () => o.rows(), cols = o.cols, cell = (r, c) => table.tBodies[0]?.rows[r]?.cells[c];
+  const bubble = document.createElement('div'); bubble.className = 'ui-popover tell'; bubble.setAttribute('popover', 'manual'); bubble.setAttribute('role', 'alert'); document.body.append(bubble);
+  s.tell = (html, td) => { bubble.innerHTML = html; bubble.style.pointerEvents = /<button/.test(html) ? '' : 'none'; ui.show(bubble, td, { manual: true, side: innerWidth > 860 ? 'right' : undefined }); }; /* beside the cell, so the column stays readable */ s.hush = () => { if (bubble.matches(':popover-open')) ui.hide(bubble); };
+  const look = (td, r, c) => { const x = o.look(rows()[r], cols[c], r, c); td.className = [c ? '' : 'is-pin', cols[c].num ? 'is-num' : '', cols[c].wide ? 'wide' : '', x.cls || '', r === s.r && c === s.c ? 'is-at' : ''].join(' ').trim(); if (!s.input || s.input.parentElement !== td) td.innerHTML = x.html; td.tabIndex = r === s.r && c === s.c ? 0 : -1; td.toggleAttribute('aria-readonly', !!x.locked); if (x.locked) td.setAttribute('aria-readonly', 'true'); if (/is-bad/.test(x.cls || '')) td.setAttribute('aria-invalid', 'true'); else td.removeAttribute('aria-invalid'); };
+  s.head = () => { table.tHead.rows[0].innerHTML = cols.map((c, i) => `<th scope="col" class="${i ? '' : 'is-pin'} ${c.num ? 'is-num' : ''} ${o.headClass?.(c, i) || ''}">${o.head ? o.head(c, i) : c.name}</th>`).join(''); };
+  s.paint = () => { rows().forEach((_, r) => cols.forEach((_, c) => look(cell(r, c), r, c))); };
+  s.draw = () => { s.input = null; table.innerHTML = `<thead><tr></tr></thead><tbody>${rows().map(() => `<tr>${cols.map((_, c) => c ? '<td role="gridcell"></td>' : '<th scope="row"></th>').join('')}</tr>`).join('')}</tbody>`; s.head(); s.paint(); };
+  /* Brings a cell out from under the pinned first column and the edge */
+  s.reach = td => { const w = table.parentElement, pin = td.parentElement.cells[0].offsetWidth; if (!td.cellIndex) return; if (td.offsetLeft - pin < w.scrollLeft) w.scrollLeft = td.offsetLeft - pin; else if (td.offsetLeft + td.offsetWidth > w.scrollLeft + w.clientWidth) w.scrollLeft = td.offsetLeft + td.offsetWidth - w.clientWidth + 2; };
+  s.go = (r, c, focus = true) => { const was = cell(s.r, s.c), or = s.r, oc = s.c; s.r = Math.max(0, Math.min(rows().length - 1, r)); s.c = Math.max(0, Math.min(cols.length - 1, c)); if (was) look(was, or, oc); const td = cell(s.r, s.c); look(td, s.r, s.c); s.reach(td); if (focus) { td.focus({ preventScroll: true }); td.scrollIntoView({ block: 'nearest', inline: 'nearest' }); s.reach(td); } s.hush(); o.pick?.(rows()[s.r], cols[s.c], td); };
+  s.edit = (first) => {
+    const td = cell(s.r, s.c), row = rows()[s.r], col = cols[s.c]; if (s.input || (o.before && o.before(row, col, td, first) === false)) return; s.hush();
+    const i = document.createElement('input'), old = o.text(row, col); i.setAttribute('aria-label', `${col.name}, ${row.id}`); if (col.num) i.inputMode = 'decimal'; i.value = first ?? old; td.textContent = ''; td.append(i); s.input = i; i.focus(); if (first == null) i.select(); o.hint?.(row, col, td);
+    let over = false; const end = () => { over = true; s.input = null; s.hush(); s.paint(); };
+    const save = (r, c, force) => { const bad = i.value === old ? null : o.save(row, col, i.value.trim(), force); if (!bad) { end(); if (r != null) s.go(r, c); return true; } i.setAttribute('aria-invalid', 'true'); s.tell(`<p>${esc(bad.msg)}</p>${bad.soft ? '<div class="ui-row"><button class="ui-btn ui-btn--sm" data-force>Use it anyway</button><button class="ui-btn ui-btn--sm ui-btn--ghost" data-back>Put back</button></div>' : `<p class="ui-small ui-muted">Escape puts ${old === '' ? 'it back' : esc(old) + ' back'}</p>`}`, td); bubble.onpointerdown = e => e.preventDefault(); bubble.onclick = e => { if (e.target.closest('[data-force]')) save(s.r, s.c, true); if (e.target.closest('[data-back]')) { end(); s.go(s.r, s.c); } }; return false; };
+    i.addEventListener('input', () => { if (i.getAttribute('aria-invalid')) { i.removeAttribute('aria-invalid'); s.hush(); o.hint?.(row, col, td); } });
+    i.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); save(s.r + (e.shiftKey ? -1 : 1), s.c); } if (e.key === 'Tab') { e.preventDefault(); const n = s.step(e.shiftKey ? -1 : 1); save(...(n || [s.r, s.c])); } if (e.key === 'Escape') { e.preventDefault(); end(); s.go(s.r, s.c); } });
+    i.addEventListener('blur', e => { if (over || bubble.contains(e.relatedTarget)) return; const v = i.value; if (!save()) { end(); ui.toast(`${v || 'Empty'} was not accepted. ${old === '' ? 'The cell' : old} stays.`, { kind: 'bad' }); } });
+  };
+  s.step = d => { let r = s.r, c = s.c; for (;;) { c += d; if (c < 0 || c >= cols.length) { r += d; c = d > 0 ? 0 : cols.length - 1; } if (!rows()[r]) return null; if (!o.look(rows()[r], cols[c], r, c).locked) return [r, c]; } };
+  table.addEventListener('click', e => { const td = e.target.closest('tbody td, tbody th'); if (!td || s.input?.parentElement === td) return; const r = td.parentElement.rowIndex - 1, c = td.cellIndex, again = r === s.r && c === s.c && document.activeElement === td && s.armed; s.go(r, c); s.armed = true; if (again || o.one?.(cols[c]) || matchMedia('(pointer: coarse)').matches) s.edit(); });
+  table.addEventListener('dblclick', e => { if (e.target.closest('tbody td, tbody th')) s.edit(); });
+  table.addEventListener('keydown', e => {
+    if (s.input || !e.target.closest('tbody')) return; const m = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], Home: [0, -99], End: [0, 99], PageUp: [-6, 0], PageDown: [6, 0] }[e.key];
+    if (m) { e.preventDefault(); if (e.shiftKey && o.extend) o.extend(m); else s.go(s.r + m[0], s.c + m[1]); s.armed = true; }
+    else if (e.key === 'Tab') { const n = s.step(e.shiftKey ? -1 : 1); if (n) { e.preventDefault(); s.go(...n); } }
+    else if (e.key === 'Enter' || e.key === 'F2') { e.preventDefault(); s.edit(); } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); s.edit(''); } else if (e.key === 'Escape') s.hush();
+    else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); s.edit(e.key); }
+  });
+  $('.sheet')?.addEventListener('scroll', () => { if (!s.input) s.hush(); });
+  return s;
+}
+const C = { id: { id: 'id', name: 'Order' }, cust: { id: 'cust', name: 'Customer', wide: 1 }, status: { id: 'status', name: 'Status' }, qty: { id: 'qty', name: 'Quantity', num: 1 }, disc: { id: 'disc', name: 'Discount', num: 1 }, by: { id: 'by', name: 'Deliver by' }, price: { id: 'price', name: 'Price', num: 1 }, carrier: { id: 'carrier', name: 'Carrier' } };
+const show = (row, c) => { const v = row[c.id]; return v === '' || v == null ? '' : c.id === 'disc' ? `${v}%` : c.id === 'by' ? day(v) : c.id === 'price' || c.id === 'total' ? ui.money(v) : String(v); };
+/* Reads what was typed. undefined means it cannot be read as this kind. */
+const read = (id, t) => { if (t === '') return ''; if (id === 'qty') return /^-?[\d, ]+$/.test(t) ? +t.replace(/[, ]/g, '') : undefined; if (id === 'disc') return /^-?\d+([.]\d+)?\s*%?$/.test(t) ? parseFloat(t) : undefined; if (id === 'price') return /^-?\$?[\d,]+(\.\d+)?$/.test(t) ? +t.replace(/[$,]/g, '') : undefined; if (id === 'by') { let d = ui.date.parse(t); if (d && !/\d{4}|\d\/\d+\/\d/.test(t) && d < ui.date.addDays(ui.date.today(), -90)) d = ui.date.addMonths(d, 12); return d ? ui.date.iso(d) : undefined; } return t; };
+const PLAIN = { qty: 'Write a whole number, such as 12.', disc: 'Write a percentage, such as 10.', price: 'Write an amount, such as 420.50.', by: 'Write a date, such as 14 Jan 2027.' };
+const COLS = [C.id, C.cust, C.status, C.carrier, C.qty, C.by], LISTS = { status: [['New', 1], ['Packing', 4], ['On hold', 5], ['Shipped', 6], ['Cancelled', 0]], carrier: [['Northline', 3], ['Swiftpost', 2], ['Pick-up', 0]] };
+let rows, lists, draft, cur, coln = 'status';
+const has = (id, v) => lists[id].find(x => x[0] === v), used = (id, v) => rows.filter(r => r[id] === v).length, tag = x => `<span class="tag k${x[1]}">${esc(x[0])}</span>`;
+/* Nearest value: the smallest number of letters to change, at most three */
+const far = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return d[a.length][b.length]; };
+const near = (id, t) => { const l = lists[id].map(x => [far(t.toLowerCase(), x[0].toLowerCase()), x]).sort((a, b) => a[0] - b[0])[0]; return t.length > 2 && l[0] <= Math.max(1, Math.floor(t.length / 3)) ? l[1] : null; };
+const g = sheet($('#t'), { cols: COLS, rows: () => rows, text: show, one: c => !!LISTS[c.id],
+  look: (r, c) => LISTS[c.id] ? { html: `<span class="pick">${has(c.id, r[c.id]) ? tag(has(c.id, r[c.id])) : esc(r[c.id])}${ui.icon('chevron-down', 'sm')}</span>`, cls: r[c.id] && !has(c.id, r[c.id]) ? 'is-bad' : '' } : { html: esc(show(r, c)), locked: c.id === 'id' },
+  before: (r, c, td, first) => { if (c.id === 'id') return false; if (!LISTS[c.id]) return true; openList(r, c.id, td, first); return false; },
+  save: (r, c, t) => { const v = read(c.id, t); if (v === undefined) return { msg: PLAIN[c.id] }; r[c.id] = v; } });
+const nav = ui.listbox($('#find'), $('#opts'), { first: true, pick(o) { set(o.dataset.v); } });
+function openList(r, id, td, first, focus = true) { cur = { r, id, td }; coln = id; $('#find').value = first && first.length === 1 ? first : ''; opts(); ui.show($('#list'), td); if (focus) $('#find').focus(); if (first === '') set(''); }
+function opts() {
+  const q = $('#find').value.trim(), v = cur.r[cur.id], wrong = v && !has(cur.id, v), n = near(cur.id, q || (wrong ? v : '')), l = lists[cur.id].filter(x => ui.matches(x[0], q));
+  $('#opts').innerHTML = (wrong && !q ? `<div class="ui-listbox__label">“${esc(v)}” is not in the list</div>` : '') + l.map(x => `<div class="ui-option" role="option" data-v="${esc(x[0])}" aria-selected="${x[0] === v}"><span class="ui-option__text">${tag(x)}</span>${x[0] === v ? `<span class="ui-option__end">${ui.icon('check', 'sm')}</span>` : wrong && !q && n === x ? '<span class="ui-option__end">Did you mean this?</span>' : ''}</div>`).join('') + (!l.length && n ? `<div class="ui-listbox__label">Did you mean</div><div class="ui-option" role="option" data-v="${esc(n[0])}"><span class="ui-option__text">${tag(n)}</span></div>` : '');
+  $('#none').hidden = !!l.length; if (!l.length) $('#none').innerHTML = `<p class="ui-small" style="margin:0">“${esc(q)}” is not in this list, so it cannot go in.</p>`; nav.refresh(); const sel = wrong && n && !q ? $$('#opts [role=option]').find(o => o.dataset.v === n[0]) : !q && $('#opts [aria-selected="true"]'); if (sel) nav.set(sel);
+}
+function set(v) { const { r, id } = cur, was = r[id]; ui.hide($('#list')); r[id] = v; g.paint(); const i = rows.indexOf(r); g.go(i, COLS.indexOf(C[id])); if (was !== v) ui.say(`${C[id].name} is ${v || 'empty'}`); }
+$('#find').oninput = opts;
+$('#find').addEventListener('keydown', e => { if (e.key === 'Tab') { const o = nav.active; if (o && !e.shiftKey) { e.preventDefault(); set(o.dataset.v); g.go(...g.step(1)); } } });
+$('#list').addEventListener('toggle', e => { if (e.newState === 'closed' && cur && !$('#ed').open && (document.activeElement === document.body || $('#list').contains(document.activeElement))) g.go(g.r, g.c); });
+/* The list itself: rename, order, add, take away. A value in use first gets a replacement. */
+function values() {
+  $('#vals').innerHTML = draft.map((x, i) => x.gone ? `<li class="val gone" data-i="${i}"><label class="ui-field"><span class="ui-label">Change ${many(used(coln, x.old), 'order')} from ${esc(x.old)} to</span><span class="ui-select"><select data-to>${draft.filter(y => !y.gone && y.t).map(y => `<option ${y.t === x.to ? 'selected' : ''}>${esc(y.t)}</option>`).join('')}</select></span></label><button class="ui-btn ui-btn--sm" type="button" data-keep>Keep it</button></li>`
+    : `<li class="val" data-i="${i}"><span class="tag k${x.k}"></span><input class="ui-input" value="${esc(x.t)}" aria-label="Value ${i + 1}" maxlength="40"><span class="ui-small ui-muted ui-num">${x.old && used(coln, x.old) ? many(used(coln, x.old), 'order') : ''}</span><span class="ui-row"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-up ${i ? '' : 'disabled'} aria-label="Move ${esc(x.t)} up"><i data-ui-icon="arrow-up sm"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-off aria-label="Take ${esc(x.t)} off the list"><i data-ui-icon="x sm"></i></button></span></li>`).join('');
+}
+function editor() { draft = lists[coln].map(([t, k]) => ({ t, k, old: t })); $('#edt').textContent = `Values for ${C[coln].name}`; $('#err').hidden = true; values(); ui.open('ed'); }
+$('#editlist').onclick = () => { ui.hide($('#list')); editor(); };
+$('#vals').addEventListener('input', e => { const i = e.target.closest('li').dataset.i; if (e.target.matches('.ui-input')) { draft[i].t = e.target.value; $('#err').hidden = true; } });
+$('#vals').addEventListener('change', e => { if (e.target.matches('[data-to]')) draft[e.target.closest('li').dataset.i].to = e.target.value; });
+$('#vals').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.closest('li').dataset.i, x = draft[i]; if ('up' in b.dataset) { draft.splice(i - 1, 0, draft.splice(i, 1)[0]); values(); ($(`[data-i="${i - 1}"] [data-up]:not(:disabled)`) || $(`[data-i="${i - 1}"] input`)).focus(); } if ('off' in b.dataset) { if (x.old && used(coln, x.old)) { x.gone = true; x.to = draft.find(y => !y.gone)?.t; } else draft.splice(i, 1); values(); ($(`[data-i="${i}"] :is(select, input)`) || $('#plus')).focus(); } if ('keep' in b.dataset) { x.gone = false; values(); $(`[data-i="${i}"] input`).focus(); } });
+$('#plus').onclick = () => { draft.push({ t: '', k: draft.length % 7 }); values(); $$('#vals .ui-input').at(-1).focus(); };
+$('#f').onsubmit = e => {
+  e.preventDefault(); draft = draft.filter(x => x.t.trim() || x.old); const keep = draft.filter(x => !x.gone), names = keep.map(x => x.t.trim().toLowerCase()), dup = names.findIndex((n, i) => names.indexOf(n) !== i), blank = names.indexOf(''), bad = dup >= 0 ? dup : blank;
+  if (bad >= 0 || !keep.length) { $('#err').hidden = false; $('#err').textContent = !keep.length ? 'Keep at least one value.' : dup >= 0 ? `${keep[dup].t.trim()} is in the list twice.` : 'Give this value a name, or take it off.'; $$('#vals .ui-input')[bad]?.focus(); return; }
+  const was = [structuredClone(rows), lists]; let n = 0; rows.forEach(r => { const x = draft.find(d => d.old === r[coln]); if (!x) return; const v = x.gone ? (draft.find(d => d.t === x.to) || keep[0]).t.trim() : x.t.trim(); if (v !== r[coln]) { r[coln] = v; n++; } });
+  lists = { ...lists, [coln]: keep.map(x => [x.t.trim(), x.k]) }; ui.close('ed'); g.paint(); g.go(g.r, g.c); ui.toast(`List saved${n ? `. ${many(n, 'order')} changed` : ''}`, { action: 'Undo', onAction() { was[0].forEach((r, i) => Object.assign(rows[i], r)); lists = was[1]; g.paint(); } });
+};
+document.addEventListener('ui:state', () => { const s = ui.state; rows = structuredClone(ORDERS); rows[5].carrier = 'Northlin'; lists = structuredClone(LISTS); g.draw(); const at = (r, c) => { g.go(r, c, false); openList(rows[r], COLS[c].id, $('#t').tBodies[0].rows[r].cells[c], null, false); };
+  setTimeout(() => { if (s === 'default') at(2, 2); if (s === 'not-in-the-list') at(5, 3); if (s === 'edit-the-list') { coln = 'status'; editor(); } if (s === 'value-in-use') { editor(); $('[data-i="1"] [data-off]').click(); } }, 80); });
+</script>
+</body>
+</html>

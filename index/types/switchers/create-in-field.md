@@ -84,6 +84,8 @@ One column. The list of companies is a sheet from the bottom, and Save, with the
 - [Switcher with All workspaces](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/all-or-one.md): Start with all companies in one list, or pick one to narrow the same page.
 - [Selects](https://mj1618.github.io/handfeel-ux-atlas/index/types/selects.md): Let someone pick one thing, or a few, from a list.
 - [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md): Find one record or person in a long list by typing a little, and pick it.
+- Alternative to [Company switcher with all companies](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-accounts/company-switcher.md) in Accounts for several companies: Press the company name to work in one set of books, or see several or all added up.
+- Alternative to [Intercompany entry](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-accounts/intercompany-entry.md) in Accounts for several companies: One form writes the entry in both companies, with both sets of books shown before you post.
 
 ## Tested by agents, not by people
 

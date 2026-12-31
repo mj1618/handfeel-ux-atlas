@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared family vault with a trusted contact</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 24px 32px 64px; }
+.top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; } .top h1 { margin: 0; flex: 1 1 260px; font-size: var(--fs-24); line-height: var(--lh-24); }
+.ask { border: 1px solid var(--warn); border-radius: var(--r-lg); padding: 20px; margin-bottom: 24px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; background: color-mix(in oklab, var(--warn) 8%, var(--surface)); } .ask > div { flex: 1 1 280px; } .ask h2 { margin: 0 0 4px; font-size: var(--fs-16); } .ask p { margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.col { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 16px 8px; min-width: 0; } .col h2 { margin: 0; font-size: var(--fs-16); } .col ul { list-style: none; margin: 8px 0 12px; padding: 0; flex: 1; } .col li { padding: 5px 0; overflow-wrap: anywhere; } .col li button { font: inherit; }
+.who { display: flex; align-items: center; gap: 8px; justify-content: space-between; width: 100%; } .col .ui-btn { margin: 0 -8px; padding-inline: 8px; width: calc(100% + 16px); justify-content: flex-start; } .col .ui-btn .ui-avatars { flex: none; } .col .ui-btn > .t { overflow: hidden; text-overflow: ellipsis; }
+.trust { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line-press); } .trust h2 { margin: 0 0 12px; font-size: var(--fs-16); } .trust .p { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; } .trust .p > .ui-person { flex: 1 1 260px; }
+.pp { display: grid; gap: 4px; min-width: 280px; } .pp h3 { margin: 0 0 8px; font-size: var(--fs-14); } .pp > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.theirs { max-width: 640px; margin: 0 auto; }
+@media (max-width: 719px) { .wrap { padding: 16px 16px 48px; } .top h1 { flex-basis: 100%; font-size: 22px; } .ask .ui-btn, .trust .p > .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="mine">
+  <header class="top"><h1>Family papers</h1><button class="ui-btn" id="newc"><i data-ui-icon="folder-plus"></i>New collection</button></header>
+  <div id="ask"></div><ul class="cards" id="cards"></ul>
+  <section class="trust"><h2>If something happens to you</h2><div class="p" id="trust"></div></section>
+</main>
+<main class="wrap theirs" id="theirs" hidden></main>
+<div class="ui-popover ui-popover--sheet" id="share" popover><div class="pp" id="pp"></div></div>
+<dialog class="ui-dialog" id="tr"><form id="trf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Trusted contact</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="tw">Who?</label><span class="ui-select"><select id="tw"><option>Ines Moreau</option><option>Kofi Osei</option></select></span></div><fieldset class="ui-field ui-choices" style="border:0"><legend>If they ask to get in and you do not answer, open after</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="1"><span>1 day</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="7"><span>7 days</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="d" value="30"><span>30 days</span></label></fieldset></div><p class="ui-help" id="ex" aria-live="polite"></p></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="tx">Remove</button><button class="ui-btn ui-btn--primary">Save</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="nc"><form id="ncf"><div class="ui-dialog__head"><h2 class="ui-dialog__title">New collection</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="nn">Name</label><input class="ui-input" id="nn" required autofocus autocomplete="off" placeholder="School"></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add</button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape, D = ui.date;
+const PEOPLE = [['Malik', 'Malik Osei', 'MO', 2], ['Ada', 'Ada Osei', 'AO', 3], ['Theo', 'Theo Osei', 'TO', 5], ['Ines', 'Ines Moreau', 'IM', 4]];
+const DATA = [ // name, papers, who sees it: [person, may change]
+  ['Home', ['Home insurance', 'House deed', 'Car registration'], { 0: 1 }], ['Travel', ['Passport, Ada', 'Passport, Grace', 'Passport, Theo', 'Travel insurance'], { 0: 1, 1: 0, 2: 0 }],
+  ['Health', ['Vaccination record, Ada', 'Health card, Theo'], { 0: 1, 1: 0 }], ['Where things are', ['Main water tap', 'Spare house key', 'Fuse box'], { 0: 1, 1: 0, 2: 0, 3: 0 }], ['Only me', ['Life insurance', 'Will', 'Bank accounts'], {}],
+];
+let cols, trust, ask, cur; const av = i => `<span class="ui-avatar ui-avatar--sm ui-avatar--${PEOPLE[i][3]}">${PEOPLE[i][2]}</span>`, d = n => `${n} ${n === 1 ? 'day' : 'days'}`, day = x => `${D.DAYS[x.getDay()]} ${x.getDate()} ${D.MONTHS[x.getMonth()]}`;
+function whoText(c) { const k = Object.keys(c.who); return !k.length ? 'Only you' : k.length === 1 ? `You and ${PEOPLE[k[0]][0]}` : k.length === 4 ? 'You and all four' : `You, ${k.map(i => PEOPLE[i][0]).join(', ')}`; }
+const whoBtn = c => `${Object.keys(c.who).length ? `<span class="ui-avatars">${Object.keys(c.who).map(av).join('')}</span>` : ui.icon('lock')}<span class="t">${whoText(c)}</span>`;
+function cards() { $('cards').innerHTML = cols.map((c, i) => `<li class="col"><h2>${esc(c.name)}</h2><ul>${c.papers.map(p => `<li>${esc(p)}</li>`).join('') || '<li class="ui-muted">Nothing in it yet</li>'}</ul><button class="ui-btn ui-btn--ghost" data-ui-popover="share" data-i="${i}" aria-label="${esc(c.name)}: ${whoText(c)}. Change who sees it">${whoBtn(c)}</button></li>`).join(''); }
+function bottom() {
+  $('trust').innerHTML = trust ? `<span class="ui-person"><span class="ui-avatar ui-avatar--4">${trust.who.split(' ').map(x => x[0]).join('')}</span><span class="ui-two ui-two--wrap"><span>${trust.who} can ask to see everything</span><small>You get a message. Without an answer from you it opens after ${d(trust.days)}.</small></span></span><button class="ui-btn" data-ui-dialog="tr">Change</button>` : `<span class="ui-person"><span class="ui-avatar ui-avatar--none"><i data-ui-icon="user sm"></i></span><span class="ui-two ui-two--wrap"><span>Nobody can reach your papers yet</span><small>Choose one person. They see nothing until they ask and you let them, or do not answer.</small></span></span><button class="ui-btn ui-btn--primary" data-ui-dialog="tr">Choose a person</button>`;
+  $('ask').innerHTML = ask ? `<section class="ask"><div><h2>${trust.who} ${ask === 'late' ? 'can see' : 'asks to see'} all your papers</h2><p>${ask === 'late' ? 'They opened today, because you did not answer for 7 days.' : `If you do nothing, they open on ${day(D.addDays(D.today(), 5))}.`}</p></div>${ask === 'late' ? '<button class="ui-btn ui-btn--primary" id="stop">Close them again</button>' : '<button class="ui-btn" id="give">Open now</button><button class="ui-btn ui-btn--primary" id="no">Refuse</button>'}</section>` : ''; }
+$('cards').addEventListener('pointerdown', pre); $('cards').addEventListener('focusin', pre);
+function pre(e) { const b = e.target.closest('[data-i]'); if (b && !$('share').matches(':popover-open')) fill(+b.dataset.i); }
+$('cards').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) fill(+b.dataset.i); }, true);
+function fill(i) { if (cur === i && $('pp').children.length && $('share').matches(':popover-open')) return; cur = i; const c = cols[i]; $('pp').innerHTML = `<h3>Who sees “${esc(c.name)}”</h3>${PEOPLE.map((p, k) => `<div><span class="ui-person">${av(k)}<span>${p[1]}</span></span><span class="ui-select ui-select--sm"><select data-k="${k}" aria-label="${p[1]}"><option value="">Nothing</option><option value="0" ${c.who[k] === 0 ? 'selected' : ''}>Can see</option><option value="1" ${c.who[k] === 1 ? 'selected' : ''}>Can change</option></select></span></div>`).join('')}`; }
+$('pp').addEventListener('change', e => { const c = cols[cur], k = e.target.dataset.k; if (e.target.value === '') delete c.who[k]; else c.who[k] = +e.target.value; const b = document.querySelector(`#cards [data-i="${cur}"]`); b.innerHTML = whoBtn(c); b.setAttribute('aria-label', `${c.name}: ${whoText(c)}. Change who sees it`); ui.say(`${PEOPLE[k][0]}: ${e.target.selectedOptions[0].text}`); });
+$('tr').addEventListener('ui:open', () => { $('tw').value = trust?.who || 'Ines Moreau'; $('trf').elements.d.value = trust?.days || 7; $('tx').hidden = !trust; ex(); }); $('trf').addEventListener('change', ex);
+function ex() { const w = $('tw').value.split(' ')[0], n = +$('trf').elements.d.value; $('ex').textContent = `Example: ${w} asks today. You can refuse until ${day(D.addDays(D.today(), n))}.`; }
+$('trf').addEventListener('submit', e => { e.preventDefault(); trust = { who: $('tw').value, days: +$('trf').elements.d.value }; bottom(); ui.close('tr'); ui.toast(`${trust.who} is your trusted contact`); });
+$('tx').addEventListener('click', () => { const old = trust, oa = ask; trust = null; ask = null; bottom(); ui.close('tr'); ui.toast(`${old.who} is no longer your trusted contact`, { action: 'Undo', onAction() { trust = old; ask = oa; bottom(); } }); });
+$('ask').addEventListener('click', e => { const id = e.target.closest('button')?.id; if (!id) return; const old = ask, w = trust.who.split(' ')[0]; ask = id === 'give' ? 'late' : null; bottom(); if (id === 'give') $('ask').querySelector('p').textContent = 'You opened them today.'; ui.settle($('ask')); ui.toast(id === 'give' ? `${w} can see your papers now` : id === 'no' ? `Refused. ${w} gets a message.` : `Closed. ${w} sees nothing now.`, { action: 'Undo', onAction() { ask = old; bottom(); } }); });
+$('newc').addEventListener('click', () => { $('nn').value = ''; ui.open('nc'); }); $('ncf').addEventListener('submit', e => { e.preventDefault(); const n = $('nn').value.trim(); if (!n) return; cols.push({ name: n, papers: [], who: {} }); cards(); ui.close('nc'); ui.toast(`${n} added. Only you can see it.`); });
+function theirs(step) { const at = day(D.addDays(D.today(), 7)); $('theirs').innerHTML = `<header class="top"><h1>Grace Osei’s papers</h1></header>${step ? `<div class="ui-alert ui-alert--info"><i data-ui-icon="clock"></i><div class="ui-alert__body"><p class="ui-alert__title">You asked today</p><p>Grace has a message. They open on ${at}, or earlier if she agrees.</p></div><button class="ui-btn ui-btn--sm" id="back">Take it back</button></div>` : '<p>Grace chose you as her trusted contact. You see nothing until you ask.</p><p class="ui-muted">Grace gets a message at once and can refuse. If she does not answer, the papers open after 7 days.</p><button class="ui-btn ui-btn--primary" id="req">Ask to see them</button>'}<h2 style="font-size:var(--fs-16);margin:28px 0 8px">What you can see now</h2><ul class="ui-list"><li class="ui-list__row"><i data-ui-icon="map-pin"></i><span class="ui-list__main">Where things are</span><span class="ui-list__end ui-muted">3 notes</span></li></ul>`; }
+$('theirs').addEventListener('click', e => { if (e.target.closest('#req')) theirs(1); else if (e.target.closest('#back')) theirs(0); else return; ui.settle($('theirs')); $('theirs').querySelector('button').focus(); });
+document.addEventListener('ui:state', () => { const s = ui.state; cols = DATA.map(([name, papers, who]) => ({ name, papers: papers.slice(), who: { ...who } })); if (s === 'many') cols = cols.concat(Array.from({ length: 19 }, (_, i) => ({ name: `Year ${2025 - i}`, papers: ['Tax return', 'Bank statements', 'Letters and receipts from the renovation of the upstairs bathroom'], who: i % 3 ? {} : { 0: 1 } })));
+  trust = s === 'nobody-chosen' ? null : { who: 'Ines Moreau', days: 7 }; ask = s === 'request' ? 'new' : s === 'opened' ? 'late' : null; $('mine').hidden = s === 'trusted-contact-view'; $('theirs').hidden = s !== 'trusted-contact-view'; if (s === 'trusted-contact-view') theirs(0); cards(); bottom(); });
+</script>
+</body>
+</html>

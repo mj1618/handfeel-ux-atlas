@@ -81,3 +81,4 @@ The prototype fills the screen without a frame. Flows and hints are in a sheet b
 
 - [Secret preview link](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/share-preview-link.md): Make a link that shows the draft to anybody who has it, until a day you choose.
 - [Responsive preview switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/draft-previews/responsive-preview.md): Press Phone, Tablet or Desktop, or drag the edge, to see the page at that width.
+- Alternative to [Prototype link editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-screen-design/prototype-links.md) in App screen design tools: Drag from a button to the screen it opens, then press through it like the real app.

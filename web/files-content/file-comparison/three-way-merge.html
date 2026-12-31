@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-way merge</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 24px 32px 0; }
+.top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; } .top h1 { margin: 0; flex: 1 1 320px; font-size: var(--fs-24); line-height: var(--lh-24); }
+.step { display: flex; align-items: center; gap: 4px; }
+.three { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1fr); gap: 16px; }
+.pane { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 12px 16px 16px; border: 1px solid var(--line); border-radius: var(--r-md); }
+.pane h2 { margin: 0; font-size: var(--fs-14); line-height: var(--lh-14); } .pane p { margin: 0; flex: 1; overflow-wrap: anywhere; min-height: 72px; }
+.pane.is-on { border-color: var(--accent); background: var(--wash-accent); } .pane.base { background: var(--surface-2); border-color: transparent; }
+mark { background: color-mix(in oklab, var(--warn) 24%, var(--surface)); color: var(--text); border-radius: 3px; padding: 1px 2px; }
+.mid { display: flex; justify-content: center; margin: 12px 0 24px; }
+.res { border-top: 1px solid var(--line-press); padding-top: 16px; } .res > h2 { margin: 0 0 8px; font-size: var(--fs-16); }
+.line { display: grid; grid-template-columns: minmax(0, 1fr) 128px; gap: 16px; padding: 8px 12px; border-radius: var(--r-md); scroll-margin: 24px 0 88px; } .line p { margin: 0; overflow-wrap: anywhere; }
+.line > span { font-size: var(--fs-13); color: var(--text-muted); text-align: right; }
+.line.is-open { background: color-mix(in oklab, var(--warn) 12%, var(--surface)); } .line.is-now { box-shadow: inset 0 0 0 1px var(--line-field); }
+.line .ui-link { display: inline-block; min-height: 24px; } .line label { font-weight: var(--fw-strong); display: block; margin-bottom: 4px; } .line .ui-textarea { width: 100%; min-height: 0; field-sizing: content; }
+.foot { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: flex-end; gap: 16px; padding: 12px 0; margin-top: 16px; background: var(--surface); border-top: 1px solid var(--line); } .foot p { margin: 0; } .foot p:empty { display: none; }
+.done { max-width: 720px; margin: 0 auto; padding: 32px 16px; } .done .ui-paper { margin-top: 24px; } .done p { overflow-wrap: anywhere; }
+@media (max-width: 719px) { .wrap { padding: 16px 16px 0; } .top h1 { font-size: 22px; flex-basis: 100%; } .step { width: 100%; } .step span { flex: 1; text-align: center; }
+  .three { grid-template-columns: 1fr; gap: 8px; } .pane.base { order: -1; } .pane p { min-height: 0; } .line { grid-template-columns: 1fr; gap: 4px; padding: 8px; } .line > span { text-align: left; } .foot .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="work">
+  <div class="top"><h1 id="ttl"></h1><div class="step" id="step"><button class="ui-btn ui-btn--icon" id="prev" data-ui-tip="Conflict before" data-ui-tip-side="bottom" data-ui-key="p"><i data-ui-icon="chevron-left"></i></button><span class="ui-num" id="pos"></span><button class="ui-btn ui-btn--icon" id="next" data-ui-tip="Next conflict" data-ui-tip-side="bottom" data-ui-key="n"><i data-ui-icon="chevron-right"></i></button></div></div>
+  <div id="cmp"><div class="three">
+    <section class="pane" data-k="p"><h2>Priya changed it to</h2><p id="tp"></p><button class="ui-btn" data-use="p">Use Priya’s</button></section>
+    <section class="pane base" data-k="o"><h2>Before</h2><p id="to"></p><button class="ui-btn" data-use="o">Keep as before</button></section>
+    <section class="pane" data-k="m"><h2>Malik changed it to</h2><p id="tm"></p><button class="ui-btn" data-use="m">Use Malik’s</button></section></div>
+    <div class="mid"><button class="ui-btn ui-btn--ghost" data-use="b">Use both, one after the other</button></div></div>
+  <section class="res"><h2>Result</h2><div id="res"></div></section>
+  <div class="foot" data-ui-foot><p id="sum" aria-live="polite"></p><button class="ui-btn ui-btn--primary" id="save">Save merged file</button></div>
+</main>
+<main class="done" id="done" hidden><h1 class="ui-title" tabindex="-1" id="donet">Terms of sale.docx is merged</h1><p class="ui-muted">Priya’s and Malik’s own files are still there.</p><button class="ui-btn" id="back">Go back and change it</button><article class="ui-paper" id="paper"></article></main>
+<script>
+const $ = id => document.getElementById(id), esc = ui.escape;
+const DATA = [ // title, before, Priya, Malik (0 = not changed)
+  ['Orders', 'An order is binding once we have confirmed it by email.', 0, 0],
+  ['Prices', 'Prices do not include delivery.', 'Prices are in Australian dollars and do not include delivery.', 0],
+  ['Payment', 'Invoices are due within 14 days.', 'Invoices are due within 30 days.', 'Invoices are due within 14 days, or 21 days for schools.'],
+  ['Delivery', 'We deliver on weekdays between 8 am and 4 pm.', 'We deliver on weekdays between 7 am and 5 pm.', 'We deliver from Monday to Saturday between 8 am and 4 pm.'],
+  ['Risk', 'The goods are your responsibility from the moment you sign.', 0, 0],
+  ['Returns', 'Unopened goods can come back within 30 days.', 'Unopened goods can come back within 60 days.', 'Unopened goods can come back within 30 days, in their original box.'],
+  ['Faults', 'Tell us about a fault within 7 days.', 0, 'Tell us about a fault within 7 days and we replace the goods.'],
+  ['Ending', 'Either side can end this agreement with 30 days notice.', 0, 0],
+];
+let rows, con, now;
+function marked(a, b) { const A = a.split(' '), B = b.split(' '), t = Array.from({ length: A.length + 1 }, () => Array(B.length + 1).fill(0));
+  for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--) t[i][j] = A[i] === B[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  const out = []; let i = 0, j = 0; while (j < B.length) { if (A[i] === B[j]) { out.push([B[j++], 0]); i++; } else if (i < A.length && t[i + 1][j] >= t[i][j + 1]) i++; else out.push([B[j++], 1]); }
+  let s = ''; out.forEach(([w, m], k) => { const was = k && out[k - 1][1]; if (was && !m) s += '</mark>'; if (k) s += ' '; if (m && !was) s += '<mark>'; s += esc(w); }); return s + (out.at(-1)[1] ? '</mark>' : ''); }
+const TAG = { p: 'From Priya', m: 'From Malik', o: 'As before', b: 'From both', own: 'Your words' };
+const textOf = (r, k) => k === 'b' ? `${r.p} ${r.m}` : r[k];
+function drawResult() { $('res').innerHTML = rows.map(r => r.con ? `<div class="line${r.pick ? '' : ' is-open'}" data-i="${r.i}">${r.pick ? `<div><label for="t${r.i}">${r.t}</label><textarea class="ui-textarea" id="t${r.i}" rows="2"></textarea></div><span>${TAG[r.pick]}</span>` : `<p><b>${r.t}.</b> Not decided yet</p><span><button class="ui-link" data-go="${r.i}">Decide</button></span>`}</div>` : `<div class="line"><p><b>${r.t}.</b> ${esc(r.text)}</p><span>${r.from ? TAG[r.from] : ''}</span></div>`).join('');
+  con.forEach(r => { if (r.pick) $('t' + r.i).value = r.text; }); mark(); }
+function mark() { const left = con.filter(r => !r.pick).length, r = con[now];
+  document.querySelectorAll('.line').forEach(l => l.classList.toggle('is-now', !!r && +l.dataset.i === r.i));
+  $('ttl').textContent = !con.length ? 'Both changes fit together' : left ? `${left} ${left === 1 ? 'conflict' : 'conflicts'} to decide` : 'All conflicts decided';
+  $('sum').textContent = con.length ? '' : `${rows.filter(x => x.from).length} changes merged, no conflicts`; if (!r) return;
+  $('pos').textContent = `${r.t}, ${now + 1} of ${con.length}`; document.querySelectorAll('.pane').forEach(p => p.classList.toggle('is-on', r.pick === p.dataset.k)); }
+function show(n, focus) { now = (n + con.length) % con.length; const r = con[now]; $('to').textContent = r.o; $('tp').innerHTML = marked(r.o, r.p); $('tm').innerHTML = marked(r.o, r.m); mark(); if (focus) { scrollTo({ top: 0, behavior: 'smooth' }); document.querySelector('[data-use=p]').focus({ preventScroll: true }); } }
+$('prev').addEventListener('click', () => show(now - 1)); $('next').addEventListener('click', () => show(now + 1));
+$('cmp').addEventListener('click', e => { const b = e.target.closest('[data-use]'); if (!b) return; const r = con[now]; r.pick = b.dataset.use; r.text = textOf(r, r.pick); drawResult(); ui.say(`${r.t}: ${TAG[r.pick]}`);
+  const nx = con.findIndex((x, i) => i > now && !x.pick), any = nx >= 0 ? nx : con.findIndex(x => !x.pick);
+  if (any >= 0) setTimeout(() => { if (con[now] === r) { show(any); ui.settle($('cmp')); } }, 700); });
+$('res').addEventListener('input', e => { const l = e.target.closest('.line'), r = rows[l.dataset.i]; r.text = e.target.value; const same = ['p', 'm', 'o', 'b'].find(k => textOf(r, k) === r.text); r.pick = same || 'own'; l.lastElementChild.textContent = TAG[r.pick]; mark(); });
+$('res').addEventListener('focusin', e => { const l = e.target.closest('.line'); if (l && e.target.matches('textarea')) show(con.indexOf(rows[l.dataset.i])); });
+$('res').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(con.indexOf(rows[b.dataset.go]), true); });
+$('save').addEventListener('click', () => { const n = con.findIndex(r => !r.pick); if (n >= 0) { show(n, true); ui.toast('Decide this one first, then save.'); return; }
+  $('paper').innerHTML = `<h2 class="ui-title">Terms of sale</h2>${rows.map(r => `<p><b>${r.t}.</b> ${esc(r.text)}</p>`).join('')}`; ui.toast.clear(); $('work').hidden = true; $('done').hidden = false; scrollTo(0, 0); ui.settle($('done')); $('donet').focus(); });
+$('back').addEventListener('click', () => { $('done').hidden = true; $('work').hidden = false; ui.settle($('work')); $('save').focus(); });
+document.addEventListener('ui:state', () => { const s = ui.state; let src = s === 'no-conflicts' ? DATA.map(([t, o, p, m]) => [t, o, p, p ? 0 : m]) : DATA;
+  if (s === 'many') src = Array.from({ length: 6 }, (_, k) => DATA.map(([t, ...x]) => [k ? `${t}, schedule ${k}` : t, ...x])).flat();
+  rows = src.map(([t, o, p, m], i) => { const c = !!(p && m); return { t, i, o, p: p || o, m: m || o, con: c, from: c ? '' : p ? 'p' : m ? 'm' : '', text: c ? '' : p || m || o }; }); con = rows.filter(r => r.con); now = 0;
+  if (s === 'all-decided') con.forEach((r, i) => { r.pick = 'pmb'[i % 3]; r.text = textOf(r, r.pick); });
+  $('cmp').hidden = !con.length; $('step').hidden = !con.length; $('done').hidden = true; $('work').hidden = false; drawResult(); if (con.length) show(0); });
+</script>
+</body>
+</html>

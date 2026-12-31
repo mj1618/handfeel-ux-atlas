@@ -74,6 +74,7 @@ Each row becomes a card: the ticket on top, the time left below it and the butto
 - tv: A wall screen: only late and soon, large.
 - watch: A buzz 10 minutes before the next one is late.
 - terminal: A column that sorts by the minutes left.
+- Equivalent to [Auction lots list](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/auction-lots-list.md) in Auction houses and live auctions: All lots as pictures in number order, each with estimate, highest bid and time left.
 
 ## Also consider
 
@@ -81,3 +82,4 @@ Each row becomes a card: the ticket on top, the time left below it and the butto
 - [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md): Let a support team answer the right customer next, with the order and history at hand.
 - [Watch status with review date](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-labels/watching-with-a-plan.md) in Status badges and tags: Says what is watched and until when. Then it changes to Decide now.
 - Alternative to [Reply time targets (SLA policies)](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/reply-time-targets.md) in Support inboxes and tickets: Set reply and solve times by priority, and see how many of last month’s tickets would be late.
+- Alternative to [Timed auction with a clock that starts again](https://mj1618.github.io/handfeel-ux-atlas/index/types/auction-houses/timed-auction-with-resetting-clock.md) in Auction houses and live auctions: Lots close one after another. A late bid gives that lot a full minute again.

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equaliser curve with points</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; border-bottom: 1px solid var(--line); }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 12px 16px; border-top: 1px solid var(--line); min-width: 0; }
+  .ed__foot > p { flex: 1 1 260px; margin: 0; min-width: 0; }
+  .slide { display: flex; align-items: center; gap: 12px; min-width: 0; font-size: var(--fs-14); }
+  .slide input { flex: 1; min-width: 0; width: 180px; min-height: 24px; accent-color: var(--primary); }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-radius: 0; } }
+  @media (max-width: 639px) { .slide input { min-height: 44px; } }
+  .ed { max-width: 960px; } .desk { padding: 20px 24px 8px; min-width: 0; } .graph { position: relative; height: 340px; border-radius: var(--r-md); background: var(--surface-2); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: copy; overflow: hidden; } .graph svg { position: absolute; inset: 0; width: 100%; height: 100%; } .graph svg * { vector-effect: non-scaling-stroke; }
+  .grid { stroke: var(--line); stroke-width: 1; fill: none; } .zero { stroke: var(--line-press); stroke-width: 1; } .live { fill: var(--wash-3); } .area { fill: color-mix(in oklab, var(--accent) 16%, transparent); } .sum { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; } .one { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .is-off .sum { stroke: var(--line-press); } .is-off .area, .is-off .one { display: none; }
+  .p { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 0; padding: 0; background: none; display: grid; place-items: center; touch-action: none; cursor: grab; } .p span { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--accent); background: var(--surface); font-size: var(--fs-13); line-height: 22px; font-weight: var(--fw-strong); text-align: center; color: var(--text); } .p[aria-pressed="true"] span { background: var(--primary); color: var(--on-primary); border-color: var(--surface); box-shadow: 0 0 0 2px var(--primary); } .p:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 50%; }
+  .ax { position: relative; height: 22px; font-size: var(--fs-12); color: var(--text-muted); font-variant-numeric: tabular-nums; } .ax span { position: absolute; transform: translateX(-50%); line-height: 22px; white-space: nowrap; } .side span { position: absolute; left: 6px; padding: 0 4px; border-radius: var(--r-sm); background: var(--surface-2); transform: translateY(-50%); font-size: var(--fs-12); color: var(--text); font-variant-numeric: tabular-nums; pointer-events: none; }
+  .set { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; padding: 8px 24px 16px; min-height: 88px; } .set .ui-field { flex: 0 1 130px; min-width: 0; } .set .ui-field:first-child { flex-basis: 170px; } .set #del { margin-left: auto; } .set p { margin: auto 0; }
+  @media (max-width: 859px) { .desk { padding: 16px 16px 4px; } .set { padding: 8px 16px 16px; } } @media (max-width: 639px) { .graph { height: 300px; } .set .ui-field, .set .ui-field:first-child { flex: 1 1 40%; } .set #del { flex: 1 1 100%; } .ax span:nth-child(even) { display: none; } }
+</style>
+</head>
+<body>
+<main class="ed" id="ed">
+  <header class="ed__top"><h1 class="ui-truncate">Equaliser</h1><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="on" checked><span>On</span></label>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button></header>
+  <div class="desk"><div class="graph" id="graph" role="group" aria-label="Tone from low to high, loudness from −18 to +18 decibels"><svg viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true"><path class="live" id="live"/><path class="grid" id="lines"/><path class="zero" d="M0 180H1000"/><path class="area" id="area"/><path class="one" id="one"/><path class="sum" id="sum"/></svg><div class="side" aria-hidden="true"><span style="top:16.7%">+12</span><span style="top:46%">0 dB</span><span style="top:83.3%">−12</span></div></div><div class="ax" id="ax" aria-hidden="true"></div></div>
+  <div class="set" id="set"><div class="ui-field"><label class="ui-label" for="kind"><span>Point <span id="no"></span></span></label><span class="ui-select"><select id="kind"><option value="peaking">Raise or lower</option><option value="highpass">Cut everything below</option><option value="lowpass">Cut everything above</option><option value="lowshelf">All low tones</option><option value="highshelf">All high tones</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="f">Tone, Hz</label><input class="ui-input" id="f" inputmode="numeric" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="g">Loudness, dB</label><input class="ui-input" id="g" inputmode="text" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="w">Width</label><span class="ui-select"><select id="w"><option value="0.5">Very wide</option><option value="1">Wide</option><option value="2.2">Medium</option><option value="5">Narrow</option><option value="12">Very narrow</option></select></span></div><button class="ui-btn" id="del" type="button">Remove point</button></div>
+  <footer class="ed__foot" data-ui-foot><button class="ui-btn" id="play" type="button"></button><p class="ui-small ui-muted" id="note"></p></footer>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* Undo and redo over whole states. keep() is called before a change. */
+const past = [], ahead = [];
+function history(get, set) {
+  const paint = () => { if ($('#undo')) $('#undo').disabled = !past.length; if ($('#redo')) $('#redo').disabled = !ahead.length; };
+  const go = (a, b) => { if (!a.length) return; b.push(get()); set(a.pop()); paint(); };
+  if ($('#undo')) $('#undo').onclick = () => go(past, ahead);
+  if ($('#redo')) $('#redo').onclick = () => go(ahead, past);
+  paint();
+  return { keep() { past.push(get()); if (past.length > 40) past.shift(); ahead.length = 0; paint(); }, back: () => go(past, ahead) };
+}
+/* A made-up recording: a phone greeting with a noise at the start, a slip of the tongue and a click at the end. The voice is built from tones, so nothing is loaded. */
+const RATE = 44100, SAID = [[1.6, 2.7, 'Thanks for calling Harbour Supplies.'], [5.1, 3.5, 'We are open Monday to Friday, eight to five.'], [9.3, 2.6, 'Um, sorry, that is wrong. Once more.'], [12.9, 3.7, 'We are open Monday to Saturday, eight to five.'], [17.5, 3.8, 'Press 1 for orders, or stay on the line.']];
+const rand = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const VOWEL = { a: [730, 1090, 2440], e: [530, 1840, 2480], i: [340, 2150, 2900], o: [540, 900, 2400], u: [330, 880, 2240], y: [340, 2100, 2800] };
+function speak(out, t0, len, text, seed = 3) {
+  const rnd = rand(seed), syl = (text.toLowerCase().replace('1', 'wun').match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy ]*(?= |$))?/g) || ['a']), one = len / syl.length; let ph = 0;
+  const y = [[0, 0], [0, 0], [0, 0]]; let hp = 0;
+  syl.forEach((s, n) => {
+    const v = VOWEL[(s.match(/[aeiouy]/) || ['a'])[0]], hiss = /^[ ,.]*(s|f|th|h|c|ch)/.test(s) ? .28 : .07, stop = /[,.]/.test(s) ? .3 : 0, loud = .75 + rnd() * .4, from = Math.floor((t0 + n * one) * RATE), size = Math.floor(one * RATE);
+    const r = v.map((f, i) => { const bw = [80, 110, 170][i], R = Math.exp(-Math.PI * bw / RATE); return [2 * R * Math.cos(2 * Math.PI * f / RATE), -R * R, (1 - R) * [1, .6, .4][i]]; });
+    for (let i = 0; i < size && from + i < out.length; i++) {
+      const p = i / size, f0 = 122 * (1.14 - .26 * (n + p) / syl.length + .05 * Math.sin(p * 3.1 + n)); ph = (ph + f0 / RATE) % 1;
+      const body = p < stop ? 0 : Math.sin(Math.PI * clamp((p - Math.max(stop, hiss * .6)) / (1 - Math.max(stop, hiss * .6)), 0, 1)) ** .55, src = (ph < .55 ? Math.sin(Math.PI * ph / .55) ** 2 - .3 : -.3) * body, noise = (rnd() - .5); let sum = 0;
+      r.forEach((c, k) => { const q = y[k], z = src * c[2] * 9 + c[0] * q[0] + c[1] * q[1]; q[1] = q[0]; q[0] = z; sum += z; });
+      const air = noise - hp; hp = noise; out[from + i] += loud * (sum * .3 + (p > stop && p < stop + hiss ? air * .16 * Math.sin(Math.PI * (p - stop) / hiss) : 0));
+    }
+  });
+}
+function level(d, top = .82) { let m = 0; for (let i = 0; i < d.length; i++) m = Math.max(m, Math.abs(d[i])); for (let i = 0; i < d.length; i++) d[i] *= top / m; return d; }
+/* Even out loud and quiet syllables, as a phone does */
+function squash(d) { level(d, 2.6); for (let i = 0; i < d.length; i++) d[i] = Math.tanh(d[i]); return level(d); }
+function recording({ hum = .003, hiss = .004, said = SAID, secs = 24, knocks = true } = {}) {
+  const d = new Float32Array(Math.floor(secs * RATE)), rnd = rand(9); said.forEach(([t, l, s], i) => speak(d, t, l, s, i + 3)); squash(d);
+  for (let i = 0; i < d.length; i++) d[i] += hum * (Math.sin(i / RATE * 628) + .8 * Math.sin(i / RATE * 314)) + (rnd() - .5) * 2 * hiss;
+  if (knocks) [[.45, .5], [.72, .28], [22.7, .42], [22.86, .3]].forEach(([t, v]) => { for (let i = 0; i < 5000; i++) d[Math.floor(t * RATE) + i] += v * Math.exp(-i / 700) * (Math.sin(i * .021) * .7 + (rnd() - .5) * .7); });
+  return d;
+}
+const clock = (t, dec = 1) => { const n = 10 ** dec, v = Math.round(Math.max(0, t) * n) / n, m = Math.floor(v / 60); return `${m}:${(v - m * 60).toFixed(dec).padStart(dec ? 3 + dec : 2, '0')}`; };
+const long = (t) => `${(Math.round(t * 10) / 10).toFixed(1)} s`;
+/* Bars from the real samples. tone(t) gives the colour, gain(t) the loudness at that moment. */
+function wave(canvas, d, a, b, { tone = () => css('--text'), gain, scale = 1 } = {}) {
+  const w = canvas.clientWidth, h = canvas.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (!w || !h) return; if (canvas.width !== Math.round(w * r) || canvas.height !== Math.round(h * r)) { canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); }
+  const g = canvas.getContext('2d'), n = Math.floor(w / 3), per = (b - a) * RATE / n; g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+  for (let i = 0; i < n; i++) { const s = Math.floor(a * RATE + i * per), e = Math.min(d.length, Math.floor(s + per) + 1), step = Math.max(1, Math.floor(per / 220)); if (s >= d.length || s < 0) continue; let m = 0; for (let k = s; k < e; k += step) { const v = Math.abs(d[k]); if (v > m) m = v; } const t = a + (i + .5) * (b - a) / n, z = Math.min(1, m * scale * (gain ? gain(t) : 1)), y = Math.max(1.5, z * h * .96); g.fillStyle = tone(t); g.fillRect(i * 3 + .5, (h - y) / 2, 2, y); }
+}
+/* One player. The hand on the screen follows the clock, so it moves even where a browser plays no sound. */
+const player = {
+  on: false, ctx: null, chain: null, node: null, t0: 0, from: 0, to: 0, loop: false,
+  open() { try { this.ctx ||= new AudioContext(); if (this.ctx.state === 'suspended') this.ctx.resume(); } catch { this.ctx = null; } return this.ctx; },
+  play(d, from, to, { loop = false, tick, end } = {}) {
+    this.stop(true); const c = this.open(); Object.assign(this, { on: true, from, to, loop, tick, end, t0: performance.now() });
+    if (c) { const a = Math.floor(from * RATE), n = Math.max(1, Math.floor(to * RATE) - a), buf = c.createBuffer(1, n, RATE); buf.copyToChannel(d.subarray(a, a + n), 0); this.node = c.createBufferSource(); this.node.buffer = buf; this.node.loop = loop; this.node.connect(this.chain ? this.chain(c) : c.destination); this.node.start(); }
+    const step = () => { if (!this.on) return; if (this.now() >= this.to && !this.loop) return this.stop(); this.tick?.(this.now()); this.raf = requestAnimationFrame(step); }; this.raf = requestAnimationFrame(step);
+  },
+  now() { const p = (performance.now() - this.t0) / 1000, l = this.to - this.from; return this.from + (this.loop ? p % l : p); },
+  stop(quiet) { if (!this.on) return; const t = Math.min(this.now(), this.to); this.on = false; cancelAnimationFrame(this.raf); try { this.node?.stop(); } catch { /* not started */ } this.node = null; if (!quiet) this.end?.(t); },
+};
+const playLook = (b, on, word = 'Play') => { b.innerHTML = `${ui.icon(on ? 'pause' : 'play')}<span>${on ? 'Pause' : word}</span>`; };
+const typing = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range' || e.target.closest?.('dialog, [popover]');
+const redraw = (fn, el) => { new ResizeObserver(fn).observe(el); window.hf?.on?.('theme', () => setTimeout(fn, 30)); };
+/* Filters for the sums on the screen and for the sound: the same five kinds, worked out the same way */
+const DB = 12, BANDS = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000], hz = (f) => f >= 1000 ? `${+(f / 1000).toFixed(f % 1000 && f < 10000 ? 1 : 0)}k` : `${Math.round(f)}`, dbText = (g) => `${g > 0 ? '+' : g < 0 ? '−' : ''}${Math.abs(Math.round(g * 10) / 10)}`;
+function coef({ kind = 'peaking', f, g = 0, q = 1.1 }) {
+  const A = 10 ** (g / 40), w = 2 * Math.PI * Math.min(f, RATE * .49) / RATE, c = Math.cos(w), s = Math.sin(w), al = s / (2 * q), sh = s * Math.SQRT1_2, k = 2 * Math.sqrt(A) * sh;
+  return { peaking: [1 + al * A, -2 * c, 1 - al * A, 1 + al / A, -2 * c, 1 - al / A], highpass: [(1 + c) / 2, -1 - c, (1 + c) / 2, 1 + al, -2 * c, 1 - al], lowpass: [(1 - c) / 2, 1 - c, (1 - c) / 2, 1 + al, -2 * c, 1 - al],
+    lowshelf: [A * (A + 1 - (A - 1) * c + k), 2 * A * (A - 1 - (A + 1) * c), A * (A + 1 - (A - 1) * c - k), A + 1 + (A - 1) * c + k, -2 * (A - 1 + (A + 1) * c), A + 1 + (A - 1) * c - k], highshelf: [A * (A + 1 + (A - 1) * c + k), -2 * A * (A - 1 + (A + 1) * c), A * (A + 1 + (A - 1) * c - k), A + 1 - (A - 1) * c + k, 2 * (A - 1 - (A + 1) * c), A + 1 - (A - 1) * c - k] }[kind];
+}
+const answer = (list, f) => list.reduce((sum, p) => { const [b0, b1, b2, a0, a1, a2] = coef(p), w = 2 * Math.PI * f / RATE, c1 = Math.cos(w), c2 = Math.cos(2 * w), s1 = Math.sin(w), s2 = Math.sin(2 * w), n = (b0 + b1 * c1 + b2 * c2) ** 2 + (b1 * s1 + b2 * s2) ** 2, m = (a0 + a1 * c1 + a2 * c2) ** 2 + (a1 * s1 + a2 * s2) ** 2; return sum + 10 * Math.log10(Math.max(1e-9, n / m)); }, 0);
+const FREQ = Array.from({ length: 121 }, (_, i) => 20 * 1000 ** (i / 120));
+/* What is made louder could distort, so everything comes down by the highest point */
+const spare = (list) => Math.max(0, ...FREQ.map((f) => answer(list, f)));
+const SOUND = recording({ said: [[.3, 2.7, SAID[0][2]], [3.6, 3.5, SAID[3][2]], [7.6, 3.7, SAID[4][2]]], secs: 11.8, hum: .035, hiss: .012, knocks: false });
+/* Playing goes through real filters that glide to new values, so a change is heard at once */
+const eq = { list: [], on: true, nodes: [], out: null, look: null,
+  chain(c) { eq.out = c.createGain(); eq.look = c.createAnalyser(); eq.look.fftSize = 4096; eq.look.smoothingTimeConstant = .75; eq.nodes = []; eq.start = c.createGain(); eq.out.connect(eq.look); eq.look.connect(c.destination); eq.wire(c); return eq.start; },
+  wire(c) { eq.start.disconnect(); eq.nodes.forEach((n) => n.disconnect()); eq.nodes = eq.list.map((p) => { const n = c.createBiquadFilter(); n.type = p.kind || 'peaking'; return n; }); [eq.start, ...eq.nodes, eq.out].reduce((a, b) => { a.connect(b); return b; }); eq.tune(true); },
+  tune(now) { const c = player.ctx; if (!eq.out || !c) return; if (eq.nodes.length !== eq.list.length || eq.list.some((p, i) => eq.nodes[i].type !== (p.kind || 'peaking'))) return eq.wire(c); const to = (a, v) => now ? a.setValueAtTime(v, c.currentTime) : a.setTargetAtTime(v, c.currentTime, .03); eq.list.forEach((p, i) => { const cut = /pass/.test(p.kind || ''); to(eq.nodes[i].frequency, eq.on || !cut ? p.f : p.kind === 'highpass' ? 10 : 21000); to(eq.nodes[i].Q, cut ? 20 * Math.log10(p.q || .7) : p.q || 1.1); to(eq.nodes[i].gain, eq.on ? p.g || 0 : 0); }); to(eq.out.gain, eq.on ? 10 ** (-spare(eq.list) / 20) : 1); },
+};
+const toggleSound = (draw, tick) => { if (player.on) { player.stop(); return; } player.chain = eq.chain; player.play(SOUND, 0, SOUND.length / RATE, { loop: true, tick, end: () => draw() }); draw(); };
+/* Ready sounds, one number for every slider */
+const READY = [['flat', 'Flat', 'As recorded', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]], ['voice', 'Clear voice', 'Words are easier to follow', [-9, -7, -4, -2, 0, 1, 3, 4, 2, 0]], ['rumble', 'Less rumble', 'Takes out hum, wind and traffic', [-12, -11, -7, -2, 0, 0, 0, 0, 0, 0]], ['hiss', 'Less hiss', 'Softens noise and sharp S sounds', [0, 0, 0, 0, 0, 0, -1, -4, -8, -10]], ['warm', 'Warm', 'Fuller and softer', [0, 2, 4, 3, 1, 0, -1, -2, -3, -3]], ['bass', 'More bass', 'Deep tones louder', [6, 6, 5, 2, 0, 0, 0, 0, 0, 0]], ['treble', 'More treble', 'High tones louder', [0, 0, 0, 0, 0, 1, 2, 4, 6, 6]], ['phone', 'Phone line', 'How callers hear it', [-12, -12, -12, -6, 0, 3, 4, 1, -12, -12]]];
+const bandList = (v) => v.map((g, i) => ({ f: BANDS[i], g, q: 1.1 }));
+const LOW = 20, HIGH = 20000, MAX = 18, graph = $('#graph'), X = (f) => Math.log(f / LOW) / Math.log(HIGH / LOW) * 1000, F = (x) => LOW * (HIGH / LOW) ** (x / 1000), Y = (g) => 180 - g * 10, cut = (p) => /pass/.test(p.kind);
+let pts = [{ id: 1, kind: 'highpass', f: 95, g: 0, q: .7 }, { id: 2, kind: 'peaking', f: 420, g: -5, q: 1 }, { id: 3, kind: 'peaking', f: 3200, g: 6, q: 1 }], sel = 3, next = 4;
+const hist = history(() => ({ pts, sel }), (s) => { ({ pts, sel } = s); draw(); });
+$('#lines').setAttribute('d', [50, 100, 200, 500, 1000, 2000, 5000, 10000].map((f) => `M${X(f).toFixed(1)} 0V360`).join('') + [60, 300].map((y) => `M0 ${y}H1000`).join('')); $('#ax').innerHTML = [50, 100, 200, 500, 1000, 2000, 5000, 10000].map((f) => `<span style="left:${X(f) / 10}%">${hz(f)}${f === 10000 ? ' Hz' : ''}</span>`).join('');
+/* How loud each tone of the whole recording is on average, so there is something to aim at before Play */
+const rest = (() => { const N = 4096, sum = new Float32Array(N / 2), hops = 36; for (let h = 0; h < hops; h++) { const re = new Float32Array(N), im = new Float32Array(N), at = Math.floor((SOUND.length - N) * h / hops); for (let i = 0; i < N; i++) { let r = 0; for (let b = 0, k = i; b < 12; b++, k >>= 1) r = r << 1 | k & 1; re[r] = SOUND[at + i] * (.5 - .5 * Math.cos(2 * Math.PI * i / N)); }
+  for (let n = 2; n <= N; n *= 2) { const c = Math.cos(-2 * Math.PI / n), s = Math.sin(-2 * Math.PI / n); for (let i = 0; i < N; i += n) { let wr = 1, wi = 0; for (let k = 0; k < n / 2; k++) { const a = i + k, b = a + n / 2, tr = re[b] * wr - im[b] * wi, ti = re[b] * wi + im[b] * wr; re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti; [wr, wi] = [wr * c - wi * s, wr * s + wi * c]; } } } for (let i = 0; i < N / 2; i++) sum[i] += (re[i] ** 2 + im[i] ** 2) / hops; } return sum.map((v) => 10 * Math.log10(v + 1e-9) - 60); })();
+const STEP = Array.from({ length: 140 }, (_, i) => F(i / 139 * 1000));
+function spectrum(live) { const a = eq.look; let read = (i) => rest[i], w = RATE / 4096, add = (f) => eq.on ? answer(eq.list, f) : 0; if (live && a) { const b = spectrum.b ||= new Float32Array(a.frequencyBinCount); a.getFloatFrequencyData(b); if (b[40] > -200) { read = (i) => b[i]; add = () => 0; } } const top = (f, n) => { let m = -160; for (let k = Math.max(1, Math.floor(f / w)); k <= Math.max(Math.floor(f / w) + 1, n / w) && k < 2048; k++) m = Math.max(m, read(k)); return m; }; $('#live').setAttribute('d', `M0 360L${STEP.map((f, i) => `${(X(f)).toFixed(1)} ${clamp(360 - (top(f, STEP[i + 1] || f * 1.05) + add(f) + 100) * 3.4, 6, 360).toFixed(1)}`).join('L')}L1000 360Z`); }
+const line = (l) => STEP.map((f) => `${X(f).toFixed(1)} ${clamp(Y(answer(l, f)), -20, 380).toFixed(1)}`).join('L'), hy = (p) => cut(p) ? Y(0) : clamp(Y(p.g), 8, 352);
+function draw(fields = true) {
+  eq.list = pts; eq.tune(); const s = line(pts), now = pts.find((p) => p.id === sel); $('#sum').setAttribute('d', `M${s}`); $('#area').setAttribute('d', `M0 180L${s}L1000 180Z`); $('#one').setAttribute('d', now && pts.length > 1 ? `M${line([now])}` : '');
+  $$('.p', graph).forEach((b) => { if (!pts.some((p) => p.id === +b.dataset.id)) b.remove(); }); pts.forEach((p, i) => { const b = $(`.p[data-id="${p.id}"]`, graph) || addDot(p.id); b.style.left = `${clamp(X(p.f) / 10, 1.4, 98.6)}%`; b.style.top = `${hy(p) / 3.6}%`; b.firstChild.textContent = i + 1; b.setAttribute('aria-pressed', p.id === sel); b.setAttribute('aria-label', `Point ${i + 1}: ${cut(p) ? $(`#kind option[value=${p.kind}]`).textContent.toLowerCase() : `${dbText(p.g)} decibels at`} ${Math.round(p.f)} hertz`); });
+  $$('#set > *').forEach((e) => { e.hidden = !now; }); if (now) { $('#no').textContent = pts.indexOf(now) + 1; $('#kind').value = now.kind; $('#g').disabled = cut(now); $('#w').disabled = /shelf/.test(now.kind); if (fields) { $('#f').value = Math.round(now.f); $('#g').value = cut(now) ? '' : dbText(now.g); } const o = $$('#w option').reduce((a, b) => Math.abs(Math.log(b.value / now.q)) < Math.abs(Math.log(a.value / now.q)) ? b : a); $('#w').value = o.value; }
+  $('#ed').classList.toggle('is-off', !eq.on); $('#on').checked = eq.on; $('#note').textContent = !eq.on ? 'Off. You hear the recording as it is.' : pts.length >= 8 ? '8 points is the most. Remove one to add another.' : pts.length ? 'Press the graph to add a point. Scroll or pinch over a point to make it wider or narrower.' : 'Press the graph to add a point. Up is louder, down is quieter, left is low tones.'; playLook($('#play'), player.on); if (!player.on) spectrum(false);
+}
+const change = (id, o) => { pts = pts.map((p) => p.id === id ? { ...p, ...o } : p); if (!eq.on) eq.on = true; };
+const at = (e) => { const r = graph.getBoundingClientRect(); return [F(clamp((e.clientX - r.left) / r.width, 0, 1) * 1000), clamp((180 - (e.clientY - r.top) / r.height * 360) / 10, -MAX, MAX)]; }, snap = (g) => Math.abs(g) < .5 ? 0 : Math.round(g * 10) / 10;
+function addDot(id) { const b = document.createElement('button'); b.type = 'button'; b.className = 'p'; b.dataset.id = id; b.append(document.createElement('span')); graph.append(b);
+  b.addEventListener('focus', () => { if (sel !== id) { sel = id; draw(); } });
+  b.addEventListener('keydown', (e) => { const p = pts.find((x) => x.id === id), k = e.shiftKey ? 5 : 1; if (e.metaKey || e.ctrlKey) return; const o = { ArrowUp: { g: p.g + .5 * k }, ArrowDown: { g: p.g - .5 * k }, ArrowRight: { f: p.f * 1.03 ** k }, ArrowLeft: { f: p.f / 1.03 ** k }, '+': { q: p.q / 1.3 }, '=': { q: p.q / 1.3 }, '-': { q: p.q * 1.3 } }[e.key]; if (o) { e.preventDefault(); if (cut(p) && 'g' in o) return; hist.keep(); if ('g' in o) o.g = clamp(o.g, -MAX, MAX); if ('f' in o) o.f = clamp(o.f, LOW, HIGH); if ('q' in o) o.q = clamp(o.q, .3, 16); change(id, o); draw(); } else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); remove(); } }); return b; }
+function remove() { hist.keep(); const i = pts.findIndex((p) => p.id === sel); pts = pts.filter((p) => p.id !== sel); sel = (pts[i] || pts[i - 1])?.id ?? 0; draw(); ($(`.p[data-id="${sel}"]`) || $('#undo')).focus({ preventScroll: true }); }
+/* One finger moves a point, a second finger changes its width. A press on the empty graph makes a point and holds it. */
+const down = new Map(); let grab = null, pinch = 0; const apart = () => { const [a, b] = [...down.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+graph.addEventListener('pointerdown', (e) => { if (e.button) return; down.set(e.pointerId, [e.clientX, e.clientY]); graph.setPointerCapture(e.pointerId); if (down.size === 2) { pinch = apart(); return; } if (down.size > 2) return; const dot = e.target.closest('.p'); if (!dot && pts.length >= 8) { grab = null; return; } hist.keep(); let [f, g] = at(e); if (dot) { sel = +dot.dataset.id; const p = pts.find((x) => x.id === sel); grab = { id: sel, dx: Math.log(p.f / f), dy: cut(p) ? 0 : p.g - g }; } else { sel = next++; pts = [...pts, { id: sel, kind: 'peaking', f, g: snap(g), q: 1 }]; eq.on = true; grab = { id: sel, dx: 0, dy: 0 }; } draw(); $(`.p[data-id="${sel}"]`).focus({ preventScroll: true }); e.preventDefault(); });
+graph.addEventListener('pointermove', (e) => { if (!down.has(e.pointerId)) return; down.set(e.pointerId, [e.clientX, e.clientY]); if (!grab) return; const p = pts.find((x) => x.id === grab.id); if (!p) return; if (down.size === 2) { const n = apart(); change(p.id, { q: clamp(p.q * pinch / n, .3, 16) }); pinch = n; } else if (down.size === 1) { const [f, g] = at(e); change(p.id, { f: clamp(f * Math.exp(grab.dx), LOW, HIGH), ...cut(p) ? {} : { g: snap(clamp(g + grab.dy, -MAX, MAX)) } }); } draw(); });
+['pointerup', 'pointercancel'].forEach((n) => graph.addEventListener(n, (e) => { down.delete(e.pointerId); if (down.size) { const p = pts.find((x) => x.id === grab?.id), [q] = [...down.values()]; if (p) { const [f, g] = at({ clientX: q[0], clientY: q[1] }); grab = { id: p.id, dx: Math.log(p.f / f), dy: cut(p) ? 0 : p.g - g }; } } else grab = null; }));
+let wheel = 0; graph.addEventListener('wheel', (e) => { const d = e.target.closest('.p'); if (!d) return; e.preventDefault(); const id = +d.dataset.id; if (!wheel) hist.keep(); clearTimeout(wheel); wheel = setTimeout(() => { wheel = 0; }, 500); sel = id; const p = pts.find((x) => x.id === id); change(id, { q: clamp(p.q * Math.exp(-e.deltaY * .004), .3, 16) }); draw(); }, { passive: false });
+$('#kind').onchange = (e) => { hist.keep(); const k = e.target.value; change(sel, { kind: k, q: /pass/.test(k) ? .7 : 1 }); draw(); }; $('#w').onchange = (e) => { hist.keep(); change(sel, { q: +e.target.value }); draw(); }; $('#del').onclick = remove;
+const num = (s) => { const t = s.replace(/−/g, '-').replace(',', '.').trim(), k = /k$/i.test(t) ? 1000 : 1, n = parseFloat(t); return Number.isFinite(n) ? n * k : null; };
+[['#f', 'f', LOW, HIGH], ['#g', 'g', -MAX, MAX]].forEach(([s, k, a, b]) => { $(s).addEventListener('change', (e) => { const n = num(e.target.value); if (n !== null) { hist.keep(); change(sel, { [k]: clamp(n, a, b) }); } draw(); }); $(s).addEventListener('keydown', (e) => { if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return; e.preventDefault(); const p = pts.find((x) => x.id === sel), up = e.key === 'ArrowUp' ? 1 : -1; hist.keep(); change(sel, { [k]: clamp(k === 'f' ? p.f * 1.03 ** up : p.g + up * .5, a, b) }); draw(); }); });
+$('#on').onchange = (e) => { eq.on = e.target.checked; draw(); }; $('#play').onclick = () => toggleSound(draw, () => spectrum(true));
+document.addEventListener('keydown', (e) => { if (e.key === ' ' && !typing(e) && !e.target.closest('button:not(.p), input')) { e.preventDefault(); $('#play').click(); } });
+const state = ui.state || 'default'; if (state === 'no-points') { pts = []; sel = 0; } if (state === 'narrow-cut') { pts = [{ id: 1, kind: 'peaking', f: 100, g: -16, q: 6 }]; sel = 1; } if (state === 'off') eq.on = false; draw();
+</script>
+</body>
+</html>

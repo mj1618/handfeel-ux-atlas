@@ -100,6 +100,7 @@ The name in the top bar shows All companies or the company, and opens a sheet wi
 - tv: A wall screen shows all sites together, with the site named on every line and nothing to press.
 - email: One morning mail for all companies, grouped by company, with a link that opens the same view.
 - voice: The answer covers all and names each: 8 overdue, 3 of them at Bright & Lane. Before acting it asks which one.
+- Equivalent to [Company switcher with all companies](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-accounts/company-switcher.md) in Accounts for several companies: Press the company name to work in one set of books, or see several or all added up.
 
 ## Also consider
 

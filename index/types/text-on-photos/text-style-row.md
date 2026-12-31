@@ -80,3 +80,4 @@ This is its home. The style row slides sideways and the next one is cut off to s
 - [Meme maker with top and bottom text](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos/meme-maker.md): Choose a picture and fill in the fields. The words size themselves over the picture.
 - [Stories](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories.md): Look through short full-screen posts, and make one.
 - [Font pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md): Let someone find a font by its name, its look or its use.
+- Alternative to [Caption style presets](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions/caption-style-presets.md) in Video titles and caption styles: Press a ready look, shown on your own words, and every caption in the film has it.

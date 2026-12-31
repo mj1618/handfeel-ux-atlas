@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Housekeeping board: every room by floor, with its state</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2, h3, dl, dd, ul, ol { margin: 0; } [hidden] { display: none !important; }
+.D { --k: var(--warn); } .W { --k: var(--info); } .C { --k: var(--good); } .K { --k: var(--good); } .O { --k: var(--text-muted); }
+.room { position: relative; display: grid; align-content: center; justify-items: center; gap: 1px; min-width: 0; min-height: 76px; padding: 6px 4px; border: 1px solid transparent; border-radius: var(--r-md); color: var(--text); background: color-mix(in oklab, var(--k) 20%, var(--surface)); font: inherit; cursor: pointer; touch-action: manipulation; } .room b { font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .room small { font-size: var(--fs-12); line-height: 16px; text-align: center; } .room .ar { font-weight: var(--fw-strong); }
+.room.C { background: color-mix(in oklab, var(--k) 9%, var(--surface)); } .room.K { background: var(--surface); border-color: var(--line); } .room.K small { color: var(--text-muted); } .room.O { background: repeating-linear-gradient(135deg, var(--surface-2) 0 6px, var(--surface) 6px 12px); } .room:hover { border-color: var(--line-field); } .room[aria-pressed=true], .room[aria-expanded=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.dot { flex: none; width: 12px; height: 12px; border-radius: 3px; background: color-mix(in oklab, var(--k) 45%, var(--surface)); border: 1px solid color-mix(in oklab, var(--k) 70%, var(--surface)); } .dot.C { background: color-mix(in oklab, var(--k) 14%, var(--surface)); } .dot.K { background: var(--surface); border-color: var(--line-field); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 32px 32px 56px; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); } .lead { margin: 4px 0 20px; color: var(--text-muted); }
+.floor { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); } .floor h2 { font-size: var(--fs-14); font-weight: var(--fw-medium); padding-top: 26px; } #figs { margin-bottom: 20px; } .rooms { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
+#pop { width: 288px; } .pop h3 { font-size: var(--fs-16); } .pop .g { margin: 2px 0 12px; } .pick { display: grid; gap: 2px; margin: 0 -8px; } .pick button { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 8px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .pick button:hover { background: var(--wash-1); } .pick [aria-pressed=true] { background: var(--wash-2); font-weight: var(--fw-medium); } .pick .ui-icon { margin-left: auto; }
+@media (max-width: 860px) { .wrap { padding: 20px 16px 40px; } .floor { grid-template-columns: minmax(0, 1fr); gap: 8px; } .floor h2 { padding: 0; } .rooms { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } #pop { width: auto; } }
+</style>
+</head>
+<body>
+<main class="wrap"><h1 id="h" aria-live="polite"></h1><p class="lead" id="lead"></p><div class="ui-figs" id="figs" role="tablist" aria-label="Show rooms by state"></div><div id="floors"></div></main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover><div class="pop" id="pop-in"></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ooo" aria-labelledby="ooo-t"><button class="ui-sheet__grip" type="button"></button><form id="of" novalidate style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ooo-t"></h2></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="why">What is wrong</label><input class="ui-input" id="why" autofocus autocomplete="off" aria-describedby="why-e"><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>Say what is wrong, so it can be repaired</span></p></div><div class="ui-field"><label class="ui-label" for="until">Not sold until</label><div class="ui-control" data-ui-date><input class="ui-input" id="until" data-value="2026-12-30" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><p id="ooo-g" class="ui-small"></p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary">Take out of order</button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id), many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, ready = f => document.readyState === 'complete' ? f() : addEventListener('load', () => setTimeout(f), { once: true });
+// room, state (D dirty, W being cleaned, C clean, K checked, O out of order), guest (L left today, S stays, E empty), next arrival, cleaner
+const ST = { D: 'Dirty', W: 'Being cleaned', C: 'Clean', K: 'Checked', O: 'Out of order' }, STAFF = { A: 'Amara Diallo', L: 'Linh Pham', J: 'Jonas Weber', S: 'Sofia Costa' };
+const make = () => '101KE--,102KE3-,103DS-A,104CS-A,105DL2A,106KE--,107DS-A,108KE4-,201DL2L,202WS-L,203KE3-,204CL2L,205DS-L,206DL--,207KE--,208OE--,209DL3-,210KE--,301KE5-,302DS-J,303DL2J,304WL3J,305CS-J,306DS--,307KE--,308DL--,309KE3-,310CS-S,401DL2-,402DS--,403KE--,404OE--,405WS-S,406DL4-,407KE--,408CS-S'.split(',').map(t => ({ n: +t.slice(0, 3), st: t[3], g: t[4], a: t[5] === '-' ? 0 : +t[5], w: t[6] === '-' ? '' : t[6] }));
+const GUEST = { L: 'Guest has left', S: 'Guest stays on', E: 'Empty' };
+let R, only = 'all', cur; const WHY = { 208: 'Water leak, until Wed 30 Dec', 404: 'New carpet, until Sat 2 Jan' }; let why;
+function draw() {
+  const c = s => R.filter(r => r.st === s).length, d = c('D') + c('W'), soon = R.filter(r => 'DW'.includes(r.st) && r.a).length;
+  $('h').textContent = d ? `${many(d, 'room')} not ready yet` : 'Every room is ready'; $('lead').textContent = d ? soon ? `${soon} of them ${soon === 1 ? 'has' : 'have'} guests arriving today. The first at 2 pm.` : 'Nobody arrives in them today.' : `${c('O')} out of order. The next guests arrive at 2 pm.`;
+  $('figs').querySelectorAll('b').forEach(b => b.textContent = b.dataset.s === 'all' ? R.length : c(b.dataset.s));
+  const l = R.filter(r => only === 'all' || r.st === only);
+  $('floors').innerHTML = l.length ? [4, 3, 2, 1].map(f => [f, l.filter(r => (r.n / 100 | 0) === f)]).filter(x => x[1].length).map(([f, rs]) => `<section class="floor"><h2>Floor ${f}</h2><div class="rooms">${rs.map(r => `<button class="room ${r.st}" data-n="${r.n}" aria-haspopup="dialog" aria-label="Room ${r.n}, ${ST[r.st]}${r.a ? `, guests arrive at ${r.a} pm` : ''}"><b>${r.n}</b><small>${ST[r.st]}</small>${r.a && r.st !== 'O' ? `<small class="ar">Arrive ${r.a} pm</small>` : ''}</button>`).join('')}</div></section>`).join('') : `<div class="ui-empty"><h3>No room is ${ST[only].toLowerCase()} right now</h3></div>`;
+}
+function openRoom(n, by) { const r = R.find(x => x.n === n); cur = r; $('pop').setAttribute('aria-label', `Room ${n}`);
+  $('pop-in').innerHTML = `<h3>Room ${n}</h3><p class="g ui-small ui-muted">${r.st === 'O' ? why[n] : GUEST[r.g] + (r.a ? `. Next guests at ${r.a} pm` : '') + (r.w ? `. ${STAFF[r.w].split(' ')[0]} cleans it` : '')}</p><div class="pick">${Object.entries(ST).map(([k, t]) => `<button data-s="${k}" aria-pressed="${r.st === k}"><span class="dot ${k}"></span>${t}${r.st === k ? ui.icon('check', 'sm') : ''}</button>`).join('')}</div>`; ui.show($('pop'), by); }
+function set(r, s, text) { const old = r.st, ow = why[r.n]; r.st = s; if (text) why[r.n] = text; draw(); $('floors').querySelector(`[data-n="${r.n}"]`)?.focus({ preventScroll: true }); ui.toast(`Room ${r.n}: ${ST[s].toLowerCase()}`, { action: 'Undo', onAction() { r.st = old; why[r.n] = ow; draw(); } }); }
+$('figs').innerHTML = [['all', 'All rooms'], ...Object.entries(ST)].map(([k, t]) => `<button class="ui-fig" role="tab" data-value="${k}"><b data-s="${k}"></b><span>${t}</span></button>`).join('');
+$('figs').addEventListener('ui:change', e => { only = e.detail.value; draw(); });
+$('floors').onclick = e => { const b = e.target.closest('.room'); if (b) openRoom(+b.dataset.n, b); };
+$('pop').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; ui.hide($('pop')); if (b.dataset.s === cur.st) return; b.dataset.s === 'O' ? askOoo() : set(cur, b.dataset.s); };
+function askOoo() { $('ooo-t').textContent = `Take room ${cur.n} out of order`; $('why').value = ''; $('why-e').hidden = true; $('why').removeAttribute('aria-invalid'); $('ooo-g').textContent = cur.a ? `Guests arrive in it at ${cur.a} pm. Reception gets a message to move them.` : cur.g === 'S' ? 'A guest is staying in it. Reception gets a message to move them.' : ''; ui.open('ooo'); }
+$('why').oninput = () => { $('why-e').hidden = true; $('why').removeAttribute('aria-invalid'); };
+$('of').onsubmit = e => { e.preventDefault(); const w = $('why').value.trim(); if (!w) { $('why-e').hidden = false; $('why').setAttribute('aria-invalid', 'true'); return $('why').focus(); } if ($('until').getAttribute('aria-invalid') === 'true') return $('until').focus(); ui.close('ooo'); set(cur, 'O', `${w}, until ${$('until').value}`); };
+function show(s) { R = make(); why = { ...WHY }; if (s === 'all-ready') R.forEach(r => { if (r.st !== 'O') r.st = 'K'; }); only = s === 'only-dirty' ? 'D' : 'all'; if (only !== 'all') ready(() => $('figs').querySelector('[data-value=D]').click()); draw(); if (s === 'room-open') ready(() => openRoom(303, $('floors').querySelector('[data-n="303"]'))); if (s === 'out-of-order') { cur = R.find(r => r.n === 209); ready(askOoo); } }
+document.addEventListener('ui:state', () => show(ui.state)); show(ui.state);
+</script>
+</body>
+</html>

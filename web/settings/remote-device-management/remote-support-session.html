@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote support session</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pg { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) clamp(16px, 4vw, 40px) var(--sp-16); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; } .pg--narrow { max-width: 860px; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h2, h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } p { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+/* This screen */
+body { min-height: 100dvh; } .ask { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: var(--sp-5); padding: 24px 16px; text-align: center; } .ask .ui-input--code { width: 260px; max-width: 100%; height: 64px; font-size: 32px; text-align: center; } .ask p { max-width: 36em; } .ask .ui-field { justify-items: center; }
+.ses { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--strong); }
+.bar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); } .bar .who { margin-right: auto; display: flex; gap: 10px; align-items: baseline; min-width: 0; } .bar b { font-size: var(--fs-16); }
+.mode { margin-inline: auto; } .tools { margin-left: auto; display: flex; gap: 8px; } .bar .who { flex: 1; } .bar .tools { flex: 1; justify-content: flex-end; }
+.remote { position: relative; margin: 16px; border-radius: 6px; overflow: hidden; background: color-mix(in oklab, var(--accent) 30%, var(--surface)); display: grid; place-items: center; cursor: crosshair; touch-action: manipulation; } .remote.is-mine { cursor: default; box-shadow: 0 0 0 4px var(--accent-2); }
+.win { width: min(620px, calc(100% - 24px)); background: var(--surface); border-radius: 10px; box-shadow: var(--shadow); margin-bottom: 48px; } .win header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); font-weight: 600; } .win > div { padding: 20px 16px; display: grid; gap: 16px; }
+.pr { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } .pr .ui-two { flex: 1 1 150px; } .q { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; } .q li { display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-14); }
+.task { position: absolute; inset: auto 0 0; height: 44px; background: color-mix(in oklab, var(--text) 82%, var(--accent)); color: var(--surface); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: var(--fs-13); }
+.cur { position: absolute; left: 0; top: 0; pointer-events: none; transition: translate .7s var(--ease-out); z-index: 3; } .cur svg { width: 22px; height: 26px; display: block; fill: var(--text); stroke: var(--surface); stroke-width: 1.5; } .cur span { display: inline-block; margin: -4px 0 0 16px; padding: 1px 7px; border-radius: 6px; background: var(--text); color: var(--surface); font-size: 12px; }
+@keyframes ping { from { transform: scale(.4); } to { transform: scale(1); } } .ping { position: absolute; width: 64px; height: 64px; margin: -32px; border-radius: 50%; border: 5px solid var(--accent-2); pointer-events: none; z-index: 4; animation: ping .3s var(--ease-out); }
+.note { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 5; max-width: calc(100% - 24px); width: max-content; padding: 8px 14px; border-radius: 10px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-14); text-align: center; }
+.lost { position: absolute; inset: 0; z-index: 6; background: color-mix(in oklab, var(--strong) 80%, transparent); display: grid; place-content: center; justify-items: center; gap: 14px; color: var(--on-strong); text-align: center; padding: 16px; cursor: default; } .lost[hidden] { display: none; } .lost b { font-size: 20px; }
+@media (min-width: 1001px) { #m-file, #m-re { display: none; } } @media (max-width: 1000px) { .bar .wide { display: none; } }
+@media (max-width: 760px) { .bar { flex-wrap: wrap; padding: 10px 12px; } .bar .who { flex: 1 0 60%; } .mode { order: 3; flex: 1 0 100%; margin: 0; } .mode button { flex: 1; } .bar .tools { flex: none; } .remote { margin: 8px; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="ask" id="ask" hidden><h1 id="ask-t" tabindex="-1">Help somebody on their computer</h1>
+    <form id="form" class="ui-stack ui-stack--lg" novalidate><div class="ui-field"><label class="ui-label" for="code">Code on their screen</label><input class="ui-input ui-input--code" id="code" inputmode="numeric" autocomplete="off" maxlength="6" aria-describedby="code-h code-e"><p class="ui-help" id="code-h">They open Help and read you six digits.</p><p class="ui-error" id="code-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></form></section>
+  <section class="ask" id="wait" hidden><span class="ui-spinner" role="img" aria-label="Waiting"></span><h1 tabindex="-1" id="wait-t">Waiting for Priya to say yes</h1><p class="ui-muted">Her screen says: "Daniel Osei from IT asks to see your screen."</p><button class="ui-btn" id="stop">Stop asking</button></section>
+  <section class="ses" id="ses" hidden aria-label="Support session">
+    <div class="bar" role="toolbar" aria-label="Session"><h1 class="ui-sr">Remote support session</h1><div class="who"><b class="ui-truncate">Priya Raman</b><span class="ui-num ui-small ui-muted" id="clock">4:12</span></div>
+      <div class="ui-segment mode" role="group" aria-label="What you may do" id="mode"><button aria-pressed="true" data-value="view">View only</button><button aria-pressed="false" data-value="control">Control</button></div>
+      <div class="tools"><button class="ui-btn ui-btn--ghost wide" id="t-file">Send a file</button><button class="ui-btn ui-btn--ghost wide" id="t-re">Restart</button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More"><i data-ui-icon="more"></i></button><button class="ui-btn ui-btn--danger" id="end">End</button></div></div>
+    <div class="remote" id="remote" role="group" aria-label="Priya's screen"><p class="note" id="note" role="status"></p>
+      <div class="win"><header><span>Printers</span><i data-ui-icon="x sm"></i></header><div><div class="pr"><i data-ui-icon="printer"></i><span class="ui-two"><span>Front office printer</span><small id="ps"></small></span><button class="ui-btn" id="fix">Resume printing</button></div><ul class="q" id="q"></ul></div></div>
+      <div class="task"><span>LT-014</span><span class="ui-num">2:14 pm</span></div>
+      <div class="cur" id="cur"><svg viewBox="0 0 22 26" aria-hidden="true"><path d="M2 2l17 11-8 1.500-4 8z"/></svg><span id="cur-n">Priya</span></div>
+      <div class="lost" id="lost" hidden><b id="lost-t"></b><span id="lost-p"></span><button class="ui-btn" id="lost-b"></button></div></div></section>
+  <section class="ask" id="ended" hidden><h1 tabindex="-1" id="ended-t">Session ended</h1><p id="ended-p" class="ui-muted"></p><div class="ui-field" style="width:min(420px,86vw)"><label class="ui-label" for="did">What did you do? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="did">Printer was paused. Resumed it.</textarea></div><button class="ui-btn ui-btn--primary" id="again">Save and finish</button></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" id="m-file"><i data-ui-icon="file"></i><span>Send a file</span></button><button class="ui-menu__item" id="m-clip"><i data-ui-icon="copy"></i><span>Paste your copied text there</span></button><button class="ui-menu__item" id="m-hide"><i data-ui-icon="eye-off"></i><span>Let Priya hide her screen</span></button><button class="ui-menu__item" id="m-re"><i data-ui-icon="refresh"></i><span>Restart and reconnect</span></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const ICON = { Laptop: 'laptop', Phone: 'mobile', Tablet: 'tablet', 'Card reader': 'card' };
+let jobs = []; const later = (ms, fn) => { const t = setTimeout(fn, ms); jobs.push(t); return t; }, calmDown = () => { jobs.forEach(clearTimeout); jobs = []; };
+/* ---- this screen ---- */
+let mode = 'view', fixed = false, secs = 252, asking = false, alive = false;
+const show = (id, focus = true) => { ['ask', 'wait', 'ses', 'ended'].forEach((k) => { $('#' + k).hidden = k !== id; }); alive = id === 'ses'; if (focus) (id === 'ask' ? $('#code') : id === 'ses' ? $('#mode button') : $(`#${id} h1`)).focus(); };
+const note = (t) => { $('#note').textContent = t; };
+const rest = () => mode === 'control' ? 'You are in control. Priya can take it back by moving her mouse.' : 'You can look. Press anywhere to point it out to Priya.';
+const at = (x, y) => { $('#cur').style.translate = `${x}px ${y}px`; };
+function draw() {
+  $$('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === mode)); $('#remote').classList.toggle('is-mine', mode === 'control'); $('#cur-n').textContent = mode === 'control' ? 'You' : 'Priya'; $('#cur').hidden = mode === 'control';
+  $('#ps').textContent = fixed ? 'Printing' : 'Paused, 3 documents wait'; const b = $('#fix'), t = fixed ? 'Pause printing' : 'Resume printing'; if (b.textContent !== t) b.textContent = t;
+  $('#q').innerHTML = [['Invoice 2046', 2], ['Roster for January', 1], ['Delivery notes', 6]].map(([a, n], i) => `<li><span>${a}</span><span class="ui-muted">${fixed && !i ? 'Printing' : many(n, 'page')}</span></li>`).join('');
+}
+const fix = () => { fixed = !fixed; draw(); note(fixed ? 'The printer is printing again' : 'Printing is paused'); later(3500, () => note(rest())); };
+/* View only: a press is a pointer. Priya sees the ring, goes there and presses it herself. */
+function point(x, y, el) {
+  $$('.ping').forEach((p) => p.remove()); const p = document.createElement('i'); p.className = 'ping'; p.style.left = `${x}px`; p.style.top = `${y}px`; $('#remote').append(p); later(2200, () => p.remove());
+  note(el ? `You point at "${el.textContent}"` : 'Priya sees where you point'); later(500, () => at(x - 2, y - 2)); later(1500, () => { if (mode !== 'view') return; if (el) fix(); else note(rest()); });
+}
+$('#remote').addEventListener('click', (e) => {
+  if (e.target.closest('#lost') || !alive) return; const b = e.target.closest('#fix'), r = $('#remote').getBoundingClientRect();
+  if (mode === 'control') { if (b) fix(); return; }
+  const q = b?.getBoundingClientRect(), x = e.detail ? e.clientX : q ? q.left + q.width / 2 : 0, y = e.detail ? e.clientY : q ? q.top + q.height / 2 : 0; point(x - r.left, y - r.top, b);
+});
+function control() { if (asking) return; asking = true; note('Asking Priya for control'); const b = $('#mode').lastElementChild; b.setAttribute('aria-busy', 'true'); later(1500, () => { asking = false; b.removeAttribute('aria-busy'); if (ui.state === 'refused') { ui.toast('Priya wants to keep control. You can still point.'); draw(); note(rest()); return; } mode = 'control'; draw(); note(rest()); ui.say('You are in control'); }); draw(); }
+$('#mode').addEventListener('ui:change', (e) => { if (e.detail.value === 'control' && mode !== 'control') { queueMicrotask(draw); control(); } else if (e.detail.value === 'view') { mode = 'view'; draw(); note(rest()); } });
+/* the code */
+$('#form').onsubmit = (e) => { e.preventDefault(); check(); };
+$('#code').oninput = (e) => { const v = e.target.value.replace(/\D/g, ''); if (v !== e.target.value) e.target.value = v; $('#code-e').hidden = true; e.target.removeAttribute('aria-invalid'); if (v.length === 6) check(); };
+function check() {
+  const v = $('#code').value, bad = v.length < 6 ? 'The code has six digits' : v === '000000' ? 'Nobody is waiting with this code. A code lasts 10 minutes, so ask for a new one.' : '';
+  if (bad) { $('#code-e').hidden = false; $('#code-e span').textContent = bad; $('#code').setAttribute('aria-invalid', 'true'); $('#code').select(); return; }
+  show('wait'); later(2600, begin);
+}
+function begin() { mode = 'view'; fixed = false; secs = 0; tickDown(); $('#lost').hidden = true; draw(); note(rest()); show('ses'); place(); }
+const place = () => { const r = $('#remote'); at(r.clientWidth * .7, r.clientHeight * .74); };
+$('#stop').onclick = () => { calmDown(); $('#code').value = ''; show('ask'); };
+$('#end').onclick = () => { calmDown(); asking = false; $('#ended-p').textContent = `${Math.max(1, Math.round(secs / 60))} min with Priya Raman. Her screen is private again.`; $('#did').value = fixed ? 'Printer was paused. Resumed it.' : ''; show('ended'); };
+$('#again').onclick = () => { ui.toast('Saved to LT-014'); $('#code').value = ''; show('ask'); };
+$('#m-file').onclick = () => ui.toast('Priya is asked where to save printer-guide.pdf'); $('#m-clip').onclick = () => ui.toast('Your copied text is ready on her computer');
+$('#t-file').onclick = () => $('#m-file').click(); $('#t-re').onclick = () => $('#m-re').click();
+$('#m-hide').onclick = () => cover('Priya is hiding her screen', 'She types something private. You see it again when she is done.', 'Ask her to show it', 0);
+$('#m-re').onclick = () => cover('Restarting', 'You are connected again as soon as it is back. No new code needed.', '', 3500);
+function cover(t, p, b, ms) { $('#lost').hidden = false; $('#lost-t').textContent = t; $('#lost-p').textContent = p; $('#lost-b').hidden = !b; $('#lost-b').textContent = b; if (b) $('#lost-b').focus(); if (ms) later(ms, () => { $('#lost').hidden = true; note('Connected again'); later(2500, () => note(rest())); }); }
+$('#lost-b').onclick = () => { $('#lost-b').hidden = true; $('#lost-p').textContent = 'One moment'; later(1200, () => { $('#lost').hidden = true; note(rest()); $('#mode button').focus(); }); };
+const tickDown = () => { $('#clock').textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`; };
+setInterval(() => { if (alive && !hf.paused && !hf.preview) { secs++; tickDown(); } }, 1000);
+document.addEventListener('ui:state', () => {
+  calmDown(); asking = false; const s = ui.state; mode = s === 'in-control' ? 'control' : 'view'; fixed = false; $('#lost').hidden = true; draw(); note(rest());
+  if (s === 'enter-code' || s === 'wrong-code') { show('ask', false); if (s === 'wrong-code') { $('#code').value = '000000'; check(); } } else if (s === 'waiting') show('wait', false);
+  else if (s === 'ended') { fixed = true; $('#end').onclick(); } else { show('ses', false); if (s === 'refused') note('Priya wants to keep control. You can still point.'); if (s === 'connection-lost') cover('Connection lost', 'Priya\'s computer stopped answering. Trying again by itself.', 'Connect now', 0); requestAnimationFrame(place); }
+});
+</script>
+</body>
+</html>

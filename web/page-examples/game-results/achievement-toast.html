@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achievement toast</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+/* --lift keeps the ground above whatever stands at the bottom edge */
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); margin-top: -1px; background: var(--ground); z-index: -1; }
+.gs-pic .cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); }
+.gs-pic .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.gs-pic .h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); }
+.gs-pic .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); }
+.gs-pic .h3 { fill: var(--ground); }
+.gs-pic .t1 { fill: color-mix(in oklab, var(--v) 80%, var(--text)); }
+.gs-pic .t2 { fill: color-mix(in oklab, var(--text) 45%, var(--sky)); }
+.gs-pic .t3 { fill: color-mix(in oklab, var(--surface) 75%, var(--sky)); }
+.gs-pic .t4 { fill: none; stroke: color-mix(in oklab, var(--text) 45%, var(--sky)); stroke-width: 6; }
+.pip-b { fill: var(--accent-2); } .pip-e { fill: var(--on-accent-2); } .pip-m { fill: none; stroke: var(--on-accent-2); stroke-width: 3; stroke-linecap: round; }
+.pip-l { fill: color-mix(in oklab, var(--c6) 80%, var(--text)); } .pip-s { fill: color-mix(in oklab, var(--text) 22%, transparent); }
+.gs h1, .gs h2 { margin: 0; letter-spacing: -.03em; line-height: 1.05; text-wrap: balance; }
+.gs-play { position: fixed; inset: 0; z-index: 20; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(12vh, 48px) 24px 24px; text-align: center; }
+.gs-play[hidden] { display: none; }
+.gs-play p { margin: 0; font-size: var(--fs-16); } .gs-play h2 { font-size: clamp(32px, 6vw, 56px); font-weight: 800; }
+@keyframes hop { 50% { transform: translateY(-34px); } }
+.pip--run { animation: hop .7s var(--ease-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .pip--run { animation: none; } }
+.gs p { margin: 0; } [tabindex="-1"]:focus { outline: 0; }
+.star { fill: color-mix(in oklab, var(--surface) 55%, transparent); stroke: color-mix(in oklab, var(--text) 60%, var(--sky, var(--surface))); stroke-width: 1; stroke-linejoin: round; flex: none; } .star.on { fill: oklch(from var(--c4) .8 .16 h); stroke: oklch(from var(--c4) .5 .12 h); }
+/* This screen */
+.gs.at { display: grid; grid-template-rows: 1fr auto; }
+.zone { padding: clamp(20px, 6vh, 56px) 16px 0; display: grid; justify-items: center; align-content: start; min-height: 340px; }
+.pop { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 20px; width: min(620px, 100%); padding: 16px 20px 16px 16px; border: 0; border-radius: 20px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); text-align: left; font: inherit; cursor: pointer; touch-action: none; }
+.pop:hover { background: color-mix(in oklab, var(--surface) 94%, var(--text)); }
+.medal { width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; background: oklch(from var(--c4) .86 .13 h); color: oklch(from var(--c4) .3 .06 h); border: 5px solid oklch(from var(--c4) .72 .14 h); flex: none; } .medal .ui-icon { width: 46px; height: 46px; }
+.medal.is-off { background: var(--surface-2); border-color: var(--line-press); color: var(--text-muted); }
+.pop span { min-width: 0; } .pop .t { display: grid; gap: 2px; } .pop b { font-size: 30px; line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; } .pop small { font-size: var(--fs-14); } .pop .how { font-size: var(--fs-16); } .pop .ui-progress { margin-top: 8px; height: 10px; width: 100%; }
+@keyframes in { from { transform: translateY(-140px); opacity: 0; } } @keyframes out { to { transform: translateY(-140px); opacity: 0; } }
+.pop.is-in { animation: in .32s var(--ease-spring); } .pop.is-out { animation: out .2s ease-in forwards; }
+@media (prefers-reduced-motion: reduce) { .pop.is-in, .pop.is-out { animation: none; } }
+.try { background: var(--surface); padding: 16px clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+.try .ui-choice { margin-left: 8px; }
+.list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; } .list li { display: flex; gap: 14px; align-items: center; padding: 8px; border-radius: 12px; } .list li.is-now { background: var(--wash-accent); } .list .medal { width: 48px; height: 48px; border-width: 3px; } .list .medal .ui-icon { width: 22px; height: 22px; } .list .ui-two { flex: 1; }
+@media (max-width: 640px) { .medal { width: 64px; height: 64px; } .medal .ui-icon { width: 28px; height: 28px; } .pop { gap: 4px 14px; border-radius: 16px; } .pop b { font-size: 20px; } .try .ui-btn { flex: 1 1 40%; } .try .ui-choice { margin: 0; flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="gs at" id="screen">
+  <h1 class="ui-sr">Achievement toast</h1>
+  <div class="zone" id="zone"></div>
+  <div class="try"><button class="ui-btn ui-btn--primary" id="one">Unlock one</button><button class="ui-btn" id="three">Three at once</button><button class="ui-btn" id="part">Show progress</button><button class="ui-btn" id="all">All achievements</button><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="busy"><span>In danger, so wait <b id="held" class="ui-num"></b></span></label></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="book"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="book-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="list" id="list"></ul></div></dialog>
+<section class="gs gs-play" id="play" aria-label="Level" hidden></section>
+<script>
+const NAMES = ['First Steps', 'Low Bridge', 'Duck Pond', 'Stone Wall', 'Old Windmill', 'Orchard', 'Mill Road', 'Windy Ridge', 'Rope Bridge', 'Owl Wood', 'Cliff Path', 'Lookout Tower'];
+const THINGS = ['trees', 'bridge', 'pond', 'wall', 'mill', 'trees', 'wall', 'mill', 'bridge', 'trees', 'pond', 'tower'];
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---- drawing ---- */
+const PIP = '<ellipse class="pip-s" rx="36" ry="6"/><g class="pip-g"><path class="pip-b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="pip-l" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/><circle class="pip-e" cx="2" cy="-44" r="5"/><circle class="pip-e" cx="20" cy="-44" r="5"/><path class="pip-m" d="M5-29q6 6 12 0"/></g>';
+const hillY = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+function thing(kind, x, y) {
+  const tree = (dx, r) => `<path class="t2" d="M${x + dx - 4} ${y + 10}v-${r * 1.6}h8v${r * 1.6}z"/><circle class="t1" cx="${x + dx}" cy="${y - r * 1.7}" r="${r}"/>`;
+  if (kind === 'mill') return `<path class="t3" d="M${x - 26} ${y + 14}l9-104h34l9 104z"/><path class="t2" d="M${x - 20} ${y - 88}a20 20 0 0 1 40 0z"/><g transform="translate(${x} ${y - 88}) rotate(24)"><path class="t2" d="M-4-74h22v60h-22zM4 74h-22v-60h22zM74-4v22h-60v-22zM-74 4v-22h60v22z"/></g>`;
+  if (kind === 'tower') return `<path class="t3" d="M${x - 24} ${y + 14}v-140h48v140z"/><path class="t2" d="M${x - 34} ${y - 124}l34-44 34 44z"/><path class="t2" d="M${x - 8} ${y - 96}h16v26h-16z"/>`;
+  if (kind === 'bridge') return `<path class="t4" d="M${x - 110} ${y - 8}q110 60 220 0M${x - 110} ${y - 48}q110 60 220 0M${x - 110} ${y - 60}v70M${x + 110} ${y - 60}v70M${x - 40} ${y - 24}v40M${x + 40} ${y - 24}v40"/>`;
+  if (kind === 'pond') return `<ellipse class="t3" cx="${x}" cy="${y + 40}" rx="120" ry="20"/>${tree(130, 28)}`;
+  if (kind === 'wall') return `<path class="t2" d="M${x - 110} ${y + 16}v-46h44v-14h40v14h52v-14h40v14h44v46z"/>${tree(-150, 32)}`;
+  return tree(-70, 32) + tree(0, 44) + tree(66, 30);
+}
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, kind = 'mill', x = 880, pip = null, box = '0 0 1200 700', extra = '', sun = 760 + seed * 37 % 200, fit = 'xMidYMax' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  const back = hillY(470, 34, 210, seed), mid = hillY(545, 26, 170, seed * 1.7);
+  return `<svg class="gs-pic" viewBox="${box}" preserveAspectRatio="${fit} slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="250" r="54"/>${cloud(sun - 330, 200, 1)}${cloud(sun + 190, 330, .7)}${hill('h1', back)}${hill('h2', mid)}${thing(kind, x, mid(x))}${hill('h3', hillY(628, 5, 240, seed))}${extra}${pip === null ? '' : `<g transform="translate(${pip} 634)">${PIP}</g>`}</svg>`;
+}
+
+const STAR = (on) => `<svg class="star ${on ? 'on' : ''}" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z"/></svg>`;
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const calm = () => still.matches || hf.preview;
+const back = (html) => $('#screen').insertAdjacentHTML('afterbegin', html);
+
+/* ---- playing a level: a small stand-in, so that every button leads somewhere ---- */
+let cameFrom;
+function play(name, seed = 1, { note = 'You are playing', finish } = {}) {
+  cameFrom = document.activeElement;
+  const el = $('#play');
+  el.innerHTML = `${scene({ seed, pip: 600, kind: THINGS[(seed - 1) % 12] })}<p>${note}</p><h2 tabindex="-1">${ui.escape(name)}</h2><div class="ui-row">${finish ? '<button class="ui-btn ui-btn--xl" id="finish">Finish the level</button>' : ''}<button class="ui-btn ui-btn--xl" id="leave">Leave the level</button></div>`;
+  $('.pip-g', el).classList.add('pip--run');
+  el.hidden = false; $('main').inert = true; $('h2', el).focus(); ui.settle(el);
+  const out = () => { el.hidden = true; $('main').inert = false; };
+  $('#leave').onclick = () => { out(); if (cameFrom?.isConnected) cameFrom.focus(); };
+  if (finish) $('#finish').onclick = () => { out(); finish(); };
+}
+const free = (e) => $('#play').hidden && !document.querySelector('dialog[open]') && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey;
+
+/* ---- a real controller: the D-pad works as arrow keys, the lower button as Enter, the right one as Escape ---- */
+const PAD = { 0: 'Enter', 1: 'Escape', 12: 'ArrowUp', 13: 'ArrowDown', 14: 'ArrowLeft', 15: 'ArrowRight' };
+let padOn = false; const held = {};
+function readPad() {
+  for (const g of navigator.getGamepads()) if (g) g.buttons.forEach((b, i) => {
+    const k = `${g.index}/${i}`;
+    if (b.pressed !== !!held[k]) { held[k] = b.pressed; document.dispatchEvent(new CustomEvent('pad', { detail: { button: i, down: b.pressed, id: g.id } })); }
+    if (!b.pressed || held[k] === 'sent' || !PAD[i]) return;
+    held[k] = 'sent';
+    const el = document.activeElement || document.body, go = el.dispatchEvent(new KeyboardEvent('keydown', { key: PAD[i], bubbles: true, cancelable: true }));
+    if (go && PAD[i] === 'Enter' && el.matches('button, a')) el.click();
+  });
+  requestAnimationFrame(readPad);
+}
+addEventListener('gamepadconnected', () => { if (!padOn) { padOn = true; readPad(); } });
+/* ---- this screen ---- */
+const ALL = [
+  { name: 'Sure-footed', how: 'Finish a level without a fall', icon: 'shield' }, { name: 'Early bird', how: 'Finish Meadow 8 in under 1:10', icon: 'clock' },
+  { name: 'Full basket', how: 'Collect 1,000 coins', icon: 'cart', of: 1000, at: 740 }, { name: 'High jumper', how: 'Jump over 50 logs in a row', icon: 'trend-up' },
+  { name: 'Night owl', how: 'Wait until the owl falls asleep', icon: 'moon', secret: true }, { name: 'Around the world and back to the old windmill', how: 'Finish all 48 levels', icon: 'globe' }];
+let got = new Set(), queue = [], now = null, timer = 0, ends = 0, rest = 0;
+const medal = (a, off) => `<span class="medal ${off ? 'is-off' : ''}">${ui.icon(off && a.secret ? 'lock' : a.icon)}</span>`;
+function show() {
+  clearTimeout(timer); $('#held').textContent = $('#busy').checked && queue.length ? `(${queue.length} waiting)` : '';
+  if (now || !queue.length || $('#busy').checked) return;
+  /* More than three waiting: one toast for all of them. */
+  now = queue.length > 3 ? { many: queue.splice(0) } : queue.shift();
+  const a = now, b = document.createElement('button'); b.className = 'pop is-in'; b.id = 'pop'; b.type = 'button';
+  const kind = a.many ? '' : a.part ? 'Almost there' : a.secret ? 'Secret achievement unlocked' : 'Achievement unlocked';
+  b.innerHTML = a.many ? `${medal({ icon: 'star' })}<span class="t"><b>${a.many.length} achievements unlocked</b><span class="how">Press to see them</span></span>`
+    : `${medal(a, a.part)}<span class="t"><small>${kind}</small><b>${a.name}</b><span class="how">${a.part ? `${a.at} of ${ui.money(a.of, '').replace('.00', '')} coins` : a.how}</span>${a.part ? `<progress class="ui-progress" max="${a.of}" value="${a.at}" aria-hidden="true"></progress>` : ''}</span>`;
+  $('#zone').replaceChildren(b); ui.say(a.many ? `${a.many.length} achievements unlocked` : `${kind}: ${a.name}. ${a.how}`);
+  b.onclick = () => { const cur = now; leave(true); openBook(cur); };
+  const hold = () => { clearTimeout(timer); rest = Math.max(1500, ends - Date.now()); }, go = () => { if (now) wait(rest); };
+  b.onpointerenter = hold; b.onfocus = hold; b.onpointerleave = go; b.onblur = go;
+  let y = null; b.onpointerdown = (e) => { y = e.clientY; }; b.onpointermove = (e) => { if (y !== null && y - e.clientY > 30) { y = null; b.onclick = null; leave(); } }; b.onpointerup = () => { y = null; };
+  wait(queue.length ? 3000 : 5000);
+}
+const wait = (ms) => { clearTimeout(timer); ends = Date.now() + ms; if (!hf.preview) timer = setTimeout(() => leave(), ms); };
+function leave(quick) { clearTimeout(timer); const el = $('#pop'); if (!el) return; now = null; el.classList.replace('is-in', 'is-out'); setTimeout(() => { el.remove(); show(); }, quick || calm() ? 0 : 200); }
+function unlock(list) { list.forEach((a) => { if (!a.part) got.add(a.name); }); queue.push(...list); show(); }
+const nextNew = () => { let a = ALL.find((x) => !got.has(x.name)); if (!a) { got.clear(); a = ALL[0]; } return a; };
+$('#one').onclick = () => { if (now) { queue = []; leave(true); } unlock([nextNew()]); };
+$('#three').onclick = () => { const l = []; for (let i = 0; i < 3; i++) { const a = nextNew(); got.add(a.name); l.push(a); } unlock(l); };
+$('#part').onclick = () => { queue = []; if (now) leave(true); unlock([{ ...ALL[2], part: true }]); };
+$('#busy').onchange = (e) => { if (e.target.checked) return; show(); };
+$('#all').onclick = () => openBook();
+function openBook(cur) {
+  const names = cur?.many ? cur.many.map((a) => a.name) : [cur?.name];
+  $('#book-t').textContent = `${got.size} of ${ALL.length} achievements`;
+  $('#list').innerHTML = [...ALL].sort((a, b) => names.includes(b.name) - names.includes(a.name) || got.has(b.name) - got.has(a.name)).map((a) => { const on = got.has(a.name), hide = a.secret && !on;
+    return `<li class="${names.includes(a.name) ? 'is-now' : ''}">${medal(a, !on)}<span class="ui-two ui-two--wrap"><span>${hide ? 'Secret' : a.name}</span><small>${hide ? 'You find out when you get it' : a.how}${a.at && !on ? `, ${a.at} so far` : ''}</small></span>${on ? '<span class="ui-small">Unlocked</span>' : ''}</li>`; }).join('');
+  ui.open('book', $('#all'));
+}
+addEventListener('keydown', (e) => { if (!free(e)) return; if (e.key === 'Escape' && now) leave(); if (e.key.toLowerCase() === 'a') openBook(now); });
+back(scene({ seed: 8, kind: 'mill', x: 980, pip: innerWidth < 700 ? 600 : 300, sun: 180 }));
+document.addEventListener('ui:state', () => {
+  const s = ui.state; got = new Set(); queue = []; clearTimeout(timer); now = null; $('#zone').replaceChildren(); $('#busy').checked = s === 'waiting';
+  if (s === 'progress') unlock([{ ...ALL[2], part: true }]); else if (s === 'secret') unlock([ALL[4]]);
+  else if (s === 'five-at-once') unlock(ALL.slice(0, 5)); else if (s === 'long-name') unlock([ALL[5]]); else unlock([ALL[0]]);
+});
+</script>
+</body>
+</html>

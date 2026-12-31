@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Return check with deposit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } ul, ol { padding: 0; list-style: none; }
+.wrap { max-width: 1080px; margin-inline: auto; padding: 32px 32px 72px; display: grid; gap: 24px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > div { min-width: 0; }
+.head h1 { font-size: var(--fs-24); line-height: var(--lh-24); letter-spacing: -.015em; } .head p { color: var(--text-muted); margin-top: 4px; }
+.late { color: var(--bad); } .soon { color: var(--warn); }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 72px; gap: 20px; } .head h1 { font-size: 22px; } }
+.wrap { max-width: 1000px; } .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; } .left { display: grid; gap: 28px; } .left h2, .side h2 { font-size: var(--fs-16); }
+.ck > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); } .ck { border-top: 1px solid var(--line-press); margin-top: 8px; } .ck small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .ck b { font-weight: var(--fw-medium); } .ck .prob { grid-column: 1 / -1; display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; padding-bottom: 6px; } .ck .prob[hidden] { display: none; } .hh { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.side { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 20px; display: grid; gap: 14px; position: sticky; top: 24px; } .big { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .side .ui-btn { white-space: normal; height: auto; min-height: 44px; }
+.fin { max-width: 520px; display: grid; gap: 16px; } .fin h2 { font-size: var(--fs-24); line-height: var(--lh-24); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .side { position: static; } }
+@media (max-width: 420px) { .ck .prob { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1 id="h"></h1><p id="lead"></p></div><button class="ui-btn" id="other"></button></header><div class="two" id="two"><div class="left"><section><div class="hh"><h2>Check it</h2><button class="ui-btn ui-btn--sm" id="all"><i data-ui-icon="check sm"></i>All fine</button></div><ul class="ck" id="ck"></ul></section><section><h2 id="wh">Where does it go now?</h2><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="wh" id="to" style="margin-top:8px"></div></section></div><aside class="side"><h2 id="gb"></h2><p class="big ui-num" id="sum" aria-live="polite"></p><dl class="ui-totals" id="tot"></dl><button class="ui-btn ui-btn--primary ui-btn--block" id="go"></button></aside></div><div class="fin" id="fin" hidden></div></main>
+<script>
+/* ==== One tool hire shop, the same in every option. Monday 28 December, 10:20 am. ==== */
+const TODAY = '2026-12-28', NOW = '10:20 am', $ = (id) => document.getElementById(id), esc = ui.escape, D = (iso) => ui.date.fromIso(iso), add = (iso, n) => ui.date.iso(ui.date.addDays(D(iso), n));
+const days = (iso) => Math.round((D(iso) - D(TODAY)) / 864e5), wd = (iso) => ui.date.DAYS[D(iso).getDay()].slice(0, 3), day = (iso) => `${wd(iso)} ${D(iso).getDate()} ${ui.date.MONTHS[D(iso).getMonth()].slice(0, 3)}`;
+const near = (iso) => ({ '-1': 'Yesterday', 0: 'Today', 1: 'Tomorrow' })[days(iso)] || day(iso);
+const KINDS = [['FS', 'Floor sander', 68, 200], ['CC', 'Carpet cleaner', 45, 150], ['PW', 'Pressure washer', 62, 150], ['GN', 'Generator, 3 kVA', 75, 300], ['MD', 'Mini digger, 1.5 t', 240, 800], ['ST', 'Scaffold tower, 5 m', 90, 400]].map(([id, name, rate, deposit]) => ({ id, name, rate, deposit }));
+const UNITS = ['FS-01', 'FS-02', 'FS-03', 'FS-04', 'CC-01', 'CC-02', 'CC-03', 'PW-01', 'PW-02', 'PW-03', 'GN-01', 'GN-02', 'MD-01', 'MD-02', 'ST-01', 'ST-02'], kind = (u) => KINDS.find((k) => k.id === u.slice(0, 2)), nameOf = (u) => kind(u).name.split(',')[0];
+/* state: out = with the customer, next = booked, back = returned */
+const BOOK = [
+  ['2231', 'Ridgeway Joinery', '0491 570 156', ['FS-02'], '2026-12-24', '2026-12-27', '5:00 pm', 'out'], ['2235', 'Priya Raghunathan', '0491 570 157', ['CC-01'], '2026-12-26', '2026-12-28', '12:00 pm', 'out'],
+  ['2236', 'Okafor and Daughters Builders', '0491 570 158', ['PW-01', 'GN-02'], '2026-12-21', '2026-12-28', '4:00 pm', 'out'], ['2240', 'Tomas Lindqvist', '0491 570 159', ['MD-01'], '2026-12-27', '2026-12-29', '5:00 pm', 'out'],
+  ['2238', 'Bellbird Primary School', '0491 570 110', ['ST-01'], '2026-12-22', '2026-12-30', '3:00 pm', 'out'], ['2233', 'Hassan Yilmaz', '0491 570 313', ['FS-01'], '2026-12-26', '2027-01-02', '12:00 pm', 'out'],
+  ['2241', 'Harbour Bakery', '0491 570 737', ['CC-03'], '2026-12-28', '2026-12-30', '5:00 pm', 'next', '11:00 am'], ['2243', 'Delroy James', '0491 571 266', ['GN-01'], '2026-12-28', '2026-12-31', '5:00 pm', 'next', '1:30 pm'],
+  ['2242', 'Marguerite Fontaine-Abernathy', '0491 571 491', ['FS-02'], '2026-12-28', '2026-12-30', '5:00 pm', 'next', '2:00 pm'], ['2245', 'Northside Community Garden', '0491 571 804', ['MD-02'], '2026-12-29', '2026-12-31', '5:00 pm', 'next', '8:00 am'],
+  ['2247', 'Aisha Rahman', '0491 572 549', ['CC-01'], '2026-12-30', '2027-01-02', '12:00 pm', 'next', '9:00 am'], ['2248', 'Okafor and Daughters Builders', '0491 570 158', ['PW-02'], '2026-12-30', '2027-01-05', '4:00 pm', 'next', '8:00 am'],
+  ['2250', 'Ridgeway Joinery', '0491 570 156', ['PW-03'], '2027-01-02', '2027-01-06', '5:00 pm', 'next', '8:30 am'], ['2252', 'Bellbird Primary School', '0491 570 110', ['ST-02'], '2027-01-04', '2027-01-08', '3:00 pm', 'next', '8:00 am'],
+].map(([id, who, tel, units, from, to, by, state, at]) => ({ id, who, tel, units, from, to, by, state, at }));
+const items = (b) => b.units.map((u) => `${nameOf(u)} ${u}`).join(', '), isLate = (b) => b.state === 'out' && days(b.to) < 0, nights = (b) => Math.max(1, Math.round((D(b.to) - D(b.from)) / 864e5)), price = (b) => b.units.reduce((s, u) => s + kind(u).rate, 0) * nights(b), deposit = (b) => b.units.reduce((s, u) => s + kind(u).deposit, 0);
+const CK = { 'CC-01': [['parts', 'Everything is here', 'Hose, floor brush, 2 tanks, cable', 60], ['works', 'It works', 'Switch it on, spray and suck for a moment', 80], ['clean', 'It is clean', 'Tanks empty, brush without hair', 35], ['damage', 'No new damage', 'Before this hire: a scratch on the lid', 50]], 'FS-02': [['parts', 'Everything is here', 'Dust bag, key, cable', 40], ['works', 'It works', 'Drum turns and lifts', 120], ['clean', 'It is clean', 'Dust bag empty', 35], ['damage', 'No new damage', 'Before this hire: no marks', 50]] };
+const TO = [['ready', 'Ready to hire', 'Back on the rack'], ['clean', 'To clean', 'Not free until it is cleaned'], ['repair', 'To repair', 'Not free until it is repaired']]; let u, b, a, to, own, done = false; const next = (x) => BOOK.find((y) => y.state === 'next' && y.units.includes(x));
+function load(x) { u = x; b = BOOK.find((y) => y.state === 'out' && y.units.includes(x)); a = Object.fromEntries(CK[x].map(([k, , , c]) => [k, { ok: null, c, note: '' }])); to = null; own = false; done = false; $('two').hidden = false; $('fin').hidden = true; full(); }
+const late = () => isLate(b) ? -days(b.to) * kind(u).rate : 0, cost = () => Object.values(a).reduce((s, x) => s + (x.ok === false ? x.c : 0), 0), auto = () => a.works.ok === false || a.damage.ok === false ? 'repair' : a.clean.ok === false ? 'clean' : Object.values(a).every((x) => x.ok) ? 'ready' : null;
+function full() { $('h').textContent = `${nameOf(u)} ${u} is back`; $('lead').innerHTML = `${esc(b.who)}, ${isLate(b) ? `<span class="late">1 day late</span>, due ${day(b.to)}` : `on time, due today ${b.by}`}`; $('other').textContent = u === 'CC-01' ? 'Another item: FS-02' : 'Another item: CC-01';
+  $('ck').innerHTML = CK[u].map(([k, t, s]) => `<li data-k="${k}"><span><b>${t}</b><small>${s}</small></span><span class="ui-segment" role="group" aria-label="${t}"><button data-value="yes" aria-pressed="false">Yes</button><button data-value="no" aria-pressed="false">No</button></span><div class="prob" hidden><div class="ui-field"><label class="ui-label" for="c-${k}">Charge</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="c-${k}" inputmode="decimal" value="${a[k].c}"></div></div><div class="ui-field"><label class="ui-label" for="n-${k}">What is wrong</label><input class="ui-input" id="n-${k}" placeholder="${{ parts: 'Floor brush is missing', works: 'Does not start', clean: 'Dirty water left in the tank', damage: 'Crack in the lid' }[k]}"></div></div></li>`).join(''); const n = next(u);
+  $('to').innerHTML = TO.map(([k, t, s]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="to" value="${k}"><span class="ui-choice__text"><span>${t}</span><span class="ui-small ui-muted">${k !== 'ready' && n ? `${esc(n.who)} needs it ${near(n.from).replace(/^T/, 't')}, ${n.at}` : s}</span></span></label>`).join(''); part(); }
+function part() { Object.entries(a).forEach(([k, x]) => { const li = $('ck').querySelector(`[data-k="${k}"]`); li.querySelectorAll('.ui-segment button').forEach((y) => y.setAttribute('aria-pressed', x.ok !== null && (y.dataset.value === 'yes') === x.ok)); li.querySelector('.prob').hidden = x.ok !== false; }); if (!own) to = auto(); $('to').querySelectorAll('input').forEach((i) => { i.checked = i.value === to; });
+  const d = kind(u).deposit, off = late() + cost(), back = d - off, open = Object.values(a).filter((x) => x.ok === null).length, m = (n) => ui.money(n).replace(/\.00$/, ''); $('gb').textContent = back < 0 ? 'Still to pay' : 'Give back'; $('sum').textContent = m(Math.abs(back)); $('tot').innerHTML = `<dt>Deposit held</dt><dd>${ui.money(d, '')}</dd>${late() ? `<dt>1 day late</dt><dd>${ui.money(-late(), '')}</dd>` : ''}${CK[u].filter(([k]) => a[k].ok === false).map(([k]) => `<dt>${{ parts: 'Missing parts', works: 'Repair', clean: 'Cleaning', damage: 'Damage' }[k]}</dt><dd>${ui.money(-a[k].c, '')}</dd>`).join('')}`;
+  const w = open ? `${open} ${open === 1 ? 'check' : 'checks'} left` : !to ? 'Choose where it goes' : back > 0 ? `Take back and refund ${m(back)}` : back < 0 ? `Take back and charge ${m(-back)}` : 'Take back, no refund'; $('go').textContent = w; $('go').disabled = !!open || !to; $('all').hidden = Object.values(a).every((x) => x.ok); }
+$('ck').addEventListener('ui:change', (e) => { const li = e.target.closest('li'), k = li?.dataset.k; if (!k || !e.detail?.value) return; a[k].ok = e.detail.value === 'yes'; part(); if (!a[k].ok) li.querySelector('.prob .ui-field:last-child input').focus({ preventScroll: true }); });
+$('ck').addEventListener('input', (e) => { const k = e.target.closest('li').dataset.k; if (e.target.id === `c-${k}`) { a[k].c = Math.max(0, +e.target.value.replace(/[^\d.]/g, '') || 0); part(); } else a[k].note = e.target.value; });
+$('to').addEventListener('change', (e) => { own = true; to = e.target.value; part(); }); $('all').onclick = () => { Object.values(a).forEach((x) => { x.ok = true; }); own = false; part(); $('go').focus(); };
+$('go').onclick = () => { const txt = $('sum').textContent, owe = kind(u).deposit - late() - cost(); $('two').hidden = true; $('fin').hidden = false; $('h').textContent = `${nameOf(u)} ${u} is taken back`; $('fin').innerHTML = `<dl class="ui-dl ui-dl--rows"><div><dt>${owe < 0 ? 'To charge' : 'Refund to the card'}</dt><dd class="ui-num">${owe < 0 ? ui.money(-owe) : txt}</dd></div><div><dt>Item is now</dt><dd>${TO.find(([k]) => k === to)[1]}</dd></div><div><dt>Next hire</dt><dd>${next(u) ? `${day(next(u).from)}, ${esc(next(u).who)}` : 'None booked'}</dd></div></dl><div class="ui-row ui-row--wrap"><button class="ui-btn" id="undo">Undo</button></div>`; $('undo').onclick = () => { $('fin').hidden = true; $('two').hidden = false; $('h').textContent = `${nameOf(u)} ${u} is back`; part(); $('go').focus(); }; ui.settle($('fin')); $('undo').focus({ preventScroll: true }); ui.say(`${u} is taken back`); };
+$('other').onclick = () => load(u === 'CC-01' ? 'FS-02' : 'CC-01'); load(ui.state === 'late' ? 'FS-02' : 'CC-01');
+if (['all-fine', 'taken-back'].includes(ui.state)) { Object.values(a).forEach((x) => { x.ok = true; }); part(); } if (ui.state === 'problem') { a.parts.ok = a.works.ok = true; a.clean.ok = false; a.damage.ok = true; part(); $('n-clean').value = 'Dirty water left in the tank'; } if (ui.state === 'owes-more') { load('FS-02'); a.parts.ok = a.clean.ok = true; a.works.ok = a.damage.ok = false; part(); } if (ui.state === 'taken-back') $('go').click();
+</script>
+</body>
+</html>

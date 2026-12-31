@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiosk mode setup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pg { max-width: 1120px; margin: 0 auto; padding: var(--sp-8) clamp(16px, 4vw, 40px) var(--sp-16); display: grid; gap: var(--sp-6); align-content: start; }
+.pg > * { min-width: 0; } .pg--narrow { max-width: 860px; }
+h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.015em; text-wrap: balance; }
+h2, h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } p { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+@media (max-width: 640px) { .pg { padding: var(--sp-5) var(--sp-4) var(--sp-16); gap: var(--sp-5); } h1 { font-size: 22px; line-height: 28px; } }
+/* This screen */
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: var(--sp-10); align-items: start; } .left { display: grid; gap: var(--sp-6); } fieldset { border: 0; padding: 0; margin: 0; min-width: 0; } legend { font-size: var(--fs-16); font-weight: 600; padding: 0; margin-bottom: 12px; }
+.apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } .apps label { position: relative; display: grid; justify-items: center; gap: 8px; padding: 14px 6px; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); cursor: pointer; text-align: center; font-weight: 500; } .apps input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; } .apps label:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .apps label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.logo { width: 52px; height: 52px; border-radius: 13px; display: grid; place-items: center; color: var(--surface); background: color-mix(in oklab, var(--k) 82%, var(--text)); } .logo .ui-icon { width: 26px; height: 26px; }
+.pinrow { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; } .pinrow .ui-input { width: 140px; } #end-f { max-width: 200px; margin-top: 12px; }
+.tab { border: 14px solid var(--text); border-radius: 28px; background: var(--surface); aspect-ratio: 3 / 3.7; display: grid; grid-template-rows: 1fr auto; position: relative; overflow: hidden; } .tab .in { display: grid; align-content: center; justify-items: center; gap: 14px; padding: 20px; text-align: center; } .tab .in > b { font-size: 26px; line-height: 1.15; letter-spacing: -.02em; } .tab .in > p { color: var(--text-muted); }
+.home { background: color-mix(in oklab, var(--accent) 22%, var(--surface)); } .home .in { grid-template-columns: repeat(2, 1fr); } .home .in span { display: grid; justify-items: center; gap: 6px; font-size: var(--fs-13); }
+.corner { position: absolute; top: 0; right: 0; width: 64px; height: 64px; border: 0; background: none; cursor: pointer; z-index: 2; border-radius: 0 0 0 100%; } .corner:hover { background: var(--wash-2); }
+.cap { text-align: center; margin-top: 12px !important; min-height: 44px; } .tab form { display: grid; gap: 12px; justify-items: center; } .tab form .ui-input { width: 160px; }
+.on { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .on p { flex: 1 1 200px; } .is-bad { color: var(--bad); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .side { width: min(320px, 100%); margin: 0 auto; } .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .send { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0; z-index: 3; } .send .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="ui-stack ui-stack--sm"><h1 id="head" tabindex="-1">Lock a tablet to one app</h1><p class="ui-muted">Front counter tablet, TB-002, Fitzroy</p></header>
+  <div class="two">
+    <form class="left" id="form" novalidate>
+      <fieldset id="f1"><legend>App it shows</legend><div class="apps" id="apps"></div></fieldset>
+      <fieldset id="f2"><legend>How staff get out</legend><p class="ui-muted" style="margin-bottom:12px">Five taps in the top right corner, then this PIN.</p><div class="pinrow"><div class="ui-field"><label class="ui-label" for="pin">PIN</label><input class="ui-input" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="pin-e"></div></div><p class="ui-error" id="pin-e" hidden><i data-ui-icon="alert sm"></i><span>Choose four digits. Without them nobody can get out.</span></p></fieldset>
+      <fieldset id="f3"><legend>For how long</legend><div class="ui-choices"><label class="ui-choice"><input class="ui-radio" type="radio" name="t" value="open" checked><span>Until I end it</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="t" value="time"><span>Until a set time today</span></label></div>
+        <div class="ui-field" id="end-f" hidden><label class="ui-label" for="until">Ends at</label><span class="ui-select"><select id="until"><option>3:00 pm</option><option selected>5:30 pm</option><option>6:00 pm</option><option>9:00 pm</option></select></span></div></fieldset>
+      <div class="send" id="send"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></div>
+      <div class="on" id="on" hidden><p id="on-p"></p><button type="button" class="ui-btn" id="edit">Change</button><button type="button" class="ui-btn ui-btn--danger-quiet" id="stop">End kiosk mode</button></div>
+    </form>
+    <div class="side"><div class="tab" id="tab" role="group" aria-label="The tablet"></div><p class="cap ui-small" id="cap" role="status"></p></div>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, many = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+const ICON = { Laptop: 'laptop', Phone: 'mobile', Tablet: 'tablet', 'Card reader': 'card' };
+let jobs = []; const later = (ms, fn) => { const t = setTimeout(fn, ms); jobs.push(t); return t; }, calmDown = () => { jobs.forEach(clearTimeout); jobs = []; };
+/* ---- this screen ---- */
+const APPS = [['Check-in', 'user', '--c1', 'Welcome to Tallow', 'Touch to say you are here', 'Check in'], ['Price Check', 'barcode', '--c2', 'What does it cost?', 'Hold the barcode under the camera', 'Type a number'], ['Catalogue', 'grid', '--c3', 'Everything we make', 'Also what is not in this shop', 'Look around'], ['Web page', 'globe', '--c4', 'tallow.example/feedback', 'How was your visit today?', 'Tell us']];
+let app = 0, running = false, view = 'app', taps = 0, tapT = 0, wrong = 0, off = false;
+$('#apps').innerHTML = APPS.map((a, i) => `<label><input type="radio" name="app" value="${i}"><span class="logo" style="--k:var(${a[2]})">${ui.icon(a[1])}</span><span>${a[0]}</span></label>`).join('');
+const timed = () => $('#form').t.value === 'time';
+function tab() {
+  const t = $('#tab'), a = APPS[app]; t.classList.toggle('home', view === 'home');
+  t.innerHTML = view === 'home' ? `<div class="in">${APPS.map((x) => `<span><span class="logo" style="--k:var(${x[2]})">${ui.icon(x[1])}</span>${x[0]}</span>`).join('')}</div>`
+    : view === 'pin' ? '<div class="in"><form id="out"><label class="ui-label" for="try">Staff PIN</label><input class="ui-input ui-input--code" id="try" inputmode="numeric" maxlength="4" autocomplete="off"><p class="is-bad" id="try-e" hidden>That is not the PIN</p><button type="button" class="ui-btn" id="back">Back to the app</button></form></div>'
+    : view === 'over' ? `<div class="in">${ui.icon('clock')}<b>Closed for today</b><p>Please ask at the counter</p></div>` : `<div class="in"><span class="logo" style="--k:var(${a[2]})">${ui.icon(a[1])}</span><b>${a[3]}</b><p>${a[4]}</p><button type="button" class="ui-btn ui-btn--primary ui-btn--lg" id="inapp">${a[5]}</button></div>`;
+  if (running && view !== 'home' && view !== 'pin') t.insertAdjacentHTML('beforeend', '<button type="button" class="corner" id="corner" aria-label="Way out: press five times"></button>');
+  if (view === 'pin') { const i = $('#try'); i.focus({ preventScroll: true }); i.oninput = () => { $('#try-e').hidden = true; if (i.value.length < 4) return; if (i.value === $('#pin').value) { running = false; view = 'home'; draw(); ui.toast('Kiosk mode ended on the tablet'); $('#head').focus(); } else { wrong++; const stop = wrong >= 5; $('#try-e').textContent = stop ? 'Five times wrong. Try again in a minute.' : 'That is not the PIN'; $('#try-e').hidden = false; i.select(); ui.say($('#try-e').textContent); if (stop) { i.disabled = true; later(60000, () => { wrong = 0; i.disabled = false; i.value = ''; $('#try-e').hidden = true; }); } } }; $('#out').onsubmit = (e) => e.preventDefault(); $('#back').onclick = () => { view = 'app'; tab(); cap(); $('#corner').focus(); }; }
+  $('#inapp') && ($('#inapp').onclick = () => ui.toast(`${a[0]} goes on. There is no way to another app.`));
+}
+function cap() { $('#cap').textContent = !running ? view === 'home' ? 'Unlocked: people can open every app' : 'This is what people will see' : view === 'pin' ? 'Type the PIN to get out' : view === 'over' ? 'The set time is over' : taps ? `${many(5 - taps, 'more tap')}` : 'Locked. Try the way out: tap the top right corner five times.'; }
+function draw() {
+  $$('#apps input')[app].checked = true; ['f1', 'f2', 'f3'].forEach((f) => { $('#' + f).hidden = running; }); $('#send').hidden = running; $('#on').hidden = !running; $('#end-f').hidden = !timed();
+  $('#head').textContent = running ? off ? 'Waiting for the tablet' : `Locked to ${APPS[app][0]}` : 'Lock a tablet to one app'; $('#go').textContent = `Lock tablet to ${APPS[app][0]}`;
+  $('#on-p').textContent = `${off ? 'It is offline. It locks as soon as it is online. ' : ''}${timed() ? `Ends by itself at ${$('#until').value}.` : 'Stays until you end it.'} The PIN is ${$('#pin').value}.`; tab(); cap();
+}
+$('#apps').onchange = (e) => { app = +e.target.value; view = 'app'; draw(); };
+$('#f3').onchange = draw; $('#pin').oninput = (e) => { const v = e.target.value.replace(/\D/g, ''); if (v !== e.target.value) e.target.value = v; if (v.length === 4) { $('#pin-e').hidden = true; e.target.removeAttribute('aria-invalid'); } };
+$('#form').onsubmit = (e) => { e.preventDefault(); if (running) return; if ($('#pin').value.length < 4) { $('#pin-e').hidden = false; $('#pin').setAttribute('aria-invalid', 'true'); $('#pin').focus(); return; }
+  const b = $('#go'); b.setAttribute('aria-busy', 'true'); later(900, () => { b.removeAttribute('aria-busy'); running = true; view = 'app'; taps = 0; draw(); ui.settle($('#on')); $('#head').focus(); ui.say($('#head').textContent); }); };
+$('#tab').addEventListener('click', (e) => { if (!e.target.closest('#corner')) return; taps++; clearTimeout(tapT); if (taps >= 5) { taps = 0; view = 'pin'; tab(); } else tapT = setTimeout(() => { taps = 0; cap(); }, 3000); cap(); });
+$('#edit').onclick = () => { running = off = false; view = 'app'; draw(); $$('#apps input')[app].focus(); };
+$('#stop').onclick = () => { const was = view; running = false; view = 'home'; draw(); $('#head').focus(); ui.toast('Kiosk mode ended', { action: 'Undo', onAction() { running = true; view = was; draw(); } }); };
+document.addEventListener('ui:state', () => {
+  calmDown(); const s = ui.state; app = s === 'web-page' ? 3 : 0; running = ['locked', 'asks-for-pin', 'time-over', 'offline'].includes(s); off = s === 'offline'; view = s === 'asks-for-pin' ? 'pin' : s === 'time-over' ? 'over' : 'app'; taps = 0;
+  $('#form').t.value = s === 'time-over' || s === 'set-time' ? 'time' : 'open'; $('#pin').value = s === 'no-pin' ? '' : '4071'; $('#pin-e').hidden = s !== 'no-pin'; s === 'no-pin' ? $('#pin').setAttribute('aria-invalid', 'true') : $('#pin').removeAttribute('aria-invalid'); draw();
+});
+</script>
+</body>
+</html>

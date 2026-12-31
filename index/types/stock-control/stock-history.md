@@ -83,6 +83,7 @@ The chart stays, lower. Entries are cards: what happened and the change on top, 
 - [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md): Show what has happened to something, and what comes next.
 - Alternative to [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
 - Alternative to [Step line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/holds-then-jumps.md) in Line charts and trends: The line stays flat until the day a value changes, then jumps, so you see how long it held.
+- Alternative to [Block a batch everywhere](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock/block-a-batch.md) in Expiring and blocked stock: Type a batch number, see every place it is in, and stop its sale in all of them at once.
 
 ## Tested by agents, not by people
 

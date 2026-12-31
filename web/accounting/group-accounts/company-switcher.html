@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company switcher with all companies</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.sw { width: 330px; } .sw ul { list-style: none; margin: 0; padding: 0; }
+.sw li { display: flex; align-items: center; border-radius: var(--r-md); } .sw li:hover { background: var(--wash-1); } .sw li.on { background: var(--wash-2); }
+.sw .go { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); } .sw .go .ui-two { flex: 1; }
+.sw label { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.sw .ui-divider { margin: 6px 0; } .sw .ap { display: flex; gap: 8px; padding: 8px; align-items: center; } .sw .ap span { flex: 1; }
+.big { display: flex; flex-wrap: wrap; gap: 16px 48px; margin: 0; } .big dt { color: var(--text-muted); font-size: 13px; } .big dd { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; font-variant-numeric: tabular-nums; } .big .m dd { font-size: 32px; line-height: 40px; }
+.ui-table .ui-link { min-height: 28px; } .ui-topbar .ui-switcher { flex: 1; min-width: 0; } .co { white-space: nowrap; }
+.ph { display: none; } @media (max-width: 720px) { .ph { display: block; } }
+.ui-main .ui-page { max-width: 1040px; }
+@media (max-width: 860px) { .ui-page { padding-bottom: 88px; } .big { gap: 12px 32px; } .big .m { flex: 1 0 100%; } .sw { width: calc(100vw - 32px); max-width: 420px; } }
+</style>
+</head>
+<body>
+<div class="ui-app">
+  <aside class="ui-sidebar"><button class="ui-switcher" data-ui-popover="sw" data-sw aria-haspopup="dialog"></button>
+    <nav aria-label="Main"><ul class="ui-nav" id="nav"></ul></nav></aside>
+  <main class="ui-main"><div class="ui-topbar"><button class="ui-switcher" data-ui-popover="sw" data-sw aria-haspopup="dialog"></button></div>
+    <div class="ui-page" id="page"></div></main>
+</div>
+<nav class="ui-tabbar" aria-label="Main on a phone" id="tabs"></nav>
+<div class="ui-popover ui-popover--flush" id="sw" popover aria-label="Choose a company"><div class="sw" style="padding:6px" id="swb"></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="bill"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack" id="bb"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="bs"></button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape;
+const n0 = (n) => { const r = Math.round(n) || 0; return (r < 0 ? '−' : '') + Math.abs(r).toLocaleString('en-AU'); };
+/* Books at 30 November 2026, each in its own currency */
+const CO = {
+  mg: { name: 'Marlow Group', short: 'Group company', ini: 'MG', cur: 'AUD', share: 100, sales: 120000, cost: 0, run: 96000, bank: 84000, cust: 0, icr: 60000, stock: 0, equip: 0, shares: 380000, supp: 4200, icp: 0, loan: 0, cap: 450000, re: 45800 },
+  mo: { name: 'Marlow Office Supplies', short: 'Office Supplies', ini: 'MO', cur: 'AUD', share: 100, sales: 1842000, cost: 1106000, run: 548000, bank: 236000, cust: 318000, icr: 26100, stock: 412000, equip: 165000, shares: 112800, supp: 184600, icp: 58000, loan: 120000, cap: 300000, re: 419300 },
+  mp: { name: 'Marlow Print', short: 'Print', ini: 'MP', cur: 'AUD', share: 80, sales: 624000, cost: 287000, run: 251000, bank: 97000, cust: 104000, icr: 21400, stock: 58000, equip: 231000, shares: 0, supp: 61500, icp: 20000, loan: 90000, cap: 100000, re: 153900 },
+  mn: { name: 'Marlow New Zealand', short: 'New Zealand', ini: 'MN', cur: 'NZD', share: 100, sales: 510000, cost: 318000, run: 131000, bank: 88000, cust: 72000, icr: 0, stock: 96000, equip: 34000, shares: 0, supp: 38000, icp: 29000, loan: 0, cap: 120000, re: 42000 }
+};
+const IDS = ['mg', 'mo', 'mp', 'mn'];
+const RATE = .9, START = () => [
+  { id: 'b1', c: 'mo', from: 'Harbour Freight', due: '2026-12-24', sum: 920 }, { id: 'b2', c: 'mp', from: 'Fenwick Paper Mills', due: '2026-12-29', sum: 8460 }, { id: 'b3', c: 'mn', from: 'Tui Couriers', due: '2026-12-30', sum: 640 },
+  { id: 'b4', c: 'mo', from: 'Calder Desk and Chair Manufacturing', due: '2027-01-04', sum: 14200 }, { id: 'b5', c: 'mg', from: 'Osei Audit Partners', due: '2027-01-08', sum: 4200 }, { id: 'b6', c: 'mo', from: 'Rowan Power', due: '2027-01-11', sum: 1385.4 }, { id: 'b7', c: 'mn', from: 'Kauri Property', due: '2027-01-15', sum: 5200 }];
+let bills = START(), may = [...IDS], sel = [...IDS], page = 'home', draft = [], cur = null;
+const all = () => sel.length === may.length && may.length > 1, one = () => sel.length === 1 ? sel[0] : null, aud = (c, n) => CO[c].cur === 'NZD' ? n * RATE : n;
+const mixed = () => sel.some((c) => CO[c].cur !== CO[sel[0]].cur), cash = (n, c) => (c && CO[c].cur === 'NZD' ? 'NZ' : '') + ui.money(n), whole = (n, c) => (c && CO[c].cur === 'NZD' ? 'NZ$' : '$') + n0(n);
+const mine = () => bills.filter((b) => sel.includes(b.c)), late = (b) => b.due < '2026-12-28', day = (s) => ui.date.text(ui.date.fromIso(s));
+const title = () => one() ? CO[one()].name : all() ? (may.length < 4 ? 'Your ' + may.length + ' companies' : 'All companies') : sel.length + ' companies';
+const pic = (c, s = '') => `<span class="ui-avatar ui-avatar--square ${s} ${c ? 'ui-avatar--' + (IDS.indexOf(c) + 1) : ''}" aria-hidden="true">${c ? CO[c].ini : ui.icon('layers', 'sm')}</span>`;
+function draw() {
+  const o = one(), tot = (k) => sel.reduce((s, c) => s + (mixed() ? aud(c, CO[c][k]) : CO[c][k]), 0), bl = mine(), pay = bl.reduce((s, b) => s + (mixed() ? aud(b.c, b.sum) : b.sum), 0);
+  $$('[data-sw]').forEach((b) => { b.innerHTML = `${pic(o)}<span class="ui-switcher__text"><b>${title()}</b><small class="ui-muted">${o ? CO[o].cur : 'Shown in AUD'}</small></span>${ui.icon('up-down', 'sm')}`; b.setAttribute('aria-label', 'Company: ' + title() + '. Change'); });
+  const N = [['home', 'home', 'Overview'], ['bills', 'receipt', 'Bills to pay']];
+  $('#nav').innerHTML = N.map(([p, i, t]) => `<li><a class="ui-nav__item" href="#${p}" data-go="${p}" ${p === page ? 'aria-current="page"' : ''}>${ui.icon(i)}<span>${t}</span>${p === 'bills' && bl.length ? `<span class="ui-count">${bl.length}</span>` : ''}</a></li>`).join('');
+  $('#tabs').innerHTML = N.map(([p, i, t]) => `<a href="#${p}" data-go="${p}" ${p === page ? 'aria-current="page"' : ''}>${ui.icon(i)}<span>${t}</span></a>`).join('');
+  const nz = mixed() ? `<p class="ui-small ui-muted" style="margin:0">New Zealand dollars counted at ${RATE.toFixed(2)}. Money between the companies is not removed here.</p>` : '';
+  if (page === 'home') $('#page').innerHTML = `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Overview</h1></div><p class="ui-pagehead__lead">${title()}, today</p></header>
+    <dl class="big"><div class="m"><dt>In the bank</dt><dd>${whole(tot('bank'), mixed() ? null : sel[0])}</dd></div><div><dt>Customers owe us</dt><dd>${whole(tot('cust'), mixed() ? null : sel[0])}</dd></div><div><dt>Bills to pay</dt><dd>${whole(pay, mixed() ? null : sel[0])}</dd></div></dl>
+    ${o ? `<section><div class="ui-heading"><h2>Next bills</h2></div>${list(bl.slice(0, 4))}</section>` : `<section><div class="ui-heading"><h2>By company</h2><span class="ui-small ui-muted ph">In the bank</span></div><div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Company</th><th class="is-num">In the bank</th><th class="is-num">Customers owe</th><th class="is-num">Bills to pay</th></tr></thead><tbody>${sel.map((c) => { const x = bills.filter((b) => b.c === c), l = x.filter(late).length; return `<tr><td data-m="title"><button class="ui-link ui-link--quiet" data-only="${c}">${CO[c].name}</button>${l ? ` <span class="ui-badge ui-badge--bad">${l} late</span>` : ''}</td><td class="is-num" data-m="end">${whole(CO[c].bank, c)}</td><td class="is-num">${whole(CO[c].cust, c)}</td><td class="is-num">${whole(x.reduce((s, b) => s + b.sum, 0), c)}</td></tr>`; }).join('')}</tbody></table></div></section>`}${nz}`;
+  else $('#page').innerHTML = `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Bills to pay</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="new">New bill</button></div><p class="ui-pagehead__lead">${title()}: ${whole(pay, mixed() ? null : sel[0])}</p></header>${list(bl)}${nz}`;
+}
+const list = (l) => l.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Supplier</th>${one() ? '' : '<th>Company</th>'}<th>Due</th><th class="is-num">Amount</th></tr></thead><tbody>${l.map((b) => `<tr><td data-m="title"><button class="ui-link ui-link--quiet" data-bill="${b.id}" style="text-align:left">${esc(b.from)}</button></td>${one() ? '' : `<td data-m="meta" class="co">${CO[b.c].name}</td>`}<td data-m="${one() ? 'meta' : 'meta-end'}">${late(b) ? `<span style="color:var(--bad)">Late, ${day(b.due)}</span>` : day(b.due)}</td><td class="is-num" data-m="end">${cash(b.sum, b.c)}</td></tr>`).join('')}</tbody></table></div>` : `<div class="ui-empty">${ui.art('done')}<h3>Nothing to pay</h3><p>New bills for ${title()} turn up here.</p></div>`;
+function menu() {
+  $('#swb').innerHTML = `<ul>${may.length > 1 ? `<li class="${all() ? 'on' : ''}"><button class="go" data-only="all" ${all() ? 'aria-current="true"' : ''}>${pic(null)}<span class="ui-two"><span>${may.length < 4 ? 'Your ' + may.length + ' companies' : 'All companies'}</span><small>See them together in AUD</small></span></button></li>` : ''}</ul>${may.length > 1 ? '<hr class="ui-divider">' : ''}<ul>${may.map((c) => { const l = bills.filter((b) => b.c === c && late(b)).length; return `<li class="${one() === c ? 'on' : ''}"><button class="go" data-only="${c}" ${one() === c ? 'aria-current="true"' : ''}>${pic(c)}<span class="ui-two"><span>${CO[c].name}</span><small>${CO[c].cur}${l ? `, ${l} late bill` : ''}</small></span></button>${may.length > 1 ? `<label data-ui-tip="See with others"><input class="ui-check" type="checkbox" data-pick="${c}" aria-label="See ${CO[c].name} with others" ${draft.includes(c) ? 'checked' : ''}></label>` : ''}</li>`; }).join('')}</ul>${may.length < 4 ? '<p class="ui-small ui-muted" style="margin:8px">You have no access to Marlow Print. Ask Malik Osei.</p>' : ''}<div class="ap" id="ap" hidden><span class="ui-small ui-muted" id="apn"></span><button class="ui-btn ui-btn--primary ui-btn--sm" id="show">Show together</button></div>`;
+}
+function pick(l, say = true) { sel = may.filter((c) => l.includes(c)); try { history.replaceState(null, '', location.pathname + location.search + '#' + page); } catch {} draw(); if (say) ui.say('Now in ' + title()); }
+$('#sw').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') { draft = [...sel]; menu(); } });
+$('#sw').addEventListener('change', (e) => { const c = e.target.dataset.pick; if (!c) return; draft = e.target.checked ? [...draft, c] : draft.filter((x) => x !== c); $('#ap').hidden = false; $('#apn').textContent = draft.length ? draft.length + ' chosen' : 'Choose at least one'; $('#show').disabled = !draft.length; });
+$('#sw').addEventListener('keydown', (e) => { if (!/ArrowDown|ArrowUp/.test(e.key)) return; const l = $$('#sw .go'), i = l.indexOf(document.activeElement.closest('li')?.querySelector('.go')); e.preventDefault(); l[(i + (e.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length].focus(); });
+document.addEventListener('click', (e) => {
+  const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); page = g.dataset.go; draw(); return $(`[data-go="${page}"]`)?.focus(); }
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.only) { ui.hide($('#sw')); pick(d.only === 'all' ? may : [d.only]); scrollTo(0, 0); }
+  if (b.id === 'show') { ui.hide($('#sw')); pick(draft); }
+  if (d.bill) { cur = bills.find((x) => x.id === d.bill); $('#bt').textContent = cur.from; $('#bb').innerHTML = `<dl class="ui-dl ui-dl--rows" style="margin:0"><div><dt>Company</dt><dd><b>${CO[cur.c].name}</b></dd></div><div><dt>Due</dt><dd>${day(cur.due)}</dd></div><div><dt>Amount</dt><dd class="ui-num">${cash(cur.sum, cur.c)}</dd></div><div><dt>Paid from</dt><dd>${CO[cur.c].short}, everyday account</dd></div></dl>`; $('#bs').textContent = 'Mark as paid'; ui.open('bill', b); }
+  if (b.id === 'new') { cur = null; const o = one(); $('#bt').textContent = 'New bill'; $('#bb').innerHTML = `<div class="ui-field"><label class="ui-label" for="n-c">Company</label><span class="ui-select"><select id="n-c">${o ? '' : '<option value="">Choose</option>'}${may.map((c) => `<option value="${c}" ${c === o ? 'selected' : ''}>${CO[c].name}</option>`).join('')}</select></span><p class="ui-error" id="n-ce" hidden>${ui.icon('alert', 'sm')}<span>Choose whose bill this is</span></p></div><div class="ui-field"><label class="ui-label" for="n-f">Supplier</label><input class="ui-input" id="n-f" autocomplete="off"><p class="ui-error" id="n-fe" hidden>${ui.icon('alert', 'sm')}<span>Type the supplier</span></p></div><div class="ui-field"><label class="ui-label" for="n-s">Amount <span class="ui-label__hint" id="n-u"></span></label><input class="ui-input ui-input--num" id="n-s" inputmode="decimal" autocomplete="off"><p class="ui-error" id="n-se" hidden>${ui.icon('alert', 'sm')}<span>Type an amount above 0</span></p></div>`; const u = () => { const v = $('#n-c').value; $('#n-u').textContent = v ? CO[v].cur : ''; }; $('#n-c').onchange = u; u(); $('#bs').textContent = 'Save bill'; ui.open('bill', b); }
+});
+$('#bs').onclick = () => {
+  if (cur) { const x = cur, i = bills.indexOf(x); bills = bills.filter((b) => b !== x); ui.close('bill'); draw(); ui.settle($('#page')); return ui.toast(`Paid from ${CO[x.c].name}`, { action: 'Undo', onAction() { bills.splice(i, 0, x); draw(); } }); }
+  const c = $('#n-c').value, f = $('#n-f').value.trim(), s = parseFloat($('#n-s').value.replace(/[, $]/g, '')); $('#n-ce').hidden = !!c; $('#n-fe').hidden = !!f; $('#n-se').hidden = s > 0;
+  if (!c) return $('#n-c').focus(); if (!f) return $('#n-f').focus(); if (!(s > 0)) return $('#n-s').focus();
+  const x = { id: 'n' + Date.now(), c, from: f, due: '2027-01-27', sum: s }; bills.push(x); ui.close('bill'); draw(); ui.toast(`Saved in ${CO[c].name}`, { action: 'Undo', onAction() { bills = bills.filter((b) => b !== x); draw(); } });
+};
+document.addEventListener('ui:state', () => { const s = ui.state; bills = START(); may = s === 'some-only' ? ['mg', 'mo', 'mn'] : [...IDS]; sel = s === 'one-company' ? ['mn'] : s === 'two-chosen' ? ['mo', 'mp'] : [...may]; page = /one-company|bills/.test(s) ? 'bills' : 'home'; if (s === 'nothing-to-pay') { bills = []; sel = ['mp']; page = 'bills'; } draw(); });
+</script>
+</body>
+</html>
