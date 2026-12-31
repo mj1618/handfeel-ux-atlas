@@ -213,11 +213,11 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Rent payment page `rent-payment-page` | flow | 37 | reviewed | `property-screen` | 1 of 1 | Balance, method, autopay and split with roommates |
 | Results inbox `results-inbox` | screen | 37 | built | `health-screen` | 1 of 4 | New results to look at, sign and act on, abnormal first |
 | Route planner with many stops `route-planner-with-many-stops` | screen | 37 | reviewed | `maps` `logistics-screen` | 2 of 5 | Stops ordered for least drive, drag to change |
-| Sales targets `sales-targets` | page | 37 | mapped |  | 0 of 2 | Goals per person and period |
+| Sales targets `sales-targets` | page | 37 | mapped, brief ready |  | 0 of 2 | Goals per person and period |
 | Scheduled payments and direct debits `scheduled-payments-and-direct-debits` | screen | 37 | built | `scheduled-payments` | 3 of 3 | Next dates, change, stop |
 | Shift swap `shift-swap` | screen | 37 | built | `rosters` | 2 of 2 | Offer, take and approve a shift |
 | Shipment progress steps `shipment-progress-steps` | component | 37 | reviewed | `status-trackers` | 2 of 2 | Picked up, at port, customs, delivered |
-| Supplier payments `supplier-payments` | page | 37 | mapped |  | 0 of 0 | Money out to suppliers |
+| Supplier payments `supplier-payments` | page | 37 | reviewed | `bills-expenses` | 1 of 1 | Money out to suppliers |
 | Walk-in queue desk `walk-in-queue` | screen | 37 | mapped |  | 0 of 3 | People waiting without a booking, who is next and for how long |
 | Care card `care-card` | component | 36 | built | `vaccinations-allergies` | 2 of 6 | Coloured box: self care, see a doctor, or emergency |
 | Cash up `cash-up` | component | 36 | reviewed | `point-of-sale` | 1 of 6 | Notes by kind, sum, over or short |

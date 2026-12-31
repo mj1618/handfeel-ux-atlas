@@ -306,7 +306,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Compulsory training list `training-assignments` | screen | 37 | built | `quiz-builders` | 2 of 2 | Who must do which training, until when |
 | Trending topics `trending-topics` | component | 37 | mapped |  | 0 of 3 | What many talk about right now |
 | Wallet pass `wallet-pass` | component | 37 | reviewed | `wallet-card-stack` | 0 of 3 | Ticket or card kept in the phone's wallet |
-| Ad setup `ad-setup` | page | 36 | mapped |  | 0 of 0 | Where ads show, for whom and for how much |
+| Ad setup `ad-setup` | page | 36 | built | `journey-builders` | 2 of 2 | Where ads show, for whom and for how much |
 | Assignment page `assignment-page` | page | 36 | reviewed | `course-home-pages` | 1 of 2 | What to do, until when, and hand it in |
 | Call history `call-history` | page | 36 | built | `call-recordings` | 3 of 3 | See missed and past calls and call back |
 | Community rules and join questions `community-guidelines` | flow | 36 | mapped |  | 0 of 3 | Agree to the rules before joining or posting |

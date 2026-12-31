@@ -236,7 +236,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Stock in nearby shops `store-stock` | component | 37 | built | `stock-delivery-messages` | 1 of 4 | Which shop has it now, and hold it for me |
 | Tours and activities list `tour-list` | page | 37 | reviewed | `event-discovery-pages` | 2 of 3 | Find something to do at a place |
 | Size and colour order grid `variant-order-table` | component | 37 | reviewed | `product-pages` | 1 of 3 | Order many versions of one product at once |
-| Waiting room and queue position `waiting-room` | page | 37 | mapped |  | 0 of 8 | Holds people when it is busy and shows their place; only the kiosk number screen exists |
+| Waiting room and queue position `waiting-room` | page | 37 | built | `queues-check-in` | 3 of 8 | Holds people when it is busy and shows their place; only the kiosk number screen exists |
 | Cancellation both sides agree to `agreed-cancellation` | flow | 36 | mapped |  | 0 of 3 | One side asks to cancel with a reason, the other accepts or refuses before a deadline |
 | Duties and import taxes at checkout `duties-at-checkout` | component | 36 | mapped |  | 0 of 3 | Shows and collects import charges before a buyer abroad pays |
 | Nightly price and availability calendar `host-calendar` | screen | 36 | mapped |  | 0 of 5 | Open, close and price each night of a rented place |

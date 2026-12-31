@@ -157,7 +157,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Timeline zoom and overview `plan-zoom` | component | 40 | built | `gantt` | 1 of 3 | Change the scale of a plan or fit all of it in view |
 | Swimlanes `swimlanes` | component | 40 | reviewed | `kanban` | 1 of 3 | Splits a board into rows by person, team or urgency |
 | Time zone meeting planner `time-zone-planner` | component | 40 | built | `team-schedulers` | 1 of 3 | Find an hour that suits people in several zones |
-| Share a calendar `calendar-sharing` | component | 39 | mapped |  | 0 of 3 | Decide who sees only busy times, who sees details and who may change |
+| Share a calendar `calendar-sharing` | component | 39 | mapped, brief ready |  | 0 of 3 | Decide who sees only busy times, who sees details and who may change |
 | Test an automation `automation-test` | component | 38 | reviewed | `automation-builders` | 1 of 3 | Run it on a real example before turning it on |
 | Columns, states and fields settings `board-settings` | screen | 38 | built | `project-settings` | 3 of 3 | Decide which states work goes through and which fields a task has |
 | Public calendar on a page `calendar-embed` | section | 38 | mapped |  | 0 of 3 | A calendar shown read-only inside a website, with a way to follow it |

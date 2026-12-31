@@ -10,8 +10,8 @@ A piece is any UI thing with a job of its own. How complete the map itself is, m
 |---|---|---|---|---|
 | 70 to 100, most products | 249 | 249 (100 %) | 195 (78 %) | 881 (64 %) of 1378 |
 | 50 to 69, many products | 831 | 828 (100 %) | 520 (63 %) | 2061 (60 %) of 3426 |
-| below 50, certain trades or rare | 10602 | 1863 (18 %) | 963 (9 %) | 2645 (15 %) of 18042 |
-| **All that do a job** | 11682 | 2940 (25 %) | 1678 (14 %) | 5587 (24 %) of 22846 |
+| below 50, certain trades or rare | 10602 | 1866 (18 %) | 964 (9 %) | 2651 (15 %) of 18045 |
+| **All that do a job** | 11682 | 2943 (25 %) | 1679 (14 %) | 5593 (24 %) of 22849 |
 | Mainly for show, later | 256 | 5 (2 %) | 3 (1 %) | 2 (0 %) of 797 |
 
 | Area | Mapped | Built | Reviewed | Ways built |
@@ -19,7 +19,7 @@ A piece is any UI thing with a job of its own. How complete the map itself is, m
 | [admin](status/admin.md) | 450 | 184 (41 %) | 88 (20 %) | 394 (31 %) of 1289 |
 | [ai-developer](status/ai-developer.md) | 630 | 138 (22 %) | 75 (12 %) | 255 (18 %) of 1448 |
 | [basics](status/basics.md) | 330 | 239 (72 %) | 118 (36 %) | 458 (41 %) of 1106 |
-| [business](status/business.md) | 3391 | 345 (10 %) | 199 (6 %) | 538 (14 %) of 3925 |
+| [business](status/business.md) | 3391 | 346 (10 %) | 200 (6 %) | 539 (14 %) of 3926 |
 | [charts](status/charts.md) | 698 | 141 (20 %) | 63 (9 %) | 231 (14 %) of 1623 |
 | [creative-maps-games](status/creative-maps-games.md) | 1316 | 104 (8 %) | 64 (5 %) | 100 (6 %) of 1596 |
 | [data](status/data.md) | 291 | 149 (51 %) | 110 (38 %) | 360 (37 %) of 979 |
@@ -27,17 +27,17 @@ A piece is any UI thing with a job of its own. How complete the map itself is, m
 | [feedback](status/feedback.md) | 190 | 118 (62 %) | 75 (39 %) | 234 (34 %) of 687 |
 | [forms-access](status/forms-access.md) | 273 | 142 (52 %) | 75 (27 %) | 433 (42 %) of 1032 |
 | [navigation-layout](status/navigation-layout.md) | 279 | 178 (64 %) | 123 (44 %) | 350 (33 %) of 1054 |
-| [shop](status/shop.md) | 540 | 246 (46 %) | 139 (26 %) | 547 (30 %) of 1810 |
+| [shop](status/shop.md) | 540 | 247 (46 %) | 139 (26 %) | 550 (30 %) of 1810 |
 | [showy](status/showy.md) | 184 | 4 (2 %) | 2 (1 %) | 2 (0 %) of 677 |
 | [sites](status/sites.md) | 555 | 234 (42 %) | 123 (22 %) | 711 (41 %) of 1741 |
-| [talk-content](status/talk-content.md) | 875 | 324 (37 %) | 141 (16 %) | 541 (26 %) of 2100 |
+| [talk-content](status/talk-content.md) | 875 | 325 (37 %) | 141 (16 %) | 543 (26 %) of 2102 |
 | [work](status/work.md) | 423 | 188 (44 %) | 99 (23 %) | 426 (35 %) of 1215 |
 
 ## Files
 
 | Stage | Pages and components for the web (types) | Pieces for other devices |
 |---|---|---|
-| Planned, not built | 0 types, 0 more options | 17 sets of device versions, 0 components |
+| Planned, not built | 18 types, 0 more options | 17 sets of device versions, 0 components |
 | **Built** | 476 types, 3363 options | 325 |
 | **Tested** side by side / test and fix | 106 types, 1372 options | 296 |
 | Final test | not used | 296 |
@@ -48,7 +48,24 @@ A piece is any UI thing with a job of its own. How complete the map itself is, m
 
 Types, most useful first:
 
-none
+- `calendar-sharing` (39, calendar-booking): Sharing calendars and booking links. 4 options planned
+- `digital-downloads` (39, storefront): Digital goods. 2 options planned
+- `trades-websites` (39, marketing): Websites for local trades. 3 options planned
+- `school-pages` (38, marketing): Course and school websites. 3 options planned
+- `session-replays` (38, data-display): Session replays and heat maps. 2 options planned
+- `app-listings` (37, storefront): App store pages. 2 options planned
+- `campaign-pages` (37, storefront): Sale and campaign pages. 2 options planned
+- `patient-lists` (37, people-hr): Patient lists. 3 options planned
+- `sales-targets` (37, crm-support): Sales targets. 3 options planned
+- `social-dashboards` (37, dashboards): Social media dashboards. 3 options planned
+- `clinic-websites` (36, marketing): Clinic websites. 1 options planned
+- `estate-agent-websites` (36, marketing): Estate agent websites. 1 options planned
+- `fraud-reviews` (36, commerce-admin): Fraud reviews. 1 options planned
+- `insurance-and-loans` (36, billing): Insurance quotes and loan applications. 3 options planned
+- `password-vaults` (36, settings): Password vaults. 1 options planned
+- `streaming-homes` (36, files-content): Film and music start pages. 1 options planned
+- `translations` (36, files-content): Translated pages and texts. 2 options planned
+- `vehicle-listings` (36, storefront): Vehicle listings. 1 options planned
 
 More options for types that exist: none
 
