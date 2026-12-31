@@ -88,3 +88,4 @@ Made for it. New report is full width at the top, the buttons of a row stand und
 - [Offline banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence/offline-banner.md): A line at the top says you are offline, what still works, and when it tries again.
 - [Save as draft, required to send](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/save-now-send-later.md) in Validation and errors: Save works with gaps. Fields tagged Needed to send only hold back Send.
 - [Blank draft that saves itself](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create/blank-draft.md) in New button and create menu: No form at all: an empty page opens and saves itself as you write.
+- Alternative to [Files kept offline](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/offline-files.md) in Digital goods and downloads: Switch on the files you want without internet, and see which ones are ready.

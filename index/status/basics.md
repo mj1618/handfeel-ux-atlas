@@ -5,17 +5,17 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Piece | Kind | Usefulness | Status | Where | Ways built | What it is for |
 |---|---|---|---|---|---|---|
 | Button `buttons` | element | 100 | reviewed | `buttons` | 1 of 3 | Starts an action when pressed, and shows which action matters most |
-| Text field `text-fields` | component | 99 | reviewed | `text-fields` | 2 of 2 | Type one short answer, with its label, hint and error |
+| Text field `text-fields` | component | 99 | reviewed | `text-fields` | 2 of 3 | Type one short answer, with its label, hint and error |
 | Icon button `icon-button` | element | 96 | built | `buttons` `icons-logos` | 3 of 3 | A small button that is only a symbol |
-| Link `text-links` | element | 94 | built | `text-links` | 3 of 3 | Takes the reader to another page or place |
+| Link `text-links` | element | 94 | built | `text-links` | 3 of 4 | Takes the reader to another page or place |
 | Card `cards` | component | 93 | built | `cards` | 7 of 18 | Groups what belongs to one thing inside a box |
 | Checkbox `checkbox` | element | 92 | reviewed | `checkboxes-switches` | 1 of 3 | Tick something, or several things, before saving |
 | Search field `search-boxes` | component | 92 | reviewed | `search-boxes` | 5 of 5 | Type words to find something |
 | Select `selects` | component | 92 | reviewed | `selects` | 3 of 5 | Pick one value from a closed list |
-| Icon `icon` | element | 91 | built | `icons-logos` | 3 of 3 | A small picture that stands for an action or thing |
+| Icon `icon` | element | 91 | built | `icons-logos` | 3 of 4 | A small picture that stands for an action or thing |
 | Password field `password-fields` | component | 91 | built | `text-fields` | 1 of 5 | Type a secret and check it |
-| Switch `switch` | element | 91 | reviewed | `checkboxes-switches` | 2 of 3 | Turn one thing on or off at once |
-| Combobox `comboboxes` | component | 90 | reviewed | `comboboxes` | 2 of 3 | Type to narrow a list, then pick one entry |
+| Switch `switch` | element | 91 | reviewed | `checkboxes-switches` | 2 of 4 | Turn one thing on or off at once |
+| Combobox `comboboxes` | component | 90 | reviewed | `comboboxes` | 2 of 4 | Type to narrow a list, then pick one entry |
 | Heading `heading` | element | 90 | built | `section-headings` | 1 of 4 | Names a page or a part of it and sets its level |
 | Radio buttons `radio-buttons` | component | 90 | reviewed | `choice-lists` | 4 of 4 | Pick exactly one of a few visible answers |
 | Status badge `status-labels` | element | 90 | reviewed | `status-labels` | 6 of 6 | A small label that says what state something is in |
@@ -26,22 +26,22 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Number field `number-fields` | component | 86 | reviewed | `number-fields` `cart-pay-buttons` | 4 of 7 | Type or step a number, with its unit |
 | Avatar `avatars` | element | 84 | reviewed | `avatars` | 1 of 5 | Stands for a person or team |
 | Choice cards `choice-cards` | component | 84 | reviewed | `choice-lists` | 1 of 3 | Pick from a few larger boxes that each carry facts or a price |
-| Email field `email-field` | component | 84 | built | `personal-details-fields` | 2 of 3 | Type an email address without a typo |
+| Email field `email-field` | component | 84 | built | `personal-details-fields` | 2 of 4 | Type an email address without a typo |
 | Money field `money-field` | component | 84 | reviewed | `number-fields` | 2 of 4 | Type an amount with its currency |
 | Accordion `accordion` | component | 82 | reviewed | `accordions` | 2 of 12 | Headings that open and close the text under them |
 | Address field `address-fields` | component | 82 | reviewed | `address-fields` | 7 of 10 | Give a postal address without mistakes |
-| Clickable card `clickable-card` | component | 82 | built | `cards` | 1 of 1 | Makes a whole card or box one link, while buttons on it still work |
-| Phone number field `phone-number-field` | component | 82 | reviewed | `text-fields` | 1 of 3 | Type a phone number for any country |
+| Clickable card `clickable-card` | component | 82 | built | `cards` | 1 of 2 | Makes a whole card or box one link, while buttons on it still work |
+| Phone number field `phone-number-field` | component | 82 | reviewed | `text-fields` | 1 of 4 | Type a phone number for any country |
 | Text styles `paragraph` | element | 81 | built | `text-styles` | 3 of 3 | Body, lead, small and caption text that reads as one system |
 | Date range picker `date-ranges` | component | 80 | reviewed | `date-ranges` | 2 of 4 | Pick a start and an end day |
-| Disabled button `disabled-button` | element | 80 | reviewed | `buttons` | 1 of 3 | Shows an action that cannot run yet and why |
-| Multi-select `multi-selects` | component | 80 | reviewed | `multi-selects` | 2 of 3 | Pick several values from a list |
+| Disabled button `disabled-button` | element | 80 | reviewed | `buttons` | 1 of 4 | Shows an action that cannot run yet and why |
+| Multi-select `multi-selects` | component | 80 | reviewed | `multi-selects` | 2 of 5 | Pick several values from a list |
 | Name field `name-field` | component | 80 | built | `personal-details-fields` | 5 of 6 | Ask for a person's name of any shape |
 | Segmented control `segmented-controls` | component | 80 | reviewed | `segmented-controls` | 4 of 4 | Switch between a few views or values side by side |
 | Loading button `loading-button` | element | 79 | reviewed | `buttons` | 1 of 3 | A button that shows work, done or failed while keeping its place |
 | Count badge and unread dot `count-badges` | element | 78 | built | `count-badges` | 4 of 5 | Says how many wait, on an icon or menu item |
 | Field with a unit, button or menu attached `input-group` | component | 78 | built | `text-fields` | 2 of 3 | Joins a fixed text, icon, button or menu to a field |
-| Menu button `menu-button` | component | 78 | reviewed | `menus` | 2 of 2 | A button that opens a list of actions |
+| Menu button `menu-button` | component | 78 | reviewed | `menus` | 2 of 3 | A button that opens a list of actions |
 | One-time code field `code-boxes` | component | 76 | reviewed | `extra-checks` | 1 of 5 | Type or paste a short code |
 | Time picker `time-field` | component | 76 | reviewed | `date-time-fields` | 1 of 4 | Pick or type a time of day |
 | Tag input `tag-input` | component | 75 | reviewed | `multi-selects` | 1 of 4 | Turn typed or picked words into removable tags |
@@ -52,7 +52,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Agree to terms `consent-checkbox` | component | 73 | built | `terms-consent` | 8 of 9 | Agree to terms, with the text at hand and extras apart |
 | Date and time text `date-time-text` | element | 73 | built | `date-time-text` | 6 of 9 | Writes a date or time so nobody misreads it |
 | People picker `people-picker` | component | 73 | reviewed | `avatars` `comboboxes` | 3 of 4 | Find and assign one or more people |
-| Button group `button-group` | component | 72 | built | `buttons` | 3 of 3 | Keeps related buttons together in a set order |
+| Button group `button-group` | component | 72 | built | `buttons` | 3 of 4 | Keeps related buttons together in a set order |
 | Divider `dividers` | element | 72 | built | `dividers` | 6 of 6 | Splits content into parts |
 | Light and dark theme switch `light-dark-switch` | component | 72 | built | `light-dark-switches` | 7 of 7 | Choose light, dark or as the device |
 | Logo `logo` | element | 71 | built | `icons-logos` | 5 of 7 | The mark of a product or company, usually linked to home |
@@ -62,23 +62,23 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Country picker `country-picker` | component | 68 | reviewed | `selects-on-phone` | 1 of 5 | Find one country among all |
 | Pick or create field `creatable-combobox` | component | 68 | reviewed | `comboboxes` | 1 of 2 | Add a missing entry without leaving the form |
 | Toggle button `toggle-button` | element | 68 | reviewed | `buttons` | 1 of 3 | A button that stays pressed until pressed again |
-| Split button `split-button` | component | 67 | reviewed | `buttons` | 1 of 2 | Main action plus an arrow for its other versions |
+| Split button `split-button` | component | 67 | reviewed | `buttons` | 1 of 3 | Main action plus an arrow for its other versions |
 | Character counter `character-counter` | element | 66 | reviewed | `text-fields` | 1 of 5 | Says how much text is left before the limit |
-| Show and hide a part `collapsible` | component | 66 | reviewed | `accordions` | 2 of 2 | One link or heading that shows more below it |
+| Show and hide a part `collapsible` | component | 66 | reviewed | `accordions` | 2 of 4 | One link or heading that shows more below it |
 | Copy button `copy-button` | element | 66 | reviewed | `description-lists` | 2 of 4 | Copies a value and says so |
 | Bulleted and numbered list `icon-list` | element | 66 | built | `text-styles` | 3 of 4 | Short points in a row, with dots, numbers or ticks |
 | Picture field `picture-fields` | component | 66 | reviewed | `uploads` `image-editors` `picture-fields` | 4 of 7 | Choose, crop and change one picture |
 | Star rating `ratings` | component | 66 | reviewed | `ratings` | 4 of 9 | Give or show a score in stars |
 | Select with pictures or details `rich-select` | component | 66 | reviewed | `selects` | 1 of 2 | A list whose rows explain or show each choice |
-| Select all box `select-all` | element | 66 | reviewed | `checkboxes-switches` | 1 of 1 | Ticks or clears a whole group and shows a partial state |
+| Select all box `select-all` | element | 66 | reviewed | `checkboxes-switches` | 1 of 2 | Ticks or clears a whole group and shows a partial state |
 | Show more `show-more` | component | 66 | reviewed | `accordions` | 1 of 2 | Opens the rest of a long text or list |
-| Close button `close-button` | element | 64 | built | `buttons` | 3 of 3 | Closes the thing it sits on |
+| Close button `close-button` | element | 64 | built | `buttons` | 3 of 4 | Closes the thing it sits on |
 | Right keyboard for the field `keyboard-hint` | element | 64 | reviewed | `text-fields-on-phone` | 0 of 2 | Brings up digits, email or search keys on a phone |
 | Password strength meter `password-strength` | component | 64 | reviewed | `form-validation` | 1 of 4 | Says how strong a new password is and what it lacks |
 | Status dropdown badge `status-picker` | component | 64 | reviewed | `status-labels` | 2 of 3 | Change a status or priority from its own label |
 | Several emails field `email-list-field` | component | 62 | reviewed | `multi-selects` | 1 of 1 | Type or paste many addresses at once |
 | Favourite or save button `favourite-button` | element | 62 | reviewed | `buttons` | 4 of 8 | Keep or follow a thing with one press, to find it again or hear about it |
-| Range slider `range-slider` | component | 62 | built | `number-fields` | 0 of 1 | Drag two ends to set a lowest and highest |
+| Range slider `range-slider` | component | 62 | built | `number-fields` | 0 of 2 | Drag two ends to set a lowest and highest |
 | Yes or no question `yes-no-question` | component | 62 | built | `choice-lists` | 3 of 4 | Two clear answers with neither chosen at the start |
 | Avatar stack `avatar-group` | component | 61 | reviewed | `avatars` | 2 of 4 | Several faces together, with a count of the rest |
 | Share button `share-button` | element | 61 | reviewed | `share-dialogs` | 1 of 6 | Send this page or item to somebody |
@@ -89,7 +89,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Rating summary `rating-display` | component | 60 | reviewed | `ratings` | 2 of 3 | Shows the average, the spread and the reviews |
 | Read-only field `read-only-field` | element | 60 | built | `read-only-forms` | 2 of 2 | A value people can copy but not change |
 | Tag list `tag-list` | component | 60 | built | `status-labels` | 1 of 2 | Several tags together |
-| Web address field `url-field` | component | 60 | built | `personal-details-fields` | 2 of 3 | Type a link that is tidied and checked |
+| Web address field `url-field` | component | 60 | built | `personal-details-fields` | 2 of 4 | Type a link that is tidied and checked |
 | Several phones and emails `contact-details-field` | component | 58 | built | `personal-details-fields` | 3 of 3 | Keep more than one number or address, each with its kind |
 | External link mark `external-link` | element | 58 | built | `text-links` | 2 of 3 | Says a link leaves this site or opens a new tab |
 | Formatted field `input-mask` | component | 58 | reviewed | `text-fields` | 1 of 4 | Shapes typing into a set pattern |
@@ -277,7 +277,7 @@ Generated from `map/basics.json` and the files. Mapped: we know it exists. Built
 | Reasons as separate points `structured-reasons` | component | 30 | mapped |  | 0 of 1 | Split a long reason into points with evidence |
 | Split button that stays on `toggle-split-button` | component | 30 | mapped |  | 0 of 2 | Turn a feature on or off with its last setting; the arrow changes that setting |
 | Mixed direction text `bidi-text` | element | 28 | mapped |  | 0 of 2 | Keeps right-to-left and left-to-right names in order |
-| Emergency button `emergency-button` | element | 28 | mapped |  | 0 of 3 | Reaches help or stops everything, hard to press by accident |
+| Emergency button `emergency-button` | element | 28 | mapped |  | 0 of 5 | Reaches help or stops everything, hard to press by accident |
 | Slider with fine control `fine-slider` | component | 28 | mapped |  | 0 of 2 | Drag further from the track to move more slowly |
 | Flip card `flip-card` | component | 28 | mapped |  | 0 of 4 | A card turns over to show its other side |
 | Initial each page `initials-field` | component | 28 | mapped |  | 0 of 2 | Mark several places in a document as read |

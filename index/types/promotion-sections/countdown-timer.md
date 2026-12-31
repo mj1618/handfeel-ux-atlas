@@ -77,3 +77,4 @@ Text first, three boxes across the page, button across the page, picture below.
 
 - [Sale banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/sale-banner.md): One wide band says the offer in a sentence, with a picture and one button.
 - [Sale products with old and new prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/deal-product-row.md): A row of reduced products, each with old price, new price and an Add button.
+- Alternative to [Countdown to the start of a sale](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages/countdown-to-the-start.md) in Sale and campaign pages: Counts down to the first minute. See the prices now, mark what you want, be reminded.

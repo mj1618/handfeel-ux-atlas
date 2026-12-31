@@ -98,3 +98,4 @@ The list fills the screen and shows the value in each row. A press opens the res
 - [Queue with a stop line](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/safe-to-stop.md) in Work queues and triage: Say when you are back. A line in the list shows how far you must get before you can stop.
 - [Master-detail](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail/two-panes.md) in List with detail and split views: List on the left, the chosen item on the right.
 - [Results table by date](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/results-table-by-date.md) in Health record and test result pages: One row per test, one column per date. Values outside the usual range say low or high.
+- Alternative to [High and low flags](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/high-low-flag.md) in Patient lists: A table of results. An arrow and a word mark only those outside the normal range.

@@ -78,3 +78,5 @@ Name of the app above its choice, full width. The buttons wrap below each other.
 
 - [Offboard a member](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members/someone-is-leaving.md) in Team members and invitations: Choose who takes over the work and when access ends, then remove the person.
 - [Offboarding checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/offboarding/offboarding-checklist.md): One list for one leaver: handover, return kit, access off and final pay, each with name and day.
+- Alternative to [Shared vaults per team](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults/shared-vaults-per-team.md) in Password managers and vaults: Logins live in vaults, and each vault says who can use, see or change them.
+- Alternative to [Password health score](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults/password-health-check.md) in Password managers and vaults: One score for all passwords of the team, and what lifts it most.

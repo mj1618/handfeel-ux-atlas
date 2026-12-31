@@ -294,7 +294,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Slide transitions and builds panel `slide-transitions-and-builds-panel` | component | 25 | mapped |  | 0 of 0 | In what order things appear |
 | Splittable editor areas `splittable-editor-areas` | layout | 25 | mapped |  | 0 of 2 | Divide the window into parts, each with its own view |
 | Star, flag and colour label `star-flag-and-colour-label` | component | 25 | mapped |  | 0 of 0 | Mark pictures fast with keys |
-| Step sequencer `step-sequencer` | component | 25 | reviewed | `hold-step-parameter-lock` `loop-ring-canvas` | 0 of 3 | Make a beat on a grid of buttons |
+| Step sequencer `step-sequencer` | component | 25 | reviewed | `hold-step-parameter-lock` `loop-ring-canvas` | 0 of 4 | Make a beat on a grid of buttons |
 | Street level view `street-level-view` | component | 25 | mapped |  | 0 of 2 | Look around in photos of a street |
 | Suggest a map correction `suggest-a-map-correction` | component | 25 | mapped |  | 0 of 0 | Say that a place moved, closed or has other hours |
 | Territory map `territory-map` | component | 25 | mapped |  | 0 of 6 | Split a region among people and balance it |
@@ -554,7 +554,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Preview and program view `preview-and-program-view` | layout | 20 | mapped |  | 0 of 0 | Prepare the next scene beside what is live |
 | Quest tracker `quest-tracker` | component | 20 | mapped |  | 0 of 3 | Present goals at the edge of the screen |
 | Reaction or typing test `reaction-or-typing-test` | component | 20 | mapped |  | 0 of 0 | How fast you press or type |
-| Recolour artwork `recolour-artwork` | component | 20 | mapped |  | 0 of 0 | Swap the colours of a drawing by set |
+| Recolour artwork `recolour-artwork` | component | 20 | mapped |  | 0 of 1 | Swap the colours of a drawing by set |
 | Record drawing as time-lapse `record-drawing-as-time-lapse` | component | 20 | mapped |  | 0 of 0 | Save how a picture came about as a short film |
 | Reference image panel `reference-image-panel` | component | 20 | mapped |  | 0 of 0 | Pictures kept beside the drawing to look at |
 | Report player `report-player` | component | 20 | built | `content-moderation` | 1 of 1 | Say who and why |
@@ -768,7 +768,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Surf and tide forecast `surf-and-tide-forecast` | page | 18 | mapped |  | 0 of 2 | Waves, wind and water height by hour |
 | Symbol chooser `symbol-chooser` | component | 18 | mapped |  | 0 of 0 | Search parts with drawing and preview |
 | Tablet button setup `tablet-button-setup` | component | 18 | mapped |  | 0 of 0 | Give the pen and tablet buttons their jobs |
-| Take picker `take-picker` | component | 18 | mapped |  | 0 of 0 | Several takes in one place, choose the best |
+| Take picker `take-picker` | component | 18 | mapped |  | 0 of 1 | Several takes in one place, choose the best |
 | Annotation timeline with layers `tiered-annotation-timeline` | component | 18 | mapped |  | 0 of 2 | Write what is said or done in rows by speaker or subject, each piece tied to a stretch of time |
 | Tile map editor `tile-map-editor` | screen | 18 | mapped |  | 0 of 0 | Paint ground and walls by layer |
 | Track header `track-header` | component | 18 | mapped |  | 0 of 0 | Name, mute, lock and height of a track |
@@ -797,6 +797,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Content-aware resize `content-aware-resize` | component | 16 | mapped |  | 0 of 0 | Change the shape of a picture while marked parts keep theirs |
 | Reduce to few colours `convert-to-indexed-colour` | component | 16 | mapped |  | 0 of 3 | Choose how many colours a picture keeps and how the in-between ones are dotted |
 | Delete and join the ends `delete-and-reconnect` | element | 16 | mapped |  | 0 of 2 | Take a part out of a chain and its two neighbours are linked by themselves |
+| Screen reader details of a drawn part `drawn-part-semantics` | component | 16 | mapped |  | 0 of 2 | Say what a part of an interactive drawing is, its label, value and state, so that it can be read aloud |
 | Isoline map `isoline-map` | component | 16 | mapped |  | 0 of 3 | Lines of equal value |
 | Live betting page `live-betting-page` | screen | 16 | mapped |  | 0 of 2 | Markets that move during a match |
 | Paper notes to digital notes `paper-notes-capture` | flow | 16 | mapped |  | 0 of 1 | Turns a photo of notes on a wall into separate notes that can be edited |
@@ -885,7 +886,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Rematch prompt `rematch-prompt` | component | 15 | mapped |  | 0 of 0 | Both must agree to play again |
 | Replace the plan under own marks `replace-underlay` | flow | 15 | mapped |  | 0 of 1 | A new version of the plan goes in below, and everything drawn on top stays |
 | Reverb space picker `reverb-space-picker` | component | 15 | mapped |  | 0 of 0 | Choose or shape the room a sound is in |
-| Rig and pose controls `rig-and-pose-controls` | component | 15 | mapped |  | 0 of 0 | Handles that bend a figure |
+| Rig and pose controls `rig-and-pose-controls` | component | 15 | mapped |  | 0 of 1 | Handles that bend a figure |
 | Rule check results `rule-check-results` | component | 15 | mapped |  | 0 of 0 | List of faults in a design; press one to go there |
 | Run map `run-map` | component | 15 | mapped |  | 0 of 0 | Choose the next room on a branching way |
 | Satellite crop health map `satellite-crop-health-map` | component | 15 | mapped |  | 0 of 0 | How plants are doing, by colour |
@@ -943,6 +944,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Science simulation for lessons `science-simulation` | screen | 14 | mapped |  | 0 of 3 | A small lab on screen: move things, measure, reset, and find the rule |
 | New score setup `score-setup-wizard` | flow | 14 | mapped |  | 0 of 3 | Choose instruments, key, beat and speed before the first note |
 | Pitch lane for singers `sing-in-tune-lane` | component | 14 | mapped |  | 0 of 3 | Draws the note you sing over the note you should sing, and scores it |
+| Stretch zones of a picture `stretch-zones` | component | 14 | mapped |  | 0 of 2 | Draw lines that say which strips may stretch or repeat, so corners and borders keep their size |
 | Strip silence `strip-silence` | component | 14 | mapped |  | 0 of 2 | Cuts a recording into pieces wherever it is quiet, below a set level |
 | Use as a camera in other apps `virtual-camera-output` | component | 14 | mapped |  | 0 of 2 | Sends a scene or picture to call apps as if it were a camera |
 | 3D cursor `3d-cursor` | component | 13 | mapped |  | 0 of 0 | A placed point where new things appear |
@@ -1141,6 +1143,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Music player in a game `music-player-in-a-game` | component | 10 | mapped |  | 0 of 0 | Listen to unlocked songs |
 | Number the parts of a drawing `number-the-parts` | component | 10 | mapped |  | 0 of 3 | Gives every part in a circuit or plan its own number by order or place, and keeps those already given |
 | Odds and crash game `odds-and-crash-game` | screen | 10 | mapped |  | 0 of 0 | A stake that grows until it bursts |
+| Group that shows one of its parts `one-visible-part-group` | component | 10 | mapped |  | 0 of 2 | Only one part of a group is visible at a time: change hat, pose or frame by choosing the active one |
 | OpenType feature code editor `opentype-feature-code-editor` | component | 10 | mapped |  | 0 of 0 | Write letter-swap rules with a check |
 | Orchestra and choir seating `orchestra-seating-plan` | component | 10 | mapped |  | 0 of 2 | Chairs and stands in rings by instrument, with names and shared stands |
 | Order board for games `order-board-for-games` | component | 10 | mapped |  | 0 of 0 | Orders to fill for a reward |

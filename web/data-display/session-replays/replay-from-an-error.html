@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replay from an error</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, p { margin: 0; } h1 { font-size: var(--fs-20); line-height: 28px; overflow-wrap: anywhere; } .ui-page { gap: 16px; padding-block: 24px; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; }
+  /* the recorded page, drawn at its own size and scaled into the frame */
+  .frame { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface-2); min-width: 0; } .frame__bar { display: flex; align-items: center; gap: 6px; padding: 7px 12px; font-size: var(--fs-12); line-height: 18px; color: var(--text-muted); border-bottom: 1px solid var(--line); }
+  .view { position: relative; overflow: hidden; } .rp { position: absolute; left: 0; top: 0; width: 880px; transform-origin: 0 0; background: var(--surface); color: var(--text); font-size: 14px; line-height: 20px; user-select: none; -webkit-user-select: none; }
+  .rp__top { display: flex; justify-content: space-between; padding: 16px 32px; border-bottom: 1px solid var(--line); } .rp__top b { font-size: 16px; } .rp__h { padding: 24px 32px 0; font-size: 24px; line-height: 32px; font-weight: 600; }
+  .rp__cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; padding: 20px 32px 36px; align-items: start; } .rp__sec { padding-bottom: 24px; } .rp__t { display: block; margin-bottom: 10px; font-size: 16px; }
+  .rp__g { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; } .rp__f { grid-column: span 6; } .rp__f.h { grid-column: span 3; } .rp__f small { display: block; margin-bottom: 3px; font-size: 13px; line-height: 18px; color: var(--text-muted); } .bx { display: block; height: 38px; padding: 8px 10px; border: 1px solid var(--line-field); border-radius: 6px; overflow: hidden; white-space: nowrap; letter-spacing: 1px; } .rp__f em { display: none; margin-top: 3px; font-size: 13px; line-height: 18px; font-style: normal; color: var(--bad); }
+  .is-on .bx { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .rp__f.is-bad .bx { border-color: var(--bad); } .rp__f.is-bad em { display: block; }
+  .rp__o { display: flex; gap: 10px; align-items: center; padding: 11px 12px; border: 1px solid var(--line-press); border-radius: 6px; margin-bottom: 8px; } .rp__o i { width: 16px; height: 16px; border: 1.5px solid var(--line-field); border-radius: 50%; } .rp__o span { flex: 1; } .rp__o.is-sel { border-color: var(--accent); } .rp__o.is-sel i { border: 5px solid var(--accent); }
+  .rp__pay { display: block; padding: 13px; border-radius: 6px; background: var(--primary); color: var(--on-primary); text-align: center; font-weight: 600; } .rp__n { margin-top: 10px; font-size: 13px; color: var(--text-muted); text-align: center; } .rp__n u, .rp__top span { text-underline-offset: 3px; }
+  .rp__side { padding: 16px; border-radius: 8px; background: var(--surface-2); } .rp__p { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding-bottom: 12px; } .rp__p svg { width: 64px; height: 64px; border-radius: 6px; display: block; } .rp__c { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 4px 0 14px; } .rp__c .rp__f { grid-column: auto; } .rp__c .bx { background: var(--surface); } .rp__a { margin-top: 21px; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: 6px; background: var(--surface); height: 38px; } .rp__s { display: flex; justify-content: space-between; padding: 3px 0; } .rp__s.t { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--line-press); font-weight: 600; font-size: 16px; }
+  .rp__q { padding: 0 32px 32px; } .rp__q div { display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid var(--line); } .rp__foot { padding: 28px 32px; background: var(--surface-2); color: var(--text-muted); font-size: 13px; }
+  .rp--phone { width: 360px; } .rp--phone .rp__cols { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 16px 16px 28px; } .rp--phone .rp__side { order: -1; } .rp--phone .rp__top { padding: 14px 16px; } .rp--phone .rp__h { padding: 18px 16px 0; font-size: 22px; } .rp--phone .rp__q { padding: 0 16px 24px; } .rp--phone .rp__foot { padding: 22px 16px; }
+  .over { position: absolute; inset: 0; }
+  .cur { position: absolute; left: 0; top: 0; width: 26px; height: 26px; z-index: 3; pointer-events: none; } .cur svg { width: 26px; height: 26px; fill: var(--text); stroke: var(--surface); stroke-width: 1.4; overflow: visible; }
+  .rip { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px; border-radius: 50%; border: 3px solid var(--accent); z-index: 2; visibility: hidden; pointer-events: none; } .rip.is-bad { border-color: var(--bad); background: color-mix(in oklab, var(--bad) 18%, transparent); }
+  .say { position: absolute; left: 0; top: 0; z-index: 4; padding: 4px 10px; border-radius: 14px; background: var(--bad); color: var(--surface); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); white-space: nowrap; pointer-events: none; }
+  .big { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px; z-index: 5; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow); cursor: pointer; } .big svg { width: 32px; height: 32px; }
+  .done { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; background: var(--surface); font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  .ctl { display: flex; align-items: center; gap: 8px; padding: 10px 0 0; } .tl { position: relative; flex: 1 1 160px; min-width: 0; height: 32px; display: flex; align-items: center; } .tl .ui-range { width: 100%; margin: 0; } .mk { position: absolute; top: 1px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--bad); pointer-events: none; } .gap { position: absolute; bottom: 3px; height: 2px; background: var(--line-field); pointer-events: none; }
+  .ctl time { font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .er { display: flex; gap: 12px; align-items: flex-start; min-width: 0; } .er > .ui-icon { flex: none; margin-top: 4px; color: var(--bad); } .pick { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; } .pick .ui-select { flex: 0 1 340px; min-width: 0; }
+  .lg { position: relative; margin: 8px 0 0; padding: 0; list-style: none; } .l { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; width: 100%; padding: 8px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .l:hover { background: var(--wash-1); } .l time, .l small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .l time { text-align: right; } .l span { overflow-wrap: anywhere; } .l.is-later span { color: var(--text-muted); } .l[aria-current] { background: var(--wash-accent); } .l.is-tr span { color: var(--bad); font-weight: 500; } .mono .l span { font-family: var(--font-mono); font-size: var(--fs-13); }
+  .no { display: grid; place-items: center; min-height: 340px; }
+  @media (max-width: 860px) { .no { min-height: 0; } .cols { grid-template-columns: minmax(0, 1fr); gap: 16px; } .ui-page { padding: 16px; } .pick .ui-select { flex: 1; } .l { min-height: 44px; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="p-lamp" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 34%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 34%, oklch(0.99 0.003 90))" d="M30 62h60l22 58H8z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 80%, oklch(0.99 0.003 90))" d="M44 28h32l14 34H30z"/><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 60%, oklch(0.27 0.03 250))" d="M57 62h6v34h-6zM44 96h32v6H44z"/><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 70%, oklch(0.99 0.003 90))" d="M0 102h120v18H0z"/></symbol>
+<symbol id="p-mug" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 26%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 52%, oklch(0.99 0.003 90))" d="M0 84h120v36H0z"/><path fill="none" stroke="color-mix(in oklab, oklch(0.72 0.1 80) 70%, oklch(0.99 0.003 90))" stroke-width="7" d="M58 58h8q12 0 12 11t-12 11h-8"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 70%, oklch(0.99 0.003 90))" d="M20 48h42v34q0 12-12 12H32q-12 0-12-12z"/><path fill="oklch(0.99 0.003 90)" d="M72 66h30v24q0 10-9 10H81q-9 0-9-10z"/><path fill="none" stroke="oklch(0.99 0.003 90)" stroke-width="3" stroke-linecap="round" d="M33 40q-5-7 0-13t0-12M47 40q-5-7 0-13t0-12"/></symbol>
+</defs></svg>
+<main class="ui-page ui-page--wide">
+  <header class="ui-spread"><div class="er"><i data-ui-icon="alert"></i><div><h1>Cannot read 'postcode' of null</h1><p class="ui-muted">43 people could not pay since 9:14 am today. checkout.js, line 128</p></div></div><div class="ui-row"><button class="ui-btn" id="share"><i data-ui-icon="link"></i>Copy link</button><button class="ui-btn" id="fix"><i data-ui-icon="check"></i>Mark as fixed</button></div></header>
+  <div class="cols">
+    <section aria-label="Replay"><div class="pick"><span class="ui-select"><select id="who" aria-label="Whose visit"></select></span><button class="ui-btn ui-btn--icon" id="prev" data-ui-tip="Person before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--icon" id="next" data-ui-tip="Next person"><i data-ui-icon="chevron-right"></i></button></div>
+      <div id="has">
+      <div class="frame" id="frame"><div class="frame__bar"><i data-ui-icon="lock sm"></i>harrowstreet.example/checkout</div>
+        <div class="view" id="view"><div class="rp" id="rp" aria-hidden="true" inert>
+          <div class="rp__top"><b data-e="logo">Harrow Street</b><span data-e="help">Help</span></div><div class="rp__h">Checkout</div>
+          <div class="rp__cols"><div>
+            <div class="rp__sec" data-e="s-contact"><b class="rp__t">Contact</b><div class="rp__f" data-e="email"><small>Email</small><span class="bx"></span></div></div>
+            <div class="rp__sec" data-e="s-address"><b class="rp__t">Delivery address</b><div class="rp__g"><div class="rp__f" data-e="name"><small>Full name</small><span class="bx"></span></div><div class="rp__f" data-e="street"><small>Street</small><span class="bx"></span></div><div class="rp__f h" data-e="suburb"><small>Suburb</small><span class="bx"></span></div><div class="rp__f h" data-e="postcode"><small>Postcode</small><span class="bx"></span><em>Add a postcode</em></div></div></div>
+            <div class="rp__sec" data-e="s-delivery"><b class="rp__t">Delivery</b><div class="rp__o is-sel" data-e="std"><i></i><span>Standard, 3 to 5 days</span>$9.00</div><div class="rp__o" data-e="exp"><i></i><span>Express, tomorrow</span>$18.00</div><div class="rp__o" data-e="pick"><i></i><span>Pick up in Fitzroy</span>Free</div></div>
+            <div class="rp__sec" data-e="s-payment"><b class="rp__t">Payment</b><div class="rp__g"><div class="rp__f" data-e="card"><small>Card number</small><span class="bx"></span></div><div class="rp__f h" data-e="expiry"><small>Expiry</small><span class="bx"></span></div><div class="rp__f h" data-e="cvc"><small>Security code</small><span class="bx"></span></div></div></div>
+            <div class="rp__pay" data-e="pay">Pay $218.00</div><div class="rp__n">You can <u data-e="returns">return anything</u> within 30 days</div>
+          </div><div class="rp__side" data-e="s-basket"><b class="rp__t">Your basket</b>
+            <div class="rp__p"><svg data-e="photo1"><use href="#p-lamp"/></svg><span>Arden table lamp</span><b>$145.00</b></div><div class="rp__p"><svg data-e="photo2"><use href="#p-mug"/></svg><span>Stoneware mug, set of 4</span><b>$64.00</b></div>
+            <div class="rp__c"><div class="rp__f" data-e="code"><small>Discount code</small><span class="bx"></span><em>We do not know this code</em></div><span class="rp__a" data-e="apply">Apply</span></div>
+            <div class="rp__s"><span>Delivery</span><span>$9.00</span></div><div class="rp__s t" data-e="total"><span>Total</span><span>$218.00</span></div></div></div>
+          <div class="rp__q" data-e="s-questions"><b class="rp__t">Questions</b><div data-e="faq1">When will it arrive?<span>+</span></div><div data-e="faq2">Can I change my order later?<span>+</span></div><div data-e="faq3">Which cards do you take?<span>+</span></div></div>
+          <div class="rp__foot" data-e="s-footer">Harrow Street, 214 Harrow Street, Fitzroy</div>
+        </div><div class="over" id="over"></div></div></div>
+      <div class="ctl"><button class="ui-btn ui-btn--primary" id="pp"></button><div class="tl"><span id="marks"></span><input class="ui-range" type="range" id="r" min="0" step="0.1" aria-label="Time before the error"></div><time id="clk"></time></div></div>
+      <div class="ui-empty no" id="none" hidden><div><h2>No replay for this visit</h2><p>This person said no to recording. The console and the requests are still here.</p><div class="ui-empty__actions"><button class="ui-btn" id="other">Show a visit with a replay</button></div></div></div>
+    </section>
+    <section aria-label="What the page did"><div class="ui-tabs" role="tablist" aria-label="Log" id="tabs"><button class="ui-tab" role="tab" aria-controls="pan" data-value="steps">Steps</button><button class="ui-tab" role="tab" aria-controls="pan" data-value="con">Console</button><button class="ui-tab" role="tab" aria-controls="pan" data-value="net">Requests</button></div><div id="pan"><ol class="lg" id="lg"></ol></div></section>
+  </div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  const PTR = '<svg class="ui-icon ui-icon--sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l11 7-5 1.2L8.500 16z"/></svg>';
+  const view = $('view'), rp = $('rp'), over = $('over'), el = (e) => rp.querySelector(`[data-e="${e}"]`);
+  let scale = 1, pos = {};
+  const measure = () => { const r = rp.getBoundingClientRect(), k = r.width / rp.offsetWidth; pos = {}; rp.querySelectorAll('[data-e]').forEach((n) => { const b = (n.querySelector(':scope > .bx') || n).getBoundingClientRect(); pos[n.dataset.e] = { x: (b.left - r.left) / k, y: (b.top - r.top) / k, w: b.width / k, h: b.height / k }; }); };
+  /* plays a visit back: everything on the screen follows from the second it is at */
+  const VW = 880, VH = 560;
+  over.innerHTML = '<div class="done" id="paid" hidden>Thank you, your order is placed</div>' + '<span class="rip"></span>'.repeat(7) + '<span class="say" hidden></span><span class="cur"><svg viewBox="0 0 20 20"><path d="M4 2l13 8.500-6 1.300L8 18z"/></svg></span>';
+  const cur = over.querySelector('.cur'), rips = [...over.querySelectorAll('.rip')], bub = over.querySelector('.say');
+  let was = 'std', V, SK, CK, T = 0, playing = false, speed = 1, skip = true, last = 0, onTick = () => {}, onEnd = () => {};
+  const at = (k, t, f) => { let i = k.length - 1; while (i > 0 && k[i].t > t) i--; const a = k[i], b = k[i + 1]; if (!b || b.t <= a.t) return a[f]; const p = clamp((t - a.t) / (b.t - a.t), 0, 1), q = p * p * (3 - 2 * p); return a[f] + (b[f] - a[f]) * q; };
+  function compile() {
+    let s = 0; SK = [{ t: 0, s: 0 }]; CK = [{ t: 0, x: 230, y: 300 }]; const H = rp.offsetHeight;
+    for (const e of V.ev) { const p = pos[e.el || e.to]; if (!p) continue; let w = null, a = e.t - 1.1;
+      if (e.k === 'scroll') { w = p.y + p.h / 2 - VH * .55; a = e.t; } else if (p.y - s < 30 || p.y + p.h - s > VH - 24) w = p.y + p.h / 2 - VH * .55;
+      if (w !== null) { w = clamp(w, 0, H - VH); a = Math.max(a, SK.at(-1).t); SK.push({ t: a, s }, { t: a + .8, s: w }); s = w; }
+      if (e.k !== 'scroll') { const l = CK.at(-1); CK.push({ t: Math.max(l.t, e.t - .9), x: l.x, y: l.y }, { t: e.t, x: p.x + p.w * (e.fx || .42), y: p.y + p.h * .55 - s }); } }
+  }
+  function render() {
+    const s = at(SK, T, 's'), x = at(CK, T, 'x'), y = at(CK, T, 'y'), w = view.clientWidth, pan = clamp(x * scale - w / 2, 0, Math.max(0, VW * scale - w));
+    rp.style.transform = `translate(${-pan}px, ${-s * scale}px) scale(${scale})`; cur.style.transform = `translate(${x * scale - pan - 5}px, ${y * scale - 3}px)`;
+    const fill = {}; let on = null, sel = 'std';
+    for (const e of V.ev) { if (e.t > T) break; if (e.k === 'type') fill[e.el] = '•'.repeat(Math.ceil((e.n || 14) * clamp((T - e.t) / (e.d || 3), .05, 1))); if (e.el) on = e.el; if (['std', 'exp', 'pick'].includes(e.el)) sel = e.el; }
+    rp.querySelectorAll('.rp__f').forEach((f) => { const k = f.dataset.e; f.lastElementChild.tagName === 'EM' && f.classList.toggle('is-bad', (V.bad || []).some((b) => b[0] === k && b[1] <= T && (!b[2] || T < b[2]))); f.classList.toggle('is-on', on === k); const b = f.querySelector('.bx'), v = fill[k] || ''; if (b.textContent !== v) b.textContent = v; });
+    ['std', 'exp', 'pick'].forEach((k) => el(k).classList.toggle('is-sel', k === sel)); $('paid').hidden = !(V.paid && T >= V.paid); if (sel !== was) { was = sel; const c = { std: ['$9.00', '$218.00'], exp: ['$18.00', '$227.00'], pick: ['Free', '$209.00'] }[sel]; el('total').lastElementChild.textContent = c[1]; el('total').previousElementSibling.lastElementChild.textContent = c[0]; el('pay').textContent = 'Pay ' + c[1]; }
+    let r = 0, say = ''; for (const e of V.ev) if (e.k === 'press') for (let i = 0; i < (e.times || 1); i++) { const d = T - e.t - i * .3; if (d >= 0 && d < .65 && r < 7) { const n = rips[r++]; n.className = 'rip' + (e.tr ? ' is-bad' : ''); n.style.visibility = 'visible'; n.style.transform = `translate(${x * scale - pan}px, ${y * scale}px) scale(${.4 + d * 1.1})`; } if (e.tr && d >= 0 && T < e.t + 3.200) say = e.times ? `${Math.min(i + 1, e.times)} presses` : e.say || 'No effect'; }
+    for (; r < 7; r++) rips[r].style.visibility = 'hidden';
+    bub.hidden = !say; if (say) { bub.textContent = say; bub.style.transform = `translate(${clamp(x * scale - pan + 24, 8, w - bub.offsetWidth - 8)}px, ${clamp(y * scale - 40, 8, VH * scale - 36)}px)`; }
+    onTick(T);
+  }
+  const seek = (t) => { T = clamp(t, 0, V.dur); render(); };
+  function play(on) { if (on === playing) return; if (on && T >= V.dur - .05) T = 0; playing = on; last = 0; if (on) requestAnimationFrame(tick); render(); }
+  function tick(now) { if (!playing) return; if (last && !hf.paused) { T += Math.min(.1, (now - last) / 1000) * speed; if (skip) for (const e of V.ev) if (e.k === 'idle' && T > e.t + 1.200 && T < e.to2 - 1) T = e.to2 - 1; if (T >= V.dur) { T = V.dur; playing = false; last = 0; render(); onEnd(); return; } render(); } last = now; requestAnimationFrame(tick); }
+  function fit() { const w = view.clientWidth; scale = w < 600 ? .64 : w / VW; view.style.height = Math.round(VH * scale) + 'px'; rp.style.transform = `scale(${scale})`; measure(); if (V) { compile(); render(); } }
+  const load = (v, t = 0) => { playing = false; V = v; compile(); seek(t); };
+  new ResizeObserver(fit).observe(view); fit();
+  const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  const typing = (e) => e.target.closest('input:not([type=range]), textarea, select, dialog, [popover]');
+  const p = (t, el, tx, o) => ({ t, k: 'press', el, tx, ...o }), ty = (t, el, d, n, tx) => ({ t, k: 'type', el, d, n, tx });
+  const visit = (who, when, pre, con, net) => ({ who, when, dur: 28, err: 24, ev: [ty(0, 'email', .1, 22), ...pre, p(18, 'pick', 'Chose Pick up in Fitzroy'), ty(19.500, 'card', 1.500, 16, 'Typed a card number'), ty(21.500, 'expiry', .5, 5), ty(22.300, 'cvc', .4, 3), p(24, 'pay', 'Pressed Pay, the page threw the error', { tr: 1, say: 'Error here' }), p(26.500, 'pay', 'Pressed Pay again', {})], con: [...con, { t: 18.100, tx: 'delivery: "pickup", address: null' }, { t: 24.100, tr: 1, tx: "TypeError: Cannot read 'postcode' of null at checkout.js:128" }], net: [...net, { t: 18.200, tx: 'GET /api/shops?near=3065', end: '200, 140 ms' }, { t: 24.050, tr: 1, tx: 'POST /api/orders', end: 'Never sent' }] });
+  const VIS = [visit('Hannah Ofori', '10:18 am', [ty(5, 'name', 3, 12, 'Typed a name'), p(12, 'exp', 'Chose Express')], [{ t: 1, tx: 'Checkout ready in 210 ms' }, { t: 12.100, tx: 'delivery: "express"' }], [{ t: .2, tx: 'GET /checkout', end: '200, 210 ms' }, { t: 12.200, tx: 'GET /api/rates?to=3065', end: '200, 96 ms' }]), visit('Jun Watanabe', '10:11 am', [ty(4, 'code', 2, 8, 'Typed a discount code'), p(8, 'apply', 'Pressed Apply')], [{ t: 1, tx: 'Checkout ready in 190 ms' }, { t: 8.300, tx: 'discount SUMMER10 accepted' }], [{ t: .2, tx: 'GET /checkout', end: '200, 190 ms' }, { t: 8.100, tx: 'POST /api/discounts', end: '200, 75 ms' }]), visit('Alexandria Featherstonehaugh-Montgomery', '9:58 am', [], [{ t: 1, tx: 'Checkout ready in 230 ms' }], [{ t: .2, tx: 'GET /checkout', end: '200, 230 ms' }])];
+  VIS[2].none = true; let who = 0, tab = 'steps';
+  const rel = (t) => { const d = Math.round(t - V.err); return d === 0 ? 'Error' : `${d < 0 ? '−' : '+'}${Math.abs(d)} s`; };
+  const lines = () => tab === 'steps' ? V.ev.filter((e) => e.tx) : V[tab];
+  const drawLog = () => { $('pan').className = tab === 'steps' ? '' : 'mono'; $('lg').innerHTML = lines().map((l) => `<li><button class="l${l.tr ? ' is-tr' : ''}" data-t="${l.t}"><time>${rel(l.t)}</time><span>${ui.escape(l.tx)}</span>${l.end ? `<small>${l.end}</small>` : ''}</button></li>`).join(''); mark(); };
+  const mark = () => { let now; $('lg').querySelectorAll('.l').forEach((b) => { const later = +b.dataset.t > T + .15; b.classList.toggle('is-later', later); b.removeAttribute('aria-current'); if (!later) now = b; }); now?.setAttribute('aria-current', 'true'); };
+  const atErr = () => Math.abs(T - V.err - .3) < .35;
+  onTick = () => { $('r').value = T; $('r').setAttribute('aria-valuetext', rel(T)); $('clk').textContent = Math.abs(T - V.err) < .5 ? 'Error' : `${Math.abs(Math.round(T - V.err))} s ${T < V.err ? 'before' : 'after'}`; const s = playing ? 'pause' : 'play', txt = playing ? 'Pause' : atErr() ? 'Play the 10 s before' : T >= V.dur - .1 ? 'Play again' : 'Play'; if ($('pp').dataset.s !== txt) { $('pp').dataset.s = txt; $('pp').innerHTML = ui.icon(s) + txt; } mark(); };
+  function open(i, t) { who = i; const v = VIS[i]; $('has').hidden = !!v.none; $('none').hidden = !v.none; $('who').value = i; $('r').max = v.dur; fit(); load(v, v.none ? v.dur : t ?? v.err + .3); $('marks').innerHTML = `<i class="mk" style="left:${v.err / v.dur * 100}%"></i>`; $('prev').disabled = !i; $('next').disabled = i === VIS.length - 1; drawLog(); }
+  const pp = () => { if (!playing && (atErr() || T >= V.dur - .1)) T = V.err - 10; play(!playing); };
+  $('who').innerHTML = VIS.map((v, i) => `<option value="${i}">${v.who}, ${v.when}</option>`).join(''); $('who').onchange = () => open(+$('who').value); $('prev').onclick = () => who && open(who - 1); $('next').onclick = () => who < VIS.length - 1 && open(who + 1); $('other').onclick = () => { open(0); $('pp').focus(); };
+  $('pp').onclick = pp; view.onclick = pp; $('r').oninput = () => seek(+$('r').value); $('lg').onclick = (e) => { const b = e.target.closest('.l'); if (b && !V.none) { play(false); seek(+b.dataset.t + .2); } };
+  $('tabs').addEventListener('ui:change', (e) => { tab = e.detail.value; drawLog(); });
+  $('share').onclick = async () => { try { await navigator.clipboard.writeText('https://insights.harrowstreet.example/errors/2291'); } catch {} ui.toast('Link copied. It opens 10 seconds before the error'); };
+  $('fix').onclick = () => { const f = $('fix'); f.classList.add('ui-btn--done'); f.lastChild.textContent = 'Fixed'; ui.toast('Marked as fixed. It opens again if anybody else gets this error', { action: 'Undo', onAction() { f.classList.remove('ui-btn--done'); f.lastChild.textContent = 'Mark as fixed'; } }); };
+  addEventListener('keydown', (e) => { if (typing(e) || e.metaKey || e.ctrlKey || e.altKey || V.none) return; const r = e.target === $('r'); if (e.key === ' ' && (r || !e.target.closest('button, a'))) { e.preventDefault(); pp(); } else if (/^Arrow(Left|Right)$/.test(e.key) && !e.target.closest('[role=tab]')) { e.preventDefault(); seek(T + (e.key === 'ArrowLeft' ? -1 : 1)); } });
+  document.addEventListener('ui:state', () => { const s = ui.state; tab = s === 'requests' ? 'net' : 'steps'; open(s === 'no-replay' ? 2 : 0, s === 'before-the-error' ? 14 : undefined); if (tab === 'net') queueMicrotask(() => $('tabs').querySelector('[data-value=net]').click()); });
+</script>
+</body>
+</html>

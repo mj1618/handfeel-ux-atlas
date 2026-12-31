@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads page by day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+ul, ol { list-style: none; }
+.top { display: flex; align-items: center; gap: var(--sp-6); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+.top__brand { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; }
+.top__brand .ui-icon { color: var(--accent); }
+.top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: var(--sp-8); }
+.big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; }
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .top { padding: 0 var(--sp-4); gap: var(--sp-3); } .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+
+.wrap { max-width: 860px; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+.find { margin: var(--sp-5) 0 0; } .find .ui-control { max-width: 360px; }
+.day { font-size: var(--fs-14); font-weight: var(--fw-strong); padding: var(--sp-8) 0 var(--sp-2); }
+.f { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 2px var(--sp-4); align-items: center; min-height: 60px; padding: var(--sp-2) 0; border-top: 1px solid var(--line); }
+.f > .ui-icon { color: var(--text-muted); }
+.f__t { display: grid; gap: 3px; min-width: 0; justify-items: start; }
+.f__n { border: 0; background: none; padding: 2px 0; font: inherit; font-weight: var(--fw-medium); color: var(--text); text-align: left; overflow-wrap: anywhere; } button.f__n { cursor: pointer; } button.f__n:hover { text-decoration: underline; text-underline-offset: 3px; }
+.f--gone .f__n { text-decoration: line-through; color: var(--text-muted); font-weight: var(--fw-regular); }
+.f small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .f--failed .f__t small { color: var(--bad); }
+.f progress { width: 100%; } .f__e { display: flex; align-items: center; gap: var(--sp-1); }
+@media (max-width: 640px) { .f { grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px var(--sp-3); } .f__h { display: none; } .find .ui-control { max-width: none; } .day { padding-top: var(--sp-6); } }
+</style>
+</head>
+<body>
+<header class="top"><a class="top__brand" href="#shop"><i data-ui-icon="layers"></i>Papergrid</a>
+  <div class="top__end"><a class="ui-btn ui-btn--ghost" href="#files">My files</a></div></header>
+<main class="wrap"><div class="head"><h1 class="big">Downloads</h1><button class="ui-btn ui-btn--ghost" id="clear">Clear list</button></div>
+  <div class="find" id="find"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find a download" aria-label="Find a download"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <div id="list"></div></main>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="More"><button class="ui-menu__item" data-m="folder"><i data-ui-icon="folder"></i><span>Show in folder</span></button><button class="ui-menu__item" data-m="again"><i data-ui-icon="download"></i><span>Download again</span></button><button class="ui-menu__item" data-m="off"><i data-ui-icon="x"></i><span>Take off the list</span></button></div>
+<script>
+const $ = (id) => document.getElementById(id);
+/* One row per download. While it runs only the bar and the words change, so the focus stays on the button. */
+const MB = (n) => (n >= 100 ? Math.round(n) : Math.round(n * 10) / 10);
+const left = (j) => { const s = Math.max(1, Math.round((j.size - j.got) / j.speed)); return s > 90 ? `${Math.round(s / 60)} min left` : `${s} s left`; };
+const say = (j) => ({ run: `${MB(Math.floor(j.got))} of ${j.size} MB, ${left(j)}`, paused: `Paused, ${MB(Math.floor(j.got))} of ${j.size} MB`, failed: j.why || 'Connection lost', done: `${j.size} MB`, wait: 'Starts next' }[j.state]);
+
+const D = (n) => ui.date.iso(ui.date.addDays(ui.date.today(), -n));
+let n = 0; const J = (day, time, name, size, state = 'done', got = size, why) => ({ id: ++n, day, time, name, size, state, got, why, speed: 3 });
+const SOME = [J(0, '2:41 pm', 'report-slides-2.0.pptx', 42, 'run', 18), J(0, '2:38 pm', 'invoice-and-quote-templates-1.4-all-languages.zip', 4), J(0, '9:12 am', 'office-icons-3.2-png.zip', 18, 'failed', 11, 'Connection lost at 11 of 18 MB'), J(1, '4:05 pm', 'cash-flow-planner-2027.xlsx', 1.2), J(1, '4:02 pm', 'receipt-cash-flow-planner.pdf', 0.1), J(6, '11:20 am', 'contract-templates-1.1.docx', 2, 'gone'), J(6, '11:19 am', 'licence-contract-templates.pdf', 0.1), J(55, '10:03 am', 'office-icons-3.1-svg.zip', 3)];
+const MANY = () => Array.from({ length: 200 }, (_, i) => J(Math.floor(i / 4), ['4:48 pm', '2:10 pm', '11:32 am', '9:05 am'][i % 4], `${['invoice', 'receipt', 'report', 'price-list'][i % 4]}-${2400 - i}.pdf`, (2 + (i % 5)) / 10));
+let jobs = ui.state === 'empty' ? [] : ui.state === 'many' ? MANY() : SOME, cur = null, shown = 60;
+if (ui.state === 'nothing-found') $('q').value = 'logo';
+const dayName = (d) => { const t = ui.date.addDays(ui.date.today(), -d); return d === 0 ? 'Today' : d === 1 ? 'Yesterday' : d < 7 ? `${ui.date.text(t)}` : ui.date.text(t); };
+const icon = (f) => ui.icon(/zip$/.test(f) ? 'archive' : /xlsx$/.test(f) ? 'table' : /pptx$/.test(f) ? 'image' : 'file');
+const text = (j) => j.state === 'gone' ? 'No longer in your Downloads folder' : j.state === 'done' ? `${j.size} MB` : say(j);
+const btn = (a, i, l) => `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-a="${a}" aria-label="${l}">${ui.icon(i)}</button>`;
+const line = (j, q) => `<li class="f f--${j.state}" data-j="${j.id}">${icon(j.name)}<span class="f__t">${j.state === 'done' ? `<button class="f__n" data-a="open">${ui.mark(j.name, q)}</button>` : `<span class="f__n">${ui.mark(j.name, q)}</span>`}${/run|paused/.test(j.state) ? `<progress class="ui-progress" max="${j.size}" value="${j.got}" aria-label="${j.name}"></progress>` : ''}<small>${text(j)}</small></span><small class="f__h ui-num">${j.time}</small><span class="f__e">${
+  j.state === 'run' ? btn('pause', 'pause', `Pause ${j.name}`) + btn('stop', 'x', `Cancel ${j.name}`) : j.state === 'paused' ? btn('go', 'play', `Go on with ${j.name}`) + btn('stop', 'x', `Cancel ${j.name}`) : `${j.state === 'failed' ? '<button class="ui-btn ui-btn--sm" data-a="go">Try again</button>' : j.state === 'gone' ? '<button class="ui-btn ui-btn--sm" data-a="go">Get it again</button>' : ''}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-a="more" data-ui-menu="more" data-ui-align="end" aria-label="More for ${j.name}">${ui.icon('more')}</button>`}</span></li>`;
+function draw(focus) {
+  const q = $('q').value.trim(), hit = jobs.filter((j) => !q || ui.matches(j.name.replace(/[-.]/g, ' ') + ' ' + j.name, q)), days = [...new Set(hit.slice(0, shown).map((j) => j.day))];
+  $('find').hidden = $('clear').hidden = !jobs.length;
+  $('list').innerHTML = !jobs.length ? '<div class="ui-empty"><i data-ui-art="files"></i><h3>No downloads yet</h3><p>Everything you download from Papergrid is listed here by day.</p><div class="ui-empty__actions"><a class="ui-btn ui-btn--primary" href="#files">Go to my files</a></div></div>'
+    : !hit.length ? `<div class="ui-empty"><h3>No download called “${ui.escape(q)}”</h3><p>Files you bought but never downloaded are under My files.</p><div class="ui-empty__actions"><button class="ui-btn" data-all>Show all downloads</button></div></div>`
+      : days.map((d) => `<section><h2 class="day">${dayName(d)}</h2><ul>${hit.slice(0, shown).filter((j) => j.day === d).map((j) => line(j, q)).join('')}</ul></section>`).join('') + (hit.length > shown ? `<p style="padding-top:var(--sp-5)"><button class="ui-btn" data-more>Show older downloads</button></p>` : '');
+  if (focus) document.querySelector(`[data-j="${focus}"] .f__e button`)?.focus();
+}
+$('q').addEventListener('input', () => { shown = 60; draw(); });
+const off = (j, words) => { const at = jobs.indexOf(j); jobs = jobs.filter((x) => x !== j); draw(jobs[Math.min(at, jobs.length - 1)]?.id); ui.toast(words, { action: 'Undo', onAction() { jobs.splice(at, 0, j); draw(j.id); } }); };
+const again = (j) => { jobs = jobs.filter((x) => x !== j || j.state === 'done'); const k = j.state === 'done' ? J(0, '2:42 pm', j.name, j.size) : j; Object.assign(k, { day: 0, time: '2:42 pm', got: j.state === 'failed' ? j.got : 0, state: 'run' }); jobs = [k, ...jobs.filter((x) => x !== k)]; draw(k.id); scrollTo({ top: 0 }); };
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-all]')) { ui.write($('q'), ''); draw(); $('q').focus(); return; }
+  if (e.target.closest('[data-more]')) { shown += 60; draw(); return; }
+  const m = e.target.closest('[data-m]'); if (m) { const j = cur; if (m.dataset.m === 'folder') ui.toast(j.state === 'gone' ? 'The file is no longer there' : `Showing ${j.name} in Downloads`); if (m.dataset.m === 'again') { ui.hide($('more')); again(j); } if (m.dataset.m === 'off') { ui.hide($('more')); off(j, `Took ${j.name} off the list. The file stays on your computer.`); } return; }
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const j = jobs.find((x) => x.id === +b.closest('.f').dataset.j), a = b.dataset.a;
+  if (a === 'open') ui.toast(`Opening ${j.name}`);
+  if (a === 'pause') { j.state = 'paused'; draw(j.id); }
+  if (a === 'go') j.state === 'paused' ? (j.state = 'run', draw(j.id)) : again(j);
+  if (a === 'stop') { const s = j.state; off(j, `Cancelled ${j.name}`); }
+});
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-a="more"]'); if (b) cur = jobs.find((x) => x.id === +b.closest('.f').dataset.j); }, true);
+$('clear').addEventListener('click', () => { const was = jobs; jobs = jobs.filter((j) => /run|paused/.test(j.state)); draw(); ui.toast('List cleared. The files stay on your computer.', { action: 'Undo', ms: 10000, onAction() { jobs = was; draw(); } }); });
+setInterval(() => jobs.forEach((j) => { if (j.state !== 'run') return; j.got = Math.min(j.size, j.got + j.speed / 4); const li = document.querySelector(`[data-j="${j.id}"]`); if (j.got >= j.size) { j.state = 'done'; const had = li?.contains(document.activeElement); if (li) { li.outerHTML = line(j, $('q').value.trim()); if (had) document.querySelector(`[data-j="${j.id}"] .f__n`).focus(); } ui.say(`${j.name} is downloaded`); } else if (li) { li.querySelector('progress').value = j.got; li.querySelector('.f__t small').textContent = say(j); } }), 250);
+draw();
+</script>
+</body>
+</html>

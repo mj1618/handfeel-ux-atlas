@@ -86,6 +86,7 @@ The list comes up from the bottom, with rows of 48 px. The button keeps the full
 - watch: No picker: it follows the phone.
 - voice: The assistant answers in the language it is spoken to, and asks before it keeps it.
 - Equivalent to [Language choice as the first screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/language-first-screen.md) in Choices before you enter: Before anything else, pick your language from a list written in its own words.
+- Equivalent to [Language versions of a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/language-versions.md) in Translated pages and texts: Languages stand under the title in their own words; each is a page checked by people.
 
 ## Also consider
 

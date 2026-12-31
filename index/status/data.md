@@ -6,7 +6,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 |---|---|---|---|---|---|---|
 | Data table `data-table` | component | 97 | reviewed | `data-tables` | 4 of 4 | Rows and columns of records to scan, sort, select and open |
 | Filters `table-filters` | component | 90 | reviewed | `table-filters` | 7 of 7 | Narrow a table or list to the rows that match |
-| Sortable column headers `sortable-columns` | component | 88 | reviewed | `data-tables` `sorting` | 3 of 3 | Press a heading to order the rows by it; an arrow shows which way |
+| Sortable column headers `sortable-columns` | component | 88 | reviewed | `data-tables` `sorting` | 3 of 4 | Press a heading to order the rows by it; an arrow shows which way |
 | Stat tile `stat` | component | 85 | reviewed | `stat-tiles` | 5 of 7 | One number that matters, with its label and often a comparison |
 | Description list `description-list` | component | 84 | reviewed | `description-lists` | 3 of 7 | Facts of one thing as labels with their values |
 | Row selection `row-selection` | component | 84 | reviewed | `data-tables` `bulk-actions` | 4 of 8 | Tick rows of a table or list to act on them together |
@@ -33,16 +33,16 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Numbers as text `number-format` | element | 70 | built | `numbers-as-text` | 8 of 8 | Write amounts, percentages and big numbers so they are read right. Only used inside other demos |
 | Progress and status tracker `status-tracker` | component | 70 | reviewed | `status-trackers` | 5 of 6 | Shows how far an order, request or case is and what comes next |
 | Active filters `active-filters` | component | 69 | reviewed | `table-filters` | 3 of 5 | Shows which filters are on and removes them one by one or all |
-| Work queue `work-queue` | screen | 68 | reviewed | `triage-queues` | 3 of 3 | Everything that waits for someone, in the order to deal with it |
+| Work queue `work-queue` | screen | 68 | reviewed | `triage-queues` | 3 of 4 | Everything that waits for someone, in the order to deal with it |
 | Table totals row `table-totals` | component | 67 | built | `data-tables` | 6 of 6 | Adds up, averages or counts a column at the end of a table. One sortable table shows it, unnamed |
 | Comparison table `comparison-table` | component | 66 | reviewed | `comparisons` | 3 of 5 | The same facts of several things next to each other |
 | Faceted filter panel `faceted-filters` | component | 66 | reviewed | `table-filters` | 2 of 6 | Every value with its count beside the results, to tick and narrow |
-| Row of filter menus `filter-row` | component | 66 | reviewed | `table-filters` | 1 of 1 | Menus above a list that narrow it |
-| Table with grouped rows `grouped-table` | component | 66 | reviewed | `data-tables` | 1 of 3 | Rows gathered under headings with counts and subtotals |
+| Row of filter menus `filter-row` | component | 66 | reviewed | `table-filters` | 1 of 3 | Menus above a list that narrow it |
+| Table with grouped rows `grouped-table` | component | 66 | reviewed | `data-tables` | 1 of 4 | Rows gathered under headings with counts and subtotals |
 | Table with no rows `table-empty` | component | 66 | reviewed | `empty-states` | 3 of 3 | Says why nothing is shown and what to do next |
 | Reorderable list `reorderable-list` | component | 65 | reviewed | `trees-reordering` | 3 of 6 | Change the order of items by dragging or with keys |
-| Table while it loads `table-loading` | component | 64 | reviewed | `loading` | 2 of 2 | Holds the shape of the rows until they arrive |
-| Data grid `data-grid` | component | 63 | reviewed | `data-tables` `editable-grids` | 3 of 3 | A table worked by keyboard, cell by cell, like a spreadsheet |
+| Table while it loads `table-loading` | component | 64 | reviewed | `loading` | 2 of 3 | Holds the shape of the rows until they arrive |
+| Data grid `data-grid` | component | 63 | reviewed | `data-tables` `editable-grids` | 3 of 4 | A table worked by keyboard, cell by cell, like a spreadsheet |
 | Shortened text `truncated-text` | element | 63 | reviewed | `accordions` `content-sections` `text-styles` | 8 of 11 | Cuts long text and lets people see it all |
 | Feed `feed` | component | 62 | reviewed | `stacked-lists` `social-feeds` | 8 of 8 | A stream of posts or news that goes on as you scroll |
 | Frozen columns `frozen-columns` | component | 62 | reviewed | `small-screen-tables` | 2 of 4 | Key columns stay while the others scroll sideways |
@@ -64,7 +64,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Shelf that scrolls sideways `scrolling-shelf` | section | 58 | built | `carousels` | 2 of 4 | A named row of cards, cut off at the edge, with See all |
 | List with progress in each row `status-list` | component | 58 | reviewed | `status-trackers` | 2 of 2 | Many jobs or orders in one list, each showing how far it is |
 | Swipe actions `swipe-actions` | component | 58 | reviewed | `stacked-lists` | 1 of 5 | Slide a row to act on it |
-| Trash `trash` | page | 58 | reviewed | `file-managers` `confirmations` | 2 of 5 | Deleted things wait here to be restored or removed for good |
+| Trash `trash` | page | 58 | reviewed | `file-managers` `confirmations` | 2 of 6 | Deleted things wait here to be restored or removed for good |
 | Date range filter `date-filter` | component | 56 | reviewed | `date-ranges` | 3 of 3 | Limits a list or page to a period |
 | Image grid `image-grid` | component | 56 | reviewed | `card-grids` | 2 of 3 | Pictures in a grid |
 | Column filter `column-filter` | component | 55 | reviewed | `table-filters` | 1 of 3 | Filter from the head of the column itself |
@@ -144,7 +144,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Are these details still right? `confirm-details-current` | component | 34 | mapped |  | 0 of 3 | From time to time asks to confirm or change known facts, and stamps the day |
 | Copy rows or a table `copy-table` | flow | 34 | mapped |  | 0 of 3 | Take rows to a spreadsheet or mail with one press |
 | Dismiss with a scope `dismiss-suggestion` | component | 34 | mapped |  | 1 of 2 | Say no to a suggestion: now, for a while or for good |
-| Change with a start date `future-dated-change` | component | 34 | mapped |  | 0 of 3 | Enter a new value now that takes over on a chosen day, with the old one until then |
+| Change with a start date `future-dated-change` | component | 34 | mapped |  | 0 of 4 | Enter a new value now that takes over on a chosen day, with the old one until then |
 | List with the newest at the bottom `newest-at-bottom` | component | 34 | reviewed | `log-explorers` `message-threads` `scroll-areas` | 3 of 3 | New lines come at the end; the view follows until you scroll up |
 | Selection basket `selection-basket` | component | 34 | mapped |  | 0 of 3 | Keeps what was chosen while moving between pages and searches |
 | Network diagram `network-diagram` | component | 33 | reviewed | `customer-profiles` | 1 of 8 | Things as dots, and what ties them, as lines |
@@ -216,6 +216,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Show formulas `show-formulas` | element | 22 | mapped |  | 0 of 0 | Switch a sheet from results to the formulas behind them |
 | Spreadsheet add-in `spreadsheet-add-in` | component | 22 | mapped |  | 0 of 3 | Use a product's data and functions as formulas and commands inside a spreadsheet |
 | Bring a copy up to date with its original `sync-copy-with-original` | component | 22 | mapped |  | 0 of 3 | A copy or fork lags behind its source: see what is new there and take it in |
+| Ask for a record to be handed to you `ask-for-record-handover` | flow | 21 | mapped |  | 0 of 2 | You find a case somebody else owns and ask for it with a note; the owner hands it over or says no |
 | Invert selection `invert-selection` | element | 21 | mapped |  | 0 of 0 | Swap what is chosen and what is not |
 | Line-up on the pitch `line-up` | component | 21 | mapped |  | 0 of 2 | Players in their places, with ratings |
 | Air, pollen and UV levels `air-and-sun` | component | 20 | mapped |  | 0 of 8 | Today's level in a word and colour, with advice by group and the days ahead |
@@ -245,6 +246,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Needs and offers board `needs-and-offers` | screen | 15 | mapped |  | 0 of 5 | People ask, people give; match the two, claim a job and close it |
 | Publish a list as web pages `export-list-as-website` | component | 14 | mapped |  | 0 of 2 | Turns records into plain grouped web pages for people without an account, made again when data changes |
 | Goal seek `goal-seek` | component | 14 | mapped |  | 0 of 1 | Finds the input that gives a wished result |
+| Illnesses going around `illnesses-going-around` | component | 14 | mapped |  | 0 of 1 | Flu, COVID and other infections near your postcode this week, as a trend and not a diagnosis |
 | Named range manager `named-ranges` | component | 14 | mapped |  | 0 of 2 | Names for blocks of cells and what they cover |
 | Known grid to look things up `periodic-table` | component | 14 | mapped |  | 0 of 4 | A fixed grid everyone knows, such as the periodic table |
 | Sighting log `sighting-log` | screen | 14 | mapped |  | 0 of 3 | What was seen, where and first times |

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language versions of a page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.site { display: flex; align-items: center; gap: 24px; min-height: 56px; padding: 0 32px; border-bottom: 1px solid var(--line); }
+.site b { font-size: var(--fs-16); margin-inline-end: auto; }
+.site a { padding: 8px 0; }
+.page { max-width: 720px; margin: 0 auto; padding: 40px 32px 64px; }
+.page h1 { font-size: var(--fs-32); line-height: var(--lh-32); margin: 0 0 28px; }
+.page h2 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 32px 0 8px; }
+.page p { font-size: 17px; line-height: 1.65; margin: 0; }
+@media (max-width: 640px) { .site { padding: 0 16px; } .site a { display: none; } .page { padding: 24px 16px 56px; } .page h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin-bottom: 20px; } }
+.langs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 24px; padding: 0; list-style: none; margin-inline-start: -10px; }
+.langs button { border: 0; background: none; font: inherit; color: var(--text); padding: 6px 10px; border-radius: var(--r-md); cursor: pointer; min-height: 32px; text-decoration: underline var(--line-press); text-underline-offset: 4px; }
+.langs button:hover { background: var(--wash-1); } .langs [aria-current] { background: var(--wash-2); font-weight: var(--fw-strong); text-decoration: none; }
+.page h1 { margin-bottom: 12px; }
+.old { background: var(--wash-accent); border-radius: var(--r-md); padding: 12px 16px; margin: 0 0 12px; font-size: var(--fs-14); line-height: var(--lh-14); }
+.old p { font-size: inherit; line-height: inherit; } .old .ui-link { min-height: 24px; } .old [lang=es] { margin-top: 8px; font-size: var(--fs-16); line-height: 1.5; }
+.info { color: var(--text-muted); font-size: var(--fs-13) !important; margin-top: 40px !important; padding-top: 16px; border-top: 1px solid var(--line); }
+@media (max-width: 640px) { .langs button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<div id="web"><header class="site"><b>Muebles Arconte</b><a class="ui-link ui-link--quiet" href="#c" data-n="0"></a><a class="ui-link ui-link--quiet" href="#p" data-n="1"></a><a class="ui-link ui-link--quiet" href="#k" data-n="2"></a></header>
+<main class="page"><h1 id="t" tabindex="-1"></h1><nav aria-label="Languages"><ul class="langs" id="langs"></ul></nav><div id="page"></div></main></div>
+<script>
+// [words|number]: the same number marks the same meaning in every language
+const TEXT = [
+  { es: '[Entregas y devoluciones|1]', en: '[Deliveries and returns|1]', de: '[Lieferung und Rückgabe|1]', ar: 'التوصيل والإرجاع', h: 1 },
+  { es: '[Plazos de entrega|1]', en: '[Delivery times|1]', de: '[Lieferzeiten|1]', ar: 'مواعيد التوصيل', h: 2 },
+  { es: '[Entregamos|1] [en un plazo de|2] [cinco|3] [días|4] [laborables|5].', en: '[We deliver|1] [within|2] [five|3] [working|5] [days|4].', de: '[Wir liefern|1] [innerhalb von|2] [fünf|3] [Werktagen|4,5].', ar: 'نوصل الطلبات خلال خمسة أيام عمل.' },
+  { es: '[Las mesas|1] [grandes|2] [pueden|3] [tardar|4] [dos|5] [semanas|6].', en: '[Large|2] [tables|1] [can|3] [take|4] [two|5] [weeks|6].', de: '[Große|2] [Tische|1] [können|3] [zwei|5] [Wochen|6] [brauchen|4].', ar: 'قد تستغرق الطاولات الكبيرة أسبوعين.' },
+  { es: '[Al recibir el pedido|1]', en: '[When your order arrives|1]', de: '[Wenn die Bestellung ankommt|1]', ar: 'عند استلام الطلب', h: 2 },
+  { es: '[Revise|1] [el paquete|2] [antes de|3] [firmar|4] [el albarán|5].', en: '[Check|1] [the parcel|2] [before|3] [you sign|4] [the delivery note|5].', de: '[Prüfen Sie|1] [das Paket|2], [bevor|3] [Sie|4] [den Lieferschein|5] [unterschreiben|4].', ar: 'افحص الطرد قبل التوقيع على إيصال التسليم.' },
+  { es: '[Si|1] [algo|2] [está dañado|3], [haga|4] [una foto|5] [y|6] [escríbanos|7] [el mismo día|8].', en: '[If|1] [something|2] [is damaged|3], [take|4] [a photo|5] [and|6] [write to us|7] [the same day|8].', de: '[Wenn|1] [etwas|2] [beschädigt ist|3], [machen Sie|4] [ein Foto|5] [und|6] [schreiben Sie uns|7] [noch am selben Tag|8].', ar: 'إذا كان هناك أي تلف، فالتقط صورة واكتب إلينا في اليوم نفسه.' },
+  { es: '[Devoluciones|1]', en: '[Returns|1]', de: '[Rückgabe|1]', ar: 'الإرجاع', h: 2 },
+  { es: '[Puede|1] [devolver|2] [los muebles|3] [sin montar|4] [durante|5] [30|6] [días|7].', en: '[You can|1] [return|2] [unassembled|4] [furniture|3] [for|5] [30|6] [days|7].', de: '[Nicht aufgebaute|4] [Möbel|3] [können Sie|1] [30|6] [Tage|7] [lang|5] [zurückgeben|2].', ar: 'يمكنك إرجاع الأثاث غير المجمَّع خلال 30 يومًا.' },
+  { es: '[La recogida|1] [cuesta|2] [45 €|3] [y|4] [se descuenta|5] [del reembolso|6].', en: '[Collection|1] [costs|2] [€45|3] [and|4] [is deducted|5] [from the refund|6].', de: '[Die Abholung|1] [kostet|2] [45 €|3] [und|4] [wird|5] [von der Erstattung|6] [abgezogen|5].', ar: 'تبلغ تكلفة استلام الأثاث من عندك 45 يورو، وتُخصم من المبلغ المسترد.' },
+];
+const LANG = { es: 'Spanish', en: 'English', de: 'German', ar: 'Arabic' }, OWN = { es: 'Español', en: 'English', de: 'Deutsch', ar: 'العربية' };
+const parts = s => [...s.matchAll(/\[([^|\]]+)\|([\d,]+)\]|([^[]+)/g)].map(m => m[3] ? { t: m[3] } : { t: m[1], ids: m[2].split(',') });
+const plain = s => parts(s).map(p => p.t).join('');
+const $ = id => document.getElementById(id);
+// blocks: a heading, or a paragraph of sentences
+const BLOCKS = TEXT.reduce((b, s, i) => { if (s.h) b.push({ h: s.h, s: [i] }); else if (b.at(-1).h) b.push({ s: [i] }); else b.at(-1).s.push(i); return b; }, []);
+const NAV = { es: ['Catálogo', 'Pedidos', 'Contacto'], en: ['Catalogue', 'Orders', 'Contact'], de: ['Katalog', 'Bestellungen', 'Kontakt'], ar: ['الكتالوج', 'الطلبات', 'اتصل بنا'] };
+const SAY = {
+  es: { info: 'Versión original, cambiada el 14 de diciembre de 2026.' },
+  en: { info: 'Translated by Dana Whitlock, last checked on 2 November 2026.', old: 'The Spanish page changed on 14 December. This part is not up to date.', see: 'Show the Spanish text', hide: 'Hide the Spanish text' },
+  ar: { info: 'ترجمة ليلى حداد، آخر مراجعة في 15 ديسمبر 2026.' },
+  de: { info: 'Von einem Computer übersetzt.', none: 'Diese Seite gibt es noch nicht auf Deutsch. Sie lesen eine Übersetzung vom Computer.' },
+};
+let lang, see;
+function draw() {
+  const L = SAY[lang], web = $('web'); web.lang = lang; web.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-n]').forEach(a => a.textContent = NAV[lang][a.dataset.n]); $('t').textContent = plain(TEXT[0][lang]);
+  $('langs').innerHTML = ['es', 'en', 'ar', 'de'].map(l => `<li><button lang="${l}" dir="auto" data-l="${l}" ${l === lang ? 'aria-current="page"' : ''}>${OWN[l]}</button></li>`).join('');
+  $('page').innerHTML = (L.none ? `<div class="old"><p>${L.none}</p></div>` : '') + BLOCKS.slice(1).map(b => { const tag = b.h ? 'h' + b.h : 'p', old = L.old && b.s.includes(9);
+    return (old ? `<div class="old"><p>${L.old} <button class="ui-link" id="see" aria-expanded="${see}">${see ? L.hide : L.see}</button></p>${see ? `<p lang="es">${plain(TEXT[9].es)}</p>` : ''}</div>` : '') + `<${tag}>${b.s.map(i => { const t = plain(TEXT[i][lang]); return old ? t.replace('€45', '€40') : t; }).join(' ')}</${tag}>`; }).join('') + `<p class="info">${L.info}</p>`;
+}
+$('langs').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; const y = scrollY; lang = b.dataset.l; see = false; draw(); scrollTo(0, y); $('langs').querySelector('[aria-current]').focus({ preventScroll: true }); ui.say(OWN[lang]); });
+$('page').addEventListener('click', e => { if (e.target.id === 'see') { see = !see; draw(); $('see').focus(); } });
+document.addEventListener('ui:state', () => { lang = { original: 'es', 'right-to-left': 'ar', 'not-translated-yet': 'de' }[ui.state] || 'en'; see = ui.state === 'compare-changed-part'; draw(); });
+</script>
+</body>
+</html>

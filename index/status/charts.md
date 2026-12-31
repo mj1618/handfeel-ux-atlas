@@ -26,7 +26,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Area chart `area-chart` | component | 60 | built | `trend-charts` | 0 of 2 | A line with the space below it filled, for amounts that add up |
 | Chart as table `chart-as-table` | component | 60 | built | `chart-cards` | 2 of 4 | The same numbers as rows, for reading, copying and screen readers |
 | Grouped bar chart `grouped-bar-chart` | component | 60 | reviewed | `bar-share-charts` | 1 of 3 | Two or three series side by side in each group |
-| Range buttons on a chart `range-buttons-on-a-chart` | element | 60 | built | `trend-charts` | 1 of 3 | Jump to common spans: day, week, month, year, all |
+| Range buttons on a chart `range-buttons-on-a-chart` | element | 60 | built | `trend-charts` | 1 of 4 | Jump to common spans: day, week, month, year, all |
 | Chart export `chart-export` | element | 58 | built | `chart-cards` | 5 of 5 | Save a chart as picture or data |
 | Dashboard visual designs `dashboard-visual-designs` | page | 58 | built | `dashboard-designs` | 6 of 6 | Whole looks for a dashboard, to choose a style from |
 | Goal line on a chart `goal-line-on-a-chart` | element | 58 | built | `chart-legends-tooltips` | 2 of 4 | A line for target, limit or average to read the data against |
@@ -114,7 +114,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Radar chart `radar-chart` | component | 39 | mapped |  | 0 of 3 | Several scores of one or a few things on one round shape |
 | Stock dashboard `stock-dashboard` | page | 39 | built | `stock-dashboards` | 5 of 5 | Stock in, out and left, and what runs low |
 | Weekly or monthly digest `weekly-or-monthly-digest` | page | 39 | mapped |  | 1 of 3 | What changed this week or month, on a page or by mail |
-| Click heat map `click-heat-map` | screen | 38 | mapped |  | 0 of 4 | Where people press, look and scroll on a page |
+| Click heat map `click-heat-map` | screen | 38 | built | `session-replays` | 4 of 4 | Where people press, look and scroll on a page |
 | Chart crosshair `chart-crosshair` | element | 37 | built | `chart-legends-tooltips` | 1 of 2 | Lines that follow the pointer to both axes |
 | Chart in an article `chart-in-an-article` | section | 37 | mapped |  | 0 of 3 | A picture of data with title, key, note and source inside text |
 | Compare groups side by side `compare-groups-side-by-side` | section | 37 | mapped |  | 1 of 3 | Two or more groups of people or shops against each other on the same measures |
@@ -137,8 +137,8 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Quadrant chart `quadrant-chart` | component | 36 | built | `pattern-charts` | 1 of 3 | Place items in four named boxes by two scales |
 | Query builder `query-builder` | screen | 36 | reviewed | `report-builders` | 1 of 5 | Ask a database step by step without code |
 | Sankey diagram `sankey-diagram` | component | 36 | mapped |  | 0 of 3 | Bands show how amounts flow from sources to ends |
-| Session replay `session-replay` | screen | 36 | mapped |  | 0 of 3 | Plays back what a visitor did |
-| Social media dashboard `social-media-dashboard` | page | 36 | mapped |  | 0 of 3 | Followers, reach and best posts by network |
+| Session replay `session-replay` | screen | 36 | built | `session-replays` | 3 of 3 | Plays back what a visitor did |
+| Social media dashboard `social-media-dashboard` | page | 36 | built | `social-dashboards` | 3 of 3 | Followers, reach and best posts by network |
 | Sales activity report by person `staff-activity-report` | screen | 36 | mapped |  | 0 of 2 | Calls, texts, mails, visits and meetings per person and week, each count opening its list |
 | State timeline `state-timeline` | component | 36 | mapped |  | 0 of 3 | When each thing was up, idle or down, as coloured bars |
 | Status monitoring board `status-monitoring-board` | screen | 36 | built | `alert-watch` | 1 of 3 | Every service or place with its state and trend |
@@ -304,6 +304,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Trusted report mark `trusted-report-mark` | element | 20 | mapped |  | 1 of 1 | Shows that a figure or report was checked, and by whom |
 | User growth accounting chart `user-growth-accounting-chart` | component | 20 | mapped |  | 0 of 1 | New, returning, revived and lost users per period |
 | Cheapest hours chart `cheapest-hours-chart` | component | 19 | mapped |  | 0 of 2 | When power is cheap or clean, now and tomorrow |
+| Consent statistics `consent-statistics` | screen | 19 | mapped |  | 0 of 3 | Shows how many visitors said yes or no to cookies, by purpose, region and site over time |
 | Density plot `density-plot` | component | 19 | mapped |  | 0 of 2 | Smooth curve of how values are spread |
 | Home energy balance `home-energy-balance` | screen | 19 | mapped |  | 0 of 2 | Over a day, month or year: power made, used at once, stored, bought and sold, and what was saved |
 | Host map `host-map` | component | 19 | mapped |  | 0 of 2 | Many machines as coloured cells |
@@ -429,6 +430,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Inset zoom `inset-zoom` | element | 13 | mapped |  | 0 of 2 | Small second chart that enlarges one part |
 | Lift and gains chart `lift-and-gains-chart` | component | 13 | mapped |  | 0 of 2 | How much better a model picks than chance |
 | Market depth chart `market-depth-chart` | component | 13 | mapped |  | 0 of 2 | Total bids and asks as two rising walls |
+| Moderator team activity `moderator-team-activity` | screen | 13 | mapped |  | 0 of 0 | How the work is spread over a community's moderators: actions per person and kind, to spot overload |
 | Opinion group map `opinion-group-map` | component | 13 | reviewed | `opinion-group-map` | 0 of 1 | People placed by how alike they answered |
 | Parliament chart `parliament-chart` | component | 13 | mapped |  | 0 of 3 | One dot per seat in a half circle, by party |
 | Pie multiples `pie-multiples` | component | 13 | mapped |  | 0 of 2 | One small pie per group or place |

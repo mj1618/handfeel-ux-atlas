@@ -44,14 +44,14 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Ask your data `ask-your-data` | component | 48 | reviewed | `report-builders` | 3 of 5 | Type a question in plain words and get a chart or figure |
 | Ghost text completion `ghost-text` | component | 48 | reviewed | `writing-help` | 1 of 3 | Offer the rest of the sentence or line in grey, taken with one key |
 | Tool call card `tool-call-card` | component | 48 | built | `agent-work` | 1 of 4 | Show which tool the AI used, with what, and what came back |
-| Agent task list `agent-task-list` | screen | 47 | built | `agent-work` `ai-screen` | 2 of 3 | All agent jobs in one place, those that need someone first |
+| Agent task list `agent-task-list` | screen | 47 | built | `agent-work` `ai-screen` | 2 of 4 | All agent jobs in one place, those that need someone first |
 | AI projects `ai-projects` | screen | 46 | reviewed | `ai-assistant-pages` | 1 of 1 | Group chats that share files and instructions |
 | Ask about a document `ask-about-documents` | screen | 46 | reviewed | `ai-screen` `ai-answers` | 2 of 4 | Ask questions of a file or a set of files and see the passage |
 | Ask about something selected `ask-about-selection` | component | 46 | reviewed | `ai-answers` | 1 of 3 | Mark words, a row or part of a picture and ask about just that |
 | Code block `code-blocks` | component | 46 | built | `code-blocks` | 5 of 7 | Read and copy code without mistakes |
 | Code diff `code-diff` | component | 46 | built | `code-blocks` | 1 of 5 | See which lines were added, changed or removed |
 | Code tabs by language `code-language-tabs` | component | 46 | built | `code-blocks` | 1 of 3 | Same example in the language or tool of the reader |
-| Context picker for a prompt `context-picker` | component | 46 | reviewed | `prompt-boxes` | 2 of 3 | Choose which records, files or pages the AI may look at |
+| Context picker for a prompt `context-picker` | component | 46 | reviewed | `prompt-boxes` | 2 of 4 | Choose which records, files or pages the AI may look at |
 | Developer documentation `developer-docs` | page | 46 | reviewed | `docs-pages` | 3 of 3 | Guides that take a developer from start to finished |
 | Feature flags `feature-flags` | page | 46 | built | `experiments-rollouts` | 3 of 6 | Turn a function on for some people first |
 | Try again and step between versions `regenerate-versions` | component | 46 | reviewed | `ai-answers` | 2 of 4 | Get another answer and compare |
@@ -69,14 +69,14 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Tool permissions for an AI `ai-tool-permissions` | screen | 43 | reviewed | `permissions` | 1 of 4 | Set per tool: never, ask first or always |
 | Voice conversation with an AI `ai-voice-conversations` | screen | 43 | reviewed | `voice-barge-in-live` `voice-attention-ring` | 0 of 4 | Talk with an AI, interrupt it, and keep what was said |
 | AI autonomy setting `autonomy-setting` | component | 43 | reviewed | `ai-permissions` `permissions` `ask-or-guess-line` | 2 of 3 | How far the AI may go without asking |
-| Prompt library `prompt-libraries` | page | 43 | built | `prompt-libraries` | 3 of 4 | Find a good prompt again and share it |
+| Prompt library `prompt-libraries` | page | 43 | built | `prompt-libraries` | 3 of 5 | Find a good prompt again and share it |
 | Prompt with blanks `prompt-template` | component | 43 | reviewed | `prompt-boxes` `ai-assistant-pages` | 2 of 2 | A ready request where only a few words are filled in |
 | Slash commands in a prompt `slash-commands` | component | 43 | reviewed | `launchers` | 1 of 2 | Type / to run a command or use a saved prompt |
 | App builder by prompt `ai-app-builders` | screen | 42 | built | `app-builders` | 5 of 5 | Say what is needed and watch a working page or tool appear |
 | What this AI can and cannot do `ai-capability-notice` | component | 42 | built | `ai-notices` | 1 of 1 | Says plainly what to expect |
 | AI evaluation `ai-evaluations` | screen | 42 | built | `assistant-setup` | 1 of 3 | Find out if a changed prompt or model answers better |
 | Generated interface in an answer `generated-interface` | component | 42 | reviewed | `ai-answers` | 1 of 3 | Answer with a working control, form or chart instead of text |
-| AI answer review `human-review-queue` | screen | 42 | reviewed | `ai-screen` `help-desk-screen` | 2 of 2 | People check answers, mark them and correct the machine |
+| AI answer review `human-review-queue` | screen | 42 | reviewed | `ai-screen` `help-desk-screen` | 2 of 4 | People check answers, mark them and correct the machine |
 | AI score or prediction with reasons `prediction-with-reasons` | component | 42 | built | `attention-insights` | 1 of 3 | A guess about a record, why, and how sure |
 | AI morning brief `ai-morning-brief` | component | 41 | reviewed | `ai-summaries` `mail-inbox` | 2 of 4 | What needs someone today, gathered from mail, calendar and work |
 | AI refusal message `ai-refusal-message` | component | 41 | built | `ai-notices` | 1 of 2 | Say what the AI will not do, why, and what still works |
@@ -86,14 +86,14 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI training consent `ai-data-use-choice` | component | 40 | built | `ai-settings` | 3 of 3 | Decide whether own data may be used to improve the AI |
 | AI website generator `ai-site-generator` | flow | 40 | built | `page-builders` | 1 of 3 | Describe a business and get a first site to correct |
 | Code playground `code-playground` | screen | 40 | built | `code-blocks` | 1 of 3 | Change code and see at once what it does |
-| Pull request page `code-reviews` | page | 40 | built | `code-reviews` | 6 of 8 | Read a change, talk about it and decide if it goes in |
+| Pull request page `code-reviews` | page | 40 | built | `code-reviews` | 6 of 9 | Read a change, talk about it and decide if it goes in |
 | Edit a sent prompt and branch `edit-and-branch-chat` | component | 40 | reviewed | `ai-answers` | 2 of 3 | Change an earlier request and go on from there |
 | Environment variables `environment-variables` | screen | 40 | built | `key-value-editors` | 3 of 3 | Names and secret values per place |
-| Error list `error-tracking` | screen | 40 | reviewed | `log-explorers` | 2 of 4 | Errors grouped, with how many people they hit |
+| Error list `error-tracking` | screen | 40 | reviewed | `log-explorers` | 2 of 5 | Errors grouped, with how many people they hit |
 | Plan with steps and state `plan-with-steps-and-state` | component | 40 | built | `agent-work` | 1 of 1 | Tasks with progress inside a message |
 | Private AI chat `private-chat` | element | 40 | built | `ai-notices` | 1 of 2 | Talk without it being kept or learned from |
 | SQL editor `query-editors` | screen | 40 | built | `code-editors` | 3 of 12 | Write a question to a database and see rows |
-| Spending limit for AI `ai-cost-limit` | component | 39 | reviewed | `usage-limits` | 1 of 3 | Stop AI costs before they surprise someone |
+| Spending limit for AI `ai-cost-limit` | component | 39 | reviewed | `usage-limits` | 1 of 5 | Stop AI costs before they surprise someone |
 | Task assigned to an agent `assign-to-agent` | component | 39 | built | `agent-work` | 1 of 3 | Give work to an agent the way it is given to a colleague |
 | AI mode switch `assistant-mode-switch` | component | 39 | built | `ai-mode-controls` | 3 of 3 | Choose the kind of work: chat, search, plan, build |
 | Assistant over the screen `assistant-overlay` | component | 39 | mapped |  | 0 of 5 | Ask about what is showing now without leaving it |
@@ -110,7 +110,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Compare AI models `model-comparison` | screen | 38 | built | `ai-mode-controls` | 3 of 4 | Give several models the same question and choose |
 | Search with a picture or camera `visual-search` | flow | 38 | mapped |  | 0 of 10 | Point at a thing or circle it to learn what it is |
 | Try-it panel for an API `api-explorers` | component | 37 | mapped |  | 0 of 7 | Send a real call from the page that explains it |
-| AI trace viewer `llm-trace-viewer` | screen | 37 | mapped |  | 0 of 3 | See each model and tool call of a run with time, text and cost |
+| AI trace viewer `llm-trace-viewer` | screen | 37 | mapped |  | 0 of 4 | See each model and tool call of a run with time, text and cost |
 | Thinking effort control `reasoning-effort` | element | 37 | built | `ai-mode-controls` | 2 of 3 | Trade speed for care in one step |
 | Questions the AI could not answer `unanswered-questions` | screen | 37 | built | `assistant-setup` | 1 of 2 | Find gaps in the sources from what people asked |
 | Explanation of an automatic decision `automated-decision-explainer` | component | 36 | mapped |  | 0 of 3 | Tell someone how a machine decided and how to object |
@@ -129,6 +129,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Assistant gallery `agent-gallery` | page | 34 | mapped |  | 0 of 2 | Pick a ready assistant and see what it is good at |
 | Test bench for an assistant `agent-test-simulation` | screen | 34 | built | `assistant-setup` | 2 of 3 | Let made-up customers try an assistant before real ones do |
 | AI chat with several people `ai-chat-with-several-people` | screen | 34 | mapped |  | 0 of 2 | Colleagues join one running AI task, all give instructions and see the same answers |
+| Notes on a draft from an AI reader `ai-draft-notes` | component | 34 | mapped |  | 0 of 3 | An AI reads a whole text and leaves remarks beside it, each with a next step to take or ignore |
 | AI slide maker `ai-slide-maker` | flow | 34 | mapped |  | 0 of 3 | From a topic to an outline to slides |
 | Assistant tone and style settings `assistant-tone-settings` | component | 34 | mapped |  | 0 of 3 | Set how an assistant speaks, with a sample answer |
 | Conversation log of an assistant `bot-conversation-log` | screen | 34 | mapped |  | 1 of 2 | Read what an assistant told people, and find the bad ones |
@@ -212,7 +213,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Vulnerabilities list `vulnerability-list` | screen | 29 | mapped |  | 0 of 3 | Known weak spots by danger, with the version that fixes them |
 | Rights picker for a key or app `access-scopes-picker` | component | 28 | mapped |  | 0 of 3 | Give a key only what it needs |
 | Agent run replay `agent-run-replay` | component | 28 | reviewed | `agent-filmstrip-scrubber` | 0 of 2 | Watch again what an agent did, step by step |
-| AI text check `ai-content-detector` | screen | 28 | mapped |  | 0 of 2 | Estimate whether a text or picture was made by a machine |
+| AI text check `ai-content-detector` | screen | 28 | mapped |  | 0 of 3 | Estimate whether a text or picture was made by a machine |
 | AI interviewer `ai-interviewer` | screen | 28 | mapped |  | 0 of 3 | An AI asks, follows up and records the answers |
 | Skills for an AI `ai-skill-library` | screen | 28 | mapped |  | 0 of 3 | Reusable know-how an assistant can load when needed |
 | Assistant orb `assistant-orb` | element | 28 | reviewed | `voice-attention-ring` | 0 of 7 | Moving ball: an assistant listens, thinks or speaks. We only have it inside voice-barge-in-live |
@@ -230,7 +231,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Versions by environment `environment-versions` | screen | 28 | mapped |  | 0 of 3 | Which version is where, and move it on |
 | Expression editor `expression-editor` | component | 28 | mapped |  | 0 of 2 | Write a formula and see its value now |
 | Browser extension popup `extension-popup` | screen | 28 | mapped |  | 0 of 3 | Small window from the browser bar |
-| Draft and live flow `flow-publish-switch` | element | 28 | mapped |  | 0 of 2 | Change a flow without breaking the one that runs |
+| Draft and live flow `flow-publish-switch` | element | 28 | mapped |  | 0 of 3 | Change a flow without breaking the one that runs |
 | Live preview frame `live-preview-frame` | component | 28 | mapped |  | 0 of 3 | The running page with its address, size and reload beside the work |
 | Merge box `merge-box` | component | 28 | mapped |  | 0 of 3 | What still blocks a change, and the button to take it in |
 | Request method label `method-label` | element | 28 | mapped |  | 0 of 2 | GET, POST and the answer code at a glance |
@@ -262,6 +263,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI video maker `video-generator` | screen | 27 | mapped |  | 0 of 3 | Make a short clip from words or a picture |
 | Agent status sign `agent-status-glyph` | element | 26 | mapped |  | 0 of 3 | Tiny sign for working, needs you, done or failed |
 | Live sound visualizer `audio-visualizer` | component | 26 | mapped |  | 0 of 3 | Prove that the microphone hears something |
+| Time saved by an automation `automation-time-saved` | component | 26 | mapped |  | 0 of 2 | Enter what one run saves in time; every run adds up to a chart of what the automations are worth |
 | Browser console `browser-console` | screen | 26 | mapped |  | 0 of 2 | Messages and a line to try code |
 | Code outline `code-outline` | component | 26 | mapped |  | 0 of 2 | Parts of a file as a list, and where you are in it |
 | Saved sign-ins for a step `credentials-picker` | component | 26 | mapped |  | 0 of 2 | Choose or add the account a step uses |
@@ -295,6 +297,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Test case runner `test-case-runner` | screen | 25 | mapped |  | 0 of 0 | Steps, pass or fail, bug |
 | Website change alert `website-change-alert` | screen | 25 | mapped |  | 0 of 0 | What changed on a page |
 | Activity bar `activity-bar` | component | 24 | mapped |  | 0 of 2 | Thin strip of icons that switches the side panel |
+| Where an agent should work `agent-workplace-picker` | component | 24 | mapped |  | 0 of 2 | Before an AI job starts: new or running session, and which branch, folder or fresh copy it may change |
 | Saved sign-ins for an AI browser `ai-browser-sign-ins` | screen | 24 | mapped |  | 0 of 4 | Sign in to sites once so an agent can use them; see the sites kept and remove one or all |
 | Allowed addresses list `allowed-addresses` | component | 24 | mapped |  | 0 of 2 | Which sites or networks may connect |
 | API version picker `api-version-picker` | component | 24 | mapped |  | 1 of 2 | Read or use the right version of an interface |
@@ -337,6 +340,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Tab order editor `tab-order-editor` | component | 24 | mapped |  | 0 of 2 | Set in which order the keyboard moves through a form |
 | Voice agent builder `voice-agent-builder` | screen | 24 | mapped |  | 0 of 3 | Set up an AI that answers the phone, and call it to test |
 | Webhook tester `webhook-tester` | screen | 24 | mapped |  | 0 of 2 | An address that shows what arrives |
+| Mark where the AI shortened its memory `ai-memory-shortened-mark` | element | 23 | mapped |  | 0 of 1 | Line in a long talk or run: what came before is now only a summary; open it to see what was kept |
 | Editor margin `editor-gutter` | component | 23 | mapped |  | 0 of 2 | Line numbers, folds, changes and stop points beside the code |
 | Flame graph `flame-graph` | component | 23 | reviewed | `flame-graph-zoom-search` | 0 of 6 | Which calls use the time |
 | Model leaderboard `model-leaderboard` | component | 23 | mapped |  | 0 of 2 | Models by score, price and speed |
@@ -345,6 +349,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI crawler rules `ai-crawler-rules` | screen | 22 | mapped |  | 0 of 3 | Shows which AI crawlers read a site and lets, stops or charges each |
 | Code security findings `code-findings` | screen | 22 | mapped |  | 0 of 0 | Rule, line and fix |
 | Data quality scorecard `data-quality-scorecard` | screen | 22 | mapped |  | 0 of 0 | Checks by table with score |
+| Idea sifter `idea-sifter` | component | 22 | mapped |  | 0 of 1 | Give a seed and get a list of ideas; thumbs up keeps one, thumbs down clears it and makes room for more |
 | Label tool for pictures `label-tool-for-pictures` | screen | 22 | mapped |  | 0 of 4 | Draw boxes, shapes or masks and name them |
 | Network topology diagram `network-topology-diagram` | component | 22 | mapped |  | 0 of 3 | Devices and cables and their state |
 | No AI use of my published work `no-ai-mark` | component | 22 | mapped |  | 0 of 3 | Tells others not to train on a published work or copy its style, per work or for all |
@@ -397,7 +402,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Containers and pods `container-list` | screen | 20 | mapped |  | 0 of 5 | What runs, how loaded and how often it restarted |
 | Accepted exceptions with a reason `excluded-violations` | component | 20 | mapped |  | 0 of 3 | Mark a found fault as accepted, say why, and still see it in its own list |
 | Fact check marks `fact-check-marks` | component | 20 | mapped |  | 0 of 0 | Marks lines the data does not back |
-| Files kept from an AI by label `files-kept-from-ai-by-label` | screen | 20 | mapped |  | 0 of 1 | Admin picks which secrecy labels an AI may not open; people see a notice instead of the content |
+| Files kept from an AI by label `files-kept-from-ai-by-label` | screen | 20 | mapped |  | 0 of 2 | Admin picks which secrecy labels an AI may not open; people see a notice instead of the content |
 | Where a name is used `find-references` | component | 20 | mapped |  | 0 of 2 | Every place that uses it, and who calls whom |
 | Input list `input-list` | component | 20 | mapped |  | 0 of 0 | Channel, source, mic |
 | Label tool for documents `label-tool-for-documents` | screen | 20 | mapped |  | 0 of 0 | Draw on a page and fill fields beside |
@@ -412,7 +417,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Training runs dashboard `training-runs` | screen | 20 | mapped |  | 0 of 2 | Compare many runs by settings and result |
 | Tuning widgets for makers `tuning-widgets-for-makers` | component | 20 | mapped |  | 0 of 0 | Small controls for fine work with snap and reset |
 | Rules file for coding agents `agent-rules-file` | component | 19 | mapped |  | 0 of 3 | Edit the notes an agent reads before it starts |
-| Agent team map `agent-team-map` | component | 19 | mapped |  | 0 of 2 | Which agent hands work to which |
+| Agent team map `agent-team-map` | component | 19 | mapped |  | 0 of 3 | Which agent hands work to which |
 | Register of AI in use `ai-use-register` | screen | 19 | mapped |  | 0 of 2 | Which AI is used where, its risk, tests and owner |
 | API collections `api-collections` | component | 19 | mapped |  | 0 of 2 | Requests kept in folders, run one after another |
 | Breakpoint `breakpoint` | element | 19 | mapped |  | 0 of 3 | Mark where a program should stop, and when |
@@ -449,7 +454,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Snippet page `snippet-share-page` | page | 19 | mapped |  | 0 of 2 | One piece of code at an address to share |
 | Scoring that learns from corrections `steerable-scoring` | component | 19 | mapped |  | 0 of 2 | Correct a few scores and the rest follow |
 | Code colour theme picker `syntax-theme-picker` | component | 19 | mapped |  | 0 of 2 | Try colour sets on real code |
-| Made-up data generator `synthetic-data` | screen | 19 | mapped |  | 0 of 2 | Fill a table with believable test rows |
+| Made-up data generator `synthetic-data` | screen | 19 | mapped |  | 0 of 3 | Fill a table with believable test rows |
 | Test data panel `test-cards-panel` | component | 19 | mapped |  | 0 of 2 | Ready test cards, people and dates to try a flow |
 | Test recorder `test-recorder` | screen | 19 | mapped |  | 0 of 2 | Click through once and get a repeatable test |
 | Voice cloning set-up `voice-cloning` | flow | 19 | mapped |  | 0 of 3 | Read some lines so a machine can speak in that voice |
@@ -482,6 +487,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Batch jobs for prompts `batch-prompt-jobs` | screen | 17 | mapped |  | 0 of 2 | Run thousands of requests cheaply and fetch the results later |
 | Tidy a graph `canvas-tidy-tools` | component | 17 | mapped |  | 0 of 4 | Line boxes up, frame them and find one |
 | Commit message helper `commit-message-help` | component | 17 | mapped |  | 0 of 2 | A short clear note about a change |
+| Parts a comparison should ignore `comparison-ignore-parts` | component | 17 | mapped |  | 0 of 1 | Leaves out values that differ on every run, such as times and numbers, so that only real changes show up |
 | Component tree inspector `component-tree-inspector` | screen | 17 | mapped |  | 0 of 2 | Parts of a running app with their values |
 | Still there check `confirm-presence` | component | 17 | mapped |  | 0 of 2 | A long run stops unless a person confirms |
 | A tool controls this window `debug-in-control-banner` | component | 17 | mapped |  | 0 of 2 | Say that something else steers the browser, and end it |
@@ -523,7 +529,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Same screen on many devices `device-farm-results` | screen | 15 | mapped |  | 0 of 1 | Find where a page breaks |
 | WHOIS lookup `domain-owner-lookup` | component | 15 | mapped |  | 0 of 0 | Registrar, dates, servers and contact of a domain |
 | Editor profiles `editor-profiles` | component | 15 | mapped |  | 0 of 2 | Switch whole sets of settings by kind of work |
-| Merge queue `merge-queue` | screen | 15 | mapped |  | 0 of 2 | Changes wait in line and are tested together |
+| Merge queue `merge-queue` | screen | 15 | mapped |  | 0 of 3 | Changes wait in line and are tested together |
 | Teach a movement from a video `motion-from-video` | flow | 15 | mapped |  | 0 of 2 | Upload a clip, check the chosen part beside the figure and its pace, then train on it |
 | Network device scanner `network-device-scanner` | screen | 15 | mapped |  | 0 of 5 | Find everything connected to a network, with address, maker and what is new |
 | Pinned test data `pinned-test-data` | element | 15 | mapped |  | 0 of 1 | Keep one result to go on building with |
@@ -532,7 +538,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Website security grade `server-security-grade` | page | 15 | mapped |  | 0 of 0 | Letter grade for a site's encryption or headers, with what to mend |
 | Test with simulated users `simulated-user-test` | screen | 15 | mapped |  | 0 of 2 | Many pretend users try a page; see where they fail |
 | Socket message log `socket-log` | component | 15 | mapped |  | 0 of 1 | Lines sent and received on an open connection |
-| Stacked changes `stacked-changes` | component | 15 | mapped |  | 0 of 2 | Small changes that build on each other |
+| Stacked changes `stacked-changes` | component | 15 | mapped |  | 0 of 3 | Small changes that build on each other |
 | Stored data inspector `storage-inspector` | screen | 15 | mapped |  | 0 of 1 | What a site keeps in the browser |
 | Subnet calculator `subnet-calculator` | component | 15 | mapped |  | 0 of 2 | Type a network and see its range and size, and split or join it |
 | System services manager `system-services-manager` | screen | 15 | mapped |  | 0 of 3 | Programs that run in the background: state, start with the machine, stop, restart |

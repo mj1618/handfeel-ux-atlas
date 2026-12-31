@@ -18,22 +18,22 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Notification centre `notification-centre` | screen | 78 | reviewed | `notification-centres` | 4 of 7 | All messages for a person in one place, new and old |
 | Page banner `page-banner` | component | 77 | reviewed | `banners` | 4 of 4 | Wide message across the top of a page or the whole site |
 | Server error page (500) `server-error-page` | page | 76 | reviewed | `error-pages` | 2 of 3 | Something broke on our side; says what was saved and how to go on |
-| Notification bell `notification-bell` | component | 75 | reviewed | `notification-centres` | 1 of 3 | Button that shows there is news and opens it |
+| Notification bell `notification-bell` | component | 75 | reviewed | `notification-centres` | 1 of 5 | Button that shows there is news and opens it |
 | Cookie banner `cookie-consent` | component | 74 | reviewed | `banners` | 1 of 8 | Asks which cookies may be set |
 | No access page (403) `no-access-page` | page | 72 | reviewed | `error-pages` | 1 of 6 | You may not see this, and who can let you in |
 | Success page `success-page` | page | 71 | reviewed | `order-confirmation-pages` `form-sent-pages` | 2 of 4 | Confirms it worked and says what comes next |
-| Optimistic update `optimistic-update` | flow | 70 | reviewed | `loading` | 1 of 2 | Shows the result at once, before the server has confirmed it |
+| Optimistic update `optimistic-update` | flow | 70 | reviewed | `loading` | 1 of 3 | Shows the result at once, before the server has confirmed it |
 | Part of the page failed `section-error` | component | 70 | reviewed | `error-pages` | 1 of 2 | One block could not load; the rest still works |
-| Help article `help-article` | page | 69 | reviewed | `help-centres` | 2 of 2 | One question answered in full, step by step |
-| Offline notice `offline-banner` | component | 66 | built | `sync-presence` | 1 of 3 | Says the connection is gone and what still works |
+| Help article `help-article` | page | 69 | reviewed | `help-centres` | 2 of 3 | One question answered in full, step by step |
+| Offline notice `offline-banner` | component | 66 | built | `sync-presence` | 1 of 4 | Says the connection is gone and what still works |
 | New version available `update-available` | component | 66 | built | `sync-presence` | 1 of 5 | Says a newer version of the app is ready to load |
 | Announcement bar `announcement-bar` | section | 65 | reviewed | `promotion-sections` `banners` | 3 of 5 | Thin line of news or an offer above the site header |
 | Help icon with explanation `help-icon` | element | 65 | reviewed | `popovers-tooltips` `field-labels` | 3 of 5 | Small mark that opens an explanation of a term or field |
-| Partial success result `partial-success` | component | 65 | reviewed | `long-jobs` `bulk-actions` | 2 of 2 | Some items worked and some failed, with the list to fix |
+| Partial success result `partial-success` | component | 65 | reviewed | `long-jobs` `bulk-actions` | 2 of 3 | Some items worked and some failed, with the list to fix |
 | Background tasks list `background-tasks` | component | 63 | reviewed | `long-jobs` | 3 of 4 | Follows several long jobs from any page |
 | Feedback widget `feedback-widget` | component | 63 | built | `feedback-forms` | 3 of 4 | Opens a short form from any page to tell the makers what you think |
-| Progress with named stages `staged-progress` | component | 62 | reviewed | `long-jobs` | 2 of 3 | Names each step while a long job runs |
-| What's new announcement `whats-new` | component | 62 | reviewed | `product-tours` `changelog-pages` | 5 of 6 | Tells people about new features after a change |
+| Progress with named stages `staged-progress` | component | 62 | reviewed | `long-jobs` | 2 of 5 | Names each step while a long job runs |
+| What's new announcement `whats-new` | component | 62 | reviewed | `product-tours` `changelog-pages` | 5 of 7 | Tells people about new features after a change |
 | Contact support page `contact-support` | page | 61 | reviewed | `contact-pages` `help-centres` | 4 of 4 | Leads to the right way to reach a person |
 | Need help block `get-help-block` | component | 61 | built | `help-blocks` | 3 of 4 | Says who to ask, right where people get stuck |
 | Feature hint (coach mark) `contextual-hint` | component | 60 | built | `product-tours` | 5 of 10 | A small bubble or dot points at one control at the moment it is useful |
@@ -44,8 +44,8 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Help panel beside the page `help-panel` | component | 58 | built | `product-tours` `help-blocks` | 2 of 3 | Help for this page opens at the side and stays while you work |
 | System and push notification `system-notification` | component | 58 | reviewed | `notification-centres-on-phone` `peek-hold-notifications` | 0 of 9 | Message shown by the phone or computer, outside the app |
 | Guidance beside a field or task `contextual-guidance` | component | 57 | built | `field-labels` | 3 of 4 | Short advice where the decision is made |
-| Edit conflict `conflict-notice` | component | 56 | reviewed | `saving-changes` | 1 of 3 | Two people changed the same thing; choose or merge |
-| Limit reached notice `limit-reached` | component | 56 | reviewed | `usage-limits` | 3 of 6 | Says a limit is met and what can be done |
+| Edit conflict `conflict-notice` | component | 56 | reviewed | `saving-changes` | 1 of 4 | Two people changed the same thing; choose or merge |
+| Limit reached notice `limit-reached` | component | 56 | reviewed | `usage-limits` | 3 of 7 | Says a limit is met and what can be done |
 | Sync status `sync-status` | element | 56 | built | `sync-presence` | 2 of 3 | Tells whether changes have been sent and are the same everywhere |
 | Reason why something is unavailable `disabled-reason` | element | 55 | reviewed | `buttons` | 1 of 3 | Says why a button or choice is off and what would turn it on |
 | Outage and maintenance banner `outage-banner` | component | 55 | reviewed | `banners` | 1 of 3 | Says a service is or will be down, on every page |
@@ -149,6 +149,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Give support access `support-access` | component | 27 | mapped |  | 0 of 3 | Lets a support person look at your account for a time |
 | Something is blocked in your browser `blocked-by-browser` | component | 26 | mapped |  | 0 of 3 | Pop-up, script or storage is off, and how to allow it |
 | Device idle status `device-idle-status` | element | 26 | mapped |  | 0 of 0 | Shows that someone is away |
+| Account closing for inactivity notice `inactive-account-warning` | component | 26 | mapped |  | 0 of 1 | Warns that an unused account will be deleted, by when, and what to do to keep it |
 | Page not responding `not-responding` | component | 26 | mapped |  | 0 of 2 | Wait for or leave something that is stuck |
 | Weather warning list `weather-warning-list` | component | 26 | mapped |  | 0 of 0 | Warnings by area, level and time |
 | Ad blocker notice `adblock-notice` | component | 25 | mapped |  | 0 of 5 | Asks people to allow ads or to pay |
@@ -157,6 +158,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | File changed outside `file-changed-outside` | component | 25 | mapped |  | 0 of 2 | Another program changed the open file |
 | Recording indicator `recording-indicator` | element | 25 | reviewed | `voice-attention-ring` | 0 of 4 | Shows that camera, microphone or screen is in use, with stop |
 | Keep this change? `revert-countdown` | component | 25 | mapped |  | 0 of 2 | Goes back by itself unless you confirm in time |
+| Is this a scam? checker `scam-checker` | component | 25 | mapped |  | 0 of 3 | Hand in a message, link, number or screenshot and hear if it looks like a scam and what to do |
 | Video tutorials list `video-tutorials` | page | 25 | mapped |  | 0 of 3 | Short films that show how to do things |
 | Break reminder `break-reminder` | component | 24 | mapped |  | 0 of 9 | Says it is time to stop or rest |
 | Full-screen alert `critical-alert` | screen | 24 | mapped |  | 1 of 3 | Breaks through silence for alarms and danger |
@@ -177,6 +179,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | Global status bar `global-status-bar` | section | 20 | mapped |  | 0 of 0 | State of all systems, clock and user in one bar |
 | Uninstall or repair a program `uninstall-flow` | flow | 20 | mapped |  | 0 of 4 | Take a program off or mend it, and say what happens to your files and settings |
 | Unverified app warning `unverified-app-warning` | component | 20 | mapped |  | 0 of 3 | Stops a program from an unknown maker before its first start, with a deliberate way on |
+| Private feedback to the platform `private-feedback-to-platform` | component | 19 | mapped |  | 0 of 2 | After a stay or job, tell only the company what felt wrong; the other person never sees it |
 | Error shake `rejected-shake` | element | 19 | mapped |  | 0 of 4 | A field or key pad shakes when the answer is wrong |
 | Risky download warning `risky-download-warning` | component | 18 | mapped |  | 0 of 3 | Holds a file that may do harm: delete it, scan it or keep it all the same |
 | Send a test message `test-notification` | component | 18 | mapped |  | 0 of 3 | Checks that alerts really arrive |
@@ -190,6 +193,7 @@ Generated from `map/feedback.json` and the files. Mapped: we know it exists. Bui
 | How to leave full screen `full-screen-exit-notice` | element | 15 | mapped |  | 0 of 3 | A short note on how to get out when a page fills the screen |
 | Collection progress `set-completion` | component | 15 | mapped |  | 0 of 2 | Shows what is missing from a set |
 | Do not eat this warning `life-safety-warning` | component | 14 | mapped |  | 0 of 2 | Says never to trust the app on a matter of life |
+| Protection switched off alert `protection-off-alert` | component | 13 | mapped |  | 0 of 1 | Tells a parent that the safety app on a child's device was removed or disabled, with steps to repair it |
 | Pet or garden that grows with you `habit-pet` | component | 12 | mapped |  | 0 of 3 | A creature or plant thrives when you keep going |
 | Storage permission request `persistent-storage-request` | component | 12 | mapped |  | 0 of 0 | Ask the browser to keep data for good |
 | AI glow `ai-sparkle` (for show) | element | 9 | mapped |  | 0 of 2 | Glitter or a moving border shows that AI is at work |

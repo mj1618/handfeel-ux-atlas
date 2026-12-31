@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App page that starts with permissions</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+ul, ol { list-style: none; }
+.top { display: flex; align-items: center; gap: var(--sp-6); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+.top__brand { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; }
+.top__brand .ui-icon { color: var(--accent); }
+.top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: var(--sp-8); }
+.big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; }
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .top { padding: 0 var(--sp-4); gap: var(--sp-3); } .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+
+.appicon { display: inline-grid; place-items: center; flex: none; width: var(--s, 88px); height: var(--s, 88px); border-radius: 23%; background: var(--primary); color: var(--on-primary); }
+.appicon svg { width: 56%; height: 56%; }
+
+.wrap { max-width: 1040px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-12); align-items: start; }
+.side { position: sticky; top: var(--sp-8); display: grid; gap: var(--sp-4); }
+.grp { margin-top: var(--sp-8); } .grp h2 { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-16); font-weight: var(--fw-strong); margin-bottom: var(--sp-2); }
+.r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.r b { font-weight: var(--fw-medium); } .r small { display: block; font-size: var(--fs-13); color: var(--text-muted); }
+.r--new { margin: 0 calc(var(--sp-4) * -1); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--warn); border-radius: var(--r-md); background: color-mix(in oklab, var(--warn) 8%, var(--surface)); }
+.ex { grid-column: 1 / -1; margin-top: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); display: grid; gap: 4px; } .ex[hidden] { display: none; }
+.nots { display: grid; gap: var(--sp-2); padding-top: var(--sp-3); border-top: 1px solid var(--line); } .nots li { display: flex; gap: var(--sp-3); align-items: center; } .nots .ui-icon { color: var(--text-muted); }
+.who { display: flex; align-items: center; gap: var(--sp-4); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 0; } .side { position: sticky; top: auto; bottom: 0; margin: var(--sp-6) calc(var(--sp-4) * -1) calc(var(--sp-8) * -1); padding: var(--sp-3) var(--sp-4) var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); gap: var(--sp-2); } }
+@media (min-width: 641px) and (max-width: 860px) { .side { margin-inline: calc(var(--sp-8) * -1); } }
+@media (max-width: 640px) { .r--new { margin-inline: -8px; padding-inline: 8px; } .who .appicon { --s: 52px !important; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="top__brand" href="#shop"><i data-ui-icon="store"></i>Harrow</a><a class="ui-btn ui-btn--ghost" href="#apps"><i data-ui-icon="chevron-left sm"></i>All apps</a></header>
+
+<main class="wrap"><div class="cols"><div>
+    <div class="who"><span class="appicon" style="--s:64px" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.500 10 4l7 3.500v6L10 17l-7-3.500zM3 7.500l7 3.500 7-3.500M10 11v6"/><circle cx="16" cy="4.500" r="2.200" fill="currentColor"/></svg></span><div><h1 class="big">Stock Alerts</h1><p class="ui-muted">Tells you before a product runs out. Made by Pellrowe.</p></div></div>
+    <div id="lists"></div></div>
+  <aside class="side" id="side" data-ui-foot></aside></div></main>
+<script>
+const $ = (id) => document.getElementById(id);
+
+const SEE = [['stock', 'Products and stock', 'To know what is running low', ['Linen apron, navy: 4 left', 'Coffee beans, 1 kg: 6 left', 'and 82 more products']], ['sales', 'What sold, without names', 'To work out how many days are left', ['28 Dec: 3 linen aprons', '27 Dec: 5 linen aprons']], ['mail', 'Suppliers and their email', 'To fill in who an order goes to', ['Northside Supplies, orders@northside.example', 'and 6 more suppliers'], 1]];
+const DO = [['draft', 'Write draft orders', 'You check and send each one yourself', ['Order for Northside Supplies: 24 linen aprons, $312.00'], 1]];
+const FRESH = ['names', 'Customers’ names and email', 'To tell people when a product is back in stock', ['Margaux Oyelaran, margaux@oyelaran.example', 'and 1,283 more customers'], 1, 1];
+const NOT = ['See payments or bank details', 'Change prices or products', 'Email your customers', 'Pass anything on to others'];
+const on = new Set(['stock', 'sales', 'mail', 'draft']);
+let st = ui.state === 'installed' ? 'has' : ui.state === 'asks-for-more' ? 'more' : ui.state === 'needs-admin' ? 'admin' : 'new';
+const row = ([k, t, w, ex, opt, fresh]) => `<li class="r ${fresh ? 'r--new' : ''}"><span><b>${t}</b><small>${w}. <button class="ui-link" data-ex="${k}" aria-expanded="false" aria-controls="ex-${k}" style="font:inherit;border:0;background:none;padding:3px 0;cursor:pointer">Show example</button></small></span>${opt ? `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-k="${k}" aria-label="${t}" ${on.has(k) ? 'checked' : ''}></label>` : '<span class="ui-small ui-muted">Needed</span>'}<div class="ex" id="ex-${k}" hidden>${ex.map((x) => `<span>${x}</span>`).join('')}</div></li>`;
+function lists() {
+  const g = (icon, t, l) => `<section class="grp"><h2>${ui.icon(icon)}${t}</h2><ul>${l.map(row).join('')}</ul></section>`;
+  const not = NOT.filter((n) => !(st === 'more' && /Email your/.test(n)));
+  $('lists').innerHTML = (st === 'more' ? g('alert', 'New in version 5', [FRESH]) : '') + g('eye', st === 'has' || st === 'more' ? 'It can see' : 'It would see', SEE) + g('edit', st === 'has' || st === 'more' ? 'It can change' : 'It would change', DO) + `<section class="grp"><h2>${ui.icon('shield')}It can never</h2><ul class="nots">${not.map((n) => `<li>${ui.icon('x', 'sm')}${n}</li>`).join('')}</ul></section>`;
+}
+const S = {
+  new: () => '<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="install">Install with this access</button><p class="ui-small ui-muted">Change it or remove the app at any time. Your data is deleted 30 days after.</p>',
+  admin: () => '<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="askadmin">Ask Malik to install it</button><p class="ui-small ui-muted">Only the shop owner can add apps. He sees this list with your request.</p>',
+  asked: () => '<button class="ui-btn ui-btn--done ui-btn--lg ui-btn--block" aria-disabled="true">' + ui.icon('check') + 'Malik has been asked</button><p class="ui-small ui-muted">Sent just now. We email you when he answers.</p>',
+  has: () => '<a class="ui-btn ui-btn--lg ui-btn--block" href="#open">Open Stock Alerts</a><button class="ui-btn ui-btn--danger-quiet ui-btn--block" data-do="remove">Remove app</button><p class="ui-small ui-muted">Last looked at your products today, 9:02 am.</p>',
+  more: () => `<button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-do="update">${on.has('names') ? 'Update and allow' : 'Update without it'}</button><button class="ui-btn ui-btn--block" data-do="stay">Stay on version 4.2</button><p class="ui-small ui-muted">${on.has('names') ? 'It will see 1,284 customers.' : 'Back in stock emails stay off.'}</p>`
+};
+const side = () => { $('side').innerHTML = S[st](); };
+function to(s, words) { st = s; lists(); side(); if (words) ui.toast(words, { kind: 'good' }); ($('side').querySelector('button, a')).focus(); }
+$('lists').addEventListener('click', (e) => { const b = e.target.closest('[data-ex]'); if (!b) return; const x = $('ex-' + b.dataset.ex); x.hidden = !x.hidden; b.setAttribute('aria-expanded', String(!x.hidden)); b.textContent = x.hidden ? 'Show example' : 'Hide example'; });
+$('lists').addEventListener('change', (e) => { const k = e.target.dataset.k; on[e.target.checked ? 'add' : 'delete'](k); if (st === 'has') ui.toast(e.target.checked ? 'Allowed again' : 'Switched off at once'); if (st === 'more') side(); });
+$('side').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-do]'); if (!b || b.getAttribute('aria-busy') === 'true') return; const d = b.dataset.do;
+  if (d === 'stay') return to('has', 'Staying on version 4.2');
+  if (d === 'remove') { to('new'); return ui.toast('Stock Alerts is removed', { action: 'Undo', ms: 10000, onAction: () => to('has') }); }
+  b.setAttribute('aria-busy', 'true');
+  setTimeout(() => (d === 'askadmin' ? to('asked') : to('has', d === 'update' ? 'Stock Alerts is now version 5' : 'Stock Alerts is installed')), 1100);
+});
+lists(); side();
+</script>
+</body>
+</html>

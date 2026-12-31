@@ -83,6 +83,7 @@ The map, 280 px high, comes right after the title, and the travel times below it
 - [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md): Show where things are, and let someone choose, plan or compare by place.
 - [Results on a map](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/results-on-a-map.md) in Search results pages: List at the left, pins at the right; move the map and the list follows.
 - [Must-have checklist listing](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/must-have-checklist-listing.md): Starts with your own list: what fits, what does not, and what is not stated.
+- Alternative to [Local area expert](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/local-area-expert.md) in Estate agent websites: A map of the areas with typical prices. Each has a page: what it is like, homes, sales, the agent.
 
 ## Tested by agents, not by people
 

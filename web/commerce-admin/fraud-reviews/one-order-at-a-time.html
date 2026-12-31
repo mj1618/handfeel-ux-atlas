@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One order at a time with reasons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+.wrap { max-width: 760px; margin: 0 auto; min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding: 0 var(--sp-6); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); padding: var(--sp-4) 0; }
+.case { align-content: start; display: grid; gap: var(--sp-6); padding: var(--sp-5) 0 var(--sp-8); }
+.case h1 { margin: 0; font-size: 28px; line-height: 36px; }
+.why { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); } .why li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--sp-3); font-size: var(--fs-16); line-height: var(--lh-16); } .why svg { margin-top: 1px; } .why .b svg { color: var(--bad); } .why .g svg { color: var(--good); }
+.cmp { width: 100%; border-collapse: collapse; } .cmp th { text-align: left; font-weight: var(--fw-regular); color: var(--text-muted); padding: var(--sp-2) var(--sp-3) var(--sp-2) 0; } .cmp td { padding: var(--sp-3) var(--sp-3) var(--sp-3) 0; vertical-align: top; overflow-wrap: anywhere; } .cmp tr + tr, .cmp tbody tr { border-top: 1px solid var(--line); } .cmp td:last-child { white-space: nowrap; padding-right: 0; }
+.no { color: var(--bad); font-weight: var(--fw-medium); } .yes { color: var(--text-muted); }
+.foot { position: sticky; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); padding: var(--sp-4) 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); }
+.foot .ui-btn { justify-content: center; }
+@media (max-width: 640px) { .wrap { padding: 0 var(--sp-4); } .case h1 { font-size: var(--fs-24); line-height: var(--lh-24); } .case { gap: var(--sp-5); padding-top: var(--sp-2); } .foot { grid-template-columns: 1fr 1fr; gap: var(--sp-2); } .foot [data-d=ask] { grid-column: 1 / -1; grid-row: 2; } .foot .ui-kbd { display: none; } .cmp th:first-child, .cmp td:first-child { width: 76px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="top"><span class="ui-muted ui-num" id="pos"></span><button class="ui-btn ui-btn--ghost" id="back" data-ui-key="z"><i data-ui-icon="undo sm"></i>Back to the last one</button></div><div class="case" id="case"></div><div class="foot" id="foot" data-ui-foot><button class="ui-btn ui-btn--xl" data-d="no" data-ui-key="c">Cancel order <kbd class="ui-kbd">C</kbd></button><button class="ui-btn ui-btn--xl" data-d="ask" data-ui-key="a">Ask customer <kbd class="ui-kbd">A</kbd></button><button class="ui-btn ui-btn--xl" data-d="ok" data-ui-key="s">Send order <kbd class="ui-kbd">S</kbd></button></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="q"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="qt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg" rows="6" autofocus></textarea><p class="ui-help">Do not say why the order was stopped. It teaches the wrong people.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" data-ui-close="send">Send question</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, m = ui.money;
+const O = [
+  { no: 6311, n: 'Dominic Farrugia', a: 2150, g: '6 identical desk lamps', by: 'today by 3 pm', w: [['b', 'Same device as 3 orders that were charged back'], ['b', 'Email address made today'], ['b', 'Six of the same lamp, express delivery']], c: [['Name', 'D Farrugia', 'Dominic Farrugia', 1], ['Address', 'Not known to the bank', '4 Dock Lane, Footscray 3011', 2], ['Country', 'Australia', 'Australia', 1]] },
+  { no: 6307, n: 'Hannah Weiss', a: 318.4, g: '4 dinner plates, 1 jug', by: 'tomorrow by 11 am', w: [['b', 'Ordered from Portugal with an Australian card'], ['g', '6 orders since 2023, none disputed'], ['g', 'Same device as her last four orders']], c: [['Name', 'H Weiss', 'Hannah Weiss', 1], ['Address', '7/22 Lygon Street, 3057', '7/22 Lygon Street, 3057', 1], ['Country', 'Australia', 'Portugal', 0]] },
+  { no: 6302, n: 'Tobias Lindqvist', a: 1284, g: '2 floor lamps, 1 desk lamp', by: 'tomorrow by 11 am', w: [['b', '4 cards tried in 6 minutes'], ['b', 'Security code wrong twice'], ['b', 'Delivery to a parcel locker, 70 km from the card address']], c: [['Name', 'M Hargreaves', 'Tobias Lindqvist', 0], ['Address', 'Carlton 3053', 'Parcel locker 114, Geelong 3220', 0], ['Country', 'Australia', 'Australia', 1]] },
+  { no: 6290, n: 'Georgina Pratt', a: 1020, g: '1 dining table, oak', by: 'on Wednesday by 11 am', w: [['b', 'First order, and over $1,000'], ['g', 'Her bank confirmed her with a code'], ['g', 'Card and delivery address match']], c: [['Name', 'G M Pratt', 'Georgina Pratt', 1], ['Address', '18 Rathmines Street, 3078', '18 Rathmines Street, 3078', 1], ['Country', 'Australia', 'Australia', 1]] }];
+let i = S === 'real-customer' ? 1 : 0, log = S === 'real-customer' ? ['no'] : S === 'all-checked' ? ['no', 'ok', 'no', 'ok'] : [];
+if (S === 'all-checked') i = 4;
+function draw(focus) {
+  const o = O[i]; $('back').hidden = !i; $('foot').hidden = !o; $('pos').textContent = o ? `${i + 1} of ${O.length}` : '';
+  if (!o) { const n = k => log.filter(x => x === k).length, amt = O.reduce((s, x, j) => s + (log[j] === 'no' ? x.a : 0), 0); $('case').innerHTML = `<div class="ui-empty">${ui.art('done')}<h1 tabindex="-1" style="outline:none">All ${O.length} orders are checked</h1><p>${n('ok')} go to packing, ${n('no')} cancelled${n('ask') ? `, ${n('ask')} waiting for an answer` : ''}. ${amt ? `You kept ${m(amt)} of goods from leaving.` : ''}</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="home">Back to orders</button></div></div>`; $('home').onclick = () => ui.toast('This goes back to all orders'); }
+  else $('case').innerHTML = `<div class="ui-stack ui-stack--sm"><h1 tabindex="-1" style="outline:none">Is this really ${o.n}?</h1><p class="ui-muted"><b class="ui-num" style="color:var(--text)">${m(o.a)}</b> for ${o.g}. Has to leave ${o.by}.</p></div>
+    <ul class="why">${o.w.map(([k, t]) => `<li class="${k}">${ui.icon(k === 'b' ? 'alert' : 'check')}<span>${t}</span></li>`).join('')}</ul>
+    <table class="cmp"><thead><tr><th></th><th scope="col">On the card</th><th scope="col">On the order</th><th><span class="ui-sr">Match</span></th></tr></thead><tbody>${o.c.map(([k, a, b, y]) => `<tr><td class="ui-muted">${k}</td><td>${a}</td><td>${b}</td><td class="${y === 1 ? 'yes' : 'no'}">${['Differs', 'Same', 'Unknown'][y]}</td></tr>`).join('')}</tbody></table>`;
+  if (focus) { scrollTo(0, 0); document.querySelector('.case h1').focus(); }
+}
+const SAY = { ok: 'goes to packing', no: 'cancelled, not charged', ask: 'waits for an answer' };
+function dec(k) { const o = O[i]; log[i] = k; i++; draw(true); ui.settle($('foot')); ui.toast(`${o.n}: ${SAY[k]}`, { replace: true, ms: 4000 }); }
+document.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { if (!O[i]) return; if (b.dataset.d !== 'ask') return dec(b.dataset.d); const o = O[i]; $('qt').textContent = `Ask ${o.n}`; $('msg').value = `Hello ${o.n.split(' ')[0]},\n\nthank you for your order #${o.no}. Before we pack it, please reply with the suburb it should go to and what you ordered.\n\nImogen, Harrow Street`; ui.open('q', b); });
+$('q').addEventListener('close', () => { if ($('q').returnValue === 'send') dec('ask'); $('q').returnValue = ''; });
+$('back').onclick = () => { if (!i) return; i--; log.length = i; draw(true); ui.settle($('foot')); };
+draw(); if (S === 'ask-customer') setTimeout(() => document.querySelector('[data-d=ask]').click(), 60);
+</script>
+</body>
+</html>

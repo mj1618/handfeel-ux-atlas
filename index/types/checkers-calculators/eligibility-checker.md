@@ -91,6 +91,8 @@ The best fit. Rows are at least 52 px high and Continue stays at the bottom at f
 - [Matching questionnaire directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/matching-questionnaire-directory.md) in Directory pages: Four short questions, then three entries, each with the reasons why it fits.
 - [Service start page](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages/service-start-page.md) in Landing pages: Plain text says what it does, time, cost and what you need, then one Start button.
 - Alternative to [Start from your situation](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages/start-from-your-situation.md) in Services sections and pages: Press a sentence such as “I am hiring my first person” and see only what you need, in order.
+- Alternative to [How to apply: ways side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/ways-to-apply-side-by-side.md) in Course and school websites: Online, by phone or in person next to each other, each with the time it takes.
+- Alternative to [Can I apply, then a checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/application-checklist.md) in Course and school websites: Three questions say if you may apply. Then you get a list of only your own papers.
 
 ## Tested by agents, not by people
 

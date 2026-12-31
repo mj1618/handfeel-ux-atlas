@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud review queue</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+.open { all: unset; cursor: pointer; display: block; min-width: 0; } .open:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--r-sm); } .open:hover .n { text-decoration: underline; text-underline-offset: 3px; }
+td .ui-two small { white-space: normal; } .why { max-width: 340px; }
+.sig { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-3); } .sig li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--sp-2); } .sig .b svg { color: var(--bad); } .sig .g svg { color: var(--good); }
+@media (max-width: 480px) { #df { display: grid; grid-template-columns: 1fr 1fr; } #df .is-start { grid-column: 1 / -1; grid-row: 2; margin: 0; justify-content: center; } #df .ui-btn { min-width: 0; } }
+.big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1" style="outline:none"></h1></div><p class="ui-pagehead__lead" id="ld">Nothing is packed or charged until you decide.</p></header>
+  <div class="ui-tabs" role="tablist" aria-label="Orders"><button class="ui-tab" role="tab" data-value="todo" aria-controls="pane">To check <span class="ui-tab__n" id="n0"></span></button><button class="ui-tab" role="tab" data-value="wait" aria-controls="pane">Waiting for customer <span class="ui-tab__n" id="n1"></span></button><button class="ui-tab" role="tab" data-value="done" aria-controls="pane">Decided <span class="ui-tab__n" id="n2"></span></button></div>
+  <div id="pane"><div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" id="ba">Approve and send</button><button class="ui-btn ui-btn--sm" id="bc">Cancel orders</button></div><div id="tab"></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="d" aria-labelledby="dt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg" id="db"></div><div class="ui-dialog__foot" id="df"></div></dialog>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, m = ui.money;
+const O = [
+  [6298, 'Renee Abara-Whitlock', 642.5, 'med', 'Going to another address than the card’s', 'Today, 3 pm', 'ok', ['Delivery to Brunswick, card address in Coburg', 'Express delivery, asked for today'], ['Third order since March, none disputed', 'Bank confirmed her with a code']],
+  [6311, 'Dominic Farrugia', 2150, 'high', 'Same device as 3 orders that were charged back', 'Today, 3 pm', 'no', ['The device was used for orders 5874, 5902 and 5917. All three were charged back', 'Email address made today', 'Six identical lamps'], []],
+  [6302, 'Tobias Lindqvist', 1284, 'high', '4 cards tried in 6 minutes', 'Tomorrow, 11 am', 'no', ['Three cards were refused before this one', 'The security code was wrong twice', 'Delivery to a parcel locker in Geelong'], ['Phone number answers']],
+  [6307, 'Hannah Weiss', 318.4, 'med', 'Ordered from abroad', 'Tomorrow, 11 am', 'ok', ['Ordered in Portugal, card from Australia'], ['Customer since 2023, 6 orders', 'Same device as always', 'Delivery to her usual address']],
+  [6290, 'Georgina Pratt', 1020, 'med', 'First order, over $1,000', 'Wed 30 Dec, 11 am', '', ['First order from this customer', 'Above your limit of $1,000'], ['Card and delivery address match', 'Bank confirmed her with a code']],
+  [6295, 'Oluwaseun Adeyemi-Castellanos', 89.9, 'med', 'Security code wrong once', 'Wed 30 Dec, 11 am', 'ok', ['First security code was wrong, second was right'], ['Card and delivery address match']]
+].map(([no, n, a, r, w, by, tip, bad, good]) => ({ no, n, a, r, w, by, tip, bad, good, st: 'todo' }));
+const old = (no, n, a, st, res) => ({ no, n, a, r: 'med', w: '', by: '', bad: ['Checked earlier'], good: [], st, res });
+O.push({ ...O[3], no: 6281, n: 'Laurent Okonkwo', a: 455, w: 'Going to a hotel', bad: ['Delivery to a hotel in Carlton'], good: [], st: 'wait', res: 'Asked yesterday, 4:20 pm' }, old(6277, 'Mei-Lin Sorensen', 730, 'done', 'Sent'), old(6270, 'Carl Dupree', 1990, 'done', 'Cancelled'), old(6266, 'Aisha Tennant', 212, 'done', 'Sent'));
+if (S === 'nothing-to-check') O.forEach(o => { if (o.st === 'todo') { o.st = 'done'; o.res = o.tip === 'no' ? 'Cancelled' : 'Sent'; } });
+if (S === 'somebody-is-on-it') O[1].who = 'Malik Osei';
+let tab = 'todo', cur = null; const of = t => O.filter(o => o.st === t), R = { high: '<span class="ui-badge ui-badge--bad">High risk</span>', med: '<span class="ui-badge ui-badge--warn">Medium</span>' };
+function draw() {
+  const t = of('todo'), sum = t.reduce((s, o) => s + o.a, 0); $('h').textContent = t.length ? `${t.length} ${t.length === 1 ? 'order' : 'orders'} to check, ${m(sum)}` : 'No orders to check';
+  $('ld').hidden = !t.length; ['todo', 'wait', 'done'].forEach((x, i) => $('n' + i).textContent = of(x).length); $('bulk').hidden = true; const r = of(tab);
+  $('tab').innerHTML = !r.length ? `<div class="ui-empty">${tab === 'todo' ? ui.art('done') : ''}<h3>${tab === 'todo' ? 'Everything is checked' : 'Nobody has to answer'}</h3><p>${tab === 'todo' ? 'Risky orders stop here before they are packed.' : 'Orders wait here after you ask the customer.'}</p></div>`
+    : `<div class="ui-tablewrap"><table class="ui-table ui-table--roomy ui-table--reflow" ${tab === 'todo' ? 'data-ui-select="bulk"' : ''}><thead><tr>${tab === 'todo' ? '<th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th>' : ''}<th>Order</th><th>${tab === 'todo' ? 'Why it was stopped' : 'Status'}</th><th>${tab === 'todo' ? 'Risk' : ''}</th><th>${tab === 'todo' ? 'Has to leave by' : ''}</th><th class="is-num">Total</th></tr></thead><tbody>${r.map(o => `<tr data-no="${o.no}">${tab === 'todo' ? `<td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select order ${o.no}"></td>` : ''}<td data-m="title"><button class="open" data-o="${o.no}"><span class="ui-two"><span class="n ui-strong">${o.n}</span><small>#${o.no}</small></span></button></td><td class="why" data-m="meta">${o.res || o.w}${o.who ? `<br><span class="ui-small ui-muted">${o.who} is looking at it</span>` : ''}</td><td data-m="status">${o.st === 'todo' ? R[o.r] : ''}</td><td class="ui-num" data-m="status-end">${o.st === 'todo' ? o.by : ''}</td><td class="is-num" data-m="end">${m(o.a)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function set(os, st, res) { const was = os.map(o => [o, o.st, o.res]); os.forEach(o => { o.st = st; o.res = res; }); draw(); ui.settle($('tab')); const one = os.length === 1 ? `#${os[0].no} ${os[0].n}` : os.length + ' orders';
+  ui.toast(st === 'wait' ? `${one}: question sent` : res === 'Sent' ? `${one} approved. It goes to packing` : `${one} cancelled. ${m(os.reduce((s, o) => s + o.a, 0))} is not charged`, { action: 'Undo', ms: 10000, onAction() { was.forEach(([o, a, b]) => { o.st = a; o.res = b; }); draw(); } }); }
+function open(no, by) { cur = O.find(o => o.no === +no); const o = cur, li = (x, k) => `<li class="${k}">${ui.icon(k === 'b' ? 'alert' : 'check')}<span>${x}</span></li>`;
+  $('dt').textContent = `Order #${o.no}`; $('db').innerHTML = `<div class="ui-stack ui-stack--sm"><p class="big">${o.n}, <span class="ui-num">${m(o.a)}</span></p><p class="ui-muted">${o.st === 'todo' ? 'Has to leave by ' + o.by.replace('Today', 'today').replace('Tomorrow', 'tomorrow') : o.res}</p></div>${o.who ? `<div class="ui-alert">${ui.icon('user')}<div class="ui-alert__body"><p>${o.who} opened this 2 minutes ago. Check with him before you decide.</p></div></div>` : ''}<section class="ui-stack"><h3 class="ui-heading">Speaks against it</h3><ul class="sig">${o.bad.map(x => li(x, 'b')).join('')}</ul></section>${o.good.length ? `<section class="ui-stack"><h3 class="ui-heading">Speaks for it</h3><ul class="sig">${o.good.map(x => li(x, 'g')).join('')}</ul></section>` : ''}`;
+  $('df').innerHTML = o.st === 'done' ? '<button class="ui-btn" data-ui-close>Close</button>' : `${o.st === 'todo' ? '<button class="ui-btn ui-btn--ghost is-start" data-do="ask">Ask customer</button>' : ''}<button class="ui-btn" data-do="no">Cancel order</button><button class="ui-btn" data-do="ok">Approve and send</button>`; ui.open('d', by); }
+document.addEventListener('ui:change', e => { if (e.target.closest('.ui-tabs')) { tab = e.detail.value; draw(); } });
+const ticked = () => [...document.querySelectorAll('#tab tbody input:checked')].map(i => O.find(o => o.no === +i.closest('tr').dataset.no));
+document.addEventListener('click', e => { const t = e.target.closest('button'), tr = e.target.closest('tr[data-no]'); if (t && t.dataset.o) return open(t.dataset.o, t);
+  if (tr && !e.target.closest('.is-check')) return open(tr.dataset.no, tr.querySelector('.open')); if (!t) return;
+  if (t.dataset.do) { const o = cur; ui.close('d'); const k = t.dataset.do; k === 'ask' ? set([o], 'wait', 'Asked today, just now') : set([o], 'done', k === 'ok' ? 'Sent' : 'Cancelled'); $('h').focus(); }
+  if (t.id === 'ba' || t.id === 'bc') { const os = ticked(); set(os, 'done', t.id === 'ba' ? 'Sent' : 'Cancelled'); $('h').focus(); } });
+draw();
+if (S === 'order-open') setTimeout(() => open(6311, document.querySelector('[data-o="6311"]')), 60); if (S === 'somebody-is-on-it') setTimeout(() => open(6311, document.querySelector('[data-o="6311"]')), 60);
+</script>
+</body>
+</html>

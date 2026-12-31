@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routing form before booking</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 40px 32px; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin: 0 0 24px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: start; }
+.q { display: grid; gap: 28px; }
+.q fieldset { margin: 0; }
+.meet { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; min-height: 340px; }
+.meet h2 { font-size: var(--fs-16); line-height: var(--lh-16); margin: 0 0 16px; }
+.meet ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.who { display: flex; align-items: center; gap: 16px; } .who h2 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 0; } .who p { margin: 2px 0 0; color: var(--text-muted); }
+.because { margin: 16px 0 20px; padding: 0 0 20px; border-bottom: 1px solid var(--line); color: var(--text-muted); font-size: var(--fs-13); }
+.day { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; } .day h3 { font-size: var(--fs-14); font-weight: var(--fw-medium); margin: 0; width: 88px; } .day .ui-btn { min-width: 92px; }
+@media (max-width: 760px) { .wrap { padding: 24px 16px 48px; } .two { grid-template-columns: minmax(0, 1fr); gap: 28px; } .meet { padding: 20px 16px; min-height: 0; } .day h3 { width: 100%; } .day .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Book a call with the right accountant</h1>
+  <div class="two">
+    <form class="q" id="q">
+      <fieldset class="ui-choices"><legend>What is it about?</legend>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="topic" value="tax"><span>Tax return</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="topic" value="pay"><span>Paying staff</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="topic" value="start"><span>Starting a business</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="topic" value="copy"><span>A copy of an invoice</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="topic" value="other"><span>Something else</span></label></fieldset>
+      <fieldset class="ui-choices" id="size"><legend>How many people work there?</legend>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="size" value="s"><span>Just me</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="size" value="m"><span>2 to 19</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="size" value="l"><span>20 or more</span></label></fieldset>
+    </form>
+    <section class="meet" id="meet" aria-live="polite" aria-label="Who you meet"></section>
+  </div>
+</main>
+<script>
+const PEOPLE = {
+  imogen: { name: 'Imogen Kerr', mail: 'imogen@harrowstreet.example', in: 'IK', c: 1 },
+  malik: { name: 'Malik Osei', mail: 'malik@harrowstreet.example', in: 'MO', c: 2 },
+  priya: { name: 'Priya Raghunathan', mail: 'priya@harrowstreet.example', in: 'PR', c: 5 },
+  dana: { name: 'Dana Whitlock', mail: 'dana@harrowstreet.example', in: 'DW', c: 3 },
+};
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (iso, long) => { const d = ui.date.fromIso(iso), n = DAYS[d.getDay()], m = MONTHS[d.getMonth()]; return long ? `${n} ${d.getDate()} ${m}` : `${n.slice(0, 3)} ${d.getDate()} ${m.slice(0, 3)}`; };
+const clock = m => { const h = Math.floor(m / 60), x = m % 60; return `${h % 12 || 12}:${String(x).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${p.c}" aria-hidden="true">${p.in}</span>`;
+const $ = id => document.getElementById(id);
+const ROLE = { priya: 'Payroll', malik: 'Tax', dana: 'New businesses', imogen: 'Larger businesses' };
+const FREE = { priya: [[5, 600, 690, 840], [6, 540, 660]], malik: [[5, 540, 930], [6, 780], [7, 600, 720]], dana: [[6, 570, 840], [7, 690]], imogen: [[7, 600, 840, 930]] };
+const TOPIC = { tax: ['malik', 'tax returns'], pay: ['priya', 'paying staff'], start: ['dana', 'starting a business'] }, SIZE = { s: 'work on your own', m: 'have 2 to 19 people', l: 'have 20 people or more' };
+let topic, size;
+function route() {
+  if (topic === 'copy') return { page: 1 };
+  if (!topic || !size) return null;
+  if (size === 'l') return { who: 'imogen', why: `Because you ${SIZE.l}. Imogen looks after larger businesses.` };
+  if (topic === 'other') return { who: 'dana', why: 'No special subject, so you get whoever is free first.' };
+  return { who: TOPIC[topic][0], why: `Because you ask about ${TOPIC[topic][1]} and ${SIZE[size]}.` };
+}
+function draw() {
+  const r = route(); $('size').hidden = topic === 'copy';
+  $('meet').innerHTML = !r ? `<h2>${topic || size ? 'One more answer' : 'Your answers choose the person'}</h2><ul>${Object.entries(ROLE).map(([k, v]) => `<li class="ui-person">${face(PEOPLE[k])}<span class="ui-two"><span>${v}</span><small>${PEOPLE[k].name}</small></span></li>`).join('')}</ul>`
+    : r.page ? `<div class="ui-empty"><i data-ui-icon="receipt"></i><h3>No call needed</h3><p>All your invoices are in your account, ready to download.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="inv">Go to my invoices</button><button class="ui-btn" id="still">Talk to somebody</button></div></div>`
+    : `<div class="who">${face(PEOPLE[r.who], 'ui-avatar--xl')}<div><h2>${PEOPLE[r.who].name}</h2><p>${ROLE[r.who]}, 30 minutes by phone</p></div></div><p class="because">${r.why}</p>${FREE[r.who].map(([d, ...ts]) => `<div class="day" role="group" aria-label="${day('2027-01-0' + d, 1)}"><h3>${day('2027-01-0' + d)}</h3>${ts.map(t => `<button class="ui-btn" data-at="${day('2027-01-0' + d, 1)}, ${clock(t)}">${clock(t)}</button>`).join('')}</div>`).join('')}`;
+}
+function set() { for (const [n, v] of [['topic', topic], ['size', size]]) for (const r of document.getElementsByName(n)) r.checked = r.value === v; draw(); }
+$('q').addEventListener('change', () => { const f = new FormData($('q')); const had = !!route(); topic = f.get('topic'); size = f.get('size'); draw(); if (!had && route() && innerWidth <= 760) $('meet').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+$('meet').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'inv') return void ui.toast('Your invoices would open here');
+  if (b.id === 'still') { topic = 'other'; set(); (document.querySelector('[name=size]:checked') || document.querySelector('[name=size]')).focus(); return; }
+  if (b.id === "change") { draw(); return; }
+  const who = PEOPLE[route().who]; $('meet').innerHTML = `<div class="ui-empty">${face(who, 'ui-avatar--xl')}<h3>${who.name} calls you</h3><p>${b.dataset.at}. ${who.name.split(" ")[0]} has your answers, so you need not repeat them.</p><div class="ui-empty__actions"><button class="ui-btn" id="change">Choose another time</button></div></div>`; ui.settle($('meet')); });
+document.addEventListener('ui:state', () => { [topic, size] = { 'person-found': ['pay', 'm'], 'rule-by-size': ['tax', 'l'], 'no-call-needed': ['copy', null], 'nobody-special': ['other', 'm'] }[ui.state] || [null, null]; set(); });
+</script>
+</body>
+</html>

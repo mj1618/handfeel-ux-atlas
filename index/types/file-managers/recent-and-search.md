@@ -83,6 +83,7 @@ Nearly the same. Search and chips stay under the top bar while scrolling, and th
 - watch: The three files opened last, to send one to the phone or to somebody.
 - car: Say "send Noor the shop window poster". It reads the name and the day aloud before it sends.
 - home: Ask for it by voice, and it opens on the nearest screen.
+- Equivalent to [Downloads page by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/downloads-by-day.md) in Digital goods and downloads: Every download on one page under Today, Yesterday and older dates, with a search.
 
 ## Also consider
 

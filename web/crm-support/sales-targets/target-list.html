@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales targets by person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; } .stack > * { min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.team { display: grid; gap: var(--sp-2); }
+.team .big { margin: 0; font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; }
+.track { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.track > span { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: var(--accent); min-width: 4px; }
+.track.far > span { background: var(--bad); }
+.track > i { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); }
+.team .track { height: 20px; border-radius: 10px; margin-top: 26px; } .team .track > span { border-radius: 10px; }
+.flag { position: absolute; bottom: 28px; font-size: var(--fs-13); line-height: 18px; white-space: nowrap; transform: translateX(-50%); font-weight: var(--fw-medium); }
+.flag.end { transform: translateX(-100%); }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.rows > li { border-bottom: 1px solid var(--line); }
+.row { width: 100%; display: grid; grid-template-columns: 248px minmax(0, 1fr) 148px 20px; align-items: center; gap: var(--sp-5); padding: var(--sp-3) var(--sp-2); min-height: 64px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); }
+.row:hover { background: var(--wash-1); }
+.row .ui-two { min-width: 0; } .row b { font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+.row .v { text-align: right; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .row .v.on, .row .v.ahead, .row .v.done { font-weight: var(--fw-regular); }
+.row > .ui-icon { color: var(--text-muted); transition: transform var(--dur-1); } .row[aria-expanded="true"] > .ui-icon { transform: rotate(90deg); }
+.more { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); padding: var(--sp-2) var(--sp-2) var(--sp-5); }
+.more .say { display: grid; gap: var(--sp-3); align-content: start; justify-items: start; }
+.mon { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sp-2); align-items: end; height: 112px; position: relative; margin: 0; padding: 0; list-style: none; }
+.mon li { display: grid; gap: 2px; justify-items: center; font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.mon li > i { width: 100%; max-width: 44px; background: var(--c1); border-radius: 3px 3px 0 0; min-height: 2px; }
+.none { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); padding: var(--sp-3) var(--sp-2); min-height: 64px; } .none .ui-two { flex: 1 1 200px; }
+.set { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: var(--sp-3) var(--sp-4); align-items: center; } .set label { overflow-wrap: anywhere; } .set .sum { font-weight: var(--fw-strong); padding-top: var(--sp-2); } .set output { text-align: right; padding-right: 12px; }
+@media (max-width: 760px) {
+  .row { grid-template-columns: minmax(0, 1fr) auto; gap: 10px var(--sp-3); padding: var(--sp-4) 0; } .row > .ui-icon { display: none; } .row .track { grid-column: 1 / -1; grid-row: 2; }
+  .more { grid-template-columns: minmax(0, 1fr); padding: 0 0 var(--sp-5); } .none { padding: var(--sp-4) 0; } .team .big { font-size: 28px; line-height: 34px; }
+  .set { grid-template-columns: minmax(0, 1fr) minmax(0, 150px); }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">Sales targets</h1><p class="quiet" id="span"></p></div>
+    <div class="ui-row ui-row--wrap"><span class="ui-segment" role="group" aria-label="Period" id="per"><button data-value="month">Month</button><button data-value="quarter">Quarter</button><button data-value="year">Year</button></span><button class="ui-btn" id="edit" data-ui-dialog="ed">Set targets</button></div></header>
+  <div id="main" class="stack"></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ed" data-ui-strict aria-labelledby="ed-t"><button class="ui-sheet__grip" type="button"></button><form id="ef" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ed-t">Targets for the year to 30 June 2027</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><p class="quiet">Months and quarters are an equal share of the year. Leave a field empty for no target.</p><div class="set" id="set"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save targets</button></div></form></dialog>
+<script>
+/* ---- the sales team: the same in both target options ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const cash = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+const near = (n) => cash(Math.round(n / 1000) * 1000);
+/* sold per month, July to December, in thousands */
+const TEAM = [
+  { id: 'gw', name: 'Grace Whitlam', c: 1, year: 420000, sold: [28, 24, 12, 21, 19, 14] },
+  { id: 'hl', name: 'Hannah Lindqvist', c: 2, year: 480000, sold: [35, 29, 38, 22, 31, 16] },
+  { id: 'dp', name: 'Daniel Petrov', c: 3, year: 300000, sold: [20, 24, 31, 27, 22, 25] },
+  { id: 'mo', name: 'Malik Osei', c: 4, year: 540000, sold: [41, 46, 44, 52, 38, 47] },
+  { id: 'an', name: 'Aroha Ngata', c: 5, year: 180000, sold: [0, 0, 0, 14, 21, 26], from: 3 },
+  { id: 'te', name: 'Tomás Echeverría-Villanueva', c: 6, year: 480000, sold: [44, 31, 47, 38, 42, 42] },
+  { id: 'pr', name: 'Priya Raghunathan', c: 2, year: 600000, sold: [48, 62, 51, 66, 58, 67] },
+];
+const PERIODS = {
+  month: { label: 'December', end: '31 December', first: 5, months: 1, gone: 28 / 31, days: 3 },
+  quarter: { label: 'October to December', end: '31 December', first: 3, months: 3, gone: 89 / 92, days: 3 },
+  year: { label: 'July 2026 to June 2027', end: '30 June', first: 0, months: 12, gone: 181 / 365, days: 184 },
+};
+/** What one person has to sell in a period, has sold, and should have sold by today. */
+function standing(p, key) {
+  const t = PERIODS[key], perMonth = p.year / (p.from ? 12 - p.from : 12);
+  const goal = !p.year ? 0 : key === 'year' ? p.year : perMonth * t.months;
+  const sold = p.sold.slice(t.first).reduce((a, b) => a + b, 0) * 1000;
+  const gone = key === 'year' && p.from ? 89 / 273 : t.gone;
+  return { goal, sold, gone, due: goal * gone, gap: sold - goal * gone, left: Math.max(0, goal - sold), share: goal ? sold / goal : 0 };
+}
+/** ahead, on, behind, far: within 5 % of where one should be counts as on pace. */
+const verdict = (s) => !s.goal ? 'none' : s.sold >= s.goal ? 'done' : s.gap > s.due * .05 ? 'ahead' : s.gap >= -s.due * .05 ? 'on' : s.gap >= -s.due * .2 ? 'behind' : 'far';
+
+let people = TEAM.map((p) => ({ ...p })), period = 'year', open = '';
+const words = (s) => ({ none: '', done: s.sold > s.goal ? `${near(s.sold - s.goal)} over` : 'Reached', ahead: `${near(s.gap)} ahead`, on: 'On pace', behind: `${near(-s.gap)} behind`, far: `${near(-s.gap)} behind` })[verdict(s)];
+const tone = (s) => ({ far: 'bad', behind: 'warn', done: 'good' })[verdict(s)] || '';
+const bar = (s, flag = '') => `<span class="track ${verdict(s) === 'far' ? 'far' : ''}" aria-hidden="true"><span style="width:${Math.min(100, s.share * 100)}%"></span><i style="left:${s.gone * 100}%"></i>${flag}</span>`;
+
+function details(p, s) {
+  const t = PERIODS[period], names = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], per = p.year / (p.from ? 12 - p.from : 12), top = Math.max(per / 1000, ...p.sold);
+  const months = p.from ? 6 - p.from : 6, soFar = p.sold.reduce((a, b) => a + b, 0) * 1000 / (months - 3 / 31);
+  const need = period === 'year' ? `${near(s.left / (t.days / 30.4))} a month until ${t.end}. So far: ${near(soFar)} a month.` : `${near(s.left / t.days)} on each of the ${t.days} working days until ${t.end}.`;
+  return `<div class="more"><div class="say">${s.left ? `<p class="p"><b class="ui-strong">${cash(s.left)} still to sell</b><br>${need}</p>` : `<p class="p"><b class="ui-strong">Target reached.</b><br>${cash(s.sold - s.goal)} more than asked for.</p>`}${p.from ? '<p class="quiet">Started in October, so the target and the pace count from then.</p>' : ''}<button class="ui-btn ui-btn--sm" data-target="${p.id}">Change target</button></div>
+    <div><p class="quiet" style="margin-bottom:8px">Sold per month, in thousands. ${cash(per)} a month is the target.</p><ul class="mon">${p.sold.map((v, i) => i < (p.from || 0) ? '' : `<li><span>${v}</span><i style="height:${Math.max(2, v / top * 76)}px"></i><span>${names[i]}</span></li>`).join('')}</ul></div></div>`;
+}
+function draw() {
+  const t = PERIODS[period], set = people.filter((p) => p.year), none = people.filter((p) => !p.year);
+  $('span').textContent = t.label;
+  for (const b of $('per').children) b.setAttribute('aria-pressed', b.dataset.value === period);
+  $('per').hidden = !set.length; $('edit').hidden = !set.length;
+  if (!set.length) { $('main').innerHTML = `<div class="ui-empty">${ui.art('people')}<h2 class="h2">No targets for this year yet</h2><p>Give each person an amount to sell by 30 June. You then see here who is behind.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="ed">Set targets</button></div></div>`; return; }
+  const all = set.map((p) => ({ p, s: standing(p, period) })).sort((a, b) => a.s.gap - b.s.gap);
+  const sum = all.reduce((a, { s }) => ({ goal: a.goal + s.goal, sold: a.sold + s.sold, due: a.due + s.due }), { goal: 0, sold: 0, due: 0 });
+  const team = { ...sum, gone: sum.due / sum.goal, gap: sum.sold - sum.due, share: sum.sold / sum.goal }, at = team.gone * 100;
+  const flag = `<b class="flag ${at > 75 ? 'end' : ''}" style="left:${at}%">Should be here today</b>`;
+  $('main').innerHTML = `<section class="team" aria-label="The whole team"><p class="big ${tone(team)}">${words(team) === 'On pace' ? 'The team is on pace' : `The team is ${words(team)}`}</p><p class="p">${cash(team.sold)} sold of ${cash(team.goal)}</p>${bar(team, flag)}</section>
+    <ul class="rows" aria-label="People, furthest behind first">${all.map(({ p, s }) => `<li><button class="row" aria-expanded="${open === p.id}" data-row="${p.id}"><span class="ui-person"><span class="ui-avatar ui-avatar--${p.c}">${p.name.split(/[\s-]/).slice(0, 2).map((w) => w[0]).join('')}</span><span class="ui-two ui-two--wrap"><b>${esc(p.name)}</b><small>${cash(s.sold)} of ${cash(s.goal)}</small></span></span>${bar(s)}<span class="v ${verdict(s)} ${verdict(s) === 'done' ? '' : tone(s)}">${words(s)}</span>${ui.icon('chevron-right', 'sm')}</button>${open === p.id ? details(p, s) : ''}</li>`).join('')}
+    ${none.map((p) => { const s = standing(p, period); return `<li class="none"><span class="ui-person" style="flex:1 1 220px"><span class="ui-avatar ui-avatar--${p.c}">${p.name.split(/[\s-]/).slice(0, 2).map((w) => w[0]).join('')}</span><span class="ui-two ui-two--wrap"><span>${esc(p.name)}</span><small>${cash(s.sold)} sold, no target yet</small></span></span><button class="ui-btn ui-btn--sm" data-target="${p.id}">Set target</button></li>`; }).join('')}</ul>`;
+}
+const amount = (v) => Number(String(v).replace(/[^\d.]/g, '')) || 0;
+const total = () => { $('sum').textContent = cash([...$('set').querySelectorAll('input')].reduce((a, i) => a + amount(i.value), 0)); };
+$('ed').addEventListener('ui:open', () => {
+  $('set').innerHTML = people.map((p) => `<label for="t-${p.id}">${esc(p.name)}</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="t-${p.id}" inputmode="numeric" value="${p.year ? p.year.toLocaleString('en-AU') : ''}"></div>`).join('') + '<span class="sum">Team</span><output class="sum ui-num" id="sum"></output>';
+  total();
+});
+$('set').addEventListener('input', total);
+$('set').addEventListener('change', (e) => { const n = amount(e.target.value); ui.write(e.target, n ? n.toLocaleString('en-AU') : ''); total(); });
+$('ef').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const before = people;
+  people = people.map((p) => ({ ...p, year: amount($(`t-${p.id}`).value) }));
+  ui.close('ed'); draw();
+  ui.toast('Targets saved', { action: 'Undo', onAction() { people = before; draw(); } });
+});
+$('per').addEventListener('ui:change', (e) => { period = e.detail.value; draw(); });
+$('main').addEventListener('click', (e) => {
+  const row = e.target.closest('[data-row]'), one = e.target.closest('[data-target]');
+  if (row) { const id = row.dataset.row; open = open === id ? '' : id; draw(); document.querySelector(`[data-row="${id}"]`).focus(); }
+  if (one) { ui.open('ed', one); requestAnimationFrame(() => { const i = $(`t-${one.dataset.target}`); i.focus(); i.select(); }); }
+});
+if (ui.state === 'one-open') open = 'gw';
+if (ui.state === 'this-month') period = 'month';
+if (ui.state === 'without-target') people.find((p) => p.id === 'an').year = 0;
+if (ui.state === 'reached') { period = 'quarter'; people.forEach((p) => { p.sold = p.sold.map((v) => Math.round(v * (p.id === 'gw' ? 1.6 : 1.4))); }); }
+if (ui.state === 'no-targets') people.forEach((p) => { p.year = 0; });
+draw();
+</script>
+</body>
+</html>

@@ -76,6 +76,7 @@ The same. The preview stands above the keyboard.
 - kiosk: Two halves of the screen, one per person. See [Talk to a person at a kiosk](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/message-threads-on-kiosk/component.json): A help button in the same place on every screen calls somebody who sees your problem. Speak or write, and stay unseen if you like. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/kiosk/message-threads-on-kiosk/)
 - watch: Incoming messages only, with the original below.
 - spatial: Captions beside the person who speaks.
+- Equivalent to [Translation panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/translation-panel.md) in Translated pages and texts: Your text at the left, the translation at the right; press a word to see its partner or change it.
 
 ## Also consider
 

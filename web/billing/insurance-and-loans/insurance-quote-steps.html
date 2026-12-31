@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car insurance quote in steps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+  h1 { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } h1:focus, h2:focus { outline: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-16); letter-spacing: -.01em; }
+  .wrap { max-width: 1040px; margin-inline: auto; padding: var(--sp-10) var(--sp-8) var(--sp-16); }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; }
+  .price { font-family: var(--font-display); font-size: 48px; line-height: 56px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; } .price small { font-size: var(--fs-16); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-12); } }
+  @media (max-width: 640px) { h1 { font-size: 24px; line-height: 32px; } .price { font-size: 40px; line-height: 48px; } }
+  html:not(.is-price) .wrap { max-width: 624px; } .steps { max-width: 560px; margin-bottom: var(--sp-8); }
+  .ask { max-width: 560px; } .ask form { display: grid; gap: var(--sp-6); margin-top: var(--sp-6); }
+  .plate .ui-input { font-size: 24px; height: 60px; font-weight: var(--fw-strong); letter-spacing: .06em; text-transform: uppercase; } .plate .ui-input::placeholder { font-weight: var(--fw-regular); }
+  .car { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface-2); } .car > :nth-child(2) { flex: 1; min-width: 0; } .car b, .car small { display: block; } .car small { font-size: var(--fs-13); color: var(--text-muted); }
+  .acts { display: flex; gap: var(--sp-3); margin-top: var(--sp-2); } .acts .ui-btn--primary { min-width: 160px; }
+  .result { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-8) var(--sp-16); align-items: start; margin-top: var(--sp-6); } .tune { display: grid; gap: var(--sp-8); }
+  .hold { display: flex; justify-content: space-between; gap: var(--sp-4); margin-bottom: var(--sp-2); font-weight: var(--fw-medium); } .ends { display: flex; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-13); }
+  .end { margin-left: auto; padding-left: var(--sp-3); white-space: nowrap; font-variant-numeric: tabular-nums; } .ui-choice { width: 100%; }
+  .side h2 { font-size: var(--fs-16); } .side dl { margin-top: var(--sp-2); }
+  .buy { display: flex; align-items: center; gap: var(--sp-4); margin-top: var(--sp-4); }
+  @media (max-width: 860px) { .result { grid-template-columns: minmax(0, 1fr); } .steps { margin-bottom: var(--sp-6); }
+    html.is-price { --bar-bottom: 76px; } .is-price .wrap { padding-bottom: 112px; } .buy { position: fixed; inset: auto 0 0; z-index: 4; margin: 0; padding: 12px var(--sp-4); border-top: 1px solid var(--line-press); background: var(--surface); } .buy .ui-btn { flex: 1; } }
+  @media (min-width: 861px) { .buy .p2 { display: none; } }
+  .p2 { font-size: var(--fs-20); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .p2 small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); }
+</style>
+</head>
+<body>
+<header class="top"><b>Kerrigan</b><span class="ui-small ui-muted">Car insurance</span></header>
+<main class="wrap">
+  <ol class="ui-steps steps" id="steps" aria-label="Steps"><li>Your car</li><li>Its use</li><li>The driver</li><li>Your price</li></ol>
+
+  <section class="ask" data-step="0"><h1 tabindex="-1">What is your number plate?</h1><p class="lead">It tells us the make, model and value.</p>
+    <form novalidate>
+      <div class="ui-field plate"><label class="ui-sr" for="plate">Number plate</label><input class="ui-input" id="plate" placeholder="1RK 7TD" autocomplete="off" spellcheck="false" maxlength="9" aria-describedby="plate-e"><p class="ui-error" id="plate-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="car" id="car" hidden><i data-ui-icon="check-circle"></i><p><b id="car-n"></b><small id="car-v"></small></p><button class="ui-btn ui-btn--sm" type="button" id="not-mine">Not my car</button></div>
+      <div class="ui-fields" id="hand" hidden>
+        <div class="ui-field"><label class="ui-label" for="model">Year, make and model</label><input class="ui-input" id="model" placeholder="2018 Brook Tourer" autocomplete="off" aria-describedby="model-e"><p class="ui-error" id="model-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+        <div class="ui-field is-half"><label class="ui-label" for="worth">What it is worth</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="worth" inputmode="numeric" autocomplete="off" aria-describedby="worth-e"></div><p class="ui-error" id="worth-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" id="find">Find my car</button></div>
+      <button class="ui-btn ui-btn--link" type="button" id="no-plate" style="justify-self: start">I do not have the plate</button>
+    </form></section>
+
+  <section class="ask" data-step="1" hidden><h1 tabindex="-1">How do you use the car?</h1>
+    <form novalidate>
+      <div class="ui-field"><span class="ui-label" id="km-l">Kilometres a year</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="km-l" id="km"></div></div>
+      <div class="ui-field"><span class="ui-label" id="park-l">Where it stands at night</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="park-l" id="park"></div></div>
+      <div class="acts"><button class="ui-btn ui-btn--xl" type="button" data-back>Back</button><button class="ui-btn ui-btn--primary ui-btn--xl">Continue</button></div>
+    </form></section>
+
+  <section class="ask" data-step="2" hidden><h1 tabindex="-1">Who drives it?</h1>
+    <form novalidate>
+      <div class="ui-field"><label class="ui-label" for="dob">Your date of birth</label><input class="ui-input" id="dob" inputmode="text" autocomplete="bday" placeholder="14 / 3 / 1991" style="max-width: 200px" aria-describedby="dob-e"><p class="ui-error" id="dob-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field"><span class="ui-label" id="driver-l">Anyone else who drives it often</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="driver-l" id="driver"></div></div>
+      <div class="ui-field"><span class="ui-label" id="claims-l">Claims you made in the last 5 years</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="claims-l" id="claims"></div></div>
+      <div class="acts"><button class="ui-btn ui-btn--xl" type="button" data-back>Back</button><button class="ui-btn ui-btn--primary ui-btn--xl">See my price</button></div>
+    </form></section>
+
+  <section data-step="3" hidden>
+    <h1 tabindex="-1">Your price</h1>
+    <p class="price" aria-live="polite" style="margin-top: 8px"><span id="p"></span> <small>a month</small></p>
+    <p class="lead" id="p-line"></p>
+    <div class="buy"><p class="p2"><span id="p2"></span><small>a month</small></p><button class="ui-btn ui-btn--primary ui-btn--xl" data-ui-dialog="start">Choose a start date</button></div>
+    <div class="result"><div class="tune">
+      <div class="ui-field"><span class="ui-label" id="level-l">Cover</span><div class="ui-choices ui-choices--list" role="radiogroup" aria-labelledby="level-l" id="level"></div></div>
+      <div><label class="hold" for="excess"><span>Excess: the part of a claim you pay</span><span id="excess-o" class="ui-num"></span></label><input class="ui-range" type="range" id="excess" min="400" max="2000" step="100" value="800"><div class="ends" aria-hidden="true"><span>$400, dearer</span><span>$2,000, cheaper</span></div></div>
+      <div class="ui-field"><span class="ui-label" id="extras-l">Extras</span><div class="ui-choices ui-choices--list" role="group" aria-labelledby="extras-l" id="extras"></div></div>
+    </div>
+    <aside class="side"><h2>Your answers</h2><dl class="ui-dl ui-dl--rows" id="answers"></dl><p class="ui-small ui-muted" style="margin: 16px 0 8px">This price holds until <span id="until"></span>.</p><button class="ui-btn" data-ui-dialog="mail"><i data-ui-icon="mail"></i>Email me this quote</button></aside></div>
+  </section>
+
+  <section class="ask" data-step="4" hidden><h1 tabindex="-1">We cannot give you a price online</h1><p class="lead">With three or more claims, a person has to look at it. It takes about 10 minutes on the phone, and your answers are saved.</p>
+    <div class="acts" style="margin-top: 24px"><a class="ui-btn ui-btn--primary ui-btn--xl" href="tel:1800160401">Call 1800 160 401</a><button class="ui-btn ui-btn--xl" type="button" data-to="2">Change my answers</button></div><p class="ui-small ui-muted" style="margin-top: 16px">Quote KM-48213. Open today until 8 pm.</p></section>
+
+  <section class="ask" data-step="5" hidden><h1 tabindex="-1" id="done-h"></h1><p class="lead" id="done-p"></p>
+    <dl class="ui-dl ui-dl--rows" id="done-l" style="margin-top: 24px"></dl><div class="acts" style="margin-top: 24px"><button class="ui-btn" id="undo">Cancel this cover</button></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="start"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title">When should cover start?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Start" id="starts"></div><p class="ui-small ui-muted" style="margin-top: 16px">Paid from the card ending 4471. You can cancel free of charge for 21 days.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Not yet</button><button class="ui-btn ui-btn--primary" id="pay"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sm" id="mail"><form id="mail-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Email me this quote</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="to">Email</label><input class="ui-input" id="to" type="email" autocomplete="email" value="hannah@cole.example" aria-describedby="to-e"><p class="ui-error" id="to-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send</button></div></form></dialog>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const round = (n) => `$${Math.round(n).toLocaleString('en-AU')}`, D = ui.date, day = (n) => D.text(D.addDays(D.today(), n));
+const problem = (input, text) => { const p = document.getElementById(`${input.id}-e`); p.hidden = !text; $('span', p).textContent = text || ''; input.toggleAttribute('aria-invalid', false); if (text) input.setAttribute('aria-invalid', 'true'); return !text; };
+const dollars = (t) => { const n = Number(String(t).replace(/[$,\s]/g, '')); return String(t).trim() && Number.isFinite(n) ? n : NaN; };
+const birth = (t) => { const m = String(t).trim().match(/^(\d{1,2})\D+(\d{1,2})\D+(\d{4})$/); if (!m) return null; const [, d, mo, y] = m.map(Number), x = new Date(y, mo - 1, d); return x.getMonth() === mo - 1 && x.getDate() === d ? x : null; };
+const age = (d) => { const t = D.today(); return t.getFullYear() - d.getFullYear() - (t < new Date(t.getFullYear(), d.getMonth(), d.getDate()) ? 1 : 0); };
+/* The price of car cover for one year. The same sums in every option. */
+const CARS = { '1RK7TD': { name: '2021 Arden Corra 1.8 hatch', value: 21400 }, '1XY4QP': { name: '2014 Brook Tourer wagon', value: 7900 } };
+const plate = (t) => t.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const LEVELS = [
+  { id: 'third', name: 'Third party', base: 312, says: 'Damage you do to other cars and property' },
+  { id: 'fire', name: 'Third party, fire and theft', base: 468, says: 'The same, and your car if it burns or is stolen' },
+  { id: 'full', name: 'Comprehensive', base: 1104, says: 'All of that, and repairs to your own car' }];
+const EXTRAS = [{ id: 'hire', name: 'Hire car after an accident', year: 72 }, { id: 'glass', name: 'Windscreen with no excess', year: 48 }, { id: 'road', name: 'Roadside help', year: 84 }];
+const KM = { low: ['Under 10,000', .92], mid: ['10,000 to 20,000', 1], high: ['Over 20,000', 1.12] };
+const PARK = { garage: ['In a garage', .96], drive: ['On a driveway', 1], street: ['On the street', 1.06] };
+const CLAIMS = { none: ['None', 1], one: ['One', 1.18], two: ['Two', 1.42], more: ['Three or more', 0] };
+const DRIVER = { nobody: ['Only me', 1], older: ['Somebody 25 or over', 1.05], younger: ['Somebody under 25', 1.38] };
+const HOLD = [[400, 1.12], [800, 1], [1200, .91], [1600, .85], [2000, .8]];
+const YOU = { value: 21400, km: 'mid', park: 'drive', claims: 'none', driver: 'nobody', age: 35 };
+function yearly(f, level, excess, extras = []) {
+  const at = HOLD.findIndex(([x]) => x >= excess), [x1, y1] = HOLD[at], [x0, y0] = HOLD[Math.max(0, at - 1)], hold = x1 === x0 ? y1 : y0 + (y1 - y0) * (excess - x0) / (x1 - x0);
+  const worth = level === 'third' ? 1 : .5 + .5 * f.value / 21400;
+  return LEVELS.find((l) => l.id === level).base * hold * worth * KM[f.km][1] * PARK[f.park][1] * CLAIMS[f.claims][1] * DRIVER[f.driver][1] * (f.age < 25 ? 1.38 : 1) + EXTRAS.filter((e) => extras.includes(e.id)).reduce((s, e) => s + e.year, 0);
+}
+const monthly = (...a) => ui.money(Math.round(yearly(...a) / 12 * 100) / 100);
+const f = { ...YOU }, S = { step: 0, car: null, far: 0, level: 'full', excess: 800, extras: [], start: 0 };
+const group = (id, map, on) => { document.getElementById(id).insertAdjacentHTML('beforeend', Object.entries(map).map(([k, [t]]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${id}" value="${k}" ${f[id] === k ? 'checked' : ''}><span>${t}</span></label>`).join('')); document.getElementById(id).addEventListener('change', (e) => { f[id] = e.target.value; }); };
+group('km', KM); group('park', PARK); group('driver', DRIVER); group('claims', CLAIMS);
+$('#level').insertAdjacentHTML('beforeend', [...LEVELS].reverse().map((l) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="level" value="${l.id}" ${l.id === S.level ? 'checked' : ''}><span class="ui-choice__text"><span>${l.name}</span><span class="ui-small ui-muted">${l.says}</span></span><span class="end" data-l="${l.id}"></span></label>`).join(''));
+$('#extras').insertAdjacentHTML('beforeend', EXTRAS.map((e) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${e.id}"><span>${e.name}</span><span class="end">+ ${ui.money(e.year / 12)}</span></label>`).join(''));
+$('#starts').innerHTML = [0, 1, 7].map((n, i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="st" value="${n}" ${i ? '' : 'checked'}><span class="ui-choice__text"><span>${['Today', 'Tomorrow', 'In a week'][i]}</span><span class="ui-small ui-muted">${day(n)}${i ? '' : ', as soon as you have paid'}</span></span></label>`).join('');
+$('#until').textContent = day(30);
+
+function go(step, focus = true) {
+  S.step = step; if (step < 4) S.far = Math.max(S.far, step);
+  $$('[data-step]').forEach((s) => { s.hidden = +s.dataset.step !== step; });
+  document.documentElement.classList.toggle('is-price', step === 3);
+  $('#steps').hidden = step > 3;
+  $$('#steps li').forEach((li, i) => { const t = li.textContent; li.className = i < step ? 'is-done' : ''; i === step ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); li.innerHTML = i !== step && i <= S.far ? `<a href="#step" data-to="${i}">${t}</a>` : t; });
+  if (step === 3) price();
+  const on = $(`[data-step="${step}"]`); if (focus) { ui.settle(on); (step === 0 ? $('#plate') : $('h1', on)).focus(); scrollTo(0, 0); }
+}
+function price() {
+  const m = monthly(f, S.level, S.excess, S.extras);
+  $('#p').textContent = $('#p2').textContent = m; $('#p-line').textContent = `${round(yearly(f, S.level, S.excess, S.extras))} a year, the same either way. ${LEVELS.find((l) => l.id === S.level).name} for your ${S.car.name}.`;
+  $('#excess-o').textContent = round(S.excess); $('#excess').setAttribute('aria-valuetext', round(S.excess));
+  $$('[data-l]').forEach((el) => { el.textContent = monthly(f, el.dataset.l, S.excess, S.extras); });
+  $('#pay').textContent = `Pay ${m} and start`;
+  $('#answers').innerHTML = [['Car', S.car.name, 0], ['Kilometres', KM[f.km][0], 1], ['At night', PARK[f.park][0], 1], ['Your age', f.age, 2], ['Drivers', DRIVER[f.driver][0], 2], ['Claims', CLAIMS[f.claims][0], 2]].map(([k, v, to]) => `<div><dt>${k}</dt><dd>${ui.escape(String(v))}</dd><button class="ui-btn ui-btn--ghost ui-btn--sm" data-to="${to}" aria-label="Change ${k.toLowerCase()}">Change</button></div>`).join('');
+}
+function found(car) { S.car = car; $('#car').hidden = false; $('#car-n').textContent = car.name; $('#car-v').textContent = `Worth about ${round(car.value)}`; $('#hand').hidden = true; $('#find').textContent = 'Continue'; $('#no-plate').hidden = true; f.value = car.value; }
+function byHand(why) { S.car = null; $('#car').hidden = true; $('#hand').hidden = false; $('#find').textContent = 'Continue'; $('#no-plate').hidden = true; problem($('#plate'), why); }
+$('#plate').addEventListener('input', () => { S.car = null; $('#car').hidden = $('#hand').hidden = true; $('#find').textContent = 'Find my car'; $('#no-plate').hidden = false; problem($('#plate'), ''); });
+$('#no-plate').onclick = () => { byHand(''); $('#model').focus(); }; $('#not-mine').onclick = () => { byHand(''); $('#model').focus(); };
+$('[data-step="0"] form').onsubmit = (e) => {
+  e.preventDefault(); if (S.car) return go(1);
+  if (!$('#hand').hidden) { const a = problem($('#model'), $('#model').value.trim() ? '' : 'Add the year, make and model, such as 2018 Brook Tourer'), v = dollars($('#worth').value), b = problem($('#worth'), v >= 500 && v <= 300000 ? '' : 'Type an amount between $500 and $300,000'); if (a && b) { S.car = { name: $('#model').value.trim(), value: v }; f.value = v; go(1); } else $('[data-step="0"] [aria-invalid=true]:not(#plate)').focus(); return; }
+  const p = plate($('#plate').value); if (!p) { problem($('#plate'), 'Type the plate, such as 1RK 7TD'); $('#plate').focus(); return; }
+  const b = $('#find'); b.setAttribute('aria-busy', 'true');
+  setTimeout(() => { b.removeAttribute('aria-busy'); if (CARS[p]) { found(CARS[p]); ui.settle($('.acts')); ui.say(`Found: ${CARS[p].name}`); } else { byHand('No car with this plate. Check it, or tell us the car below.'); $('#plate').focus(); } }, 500);
+};
+$('[data-step="1"] form').onsubmit = (e) => { e.preventDefault(); go(2); };
+$('[data-step="2"] form').onsubmit = (e) => { e.preventDefault(); const b = birth($('#dob').value), a = b && age(b); if (!problem($('#dob'), !b ? 'Type day, month and year, such as 14 / 3 / 1991' : a < 17 || a > 105 ? 'You have to be 17 or over' : '')) { $('#dob').focus(); return; } f.age = a; go(f.claims === 'more' ? 4 : 3); };
+document.addEventListener('click', (e) => { const t = e.target.closest('[data-to]'); if (t) { e.preventDefault(); go(+t.dataset.to); } if (e.target.closest('[data-back]')) go(S.step - 1); });
+$('#level').onchange = (e) => { S.level = e.target.value; price(); }; $('#excess').oninput = (e) => { S.excess = +e.target.value; price(); };
+$('#extras').onchange = () => { S.extras = $$('#extras input:checked').map((i) => i.value); price(); }; $('#starts').onchange = (e) => { S.start = +e.target.value; };
+function bought() { price(); $('#done-h').textContent = `Your car is covered from ${S.start ? day(S.start) : 'today'}`; $('#done-p').textContent = 'The certificate is on its way to hannah@cole.example.'; $('#done-l').innerHTML = [['Policy', 'KM-48213'], ['Cover', LEVELS.find((l) => l.id === S.level).name], ['Excess', round(S.excess)], ['Paid', `${$('#p').textContent}, card ending 4471`], ['Next payment', D.text(D.addMonths(D.addDays(D.today(), S.start), 1))]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join(''); go(5); }
+$('#pay').onclick = (e) => { e.target.setAttribute('aria-busy', 'true'); setTimeout(() => { e.target.removeAttribute('aria-busy'); ui.close('start'); bought(); }, 700); };
+$('#undo').onclick = () => { go(3); ui.toast('Cover cancelled. Nothing was charged.', { action: 'Undo', onAction: bought }); };
+$('#mail-f').onsubmit = (e) => { e.preventDefault(); if (!problem($('#to'), /^\S+@\S+\.\S+$/.test($('#to').value.trim()) ? '' : 'Add an email address, such as hannah@cole.example')) return $('#to').focus(); ui.close('mail'); ui.toast(`Quote sent to ${$('#to').value.trim()}`); };
+
+document.addEventListener('ui:state', () => {
+  const s = ui.state; if (s === 'default') return go(0, false);
+  $('#plate').value = '1RK 7TD'; $('#dob').value = '14 / 3 / 1991';
+  if (s === 'car-not-found') { $('#plate').value = '1RK 7TB'; byHand('No car with this plate. Check it, or tell us the car below.'); return go(0, false); }
+  found(CARS['1RK7TD']); S.far = 3;
+  if (s === 'price') go(3, false); if (s === 'refused') { f.claims = 'more'; $('#claims [value=more]').checked = true; go(4, false); } if (s === 'bought') bought();
+});
+</script>
+</body>
+</html>

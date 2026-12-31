@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic light customer list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; } .stack > * { min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { gap: var(--sp-8); }
+.light { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: var(--surface); } .light.risk { background: var(--bad); border-radius: 7px; } .light.watch { background: var(--warn); } .light.well { background: var(--good); }
+.grp h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); } .grp h2 small { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); }
+.cl { list-style: none; margin: var(--sp-3) 0 0; padding: 0; border-top: 1px solid var(--line); } .cl > li { display: grid; grid-template-columns: 28px minmax(0, 1fr) 132px 116px; gap: 0 var(--sp-4); align-items: center; min-height: 64px; padding: var(--sp-3) var(--sp-1); border-bottom: 1px solid var(--line); }
+.cl .nm { background: none; border: 0; padding: 4px 0; margin: -4px 0; font: inherit; font-weight: var(--fw-strong); color: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .cl .nm:hover { text-decoration: underline; }
+.cl .why { color: var(--text); font-size: var(--fs-14); line-height: 20px; } .cl .r { text-align: right; } .cl .act { justify-self: end; }
+.four { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); padding-top: var(--sp-3); margin: 0; } .four div { display: flex; gap: 6px; align-items: center; } .four dt { color: var(--text-muted); } .four dd { margin: 0; font-weight: var(--fw-medium); }
+@media (max-width: 720px) { .cl > li { grid-template-columns: 28px minmax(0, 1fr); padding: var(--sp-4) 0; gap: var(--sp-1) var(--sp-3); align-items: start; } .cl .r { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); } .cl .act { grid-column: 2; justify-self: start; margin-top: var(--sp-2); } .cl .act:empty { display: none; } .four { grid-column: 2; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1 class="h1">Customer health</h1><p class="quiet">Worked out every night from use, support, mood and payment</p></div><div class="ui-control" style="flex:0 1 240px"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" aria-label="Find a customer" placeholder="Find a customer"></div></header><div id="main" class="stack" style="gap:var(--sp-8)"></div></main>
+<script>
+/* ---- the marks: the same in both health options. Shape and word carry the meaning, colour only helps ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const BANDS = { risk: { word: 'At risk', icon: 'alert', tone: 'bad' }, watch: { word: 'Watch', icon: 'eye', tone: 'warn' }, well: { word: 'Healthy', icon: 'check', tone: 'good' } };
+const bandOf = (n) => n < 50 ? 'risk' : n < 75 ? 'watch' : 'well';
+const light = (band, size = '') => `<span class="light ${band} ${size}" aria-hidden="true">${ui.icon(BANDS[band].icon, 'sm')}</span>`;
+
+/* name, score, what changed, renews, a year, use support mood payment */
+const ALL = [
+  ['Bellbird Logistics', 48, '9 of 40 people signed in last week, it was 31', '2027-02-14', 84000, 'Low', 'Low', 'Low', 'Good'],
+  ['Northgate Community Health Network', 41, 'Their contact, Dr Amara Osei-Lindqvist, left in November', '2027-01-22', 118000, 'Fair', 'Good', 'Low', 'Fair'],
+  ['Castellan Freight', 33, 'Two invoices late, 34 days', '2027-06-30', 52000, 'Low', 'Fair', 'Low', 'Low'],
+  ['Pellrowe Interiors', 58, 'Nobody has used reports since October', '2027-03-31', 38000, 'Low', 'Good', 'Good', 'Good'],
+  ['Quayside Hotels', 63, '2 urgent tickets open', '2027-04-09', 96000, 'Good', 'Low', 'Fair', 'Good'],
+  ['Lumen Dental Group', 71, 'Gave 5 out of 10, it was 8', '2027-08-01', 61000, 'Good', 'Good', 'Low', 'Good'],
+  ...['Harrow Street Foods', 'Okafor and Daughters', 'Merriweather Tiles', 'Wattle Early Learning', 'Fernhill Vets', 'Tanager Architects', 'Kestrel Print', 'Ironbark Joinery', 'Saltbush Travel', 'Riverbend Council', 'Marlow Accounting', 'Pinecrest Schools'].map((n, i) => [n, 95 - i, '', `2027-${String(2 + i % 10).padStart(2, '0')}-15`, 24000 + i * 3500, 'Good', 'Good', 'Good', 'Good']),
+];
+const STATE = ui.state, planned = new Set();
+let rows = ALL.map(([name, n, why, on, worth, ...four]) => ({ name, n, why, on, worth, four })), q = '', open = '', green = STATE === 'healthy-shown';
+if (STATE === 'all-healthy') rows = rows.filter((r) => r.n >= 75);
+if (STATE === 'none') rows = [];
+if (STATE === 'signs-open') open = 'Bellbird Logistics';
+const cash = (n) => '$' + n.toLocaleString('en-AU'), day = (iso) => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; };
+const row = (r) => { const b = bandOf(r.n), T = { Low: 'risk', Fair: 'watch', Good: 'well' }; return `<li>${light(b)}<div><button class="nm" data-n="${esc(r.name)}" aria-expanded="${open === r.name}">${ui.mark(r.name, q)}<span class="ui-sr">, ${BANDS[b].word}, ${r.n} of 100</span></button>${r.why ? `<div class="why">${r.why}</div>` : ''}</div><div class="r ui-two"><span>Renews ${day(r.on)}</span><small>${cash(r.worth)} a year</small></div><div class="act">${b === 'well' ? '' : planned.has(r.name) ? `<span class="ui-status ui-status--done">Call planned</span>` : `<button class="ui-btn ui-btn--sm" data-call="${esc(r.name)}" aria-label="Plan a call with ${esc(r.name)}">Plan a call</button>`}</div>${open === r.name ? `<dl class="four"><div><dt>Score</dt><dd>${r.n}</dd></div>${['Use', 'Support', 'Mood', 'Payment'].map((f, i) => `<div><dt>${f}</dt><dd class="${{ Low: 'bad', Fair: 'warn' }[r.four[i]] || ''}">${r.four[i]}</dd></div>`).join('')}</dl>` : ''}</li>`; };
+function draw() {
+  if (!rows.length) { $('find').closest('.ui-control').hidden = true; $('main').innerHTML = `<div class="ui-empty">${ui.art('people')}<h2 class="h2">No customers yet</h2><p>A customer gets a light after 30 days of use.</p></div>`; return; }
+  const hits = rows.filter((r) => ui.matches(r.name, q)), by = (b) => hits.filter((r) => bandOf(r.n) === b).sort((a, z) => a.on < z.on ? -1 : 1);
+  const group = (b, list, body) => `<section class="grp"><h2>${list.length} ${BANDS[b].word.toLowerCase()} <small>${cash(list.reduce((a, r) => a + r.worth, 0))} a year</small></h2>${body}</section>`;
+  const list = (l) => `<ul class="cl">${l.map(row).join('')}</ul>`, risk = by('risk'), watch = by('watch'), well = by('well');
+  $('main').innerHTML = !hits.length ? `<div class="ui-empty"><h2 class="h2">No customer called “${esc(q)}”</h2><div class="ui-empty__actions"><button class="ui-btn" id="clear">Clear the search</button></div></div>`
+    : (risk.length ? group('risk', risk, list(risk)) : q ? '' : `<section class="grp"><h2><span class="light well" aria-hidden="true">${ui.icon('check', 'sm')}</span>Nobody is at risk</h2></section>`) + (watch.length ? group('watch', watch, list(watch)) : '') + (well.length ? group('well', well, green || q ? list(well) : '<button class="ui-btn ui-btn--sm" id="all" style="margin-top:12px">Show them</button>') : '');
+}
+$('find').addEventListener('input', () => { q = $('find').value.trim(); draw(); });
+$('main').addEventListener('click', (e) => {
+  const n = e.target.closest('[data-n]'), c = e.target.closest('[data-call]');
+  if (n) { const id = n.dataset.n; open = open === id ? '' : id; draw(); [...document.querySelectorAll('[data-n]')].find((b) => b.dataset.n === id).focus(); }
+  if (c) { const id = c.dataset.call; planned.add(id); draw(); [...document.querySelectorAll('[data-n]')].find((b) => b.dataset.n === id).focus(); ui.toast(`Call with ${id} on Tuesday, 10 am`, { action: 'Undo', onAction() { planned.delete(id); draw(); } }); }
+  if (e.target.closest('#all')) { green = true; draw(); const g = document.querySelectorAll('.grp'); g[g.length - 1].querySelector('.nm').focus(); }
+  if (e.target.closest('#clear')) { $('find').value = q = ''; draw(); $('find').focus(); }
+});
+draw();
+</script>
+</body>
+</html>

@@ -85,6 +85,7 @@ One card under the other, details stacked, and Two people and Merge side by side
 - [Conflicting record comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/which-one-is-right.md) in Comparisons: Two sources disagree: pick the right value for each fact that differs.
 - Alternative to [Merge duplicate tags](https://mj1618.github.io/handfeel-ux-atlas/index/types/shared-lists/merge-duplicate-tags.md) in Categories, tags and statuses: Tags that look alike are put side by side: choose the name to keep, then merge or say they differ.
 - Alternative to [Manual ID review](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks/manual-id-review.md) in Identity verification (ID and selfie): For your team: ID, selfie and typed details side by side, with differences marked.
+- Alternative to [Linked orders and accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews/linked-orders.md) in Fraud reviews: Orders that share a device, card, address or phone, side by side as a table or a map.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar delegate</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 32px; }
+.as { display: flex; justify-content: center; margin-bottom: 32px; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin: 0 0 4px; }
+.lead { color: var(--text-muted); margin: 0 0 24px; }
+.inv { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.inv li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 4px 20px; padding: 20px; align-items: center; }
+.inv li + li { border-top: 1px solid var(--line); }
+.date { text-align: center; line-height: 1.2; font-size: var(--fs-13); color: var(--text-muted); }
+.date b { display: block; font-size: var(--fs-24); line-height: var(--lh-24); color: var(--text); font-weight: var(--fw-strong); }
+.what b { font-weight: var(--fw-strong); }
+.what p { margin: 2px 0 0; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+.what .clash { display: flex; gap: 6px; align-items: center; color: var(--warn); }
+.what .free { display: flex; gap: 6px; align-items: center; }
+.done { font-size: var(--fs-13); }
+.acts { display: flex; gap: 8px; align-items: center; }
+.set { display: grid; gap: 28px; max-width: 440px; }
+.set .ui-field { max-width: 360px; }
+fieldset.ui-choices { margin: 0; }
+@media (max-width: 640px) {
+  .wrap { padding: 16px 16px 48px; }
+  .as { margin-bottom: 24px; }
+  .inv li { grid-template-columns: 44px minmax(0, 1fr); padding: 16px; gap: 12px; align-items: start; }
+  .acts { grid-column: 1 / -1; } .acts .ui-btn { flex: 1; }
+  .acts.is-done { justify-content: space-between; } .acts.is-done .ui-btn { flex: none; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="as"><span class="ui-segment" role="group" aria-label="Whose screen" id="as"><button aria-pressed="false" data-value="owner">Imogen sets it up</button><button aria-pressed="true" data-value="stand">Priya answers for her</button></span></div>
+  <section id="stand" aria-labelledby="h1">
+    <h1 id="h1">Invitations for Imogen Kerr</h1>
+    <p class="lead" id="lead"></p>
+    <ul class="inv" id="inv"></ul>
+    <div class="ui-empty" id="off" hidden><i data-ui-art="calendar"></i><h3 id="offh"></h3><p id="offp"></p></div>
+  </section>
+  <section id="owner" hidden aria-labelledby="h2">
+    <h1 id="h2">Someone who answers for you</h1>
+    <p class="lead">Replies carry both names, so guests know who wrote.</p>
+    <div class="set">
+      <div class="ui-field"><label class="ui-label" for="del">Delegate</label><span class="ui-select"><select id="del"><option value="">Nobody</option><option selected>Priya Raghunathan</option><option>Malik Osei</option><option>Dana Whitlock</option></select></span><p class="ui-help">Only people at Harrow Street</p></div>
+      <fieldset class="ui-choices"><legend>May do for you</legend>
+        <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="may" checked><span>Accept and decline invitations</span></label>
+        <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked><span>Add, move and cancel appointments</span></label>
+        <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="priv"><span class="ui-choice__text"><span>See private appointments</span><span class="ui-small ui-muted">Off: they show as “Private”, with the time only</span></span></label></fieldset>
+      <fieldset class="ui-choices"><legend>New invitations go to</legend>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="to" value="only"><span id="r1">Priya only</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="to" value="copy" checked><span id="r2">Priya, with a copy to you</span></label>
+        <label class="ui-choice"><input class="ui-radio" type="radio" name="to" value="both"><span class="ui-choice__text"><span>Both of you</span><span class="ui-small ui-muted">The first answer counts</span></span></label></fieldset>
+      <div class="ui-field"><label class="ui-label" for="until">Ends after <span class="ui-label__hint">Optional</span></label><div class="ui-control" data-ui-date id="untilbox"><input class="ui-input" id="until" data-value="2027-01-15" data-min="2026-12-28" aria-describedby="uh"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-help" id="uh">Empty: until you end it</p></div>
+    </div>
+  </section>
+</main>
+<script>
+const PEOPLE = {
+  imogen: { name: 'Imogen Kerr', mail: 'imogen@harrowstreet.example', in: 'IK', c: 1 },
+  malik: { name: 'Malik Osei', mail: 'malik@harrowstreet.example', in: 'MO', c: 2 },
+  priya: { name: 'Priya Raghunathan', mail: 'priya@harrowstreet.example', in: 'PR', c: 5 },
+  dana: { name: 'Dana Whitlock', mail: 'dana@harrowstreet.example', in: 'DW', c: 3 },
+};
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (iso, long) => { const d = ui.date.fromIso(iso), n = DAYS[d.getDay()], m = MONTHS[d.getMonth()]; return long ? `${n} ${d.getDate()} ${m}` : `${n.slice(0, 3)} ${d.getDate()} ${m.slice(0, 3)}`; };
+const clock = m => { const h = Math.floor(m / 60), x = m % 60; return `${h % 12 || 12}:${String(x).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${p.c}" aria-hidden="true">${p.in}</span>`;
+const $ = id => document.getElementById(id);
+const INV = [
+  { d: '2027-01-05', a: 780, b: 840, t: 'Year-end figures', from: 'Rosa Lindqvist, Bellbird Primary School', clash: 'Payroll for Okafor and Daughters, 1:00 pm' },
+  { d: '2027-01-05', a: 660, b: 720, t: 'Office lease', from: 'Tomás Varga, Varga Property', clash: 'private' },
+  { d: '2027-01-07', a: 600, b: 630, t: 'Monthly call', from: 'Chidi Okafor, Okafor and Daughters' },
+  { d: '2027-01-08', a: 870, b: 930, t: 'New accounting software: a first look with everybody who sends invoices', from: 'Dana Whitlock' },
+];
+let ans = {}, seg = 'stand';
+const name = () => $('del').value, first = () => name().split(' ')[0];
+function draw() {
+  $('stand').hidden = seg !== 'stand'; $('owner').hidden = seg !== 'owner';
+  const who = name(), may = $('may').checked, box = $('untilbox'), until = box.uiValue ?? '2027-01-15';
+  $('as').children[1].textContent = who ? `${first()} answers for her` : 'Nobody answers yet'; $('as').children[1].disabled = !who;
+  $('r1').textContent = `${first() || 'Delegate'} only`; $('r2').textContent = `${first() || 'Delegate'}, with a copy to you`;
+  const left = INV.filter((x, i) => !ans[i]).length;
+  $('lead').textContent = !may ? 'You can read these. Only Imogen can answer.' : (left ? `${left} to answer` : 'All answered') + (until ? `, until ${day(until)}` : '');
+  $('off').hidden = left > 0 || ui.state !== 'none-waiting'; $('inv').hidden = !$('off').hidden;
+  $('offh').textContent = 'Nothing to answer for Imogen'; $('offp').textContent = 'New invitations to her turn up here.';
+  $('inv').innerHTML = INV.map((x, i) => { const [wd, n, mo] = day(x.d).split(' ');
+    const clash = x.clash === 'private' ? ($('priv').checked ? 'Dentist, 11:00 am' : 'a private appointment, 11:00 am') : x.clash;
+    return `<li><div class="date">${wd}<b>${n}</b>${mo}</div><div class="what"><b>${x.t}</b><p>${clock(x.a)} to ${clock(x.b)}, from ${x.from}</p>${ans[i] ? '' : clash ? `<p class="clash">${ui.icon('alert', 'sm')}<span>Clashes with ${clash}</span></p>` : `<p class="free">${ui.icon('check', 'sm')}<span>Imogen is free</span></p>`}</div>
+    ${ans[i] ? `<div class="acts is-done"><span class="done">${ans[i]} for Imogen</span><button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo="${i}" aria-label="Undo ${ans[i].toLowerCase()}: ${x.t}">Undo</button></div>` : may ? `<div class="acts"><button class="ui-btn" data-no="${i}" aria-label="Decline ${x.t}">Decline</button><button class="ui-btn ${clash ? '' : 'ui-btn--soft'}" data-yes="${i}" aria-label="Accept ${x.t}">Accept</button></div>` : ''}</li>`; }).join('');
+}
+$('inv').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const { yes, no, undo } = b.dataset, i = +(yes ?? no ?? undo);
+  if (undo) { delete ans[i]; draw(); $('inv').querySelector(`[data-yes="${i}"]`).focus(); return; }
+  ans[i] = yes ? 'Accepted' : 'Declined'; draw(); $('inv').querySelector(`[data-undo="${i}"]`).focus(); ui.settle($('inv').children[i]);
+  ui.toast(`${INV[i].from.split(',')[0]} gets: “${name()} ${yes ? 'accepted' : 'declined'} on behalf of Imogen Kerr”`);
+});
+$('as').addEventListener('ui:change', e => { seg = e.detail.value; draw(); });
+$('owner').addEventListener('change', e => { draw(); if (e.target.id === 'del') ui.toast(name() ? `${name()} answers for you now` : 'Nobody answers for you any more'); });
+$('untilbox').addEventListener('ui:change', () => draw());
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  ans = ui.state === 'none-waiting' ? { 0: 'Accepted', 1: 'Declined', 2: 'Accepted', 3: 'Accepted' } : {}; seg = ui.state === 'set-up' ? 'owner' : 'stand';
+  $('may').checked = ui.state !== 'read-only';
+  for (const b of $('as').children) b.setAttribute('aria-pressed', b.dataset.value === seg); draw();
+}));
+</script>
+</body>
+</html>

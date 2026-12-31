@@ -33,7 +33,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Hero designs `hero-designs` | section | 67 | built | `hero-designs` | 8 of 8 | Give the first screen of a site a look of its own |
 | Small business website `small-business-website` | page | 67 | reviewed | `local-business-pages` | 6 of 6 | Whole small site for a firm people visit or call |
 | Location and map section `location-section` | section | 66 | reviewed | `contact-pages` | 1 of 4 | Where it is, how to get there and when it is open |
-| Online shop website `online-shop-website` | page | 66 | reviewed | `shop-home-pages` `shop-home-designs` | 3 of 3 | Whole site: products, cart, checkout, help |
+| Online shop website `online-shop-website` | page | 66 | reviewed | `shop-home-pages` `shop-home-designs` | 3 of 4 | Whole site: products, cart, checkout, help |
 | Page title band `page-title-band` | section | 66 | reviewed | `page-headers` | 0 of 4 | Name of an inner page with a picture, path or lead |
 | Services page `services-page` | page | 66 | built | `services-pages` | 3 of 4 | What a firm does and how to pick one |
 | Shop home page designs `shop-home-designs` | page | 66 | built | `shop-home-designs` | 6 of 6 | Give an online shop's front page a look that fits its goods |
@@ -202,11 +202,11 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Speaker list `speakers-section` | section | 40 | built | `content-sections` | 1 of 5 | Who talks at an event, with picture and subject |
 | Public timetable section `timetable-section` | section | 40 | built | `timetables` | 7 of 7 | Weekly times of classes, services or prayers |
 | Workshop or class page `workshop-page` | page | 40 | reviewed | `event-page-designs` `event-pages` | 2 of 2 | A small class: what you make, when, seats left |
-| Book, order and call buttons on a profile `business-actions` | component | 39 | mapped |  | 0 of 2 | The few things people do with a place, straight from its profile |
+| Book, order and call buttons on a profile `business-actions` | component | 39 | built | `trades-websites` | 2 of 2 | The few things people do with a place, straight from its profile |
 | Cafe website `cafe-website` | page | 39 | built | `restaurant-page-designs` | 2 of 2 | Whole site: drinks, food, hours, mood |
 | Property management screens `property-screen` | screen | 39 | reviewed | `property-screen` | 6 of 6 | Whole screens for homes, rents and repairs |
 | Staff benefits section `staff-benefits-section` | section | 39 | built | `careers-sections` | 2 of 2 | What people get for working here |
-| Academy page `academy-page` | page | 38 | mapped |  | 2 of 2 | Free lessons and certificates about a product |
+| Academy page `academy-page` | page | 38 | built | `school-pages` | 2 of 2 | Free lessons and certificates about a product |
 | Notice board section `announcements-section` | section | 38 | mapped |  | 0 of 3 | Short dated news from a school, club or town |
 | Biography page `biography-page` | page | 38 | reviewed | `public-profile-pages` | 0 of 2 | A person's life and work in words and pictures |
 | Charity website `charity-website` | page | 38 | built | `charity-websites` | 5 of 5 | Whole site: cause, proof, give, take part, get help |
@@ -230,20 +230,20 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Hairdresser website `hairdresser-website` | page | 37 | reviewed | `local-business-pages` | 3 of 5 | Whole site: services, prices, stylists, booking |
 | Impact numbers section `impact-section` | section | 37 | reviewed | `about-pages` | 1 of 3 | What gifts or work achieved |
 | Invitation and RSVP page `invitation-page` | page | 37 | reviewed | `event-page-designs` `event-pages` | 2 of 4 | When, where, dress code and a reply |
-| Online course platform website `online-course-website` | page | 37 | mapped |  | 2 of 3 | Whole site: catalogue, courses, learner area |
+| Online course platform website `online-course-website` | page | 37 | built | `school-pages` | 3 of 3 | Whole site: catalogue, courses, learner area |
 | Press page `press-page` | page | 37 | built | `press-pages` | 7 of 9 | News, facts, pictures and a contact for reporters |
 | Roadmap section `roadmap-section` | section | 37 | reviewed | `changelog-pages` | 1 of 3 | What is planned and what is done, on a marketing page |
 | Showcase of made things `showcase-page` | page | 37 | mapped |  | 1 of 3 | What others built with it |
-| Urgent help strip `urgent-call-strip` | section | 37 | mapped |  | 0 of 2 | Number and first steps for people in trouble right now |
-| Medical clinic website `clinic-website` | page | 36 | mapped |  | 0 of 4 | Whole site: doctors, services, booking, what to do now |
+| Urgent help strip `urgent-call-strip` | section | 37 | built | `trades-websites` | 2 of 2 | Number and first steps for people in trouble right now |
+| Medical clinic website `clinic-website` | page | 36 | built | `clinic-websites` | 5 of 5 | Whole site: doctors, services, booking, what to do now |
 | Dish highlights `dish-highlights` | section | 36 | mapped |  | 0 of 3 | A few best dishes with pictures |
-| Estate agent website `estate-agent-website` | page | 36 | mapped |  | 1 of 4 | Whole site: homes, areas, valuation, agents |
+| Estate agent website `estate-agent-website` | page | 36 | built | `estate-agent-websites` | 5 of 5 | Whole site: homes, areas, valuation, agents |
 | Food delivery website `food-delivery-website` | page | 36 | mapped |  | 1 of 2 | Whole site: address, places to eat, cart, tracking |
-| How to apply page `how-to-apply-page` | page | 36 | mapped |  | 0 of 3 | Ways to apply, who can, dates and what is needed |
+| How to apply page `how-to-apply-page` | page | 36 | built | `school-pages` | 3 of 3 | Ways to apply, who can, dates and what is needed |
 | Product support page `product-support-page` | page | 36 | mapped |  | 0 of 2 | Manual, parts, updates and help for one product |
-| Scam and security advice page `scam-advice-hub` | page | 36 | mapped |  | 0 of 3 | Current scams, how to stay safe, and where to report one |
+| Scam and security advice page `scam-advice-hub` | page | 36 | mapped |  | 0 of 4 | Current scams, how to stay safe, and where to report one |
 | Switch from another product page `switch-from-page` | page | 36 | mapped |  | 0 of 2 | How to move over: what comes along, how long, who helps |
-| Tradesperson website `tradesperson-website` | page | 36 | mapped |  | 1 of 4 | Whole site for one trade: urgent call, jobs, area, proof |
+| Tradesperson website `tradesperson-website` | page | 36 | built | `trades-websites` | 4 of 4 | Whole site for one trade: urgent call, jobs, area, proof |
 | Gym website `gym-website` | page | 35 | mapped |  | 0 of 4 | Whole site: classes, membership, trial |
 | House rules section `house-rules-section` | section | 35 | mapped |  | 0 of 2 | What is allowed, and when, at a place |
 | Quiz landing page `quiz-landing-page` | page | 35 | mapped |  | 0 of 3 | Start a short set of questions that ends in advice or a result |

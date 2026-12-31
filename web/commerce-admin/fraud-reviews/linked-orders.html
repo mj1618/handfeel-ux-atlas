@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked orders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+.same { display: inline-flex; gap: var(--sp-1); align-items: center; background: color-mix(in oklab, var(--warn) 16%, var(--surface)); border-radius: var(--r-sm); padding: 2px var(--sp-2); font-weight: var(--fw-medium); white-space: nowrap; }
+.oth { color: var(--text-muted); white-space: nowrap; }
+.ui-table td { padding-block: var(--sp-2); } tr.me { background: var(--wash-1); }
+.act { border-top: 1px solid var(--line); padding-top: var(--sp-5); display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-6); align-items: center; }
+.map { width: 100%; max-width: 820px; height: auto; display: block; } .map text { font: 400 13px/1 var(--font-ui); fill: var(--text); } .map .q { fill: var(--text-muted); font-size: 12px; } .map rect { fill: var(--surface); stroke: var(--line-press); } .map .bad rect { stroke: var(--bad); stroke-width: 2; } .map .thing rect { fill: color-mix(in oklab, var(--warn) 16%, var(--surface)); stroke: none; } .map path { fill: none; stroke: var(--text-muted); stroke-width: 1.5; }
+@media (min-width: 680px) { .op { display: none; } }
+@media (max-width: 679px) { .act { position: sticky; bottom: 0; background: var(--surface); padding: var(--sp-3) 0; margin-top: calc(-1 * var(--sp-3)); } .act .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1080px;margin-inline:auto">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Order #<span id="cn"></span></a></li><li aria-current="page">Linked orders</li></ol></nav><div class="ui-pagehead__title"><h1 id="h" tabindex="-1" style="outline:none"></h1></div><p class="ui-pagehead__lead" id="ld"></p></header>
+  <div id="body" class="ui-stack ui-stack--lg"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, m = ui.money;
+const T = ['Device', 'Card', 'Address', 'Phone'];
+const RING = { no: 6311, h: '3 linked orders were charged back', l: 'They share a device or a card with #6311 from Dominic Farrugia. Two more like them are waiting now.', key: ['Laptop, Chrome', '4471', '4 Dock Lane', '…118'], things: ['Laptop with Chrome', 'Card ending 4471', '4 Dock Lane, Footscray', 'Phone ending 118'], o: [
+  [6311, 'Dominic Farrugia', 2150, 'wait', [1, 1, 1, 1], 'Today, 9:52 am'], [6312, 'Paul Fenwick', 1480, 'wait', [1, 0, 1, 1], 'Today, 10:20 am', ['', '9026', '', '']], [6309, 'Sara Olsen', 760, 'wait', [1, 1, 0, 0], 'Today, 9:15 am', ['', '', 'Locker 114', '…640']],
+  [5917, 'Elena Marsh', 640, 'back', [1, 0, 1, 0], '18 November', ['', '3310', '', '…207']], [5902, 'Dom Farrugia', 1120, 'back', [1, 1, 0, 0], '14 November', ['', '', 'Locker 98', '…771']], [5874, 'Marc Fenwick', 890, 'back', [1, 0, 0, 1], '9 November', ['', '7752', 'Locker 114', '']],
+  [6308, 'Nadia Karim', 58, 'wait', [0, 0, 1, 0], 'Today, 8:30 am', ['iPhone', '1185', '', '…933'], '40 flats at this address']] };
+const HOME = { no: 6307, h: 'This looks like one household', l: 'Two people share a device and an address. Nothing was charged back.', key: ['iPad', '2204', '7/22 Lygon Street', '…518'], things: ['iPad', 'Card ending 2204', '7/22 Lygon Street', 'Phone ending 518'], o: [[6307, 'Hannah Weiss', 318.4, 'wait', [1, 1, 1, 1], 'Today, 7:40 am'], [6120, 'Jakob Weiss', 96, 'sent', [1, 0, 1, 0], '2 December', ['', '8841', '', '…220']], [5811, 'Hannah Weiss', 142.5, 'sent', [1, 1, 1, 1], '2 November']] };
+const D = S === 'household' ? HOME : RING; let view = S === 'map' ? 'map' : 'table', done = S === 'cancelled';
+const n1 = o => o[4].filter(Boolean).length, waiting = () => D.o.filter(o => o[3] === 'wait'); let on = new Set(D === RING ? waiting().filter(o => n1(o) > 1).map(o => o[0]) : []);
+const ST = { wait: '<span class="ui-status">Waiting</span>', back: '<span class="ui-badge ui-badge--bad">Charged back</span>', sent: '<span class="ui-status ui-status--done">Sent</span>', gone: '<span class="ui-status ui-status--stopped">Cancelled</span>' };
+const val = (o, i) => o[4][i] ? D.key[i] : o[6][i];
+function table() { const tick = D === RING && !done;
+  return `<div class="ui-tablewrap"><table class="ui-table ui-table--roomy ui-table--reflow"><thead><tr>${tick ? '<th class="is-check"><span class="ui-sr">Choose</span></th>' : ''}<th>Order</th>${T.map(t => `<th>${t}</th>`).join('')}<th class="op"></th><th>Outcome</th><th class="is-num">Total</th></tr></thead><tbody>${D.o.map((o, i) => `<tr class="${i ? '' : 'me'}">${tick ? `<td class="is-check" data-m="check">${o[3] === 'wait' ? `<input class="ui-check" type="checkbox" data-t="${o[0]}" ${on.has(o[0]) ? 'checked' : ''} aria-label="Choose order ${o[0]}, ${o[1]}">` : ''}</td>` : ''}<td data-m="title"><span class="ui-two ui-two--wrap"><span class="ui-strong">${o[1]}</span><small>#${o[0]}, ${o[5].replace('Today', 'today')}</small>${o[7] ? `<small>${o[7]}</small>` : ''}</span></td>${T.map((t, j) => `<td>${o[4][j] ? `<span class="same">${val(o, j)}</span>` : `<span class="oth">${val(o, j)}</span>`}</td>`).join('')}<td class="op" data-m="meta">${i ? 'Same ' + T.filter((t, j) => o[4][j]).join(', ').toLowerCase() : 'The order you came from'}</td><td data-m="status">${ST[done && on.has(o[0]) ? 'gone' : o[3]]}</td><td class="is-num" data-m="end">${m(o[2])}</td></tr>`).join('')}</tbody></table></div>`; }
+function map() { const w = innerWidth < 680 ? 360 : 820, lw = w === 360 ? 150 : 250, rw = w === 360 ? 142 : 230, H = 56, n = D.o.length, h = n * H, gy = h / 4, x2 = w - rw - 1;
+  return `<svg class="map" viewBox="0 0 ${w} ${h}" role="img" aria-label="${D.o.map(o => `${o[1]}: same ${T.filter((t, j) => o[4][j]).join(', ').toLowerCase()}`).join('. ')}">${D.o.map((o, i) => o[4].map((v, j) => v ? `<path d="M${lw + 1} ${i * H + 24} C${lw + 60} ${i * H + 24} ${x2 - 60} ${j * gy + gy / 2} ${x2} ${j * gy + gy / 2}"/>` : '').join('')).join('')}${D.o.map((o, i) => `<g class="${o[3] === 'back' ? 'bad' : ''}"><rect x="1" y="${i * H + 2}" width="${lw}" height="44" rx="8"/><text x="13" y="${i * H + 21}">${o[1]}</text><text class="q" x="13" y="${i * H + 37}">${done && on.has(o[0]) ? 'Cancelled' : { wait: 'Waiting', back: 'Charged back', sent: 'Sent' }[o[3]]}${w === 360 && o[3] === 'back' ? '' : ', ' + m(o[2])}</text></g>`).join('')}${D.things.map((t, j) => `<g class="thing"><rect x="${x2}" y="${j * gy + gy / 2 - 22}" width="${rw}" height="44" rx="8"/><text x="${x2 + 12}" y="${j * gy + gy / 2 - 1}">${T[j]}</text><text class="q" x="${x2 + 12}" y="${j * gy + gy / 2 + 14}" style="fill:var(--text)">${w === 360 ? D.key[j] : `${t}, ${D.o.filter(o => o[4][j]).length} orders`}</text></g>`).join('')}</svg>`; }
+function bar() { const os = D.o.filter(o => on.has(o[0])), sum = os.reduce((s, o) => s + o[2], 0); return D === HOME ? '<div class="act"><button class="ui-btn ui-btn--primary" data-a="fine">Approve and send #6307</button></div>' : done ? `<div class="act"><button class="ui-btn" data-a="undo">Undo</button></div>` : `<div class="act"><button class="ui-btn ui-btn--primary" data-a="cancel" ${os.length ? '' : 'disabled'}>${os.length ? `Cancel ${os.length} waiting ${os.length === 1 ? 'order' : 'orders'}, ${m(sum)}` : 'Choose orders to cancel'}</button><label class="ui-choice"><input class="ui-check" type="checkbox" id="blk" ${block ? 'checked' : ''}><span>Block this device and card</span></label></div>`; }
+let block = true;
+function draw() {
+  $('cn').textContent = D.no;
+  if (S === 'nothing-linked') { $('cn').textContent = 6290; $('h').textContent = 'No linked orders'; $('ld').textContent = ''; $('body').innerHTML = '<div class="ui-empty"><h3>Nobody else used the same details</h3><p>We compared device, card, address and phone with all orders since January 2025.</p><div class="ui-empty__actions"><button class="ui-btn" data-a="back">Back to the order</button></div></div>'; return; }
+  const c = D.o.filter(o => on.has(o[0])); $('h').textContent = done ? `${c.length} ${c.length === 1 ? 'order' : 'orders'} cancelled` : D.h; $('ld').textContent = done ? `${m(c.reduce((s, o) => s + o[2], 0))} was not charged.${block ? ' New orders from this device or card are stopped.' : ''} The orders you did not choose go on.` : D.l;
+  $('body').innerHTML = `<div class="ui-spread"><span class="ui-row ui-row--wrap ui-small"><span class="same">Same</span> as in #${D.no}</span><span class="ui-segment" role="group" aria-label="View" id="seg"><button aria-pressed="${view === 'table'}" data-value="table">Table</button><button aria-pressed="${view === 'map'}" data-value="map">Map</button></span></div><div id="vw">${view === 'table' ? table() : map()}</div><div id="bar">${bar()}</div>`;
+}
+document.addEventListener('ui:change', e => { if (e.target.closest('#seg')) { view = e.detail.value; $('vw').innerHTML = view === 'table' ? table() : map(); } });
+document.addEventListener('change', e => { const t = e.target.dataset.t; if (t) { e.target.checked ? on.add(+t) : on.delete(+t); $('bar').innerHTML = bar(); } if (e.target.id === 'blk') block = e.target.checked; });
+document.addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (e.target.closest('.ui-crumbs a')) { e.preventDefault(); ui.toast('This goes back to the order'); }
+  if (a === 'cancel') { done = true; draw(); $('h').focus(); ui.settle($('body')); } if (a === 'undo') { done = false; draw(); $('h').focus(); ui.settle($('body')); } if (a === 'back') ui.toast('This goes back to the order');
+  if (a === 'fine') { D.o[0][3] = 'sent'; $('h').textContent = 'Order #6307 approved'; $('ld').textContent = 'It is on the packing list. We remember that these two belong together.'; $('vw').innerHTML = view === 'table' ? table() : map(); $('bar').innerHTML = ''; $('h').focus(); } });
+let small = innerWidth < 680; addEventListener('resize', () => { if (small !== innerWidth < 680) { small = !small; if (view === 'map' && $('vw')) $('vw').innerHTML = map(); } });
+draw();
+</script>
+</body>
+</html>

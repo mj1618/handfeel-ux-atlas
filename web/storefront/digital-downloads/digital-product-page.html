@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital product page with licence choice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+ul, ol { list-style: none; }
+.top { display: flex; align-items: center; gap: var(--sp-6); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+.top__brand { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; }
+.top__brand .ui-icon { color: var(--accent); }
+.top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: var(--sp-8); }
+.big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; }
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .top { padding: 0 var(--sp-4); gap: var(--sp-3); } .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+
+.cover { display: block; position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-md); --ink: var(--c1); background: color-mix(in oklab, var(--ink) 13%, var(--surface)); }
+.cover svg { display: block; width: 100%; height: 100%; }
+.cover--slides { --ink: var(--c2); } .cover--invoice { --ink: var(--c3); } .cover--sheet { --ink: var(--c4); } .cover--contract { --ink: var(--c5); }
+.cover--icons { display: grid; grid-template-columns: repeat(4, 1fr); place-items: center; padding: 12% 14%; color: color-mix(in oklab, var(--ink) 72%, var(--text)); }
+.cover--icons svg { width: 62%; height: auto; }
+.cover--mini { width: 64px; flex: none; border-radius: var(--r-sm); }
+.cover .p { fill: var(--surface); } .cover .i { fill: var(--ink); } .cover .l { fill: color-mix(in oklab, var(--text) 20%, var(--surface)); } .cover .q { fill: color-mix(in oklab, var(--ink) 34%, var(--surface)); }
+
+.buy { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--sp-10); align-items: start; }
+.shots { display: grid; gap: var(--sp-3); }
+.shot { border-radius: var(--r-lg); background: color-mix(in oklab, var(--c1) 11%, var(--surface)); aspect-ratio: 4 / 3; overflow: hidden; display: grid; }
+.shot[hidden] { display: none; }
+.shot--all { grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(6, 1fr); place-items: center; padding: 6%; color: color-mix(in oklab, var(--c1) 60%, var(--text)); }
+.shot--all .ui-icon { width: 34px; height: 34px; max-width: 80%; }
+.shot--sizes { grid-template-columns: repeat(4, auto); place-content: center; align-items: end; gap: 6%; color: var(--text); }
+.shot--sizes span { display: grid; justify-items: center; gap: var(--sp-3); font-size: var(--fs-13); }
+.shot--use { place-items: center; padding: 8%; }
+.mock { width: min(100%, 400px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+.mock div { display: flex; align-items: center; gap: var(--sp-3); }
+.thumbs { justify-self: start; }
+.priced { display: grid; gap: var(--sp-5); }
+.pick { display: grid; gap: var(--sp-2); }
+.pick label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: center; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-md); cursor: pointer; }
+.pick label:hover { background: var(--wash-1); }
+.pick label:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.pick label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pick small { grid-column: 2 / -1; font-size: var(--fs-13); color: var(--text-muted); }
+.pick b { font-weight: var(--fw-medium); }
+.legend { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); width: 100%; margin-bottom: var(--sp-2); }
+.legend h2 { font-size: var(--fs-14); font-weight: var(--fw-medium); }
+.files li { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.files li > .ui-two { flex: 1; min-width: 0; }
+.yours { display: grid; gap: var(--sp-4); }
+.inside { margin-top: var(--sp-10); }
+.may { width: 100%; } .may td:not(:first-child), .may th:not(:first-child) { text-align: center; }
+.may td .ui-icon { display: inline-block; vertical-align: middle; } .may .no { color: var(--text-muted); }
+.bar { display: none; }
+@media (max-width: 960px) { .buy { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } }
+@media (max-width: 640px) {
+  .shot--all { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(4, 1fr); } .shot--all > :nth-child(n + 25) { display: none; } .shot--all .ui-icon { width: 28px; height: 28px; }
+  .bar { display: flex; align-items: center; gap: var(--sp-4); position: sticky; bottom: 0; padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); background: var(--surface); }
+  .bar[hidden] { display: none; } .bar .ui-btn { flex: 1; }
+  .buyhere { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="top"><a class="top__brand" href="#shop"><i data-ui-icon="layers"></i>Papergrid</a>
+  <div class="top__end"><a class="ui-btn ui-btn--ghost" href="#files">My files</a></div></header>
+
+<main class="wrap">
+  <div class="buy">
+    <div class="shots">
+      <div id="s1" class="shot shot--all" role="img" aria-label="48 of the 120 icons"></div>
+      <div id="s2" class="shot shot--use" role="img" aria-label="The icons in a contact card" hidden><div class="mock"><div><i data-ui-icon="user"></i>Margaux Oyelaran</div><div><i data-ui-icon="phone"></i>+61 3 5550 0142</div><div><i data-ui-icon="mail"></i>margaux@pellrowe.example</div><div><i data-ui-icon="map-pin"></i>14 Harrow Street, Brunswick</div><div><i data-ui-icon="calendar"></i>Tuesday 12 January, 10:30 am</div></div></div>
+      <div id="s3" class="shot shot--sizes" role="img" aria-label="One icon at 16, 24, 48 and 96 pixels" hidden></div>
+      <div class="thumbs ui-segment" role="group" aria-label="Pictures"><button aria-pressed="true" data-value="s1">The icons</button><button aria-pressed="false" data-value="s2">In use</button><button aria-pressed="false" data-value="s3">Sizes</button></div>
+    </div>
+    <div class="priced">
+      <div class="ui-stack ui-stack--sm"><h1 class="big">Office icons</h1><p class="ui-muted">120 line icons as SVG, PNG and a font.</p></div>
+      <div id="sell" class="priced">
+        <fieldset aria-labelledby="who"><div class="legend"><h2 id="who">Who will use them?</h2><button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-ui-dialog="may">Compare licences</button></div>
+          <div class="pick">
+            <label><input class="ui-radio" type="radio" name="lic" value="one" checked><b>Just me</b><b class="ui-num">$29</b><small>One person, any number of projects</small></label>
+            <label><input class="ui-radio" type="radio" name="lic" value="team"><b>My team</b><b class="ui-num">$79</b><small>Up to 10 people in one company</small></label>
+            <label><input class="ui-radio" type="radio" name="lic" value="sell"><b>In something we sell</b><b class="ui-num">$190</b><small>Apps, templates and printed goods for customers</small></label>
+          </div></fieldset>
+        <div class="ui-stack ui-stack--sm buyhere"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-buy>Buy for $29</button></div>
+        <p class="ui-small ui-muted">One payment. Download at once, and again whenever you like.</p>
+      </div>
+      <section id="yours" class="yours" tabindex="-1" aria-labelledby="yours-h" hidden>
+        <div class="ui-stack ui-stack--sm"><h2 class="ui-title" id="yours-h">Your files are ready</h2><p class="ui-muted" id="yours-p"></p></div>
+        <button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-file="office-icons-3.2.zip"><i data-ui-icon="download"></i><span data-label>Download all, 23 MB</span></button>
+        <ul class="files" id="own"></ul>
+        <p class="ui-small ui-muted" id="yours-lic"></p>
+      </section>
+    </div>
+  </div>
+  <section class="inside ui-stack"><div class="ui-heading"><h2>What you get</h2></div>
+    <ul class="files" id="get"></ul>
+    <p class="ui-small ui-muted">Version 3.2, 14 December 2026. New versions are free for a year.</p></section>
+</main>
+<div class="bar" id="bar" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg" data-buy>Buy for $29</button></div>
+<dialog class="ui-dialog" id="may"><div class="ui-dialog__head"><h2 class="ui-dialog__title">What each licence allows</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><table class="ui-table may"><thead><tr><th>You may</th><th>Just me</th><th>My team</th><th>We sell it</th></tr></thead><tbody id="may-b"></tbody></table></div></dialog>
+
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="pay">
+  <button class="ui-sheet__grip" type="button"></button>
+  <form class="payform" novalidate>
+    <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pay-title">Pay</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+    <div class="ui-dialog__body ui-stack">
+      <p id="pay-what"></p>
+      <div class="ui-alert ui-alert--bad" id="pay-bad" role="alert" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Your bank declined the card</p><p>You have not been charged. Try again, or use another card.</p></div></div>
+      <div class="ui-field"><label class="ui-label" for="pay-mail">Send the receipt and files to</label><input class="ui-input" id="pay-mail" type="email" autocomplete="email" value="imogen@harrowstreet.example" aria-describedby="pay-err"><p class="ui-error" id="pay-err" hidden><i data-ui-icon="alert sm"></i><span>Write a full email address, such as name@company.example</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="pay-card">Pay with</label><span class="ui-select"><select id="pay-card"><option>Card ending 4471</option><option>Card ending 0932</option></select></span></div>
+    </div>
+    <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="pay-go">Pay</button></div>
+  </form>
+</dialog>
+<script>
+const $ = (id) => document.getElementById(id);
+let whenPaid = () => {};
+function askToPay(amount, what, done) {
+  $('pay-title').textContent = `Pay ${ui.money(amount)}`; $('pay-go').textContent = `Pay ${ui.money(amount)}`;
+  $('pay-what').textContent = what; whenPaid = done; $('pay-bad').hidden = true; $('pay-go').removeAttribute('aria-busy');
+  ui.open('pay');
+}
+$('pay').querySelector('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if ($('pay-go').getAttribute('aria-busy') === 'true') return;
+  const mail = $('pay-mail'), ok = /^\S+@\S+\.\S+$/.test(mail.value.trim());
+  $('pay-err').hidden = ok; mail.toggleAttribute('aria-invalid', !ok); if (!ok) { mail.setAttribute('aria-invalid', 'true'); mail.focus(); return; }
+  $('pay-go').setAttribute('aria-busy', 'true'); $('pay-bad').hidden = true;
+  setTimeout(() => {
+    $('pay-go').removeAttribute('aria-busy');
+    if (!$('pay').open) return;
+    ui.close('pay', 'paid'); whenPaid(mail.value.trim());
+  }, 900);
+});
+
+/* A page can start a download, it cannot see it arrive. So the words say "started", never "done". */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-file]');
+  if (!b || b.getAttribute('aria-busy') === 'true') return;
+  b.setAttribute('aria-busy', 'true');
+  setTimeout(() => {
+    b.removeAttribute('aria-busy');
+    const label = b.querySelector('[data-label]');
+    if (label && !b.dataset.keep) label.textContent = 'Download again';
+    ui.toast(`Your browser is downloading ${b.dataset.file}`);
+  }, 700);
+});
+
+const LIC = { one: ['Just me', 29, 'for one person'], team: ['My team', 79, 'for up to 10 people'], sell: ['In something we sell', 190, 'for products you sell'] };
+const FILES = [['SVG', 'For websites, apps and drawing programs', '3.1 MB'], ['PNG', '24, 48 and 96 pixels, for slides and documents', '18.4 MB'], ['Font', 'OTF and WOFF2, to type icons like letters', '1.2 MB']];
+const NAMES = ui.icons;
+const all = (typeof NAMES[0] === 'string' ? NAMES : Object.keys(NAMES)).filter((n) => !/chevron|arrow|minus|grip|command|up-down/.test(n));
+$('s1').innerHTML = all.slice(8, 56).map((n) => ui.icon(n)).join('');
+$('s3').innerHTML = [16, 24, 48, 96].map((n) => `<span>${ui.icon('briefcase').replace('<svg', `<svg style="width:${n}px;height:${n}px"`)}${n} px</span>`).join('');
+$('get').innerHTML = FILES.map(([n, w, s]) => `<li>${ui.icon('file')}<span class="ui-two ui-two--wrap"><span>${n}</span><small>${w}</small></span><span class="ui-num ui-muted">${s}</span></li>`).join('');
+$('own').innerHTML = FILES.map(([n, w, s]) => `<li><span class="ui-two"><span>${n}</span><small>${s}</small></span><button class="ui-btn" data-file="office-icons-3.2-${n.toLowerCase()}.zip" data-keep="1" aria-label="Download ${n}"><i data-ui-icon="download"></i>Download</button></li>`).join('');
+const yes = ui.icon('check'), no = `<span class="no">No</span>`;
+$('may-b').innerHTML = [['Use them in your own work', 1, 1, 1], ['Use them for clients', 1, 1, 1], ['Share the files with colleagues', 0, 'Up to 10', 'Everybody'], ['Put them in a product you sell', 0, 0, 1], ['Sell the icons themselves', 0, 0, 0]]
+  .map(([t, ...c]) => `<tr><td>${t}</td>${c.map((v) => `<td>${v === 1 ? yes + '<span class="ui-sr">Yes</span>' : v || no}</td>`).join('')}</tr>`).join('');
+const chosen = () => LIC[document.querySelector('[name=lic]:checked').value];
+function price() { const p = chosen()[1]; document.querySelectorAll('[data-buy]').forEach((b) => { b.textContent = `Buy for $${p}`; }); }
+function owned(mail, lic, focus) {
+  $('sell').hidden = true; $('bar').hidden = true; $('yours').hidden = false; document.querySelector('.inside').hidden = true;
+  $('yours-p').textContent = mail ? `Also sent to ${mail}, with your receipt.` : 'You bought these on 3 November 2026.';
+  $('yours-lic').textContent = `Licence: ${lic[0].toLowerCase()}, ${lic[2]}. Find the files again under My files.`;
+  if (focus) { $('yours').focus(); $('yours').scrollIntoView({ block: 'nearest' }); ui.settle($('yours')); }
+}
+const start = () => { const l = chosen(); askToPay(l[1], `Office icons, ${l[2]}.`, (mail) => owned(mail, l, true)); };
+document.querySelectorAll('[name=lic]').forEach((r) => r.addEventListener('change', price));
+document.querySelectorAll('[data-buy]').forEach((b) => b.addEventListener('click', start));
+document.querySelector('.thumbs').addEventListener('ui:change', (e) => ['s1', 's2', 's3'].forEach((s) => { $(s).hidden = s !== e.detail.value; }));
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  if (ui.state === 'bought') owned('imogen@harrowstreet.example', LIC.one);
+  if (ui.state === 'owned') owned('', LIC.team);
+  if (ui.state === 'licences') ui.open('may');
+  if (ui.state === 'declined') { start(); $('pay-bad').hidden = false; }
+}));
+</script>
+</body>
+</html>

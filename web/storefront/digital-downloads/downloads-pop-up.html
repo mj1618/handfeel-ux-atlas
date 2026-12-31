@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads pop-up in the top bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+ul, ol { list-style: none; }
+.top { display: flex; align-items: center; gap: var(--sp-6); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+.top__brand { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; }
+.top__brand .ui-icon { color: var(--accent); }
+.top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: var(--sp-8); }
+.big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; }
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .top { padding: 0 var(--sp-4); gap: var(--sp-3); } .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+
+.cover { display: block; position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-md); --ink: var(--c1); background: color-mix(in oklab, var(--ink) 13%, var(--surface)); }
+.cover svg { display: block; width: 100%; height: 100%; }
+.cover--slides { --ink: var(--c2); } .cover--invoice { --ink: var(--c3); } .cover--sheet { --ink: var(--c4); } .cover--contract { --ink: var(--c5); }
+.cover--icons { display: grid; grid-template-columns: repeat(4, 1fr); place-items: center; padding: 12% 14%; color: color-mix(in oklab, var(--ink) 72%, var(--text)); }
+.cover--icons svg { width: 62%; height: auto; }
+.cover--mini { width: 64px; flex: none; border-radius: var(--r-sm); }
+.cover .p { fill: var(--surface); } .cover .i { fill: var(--ink); } .cover .l { fill: color-mix(in oklab, var(--text) 20%, var(--surface)); } .cover .q { fill: color-mix(in oklab, var(--ink) 34%, var(--surface)); }
+
+.wrap { max-width: 1140px; }
+.row { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.files { max-width: 560px; margin-top: var(--sp-5); }
+.dlbtn { position: relative; }
+.ring { width: 22px; height: 22px; } .ring circle { fill: none; stroke-width: 2.5; stroke: var(--line-press); } .ring .r2 { stroke: var(--accent); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; } .ring path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ring--rest circle { display: none; }
+.dot { position: absolute; right: 5px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); } .dot--bad { background: var(--bad); }
+.pop { width: min(420px, calc(100vw - 24px)); }
+.pop__head { display: flex; align-items: center; justify-content: space-between; padding: var(--sp-4) var(--sp-4) var(--sp-2) var(--sp-5); } .pop__head h2 { font-size: var(--fs-16); }
+.job { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-2); align-items: center; padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-5); }
+.job + .job { border-top: 1px solid var(--line); }
+.job__n { font-weight: var(--fw-medium); overflow-wrap: anywhere; } button.job__n { justify-self: start; text-align: left; border: 0; background: none; padding: 2px 0; font: inherit; font-weight: var(--fw-medium); color: var(--text); cursor: pointer; } button.job__n:hover { text-decoration: underline; text-underline-offset: 3px; }
+.job__s { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .job--failed .job__s { color: var(--bad); }
+.job__t { display: grid; gap: 6px; min-width: 0; } .job__b { display: flex; }
+.pop__foot { border-top: 1px solid var(--line); padding: var(--sp-2) var(--sp-3); }
+.none { padding: var(--sp-4) var(--sp-5) var(--sp-6); color: var(--text-muted); }
+@media (max-width: 640px) { .pop { width: 100%; } .row { grid-template-columns: 72px minmax(0, 1fr) auto; } .wide { display: none; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="top__brand" href="#shop"><i data-ui-icon="layers"></i>Papergrid</a>
+  <div class="top__end"><button class="ui-btn ui-btn--ghost ui-btn--icon dlbtn" id="btn" data-ui-popover="pop" data-ui-align="end" aria-label="Downloads"></button></div></header>
+<main class="wrap"><h1 class="big">Your files</h1><ul class="files" id="files"></ul></main>
+<div class="ui-popover ui-popover--flush ui-popover--sheet pop" id="pop" popover aria-label="Downloads">
+  <div class="pop__head"><h2>Downloads</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <ul id="jobs"></ul><p class="none" id="none" hidden>Nothing downloaded in the last 24 hours.</p>
+  <div class="pop__foot"><a class="ui-btn ui-btn--ghost" href="#downloads">All downloads</a></div></div>
+<script>
+const $ = (id) => document.getElementById(id);
+/* One row per download. While it runs only the bar and the words change, so the focus stays on the button. */
+const MB = (n) => (n >= 100 ? Math.round(n) : Math.round(n * 10) / 10);
+const left = (j) => { const s = Math.max(1, Math.round((j.size - j.got) / j.speed)); return s > 90 ? `${Math.round(s / 60)} min left` : `${s} s left`; };
+const say = (j) => ({ run: `${MB(Math.floor(j.got))} of ${j.size} MB, ${left(j)}`, paused: `Paused, ${MB(Math.floor(j.got))} of ${j.size} MB`, failed: j.why || 'Connection lost', done: `${j.size} MB`, wait: 'Starts next' }[j.state]);
+
+const PIC = {
+  icons: () => ['mail', 'calendar', 'printer', 'phone', 'folder', 'users', 'chat', 'laptop', 'receipt', 'clock', 'briefcase', 'pin'].map((n) => ui.icon(n)).join(''),
+  slides: () => '<svg viewBox="0 0 160 120"><rect class="q" x="34" y="20" width="106" height="60" rx="3"/><rect class="p" x="20" y="34" width="112" height="64" rx="3"/><rect class="i" x="30" y="44" width="40" height="6" rx="2"/><rect class="l" x="30" y="56" width="32" height="3" rx="1"/><rect class="l" x="30" y="63" width="36" height="3" rx="1"/><rect class="l" x="30" y="70" width="26" height="3" rx="1"/><rect class="q" x="80" y="72" width="8" height="16"/><rect class="q" x="92" y="64" width="8" height="24"/><rect class="q" x="104" y="68" width="8" height="20"/><rect class="i" x="116" y="50" width="8" height="38"/></svg>',
+  invoice: () => '<svg viewBox="0 0 160 120"><rect class="q" x="66" y="12" width="60" height="84" rx="3" transform="rotate(7 96 54)"/><rect class="p" x="44" y="18" width="64" height="88" rx="3"/><rect class="i" x="52" y="27" width="22" height="7" rx="2"/><rect class="l" x="52" y="42" width="30" height="3" rx="1"/><rect class="l" x="52" y="54" width="48" height="2"/><rect class="l" x="52" y="62" width="48" height="2"/><rect class="l" x="52" y="70" width="48" height="2"/><rect class="l" x="52" y="78" width="48" height="2"/><rect class="i" x="80" y="88" width="20" height="6" rx="2"/></svg>',
+  sheet: () => '<svg viewBox="0 0 160 120"><rect class="p" x="22" y="24" width="116" height="72" rx="3"/><path class="i" d="M25 24h110a3 3 0 0 1 3 3v9H22v-9a3 3 0 0 1 3-3z"/>' + [0, 1, 2, 3, 4].map((r) => `<rect class="${r === 4 ? 'i' : 'l'}" x="29" y="${43 + r * 10}" width="${[24, 30, 21, 27, 18][r]}" height="3" rx="1"/>` + [0, 1, 2].map((c) => `<rect class="${r === 4 ? 'q' : 'l'}" x="${72 + c * 22}" y="${43 + r * 10}" width="14" height="3" rx="1"/>`).join('')).join('') + '</svg>',
+  contract: () => '<svg viewBox="0 0 160 120"><rect class="q" x="38" y="14" width="60" height="84" rx="3" transform="rotate(-6 68 56)"/><rect class="p" x="54" y="18" width="64" height="88" rx="3"/><rect class="i" x="62" y="28" width="34" height="6" rx="2"/>' + [42, 49, 56, 63, 70].map((y, n) => `<rect class="l" x="62" y="${y}" width="${n === 4 ? 26 : 48}" height="2.5" rx="1"/>`).join('') + '<path d="M64 94c5-10 8-10 7-2s6-8 9-5 4 5 9 1" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+const cover = (k, extra = '') => `<span class="cover cover--${k} ${extra}" aria-hidden="true">${PIC[k]()}</span>`;
+document.querySelectorAll('[data-cover]').forEach((el) => { el.outerHTML = cover(el.dataset.cover, el.dataset.extra || ''); });
+
+const FILES = [['slides', 'Report slides', 'report-slides-2.0.pptx', 42], ['icons', 'Office icons', 'office-icons-3.2.zip', 23], ['invoice', 'Invoice and quote templates', 'invoice-and-quote-templates-1.4-all-languages.zip', 4], ['sheet', 'Cash flow planner', 'cash-flow-planner-2027.xlsx', 1.2]];
+$('files').innerHTML = FILES.map(([k, n, f, s], i) => `<li class="row">${cover(k)}<span class="ui-two ui-two--wrap"><span>${n}</span><small>${s} MB</small></span><button class="ui-btn" data-get="${i}" aria-label="Download ${n}"><i data-ui-icon="download"></i><span class="wide">Download</span></button></li>`).join('');
+const S = { default: [[0, 18, 'run'], [2, 4, 'done']], one: [[1, 3, 'run']], finished: [[0, 42, 'done'], [1, 23, 'done'], [2, 4, 'done']], failed: [[0, 18, 'failed'], [2, 4, 'done']], paused: [[0, 18, 'paused'], [2, 4, 'done']], empty: [] };
+let id = 0, news = '', hide = 0;
+const mk = ([i, got, state]) => ({ id: ++id, i, name: FILES[i][2], size: FILES[i][3], speed: 3, got, state });
+let jobs = (S[ui.state] || S.default).map(mk);
+const isOpen = () => $('pop').matches(':popover-open');
+const act = (a, icon, label) => `<button class="ui-btn ui-btn--ghost ui-btn--icon" data-a="${a}" aria-label="${label}">${ui.icon(icon)}</button>`;
+function row(j) {
+  const li = document.querySelector(`[data-j="${j.id}"]`) || $('jobs').insertAdjacentElement('afterbegin', Object.assign(document.createElement('li'), { className: 'job' }));
+  const had = li.contains(document.activeElement); li.dataset.j = j.id; li.className = `job job--${j.state}`;
+  li.innerHTML = `<span class="job__t">${j.state === 'done' ? `<button class="job__n" data-a="open" aria-label="Open ${j.name}">${j.name}</button>` : `<span class="job__n">${j.name}</span>`}${/run|paused/.test(j.state) ? `<progress class="ui-progress" max="${j.size}" value="${j.got}" aria-label="${j.name}"></progress>` : ''}<span class="job__s">${say(j)}</span></span><span class="job__b">${
+    j.state === 'run' ? act('pause', 'pause', `Pause ${j.name}`) + act('stop', 'x', `Cancel ${j.name}`) : j.state === 'paused' ? act('go', 'play', `Go on with ${j.name}`) + act('stop', 'x', `Cancel ${j.name}`) : j.state === 'failed' ? `<button class="ui-btn ui-btn--sm" data-a="go">Try again</button>` : act('folder', 'folder', `Show ${j.name} in its folder`)}</span>`;
+  if (had) li.querySelector('.job__b button').focus();
+}
+function bar() {
+  const r = jobs.filter((j) => j.state === 'run' || j.state === 'paused'), got = r.reduce((s, j) => s + j.got, 0), all = r.reduce((s, j) => s + j.size, 0), p = all ? got / all : 0, C = 2 * Math.PI * 9.5;
+  $('btn').innerHTML = `<svg class="ring ${r.length ? '' : 'ring--rest'}" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5"/><circle class="r2" cx="11" cy="11" r="9.5" stroke-dasharray="${C * p} ${C}"/><path d="${r.length ? 'M11 7v7m-3-2.6 3 2.8 3-2.8' : 'M11 3.5v10m-4.200-3.800 4.200 4 4.200-4M4 15v2.500h14V15'}"/></svg>${news && !isOpen() ? `<span class="dot ${news === 'bad' ? 'dot--bad' : ''}"></span>` : ''}`;
+  $('btn').setAttribute('aria-label', r.length ? `Downloads, ${Math.round(p * 100)}% done` : news === 'bad' ? 'Downloads, one failed' : news ? 'Downloads, finished' : 'Downloads');
+  $('none').hidden = jobs.length > 0;
+}
+function popup() { if (!isOpen()) ui.show($('pop'), $('btn'), { align: 'end' }); }
+function later() { clearTimeout(hide); hide = setTimeout(() => { if (isOpen() && !$('pop').matches(':hover') && !$('pop').contains(document.activeElement) && !jobs.some((j) => j.state === 'run')) { ui.hide($('pop')); bar(); } }, 5000); }
+setInterval(() => jobs.forEach((j) => {
+  if (j.state !== 'run') return;
+  j.got = Math.min(j.size, j.got + j.speed / 4);
+  if (j.got >= j.size) { j.state = 'done'; news = news || 'done'; row(j); ui.say(`${j.name} is downloaded`); later(); }
+  else { const li = document.querySelector(`[data-j="${j.id}"]`); li.querySelector('progress').value = j.got; li.querySelector('.job__s').textContent = say(j); }
+  bar();
+}), 250);
+$('jobs').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const li = b.closest('.job'), j = jobs.find((x) => x.id === +li.dataset.j), a = b.dataset.a;
+  if (a === 'pause') j.state = 'paused'; if (a === 'go') { j.state = 'run'; news = ''; }
+  if (a === 'open') ui.toast(`Opening ${j.name}`); if (a === 'folder') ui.toast(`Showing ${j.name} in Downloads`);
+  if (a === 'stop') { jobs = jobs.filter((x) => x !== j); li.remove(); bar(); $('pop').querySelector('button').focus(); return ui.toast(`Cancelled ${j.name}`, { action: 'Start again', onAction() { j.state = 'run'; jobs.push(j); row(j); bar(); } }); }
+  if (/pause|go/.test(a)) { row(j); bar(); }
+});
+$('files').addEventListener('click', (e) => { const b = e.target.closest('[data-get]'); if (!b) return; const i = +b.dataset.get, on = jobs.find((j) => j.i === i && /run|paused/.test(j.state)); if (!on) { const j = mk([i, 0, 'run']); jobs.push(j); row(j); } news = ''; popup(); bar(); });
+$('btn').addEventListener('click', () => { news = ''; clearTimeout(hide); setTimeout(bar, 30); });
+jobs.slice().reverse().forEach(row);
+if (ui.state === 'finished') news = 'done'; if (ui.state === 'failed') news = 'bad';
+bar();
+window.addEventListener('load', () => { popup(); bar(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency call bar with the waiting time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; } @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: var(--surface); } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset { margin: 0; } ul, ol, fieldset { padding: 0; list-style: none; border: 0; } p { text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; } h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); }
+  h1 { font-size: 44px; line-height: 50px; letter-spacing: -.026em; } h2 { font-size: 28px; line-height: 34px; letter-spacing: -.018em; } h3 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .wrap { width: min(1200px, 100% - 64px); margin-inline: auto; } .muted { color: var(--text-muted); } .num { font-variant-numeric: tabular-nums; white-space: nowrap; } .lead { font-size: 18px; line-height: 28px; color: var(--text-muted); }
+  .site { border-bottom: 1px solid var(--line); } .site .wrap { display: flex; align-items: center; gap: var(--sp-6); min-height: 64px; }
+  .brand { font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; margin-right: auto; } .site nav { display: flex; gap: var(--sp-6); } .site a:not(.ui-btn) { color: var(--text); text-decoration: none; padding-block: 10px; } .site nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .pic { display: block; width: 100%; height: 100%; } .shot { border-radius: var(--r-lg); overflow: clip; background: var(--surface-2); }
+  .foot { margin-top: 72px; border-top: 1px solid var(--line); padding-block: 28px 40px; } .foot .wrap { display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: space-between; align-items: center; } .foot a { color: inherit; padding-block: 8px; }
+  @media (max-width: 860px) { .wrap { width: calc(100% - 32px); } h1 { font-size: 32px; line-height: 38px; } h2 { font-size: 24px; line-height: 30px; } .lead { font-size: var(--fs-16); line-height: 24px; } .site nav.wide { display: none; } .site .wrap { gap: var(--sp-3); min-height: 56px; } .foot { margin-top: 48px; } }
+  main { padding: 36px 0 56px; } .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; align-items: start; } .bars { display: grid; gap: 28px; } figure { display: grid; gap: 8px; } figcaption { color: var(--text-muted); }
+  .eb { background: var(--strong); color: var(--on-strong); border-radius: var(--r-lg); padding: 18px 20px 18px 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; } .eb b { font-size: 22px; line-height: 28px; letter-spacing: -.012em; display: block; } .eb .s { opacity: 1; color: color-mix(in oklab, var(--on-strong) 82%, var(--strong)); }
+  .eb .ui-btn { background: var(--on-strong); color: var(--strong); border-color: transparent; } .eb .ui-btn:hover { background: color-mix(in oklab, var(--on-strong) 88%, var(--strong)); } .eb :focus-visible { outline-color: var(--on-strong); } .eb .two { display: flex; gap: 8px; } .eb .ui-btn.q { background: none; color: var(--on-strong); border-color: color-mix(in oklab, var(--on-strong) 55%, var(--strong)); }
+  .eb form { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 12px; } .eb form .ui-field { flex: 1 1 200px; max-width: 320px; } .eb .ui-label { color: var(--on-strong); } .eb .ui-error { color: var(--on-strong); }
+  .ph { border: 1px solid var(--line-press); border-radius: 32px; overflow: clip; height: 560px; display: grid; grid-template-rows: 1fr auto; background: var(--surface); } .ph .pg { padding: 28px 20px; display: grid; gap: 12px; align-content: start; } .ph .pg h2 { font-size: 24px; line-height: 30px; } .ph .eb, .fixed .eb { border-radius: 0; grid-template-columns: minmax(0, 1fr); padding: 14px 16px 18px; gap: 10px; } .ph .eb b { font-size: 17px; line-height: 22px; } .ph .eb .ui-btn { width: 100%; }
+  .onpage .bars, .onpage aside { display: none; } .onpage .cols { display: block; } .onpage main { padding-top: 0; } .page { display: none; } .onpage .page { display: block; } .page .eb { border-radius: 0; margin-inline: calc(50% - 50vw); padding-inline: max(32px, calc(50vw - 600px)); position: sticky; top: 0; z-index: 3; } .page h1 { margin-top: 48px; } .page .lead { margin: 8px 0 32px; } .page ul li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); font-size: var(--fs-16); } .page ul { max-width: 720px; }
+  @media (max-width: 860px) { main { padding: 20px 0 32px; } .cols { grid-template-columns: minmax(0, 1fr); } aside { display: none; } .bars { gap: 22px; } .eb { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; } .eb b { font-size: 19px; line-height: 25px; } .eb .ui-btn { width: 100%; } .eb .two { flex-wrap: wrap; } .eb .two .ui-btn { flex: 1 1 130px; width: auto; } .eb form .ui-field { max-width: none; }
+    .page .eb { position: fixed; inset: auto 0 0; margin: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); } .page h1 { margin-top: 24px; } .page { padding-bottom: 130px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><h1 class="ui-sr">Emergency call bar</h1><div class="cols"><div class="bars" id="bars"></div><aside><figure><div class="ph"><div class="pg"><h2>Marlow Plumbing</h2><p class="muted">Pipes, drains, hot water and gas in Alderton and around.</p><p><b>From $120</b><br><span class="muted">Dripping tap or running toilet</span></p><p><b>From $160</b><br><span class="muted">Blocked toilet, sink or drain</span></p><p><b>From $180</b><br><span class="muted">Burst or leaking pipe</span></p></div><div id="phb"></div></div><figcaption>On a phone: at the bottom, always there</figcaption></figure></aside></div>
+<div class="page"><div id="pgb"></div><h2 style="font-size:40px;line-height:46px;margin-top:48px">Plumbers in Alderton</h2><p class="lead">Six of us, all our own, since 2009.</p><ul><li><span>Burst or leaking pipe</span><span class="num">from $180</span></li><li><span>Blocked toilet, sink or drain</span><span class="num">from $160</span></li><li><span>No hot water</span><span class="num">from $190</span></li><li><span>Gas leak or gas fitting</span><span class="num">from $210</span></li><li><span>Dripping tap or running toilet</span><span class="num">from $120</span></li><li><span>Washing machine connection</span><span class="num">from $130</span></li><li><span>New toilet or basin</span><span class="num">from $420</span></li><li><span>Pipes checked before you buy a house</span><span class="num">$280</span></li><li><span>Rain water tank</span><span class="num">from $900</span></li><li><span>Gutters and downpipes</span><span class="num">from $240</span></li><li><span>Bathroom</span><span class="num">by quote</span></li></ul></div></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, D = ui.date, TODAY = D.today();
+const isPhone = (t) => t.replace(/\D/g, '').length === 10;
+/* checks one field, shows or hides the message under it */
+const check = (input, ok, text) => { let e = $(`#${input.id}-e`); if (!e) { e = document.createElement('p'); e.className = 'ui-error'; e.id = `${input.id}-e`; input.closest('.ui-field').append(e); input.addEventListener('input', () => { e.hidden = true; input.removeAttribute('aria-invalid'); }); } e.hidden = ok; e.innerHTML = `${ui.icon('alert', 'sm')}<span>${esc(text)}</span>`; input.setAttribute('aria-describedby', e.id); if (ok) input.removeAttribute('aria-invalid'); else { input.setAttribute('aria-invalid', 'true'); input.focus(); } return ok; };
+const TEL = '(03) 5550 1860', telBtn = (cls, words = '') => `<a class="ui-btn ${cls}" href="tel:0355501860">${ui.icon('phone')}${words}<span class="num">${TEL}</span></a>`;
+const ask = { busy: 'idle' }; let tel = '';
+const eb = (id, title, sub, act, more = '') => `<section class="eb" id="${id}" aria-label="Plumbing emergency"><div><b>${title}</b><span class="s">${sub}</span></div>${act}${more}</section>`;
+const free = (id) => eb(id, 'Plumbing emergency? We answer in 1 minute', 'A plumber can be with you by 11:10 am', telBtn('ui-btn--xl'));
+const busy = () => ask.busy === 'asked' ? eb('busy', 'We ring you in about 12 minutes', `On ${esc(tel)}. Your place in the line is kept.`, '<button class="ui-btn ui-btn--xl q" data-stop>Do not ring me</button>')
+  : eb('busy', 'Plumbing emergency? 12 minutes on hold', 'Or keep your place and we ring you', `<span class="two">${ask.busy === 'form' ? '' : '<button class="ui-btn ui-btn--xl" data-ring>Ring me back</button>'}${telBtn('ui-btn--xl q')}</span>`, ask.busy === 'form' ? '<form id="f" novalidate><div class="ui-field"><label class="ui-label" for="tel">Your phone number</label><input class="ui-input ui-input--xl" id="tel" type="tel" autocomplete="tel"></div><button class="ui-btn ui-btn--xl">Ring me back</button></form>' : '');
+function draw() {
+  document.body.classList.toggle('onpage', ui.state === 'on-a-page');
+  $('#bars').innerHTML = [['Somebody is free', free('free')], ['Everybody is on the phone', busy()], ['At night, when it costs more', eb('night', 'Plumbing emergency? We answer all night', 'With you by 11:50 pm. Coming out costs $180 instead of $95', telBtn('ui-btn--xl'))], ['Nobody can come today', eb('none', 'We cannot come before 7:00 am', 'Kingsley Drains can. We know them and trust them', `<a class="ui-btn ui-btn--xl" href="tel:0355507725">${ui.icon('phone')}<span class="num">(03) 5550 7725</span></a>`)]].map(([c, h]) => `<figure><figcaption>${c}</figcaption>${h}</figure>`).join('');
+  $('#phb').innerHTML = eb('small', 'Emergency? With you by 11:10 am', '', telBtn('ui-btn--xl')).replace('<span class="s"></span>', ''); $('#pgb').outerHTML = free('pgb');
+}
+const again = (sel) => { draw(); $(sel)?.focus({ preventScroll: true }); };
+document.addEventListener('click', (e) => { if (e.target.closest('[data-ring]')) { ask.busy = 'form'; again('#tel'); } if (e.target.closest('[data-stop]')) { ask.busy = 'idle'; again('[data-ring]'); ui.toast('We will not ring.', { action: 'Undo', onAction() { ask.busy = 'asked'; draw(); } }); } });
+document.addEventListener('submit', (e) => { if (e.target.id !== 'f') return; e.preventDefault(); if (!check($('#tel'), isPhone($('#tel').value), 'Write 10 digits, such as 0400 555 014')) return; tel = $('#tel').value.trim(); ask.busy = 'asked'; again('[data-stop]'); ui.settle($('#busy')); ui.say('We ring you in about 12 minutes'); });
+document.addEventListener('ui:state', () => { const s = ui.state; ask.busy = s === 'ring-back-form' ? 'form' : s === 'ring-back-asked' ? 'asked' : 'idle'; if (s === 'ring-back-asked') tel = '0400 555 014'; draw(); });
+draw();
+</script>
+</body>
+</html>

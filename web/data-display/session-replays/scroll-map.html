@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* the recorded page, drawn at its own size and scaled into the frame */
+  .frame { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface-2); min-width: 0; } .frame__bar { display: flex; align-items: center; gap: 6px; padding: 7px 12px; font-size: var(--fs-12); line-height: 18px; color: var(--text-muted); border-bottom: 1px solid var(--line); }
+  .view { position: relative; overflow: hidden; } .rp { position: absolute; left: 0; top: 0; width: 880px; transform-origin: 0 0; background: var(--surface); color: var(--text); font-size: 14px; line-height: 20px; user-select: none; -webkit-user-select: none; }
+  .rp__top { display: flex; justify-content: space-between; padding: 16px 32px; border-bottom: 1px solid var(--line); } .rp__top b { font-size: 16px; } .rp__h { padding: 24px 32px 0; font-size: 24px; line-height: 32px; font-weight: 600; }
+  .rp__cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; padding: 20px 32px 36px; align-items: start; } .rp__sec { padding-bottom: 24px; } .rp__t { display: block; margin-bottom: 10px; font-size: 16px; }
+  .rp__g { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; } .rp__f { grid-column: span 6; } .rp__f.h { grid-column: span 3; } .rp__f small { display: block; margin-bottom: 3px; font-size: 13px; line-height: 18px; color: var(--text-muted); } .bx { display: block; height: 38px; padding: 8px 10px; border: 1px solid var(--line-field); border-radius: 6px; overflow: hidden; white-space: nowrap; letter-spacing: 1px; } .rp__f em { display: none; margin-top: 3px; font-size: 13px; line-height: 18px; font-style: normal; color: var(--bad); }
+  .is-on .bx { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); } .rp__f.is-bad .bx { border-color: var(--bad); } .rp__f.is-bad em { display: block; }
+  .rp__o { display: flex; gap: 10px; align-items: center; padding: 11px 12px; border: 1px solid var(--line-press); border-radius: 6px; margin-bottom: 8px; } .rp__o i { width: 16px; height: 16px; border: 1.5px solid var(--line-field); border-radius: 50%; } .rp__o span { flex: 1; } .rp__o.is-sel { border-color: var(--accent); } .rp__o.is-sel i { border: 5px solid var(--accent); }
+  .rp__pay { display: block; padding: 13px; border-radius: 6px; background: var(--primary); color: var(--on-primary); text-align: center; font-weight: 600; } .rp__n { margin-top: 10px; font-size: 13px; color: var(--text-muted); text-align: center; } .rp__n u, .rp__top span { text-underline-offset: 3px; }
+  .rp__side { padding: 16px; border-radius: 8px; background: var(--surface-2); } .rp__p { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding-bottom: 12px; } .rp__p svg { width: 64px; height: 64px; border-radius: 6px; display: block; } .rp__c { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 4px 0 14px; } .rp__c .rp__f { grid-column: auto; } .rp__c .bx { background: var(--surface); } .rp__a { margin-top: 21px; padding: 8px 12px; border: 1px solid var(--line-press); border-radius: 6px; background: var(--surface); height: 38px; } .rp__s { display: flex; justify-content: space-between; padding: 3px 0; } .rp__s.t { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--line-press); font-weight: 600; font-size: 16px; }
+  .rp__q { padding: 0 32px 32px; } .rp__q div { display: flex; justify-content: space-between; padding: 13px 0; border-top: 1px solid var(--line); } .rp__foot { padding: 28px 32px; background: var(--surface-2); color: var(--text-muted); font-size: 13px; }
+  .rp--phone { width: 360px; } .rp--phone .rp__cols { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 16px 16px 28px; } .rp--phone .rp__side { order: -1; } .rp--phone .rp__top { padding: 14px 16px; } .rp--phone .rp__h { padding: 18px 16px 0; font-size: 22px; } .rp--phone .rp__q { padding: 0 16px 24px; } .rp--phone .rp__foot { padding: 22px 16px; }
+  .over { position: absolute; inset: 0; }
+  .over canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; } .view { overflow-x: auto; } .frame { margin-inline: auto; width: 100%; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .cols { display: grid; grid-template-columns: minmax(0, 680px) minmax(280px, 1fr); gap: 32px; align-items: start; } .side { position: sticky; top: 20px; min-width: 0; }
+  .scale { display: flex; align-items: center; gap: 8px; font-size: var(--fs-13); color: var(--text-muted); } .scale i { width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, oklch(.75 .1 240), oklch(.8 .16 145), oklch(.88 .17 95), oklch(.62 .23 28)); }
+  body { background: var(--surface); } h1, h2, h3, p { margin: 0; } h1 { font-size: var(--fs-20); line-height: 28px; } h2 { font-size: var(--fs-14); line-height: 20px; } .ui-page { gap: 16px; padding-block: 24px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 20px; } .side { position: static; } .ui-page { padding: 16px; } }
+  .band { position: absolute; inset: 0; opacity: .42; pointer-events: none; } .ln { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed var(--text); pointer-events: none; } .ln span { position: absolute; right: 10px; top: -13px; padding: 2px 9px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line-press); font-size: var(--fs-13); line-height: 20px; font-weight: 500; white-space: nowrap; } .ln.is-fold span { right: auto; left: 10px; }
+  .hand { position: absolute; left: 0; right: 0; height: 36px; margin-top: -18px; cursor: ns-resize; touch-action: none; border-radius: 4px; } .hand::before { content: ""; position: absolute; left: 0; right: 0; top: 17px; height: 3px; background: var(--strong); } .hand b { position: absolute; left: 50%; top: 0; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px; border-radius: 18px; background: var(--strong); color: var(--on-strong); font-size: var(--fs-16); white-space: nowrap; box-shadow: var(--shadow); }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 4px 12px; width: 100%; padding: 9px 8px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .part:hover { background: var(--wash-1); } .part[aria-current] { background: var(--wash-accent); } .part b { text-align: right; font-variant-numeric: tabular-nums; } .part i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--c1) var(--v), var(--surface-2) var(--v)); } .drop { color: var(--bad); font-size: var(--fs-13); font-weight: 500; } .parts { margin: 8px -8px 0; padding: 0; list-style: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="p-lamp" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 34%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 34%, oklch(0.99 0.003 90))" d="M30 62h60l22 58H8z"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 80%, oklch(0.99 0.003 90))" d="M44 28h32l14 34H30z"/><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 60%, oklch(0.27 0.03 250))" d="M57 62h6v34h-6zM44 96h32v6H44z"/><path fill="color-mix(in oklab, oklch(0.62 0.12 345) 70%, oklch(0.99 0.003 90))" d="M0 102h120v18H0z"/></symbol>
+<symbol id="p-mug" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice"><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 26%, oklch(0.99 0.003 90))" d="M0 0h120v120H0z"/><path fill="color-mix(in oklab, oklch(0.7 0.13 45) 52%, oklch(0.99 0.003 90))" d="M0 84h120v36H0z"/><path fill="none" stroke="color-mix(in oklab, oklch(0.72 0.1 80) 70%, oklch(0.99 0.003 90))" stroke-width="7" d="M58 58h8q12 0 12 11t-12 11h-8"/><path fill="color-mix(in oklab, oklch(0.72 0.1 80) 70%, oklch(0.99 0.003 90))" d="M20 48h42v34q0 12-12 12H32q-12 0-12-12z"/><path fill="oklch(0.99 0.003 90)" d="M72 66h30v24q0 10-9 10H81q-9 0-9-10z"/><path fill="none" stroke="oklch(0.99 0.003 90)" stroke-width="3" stroke-linecap="round" d="M33 40q-5-7 0-13t0-12M47 40q-5-7 0-13t0-12"/></symbol>
+</defs></svg>
+<main class="ui-page ui-page--wide">
+  <header class="ui-spread"><div><h1 id="ti"></h1><p class="ui-muted" id="sub"></p></div><span class="ui-segment" role="group" aria-label="Device" id="dev"><button data-value="desktop">Computer</button><button data-value="phone">Phone</button></span></header>
+  <div class="cols"><section aria-label="Scroll map">
+      <div class="frame" id="frame"><div class="frame__bar"><i data-ui-icon="lock sm"></i>harrowstreet.example/checkout</div>
+        <div class="view" id="view"><div class="rp" id="rp" aria-hidden="true" inert>
+          <div class="rp__top"><b data-e="logo">Harrow Street</b><span data-e="help">Help</span></div><div class="rp__h">Checkout</div>
+          <div class="rp__cols"><div>
+            <div class="rp__sec" data-e="s-contact"><b class="rp__t">Contact</b><div class="rp__f" data-e="email"><small>Email</small><span class="bx"></span></div></div>
+            <div class="rp__sec" data-e="s-address"><b class="rp__t">Delivery address</b><div class="rp__g"><div class="rp__f" data-e="name"><small>Full name</small><span class="bx"></span></div><div class="rp__f" data-e="street"><small>Street</small><span class="bx"></span></div><div class="rp__f h" data-e="suburb"><small>Suburb</small><span class="bx"></span></div><div class="rp__f h" data-e="postcode"><small>Postcode</small><span class="bx"></span><em>Add a postcode</em></div></div></div>
+            <div class="rp__sec" data-e="s-delivery"><b class="rp__t">Delivery</b><div class="rp__o is-sel" data-e="std"><i></i><span>Standard, 3 to 5 days</span>$9.00</div><div class="rp__o" data-e="exp"><i></i><span>Express, tomorrow</span>$18.00</div><div class="rp__o" data-e="pick"><i></i><span>Pick up in Fitzroy</span>Free</div></div>
+            <div class="rp__sec" data-e="s-payment"><b class="rp__t">Payment</b><div class="rp__g"><div class="rp__f" data-e="card"><small>Card number</small><span class="bx"></span></div><div class="rp__f h" data-e="expiry"><small>Expiry</small><span class="bx"></span></div><div class="rp__f h" data-e="cvc"><small>Security code</small><span class="bx"></span></div></div></div>
+            <div class="rp__pay" data-e="pay">Pay $218.00</div><div class="rp__n">You can <u data-e="returns">return anything</u> within 30 days</div>
+          </div><div class="rp__side" data-e="s-basket"><b class="rp__t">Your basket</b>
+            <div class="rp__p"><svg data-e="photo1"><use href="#p-lamp"/></svg><span>Arden table lamp</span><b>$145.00</b></div><div class="rp__p"><svg data-e="photo2"><use href="#p-mug"/></svg><span>Stoneware mug, set of 4</span><b>$64.00</b></div>
+            <div class="rp__c"><div class="rp__f" data-e="code"><small>Discount code</small><span class="bx"></span><em>We do not know this code</em></div><span class="rp__a" data-e="apply">Apply</span></div>
+            <div class="rp__s"><span>Delivery</span><span>$9.00</span></div><div class="rp__s t" data-e="total"><span>Total</span><span>$218.00</span></div></div></div>
+          <div class="rp__q" data-e="s-questions"><b class="rp__t">Questions</b><div data-e="faq1">When will it arrive?<span>+</span></div><div data-e="faq2">Can I change my order later?<span>+</span></div><div data-e="faq3">Which cards do you take?<span>+</span></div></div>
+          <div class="rp__foot" data-e="s-footer">Harrow Street, 214 Harrow Street, Fitzroy</div>
+        </div><div class="over" id="over"></div></div></div>
+  </section><aside class="side"><h2>How many get to see it</h2><ul class="parts" id="parts"></ul></aside></div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id), clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  const PTR = '<svg class="ui-icon ui-icon--sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l11 7-5 1.2L8.500 16z"/></svg>';
+  const view = $('view'), rp = $('rp'), over = $('over'), el = (e) => rp.querySelector(`[data-e="${e}"]`);
+  let scale = 1, pos = {};
+  const measure = () => { const r = rp.getBoundingClientRect(), k = r.width / rp.offsetWidth; pos = {}; rp.querySelectorAll('[data-e]').forEach((n) => { const b = (n.querySelector(':scope > .bx') || n).getBoundingClientRect(); pos[n.dataset.e] = { x: (b.left - r.left) / k, y: (b.top - r.top) / k, w: b.width / k, h: b.height / k }; }); };
+  const PW = { desktop: 880, phone: 360 }; let dev = innerWidth < 640 ? 'phone' : 'desktop', drawMap = () => {};
+  function fit() { rp.classList.toggle('rp--phone', dev === 'phone'); $('frame').style.maxWidth = dev === 'phone' ? '402px' : ''; const w = PW[dev]; scale = clamp(view.clientWidth / w, .62, 1.15); rp.style.transform = `scale(${scale})`; view.style.height = Math.round(rp.offsetHeight * scale) + 'px'; over.style.width = w * scale + 'px'; over.style.height = rp.offsetHeight * scale + 'px'; over.style.right = over.style.bottom = 'auto'; measure(); drawMap(); }
+  /* cold to hot, the same in every theme because it is a scale */
+  const ramp = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 1; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 256, 0); [[0, 'oklch(.75 .1 240)'], [.35, 'oklch(.8 .16 145)'], [.65, 'oklch(.88 .17 95)'], [1, 'oklch(.62 .23 28)']].forEach((s) => g.addColorStop(...s)); x.fillStyle = g; x.fillRect(0, 0, 256, 1); return x.getImageData(0, 0, 256, 1).data; })();
+  function random(seed) { return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  /* weights: { element: how many }. Gives points spread over each element */
+  function scatter(weights, per) { const r = random(7), g = () => (r() + r() + r() + r() - 2) / 2, pts = []; for (const [k, n] of Object.entries(weights)) { const b = pos[k]; if (!b) continue; for (let i = 0; i < Math.round(n / per); i++) pts.push([b.x + b.w * .5 + clamp(g() * Math.min(b.w * .5, 110), -b.w * .48, b.w * .48), b.y + b.h * (.5 + clamp(g() * .6, -.48, .48)), per]); } return pts; }
+  function paint(canvas, pts, radius = 26) { const S = 4, W = Math.ceil(PW[dev] / S), H = Math.ceil(rp.offsetHeight / S), a = new Float32Array(W * H), R = radius / S; let top = 0;
+    for (const [x, y, w] of pts) { const cx = x / S, cy = y / S, m = Math.ceil(R * 2); for (let j = Math.max(0, cy - m | 0); j < Math.min(H, cy + m); j++) for (let i = Math.max(0, cx - m | 0); i < Math.min(W, cx + m); i++) { const v = a[j * W + i] += w * Math.exp(-((i - cx) ** 2 + (j - cy) ** 2) / (R * R)); if (v > top) top = v; } }
+    canvas.width = W; canvas.height = H; const x = canvas.getContext('2d'), im = x.createImageData(W, H); for (let i = 0; i < a.length; i++) { const v = Math.pow(a[i] / (top || 1), .62), c = Math.min(255, v * 255 | 0) * 4; if (v < .05) continue; im.data[i * 4] = ramp[c]; im.data[i * 4 + 1] = ramp[c + 1]; im.data[i * 4 + 2] = ramp[c + 2]; im.data[i * 4 + 3] = 215 * Math.min(1, v * 1.500); } x.putImageData(im, 0, 0); }
+  new ResizeObserver(() => fit()).observe(view);
+  /* share of visits that had this part on the screen */
+  const R = { desktop: [['s-contact', 100], ['s-address', 100], ['s-delivery', 97], ['s-payment', 84], ['pay', 58], ['s-questions', 31], ['s-footer', 12]], phone: [['s-basket', 100], ['s-contact', 86], ['s-address', 79], ['s-delivery', 66], ['s-payment', 55], ['pay', 44], ['s-questions', 17], ['s-footer', 6]] };
+  const N = { 's-basket': 'Your basket', 's-contact': 'Contact', 's-address': 'Delivery address', 's-delivery': 'Delivery', 's-payment': 'Payment', pay: 'Pay button', 's-questions': 'Questions', 's-footer': 'Footer' }, V = { desktop: 783, phone: 501 }, FOLD = { desktop: 640, phone: 610 };
+  let y = null, K = [], few = false;
+  over.innerHTML = '<div class="band"></div><div id="lines"></div><div class="hand" id="hand" role="slider" tabindex="0" aria-orientation="vertical" aria-label="How far down the page" aria-valuemin="0" aria-valuemax="100"><b></b></div>';
+  const share = (v) => { let i = 0; while (i < K.length - 2 && K[i + 1][0] < v) i++; const [a, b] = [K[i], K[i + 1]]; return a[1] + (b[1] - a[1]) * clamp((v - a[0]) / (b[0] - a[0] || 1), 0, 1); };
+  const where = (s) => { for (let v = 0; v < rp.offsetHeight; v += 2) if (share(v) < s) return v; return rp.offsetHeight; };
+  drawMap = () => {
+    const H = rp.offsetHeight; K = [[0, 100], [FOLD[dev] * .8, 100]]; for (const [k, s] of R[dev]) { const v = pos[k].y + (k === 'pay' ? pos[k].h : 10); if (v > K.at(-1)[0]) K.push([v, s]); } K.push([H, dev === 'desktop' ? 9 : 4]);
+    const st = []; for (let i = 0; i <= 40; i++) { const c = Math.round(share(H * i / 40) * 2.55) * 4; st.push(`rgb(${ramp[c]} ${ramp[c + 1]} ${ramp[c + 2]}) ${i * 2.5}%`); } over.querySelector('.band').style.background = `linear-gradient(${st})`;
+    $('lines').innerHTML = `<div class="ln is-fold" style="top:${FOLD[dev] * scale}px"><span>First screen ends here</span></div>` + [75, 25].map((s) => `<div class="ln" style="top:${where(s) * scale}px"><span>${s}%</span></div>`).join('');
+    const pay = R[dev].find((r) => r[0] === 'pay')[1]; $('ti').textContent = `${pay}% of visitors get as far as the Pay button`; $('sub').textContent = few ? '14 visits so far. Wait for 100 before you move things.' : `${V[dev]} visits to the checkout ${dev === 'desktop' ? 'on a computer' : 'on a phone'}, last 7 days`;
+    let big = 0; R[dev].slice(0, -2).forEach(([, s], i) => { if (i && R[dev][i - 1][1] - s > (big ? R[dev][big - 1][1] - R[dev][big][1] : 0)) big = i; });
+    $('parts').innerHTML = R[dev].map(([k, s], i) => `<li><button class="part" data-k="${k}"><span>${N[k]}</span><b>${s}%</b><i style="--v:${s}%"></i>${i === big ? `<span class="drop">Biggest loss: ${R[dev][i - 1][1] - s} of 100 stop before it</span>` : ''}</button></li>`).join('');
+    put(y ?? pos.pay.y + pos.pay.h);
+  };
+  function put(v) { y = clamp(v, 0, rp.offsetHeight - 14); const s = Math.round(share(y)), h = $('hand'); h.style.top = clamp(y * scale, 18, rp.offsetHeight * scale - 18) + 'px'; h.querySelector('b').textContent = `${s}% got this far`; h.setAttribute('aria-valuenow', Math.round(y / rp.offsetHeight * 100)); h.setAttribute('aria-valuetext', `${s}% got this far`); const now = R[dev].map((r) => r[0]).filter((k) => pos[k].y <= y + 1).sort((a, b) => pos[a].y - pos[b].y).pop(); $('parts').querySelectorAll('.part').forEach((b) => b.dataset.k === now ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); }
+  const from = (e) => (e.clientY - over.getBoundingClientRect().top) / scale; let drag = false;
+  over.onpointermove = (e) => { if (drag || e.pointerType === 'mouse') put(from(e)); }; $('hand').onpointerdown = (e) => { drag = true; $('hand').setPointerCapture(e.pointerId); }; $('hand').onpointerup = $('hand').onpointercancel = () => { drag = false; }; over.onclick = (e) => put(from(e));
+  $('hand').onkeydown = (e) => { const d = { ArrowDown: 20, ArrowUp: -20, PageDown: 120, PageUp: -120, Home: -1e5, End: 1e5 }[e.key]; if (d) { e.preventDefault(); put(y + d); $('hand').scrollIntoView({ block: 'nearest' }); } };
+  $('parts').onclick = (e) => { const b = e.target.closest('.part'); if (!b) return; const k = b.dataset.k; put(pos[k].y + (k === 'pay' ? pos[k].h : 10)); $('hand').scrollIntoView({ block: 'center', behavior: hf.reducedMotion ? 'auto' : 'smooth' }); };
+  $('dev').addEventListener('ui:change', (e) => { dev = e.detail.value; y = null; fit(); });
+  document.addEventListener('ui:state', () => { few = ui.state === 'few-visits'; if (ui.state === 'phone') dev = 'phone'; $('dev').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === dev)); fit(); if (ui.state === 'end-of-page') put(1e5); });
+</script>
+</body>
+</html>

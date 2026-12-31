@@ -91,8 +91,8 @@ One column: box, unread, fine, then next steps and the rest of the record. The s
 - [One measurement over time](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/single-value-over-time.md): A sentence and a line show where one value is heading, with what was done marked on it.
 - [Next step first](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
 - Alternative to [Patient portal home](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/patient-portal-home.md) in Health app screens: The patient’s start page: new result in the doctor’s words, what to do, next visit, ask a question.
+- Alternative to [Reference range bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/reference-range-bar.md) in Patient lists: A dot on a bar shows where the value falls: low, normal in green, or high.
 - Alternative to [Health summary by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/record-by-topic.md): Allergies on top, then a block each for medicines, conditions, results and more.
-- Alternative to [Care plan with daily tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/care-plan-page.md): Today's tasks to tick off, what the clinic does and when, and how close the goals are.
 
 ## Tested by agents, not by people
 

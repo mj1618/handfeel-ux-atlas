@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer health score with factors</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; } .stack > * { min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 880px; gap: var(--sp-8); }
+.light { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--surface); } .light.risk { background: var(--bad); border-radius: 6px; } .light.watch { background: var(--warn); } .light.well { background: var(--good); }
+.score { display: grid; grid-template-columns: auto minmax(0, 1fr) 260px; gap: var(--sp-8); align-items: center; }
+.score .n { font-size: 80px; line-height: 80px; font-weight: var(--fw-strong); letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .score .n small { font-size: var(--fs-16); font-weight: var(--fw-regular); color: var(--text-muted); letter-spacing: 0; }
+.score .say { display: grid; gap: var(--sp-1); } .score .say b { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-24); line-height: 32px; }
+.line svg { display: block; width: 100%; overflow: visible; } .line path { fill: none; stroke: var(--text-muted); stroke-width: 2; } .line circle { fill: var(--text); } .line text { font-size: 12px; fill: var(--text-muted); }
+.fac { list-style: none; margin: var(--sp-3) 0 0; padding: 0; border-top: 1px solid var(--line); } .fac > li { border-bottom: 1px solid var(--line); }
+.f { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 200px 76px 16px; gap: var(--sp-5); align-items: center; min-height: 64px; padding: var(--sp-3) var(--sp-2); border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); } .f:hover { background: var(--wash-1); }
+.f .ui-icon { color: var(--text-muted); transition: transform var(--dur-1); } .f[aria-expanded="true"] .ui-icon { transform: rotate(90deg); }
+.m { height: 10px; border-radius: 5px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; } .m > i { display: block; height: 100%; background: var(--text-muted); } .m.low > i { background: var(--bad); }
+.f .ui-num { text-align: right; } .ev { padding: 0 var(--sp-2) var(--sp-4); max-width: 520px; }
+@media (max-width: 720px) { .score { grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-4) var(--sp-5); } .score .n { font-size: 60px; line-height: 60px; } .score .n small { display: block; line-height: 20px; } .score .say b { font-size: var(--fs-20); } .line { grid-column: 1 / -1; max-width: 300px; } .f { grid-template-columns: minmax(0, 1fr) auto; gap: 8px var(--sp-3); padding: var(--sp-3) 0; } .f .m { grid-row: 2; grid-column: 1 / -1; } .f .ui-icon { display: none; } .ev { padding: 0 0 var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">Bellbird Logistics</h1><p class="quiet">Renews 14 February, $84,000 a year</p></div><div class="ui-row"><button class="ui-btn ui-btn--primary" id="call">Plan a call</button><button class="ui-btn ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More"><i data-ui-icon="more"></i></button></div></header>
+  <section class="score" id="score" aria-label="Health score"></section>
+  <section id="parts"></section>
+</main>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item" id="hand"><i data-ui-icon="edit"></i><span>Set health by hand</span></button><button class="ui-menu__item" id="auto" hidden><i data-ui-icon="undo"></i><span>Back to the calculated score</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ov" data-ui-strict aria-labelledby="ov-t"><button class="ui-sheet__grip" type="button"></button><form id="of" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ov-t">Set health by hand</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg"><div class="ui-choices" role="radiogroup" aria-label="Health"><label class="ui-choice"><input class="ui-radio" type="radio" name="b" value="risk"><span>At risk</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="b" value="watch"><span>Watch</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="b" value="well" checked><span>Healthy</span></label></div>
+    <div class="ui-field"><label class="ui-label" for="why">What does the score not know?</label><textarea class="ui-textarea" id="why" rows="2" aria-describedby="why-e"></textarea><p class="ui-error" id="why-e" hidden>Write the reason, so that others can follow it</p></div>
+    <p class="quiet">It counts for 30 days, until 27 January. Then the calculated score is back.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Set health</button></div></form></dialog>
+<script>
+/* ---- the marks: the same in both health options. Shape and word carry the meaning, colour only helps ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const BANDS = { risk: { word: 'At risk', icon: 'alert', tone: 'bad' }, watch: { word: 'Watch', icon: 'eye', tone: 'warn' }, well: { word: 'Healthy', icon: 'check', tone: 'good' } };
+const bandOf = (n) => n < 50 ? 'risk' : n < 75 ? 'watch' : 'well';
+const light = (band, size = '') => `<span class="light ${band} ${size}" aria-hidden="true">${ui.icon(BANDS[band].icon, 'sm')}</span>`;
+
+const CASES = {
+  low: { trend: [81, 79, 74, 66, 57, 48], parts: [
+    ['Use', 14, 40, '9 of 40 people signed in last week', [['Signed in, September', '31 of 40'], ['Signed in, last week', '9 of 40'], ['Last export', '2 December']]],
+    ['Support', 12, 25, '3 urgent tickets open', [['Oldest', '11 days, “Import stops at 80%”'], ['Opened in December', '7, usually 2 a month'], ['First answer', 'after 9 hours']]],
+    ['Mood', 8, 20, 'Gave 4 out of 10 on 3 December', [['Before, in June', '8 out of 10'], ['They wrote', '“The import costs us a day a week.”']]],
+    ['Payment', 14, 15, 'Pays on time', [['Last invoice', 'Paid 12 December, 2 days early']]]] },
+  high: { trend: [78, 80, 83, 85, 88, 90], parts: [
+    ['Mood', 15, 20, 'Gave 8 out of 10 on 3 December', [['Before, in June', '8 out of 10']]],
+    ['Support', 22, 25, '1 ticket open, not urgent', [['Opened in December', '1']]],
+    ['Use', 38, 40, '37 of 40 people signed in last week', [['Signed in, September', '31 of 40']]],
+    ['Payment', 15, 15, 'Pays on time', [['Last invoice', 'Paid 12 December']]]] },
+};
+let data = CASES.low, open = -1, hand = null;
+function line(t) {
+  const x = (i) => 6 + i * 48, y = (v) => 62 - (v - 30) * .8, end = t.length - 1;
+  return `<div class="line"><svg viewBox="0 0 260 84" role="img" aria-label="Score by month since July: ${t.join(', ')}"><path d="M${t.map((v, i) => `${x(i)} ${y(v)}`).join('L')}"/><circle cx="${x(end)}" cy="${y(t[end])}" r="4.5"/><text x="${x(0)}" y="${y(t[0]) - 9}">${t[0]}</text><text x="0" y="82">Jul</text><text x="${x(end)}" y="82" text-anchor="middle">Dec</text></svg></div>`;
+}
+function draw() {
+  if (!data) {
+    $('score').hidden = true; $('call').hidden = true; document.querySelector('[data-ui-menu]').hidden = true;
+    $('parts').innerHTML = '<div class="ui-empty"><h2 class="h2">Too early for a score</h2><p>Bellbird started 9 days ago. The first score comes on 18 January, after 30 days of use.</p></div>'; return;
+  }
+  const known = data.parts.filter((p) => p[1] !== null), max = known.reduce((a, p) => a + p[2], 0), n = Math.round(known.reduce((a, p) => a + p[1], 0) / max * 100);
+  const band = hand ? hand.band : bandOf(n), t = [...data.trend.slice(0, -1), n], diff = n - t[2], worst = [...known].sort((a, b) => (b[2] - b[1]) - (a[2] - a[1]))[0];
+  const why = { Use: 'fewer people use it', Support: 'urgent tickets stay open', Mood: 'they are less happy', Payment: 'they pay late' }[worst[0]];
+  $('score').innerHTML = `<div class="n">${n}<small> of 100</small></div><div class="say"><b>${light(band)}${BANDS[band].word}</b>${hand ? `<span class="p">Set by you until 27 January: “${esc(hand.why)}” Calculated: ${BANDS[bandOf(n)].word}.</span>` : `<span class="p">${diff < 0 ? `Down ${-diff} since September, mostly because ${why}.` : `Up ${diff} since September.`}</span>`}</div>${line(t)}`;
+  const parts = [...data.parts].sort((a, b) => (b[2] - (b[1] ?? b[2])) - (a[2] - (a[1] ?? a[2])));
+  $('parts').innerHTML = `<h2 class="h2">${band === 'well' && !hand ? 'What the score is made of' : 'What pulls it down'}</h2><ul class="fac">${parts.map(([name, got, of, text, ev], i) => `<li><button class="f" data-f="${i}" aria-expanded="${open === i}"><span class="ui-two ui-two--wrap"><b class="ui-strong">${name}</b><small>${text}</small></span><span class="m ${got !== null && got / of < .5 ? 'low' : ''}" aria-hidden="true"><i style="width:${got === null ? 0 : got / of * 100}%"></i></span><span class="ui-num">${got === null ? 'Not counted' : `${got} of ${of}`}</span>${ui.icon('chevron-right', 'sm')}</button>${open === i ? `<dl class="ui-dl ui-dl--start ev">${ev.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>` : ''}</li>`).join('')}</ul>`;
+  $('auto').hidden = !hand; $('hand').hidden = !!hand;
+}
+$('parts').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (!b) return; const i = Number(b.dataset.f); open = open === i ? -1 : i; draw(); document.querySelector(`[data-f="${i}"]`).focus(); });
+$('call').addEventListener('click', () => { const b = $('call'); if (b.getAttribute('aria-disabled')) return; b.className = 'ui-btn ui-btn--done'; b.setAttribute('aria-disabled', 'true'); b.innerHTML = `${ui.icon('check')}Call planned for tomorrow`; ui.toast('Call with Bellbird on Tuesday, 10 am', { action: 'Undo', onAction() { b.className = 'ui-btn ui-btn--primary'; b.removeAttribute('aria-disabled'); b.textContent = 'Plan a call'; } }); });
+$('hand').addEventListener('click', () => { ui.hide($('more')); $('why').value = ''; $('why-e').hidden = true; $('why').removeAttribute('aria-invalid'); ui.open('ov'); });
+$('auto').addEventListener('click', () => { const was = hand; ui.hide($('more')); hand = null; draw(); ui.toast('Back to the calculated score', { action: 'Undo', onAction() { hand = was; draw(); } }); });
+$('of').addEventListener('submit', (e) => { e.preventDefault(); const why = $('why').value.trim(); $('why-e').hidden = !!why; $('why').setAttribute('aria-invalid', !why); if (!why) return $('why').focus(); hand = { band: new FormData($('of')).get('b'), why }; ui.close('ov'); draw(); ui.toast('Health set by hand', { action: 'Undo', onAction() { hand = null; draw(); } }); });
+if (ui.state === 'healthy') data = CASES.high;
+if (ui.state === 'one-sign-missing') { data = { ...CASES.low, parts: CASES.low.parts.map((p) => p[0] === 'Mood' ? ['Mood', null, 20, 'No survey answered yet', [['Asked', '3 December, no answer'], ['Next time', '3 March']]] : p) }; }
+if (ui.state === 'set-by-hand') hand = { band: 'watch', why: 'They signed for 3 more sites on Friday.' };
+if (ui.state === 'evidence-open') open = 0;
+if (ui.state === 'too-new') data = null;
+draw();
+</script>
+</body>
+</html>

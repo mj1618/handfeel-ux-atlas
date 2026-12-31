@@ -84,4 +84,5 @@ Rows become cards with name, time, place and the mark. A normal sign-in shows no
 - [Searchable audit log](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
 - [Sign-in history for one person](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/sign-in-history.md): Your own sign-ins by day. Say “This was not me” and it helps you lock them out.
 - [Logs, errors and traces](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers.md): Find out what went wrong in a system, when it began and whom it hit.
+- Alternative to [Risk score with signals](https://mj1618.github.io/handfeel-ux-atlas/index/types/fraud-reviews/order-risk-score.md) in Fraud reviews: A score from 0 to 100 on the order, and how many points each reason adds or takes.
 - Alternative to [Emergency lock-down](https://mj1618.github.io/handfeel-ux-atlas/index/types/security-settings/emergency-lock-down.md): One red button cuts a person’s devices, links, apps and keys at once.

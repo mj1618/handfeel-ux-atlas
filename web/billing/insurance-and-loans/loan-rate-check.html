@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan: check your rate first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+  h1 { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } h1:focus, h2:focus { outline: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-16); letter-spacing: -.01em; }
+  .wrap { max-width: 1040px; margin-inline: auto; padding: var(--sp-10) var(--sp-8) var(--sp-16); }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; }
+  .price { font-family: var(--font-display); font-size: 48px; line-height: 56px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; } .price small { font-size: var(--fs-16); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-12); } }
+  @media (max-width: 640px) { h1 { font-size: 24px; line-height: 32px; } .price { font-size: 40px; line-height: 48px; } }
+  .sign { max-width: 560px; } .key { margin: var(--sp-6) 0; } .paper { max-height: 220px; overflow-y: auto; padding: var(--sp-4) var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-md); font-size: var(--fs-13); line-height: 20px; } .paper:focus-visible { outline: 2px solid var(--accent); } .paper h3 { font-size: var(--fs-13); margin: 12px 0 2px; } .paper h3:first-child { margin-top: 0; }
+  .sign form { display: grid; gap: var(--sp-5); margin-top: var(--sp-5); } .sigline .ui-input { height: 56px; font-size: 24px; font-style: italic; font-family: Georgia, serif; }
+  html:not(.is-offers) .wrap { max-width: 624px; } .steps { max-width: 560px; margin-bottom: var(--sp-8); } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+  .ask { display: grid; gap: var(--sp-6); margin-top: var(--sp-6); } .sum { display: grid; gap: var(--sp-3); } .sum .ui-control { height: 72px; } .sum .ui-control .ui-input#amt { height: 68px; font-family: var(--font-display); font-size: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-align: left; } .sum .ui-control__affix { font-size: 28px; }
+  .safe { display: flex; gap: var(--sp-2); align-items: flex-start; } .safe .ui-icon { flex: none; color: var(--good); }
+  .offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); margin: var(--sp-6) 0; padding: 0; list-style: none; } .offers li { display: flex; flex-direction: column; gap: 2px; padding: var(--sp-5); border: 1px solid var(--line-press); border-radius: var(--r-lg); } .offers h2 { font-size: var(--fs-16); } .offers .price { font-size: 32px; line-height: 44px; } .offers .ui-dl { margin: var(--sp-3) 0 var(--sp-4); } .offers .ui-btn { margin-top: auto; }
+  .change { display: flex; align-items: center; gap: var(--sp-4); margin-top: var(--sp-5); max-width: 520px; } .change label { white-space: nowrap; } .change .ui-range { flex: 1; min-width: 0; } .change b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; min-width: 84px; text-align: right; }
+  @media (max-width: 860px) { .offers { grid-template-columns: minmax(0, 1fr); } .steps { margin-bottom: var(--sp-6); } }
+  @media (max-width: 640px) { .change { flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; } .change .ui-range { order: 3; flex: 1 0 100%; } .offers li { padding: var(--sp-4); } }
+</style>
+</head>
+<body>
+<header class="top"><b>Kerrigan</b><span class="ui-small ui-muted">Personal loan</span></header>
+<main class="wrap">
+  <ol class="ui-steps steps" id="steps" aria-label="Steps"><li>Your rate</li><li>Your offer</li><li>Full check</li><li>Sign</li></ol>
+  <section data-s="0"><h1 tabindex="-1">How much do you want to borrow?</h1>
+    <form class="ask" id="ask" novalidate>
+      <div class="sum"><div class="ui-field"><label class="ui-sr" for="amt">Amount to borrow</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input" id="amt" inputmode="numeric" autocomplete="off" value="18,000" aria-describedby="amt-e"></div><p class="ui-error" id="amt-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><input class="ui-range" type="range" id="amt-s" min="2000" max="50000" step="500" value="18000" aria-label="Amount, slider"></div>
+      <div class="ui-fields">
+        <div class="ui-field"><label class="ui-label" for="name">Full name</label><input class="ui-input" id="name" autocomplete="name" aria-describedby="name-e"><p class="ui-error" id="name-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+        <div class="ui-field is-half"><label class="ui-label" for="dob">Date of birth</label><input class="ui-input" id="dob" placeholder="14 / 3 / 1991" autocomplete="bday" aria-describedby="dob-e"><p class="ui-error" id="dob-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+        <div class="ui-field is-half"><label class="ui-label" for="inc">Income a year, before tax</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="inc" inputmode="numeric" autocomplete="off" aria-describedby="inc-e"></div><p class="ui-error" id="inc-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+      <div class="ui-stack ui-stack--sm"><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" id="see">See my rate</button></div><p class="safe"><i data-ui-icon="shield"></i><span>This does not touch your credit score.</span></p></div>
+    </form></section>
+
+  <section data-s="1" hidden><h1 tabindex="-1" id="off-h"></h1><p class="lead">Estimates from a soft check. Nobody else sees it.</p>
+    <div class="change"><label class="ui-label" for="again">You borrow</label><input class="ui-range" type="range" id="again" min="2000" max="50000" step="500"><b id="again-o"></b></div>
+    <ul class="offers" id="offers"></ul></section>
+
+  <section data-s="2" hidden><h1 tabindex="-1">Now the full check</h1><p class="lead" id="full-p"></p>
+    <form class="ask" id="full" novalidate><div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="addr">Home address</label><input class="ui-input" id="addr" autocomplete="street-address" placeholder="22 Albion Street, Brunswick 3056" aria-describedby="addr-e"><p class="ui-error" id="addr-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field"><label class="ui-label" for="emp">Where you work</label><input class="ui-input" id="emp" autocomplete="organization" aria-describedby="emp-e"><p class="ui-error" id="emp-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field"><label class="ui-label" for="rent">Rent or home loan a month</label><div class="ui-control" style="max-width: 200px"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="rent" inputmode="numeric" autocomplete="off" aria-describedby="rent-e"></div><p class="ui-error" id="rent-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div>
+      <div><label class="ui-choice"><input class="ui-check" type="checkbox" id="ok" aria-describedby="ok-e"><span class="ui-choice__text"><span>Check my credit report</span><span class="ui-small ui-muted">Other lenders can see this check for two years. It can lower your score a little.</span></span></label><p class="ui-error" id="ok-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="acts"><button class="ui-btn ui-btn--xl" type="button" data-to="1">Back to the offers</button><button class="ui-btn ui-btn--primary ui-btn--xl" id="apply">Apply for this loan</button></div></form></section>
+
+  <section class="sign" data-s="3" hidden><h1 tabindex="-1">Read and sign</h1><dl class="ui-dl ui-dl--rows key" id="key"></dl><div class="paper" id="paper" tabindex="0" role="region" aria-label="Loan contract"></div>
+    <form id="sign-f" novalidate><div class="ui-field sigline"><label class="ui-label" for="sig">Type your full name to sign</label><input class="ui-input" id="sig" autocomplete="off" aria-describedby="sig-e"><p class="ui-error" id="sig-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" id="sign-b"></button><button class="ui-btn ui-btn--xl" type="button" id="not-now">Not now</button></div><p class="ui-small ui-muted">The offer stays open until 27 January 2027.</p></form></section>
+  <section data-s="4" hidden><h1 tabindex="-1" id="done-h"></h1><p class="lead" id="done-p"></p><button class="ui-btn" id="undo" style="margin-top: 24px">Cancel the loan</button></section>
+  <section data-s="5" hidden><h1 tabindex="-1">We cannot lend you this amount</h1><p class="lead" id="no-p"></p><div class="acts" style="margin-top: 24px"><button class="ui-btn ui-btn--primary ui-btn--xl" id="less"></button><button class="ui-btn ui-btn--xl" data-to="0">Change my answers</button></div><p class="safe" style="margin-top: 16px"><i data-ui-icon="shield"></i><span id="no-s"></span></p></section>
+</main>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const round = (n) => `$${Math.round(n).toLocaleString('en-AU')}`, D = ui.date, day = (n) => D.text(D.addDays(D.today(), n));
+const problem = (input, text) => { const p = document.getElementById(`${input.id}-e`); p.hidden = !text; $('span', p).textContent = text || ''; input.toggleAttribute('aria-invalid', false); if (text) input.setAttribute('aria-invalid', 'true'); return !text; };
+const dollars = (t) => { const n = Number(String(t).replace(/[$,\s]/g, '')); return String(t).trim() && Number.isFinite(n) ? n : NaN; };
+const birth = (t) => { const m = String(t).trim().match(/^(\d{1,2})\D+(\d{1,2})\D+(\d{4})$/); if (!m) return null; const [, d, mo, y] = m.map(Number), x = new Date(y, mo - 1, d); return x.getMonth() === mo - 1 && x.getDate() === d ? x : null; };
+const age = (d) => { const t = D.today(); return t.getFullYear() - d.getFullYear() - (t < new Date(t.getFullYear(), d.getMonth(), d.getDate()) ? 1 : 0); };
+/* A personal loan with equal payments. The same sums in both loan options. */
+const RATE = { 2: 8.9, 3: 9.4, 5: 10.2 };
+const payment = (sum, years, more = 0) => { const r = (RATE[years] + more) / 1200, n = years * 12; return Math.round(sum * r / (1 - (1 + r) ** -n) * 100) / 100; };
+const total = (sum, years, more = 0) => payment(sum, years, more) * years * 12;
+/* The contract and the signature: the same in both loan options */
+const CONTRACT = (sum, years) => `<h3>1. The loan</h3><p>Kerrigan lends you ${round(sum)}. The interest rate is ${RATE[years].toFixed(1)}% a year and stays the same until the end.</p><h3>2. Paying back</h3><p>You pay ${ui.money(payment(sum, years))} on the 28th of each month, ${years * 12} times. The first payment is on 28 January 2027.</p><h3>3. Paying early</h3><p>You can pay back all or part of it at any time, without a fee.</p><h3>4. If you miss a payment</h3><p>We write to you within two days. A payment more than 14 days late costs $15 and is shown on your credit report.</p><h3>5. Changing your mind</h3><p>You can cancel within 14 days. You then give back the ${round(sum)} and pay the interest for the days you had it.</p>`;
+const keyFacts = (sum, years) => [['You get', round(sum)], ['Each month', ui.money(payment(sum, years))], ['Interest rate', `${RATE[years].toFixed(1)}%, fixed`], ['You pay back in all', ui.money(total(sum, years))]].map(([k, v]) => `<div><dt>${k}</dt><dd class="ui-num">${v}</dd></div>`).join('');
+const sameName = (a, b) => a.trim().toLowerCase().replace(/\s+/g, ' ') === b.trim().toLowerCase().replace(/\s+/g, ' ');
+const L = { sum: 18000, years: 3, name: 'Hannah Cole', income: 78000, rent: 0, step: 0, far: 0 };
+const most = () => Math.max(0, Math.floor((L.income * .4 - Math.max(0, L.rent * 12 - L.income * .3) * 2) / 500) * 500);
+function go(s, focus = true) { L.step = s; if (s < 4) L.far = Math.max(L.far, s); $$('[data-s]').forEach((x) => { x.hidden = +x.dataset.s !== s; }); document.documentElement.classList.toggle('is-offers', s === 1); $('#steps').hidden = s > 3;
+  $$('#steps li').forEach((li, i) => { const t = li.textContent; li.className = i < s ? 'is-done' : ''; i === s ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current'); li.innerHTML = i < s ? `<a href="#step" data-to="${i}">${t}</a>` : t; });
+  if (s === 1) { $('#off-h').textContent = `${L.name.split(/\s+/)[0]}, these are your likely rates`; offers(); }
+  if (s === 2) $('#full-p').textContent = `${round(L.sum)} over ${L.years} years at ${ui.money(payment(L.sum, L.years))} a month. The answer comes at once.`;
+  if (s === 3) { $('#key').innerHTML = keyFacts(L.sum, L.years); $('#paper').innerHTML = CONTRACT(L.sum, L.years); $('#sig').placeholder = L.name; $('#sign-b').textContent = `Sign and get ${round(L.sum)}`; }
+  if (s === 4) { $('#done-h').textContent = `${round(L.sum)} is on its way`; $('#done-p').textContent = `It reaches your account ending 4471 by ${day(1)}. Your first payment of ${ui.money(payment(L.sum, L.years))} is on 28 January 2027.`; }
+  if (s === 5) { const m = most(), full = L.rent > 0; $('#no-p').textContent = `With an income of ${round(L.income)}${full ? ` and ${round(L.rent)} a month for your home` : ''} we ${m >= 2000 ? `lend up to ${round(m)}` : 'cannot lend now'}.`; $('#less').hidden = m < 2000; $('#less').textContent = `See rates for ${round(m)}`; $('#no-s').textContent = full ? 'The full check is on your credit report. Asking for less uses the same one.' : 'Your credit score has not changed.'; }
+  if (focus) { const on = $(`[data-s="${s}"]`); ui.settle(on); $('h1', on).focus(); scrollTo(0, 0); } }
+function offers() { $('#again').max = Math.max(2000, Math.min(50000, most())); $('#again').value = L.sum; $('#again').setAttribute('aria-valuetext', round(L.sum)); $('#again-o').textContent = round(L.sum);
+  if (!$('#offers').children.length) $('#offers').innerHTML = [[2, 'Costs least'], [3, 'In the middle'], [5, 'Lowest payment']].map(([y, t]) => `<li data-y="${y}"><h2>${y} years</h2><p class="ui-small ui-muted">${t}</p><p class="price"><span data-m></span> <small>a month</small></p><dl class="ui-dl"><dt>Rate</dt><dd class="ui-num">${RATE[y].toFixed(1)}%</dd><dt>Interest in all</dt><dd class="ui-num" data-i></dd></dl><button class="ui-btn ui-btn--lg" data-take="${y}">Choose ${y} years</button></li>`).join('');
+  $$('#offers li').forEach((li) => { const y = +li.dataset.y; $('[data-m]', li).textContent = ui.money(payment(L.sum, y)); $('[data-i]', li).textContent = round(total(L.sum, y) - L.sum); }); }
+$('#again').oninput = (e) => { L.sum = +e.target.value; offers(); };
+$('#offers').onclick = (e) => { const b = e.target.closest('[data-take]'); if (b) { L.years = +b.dataset.take; go(2); } };
+$('#amt-s').oninput = (e) => { ui.write($('#amt'), (+e.target.value).toLocaleString('en-AU')); problem($('#amt'), ''); };
+$('#amt').onchange = () => { const v = dollars($('#amt').value); if (v >= 0) { ui.write($('#amt'), Math.round(v).toLocaleString('en-AU')); $('#amt-s').value = v; } };
+const amountOk = () => { const v = dollars($('#amt').value); return problem($('#amt'), v >= 2000 && v <= 50000 ? '' : 'Type an amount between $2,000 and $50,000'); };
+$('#amt').addEventListener('blur', amountOk);
+$('#ask').onsubmit = (e) => { e.preventDefault(); const b = birth($('#dob').value), a = b && age(b), inc = dollars($('#inc').value);
+  const ok = [amountOk(), problem($('#name'), $('#name').value.trim() ? '' : 'Type your name as on your licence'), problem($('#dob'), !b ? 'Type day, month and year, such as 14 / 3 / 1991' : a < 18 || a > 105 ? 'You have to be 18 or over' : ''), problem($('#inc'), inc > 0 ? '' : 'Type what you earn in a year, such as 78,000')];
+  if (ok.includes(false)) return $('#ask [aria-invalid=true]').focus();
+  Object.assign(L, { sum: dollars($('#amt').value), name: $('#name').value.trim(), income: inc, rent: 0 }); const s = $('#see'); s.setAttribute('aria-busy', 'true'); setTimeout(() => { s.removeAttribute('aria-busy'); go(L.sum > most() || L.income < 6000 ? 5 : 1); }, 800); };
+$('#less').onclick = () => { if (most() < 2000) return go(0); L.sum = most(); ui.write($('#amt'), L.sum.toLocaleString('en-AU')); $('#amt-s').value = L.sum; go(1); };
+$('#ok').onchange = () => problem($('#ok'), '');
+$('#full').onsubmit = (e) => { e.preventDefault(); const ok = [problem($('#addr'), $('#addr').value.trim() ? '' : 'Type your street, suburb and postcode'), problem($('#emp'), $('#emp').value.trim() ? '' : 'Type the name of the company, or Self-employed'), problem($('#rent'), dollars($('#rent').value) >= 0 ? '' : 'Type an amount, or 0'), problem($('#ok'), $('#ok').checked ? '' : 'We need your yes for this check')];
+  if (ok.includes(false)) return $('#full [aria-invalid=true]').focus(); $('#apply').setAttribute('aria-busy', 'true'); setTimeout(() => { $('#apply').removeAttribute('aria-busy'); L.rent = dollars($('#rent').value); if (L.sum > most()) return go(5); go(3); ui.toast('Approved', { kind: 'good' }); }, 1200); };
+$('#sign-f').onsubmit = (e) => { e.preventDefault(); if (!problem($('#sig'), sameName($('#sig').value, L.name) ? '' : `Type it as in your application: ${L.name}`)) return $('#sig').focus(); $('#sign-b').setAttribute('aria-busy', 'true'); setTimeout(() => { $('#sign-b').removeAttribute('aria-busy'); go(4); }, 700); };
+$('#not-now').onclick = () => ui.toast('Kept until 27 January 2027. The link is in your email.');
+$('#undo').onclick = () => { go(3); ui.toast('Loan cancelled. No money was sent.', { action: 'Undo', onAction: () => go(4) }); };
+document.addEventListener('click', (e) => { const t = e.target.closest('[data-to]'); if (t) { e.preventDefault(); go(+t.dataset.to); } });
+document.addEventListener('ui:state', () => { const s = ui.state; if (s === 'default') return go(0, false); $('#name').value = 'Hannah Cole'; $('#dob').value = '14 / 3 / 1991'; $('#inc').value = '78,000';
+  if (s === 'offers') go(1, false); if (s === 'full-check') go(2, false); if (s === 'sign') go(3, false); if (s === 'done') go(4, false); if (s === 'too-much') { L.sum = 40000; $('#amt').value = '40,000'; $('#amt-s').value = 40000; go(5, false); } });
+</script>
+</body>
+</html>

@@ -79,4 +79,5 @@ One card and a half are in view, swiped sideways and stopping at a card. No arro
 - [Recommendation row](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/recommendation-row.md) in Related products and add-ons: A row of product cards under the page, with a heading that says why they are there.
 - [Sale banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/sale-banner.md): One wide band says the offer in a sentence, with a picture and one button.
 - [Sale price list](https://mj1618.github.io/handfeel-ux-atlas/index/types/discounts/sale-price-list.md) in Discounts and gift cards: A table of products with old price, sale price and what you keep on each.
+- Alternative to [Sale landing page](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages/sale-landing-page.md) in Sale and campaign pages: Says how much is off and until when, then shows the products grouped by discount.
 - Alternative to [Countdown timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/countdown-timer.md): Hours, minutes and seconds run down to the moment the offer really ends.

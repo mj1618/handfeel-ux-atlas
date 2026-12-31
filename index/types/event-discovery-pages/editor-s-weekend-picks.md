@@ -95,6 +95,7 @@ One column. The first choice keeps its large picture; the others have a small sq
 - [Event cards by category](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/event-cards-by-category.md): Pictures in rows, one row for each kind of event, with tiles to open a whole kind.
 - [Curated collections directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/curated-collections-directory.md) in Directory pages: An editor's themed picks come first, each with a reason. Categories follow.
 - [Event list by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/events-list-by-day.md): A row of days with counts, and under it every event of each day in order of time.
+- Alternative to [One large pick at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes/one-large-pick.md) in Film and music start pages: One title fills the screen with the reason for it. Play it, or press Something else.
 
 ## Tested by agents, not by people
 

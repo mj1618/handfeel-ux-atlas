@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill-in panel at the sign-in field</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+p { margin: 0; }
+.win { max-width: 1000px; margin: var(--sp-6) auto; background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-lg); position: relative; min-height: calc(100vh - 2 * var(--sp-6)); }
+.bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--line); background: var(--surface-2); border-radius: var(--r-lg) var(--r-lg) 0 0; color: var(--text-muted); }
+.addr { background: var(--surface); border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3); color: var(--text); display: flex; gap: var(--sp-2); align-items: center; min-width: 0; }
+.site { max-width: 360px; margin: 0 auto; padding: var(--sp-10) var(--sp-4) var(--sp-12); display: grid; gap: var(--sp-5); }
+.site h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+.hold { position: relative; }
+.panel { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 5; background: var(--surface-float); border: 1px solid var(--line-press); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: var(--sp-2); }
+.panel .ui-option { min-height: 56px; }
+.panel .msg { padding: var(--sp-3); display: grid; gap: var(--sp-3); }
+.panel .foot { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); border-top: 1px solid var(--line); margin-top: var(--sp-2); padding: var(--sp-2) var(--sp-1) 0 var(--sp-3); }
+.is-filled { background: var(--wash-accent); }
+.save { position: absolute; top: 60px; right: var(--sp-4); width: 340px; z-index: 6; background: var(--surface-float); border: 1px solid var(--line-press); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+.save h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+@media (max-width: 640px) { .win { margin: 0; border: 0; border-radius: 0; min-height: 100vh; } .bar { border-radius: 0; } .bar .nav { display: none; } .bar { grid-template-columns: minmax(0, 1fr) auto; } .site { padding-top: var(--sp-6); }
+  .panel, .save { position: fixed; top: auto; bottom: 0; left: 0; right: 0; width: auto; border-radius: var(--r-lg) var(--r-lg) 0 0; border-width: 1px 0 0; padding: var(--sp-3) var(--sp-3) var(--sp-5); } .save { padding: var(--sp-5) var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="win" id="win">
+  <div class="bar"><span class="ui-row nav"><i data-ui-icon="arrow-left"></i><i data-ui-icon="arrow-right"></i></span><span class="addr"><i data-ui-icon="lock sm"></i><span class="ui-truncate" id="addr"></span></span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="tool" aria-label="Open saved passwords"><i data-ui-icon="key"></i></button></div>
+  <form class="site" id="f" novalidate autocomplete="off">
+    <div class="ui-stack ui-stack--sm"><p class="ui-muted" id="brand"></p><h1 id="h" tabindex="-1" style="outline:none"></h1></div>
+    <div id="fields" class="ui-stack ui-stack--lg">
+      <div class="hold" id="hu"><div class="ui-field"><label class="ui-label" for="u" id="ul">User name</label><div class="ui-control ui-control--xl"><input class="ui-input" id="u" role="combobox" aria-expanded="false" aria-controls="opts" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="key" aria-label="Fill in a saved login"><i data-ui-icon="key"></i></button></div></div></div>
+      <div class="hold" id="hp"><div class="ui-field"><label class="ui-label" for="p">Password</label><div class="ui-control ui-control--xl"><input class="ui-input" id="p" type="password" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-reveal="p" aria-label="Show password"><i data-ui-icon="eye"></i></button></div></div></div>
+      <p class="ui-small" id="told" role="status" hidden></p>
+      <button class="ui-btn ui-btn--primary ui-btn--xl" id="go"></button>
+    </div>
+    <div id="in" hidden class="ui-stack" style="justify-items:start"><p id="inp"></p><button class="ui-btn" type="button" id="out">Sign out</button></div>
+  </form>
+  <section class="save" id="save" hidden aria-label="Save login"></section>
+</main>
+<div class="panel" id="panel" hidden></div>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, esc = ui.escape;
+const SITE = { bank: ['North Bank', 'northbank.example', 'Sign in to business banking', 'Sign in'], fake: ['North Bank', 'northbank-secure.example', 'Sign in to business banking', 'Sign in'], pics: ['Stock Pics', 'stockpics.example', 'Create your account', 'Create account'] };
+const logins = { bank: [{ u: 'accounts@harrow.example', v: 'Accounts, used today', pw: 'Maple-Rivet-29-Stool' }, { u: 'imogen.kerr', v: 'Only me, used 12 November', pw: 'Quartz-Meadow-55-Kite' }], fake: [], pics: [] };
+const u = $('u'), p = $('p'), panel = $('panel'); let site = 'bank', filled = null, nav = null, strong = 'Cobalt-Pepper-46-Gate', keep = false;
+function visit(s) { site = s; filled = null; keep = false; const x = SITE[s]; $('brand').textContent = x[0]; $('addr').textContent = x[1]; $('h').textContent = x[2]; $('go').textContent = x[3]; $('ul').textContent = s === 'pics' ? 'Email' : 'User name'; $('fields').hidden = false; $('in').hidden = true; $('save').hidden = true; $('told').hidden = true; u.value = s === 'pics' ? 'marketing@harrow.example' : ''; p.value = ''; p.type = 'password'; mark(false); hide(); }
+const mark = on => [u, p].forEach(i => i.closest('.ui-control').classList.toggle('is-filled', on));
+function hide() { panel.hidden = true; u.setAttribute('aria-expanded', 'false'); nav = null; }
+function show(at) {
+  $(at).append(panel); panel.hidden = false; nav = null;
+  if (site === 'pics') { panel.innerHTML = `<div class="msg"><div><p><b>Use a strong password</b></p><p class="ui-mono" style="font-size:var(--fs-16);margin-top:var(--sp-1)">${strong}</p></div><p class="ui-small ui-muted">You do not have to remember it. We save it when the account is made.</p><div class="ui-row"><button type="button" class="ui-btn ui-btn--primary" data-a="strong">Use it</button><button type="button" class="ui-btn" data-a="own">Type my own</button></div></div>`; return; }
+  if (site === 'fake') { panel.innerHTML = `<div class="msg" role="alert"><div class="ui-row" style="align-items:start"><span style="color:var(--bad)">${ui.icon('alert')}</span><p><b>This is not northbank.example</b></p></div><p>Your bank login is saved for another address, so we do not fill it in here. If a message sent you here, close this page.</p><div><button type="button" class="ui-btn ui-btn--primary" data-a="real">Go to northbank.example</button></div></div>`; return; }
+  u.setAttribute('aria-expanded', 'true');
+  panel.innerHTML = `<div class="ui-listbox" role="listbox" id="opts" aria-label="Saved logins for ${SITE[site][1]}">${logins[site].map((l, i) => `<div class="ui-option" role="option" data-i="${i}"><i data-ui-icon="key"></i><span class="ui-two"><span>${esc(l.u)}</span><small>${l.v}</small></span></div>`).join('')}</div><div class="foot"><span class="ui-small ui-muted">Saved for this site</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-a="no">Not now</button></div>`;
+  nav = ui.listbox(u, $('opts'), { first: true, pick: o => fill(logins[site][+o.dataset.i]) }); nav.refresh();
+}
+function fill(l) { filled = l; ui.write(u, l.u); ui.write(p, l.pw); mark(true); hide(); tell(`Filled in from ${l.v.split(',')[0]}. Nothing is sent yet.`); $('go').focus(); ui.settle($('go')); }
+function tell(t) { $('told').textContent = t; $('told').hidden = !t; }
+function offer(upd) {
+  const s = $('save'); s.hidden = false; s.innerHTML = `<div class="ui-stack ui-stack--sm"><h2 tabindex="-1" id="sh" style="outline:none">${upd ? 'Save the new password?' : 'Save this login?'}</h2><p class="ui-muted">${esc(u.value)} at ${SITE[site][1]}</p></div>${upd ? '<p class="ui-small">The old one stays in the history for 30 days.</p>' : '<div class="ui-field"><label class="ui-label" for="sv">Who can use it</label><span class="ui-select"><select id="sv"><option>Only me</option><option>Accounts, 3 people</option><option>Marketing, 4 people</option></select></span></div>'}<div class="ui-row ui-row--wrap"><button type="button" class="ui-btn ui-btn--primary" data-a="save">${upd ? 'Update' : 'Save login'}</button><button type="button" class="ui-btn" data-a="skip">Not now</button></div>${upd ? '' : '<div><button type="button" class="ui-btn ui-btn--link" data-a="never">Never for this site</button></div>'}`; ui.settle(s);
+}
+function signedIn() {
+  const k = logins[site].find(l => l.u === u.value), same = k && k.pw === p.value; hide(); $('h').textContent = site === 'pics' ? 'Your account is ready' : 'You are signed in'; $('inp').textContent = `As ${u.value}`; $('fields').hidden = true; $('in').hidden = false; $('h').focus();
+  if (same) return; if (keep) { logins[site].push({ u: u.value, v: 'Only me, used today', pw: p.value }); ui.toast('Login saved to Only me', { kind: 'good' }); } else offer(!!k);
+}
+u.onfocus = () => { if (site !== 'pics' && !u.value && panel.hidden) show('hu'); };
+u.oninput = () => { if (filled && u.value !== filled.u) { filled = null; mark(false); tell(''); } if (u.value && !filled) hide(); else if (!u.value && site !== 'pics') show('hu'); };
+p.onfocus = () => { if (site === 'pics' && !p.value) show('hp'); }; p.oninput = () => { if (site === 'pics') { hide(); keep = false; } if (filled) { filled = null; mark(false); tell(''); } };
+[$('key'), $('tool')].forEach(b => b.onclick = () => { if (!$('fields').hidden) { if (!panel.hidden) return hide(); show(site === 'pics' ? 'hp' : 'hu'); (site === 'pics' ? p : u).focus(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); hide(); } });
+document.addEventListener('pointerdown', e => { if (!panel.hidden && !e.target.closest('.panel, .hold, #tool')) hide(); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+  if (a === 'no') { hide(); u.focus(); hide(); } if (a === 'own') { hide(); p.focus(); hide(); } if (a === 'strong') { ui.write(p, strong); keep = true; mark(true); hide(); tell('Strong password filled in. We save it when the account is made.'); $('go').focus(); ui.settle($('go')); } if (a === 'real') { visit('bank'); u.focus(); }
+  if (a === 'save') { const k = logins[site].find(l => l.u === u.value), to = $('sv') ? $('sv').value.split(',')[0] : ''; if (k) k.pw = p.value; else logins[site].push({ u: u.value, v: to + ', used today', pw: p.value }); $('save').hidden = true; $('out').focus(); ui.toast(k ? 'Password updated' : `Login saved to ${to}`, { kind: 'good' }); }
+  if (a === 'skip' || a === 'never') { $('save').hidden = true; $('out').focus(); if (a === 'never') ui.toast(`We will not ask again on ${SITE[site][1]}`); } });
+$('out').onclick = () => { visit(site === 'pics' ? 'bank' : site); u.focus(); };
+$('f').onsubmit = e => { e.preventDefault(); if (nav && !panel.hidden) return; if (!u.value || !p.value) { tell('Fill in both fields first.'); return (u.value ? p : u).focus(); } if (site === 'fake') return show('hu'); signedIn(); };
+visit(S === 'wrong-address' ? 'fake' : S === 'new-account' ? 'pics' : 'bank');
+if (S === 'filled') fill(logins.bank[0]); else if (S === 'save') { u.value = 'malik.osei'; p.value = 'Tulip-Anchor-08-Fence'; signedIn(); } else if (S === 'new-account') { p.focus(); show('hp'); } else { u.focus(); if (panel.hidden) show('hu'); }
+</script>
+</body>
+</html>

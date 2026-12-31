@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send chosen times in a message</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: 40px; align-items: start; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin: 0 0 4px; }
+.lead { color: var(--text-muted); margin: 0 0 20px; }
+.week { display: grid; grid-template-columns: 56px repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.week .h { padding: 10px 8px; font-size: var(--fs-13); font-weight: var(--fw-medium); border-bottom: 1px solid var(--line); text-align: center; }
+.hour { font-size: var(--fs-12); color: var(--text-muted); text-align: end; padding: 4px 8px 0 0; font-variant-numeric: tabular-nums; }
+.col { position: relative; border-inline-start: 1px solid var(--line); }
+.slot { display: block; width: 100%; height: 32px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; font-size: var(--fs-13); color: transparent; cursor: pointer; padding: 0; font-variant-numeric: tabular-nums; }
+.slot:hover, .slot:focus-visible { background: var(--wash-accent); color: var(--text); }
+.slot:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.slot[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); font-weight: var(--fw-medium); }
+.busy { height: 32px; background: var(--wash-2); font-size: var(--fs-12); line-height: 32px; padding: 0 8px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msg { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; }
+.msg h2 { font-size: var(--fs-16); line-height: var(--lh-16); margin: 0 0 12px; }
+.text { margin: 0 0 20px; } .text p { margin: 0 0 12px; } .text ul { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 4px; }
+.text .ui-link { padding: 3px 0; text-align: start; font-variant-numeric: tabular-nums; }
+.opts { display: grid; gap: 16px; margin-bottom: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 24px 16px 120px; }
+  .week { display: block; background: none; border: 0; overflow: visible; } .week .hour, .week .corner, .busy { display: none; }
+  .week .h { text-align: start; border: 0; padding: 0; margin: 20px 0 8px; font-size: 14px; }
+  .col { border: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .slot { height: 44px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font-size: var(--fs-14); }
+  .go { position: fixed; inset: auto 0 0; background: var(--surface); border-top: 1px solid var(--line); padding: 12px 16px; z-index: 2; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section>
+    <h1>Pick times to offer</h1><p class="lead">Press the free times that suit you.</p>
+    <div class="week" id="week"></div>
+  </section>
+  <section class="msg" aria-labelledby="mh">
+    <h2 id="mh">Your message</h2>
+    <div class="text" id="text" aria-live="polite"></div>
+    <div class="opts">
+      <div class="ui-field"><label class="ui-label" for="zone">Times shown for</label><span class="ui-select"><select id="zone"><option value="0">Melbourne</option><option value="-30">Adelaide</option><option value="-180">Perth</option><option value="120">Auckland</option></select></span></div>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="hold" checked><span class="ui-choice__text"><span>Keep these times free for 2 days</span><span class="ui-small ui-muted">Nobody else can book them</span></span></label>
+    </div>
+    <div class="go" data-ui-foot><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="copy">Copy message</button></div>
+  </section>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="guest" aria-labelledby="gt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="gt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="gb"></div><div class="ui-dialog__foot" id="gf"></div></dialog>
+<script>
+const PEOPLE = {
+  imogen: { name: 'Imogen Kerr', mail: 'imogen@harrowstreet.example', in: 'IK', c: 1 },
+  malik: { name: 'Malik Osei', mail: 'malik@harrowstreet.example', in: 'MO', c: 2 },
+  priya: { name: 'Priya Raghunathan', mail: 'priya@harrowstreet.example', in: 'PR', c: 5 },
+  dana: { name: 'Dana Whitlock', mail: 'dana@harrowstreet.example', in: 'DW', c: 3 },
+};
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (iso, long) => { const d = ui.date.fromIso(iso), n = DAYS[d.getDay()], m = MONTHS[d.getMonth()]; return long ? `${n} ${d.getDate()} ${m}` : `${n.slice(0, 3)} ${d.getDate()} ${m.slice(0, 3)}`; };
+const clock = m => { const h = Math.floor(m / 60), x = m % 60; return `${h % 12 || 12}:${String(x).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${p.c}" aria-hidden="true">${p.in}</span>`;
+const $ = id => document.getElementById(id);
+const D = ['2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08'], STEP = 30, FROM = 540, TO = 1020;
+const BUSY = { '2027-01-05': [[540, 600, 'Quarterly review'], [780, 870, 'Payroll for Okafor'], [930, 960, 'Catch-up']], '2027-01-06': [[540, 720, 'Year-end work'], [900, 960, 'Team meeting']], '2027-01-07': [[600, 630, 'Monthly call'], [720, 780, 'Lunch'], [840, 900, 'Rosa Lindqvist']], '2027-01-08': [[540, 660, 'Year-end work'], [870, 1020, 'Leave']] };
+let picked, gone, zone = 0;
+const key = (d, t) => d + '|' + t, busyAt = (d, t) => BUSY[d].find(b => t >= b[0] && t < b[1]);
+const cityOf = () => $('zone').selectedOptions[0].text, span = (t) => `${clock(t + zone)} to ${clock(t + zone + STEP)}`;
+function grid() {
+  const hours = []; for (let t = FROM; t < TO; t += 60) hours.push(`<div class="hour" style="height:64px">${clock(t).replace(':00', '')}</div>`);
+  const h = `<div class="corner h"></div>${D.map(d => `<div class="h wide">${day(d)}</div>`).join('')}<div>${hours.join('')}</div>` + D.map(d => { let c = ''; for (let t = FROM; t < TO; t += STEP) { const b = busyAt(d, t); c += b ? `<div class="busy">${b[0] === t ? b[2] : ''}</div>` : `<button class="slot" aria-pressed="false" data-k="${key(d, t)}" aria-label="${day(d, 1)}, ${clock(t)}">${clock(t)}</button>`; } return `<div class="col" role="group" aria-label="${day(d, 1)}">${c}</div>`; }).join('');
+  $('week').innerHTML = h;
+  if (matchMedia('(max-width: 860px)').matches) { const hs = [...$('week').querySelectorAll('.wide')]; $('week').querySelectorAll('.col').forEach((c, i) => c.before(hs[i])); }
+}
+function draw() {
+  for (const b of $('week').querySelectorAll('.slot')) b.setAttribute('aria-pressed', picked.has(b.dataset.k));
+  const list = [...picked].sort(), n = list.length;
+  $('text').innerHTML = n ? `<p>Would ${n === 1 ? 'this time' : 'one of these times'} suit you for a 30-minute call? Press ${n === 1 ? 'it' : 'one'} to book.</p><ul>${list.map(k => { const [d, t] = k.split('|'); return `<li><button class="ui-link" data-k="${k}">${day(d)}, ${span(+t)}</button></li>`; }).join('')}</ul><p class="ui-muted" style="margin:0">${cityOf()} time. <button class="ui-link" data-k="other">See other times</button></p>` : '<p class="ui-muted">The times you pick appear here as links.</p>';
+  const b = $('copy'); b.disabled = !n; b.textContent = n ? `Copy message with ${n} ${n === 1 ? 'time' : 'times'}` : 'Copy message';
+}
+$('week').addEventListener('click', e => { const b = e.target.closest('.slot'); if (!b) return; const k = b.dataset.k; picked.has(k) ? picked.delete(k) : picked.add(k); draw(); });
+$('week').addEventListener('keydown', e => { const b = e.target.closest('.slot'), go = { ArrowDown: [0, 1], ArrowUp: [0, -1], ArrowRight: [1, 0], ArrowLeft: [-1, 0] }[e.key]; if (!b || !go) return; e.preventDefault();
+  let [d, t] = b.dataset.k.split('|'), i = D.indexOf(d), x; t = +t;
+  if (go[0]) { i += go[0]; if (!D[i]) return; x = [...$('week').querySelectorAll('.slot')].filter(s => s.dataset.k.startsWith(D[i])).sort((p, q) => Math.abs(p.dataset.k.split('|')[1] - t) - Math.abs(q.dataset.k.split('|')[1] - t))[0]; }
+  else { x = b; do x = go[1] > 0 ? x.nextElementSibling : x.previousElementSibling; while (x && !x.matches('.slot')); }
+  x?.focus(); });
+$('zone').onchange = () => { zone = +$('zone').value; draw(); };
+$('copy').onclick = async () => {
+  const c = $('text').cloneNode(true); for (const b of c.querySelectorAll('button')) { const a = document.createElement('a'); a.href = 'https:' + '//harrowstreet.example/imogen/30' + (b.dataset.k === 'other' ? '' : '?at=' + b.dataset.k.split('|').map((x, i) => i ? String(x / 60 | 0).padStart(2, '0') + String(x % 60).padStart(2, '0') : x).join('T')); a.textContent = b.textContent; b.replaceWith(a); }
+  const plain = [...$('text').querySelectorAll('p, li')].map(p => p.textContent).join('\n');
+  try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([c.innerHTML], { type: 'text/html' }), 'text/plain': new Blob([plain], { type: 'text/plain' }) })]); } catch { try { await navigator.clipboard.writeText(plain); } catch {} }
+  ui.toast($('hold').checked ? 'Copied. Paste it into your email. The times are kept until Wednesday' : 'Copied. Paste it into your email');
+};
+$('text').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) guest(b.dataset.k); });
+function guest(k) {
+  const others = [...picked].filter(x => x !== k && x !== gone).sort(), btn = x => { const [d, t] = x.split('|'); return `<button class="ui-btn ui-btn--block" data-k="${x}">${day(d)}, ${clock(+t + zone)}</button>`; };
+  const free = D.flatMap(d => { const r = []; for (let t = FROM; t < TO; t += 120) if (!busyAt(d, t)) r.push(key(d, t)); return r; }).slice(0, 6);
+  $('gf').hidden = true;
+  if (k === 'other') { $('gt').textContent = 'Other times with Imogen'; $('gb').innerHTML = `<div class="ui-stack ui-stack--sm">${free.map(btn).join('')}</div>`; }
+  else if (k === gone) { $('gt').textContent = 'That time has just gone'; $('gb').innerHTML = `<p>${others.length ? 'Still free:' : 'Imogen offered no other time.'}</p><div class="ui-stack ui-stack--sm">${(others.length ? others : free).map(btn).join('')}</div>`; }
+  else { const [d, t] = k.split('|'); $('gt').textContent = 'Book this time?'; $('gb').innerHTML = `<p style="margin:0"><b>${day(d, 1)}, ${span(+t)}</b><br>${cityOf()} time, 30 minutes with Imogen Kerr</p>`; $('gf').hidden = false; $('gf').innerHTML = `<button class="ui-btn" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" id="yes">Book it</button>`;
+    $('yes').onclick = () => { ui.close('guest'); picked.clear(); draw(); ui.toast(`Booked for ${day(d)}, ${clock(+t + zone)}. The other times are free again`); }; }
+  if (!$('guest').open) ui.open('guest');
+}
+$('gb').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { guest(b.dataset.k); ui.settle($('guest')); $('yes')?.focus(); } });
+matchMedia('(max-width: 860px)').addEventListener('change', () => { grid(); draw(); });
+document.addEventListener('ui:state', () => { picked = new Set(ui.state === 'nothing-picked' ? [] : ['2027-01-05|630', '2027-01-06|780', '2027-01-07|930']); gone = null; $('zone').value = zone = ui.state === 'another-time-zone' ? -180 : 0;
+  if (ui.state === 'time-gone') gone = '2027-01-05|630'; grid(); draw(); if (gone) setTimeout(() => guest(gone), 60); });
+</script>
+</body>
+</html>

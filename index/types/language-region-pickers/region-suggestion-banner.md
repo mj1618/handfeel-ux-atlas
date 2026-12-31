@@ -88,6 +88,8 @@ Text on top, the two buttons under each other over the full width, about 200 px 
 - [Country and region page](https://mj1618.github.io/handfeel-ux-atlas/index/types/language-region-pickers/country-region-page.md): One page lists every country site by continent, with its languages as links.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
 - Alternative to [Language choice as the first screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/entry-gates/language-first-screen.md) in Choices before you enter: Before anything else, pick your language from a list written in its own words.
+- Alternative to [Page translation bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/page-translation-bar.md) in Translated pages and texts: A bar on top offers to translate the page; one press shows the original again.
+- Alternative to [Language versions of a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/language-versions.md) in Translated pages and texts: Languages stand under the title in their own words; each is a page checked by people.
 
 ## Tested by agents, not by people
 

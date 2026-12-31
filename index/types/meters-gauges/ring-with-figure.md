@@ -79,3 +79,4 @@ The large ring stands above its words, 160 to 180 px. Small rings in rows stay a
 - [Ring or bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns/time-left-ring.md) in Countdowns and time left: A ring or a bar gets shorter as the time runs out, with the number in it or above it.
 - [Gauge with zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/gauge-with-zones.md): A needle points into a named zone such as fast, on target or slow.
 - Alternative to [Savings goals with progress rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/progress-rings.md) in Savings goals: One card per goal: a ring with the percentage, the amount, and when you get there.
+- Alternative to [Quota gauge](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/quota-gauge.md) in Sales targets: A half circle fills up to your target. Tick open deals to see how far they get you.

@@ -78,3 +78,4 @@ Two columns of products. Places, price and button are a bar at the bottom that i
 
 - [Frequently bought together](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products/frequently-bought-together.md) in Related products and add-ons: This product plus two or three others with tick boxes, one total and one button.
 - [Spend and save progress bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/spend-and-save.md): A bar shows how much more to spend for the next reward, with products that get you there.
+- Alternative to [Buy one, get one free](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages/buy-one-get-one-free.md) in Sale and campaign pages: Two places to fill: the first you pay, the second is free. Press products to put them in.

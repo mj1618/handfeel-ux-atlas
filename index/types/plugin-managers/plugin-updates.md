@@ -80,3 +80,4 @@ One column. The buttons of a row are under its text, Update fills the width that
 - [Installed plugins list](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/installed-plugins-list.md): Every plugin in one table: what it does, its version, when it was last used, and a switch.
 - [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md): See what changed, whether it matters to me, and what I have to do.
 - [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
+- Alternative to [Versions and reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-listings/versions-and-reviews.md) in App pages and install prompts: Pick a version to see what changed, if it works for you, and what people say about it.

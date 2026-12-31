@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient list</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; } .stack > * { min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1080px; gap: var(--sp-5); }
+td small.late { color: var(--bad); font-weight: var(--fw-medium); } td .ui-btn { margin: -4px 0; }
+.nm { min-height: 24px; background: none; border: 0; padding: 0; font: inherit; font-weight: var(--fw-strong); color: inherit; cursor: pointer; text-align: left; overflow-wrap: anywhere; } .nm:hover { text-decoration: underline; }
+.ph { display: none; } .more { display: flex; justify-content: center; }
+@media (max-width: 640px) { .nm { min-height: 28px; } .ph { display: inline; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1 class="h1">My patients</h1></div></header>
+  <div class="ui-toolbar" id="bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Name, birth date or phone" aria-label="Find a patient" data-ui-key="/"></div><span class="ui-segment" role="group" aria-label="Show" id="show"><button data-value="all" aria-pressed="true">All</button><button data-value="due" aria-pressed="false">Due</button></span></div>
+  <div class="ui-tablewrap" id="tab"><table class="ui-table ui-table--reflow"><thead><tr id="hd"></tr></thead><tbody id="rows"></tbody></table></div>
+  <div id="none" hidden></div><div class="more" id="more"></div></main>
+<div class="ui-menu ui-menu--sheet" id="times" popover><div class="ui-menu__label" id="times-l"></div><button class="ui-menu__item" data-t="2026-12-30" data-c="9:20 am"><span>Wed 30 Dec, 9:20 am</span></button><button class="ui-menu__item" data-t="2027-01-05" data-c="2:00 pm"><span>Tue 5 Jan, 2:00 pm</span></button><button class="ui-menu__item" data-t="2027-01-07" data-c="11:40 am"><span>Thu 7 Jan, 11:40 am</span></button></div>
+<dialog class="ui-dialog ui-dialog--drawer" id="card" aria-labelledby="card-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="card-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="card-b"></div></dialog>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; };
+
+/* name, born, phone, last visit, for, next visit, due since, what is due */
+let list = [
+  ['Walter Okonkwo-Hale', '1948-05-03', '0491 570 156', '2026-09-14', 'Blood pressure', '', '2026-12-14', 'Blood pressure check'],
+  ['Margaret Wu', '1951-02-19', '0491 570 157', '2026-06-02', 'Diabetes', '', '2026-12-02', 'Blood sugar test'],
+  ['Margaret Wu', '1983-11-30', '0491 570 158', '2026-12-18', 'Sore knee', '2027-01-15', '', ''],
+  ['Ioannis Papadimitriou', '1939-08-22', '0491 570 159', '2026-11-27', 'Heart failure', '2026-12-29', '2026-12-28', 'Weight and lungs'],
+  ['Aaliyah Brennan', '2022-03-08', '0491 570 160', '2026-03-10', 'Four-year check', '', '2027-01-08', 'Vaccines'],
+  ['Christopher Vandenberg-Oyelowo', '1976-07-11', '0491 570 161', '2026-12-21', 'Back pain', '2027-01-04', '', ''],
+  ['Leilani Kealoha', '1990-12-05', '0491 570 162', '2026-12-16', 'Pregnancy, week 24', '2027-01-13', '', ''],
+  ['Dmitri Sorokin', '1967-04-27', '0491 570 163', '2026-10-30', 'Asthma', '2027-04-30', '', ''],
+  ['Fatima El-Amin', '2001-09-16', '0491 570 164', '2026-08-06', 'Migraine', '', '', ''],
+  ['Ruth Castellano', '1958-01-13', '0491 570 165', '2026-07-22', 'New hip, after care', '', '', ''],
+].map(([name, born, tel, last, why, next, due, what], id) => ({ id, name, born, tel, last, why, next, due, what }));
+const NOW = '2026-12-28', age = (iso) => { const b = D.fromIso(iso), t = D.today(); return t.getFullYear() - b.getFullYear() - (t < new Date(t.getFullYear(), b.getMonth(), b.getDate()) ? 1 : 0); };
+const days = (iso) => Math.round((D.fromIso(iso) - D.today()) / 864e5);
+if (ui.state === 'many') { const F = ['Anna', 'Omar', 'Grace', 'Liam', 'Mei', 'Jonas', 'Priya', 'Samuel'], L = ['Adler', 'Bishop', 'Carrick', 'Dunmore', 'Eastwood', 'Fenwick', 'Garrity', 'Holloway', 'Ibarra', 'Jurgens']; for (let i = 0; i < 190; i++) list.push({ id: 10 + i, name: `${F[i % 8]} ${L[i * 3 % 10]}`, born: `${1940 + i * 7 % 70}-0${1 + i % 9}-1${i % 9}`, tel: `0491 571 ${100 + i}`, last: `2026-0${1 + i % 9}-2${i % 8}`, why: ['Check-up', 'Cough', 'Blood pressure', 'Sleep'][i % 4], next: '', due: '', what: '' }); }
+if (ui.state === 'no-patients') list = [];
+let q = '', only = ui.state === 'due-only', by = 'due', down = false, shown = 25, target = null;
+const COLS = [['name', 'Patient'], ['last', 'Last visit'], ['next', 'Next visit'], ['due', 'Due']];
+const hay = (p) => { const b = D.fromIso(p.born); return `${p.name} ${p.tel} ${p.tel.replace(/ /g, '')} ${short(p.born)} ${b.getDate()}/${b.getMonth() + 1}/${b.getFullYear()} ${D.MONTHS[b.getMonth()]}`; };
+const dueText = (p) => { if (!p.due) return ''; const n = days(p.due); return `<span class="ui-two ui-two--wrap"><span>${p.what}</span><small class="${n < 0 ? 'late' : ''}">${n < 0 ? `${-n} days late` : n === 0 ? 'Today' : `In ${n} days`}</small></span>`; };
+function draw() {
+  $('hd').innerHTML = COLS.map(([k, w]) => `<th aria-sort="${by === k ? down ? 'descending' : 'ascending' : 'none'}"><button class="ui-sort" data-by="${k}">${w}${ui.icon('arrow-down')}</button></th>`).join('') + '<th><span class="ui-sr">Book</span></th>';
+  const hits = list.filter((p) => (!only || p.due && days(p.due) <= 0) && ui.matches(hay(p), q)).sort((a, b) => { const x = a[by] || (by === 'name' ? '' : null), y = b[by] || null; if (!x !== !y) return x ? -1 : 1; const c = x === y ? (a.last < b.last ? 1 : -1) : x < y ? -1 : 1; return x === y ? c : down ? -c : c; });
+  const same = (p) => list.some((o) => o !== p && o.name === p.name);
+  $('rows').innerHTML = hits.slice(0, shown).map((p) => `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><button class="nm" data-open="${p.id}">${ui.mark(p.name, q)}</button><small>Born ${short(p.born)}, ${age(p.born)}${same(p) ? '. <b>Two people have this name</b>' : ''}</small></span></td><td data-m="meta"><span class="ui-two ui-two--wrap"><span>${short(p.last)}</span><small>${p.why}</small></span></td><td ${p.next ? 'data-m="end"' : ''}>${p.next ? `<span class="ph">Next: </span>${short(p.next)}` : '<span class="ui-muted">None</span>'}</td><td data-m="status">${dueText(p)}</td><td class="is-num" ${p.due && !p.next ? 'data-m="end"' : ''}>${p.due && !p.next ? `<button class="ui-btn ui-btn--sm" data-ui-menu="times" data-ui-align="end" data-book="${p.id}" aria-label="Book a visit for ${esc(p.name)}">Book visit</button>` : ''}</td></tr>`).join('');
+  $('tab').hidden = !hits.length; $('none').hidden = !!hits.length; $('bar').hidden = !list.length; $('more').innerHTML = hits.length > shown ? `<button class="ui-btn" id="next">Show ${Math.min(25, hits.length - shown)} more of ${hits.length}</button>` : '';
+  if (!hits.length) $('none').innerHTML = !list.length ? `<div class="ui-empty">${ui.art('people')}<h2 class="h2">No patients yet</h2><p>A patient is listed here after the first visit with you.</p></div>` : `<div class="ui-empty"><h2 class="h2">${q ? `Nobody found for “${esc(q)}”` : 'Nobody is due'}</h2><p>${q ? 'Try the birth date, such as 3 May 1948.' : 'The next one is Aaliyah Brennan on 8 January.'}</p><div class="ui-empty__actions"><button class="ui-btn" id="clear">Show all patients</button></div></div>`;
+  for (const b of $('show').children) b.setAttribute('aria-pressed', (b.dataset.value === 'due') === only);
+}
+$('find').addEventListener('input', () => { q = $('find').value.trim(); draw(); });
+$('show').addEventListener('ui:change', (e) => { only = e.detail.value === 'due'; draw(); });
+document.addEventListener('click', (e) => {
+  const s = e.target.closest('[data-by]'), o = e.target.closest('[data-open]'), b = e.target.closest('[data-book]'), t = e.target.closest('[data-t]');
+  if (s) { if (by === s.dataset.by) down = !down; else { by = s.dataset.by; down = by === 'last'; } draw(); document.querySelector(`[data-by="${by}"]`).focus(); }
+  if (e.target.closest('#next')) { const at = shown; shown += 25; draw(); document.querySelectorAll('.nm')[at].focus(); }
+  if (e.target.closest('#clear')) { $('find').value = q = ''; only = false; draw(); $('find').focus(); }
+  if (b) { target = list.find((p) => p.id === Number(b.dataset.book)); $('times-l').textContent = `${target.name}: first free times`; }
+  if (t && target) { const p = target; p.next = t.dataset.t; ui.hide($('times')); draw(); document.querySelector(`[data-open="${p.id}"]`).focus(); ui.toast(`${p.name} is booked for ${short(p.next)}, ${t.dataset.c}`, { action: 'Undo', onAction() { p.next = ''; draw(); } }); }
+  if (o) { const p = list.find((x) => x.id === Number(o.dataset.open)); $('card-t').textContent = p.name; $('card-b').innerHTML = `<dl class="ui-dl ui-dl--rows"><div><dt>Born</dt><dd>${short(p.born)}, ${age(p.born)} years</dd></div><div><dt>Phone</dt><dd>${p.tel}</dd></div><div><dt>Last visit</dt><dd>${short(p.last)}, ${p.why}</dd></div><div><dt>Next visit</dt><dd>${p.next ? short(p.next) : 'None'}</dd></div>${p.due ? `<div><dt>Due</dt><dd>${p.what}, ${short(p.due)}</dd></div>` : ''}</dl>`; ui.open('card', o); }
+});
+if (ui.state === 'nobody-found') { q = 'Hendersen'; $('find').value = q; }
+draw();
+</script>
+</body>
+</html>

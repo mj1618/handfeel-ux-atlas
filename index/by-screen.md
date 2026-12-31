@@ -59,6 +59,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - form-responses (survey results; response summary): form-builders, ratings, table-filters, bar-share-charts, saved-views
 - analytics-screen (report explorer; conversion funnel): analytics-report-pages, dashboards, trend-charts, bar-share-charts, stat-tiles, date-ranges, table-filters, report-builders
 - stock-dashboards (inventory dashboard; low stock report): stock-control, trend-charts, stat-tiles, collection-editors
+- social-dashboards (creator analytics; influencer dashboard): post-composers, social-posts, campaigns, stat-tiles, trend-charts
 - subscription-metrics (Subscription and sales figures; MRR): stat-tiles, chart-cards, funnel-retention-charts, subscription-changes
 
 ## Marketing pages
@@ -78,6 +79,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - course-sales-pages (online course landing; workshop page): proof-sections, calls-to-action, landing-page-designs
 - partner-pages (Partner, sponsor and referral; reseller page): proof-sections, calls-to-action, enquiry-forms
 - visit-pages (Plan your visit; visitor information): timetables, maps, quick-contact-marks, footers
+- school-pages (Course and school websites; online course website): checkers-calculators, footers
 
 ## Messaging
 
@@ -127,6 +129,8 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - author-pages (writer page; contributor page): avatars, social-posts
 - brand-kits (style guide; styleguide): colour-pickers, font-pickers, icons-logos, share-dialogs
 - glossary-pages (dictionary; A to Z of terms): names-ids-in-text, search-boxes
+- streaming-homes (Film and music start; film and series home): media-players, video-galleries
+- translations (Translated pages and texts; translate this): language-region-pickers, message-kinds
 
 ## Forms
 
@@ -156,8 +160,12 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - buying-choices (Subscribe, offer, bid and ask on a product; repeat delivery): price-displays, related-products, countdowns
 - seller-shop-pages (vendor storefront; merchant page): ratings, tabs, card-grids, message-threads
 - gift-vouchers (buy a gift card; print at home voucher): discounts, loyalty-cards, payment-fields, booking-forms
+- digital-downloads (asset store; stock media licence): product-galleries, licence-keys, file-lists, text-links, long-jobs, sync-presence
 - fundraising-pages (crowdfunding page; campaign page): ways-to-give, meters-gauges, payment-fields, proof-sections, share-dialogs
+- app-listings (App pages and install prompts; plugin detail): app-download-designs, quick-contact-marks, plugin-managers, connected-app-access, device-permission-prompts
+- campaign-pages (sale landing; seasonal page): promotion-sections, discounts, price-displays, countdowns
 - recipe-pages (cooking page; cook mode): number-fields, tabs
+- vehicle-listings (car listing; used cars): table-filters, comparisons, product-galleries, maps
 
 ## CRM and support
 
@@ -183,6 +191,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - patient-forms (Patient registration and requests; new patient form): patient-records, queues-check-in, signature-fields, multi-step-forms
 - event-discovery-pages (what’s on; events page): date-time-fields, date-ranges, search-boxes
 - health-screen (clinic software; EHR): health-record-pages, booking-screen, record-pages, timelines, form-layouts, multi-step-forms, slot-pickers, message-threads
+- calendar-sharing (Sharing calendars and booking links; free/busy sharing): booking-forms, working-hours, calendars, share-dialogs
 
 ## Shop admin
 

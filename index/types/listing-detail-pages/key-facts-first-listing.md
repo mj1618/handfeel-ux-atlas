@@ -87,6 +87,7 @@ The title has a small picture at its right that opens all of them. The table los
 - [Listing with section menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages/listing-with-section-menu.md): One long page; a bar that stays on top jumps to pictures, facts, costs and place.
 - [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md): Let someone see how two or more things differ, and pick one.
 - [Grouped description list](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/facts-in-groups.md) in Details and inline editing: Labels and values in titled groups. One Edit button opens a form.
+- Alternative to [Car page with test drive booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings/car-page-with-test-drive.md) in Vehicle listings: Pictures of one car, and beside them the price and the free times to drive it.
 - Alternative to [Shortlist comparison page](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-items-pages/shortlist-comparison-page.md) in Saved items and wish list pages: Saved things of one kind stand side by side, with the facts that decide in rows.
 - Alternative to [Specification-first product page](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/specification-first-product-page.md) in Product pages: Measurements, a fit check and documents come first. The picture is small.
 

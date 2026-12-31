@@ -29,7 +29,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Conditional fields `conditional-fields` | component | 70 | reviewed | `choice-lists` `read-only-forms` | 5 of 5 | Show a question only when an earlier answer makes it needed |
 | Error summary `error-summary` | component | 70 | reviewed | `form-validation` `banners` | 3 of 5 | List all mistakes at the top of a form, with links to the fields |
 | First-run questions and set-up `first-run` | flow | 70 | reviewed | `first-run` | 7 of 9 | Ask a few things at the start and shape the product to the answers |
-| Form in a side panel `form-in-side-panel` | component | 70 | reviewed | `form-layouts` `drawers` | 1 of 3 | Edit one item while the list behind stays in view |
+| Form in a side panel `form-in-side-panel` | component | 70 | reviewed | `form-layouts` `drawers` | 1 of 5 | Edit one item while the list behind stays in view |
 | Form section or fieldset `form-section` | section | 70 | reviewed | `form-layouts` | 2 of 4 | Group related fields under one title inside a longer form |
 | Sign out `sign-out` | flow | 70 | reviewed | `switchers` | 2 of 5 | Leave the account here or on every device, without losing work |
 | Account switcher `account-switcher` | component | 68 | reviewed | `switchers` | 3 of 6 | Change to another signed-in account without signing out |
@@ -96,7 +96,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Fill a form from text or a file `paste-to-fill` | flow | 48 | built | `paste-to-fill` | 4 of 5 | Turn an email, a document or spoken words into filled fields |
 | Sign-in failed or refused `sign-in-failed` | page | 48 | built | `sign-in-messages` | 1 of 4 | Say why a sign-in at a provider or company did not work, and what else is possible |
 | Warning that lets you go on `soft-warning` | component | 48 | reviewed | `form-validation` | 1 of 1 | Something looks odd but you may go on |
-| Voice input `voice-input-fields` | component | 48 | reviewed | `voice-input-fields` `prompt-boxes` | 4 of 8 | Speak instead of typing |
+| Voice input `voice-input-fields` | component | 48 | reviewed | `voice-input-fields` `prompt-boxes` | 4 of 9 | Speak instead of typing |
 | Account already exists `account-exists-already` | flow | 46 | built | `sign-in-messages` | 1 of 3 | Say that this email has an account that signs in another way |
 | Connect your data during set-up `connect-data-step` | component | 46 | reviewed | `first-run` `integrations` `imports-exports` | 3 of 4 | Link the outside account that makes the product useful |
 | Double submit guard `double-submit-guard` | component | 46 | reviewed | `buttons` | 1 of 3 | Stop the same form from being sent twice |
@@ -203,7 +203,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | One question at a time over weeks `progressive-profiling` | component | 26 | mapped |  | 0 of 2 | Ask for a detail only when it is of use, not at sign-up |
 | Trusted recovery contacts `recovery-contact` | flow | 26 | mapped |  | 0 of 3 | Name people who can help you back in or take over later |
 | Call script with form `scripted-call-form` | screen | 26 | mapped |  | 0 of 3 | Say the right words and note the answers during a call |
-| Prove your profile photo is you `selfie-badge` | flow | 26 | mapped |  | 0 of 3 | Copy a pose to earn a verified mark on a profile |
+| Prove your profile photo is you `selfie-badge` | flow | 26 | mapped |  | 0 of 4 | Copy a pose to earn a verified mark on a profile |
 | Take back a sent form `recall-submitted-form` | flow | 25 | mapped |  | 0 of 1 | Recall what was sent while the other side has not received it yet, to change and send again |
 | Connect a crypto wallet `wallet-connect` | flow | 25 | mapped |  | 0 of 3 | Sign in or act with a wallet, and see to what it is linked |
 | Register a business `company-registration` | flow | 24 | mapped |  | 2 of 3 | Check a name, give owners and address, found a firm |
@@ -251,6 +251,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Bring settings from another tool `settings-from-other-app` | flow | 16 | mapped |  | 0 of 2 | Take over keys, themes and settings from the tool used before |
 | People without a fixed address `no-fixed-address` | component | 15 | mapped |  | 0 of 2 | Let people without a home still be reached |
 | Previous and preferred names `previous-names` | component | 15 | mapped |  | 0 of 2 | Ask for names used before, or the name someone wants to be called |
+| Unlock data after a password reset `unlock-data-after-reset` | flow | 15 | mapped |  | 0 of 5 | Signed in again, but old encrypted data is still locked: open it with an old password, phrase or file |
 | Prove your address by posted code `address-proof-by-posted-code` | flow | 14 | mapped |  | 0 of 3 | A letter brings a code that shows you live or trade there |
 | Bluetooth device chooser `bluetooth-device-chooser` | component | 14 | mapped |  | 0 of 0 | Browser list of devices nearby |
 | Official form notice `form-burden-statement` | section | 14 | mapped |  | 0 of 2 | Show form number, expiry date and time needed |
@@ -258,6 +259,7 @@ Generated from `map/forms-access.json` and the files. Mapped: we know it exists.
 | Unlock with a nearby device `nearby-device-unlock` | flow | 14 | mapped |  | 0 of 2 | Open the computer because your watch or phone is close |
 | Picture password `picture-password` | flow | 14 | mapped |  | 0 of 2 | Sign in with pictures instead of letters |
 | Security questions `security-questions` | flow | 14 | mapped |  | 0 of 2 | Answer questions chosen earlier to prove who you are |
+| Do you still know your PIN? `pin-memory-check` | component | 13 | mapped |  | 0 of 0 | Asks for a PIN nobody can reset from time to time, so that it is not forgotten; rarer when it goes well |
 | Accept a changed form version `accept-changed-form-version` | flow | 12 | mapped |  | 0 of 2 | A form was changed after answers were saved: see what differs, accept, and the record moves on |
 | Eye tracking pointer `eye-tracking-pointer` | component | 12 | mapped |  | 0 of 0 | Look to move, wait to press |
 | Hold to commit `goal-commitment` | component | 12 | mapped |  | 0 of 2 | Press and hold to promise yourself a goal |

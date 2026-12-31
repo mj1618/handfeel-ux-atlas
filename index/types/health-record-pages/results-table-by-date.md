@@ -89,6 +89,7 @@ The names stay fixed at the left, 140 px wide, with unit and usual range under t
 - [Test results in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/results-explained.md): Each result says what it means and what to do. The number and its range come after.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
 - Alternative to [Test results inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/test-results-inbox.md) in Health app screens: Results sorted by how unusual they are; none can be signed without saying what happens next.
+- Alternative to [High and low flags](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/high-low-flag.md) in Patient lists: A table of results. An arrow and a word mark only those outside the normal range.
 
 ## Tested by agents, not by people
 

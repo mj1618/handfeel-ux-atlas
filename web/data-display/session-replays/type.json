@@ -1,0 +1,924 @@
+{
+  "id": "session-replays",
+  "name": "Session replays and heat maps",
+  "section": "data-display",
+  "job": "See where people got stuck on a page.",
+  "summary": "Play a visit back, or see on the page itself where people press, how far they scroll and what they look at.",
+  "usefulness": 38,
+  "aka": [
+    "session recordings",
+    "user recordings",
+    "session replay player",
+    "visit recording",
+    "watch a visit",
+    "heatmap",
+    "heat map",
+    "click heatmap",
+    "click tracking",
+    "scroll map",
+    "attention map",
+    "eye tracking",
+    "gaze plot",
+    "rage clicks",
+    "dead clicks"
+  ],
+  "tags": [
+    "analytics",
+    "usability",
+    "recording",
+    "clicks",
+    "scrolling"
+  ],
+  "decide": [
+    {
+      "if": "You want to understand one visit from start to end",
+      "use": "session-replay-player",
+      "because": "The page, the pointer and the list of steps tell the whole story."
+    },
+    {
+      "if": "Developers have an error and cannot repeat it",
+      "use": "replay-from-an-error",
+      "because": "It opens at the error, with the 10 seconds before it, console and requests at hand."
+    },
+    {
+      "if": "There are more recordings than anybody will watch",
+      "use": "trouble-highlights",
+      "because": "A minute of clips shows the problems, the most common first."
+    },
+    {
+      "if": "You ask what people press on a page, or show it to people who do not read tables",
+      "use": "click-heatmap",
+      "because": "The colours lie on the page itself and need no explaining."
+    },
+    {
+      "if": "A page is long and you wonder who gets to see the button",
+      "use": "scroll-map",
+      "because": "One line says how many of 100 got that far."
+    },
+    {
+      "if": "You need exact counts, or a page whose parts move",
+      "use": "clicks-by-element",
+      "because": "Presses are counted per button, not per place on the screen."
+    },
+    {
+      "if": "You must know what people saw, not only what they pressed",
+      "use": "eye-tracking",
+      "because": "It is the only one that shows what nobody noticed."
+    }
+  ],
+  "compare": {
+    "criteria": [
+      "Question it answers",
+      "Whose visits",
+      "Seen in five seconds",
+      "Visits needed",
+      "On a phone",
+      "Work to build"
+    ],
+    "rows": {
+      "session-replay-player": [
+        "What did this person do?",
+        "One person",
+        "The page and red steps",
+        "One",
+        "Good, follows the pointer",
+        "High: recording and masking"
+      ],
+      "replay-from-an-error": [
+        "What led to this error?",
+        "One person with the error",
+        "The error and its moment",
+        "One",
+        "Good, log below",
+        "High: also console and requests"
+      ],
+      "trouble-highlights": [
+        "Where do people get stuck?",
+        "Many, a few clips each",
+        "The worst problem playing",
+        "Hundreds",
+        "Very good, one clip at once",
+        "High: must find the trouble"
+      ],
+      "click-heatmap": [
+        "Where do people press?",
+        "Everybody together",
+        "The hottest spot",
+        "100 or more",
+        "Good, own map for phones",
+        "Medium"
+      ],
+      "scroll-map": [
+        "How far do they get?",
+        "Everybody together",
+        "One percentage",
+        "100 or more",
+        "Good, own map for phones",
+        "Low"
+      ],
+      "clicks-by-element": [
+        "How often is this pressed?",
+        "Everybody together",
+        "Counts on every part",
+        "Any number",
+        "Fair, table then page",
+        "Medium: steady selectors"
+      ],
+      "eye-tracking": [
+        "What do they notice?",
+        "Test people in a study",
+        "The order of looks",
+        "8 for order, 39 for heat",
+        "Fair, long lines",
+        "High: needs a study"
+      ]
+    }
+  },
+  "smallVariations": [
+    "How strong the colours are, with a slider or a key to hide them",
+    "Attention map: the scroll map with time spent as its colour instead of how many got there",
+    "Area map: draw a box around several parts and get one figure",
+    "Two heat maps side by side, before and after a change",
+    "Emoji marks, notes or a clip cut out of a recording",
+    "Filters by country, source or browser above the map",
+    "Speed steps, and full screen"
+  ],
+  "pitfalls": [
+    "Names, emails and card numbers must be masked before they leave the browser of the visitor. Masking them only in the player is too late",
+    "A heat map of computers and phones together is wrong for both, because the page is laid out differently",
+    "Heat from 20 visits looks as sure as heat from 20,000. Show dots until there are enough",
+    "A replay that starts at the first second makes people wait for the part that matters. Mark the trouble on the time line",
+    "People read a heat map as \"good\" and \"bad\". Many presses on a photo that does nothing is a fault, so split presses without effect",
+    "Presses per place break when the page changes. Keep the picture of the page from the same days as the figures"
+  ],
+  "usedIn": [
+    "error-tracking",
+    "analytics-report-pages",
+    "experiments-rollouts"
+  ],
+  "goesWith": [
+    "funnel-retention-charts",
+    "error-tracking",
+    "log-explorers",
+    "pattern-charts",
+    "experiments-rollouts"
+  ],
+  "sources": [
+    {
+      "title": "How to watch recordings",
+      "url": "https://posthog.com/docs/session-replay/how-to-watch-recordings",
+      "publisher": "PostHog",
+      "howUsed": "Player with an event list, skip inactivity, clips, keys, next recording, playlists.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Inline player",
+      "url": "https://learn.microsoft.com/en-us/clarity/inline-player",
+      "publisher": "Microsoft Clarity",
+      "howUsed": "Highlights with autoplay, back 10 seconds, skip inactivity, kinds of events, masking, 30 days of keeping.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Click maps",
+      "url": "https://learn.microsoft.com/en-us/clarity/heatmaps/click-maps",
+      "publisher": "Microsoft Clarity",
+      "howUsed": "All, dead, rage, first and last clicks, ranked list of elements, a map per device, view recordings from an element.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Scroll maps",
+      "url": "https://learn.microsoft.com/en-us/clarity/heatmaps/scroll-maps",
+      "publisher": "Microsoft Clarity",
+      "howUsed": "Share of visitors per depth, line that follows the pointer, average fold.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Attention maps",
+      "url": "https://learn.microsoft.com/en-us/clarity/heatmaps/attention-maps",
+      "publisher": "Microsoft Clarity",
+      "howUsed": "Time spent per part of the page, kept here as a small variation of the scroll map.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Session replay for the web",
+      "url": "https://docs.sentry.io/product/explore/session-replay/web/",
+      "publisher": "Sentry",
+      "howUsed": "Replay reached from an error, with steps, errors and requests on one time line.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Eyetracking setup",
+      "url": "https://www.nngroup.com/articles/eyetracking-setup/",
+      "publisher": "Nielsen Norman Group",
+      "howUsed": "Heat map needs 39 people, gaze plot 8 to 12; circle size is the length of a look.",
+      "accessed": "2026-12-31",
+      "verified": true
+    }
+  ],
+  "created": "2026-12-31",
+  "variants": [
+    {
+      "id": "session-replay-player",
+      "name": "Session replay player",
+      "usefulness": 38,
+      "idea": "Plays one visit back like a video, with every step listed beside it.",
+      "bestFor": "Support and product people who want to see what one visitor really did.",
+      "avoidWhen": "You have thousands of visits and no idea which to open: start with highlights or a heat map.",
+      "tradeoffs": {
+        "gains": [
+          "Shows hesitation that no figure shows",
+          "A step in the list is one press away",
+          "A link opens at the exact second"
+        ],
+        "costs": [
+          "Takes minutes per visit",
+          "One visit proves nothing about the others",
+          "Needs consent and masking"
+        ]
+      },
+      "seenIn": [
+        "PostHog",
+        "Microsoft Clarity",
+        "Sentry"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading: how the visit ended (\"Left without paying\"), then place, computer and time",
+          "Buttons: copy link to this second, Recordings, recording before and next",
+          "The recorded page in a browser frame with its address, a pointer, rings for presses, typed text as dots",
+          "Large play button in the middle until the first play",
+          "Under it: play, back 10 seconds, time line with a red dot per trouble and a grey line for pauses, time, speed, Skip pauses",
+          "Side: What happened, one line per step with its second and a sign; trouble in red. Switch: All or Trouble"
+        ],
+        "flow": [
+          "Press play. The pointer moves, fields fill with dots, the page scrolls",
+          "A press without effect gets a red ring and the words \"No effect\"; several in a row count up: \"4 presses\"",
+          "Press a step to go there. A trouble step starts 2 seconds earlier and plays",
+          "Drag the time line, or change speed",
+          "Copy the link, or go to the next recording"
+        ],
+        "behaviour": [
+          "Trouble is: a press that changes nothing within a second, 3 presses or more on one spot within 2 seconds, an error, a refused form",
+          "Pauses over 10 seconds are skipped by default and shown in the list as \"Nothing for 24 seconds\"",
+          "The step that is playing is marked and scrolls into view inside its list only",
+          "Typed text is masked in the browser of the visitor, always. Dots show how long it was",
+          "Speeds 1, 2 and 4 times. At the end play starts from the beginning",
+          "Recordings are kept for 30 days, saved ones for good"
+        ],
+        "states": [
+          "First: stopped at 0:00 with the large button",
+          "Trouble only: the list shows only red steps",
+          "Recordings: a drawer with how each ended, length and how much trouble",
+          "No trouble in this visit: said in the list",
+          "Deleted: when and why, and the way to another recording"
+        ],
+        "keyboard": [
+          "Space: play or pause",
+          "Left and right: 5 seconds",
+          "T: next trouble",
+          "N: next recording",
+          "Tab and Enter on a step: go there"
+        ],
+        "phone": "The player stays at the top while the list scrolls under it. The page is shown at 64% and follows the pointer sideways. Time line on its own line above the buttons.",
+        "a11y": [
+          "The recorded page is hidden from screen readers; the list of steps is the text version",
+          "Time line is a slider that says \"1:18 of 1:52\"",
+          "Trouble has a sign and words, never colour alone"
+        ],
+        "copy": [
+          "Say what the person did: \"Pressed Pay 6 times\", not \"rage click\"",
+          "Heading is the result of the visit, not a number",
+          "Link: \"Copy link to 1:18\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same with the player fixed on top; for a glance at one link somebody sent"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Player and steps side by side, held sideways"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Recordings play one after another in a team session, steps read out large"
+        }
+      ],
+      "alternatives": [
+        "trouble-highlights",
+        "replay-from-an-error",
+        "error-tracking/breadcrumb-timeline",
+        "file-viewers/sound-with-its-words"
+      ],
+      "states": [
+        "default",
+        "trouble-only",
+        "recordings",
+        "deleted"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "analytics",
+        "commerce",
+        "support"
+      ]
+    },
+    {
+      "id": "click-heatmap",
+      "name": "Click heat map",
+      "usefulness": 37,
+      "idea": "Colours on a picture of the page show where people press most.",
+      "bestFor": "Showing a team in one look what gets pressed, and what is pressed although it does nothing.",
+      "avoidWhen": "You need exact counts, or the page has fewer than 100 visits.",
+      "tradeoffs": {
+        "gains": [
+          "Understood without reading",
+          "Shows presses beside buttons, where a count per button shows nothing",
+          "Finds things that look like buttons"
+        ],
+        "costs": [
+          "Colour covers the text beneath",
+          "Says where, never why",
+          "Every change of the page starts a new map"
+        ]
+      },
+      "seenIn": [
+        "Microsoft Clarity",
+        "PostHog"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading with the finding: \"Pay is pressed most, but 55% of the time nothing happens\"",
+          "Computer or Phone",
+          "Kinds: All presses, No effect, Repeated, First; the colour scale beside them",
+          "The page with the colours on it and pins 1 to 5 on the strongest spots",
+          "Side: the same five by name with their counts"
+        ],
+        "flow": [
+          "Look at the red spots",
+          "Move the pointer over the page: a small label counts the presses around it",
+          "Press a pin, or its line in the list: the count, how many had no effect, and Watch these visits",
+          "Change the kind or the device: map, heading and list follow"
+        ],
+        "behaviour": [
+          "Each press adds a soft spot of about 26 px. The hottest place on this map is red, the rest is relative to it",
+          "Colours go blue, green, yellow, red and are the same in every theme. Below 5% nothing is drawn",
+          "No effect: nothing on the page changed within a second. Repeated: 3 or more on one spot within 2 seconds",
+          "Computer and phone are always separate maps on their own picture of the page",
+          "Presses are kept as part of an element plus the place inside it, so they fit when the window has another width"
+        ],
+        "states": [
+          "All presses",
+          "No effect",
+          "On a phone",
+          "Few visits: under 100 there are no colours, each press is one dot"
+        ],
+        "keyboard": [
+          "Tab: pins 1 to 5, then the list",
+          "Enter: figures of the spot",
+          "Escape: close",
+          "Left and right: kind and device"
+        ],
+        "phone": "Opens with the phone map, since it fits. Pins are pressed, there is no pointer label. The list stands under the page.",
+        "a11y": [
+          "The list holds the same as the colours",
+          "Pins are buttons named \"Spot 1, Pay button\"",
+          "The canvas is hidden from screen readers"
+        ],
+        "copy": [
+          "\"No effect\" and \"Repeated\" instead of dead and rage clicks",
+          "Scale: Few, Many"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The map of the phone page at its real size"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "A third map, only when a tenth of the visits come from tablets"
+        },
+        {
+          "formFactor": "eink",
+          "ref": "",
+          "how": "Printed for a wall: pins and counts, colours as grey rings"
+        }
+      ],
+      "alternatives": [
+        "clicks-by-element",
+        "scroll-map",
+        "pattern-charts/matrix-heatmap"
+      ],
+      "states": [
+        "default",
+        "no-effect",
+        "phone",
+        "few-visits"
+      ],
+      "height": 940,
+      "width": "full",
+      "apps": [
+        "analytics",
+        "commerce",
+        "content"
+      ]
+    },
+    {
+      "id": "trouble-highlights",
+      "name": "Highlights: only the trouble",
+      "usefulness": 36,
+      "idea": "Plays short clips of the moments where people got stuck, the most common first.",
+      "bestFor": "Teams with hundreds of recordings and ten minutes a week.",
+      "avoidWhen": "You look for one known visitor, or want to see what goes well.",
+      "tradeoffs": {
+        "gains": [
+          "A minute instead of hours",
+          "Order by how many people it hits",
+          "Ends in a decision: task, or not a problem"
+        ],
+        "costs": [
+          "Only finds trouble that a rule can find",
+          "Eight seconds can mislead without what came before"
+        ]
+      },
+      "seenIn": [
+        "Microsoft Clarity (highlights)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading, then \"81 of 1,284 visits, last 7 days. 8 clips, about a minute\"",
+          "Left: problems with what is wrong, a short reason and the number of visits",
+          "Right: name of the problem, \"Clip 1 of 3\", who and when",
+          "The clip: 6 to 15 seconds of the recorded page",
+          "A bar per clip that fills",
+          "Play, Next clip, Whole visit; at the end Not a problem and Make a task"
+        ],
+        "flow": [
+          "Press play: the clip starts 2 seconds before the trouble",
+          "At its end the next clip follows, then the next problem",
+          "Decide: Make a task takes the clips along, Not a problem leaves it out from now on. Then the next problem is ready",
+          "Whole visit plays the visit from its start in the same place, Back to the clip returns",
+          "After the last one: you have been through all"
+        ],
+        "behaviour": [
+          "Presses without effect, repeated presses, refused forms, errors and going back and forth are found by rules and put together when they happen on the same element",
+          "A problem appears from 5 visits. Order: number of visits",
+          "Three clips per problem, from different visits where there are any",
+          "Watched problems say so. A decision offers Undo",
+          "Clips play at normal speed with pauses left in, because the waiting is the point"
+        ],
+        "states": [
+          "First problem, stopped at its worst second",
+          "Second problem after a decision",
+          "All done",
+          "No trouble in this time: says what was looked for"
+        ],
+        "keyboard": [
+          "Space: play or pause",
+          "Right and left: next clip, clip before",
+          "Tab, Enter: problem, decision"
+        ],
+        "phone": "The clip comes first, the problems below it. Decisions share one row of two wide buttons.",
+        "a11y": [
+          "Problems are buttons with name and count",
+          "Clip bars are named \"Clip 2 of 3\"",
+          "Nothing plays before it is asked to"
+        ],
+        "copy": [
+          "Name the problem as the visitor would: \"Pay does nothing\"",
+          "\"Not a problem\", never \"Dismiss\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "One clip fills the width; next and decide under the thumb"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Runs by itself in the weekly meeting"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only the count: \"New trouble: Pay does nothing, 31 visits\""
+        }
+      ],
+      "alternatives": [
+        "session-replay-player",
+        "attention-insights",
+        "error-tracking/stack-trace"
+      ],
+      "states": [
+        "default",
+        "second-problem",
+        "all-done",
+        "no-trouble"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "analytics",
+        "commerce"
+      ]
+    },
+    {
+      "id": "replay-from-an-error",
+      "name": "Replay from an error",
+      "usefulness": 34,
+      "idea": "An error opens with the seconds before it, in step with the console and requests.",
+      "bestFor": "Developers and support who got an error report and cannot repeat it.",
+      "avoidWhen": "No error was thrown: the person was simply lost.",
+      "tradeoffs": {
+        "gains": [
+          "Starts at the moment that matters",
+          "Page, console and requests share one clock",
+          "No more asking the customer what they did"
+        ],
+        "costs": [
+          "Recording must be running before the error happens",
+          "People who said no to recording have no replay"
+        ]
+      },
+      "seenIn": [
+        "Sentry"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading: the error message, how many people since when, file and line",
+          "Copy link, Mark as fixed",
+          "Whose visit: a menu with name and time, before and next",
+          "The recorded page, stopped at the error with a red ring where it happened",
+          "Play the 10 s before, time line with a red dot at the error, time as \"10 s before\"",
+          "Tabs: Steps, Console, Requests, each line with its distance to the error"
+        ],
+        "flow": [
+          "Open the error: the page stands at the moment it happened",
+          "Play goes back 10 seconds and runs up to it: lines turn from grey to black as their second comes",
+          "At the error a red ring and \"Error here\" on the page, and the red line in the log",
+          "Press any line to put the page at that moment",
+          "Compare with the next person"
+        ],
+        "behaviour": [
+          "All times count from the error: −6 s, Error, +3 s",
+          "Kept: 30 seconds before and 5 after. The page keeps the last 30 seconds in memory and sends them only when an error happens",
+          "Play again starts at 10 seconds before",
+          "Requests show address, answer and time, never what was in them",
+          "Fixed can be undone, and opens again when the error returns"
+        ],
+        "states": [
+          "At the error",
+          "Seconds before it: later lines are grey",
+          "Requests",
+          "No replay: person said no to recording, log lines still there, button to a visit with one"
+        ],
+        "keyboard": [
+          "Space: play or pause",
+          "Left and right: one second",
+          "Left and right on the tabs: Steps, Console, Requests"
+        ],
+        "phone": "Error, person, page, controls, then the log under it. The page follows the pointer sideways.",
+        "a11y": [
+          "The log is the text version of the replay",
+          "The red line starts with the word Error",
+          "Slider says \"6 s before\" as \"−6 s\""
+        ],
+        "copy": [
+          "\"Error here\", \"Never sent\"",
+          "Time: \"10 s before\", not a clock time"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "From the alert straight to the replay, console behind a tab"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "Only the log lines with their distance to the error"
+        }
+      ],
+      "alternatives": [
+        "error-tracking/breadcrumb-timeline",
+        "session-replay-player",
+        "error-tracking/stack-trace",
+        "log-explorers/request-log"
+      ],
+      "states": [
+        "default",
+        "before-the-error",
+        "requests",
+        "no-replay"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "analytics",
+        "support"
+      ]
+    },
+    {
+      "id": "scroll-map",
+      "name": "Scroll map",
+      "usefulness": 33,
+      "idea": "Colour bands and one line show how many of 100 visitors got that far down.",
+      "bestFor": "Long pages: landing pages, articles, checkouts, product pages.",
+      "avoidWhen": "The page fits on one screen.",
+      "tradeoffs": {
+        "gains": [
+          "One figure that everybody understands",
+          "Finds buttons that sit too low",
+          "Cheap to collect"
+        ],
+        "costs": [
+          "Got that far is not the same as read",
+          "Says nothing about left and right"
+        ]
+      },
+      "seenIn": [
+        "Microsoft Clarity"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading with the answer: \"58% of visitors get as far as the Pay button\"",
+          "Computer or Phone",
+          "The page, tinted red where all have been and blue where few have",
+          "Dashed lines: first screen ends here, 75%, 25%",
+          "A thick line with \"58% got this far\"",
+          "Side: the parts of the page with their share as bars; the biggest loss in words"
+        ],
+        "flow": [
+          "Read the line: it starts at the main button of the page",
+          "Move the pointer: the line follows and the figure changes",
+          "Press a part in the list: the page goes there",
+          "Change the device: everything follows, with its own first screen"
+        ],
+        "behaviour": [
+          "A visit counts for a place when its lower edge of the window reached it, also when it scrolled back",
+          "The first screen is the middle window height of the visits",
+          "The biggest loss is the largest drop between two neighbouring parts, without the last two",
+          "The main button is chosen once per page"
+        ],
+        "states": [
+          "At the main button",
+          "On a phone",
+          "End of the page",
+          "Few visits: says to wait for 100"
+        ],
+        "keyboard": [
+          "Line has focus: up and down 20 px, Page up and down 120 px, Home, End",
+          "Enter on a part: go there"
+        ],
+        "phone": "The phone page and its own figures. Drag the line, or press where you want it.",
+        "a11y": [
+          "The line is a slider with the text \"58% got this far\"",
+          "The list holds every figure of the picture"
+        ],
+        "copy": [
+          "\"got this far\", not \"scroll depth\"",
+          "\"Biggest loss: 26 of 100 stop before it\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Same map with a line that is dragged"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The page on the left, the parts on the right"
+        }
+      ],
+      "alternatives": [
+        "click-heatmap",
+        "eye-tracking",
+        "funnel-retention-charts"
+      ],
+      "states": [
+        "default",
+        "phone",
+        "end-of-page",
+        "few-visits"
+      ],
+      "height": 940,
+      "width": "full",
+      "apps": [
+        "analytics",
+        "content",
+        "commerce"
+      ]
+    },
+    {
+      "id": "clicks-by-element",
+      "name": "Clicks by element",
+      "usefulness": 32,
+      "idea": "Every button, field and photo carries its number of presses, ranked in a table.",
+      "bestFor": "Deciding what to remove, move or repair, with exact counts.",
+      "avoidWhen": "You look for presses beside things, or want a picture for a slide.",
+      "tradeoffs": {
+        "gains": [
+          "Exact, sortable, comparable",
+          "Survives a new layout",
+          "Shows what does nothing"
+        ],
+        "costs": [
+          "Less striking than colours",
+          "Needs names or steady selectors for the parts"
+        ]
+      },
+      "seenIn": [
+        "Microsoft Clarity"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading and number of visits, Computer or Phone",
+          "Table: part of the page, presses, share without effect",
+          "The page with a box around each part, darker for more, and its count on the corner. Red when more than half have no effect",
+          "Open line under a part: share of visits, a sentence, Watch visits, Copy selector"
+        ],
+        "flow": [
+          "Sort by presses or by no effect",
+          "Point at a line: its box on the page is outlined, and the other way round",
+          "Press a line or a box: both are marked and the line opens",
+          "Go on to the visits where it was pressed"
+        ],
+        "behaviour": [
+          "Counts belong to the element, wherever it stands",
+          "Names come from the label or text of the element, else a name you give it",
+          "Sorted by no effect, parts without any lose their box",
+          "Red only above 50% without effect",
+          "A part that is gone from the page stays in the table for the period and says so"
+        ],
+        "states": [
+          "By presses",
+          "By no effect",
+          "Part open",
+          "Part no longer on the page"
+        ],
+        "keyboard": [
+          "Tab: sort buttons, then parts",
+          "Enter: open or close a part"
+        ],
+        "phone": "Table on top in a box of seven lines that scrolls, the page under it. Pressing a box brings its line up.",
+        "a11y": [
+          "The boxes are left out of the Tab order, the table holds the same",
+          "Open lines are announced with expanded"
+        ],
+        "copy": [
+          "\"No effect 100%\", not \"dead clicks\"",
+          "\"It looks like it can be pressed, but most presses do nothing\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The table alone is enough; press a part to see it on the page"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "An overlay on the live page, opened from the browser"
+        }
+      ],
+      "alternatives": [
+        "click-heatmap",
+        "data-tables",
+        "experiments-rollouts"
+      ],
+      "states": [
+        "default",
+        "no-effect",
+        "part-open",
+        "part-removed"
+      ],
+      "height": 940,
+      "width": "full",
+      "apps": [
+        "analytics",
+        "commerce",
+        "content"
+      ]
+    },
+    {
+      "id": "eye-tracking",
+      "name": "Eye tracking: order of looks and heat",
+      "usefulness": 21,
+      "idea": "Numbered circles show what a test person looked at, in which order and for how long.",
+      "bestFor": "Studies of important pages: did people see the message, the price, the warning?",
+      "avoidWhen": "You want figures from daily visitors: they have no eye tracker.",
+      "tradeoffs": {
+        "gains": [
+          "Shows what nobody noticed",
+          "Order and length of each look",
+          "Very convincing to others"
+        ],
+        "costs": [
+          "Needs a study with a tracker or webcam",
+          "A look is not yet understanding",
+          "Paths of many people at once are a tangle"
+        ]
+      },
+      "seenIn": [
+        "Studies by Nielsen Norman Group"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading with the finding: \"35 of 40 people never saw the postcode message\"",
+          "Number of people, task and date",
+          "Switch: Order, one person or Heat, everybody",
+          "Order: Play, choice of person, numbered circles joined by a line",
+          "A dashed red frame around what was missed: \"Seen by 5 of 40\"",
+          "Side: list of looks with seconds, or for everybody who saw what, first look and time"
+        ],
+        "flow": [
+          "Read the finding, look at the red frame",
+          "Follow the numbers, or press Play to see them come one by one in their own time",
+          "Choose another person, for example one who found it",
+          "Switch to everybody: heat, and the list per part"
+        ],
+        "behaviour": [
+          "A look is at least 100 ms on one spot. Circle 26 px plus 1 px per 45 ms",
+          "Play runs at about real speed",
+          "Parts are marked by hand before the study",
+          "Heat is the time of all looks. It needs 39 people, the order 8 to 12",
+          "A part seen by fewer than a quarter is red"
+        ],
+        "states": [
+          "One person, message never seen",
+          "A person who found it: the frame is gone",
+          "Everybody: heat"
+        ],
+        "keyboard": [
+          "Tab: switch, Play, person",
+          "Enter: play or show all"
+        ],
+        "phone": "Same on the phone page. Lines get long, so the list below matters more.",
+        "a11y": [
+          "The list holds the order as text: 1. Photo of the lamp, 0.6 s",
+          "Circles are hidden from screen readers with the page",
+          "Reduced motion: the circles still come one by one, without fading"
+        ],
+        "copy": [
+          "Say what was not seen",
+          "\"First after 9.7 s\", \"Never\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Shown beside the recording in a talk with the client"
+        },
+        {
+          "formFactor": "spatial",
+          "ref": "",
+          "how": "Looks recorded by a headset, on a real shelf"
+        }
+      ],
+      "alternatives": [
+        "click-heatmap",
+        "scroll-map",
+        "proof-sections"
+      ],
+      "states": [
+        "default",
+        "found-it",
+        "heat"
+      ],
+      "height": 940,
+      "width": "full",
+      "apps": [
+        "analytics",
+        "content"
+      ]
+    }
+  ]
+}

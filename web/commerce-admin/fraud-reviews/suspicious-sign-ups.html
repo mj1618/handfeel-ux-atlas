@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suspicious sign-ups in groups</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+.ch { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 3px; align-items: end; height: 130px; border-bottom: 1px solid var(--line-press); position: relative; }
+.ch i { background: color-mix(in oklab, var(--text-muted) 45%, var(--surface)); border-radius: 2px 2px 0 0; min-height: 2px; } .ch i.hot { background: var(--warn); }
+.ch span { position: absolute; font-size: var(--fs-13); line-height: 18px; }
+.ax { display: grid; grid-template-columns: repeat(4, 1fr); color: var(--text-muted); font-size: var(--fs-13); margin-top: var(--sp-1); }
+figure { margin: 0; }
+.g { border-top: 1px solid var(--line); padding: var(--sp-5) 0; display: grid; gap: var(--sp-4); } .g:last-child { border-bottom: 1px solid var(--line); }
+.g__h { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-6); align-items: start; } .g h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); }
+.g ul.w { margin: var(--sp-2) 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); color: var(--text-muted); }
+.names { max-height: 300px; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-md); padding: 0 var(--sp-3); }
+.names label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 44px; } .names label + label { border-top: 1px solid var(--line); } .names span { overflow-wrap: anywhere; }
+@media (max-width: 700px) { .g__h { grid-template-columns: 1fr; } .g__h--d { grid-template-columns: minmax(0, 1fr) auto; } .g__h .ui-row { flex-wrap: wrap; } .g__h .ui-btn--main { flex: 1; } .ch { gap: 2px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:880px;margin-inline:auto">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1" style="outline:none"></h1></div><p class="ui-pagehead__lead" id="ld"></p></header>
+  <figure id="fig"><div class="ch" id="ch" role="img"></div><div class="ax" aria-hidden="true"><span>Midnight</span><span>6 am</span><span>Noon</span><span>6 pm</span></div></figure>
+  <section id="gs" aria-label="Groups"></section>
+</main>
+<script>
+const $ = id => document.getElementById(id), S = ui.state;
+const pad = n => String(n).padStart(2, '0'), names = 'mara.ellison jonas.reuter t.okafor lucy.brandt sam.whitford ines.moreau k.patel ruth.lang owen.price nora.hughes p.santos zoe.martin dan.farrow lena.fischer amir.haddad grace.ho wes.palmer ida.nilsen'.split(' ');
+const G = [
+  { id: 'a', hr: 3, t: '41 sign-ups in 12 minutes from one connection', w: ['3:10 to 3:22 am', 'Addresses follow a pattern', 'Nobody opened the welcome email', '41 vouchers of $20 waiting'], fake: 1, l: Array.from({ length: 41 }, (_, i) => [`anna.k${pad(i + 1)}@inbox.example`, `3:${10 + Math.floor(i * 12 / 41)} am`]) },
+  { id: 'c', hr: 14, t: '6 sign-ups with throw-away addresses', w: ['2:05 to 2:50 pm', 'The addresses stop working after an hour', '2 opened the welcome email'], fake: 1, l: ['k3x9', 'w77pq', 'zz01a', 'bb4t', 'r9r9', 'm2k8'].map((n, i) => [`${n}@tenminutes.example`, `2:${pad(5 + i * 9)} pm`]) },
+  { id: 'b', hr: 10, t: '18 sign-ups in 15 minutes from one connection', w: ['10:05 to 10:20 am', 'All names differ', '15 opened the welcome email', '4 have already ordered'], fake: 0, hint: 'Probably real people on one Wi-Fi, such as an office or a market.', l: names.map((n, i) => [`${n}@inbox.example`, `10:${pad(5 + Math.floor(i * 15 / 18))} am`]) }];
+const base = [2, 1, 1, 2, 0, 1, 2, 3, 5, 4, 5, 6, 4, 5, 3, 4, 6, 5, 4, 7, 6, 4, 3, 2];
+G.forEach(g => { g.st = ''; g.off = new Set(); }); if (S === 'all-decided') G.forEach(g => g.st = g.fake ? 'gone' : 'kept'); let open = S === 'group-open' ? 'a' : S === 'shared-connection' ? 'b' : ''; if (S === 'shared-connection') { G[0].st = G[1].st = 'gone'; }
+const quiet = S === 'quiet-day', cnt = g => g.l.length - g.off.size;
+function draw() {
+  const todo = quiet ? [] : G.filter(g => !g.st), n = todo.reduce((s, g) => s + g.l.length, 0), v = base.map((b, i) => [b, quiet ? 0 : G.filter(g => g.hr === i).reduce((s, g) => s + g.l.length, 0)]), max = quiet ? 14 : 48;
+  $('h').textContent = todo.length ? `${n} suspicious sign-ups to check` : quiet ? 'No suspicious sign-ups' : 'All sign-ups are checked'; $('ld').textContent = quiet ? '85 people signed up yesterday, as on most Sundays.' : todo.length ? 'Sunday 27 December. Their welcome vouchers wait until you decide.' : 'Sunday 27 December. We look again tonight.';
+  $('ch').setAttribute('aria-label', quiet ? 'Sign-ups per hour, never more than 7' : 'Sign-ups per hour. Usually up to 7. At 3 am there were 43, at 10 am 23.');
+  $('ch').innerHTML = v.map(([b, x], i) => `<i class="${x && G.find(g => g.hr === i && !g.st) ? 'hot' : ''}" style="height:${(b + x) / max * 100}%"></i>`).join('') + (quiet ? '' : `<span style="left:${4 / 24 * 100 + 1}%;top:4px"><b>43 at 3 am</b><br><span class="ui-muted" style="position:static">usually 2</span></span>`);
+  $('gs').innerHTML = quiet ? '' : G.map(g => { const c = cnt(g);
+    if (g.st) return `<div class="g"><div class="g__h g__h--d"><p>${g.st === 'gone' ? `${c} ${c === 1 ? 'account' : 'accounts'} removed, ${c === 1 ? 'its voucher is' : 'their vouchers are'} cancelled${g.off.size ? `. ${g.off.size} kept` : ''}` : `${g.l.length} accounts kept, their vouchers are on the way`}</p><button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo="${g.id}">Undo</button></div></div>`;
+    const rm = `<button class="ui-btn ${g.fake && g === todo[0] ? 'ui-btn--primary' : ''} ui-btn--main" data-rm="${g.id}" ${c ? '' : 'disabled'}>Remove ${c}</button>`, keep = `<button class="ui-btn ${!g.fake && g === todo[0] ? 'ui-btn--primary' : ''} ui-btn--main" data-keep="${g.id}">Keep all ${g.l.length}</button>`;
+    return `<div class="g"><div class="g__h"><div><h2>${g.t}</h2>${g.hint ? `<p style="margin-top:var(--sp-1)">${g.hint}</p>` : ''}<ul class="w">${g.w.map(x => `<li>${x}</li>`).join('')}</ul></div><span class="ui-row">${g.fake ? rm + keep : keep + rm}</span></div>
+     <div><button class="ui-btn ui-btn--ghost ui-btn--sm" style="margin-left:calc(-1 * var(--sp-2))" data-open="${g.id}" aria-expanded="${open === g.id}">${ui.icon(open === g.id ? 'chevron-up' : 'chevron-down', 'sm')}${open === g.id ? 'Hide accounts' : 'See accounts'}</button></div>
+     ${open === g.id ? `<div class="ui-stack ui-stack--sm"><p class="ui-small ui-muted">Take the tick away from those you want to keep.</p><div class="names" tabindex="0" role="group" aria-label="Accounts in this group">${g.l.map(([e, t], i) => `<label><input class="ui-check" type="checkbox" data-g="${g.id}" data-i="${i}" ${g.off.has(i) ? '' : 'checked'}><span>${e}</span><span class="ui-small ui-muted ui-num">${t}</span></label>`).join('')}</div></div>` : ''}</div>`; }).join('');
+}
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, g = G.find(x => x.id === (d.rm || d.keep || d.undo || d.open)); if (!g) return;
+  if (d.open) { open = open === d.open ? '' : d.open; draw(); document.querySelector(`[data-open="${d.open}"]`).focus(); return; }
+  g.st = d.rm ? 'gone' : d.keep ? 'kept' : ''; if (open === g.id) open = ''; if (d.keep) g.off.clear(); draw(); $('h').focus(); ui.settle($('gs')); if (!d.undo) ui.say(d.rm ? `${cnt(g)} accounts removed` : `${g.l.length} accounts kept`); });
+document.addEventListener('change', e => { const d = e.target.dataset; if (d.i === undefined) return; const g = G.find(x => x.id === d.g); e.target.checked ? g.off.delete(+d.i) : g.off.add(+d.i); const b = document.querySelector(`[data-rm="${g.id}"]`); b.textContent = `Remove ${cnt(g)}`; b.disabled = !cnt(g); });
+draw();
+</script>
+</body>
+</html>

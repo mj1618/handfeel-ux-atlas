@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install button with the browser’s own prompt</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+ul, ol { list-style: none; }
+.top { display: flex; align-items: center; gap: var(--sp-6); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+.top__brand { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; }
+.top__brand .ui-icon { color: var(--accent); }
+.top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: var(--sp-8); }
+.big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; }
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .top { padding: 0 var(--sp-4); gap: var(--sp-3); } .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+
+.appicon { display: inline-grid; place-items: center; flex: none; width: var(--s, 88px); height: var(--s, 88px); border-radius: 23%; background: var(--primary); color: var(--on-primary); }
+.appicon svg { width: 56%; height: 56%; }
+
+.web { max-width: 720px; margin: 0 auto; padding: var(--sp-8) var(--sp-6); }
+.low li { display: flex; align-items: center; gap: var(--sp-4); min-height: 60px; border-top: 1px solid var(--line); }
+.low .ui-two { flex: 1; min-width: 0; } .low b { font-variant-numeric: tabular-nums; }
+.appbar { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 0 var(--sp-6); border-bottom: 1px solid var(--line); background: var(--surface); font-weight: var(--fw-strong); }
+.appbar__end { margin-left: auto; display: flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-regular); }
+@media (max-width: 640px) { .web { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .appbar { padding: 0 var(--sp-4); } }
+
+body { height: 100vh; height: 100dvh; display: grid; background: var(--surface); }
+.scene { position: relative; display: grid; min-height: 0; background: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+.win { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; background: var(--surface); overflow: hidden; }
+.win > .page { overflow: auto; }
+.chrome { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.chrome > .ui-icon { color: var(--text-muted); margin: 0 6px; flex: none; }
+.addr { display: flex; align-items: center; gap: var(--sp-2); flex: 1; min-width: 0; height: 40px; padding: 0 4px 0 14px; border-radius: 20px; background: var(--surface); }
+.addr span { flex: 1; min-width: 0; } .addr .ui-btn { border-radius: 16px; --_h: 32px; }
+.title { display: none; align-items: center; gap: var(--sp-2); height: 40px; padding: 0 var(--sp-3) 0 var(--sp-4); background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: var(--fs-13); font-weight: var(--fw-medium); }
+.title span { flex: 1; } .title .ui-icon { color: var(--text-muted); }
+.pop { width: 340px; display: grid; gap: var(--sp-5); } .pop h2 { font-size: var(--fs-16); } .pop__b { display: flex; justify-content: flex-end; gap: var(--sp-2); }
+.dock { display: none; }
+.dock button { display: grid; justify-items: center; gap: 6px; border: 0; background: none; padding: 6px; border-radius: var(--r-md); font: 500 var(--fs-13)/1.3 var(--font-ui); color: var(--text); cursor: pointer; }
+.dock .fake { width: 56px; height: 56px; border-radius: 23%; background: var(--surface); display: grid; place-items: center; color: var(--text-muted); }
+.is-app .chrome { display: none; } .is-app .title { display: flex; }
+.is-app .scene { grid-template-rows: minmax(0, 1fr) auto; gap: var(--sp-4); padding: var(--sp-8) var(--sp-8) var(--sp-4); } .is-app .win { border-radius: var(--r-lg); box-shadow: var(--shadow); width: min(100%, 980px); margin: 0 auto; }
+.is-app .dock { display: flex; gap: var(--sp-4); justify-content: center; }
+.is-shut .win { visibility: hidden; }
+@media (max-width: 640px) {
+  .pop { width: 100%; } .pop__b .ui-btn { flex: 1; } .chrome { flex-direction: row-reverse; } .chrome > .hide { display: none; } .addr .ui-btn { --_h: 40px; }
+  .is-app .scene { padding: 0; grid-template-rows: minmax(0, 1fr); } .is-app .win { border-radius: 0; box-shadow: none; }
+  .is-app .dock { display: none; } .is-shut .win { display: none; } .is-shut .dock { display: grid; grid-template-columns: repeat(4, 1fr); align-content: start; padding: 64px var(--sp-4); gap: var(--sp-6) var(--sp-2); }
+}
+</style>
+</head>
+<body>
+<div class="scene" id="scene"><div class="win" id="win">
+    <div><div class="chrome" aria-label="Browser" role="group"><i data-ui-icon="arrow-left" class="hide"></i><i data-ui-icon="refresh" class="hide"></i><div class="addr"><i data-ui-icon="lock sm"></i><span class="ui-truncate">stockalerts.example</span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="inbar" data-ui-tip="Install Stock Alerts" data-ui-tip-side="bottom"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3.500H4A1.500 1.500 0 0 0 2.500 5v8A1.500 1.500 0 0 0 4 14.500h12a1.500 1.500 0 0 0 1.500-1.500v-1.500M7 17h6M14.500 2.500v6.500m-2.700-2.500 2.700 2.700 2.700-2.700"/></svg></button></div><i data-ui-icon="more"></i></div>
+      <div class="title"><span id="wt">Stock Alerts</span><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close Stock Alerts"><i data-ui-icon="x"></i></button></div></div>
+    <div class="page"><header class="appbar"><span class="appicon" style="--s:28px" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.500 10 4l7 3.500v6L10 17l-7-3.500zM3 7.500l7 3.500 7-3.500M10 11v6"/><circle cx="16" cy="4.500" r="2.200" fill="currentColor"/></svg></span>Stock Alerts<span class="appbar__end"><button class="ui-btn ui-btn--primary" id="own"><i data-ui-icon="download"></i>Install app</button></span></header>
+      <main class="web ui-stack"><h1 class="big">4 products are running low</h1><ul class="low" data-low></ul><p class="ui-small ui-muted" id="how" hidden>This browser cannot install apps. <button class="ui-btn ui-btn--link ui-btn--sm" data-ui-copy="https://stockalerts.example">Copy the address</button> and open it in another one.</p></main></div></div>
+  <nav class="dock" id="dock" aria-label="Apps"><button data-app="Mail"><span class="fake"><i data-ui-icon="mail"></i></span>Mail</button><button data-app="Calendar"><span class="fake"><i data-ui-icon="calendar"></i></span>Calendar</button><button data-app="Photos"><span class="fake"><i data-ui-icon="image"></i></span>Photos</button><button id="open"><span class="appicon" style="--s:56px" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.500 10 4l7 3.500v6L10 17l-7-3.500zM3 7.500l7 3.500 7-3.500M10 11v6"/><circle cx="16" cy="4.500" r="2.200" fill="currentColor"/></svg></span>Stock Alerts</button></nav></div>
+<div class="ui-popover ui-popover--sheet" id="ask" popover="manual" role="dialog" aria-labelledby="ask-t"><div class="pop"><h2 id="ask-t">Install this app?</h2><div class="ui-row" style="gap:var(--sp-4)"><span class="appicon" style="--s:52px" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.500 10 4l7 3.500v6L10 17l-7-3.500zM3 7.500l7 3.500 7-3.500M10 11v6"/><circle cx="16" cy="4.500" r="2.200" fill="currentColor"/></svg></span><span class="ui-two"><span>Stock Alerts</span><small>stockalerts.example</small></span></div><div class="pop__b"><button class="ui-btn" id="no">Cancel</button><button class="ui-btn ui-btn--primary" id="yes">Install</button></div></div></div>
+<script>
+const $ = (id) => document.getElementById(id);
+
+const LOW = [['Linen apron, navy', 'Northside Supplies', 4], ['Coffee beans, 1 kg', 'Harbour Roasters', 6], ['Notebook A5, dotted', 'Paper & Co', 2], ['Ceramic mug, white, set of four with gift box', 'Northside Supplies', 9]];
+const lowList = () => LOW.map(([n, s, c]) => `<li><span class="ui-two ui-two--wrap"><span>${n}</span><small>${s}</small></span><span><b>${c}</b> left</span></li>`).join('');
+document.querySelectorAll('[data-low]').forEach((el) => { el.innerHTML = lowList(); });
+
+let by = null;
+const isOpen = () => $('ask').matches(':popover-open');
+/* The browser draws this box, not the page. It always hangs under the address bar. */
+function ask(from, quiet) { by = from; const phone = innerWidth <= 640; ui.show($('ask'), phone ? from : $('inbar'), { align: 'end' }); if (!quiet) { $('no').focus(); ui.settle($('ask')); } }
+const cancel = () => { if (!isOpen()) return; ui.hide($('ask')); by?.focus(); };
+[$('own'), $('inbar')].forEach((b) => b.addEventListener('click', () => (isOpen() ? cancel() : ask(b))));
+$('no').addEventListener('click', cancel); document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cancel(); });
+document.addEventListener('pointerdown', (e) => { if (isOpen() && !e.target.closest('#ask, #own, #inbar')) cancel(); });
+$('yes').addEventListener('click', () => { if ($('yes').getAttribute('aria-busy') === 'true') return; $('yes').setAttribute('aria-busy', 'true'); setTimeout(() => { $('yes').removeAttribute('aria-busy'); ui.hide($('ask')); installed(); const phone = innerWidth <= 640; if (phone) shut(); $('open').focus(); ui.say('Stock Alerts is installed'); ui.settle($('dock')); }, 900); });
+function installed() { document.documentElement.classList.add('is-app'); $('own').hidden = true; }
+function shut() { document.documentElement.classList.add('is-shut'); $('open').focus(); }
+$('shut').addEventListener('click', shut);
+$('dock').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b === $('open')) { document.documentElement.classList.remove('is-shut'); $('shut').focus(); } else if (b) ui.toast(`${b.dataset.app} is not part of this demo`); });
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  if (ui.state === 'installed') installed();
+  if (ui.state === 'icon') { installed(); document.documentElement.classList.add('is-shut'); }
+  if (ui.state === 'cannot-install') { $('own').hidden = $('inbar').hidden = true; $('how').hidden = false; }
+}));
+if (ui.state === 'default') addEventListener('load', () => setTimeout(() => ask($('own'), true), 60));
+</script>
+</body>
+</html>

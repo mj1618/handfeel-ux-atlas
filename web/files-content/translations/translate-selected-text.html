@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translate selected text</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.site { display: flex; align-items: center; gap: 24px; min-height: 56px; padding: 0 32px; border-bottom: 1px solid var(--line); }
+.site b { font-size: var(--fs-16); margin-inline-end: auto; }
+.site a { padding: 8px 0; }
+.page { max-width: 720px; margin: 0 auto; padding: 40px 32px 64px; }
+.page h1 { font-size: var(--fs-32); line-height: var(--lh-32); margin: 0 0 28px; }
+.page h2 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 32px 0 8px; }
+.page p { font-size: 17px; line-height: 1.65; margin: 0; }
+@media (max-width: 640px) { .site { padding: 0 16px; } .site a { display: none; } .page { padding: 24px 16px 56px; } .page h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin-bottom: 20px; } }
+.page p { position: relative; }
+.para { position: relative; }
+.para > .ui-btn { position: absolute; inset-inline-start: -44px; top: -2px; opacity: 0; }
+.para > .ui-btn span { display: none; }
+.para:hover > .ui-btn, .para > .ui-btn:focus-visible, .para > .ui-btn[aria-expanded="true"] { opacity: 1; }
+.c.is-known { text-decoration: underline dotted var(--accent) 2px; text-underline-offset: 5px; cursor: pointer; }
+.c.is-now { background: color-mix(in oklab, var(--accent) 22%, var(--surface)); }
+.tip { padding: 4px; }
+.pop { width: 340px; max-width: calc(100vw - 32px); }
+.pop h3 { font-size: var(--fs-13); line-height: var(--lh-13); font-weight: var(--fw-medium); color: var(--text-muted); margin: 0 0 4px; }
+.pop .big { font-size: var(--fs-20); line-height: 1.35; margin: 0 0 4px; font-weight: var(--fw-strong); } .pop .big.is-long { font-size: var(--fs-16); line-height: 1.5; font-weight: var(--fw-regular); }
+.pop .from { margin: 0 0 16px; color: var(--text-muted); }
+@media (max-width: 860px) { .para > .ui-btn { position: relative; inset: auto; opacity: 1; margin: 4px 0 0 -8px; } .para > .ui-btn span { display: inline; } }
+</style>
+</head>
+<body>
+<header class="site" lang="es"><b>Muebles Arconte</b><a class="ui-link ui-link--quiet" href="#c">Catálogo</a><a class="ui-link ui-link--quiet" href="#p">Pedidos</a><a class="ui-link ui-link--quiet" href="#k">Contacto</a></header>
+<main class="page" id="page" lang="es"></main>
+<div class="ui-popover tip" id="tip" popover="manual" aria-label="Selected text"><button class="ui-btn ui-btn--primary" id="tr"><i data-ui-icon="globe"></i>Translate</button></div>
+<div class="ui-popover ui-popover--sheet pop" id="ans" popover aria-label="Translation"><h3 id="lang">Spanish to English</h3><p class="big" id="out" lang="en" tabindex="-1"></p><p class="from" id="from" lang="es"></p>
+  <div class="ui-row"><button class="ui-btn ui-btn--sm" id="cp">Copy</button><button class="ui-btn ui-btn--ghost ui-btn--sm" id="forget">Forget</button><span class="ui-select ui-select--sm" style="margin-inline-start:auto"><select id="to" aria-label="Translate to"><option value="en">English</option><option value="de">German</option></select></span></div></div>
+<script>
+// [words|number]: the same number marks the same meaning in every language
+const TEXT = [
+  { es: '[Entregas y devoluciones|1]', en: '[Deliveries and returns|1]', de: '[Lieferung und Rückgabe|1]', ar: 'التوصيل والإرجاع', h: 1 },
+  { es: '[Plazos de entrega|1]', en: '[Delivery times|1]', de: '[Lieferzeiten|1]', ar: 'مواعيد التوصيل', h: 2 },
+  { es: '[Entregamos|1] [en un plazo de|2] [cinco|3] [días|4] [laborables|5].', en: '[We deliver|1] [within|2] [five|3] [working|5] [days|4].', de: '[Wir liefern|1] [innerhalb von|2] [fünf|3] [Werktagen|4,5].', ar: 'نوصل الطلبات خلال خمسة أيام عمل.' },
+  { es: '[Las mesas|1] [grandes|2] [pueden|3] [tardar|4] [dos|5] [semanas|6].', en: '[Large|2] [tables|1] [can|3] [take|4] [two|5] [weeks|6].', de: '[Große|2] [Tische|1] [können|3] [zwei|5] [Wochen|6] [brauchen|4].', ar: 'قد تستغرق الطاولات الكبيرة أسبوعين.' },
+  { es: '[Al recibir el pedido|1]', en: '[When your order arrives|1]', de: '[Wenn die Bestellung ankommt|1]', ar: 'عند استلام الطلب', h: 2 },
+  { es: '[Revise|1] [el paquete|2] [antes de|3] [firmar|4] [el albarán|5].', en: '[Check|1] [the parcel|2] [before|3] [you sign|4] [the delivery note|5].', de: '[Prüfen Sie|1] [das Paket|2], [bevor|3] [Sie|4] [den Lieferschein|5] [unterschreiben|4].', ar: 'افحص الطرد قبل التوقيع على إيصال التسليم.' },
+  { es: '[Si|1] [algo|2] [está dañado|3], [haga|4] [una foto|5] [y|6] [escríbanos|7] [el mismo día|8].', en: '[If|1] [something|2] [is damaged|3], [take|4] [a photo|5] [and|6] [write to us|7] [the same day|8].', de: '[Wenn|1] [etwas|2] [beschädigt ist|3], [machen Sie|4] [ein Foto|5] [und|6] [schreiben Sie uns|7] [noch am selben Tag|8].', ar: 'إذا كان هناك أي تلف، فالتقط صورة واكتب إلينا في اليوم نفسه.' },
+  { es: '[Devoluciones|1]', en: '[Returns|1]', de: '[Rückgabe|1]', ar: 'الإرجاع', h: 2 },
+  { es: '[Puede|1] [devolver|2] [los muebles|3] [sin montar|4] [durante|5] [30|6] [días|7].', en: '[You can|1] [return|2] [unassembled|4] [furniture|3] [for|5] [30|6] [days|7].', de: '[Nicht aufgebaute|4] [Möbel|3] [können Sie|1] [30|6] [Tage|7] [lang|5] [zurückgeben|2].', ar: 'يمكنك إرجاع الأثاث غير المجمَّع خلال 30 يومًا.' },
+  { es: '[La recogida|1] [cuesta|2] [45 €|3] [y|4] [se descuenta|5] [del reembolso|6].', en: '[Collection|1] [costs|2] [€45|3] [and|4] [is deducted|5] [from the refund|6].', de: '[Die Abholung|1] [kostet|2] [45 €|3] [und|4] [wird|5] [von der Erstattung|6] [abgezogen|5].', ar: 'تبلغ تكلفة استلام الأثاث من عندك 45 يورو، وتُخصم من المبلغ المسترد.' },
+];
+const LANG = { es: 'Spanish', en: 'English', de: 'German', ar: 'Arabic' }, OWN = { es: 'Español', en: 'English', de: 'Deutsch', ar: 'العربية' };
+const parts = s => [...s.matchAll(/\[([^|\]]+)\|([\d,]+)\]|([^[]+)/g)].map(m => m[3] ? { t: m[3] } : { t: m[1], ids: m[2].split(',') });
+const plain = s => parts(s).map(p => p.t).join('');
+const $ = id => document.getElementById(id);
+// blocks: a heading, or a paragraph of sentences
+const BLOCKS = TEXT.reduce((b, s, i) => { if (s.h) b.push({ h: s.h, s: [i] }); else if (b.at(-1).h) b.push({ s: [i] }); else b.at(-1).s.push(i); return b; }, []);
+let cur = null, known = [];
+$('page').innerHTML = BLOCKS.map((b, n) => { const tag = b.h ? 'h' + b.h : 'p', inner = b.s.map(i => { let k = 0; return parts(TEXT[i].es).map(p => p.ids ? `<span class="c" data-i="${i}" data-c="${k++}">${p.t}</span>` : p.t).join(''); }).join(' ');
+  return b.h ? `<${tag}>${inner}</${tag}>` : `<div class="para"><p>${inner}</p><button class="ui-btn ui-btn--ghost ui-btn--sm" data-b="${n}" lang="en" aria-label="Translate this paragraph" title="Translate this paragraph">${ui.icon('globe', 'sm')}<span>Translate</span></button></div>`; }).join('');
+const all = [...$('page').querySelectorAll('.c')];
+// the parts of the other language that belong to these parts, in that language's own order
+function translate(cs, to) {
+  const by = {}; cs.forEach(c => (by[c.dataset.i] ??= []).push(+c.dataset.c));
+  return Object.entries(by).map(([i, ks]) => { const es = parts(TEXT[i].es).filter(p => p.ids), o = parts(TEXT[i][to]);
+    if (ks.length === es.length) return plain(TEXT[i][to]); const ids = ks.flatMap(k => es[k].ids); return o.filter(p => p.ids?.some(x => ids.includes(x))).map(p => p.t).join(' '); }).join(' ');
+}
+const picked = () => { const s = getSelection(); if (!s.rangeCount || s.isCollapsed) return []; const r = s.getRangeAt(0); return $('page').contains(r.commonAncestorContainer) || $('page') === r.commonAncestorContainer ? all.filter(c => { if (!r.intersectsNode(c)) return false; const x = document.createRange(); x.selectNodeContents(c); return r.compareBoundaryPoints(Range.END_TO_START, x) < 0 && r.compareBoundaryPoints(Range.START_TO_END, x) > 0; }) : []; };
+function paint() { all.forEach(c => { c.classList.toggle('is-known', known.some(k => k.includes(c))); c.classList.toggle('is-now', !!cur?.includes(c)); }); }
+function answer(cs, by) {
+  cur = cs; if (!known.some(k => k[0] === cs[0] && k.length === cs.length)) known.push(cs);
+  write(); paint(); ui.hide($('tip')); ui.show($('ans'), by || cs[0]);
+}
+function write() { const t = translate(cur, $('to').value), i = new Set(cur.map(c => c.dataset.i)); $('out').textContent = t; $('out').lang = $('to').value; $('out').classList.toggle('is-long', t.length > 40); $('lang').textContent = 'Spanish to ' + LANG[$('to').value];
+  const own = cur.map(c => c.textContent).join(' '); $('from').textContent = own.length > 60 ? own.slice(0, 57) + '...' : own; }
+function offer() { const cs = picked(); if (!cs.length) return ui.hide($('tip')); const r = getSelection().getRangeAt(0).getClientRects(), last = r[r.length - 1]; if (!last) return; ui.show($('tip'), null, { at: { x: last.right - 20, y: last.bottom + 6 }, manual: true }); }
+let wait; document.addEventListener('selectionchange', () => { clearTimeout(wait); wait = setTimeout(() => { if (!down) offer(); }, 200); });
+let down = false; $('page').addEventListener('pointerdown', () => { down = true; ui.hide($('tip')); }); for (const n of ['pointerup', 'pointercancel']) document.addEventListener(n, () => { down = false; clearTimeout(wait); wait = setTimeout(offer, 60); });
+$('tr').addEventListener('pointerdown', e => e.preventDefault());
+$('tr').onclick = () => { const cs = picked(); if (cs.length) { answer(cs); getSelection().removeAllRanges(); } };
+$('page').addEventListener('click', e => {
+  const b = e.target.closest('[data-b]'); if (b) { const cs = [...b.previousElementSibling.querySelectorAll('.c')]; return answer(cs, b); }
+  const c = e.target.closest('.c.is-known'); if (c && getSelection().isCollapsed) answer(known.filter(k => k.includes(c)).sort((x, y) => x.length - y.length)[0], c); });
+$('ans').addEventListener('toggle', e => { if (e.newState === 'closed') { cur = null; paint(); } });
+$('to').onchange = write;
+$('cp').onclick = async () => { try { await navigator.clipboard.writeText($('out').textContent); } catch {} $('cp').textContent = 'Copied'; setTimeout(() => $('cp').textContent = 'Copy', 1500); };
+$('forget').onclick = () => { known = known.filter(k => k !== cur && !(k[0] === cur[0] && k.length === cur.length)); cur = null; paint(); ui.hide($('ans')); };
+document.addEventListener('ui:state', () => { known = []; cur = null; const c = (i, ...k) => k.map(x => $('page').querySelector(`[data-i="${i}"][data-c="${x}"]`)); paint();
+  setTimeout(() => { if (ui.state === 'default') answer(c(5, 4)); if (ui.state === 'words-looked-up') { known = [c(5, 4), c(8, 3), c(9, 4)]; paint(); } if (ui.state === 'whole-paragraph') $('page').querySelector('[data-b="6"]').click(); if (ui.state === 'text-selected') { const r = document.createRange(), [a, b] = c(9, 4, 5); r.setStart(a.firstChild, 0); r.setEnd(b.firstChild, b.firstChild.length); getSelection().removeAllRanges(); getSelection().addRange(r); } }, 80); });
+</script>
+</body>
+</html>

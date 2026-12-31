@@ -5,7 +5,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Shop: products, orders, stock, checkout
 
-- Screens: product-listings, product-pages, baskets, order-detail-pages, shop-home-pages, storefront-screen, shop-category-pages, buying-choices
+- Screens: product-listings, product-pages, baskets, order-detail-pages, shop-category-pages, buying-choices, campaign-pages, vehicle-listings
 - Parts: price-displays, product-galleries, product-option-pickers, shop-home-designs, promotion-sections, basket-extras, selling-forms, food-delivery
 
 ## Accounting: invoices, bills, bank, reports
@@ -16,7 +16,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## CRM: contacts, deals, quotes
 
 - Screens: customer-profiles, support-inboxes, report-library-pages, quotes, customer-lists, crm-screen, review-management, automation-runs
-- Parts: timelines, integrations, attention-insights, pipelines, change-history, automation-builders, campaigns, funnel-retention-charts
+- Parts: timelines, integrations, attention-insights, pipelines, automation-builders, campaigns, funnel-retention-charts, sales-targets
 
 ## Help desk: inbox, tickets, help centre
 
@@ -26,17 +26,17 @@ For somebody starting a product. These types have options made for that kind of 
 ## Projects: tasks, boards, plans
 
 - Screens: app-home-pages, task-lists, project-home-pages, approvals, quotes, projects-screen, template-gallery-pages, discussion-pages
-- Parts: kanban, task-project-creation, gantt, project-settings, emoji-icon-pickers, hours-reports, inspections, job-sheets
+- Parts: kanban, task-project-creation, gantt, project-settings, emoji-icon-pickers, hours-reports, inspections, sales-targets
 
 ## Booking: appointments, reservations, calendars
 
 - Screens: checkouts, baskets, slot-pickers, my-bookings-pages, page-builders, rewards-referrals, point-of-sale, availability-results-pages
-- Parts: working-hours, payouts, travel-search-forms, ticket-pickers, seat-maps, booking-extras, traveller-details, queues-check-in
+- Parts: working-hours, payouts, travel-search-forms, ticket-pickers, seat-maps, traveller-details, queues-check-in, fraud-reviews
 
 ## Banking: accounts, payments, cards
 
 - Screens: faq-pages, help-centres, contact-pages, accounting-screen, transaction-history-pages, banking-screen, bank-overview-pages, rewards-referrals
-- Parts: bank-reconciliation, financial-reports, budgets-forecasts, company-cards, chart-of-accounts, send-money, savings-goals, scheduled-payments
+- Parts: bank-reconciliation, financial-reports, budgets-forecasts, company-cards, send-money, savings-goals, scheduled-payments, insurance-and-loans
 
 ## HR: staff, leave, rosters, pay
 
@@ -45,18 +45,18 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Analytics: reports, charts, metrics
 
-- Screens: dashboards, dashboard-designs, docs-pages, ai-assistant-pages, analytics-report-pages, report-library-pages, analytics-screen, template-gallery-pages
-- Parts: data-tables, table-filters, trend-charts, share-dialogs, report-builders, code-editors, funnel-retention-charts, live-charts
+- Screens: dashboards, dashboard-designs, docs-pages, analytics-report-pages, report-library-pages, analytics-screen, template-gallery-pages, social-dashboards
+- Parts: data-tables, table-filters, trend-charts, share-dialogs, report-builders, funnel-retention-charts, live-charts, session-replays
 
 ## Content: articles, pages, media
 
-- Screens: social-feeds, media-library-pages, content-screen, page-builders, site-settings, draft-previews, event-discovery-pages, recipe-pages
-- Parts: text-editors, toolbars, share-dialogs, comments, carousels, content-moderation, gantt, video-galleries
+- Screens: social-feeds, content-screen, page-builders, site-settings, draft-previews, event-discovery-pages, streaming-homes, recipe-pages
+- Parts: text-editors, toolbars, share-dialogs, carousels, content-moderation, gantt, video-galleries, session-replays
 
 ## Health: patients, records, appointments
 
 - Screens: slot-pickers, booking-screen, staff-booking-lists, people-directories, patient-forms, health-topic-pages, health-screen, health-record-pages
-- Parts: working-hours, rosters, patient-records, booking-extras, queues-check-in, health-diaries, quizzes, vaccinations-allergies
+- Parts: rosters, patient-records, booking-extras, queues-check-in, health-diaries, quizzes, vaccinations-allergies, patient-lists
 
 ## Education: courses, lessons, students
 

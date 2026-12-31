@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference range bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; } .stack > * { min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 860px; }
+.rs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .rs > li { border-bottom: 1px solid var(--line); }
+.x { width: 100%; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--sp-8); align-items: center; padding: var(--sp-5) var(--sp-2); border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); } .x:hover { background: var(--wash-1); }
+.val { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .val small { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .x .nm { display: block; } .x .w { font-weight: var(--fw-strong); font-size: var(--fs-16); margin-left: var(--sp-2); }
+.b { position: relative; display: block; height: 62px; } .b .z { position: absolute; top: 22px; height: 14px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line-press); } .b .z.lo { border-radius: 7px 0 0 7px; } .b .z.hi { border-radius: 0 7px 7px 0; } .b .z.ok { background: color-mix(in oklab, var(--good) 34%, var(--surface)); box-shadow: inset 0 0 0 1px var(--good); } .b .z.ok.l { border-radius: 7px 0 0 7px; } .b .z.ok.r { border-radius: 0 7px 7px 0; }
+.b .n { position: absolute; top: 42px; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.b .m { position: absolute; top: 17px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--text); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--text); display: grid; place-items: center; color: var(--surface); } .b .m.out { background: var(--bad); box-shadow: 0 0 0 1px var(--bad); } .b .m .ui-icon { width: 14px; height: 14px; }
+.b .old { position: absolute; top: 22px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 2px solid var(--text); background: var(--surface); }
+.b .call { position: absolute; top: 16px; height: 26px; border-left: 3px solid var(--bad); } .b .cl { position: absolute; top: -4px; font-size: var(--fs-13); line-height: 18px; color: var(--bad); white-space: nowrap; transform: translateX(-100%); } .b .cl.l { transform: none; }
+.ab { padding: 0 var(--sp-2) var(--sp-5); display: grid; gap: var(--sp-1); max-width: 620px; }
+@media (max-width: 720px) { .x { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); padding: var(--sp-4) 0; } .x .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--sp-3); } .ab { padding: 0 0 var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1 class="h1" id="ttl"></h1><p class="quiet" id="who">Walter Okonkwo-Hale, blood taken today, 8:05 am</p></div></header><ul class="rs" id="rs"></ul></main>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; };
+/* ---- results: the same in both options. lo and hi are the usual range, bad the limits for "call at once" ---- */
+const LABS = {
+  k: { name: 'Potassium', unit: 'mmol/L', v: 5.8, lo: 3.5, hi: 5.2, bad: [2.8, 6.2], was: 4.9, on: '14 Sep', dp: 1, about: 'Salt that keeps the heart beating evenly. Some blood pressure tablets raise it.' },
+  hb: { name: 'Haemoglobin', unit: 'g/L', v: 121, lo: 130, hi: 175, bad: [70, 200], was: 134, on: '14 Sep', dp: 0, about: 'Carries oxygen in the blood. Low means less red blood.' },
+  na: { name: 'Sodium', unit: 'mmol/L', v: 139, lo: 135, hi: 145, bad: [120, 160], was: 140, on: '14 Sep', dp: 0, about: 'Shows whether water and salt are in balance.' },
+  gl: { name: 'Blood sugar, fasting', unit: 'mmol/L', v: 5.1, lo: 3.9, hi: 5.6, bad: [2.5, 20], was: 5.4, on: '14 Sep', dp: 1, about: 'Sugar in the blood after a night without food.' },
+  ldl: { name: 'LDL cholesterol', unit: 'mmol/L', v: 2.4, lo: null, hi: 3, bad: [null, 8], was: 3.6, on: '14 Sep', dp: 1, about: 'The fat that narrows arteries. There is no “too low” here.' },
+};
+const num = (l, n) => n.toFixed(l.dp), range = (l) => l.lo === null && l.hi === null ? 'No usual range' : l.lo === null ? `Under ${num(l, l.hi)}` : l.hi === null ? `Over ${num(l, l.lo)}` : `${num(l, l.lo)} to ${num(l, l.hi)}`;
+/** -2 very low, -1 low, 0 usual, 1 high, 2 very high, null: nothing to compare with */
+const where = (l) => l.lo === null && l.hi === null ? null : l.hi !== null && l.v > l.hi ? (l.bad?.[1] != null && l.v >= l.bad[1] ? 2 : 1) : l.lo !== null && l.v < l.lo ? (l.bad?.[0] != null && l.v <= l.bad[0] ? -2 : -1) : 0;
+const WORD = { '-2': 'Very low', '-1': 'Low', 0: 'Normal', 1: 'High', 2: 'Very high', null: 'No range' };
+const outFirst = (a, b) => Math.abs(where(b) || 0) - Math.abs(where(a) || 0);
+
+let labs = Object.entries(LABS).map(([id, l]) => ({ id, ...l })), open = ui.state === 'one-open' ? 'k' : '';
+if (ui.state === 'all-normal') labs = labs.map((l) => ({ ...l, v: { k: 4.6, hb: 141 }[l.id] ?? l.v }));
+if (ui.state === 'very-high') labs = labs.map((l) => l.id === 'k' ? { ...l, v: 7.4 } : l);
+if (ui.state === 'unusual-ranges') labs = [{ ...LABS.ldl, id: 'a', v: 2.4, hi: 1.8, name: 'LDL cholesterol, your goal' }, { id: 'b', name: 'Vitamin D', unit: 'nmol/L', v: 74, lo: 50, hi: null, was: 41, on: '14 Sep', dp: 0, about: 'More is fine here, up to 250.' }, { id: 'c', name: 'Haemoglobin, child of 4', unit: 'g/L', v: 121, lo: 110, hi: 140, bad: [70, 200], dp: 0, about: 'The range depends on age and sex. For a man, 121 would be low.' }, { id: 'd', name: 'New marker for research', unit: 'U/mL', v: 18, lo: null, hi: null, was: 17, on: '14 Sep', dp: 0, about: 'Nobody has agreed on a usual range yet. Compare it with the one before.' }];
+labs.sort(outFirst);
+/* the usual range always fills the middle, 32 to 68 %. Each side runs to the limit for "call at once", at 10 and 90 % */
+function place(l, v) {
+  const a = l.lo ?? 0, b = l.hi ?? l.lo * 3, L = l.lo === null ? 0 : 32, R = l.hi === null ? 100 : 68;
+  if (l.lo !== null && v < a) { const end = l.bad?.[0] ?? a / 2; return Math.max(2, L - (a - v) / (a - end) * 22); }
+  if (l.hi !== null && v > b) { const end = l.bad?.[1] ?? b * 2; return Math.min(98, R + (v - b) / (end - b) * 22); }
+  return L + (v - a) / (b - a) * (R - L);
+}
+function bar(l) {
+  const w = where(l); if (w === null) return '<span class="p ui-muted">No usual range to compare with</span>';
+  const L = l.lo === null ? 0 : 32, R = l.hi === null ? 100 : 68, at = place(l, l.v), out = Math.abs(w), edge = at >= 98 ? 'chevron-right' : at <= 2 ? 'chevron-left' : '';
+  return `<span class="b" aria-hidden="true">${L ? '<span class="z lo" style="left:0;width:32%"></span>' : ''}<span class="z ok ${L ? '' : 'l'} ${R < 100 ? '' : 'r'}" style="left:${L}%;width:${R - L}%"></span>${R < 100 ? '<span class="z hi" style="left:68%;width:32%"></span>' : ''}${L ? `<span class="n" style="left:32%">${num(l, l.lo)}</span>` : ''}${R < 100 ? `<span class="n" style="left:68%">${num(l, l.hi)}</span>` : ''}${w > 0 && l.bad?.[1] ? `<span class="call" style="left:90%"></span><span class="cl" style="left:100%">Call at once: ${num(l, l.bad[1])}</span>` : w < 0 && l.bad?.[0] ? `<span class="call" style="left:10%"></span><span class="cl l" style="left:0">Call at once: ${num(l, l.bad[0])}</span>` : ''}${open === l.id && l.was !== undefined ? `<span class="old" style="left:${place(l, l.was)}%"></span>` : ''}<span class="m ${out ? 'out' : ''}" style="left:${at}%">${edge ? ui.icon(edge, 'sm') : ''}</span></span>`;
+}
+function draw() {
+  const n = labs.filter((l) => where(l)).length; $('ttl').textContent = n ? `${n} of ${labs.length} outside the normal range` : `All ${labs.length} in the normal range`;
+  if (ui.state === 'unusual-ranges') { $('ttl').textContent = 'Ranges with one end, or none'; $('who').textContent = 'A goal, a lower limit only, a child, and no range at all'; }
+  $('rs').innerHTML = labs.map((l) => { const w = where(l); return `<li><button class="x" data-l="${l.id}" aria-expanded="${open === l.id}"><span class="top"><span class="nm">${l.name}</span><span class="val">${num(l, l.v)} <small>${l.unit}</small><span class="w ${w ? 'bad' : ''}">${w === null ? '' : WORD[w]}</span></span><span class="ui-sr">, normal is ${range(l)}</span></span>${bar(l)}</button>${open === l.id ? `<div class="ab"><p class="p">${l.about}</p><p class="quiet">Normal: ${range(l)} ${l.unit}.${l.was !== undefined ? ` Before, on ${l.on}: ${num(l, l.was)}${w === null ? '' : ', the open circle'}.` : ''}</p></div>` : ''}</li>`; }).join('');
+}
+$('rs').addEventListener('click', (e) => { const b = e.target.closest('[data-l]'); if (!b) return; const i = b.dataset.l; open = open === i ? '' : i; draw(); document.querySelector(`[data-l="${i}"]`).focus(); });
+draw();
+</script>
+</body>
+</html>

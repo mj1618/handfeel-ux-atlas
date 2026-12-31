@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embedded calendar on a website</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.site { border-bottom: 1px solid var(--line); padding: 0 32px; min-height: 56px; display: flex; align-items: center; gap: 24px; }
+.site b { font-size: var(--fs-16); margin-inline-end: auto; }
+.site a { padding: 8px 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin: 0 0 20px; }
+.bar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.bar h2 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 0 8px 0 4px; }
+.bar .end { margin-inline-start: auto; display: flex; gap: 8px; }
+.month { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.month th { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); text-align: start; padding: 8px; }
+.month td { border: 1px solid var(--line); height: 92px; vertical-align: top; padding: 6px; }
+.month .n { display: inline-grid; place-items: center; min-width: 24px; height: 24px; font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+.month .is-out .n { color: var(--text-muted); }
+.month .is-today .n { background: var(--strong); color: var(--on-strong); border-radius: 99px; }
+.ev { display: block; width: 100%; border: 0; background: var(--wash-accent); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 1.3; text-align: start; border-radius: var(--r-sm); padding: 5px 8px; margin-top: 2px; cursor: pointer; overflow-wrap: anywhere; }
+.ev:hover { background: color-mix(in oklab, var(--accent) 20%, var(--surface)); }
+.ev small { font-size: var(--fs-12); color: var(--text-muted); display: block; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list > li { display: grid; grid-template-columns: 72px minmax(0, 1fr); border-top: 1px solid var(--line); padding: 8px 0; }
+.list .d { padding-top: 10px; font-size: var(--fs-13); color: var(--text-muted); }
+.list .d b { display: block; font-size: var(--fs-20); line-height: var(--lh-20); color: var(--text); }
+.li { display: flex; width: 100%; min-height: 56px; align-items: center; gap: 12px; border: 0; background: none; font: inherit; color: inherit; text-align: start; padding: 8px; border-radius: var(--r-md); cursor: pointer; }
+.li:hover { background: var(--wash-1); }
+.li .ui-icon { margin-inline-start: auto; flex: none; color: var(--text-muted); }
+.pop { width: 340px; max-width: calc(100vw - 32px); }
+.pop h3 { margin: 0 0 12px; font-size: var(--fs-16); line-height: var(--lh-16); }
+.pop dl { margin: 0 0 16px; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px 10px; }
+.pop dt { color: var(--text-muted); } .pop dd { margin: 0; }
+.pop p { margin: 0 0 16px; }
+@media (max-width: 640px) { .site { padding: 0 16px; } .site a { display: none; } .wrap { padding: 20px 16px 48px; } .seg { display: none; } .bar .end { width: 100%; margin: 4px 0 0; } .bar .end .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="site"><b>Harrow Street Accounting</b><a class="ui-link ui-link--quiet" href="#s">Services</a><a class="ui-link ui-link--quiet" href="#p">People</a><a class="ui-link ui-link--quiet" href="#c">Contact</a></header>
+<main class="wrap">
+  <h1>Workshops and tax dates</h1>
+  <div class="bar">
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button>
+    <h2 id="mon" aria-live="polite"></h2>
+    <div class="end"><span class="ui-segment seg" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="month">Month</button><button aria-pressed="false" data-value="list">List</button></span>
+      <button class="ui-btn ui-btn--primary" id="fol" data-ui-popover="follow" data-ui-align="end"><i data-ui-icon="calendar"></i>Follow calendar</button></div>
+  </div>
+  <div id="cal"></div>
+</main>
+<div class="ui-popover ui-popover--sheet pop" id="follow" popover aria-label="Follow this calendar"><h3>Follow this calendar</h3>
+  <p>All dates appear in your own calendar, and changes arrive by themselves.</p>
+  <div class="ui-stack ui-stack--sm"><a class="ui-btn ui-btn--primary ui-btn--block" id="sub" href="webcal://harrowstreet.example/dates.ics">Open in my calendar app</a><button class="ui-btn ui-btn--block" data-ui-copy="https://harrowstreet.example/dates.ics">Copy the address</button></div></div>
+<div class="ui-popover ui-popover--sheet pop" id="event" popover aria-label="Event"><div id="evin"></div><button class="ui-btn ui-btn--primary ui-btn--block" id="one">Add to my calendar</button></div>
+<script>
+const PEOPLE = {
+  imogen: { name: 'Imogen Kerr', mail: 'imogen@harrowstreet.example', in: 'IK', c: 1 },
+  malik: { name: 'Malik Osei', mail: 'malik@harrowstreet.example', in: 'MO', c: 2 },
+  priya: { name: 'Priya Raghunathan', mail: 'priya@harrowstreet.example', in: 'PR', c: 5 },
+  dana: { name: 'Dana Whitlock', mail: 'dana@harrowstreet.example', in: 'DW', c: 3 },
+};
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (iso, long) => { const d = ui.date.fromIso(iso), n = DAYS[d.getDay()], m = MONTHS[d.getMonth()]; return long ? `${n} ${d.getDate()} ${m}` : `${n.slice(0, 3)} ${d.getDate()} ${m.slice(0, 3)}`; };
+const clock = m => { const h = Math.floor(m / 60), x = m % 60; return `${h % 12 || 12}:${String(x).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${p.c}" aria-hidden="true">${p.in}</span>`;
+const $ = id => document.getElementById(id);
+const E = [
+  ['2026-12-31', null, 'Super for December due', 'Pay it by the end of the day.', ''],
+  ['2027-01-01', null, 'Office closed', 'Back on Monday 4 January.', ''],
+  ['2027-01-12', [600, 690], 'First payroll, step by step', 'For anybody who pays staff for the first time.', '14 Harrow Street, Fitzroy'],
+  ['2027-01-14', [720, 765], 'Questions at lunch', 'Bring one question about your books.', 'Online'],
+  ['2027-01-21', null, 'December activity statement due', 'For businesses that report every month.', ''],
+  ['2027-01-21', [960, 1020], 'Year-end check for small shops', 'Stock, takings and what to keep. With Malik Osei.', '14 Harrow Street, Fitzroy'],
+  ['2027-01-26', null, 'Office closed', 'Back on Wednesday 27 January.', ''],
+  ['2027-01-28', [720, 765], 'Questions at lunch', 'Bring one question about your books.', 'Online'],
+  ['2027-02-11', [600, 690], 'Reading your profit and loss', 'What the figures say, line by line. With Priya Raghunathan.', '14 Harrow Street, Fitzroy'],
+  ['2027-02-28', null, 'October to December statement due', 'For businesses that report every quarter.', ''],
+];
+let cur, view, open;
+const small = matchMedia('(max-width: 640px)'), when = e => e[1] ? `${clock(e[1][0])} to ${clock(e[1][1])}` : 'All day';
+function draw() {
+  const y = cur.getFullYear(), m = cur.getMonth(), list = view === 'list' || small.matches, key = ui.date.iso(cur).slice(0, 7), ev = E.map((e, i) => [e, i]).filter(([e]) => e[0].startsWith(key));
+  $('mon').textContent = `${MONTHS[m]} ${y}`;
+  if (!ev.length && list) { $('cal').innerHTML = `<div class="ui-empty"><h3>Nothing in ${MONTHS[m]}</h3><p>New dates are added every month.</p></div>`; return; }
+  if (list) {
+    const by = {}; ev.forEach(x => (by[x[0][0]] ??= []).push(x));
+    $('cal').innerHTML = `<ol class="list">${Object.entries(by).map(([d, xs]) => `<li><div class="d"><b>${+d.slice(8)}</b>${day(d).slice(0, 3)}</div><div>${xs.map(([e, i]) => `<button class="li" data-i="${i}" data-ui-popover="event"><span class="ui-two ui-two--wrap"><span>${e[2]}</span><small>${when(e)}${e[4] ? ', ' + e[4].split(',')[0] : ''}</small></span>${ui.icon('chevron-right', 'sm')}</button>`).join('')}</div></li>`).join('')}</ol>`; return;
+  }
+  let d = ui.date.addDays(cur, -((cur.getDay() + 6) % 7)), rows = '';
+  do { rows += '<tr>'; for (let i = 0; i < 7; i++) { const iso = ui.date.iso(d);
+      rows += `<td class="${d.getMonth() !== m ? 'is-out' : ''} ${iso === ui.date.iso(ui.date.today()) ? 'is-today' : ''}"><span class="n">${d.getDate()}</span>${E.map((e, k) => e[0] === iso ? `<button class="ev" data-i="${k}" data-ui-popover="event" aria-label="${day(iso, 1)}: ${e[2]}">${e[1] ? `<small>${clock(e[1][0])}</small>` : ''}${e[2]}</button>` : '').join('')}</td>`; d = ui.date.addDays(d, 1); } rows += '</tr>'; } while (d.getMonth() === m);
+  $('cal').innerHTML = `<table class="month" aria-label="${MONTHS[m]} ${y}"><thead><tr>${[1, 2, 3, 4, 5, 6, 0].map(i => `<th scope="col">${DAYS[i].slice(0, 3)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+$('cal').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) fill(+b.dataset.i); }, true);
+function fill(i) { open = E[i]; $('evin').innerHTML = `<h3>${open[2]}</h3><dl><dt>${ui.icon('clock', 'sm')}</dt><dd>${day(open[0], 1)}<br>${when(open)}</dd>${open[4] ? `<dt>${ui.icon(open[4] === 'Online' ? 'video' : 'pin', 'sm')}</dt><dd>${open[4]}</dd>` : ''}<dt>${ui.icon('info', 'sm')}</dt><dd>${open[3]}</dd></dl>`; }
+$('one').addEventListener('click', () => {
+  const d = open[0].replace(/-/g, ''), t = m => String(Math.floor(m / 60)).padStart(2, '0') + String(m % 60).padStart(2, '0') + '00';
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Harrow Street//Dates//EN', 'BEGIN:VEVENT', `UID:${d}-${E.indexOf(open)}@harrowstreet.example`, 'DTSTAMP:20261228T000000Z', open[1] ? `DTSTART:${d}T${t(open[1][0])}\r\nDTEND:${d}T${t(open[1][1])}` : `DTSTART;VALUE=DATE:${d}`, `SUMMARY:${open[2]}`, `LOCATION:${open[4].replace(/,/g, '\\,')}`, `DESCRIPTION:${open[3].replace(/,/g, '\\,')}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = open[2].toLowerCase().replace(/\W+/g, '-') + '.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  ui.hide($('event')); ui.toast('Saved as a calendar file. Open it to add the date');
+});
+$('sub').addEventListener('click', e => { e.preventDefault(); ui.hide($('follow')); ui.toast('Your calendar app asks whether to follow “Harrow Street dates”'); });
+$('prev').onclick = () => { cur = ui.date.addMonths(cur, -1); draw(); }; $('next').onclick = () => { cur = ui.date.addMonths(cur, 1); draw(); };
+$('view').addEventListener('ui:change', e => { view = e.detail.value; draw(); });
+small.addEventListener('change', draw);
+document.addEventListener('ui:state', () => { cur = ui.date.fromIso(ui.state === 'nothing-planned' ? '2027-04-01' : '2027-01-01'); view = ['list', 'nothing-planned'].includes(ui.state) ? 'list' : 'month';
+  for (const b of $('view').children) b.setAttribute('aria-pressed', b.dataset.value === view); draw();
+  setTimeout(() => { if (ui.state === 'event-open') $('cal').querySelector('[data-i="2"]').click(); if (ui.state === 'follow-open') $('fol').click(); }, 60); });
+</script>
+</body>
+</html>

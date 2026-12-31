@@ -83,3 +83,4 @@ Name and birth date on the first line, the rest below. The key hints go. The sca
 - [Advanced search form](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/advanced-search-form.md) in Search and results: A form with one field per fact: words, number, customer, date, amount.
 - [Global search in the top bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/jump-box.md) in Launchers and command menus: A search field that is always visible and finds every kind of record.
 - Alternative to [Patient banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/patient-banner.md): A strip that stays on top with name, birth date, number and allergies.
+- Alternative to [Patient list](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/patient-table.md) in Patient lists: One row per patient: last visit, next visit and what is due. The latest due one is first.

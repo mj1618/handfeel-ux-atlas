@@ -76,3 +76,4 @@ Tiles become rows: text on the left, picture on the right, about 150 px high. Th
 - [Sale banner](https://mj1618.github.io/handfeel-ux-atlas/index/types/promotion-sections/sale-banner.md): One wide band says the offer in a sentence, with a picture and one button.
 - [Shop by category tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages/category-tiles-first.md) in Shop home pages: A picture tile for each category, with links to its subcategories.
 - [Bento grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/planned-mosaic.md) in Card grids: A few tiles of different sizes; the biggest one matters most.
+- Alternative to [Buy one, get one free](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages/buy-one-get-one-free.md) in Sale and campaign pages: Two places to fill: the first you pay, the second is free. Press products to put them in.

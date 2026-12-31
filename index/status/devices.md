@@ -311,7 +311,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Bike computer `bike-computer` | screen | 25 | mapped |  | 0 of 2 | Data pages of speed, power and map |
 | Car pane template `car-pane-template` | screen | 25 | mapped |  | 0 of 0 | A few facts and at most two or three buttons |
 | Charging schedule `charging-schedule` | screen | 25 | mapped |  | 0 of 2 | Cheap hours or ready-by time |
-| Chore board `chore-board` | screen | 25 | reviewed | `kanban-on-home` | 0 of 3 | Today's chores by person, ticked in passing |
+| Chore board `chore-board` | screen | 25 | reviewed | `kanban-on-home` | 0 of 4 | Today's chores by person, ticked in passing |
 | Curved scroll indicator `curved-scroll-indicator` | element | 25 | mapped |  | 0 of 0 | Edge arc showing where you are in a round-screen list |
 | Digital car key share `digital-car-key-share` | flow | 25 | mapped |  | 0 of 3 | Give someone a key with limits |
 | Fuel and range gauge `fuel-and-range-gauge` | component | 25 | mapped |  | 0 of 0 | How much is left and how far it goes |
@@ -1078,6 +1078,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Minitrends beside waves `minitrends-beside-waves` | screen | 12 | mapped |  | 0 of 0 | Small history next to live waves |
 | Motorway message sign `motorway-message-sign` | screen | 12 | mapped |  | 0 of 0 | Few words and lane signs, read at speed |
 | Moving map display `moving-map-display` | page | 12 | mapped |  | 0 of 0 | Aircraft on map with route, range rings |
+| OK-to-wake light `ok-to-wake-light` | component | 12 | mapped |  | 0 of 1 | A glowing colour tells a small child that it is time to get up; parents set the times |
 | Passenger display lock `passenger-display-lock` | component | 12 | mapped |  | 0 of 0 | Dims or blocks passenger video to the driver |
 | Pull out a message in space `pull-out-a-message-in-space` | component | 12 | reviewed | `mail-inbox-on-spatial` | 0 of 0 | Leave one message beside you while you read or answer another |
 | Pump symbol `pump-symbol` | component | 12 | mapped |  | 0 of 0 | Runs, stopped or fault, with speed |
@@ -1389,6 +1390,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Sweep settings `sweep-settings` | component | 7 | mapped |  | 0 of 3 | Start, stop, number of points and pace of a measurement that steps through values |
 | Swivel to face you `swivel-to-face-you` | component | 7 | mapped |  | 0 of 0 | Motor turns the screen; needs notice and stop |
 | Touch anywhere by finger count `touch-anywhere-by-finger-count` | component | 7 | reviewed | `finger-count-touch-anywhere` | 0 of 0 | The number of fingers picks the setting, the slide sets it, no aiming |
+| Put recordings on a toy figure `toy-figure-recordings` | flow | 7 | mapped |  | 0 of 1 | Choose own recordings or stories for a figure; the child's player plays them when it stands on top |
 | Transponder panel `transponder-panel` | component | 7 | mapped |  | 0 of 0 | Four digits, mode, ident |
 | Oscilloscope trigger settings `trigger-settings` | component | 7 | mapped |  | 0 of 3 | Choose what must happen in a signal before it is caught and held |
 | Backup battery (UPS) settings `ups-settings` | screen | 7 | mapped |  | 0 of 3 | What a computer does when the mains fails: wait, save, shut down in time |

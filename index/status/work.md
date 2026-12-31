@@ -12,7 +12,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Task detail `task-page` | page | 69 | reviewed | `task-lists` `projects-screen` | 3 of 3 | One piece of work: text, people, dates, steps, files and talk |
 | Agenda list `agenda-list` | component | 68 | reviewed | `calendars` | 2 of 4 | Coming events or tasks in order under day headings |
 | Event form `event-form` | component | 68 | reviewed | `event-editors` | 4 of 5 | Put an event in the calendar with time, place, people and repeat, and change it later |
-| Approval step `approval-flow` | flow | 66 | built | `approvals` | 0 of 0 | Someone must say yes first, with a reason if not |
+| Approval step `approval-flow` | flow | 66 | built | `approvals` | 0 of 2 | Someone must say yes first, with a reason if not |
 | Project home page `project-home` | page | 66 | reviewed | `project-home-pages` | 6 of 6 | What it is for, how it goes and where everything is |
 | Quick add task `quick-add-task` | component | 65 | reviewed | `task-lists` | 2 of 4 | One line that becomes a task with date, person and label |
 | Booking confirmation `booking-confirmation` | page | 64 | reviewed | `order-confirmation-pages` | 2 of 3 | When, where, how to get there and how to change it |
@@ -24,7 +24,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Add to calendar button `add-to-calendar` | element | 60 | built | `event-pages` | 3 of 4 | Puts an event or booking in the person's own calendar; now one line in booking and event pages |
 | Approvals inbox `approval-inbox` | screen | 60 | reviewed | `approvals` | 7 of 9 | See what needs my yes, decide, and say why |
 | Reschedule or cancel a booking `change-booking` | flow | 60 | reviewed | `event-editors` `my-bookings-pages` | 3 of 9 | Move or end a booking and know the cost first |
-| Event details popover `event-details` | component | 60 | built | `calendar-parts` | 2 of 3 | Quick facts of one event with join, edit and answer, without leaving the calendar |
+| Event details popover `event-details` | component | 60 | built | `calendar-parts` | 2 of 4 | Quick facts of one event with join, edit and answer, without leaving the calendar |
 | My work `my-work` | page | 60 | reviewed | `app-home-pages` `projects-screen` | 2 of 3 | Everything waiting for me across projects, with meetings and news |
 | Task card `task-card` | component | 60 | built | `task-cards` | 2 of 3 | A task as a card: title, owner, date and state at a glance |
 | Subtasks `subtasks` | component | 59 | reviewed | `task-lists` | 1 of 4 | Small steps inside a task, with how many are done |
@@ -72,7 +72,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Repeating task `repeating-tasks` | component | 50 | built | `repeat-rules` | 2 of 3 | Finishing it brings the next one with a new date |
 | Roadmap `roadmap` | screen | 50 | reviewed | `gantt` `changelog-pages` | 4 of 7 | What comes when, in broad terms |
 | Task checklist `task-checklist` | component | 50 | built | `task-lists` | 0 of 3 | Things to tick off |
-| Change this one, later ones or all `this-or-all-repeats` | component | 50 | built | `repeat-rules` | 1 of 2 | Asks how far a change to a repeating item reaches |
+| Change this one, later ones or all `this-or-all-repeats` | component | 50 | built | `repeat-rules` | 1 of 3 | Asks how far a change to a repeating item reaches |
 | Automation run history `automation-history` | page | 49 | reviewed | `automation-runs` `automation-builders` | 5 of 6 | Each run with its steps, and why one failed |
 | Front desk day list `arrivals-board` | screen | 48 | reviewed | `booking-screen` `team-schedulers` | 3 of 3 | Who is expected, here, being seen and gone |
 | Project calendar `project-calendar` | screen | 48 | reviewed | `calendars` `index-pages` | 2 of 3 | Deadlines and work of a project on a month, moved by dragging |
@@ -157,10 +157,10 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Timeline zoom and overview `plan-zoom` | component | 40 | built | `gantt` | 1 of 3 | Change the scale of a plan or fit all of it in view |
 | Swimlanes `swimlanes` | component | 40 | reviewed | `kanban` | 1 of 3 | Splits a board into rows by person, team or urgency |
 | Time zone meeting planner `time-zone-planner` | component | 40 | built | `team-schedulers` | 1 of 3 | Find an hour that suits people in several zones |
-| Share a calendar `calendar-sharing` | component | 39 | mapped, brief ready |  | 0 of 3 | Decide who sees only busy times, who sees details and who may change |
+| Share a calendar `calendar-sharing` | component | 39 | built | `calendar-sharing` | 2 of 3 | Decide who sees only busy times, who sees details and who may change |
 | Test an automation `automation-test` | component | 38 | reviewed | `automation-builders` | 1 of 3 | Run it on a real example before turning it on |
 | Columns, states and fields settings `board-settings` | screen | 38 | built | `project-settings` | 3 of 3 | Decide which states work goes through and which fields a task has |
-| Public calendar on a page `calendar-embed` | section | 38 | mapped |  | 0 of 3 | A calendar shown read-only inside a website, with a way to follow it |
+| Public calendar on a page `calendar-embed` | section | 38 | built | `calendar-sharing` | 1 of 3 | A calendar shown read-only inside a website, with a way to follow it |
 | Calendar colour key `calendar-legend` | component | 38 | mapped |  | 0 of 3 | Says what the colours in a calendar mean, and lets people change them |
 | Who is in the office this week `in-office-week` | screen | 38 | built | `team-check-ins` | 3 of 3 | Say which days you come in and see who else does |
 | Multi-month calendar `multi-month-calendar` | component | 38 | reviewed | `date-ranges` | 1 of 2 | Two or more months side by side, for stays and long plans |
@@ -168,16 +168,16 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Offer times to book `open-slots` | flow | 38 | reviewed | `working-hours` | 1 of 3 | Staff or teachers open certain times that others can take |
 | Portfolio of projects `portfolio` | page | 38 | built | `project-portfolios` | 5 of 5 | Many projects by health, date, cost and owner for those who steer |
 | Project brief `project-brief` | page | 38 | reviewed | `project-home-pages` | 1 of 3 | What will be made and why, agreed before the work starts |
-| Team booking page `team-booking-page` | page | 38 | mapped |  | 0 of 3 | One link that finds the right or next free person of a team |
+| Team booking page `team-booking-page` | page | 38 | built | `calendar-sharing` | 2 of 3 | One link that finds the right or next free person of a team |
 | Daily or weekly check-in `team-check-in` | flow | 38 | built | `team-check-ins` | 3 of 3 | Everybody writes done, next and stuck without a meeting |
 | Trigger and action picker `trigger-picker` | component | 38 | mapped |  | 1 of 5 | Choose what starts an automation and what it does next |
-| Send my free times `booking-link-share` | flow | 37 | mapped |  | 0 of 3 | Share a link or a few chosen times in a message |
+| Send my free times `booking-link-share` | flow | 37 | built | `calendar-sharing` | 2 of 3 | Share a link or a few chosen times in a message |
 | Decision log `decision-log` | page | 37 | built | `meeting-notes` | 1 of 2 | What was decided, when, by whom and why |
 | Idea board with votes `idea-board` | screen | 37 | reviewed | `changelog-pages` `feedback-forms` | 4 of 7 | Collect ideas, vote, and say what happens to them |
 | Clients with their projects `project-clients` | page | 37 | built | `project-portfolios` | 1 of 1 | Who the work is for and what runs for them |
 | Online meeting switch in an event `video-link-on-event` | component | 37 | mapped |  | 0 of 2 | Adds a video link to an event and shows how to join |
 | AI meeting time finder `ai-meeting-time-finder` | component | 36 | mapped |  | 0 of 0 | Suggested times with both calendars shown |
-| Burndown and burn-up chart `burndown-chart` | component | 36 | mapped |  | 0 of 5 | Work left or done by day against the end date |
+| Burndown and burn-up chart `burndown-chart` | component | 36 | built | `sales-targets` | 3 of 5 | Work left or done by day against the end date |
 | Passes and class packs `class-packs` | page | 36 | mapped |  | 0 of 2 | Buy visits ahead and see how many are left |
 | Create a board `create-board` | flow | 36 | mapped |  | 0 of 2 | Name, columns and who may see it |
 | Epic with its tasks `epic-progress` | component | 36 | mapped |  | 1 of 2 | A large piece of work with the parts below and how far it is |
@@ -245,6 +245,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Action needed from another team `action-needed-from-another-team` | component | 28 | mapped |  | 0 of 2 | Ask a team for one thing on a task without handing it over or changing its state; they mark it done |
 | Alarm list and editor `alarm-clock` | screen | 28 | reviewed | `date-time-fields-on-home` | 0 of 5 | Alarms with days, sound and on or off |
 | BPMN diagram `bpmn-diagram` | component | 28 | mapped |  | 0 of 2 | A process drawn in the standard notation |
+| Entries colleagues still have to fill in `colleagues-entries-missing` | screen | 28 | mapped |  | 0 of 3 | Lists registers or forms not opened or half done, by person, with one reminder to all ticked |
 | Critical path `critical-path` | component | 28 | built | `gantt` | 1 of 2 | Marks the tasks that move the end date if they slip |
 | Client access to a project `guest-project-access` | flow | 28 | reviewed | `client-portal-pages` | 2 of 2 | Let a client see some of a project, and know what they see |
 | Appointment with a public office `official-appointment` | flow | 28 | mapped |  | 0 of 3 | Service, office, time and the papers to bring |
@@ -284,7 +285,7 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Table seating plan `seating-plan` | component | 26 | mapped |  | 0 of 3 | Place guests at tables with who should or should not sit together |
 | Second time zone beside the hours `second-time-zone-column` | component | 26 | mapped |  | 0 of 3 | Shows the hours of another place next to your own in a day or week |
 | Who can play `team-availability` | component | 26 | mapped |  | 0 of 3 | Yes, no or maybe for each game, with a count |
-| Import a calendar file `calendar-import` | flow | 25 | mapped |  | 0 of 2 | Bring events from a file or another app and check doubles |
+| Import a calendar file `calendar-import` | flow | 25 | mapped |  | 0 of 3 | Bring events from a file or another app and check doubles |
 | Garage job board `garage-job-board` | screen | 25 | mapped |  | 1 of 2 | Cars as cards from drop-off to ready |
 | Days left to a legal deadline `legal-deadline` | component | 25 | built | `countdowns` | 1 of 2 | Counts working days to a date set by law, with pauses |
 | Open home times `open-house-times` | component | 25 | mapped |  | 0 of 2 | Viewing times with sign-in and add to calendar |
@@ -380,11 +381,11 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Jet lag plan `jet-lag-plan` | screen | 14 | mapped |  | 0 of 3 | When to seek light, avoid it, sleep and drink coffee before and after a flight |
 | Location scouting `location-scouting` | screen | 14 | mapped |  | 0 of 2 | Places with photos, sun, noise, power, price and permit, compared for a scene |
 | Who is needed in each part of a visit `provider-time-bar` | component | 14 | mapped |  | 0 of 1 | Marks which minutes need the dentist and which the assistant, so visits can overlap |
-| Reward chart `reward-chart` | component | 14 | mapped |  | 0 of 3 | Stickers that lead to a prize for a child |
+| Reward chart `reward-chart` | component | 14 | mapped |  | 0 of 4 | Stickers that lead to a prize for a child |
 | Finished everything moment `task-completion-moment` (for show) | component | 14 | mapped |  | 0 of 2 | A small celebration when the list is empty |
 | Tour schedule `tour-schedule` | screen | 14 | mapped |  | 0 of 2 | Cities, travel, load-in and hotel for a tour |
 | School run and carpool `carpool-rota` | screen | 13 | mapped |  | 0 of 2 | Who drives which day and who is in which car |
-| Exam room plan `exam-room-plan` | screen | 13 | mapped |  | 0 of 2 | Rooms, seats and watchers for each exam |
+| Exam room plan `exam-room-plan` | screen | 13 | mapped |  | 0 of 3 | Rooms, seats and watchers for each exam |
 | Handwritten planner `handwritten-planner` | screen | 13 | mapped |  | 0 of 2 | Plan with a pen over a real calendar |
 | Pool lane plan `lane-plan` | component | 13 | mapped |  | 0 of 1 | Which lanes are for whom at which hour |
 | Meter reading round `meter-round` | screen | 13 | mapped |  | 0 of 1 | Next meter, photo, reading, or no access |

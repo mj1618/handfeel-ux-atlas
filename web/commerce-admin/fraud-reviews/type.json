@@ -1,0 +1,831 @@
+{
+ "id": "fraud-reviews",
+ "name": "Fraud reviews",
+ "section": "commerce-admin",
+ "job": "Decide whether an order or a sign-up is real before it goes on.",
+ "summary": "Review queue, risk score with signals, one at a time, fraud rules, linked orders and suspicious sign-ups.",
+ "usefulness": 36,
+ "aka": [
+  "fraud review",
+  "fraud detection",
+  "fraud prevention",
+  "fraud review queue",
+  "risk review",
+  "order risk",
+  "risk score",
+  "suspicious orders",
+  "high risk orders",
+  "fraud rules",
+  "block rules",
+  "link analysis",
+  "fake accounts",
+  "suspicious sign-ups",
+  "suspicious signature review",
+  "manual review"
+ ],
+ "tags": [
+  "orders",
+  "risk",
+  "cards",
+  "security",
+  "review",
+  "rules"
+ ],
+ "decide": [
+  {
+   "if": "Several risky orders a day, looked at by one or two people",
+   "use": "fraud-review-queue",
+   "because": "All stopped orders are in one list with the reason and the hour they have to leave."
+  },
+  {
+   "if": "A risky order now and then, found on the order page",
+   "use": "order-risk-score",
+   "because": "Score, advice and reasons are where people already look, with the three things they can do."
+  },
+  {
+   "if": "A pile to work through, by people who are not fraud experts",
+   "use": "one-order-at-a-time",
+   "because": "One question, three reasons and a comparison. Nobody has to choose what to open next."
+  },
+  {
+   "if": "The same kind of fraud keeps coming back",
+   "use": "fraud-rules",
+   "because": "A rule stops it without anybody looking, and the test shows how many real customers it would hit."
+  },
+  {
+   "if": "You suspect that one person is behind several orders",
+   "use": "linked-orders",
+   "because": "Shared device, card, address and phone stand side by side, and one press cancels all of them."
+  },
+  {
+   "if": "Fake accounts arrive in bursts, to collect vouchers or votes",
+   "use": "suspicious-sign-ups",
+   "because": "Forty accounts are one decision, because the pattern shows only in the group."
+  }
+ ],
+ "compare": {
+  "criteria": [
+   "Decides about",
+   "What you see first",
+   "Speed",
+   "Help with the decision",
+   "Risk of losing real customers",
+   "Orders a day"
+  ],
+  "rows": {
+   "fraud-review-queue": [
+    "Many orders, any order",
+    "Reason and deadline",
+    "Fast, several at once",
+    "One reason, more on press",
+    "Medium: easy to tick too many",
+    "5 to 50"
+   ],
+   "order-risk-score": [
+    "One order",
+    "A score and advice",
+    "One order at a time",
+    "High: points per reason",
+    "Medium: people follow the score",
+    "Up to 5"
+   ],
+   "one-order-at-a-time": [
+    "One order after the other",
+    "A question and three reasons",
+    "Fast, one key each",
+    "High: card beside order",
+    "Low: both sides shown",
+    "10 to 100"
+   ],
+   "fraud-rules": [
+    "All orders to come",
+    "What each rule caught",
+    "No work per order",
+    "High: tested on past orders",
+    "High when too broad",
+    "Any number"
+   ],
+   "linked-orders": [
+    "A group of orders",
+    "What they share",
+    "Slow, but for many",
+    "High: shared things marked",
+    "Low: weak links stay out",
+    "A few cases a week"
+   ],
+   "suspicious-sign-ups": [
+    "Groups of accounts",
+    "The burst in a day",
+    "Very fast per account",
+    "Medium: signs of real people",
+    "Medium: shared Wi-Fi",
+    "Hundreds of accounts"
+   ]
+  }
+ },
+ "smallVariations": [
+  "Risk as a word, a colour, a figure or a letter",
+  "A small map with the place of the order, the card and the delivery",
+  "Assigning cases to a person, and filters for \"mine\"",
+  "Notes on a case for the next person",
+  "The same pages for bookings, insurance claims, loan requests or refunds",
+  "A code from the bank asked for by rule, instead of blocking",
+  "A weekly line: how many approved orders were charged back after all"
+ ],
+ "pitfalls": [
+  "Calling somebody a fraudster. Say what is unusual, and leave the word out of every message to the customer.",
+  "Telling the customer why the order was stopped. It teaches the wrong people what to avoid.",
+  "A score without reasons. People either follow it blindly or stop looking at it.",
+  "Showing only what speaks against an order. Six earlier orders without trouble are the strongest sign there is.",
+  "Treating \"no score\" as \"low risk\". Bank transfers and free orders are often not rated.",
+  "Not showing when the order has to leave. A right decision a day late costs the customer as well.",
+  "Charging the card before the decision. Hold the money, then a cancelled order needs no refund.",
+  "Counting frauds stopped, and not the real customers stopped with them.",
+  "Linking people by one address. A block of flats, an office or a family shares it.",
+  "A rule that blocks a whole country. Combine it with another sign, or hold instead of blocking.",
+  "A second press that decides on the next order as well. Ignore presses for half a second."
+ ],
+ "usedIn": [
+  "order-handling",
+  "triage-queues"
+ ],
+ "goesWith": [
+  "order-handling",
+  "payment-disputes",
+  "rule-builders",
+  "customer-profiles",
+  "bot-checks",
+  "identity-checks",
+  "returns-refunds"
+ ],
+ "sources": [
+  {
+   "title": "Review payments",
+   "url": "https://docs.stripe.com/radar/reviews",
+   "publisher": "Stripe",
+   "howUsed": "List and detail view, previous and next with J and K, approve, refund, refund and report, assigning a review to yourself, related payments, do not slow down the customer.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Fraud prevention rules",
+   "url": "https://docs.stripe.com/radar/rules",
+   "publisher": "Stripe",
+   "howUsed": "Block, review and allow rules, a test on the orders of the last 6 months, false positives, rules that are too broad, results per rule.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Reviewing orders with fraud analysis",
+   "url": "https://help.shopify.com/en/manual/orders/fraud-analysis",
+   "publisher": "Shopify",
+   "howUsed": "Low, medium or high with advice, signals that raise or lower the risk, orders without a rating, verify, cancel or refund.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "A deeper look at Ravelin Connect",
+   "url": "https://www.ravelin.com/blog/a-deeper-look-at-ravelin-connect",
+   "publisher": "Ravelin",
+   "howUsed": "Customers joined by card, device, phone and email, shared with somebody who had a chargeback, closing a whole network at once.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Trending IP addresses in the petitions admin",
+   "url": "https://github.com/alphagov/e-petitions/tree/master/app/views/admin/trending_ips/index.html.erb",
+   "publisher": "UK Parliament petitions",
+   "howUsed": "Signatures counted per connection with start, end and number, and an action for the group.",
+   "accessed": "2026-12-31",
+   "verified": true
+  }
+ ],
+ "variants": [
+  {
+   "id": "fraud-review-queue",
+   "name": "Fraud review queue",
+   "usefulness": 38,
+   "idea": "All stopped orders in one list, with the reason and when each has to leave.",
+   "bestFor": "Shops with some risky orders every day, and small teams that share the work.",
+   "avoidWhen": "Less than one a day. Then the warning on the order page is enough.",
+   "tradeoffs": {
+    "gains": [
+     "The whole pile and its deadlines in one look",
+     "Several harmless orders approved at once",
+     "Two people do not work on the same order"
+    ],
+    "costs": [
+     "The reason in a row is short, the rest is one press away",
+     "Easy to leave the hard ones for last",
+     "Ticking many invites carelessness"
+    ]
+   },
+   "seenIn": [
+    "Stripe"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title with the number and the sum: \"6 orders to check, $5,504.80\"",
+     "Tabs with numbers: To check, Waiting for customer, Decided",
+     "Table: check box, customer and order number, why it was stopped, risk (Medium, High risk), has to leave by, total",
+     "Drawer from the right: name and sum, deadline, \"Speaks against it\", \"Speaks for it\", then Ask customer, Cancel order, Approve and send"
+    ],
+    "flow": [
+     "Start at the top: what has to leave first",
+     "Press a row. The drawer shows both sides",
+     "Decide. The drawer closes, the row goes, a note says what happens now, with Undo for 10 seconds",
+     "Harmless ones: tick several, \"Approve and send\"",
+     "Ask customer moves the order to the second tab until there is an answer"
+    ],
+    "behaviour": [
+     "Sorted by the hour an order has to leave, then by number. Not by risk: a medium one due today comes first",
+     "One reason per row: the one that weighs most",
+     "Nothing is packed or charged while an order is here",
+     "Neither button is filled. The page shows facts and does not push",
+     "Somebody else has it open: their name stands in the row and in the drawer. They can still be overruled",
+     "An undone decision puts the order back where it was",
+     "After 2 days without an answer the order returns to the first tab"
+    ],
+    "states": [
+     "default: six orders",
+     "order-open: drawer with both sides",
+     "somebody-is-on-it: a colleague has it open",
+     "nothing-to-check: all done"
+    ],
+    "keyboard": [
+     "Tab: tabs, check boxes, names",
+     "Enter on a name: open the drawer",
+     "Space: tick. Shift and press: a range",
+     "Escape: close the drawer, focus returns to the row"
+    ],
+    "phone": "Each order is a card: name, reason, risk, deadline, total. The drawer fills the screen, with Cancel and Approve side by side and Ask customer below.",
+    "a11y": [
+     "The name is the button that opens a row",
+     "Risk is a word, not only a colour",
+     "After a decision the focus goes to the title with the new number"
+    ],
+    "copy": [
+     "The reason is what happened: \"4 cards tried in 6 minutes\", not \"Velocity check failed\"",
+     "\"#6311 Dominic Farrugia cancelled. $2,150.00 is not charged\"",
+     "\"Approve and send\", so that everybody knows what follows"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Cards instead of rows, decisions at the bottom of the screen"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "list-and-detail-on-tablet",
+     "how": "List at the left, the order at the right"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Only the message: 2 orders have to be checked before 3 pm"
+    }
+   ],
+   "alternatives": [
+    "one-order-at-a-time",
+    "triage-queues/why-its-here",
+    "content-moderation/moderation-queue"
+   ],
+   "states": [
+    "default",
+    "order-open",
+    "somebody-is-on-it",
+    "nothing-to-check"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "booking"
+   ]
+  },
+  {
+   "id": "order-risk-score",
+   "name": "Risk score with signals",
+   "usefulness": 37,
+   "idea": "A score from 0 to 100 on the order, and how many points each reason adds or takes.",
+   "bestFor": "The order page of a shop admin, where a risky order turns up now and then.",
+   "avoidWhen": "People decide dozens a day. They need a list or one order after the other.",
+   "tradeoffs": {
+    "gains": [
+     "Advice and reasons in the same place",
+     "Shows what lowers the risk as well",
+     "Teaches what to look for"
+    ],
+    "costs": [
+     "People trust a figure more than it deserves",
+     "Points have to come from somewhere real",
+     "One order at a time"
+    ]
+   },
+   "seenIn": [
+    "Shopify",
+    "Stripe"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Order page with customer and total as the title",
+     "Box: score in large figures, one line of advice, what happened to earlier orders with such a score",
+     "Scale in three parts, Low to 35, Medium to 70, High, with a mark at the score",
+     "Cancel order, Ask the customer, Approve and send. The advised one is filled and stands first",
+     "Two lists: \"Raises the risk\" with +38, +21; \"Lowers the risk\" with −8. Each opens to a sentence that explains it",
+     "Below: goods, delivery address, card address, email"
+    ],
+    "flow": [
+     "Read score and advice",
+     "Open a reason to see what is behind it",
+     "Choose. Cancelling asks once and offers to block card and email",
+     "The box changes to what happened, with Undo"
+    ],
+    "behaviour": [
+     "Every order starts at 10. The points of all reasons add up to the score",
+     "Reasons are sorted by points",
+     "The advice follows the score: from 70 cancel, from 35 ask, below that send. All three buttons are always there",
+     "The line about earlier orders counts your own orders. Under 20 of them, leave it out",
+     "No rating: no figure and no scale, the box says why, and no button is filled",
+     "Blocking is offered only from 70, and is not ticked beforehand",
+     "The score is made once when the order comes in, and again when card or address change"
+    ],
+    "states": [
+     "default: 87, cancel advised",
+     "medium-risk: 52, ask advised",
+     "low-risk: 9, good to send",
+     "not-rated: paid by bank transfer",
+     "cancelled: what happened and Undo"
+    ],
+    "keyboard": [
+     "Tab: the three buttons, then the reasons",
+     "Enter or Space: open a reason",
+     "In the question the focus starts on \"Go back\""
+    ],
+    "phone": "One column: score and advice, scale, three full-width buttons, reasons. The buttons are on the first screen.",
+    "a11y": [
+     "The score is read as \"Risk score 87 of 100\"",
+     "The scale is decoration, the word stands in the advice",
+     "Reasons are plain details elements"
+    ],
+    "copy": [
+     "\"Better cancel this order\", not \"High probability of fraud\"",
+     "\"Of your last 40 orders with a score this high, 31 were charged back.\"",
+     "\"No score does not mean low risk.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same box on top of the order page"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "record-pages-on-tablet",
+     "how": "Box beside the order"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "The order message to the shop says \"Check this order first\" with the main reason"
+    }
+   ],
+   "alternatives": [
+    "one-order-at-a-time",
+    "attention-insights/prediction-with-reasons",
+    "security-settings/sign-in-log-with-risk"
+   ],
+   "states": [
+    "default",
+    "medium-risk",
+    "low-risk",
+    "not-rated",
+    "cancelled"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "booking"
+   ]
+  },
+  {
+   "id": "one-order-at-a-time",
+   "name": "One order at a time with reasons",
+   "usefulness": 34,
+   "idea": "One question, three reasons and the card beside the order. Cancel, ask or send, then the next.",
+   "bestFor": "Working through a pile, also by people who do this once a week.",
+   "avoidWhen": "Orders have to be compared with each other, or picked out of the row.",
+   "tradeoffs": {
+    "gains": [
+     "No list to manage, no choice of where to start",
+     "Card and order side by side show what differs",
+     "One key per decision"
+    ],
+    "costs": [
+     "No look at the whole pile",
+     "Hard cases block the way unless they can be asked about",
+     "Tempts to press too fast"
+    ]
+   },
+   "seenIn": [
+    "Stripe"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Top: \"1 of 4\", and \"Back to the last one\"",
+     "Question as the title: \"Is this really Dominic Farrugia?\"",
+     "One line: total, goods, when it has to leave",
+     "Three reasons, against (warning sign) or for (tick)",
+     "Table: name, address, country. On the card, on the order, Same, Differs or Unknown",
+     "Fixed at the bottom, equal in weight: Cancel order (C), Ask customer (A), Send order (S)"
+    ],
+    "flow": [
+     "Read the question and the reasons",
+     "Look at the rows that differ",
+     "Press a key or button. The next order appears, a note says what happened to the last",
+     "Ask customer: a message that is already written, \"Send question\", then the next",
+     "At the end: how many went to packing, how many were cancelled, what was kept"
+    ],
+    "behaviour": [
+     "Order: what has to leave first",
+     "At most three reasons, those that weigh most. At least one that speaks for the customer, if there is any",
+     "No score and no filled button, so that the reasons are read",
+     "After each decision the buttons take no press for half a second",
+     "\"Back to the last one\" takes the decision back and shows the order again. Orders are sent to packing only 5 minutes later",
+     "A signature that differs only in short form (D Farrugia, Dominic Farrugia) counts as the same",
+     "Leaving in the middle keeps what was decided"
+    ],
+    "states": [
+     "default: a suspicious order",
+     "real-customer: strange country, but known for years",
+     "ask-customer: the message",
+     "all-checked: the sum of the round"
+    ],
+    "keyboard": [
+     "C: cancel the order",
+     "A: ask the customer",
+     "S: send the order",
+     "Z: back to the last one",
+     "Letters do nothing while somebody types"
+    ],
+    "phone": "Cancel and Send side by side at the thumb, Ask below them over the full width. No key hints.",
+    "a11y": [
+     "The focus goes to the new question after each decision",
+     "Signs have words beside them; \"Differs\" is written out",
+     "What happened is announced"
+    ],
+    "copy": [
+     "The title is a question about a person",
+     "\"Do not say why the order was stopped. It teaches the wrong people.\" stands under the message",
+     "Ask for something only the customer knows: the suburb and what was ordered"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Made for it: read, press, next"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on the desktop, buttons at the bottom"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Too much to compare. Only the reminder"
+    }
+   ],
+   "alternatives": [
+    "fraud-review-queue",
+    "triage-queues/why-its-here",
+    "triage-queues/one-at-a-time"
+   ],
+   "states": [
+    "default",
+    "real-customer",
+    "ask-customer",
+    "all-checked"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "booking"
+   ]
+  },
+  {
+   "id": "fraud-rules",
+   "name": "Rules that block or hold orders",
+   "usefulness": 33,
+   "idea": "Rules like \"Block when 4 or more cards were tried\", each tested on your past orders.",
+   "bestFor": "Shops with a pattern that repeats, and more orders than anybody can look at.",
+   "avoidWhen": "Fewer than about ten frauds a year. There is nothing to test a rule on.",
+   "tradeoffs": {
+    "gains": [
+     "Works at night and for any number of orders",
+     "Shows real customers hit before the rule is saved",
+     "Everybody can read why an order was stopped"
+    ],
+    "costs": [
+     "A broad rule loses customers without a sound",
+     "Fraud changes, rules have to be looked after",
+     "Order of the rules has to be understood"
+    ]
+   },
+   "seenIn": [
+    "Stripe",
+    "Shopify"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Three figures for 90 days: frauds blocked or held (40 of 46), real customers blocked by mistake, orders held for you",
+     "List \"Checked from top to bottom\": switch, the rule as a sentence, what it caught, Edit, menu (check earlier, check later, delete)",
+     "Editing in place: what happens (Block, Hold for me, Let through), what is checked, the number",
+     "Result under it: frauds and real customers in large figures, against the saved rule, and the names of three real ones"
+    ],
+    "flow": [
+     "Read what each rule caught",
+     "Edit: the sentence becomes three fields",
+     "Change the number. The result follows at every key",
+     "Too broad: a warning says how much would have been lost and what to do instead",
+     "Save rule. It counts for orders from now on, with Undo"
+    ],
+    "behaviour": [
+     "The first rule that fits decides. \"Let through\" for known customers stands above \"Hold\"",
+     "The test runs over the last 90 days in the order of the rules, so a rule only counts what the ones above left over",
+     "Real means paid and not charged back. Orders of the last weeks can still turn",
+     "Warning for Block when it hits more real customers than frauds, for Hold when it is more than 10 orders a week",
+     "A rule can be switched off without losing it, and still be tested",
+     "A new rule starts as Hold, not as Block",
+     "Rules never touch orders that were already sent"
+    ],
+    "states": [
+     "default: five rules",
+     "editing: with the result",
+     "too-broad: warning with the lost sum",
+     "no-rules: the one rule to start with"
+    ],
+    "keyboard": [
+     "Tab: switch, Edit, menu, for each rule",
+     "Enter in the number: save",
+     "Up and down in the menu, Enter to move a rule",
+     "After saving, the focus is on Edit of the same rule"
+    ],
+    "phone": "The result stands under the sentence. When editing, the three fields are under each other with the figures below.",
+    "a11y": [
+     "Switches are called \"Rule 2 on\"",
+     "The result is a live region",
+     "Moving a rule announces its new number"
+    ],
+    "copy": [
+     "A rule reads as a sentence that starts with what happens: \"Block when 4 or more cards were tried\"",
+     "\"29 orders: 21 fraud, 8 real\"",
+     "\"You would have lost $96,594.84. Raise the number, or hold these orders and look at them yourself.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Reading and switching off work well, writing rules is for the computer"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on the desktop"
+    }
+   ],
+   "alternatives": [
+    "rule-builders/test-on-past",
+    "rule-builders/sentence",
+    "payment-disputes/automatic-dispute-rules"
+   ],
+   "states": [
+    "default",
+    "editing",
+    "too-broad",
+    "no-rules"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "booking"
+   ]
+  },
+  {
+   "id": "linked-orders",
+   "name": "Linked orders and accounts",
+   "usefulness": 29,
+   "idea": "Orders that share a device, card, address or phone, side by side as a table or a map.",
+   "bestFor": "Repeat fraud under changing names, and refund or voucher abuse.",
+   "avoidWhen": "You do not store device or phone, or orders come from kiosks that everybody uses.",
+   "tradeoffs": {
+    "gains": [
+     "Shows one person behind five names",
+     "One decision for the whole group",
+     "Finds orders that looked harmless alone"
+    ],
+    "costs": [
+     "Needs data from every order",
+     "Shared things can be innocent",
+     "More to read than one order"
+    ]
+   },
+   "seenIn": [
+    "Ravelin",
+    "Stripe"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title with the finding: \"3 linked orders were charged back\"",
+     "Table: the order you came from first, then the others. Columns Device, Card, Address, Phone. What is the same as in the first order has a coloured field",
+     "Outcome (Waiting, Sent, Charged back) and total",
+     "Switch: Table, Map. The map has the orders at the left, the shared things at the right and lines between them",
+     "Bar: \"Cancel 3 waiting orders, $4,390.00\", with \"Block this device and card\""
+    ],
+    "flow": [
+     "Come from \"Same device as 3 orders\" on an order",
+     "See which fields are the same, and what happened to the others",
+     "Waiting orders with two or more shared things are ticked. Take a tick away or add one",
+     "Cancel all ticked ones. The title says how many, Undo brings them back"
+    ],
+    "behaviour": [
+     "Compared with all orders of the last 24 months",
+     "Order of rows: waiting ones with strong links first, then past ones, newest first, and orders with a single weak link last",
+     "One shared thing alone never ticks an order. An address with many flats gets a note",
+     "Only waiting orders can be ticked. For sent ones the page shows the outcome",
+     "A household (same address and device, nothing charged back) gets another title and the button to approve",
+     "Numbers are cut: card and phone show the last digits only",
+     "Blocking stops new orders from that device and card, not people with the same address"
+    ],
+    "states": [
+     "default: a ring of six, and a neighbour",
+     "map: the same as a drawing",
+     "household: innocent links",
+     "nothing-linked: what was compared",
+     "cancelled: what happened"
+    ],
+    "keyboard": [
+     "Tab: view, check boxes, main button",
+     "Space: tick or untick",
+     "Everything the map shows is in the table"
+    ],
+    "phone": "Each order is a card that says \"Same device, card\". The map is drawn narrower, without counts. The button stays at the bottom.",
+    "a11y": [
+     "The map has a text that lists the links",
+     "The coloured field stands for the same value, which is also written",
+     "The number of orders in the button follows the ticks"
+    ],
+    "copy": [
+     "\"They share a device or a card with #6311\", not \"Fraud ring detected\"",
+     "\"40 flats at this address\"",
+     "\"This looks like one household\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Cards that name what is the same"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Table in landscape, cards in portrait"
+    }
+   ],
+   "alternatives": [
+    "customer-profiles/relationship-map",
+    "customer-profiles/duplicate-review-list",
+    "fraud-review-queue"
+   ],
+   "states": [
+    "default",
+    "map",
+    "household",
+    "nothing-linked",
+    "cancelled"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "booking"
+   ]
+  },
+  {
+   "id": "suspicious-sign-ups",
+   "name": "Suspicious sign-ups in groups",
+   "usefulness": 27,
+   "idea": "Bursts of new accounts from one connection, removed or kept as a group.",
+   "bestFor": "Products with vouchers, free trials, votes or petitions.",
+   "avoidWhen": "Few sign-ups a day, or accounts that cost nothing when they are fake.",
+   "tradeoffs": {
+    "gains": [
+     "Forty accounts are one decision",
+     "A burst is seen at once in the chart",
+     "Real people on one Wi-Fi are told apart"
+    ],
+    "costs": [
+     "Slow, patient fraud makes no burst",
+     "Comes after the sign-up, not before it",
+     "Real ones in a group are easily removed"
+    ]
+   },
+   "seenIn": [
+    "UK Parliament petitions"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title: how many sign-ups to check. Line: which day, and that vouchers wait",
+     "Chart of the 24 hours. Suspicious hours are coloured, the tallest is labelled \"43 at 3 am, usually 2\"",
+     "Groups: what they have in common as the title, then signs (time, pattern of the addresses, how many opened the welcome email, vouchers)",
+     "Remove 41, Keep all 41. \"See accounts\" opens the list with check boxes"
+    ],
+    "flow": [
+     "See the burst",
+     "Read the signs of the first group",
+     "Not sure: open the accounts and take the tick away from those to keep. The button counts along",
+     "Remove or keep. The group becomes one line with Undo",
+     "The next group gets the filled button"
+    ],
+    "behaviour": [
+     "A group is 5 or more sign-ups with the same connection within 30 minutes, or the same kind of throw-away address in a day",
+     "Order: most certain first. A group with signs of real people comes last",
+     "The filled button is \"Remove\" for the first group, but \"Keep all\" where most opened the welcome email or have ordered",
+     "Removed accounts cannot sign in, and their vouchers are cancelled. Data is deleted after 30 days, until then Undo works",
+     "Kept accounts get their voucher at once",
+     "A connection is never blocked for ever: offices and phone networks share one",
+     "Nobody is told on the sign-up page that they were counted"
+    ],
+    "states": [
+     "default: three groups",
+     "group-open: list of accounts with ticks",
+     "shared-connection: probably real people, keep advised",
+     "all-decided: three lines with Undo",
+     "quiet-day: nothing unusual"
+    ],
+    "keyboard": [
+     "Tab: Remove, Keep, See accounts, for each group",
+     "Space: tick an account",
+     "After a decision the focus goes to the title with the new number"
+    ],
+    "phone": "Chart at full width with thinner bars. The two buttons share the row under the signs.",
+    "a11y": [
+     "The chart has a text with the usual and the highest number",
+     "\"See accounts\" has aria-expanded",
+     "The list of accounts can be scrolled with the keyboard"
+    ],
+    "copy": [
+     "\"41 sign-ups in 12 minutes from one connection\"",
+     "\"Probably real people on one Wi-Fi, such as an office or a market.\"",
+     "\"Remove 41\", with the number, never only \"Remove\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Chart and groups in one column"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on the desktop"
+    }
+   ],
+   "alternatives": [
+    "bot-checks/confirm-by-email",
+    "content-moderation/moderation-queue",
+    "linked-orders"
+   ],
+   "states": [
+    "default",
+    "group-open",
+    "shared-connection",
+    "all-decided",
+    "quiet-day"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "any"
+   ]
+  }
+ ],
+ "created": "2026-12-31"
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share a calendar with people</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 40px 32px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.wrap h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin: 0 0 20px; }
+.add { display: flex; gap: 8px; align-items: flex-end; margin-bottom: 8px; }
+.add .ui-field { flex: 1; min-width: 0; }
+.msg:empty { display: none; }
+.who { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.who > li { border-bottom: 1px solid var(--line); }
+.row { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: var(--r-md); }
+.row.is-on { background: var(--wash-1); }
+.row__who { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 4px 0; font: inherit; color: inherit; text-align: start; cursor: pointer; border-radius: var(--r-md); min-height: 44px; }
+.row .ui-select { width: 184px; flex: none; }
+.link { margin-top: 28px; }
+.link__on { display: grid; gap: 12px; margin-top: 12px; }
+.link__row { display: flex; gap: 8px; }
+.link__row .ui-control { flex: 1; min-width: 0; }
+.see { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; }
+.see h2 { font-size: var(--fs-16); line-height: var(--lh-16); margin: 0 0 2px; }
+.day { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.day li { display: contents; }
+.day time { font-size: var(--fs-13); color: var(--text-muted); padding-top: 8px; text-align: end; font-variant-numeric: tabular-nums; }
+.ev { border-radius: var(--r-md); padding: 8px 12px; background: var(--wash-accent); min-height: 40px; display: grid; gap: 2px; align-content: center; }
+.ev.is-busy { background: var(--wash-2); color: var(--text-muted); }
+.ev small { font-size: var(--fs-13); line-height: var(--lh-13); color: var(--text-muted); }
+.ev b { font-weight: var(--fw-medium); display: flex; justify-content: space-between; gap: 8px; }
+li > .see { margin: 4px 0 16px; }
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); padding: 24px 16px 48px; gap: 0; }
+  .side { display: none; }
+}
+@media (max-width: 520px) {
+  .row { flex-wrap: wrap; gap: 4px 12px; padding: 8px 4px 12px; }
+  .row__who { flex-basis: 100%; }
+  .row .ui-select { width: auto; flex: 1; margin-inline-start: 44px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div>
+    <h1>Share your calendar</h1>
+    <form class="add" id="add" novalidate>
+      <div class="ui-field"><label class="ui-label" for="who">Add a person</label>
+        <div class="ui-combo" data-ui-combo data-ui-create="Invite {}" id="combo"><div class="ui-control"><input class="ui-input" id="who" placeholder="Name or email" autocomplete="off" aria-describedby="msg"></div>
+          <div class="ui-listbox" role="listbox" aria-label="People" id="opts"></div></div></div>
+      <button class="ui-btn ui-btn--primary ui-btn--lg">Share</button>
+    </form>
+    <p class="ui-error msg" id="msg" role="alert"></p>
+    <ul class="who" id="list" aria-label="Who can see your calendar"></ul>
+    <p class="ui-muted" id="none" hidden>Nobody can see your calendar yet.</p>
+    <section class="link" aria-labelledby="pl">
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="pub"><span class="ui-choice__text"><span id="pl">Public link</span><span class="ui-small ui-muted">Anyone who has the link can look, without an account</span></span></label>
+      <div class="link__on" id="pubon" hidden>
+        <div class="link__row"><div class="ui-control"><input class="ui-input" id="url" readonly aria-label="Public link"></div><button class="ui-btn ui-btn--lg" data-ui-copy="#url">Copy link</button></div>
+        <div class="ui-row ui-row--wrap"><span class="ui-select"><select id="publevel" aria-label="What the public sees"></select></span><button class="ui-btn ui-btn--ghost" id="seepub">See what they see</button><button class="ui-btn ui-btn--ghost" id="fresh">Make a new link</button></div>
+      </div>
+    </section>
+  </div>
+  <div class="side" id="side"><section class="see" id="see" aria-live="polite"></section></div>
+</main>
+<script>
+const PEOPLE = {
+  imogen: { name: 'Imogen Kerr', mail: 'imogen@harrowstreet.example', in: 'IK', c: 1 },
+  malik: { name: 'Malik Osei', mail: 'malik@harrowstreet.example', in: 'MO', c: 2 },
+  priya: { name: 'Priya Raghunathan', mail: 'priya@harrowstreet.example', in: 'PR', c: 5 },
+  dana: { name: 'Dana Whitlock', mail: 'dana@harrowstreet.example', in: 'DW', c: 3 },
+};
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (iso, long) => { const d = ui.date.fromIso(iso), n = DAYS[d.getDay()], m = MONTHS[d.getMonth()]; return long ? `${n} ${d.getDate()} ${m}` : `${n.slice(0, 3)} ${d.getDate()} ${m.slice(0, 3)}`; };
+const clock = m => { const h = Math.floor(m / 60), x = m % 60; return `${h % 12 || 12}:${String(x).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${p.c}" aria-hidden="true">${p.in}</span>`;
+const $ = id => document.getElementById(id);
+const LEVELS = { busy: 'Only busy or free', titles: 'Titles and places', details: 'All details', edit: 'Can make changes' };
+const FIRM = { name: 'Everyone at Harrow Street', mail: '14 people', firm: true, short: 'colleagues' };
+const EVENTS = [
+  [540, 600, 'Quarterly review, Bellbird Primary School', 'Meeting room 2', 'Bring the December statements. With Malik and Priya.'],
+  [660, 690, 'Dentist', '', '', true],
+  [780, 870, 'Payroll for Okafor and Daughters', 'Video call', 'Two new starters this month. With Priya.'],
+  [930, 960, 'Catch-up with Dana', 'Front office', 'Holiday cover in January.'],
+];
+let rows, on, link = 'harrowstreet.example/cal/imogen-7rk2', n = 0;
+const outside = p => !p.firm && !/@harrowstreet\.example$/.test(p.mail);
+const first = p => p.short || p.name.split(' ')[0];
+const find = id => id === 'public' ? { id, name: 'Anyone with the link', short: 'anyone with the link', level: $('publevel').value } : rows.find(r => r.id === id);
+
+function start(state) {
+  rows = [{ id: 'firm', ...FIRM, level: 'busy' }, { id: 'priya', ...PEOPLE.priya, level: 'edit' }, { id: 'malik', ...PEOPLE.malik, level: 'titles' }, { id: 'rosa', name: 'Rosa Lindqvist', mail: 'rosa@bellbird.example', in: 'RL', c: 4, level: 'busy' }];
+  if (state === 'nobody-yet') rows = [];
+  $('publevel').innerHTML = ['busy', 'titles', 'details'].map(k => `<option value="${k}">${LEVELS[k]}</option>`).join('');
+  $('pub').checked = state === 'public-link'; pub();
+  on = state === 'public-link' ? 'public' : state === 'only-busy' ? 'rosa' : state === 'nobody-yet' ? null : 'malik';
+  draw();
+}
+function draw() {
+  const see = $('see'); $('side').append(see);
+  $('list').innerHTML = rows.map(p => `<li data-id="${p.id}"><div class="row ${p.id === on ? 'is-on' : ''}">
+    <button class="row__who" type="button" aria-pressed="${p.id === on}" title="See what ${ui.escape(first(p))} can see">${p.firm ? `<span class="ui-avatar ui-avatar--square" aria-hidden="true">${ui.icon('building', 'sm')}</span>` : face(p)}
+      <span class="ui-two"><span>${ui.escape(p.name)}</span><small>${ui.escape(p.mail)}</small></span></button>
+    <span class="ui-select"><select aria-label="What ${ui.escape(p.name)} can do">${Object.entries(LEVELS).map(([k, v]) => `<option value="${k}" ${k === p.level ? 'selected' : ''} ${k === 'edit' && (outside(p) || p.firm) ? 'disabled' : ''}>${v}</option>`).join('')}<hr><option value="remove">Stop sharing</option></select></span></div></li>`).join('');
+  $('list').hidden = !rows.length; $('none').hidden = !!rows.length;
+  $('opts').innerHTML = Object.entries(PEOPLE).filter(([k]) => k !== 'imogen' && !rows.some(r => r.id === k)).map(([k, p]) => `<div class="ui-option" role="option" data-value="${k}" data-label="${p.name}">${face(p, 'ui-avatar--sm')}<span class="ui-two"><span>${p.name}</span><small>${p.mail}</small></span></div>`).join('');
+  $('combo').uiRefresh?.();
+  preview();
+}
+function preview() {
+  const p = on && find(on), see = $('see');
+  see.hidden = !p; if (!p) return;
+  const lv = p.level;
+  see.innerHTML = `<h2>What ${ui.escape(first(p))} ${p.id === 'firm' || p.id === 'public' ? 'see' + (p.id === 'public' ? 's' : '') : 'sees'}</h2><p class="ui-small ui-muted">Your Tuesday 5 January</p>
+    <ol class="day">${EVENTS.map(([a, b, t, place, note, priv]) => { const hide = lv === 'busy' || priv;
+      return `<li><time>${clock(a)}</time><div class="ev ${hide ? 'is-busy' : ''}"><b>${hide ? 'Busy' : t}${!hide && lv === 'edit' ? ui.icon('edit', 'sm') : ''}${priv && lv !== 'busy' ? ui.icon('lock', 'sm') : ''}</b>${hide ? '' : `<small>${place}</small>`}${!hide && (lv === 'details' || lv === 'edit') ? `<small>${note}</small>` : ''}</div></li>`; }).join('')}</ol>
+    ${lv !== 'busy' ? '<p class="ui-small ui-muted" style="margin:16px 0 0">Appointments you marked private always show as busy.</p>' : ''}`;
+  place();
+}
+const narrow = matchMedia('(max-width: 860px)');
+function place() {
+  const see = $('see'), li = narrow.matches && $('list').querySelector(`[data-id="${on}"]`);
+  if (narrow.matches && on === 'public') $('pubon').append(see); else if (li) li.append(see); else $('side').append(see);
+}
+narrow.addEventListener('change', place);
+function choose(id) { on = id; for (const li of $('list').children) { const y = li.dataset.id === id; li.firstElementChild.classList.toggle('is-on', y); li.querySelector('button').setAttribute('aria-pressed', y); } preview(); }
+$('list').addEventListener('click', e => { const b = e.target.closest('.row__who'); if (b) { const id = b.closest('li').dataset.id; choose(narrow.matches && id === on ? null : id); } });
+$('list').addEventListener('change', e => {
+  const id = e.target.closest('li').dataset.id, p = find(id), was = p.level, to = e.target.value;
+  if (to === 'remove') { const i = rows.indexOf(p); rows.splice(i, 1); if (on === id) on = rows[0]?.id || null; draw();
+    $('who').focus(); ui.toast(`${p.name} can no longer see your calendar`, { action: 'Undo', onAction() { rows.splice(i, 0, p); on = id; draw(); } }); return; }
+  p.level = to; choose(id);
+  ui.toast(`${p.name}: ${LEVELS[to].toLowerCase()}`, { action: 'Undo', onAction() { p.level = was; on = id; draw(); } });
+});
+$('add').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = ($('who').value || typed).trim(), low = text.toLowerCase(), like = Object.entries(PEOPLE).filter(([, p]) => low && p.name.toLowerCase().startsWith(low));
+  const known = Object.entries(PEOPLE).find(([, p]) => p.name.toLowerCase() === low || p.mail === low) || (like.length === 1 ? like[0] : undefined); // “dan” is enough for Dana
+  const bad = !text ? 'Type a name or an email address' : known || /^\S+@\S+\.\S+$/.test(text) ? rows.some(r => r.id === known?.[0] || r.mail === text) || known?.[0] === 'imogen' ? 'This person can already see your calendar' : '' : `Nobody here is called ${text}. Type an email address instead`;
+  $('msg').textContent = bad; $('who').toggleAttribute('aria-invalid', !!bad); if (bad) { $('who').value = text; $('who').setAttribute('aria-invalid', 'true'); $('who').focus(); return; }
+  const p = known ? { id: known[0], ...known[1], level: 'busy' } : { id: 'new' + ++n, name: text.split('@')[0], mail: text, in: text.slice(0, 2).toUpperCase(), c: 6, level: 'busy' };
+  rows.push(p); on = p.id; $('combo').uiSet(''); $('who').value = typed = ''; draw();
+  $('list').lastElementChild.querySelector('select').focus();
+  ui.toast(`Shared with ${p.name}: only busy or free. An email is on its way`, { action: 'Undo', onAction() { rows = rows.filter(r => r !== p); on = rows[0]?.id || null; draw(); } });
+});
+// the list empties the field when nobody fits; keep what was typed for the message
+let typed = '';
+$('who').addEventListener('input', () => { typed = $('who').value; $('msg').textContent = ''; $('who').removeAttribute('aria-invalid'); });
+function pub() { $('pubon').hidden = !$('pub').checked; $('url').value = link; }
+$('pub').addEventListener('change', () => { pub(); choose($('pub').checked ? 'public' : rows[0]?.id || null); if (!$('pub').checked) ui.toast('Public link is off. The old link shows nothing now', { action: 'Undo', onAction() { $('pub').checked = true; pub(); choose('public'); } }); });
+$('publevel').addEventListener('change', () => choose('public'));
+$('seepub').addEventListener('click', () => choose('public'));
+$('fresh').addEventListener('click', () => { const old = link; link = 'harrowstreet.example/cal/imogen-' + ['p4wd', 'x9mt', '3hvq'][n++ % 3]; pub(); ui.toast('New link made. The old one has stopped working', { action: 'Undo', onAction() { link = old; pub(); } }); });
+document.addEventListener('ui:state', () => start(ui.state));
+</script>
+</body>
+</html>

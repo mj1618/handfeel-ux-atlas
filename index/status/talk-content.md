@@ -5,11 +5,11 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Piece | Kind | Usefulness | Status | Where | Ways built | What it is for |
 |---|---|---|---|---|---|---|
 | Inbox page `email-inbox` | page | 79 | reviewed | `mail-inbox` `mail-inbox-on-home` | 10 of 13 | Read, answer and clear incoming messages in one place |
-| Transactional email `transactional-email` | page | 78 | reviewed | `transactional-emails` | 3 of 3 | Tell one person what happened and what to do next |
+| Transactional email `transactional-email` | page | 78 | reviewed | `transactional-emails` | 3 of 4 | Tell one person what happened and what to do next |
 | File upload `file-upload` | component | 74 | reviewed | `uploads` | 8 of 13 | Give files to a page and see that they arrived |
 | Chat message box `message-composer` | component | 74 | reviewed | `message-composers` | 2 of 4 | Write and send a short message, with extras close by |
 | Article page `article-page` | page | 72 | reviewed | `article-pages` | 4 of 4 | Read one text in comfort from title to end |
-| Password reset email `password-reset-email` | page | 71 | built | `transactional-emails` | 0 of 0 | Link to set a new password |
+| Password reset email `password-reset-email` | page | 71 | built | `transactional-emails` | 0 of 1 | Link to set a new password |
 | Rich text editor `rich-text-editor` | component | 71 | reviewed | `text-editors` | 3 of 9 | Write with bold, lists and links inside a form or page |
 | Chat thread `chat-thread` | screen | 70 | reviewed | `message-threads` `message-threads-on-phone` `message-threads-on-tablet` `message-threads-on-watch` | 3 of 3 | Follow and continue one running conversation |
 | Verification email `verification-email` | page | 70 | reviewed | `transactional-emails` | 2 of 2 | Prove an address belongs to somebody |
@@ -64,7 +64,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Delivery and read receipts `delivery-read-receipts` | element | 54 | built | `message-actions` | 3 of 3 | Show whether a message was sent, arrived and was read |
 | Document list `document-list` | component | 54 | built | `file-lists` | 2 of 3 | List of files or pages with type and date |
 | Group chat `group-chat` | screen | 54 | built | `message-threads` | 0 of 3 | Talk with several people, see who is in and what the group is for |
-| Comments on a passage `inline-comments` | component | 54 | reviewed | `comments` | 1 of 3 | Comment on marked words, with the talk beside them |
+| Comments on a passage `inline-comments` | component | 54 | reviewed | `comments` | 1 of 4 | Comment on marked words, with the talk beside them |
 | Promotion email `promotion-email` | page | 54 | built | `marketing-emails` | 0 of 0 | Offer with an end |
 | Publish and schedule `publish-panel` | component | 54 | built | `page-builders` | 1 of 3 | Put something live now or later, or take it down |
 | Related articles `related-articles` | section | 54 | built | `article-cards` | 5 of 7 | Offer the next thing to read |
@@ -179,7 +179,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Forward a message `forward-message` | flow | 44 | built | `message-kinds` | 1 of 4 | Send a message on to another person or room |
 | Learner home `learner-home` | page | 44 | reviewed | `education-screen` `course-home-pages` | 3 of 4 | My courses, what is due and where I stopped |
 | Live captions `live-captions` | component | 44 | built | `call-screens` | 2 of 3 | Read what is being said, as it is said |
-| Message requests `message-requests` | screen | 44 | reviewed | `message-threads` | 1 of 2 | Strangers wait until you accept, decline or block |
+| Message requests `message-requests` | screen | 44 | reviewed | `message-threads` | 1 of 3 | Strangers wait until you accept, decline or block |
 | Mini player bar `mini-player` | component | 44 | reviewed | `app-shells-on-phone` | 0 of 5 | Keep sound going while you browse |
 | Notes list and editor `notes-app` | screen | 44 | built | `notes-apps` | 7 of 7 | Keep short notes and find them |
 | Old or replaced page notice `outdated-content-notice` | component | 44 | built | `content-freshness` | 2 of 3 | Warn that a page is old or replaced |
@@ -209,13 +209,13 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Listen to this page `read-aloud` | component | 42 | built | `article-parts` | 2 of 3 | Hear a text while doing something else |
 | Formatted text on a page `rich-text-view` | component | 42 | built | `content-sections` `text-styles` | 0 of 0 | Show text people wrote, safely and readable |
 | Screen sharing picker `screen-share-picker` | component | 42 | built | `call-set-up` | 1 of 3 | Choose what others will see: screen, window or area |
-| Check before sending `send-check` | component | 42 | reviewed | `message-composers` | 1 of 3 | Catch a missing file, a wrong recipient or harsh words |
+| Check before sending `send-check` | component | 42 | reviewed | `message-composers` | 1 of 4 | Catch a missing file, a wrong recipient or harsh words |
 | Table inside a text `table-in-text` | component | 42 | built | `text-editors` | 1 of 3 | Add rows and columns within a document |
 | Image description prompt `alt-text-prompt` | component | 41 | built | `text-editors` | 1 of 4 | Ask for a text for people who cannot see it |
 | Channel directory `channel-browser` | screen | 41 | built | `conversation-tools` | 1 of 3 | Find and join rooms you are not in yet |
 | Continue watching `continue-watching` | component | 41 | built | `media-players` | 2 of 4 | Go on where you stopped |
 | Course builder `course-builder` | screen | 41 | built | `course-builders` | 5 of 5 | Put lessons together and open them over time |
-| Locked while someone edits `edit-lock` | component | 41 | built | `sync-presence` | 1 of 2 | Stop two people overwriting each other |
+| Locked while someone edits `edit-lock` | component | 41 | built | `sync-presence` | 1 of 4 | Stop two people overwriting each other |
 | Email composer inside a record `email-composer-inside-a-record` | component | 41 | built | `message-composers` | 0 of 0 | Write and send mail from the record |
 | Subject and preview line `email-preheader` | element | 41 | built | `campaigns` | 1 of 2 | The two lines that decide if a mail is opened |
 | Folder and file cards `folder-file-card` | component | 41 | built | `file-managers` | 1 of 3 | Recognise a folder or file at a glance |
@@ -225,7 +225,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Guide in several pages `multi-page-guide` | page | 41 | reviewed | `wayfinding` | 1 of 4 | A long subject in parts with a list of them |
 | Start a topic `new-topic-form` | flow | 41 | built | `post-composers` | 1 of 3 | Ask or open a subject without repeating an old one |
 | Most read list `popular-posts` | component | 41 | built | `article-cards` | 2 of 2 | Show what others read most |
-| Presentation editor `presentation-editor` | screen | 41 | built | `presentation-editors` | 4 of 4 | Make slides |
+| Presentation editor `presentation-editor` | screen | 41 | built | `presentation-editors` | 4 of 5 | Make slides |
 | Reading time `reading-time` | element | 41 | built | `article-parts` | 1 of 1 | How long a text takes |
 | Secure message box `secure-message-box` | screen | 41 | built | `mail-inbox` | 1 of 3 | Official letters and messages behind a sign-in |
 | Short video feed `short-video-feed` | screen | 41 | reviewed | `social-feeds` | 1 of 2 | One upright clip fills the screen; swipe for the next |
@@ -252,7 +252,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Bulk message sender `bulk-message-sender` | flow | 39 | built | `campaigns` | 0 of 0 | One message to many by text or app |
 | Groups directory and group page `community-groups` | page | 39 | built | `community-groups` | 3 of 3 | Find a group, join it and see its life |
 | Content types and fields `content-model-editor` | screen | 39 | built | `form-builders` | 1 of 1 | Decide which fields a kind of content has |
-| Downloads list `downloads-list` | component | 39 | mapped |  | 0 of 5 | Find, open or stop what was downloaded |
+| Downloads list `downloads-list` | component | 39 | built | `digital-downloads` | 4 of 6 | Find, open or stop what was downloaded |
 | Sent mail log `email-delivery-log` | screen | 39 | built | `subscriber-lists` | 2 of 3 | See if a mail left, arrived, bounced or was opened |
 | Email layout parts `email-layout` | component | 39 | mapped |  | 0 of 4 | Header, columns, buttons and footer that hold in any mailbox |
 | Following and For you switch `feed-switcher` | component | 39 | mapped |  | 0 of 3 | Choose between people you follow and suggested posts |
@@ -280,13 +280,13 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Word count and limits `word-count` | element | 38 | built | `text-fields` | 0 of 3 | Length of a text, and how much is left |
 | Blocked remote images notice `blocked-remote-images` | component | 37 | mapped |  | 0 of 2 | Outside pictures in a mail stay off until the reader allows them |
 | Recordings list `call-recordings-list` | page | 37 | built | `call-recordings` | 2 of 2 | Find past calls and meetings by words, people or day |
-| Creator content list with figures `creator-studio` | screen | 37 | mapped |  | 0 of 0 | All your posts or videos with views and state |
+| Creator content list with figures `creator-studio` | screen | 37 | built | `social-dashboards` | 1 of 1 | All your posts or videos with views and state |
 | Daily briefing `daily-briefing` | screen | 37 | mapped |  | 0 of 2 | A finished set of news you can get through |
 | Documentation version switch `docs-version-switch` | component | 37 | built | `content-freshness` | 1 of 2 | Read the text for the version you use |
 | Press to load outside content `embed-consent` | component | 37 | mapped |  | 0 of 2 | Ask before another company's content is loaded |
 | Tune what you are shown `feed-tuning` | component | 37 | mapped |  | 0 of 5 | Say less of this, or see why it was chosen |
 | Convert a file `file-converter` | flow | 37 | mapped |  | 0 of 3 | Turn a file into another format |
-| Hashtags `hashtags` | element | 37 | mapped |  | 0 of 3 | Join posts on a subject with one word and find them |
+| Hashtags `hashtags` | element | 37 | built | `social-dashboards` | 2 of 3 | Join posts on a subject with one word and find them |
 | Learning path `learning-path` | component | 37 | reviewed | `course-home-pages` | 1 of 3 | The way from start to goal, with what is open next |
 | Live blog `live-blog` | page | 37 | reviewed | `article-pages` | 1 of 3 | Follow an event minute by minute |
 | Meeting waiting room `meeting-waiting-room` | screen | 37 | mapped |  | 0 of 3 | Hold guests until the host lets them in |
@@ -322,10 +322,10 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Shared files card `shared-files-card` | component | 36 | mapped |  | 0 of 0 | Latest shared files and by whom |
 | Embedded social post `social-embed` | component | 36 | mapped |  | 0 of 3 | Show a post from another network in your page |
 | Social media wall `social-wall` | section | 36 | built | `social-feeds` | 0 of 6 | Posts from your networks on your own site |
-| Film and series home `streaming-home` | page | 36 | mapped |  | 0 of 6 | Find something to watch tonight |
+| Film and series home `streaming-home` | page | 36 | built | `streaming-homes` | 6 of 6 | Find something to watch tonight |
 | Suggest an edit to this page `suggest-page-edit` | component | 36 | mapped |  | 0 of 2 | Readers point out a mistake where they see it |
-| Read a page in another language `translated-page` | component | 36 | mapped |  | 0 of 6 | Translate a page or show two languages |
-| Translation panel `translation-panel` | component | 36 | mapped |  | 0 of 0 | Text in two languages, with which word went where |
+| Read a page in another language `translated-page` | component | 36 | built | `translations` | 5 of 6 | Translate a page or show two languages |
+| Translation panel `translation-panel` | component | 36 | built | `translations` | 1 of 1 | Text in two languages, with which word went where |
 | Webinar host console `webinar-console` | screen | 36 | mapped |  | 0 of 2 | Run a talk for many: speakers, questions, polls, chat |
 | Audience of a post `who-can-reply` | component | 36 | mapped |  | 0 of 2 | Choose who sees a post and who may answer |
 | Live question wall `audience-questions` | component | 35 | mapped |  | 0 of 3 | People send questions, others vote them up |
@@ -419,21 +419,21 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | List style menu `list-style-menu` | component | 30 | mapped |  | 0 of 2 | Choose the bullet or numbering style of a list in a document |
 | Movable paywall line in the editor `paywall-break` | component | 30 | mapped |  | 0 of 3 | The writer drags a line in the text: free above it, paid below it |
 | Pictures step by step `pictures-step-by-step` | component | 30 | mapped |  | 0 of 0 | How to do something, picture by picture |
-| Posting rules check `posting-rules-check` | component | 30 | mapped |  | 0 of 3 | Warns while someone writes that a post breaks the rules of the place, before it is sent |
+| Posting rules check `posting-rules-check` | component | 30 | mapped |  | 0 of 4 | Warns while someone writes that a post breaks the rules of the place, before it is sent |
 | Servings scaler `recipe-scaler` | component | 30 | mapped |  | 0 of 3 | Change the number of people, and all amounts follow |
 | Mentions of a brand `social-listening` | screen | 30 | mapped |  | 0 of 3 | Collect, sort and count what is said about a name |
 | Story composer `story-composer` | screen | 30 | mapped |  | 0 of 2 | Photo or film with words and stickers, for a day |
 | Text selection handles and loupe `text-selection-handles-and-loupe` | component | 30 | mapped |  | 0 of 0 | Enlarged view under your finger while placing the cursor |
 | Thesaurus `thesaurus` | component | 30 | mapped |  | 0 of 2 | Offer words of like meaning for the chosen word and swap it |
 | Print large across several sheets `tiled-print` | component | 30 | mapped |  | 0 of 2 | Splits a big drawing over small pages with marks to join them |
-| Custom vocabulary for speech to text `transcription-vocabulary` | component | 30 | mapped |  | 0 of 2 | Names and trade words the transcription should spell right |
+| Custom vocabulary for speech to text `transcription-vocabulary` | component | 30 | mapped |  | 0 of 3 | Names and trade words the transcription should spell right |
 | Voice channel `voice-channel` | component | 30 | mapped |  | 0 of 2 | A room you drop in and out of without calling anyone |
 | Voicemail list `voicemail` | page | 30 | mapped |  | 0 of 2 | Read or hear messages left on the phone |
 | Artist page `artist-page` | page | 29 | mapped |  | 0 of 2 | Work, dates and news of one artist |
 | Your data is ready email `data-export-email` | page | 29 | mapped |  | 0 of 0 | Hand over a data export safely |
 | Disappearing messages `disappearing-messages` | component | 29 | mapped |  | 0 of 3 | Messages that delete themselves after a time or one view |
 | Page cover and icon `document-cover-icon` | component | 29 | mapped |  | 0 of 0 | Give a page a face so it is found faster |
-| Drop zone for files to sort later `document-inbox` | component | 29 | mapped |  | 0 of 2 | Files land in a shared or private tray first and are named and filed in the right place later |
+| Drop zone for files to sort later `document-inbox` | component | 29 | mapped |  | 0 of 3 | Files land in a shared or private tray first and are named and filed in the right place later |
 | Easy read or signed version `easy-read-version` | page | 29 | reviewed | `reading-level-slider` | 0 of 4 | The same content in plain words, large print or signs |
 | Embedded report `embedded-report` | section | 29 | mapped |  | 0 of 3 | Ready-made charts of one product shown inside another |
 | Fill the gap `gap-fill` | component | 29 | mapped |  | 0 of 3 | Complete a sentence |
@@ -507,7 +507,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Digital magazine or newspaper `digital-magazine` | screen | 26 | mapped |  | 0 of 2 | An issue with pages, as printed |
 | Make a card deck `flashcard-maker` | flow | 26 | mapped |  | 0 of 3 | Turn notes into cards |
 | Lesson planner `lesson-planner` | screen | 26 | mapped |  | 0 of 2 | Plan a lesson with goals, steps and material |
-| Friends on a map `live-location-friends` | screen | 26 | mapped |  | 0 of 3 | See where people who agreed are now |
+| Friends on a map `live-location-friends` | screen | 26 | mapped |  | 0 of 4 | See where people who agreed are now |
 | Notes with live values `living-document` | component | 26 | mapped |  | 0 of 2 | Sums, places and times inside a text stay up to date |
 | Floating reactions `meeting-reactions` | component | 26 | mapped |  | 0 of 0 | React in a call without interrupting |
 | Memories `memories` | component | 26 | mapped |  | 0 of 2 | Bring back what happened on this day years ago |
@@ -637,7 +637,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Text encoding picker `text-encoding-picker` | component | 20 | mapped |  | 0 of 2 | Choose the character set when text shows wrong signs |
 | Translation word count and cost `translation-cost-report` | screen | 20 | mapped |  | 0 of 2 | Counts new, similar and repeated words of a job and what they cost |
 | Two-pane file transfer `two-pane-file-transfer` | screen | 20 | mapped |  | 0 of 0 | Local and far files side by side |
-| Calls from unknown numbers `unknown-caller-settings` | component | 20 | mapped |  | 0 of 2 | Decide what happens when a number is not in the contacts: ring, stay silent or be asked first |
+| Calls from unknown numbers `unknown-caller-settings` | component | 20 | mapped |  | 0 of 3 | Decide what happens when a number is not in the contacts: ring, stay silent or be asked first |
 | Virtual office map `virtual-office` | screen | 20 | reviewed | `proximity-audio-floor` | 0 of 0 | Walk up to somebody to start talking |
 | Certificate and key manager `certificate-manager` | screen | 19 | mapped |  | 0 of 0 | Own and other people's keys for signed and secret mail, with trust and expiry |
 | Tracing letters `handwriting-practice` | component | 19 | mapped |  | 0 of 1 | Learn to write a sign, stroke by stroke |
@@ -663,7 +663,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Technical details of a media file `media-information` | component | 18 | mapped |  | 0 of 3 | Shows codec, size, frame rate, sound tracks and live dropped frames |
 | Bring posts and followers over `move-from-other-network` | flow | 18 | mapped |  | 0 of 2 | Change network without starting from nothing |
 | Name pronunciation `name-pronunciation-recording` | component | 18 | mapped |  | 0 of 3 | Hear or record how a person says their own name |
-| People nearby `people-nearby` | screen | 18 | mapped |  | 0 of 2 | See who is around and open to contact |
+| People nearby `people-nearby` | screen | 18 | mapped |  | 0 of 3 | See who is around and open to contact |
 | Nudge a person `poke` | element | 18 | mapped |  | 0 of 0 | Get attention without words |
 | Private note on a friend `private-note-on-a-friend` | element | 18 | mapped |  | 0 of 1 | Write down who somebody in my friend list is; the friend never sees it |
 | Random item button `random-article` | element | 18 | mapped |  | 0 of 0 | Open something by chance |
@@ -671,6 +671,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Starter pack of people `starter-pack-of-people` | page | 18 | mapped |  | 0 of 2 | A shared list of people and feeds a newcomer can follow in one press |
 | Verse and poem text `verse-and-poem-text` | component | 18 | mapped |  | 0 of 0 | Keeps line breaks as written |
 | Working-out pad `working-out-pad` | component | 18 | mapped |  | 0 of 2 | Show how you got the answer |
+| AI likeness alert `ai-likeness-alert` | flow | 17 | mapped |  | 0 of 0 | Prove who you are once, then review AI-made videos that may show your face and report them |
 | Chord sheet `chord-sheet` | screen | 17 | mapped |  | 0 of 2 | Words and chords that move and change key |
 | Behaviour points `class-points` | component | 17 | mapped |  | 0 of 0 | Give points to a child or team |
 | Turn a chat into a channel, or change who sees it `convert-channel` | component | 17 | mapped |  | 0 of 2 | Changes group chat to channel or private to public, and says who will see old messages |
@@ -697,6 +698,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Temporary event mode `temporary-stricter-rules` | component | 16 | mapped |  | 0 of 4 | Tightens who may post or comment for some hours, then goes back by itself |
 | Hidden character cleaner `text-cleaner` | screen | 16 | mapped |  | 0 of 2 | Finds and removes unseen characters and odd spaces in pasted text, and says what went |
 | Ruler for text `text-ruler` | component | 16 | mapped |  | 0 of 0 | Set margins and tabs by dragging |
+| Watch without being announced `watch-unannounced` | element | 16 | mapped |  | 0 of 1 | Join a live room without your name in the chat, and hide from friends that you are watching |
 | Pick something together `what-to-watch-together` | flow | 16 | mapped |  | 0 of 2 | Two people choose one film |
 | Word of the day `word-of-the-day` | component | 16 | mapped |  | 0 of 0 | One new word each day with use and sound |
 | Assess your own work `work-self-assessment` | component | 16 | mapped |  | 0 of 2 | A learner marks the own answer by the same criteria as others, beside a model answer |
@@ -757,6 +759,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Song credits `music-credits` | component | 13 | mapped |  | 0 of 0 | Who wrote, played and produced a song |
 | Old newspaper page viewer `old-newspaper-page` | screen | 13 | mapped |  | 0 of 2 | A scanned page with hits marked, articles as zones, and a piece to cut out |
 | Learning outcome coverage `outcome-coverage-matrix` | component | 13 | mapped |  | 0 of 2 | Outcomes by course: where each is started, practised and tested, and the gaps |
+| Pick up old chats again `pick-up-old-chats` | section | 13 | mapped |  | 0 of 0 | Brings back good past talks and missed people, with a line on who they are, to write to again |
 | Plot a graph as the answer `plot-the-answer` | component | 13 | mapped |  | 0 of 4 | Place points, lines or bars on an empty grid; the answer is checked by its values |
 | Pseudo-translation `pseudo-translation` | component | 13 | mapped |  | 0 of 3 | Fills a language with longer, accented text to find places that will break |
 | Save for an older version `save-for-older-version` | component | 13 | mapped |  | 0 of 2 | Save a file so that an older program can open it, after seeing what will be lost |
@@ -876,6 +879,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Text box with rewind `text-rewind` (for show) | component | 7 | mapped |  | 0 of 0 | Drag back through what you have typed |
 | Vocal range test `vocal-range-test` | flow | 7 | mapped |  | 0 of 2 | Finds lowest and highest note you can sing and names the voice and fitting songs |
 | Donate your voice `voice-sentence-donation` | flow | 7 | mapped |  | 0 of 0 | Read short sentences aloud, or listen and say if others read them right |
+| Borrow moderators for a rush `borrow-moderators` | flow | 6 | mapped |  | 0 of 0 | A community asks for experienced outside helpers for a short time when posts and reports flood in |
 | Choose who labels content for you `choose-labelling-services` | screen | 6 | mapped |  | 0 of 0 | Subscribe to outside moderators and set hide, warn or show per label |
 | Family phone agreement `family-media-agreement` | flow | 6 | mapped |  | 0 of 0 | Child and parent choose rules together and both sign |
 | Live battle of two hosts `live-host-battle` | component | 6 | mapped |  | 0 of 0 | Two streams side by side with a bar of gifts and a clock |

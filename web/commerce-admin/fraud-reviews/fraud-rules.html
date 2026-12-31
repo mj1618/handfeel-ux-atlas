@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules that block or hold orders</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+.rules { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.rule { border-top: 1px solid var(--line); padding: var(--sp-4) 0; display: grid; grid-template-columns: 44px minmax(0, 1fr) 210px auto; gap: var(--sp-2) var(--sp-4); align-items: center; }
+.rule .s { font-size: var(--fs-16); line-height: var(--lh-16); } .rule.off .s, .rule.off .s b { color: var(--text-muted); }
+.ui-stats[hidden], .ui-spread[hidden] { display: none; } .rules:has(.ui-empty), .rules:has(.ui-empty) li { border: 0; }
+.edit { grid-column: 1 / -1; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-5); }
+.sent { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-2); align-items: center; } .sent .ui-select { width: auto; } .sent .val { width: 110px; }
+.res { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-8); padding-top: var(--sp-4); border-top: 1px solid var(--line); } .res b { font-size: 32px; line-height: 40px; display: block; font-variant-numeric: tabular-nums; } .res .full { grid-column: 1 / -1; }
+@media (max-width: 760px) { .rule { grid-template-columns: 44px minmax(0, 1fr) auto; } .rule .o { grid-column: 2; grid-row: 2; } .rule .m { grid-column: 3; grid-row: 1; } .ui-stats[hidden], .ui-spread[hidden] { display: none; } .rules:has(.ui-empty), .rules:has(.ui-empty) li { border: 0; }
+.edit { padding: var(--sp-4); } .sent .ui-select { flex: 1 1 100%; } .sent .val { flex: 1; } .res { gap: var(--sp-4); } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:1000px;margin-inline:auto">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1" style="outline:none">Fraud rules</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>New rule</button></div></header>
+  <dl class="ui-stats" id="stats"></dl>
+  <section class="ui-stack"><div class="ui-spread" id="hd"><h2 class="ui-heading" style="margin:0">Checked from top to bottom</h2><span class="ui-small ui-muted">The first rule that fits decides</span></div><ol class="rules" id="rules"></ol></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="mm" popover><button class="ui-menu__item" data-m="up"><i data-ui-icon="arrow-up"></i><span>Check earlier</span></button><button class="ui-menu__item" data-m="down"><i data-ui-icon="arrow-down"></i><span>Check later</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-m="del"><i data-ui-icon="trash"></i><span>Delete rule</span></button></div>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, m = ui.money;
+let seed = 7; const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647, pick = a => a[Math.floor(rnd() * a.length)];
+const F = 'Hannah Amir Chloe Nikhil Laurent Mei-Lin Oscar Farah Ruben Ingrid Samuel Leila'.split(' '), G = 'Weiss Okonkwo Tennant Sorensen Dupree Whitlock Marchetti Lindqvist Pratt Adeyemi'.split(' ');
+const past = Array.from({ length: 1240 }, (_, i) => { const f = i % 27 === 5; return { no: 5070 + i, n: pick(F) + ' ' + pick(G), f, cards: f ? pick([1, 2, 4, 4, 5, 6, 7]) : pick([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3]) + (rnd() < .012 ? 3 : 0), amount: Math.round((f ? 300 + rnd() * 1900 : 30 + rnd() * rnd() * 1300) * 100) / 100, abroad: rnd() < (f ? .5 : .03) ? 1 : 0, earlier: f ? 0 : pick([0, 0, 0, 1, 2, 4, 7]) + 0, listed: f && rnd() < .2 ? 1 : 0, wrong: f ? pick([0, 1, 2, 3]) : rnd() < .04 ? 1 : 0 }; });
+const AT = { cards: ['the number of cards tried', 'cards tried', 4], amount: ['the total', 'total', 1000], wrong: ['wrong security codes', 'wrong security codes', 2], abroad: ['the card is from another country', '', 1], listed: ['card or email is on your block list', '', 1], earlier: ['earlier orders', 'earlier orders', 3] };
+const ACT = { block: 'Block', hold: 'Hold for me', let: 'Let through' };
+let rules = [{ act: 'block', at: 'listed', v: 1 }, { act: 'block', at: 'cards', v: 4 }, { act: 'let', at: 'earlier', v: 3 }, { act: 'hold', at: 'amount', v: 1000 }, { act: 'hold', at: 'abroad', v: 1 }].map((r, i) => ({ ...r, id: i + 1, on: true }));
+if (S === 'no-rules') rules = [];
+const flag = a => a === 'abroad' || a === 'listed', fits = (r, o) => o[r.at] >= r.v;
+const words = r => { const v = r.v; return `<b>${ACT[r.act]}</b> when ${r.at === 'cards' ? `${v} or more cards were tried` : r.at === 'amount' ? `the total is ${m(v).replace('.00', '')} or more` : r.at === 'wrong' ? `the security code was wrong ${v} ${v === 1 ? 'time' : 'times'} or more` : r.at === 'earlier' ? `the customer has ${v} or more earlier orders` : AT[r.at][0]}`; };
+function run(rs) { const by = new Map(rs.map(r => [r.id, { f: [], ok: [] }])); past.forEach(o => { const r = rs.find(x => x.on && fits(x, o)); if (r) by.get(r.id)[o.f ? 'f' : 'ok'].push(o); }); return by; }
+let edit = null, draft = null, menuFor = null; const FR = past.filter(o => o.f).length, or = n => `${n} ${n === 1 ? 'order' : 'orders'}`;
+function out(r, x) { const n = x.f.length + x.ok.length; if (!r.on) return 'Switched off'; if (!n) return 'Fitted no order'; return r.act === 'let' ? `${or(n)}, ${x.f.length ? x.f.length + ' were fraud' : 'none was fraud'}` : `${or(n)}: ${x.f.length} fraud, ${x.ok.length} real`; }
+function draw() {
+  const by = run(rules), sum = (a, k) => rules.filter(r => r.act === a && r.on).reduce((s, r) => s + by.get(r.id)[k].length, 0), held = sum('hold', 'f') + sum('hold', 'ok');
+  $('stats').innerHTML = `<div class="ui-stat"><dt>Frauds blocked or held</dt><dd>${sum('block', 'f') + sum('hold', 'f')} <span class="ui-delta">of ${FR} in 90 days</span></dd></div><div class="ui-stat"><dt>Real customers blocked</dt><dd>${sum('block', 'ok')} <span class="ui-delta">by mistake</span></dd></div><div class="ui-stat"><dt>Held for you</dt><dd>${held} <span class="ui-delta">about ${Math.round(held / 13)} a week</span></dd></div>`;
+  $('stats').hidden = $('hd').hidden = !rules.length;
+  $('rules').innerHTML = rules.length ? rules.map((r, i) => edit === r.id ? `<li class="rule"><form class="edit" id="ef"></form></li>` : `<li class="rule ${r.on ? '' : 'off'}"><input class="ui-switch" type="checkbox" role="switch" ${r.on ? 'checked' : ''} data-sw="${r.id}" aria-label="Rule ${i + 1} on"><p class="s">${words(r)}</p><p class="o ui-small ui-muted ui-num" style="white-space:normal">${out(r, by.get(r.id))}</p><span class="ui-row m"><button class="ui-btn ui-btn--sm" data-ed="${r.id}" aria-label="Edit rule ${i + 1}">Edit</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui-menu="mm" data-ui-align="end" data-mm="${r.id}" aria-label="More for rule ${i + 1}">${ui.icon('more')}</button></span></li>`).join('') : `<li><div class="ui-empty">${ui.art('box')}<h3>No rules yet</h3><p>Start with the one that stops most fraud: several cards tried for one order.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="first">Add this rule</button></div></div></li>`;
+  if (edit) form();
+}
+function form() {
+  const isNew = !rules.find(r => r.id === edit).saved && rules.find(r => r.id === edit).fresh;
+  $('ef').innerHTML = `<div class="sent"><span class="ui-select"><select id="ea" aria-label="What happens">${Object.entries(ACT).map(([k, t]) => `<option value="${k}" ${k === draft.act ? 'selected' : ''}>${t}</option>`).join('')}</select></span><span>when</span><span class="ui-select"><select id="et" aria-label="What is checked">${Object.entries(AT).map(([k, t]) => `<option value="${k}" ${k === draft.at ? 'selected' : ''}>${t[0]}</option>`).join('')}</select></span><span class="ui-row" id="ew"><span>is at least</span><input class="ui-input ui-input--num val" id="ev" inputmode="numeric" value="${draft.v}" aria-label="At least"></span></div>
+   <div id="er" aria-live="polite"></div><div class="ui-row"><button class="ui-btn ui-btn--primary">Save rule</button><button class="ui-btn" type="button" id="ex">Cancel</button></div>`;
+  const redo = () => { $('ew').hidden = flag(draft.at); result(isNew); };
+  $('ea').onchange = e => { draft.act = e.target.value; redo(); }; $('et').onchange = e => { draft.at = e.target.value; draft.v = AT[draft.at][2]; $('ev').value = draft.v; redo(); };
+  $('ev').oninput = e => { const n = parseFloat(e.target.value.replace(/[$, ]/g, '')); draft.v = n > 0 ? n : NaN; redo(); };
+  $('ex').onclick = () => { const id = edit; if (isNew) rules = rules.filter(r => r.id !== id); edit = null; draw(); (document.querySelector(`[data-ed="${id}"]`) || $('add')).focus(); };
+  $('ef').onsubmit = e => { e.preventDefault(); if (!draft.v) { $('ev').setAttribute('aria-invalid', 'true'); return $('ev').focus(); } const id = edit, was = rules.map(r => ({ ...r })); rules = rules.map(r => r.id === id ? { ...draft, fresh: false } : r); edit = null; draw(); document.querySelector(`[data-ed="${id}"]`).focus(); ui.settle($('rules')); ui.toast('Rule saved. It works for orders from now on', { action: 'Undo', onAction() { rules = was.filter(r => !(isNew && r.id === id)); draw(); } }); };
+  redo();
+}
+function result(isNew) {
+  if (!draft.v) { $('er').innerHTML = '<p class="ui-muted">Type a number to see what the rule would have done.</p>'; return; } $('ev').removeAttribute('aria-invalid');
+  const x = run(rules.map(r => r.id === edit ? { ...draft, on: true } : r)).get(edit), b = run(rules).get(edit), ok = x.ok, amt = ok.reduce((s, o) => s + o.amount, 0), let_ = draft.act === 'let', verb = let_ ? 'let through' : draft.act === 'hold' ? 'held' : 'blocked', was = n => isNew ? '' : `<br><span class="ui-small ui-muted">${n} with the saved rule</span>`;
+  const broad = draft.act === 'block' && ok.length > x.f.length, many = draft.act === 'hold' && ok.length + x.f.length > 130;
+  $('er').innerHTML = `<div class="res"><p class="full ui-muted">With the orders of the last 90 days:</p><p><b>${x.f.length}</b>${x.f.length === 1 ? 'fraud' : 'frauds'} ${verb}${was(b.f.length)}</p><p><b>${ok.length}</b>real ${ok.length === 1 ? 'customer' : 'customers'} ${verb}${was(b.ok.length)}</p>
+   ${broad || many ? `<div class="full ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${broad ? 'This blocks more real customers than frauds' : `That is ${Math.round((ok.length + x.f.length) / 13)} orders a week to check by hand`}</p><p>${broad ? `You would have lost ${m(amt)}. Raise the number, or hold these orders and look at them yourself.` : 'Raise the number, so that you only see the ones that need you.'}</p></div></div>` : ''}
+   ${ok.length && !let_ ? `<p class="full ui-small ui-muted">Real ones: ${ok.slice(0, 3).map(o => `${o.n} ${m(o.amount)}`).join(', ')}${ok.length > 3 ? ` and ${ok.length - 3} more` : ''}</p>` : ''}</div>`;
+}
+const start = id => { edit = id; draft = { ...rules.find(r => r.id === id) }; draw(); $('ea').focus(); };
+function add(r) { const id = Math.max(0, ...rules.map(x => x.id)) + 1; if (edit) rules = rules.filter(x => !(x.id === edit && x.fresh)); rules.push({ id, on: true, fresh: true, ...r }); start(id); $('ef').scrollIntoView({ block: 'nearest' }); }
+document.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  if (d.ed) { if (edit) rules = rules.filter(x => !(x.id === edit && x.fresh)); start(+d.ed); } if (t.id === 'add') add({ act: 'hold', at: 'wrong', v: 2 }); if (t.id === 'first') add({ act: 'block', at: 'cards', v: 4 });
+  if (d.mm) { menuFor = +d.mm; const i = rules.findIndex(r => r.id === menuFor); document.querySelector('[data-m=up]').disabled = !i; document.querySelector('[data-m=down]').disabled = i === rules.length - 1; }
+  if (d.m) { ui.hide($('mm')); const i = rules.findIndex(r => r.id === menuFor), was = rules.slice(), r = rules[i]; rules.splice(i, 1); if (d.m !== 'del') rules.splice(i + (d.m === 'up' ? -1 : 1), 0, r); draw(); (document.querySelector(`[data-mm="${menuFor}"]`) || $('h')).focus(); ui.toast(d.m === 'del' ? 'Rule deleted' : `Rule is now number ${rules.indexOf(r) + 1}`, { action: 'Undo', onAction() { rules = was; draw(); } }); } });
+document.addEventListener('change', e => { const id = e.target.dataset.sw; if (id) { rules.find(r => r.id === +id).on = e.target.checked; draw(); document.querySelector(`[data-sw="${id}"]`).focus(); } });
+draw();
+if (S === 'editing' || S === 'too-broad') { start(2); if (S === 'too-broad') { draft.v = 2; $('ev').value = 2; $('ev').dispatchEvent(new Event('input')); } }
+</script>
+</body>
+</html>

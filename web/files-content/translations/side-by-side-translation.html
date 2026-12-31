@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side by side translation</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.all { --n: 2; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-template-rows: auto repeat(7, auto); max-width: calc(var(--n) * 520px); margin: 0 auto; padding: 0 32px 48px; }
+.pane { display: grid; grid-row: span 8; grid-template-rows: subgrid; padding: 0 32px; }
+.pane + .pane { border-inline-start: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 2; background: var(--surface); display: flex; align-items: center; gap: 8px; padding: 16px 0; }
+.top .ui-select { width: 150px; } .top .ui-badge { margin-inline-end: auto; }
+.pane h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin: 12px 0 20px; }
+.pane h2 { font-size: var(--fs-16); line-height: var(--lh-16); margin: 24px 0 8px; align-self: end; }
+.pane p { font-size: var(--fs-16); line-height: 1.7; margin: 0; }
+.s { border-radius: 3px; cursor: pointer; }
+.s.is-on { background: color-mix(in oklab, var(--accent) 22%, var(--surface)); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, var(--surface)); }
+.s:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 760px) {
+  body { overflow: hidden; }
+  .all { display: flex; flex-direction: column; height: 100dvh; padding: 0; max-width: none; }
+  .pane { display: block; flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 0 16px 24px; overscroll-behavior: contain; position: relative; }
+  .pane + .pane { border: 0; border-top: 2px solid var(--line-press); } .top { padding: 8px 0; }
+  .js-add, .js-off { display: none; } .pane:nth-child(n+3) { display: none; }
+  .pane h1 { font-size: var(--fs-20); line-height: var(--lh-20); margin: 4px 0 12px; } .pane h2 { margin-top: 16px; }
+}
+</style>
+</head>
+<body>
+<main class="all" id="all" aria-label="One page in several languages"></main>
+<script>
+// [words|number]: the same number marks the same meaning in every language
+const TEXT = [
+  { es: '[Entregas y devoluciones|1]', en: '[Deliveries and returns|1]', de: '[Lieferung und Rückgabe|1]', ar: 'التوصيل والإرجاع', h: 1 },
+  { es: '[Plazos de entrega|1]', en: '[Delivery times|1]', de: '[Lieferzeiten|1]', ar: 'مواعيد التوصيل', h: 2 },
+  { es: '[Entregamos|1] [en un plazo de|2] [cinco|3] [días|4] [laborables|5].', en: '[We deliver|1] [within|2] [five|3] [working|5] [days|4].', de: '[Wir liefern|1] [innerhalb von|2] [fünf|3] [Werktagen|4,5].', ar: 'نوصل الطلبات خلال خمسة أيام عمل.' },
+  { es: '[Las mesas|1] [grandes|2] [pueden|3] [tardar|4] [dos|5] [semanas|6].', en: '[Large|2] [tables|1] [can|3] [take|4] [two|5] [weeks|6].', de: '[Große|2] [Tische|1] [können|3] [zwei|5] [Wochen|6] [brauchen|4].', ar: 'قد تستغرق الطاولات الكبيرة أسبوعين.' },
+  { es: '[Al recibir el pedido|1]', en: '[When your order arrives|1]', de: '[Wenn die Bestellung ankommt|1]', ar: 'عند استلام الطلب', h: 2 },
+  { es: '[Revise|1] [el paquete|2] [antes de|3] [firmar|4] [el albarán|5].', en: '[Check|1] [the parcel|2] [before|3] [you sign|4] [the delivery note|5].', de: '[Prüfen Sie|1] [das Paket|2], [bevor|3] [Sie|4] [den Lieferschein|5] [unterschreiben|4].', ar: 'افحص الطرد قبل التوقيع على إيصال التسليم.' },
+  { es: '[Si|1] [algo|2] [está dañado|3], [haga|4] [una foto|5] [y|6] [escríbanos|7] [el mismo día|8].', en: '[If|1] [something|2] [is damaged|3], [take|4] [a photo|5] [and|6] [write to us|7] [the same day|8].', de: '[Wenn|1] [etwas|2] [beschädigt ist|3], [machen Sie|4] [ein Foto|5] [und|6] [schreiben Sie uns|7] [noch am selben Tag|8].', ar: 'إذا كان هناك أي تلف، فالتقط صورة واكتب إلينا في اليوم نفسه.' },
+  { es: '[Devoluciones|1]', en: '[Returns|1]', de: '[Rückgabe|1]', ar: 'الإرجاع', h: 2 },
+  { es: '[Puede|1] [devolver|2] [los muebles|3] [sin montar|4] [durante|5] [30|6] [días|7].', en: '[You can|1] [return|2] [unassembled|4] [furniture|3] [for|5] [30|6] [days|7].', de: '[Nicht aufgebaute|4] [Möbel|3] [können Sie|1] [30|6] [Tage|7] [lang|5] [zurückgeben|2].', ar: 'يمكنك إرجاع الأثاث غير المجمَّع خلال 30 يومًا.' },
+  { es: '[La recogida|1] [cuesta|2] [45 €|3] [y|4] [se descuenta|5] [del reembolso|6].', en: '[Collection|1] [costs|2] [€45|3] [and|4] [is deducted|5] [from the refund|6].', de: '[Die Abholung|1] [kostet|2] [45 €|3] [und|4] [wird|5] [von der Erstattung|6] [abgezogen|5].', ar: 'تبلغ تكلفة استلام الأثاث من عندك 45 يورو، وتُخصم من المبلغ المسترد.' },
+];
+const LANG = { es: 'Spanish', en: 'English', de: 'German', ar: 'Arabic' }, OWN = { es: 'Español', en: 'English', de: 'Deutsch', ar: 'العربية' };
+const parts = s => [...s.matchAll(/\[([^|\]]+)\|([\d,]+)\]|([^[]+)/g)].map(m => m[3] ? { t: m[3] } : { t: m[1], ids: m[2].split(',') });
+const plain = s => parts(s).map(p => p.t).join('');
+const $ = id => document.getElementById(id);
+// blocks: a heading, or a paragraph of sentences
+const BLOCKS = TEXT.reduce((b, s, i) => { if (s.h) b.push({ h: s.h, s: [i] }); else if (b.at(-1).h) b.push({ s: [i] }); else b.at(-1).s.push(i); return b; }, []);
+let cols, on = null, lock = 0;
+function draw() {
+  $('all').style.setProperty('--n', cols.length);
+  $('all').innerHTML = cols.map((l, c) => `<section class="pane" lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}" aria-label="${LANG[l]}" data-c="${c}" tabindex="-1">
+    <div class="top" dir="ltr" lang="en"><span class="ui-select"><select aria-label="Language of column ${c + 1}">${Object.entries(LANG).map(([k, v]) => `<option value="${k}" ${k === l ? 'selected' : ''} ${cols.includes(k) && k !== l ? 'disabled' : ''}>${v}</option>`).join('')}</select></span>${l === 'es' ? '<span class="ui-badge">Original</span>' : '<span style="margin-inline-end:auto"></span>'}
+      ${c === cols.length - 1 && c < 2 ? `<button class="ui-btn ui-btn--ghost js-add" id="add"><i data-ui-icon="plus"></i>Add a language</button>` : ''}${c === 2 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon js-off" id="off" aria-label="Take ${LANG[l]} away"><i data-ui-icon="x"></i></button>` : ''}</div>
+    ${BLOCKS.map((b, n) => { const tag = b.h ? 'h' + b.h : 'p'; return `<${tag} data-b="${n}">${b.s.map(i => `<span class="s" data-i="${i}" ${c ? '' : 'tabindex="0"'}>${plain(TEXT[i][l])}</span>`).join(' ')}</${tag}>`; }).join('')}</section>`).join('');
+  mark(on);
+}
+function mark(i, from) {
+  on = i; for (const s of $('all').querySelectorAll('.s')) { const y = s.dataset.i === i; s.classList.toggle('is-on', y);
+    if (y && from && narrow.matches && !from.contains(s)) { const p = s.closest('.pane'), r = s.getBoundingClientRect(), q = p.getBoundingClientRect(); if (r.top < q.top + 60 || r.bottom > q.bottom - 8) { lock = Date.now() + 500; p.scrollBy({ top: r.top - q.top - 80, behavior: 'smooth' }); } } }
+}
+const narrow = matchMedia('(max-width: 760px)');
+$('all').addEventListener('pointerover', e => { const s = e.target.closest('.s'); if (e.pointerType === 'mouse') mark(s ? s.dataset.i : null); });
+$('all').addEventListener('click', e => {
+  const s = e.target.closest('.s'); if (s) return mark(s.dataset.i, s.closest('.pane'));
+  const b = e.target.closest('button'); if (b?.id === 'add') { cols.push(Object.keys(LANG).filter(l => l !== 'ar').concat('ar').find(l => !cols.includes(l))); draw(); $('all').querySelectorAll('select')[2].focus(); } if (b?.id === 'off') { cols.pop(); draw(); $('add').focus(); } });
+$('all').addEventListener('focusin', e => { const s = e.target.closest('.s'); if (s && s.matches(':focus-visible')) mark(s.dataset.i, s.closest('.pane')); });
+$('all').addEventListener('change', e => { const c = +e.target.closest('.pane').dataset.c; cols[c] = e.target.value; draw(); $('all').querySelectorAll('select')[c].focus(); });
+// phone: the two halves scroll together, paragraph by paragraph
+$('all').addEventListener('scroll', e => { const p = e.target; if (!narrow.matches || !p.matches?.('.pane') || Date.now() < lock || p.dataset.c === driven) return;
+  const o = [...$('all').children].slice(0, 2).find(x => x !== p), top = p.getBoundingClientRect().top + 56, b = [...p.querySelectorAll('[data-b]')].find(x => x.getBoundingClientRect().bottom > top); if (!b) return;
+  const r = b.getBoundingClientRect(), part = (top - r.top) / r.height, x = o.querySelector(`[data-b="${b.dataset.b}"]`).getBoundingClientRect();
+  driven = o.dataset.c; clearTimeout(free); free = setTimeout(() => driven = null, 120); o.scrollTop += x.top + part * x.height - (o.getBoundingClientRect().top + 56); }, true);
+let driven = null, free;
+document.addEventListener('ui:state', () => { cols = ui.state === 'three-languages' ? ['es', 'en', 'de'] : ui.state === 'right-to-left' ? ['es', 'ar'] : ['es', 'en']; on = '5'; draw(); });
+</script>
+</body>
+</html>

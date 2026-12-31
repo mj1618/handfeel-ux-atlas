@@ -1,6 +1,6 @@
 # State
 
-As of 2026-12-31. **Nothing is half finished.** 476 web types with 3,363 options and 325 device components are built. Five waves were built that day: 34 types with 54 options from pieces rated 40 to 49, 36 types from pieces rated 36 to 39, and 64 options that are new ways of common pieces, found in rounds 6 and 7 of the map, and 24 device components for watch, TV, car, kiosk, terminal and phone. None of it is reviewed.
+As of 2026-12-31. **Nothing is half finished.** 494 web types with 3,478 options and 325 device components are built. Six waves were built that day: 34 types with 54 options from pieces rated 40 to 49, 54 types from pieces rated 36 to 39, and 64 options that are new ways of common pieces, found in rounds 6 and 7 of the map, and 24 device components for watch, TV, car, kiosk, terminal and phone. None of it is reviewed. Before anybody relies on them, an expert has to check the medical wording (`vaccinations-allergies`, `patient-lists`, `clinic-websites`, `health-topic-pages`) and the safety steps in `trades-websites`, gas above all.
 
 **Where the work stands**
 - **Mapping** is done as far as it pays (`map/README.md`). **Building** covers every piece rated 50 or more, bar three on purpose, and nearly all pieces rated 40 to 49. **Reviewing** has to be done again: see the next point.
@@ -65,6 +65,8 @@ Met in the waves of 2026-12-31, each reported by a builder and not fixed:
 - **A resize event** can come before the first `ui:state` on a phone: guard the redraw.
 - **Page heads on a phone:** with a badge or two buttons the title does not move to its own line and gets covered: `.ui-pagehead__title { flex-basis: 100% }`.
 - **Negative figures** in `ui-figs` break after the minus sign on a phone.
+- **Combobox** also empties the field when the typed text fits nothing. For free text with suggestions use a plain input with `ui.listbox`.
+- **`<output for>` beside a `ui-range`** is overwritten with the bare number: use a span.
 - **Missing:** tokens for a surface that stays dark, or always light (codes, slides), in every theme; `[hidden]` that wins over a local `display`.
 
 ## Faults in the test tools

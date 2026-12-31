@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk score with signals</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+.risk { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-6); }
+.topr { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-6); align-items: center; }
+.sc b { font-size: 56px; line-height: 1; font-variant-numeric: tabular-nums; display: block; } .sc { min-width: 104px; }
+.topr h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); }
+.scale { position: relative; height: 8px; border-radius: 4px; display: grid; grid-template-columns: 35fr 35fr 30fr; gap: 2px; } .scale i { background: var(--surface-2); } .scale i:first-child { border-radius: 4px 0 0 4px; } .scale i:nth-child(3) { border-radius: 0 4px 4px 0; }
+.scale .on { background: var(--k); } .scale u { position: absolute; top: -5px; width: 4px; height: 18px; margin-left: -2px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); }
+.marks { display: grid; grid-template-columns: 35fr 35fr 30fr; margin-top: var(--sp-2); color: var(--text-muted); font-size: var(--fs-13); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-8); align-items: start; } .two h3 { margin: 0 0 var(--sp-1); font-size: var(--fs-16); line-height: var(--lh-16); }
+.two details { border-top: 1px solid var(--line); } .two summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); padding: var(--sp-3) 0; min-height: 44px; align-items: center; } .two summary::-webkit-details-marker { display: none; } .two details p { padding: 0 var(--sp-8) var(--sp-3) 0; color: var(--text-muted); font-size: var(--fs-13); }
+.pt { font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); display: inline-flex; gap: var(--sp-2); align-items: center; } .pt svg { color: var(--text-muted); transition: transform var(--dur-2); } details[open] .pt svg { transform: rotate(180deg); }
+@media (max-width: 720px) { .two { grid-template-columns: 1fr; gap: var(--sp-5); } .risk { padding: var(--sp-4); gap: var(--sp-5); } .topr { gap: var(--sp-4); } .sc { min-width: 72px; } .sc b { font-size: 44px; } .act { display: grid; } }
+</style>
+</head>
+<body>
+<main class="ui-page" style="max-width:960px;margin-inline:auto">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Orders</a></li><li aria-current="page" id="cr"></li></ol></nav><div class="ui-pagehead__title"><h1 id="h"></h1><span id="st"></span></div><p class="ui-pagehead__lead" id="ld"></p></header>
+  <section class="risk" id="risk" aria-label="Fraud check"></section>
+  <section><h2 class="ui-heading">Order</h2><dl class="ui-dl ui-dl--start" id="dl"></dl></section>
+</main>
+<dialog class="ui-dialog" id="ok"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="okt"></h2></div><div class="ui-dialog__body ui-stack"><p id="okp"></p><label class="ui-choice" id="blk"><input class="ui-check" type="checkbox" id="bl"><span>Also block this card and email for later orders</span></label></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Go back</button><button class="ui-btn ui-btn--danger" data-ui-close="yes">Cancel order</button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, m = ui.money;
+const C = {
+  high: { no: 6302, n: 'Tobias Lindqvist', a: 1284, s: 87, lvl: 'High risk', say: 'Better cancel this order', why: 'Of your last 40 orders with a score this high, 31 were charged back.', col: 'var(--bad)', dl: [['Goods', '2 floor lamps, 1 desk lamp'], ['Deliver to', 'Parcel locker 114, Geelong VIC 3220'], ['Card address', 'Carlton VIC 3053'], ['Email', 'tobias.l.2812@inbox.example']],
+    up: [['4 cards tried in 6 minutes', 38, 'Three cards were refused before the fourth one worked. People with their own card rarely need more than two tries.'], ['Security code wrong twice', 21, 'The three digits on the back were wrong on the first two cards. Somebody who holds the card can read them.'], ['Delivery to a parcel locker', 14, 'Nobody has to show who they are. The card address is 70 km away.'], ['Email address made today', 12, 'First seen anywhere this morning at 9:40 am.']], dn: [['Phone number is in use', -8, 'It has belonged to the same provider since 2021.']], base: 10 },
+  med: { no: 6290, n: 'Georgina Pratt', a: 1020, s: 52, lvl: 'Medium risk', say: 'Ask her before you send it', why: 'Of your last 60 orders with a score like this, 7 were charged back.', col: 'var(--warn)', dl: [['Goods', '1 dining table, oak'], ['Deliver to', '18 Rathmines Street, Fairfield VIC 3078'], ['Card address', 'The same'], ['Email', 'georgina.pratt@inbox.example']],
+    up: [['First order, over $1,000', 30, 'Most first orders in your shop are under $150.'], ['Express delivery', 22, 'People who use stolen cards want the goods before the owner notices.']], dn: [['Card and delivery address match', -10, 'The bank says that the street and postcode belong to this card.']], base: 10 },
+  low: { no: 6307, n: 'Hannah Weiss', a: 318.4, s: 9, lvl: 'Low risk', say: 'Good to send', why: 'Of your last 900 orders with a score this low, 1 was charged back.', col: 'var(--good)', dl: [['Goods', '4 dinner plates, 1 jug'], ['Deliver to', '7/22 Lygon Street, Brunswick East VIC 3057'], ['Card address', 'The same'], ['Email', 'hannah.weiss@inbox.example']],
+    up: [['Ordered from abroad', 15, 'The order came from Portugal, the card is Australian. She may be on holiday.']], dn: [['6 orders since 2023, none disputed', -12, 'The last one was on 2 November.'], ['Same device as always', -4, 'She used it for her last four orders.']], base: 10 },
+  none: { no: 6315, n: 'Bellbird Primary School', a: 2480, s: null, lvl: 'Not rated', say: 'There is no score for this order', why: 'It is paid by bank transfer, and only card payments are rated. No score does not mean low risk.', dl: [['Goods', '20 stacking stools'], ['Deliver to', '2 Station Road, Fitzroy VIC 3065'], ['Paid by', 'Bank transfer, not arrived yet'], ['Email', 'office@bellbird.example']], up: [], dn: [] } };
+const c = S === 'medium-risk' ? C.med : S === 'low-risk' ? C.low : S === 'not-rated' ? C.none : C.high; let done = S === 'cancelled' ? 'no' : '';
+const bucket = c.s >= 70 ? 2 : c.s >= 35 ? 1 : 0, sg = x => `<details><summary><span>${x[0]}</span><span class="pt">${x[1] > 0 ? '+' : '−'}${Math.abs(x[1])}${ui.icon('chevron-down', 'sm')}</span></summary><p>${x[2]}</p></details>`;
+function draw() {
+  $('cr').textContent = '#' + c.no; $('h').textContent = `${c.n}, ${m(c.a)}`; $('ld').textContent = done ? '' : 'Placed today at 9:46 am. Not packed yet.'; $('st').innerHTML = done === 'no' ? '<span class="ui-status ui-status--stopped">Cancelled</span>' : done === 'ok' ? '<span class="ui-status ui-status--part">Being packed</span>' : done === 'ask' ? '<span class="ui-status">Waiting for customer</span>' : '';
+  const k = c === C.high ? 'no' : c === C.med ? 'ask' : 'ok', b = (id, t) => `<button class="ui-btn ${id === k && c.s !== null ? 'ui-btn--primary' : ''}" data-d="${id}">${t}</button>`;
+  const btn = { no: b('no', 'Cancel order'), ask: b('ask', 'Ask the customer'), ok: b('ok', 'Approve and send') }, order = [k, ...['no', 'ask', 'ok'].filter(x => x !== k)];
+  const end = { no: [`Order cancelled`, `${m(c.a)} was not charged. ${blocked ? 'The card and the email are blocked.' : 'The customer got a short message without the reason.'}`], ok: ['Approved', 'The order is on the packing list. A chargeback is still possible, the score is only a guess.'], ask: ['Question sent', `${c.n} gets a message to confirm the order. No answer by Wednesday 30 December, 11 am: we remind you.`] }[done];
+  $('risk').innerHTML = (end ? `<div class="ui-stack ui-stack--sm"><h2 class="ui-title" id="eh" tabindex="-1" style="outline:none">${end[0]}</h2><p>${end[1]}</p></div><div><button class="ui-btn" id="undo">Undo</button></div>` : `<div class="topr">${c.s === null ? '' : `<div class="sc" role="img" aria-label="Risk score ${c.s} of 100"><b style="color:${c.col}">${c.s}</b><span class="ui-small ui-muted">of 100</span></div>`}<div class="ui-stack ui-stack--sm" ${c.s === null ? 'style="grid-column:1/-1"' : ''}><h2>${c.say}</h2><p>${c.why}</p></div></div>
+    ${c.s === null ? '' : `<div aria-hidden="true"><div class="scale" style="--k:${c.col}">${[0, 1, 2].map(i => `<i class="${i === bucket ? 'on' : ''}"></i>`).join('')}<u style="left:${c.s}%"></u></div><div class="marks"><span>Low</span><span>Medium</span><span>High</span></div></div>`}
+    <div class="ui-row ui-row--wrap act">${(c.s === null ? ['ask', 'ok', 'no'] : order).map(x => btn[x]).join('')}</div>`) + (c.s === null ? '' : `<div class="two"><div><h3>Raises the risk</h3>${c.up.map(sg).join('')}</div><div><h3>Lowers the risk</h3>${c.dn.map(sg).join('')}</div><p class="ui-small ui-muted">Every order starts at 10.</p></div>`);
+  if ($('undo')) $('undo').onclick = () => { done = ''; blocked = false; draw(); document.querySelector('[data-d]').focus(); };
+}
+let blocked = false; $('dl').innerHTML = c.dl.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+const fin = k => { done = k; draw(); $('eh').focus(); ui.settle($('risk')); };
+document.addEventListener('click', e => { const t = e.target.closest('[data-d]'); if (!t) { if (e.target.closest('.ui-crumbs a')) { e.preventDefault(); ui.toast('This goes back to all orders'); } return; } if (t.dataset.d !== 'no') return fin(t.dataset.d); $('okt').textContent = `Cancel order #${c.no}?`; $('okp').textContent = `${m(c.a)} is not charged, and ${c.n} gets a short message without the reason.`; $('bl').checked = false; $('blk').hidden = c.s === null || c.s < 70; ui.open('ok', t); });
+$('ok').addEventListener('close', () => { if ($('ok').returnValue === 'yes') { blocked = $('bl').checked; fin('no'); } $('ok').returnValue = ''; });
+draw();
+</script>
+</body>
+</html>

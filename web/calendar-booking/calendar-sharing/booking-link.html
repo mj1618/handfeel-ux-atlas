@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking link</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); }
+.wrap { max-width: 720px; margin: 0 auto; padding: 48px 32px; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); margin: 0 0 20px; }
+.hero { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 24px; }
+.linkrow { display: flex; gap: 8px; }
+.linkrow .ui-control { flex: 1; min-width: 0; }
+#len { justify-self: start; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.next { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; color: var(--text-muted); font-size: var(--fs-13); }
+.sent { margin-top: 40px; }
+.sent ul { list-style: none; margin: 0; padding: 0; }
+.sent li { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding: 10px 0; min-height: 56px; }
+.sent .ui-two { flex: 1; min-width: 0; }
+.guest h3 { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); margin: 20px 0 8px; }
+.times { display: flex; flex-wrap: wrap; gap: 8px; }
+.times .ui-btn { min-width: 92px; }
+@media (max-width: 640px) { .wrap { padding: 24px 16px 48px; } .hero { padding: 16px; } .linkrow { flex-direction: column; } .linkrow .ui-control { flex: none; } .linkrow .ui-btn { width: 100%; } .two { grid-template-columns: 1fr; } .times .ui-btn { flex: 1 0 40%; } .sent li { flex-wrap: wrap; } .sent .ui-two { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Your booking link</h1>
+  <section class="hero" aria-label="Link">
+    <span class="ui-segment" role="group" aria-label="Length" id="len"><button aria-pressed="false" data-value="15">15 min</button><button aria-pressed="true" data-value="30">30 min</button><button aria-pressed="false" data-value="60">1 hour</button></span>
+    <div class="two" role="radiogroup" aria-label="How often it works">
+      <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="kind" value="many" id="many" checked><span class="ui-choice__text"><b>Works again and again</b><span class="ui-small ui-muted">For your email signature or website</span></span></label>
+      <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="kind" value="once" id="onceR"><span class="ui-choice__text"><b>Works once</b><span class="ui-small ui-muted">For one person, one meeting</span></span></label></div>
+    <div class="ui-field" id="forf" hidden><label class="ui-label" for="for">Who is it for? <span class="ui-label__hint">Optional, only you see it</span></label><input class="ui-input" id="for" placeholder="Rosa Lindqvist" autocomplete="off"></div>
+    <div class="linkrow"><div class="ui-control"><i data-ui-icon="link"></i><input class="ui-input" id="url" readonly aria-label="Booking link"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="copy">Copy link</button></div>
+    <div class="next"><span id="free"></span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="look">See it as a guest</button></div>
+  </section>
+  <section class="sent" id="sent" aria-labelledby="sh"><div class="ui-heading"><h2 id="sh">Links that work once</h2></div><ul id="list"></ul></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="guest" aria-labelledby="gt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="gt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body guest" id="gb" aria-live="polite"></div></dialog>
+<script>
+const PEOPLE = {
+  imogen: { name: 'Imogen Kerr', mail: 'imogen@harrowstreet.example', in: 'IK', c: 1 },
+  malik: { name: 'Malik Osei', mail: 'malik@harrowstreet.example', in: 'MO', c: 2 },
+  priya: { name: 'Priya Raghunathan', mail: 'priya@harrowstreet.example', in: 'PR', c: 5 },
+  dana: { name: 'Dana Whitlock', mail: 'dana@harrowstreet.example', in: 'DW', c: 3 },
+};
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (iso, long) => { const d = ui.date.fromIso(iso), n = DAYS[d.getDay()], m = MONTHS[d.getMonth()]; return long ? `${n} ${d.getDate()} ${m}` : `${n.slice(0, 3)} ${d.getDate()} ${m.slice(0, 3)}`; };
+const clock = m => { const h = Math.floor(m / 60), x = m % 60; return `${h % 12 || 12}:${String(x).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const face = (p, size = '') => `<span class="ui-avatar ${size} ui-avatar--${p.c}" aria-hidden="true">${p.in}</span>`;
+const $ = id => document.getElementById(id);
+const SLOTS = { '2027-01-05': [600, 690, 870], '2027-01-06': [540, 660], '2027-01-07': [600, 630, 840, 930] };
+let len, once, draft, links, viewing;
+const code = () => ['k3tz', 'w8pn', 'r2dv', 'h6xc', 'b9qs', 'm4fj'][n++ % 6]; let n = 0;
+const span = () => len === 60 ? '1-hour' : `${len}-minute`, base = () => `harrowstreet.example/imogen/${len === 60 ? '1h' : len}`;
+function draw() {
+  $('forf').hidden = !once; $('url').value = once ? `harrowstreet.example/once/${draft}` : base();
+  const [d] = Object.keys(SLOTS); $('free').textContent = `Next free: ${day(d)}, ${clock(SLOTS[d][0])}`;
+  $('sent').hidden = !links.length;
+  $('list').innerHTML = links.map((l, i) => `<li><span class="ui-two"><span>${ui.escape(l.who || 'No name')}</span><small>${l.len === 60 ? '1 hour' : l.len + ' min'}, ${l.code}</small></span>
+    <span class="ui-status ${l.at ? 'ui-status--done' : l.off ? 'ui-status--stopped' : ''}">${l.at ? 'Booked ' + l.at : l.off ? 'Turned off' : 'Not used yet'}</span>
+    ${l.at || l.off ? '' : `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-off="${i}" aria-label="Turn off the link for ${ui.escape(l.who || 'no name')}">Turn off</button>`}<button class="ui-btn ui-btn--sm" data-see="${i}" aria-label="Open the link for ${ui.escape(l.who || 'no name')}">Open</button></li>`).join('');
+}
+async function copy() {
+  const text = 'https://' + $('url').value; try { await navigator.clipboard.writeText(text); } catch { $('url').select(); document.execCommand?.('copy'); }
+  const b = $('copy'); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy link', 2000);
+  if (once) { links.unshift({ code: draft, who: $('for').value.trim(), len }); draft = code(); $('for').value = ''; draw(); ui.toast(`Copied. It stops working after ${links[0].who ? links[0].who.split(' ')[0] + ' books' : 'one booking'}`); } else ui.toast('Copied. Anyone with the link can book, as often as they like');
+}
+function guest(l) {
+  viewing = l; const mins = l ? l.len : len; $('gt').textContent = `${mins === 60 ? '1 hour' : mins + ' minutes'} with Imogen Kerr`;
+  $('gb').innerHTML = l && (l.at || l.off) ? `<div class="ui-empty"><i data-ui-icon="link"></i><h3>${l.at ? 'This link has been used' : 'This link is turned off'}</h3><p>${l.at ? `It was good for one meeting, booked for ${l.at}.` : 'Imogen has withdrawn it.'} Ask Imogen for a new one.</p></div>`
+    : `<p class="ui-muted" style="margin:0">Pick a time. Melbourne time.</p>` + Object.entries(SLOTS).map(([d, ts]) => `<h3>${day(d, 1)}</h3><div class="times">${ts.map(t => `<button class="ui-btn" data-d="${d}" data-t="${t}">${clock(t)}</button>`).join('')}</div>`).join('');
+  if (!$('guest').open) ui.open('guest');
+}
+$('gb').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const at = `${day(b.dataset.d)}, ${clock(+b.dataset.t)}`;
+  if (viewing) { viewing.at = at; draw(); }
+  $('gb').innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h3>Booked for ${at}</h3><p>Imogen gets it in her calendar, you get an email.${viewing ? ' The link has now done its job.' : ''}</p></div>`; ui.settle($('guest')); });
+$('copy').onclick = copy; $('look').onclick = () => guest(null);
+$('len').addEventListener('ui:change', e => { len = +e.detail.value; draw(); });
+for (const r of document.getElementsByName('kind')) r.addEventListener('change', () => { once = $('onceR').checked; draw(); });
+$('list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.see) guest(links[b.dataset.see]); else { const l = links[b.dataset.off]; l.off = true; draw(); $('list').children[b.dataset.off].querySelector('[data-see]').focus(); ui.toast('Link turned off', { action: 'Undo', onAction() { l.off = false; draw(); } }); } });
+document.addEventListener('ui:state', () => { len = 30; once = ui.state === 'works-once'; draft = code();
+  links = ui.state === 'no-links-yet' ? [] : [{ code: 'x7gm', who: 'Chidi Okafor', len: 30 }, { code: 'p2vr', who: 'Rosa Lindqvist', len: 60, at: 'Thu 7 Jan, 2:00 pm' }];
+  $(once ? 'onceR' : 'many').checked = true; draw(); if (ui.state === 'link-used') setTimeout(() => guest(links[1]), 60); });
+</script>
+</body>
+</html>

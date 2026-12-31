@@ -77,3 +77,4 @@ The grid is turned: weekdays across, 24 hours down, cells about 44 by 26 px. A t
 - [Workload heatmap](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/who-has-too-much.md) in Gantt charts, roadmaps and goals: People down, weeks across, hours in each square. Press a red one and give work to somebody with room.
 - [Calendar heat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/pattern-charts/calendar-heatmap.md): Every day of the year is a small square, in columns of weeks, darker for more.
 - [Line chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts/single-line.md) in Line charts and trends: One line over time. Point at it, or use the arrow keys, to read a value.
+- Alternative to [Best time to post](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards/best-time-to-post.md) in Social media dashboards: A week by hours, darker when more followers are online, with the best three marked.

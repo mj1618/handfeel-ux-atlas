@@ -86,3 +86,4 @@ Week becomes a list of days with their posts and a plus per day. Month shows dot
 - [Campaign calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/campaign-calendar.md) in Email campaigns and sequences: All campaigns on a month; drag to move them, and see how many emails one person gets.
 - [Month view](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/month-at-a-glance.md) in Calendars: Four to six weeks as a grid of days, with the names of events in each day.
 - Alternative to [Cross-post composer with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/cross-post-composer.md): Write once for all networks, change it for one where needed, and see each result.
+- Alternative to [Best time to post](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards/best-time-to-post.md) in Social media dashboards: A week by hours, darker when more followers are online, with the best three marked.

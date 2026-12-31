@@ -65,6 +65,6 @@ Carry a file or a short code to a device that is online, and bring the answer ba
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [About and version pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md), [Seats and licences](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [About and version pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-and-version.md), [Seats and licences](https://mj1618.github.io/handfeel-ux-atlas/index/types/seats-licences.md), [Billing, payment methods and cancelling](https://mj1618.github.io/handfeel-ux-atlas/index/types/billing-pages.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Digital goods and downloads](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=licence-keys. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/licence-keys.json

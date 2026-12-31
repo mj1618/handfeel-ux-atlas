@@ -83,6 +83,7 @@ One column: title, still map of 270 px that only reacts to taps, key, cards. The
 - [Category directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
 - [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
 - [Travel-time search](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/travel-time-search.md): Say where you need to be and how fast. The map shows every place that works.
+- Alternative to [Local area expert](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/local-area-expert.md) in Estate agent websites: A map of the areas with typical prices. Each has a page: what it is like, homes, sales, the agent.
 
 ## Tested by agents, not by people
 

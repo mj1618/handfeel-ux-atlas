@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchased files, to download again</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+ul, ol { list-style: none; }
+.top { display: flex; align-items: center; gap: var(--sp-6); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+.top__brand { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; font-size: var(--fs-16); font-weight: var(--fw-strong); color: var(--text); text-decoration: none; }
+.top__brand .ui-icon { color: var(--accent); }
+.top__end { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: var(--sp-8); }
+.big { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; }
+[tabindex="-1"]:focus { outline: none; }
+@media (max-width: 640px) { .top { padding: 0 var(--sp-4); gap: var(--sp-3); } .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-8); } }
+
+.cover { display: block; position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-md); --ink: var(--c1); background: color-mix(in oklab, var(--ink) 13%, var(--surface)); }
+.cover svg { display: block; width: 100%; height: 100%; }
+.cover--slides { --ink: var(--c2); } .cover--invoice { --ink: var(--c3); } .cover--sheet { --ink: var(--c4); } .cover--contract { --ink: var(--c5); }
+.cover--icons { display: grid; grid-template-columns: repeat(4, 1fr); place-items: center; padding: 12% 14%; color: color-mix(in oklab, var(--ink) 72%, var(--text)); }
+.cover--icons svg { width: 62%; height: auto; }
+.cover--mini { width: 64px; flex: none; border-radius: var(--r-sm); }
+.cover .p { fill: var(--surface); } .cover .i { fill: var(--ink); } .cover .l { fill: color-mix(in oklab, var(--text) 20%, var(--surface)); } .cover .q { fill: color-mix(in oklab, var(--ink) 34%, var(--surface)); }
+
+.wrap { max-width: 960px; }
+.bar { display: flex; align-items: center; gap: var(--sp-4); margin: var(--sp-6) 0 var(--sp-3); } .bar .ui-control { width: min(100%, 320px); }
+.row { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto auto; gap: var(--sp-5); align-items: center; padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+.row b { font-size: var(--fs-16); font-weight: var(--fw-medium); }
+.row p { font-size: var(--fs-13); color: var(--text-muted); } .row p b { font-size: inherit; color: var(--text); }
+.row__t { display: grid; gap: 2px; min-width: 0; }
+@media (max-width: 640px) { .row { grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--sp-3); } .row > .ui-btn-group { grid-column: 1 / -1; grid-row: 2; } .row > .ui-btn-group .ui-btn:first-child { flex: 1; } .bar .ui-control { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="top__brand" href="#shop"><i data-ui-icon="layers"></i>Papergrid</a>
+  <div class="top__end"><a class="ui-btn ui-btn--ghost" href="#shop">Shop</a></div></header>
+<main class="wrap">
+  <h1 class="big">Your files</h1>
+  <div class="bar" id="bar"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Find a file" aria-label="Find a file"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div>
+  <ul id="list"></ul>
+</main>
+<div class="ui-menu ui-menu--sheet" id="kinds" popover aria-label="File types"></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="More"><button class="ui-menu__item" data-act="news"><i data-ui-icon="history"></i><span>Older versions</span></button><button class="ui-menu__item" data-act="receipt"><i data-ui-icon="receipt"></i><span>Receipt</span></button><button class="ui-menu__item" data-act="licence"><i data-ui-icon="file"></i><span>Licence</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="info"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="info-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="info-b"></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id);
+
+const PIC = {
+  icons: () => ['mail', 'calendar', 'printer', 'phone', 'folder', 'users', 'chat', 'laptop', 'receipt', 'clock', 'briefcase', 'pin'].map((n) => ui.icon(n)).join(''),
+  slides: () => '<svg viewBox="0 0 160 120"><rect class="q" x="34" y="20" width="106" height="60" rx="3"/><rect class="p" x="20" y="34" width="112" height="64" rx="3"/><rect class="i" x="30" y="44" width="40" height="6" rx="2"/><rect class="l" x="30" y="56" width="32" height="3" rx="1"/><rect class="l" x="30" y="63" width="36" height="3" rx="1"/><rect class="l" x="30" y="70" width="26" height="3" rx="1"/><rect class="q" x="80" y="72" width="8" height="16"/><rect class="q" x="92" y="64" width="8" height="24"/><rect class="q" x="104" y="68" width="8" height="20"/><rect class="i" x="116" y="50" width="8" height="38"/></svg>',
+  invoice: () => '<svg viewBox="0 0 160 120"><rect class="q" x="66" y="12" width="60" height="84" rx="3" transform="rotate(7 96 54)"/><rect class="p" x="44" y="18" width="64" height="88" rx="3"/><rect class="i" x="52" y="27" width="22" height="7" rx="2"/><rect class="l" x="52" y="42" width="30" height="3" rx="1"/><rect class="l" x="52" y="54" width="48" height="2"/><rect class="l" x="52" y="62" width="48" height="2"/><rect class="l" x="52" y="70" width="48" height="2"/><rect class="l" x="52" y="78" width="48" height="2"/><rect class="i" x="80" y="88" width="20" height="6" rx="2"/></svg>',
+  sheet: () => '<svg viewBox="0 0 160 120"><rect class="p" x="22" y="24" width="116" height="72" rx="3"/><path class="i" d="M25 24h110a3 3 0 0 1 3 3v9H22v-9a3 3 0 0 1 3-3z"/>' + [0, 1, 2, 3, 4].map((r) => `<rect class="${r === 4 ? 'i' : 'l'}" x="29" y="${43 + r * 10}" width="${[24, 30, 21, 27, 18][r]}" height="3" rx="1"/>` + [0, 1, 2].map((c) => `<rect class="${r === 4 ? 'q' : 'l'}" x="${72 + c * 22}" y="${43 + r * 10}" width="14" height="3" rx="1"/>`).join('')).join('') + '</svg>',
+  contract: () => '<svg viewBox="0 0 160 120"><rect class="q" x="38" y="14" width="60" height="84" rx="3" transform="rotate(-6 68 56)"/><rect class="p" x="54" y="18" width="64" height="88" rx="3"/><rect class="i" x="62" y="28" width="34" height="6" rx="2"/>' + [42, 49, 56, 63, 70].map((y, n) => `<rect class="l" x="62" y="${y}" width="${n === 4 ? 26 : 48}" height="2.5" rx="1"/>`).join('') + '<path d="M64 94c5-10 8-10 7-2s6-8 9-5 4 5 9 1" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+const cover = (k, extra = '') => `<span class="cover cover--${k} ${extra}" aria-hidden="true">${PIC[k]()}</span>`;
+document.querySelectorAll('[data-cover]').forEach((el) => { el.outerHTML = cover(el.dataset.cover, el.dataset.extra || ''); });
+
+/* A page can start a download, it cannot see it arrive. So the words say "started", never "done". */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-file]');
+  if (!b || b.getAttribute('aria-busy') === 'true') return;
+  b.setAttribute('aria-busy', 'true');
+  setTimeout(() => {
+    b.removeAttribute('aria-busy');
+    const label = b.querySelector('[data-label]');
+    if (label && !b.dataset.keep) label.textContent = 'Download again';
+    ui.toast(`Your browser is downloading ${b.dataset.file}`);
+  }, 700);
+});
+
+/* key, name, version, new since your last download, bought, licence, price, formats [name, size], older versions, note */
+const MINE = [
+  ['slides', 'Report slides', '2.0', '10 new slides for yearly reports', '3 Nov 2026', 'Up to 10 people', 79, [['PPTX', '42 MB'], ['PDF', '6 MB']], [['1.3', '8 Jul 2026'], ['1.2', '2 Mar 2026']]],
+  ['icons', 'Office icons', '3.2', '', '3 Nov 2026', 'Up to 10 people', 79, [['SVG', '3 MB'], ['PNG', '18 MB'], ['Font', '1 MB']], [['3.1', '20 Sep 2026'], ['3.0', '4 May 2026']]],
+  ['sheet', 'Cash flow planner', '2027', '', '19 Aug 2026', 'One person', 22, [['XLSX', '1 MB']], [['2026', '19 Aug 2026']]],
+  ['contract', 'Contract templates for freelancers, agencies and small consulting firms', '1.1', '', '2 Feb 2026', 'One person', 34, [['DOCX', '2 MB']], [], 'No longer sold. You can still download it.'],
+  ['invoice', 'Invoice and quote templates', '1.4', '', '11 Dec 2025', 'One person', 19, [['DOCX', '3 MB'], ['XLSX', '1 MB']], [['1.3', '11 Dec 2025']], 'Updates ended 11 December 2026. Version 1.4 stays yours.']
+];
+let rows = MINE, cur = null;
+const file = (m, f, v) => `${m[1].split(' ').slice(0, 2).join('-').toLowerCase()}-${v || m[2]}-${f.toLowerCase()}.zip`;
+function draw() {
+  const q = $('q').value.trim(), list = rows.filter((m) => !q || ui.matches(`${m[1]} ${m[7].map((f) => f[0]).join(' ')}`, q));
+  $('bar').hidden = rows.length < 4; $('bar').style.display = rows.length < 4 ? 'none' : '';
+  $('list').innerHTML = list.map((m) => { const i = MINE.indexOf(m), one = m[7].length === 1; return `<li class="row" ${rows.length < 4 ? 'style="margin-top:var(--sp-6)"' : ''}>${cover(m[0])}<div class="row__t"><b>${q ? ui.mark(m[1], q) : m[1]}</b>${m[3] ? `<p><b>New version ${m[2]}:</b> ${m[3]}</p>` : `<p>${m[9] || `Bought ${m[4]}`}</p>`}</div>
+    <span class="ui-btn-group" id="g${i}"><button class="ui-btn ${m[3] ? 'ui-btn--primary' : ''}" data-file="${file(m, m[7][0][0])}" data-keep="1" data-i="${i}" aria-label="Download ${m[1]}, ${m[7][0][0]}"><i data-ui-icon="download"></i>Download ${m[7][0][0]}</button>${one ? '' : `<button class="ui-btn ui-btn--icon ${m[3] ? 'ui-btn--primary' : ''}" data-ui-menu="kinds" data-ui-align="end" data-ui-anchor="g${i}" data-i="${i}" aria-label="Other file types of ${m[1]}"><i data-ui-icon="chevron-down sm"></i></button>`}</span>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-i="${i}" aria-label="More for ${m[1]}"><i data-ui-icon="more"></i></button></li>`; }).join('') ||
+    (rows.length ? `<li class="ui-empty"><h3>No file called “${ui.escape(q)}”</h3><p>Bought with another email address? Files are kept under the address on the receipt.</p><div class="ui-empty__actions"><button class="ui-btn" data-clear>Show all files</button></div></li>`
+      : `<li class="ui-empty"><i data-ui-art="files"></i><h3>Nothing bought yet</h3><p>Files you buy with imogen@harrowstreet.example turn up here.</p><div class="ui-empty__actions"><a class="ui-btn ui-btn--primary" href="#shop">Go to the shop</a></div></li>`);
+}
+$('q').addEventListener('input', draw);
+/* capture: the menus are filled before the kit opens them */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-i]'); if (!b) return; cur = MINE[b.dataset.i];
+  if (b.dataset.uiMenu === 'kinds') $('kinds').innerHTML = cur[7].map(([n, s]) => `<button class="ui-menu__item" data-file="${file(cur, n)}" data-keep="1"><i data-ui-icon="download"></i><span>${n}</span><span class="ui-menu__end">${s}</span></button>`).join('');
+}, true);
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-clear]')) { ui.write($('q'), ''); draw(); $('q').focus(); }
+  const a = e.target.closest('[data-act]'); if (a) info(a.dataset.act, cur);
+});
+function info(what, m) {
+  $('info-t').textContent = { news: 'Older versions', receipt: 'Receipt', licence: 'Licence' }[what];
+  $('info-b').innerHTML = what === 'news' ? `<p>${m[1]}. Your newest version is ${m[2]}.</p>` + (m[8].length ? `<ul>${m[8].map(([v, d]) => `<li class="ui-spread" style="padding:var(--sp-2) 0;border-top:1px solid var(--line)"><span class="ui-two"><span>Version ${v}</span><small>${d}</small></span><button class="ui-btn" data-file="${file(m, m[7][0][0], v)}" data-keep="1" aria-label="Download version ${v}"><i data-ui-icon="download"></i>Download</button></li>`).join('')}</ul>` : '<p class="ui-muted">There is no older version.</p>')
+    : what === 'receipt' ? `<dl class="ui-dl"><dt>${m[1]}</dt><dd class="ui-num">${ui.money(m[6])}</dd><dt>Paid</dt><dd>${m[4]}, card ending 4471</dd></dl><button class="ui-btn" data-file="receipt-${m[0]}.pdf" data-keep="1"><i data-ui-icon="download"></i>Download PDF</button>`
+      : `<dl class="ui-dl"><dt>For</dt><dd>${m[5]}</dd><dt>Bought by</dt><dd>imogen@harrowstreet.example</dd><dt>Ends</dt><dd>Never</dd></dl><button class="ui-btn" data-file="licence-${m[0]}.pdf" data-keep="1"><i data-ui-icon="download"></i>Download PDF</button>`;
+  ui.open('info');
+}
+document.addEventListener('ui:state', () => queueMicrotask(() => {
+  if (ui.state === 'one') rows = [MINE[1]];
+  if (ui.state === 'empty') rows = [];
+  if (ui.state === 'not-found') $('q').value = 'logo';
+  draw();
+  if (ui.state === 'older-versions') info('news', MINE[0]);
+}));
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car insurance quote in a chat</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; }
+  h1 { font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; text-wrap: balance; } h1:focus, h2:focus { outline: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); min-height: 56px; padding: 0 var(--sp-8); border-bottom: 1px solid var(--line); } .top b { font-size: var(--fs-16); letter-spacing: -.01em; }
+  .wrap { max-width: 1040px; margin-inline: auto; padding: var(--sp-10) var(--sp-8) var(--sp-16); }
+  .lead { margin-top: 6px; color: var(--text-muted); text-wrap: pretty; }
+  .price { font-family: var(--font-display); font-size: 48px; line-height: 56px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; } .price small { font-size: var(--fs-16); font-weight: var(--fw-regular); letter-spacing: 0; color: var(--text-muted); }
+  @media (max-width: 860px) { .top { padding: 0 var(--sp-4); } .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-12); } }
+  @media (max-width: 640px) { h1 { font-size: 24px; line-height: 32px; } .price { font-size: 40px; line-height: 48px; } }
+  html, body { height: 100%; } body { display: flex; flex-direction: column; } .top { flex: none; }
+  .talk { flex: 1; min-height: 0; overflow-y: auto; } .in { max-width: 640px; margin-inline: auto; padding: var(--sp-8) var(--sp-4); } .in h1 { margin-bottom: var(--sp-6); }
+  .line { display: flex; margin-bottom: var(--sp-3); } .line p, .line > button { max-width: 82%; padding: 10px 14px; border-radius: 16px; font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .line p { background: var(--surface-2); border-bottom-left-radius: 4px; }
+  .line.me { justify-content: flex-end; margin-bottom: var(--sp-6); } .line > button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; border: 0; background: var(--primary); color: var(--on-primary); font: inherit; font-size: var(--fs-16); border-bottom-right-radius: 4px; cursor: pointer; text-align: left; } .line > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .line > button .ui-icon { flex: none; }
+  .foot { flex: none; border-top: 1px solid var(--line); background: var(--surface); } .foot .in { padding-block: var(--sp-4); min-height: 76px; } .quick { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .send { display: flex; gap: var(--sp-2); align-items: flex-start; } .send .ui-field { flex: 1; min-width: 0; }
+  .offer { padding: var(--sp-6); border: 1px solid var(--line-press); border-radius: var(--r-lg); display: grid; gap: var(--sp-4); margin-top: var(--sp-2); } .offer label.hold { display: flex; justify-content: space-between; gap: 12px; font-weight: var(--fw-medium); }
+  .dots { display: inline-flex; gap: 4px; padding: 6px 0; } .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--text-muted); animation: d 1s infinite alternate; } .dots i:nth-child(2) { animation-delay: .2s; } .dots i:nth-child(3) { animation-delay: .4s; } @keyframes d { to { background: var(--line); } } @media (prefers-reduced-motion: reduce) { .dots i { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top"><b>Kerrigan</b><button class="ui-btn ui-btn--ghost ui-btn--sm" id="person"><i data-ui-icon="phone sm"></i>Talk to a person</button></header>
+<main class="talk" id="talk"><div class="in"><h1>Car insurance in six questions</h1><div id="log" role="log" aria-label="Your quote"></div></div></main>
+<div class="foot" id="foot"><div class="in" id="reply"></div></div>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const round = (n) => `$${Math.round(n).toLocaleString('en-AU')}`, D = ui.date, day = (n) => D.text(D.addDays(D.today(), n));
+const problem = (input, text) => { const p = document.getElementById(`${input.id}-e`); p.hidden = !text; $('span', p).textContent = text || ''; input.toggleAttribute('aria-invalid', false); if (text) input.setAttribute('aria-invalid', 'true'); return !text; };
+const dollars = (t) => { const n = Number(String(t).replace(/[$,\s]/g, '')); return String(t).trim() && Number.isFinite(n) ? n : NaN; };
+const birth = (t) => { const m = String(t).trim().match(/^(\d{1,2})\D+(\d{1,2})\D+(\d{4})$/); if (!m) return null; const [, d, mo, y] = m.map(Number), x = new Date(y, mo - 1, d); return x.getMonth() === mo - 1 && x.getDate() === d ? x : null; };
+const age = (d) => { const t = D.today(); return t.getFullYear() - d.getFullYear() - (t < new Date(t.getFullYear(), d.getMonth(), d.getDate()) ? 1 : 0); };
+/* The price of car cover for one year. The same sums in every option. */
+const CARS = { '1RK7TD': { name: '2021 Arden Corra 1.8 hatch', value: 21400 }, '1XY4QP': { name: '2014 Brook Tourer wagon', value: 7900 } };
+const plate = (t) => t.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const LEVELS = [
+  { id: 'third', name: 'Third party', base: 312, says: 'Damage you do to other cars and property' },
+  { id: 'fire', name: 'Third party, fire and theft', base: 468, says: 'The same, and your car if it burns or is stolen' },
+  { id: 'full', name: 'Comprehensive', base: 1104, says: 'All of that, and repairs to your own car' }];
+const EXTRAS = [{ id: 'hire', name: 'Hire car after an accident', year: 72 }, { id: 'glass', name: 'Windscreen with no excess', year: 48 }, { id: 'road', name: 'Roadside help', year: 84 }];
+const KM = { low: ['Under 10,000', .92], mid: ['10,000 to 20,000', 1], high: ['Over 20,000', 1.12] };
+const PARK = { garage: ['In a garage', .96], drive: ['On a driveway', 1], street: ['On the street', 1.06] };
+const CLAIMS = { none: ['None', 1], one: ['One', 1.18], two: ['Two', 1.42], more: ['Three or more', 0] };
+const DRIVER = { nobody: ['Only me', 1], older: ['Somebody 25 or over', 1.05], younger: ['Somebody under 25', 1.38] };
+const HOLD = [[400, 1.12], [800, 1], [1200, .91], [1600, .85], [2000, .8]];
+const YOU = { value: 21400, km: 'mid', park: 'drive', claims: 'none', driver: 'nobody', age: 35 };
+function yearly(f, level, excess, extras = []) {
+  const at = HOLD.findIndex(([x]) => x >= excess), [x1, y1] = HOLD[at], [x0, y0] = HOLD[Math.max(0, at - 1)], hold = x1 === x0 ? y1 : y0 + (y1 - y0) * (excess - x0) / (x1 - x0);
+  const worth = level === 'third' ? 1 : .5 + .5 * f.value / 21400;
+  return LEVELS.find((l) => l.id === level).base * hold * worth * KM[f.km][1] * PARK[f.park][1] * CLAIMS[f.claims][1] * DRIVER[f.driver][1] * (f.age < 25 ? 1.38 : 1) + EXTRAS.filter((e) => extras.includes(e.id)).reduce((s, e) => s + e.year, 0);
+}
+const monthly = (...a) => ui.money(Math.round(yearly(...a) / 12 * 100) / 100);
+/* Each question: what is asked, the answers to press, or what to type */
+const Q = [
+  { id: 'plate', ask: () => 'Hello, I am Kerrigan’s quote assistant, a computer. What is your number plate?', type: 'Number plate', hint: '1RK 7TD', test: (t) => CARS[plate(t)] ? (f.value = CARS[plate(t)].value, car = CARS[plate(t)], '') : 'No car with this plate. Check it, or talk to a person.' },
+  { id: 'dob', ask: () => `A ${car.name}. When were you born?`, type: 'Date of birth', hint: '14 / 3 / 1991', test: (t) => { const b = birth(t), a = b && age(b); if (!b) return 'Type day, month and year, such as 14 / 3 / 1991'; if (a < 17 || a > 105) return 'You have to be 17 or over'; f.age = a; return ''; } },
+  { id: 'km', ask: () => 'How far do you drive in a year?', map: KM, unit: ' km' },
+  { id: 'park', ask: () => 'Where does it stand at night?', map: PARK },
+  { id: 'driver', ask: () => 'Does anyone else drive it often?', map: DRIVER },
+  { id: 'claims', ask: () => 'Last one. How many claims have you made in the last 5 years?', map: CLAIMS }];
+const f = { ...YOU }; let car = CARS['1RK7TD'], said = [], at = 0, excess = 800, wait = 0;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bubble = (t) => `<div class="line"><p>${ui.escape(t)}</p></div>`;
+const mine = (i) => `<div class="line me"><button data-fix="${i}" aria-label="${ui.escape(said[i])}. Change this answer">${ui.escape(said[i])}${ui.icon('edit', 'sm')}</button></div>`;
+const down = () => { $('#talk').scrollTop = 1e6; };
+function log(typing) { $('#log').innerHTML = Q.slice(0, at).map((q, i) => bubble(q.ask()) + mine(i)).join('') + (typing ? '<div class="line"><p><span class="dots" role="img" aria-label="One moment"><i></i><i></i><i></i></span></p></div>' : at < Q.length ? bubble(Q[at].ask()) : end()); down(); }
+function end() {
+  if (f.claims === 'more') return bubble('With three or more claims, a person has to look at it. They already have your answers, so you will not repeat them.') + '<a class="ui-btn ui-btn--primary ui-btn--xl" href="tel:1800160401">Call 1800 160 401</a>';
+  return bubble('Here is your price. Press any answer above to change it.') + `<div class="offer"><div><p class="price"><span id="p"></span> <small>a month</small></p><p class="ui-muted" id="p-l"></p></div><div><label class="hold" for="excess"><span>Excess: what you pay of a claim</span><span id="excess-o" class="ui-num"></span></label><input class="ui-range" type="range" id="excess" min="400" max="2000" step="100" value="${excess}"></div><button class="ui-btn ui-btn--primary ui-btn--xl" id="buy">Start cover today</button></div>`;
+}
+function price() { if (!$('#p')) return; $('#p').textContent = monthly(f, 'full', excess); $('#p-l').textContent = `Comprehensive, ${round(yearly(f, 'full', excess))} a year.`; $('#excess-o').textContent = round(excess); $('#excess').setAttribute('aria-valuetext', round(excess)); }
+function reply(focus = true) {
+  const q = Q[at]; $('#foot').hidden = !q; if (!q) return price();
+  $('#reply').innerHTML = q.map ? `<div class="quick" role="group" aria-label="Your answer">${Object.entries(q.map).map(([k, [t]]) => `<button class="ui-btn ui-btn--lg" data-k="${k}">${t}${q.unit || ''}</button>`).join('')}</div>`
+    : `<form class="send" novalidate><div class="ui-field"><label class="ui-sr" for="a">${q.type}</label><input class="ui-input ui-input--xl" id="a" placeholder="${q.hint}" autocomplete="off" aria-describedby="a-e"><p class="ui-error" id="a-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><button class="ui-btn ui-btn--primary ui-btn--xl">Send</button></form>`;
+  if (focus) { ui.settle($('#reply')); $('#a, .quick button', $('#reply')).focus({ preventScroll: true }); }
+}
+function next(text) { said[at] = text; at = said.length > at + 1 ? said.length : at + 1; clearTimeout(wait); $('#foot').hidden = at >= Q.length; $('#reply').innerHTML = ''; if (calm) { log(); reply(); } else { log(true); wait = setTimeout(() => { log(); reply(); down(); if (at >= Q.length) ($('#buy') || $('#log a'))?.focus({ preventScroll: true }); }, 600); } }
+$('#reply').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) { f[Q[at].id] = b.dataset.k; next(b.textContent); } });
+$('#reply').addEventListener('submit', (e) => { e.preventDefault(); const i = $('#a'); if (problem(i, i.value.trim() ? Q[at].test(i.value) : `Type your ${Q[at].type.toLowerCase()}`)) next(Q[at].id === 'plate' ? i.value.trim().toUpperCase() : i.value.trim()); else i.focus(); });
+$('#log').addEventListener('input', (e) => { if (e.target.id === 'excess') { excess = +e.target.value; price(); } });
+/* An earlier answer opens in place. The later answers stay. */
+$('#log').addEventListener('click', (e) => {
+  if (e.target.closest('#buy')) { const b = e.target.closest('#buy'); b.setAttribute('aria-busy', 'true'); setTimeout(done, 700); return; }
+  if (e.target.closest('#undo')) { log(); price(); ui.toast('Cover cancelled. Nothing was charged.'); return; }
+  const b = e.target.closest('[data-fix]'); if (!b) return; clearTimeout(wait); const keep = said.slice(); at = +b.dataset.fix; const was = keep[at]; said = keep; log(); reply(false); $('#foot').hidden = false; $('#log').insertAdjacentHTML('beforeend', keep.length > at + 1 ? '<p class="ui-small ui-muted">Your later answers are kept.</p>' : ''); down(); const i = $('#a'); if (i) { i.value = was; i.select(); } ($('#a') || $('#reply button')).focus();
+});
+function done() { $('#log').innerHTML = Q.map((q, i) => bubble(q.ask()) + mine(i)).join('') + bubble(`Paid ${monthly(f, 'full', excess)}. Your ${car.name} is covered from today. The certificate is on its way to your email.`) + '<button class="ui-btn" id="undo">Cancel this cover</button>'; ui.say('Your car is covered from today'); down(); $('#undo').focus({ preventScroll: true }); }
+$('#person').onclick = () => ui.toast('Call 1800 160 401 until 8 pm. Quote KM-48213 has your answers so far.', { ms: 10000 });
+document.addEventListener('ui:state', () => { const s = ui.state; const all = ['1RK 7TD', '14 / 3 / 1991', '10,000 to 20,000 km', 'On a driveway', 'Only me', 'None'];
+  if (s === 'first-question') { at = 0; said = []; } else if (s === 'price' || s === 'refused') { said = all; at = 6; if (s === 'refused') { f.claims = 'more'; said[5] = 'Three or more'; } } else { said = all.slice(0, 2); at = 2; }
+  log(); reply(false); if (s === 'plate-not-found') { said = []; at = 0; log(); reply(false); $('#a').value = '1RK 7TB'; queueMicrotask(() => problem($('#a'), Q[0].test('1RK 7TB'))); } requestAnimationFrame(down); });
+</script>
+</body>
+</html>

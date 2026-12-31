@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logins grouped by site</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+.site { border-top: 1px solid var(--line); } .site:last-child { border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 64px; }
+.row > button:first-child { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 16px 40px minmax(0, 1fr); gap: var(--sp-3); align-items: center; min-height: 64px; min-width: 0; border-radius: var(--r-md); }
+.row > button:first-child:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row > button:first-child:hover .nm { text-decoration: underline; text-underline-offset: 3px; }
+.row > button svg { transition: transform var(--dur-2); } .row > button[aria-expanded=true] > svg { transform: rotate(180deg); }
+.row > .ui-btn { min-width: 136px; } .acc { margin: 0 0 var(--sp-4) 80px; background: var(--surface-2); border-radius: var(--r-md); padding: 0 var(--sp-4); list-style: none; }
+.acc > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-2) var(--sp-3); align-items: center; padding: var(--sp-3) 0; } .acc > li + li { border-top: 1px solid var(--line); }
+.acc .pw { grid-column: 1 / -1; font-family: var(--font-mono); overflow-wrap: anywhere; }
+.same { grid-column: 1 / -1; }
+@media (max-width: 640px) { .row > .ui-btn { min-width: 92px; } .row .wide { display: none; } .acc { margin-left: 0; padding: 0 var(--sp-3); } .acc > li { grid-template-columns: minmax(0, 1fr); } .acc .ui-btn--main { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--narrow">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Passwords by site</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="add"><i data-ui-icon="plus"></i>Add login</button></div></header>
+  <div class="ui-control ui-control--xl"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="q" aria-label="Find a site or user" placeholder="Site or user name" data-ui-key="/" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div>
+  <div id="list"></div>
+</main>
+<dialog class="ui-dialog" id="dlg"><form method="dialog" id="df"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add login</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="a1">Site address</label><input class="ui-input" id="a1" autofocus placeholder="paylane.example" aria-describedby="a1h"><p class="ui-help" id="a1h">A second login for a site joins the first one.</p></div><div class="ui-field"><label class="ui-label" for="a2">User name</label><input class="ui-input" id="a2" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="a3">Password</label><input class="ui-input ui-mono" id="a3" autocomplete="off"></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save login</button></div></form></dialog>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, esc = ui.escape, q = $('q');
+let sites = [
+  { a: 'admin.harrow.example', l: [['imogen@harrow.example', 'Owner', 'Copper-Biscuit-40-Pine'], ['till@harrow.example', 'Till in the shop', 'Basil-Lantern-64-Oak']] },
+  { a: 'hostfield.example', l: [['admin@harrow.example', '', 'Quartz-Meadow-55-Kite']] },
+  { a: 'mailroom.example', l: [['marketing@harrow.example', '', 'Violet-Hammer-12-Crab']] },
+  { a: 'northbank.example', l: [['accounts@harrow.example', 'Business account', 'Maple-Rivet-29-Stool'], ['imogen.kerr', 'My own account', 'Cobalt-Pepper-46-Gate']] },
+  { a: 'orders.bellbird-paper-and-packaging.example', l: [['harrow-street-fitzroy', '', 'Falcon-Butter-82-Reef']] },
+  { a: 'payday.example', l: [['accounts@harrow.example', '', 'Walnut-Signal-93-Tide']] },
+  { a: 'paylane.example', l: [['accounts@harrow.example', '', 'Cedar-Pocket-71-Lamp'], ['accounts@harrow.example', '', 'Cedar-Pocket-71-Lamp', 1]] },
+  { a: 'snapfeed.example', l: [['harrowstreet', '', 'Orbit-Teapot-19-Moss']] },
+  { a: 'stockpics.example', l: [['marketing@harrow.example', '', 'Saddle-Lemon-37-Dune']] },
+  { a: 'swiftparcel.example', l: [['orders@harrow.example', 'Shop in Fitzroy', 'Tulip-Anchor-08-Fence'], ['brunswick@harrow.example', 'Shop in Brunswick', 'Ginger-Parade-26-Hill'], ['returns@harrow.example', 'Returns only', 'Saddle-Kite-58-Plum']] },
+  { a: 'taxportal.example', l: [['imogen.kerr', '', 'Ginger-Parade-26-Vault']] }];
+if (S === 'empty') sites = [];
+const open = new Set(S === 'same-twice' ? ['paylane.example'] : ['northbank.example']), shown = new Set();
+const brand = a => { const p = a.split('.'); return p[p.length - 2]; }, col = s => [...s].reduce((x, c) => x + c.charCodeAt(0), 0) % 6 + 1;
+const main = a => { const b = brand(a); return `${ui.mark(a, q.value)}`; };
+const dup = s => s.l.some(l => l[3]);
+function draw() {
+  const t = q.value.trim(), h = sites.filter(s => ui.matches(s.a + ' ' + s.l.map(l => l[0] + ' ' + l[1]).join(' '), t)).sort((x, y) => brand(x.a).localeCompare(brand(y.a)));
+  if (!sites.length) { $('list').innerHTML = `<div class="ui-empty"><i data-ui-art="files"></i><h3>No logins yet</h3><p>Bring them over from your browser. We sort them by site.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-a="import">Import from a browser</button></div></div>`; return; }
+  $('list').innerHTML = h.length ? h.map(s => { const one = s.l.length === 1, o = open.has(s.a) || (t && h.length <= 2); return `<section class="site"><div class="row"><button aria-expanded="${!!o}" data-s="${s.a}">${ui.icon('chevron-down', 'sm')}<span class="ui-avatar ui-avatar--square ui-avatar--${col(brand(s.a))}" aria-hidden="true">${brand(s.a)[0].toUpperCase()}</span><span class="ui-two"><span class="nm ui-strong">${main(s.a)}</span><small>${one ? ui.mark(s.l[0][0], t) : dup(s) ? 'The same login, saved twice' : esc(s.l.map(l => l[1] || l[0]).join(', '))}</small></span></button>${one ? `<button class="ui-btn" data-c="${s.a}|0" aria-label="Copy password for ${s.a}"><span>Copy<span class="wide"> password</span></span></button>` : `<button class="ui-btn ui-btn--soft" data-s="${s.a}" tabindex="-1" aria-hidden="true">${s.l.length} logins</button>`}</div>
+    ${o ? `<ul class="acc">${s.l.map((l, i) => { const k = s.a + '|' + i; return `<li><span class="ui-two ui-two--wrap"><span class="${l[1] ? 'ui-strong' : ''}">${l[1] ? ui.mark(l[1], t) : ui.mark(l[0], t)}</span>${l[1] ? `<small>${ui.mark(l[0], t)}</small>` : l[3] ? '<small>Saved again on 4 November</small>' : ''}</span><span class="ui-row"><button class="ui-btn" data-u="${k}" aria-label="Copy user name ${esc(l[0])}">Copy user</button><button class="ui-btn" data-v="${k}" aria-label="${shown.has(k) ? 'Hide' : 'Show'} password of ${esc(l[1] || l[0])}">${shown.has(k) ? 'Hide' : 'Show'}</button>${one ? '' : `<button class="ui-btn ui-btn--main" data-c="${k}" aria-label="Copy password of ${esc(l[1] || l[0])}">Copy password</button>`}</span>${shown.has(k) ? `<span class="pw">${l[2]}</span>` : ''}</li>`; }).join('')}${dup(s) ? `<li><p>Same user, same password. Nothing gets lost.</p><button class="ui-btn ui-btn--primary" data-m="${s.a}">Keep one</button></li>` : ''}</ul>` : ''}</section>`; }).join('')
+    : `<div class="ui-empty"><h3>No site or user called “${esc(t)}”</h3><p>Try part of the address, such as “bank”.</p><div class="ui-empty__actions"><button class="ui-btn" data-a="clear">Clear the search</button></div></div>`;
+}
+const get = k => { const [a, i] = k.split('|'); return sites.find(s => s.a === a).l[i]; };
+const again = (at, v) => [...document.querySelectorAll(`[data-${at}]`)].find(b => b.dataset[at] === v)?.focus();
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.s) { if (q.value) { q.value = ''; open.clear(); open.add(d.s); } else open.has(d.s) ? open.delete(d.s) : open.add(d.s); draw(); again('s', d.s); }
+  if (d.u || d.c) { const l = get(d.u || d.c); navigator.clipboard?.writeText(d.u ? l[0] : l[2]).catch(() => {}); ui.toast(d.u ? `User name ${l[0]} copied` : `Password of ${l[1] || l[0]} copied. It leaves the clipboard in 60 seconds`, { kind: 'good', replace: true }); }
+  if (d.v) { shown.has(d.v) ? shown.delete(d.v) : (shown.add(d.v), setTimeout(() => { if (shown.delete(d.v) && !document.activeElement.closest('.site')) draw(); }, 30000)); draw(); again('v', d.v); }
+  if (d.m) { const s = sites.find(x => x.a === d.m), was = s.l; s.l = s.l.filter(l => !l[3]); draw(); again('s', d.m); ui.toast('One login kept', { action: 'Undo', onAction() { s.l = was; draw(); } }); }
+  if (d.a === 'clear') { q.value = ''; draw(); q.focus(); } if (d.a === 'import') ui.toast('This opens the import: choose a browser or a file'); if (b.id === 'add') { $('df').reset(); ui.open('dlg', b); } });
+q.oninput = draw; q.onkeydown = e => { if (e.key === 'Enter') { const c = document.querySelector('[data-c]'); if (q.value && c) { if (document.querySelectorAll('[data-c]').length === 1) c.click(); else c.focus(); } } };
+$('df').onsubmit = e => { const a = $('a1').value.trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '').toLowerCase(), u = $('a2').value.trim(); if (!a.includes('.') || !u) { e.preventDefault(); const bad = a.includes('.') ? $('a2') : $('a1'); [$('a1'), $('a2')].forEach(i => i.setAttribute('aria-invalid', String(i === bad))); if (bad === $('a1')) $('a1h').textContent = 'Write the address of the site, such as paylane.example'; return bad.focus(); }
+  let s = sites.find(x => x.a === a); const more = !!s; if (!s) sites.push(s = { a, l: [] }); s.l.push([u, '', $('a3').value || 'Cobalt-Pepper-46-Gate']); open.add(a); q.value = ''; draw(); ui.toast(more ? `Added. ${a} now has ${s.l.length} logins` : `${a} saved`, { kind: 'good' }); };
+if (S === 'search') { q.value = 'brunswick'; } if (S === 'nothing-found') q.value = 'insurance';
+draw();
+</script>
+</body>
+</html>

@@ -82,3 +82,4 @@ The value stands under the name, the buttons at the right with 44 px targets. Th
 - [Copy and reveal fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/copy-and-reveal.md) in Details and inline editing: Each value has a Copy button. Secrets stay hidden until you press Show.
 - [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md): Connect other systems, see that they work, and repair them when they do not.
 - [Key and value rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors/key-value-rows.md): One row per pair: a box for the name, a box for the value, a cross to remove it.
+- Alternative to [Password list with details](https://mj1618.github.io/handfeel-ux-atlas/index/types/password-vaults/password-list-and-detail.md) in Password managers and vaults: Search the list on the left, copy the user name or password on the right.

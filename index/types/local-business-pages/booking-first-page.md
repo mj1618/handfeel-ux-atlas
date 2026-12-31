@@ -90,7 +90,7 @@ The settings shrink to one box, "Cut and blow-dry, $95, shoulder hair, Northcote
 - [Service and price list page](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages/service-and-price-list-page.md): Every service with its time and price. Add one or more, see the total, then pick a time.
 - Alternative to [Next available slots](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/first-free.md) in Booking pages and time slots: The next few free times as large buttons, with no calendar to search.
 - Alternative to [Hotel website with booking bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/hotel-websites/hotel-website-with-booking-bar.md) in Hotel websites: A big picture of the hotel with a date box on it. Choose dates and every room shows its total.
-- Alternative to [Profile with next free times](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages/profile-with-free-times.md) in Staff profile pages: Who she is on the left, her next free times on the right; book without leaving the page.
+- Alternative to [Clinic website with online booking](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/clinic-website-with-online-booking.md) in Clinic websites: The next free times stand beside the heading; doctors, fees and the map follow below.
 
 ## Tested by agents, not by people
 

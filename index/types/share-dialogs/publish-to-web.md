@@ -90,6 +90,7 @@ A tall sheet with two tabs, Settings and Preview. The main button stays at the b
 - [Share menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-menu.md): Copy the link, send it by email or text, show a QR code, or get the code to embed it.
 - Alternative to [Publish checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/page-builders/publish-checklist.md) in Page builders and publishing: Before a page goes live: what to fix, when it goes live, and how it looks in search results.
 - Alternative to [Share a dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-a-dashboard.md): Four tabs: people, public link, embed code, PDF. A picture shows what they will see.
+- Alternative to [Embedded calendar on a website](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-sharing/embedded-calendar.md) in Sharing calendars and booking links: A month of public dates inside a web page, with buttons to follow it or add one date.
 
 ## Tested by agents, not by people
 

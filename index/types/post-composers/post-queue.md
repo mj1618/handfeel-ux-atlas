@@ -80,3 +80,4 @@ One column: field, queue, then the page. Hold a post to drag it, or use its menu
 - [Social media calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/social-media-calendar.md): Weeks or months of posts, one row per network; drag a post to another day.
 - [Cross-post composer with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers/cross-post-composer.md): Write once for all networks, change it for one where needed, and see each result.
 - Alternative to [Drafts list](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/drafts-list.md) in Inbox pages: Everything you started and did not send, in one list. Press one and write on where you stopped.
+- Alternative to [Best time to post](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-dashboards/best-time-to-post.md) in Social media dashboards: A week by hours, darker when more followers are online, with the best three marked.

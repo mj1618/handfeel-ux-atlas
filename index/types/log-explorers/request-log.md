@@ -90,6 +90,7 @@ Two lines per request: address and time taken, then result and time. The detail 
 - [Run log with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-runs/run-log.md) in Automation overviews and runs: Every run of every automation, newest first, with search, filters and equal failures folded.
 - [Searchable audit log](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
 - Alternative to [Breadcrumb timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/error-tracking/breadcrumb-timeline.md) in Error pages and deployments: Every click, page and request before the error, and how many people did the same.
+- Alternative to [Replay from an error](https://mj1618.github.io/handfeel-ux-atlas/index/types/session-replays/replay-from-an-error.md) in Session replays and heat maps: An error opens with the seconds before it, in step with the console and requests.
 - Alternative to [Trace waterfall](https://mj1618.github.io/handfeel-ux-atlas/index/types/log-explorers/trace-waterfall.md): Every step of one request as a bar, placed by when it started and how long it took.
 
 ## Tested by agents, not by people

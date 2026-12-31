@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quota gauge</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; } .stack > * { min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { max-width: 1040px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+.g { display: grid; justify-items: center; gap: var(--sp-3); text-align: center; }
+.dial { position: relative; width: 100%; max-width: 420px; } .dial svg { display: block; width: 100%; overflow: visible; }
+.dial path { fill: none; stroke-width: 26; }
+.d-track { stroke: var(--surface-2); } .d-sold { stroke: var(--accent); } .d-plan { stroke: color-mix(in oklab, var(--accent) 38%, var(--surface)); }
+.dial .d-pace { stroke: var(--text); stroke-width: 4; stroke-linecap: round; } .dial text { fill: var(--text-muted); font-size: 13px; }
+.dial .mid { position: absolute; inset: auto 0 6%; display: grid; justify-items: center; }
+.mid b { font-size: clamp(44px, 9vw, 60px); line-height: 1.05; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.togo { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+.deals { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.deals label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 56px; padding: var(--sp-2) var(--sp-1); border-bottom: 1px solid var(--line); cursor: pointer; } .deals label:hover { background: var(--wash-1); }
+.sofar { min-height: 42px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .dial { max-width: 320px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">Quota</h1><p class="quiet">July 2026 to June 2027</p></div>
+    <span class="ui-select"><select id="who" aria-label="Person"><option value="hl">Hannah Lindqvist</option><option value="pr">Priya Raghunathan</option><option value="gw">Grace Whitlam</option></select></span></header>
+  <div class="two" id="two"><section class="g" aria-label="Quota so far"><div class="dial" id="dial"></div><p class="togo" id="togo" role="status"></p><p class="p ui-muted" id="need"></p></section>
+    <section class="ui-stack" id="side"><div><h2 class="h2">Open deals</h2><p class="quiet">Tick the ones you expect to win.</p></div><ul class="deals" id="deals"></ul></section></div>
+  <div id="none" class="ui-empty" hidden><i data-ui-art="chat"></i><h2 class="h2">Hannah has no quota for this year</h2><p>She has sold $171,000 since July.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="give">Set quota</button></div></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="q" aria-labelledby="q-t"><form id="qf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="q-t">Quota for Hannah Lindqvist</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="q-n">To sell by 30 June 2027</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="q-n" inputmode="numeric" value="480,000" autofocus></div><p class="ui-error" id="q-e" hidden>Write an amount, such as 480,000</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Set quota</button></div></form></dialog>
+<script>
+/* ---- the sales team: the same in both target options ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+const cash = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+const near = (n) => cash(Math.round(n / 1000) * 1000);
+/* sold per month, July to December, in thousands */
+const TEAM = [
+  { id: 'gw', name: 'Grace Whitlam', c: 1, year: 420000, sold: [28, 24, 12, 21, 19, 14] },
+  { id: 'hl', name: 'Hannah Lindqvist', c: 2, year: 480000, sold: [35, 29, 38, 22, 31, 16] },
+  { id: 'dp', name: 'Daniel Petrov', c: 3, year: 300000, sold: [20, 24, 31, 27, 22, 25] },
+  { id: 'mo', name: 'Malik Osei', c: 4, year: 540000, sold: [41, 46, 44, 52, 38, 47] },
+  { id: 'an', name: 'Aroha Ngata', c: 5, year: 180000, sold: [0, 0, 0, 14, 21, 26], from: 3 },
+  { id: 'te', name: 'Tomás Echeverría-Villanueva', c: 6, year: 480000, sold: [44, 31, 47, 38, 42, 42] },
+  { id: 'pr', name: 'Priya Raghunathan', c: 2, year: 600000, sold: [48, 62, 51, 66, 58, 67] },
+];
+const PERIODS = {
+  month: { label: 'December', end: '31 December', first: 5, months: 1, gone: 28 / 31, days: 3 },
+  quarter: { label: 'October to December', end: '31 December', first: 3, months: 3, gone: 89 / 92, days: 3 },
+  year: { label: 'July 2026 to June 2027', end: '30 June', first: 0, months: 12, gone: 181 / 365, days: 184 },
+};
+/** What one person has to sell in a period, has sold, and should have sold by today. */
+function standing(p, key) {
+  const t = PERIODS[key], perMonth = p.year / (p.from ? 12 - p.from : 12);
+  const goal = !p.year ? 0 : key === 'year' ? p.year : perMonth * t.months;
+  const sold = p.sold.slice(t.first).reduce((a, b) => a + b, 0) * 1000;
+  const gone = key === 'year' && p.from ? 89 / 273 : t.gone;
+  return { goal, sold, gone, due: goal * gone, gap: sold - goal * gone, left: Math.max(0, goal - sold), share: goal ? sold / goal : 0 };
+}
+/** ahead, on, behind, far: within 5 % of where one should be counts as on pace. */
+const verdict = (s) => !s.goal ? 'none' : s.sold >= s.goal ? 'done' : s.gap > s.due * .05 ? 'ahead' : s.gap >= -s.due * .05 ? 'on' : s.gap >= -s.due * .2 ? 'behind' : 'far';
+
+const DEALS = {
+  hl: [['Bellbird Logistics', 'Contract sent, closes 15 Jan', 84000], ['Okafor and Daughters', 'Price agreed, closes 29 Jan', 46000], ['Northgate Community Health Network', 'Demo done, closes 26 Feb', 118000], ['Pellrowe Interiors', 'First call, closes 31 Mar', 38000]],
+  pr: [['Harrow Street Foods', 'Contract sent, closes 8 Jan', 72000], ['Lumen Dental Group', 'Price agreed, closes 5 Feb', 96000], ['Castellan Freight', 'Demo done, closes 12 Mar', 130000]],
+  gw: [['Merriweather Tiles', 'Demo done, closes 19 Feb', 41000], ['Quayside Hotels', 'First call, closes 30 Apr', 150000]],
+};
+let who = 'hl', picked = new Set(), fresh = false, boost = 1, quota = 0;
+const at = (f, r = 150) => { const a = Math.PI * (1 - Math.min(1, Math.max(0, f))); return [200 + Math.cos(a) * r, 190 - Math.sin(a) * r]; };
+const arc = (a, b) => `M${at(a)}A150 150 0 0 1 ${at(b)}`;
+function list() {
+  $('deals').innerHTML = (DEALS[who] || []).map(([n, w, v], i) => `<li><label><input class="ui-check" type="checkbox" data-i="${i}" ${picked.has(i) ? 'checked' : ''}><span class="ui-two ui-two--wrap"><span>${esc(n)}</span><small>${w}</small></span><span class="ui-num">${cash(v)}</span></label></li>`).join('');
+}
+function draw() {
+  const p = TEAM.find((x) => x.id === who), s = standing({ ...p, year: quota || p.year, sold: p.sold.map((v) => fresh ? 0 : v * boost) }, 'year');
+  if (fresh) s.gone = 1 / 365;
+  const add = [...picked].reduce((a, i) => a + DEALS[who][i][2], 0), will = s.sold + add, f = s.sold / s.goal, w = will / s.goal, over = s.sold >= s.goal;
+  const [x1, y1] = at(s.gone, 128), [x2, y2] = at(s.gone, 172), [tx, ty] = at(s.gone, 184), side = s.gone < .4 ? 'end' : s.gone > .6 ? 'start' : 'middle';
+  $('dial').innerHTML = `<svg viewBox="0 0 400 216" role="img" aria-label="${Math.round(f * 100)} percent of ${cash(s.goal)} sold. ${fresh ? '' : `On pace would be ${Math.round(s.gone * 100)} percent today.`}"><path class="d-track" d="${arc(0, 1)}"/>${add && w > f ? `<path class="d-plan" d="${arc(Math.min(f, 1), Math.min(w, 1))}"/>` : ''}${f > 0 ? `<path class="d-sold" d="${arc(0, Math.min(f, 1))}"/>` : ''}${fresh || over ? '' : `<path class="d-pace" d="M${x1} ${y1}L${x2} ${y2}"/><text x="${tx}" y="${ty}" text-anchor="${side}">On pace: ${Math.round(s.gone * 100)}%</text>`}<text x="50" y="212" text-anchor="middle">0</text><text x="350" y="212" text-anchor="middle">${near(s.goal).replace(/,000$/, 'k')}</text></svg><div class="mid"><b>${Math.round(f * 100)}%</b><span class="ui-muted">${cash(s.sold)} sold</span></div>`;
+  const left = s.goal - s.sold, months = 184 / 30.4;
+  $('togo').innerHTML = over ? `<span class="good">Quota reached, ${cash(s.sold - s.goal)} over</span>` : add ? (will >= s.goal ? `With ${picked.size === 1 ? 'this deal' : `these ${picked.size} deals`}: quota reached` : `With ${picked.size === 1 ? 'this deal' : `these ${picked.size} deals`}: ${Math.round(w * 100)}%, still ${cash(s.goal - will)} short`) : `${cash(left)} to go`;
+  $('need').textContent = over ? 'Everything from here on counts on top.' : fresh ? `The year starts today. ${near(s.goal / 12)} a month gets you there.` : `Needs ${near(Math.max(0, s.goal - will) / months)} a month until 30 June. So far: ${near(s.sold / 5.9)} a month.`;
+}
+$('deals').addEventListener('change', (e) => { const i = Number(e.target.dataset.i); if (e.target.checked) picked.add(i); else picked.delete(i); draw(); });
+$('who').addEventListener('change', () => { who = $('who').value; picked = new Set(); boost = 1; quota = 0; fresh = false; list(); draw(); show(true); });
+const show = (on) => { $('two').hidden = !on; $('none').hidden = on; };
+$('give').addEventListener('click', (e) => ui.open('q', e.currentTarget));
+$('qf').addEventListener('submit', (e) => { e.preventDefault(); const n = Number($('q-n').value.replace(/[^\d]/g, '')); $('q-e').hidden = n > 0; $('q-n').setAttribute('aria-invalid', !n); if (!n) return $('q-n').focus(); quota = n; ui.close('q'); list(); draw(); show(true); ui.toast(`Quota set to ${cash(n)}`, { action: 'Undo', onAction() { quota = 0; show(false); } }); });
+if (ui.state === 'deals-ticked') picked = new Set([0, 1, 2]);
+if (ui.state === 'reached') { who = 'pr'; $('who').value = 'pr'; boost = 1.8; }
+if (ui.state === 'first-day') fresh = true;
+if (ui.state === 'no-quota') show(false);
+list(); draw();
+</script>
+</body>
+</html>

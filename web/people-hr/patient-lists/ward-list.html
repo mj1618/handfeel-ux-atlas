@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ward list by early warning score</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 260px; min-width: 0; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.stack { display: grid; gap: var(--sp-6); min-width: 0; } .stack > * { min-width: 0; }
+@media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+
+/* ---- this option ---- */
+.wrap { gap: var(--sp-5); }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .rows li { border-bottom: 1px solid var(--line); }
+.r { width: 100%; display: grid; grid-template-columns: 52px minmax(0, 1fr) 190px 72px; gap: var(--sp-5); align-items: center; min-height: 68px; padding: var(--sp-2); border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: var(--r-md); } .r:hover { background: var(--wash-1); }
+.sc { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--r-md); font-size: var(--fs-24); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; border: 1px solid var(--line-press); }
+.sc.s3 { background: var(--bad); border-color: var(--bad); color: var(--surface); } .sc.s2 { border: 3px solid var(--warn); } .sc.s0 { border-color: transparent; font-weight: var(--fw-regular); color: var(--text-muted); } .sc.none { border-style: dashed; color: var(--text-muted); }
+.r b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .r .bed { text-align: right; } .late { color: var(--bad); font-weight: var(--fw-strong); }
+.v { display: grid; grid-template-columns: minmax(0, 1fr) 124px 72px; gap: var(--sp-3); align-items: center; } .v + .v { margin-top: var(--sp-3); } .v .pt { text-align: right; color: var(--text-muted); } .v .pt.on { color: var(--bad); font-weight: var(--fw-strong); }
+.tot { display: flex; align-items: center; gap: var(--sp-4); }
+@media (max-width: 640px) { .r { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 2px var(--sp-3); padding: var(--sp-3) 0; } .r .sc { grid-row: 1 / 3; } .r .bed { grid-row: 1; grid-column: 3; } .r .due { grid-row: 2; grid-column: 2 / 4; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); } .v { grid-template-columns: minmax(0, 1fr) 104px 60px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1 class="h1" id="ttl"></h1><p class="quiet" id="upd">Ward 4 East, 2:40 pm. Early warning score: 7 or more is an emergency</p></div><span class="ui-segment" role="group" aria-label="Order" id="ord"><button data-value="worst">Worst first</button><button data-value="bed">By bed</button></span></header>
+  <div class="ui-alert ui-alert--warn" id="off" hidden><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">No connection since 2:29 pm</p><p>Scores may have changed. Look at the patient, not at this list.</p></div></div>
+  <ul class="rows" id="rows"></ul></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="obs" data-ui-strict aria-labelledby="obs-t"><button class="ui-sheet__grip" type="button"></button><form id="of" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="obs-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="tot"><span class="sc" id="sc"></span><p class="p" id="todo" role="status"></p></div><div id="fields"></div><p class="ui-error" id="oe" hidden></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Save check</button></div></form></dialog>
+<script>
+/* ---- shared by the options of this type ---- */
+const $ = (id) => document.getElementById(id), esc = ui.escape, D = ui.date;
+const short = (iso) => { const d = D.fromIso(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; };
+
+/* points as in the National Early Warning Score 2: [up to, points], the last one without a limit */
+const VITALS = [
+  ['resp', 'Breaths a minute', [[8, 3], [11, 1], [20, 0], [24, 2], [999, 3]], 4, 60],
+  ['spo2', 'Oxygen in blood, %', [[91, 3], [93, 2], [95, 1], [100, 0]], 50, 100],
+  ['sys', 'Blood pressure, upper', [[90, 3], [100, 2], [110, 1], [219, 0], [999, 3]], 40, 280],
+  ['pulse', 'Heartbeats a minute', [[40, 3], [50, 1], [90, 0], [110, 1], [130, 2], [999, 3]], 20, 250],
+  ['temp', 'Temperature, °C', [[35, 3], [36, 1], [38, 0], [39, 1], [99, 2]], 30, 43],
+];
+const NOW = 14 * 60 + 40;
+/* bed, name, age, why here, breaths, oxygen, pressure, pulse, temperature, given oxygen, awake, next check (minutes from midnight), score before */
+let people = [
+  [7, 'Ioannis Papadimitriou', 87, 'Heart failure', 23, 92, 104, 112, 37.2, true, true, NOW - 12, 6],
+  [2, 'Walter Okonkwo-Hale', 78, 'Pneumonia, day 2', 22, 94, 118, 96, 38.6, false, true, NOW + 20, 3],
+  [11, 'Ruth Castellano', 68, 'New hip, day 1', 18, 95, 98, 94, 37.4, false, true, NOW + 35, 4],
+  [4, 'Margaret Wu', 75, 'Blood sugar too high', 16, 95, 142, 92, 36.8, false, true, NOW - 25, 2],
+  [9, 'Dmitri Sorokin', 59, 'Asthma', 20, 95, 128, 88, 36.9, false, true, NOW + 95, 5],
+  [1, 'Christopher Vandenberg-Oyelowo', 50, 'Appendix out, day 1', 14, 98, 126, 78, 37.1, false, true, NOW + 260, 0],
+  [5, 'Leilani Kealoha', 36, 'Kidney infection, day 3', 15, 98, 116, 82, 37.6, false, true, NOW + 310, 1],
+  [12, 'Fatima El-Amin', 25, 'Migraine, goes home today', 13, 99, 118, 70, 36.6, false, true, NOW + 400, 0],
+].map(([bed, name, age, why, resp, spo2, sys, pulse, temp, o2, awake, next, was]) => ({ bed, name, age, why, v: { resp, spo2, sys, pulse, temp, o2, awake }, next, was }));
+if (ui.state === 'all-calm') people = people.slice(5);
+if (ui.state === 'not-checked-yet') people.push({ bed: 3, name: 'Aroha Brennan', age: 44, why: 'Came in at 2:30 pm, chest pain', v: null, next: NOW + 5, was: null });
+if (ui.state === 'no-patients') people = [];
+let order = ui.state === 'by-bed' ? 'bed' : 'worst', cur = null;
+const pts = (k, n) => { const v = VITALS.find((x) => x[0] === k); return Number.isFinite(n) ? v[2].find(([to]) => n <= to)?.[1] ?? 0 : null; };
+const all = (v) => [...VITALS.map(([k]) => pts(k, v[k])), v.o2 ? 2 : 0, v.awake ? 0 : 3];
+function rate(v) { if (!v) return { n: null, s: 'none', word: 'Not checked yet' }; const a = all(v), n = a.reduce((x, y) => x + (y || 0), 0); return { n, s: n >= 7 ? 's3' : n >= 5 || a.includes(3) ? 's2' : n ? 's1' : 's0', word: n >= 7 ? 'Call the emergency team' : n >= 5 || a.includes(3) ? 'A doctor within the hour' : n ? 'Nurse decides' : 'Routine' }; }
+const clock = (m) => { const h = Math.floor(m / 60) % 24; return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const wait = (m) => m < NOW ? `<span class="late">Check is ${NOW - m} min late</span>` : m - NOW < 60 ? `Check in ${m - NOW} min` : `Check at ${clock(m)}`;
+function draw() {
+  const rows = people.map((p) => ({ p, r: rate(p.v) })).sort((a, b) => order === 'bed' ? a.p.bed - b.p.bed : (a.r.n === null ? -1 : b.r.n === null ? 1 : b.r.n - a.r.n) || a.p.next - b.p.next), sick = rows.filter((x) => x.r.s === 's3' || x.r.s === 's2').length;
+  $('ttl').textContent = !people.length ? 'The ward is empty' : sick ? `${sick} of ${people.length} need a doctor` : `${people.length} patients, all stable`;
+  for (const b of $('ord').children) b.setAttribute('aria-pressed', b.dataset.value === order); $('ord').hidden = !people.length;
+  $('rows').innerHTML = people.length ? rows.map(({ p, r }) => { const d = r.n === null || p.was === null ? 0 : r.n - p.was; return `<li><button class="r" data-bed="${p.bed}"><span class="sc ${r.s}"><span class="ui-sr">Score </span>${r.n ?? '?'}</span><span class="ui-two ui-two--wrap"><b>${esc(p.name)}</b><small>${p.age}, ${p.why}</small></span><span class="ui-two due ui-two--wrap"><span>${wait(p.next)}</span><small>${r.n === null ? 'No values yet' : d > 0 ? `Worse, was ${p.was}` : d < 0 ? `Better, was ${p.was}` : 'Same as before'}</small></span><span class="bed">Bed ${p.bed}</span></button></li>`; }).join('') : '<li class="ui-empty"><p>A patient appears here when a bed is given.</p></li>';
+}
+const val = () => { const v = { o2: $('f-o2').checked, awake: !$('f-aw').checked }; for (const [k] of VITALS) v[k] = $('f-' + k).value.trim() === '' ? NaN : Number($('f-' + k).value.replace(',', '.')); return v; };
+function tally() { const v = val(), r = rate(v), a = all(v), odd = VITALS.map(([k, , , lo, hi]) => Number.isFinite(v[k]) && (v[k] < lo || v[k] > hi)), full = VITALS.every(([k], i) => Number.isFinite(v[k]) && !odd[i]); $('sc').className = `sc ${full ? r.s : 'none'}`; $('sc').textContent = full ? r.n : '?'; $('todo').innerHTML = full ? `<b class="ui-strong">${r.word}</b>` : odd.includes(true) ? `${VITALS[odd.indexOf(true)][1]}: that cannot be right` : 'Fill in all five values'; [...VITALS.map(([k]) => k), 'o2', 'aw'].forEach((k, i) => { const e = $('p-' + k); e.textContent = a[i] === null || odd[i] ? '' : a[i] ? `+${a[i]}` : '0'; e.classList.toggle('on', a[i] > 0); }); }
+function check(p, by) {
+  cur = p; $('obs-t').textContent = `Bed ${p.bed}, ${p.name}`; $('oe').hidden = true; const v = p.v || {};
+  $('fields').innerHTML = VITALS.map(([k, w]) => `<div class="v"><label for="f-${k}">${w}</label><input class="ui-input ui-input--num" id="f-${k}" inputmode="decimal" autocomplete="off" value="${v[k] ?? ''}" ${k === 'resp' ? 'autofocus' : ''}><span class="pt ui-num" id="p-${k}"></span></div>`).join('') + `<div class="v"><label for="f-o2">Gets oxygen</label><span><input class="ui-switch" type="checkbox" role="switch" id="f-o2" ${v.o2 ? 'checked' : ''}></span><span class="pt ui-num" id="p-o2"></span></div><div class="v"><label for="f-aw">Confused or hard to wake</label><span><input class="ui-switch" type="checkbox" role="switch" id="f-aw" ${v.awake === false ? 'checked' : ''}></span><span class="pt ui-num" id="p-aw"></span></div>`;
+  tally(); ui.open('obs', by);
+}
+$('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-bed]'); if (b) check(people.find((p) => p.bed === Number(b.dataset.bed)), b); });
+$('fields').addEventListener('input', tally);
+$('of').addEventListener('submit', (e) => {
+  e.preventDefault(); const v = val(), wrong = VITALS.find(([k, , , lo, hi]) => !(v[k] >= lo && v[k] <= hi));
+  for (const [k] of VITALS) $('f-' + k).setAttribute('aria-invalid', !!wrong && wrong[0] === k); $('oe').hidden = !wrong;
+  if (wrong) { $('oe').textContent = `${wrong[1]}: a number from ${wrong[3]} to ${wrong[4]}`; return $('f-' + wrong[0]).focus(); }
+  const p = cur, old = { ...p }, n = rate(v).n; p.was = p.v ? rate(p.v).n : null; p.v = v; p.next = NOW + (rate(v).s === 's3' ? 15 : rate(v).s === 's2' ? 60 : n ? 240 : 720); ui.close('obs'); draw();
+  requestAnimationFrame(() => document.querySelector(`[data-bed="${p.bed}"]`).focus()); ui.toast(`${p.name}: score ${n}, next check ${clock(p.next)}`, { action: 'Undo', onAction() { Object.assign(p, old); draw(); } });
+});
+$('ord').addEventListener('ui:change', (e) => { order = e.detail.value; draw(); });
+if (ui.state === 'offline') { $('off').hidden = false; $('upd').textContent = 'Ward 4 East, as of 2:29 pm'; }
+draw(); if (ui.state === 'new-check') addEventListener('load', () => check(people.find((p) => p.bed === 2)));
+</script>
+</body>
+</html>

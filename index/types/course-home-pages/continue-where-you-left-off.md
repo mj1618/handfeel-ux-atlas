@@ -74,6 +74,7 @@ Up to 860 px one line stands under the course name on every tab: "13 of 29 lesso
 - watch: Title, minutes left and one button that plays the sound of the lesson. See [Figures on a watch](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/component.json): Read one figure per screen with a word for better or worse, and turn the crown to the next. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/watch/stat-tiles-on-watch/)
 - car: Only audio lessons: "Carry on with lesson 14?" and one large button.
 - tv: The lesson as the first tile, already in focus, so that OK plays it.
+- Equivalent to [Online course site with search](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-pages/course-site-with-search.md) in Course and school websites: One large search field, subjects under it, then the courses that start soon.
 
 ## Also consider
 

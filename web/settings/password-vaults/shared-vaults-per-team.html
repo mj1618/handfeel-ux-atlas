@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared vaults per team</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+p { margin: 0; }
+.app { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+.side { border-right: 1px solid var(--line); padding: var(--sp-6) var(--sp-3); display: grid; gap: var(--sp-4); align-content: start; }
+.side h1 { padding: 0 var(--sp-3); }
+.side .ui-nav__item { min-height: 44px; width: 100%; border: 0; font: inherit; text-align: left; cursor: pointer; } .side .ui-nav__item:not([aria-current]):not(:hover) { background: none; } .side .ui-nav__item > span:nth-of-type(1) { flex: 1; }
+.main { padding: var(--sp-6) var(--sp-8) var(--sp-12); display: grid; gap: var(--sp-5); align-content: start; min-width: 0; }
+.main h2 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+.phone { display: none; }
+.who { display: grid; grid-template-columns: minmax(0, 1fr) 210px 40px; gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
+.dots { letter-spacing: .1em; color: var(--text-muted); }
+@media (max-width: 860px) { .app { display: block; } .side { display: none; } .phone { display: grid; gap: var(--sp-3); } .main { padding: var(--sp-4) var(--sp-4) 96px; }
+  .who { grid-template-columns: minmax(0, 1fr) 44px; } .who .ui-select, .who .r { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+</head>
+<body>
+<main class="app">
+  <nav class="side" aria-label="Vaults"><h1 class="ui-title">Vaults</h1><ul class="ui-nav" id="nav"></ul></nav>
+  <div class="main">
+    <div class="phone"><h1 class="ui-title">Vaults</h1><div class="ui-field"><label class="ui-label" for="sel">Vault</label><span class="ui-select"><select id="sel"></select></span></div></div>
+    <div class="ui-spread"><div class="ui-stack ui-stack--sm"><h2 id="vn" tabindex="-1" style="outline:none"></h2><p id="vl" class="ui-muted"></p></div><button class="ui-btn ui-btn--primary" id="add"></button></div>
+    <div id="alert"></div>
+    <div class="ui-tabs" role="tablist" aria-label="Vault"><button class="ui-tab" role="tab" id="tl" aria-controls="pl" data-value="logins">Logins <span class="ui-tab__n" id="nl"></span></button><button class="ui-tab" role="tab" id="tp" aria-controls="pp" data-value="people">People <span class="ui-tab__n" id="np"></span></button></div>
+    <div id="pl"><div class="ui-bulk" id="bulk" hidden><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"><b data-ui-count></b><span class="ui-bulk__sep"></span><button class="ui-btn ui-btn--sm" data-ui-menu="to">Move to another vault<i data-ui-icon="chevron-down sm"></i></button></div><div id="tab"></div></div>
+    <div id="pp"></div>
+  </div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="to" popover></div>
+<dialog class="ui-dialog" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="at"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="ab"></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" id="ay"></button></div></dialog>
+<script>
+const $ = id => document.getElementById(id), S = ui.state, esc = ui.escape;
+const P = { ik: 'Imogen Kerr', mo: 'Malik Osei', rc: 'Rina Castellano', pr: 'Priya Raghunathan', jp: 'Jonah Price', ad: 'Ana Duarte', lp: 'Lewis Park', tw: 'Tomas Wren', sb: 'Sofia Brandt' };
+const R = { use: ['Fill in only', 'The password stays hidden'], see: ['See and copy', ''], edit: ['Change logins', ''], own: ['Manage people', ''] };
+const V = {
+  all: { n: 'Everyone', p: { ik: 'own', mo: 'edit', rc: 'see', pr: 'see', jp: 'edit', ad: 'see', lp: 'use', tw: 'use', sb: 'use' }, l: [['Courier account', 'orders@harrow.example', 'Today, 9:12 am'], ['Shop Wi-Fi', 'Harrow Guest', 'Today, 8:40 am'], ['Supplier portal, Bellbird Paper and Packaging Wholesale', 'harrow-street-fitzroy', '23 December']] },
+  acc: { n: 'Accounts', p: { ik: 'own', mo: 'edit', rc: 'see' }, l: [['Business bank', 'accounts@harrow.example', 'Today, 10:05 am'], ['Card payments', 'accounts@harrow.example', 'Yesterday'], ['Payroll', 'accounts@harrow.example', '15 December'], ['Tax office', 'imogen.kerr', '28 October']] },
+  mar: { n: 'Marketing', p: { ik: 'see', pr: 'own', ad: 'edit', jp: 'use' }, l: [['Newsletter', 'marketing@harrow.example', '24 December'], ['Photo library', 'marketing@harrow.example', '18 December'], ['Social media', 'harrowstreet', 'Today, 7:55 am']] },
+  me: { n: 'Only me', me: 1, p: { ik: 'own' }, l: [['Domain and hosting', 'admin@harrow.example', '30 November'], ['Online shop', 'imogen@harrow.example', 'Today, 8:31 am']] },
+  tmp: { n: 'Christmas market', p: { ik: 'own', lp: 'see' }, l: [] } };
+const seen = { rc: ['Card payments', 'Payroll', 'Tax office'], mo: ['Business bank', 'Card payments'] };
+let v = 'acc', ro = false, then = null;
+const ini = k => P[k].split(' ').map(w => w[0]).join(''), av = k => `<span class="ui-avatar ui-avatar--${Object.keys(P).indexOf(k) % 6 + 1}" aria-hidden="true">${ini(k)}</span>`;
+const num = n => `${n} ${n === 1 ? 'person' : 'people'}`, names = ks => { const a = ks.map(k => k === 'ik' ? 'you' : P[k].split(' ')[0]); return a.length < 2 ? a[0] || '' : a.slice(0, -1).join(', ') + ' and ' + a.at(-1); };
+function draw() {
+  const c = V[v], ks = Object.keys(c.p); ro = v === 'mar' && S === 'fill-in-only';
+  $('nav').innerHTML = Object.entries(V).map(([k, x]) => `<li><button class="ui-nav__item" data-v="${k}" ${k === v ? 'aria-current="page"' : ''}>${ui.icon(x.me ? 'user' : 'users')}<span>${x.n}</span><span class="ui-muted ui-small" aria-label="${num(Object.keys(x.p).length)}">${x.me ? '' : Object.keys(x.p).length}</span></button></li>`).join('');
+  $('sel').innerHTML = Object.entries(V).map(([k, x]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${x.n}${x.me ? '' : ', ' + num(Object.keys(x.p).length)}</option>`).join('');
+  $('vn').textContent = c.n; $('vl').textContent = c.me ? 'Nobody else can open these.' : ks.length > 5 ? 'All ' + ks.length + ' people at Harrow Street can use these.' : `Only ${names(ks)} can use these.`;
+  $('nl').textContent = c.l.length; $('np').textContent = ks.length; table(); people(); label();
+}
+function label() { const pe = $('tp').getAttribute('aria-selected') === 'true'; $('add').textContent = pe ? 'Add a person' : 'Add a login'; $('add').hidden = ro || (pe && V[v].me); }
+function table() {
+  const c = V[v]; $('bulk').hidden = true;
+  $('tab').innerHTML = !c.l.length ? `<div class="ui-empty"><h3>Nothing in “${c.n}” yet</h3><p>What you add here, ${names(Object.keys(c.p).filter(k => k !== 'ik'))} can use at once.</p></div>` : `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow" ${ro ? '' : 'data-ui-select="bulk"'}><thead><tr>${ro ? '' : '<th class="is-check"><input class="ui-check" type="checkbox" data-ui-all aria-label="Select all"></th>'}<th>Login</th><th>Password</th><th>Last used</th></tr></thead><tbody>${c.l.map((l, i) => `<tr data-n="${esc(l[0])}">${ro ? '' : `<td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${esc(l[0])}"></td>`}<td data-m="title"><span class="ui-two"><span>${esc(l[0])}</span><small>${esc(l[1])}</small></span></td>
+    <td data-m="end">${l[3] ? `<span class="ui-row"><span class="ui-badge ui-badge--warn">${l[3]} knows it</span><button class="ui-btn ui-btn--sm" data-change="${i}">Change it</button></span>` : ro ? `<button class="ui-btn ui-btn--sm" data-fill="${i}">Open and fill in</button>` : `<button class="ui-btn ui-btn--sm" data-cp="${i}" aria-label="Copy password of ${esc(l[0])}">${ui.icon('copy', 'sm')}Copy</button>`}</td><td class="ui-muted" data-m="meta">${l[2]}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function people() {
+  const c = V[v]; $('pp').innerHTML = c.me ? '<p class="ui-muted">This vault cannot be shared. Move a login to another vault to share it.</p>' : Object.entries(c.p).map(([k, r]) => `<div class="who"><span class="ui-person">${av(k)}<span class="ui-two"><span>${P[k]}${k === 'ik' ? ' (you)' : ''}</span><small>${r === 'use' ? R.use[1] : r === 'own' ? 'Decides who gets in' : r === 'edit' ? 'Sees and changes everything here' : 'Sees and copies, cannot change'}</small></span></span>${k === 'ik' || ro ? `<span class="r ui-muted">${R[r][0]}</span><span></span>` : `<span class="ui-select"><select data-r="${k}" aria-label="What ${P[k]} can do">${Object.entries(R).map(([x, t]) => `<option value="${x}" ${x === r ? 'selected' : ''}>${t[0]}</option>`).join('')}</select></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-rm="${k}" aria-label="Take ${P[k]} out">${ui.icon('x')}</button>`}</div>`).join('');
+}
+function ask(t, b, y, fn, by) { $('at').textContent = t; $('ab').innerHTML = b; $('ay').textContent = y; then = fn; ui.open('ask', by); }
+$('ask').addEventListener('close', () => { if ($('ask').returnValue === 'yes' && then) then(); then = null; });
+function rm(k, by) { const c = V[v], s = (seen[k] || []).filter(n => c.l.some(l => l[0] === n)), f = P[k].split(' ')[0];
+  ask(`Take ${P[k]} out of ${c.n}?`, `<p>${f} loses these ${c.l.length} logins at once.</p>${s.length ? `<p><b>${f} has seen ${s.length} of the passwords</b> and may still know them: ${s.join(', ')}. We mark them so that you can change them.</p>` : `<p>${f} has not opened any of the passwords. Nothing needs changing.</p>`}`, `Take ${f} out`, () => gone(k, s, f), by); }
+function gone(k, s, f) { const c = V[v]; delete c.p[k]; c.l.forEach(l => { if (s.includes(l[0])) l[3] = f; }); draw(); note(); if (s.length) $('tl').click(); $('vn').focus(); }
+function note() { const n = V[v].l.filter(l => l[3]).length; $('alert').innerHTML = n ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Change ${n} ${n === 1 ? 'password' : 'passwords'}</p><p>Someone who left this vault has seen ${n === 1 ? 'it' : 'them'}.</p></div></div>` : ''; }
+function openTo() { $('to').innerHTML = '<div class="ui-menu__label">Move to</div>' + Object.entries(V).filter(([k]) => k !== v).map(([k, x]) => `<button class="ui-menu__item" data-to="${k}"><span>${x.n}</span><span class="ui-menu__end">${x.me ? 'only you' : num(Object.keys(x.p).length)}</span></button>`).join(''); }
+const ticked = () => [...document.querySelectorAll('#tab tbody input:checked')].map(i => i.closest('tr').dataset.n);
+function move(k, ns, by) { const a = V[v], b = V[k], plus = Object.keys(b.p).filter(x => !a.p[x]), minus = Object.keys(a.p).filter(x => !b.p[x]), one = ns.length === 1;
+  ask(`Move ${one ? ns[0] : ns.length + ' logins'} to ${b.n}?`, `${plus.length ? `<p><b>${plus.length} more ${plus.length === 1 ? 'person' : 'people'} can use ${one ? 'it' : 'them'}:</b> ${names(plus)}.</p>` : '<p>Nobody new gets in.</p>'}${minus.length ? `<p><b>${num(minus.length)} can no longer use ${one ? 'it' : 'them'}:</b> ${names(minus)}.</p>` : ''}`, `Move to ${b.n}`, () => { const mv = a.l.filter(l => ns.includes(l[0])); a.l = a.l.filter(l => !ns.includes(l[0])); b.l.push(...mv); draw(); $('vn').focus();
+    ui.toast(`${one ? ns[0] : ns.length + ' logins'} moved to ${b.n}`, { action: 'Undo', ms: 10000, onAction() { b.l = b.l.filter(l => !mv.includes(l)); a.l.push(...mv); draw(); } }); }, by); }
+function go(k) { v = k; draw(); note(); }
+document.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+  if (d.v) { go(d.v); document.querySelector(`[data-v="${v}"]`).focus(); } if (d.rm) rm(d.rm, t);
+  if (d.cp) { navigator.clipboard?.writeText('Maple-Rivet-29-Stool').catch(() => {}); ui.toast(`Password for ${V[v].l[d.cp][0]} copied. It leaves the clipboard in 60 seconds`, { kind: 'good', replace: true }); }
+  if (d.fill) ui.toast(`This opens the site and fills in ${V[v].l[d.fill][0]}`);
+  if (d.change) { const l = V[v].l[d.change], w = l[3]; l[3] = ''; l[2] = 'Changed today'; table(); note(); $('vn').focus(); ui.toast(`New password for ${l[0]} saved`, { action: 'Undo', onAction() { l[3] = w; l[2] = '15 December'; table(); note(); } }); }
+  if (t.dataset.uiMenu === 'to') openTo(); if (d.to) { const ns = ticked(); ui.hide($('to')); move(d.to, ns, $('vn')); }
+  if (t.id === 'add') { if (t.textContent === 'Add a person') { const c = V[v], free = Object.keys(P).filter(k => !c.p[k]); if (!free.length) return ui.toast('Everyone is already in this vault'); ask(`Add a person to ${c.n}`, `<div class="ui-field"><label class="ui-label" for="np1">Person</label><span class="ui-select"><select id="np1">${free.map(k => `<option value="${k}">${P[k]}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="np2">Can</label><span class="ui-select"><select id="np2"><option value="use">Fill in only</option><option value="see" selected>See and copy</option><option value="edit">Change logins</option></select></span><p class="ui-help">They can use all ${c.l.length} logins here, and every one added later.</p></div>`, 'Add person', () => { const k = $('np1').value; c.p[k] = $('np2').value; draw(); ui.toast(`${P[k]} is in ${c.n}`, { kind: 'good' }); }, t); }
+    else { ask(`Add a login to ${V[v].n}`, `<div class="ui-field"><label class="ui-label" for="l1">Name</label><input class="ui-input" id="l1" value="Parking permits"></div><div class="ui-field"><label class="ui-label" for="l2">User name</label><input class="ui-input" id="l2" value="admin@harrow.example" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="l3">Password</label><input class="ui-input ui-mono" id="l3" value="Cobalt-Pepper-46-Gate" autocomplete="off"></div>`, 'Save login', () => { V[v].l.push([$('l1').value.trim() || 'New login', $('l2').value.trim(), 'Never']); draw(); ui.toast(`Saved. ${V[v].me ? 'Only you' : num(Object.keys(V[v].p).length)} can use it`, { kind: 'good' }); }, t); } } });
+document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.r; if (e.target.id === 'sel') go(e.target.value); if (k) { const c = V[v], was = c.p[k]; c.p[k] = e.target.value; people(); document.querySelector(`[data-r="${k}"]`).focus(); ui.toast(`${P[k]}: ${R[c.p[k]][0].toLowerCase()}`, { action: 'Undo', onAction() { c.p[k] = was; people(); } }); } });
+document.addEventListener('ui:change', e => { if (e.target.closest('.ui-tabs')) label(); });
+if (S === 'fill-in-only') { v = 'mar'; V.mar.p = { ik: 'use', pr: 'own', ad: 'edit', jp: 'use' }; } if (S === 'empty-vault') v = 'tmp';
+if (S === 'people') $('tp').setAttribute('aria-selected', 'true');
+draw();
+if (S === 'fill-in-only') { $('vl').textContent = 'You can sign in with these. Priya has hidden the passwords.'; }
+if (S === 'someone-left') { gone('rc', seen.rc, 'Rina'); }
+if (S === 'moving') setTimeout(() => move('all', ['Payroll'], $('vn')), 60);
+</script>
+</body>
+</html>

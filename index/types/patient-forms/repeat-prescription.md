@@ -80,3 +80,4 @@ Made for it. The foot stays above the thumb with a full-width button.
 - [Approve repeat prescriptions in a batch](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/approve-repeats.md): Requests within your limits go in one press. The others say why they need a look.
 - [Medicines by time of day](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/medicines-by-time.md) in Patient records and visit notes: Today in order: morning, evening, bedtime. Press Taken for each.
 - [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
+- Alternative to [What do you need today?](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites/what-do-you-need-today.md) in Clinic websites: Eight big buttons for what patients come for: book, prescription, results, sick note and more.

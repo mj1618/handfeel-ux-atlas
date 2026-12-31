@@ -83,3 +83,4 @@ Day at the left, title and kind below each other, Download at the right. The siz
 - [Grouped list with sticky headings](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/under-headings.md) in Lists and feeds: Rows sit under day or letter headings that stay in view, with a list to jump by.
 - [Recent files with search](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers/recent-and-search.md) in File managers: One search field and the files you are likely to want now, whatever folder they are in.
 - [File list](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-lists/file-rows.md): One row per file: icon, full name, type and size, date, Download and a menu.
+- Alternative to [Downloads page by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/digital-downloads/downloads-by-day.md) in Digital goods and downloads: Every download on one page under Today, Yesterday and older dates, with a search.

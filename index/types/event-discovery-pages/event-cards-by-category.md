@@ -95,6 +95,8 @@ Days, tiles and each row swipe sideways with the next one showing at the edge; â
 - [Category directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/category-directory.md) in Directory pages: Shows every category with its count. Pick one to see the entries.
 - [Uniform card grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids/even-grid.md) in Card grids: Cards of one size, with picture, name and facts always in the same place.
 - Alternative to [Upcoming events section](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-discovery-pages/upcoming-events-section.md): The next three events as rows on your home page, with place, ticket button and a link to all.
+- Alternative to [Rows with continue watching](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes/rows-with-continue-watching.md) in Film and music start pages: What you started comes first and large. Below it, rows that each say why they are there.
+- Alternative to [Browse by mood and genre](https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes/browse-by-mood.md) in Film and music start pages: Choose how you feel, such as funny or a good cry, and see a short grid that fits.
 
 ## Tested by agents, not by people
 

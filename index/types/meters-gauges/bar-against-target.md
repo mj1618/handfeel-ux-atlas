@@ -82,3 +82,4 @@ Name at the left and figures at the right, with the bar below them at full width
 - [Goals scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-report-pages/goals-scorecard.md) in Analytics report pages: One row per goal: now, target, last 8 weeks and who looks after it. Worst first.
 - [Bar and share charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/bar-share-charts.md): Let someone compare a handful of things, or see what makes up a whole.
 - [Gauge with zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges/gauge-with-zones.md): A needle points into a named zone such as fast, on target or slow.
+- Alternative to [Target list with pace mark](https://mj1618.github.io/handfeel-ux-atlas/index/types/sales-targets/target-list.md) in Sales targets: One bar per person, with a mark where they should be today. Furthest behind is first.

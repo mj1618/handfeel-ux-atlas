@@ -86,7 +86,7 @@ This is the phone form. Name of the fact above, two values below it side by side
 - [Us versus them page](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/us-versus-them-page.md): Your product against one named rival, also where the rival is better.
 - [Horizontal scroll with fixed column](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-screen-tables/fixed-name-column.md) in Tables on small screens: The name column stays in place while the other columns scroll sideways.
 - [Feature comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/plan-pickers/everything-compared.md) in Pricing and plan pickers: Every feature on its own row, with plan names and buttons that stay on top.
-- Alternative to [Pros and cons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/pros-and-cons.md): Good points in one list, bad points in the other, for one thing at a time.
+- Alternative to [Compare cars side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/vehicle-listings/compare-cars-side-by-side.md) in Vehicle listings: Two to four cars in columns, one fact per line, and the best figure in each line is marked.
 
 ## Tested by agents, not by people
 
