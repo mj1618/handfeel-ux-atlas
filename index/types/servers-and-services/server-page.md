@@ -3,7 +3,7 @@
 
 One sentence says how the machine is, with the button that helps. Charts of its load follow.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hosting panels and internal tools where people open one machine to check or repair it

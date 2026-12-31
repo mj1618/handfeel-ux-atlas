@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone menu and call routing map (IVR)</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .page { max-width: 1240px; margin-inline: auto; width: 100%; padding-bottom: 48px; } .page > * { min-width: 0; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; } .two > * { min-width: 0; } .tools { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .map { position: relative; overflow-x: auto; padding: 4px; margin: -4px; } .in { position: relative; } .in > svg { position: absolute; inset: 0; pointer-events: none; } .in path { fill: none; stroke: var(--line-field); stroke-width: 1.5; } .in path.is-lit { stroke: var(--accent); stroke-width: 3; }
+  .n { display: block; box-sizing: border-box; text-align: left; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: 8px 12px 10px; cursor: pointer; line-height: 18px; overflow-wrap: anywhere; } .n:hover { background: linear-gradient(var(--wash-1), var(--wash-1)) var(--surface); } .map .n { position: absolute; width: var(--w, 156px); }
+  .n b { display: block; font-weight: var(--fw-strong); line-height: 20px; } .n .c { display: block; font-size: var(--fs-12); line-height: 18px; color: var(--text-muted); } .n .c kbd { font: inherit; font-weight: var(--fw-strong); color: var(--text); } .n .d { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .n.is-lit { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .n.is-now { background: var(--wash-accent); } .n.is-end { border-radius: 20px; } .n.is-hole { border-style: dashed; border-color: var(--bad); } .n.is-hole b { color: var(--bad); } .n[aria-current="true"] { outline: 2px solid var(--text); outline-offset: 2px; }
+  .tree.is-off { display: none; } .tree ul { margin-left: 18px; padding-left: 14px; border-left: 1px solid var(--line-press); } .tree li { padding-top: 8px; } .tree .n { width: 100%; }
+  .side { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); padding: 16px 20px 20px; display: grid; gap: 16px; } .side > * { min-width: 0; } .side h2 { font-size: var(--fs-16); line-height: 24px; } .side .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .hear { min-height: 96px; display: grid; gap: 4px; align-content: start; } .hear small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .hear p { line-height: 22px; text-wrap: pretty; } .hear p.big { font-size: var(--fs-16); font-weight: var(--fw-strong); }
+  .pad { display: grid; grid-template-columns: repeat(3, 56px); gap: 8px 16px; justify-content: center; } .pad button { height: 44px; border: 1px solid transparent; border-radius: 22px; background: var(--surface-2); color: var(--text-muted); font: inherit; font-size: var(--fs-16); font-variant-numeric: tabular-nums; cursor: pointer; } .pad button.is-on { background: var(--surface); border-color: var(--line-field); color: var(--text); font-weight: var(--fw-strong); } .pad button:hover { background: var(--wash-2); } .stack { display: grid; gap: 8px; } .stack .ui-btn { width: 100%; }
+  .trail { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); border-top: 1px solid var(--line); padding-top: 12px; }
+  .keys { display: grid; gap: 12px; } .keys li { display: grid; grid-template-columns: 28px minmax(0, 1fr) 32px; gap: 6px 8px; align-items: center; } .keys li > b { text-align: center; font-variant-numeric: tabular-nums; } .side .ui-textarea { min-height: 112px; }
+  .only { display: none; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .map, .tools .ui-segment { display: none; } .tree { display: block !important; } .side { display: none; border: 0; background: none; padding: 0; } body.is-side .side { display: grid; } body.is-side .flow, body.is-side .ui-pagehead { display: none; } .only { display: inline-flex; } .tools .only { width: 100%; } .pad { grid-template-columns: repeat(3, 72px); } .pad button { height: 52px; border-radius: 26px; } .keys li { grid-template-columns: 28px minmax(0, 1fr) 44px; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Phone menu</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" id="live" hidden>Put it live</button></div><p class="ui-pagehead__lead" id="lead" role="status"></p></header>
+  <div class="two">
+    <section class="flow" aria-label="The way of a call"><div class="tools"><span class="ui-segment" role="group" aria-label="View" id="view"><button data-value="map" aria-pressed="true">Map</button><button data-value="list" aria-pressed="false">List</button></span><button class="ui-btn ui-btn--lg only" id="try"><i data-ui-icon="phone"></i>Try a call</button></div>
+      <div class="map" id="map" tabindex="-1"><div class="in" id="in"></div></div><ul class="tree is-off" id="tree"></ul></section>
+    <aside class="side" id="side" aria-labelledby="sh"></aside>
+  </div>
+</main>
+<script>
+/* Corrigan Coffee Machines, whose agents use the other options of this type. */
+const $ = (id) => document.getElementById(id), E = ui.escape, S = ui.state;
+const TEAMS = { Repairs: 4, Orders: 3, Accounts: 2, Reception: 1 }, WAIT = { 1: '1 minute', 5: '5 minutes', 10: '10 minutes' };
+const TO = [['team:Repairs', 'Ring Repairs'], ['team:Orders', 'Ring Orders'], ['team:Accounts', 'Ring Accounts'], ['team:Reception', 'Ring Reception'], ['mail', 'Voicemail'], ['say', 'Play a message'], ['menu', 'Another menu'], ['back', 'Back to the main menu']];
+/* a step: kind, name, what callers hear, and the ways on: [key or condition, words, step] */
+const START = {
+  start: { k: 'start', t: 'Call comes in', on: [['open', 'When open', 'main'], ['shut', 'When closed', 'shut']] },
+  main: { k: 'menu', t: 'Main menu', say: 'Thank you for calling Corrigan Coffee Machines. For a repair, press 1. For an order, press 2. For an invoice, press 3.', on: [['1', 'Repair', 'rep'], ['2', 'Order', 'ord'], ['3', 'Invoice', 'acc'], ['none', 'Nothing pressed', 'rec']] },
+  rep: { k: 'team', t: 'Repairs', wait: 5, then: 'mail' }, acc: { k: 'team', t: 'Accounts', wait: 5, then: 'mail' }, rec: { k: 'team', t: 'Reception', wait: 1, then: 'mail' },
+  ord: { k: 'menu', t: 'Order menu', say: 'To hear where your order is, press 1. For anything else about an order, press 2.', on: [['1', 'Where it is', 'where'], ['2', 'Anything else', 'sal']] },
+  where: { k: 'say', t: 'Where it is', say: 'We send you a text message with the link to your order. Goodbye.' }, sal: { k: 'team', t: 'Orders', wait: 5, then: 'mail' },
+  shut: { k: 'mail', t: 'Voicemail', say: 'We are closed and open again tomorrow at 8 am. Please leave a message after the tone.' } };
+let N, dirty = false, view = 'map', sel = null, call = null, seq = 0;
+const cond = (k, w) => /^\d$/.test(k) ? `Press <kbd>${k}</kbd>` : w;
+const about = (n) => ({ start: '(03) 5550 0177', menu: n.on ? `${n.on.filter(([k]) => k !== 'none').length} keys` : '', team: `${TEAMS[n.t] === 1 ? 'Rings 1 person' : `Rings ${TEAMS[n.t]} people`}, then ${n.then === 'mail' ? 'voicemail' : 'the menu'}`, mail: 'Leaves a message', say: 'Then the call ends', back: 'Hears it again', hole: 'The call would end here' })[n.k];
+const step = (id) => N[id] || { k: 'hole', t: 'Choose a step' };
+/* every place in the tree: parent, condition, step. A hole has no step yet */
+function walk(id = 'start', c = '', from = null, at = 0, i = 0) { const n = step(id), x = { id, n, c, from, i, kids: [] }; x.kids = (n.on || []).map(([k, w, to], j) => walk(to, cond(k, w), id, at + 1, j)); x.at = at; return x; }
+const flat = (x) => [x, ...x.kids.flatMap(flat)], holes = () => flat(walk()).filter((x) => x.n.k === 'hole');
+const lit = (x) => call && call.path.includes(x.id) && (!x.from || call.path.includes(x.from));
+const box = (x) => `<button class="n ${lit(x) ? 'is-lit' : ''} ${call?.at === x.id ? 'is-now' : ''} ${['mail', 'say', 'back'].includes(x.n.k) ? 'is-end' : ''} ${x.n.k === 'hole' ? 'is-hole' : ''}" data-n="${x.n.k === 'hole' ? x.from : x.id}" ${x.n.k === 'hole' ? `data-hole="${x.i}"` : ''} ${sel === x.id ? 'aria-current="true"' : ''}>${x.c ? `<span class="c">${x.c}</span>` : ''}<b>${E(x.n.t)}</b><span class="d">${about(x.n)}</span></button>`;
+function draw() {
+  const T = walk(), F = flat(T), room = document.querySelector('.flow').clientWidth || 800, many = Math.max(...F.map((x) => x.at)) + 1, G = room < 774 ? 34 : 50, W = Math.max(124, Math.min(156, Math.floor((room - G * (many - 1)) / many))); $('in').style.setProperty('--w', W + 'px'); $('in').innerHTML = '<svg aria-hidden="true"></svg>' + F.map(box).join(''); $('tree').innerHTML = (function li(x) { return `<li>${box(x)}${x.kids.length ? `<ul>${x.kids.map(li).join('')}</ul>` : ''}</li>`; })(T);
+  $('map').hidden = view !== 'map'; $('tree').classList.toggle('is-off', view !== 'list'); const B = [...$('in').querySelectorAll('.n')]; F.forEach((x, i) => { x.h = B[i].offsetHeight || 76; });
+  let y = 0; (function place(x) { if (!x.kids.length) { x.y = y; y += x.h + 14; } else { x.kids.forEach(place); const a = x.kids[0], z = x.kids.at(-1); x.y = Math.max(0, (a.y + a.h / 2 + z.y + z.h / 2) / 2 - x.h / 2); y = Math.max(y, x.y + x.h + 14); } })(T);
+  F.forEach((x, i) => { B[i].style.left = x.at * (W + G) + 'px'; B[i].style.top = x.y + 'px'; }); const w = many * (W + G) - G, svg = $('in').firstChild; $('in').style.width = w + 'px'; $('in').style.height = y + 'px'; svg.setAttribute('width', w); svg.setAttribute('height', y);
+  const P = F.flatMap((x) => x.kids.map((k) => { const X = x.at * (W + G) + W, a = x.y + x.h / 2, b = k.y + k.h / 2; return [lit(k) && lit(x), `M${X} ${a}C${X + G * .55} ${a} ${X + G * .45} ${b} ${X + G} ${b}`]; })); svg.innerHTML = P.sort((a, b) => a[0] - b[0]).map(([l, d]) => `<path class="${l ? 'is-lit' : ''}" d="${d}"/>`).join('');
+  const h = holes().length; $('live').hidden = !dirty; $('lead').textContent = h ? `${h === 1 ? 'One key leads' : `${h} keys lead`} nowhere. Choose what happens there.` : dirty ? 'Draft. Callers still hear the old menu.' : 'Live since 14 December. Press a step to change it.';
+}
+/* ---- the test call ---- */
+function arrive(id, note = '') {
+  if (!id || !N[id]) { call.at = ''; call.end = 'The call ends here. Nothing is set.'; return; } const n = N[id]; if (n.k === 'back') { call.path = call.path.slice(0, 2); call.said.push('Back to the main menu'); return arrive('main'); }
+  call.at = id; call.note = note; if (!call.path.includes(id)) call.path.push(id); if (n.k === 'mail') call.end = 'Leaves a message'; if (n.k === 'say') call.end = 'The call ends'; if (n.k !== 'menu') call.miss = 0; }
+function begin(open) { call = { open, path: ['start'], said: [open ? 'Open' : 'Closed'], at: 'start', miss: 0, end: '', note: '' }; const w = N.start.on[open ? 0 : 1]; arrive(w[2]); }
+function press(k) {
+  const n = N[call?.at]; if (!n || n.k !== 'menu' || call.end) return; const w = n.on.find((o) => o[0] === k);
+  if (w) { call.said.push(k === 'none' ? 'Nothing pressed' : `${k}, ${w[1]}`); arrive(w[2]); } else if (k === 'none' || call.miss) { const r = n.on.find((o) => o[0] === 'none'); if (r) { call.said.push('No key that works'); arrive(r[2]); } else { call.end = 'The call ends'; call.said.push('Nothing pressed'); } } else { call.miss = 1; call.note = `Key ${k} does nothing. They hear it again.`; } side(); draw(); }
+function side() {
+  const s = $('side'); if (sel) return edit(); const n = call && N[call.at], back = `<button class="ui-btn ui-btn--ghost ui-btn--icon only" data-do="flow" aria-label="Back to the steps">${ui.icon('arrow-left')}</button>`;
+  const trail = call ? `<p class="trail">${call.said.map(E).join(' › ')}</p>` : '', again = `<div class="stack"><button class="ui-btn" data-do="open">Call while open</button><button class="ui-btn" data-do="shut">Call when closed</button></div>`;
+  let body = ''; if (!call) body = `<p class="ui-muted">Go the way of a caller. The map lights up behind you.</p>${again}`;
+  else if (call.end) body = `<div class="hear" role="status">${n?.say ? `<small>They hear</small><p>“${E(n.say)}”</p>` : ''}<p class="big">${E(call.end)}</p>${n?.k === 'mail' || call.mail ? '<small>It goes to service@corrigan.example</small>' : ''}</div>${trail}${again}`;
+  else if (n.k === 'team') body = `<div class="hear" role="status"><small>It rings</small><p class="big">${E(n.t)}, ${TEAMS[n.t] === 1 ? '1 person' : `${TEAMS[n.t]} people`}</p><small>For ${WAIT[n.wait]}, then ${n.then === 'mail' ? 'voicemail' : 'back to the main menu'}</small></div>${trail}<div class="stack"><button class="ui-btn" data-do="yes">Somebody answers</button><button class="ui-btn" data-do="no">Nobody answers</button></div>`;
+  else { const on = n.on.map((o) => o[0]); body = `<div class="hear" role="status"><small>${call.note ? E(call.note) : 'They hear'}</small><p>“${E(n.say)}”</p></div><div class="pad" role="group" aria-label="Keypad">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '*', 0, '#'].map((k) => `<button class="${on.includes(String(k)) ? 'is-on' : ''}" data-key="${k}" ${k === '*' ? 'aria-label="Star"' : k === '#' ? 'aria-label="Hash"' : ''}>${k}</button>`).join('')}</div>${trail}<div class="stack"><button class="ui-btn" data-do="none">Press nothing</button></div>`; }
+  s.innerHTML = `<div class="top">${back}<h2 id="sh" tabindex="-1" style="flex:1">Try a call</h2>${call && !call.end ? `<button class="ui-btn ui-btn--sm" data-do="hang">Hang up</button>` : ''}</div>${body}`;
+}
+/* ---- the settings of one step ---- */
+const pick = (id, to, label) => { const v0 = val(to); return `<span class="ui-select"><select id="${id}" aria-label="${E(label)}"><option value="" ${v0 ? '' : 'selected'}>Choose a step</option>${TO.map(([v, t]) => `<option value="${v}" ${v === v0 ? 'selected' : ''}>${v === 'menu' && v0 === 'menu' ? E(N[to].t) : t}</option>`).join('')}</select></span>`; };
+const val = (id) => { const n = N[id]; return !n ? '' : n.k === 'team' ? `team:${n.t}` : n.k; };
+function warn(n) { const said = [...(n.say || '').matchAll(/press (\d)/gi)].map((m) => m[1]), have = n.on.map((o) => o[0]).filter((k) => k !== 'none'), a = have.find((k) => !said.includes(k)), b = said.find((k) => !have.includes(k)); return a ? `Key ${a} is not in the text, so nobody presses it.` : b ? `The text says press ${b}, but key ${b} does nothing.` : ''; }
+function edit() {
+  const n = N[sel]; let f = ''; const text = (l) => `<div class="ui-field"><label class="ui-label" for="say">${l}</label><textarea class="ui-textarea" id="say">${E(n.say || '')}</textarea><p class="ui-error" id="sayw" ${n.k === 'menu' && warn(n) ? '' : 'hidden'}>${ui.icon('alert', 'sm')}<span>${n.k === 'menu' ? warn(n) : ''}</span></p></div>`;
+  if (n.k === 'start') f = `<p class="ui-muted">Open Monday to Friday, 8 am to 5:30 pm. The hours are set under Calls when closed.</p>${n.on.map(([k, w, to], i) => `<div class="ui-field"><label class="ui-label" for="g${i}">${w}</label>${pick(`g${i}`, to, w)}</div>`).join('')}`;
+  if (n.k === 'menu') f = `${text('What callers hear')}<div class="ui-field"><span class="ui-label">Keys</span><ul class="keys">${n.on.map(([k, w, to], i) => k === 'none' ? '' : `<li><b>${k}</b>${pick(`g${i}`, to, `Key ${k}`)}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-off="${i}" aria-label="Remove key ${k}">${ui.icon('x', 'sm')}</button></li>`).join('')}</ul></div>${n.on.length < 9 ? `<button class="ui-btn" data-do="add">${ui.icon('plus', 'sm')}Add a key</button>` : ''}${n.on.map(([k, w, to], i) => k !== 'none' ? '' : `<div class="ui-field"><label class="ui-label" for="g${i}">If they press nothing</label>${pick(`g${i}`, to, 'If they press nothing')}</div>`).join('')}`;
+  if (n.k === 'team') f = `<div class="ui-field"><label class="ui-label" for="team">Team</label><span class="ui-select"><select id="team">${Object.keys(TEAMS).map((t) => `<option ${t === n.t ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="wait">Rings for</label><span class="ui-select"><select id="wait">${Object.entries(WAIT).map(([v, t]) => `<option value="${v}" ${+v === n.wait ? 'selected' : ''}>${t}</option>`).join('')}</select></span></div><div class="ui-field"><label class="ui-label" for="then">Then</label><span class="ui-select"><select id="then"><option value="mail" ${n.then === 'mail' ? 'selected' : ''}>Voicemail</option><option value="back" ${n.then === 'back' ? 'selected' : ''}>Back to the main menu</option></select></span></div>`;
+  if (n.k === 'mail' || n.k === 'say') f = `${text('What callers hear')}<p class="ui-muted ui-small">${n.k === 'mail' ? 'Messages go to service@corrigan.example.' : 'Then the call ends.'}</p>`; if (n.k === 'back') f = '<p class="ui-muted">They hear the main menu again.</p>';
+  $('side').innerHTML = `<div class="top"><h2 id="sh" tabindex="-1" style="flex:1">${E(n.t)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-do="close" aria-label="Close the settings">${ui.icon('x')}</button></div>${f}`;
+}
+function make(v) { if (!v) return ''; const id = 's' + ++seq, [k, t] = v.split(':'); N[id] = { team: { k: 'team', t, wait: 5, then: 'mail' }, mail: { k: 'mail', t: 'Voicemail', say: 'Please leave a message after the tone.' }, say: { k: 'say', t: 'Message', say: 'Thank you for calling. Goodbye.' }, menu: { k: 'menu', t: 'New menu', say: 'For the first choice, press 1.', on: [['1', 'First choice', '']] }, back: { k: 'back', t: 'Main menu' } }[k]; return id; }
+const keep = () => { dirty = true; call = null; }, was = () => [JSON.stringify(N), dirty], undo = ([n, d]) => { N = JSON.parse(n); dirty = d; if (!N[sel]) sel = null; call = null; side(); draw(); };
+$('side').addEventListener('change', (e) => { const n = N[sel], x = e.target; if (!n || x.id === 'say') return; const o = was(); if (/^g\d$/.test(x.id)) { const w = n.on[+x.id[1]], big = N[w[2]]?.k === 'menu' && flat(walk(w[2])).length > 1; w[2] = make(x.value); if (x.value && /^\d$/.test(w[0])) w[1] = N[w[2]].t; if (big) ui.toast('That menu and its keys are gone', { action: 'Undo', ms: 10000, onAction: () => undo(o) }); } if (x.id === 'team') n.t = x.value; if (x.id === 'wait') n.wait = +x.value; if (x.id === 'then') n.then = x.value; keep(); const id = x.id; side(); draw(); $(id)?.focus(); });
+$('side').addEventListener('input', (e) => { if (e.target.id !== 'say') return; const n = N[sel]; n.say = e.target.value; if (n.k === 'menu') { const w = warn(n); $('sayw').hidden = !w; $('sayw').lastElementChild.textContent = w; } if (!dirty || call) { keep(); draw(); } });
+$('side').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, n = N[sel];
+  if (d.key !== undefined) { const k = d.key; press(k); ($('side').querySelector(`[data-key="${k}"]`) || $('sh')).focus(); return; } if (d.off) { const o = was(), k = n.on[+d.off][0]; n.on.splice(+d.off, 1); keep(); side(); draw(); $('sh').focus(); return ui.toast(`Key ${k} removed`, { action: 'Undo', onAction: () => undo(o) }); }
+  if (d.do === 'add') { const k = '123456789'.split('').find((x) => !n.on.some((o) => o[0] === x)), at = n.on.findIndex((o) => o[0] === 'none'); n.on.splice(at < 0 ? n.on.length : at, 0, [k, 'New key', '']); n.on.sort((a, z) => a[0].localeCompare(z[0])); keep(); side(); draw(); $(`g${n.on.findIndex((o) => o[0] === k)}`).focus(); }
+  if (d.do === 'close') { const id = sel; sel = null; document.body.classList.remove('is-side'); side(); draw(); (document.querySelector(`${view === 'map' && innerWidth > 860 ? '#in' : '#tree'} [data-n="${id}"]`))?.focus({ preventScroll: true }); }
+  if (d.do === 'open' || d.do === 'shut') { begin(d.do === 'open'); side(); draw(); $('sh').focus({ preventScroll: true }); } if (d.do === 'hang') { call = null; side(); draw(); $('side').querySelector('[data-do=open]').focus(); } if (d.do === 'none') { press('none'); $('sh').focus(); }
+  if (d.do === 'yes') { call.said.push('Answered'); call.end = `${N[call.at].t} talks to the caller`; side(); draw(); $('sh').focus(); } if (d.do === 'no') { const t = N[call.at]; if (t.then === 'mail') { call.said.push('Voicemail'); call.end = 'Leaves a message'; call.mail = 1; } else { call.said.push('Back to the main menu'); call.path = ['start', 'main']; arrive('main'); } side(); draw(); $('sh').focus(); }
+  if (d.do === 'flow') { document.body.classList.remove('is-side'); $('try').focus(); } });
+document.querySelector('.flow').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (!b) return; sel = b.dataset.n; const hole = b.dataset.hole; document.body.classList.add('is-side'); side(); draw(); if (hole) $(`g${hole}`).focus(); else $('sh').focus({ preventScroll: true }); if (innerWidth <= 860) scrollTo(0, 0); });
+$('try').onclick = () => { sel = null; document.body.classList.add('is-side'); side(); draw(); $('sh').focus(); scrollTo(0, 0); };
+$('view').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+$('live').onclick = () => { const h = holes(); if (h.length) { (document.querySelector(`${innerWidth > 860 && view === 'map' ? '#in' : '#tree'} .is-hole`)).click(); return ui.toast('Choose what happens here first', { kind: 'warn' }); } dirty = false; draw(); $('lead').textContent = 'Live since just now. New callers hear this menu.'; ui.toast('The new menu is live'); };
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.matches('input, textarea, select')) return; if (/^\d$/.test(e.key) && !sel && N[call?.at]?.k === 'menu') press(e.key); if (e.key === 'Escape' && sel) $('side').querySelector('[data-do=close]').click(); });
+let seen = 0; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (N && w && w !== seen) { seen = w; const f = document.activeElement?.closest('.flow [data-n]'); if (!f) draw(); } }).observe(document.querySelector('.flow'));
+document.addEventListener('ui:state', () => { N = JSON.parse(JSON.stringify(START)); call = null; sel = null; const s = ui.state;
+  if (s === 'default') begin(true); if (s === 'repairs-ring') { begin(true); press('1'); } if (s === 'closed') begin(false); if (s === 'nobody-answers') { begin(true); press('3'); call.said.push('Voicemail'); call.end = 'Leaves a message'; call.mail = 1; } if (s === 'change-a-menu') sel = 'main'; if (s === 'key-leads-nowhere') { N.main.on.splice(3, 0, ['4', 'New key', '']); dirty = true; sel = 'main'; } if (s === 'list') { begin(true); press('2'); view = 'list'; $('view').children[0].setAttribute('aria-pressed', false); $('view').children[1].setAttribute('aria-pressed', true); }
+  if (!['default', 'list'].includes(s)) document.body.classList.add('is-side'); side(); draw(); document.fonts?.ready.then(draw); });
+</script>
+</body>
+</html>

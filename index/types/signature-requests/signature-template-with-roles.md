@@ -3,7 +3,7 @@
 
 Fields belong to roles such as Customer. Each time you only fill in names and amounts.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Leases, service agreements, employment papers and anything sent every week

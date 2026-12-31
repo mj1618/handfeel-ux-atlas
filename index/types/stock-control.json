@@ -3,7 +3,7 @@
  "name": "Stock and receiving",
  "section": "commerce-admin",
  "job": "Know what is in stock and where, keep the counts right, and order in time.",
- "summary": "Stock by place, corrections, receiving, stocktakes, reordering, forecast, tracing, warehouse map and van stock.",
+ "summary": "Stock by place, corrections, receiving, counts, batch rules, reordering, projection, tracing and van stock.",
  "usefulness": 58,
  "aka": [
   "inventory management",
@@ -52,7 +52,27 @@
   "truck stock",
   "van inventory",
   "trunk stock",
-  "van replenishment"
+  "van replenishment",
+  "FEFO",
+  "FIFO",
+  "LIFO",
+  "first expired first out",
+  "stock rotation",
+  "batch picking rule",
+  "stock selection method",
+  "removal strategy",
+  "allocation strategy",
+  "projected stock",
+  "stock projection",
+  "forecast stock",
+  "projected available balance",
+  "stock forecast chart",
+  "food inventory",
+  "bar inventory",
+  "liquor inventory",
+  "shelf to sheet",
+  "stocktake by shelf",
+  "inventory value"
  ],
  "tags": [
   "inventory",
@@ -87,9 +107,19 @@
    "because": "Hands stay on the goods, and what the system expects does not sway the count."
   },
   {
+   "if": "You count shelf by shelf without barcodes, with cases, bottles and open ones",
+   "use": "count-in-shelf-order",
+   "because": "The list has the order of the shelf, and the value of the stock is there when you finish."
+  },
+  {
    "if": "Regular goods run out, or are ordered by gut feeling",
    "use": "order-before-it-runs-out",
    "because": "It turns sales and delivery times into an order per supplier that is ready to send."
+  },
+  {
+   "if": "You must know whether a delivery comes in time, or when you can promise goods",
+   "use": "stock-day-by-day-ahead",
+   "because": "It draws every order and delivery ahead and names the first day that is too low."
   },
   {
    "if": "People ask where the stock went",
@@ -135,6 +165,11 @@
    "if": "Parts leave on vans and are used up on jobs",
    "use": "refill-the-vans",
    "because": "The jobs write the list, one per van, ready for the morning."
+  },
+  {
+   "if": "Batches expire, or old and new stock lie side by side",
+   "use": "which-stock-leaves-first",
+   "because": "The rule picks the batch, and you see on real stock what it takes."
   }
  ],
  "compare": {
@@ -258,6 +293,30 @@
     "Parts booked on jobs",
     "Made for it",
     "Medium"
+   ],
+   "count-in-shelf-order": [
+    "A fridge, store room or bar",
+    "Parts, cases and stock value",
+    "Weekly",
+    "Products in shelf order, costs",
+    "Made for it",
+    "Low to medium"
+   ],
+   "stock-day-by-day-ahead": [
+    "One product, 8 weeks ahead",
+    "Seeing when it gets tight",
+    "When you promise or order",
+    "Orders and deliveries with dates",
+    "Good, calendar instead of dragging",
+    "Medium: the chart"
+   ],
+   "which-stock-leaves-first": [
+    "Batches of one product",
+    "Using old stock first",
+    "Set once per product",
+    "Batches with dates and shelves",
+    "Good, rules below each other",
+    "Medium: the picking rule"
    ]
   }
  },
@@ -274,7 +333,11 @@
   "A different reason or note for each state, such as what is broken",
   "Freight and duty also by volume, or the same for each product line",
   "The map in 3D or level by level, for high racks",
-  "Weeks instead of months in the forecast"
+  "Weeks instead of months in the forecast",
+  "The safety level changed on the projected line",
+  "Tenths of an open bottle with a slider on its picture",
+  "A minimum of days left per customer when a batch is picked",
+  "The last count hidden until you have typed"
  ],
  "pitfalls": [
   "One number called \"stock\". In stock, promised, set aside, for sale and on the way are different figures. Say which one it is.",
@@ -294,7 +357,11 @@
   "Rounding each share, so that the parts do not add up to the bill.",
   "A forecast that overwrites what people typed when it is worked out again.",
   "A warehouse map coloured without numbers, or in red and green. Use one colour and write the figure in the box.",
-  "A van that is refilled by what is planned. Take parts off when the job is done."
+  "A van that is refilled by what is planned. Take parts off when the job is done.",
+  "A stock count that treats an empty field as 0. Nobody knows what was forgotten.",
+  "Cases typed as bottles. Say what the number adds up to, compared with last time.",
+  "Batches taken in by hand without a date, under a rule that needs one. Mark them.",
+  "A projected line that leaves out the everyday sales and says nothing about it."
  ],
  "usedIn": [
   "logistics-screen",
@@ -312,7 +379,9 @@
   "imports-exports",
   "change-history",
   "organisation-settings",
-  "job-sheets"
+  "job-sheets",
+  "expiring-and-blocked-stock",
+  "trend-charts"
  ],
  "sources": [
   {
@@ -515,6 +584,62 @@
    "url": "https://softbasesystems.freshdesk.com/en/support/solutions/articles/150000215702-3-0-service-van-replenishment",
    "publisher": "Softbase",
    "howUsed": "Parts that left each van since the last run are topped up, with one sheet per van and a list of what the store could not cover.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How CartonCloud chooses outgoing stock: stock selection methods",
+   "url": "https://help.cartoncloud.com/knowledge/how-cartoncloud-chooses-outgoing-stock-stock-selection-methods",
+   "publisher": "CartonCloud",
+   "howUsed": "The rules per product (first to expire, first in, last in, location efficiency), their tie-breakers, and fewest picks.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Removal strategies",
+   "url": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.html",
+   "publisher": "Odoo",
+   "howUsed": "The same rules set by product category or location, with closest location and least packages.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Forecasted report",
+   "url": "https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/inventory/warehouses_storage/reporting/forecast.html",
+   "publisher": "Odoo",
+   "howUsed": "Graph of stock over time with incoming, outgoing and forecasted figures for one product.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Analyze impact on inventory",
+   "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faurp/analyze-impact-on-inventory.html",
+   "publisher": "Oracle",
+   "howUsed": "The balance before and after a change as a solid and a dotted line, over a band for the safety stock.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Projection tab explained",
+   "url": "https://intercom.help/netstock/en/articles/12529813-projection-tab-explained",
+   "publisher": "Netstock",
+   "howUsed": "Closing stock at the end of each day, arrival of orders, and the point below zero.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Shelf to sheet inventory",
+   "url": "https://docs.restaurant365.com/docs/shelf-to-sheet-inventory",
+   "publisher": "Restaurant365",
+   "howUsed": "Folders per storage location, items in the order of the shelf, moved by dragging.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "xtraCHEF: inventory counts",
+   "url": "https://support.toasttab.com/en/article/xtraCHEF-Inventory-Counts?lang=en_US",
+   "publisher": "Toast",
+   "howUsed": "Counting by unit, the same product in several sections, and beginning and ending value.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -771,6 +896,10 @@
    "linkedFrom": [
     {
      "ref": "stock-control/what-arrived",
+     "as": "alternative"
+    },
+    {
+     "ref": "stock-control/count-in-shelf-order",
      "as": "alternative"
     },
     {
@@ -1180,7 +1309,7 @@
      "as": "alternative"
     },
     {
-     "ref": "stock-control/forecast-with-your-changes",
+     "ref": "stock-control/stock-day-by-day-ahead",
      "as": "alternative"
     }
    ],
@@ -1309,7 +1438,7 @@
      "as": "alternative"
     },
     {
-     "ref": "stock-control/forecast-with-your-changes",
+     "ref": "stock-control/stock-day-by-day-ahead",
      "as": "alternative"
     }
    ],
@@ -1429,6 +1558,10 @@
     {
      "ref": "order-handling/rules-choose-who-sends",
      "as": "alternative"
+    },
+    {
+     "ref": "stock-control/which-stock-leaves-first",
+     "as": "alternative"
     }
    ],
    "path": "web/commerce-admin/stock-control/which-place-sends-first.html",
@@ -1438,6 +1571,130 @@
     820
    ],
    "previewPhone": "web/commerce-admin/stock-control/previews/which-place-sends-first-phone.jpg"
+  },
+  {
+   "id": "count-in-shelf-order",
+   "name": "Count sheet in shelf order",
+   "usefulness": 42,
+   "idea": "Goods listed as they stand on the shelf; type cases, bottles or parts of one, and the value adds up.",
+   "bestFor": "Restaurants, bars, cafes and small shops that count every week and buy by the case but use single and open ones.",
+   "avoidWhen": "Every piece has a barcode and thousands are counted. Scan them then.",
+   "tradeoffs": {
+    "gains": [
+     "You walk once along the shelf and type straight down the list",
+     "Open bottles and part cases count, so the value is right",
+     "A slip between cases and bottles is caught while you stand there"
+    ],
+    "costs": [
+     "Somebody has to put the list in the order of the shelf, and keep it so",
+     "Seeing the last count can sway the new one",
+     "Costs must be up to date for the value to mean anything"
+    ]
+   },
+   "seenIn": [
+    "Restaurant365 (Shelf to Sheet Inventory)",
+    "Toast xtraCHEF (inventory counts)",
+    "Oracle NetSuite (shelf-to-sheet count)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "\"Stock count\" and the business; button Change the order",
+     "A tab per place with how many are counted: Walk-in fridge 7/7, Dry store 1/4, Bar 0/6",
+     "Heading per shelf, then a row per product: name, last count below it, a field for cases, a field for single units, value",
+     "Bar at the bottom that stays: value counted so far, value of the last count, how many are counted, Finish count"
+    ],
+    "flow": [
+     "Choose the place and stand in front of it",
+     "Type cases, Enter, type bottles, Enter. The focus goes down the shelf, then to the next place",
+     "The value of the row and the total follow at every key",
+     "Far more than last time: a line says what it adds up to and offers the likely meaning, \"I meant 24 bottles\"",
+     "Finish. Lines that are still empty are listed by place: go and count, use the last count, or they are all gone",
+     "The result: total value, difference to the last count, value per place, what changed most"
+    ],
+    "behaviour": [
+     "Empty means not counted. 0 means none left. They are never mixed up",
+     "Both fields take parts: 5.5, .5, 1/2 and ½ are all read",
+     "Units = cases x pieces in a case + single ones. Value = units x cost of one unit",
+     "Products not bought by the case have one field, under the single units",
+     "The question about cases or bottles comes when at least 2 cases are typed and the sum is more than three times the last count plus one case",
+     "The same product may stand in several places. Each place is counted alone, and the result adds them up",
+     "Saved at every key; you can stop and go on later",
+     "Last count used for a missing line is said in the result",
+     "New order of the shelf is kept for the next count"
+    ],
+    "states": [
+     "Partly counted",
+     "Not started: all fields empty",
+     "24 cases typed instead of 24 bottles",
+     "Changing the order: handles and arrows in place of the fields",
+     "Finish with lines missing",
+     "Finished: value and changes",
+     "A text that is not a number: said below the row, not added up"
+    ],
+    "keyboard": [
+     "Enter: next field, Shift Enter: the one before",
+     "Tab: the same way",
+     "Arrow buttons in Change the order: move one place, also on to the next shelf"
+    ],
+    "phone": "Name, last count and value in the first lines, two large fields below them with the number keys. The total and Finish count stay at the bottom.",
+    "a11y": [
+     "Every field is named with product and unit: \"Gin, 700 ml, cases of 6\"",
+     "How many are counted is a status region",
+     "Moving a row is said: product, shelf, position",
+     "Arrows do the same as dragging"
+    ],
+    "copy": [
+     "\"Last 1 case, 3.5 bottles\", in the words of the shelf, never \"9.5 units\"",
+     "\"24 cases are 288 bottles. Last time it was 2 cases, 7 bottles.\"",
+     "\"They are all gone, 0\" in place of \"Set to zero\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The normal device: large fields, number keys, total at the bottom"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same list, held in one hand; the desktop columns fit"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "Typing in a sheet that was counted on paper: print the list in shelf order"
+    }
+   ],
+   "alternatives": [
+    "count-with-a-scanner",
+    "change-with-a-reason",
+    "counts-by-place",
+    "editable-grids/one-column-open"
+   ],
+   "states": [
+    "default",
+    "not-started",
+    "bar",
+    "cases-or-bottles",
+    "change-the-order",
+    "not-counted",
+    "finished"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "commerce"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/stock-control/count-in-shelf-order.html",
+   "preview": "web/commerce-admin/stock-control/previews/count-in-shelf-order.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/commerce-admin/stock-control/previews/count-in-shelf-order-phone.jpg"
   },
   {
    "id": "share-out-what-arrived",
@@ -1563,6 +1820,126 @@
    "previewPhone": "web/commerce-admin/stock-control/previews/share-out-what-arrived-phone.jpg"
   },
   {
+   "id": "stock-day-by-day-ahead",
+   "name": "Projected stock line",
+   "usefulness": 40,
+   "idea": "One product drawn ahead: every order and delivery is a step, and the first day it is too low is marked.",
+   "bestFor": "Buyers and planners who have to promise a date, or see whether a delivery comes in time.",
+   "avoidWhen": "You only want to know what to order today. Reorder suggestions answer that for all products at once.",
+   "tradeoffs": {
+    "gains": [
+     "Shows when it gets tight, how long, and why",
+     "Move a delivery and see at once whether that would help",
+     "The old line stays as a dashed one, so the gain is visible"
+    ],
+    "costs": [
+     "One product at a time",
+     "Only as good as the delivery dates suppliers give",
+     "Usual sales are an average and hide a busy weekend"
+    ]
+   },
+   "seenIn": [
+    "Odoo (forecasted report)",
+    "Oracle Fusion Replenishment Planning (projected available balance)",
+    "Netstock (projection tab)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Choice of product, and a switch that adds usual sales per week",
+     "The answer as the largest words: \"Too low from Thu 14 Jan\", and one line with the lowest number and the day it is back",
+     "Key for the dashed line: \"Safety level 24\". Step line for 8 weeks, that level across it, the part below it filled, the first day marked",
+     "A lane below the chart with a chip per delivery, to drag",
+     "After a move: from which day to which, Put it back, Ask the supplier for this date",
+     "Table with each order, move and delivery: day, what, change, in stock after"
+    ],
+    "flow": [
+     "Choose a product. The words say whether there is a problem",
+     "Point at a day: how many are in stock and what happens on it",
+     "Drag a delivery along the lane. Line, words and table follow while you drag",
+     "Or press its day in the table and choose one in the calendar",
+     "Ask the supplier for the new day, or put it back"
+    ],
+    "behaviour": [
+     "Stock is counted at the end of the day: what comes in and goes out on one day is added together",
+     "Below the safety level is \"too low\", below 0 is \"runs out\", and the more urgent one is the heading",
+     "Only deliveries can be moved. Orders of customers stand where they were promised",
+     "Deliveries land on weekdays; a weekend goes to the nearest weekday",
+     "A moved day is a trial on this page until the supplier says yes",
+     "Usual sales are taken off evenly per day, on top of the known orders",
+     "The line goes on below zero, so that you see how many are missing"
+    ],
+    "states": [
+     "Too low for a few days",
+     "A delivery moved, old line dashed",
+     "With usual sales: runs out",
+     "Never too low",
+     "Runs out and no delivery on the way",
+     "Nothing planned: a flat line"
+    ],
+    "keyboard": [
+     "Left and right on a delivery: one weekday, Page up and down: a week",
+     "Enter on a day in the table: the calendar",
+     "Tab: product, switch, deliveries, buttons, table"
+    ],
+    "phone": "Narrower chart with a date every two weeks and no numbers on the steps. Chips are 44 px high, and the calendar comes as a sheet. The table becomes cards.",
+    "a11y": [
+     "Each delivery is a slider that says its day: \"Tue 19 Jan\"",
+     "The heading is a status region, so a move is answered in words",
+     "The table holds everything the chart shows; low numbers also say \"below the safety level\""
+    ],
+    "copy": [
+     "\"Too low from Thu 14 Jan\", not \"Projected available balance under minimum\"",
+     "\"18 left, the safety level is 24. Back above it on Tue 19 Jan.\"",
+     "\"Only on this page so far.\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The sentence and the line; move deliveries by the calendar in the list"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same page, chips are dragged with a finger"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Only the notice: \"Foam frisbee too low from Thu 14 Jan\""
+    }
+   ],
+   "alternatives": [
+    "order-before-it-runs-out",
+    "forecast-with-your-changes",
+    "stock-history"
+   ],
+   "states": [
+    "default",
+    "delivery-moved",
+    "usual-sales",
+    "stays-above",
+    "runs-out",
+    "nothing-planned"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/stock-control/stock-day-by-day-ahead.html",
+   "preview": "web/commerce-admin/stock-control/previews/stock-day-by-day-ahead.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/commerce-admin/stock-control/previews/stock-day-by-day-ahead-phone.jpg"
+  },
+  {
    "id": "forecast-with-your-changes",
    "name": "Demand forecast you can overrule",
    "usefulness": 39,
@@ -1676,7 +2053,12 @@
     "logistics",
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "stock-control/stock-day-by-day-ahead",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/stock-control/forecast-with-your-changes.html",
    "preview": "web/commerce-admin/stock-control/previews/forecast-with-your-changes.jpg",
    "previewSize": [
@@ -1815,6 +2197,127 @@
     860
    ],
    "previewPhone": "web/commerce-admin/stock-control/previews/find-the-difference-phone.jpg"
+  },
+  {
+   "id": "which-stock-leaves-first",
+   "name": "Which stock leaves first",
+   "usefulness": 37,
+   "idea": "Choose a rule per product, such as first to expire, and see on real batches what the next order takes.",
+   "bestFor": "Goods with dates or batches: food, cosmetics, medicine, chemicals, or old and new stock of the same thing.",
+   "avoidWhen": "All pieces are alike and never go off. Then nobody needs a rule.",
+   "tradeoffs": {
+    "gains": [
+     "Old stock goes out before it expires, without anybody thinking of it",
+     "The next order is shown on your own batches, so the rule needs no explaining",
+     "What a quick walk costs is said: 7 that expire on 30 January stay behind"
+    ],
+    "costs": [
+     "Every delivery must be booked with its date or batch",
+     "Pickers may still take the box in front",
+     "One rule per product, not per customer"
+    ]
+   },
+   "seenIn": [
+    "CartonCloud (stock selection methods)",
+    "Odoo (removal strategies)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "List of products, each with its rule below the name",
+     "Name of the product, pieces in stock, number of batches",
+     "Send first: four choices with a line of help: First to expire, First in, Last in, Fewest places to visit",
+     "Try an order: number of pieces, and the answer in words: \"12 pieces from 2 shelves\"",
+     "The batches in the order they leave: how many are taken, best before, arrived, shelf, batch number. Those taken are tinted, the figure that decides is bold"
+    ],
+    "flow": [
+     "Choose a product",
+     "Choose another rule. The batches change places and the answer follows",
+     "Change the number of pieces to see where the order goes on to the next batch",
+     "Take it back with Undo"
+    ],
+    "behaviour": [
+     "First to expire: earliest date first. A batch without a date goes last and is marked",
+     "First in: oldest delivery first. Last in: newest first",
+     "Fewest places: if one shelf has enough, the one that fits closest; otherwise the shelves with the most pieces first",
+     "The same rank: older delivery first, then the shelf in its order",
+     "A batch past its date is held back under every rule and does not count as available",
+     "A rule works at once for new orders. Orders already being picked keep their batches",
+     "First to expire cannot be chosen when no batch has a date, and says so",
+     "A warning when pieces that expire within 45 days stay behind"
+    ],
+    "states": [
+     "First to expire",
+     "First in",
+     "Last in",
+     "Fewest places, with pieces left that expire soon",
+     "More ordered than can leave",
+     "No dates on this product",
+     "A date is missing on one batch"
+    ],
+    "keyboard": [
+     "Up and down in the products: move, Enter chooses",
+     "Arrow keys in the rules: the next rule, at once",
+     "Up and down in the number of pieces: one more, one fewer"
+    ],
+    "phone": "The products become a select that also names the rule. The four rules stand below each other, each batch is a card with the amount on top.",
+    "a11y": [
+     "The rules are radio buttons in a group named Send first",
+     "The answer is a status region",
+     "Batches are an ordered list, and taken ones say Take 7 of 7 in words"
+    ],
+    "copy": [
+     "\"First to expire\", not FEFO. Put the short forms in the help for those who search for them",
+     "\"Take 7 of 7\", \"Stays\", \"Held back\"",
+     "\"7 that expire on 30 Jan 2027 stay behind\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same settings; when picking, the phone names batch and shelf"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same page without the list at the side"
+    },
+    {
+     "formFactor": "handheld scanner",
+     "ref": "",
+     "how": "Says which batch to take and refuses a newer one until you say why"
+    }
+   ],
+   "alternatives": [
+    "expiring-and-blocked-stock",
+    "which-place-sends-first",
+    "counts-by-place",
+    "map-of-the-warehouse"
+   ],
+   "states": [
+    "default",
+    "first-in",
+    "last-in",
+    "fewest-places",
+    "not-enough",
+    "no-dates",
+    "date-missing"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/commerce-admin/stock-control/which-stock-leaves-first.html",
+   "preview": "web/commerce-admin/stock-control/previews/which-stock-leaves-first.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/commerce-admin/stock-control/previews/which-stock-leaves-first-phone.jpg"
   },
   {
    "id": "spread-freight-and-duty",
@@ -2173,7 +2676,12 @@
     "logistics",
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "stock-control/which-stock-leaves-first",
+     "as": "alternative"
+    }
+   ],
    "path": "web/commerce-admin/stock-control/map-of-the-warehouse.html",
    "preview": "web/commerce-admin/stock-control/previews/map-of-the-warehouse.jpg",
    "previewSize": [
@@ -2304,11 +2812,11 @@
  "created": "2026-12-28",
  "linkedFrom": [
   "inline-messages",
-  "trend-charts",
   "printed-documents",
   "device-permission-prompts",
   "sync-presence",
-  "point-of-sale"
+  "point-of-sale",
+  "order-entry"
  ],
  "path": "web/commerce-admin/stock-control",
  "doc": "index/types/stock-control.md",

@@ -78,4 +78,4 @@ Results first. "Show the bill" opens the photo at the right line.
 - [Ingredient price change](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens/ingredient-price-change.md): Enter the new price of one ingredient and see which dishes now cost too much.
 - [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md): Let someone add or send files, see that they arrived, and fix the ones that did not.
 - [Bills, receipts and expense claims](https://mj1618.github.io/handfeel-ux-atlas/index/types/bills-expenses.md): Get bills and receipts into the books, checked, approved and paid, with little typing.
-- [Working with suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md): Ask suppliers for prices, take on and check new ones, agree on prices, send them jobs, and see what you spend and how well they deliver.
+- [Working with suppliers](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md): Ask suppliers for prices, take on and check new ones, agree on prices, send them jobs, and see what you spend, how well they deliver and who they depend on.

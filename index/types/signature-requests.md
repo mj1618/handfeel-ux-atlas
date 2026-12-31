@@ -4,7 +4,7 @@
 Get a document signed by the right people, in the right order, and see where it is stuck.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 53 of 100, which is how likely a normal product needs this. Also called: send for signature, signature request, e-signature, esign, electronic signature sending, envelope, signing order, signature fields editor, contract sending, bulk send, signature tracking, signing workflow, signing certificate, certificate of completion, proof of signing, signature audit trail, envelope history, audit report, verify a signed document.
+9 options, most useful first. Usefulness 53 of 100, which is how likely a normal product needs this. Also called: send for signature, signature request, e-signature, esign, electronic signature sending, envelope, signing order, signature fields editor, contract sending, bulk send, signature tracking, signing workflow, signing certificate, certificate of completion, proof of signing, signature audit trail, envelope history, audit report, verify a signed document, closing checklist, transaction closing, deal closing, completion checklist, signature pages in escrow, closing binder, online notary session, notary session, online notarisation, remote online notarization, e-notary, online witness.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If one paper goes to a whole group, such as all staff or all customers: **Bulk send for signature** (`bulk-send-for-signature`). One list, one check, and one page that shows who has not signed.
 - If documents arrive from outside with lines already printed on them: **Auto-detected signature fields** (`auto-detected-fields`). Saying yes to eight found places is quicker than placing eight.
 - If somebody asks later who signed, when, and if this is the real file: **Proof of signing (signing certificate)** (`proof-of-signing`). One page answers it, and anybody can check their own copy.
+- If many papers and conditions from several sides count only together: **Closing checklist for a deal** (`everything-needed-to-close`). One list says who owes what, and signed pages go out at the same moment.
+- If the law or the other side wants a notary to see the person sign: **Online notary session** (`notary-on-video`). ID, signature, seal and recording happen in one call.
 
 ## Compare
 
@@ -28,6 +30,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Proof of signing (signing certificate) | Nothing, it writes itself | None | Kept apart from the file | Any number | Good for reading | Medium: log and fingerprint |
 | Bulk send for signature | A list of people | Lowest for each person | Bad rows in the list | Ten to hundreds | Fair: correcting rows is slow | Medium |
 | Auto-detected signature fields | Nothing: places are found | Low: yes or no | Saying yes without looking | One to four | Very good: one question | High: detection |
+| Closing checklist for a deal | A list for the deal | High: set up each deal | A side sends pages early | Three to ten sides | Good: cards by side | Medium: list, holding, release |
+| Online notary session | A time and an ID | One call for each | Expired card, bad light | One or two, and a notary | Best: camera and finger | High: video, ID, seal |
 
 ## Options
 
@@ -66,6 +70,16 @@ Upload a list. Each person gets their own copy, and one page shows who has signe
 The places to sign are found for you. Go through them and say yes or no. Best for: Contracts from others that already have lines for signature, name and date. Avoid when: Scans of poor quality, or documents without printed lines.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/auto-detected-fields.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/auto-detected-fields.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/auto-detected-fields-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/auto-detected-fields.html)
 
+### 8. Closing checklist for a deal (`everything-needed-to-close`)
+
+Papers, signatures and conditions in one list by who owes them. Signed pages go out together at the end. Best for: Buying a business or a building, funding rounds, loans: many papers from several sides that count only together. Avoid when: There is one document with a few signers. The status tracker is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/everything-needed-to-close.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/everything-needed-to-close.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/everything-needed-to-close-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/everything-needed-to-close.html)
+
+### 9. Online notary session (`notary-on-video`)
+
+Meet a notary on video, show your ID, sign while she watches, and see the seal go on. Best for: Papers that a notary has to witness: powers of attorney, property, company shares, papers for another country. Avoid when: An ordinary signature is enough, which is so for most contracts.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/notary-on-video.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/notary-on-video.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/previews/notary-on-video-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/signature-requests/notary-on-video.html)
+
 ## Pitfalls
 
 - Sending while somebody has no place to sign. Check it, name the person, and offer to put it on the line.
@@ -80,9 +94,12 @@ The places to sign are found for you. Go through them and say yes or no. Best fo
 - Fields that move when the page is shown larger or smaller.
 - A certificate that only repeats the names. Say how each person proved who they are and when they agreed to sign online.
 - Giving out a certificate before everybody has signed. It looks finished.
+- Sending signed pages one by one while other conditions are open. Hold them and release them together.
+- Letting a signature stand after the paper changed. Mark it as no longer valid and ask again.
+- A notary session that stops because the card is expired. Check camera and card before the call.
 
 ## Often used with it
 
-[Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Candidates and job offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md), [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md), [Admission, transfer and discharge](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md)
+[Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [HR screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Identity verification (ID and selfie)](https://mj1618.github.io/handfeel-ux-atlas/index/types/identity-checks.md), [Voice and video calls](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md), [Document requests and binders](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-request-lists.md), [Approvals](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Candidates and job offers](https://mj1618.github.io/handfeel-ux-atlas/index/types/candidate-pages.md), [Documents made from answers](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md), [Insurance quotes and loan applications](https://mj1618.github.io/handfeel-ux-atlas/index/types/insurance-and-loans.md), [Admission, transfer and discharge](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=signature-requests. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.json

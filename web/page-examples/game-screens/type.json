@@ -3,7 +3,7 @@
   "name": "Game screens",
   "section": "page-examples",
   "job": "Start a game, choose a level, see while you play how you are doing and what to press, and follow the story.",
-  "summary": "Title screen, loading, level select, HUD, health bar, button hints and dialogue for a game, each ready to try.",
+  "summary": "Title, loading, level select, HUD, race HUD, health bar, button hints and dialogue for a game.",
   "usefulness": 28,
   "aka": [
     "game ui",
@@ -50,7 +50,18 @@
     "visual novel text",
     "role-play dialogue box",
     "dialogue box",
-    "dialogue choices"
+    "dialogue choices",
+    "race hud",
+    "racing hud",
+    "lap timer",
+    "race position and lap",
+    "race position",
+    "lap delta",
+    "sector times",
+    "gap to the car ahead",
+    "ghost lap",
+    "rank in play",
+    "race controls and results"
   ],
   "tags": [
     "game",
@@ -112,6 +123,11 @@
       "if": "Figures talk and the player answers",
       "use": "dialogue-box",
       "because": "Each line waits for the reader, and the log keeps what was said."
+    },
+    {
+      "if": "People race in laps, against others or their own best",
+      "use": "lap-and-position",
+      "because": "Gap and difference say in each second whether you win or lose time."
     }
   ],
   "compare": {
@@ -203,6 +219,14 @@
         "Name, then the line",
         "Box over the width",
         "Medium: text, answers, log"
+      ],
+      "lap-and-position": [
+        "Place, lap, gaps, lap time",
+        "Races and time trials",
+        "None",
+        "Place first, then the gap",
+        "Two corners, gaps below",
+        "Medium: gaps and best lap"
       ]
     }
   },
@@ -216,7 +240,9 @@
     "A bar whose last quarter goes down more slowly, so close calls happen more often",
     "Hint bar at the left or the right, but in the same corner on every screen",
     "The number written on the health bar",
-    "In a carousel with several worlds: up and down for the world, left and right for the level"
+    "In a carousel with several worlds: up and down for the world, left and right for the level",
+    "Three, five or no parts of the lap, or a small map of the course with a dot for everybody",
+    "The whole list of racers down the left edge instead of only two"
   ],
   "pitfalls": [
     "Music that starts before any press: browsers block it, and people are startled when they do not.",
@@ -229,7 +255,8 @@
     "Button signs of another controller than the one in the hands, or signs that ignore changed keys.",
     "Text for a sofa or a phone at 12 px. Use 18 px or more in the game.",
     "The press that closes one screen also choosing something on the next.",
-    "A press that finishes a line of dialogue also picking an answer. Let new answers rest for half a second."
+    "A press that finishes a line of dialogue also picking an answer. Let new answers rest for half a second.",
+    "Gaps that change sixty times a second, or are given in metres"
   ],
   "usedIn": [
     "music-and-game-websites"
@@ -239,7 +266,9 @@
     "settings-pages",
     "loading",
     "keyboard-focus",
-    "quizzes"
+    "quizzes",
+    "game-results",
+    "timers-and-stopwatches"
   ],
   "sources": [
     {
@@ -367,6 +396,38 @@
       "url": "https://www.renpy.org/doc/html/bubble.html",
       "publisher": "Ren’Py",
       "howUsed": "Bubbles placed on the picture as another way beside the text box and the full-screen text. Basis for the three ways.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "The Race Screen",
+      "url": "https://www.gran-turismo.com/hk/gt6/manual/howtorace/racedisplay.html",
+      "publisher": "Gran Turismo 6 manual",
+      "howUsed": "List of what stands on the screen in a race: place, laps, lap time, sector time, first or trailing car and gap, best lap. Basis for lap-and-position.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to massively improve your lap times in Assetto Corsa",
+      "url": "https://www.dedoimedo.com/games/assetto-corsa-perf-delta-records-improve.html",
+      "publisher": "Dedoimedo",
+      "howUsed": "What a running difference to the best lap, part by part, does for a player.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Live Timing",
+      "url": "https://github.com/LennysLounge/ACC-Race-Control/wiki/Live-Timing",
+      "publisher": "ACC Race Control wiki",
+      "howUsed": "In a race the gap is the time between two cars; difference, best lap and three sector times beside it.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Track Records and colour-coded sector and lap times",
+      "url": "https://codemasters.helpshift.com/hc/en/3-f1-mobile-racing/faq/570-introduction-to-the-track-records-and-colour-coded-sector-lap-time-system",
+      "publisher": "Codemasters",
+      "howUsed": "Colours for a part that beat your best or did not.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1310,6 +1371,112 @@
         "log",
         "balloon",
         "whole-page"
+      ]
+    },
+    {
+      "id": "lap-and-position",
+      "name": "Race HUD with lap, place and gaps",
+      "usefulness": 22,
+      "idea": "Your place and lap, the seconds to the one ahead and behind, and each part of the lap against your best.",
+      "bestFor": "Races with cars, boats, bikes or on foot, and time trials against yourself.",
+      "avoidWhen": "No laps and no rivals: the general HUD with health, goal and map fits better.",
+      "tradeoffs": {
+        "gains": [
+          "You know whether to attack or to defend",
+          "A better time is seen in the lap, not only at the end",
+          "The same screen works alone against your best"
+        ],
+        "costs": [
+          "Many numbers: two corners are the limit",
+          "Seconds against a best mean little to beginners"
+        ]
+      },
+      "seenIn": [
+        "Gran Turismo: place, laps, lap and sector time, gap to the car ahead",
+        "Assetto Corsa: an indicator with the difference to your best while you drive",
+        "Race control tools for sim racing: gap, lap, difference, three parts"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Top left: the place, the largest thing on the screen: “2nd” with a small “of 8”. Below it “Lap 2 of 3”.",
+          "Below that two rows: who is ahead and who is behind, with figure, name, seconds, and whether the gap gets smaller or larger.",
+          "Top right: the time of this lap, the difference to your best lap at this spot (“−0.2 faster than your best”), and the three parts of the lap.",
+          "On the way: a gate at the start of each part and at the line. Rivals near you have their name above them.",
+          "Bottom: energy, and the button to sprint."
+        ],
+        "flow": [
+          "Hold the button to sprint. Energy runs down and comes back when you let go.",
+          "Pass somebody: the place changes and jumps once, the two rows change with it.",
+          "Run through a gate: the part shows its difference, “−0.2” on green or “+0.3” on red.",
+          "Cross the line: the finished lap with its difference stays for 3 seconds, then the new one runs on. Then “Last lap”.",
+          "After the last line: your place, your time, the gaps at the finish, and Race again."
+        ],
+        "behaviour": [
+          "A gap is in seconds, not in metres: the time you need to where the other one is.",
+          "Gaps change twice a second. Faster cannot be read.",
+          "The difference compares with your best lap at the same spot of the way, so it is true at every moment.",
+          "A lap that was faster becomes the new best at once.",
+          "All times have one decimal in play, and figures of equal width. The result may have three.",
+          "First: the row above says “Nobody ahead”. Last: “Nobody behind”.",
+          "Alone against the clock there is no place. A grey figure runs your best lap beside you, and one row says how far it is.",
+          "Colour and sign say the same: minus is faster."
+        ],
+        "states": [
+          "Default: 2nd, in lap 2 of 3, waiting for the first press",
+          "Last lap: 3rd, a tenth behind",
+          "Against the clock: alone with your best lap",
+          "Finished: 2nd in 1:02.8"
+        ],
+        "keyboard": [
+          "Space or right arrow, held: sprint. The first press starts the race",
+          "After the finish: Space races again"
+        ],
+        "phone": "Place and lap time share the top line, the two gaps stand below over the full width. The parts are named 1, 2, 3. The button to sprint is at the thumb, energy beside it.",
+        "a11y": [
+          "A new place is read out with the name: “1st. You passed Mia”. Times are read at the gates only",
+          "Faster and slower have a sign and a word, not only green and red",
+          "The place does not jump with reduced motion",
+          "Text on its own ground, 16 px or more for what is needed in play"
+        ],
+        "copy": [
+          "“2nd of 8”, not “P2”",
+          "“1.4 s ahead”",
+          "“Last lap”, not “Lap 3 of 3”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "console",
+          "ref": "",
+          "how": "The same corners, 5 percent away from the edge"
+        },
+        {
+          "formFactor": "car",
+          "ref": "",
+          "how": "For real tracks: only the difference to the best lap, as large as it fits"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Your lap and the difference, with a tap on the wrist at each part"
+        }
+      ],
+      "alternatives": [
+        "game-screens/game-hud",
+        "timers-and-stopwatches/stopwatch-with-laps",
+        "game-results/match-result"
+      ],
+      "states": [
+        "default",
+        "last-lap",
+        "against-the-clock",
+        "finished"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
       ]
     },
     {

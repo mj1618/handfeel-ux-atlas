@@ -88,3 +88,4 @@ The list alone. Pressing an order opens it as its own page with a way back. Afte
 - [Approvals inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/approvals/approvals-inbox.md) in Approvals: All requests in a list, the open one beside it. Answer, and the next one opens.
 - [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md): Take an order for somebody else quickly and without mistakes.
 - [Payments in and reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid.md): Let a business see who owes it money, record what came in, and ask for the rest.
+- Alternative to [Billing hold on a customer](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/keep-a-customer-out-until.md) in Invoice editors: Keep one customer out of every billing run until a day or until released, with the reason shown.

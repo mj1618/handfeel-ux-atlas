@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading plan by day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.cover { --k: var(--c1); position: relative; display: block; flex: none; width: var(--w, 56px); aspect-ratio: 2 / 3; overflow: hidden; container-type: inline-size; border-radius: 2px var(--r-sm) var(--r-sm) 2px; text-align: left; }
+.cover.tint { background: color-mix(in oklab, var(--k) 22%, var(--surface)); color: var(--text); --ink: var(--k); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--k) 35%, var(--surface)); }
+.cover.deep { background: color-mix(in oklab, var(--k) 55%, var(--strong)); color: var(--on-strong); --ink: color-mix(in oklab, var(--k) 55%, var(--on-strong)); }
+.cover svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink); }
+.cover b { position: relative; display: block; padding: 11cqw 9cqw 0; font-size: max(11px, 11.5cqw); line-height: 1.18; font-weight: 600; overflow-wrap: break-word; }
+[hidden] { display: none !important; } h1, h2, p, ol, ul { margin: 0; } ol, ul { padding: 0; list-style: none; }
+.ui-page { max-width: 1080px; margin-inline: auto; padding-bottom: 64px; }
+.bk { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: center; } .bk h1 { font-size: 24px; line-height: 32px; } .bk .ui-progress { width: 100%; max-width: 420px; margin: 10px 0 6px; }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; align-items: start; }
+.day { display: grid; gap: 12px; padding: 24px; border: 1px solid var(--line); border-radius: calc(var(--r-lg) + 6px); background: var(--surface); } .day h2, .plan h2 { font-size: var(--fs-20); line-height: 28px; outline: 0; }
+.late { display: grid; gap: 12px; padding: 16px; border-radius: 12px; background: color-mix(in oklab, var(--warn) 12%, var(--surface)); }
+.late button { display: grid; gap: 2px; width: 100%; min-height: 60px; padding: 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; } .late button:hover { background: var(--wash-1); } .late button b { font-weight: var(--fw-strong); } .late button span { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.parts li + li { border-top: 1px solid var(--line); } .parts label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; min-height: 72px; padding: 8px 0; cursor: pointer; } .parts b { font-size: 18px; line-height: 26px; font-weight: var(--fw-strong); } .parts .was { color: var(--warn); }
+.parts .ui-check { width: 28px; height: 28px; } .parts small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.plan { display: grid; gap: 12px; min-width: 0; } .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; } .grid .wd { padding-bottom: 2px; font-size: var(--fs-13); color: var(--text-muted); text-align: center; }
+.cell { position: relative; display: grid; align-content: space-between; justify-items: start; min-width: 0; min-height: 68px; padding: 7px 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-14); font-variant-numeric: tabular-nums; text-align: left; cursor: pointer; } .cell:hover { border-color: var(--line-press); } .cell small { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); white-space: nowrap; }
+.cell .ui-icon { position: absolute; top: 8px; right: 6px; } .cell.is-done { background: var(--surface-2); border-color: transparent; } .cell.is-done .ui-icon { color: var(--good); } .cell.is-late { border: 1.5px dashed var(--warn); } .cell.is-late small { color: var(--warn); } .cell.is-now { border: 2px solid var(--accent); font-weight: var(--fw-strong); } .cell[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); } .cell.is-off { border-color: transparent; background: none; color: var(--text-muted); cursor: default; }
+.wdays { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 860px) { .duo { grid-template-columns: minmax(0, 1fr); gap: 24px; } .day { padding: 16px; } .bk { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; } .grid { gap: 4px; } .cell { min-height: 60px; padding: 5px; } .cell .ui-icon { top: 5px; right: 2px; } }
+.key { display: none; } #say:empty { margin-top: -12px; }
+@media (max-width: 460px) { .cell small .w { display: none; } .key { display: block; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="bk" id="bk"></header>
+  <div class="duo">
+    <section class="day" aria-labelledby="dh"><div class="ui-spread"><h2 id="dh" tabindex="-1"></h2><button class="ui-btn ui-btn--sm" type="button" id="back" hidden>Back to today</button></div><div class="late" id="late" hidden></div><ul class="parts" id="parts"></ul><p class="ui-muted" id="say" role="status"></p></section>
+    <section class="plan" aria-labelledby="ph"><div class="ui-spread"><h2 id="ph"></h2><button class="ui-btn ui-btn--sm" type="button" id="chg" data-ui-dialog="make">Change the plan</button></div><div class="grid" id="grid"></div><p class="ui-small ui-muted key">Small numbers are chapters.</p></section>
+  </div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="make" aria-labelledby="mk"><button class="ui-sheet__grip" type="button"></button><form id="mform" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mk">Change the plan</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="end">Finish by</label><div class="ui-control" data-ui-date id="endbox"><input class="ui-input" id="end" data-value="2027-01-06" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+    <div class="ui-field"><span class="ui-label" id="wl">Days I read</span><div class="wdays" role="group" aria-labelledby="wl" id="wdays"></div></div><p id="sum" role="status" style="min-height:44px"></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="mok">Use this plan</button></div></form></dialog>
+<script>
+const $ = (s) => document.querySelector(s), D = ui.date, T = D.today(), iso = D.iso, day = (d, n) => D.addDays(d, n);
+const WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], wd = (d) => (d.getDay() + 6) % 7, date = (d) => `${d.getDate()} ${D.MONTHS[d.getMonth()]}`, full = (d) => `${D.DAYS[d.getDay()]} ${date(d)}`, near = (d) => { const n = Math.round((d - T) / 864e5); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n === -1 ? 'yesterday' : D.DAYS[d.getDay()]; };
+/* The Drowned Orchard, 368 pages: how many pages each of the 24 chapters has */
+const LEN = [18, 16, 19, 17, 18, 15, 20, 17, 18, 19, 17, 18, 13, 14, 12, 13, 15, 12, 13, 14, 12, 13, 12, 13]; let sum = 0; const CH = LEN.map((n, i) => { const a = sum + 1; sum += n; return { n: i + 1, a, b: sum, p: n }; }), PAGES = sum;
+const COVER = `<span class="cover deep" style="--w:100%;--k:var(--c1)" aria-hidden="true"><svg viewBox="0 0 100 150" preserveAspectRatio="xMidYMax slice" fill="currentColor" style="--g:color-mix(in oklab, var(--k) 55%, var(--strong))"><path d="M50 144C14 130 16 88 50 66c34 22 36 64 0 78Z"/><path d="M50 80v64M50 104l14-10M50 104l-14-10M50 122l16-11M50 122l-16-11" stroke="var(--g)" stroke-width="2.5" fill="none"/></svg></span>`;
+let on, done, sel, days, chose; /* on: chapter to date; done: chapters read */
+const key = iso(T), open = () => CH.filter((c) => !done.has(c.n)), late = () => open().filter((c) => on[c.n] < key), of = (k) => CH.filter((c) => on[c.n] === k), last = () => Object.values(on).sort().at(-1), pages = (l) => l.reduce((n, c) => n + c.p, 0), names = (l) => l.length === 1 ? `Chapter ${l[0].n}` : `Chapters ${l[0].n} ${l.length > 2 ? 'to' : 'and'} ${l.at(-1).n}`;
+/* The next reading days from a day on, only on the weekdays chosen */
+function* read(from) { for (let d = from; ; d = day(d, 1)) if (days[wd(d)]) yield iso(d); }
+/* Whole chapters over n reading days, so that every day has about the same number of pages */
+function spread(list, dates) { const all = pages(list), map = {}; let got = 0; for (const c of list) { map[c.n] = dates[Math.min(dates.length - 1, Math.floor((got + c.p / 2) / all * dates.length))]; got += c.p; } return map; }
+/* Move: every open chapter goes to the next free reading day, in the old order. Catch up: missed ones join the next days, two a day, and the end stays. */
+function moved() { const g = read(T), map = { ...on }, groups = {}; for (const c of open()) (groups[on[c.n]] ??= []).push(c); for (const k of Object.keys(groups).sort()) { const d = g.next().value; for (const c of groups[k]) map[c.n] = d; } return map; }
+function caught() { const l = open(), m = late().length, ds = [...new Set(l.map((c) => on[c.n]).filter((k) => k >= key))].sort(); if (!ds.length) return spread(l, [key]); const map = { ...on }, few = Math.min(m, ds.length); const upto = l.filter((c) => on[c.n] <= ds[few - 1]), each = Math.ceil(upto.length / few); upto.forEach((c, i) => { map[c.n] = ds[Math.floor(i / each)]; }); return map; }
+const endOf = (m) => D.fromIso(Object.values(m).sort().at(-1));
+function draw() {
+  const n = done.size, all = n === CH.length, at = Math.max(0, ...[...done].map((x) => CH[x - 1].b)), L = late(), today = sel === key, list = today ? [...L, ...of(key).filter((c) => !L.includes(c))] : of(sel), sd = D.fromIso(sel);
+  $('#bk').innerHTML = `${COVER}<div><h1>The Drowned Orchard</h1><p class="ui-muted">Nora Haddow</p><progress class="ui-progress" max="${CH.length}" value="${n}" aria-label="${n} of ${CH.length} chapters read"></progress><p class="ui-num" style="white-space:normal">${n} of ${CH.length} chapters read</p></div>`;
+  $('#dh').textContent = today ? `Today, ${full(T)}` : full(sd); $('#back').hidden = today;
+  $('#late').hidden = !(today && L.length); if (today && L.length) { const mv = moved(), cu = caught(), many = Math.max(...Object.values(cu).filter((k) => k >= key).map((k) => CH.filter((c) => cu[c.n] === k && !done.has(c.n)).length)), til = [...new Set(CH.filter((c) => cu[c.n] !== on[c.n] || (cu[c.n] >= key && CH.filter((x) => cu[x.n] === cu[c.n]).length > 1)).map((c) => cu[c.n]))].sort().at(-1);
+    $('#late').innerHTML = `<p><b>You are ${L.length} ${L.length === 1 ? 'day' : 'days'} behind</b></p><button type="button" id="mv"><b>Move the plan</b><span>Same pages a day. You finish on ${date(endOf(mv))} instead of ${date(D.fromIso(last()))}.</span></button><button type="button" id="cu"><b>Catch up</b><span>${many} chapters ${til === key ? 'today' : til === iso(day(T, 1)) ? 'today and tomorrow' : `a day until ${near(D.fromIso(til))}`}. You still finish on ${date(endOf(cu))}.</span></button>`; }
+  $('#parts').innerHTML = list.map((c) => `<li><label><input class="ui-check" type="checkbox" data-c="${c.n}" ${done.has(c.n) ? 'checked' : ''}><span><b>Chapter ${c.n}</b><small>Pages ${c.a} to ${c.b}${on[c.n] < key && !done.has(c.n) && today ? `, <span class="was">missed on ${D.DAYS[D.fromIso(on[c.n]).getDay()]}</span>` : ''}</small></span></label></li>`).join('');
+  const nx = open().find((c) => on[c.n] > key), t = all ? `Book finished on ${date(T)}.` : !list.length ? 'No reading on this day.' : today && !list.some((c) => !done.has(c.n)) ? `Done for today. ${nx ? `Next: chapter ${nx.n}, ${near(D.fromIso(on[nx.n]))}, ${nx.p} pages.` : ''}` : today && !L.length ? `${pages(list.filter((c) => !done.has(c.n)))} pages today.` : ''; if ($('#say').textContent !== t) $('#say').textContent = t;
+  $('#ph').textContent = all ? 'All days' : `You finish on ${date(D.fromIso(last()))}`;
+  const ks = Object.values(on).sort(), a = D.fromIso(ks[0]), z = D.fromIso(ks.at(-1) > key ? ks.at(-1) : key); let h = WD.map((w) => `<span class="wd">${w}</span>`).join('');
+  for (let d = day(a, -wd(a)); d <= day(z, 6 - wd(z)); d = day(d, 1)) { const k = iso(d), l = of(k), dn = l.length && l.every((c) => done.has(c.n)), st = !l.length ? (k === key ? 'is-now' : 'is-off') : dn ? 'is-done' : k < key ? 'is-late' : ''; const words = l.length ? (l.length > 1 ? `${l[0].n}–${l.at(-1).n}` : `<span class="w">Ch. </span>${l[0].n}`) : '';
+    h += l.length || k === key ? `<button type="button" class="cell ${st} ${k === key ? 'is-now' : ''}" data-k="${k}" aria-pressed="${k === sel}" aria-label="${full(d)}${k === key ? ', today' : ''}, ${l.length ? names(l) : 'no reading'}${dn ? ', read' : k < key && l.length ? ', missed' : ''}"><span>${d.getDate()}</span>${dn ? ui.icon('check', 'sm') : ''}<small>${words || 'Free'}</small></button>` : `<span class="cell is-off"><span>${d.getDate()}</span></span>`; }
+  $('#grid').innerHTML = h;
+}
+const keep = () => ({ on: { ...on }, done: new Set(done), days: [...days] }), bring = (o) => { ({ on, done, days } = o); draw(); };
+$('#parts').onchange = (e) => { const n = +e.target.dataset.c; e.target.checked ? done.add(n) : done.delete(n); draw(); $(`[data-c="${n}"]`)?.focus(); if (!$(`[data-c="${n}"]`)) $('#dh').focus(); if (e.target.checked && on[n] < key && sel === key) ui.toast(`Chapter ${n} read`, { action: 'Undo', onAction() { done.delete(n); draw(); } }); };
+$('#late').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const was = keep(), mv = b.id === 'mv'; on = mv ? moved() : caught(); draw(); $('#dh').focus(); ui.settle($('#parts')); ui.toast(mv ? `Plan moved. You finish on ${date(D.fromIso(last()))}` : `Catching up. You finish on ${date(D.fromIso(last()))}`, { action: 'Undo', ms: 10000, onAction() { bring(was); } }); };
+$('#grid').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; sel = b.dataset.k; draw(); $(`[data-k="${sel}"]`).focus(); ui.say(full(D.fromIso(sel))); };
+$('#grid').onkeydown = (e) => { const s = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], b = e.target.closest('[data-k]'); if (!s || !b) return; e.preventDefault(); $(`[data-k="${iso(day(D.fromIso(b.dataset.k), s))}"]`)?.focus(); };
+$('#back').onclick = () => { sel = key; draw(); $('#dh').focus(); };
+/* Change the plan: a last day and the weekdays; the sentence says what that means a day */
+function trial() { const v = $('#endbox').uiValue, w = [...$('#wdays').children].map((b) => b.getAttribute('aria-pressed') === 'true'), was = days, l = open(); if (!v || !w.some(Boolean)) return null; days = w; const ds = []; for (const k of read(T)) { if (k > v) break; ds.push(k); } days = was; if (!ds.length) return null; const map = { ...on, ...spread(l, ds) }, used = new Set(l.map((c) => map[c.n])).size; return { map, w, pp: Math.round(pages(l) / used), used, end: endOf(map) }; }
+function tell() { const t = trial(), s = !$('#endbox').uiValue ? 'Choose the last day.' : t ? `${t.pp} pages a day, ${t.used} reading ${t.used === 1 ? 'day' : 'days'}. You finish on ${full(t.end)}.` : 'Choose at least one day before the last day.'; if ($('#sum').textContent !== s) $('#sum').textContent = s; $('#mok').setAttribute('aria-disabled', String(!t)); }
+$('#make').addEventListener('ui:open', () => { $('#endbox').uiSet(last() < key ? key : last()); $('#wdays').innerHTML = WD.map((w, i) => `<button class="ui-btn ui-btn--toggle" type="button" data-ui-press aria-pressed="${days[i]}">${w}</button>`).join(''); tell(); });
+$('#make').addEventListener('ui:change', () => queueMicrotask(tell)); $('#wdays').addEventListener('click', () => setTimeout(tell));
+$('#mform').onsubmit = (e) => { e.preventDefault(); const t = trial(); if (!t) return; const was = keep(); on = t.map; days = t.w; sel = key; ui.close('make'); draw(); ui.toast(`New plan: ${t.pp} pages a day`, { action: 'Undo', ms: 10000, onAction() { bring(was); } }); };
+document.addEventListener('ui:state', () => { const s = ui.state, start = new Date(2026, 11, 14); days = Array(7).fill(true); on = Object.fromEntries(CH.map((c, i) => [c.n, iso(day(start, i))])); const n = { 'on-time': 14, 'done-for-today': 15, finished: 24 }[s] ?? 12; done = new Set(CH.slice(0, n).map((c) => c.n)); sel = s === 'another-day' ? '2026-12-31' : key;
+  if (s === 'finished') on = Object.fromEntries(CH.map((c, i) => [c.n, iso(day(start, Math.min(14, Math.floor(i / 1.6))))])); if (s === 'moved') on = moved(); if (s === 'catching-up') on = caught(); draw(); if (s === 'change-the-plan') setTimeout(() => ui.open('make', $('#chg')), 60); });
+</script>
+</body>
+</html>

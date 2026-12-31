@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get part of your pay early</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, p, dl, dd, fieldset { margin: 0; }
+h1.ui-title { font-size: var(--fs-24); line-height: 32px; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 480px; margin-inline: auto; gap: var(--sp-5); }
+.big { display: block; font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.days { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; margin: var(--sp-3) 0 6px; } .days i { height: 8px; border-radius: 2px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); } .days i.on { background: var(--accent); box-shadow: none; } .ends { display: flex; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); }
+form { display: grid; gap: var(--sp-5); }
+.amt { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: var(--sp-4); align-items: center; } .amt .ui-range { width: 100%; }
+.sum { padding: var(--sp-4); border-radius: var(--r-md); background: var(--surface-2); } .sum .ui-dl dd { font-variant-numeric: tabular-nums; } .sum .last { font-weight: var(--fw-strong); }
+.ui-choice__text { flex: 1; } .fee { margin-left: auto; font-variant-numeric: tabular-nums; }
+.after { display: grid; gap: var(--sp-5); }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+<header><h1 class="ui-title" id="h" tabindex="-1">Get part of your pay early</h1></header>
+<section aria-label="Earned so far"><p id="cap">You have earned</p><b class="big" id="earned"></b><div class="days" id="days" role="img"></div><div class="ends"><span id="shifts"></span><span>Payday Thu 7 Jan</span></div></section>
+<p id="none" hidden></p>
+<form id="f" novalidate>
+  <div class="ui-field"><label class="ui-label" for="a">How much do you need now?</label><div class="amt"><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="a" inputmode="decimal" autocomplete="off" aria-describedby="a-e"></div><input class="ui-range" type="range" id="r" min="0" step="10" aria-label="How much do you need now, slider"></div><p class="ui-help" id="a-e"></p></div>
+  <fieldset class="ui-choices"><legend>When do you need it?</legend><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="free" checked><span class="ui-choice__text"><span>Tomorrow, Tue 29 Dec</span></span><span class="fee">Free</span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="now"><span class="ui-choice__text"><span>In a few minutes</span></span><span class="fee">$3.00 fee</span></label></fieldset>
+  <div class="sum"><dl class="ui-dl" id="sum" aria-live="polite"></dl></div>
+  <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" id="go"></button>
+</form>
+<section class="after" id="after" hidden></section>
+<p class="ui-small ui-muted">After tax. An estimate from your shifts at Northgate Health. Example data, not financial advice.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), m = (n) => ui.money(n), PAY = 2840, SHIFT = PAY / 10, FEE = 3, r2 = (n) => Math.round(n * 100) / 100;
+const num = (s) => { const t = String(s).replace(/[$,\s]/g, ''); return /^\d*\.?\d+$/.test(t) ? r2(+t) : NaN; };
+let done, took, fees, sent;                    // shifts worked, taken this pay, fees so far, last one sent
+const earned = () => done * SHIFT, most = () => Math.max(0, Math.floor((earned() / 2 - took) / 10) * 10), now = () => document.querySelector('[name=w]:checked').value === 'now', fee = () => now() ? FEE : 0;
+const wrong = () => { const a = num($('a').value); return !$('a').value.trim() ? 'Write an amount' : isNaN(a) ? 'Write an amount, such as 200' : a < 10 ? 'The least is $10' : a > most() ? `The most is ${m(most())} today` : ''; };
+function help(bad) { if (bad) $('a').setAttribute('aria-invalid', 'true'); else $('a').removeAttribute('aria-invalid'); $('a-e').className = bad ? 'ui-error' : 'ui-help'; $('a-e').textContent = bad || `Up to ${m(most())}: half of what you have earned${took ? ', less what you took' : ''}. The rest waits for payday.`; }
+function sums() { const a = wrong() ? 0 : num($('a').value), all = r2(took + fees + a + fee()); $('sum').innerHTML = `<dt>Usual pay on 7 January</dt><dd>${m(PAY)}</dd>${took ? `<dt>Already taken${fees ? ', with fee' : ''}</dt><dd>−${m(took + fees)}</dd>` : ''}<dt>You take now</dt><dd>${a ? '−' : ''}${m(a)}</dd>${fee() ? `<dt>Fee</dt><dd>−${m(FEE)}</dd>` : ''}<dt class="last">You get on payday</dt><dd class="last">${m(a ? PAY - all : PAY - took - fees)}</dd>`; $('go').textContent = a ? `Get ${m(a)} ${now() ? 'now' : 'tomorrow'}` : 'Choose an amount'; }
+function draw() {
+  $('earned').textContent = m(earned()); $('days').innerHTML = Array.from({ length: 10 }, (x, i) => `<i class="${i < done ? 'on' : ''}"></i>`).join(''); $('days').setAttribute('aria-label', `${done} of 10 shifts worked`); $('shifts').textContent = `${done} of 10 shifts`; $('cap').textContent = 'You have earned';
+  const no = most() < 10; $('f').hidden = no || !!sent; $('none').hidden = !no || !!sent; $('none').innerHTML = took ? `You have taken all you can for this pay. <b>${m(PAY - took - fees)}</b> comes on 7 January.` : 'You can take a part after your first shift of this pay. That is Tuesday 29 December.';
+  $('after').hidden = !sent; $('r').max = most();
+  if (sent) { $('after').innerHTML = `<div class="ui-alert ui-alert--good" >${ui.icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${m(sent.a)} ${sent.now ? 'is on its way' : 'comes tomorrow'}</p><p>To Everyday, ending 4471. ${sent.now ? 'Mostly within 5 minutes.' : 'By 9 am.'}</p></div></div><dl class="ui-dl ui-dl--rows"><div><dt>Payday, Thu 7 January</dt><dd><b>${m(PAY - took - fees)}</b> instead of ${m(PAY)}</dd></div><div><dt>Fee</dt><dd>${sent.fee ? m(sent.fee) : 'None'}</dd></div><div><dt>You can still take</dt><dd>${m(most())}</dd></div></dl><div class="ui-row ui-row--wrap">${sent.now ? '' : '<button class="ui-btn" id="undo">Cancel it</button>'}${most() >= 10 ? '<button class="ui-btn" id="more">Take more</button>' : ''}</div>`; return; }
+  help(''); sums();
+}
+$('a').addEventListener('input', () => { const a = num($('a').value); if (!isNaN(a)) $('r').value = Math.min(a, most()); if ($('a').getAttribute('aria-invalid') && !wrong()) help(''); sums(); }); $('a').addEventListener('change', () => help($('a').value.trim() ? wrong() : ''));
+$('r').addEventListener('input', () => { $('a').value = $('r').value; help(''); sums(); }); $('f').addEventListener('change', (e) => e.target.name === 'w' && sums());
+$('f').onsubmit = (e) => { e.preventDefault(); const bad = wrong(); if (bad) { help(bad); $('a').focus(); return $('a').select(); } const a = num($('a').value); sent = { a, now: now(), fee: fee() }; took = r2(took + a); fees = r2(fees + fee()); draw(); scrollTo(0, 0); ui.settle($('after')); $('h').focus(); };
+$('after').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'undo') { took = r2(took - sent.a); $('a').value = sent.a; ui.toast(`Cancelled. ${m(PAY - took - fees)} comes on payday.`); } else $('a').value = ''; sent = null; draw(); $('r').value = num($('a').value) || 0; (most() < 10 ? $('h') : $('a')).focus(); };
+document.addEventListener('ui:state', () => { const s = ui.state; done = s === 'nothing-earned' ? 0 : 4; took = 0; fees = 0; sent = null; $('a').value = '200'; if (s === 'with-a-fee' || s === 'sent') document.querySelector('[value=now]').checked = true; if (s === 'already-taken') { took = 200; fees = 3; $('a').value = '100'; } if (s === 'all-taken') { took = 560; fees = 3; } if (s === 'sent') { took = 200; fees = 3; sent = { a: 200, now: true, fee: 3 }; } draw(); $('r').value = num($('a').value); if (s === 'too-much') { $('a').value = '900'; $('r').value = most(); help(wrong()); sums(); } });
+</script>
+</body>
+</html>

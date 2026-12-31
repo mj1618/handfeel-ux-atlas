@@ -3,7 +3,7 @@
 
 Choose a chord by name and see where the fingers go, with other ways to hold it and its sound.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Song pages, lessons and practice apps for guitar and other instruments with frets

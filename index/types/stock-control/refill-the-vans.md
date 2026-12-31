@@ -3,7 +3,7 @@
 
 Each van has a set it should carry; parts used on jobs make its refill list for the morning.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trades and field service with 2 to 100 vans that carry the same parts every day.

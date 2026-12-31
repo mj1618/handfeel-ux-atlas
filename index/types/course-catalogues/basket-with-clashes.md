@@ -3,7 +3,7 @@
 
 Pick several classes for a term. A week plan shows clashes and points, then register for all.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Colleges, universities and holiday programmes where people take several classes at once

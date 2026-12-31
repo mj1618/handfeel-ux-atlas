@@ -3,7 +3,7 @@
 
 Suppliers in columns, items in rows. Take one supplier, or the best price per item.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to five answers to the same request.

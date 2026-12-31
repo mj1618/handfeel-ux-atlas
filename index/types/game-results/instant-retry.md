@@ -3,7 +3,7 @@
 
 You fail, the score stays for a moment, and the same press starts again at once.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tries of a few seconds to a minute that fail often: runners, jumpers, reaction games
@@ -76,3 +76,4 @@ Tap anywhere to jump and to try again. The plate says "Tap to try again".
 - [Game over with run summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/game-over-summary.md): Says what ended the run, shows how far you came, and offers a new run.
 - [Playable loading screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/playable-loading.md) in Game screens: A one-button game runs while the level loads, and goes on until you press Start.
 - Alternative to [Respawn screen with a choice of place](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/back-in-after-a-fall.md): Says who got you, counts down, and lets you choose on a map where you come back.
+- Alternative to [Revive by a teammate](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/a-friend-helps-you-up.md): You lie there with a clock, see who is near and can help, call for them, or give up.

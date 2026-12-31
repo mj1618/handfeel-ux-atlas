@@ -4,7 +4,7 @@
 Cook from a page with wet hands and never lose your place.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: recipe page, recipe card, cooking page, cook mode, cooking mode, jump to recipe, how-to steps, recipe scaler, adjustable servings, timer inside a recipe step, recipe notes and rating, step-by-step instructions, keep screen on.
+7 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: recipe page, recipe card, cooking page, cook mode, cooking mode, jump to recipe, how-to steps, recipe scaler, adjustable servings, timer inside a recipe step, recipe notes and rating, step-by-step instructions, keep screen on, reheating guide, heating instructions, cooking instructions lookup, preparation instructions, how long to heat, roast calculator, cooking time calculator, turkey cooking time, meat temperature chart, doneness chart, minutes per kilo.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people have the phone in the kitchen and dirty hands: **Cook mode, one step at a time** (`cook-mode`). One step fills the screen and the button can be hit with a knuckle.
 - If you build a recipe app, and people shop from it as well as cook: **Ingredients, steps and notes in tabs** (`ingredients-and-steps-tabs`). Shopping and cooking are two visits, and each gets a full screen.
 - If several things cook at the same time: **Steps with amounts and timers in the text** (`timers-in-the-steps`). A press on the time in the sentence starts a timer that already has a name.
+- If the roast has another weight each time, and dinner has a fixed hour: **Cooking time by weight** (`cooking-time-by-weight`). It counts back from the meal and says when to put the meat in.
+- If the food is ready made and only has to be heated: **Heating instructions finder** (`how-long-and-how-hot`). The name or the barcode is enough for one time and one heat, also when the box is already in the bin.
 
 ## Compare
 
@@ -24,6 +26,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Ingredients beside the steps | Both lists at once | Marked beside the step | Good on a large screen | None | Amounts for this step at the bottom | Medium |
 | Ingredients, steps and notes in tabs | Picture and ingredients | In the step, or change tab | Fair: small tabs | None | Very good | Low |
 | Steps with amounts and timers in the text | The steps | In the sentence | Good: little scrolling | Several, named, always in view | Very good | Medium |
+| Cooking time by weight | When to put it in | No recipe: one piece of meat | Good: read once, few presses | None: five clock times | Very good | Medium: a table of times |
+| Heating instructions finder | Time and heat, very large | No amounts, only the pack | Good: one look is enough | One, for this food | Very good, with the camera | Medium: data for each product |
 
 ## Options
 
@@ -52,6 +56,16 @@ Picture on top, then three tabs. Each tab remembers what you ticked and where yo
 Every step says how much, and pressing "20 minutes" in the sentence starts a timer. Best for: Recipes with several things on the go: roasts, baking, meals with side dishes. Also lab and cleaning instructions. Avoid when: Recipes without waiting times, where it is only a list of steps.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages/timers-in-the-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/recipe-pages/previews/timers-in-the-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/recipe-pages/previews/timers-in-the-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/recipe-pages/timers-in-the-steps.html)
 
+### 6. Cooking time by weight (`cooking-time-by-weight`)
+
+Give the meat, weight, how done and when you eat; read when it goes into the oven. Best for: Roasts and whole birds: butchers, supermarkets, makers of ovens, recipe sites before the holidays. Avoid when: The dish has more to it than one piece in the oven. Then write a recipe.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages/cooking-time-by-weight.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/recipe-pages/previews/cooking-time-by-weight.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/recipe-pages/previews/cooking-time-by-weight-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/recipe-pages/cooking-time-by-weight.html)
+
+### 7. Heating instructions finder (`how-long-and-how-hot`)
+
+Find a ready meal by name or barcode, choose oven or microwave, read one time and one heat. Best for: Supermarkets, butchers, bakeries and meal kits with ready food, and people who threw the box away. Avoid when: You sell five products. Print the times on the pack and show a short table.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages/how-long-and-how-hot.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/recipe-pages/previews/how-long-and-how-hot.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/recipe-pages/previews/how-long-and-how-hot-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/recipe-pages/how-long-and-how-hot.html)
+
 ## Pitfalls
 
 - Amounts that change in the list but not in the steps. Write amounts in the steps as data, not as text.
@@ -63,9 +77,11 @@ Every step says how much, and pressing "20 minutes" in the sentence starts a tim
 - A timer that stops when somebody leaves the step. Keep it running and in view.
 - A long story before the recipe with no way past it.
 - Steps that hide a wait. Say "rest for 10 minutes" before people are hungry: put the whole time at the top.
+- One time for every weight. A piece twice as heavy needs longer: ask for the weight, and let the heat inside decide.
+- A heating time without the power of the microwave. Ten minutes at 700 W is not ten minutes at 1,000 W.
 
 ## Often used with it
 
-[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md), [Ingredients and nutrition](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md), [Meal planners and recipe sites](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md), [Dish costs and allergens](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md), [Unit converters](https://mj1618.github.io/handfeel-ux-atlas/index/types/unit-converters.md)
+[Product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Shopping carts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baskets.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md), [Related products and add-ons](https://mj1618.github.io/handfeel-ux-atlas/index/types/related-products.md), [Ingredients and nutrition](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md), [Meal planners and recipe sites](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md), [Dish costs and allergens](https://mj1618.github.io/handfeel-ux-atlas/index/types/dish-costs-and-allergens.md), [Unit converters](https://mj1618.github.io/handfeel-ux-atlas/index/types/unit-converters.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=recipe-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.json

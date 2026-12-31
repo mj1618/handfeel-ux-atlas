@@ -3,7 +3,7 @@
 
 Open a row and press a link: the linked row opens beside it, column after column.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Support and debugging: from a customer to an invoice to its payment.
@@ -81,3 +81,4 @@ One row fills the screen. A back button on top carries the name of the row befor
 - [Search by any ID, email or number](https://mj1618.github.io/handfeel-ux-atlas/index/types/admin-panels/search-any-id.md) in Admin panels and customer accounts: Paste an email, payment ID or card digits and land on it, with all that belongs to it.
 - [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md): Show one customer, order or case, and what to do next.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- Alternative to [JSON document browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/documents-as-folding-trees.md): Each record is a small tree you open and fold. Filter by any field inside it, and edit it in place.

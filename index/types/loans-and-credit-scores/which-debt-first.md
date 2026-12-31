@@ -3,7 +3,7 @@
 
 All debts in the order you pay them, and one debt-free month that moves as you add more.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People with two to ten cards, loans and pay-later plans who can spare something each month.
@@ -82,5 +82,6 @@ One column. The bar goes under the name of each debt, the month and the payment 
 - [Minimum payment: years to clear](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/minimum-payment-payoff.md): Two lengths of time side by side: only the minimum, and the amount you choose.
 - [Loan page with extra payments](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/loan-servicing-page.md): What is left, the next payment and the rate, with Pay extra and what it would change.
 - [Savings goal with date forecast](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/date-forecast.md) in Savings goals: A date in large type. Slide the monthly amount and see the day you get there move.
+- Alternative to [Trouble paying: choose a plan (hardship)](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/when-you-cannot-pay.md): Say what you can pay, compare a pause, less or longer side by side, and ask for one.
 - Alternative to [Several payments in one plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/credit-limits-and-instalments/several-payments-in-one-plan.md) in Higher credit limit and card instalments: Tick up to five payments and pay their total off together over 3, 6 or 12 months.
 - Alternative to [Debt to income meter](https://mj1618.github.io/handfeel-ux-atlas/index/types/mortgages/debt-to-income-meter.md) in Mortgages: how much, which deal, when to switch: A bar shows which share of your pay goes to debts, with zones from low to too high.

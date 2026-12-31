@@ -498,7 +498,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Alumni page `alumni-page` | page | 20 | built | `school-and-club-websites` | 1 of 2 | Former students: stories, events, keeping in touch |
 | Franchise page `franchise-page` | page | 20 | built | `partner-pages` | 1 of 2 | Costs, support and steps to open a branch under a brand |
 | Children's party and entertainer website `kids-party-website` | page | 20 | built | `wedding-and-catering-websites` | 1 of 2 | Whole site: shows, packages, date enquiry |
-| Mobile app shell for a site `mobile-app-shell-for-a-site` | page | 20 | mapped |  | 0 of 0 | A shop or site as an own app |
+| Mobile app shell for a site `mobile-app-shell-for-a-site` | page | 20 | built | `site-settings` | 1 of 1 | A shop or site as an own app |
 | Now page `now-page` | page | 20 | built | `public-profile-pages` | 1 of 1 | What a person is busy with at this moment |
 | Outdoor and fishing guide website `outdoor-guide-website` | page | 20 | built | `boat-golf-and-riding-websites` | 1 of 2 | Whole site: trips, seasons, gear, booking |
 | Placeholder content while building `placeholder-content-while-building` | component | 20 | reviewed | `text-editors` | 1 of 1 | Stands in for a part not made yet |
@@ -510,7 +510,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Advent calendar `advent-calendar` | page | 19 | built | `daily-quotes-and-advent-calendars` | 2 of 2 | One door opens each day |
 | Riding school and stable website `equestrian-website` | page | 19 | built | `boat-golf-and-riding-websites` | 2 of 2 | Whole site: lessons, stables, horses, events |
 | Esports team website `esports-website` | page | 19 | built | `music-and-game-websites` | 1 of 2 | Whole site: teams, matches, streams, merch |
-| Heating and cooking instructions finder `heating-instructions-finder` | page | 19 | mapped |  | 0 of 3 | Find how long and how hot to heat a ready product |
+| Heating and cooking instructions finder `heating-instructions-finder` | page | 19 | built | `recipe-pages` | 1 of 4 | Find how long and how hot to heat a ready product |
 | Office holder page `minister-page` | page | 19 | built | `council-websites` | 1 of 3 | Role, person, duties and who held it before |
 | Model and talent agency website `model-agency-website` | page | 19 | built | `portfolio-pages` | 1 of 2 | Whole site: people with sizes, casting, apply |
 | Recording studio website `music-studio-website` | page | 19 | reviewed | `local-business-pages` | 2 of 2 | Rooms, gear, people, free hours |

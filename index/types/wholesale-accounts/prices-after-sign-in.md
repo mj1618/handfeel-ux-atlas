@@ -3,7 +3,7 @@
 
 Guests see shop prices and a lock. After sign-in each price turns into the trade price.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One shop for private and trade customers.

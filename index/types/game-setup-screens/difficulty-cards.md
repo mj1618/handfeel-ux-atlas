@@ -3,7 +3,7 @@
 
 Three to five cards with a name, a picture and one sentence; the usual one is chosen.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Games with fixed levels of difficulty, and levels in courses and quizzes
@@ -71,3 +71,4 @@ Cards become rows with the hill on the left. The line and a full-width start but
 ## Also consider
 
 - [Difficulty sliders per part](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/difficulty-sliders.md): One slider each for speed, hearts, late jumps, restarts and hints, with a stone to try it on.
+- Alternative to [Game mode cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/game-mode-cards.md): Cards under Alone, Together and Against others, each with players, length and what counts.

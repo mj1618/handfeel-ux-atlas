@@ -3,7 +3,7 @@
 
 A few rows of facts under headings, with lines, stripes or borders. Nothing to press.
 
-One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Up to about 20 rows that are only read: prices, sizes, opening hours, delivery times, a short list in a report, email or help page

@@ -3,7 +3,7 @@
 
 Last year’s answers are filled in. You read only what changed, and note what they promise.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Suppliers that hold data of your customers or staff, asked once a year.
@@ -87,3 +87,4 @@ Old and new answer stand under each other. The three figures scroll sideways. Th
 - [Supplier onboarding form](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-onboarding-form.md): The supplier fills in company, tax, bank and papers in four short, saved steps.
 - [Supplier approval and changed bank details](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-approval.md): Check a new supplier, or a new bank account of a known one. The call to a number you trust comes first.
 - [Supplier scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-scorecard.md): On time, faulty and price by month. Press a figure to see the deliveries behind it.
+- Alternative to [Subcontractor prequalification](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/how-big-a-job-they-may-get.md): Safety, insurance and finances each allow an amount. The lowest is the largest job this firm may get.

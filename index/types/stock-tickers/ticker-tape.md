@@ -3,7 +3,7 @@
 
 One thin line of prices runs across the page. A button stops it, or it stands still.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The top of a finance news page, a lobby or trading room screen, a fair stand
@@ -77,3 +77,4 @@ The tape runs from edge to edge. The still strip becomes two columns.
 - [Stock price card](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/stock-price-card.md): A small block with name, price now, change today and a tiny chart. Only the digits move.
 - [Watchlist with live prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/watchlist.md): Your own list of prices. Press a change to see percent, money or what you have gained.
 - [Carousels and scrolling shelves](https://mj1618.github.io/handfeel-ux-atlas/index/types/carousels.md): Show several things in the space of one, and make clear that there are more.
+- Alternative to [Market overview by sector](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/market-overview.md): No name needed: indexes on top, sectors as blocks, then the biggest rises and falls.

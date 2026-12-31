@@ -3,7 +3,7 @@
  "name": "Job costing and estimates",
  "section": "accounting",
  "job": "Work out what a job will cost, then see whether it stays within that and makes money.",
- "summary": "Estimates by line, by room or in three versions, the shared price list behind them, cost reports, and profit by job.",
+ "summary": "Estimates by line, by room or in three versions, the price list behind them, cost reports, earned value, profit by job.",
  "usefulness": 31,
  "aka": [
   "cost estimate builder",
@@ -33,7 +33,18 @@
   "cost database",
   "unit price list",
   "item library",
-  "cost items"
+  "cost items",
+  "earned value",
+  "earned value chart",
+  "earned value management",
+  "EVM",
+  "S-curve",
+  "cost and schedule index",
+  "CPI and SPI",
+  "cost performance index",
+  "schedule performance index",
+  "estimate at completion",
+  "percent complete"
  ],
  "tags": [
   "estimate",
@@ -79,6 +90,11 @@
    "if": "The same items come back in every estimate, and their prices change",
    "use": "cost-catalogue",
    "because": "One list holds the price and its date, and a change shows which open estimates it touches."
+  },
+  {
+   "if": "You must know whether a job is late, too dear, or both",
+   "use": "planned-earned-and-spent",
+   "because": "The worth of the work done stands between plan and spending, with a forecast of the end."
   }
  ],
  "compare": {
@@ -146,6 +162,14 @@
     "Items and prices",
     "Good, panel from below",
     "Medium, lines linked to items"
+   ],
+   "planned-earned-and-spent": [
+    "Is it late, or too dear?",
+    "Every week",
+    "Percent done per trade",
+    "Three lines and the gap",
+    "Good, chart above the trades",
+    "High, needs plan and progress"
    ]
   }
  },
@@ -171,7 +195,11 @@
   "Showing cost and markup on the page the customer gets",
   "Drawing the grid again at each key: the cursor jumps and undo is lost",
   "Prices with and without GST side by side without saying which",
-  "A new price that quietly changes an estimate the customer already has"
+  "A new price that quietly changes an estimate the customer already has",
+  "Comparing spending with the budget alone. A job where nothing gets done looks cheap.",
+  "Taking percent done from the money spent. Then earned and spent are the same line, and it says nothing.",
+  "Comparing spending with the budget alone. A job where nothing gets done looks cheap.",
+  "Taking percent done from the money spent. Then earned and spent are the same line, and it says nothing."
  ],
  "usedIn": [
   "accounting-screen",
@@ -251,6 +279,30 @@
    "url": "https://buildertrend.com/help-article/linking-cost-catalog-items-to-takeoff-parts/",
    "publisher": "Buildertrend",
    "howUsed": "Cost and markup are changed in the catalogue and carry over",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Implement cost management plan",
+   "url": "https://about.usps.com/manuals/spp092016/html/spp5_004.htm",
+   "publisher": "United States Postal Service",
+   "howUsed": "Earned value, actual cost, and the two index numbers with their formulas and a line graph over time. Basis for planned-earned-and-spent.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Performance status calculations",
+   "url": "https://docs.oracle.com/cd/G18294_01/p6help/en/34462.htm",
+   "publisher": "Oracle",
+   "howUsed": "Index numbers and cost at the end as columns, coloured by a limit. Informed the table in planned-earned-and-spent.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Earned value management",
+   "url": "https://en.wikipedia.org/wiki/Earned_value_management",
+   "publisher": "Wikipedia",
+   "howUsed": "Two ways to forecast the end: the rest at the planned rate, or as so far. Informed the forecast menu in planned-earned-and-spent.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -500,11 +552,11 @@
      "as": "alternative"
     },
     {
-     "ref": "progress-claims/claim-by-percent-done",
+     "ref": "job-costing/planned-earned-and-spent",
      "as": "alternative"
     },
     {
-     "ref": "timesheet-corrections/crew-timesheet",
+     "ref": "progress-claims/claim-by-percent-done",
      "as": "alternative"
     }
    ],
@@ -882,6 +934,124 @@
    "previewPhone": "web/accounting/job-costing/previews/assembly-estimate-phone.jpg"
   },
   {
+   "id": "planned-earned-and-spent",
+   "name": "Planned, earned and spent (earned value)",
+   "usefulness": 29,
+   "origin": "sourced",
+   "idea": "A third line shows what the work done is worth, so late and too dear can be told apart.",
+   "bestFor": "Jobs of some months with a plan by week, where somebody can say how much of each part is done",
+   "avoidWhen": "The job is short, or nobody will update how much is done: the lines would look exact and be wrong",
+   "tradeoffs": {
+    "gains": [
+     "Shows late and too dear as two separate answers",
+     "A job that spends little because nothing gets done no longer looks good",
+     "Two numbers compare jobs of any size"
+    ],
+    "costs": [
+     "Somebody has to judge how much is done, every week",
+     "The word \"earned\" has to be explained once",
+     "Needs a budget and a plan by week for each trade"
+    ]
+   },
+   "seenIn": [
+    "Oracle Primavera P6",
+    "Reports to public clients, such as the US Postal Service"
+   ],
+   "spec": {
+    "anatomy": [
+     "Title, the date of the figures, and one line that says what \"earned\" means",
+     "The answer: how many weeks late, and how much too dear. Below it the cost and the date at the end",
+     "Switch: Three lines or Two index numbers. Beside it: how the rest of the work goes",
+     "Chart: planned in grey, earned and spent in colour, solid until today and dashed after, with the final cost and the budget at the right",
+     "Table: a row per trade with done in percent, budget, planned by now, earned, spent, time and cost, and a last row for the whole job"
+    ],
+    "flow": [
+     "Read the answer",
+     "Change how much of a trade is done. Lines, answer and numbers follow at once",
+     "Switch to the index numbers to see whether it gets better or worse",
+     "Choose \"goes as planned\" for the rest, to see the kinder forecast"
+    ],
+    "behaviour": [
+     "Earned = budget of the trade × percent done. Spent = cost of that work. Planned = budget of what should be done by today",
+     "Cost number = earned ÷ spent. Time number = earned ÷ planned. 1.00 is as planned, less is worse",
+     "Weeks late: how long ago the plan had reached what is earned now",
+     "Forecast of the cost, goes on like this: spent + what is left ÷ cost number. Goes as planned: spent + what is left",
+     "The rest of the plan is stretched by the weeks late. The dashed earned line ends at the budget",
+     "Money paid ahead for things not fitted yet does not count as spent, or the job looks too dear",
+     "Red below 0.95. Up to 2% more cost counts as planned",
+     "Percent from 0 to 100. Something else marks the field, and the earned line waits until every trade has a number",
+     "Pointing at a week shows its figures"
+    ],
+    "states": [
+     "Default: late and too dear",
+     "Index numbers: two lines around 1.00",
+     "Rest as planned: the kinder forecast",
+     "As planned: on time, the lines lie on each other",
+     "Not measured: no percent yet. Planned and spent only, and what to do"
+    ],
+    "keyboard": [
+     "Enter in a percent: the next trade",
+     "Tab: switch, forecast, then the percents",
+     "Arrow keys in the forecast menu"
+    ],
+    "phone": "Answer, switch, chart, then a block per trade: name, earned and spent, the percent to type, and the two numbers.",
+    "a11y": [
+     "The answer is a live status",
+     "The chart has a table for screen readers, with the forecast named",
+     "Dashes, not only colour, mark the forecast",
+     "Each percent field is named after its trade"
+    ],
+    "copy": [
+     "\"3 weeks late and the work done cost $1,976 too much\", not \"SPI 0.70, CPI 0.84\"",
+     "\"Earned is the budget of the work that is really done\"",
+     "Time and Cost as names of the two numbers, with SPI and CPI in the help"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The answer and the percents to update on site. The chart is below"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "The three lines alone, for the weekly meeting"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Weeks late and money over, as two lines"
+    }
+   ],
+   "alternatives": [
+    "job-costing/cost-chart-over-table",
+    "job-costing/job-cost-report",
+    "trend-charts/what-may-come"
+   ],
+   "states": [
+    "default",
+    "index-numbers",
+    "rest-as-planned",
+    "as-planned",
+    "not-measured"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "accounting",
+    "projects"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/job-costing/planned-earned-and-spent.html",
+   "preview": "web/accounting/job-costing/previews/planned-earned-and-spent.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/accounting/job-costing/previews/planned-earned-and-spent-phone.jpg"
+  },
+  {
    "id": "cost-chart-over-table",
    "name": "Cost chart over table",
    "usefulness": 27,
@@ -981,7 +1151,12 @@
     "accounting",
     "projects"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "job-costing/planned-earned-and-spent",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/job-costing/cost-chart-over-table.html",
    "preview": "web/accounting/job-costing/previews/cost-chart-over-table.jpg",
    "previewSize": [

@@ -3,7 +3,7 @@
 
 A week plan shows when calls ring the team and where they go when closed, with a switch for today.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any business with a phone number and opening hours: service firms, practices, shops, help lines.
@@ -84,3 +84,4 @@ The week keeps its bars with short hours (8 to 5:30) and only the middle of the 
 - [Weekly hours form](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/rows-per-day.md) in Opening hours and booking rules: Seven rows with opening and closing times, breaks, and copy to other days.
 - [On-call schedules and escalation](https://mj1618.github.io/handfeel-ux-atlas/index/types/on-call-schedules.md): Know who is called when something goes wrong, and who is next if nobody answers.
 - [Voicemail as text](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings/voicemail-as-text.md) in Calls and recordings: Messages from callers as text you can read; press a word to hear it, then call back or tick off.
+- Alternative to [Phone menu and call routing map (IVR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/phone-menu-map.md): The way of a call as a map: greeting, press 1 or 2, team, voicemail. Try a call and its path lights up.

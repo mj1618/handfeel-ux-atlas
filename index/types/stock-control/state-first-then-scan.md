@@ -3,7 +3,7 @@
 
 Choose a state or a place once; every scan then changes one item at once.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sorting a pile: damaged goods, returns, display pieces, moves to a shop, equipment in repair.

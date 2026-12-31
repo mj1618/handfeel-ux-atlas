@@ -4,7 +4,7 @@
 See a maker's terms for shops and firms, ask for an account and get trade prices.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: trade account, become a stockist, wholesale sign-up, B2B registration, wholesale application, reseller account, trade prices, B2B portal, stockist enquiry.
+7 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: trade account, become a stockist, wholesale sign-up, B2B registration, wholesale application, reseller account, trade prices, B2B portal, stockist enquiry, tax exemption, tax exempt, exemption certificate, resale certificate, tax-free purchase, tax ID check, VAT number check.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If private and trade customers use the same shop: **Trade prices after sign-in** (`prices-after-sign-in`). Everybody sees the products, and only trade customers see their price.
 - If checking takes more than a few minutes: **Status of the application** (`application-status`). It says when the answer comes and what is missing, so nobody has to call.
 - If many small shops apply and few are turned down: **Order first, checked after** (`order-while-we-check`). The first order is made while the interest is there, and nothing ships before the check.
+- If charities, schools or resellers buy from you and pay no tax: **Buy without tax: number or certificate** (`tax-free-certificate`). A number is checked in seconds, and the tax goes from the basket for as long as it is valid.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|
 | Trade account application | Fills in the full form | 5 to 10 minutes, papers | After approval | Low: all checked first | Long, but works |
 | Wholesale page with terms and a form | Reads terms, sends 4 answers | 2 minutes | After approval | Low | Good |
+| Buy without tax: number or certificate | Types a number or sends paper | Under a minute | Does not change prices, only tax | Low: ends on a date | Good: a photo will do |
 | Trade prices after sign-in | Signs in, orders by the case | None after the first time | At sign-in | Low: prices stay private | Good: two columns |
 | Company looked up by number | Types a number, says yes | Under a minute | Often at once | Low: register is the source | Very good, little typing |
 | Status of the application | Looks, adds what is missing | None, or one paper | When it says open | None | Very good |
@@ -39,22 +41,27 @@ One form for company, contact, how to pay and proof that you resell. Best for: W
 Discount, first order, shipping and payment as four figures, then a short form. Best for: Makers and brands that want more shops to sell their range. Avoid when: Everybody who comes already is a customer: send them straight to sign-in.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts/wholesale-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/previews/wholesale-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/previews/wholesale-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/wholesale-page.html)
 
-### 3. Trade prices after sign-in (`prices-after-sign-in`)
+### 3. Buy without tax: number or certificate (`tax-free-certificate`)
+
+Type a tax number or send the certificate, and the tax goes from the basket until it ends. Best for: Shops that sell to charities, schools, public offices and resellers. Avoid when: All customers are private, or the law gives tax back later and not at the till.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts/tax-free-certificate.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/previews/tax-free-certificate.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/previews/tax-free-certificate-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/tax-free-certificate.html)
+
+### 4. Trade prices after sign-in (`prices-after-sign-in`)
 
 Guests see shop prices and a lock. After sign-in each price turns into the trade price. Best for: One shop for private and trade customers. Avoid when: Trade buyers order hundreds of lines by code: give them an order table.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts/prices-after-sign-in.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/previews/prices-after-sign-in.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/previews/prices-after-sign-in-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/prices-after-sign-in.html)
 
-### 4. Company looked up by number (`company-lookup-application`)
+### 5. Company looked up by number (`company-lookup-application`)
 
 Type a company name or number, say "Yes, this is us", add your name and email. Best for: Countries with an open company register, and applicants that are mostly companies. Avoid when: Many applicants are sole traders who are in no register.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts/company-lookup-application.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/previews/company-lookup-application.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/previews/company-lookup-application-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/company-lookup-application.html)
 
-### 5. Status of the application (`application-status`)
+### 6. Status of the application (`application-status`)
 
 The heading says when the answer comes, or the one thing you still have to send. Best for: Every application that a person checks. Avoid when: The account opens in the same minute.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts/application-status.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/previews/application-status.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/previews/application-status-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/application-status.html)
 
-### 6. Order first, checked after (`order-while-we-check`)
+### 7. Order first, checked after (`order-while-we-check`)
 
 Three answers open the trade prices. The first order waits until the shop is checked. Best for: Marketplaces and makers with many small shops and few refusals. Avoid when: Trade prices are confidential, or goods may be sold only to licensed buyers.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts/order-while-we-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/previews/order-while-we-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/previews/order-while-we-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/wholesale-accounts/order-while-we-check.html)
@@ -69,9 +76,11 @@ Three answers open the trade prices. The first order waits until the shop is che
 - Turning somebody down without a reason or a next step.
 - Blocking the form because a scan is not at hand. Take it later.
 - A price without saying whether it is for one piece or a case.
+- Tax that comes back without a word when a certificate ends. Write 30 days before, and say it in the basket.
+- Taking tax off everywhere because one state said yes. Look at the address of each delivery.
 
 ## Often used with it
 
-[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Price lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md)
+[Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Price lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-lists.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md), [Prices and sale badges](https://mj1618.github.io/handfeel-ux-atlas/index/types/price-displays.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Tax returns](https://mj1618.github.io/handfeel-ux-atlas/index/types/tax-returns.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=wholesale-accounts. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts.json

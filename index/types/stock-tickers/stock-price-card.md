@@ -3,7 +3,7 @@
 
 A small block with name, price now, change today and a tiny chart. Only the digits move.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dashboards, company pages, articles and home screens that show one to six prices
@@ -83,3 +83,4 @@ One column, the large card first. The four periods share the full width. The cha
 - [Scrolling ticker tape](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/ticker-tape.md): One thin line of prices runs across the page. A button stops it, or it stands still.
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
 - [Stock page with chart first](https://mj1618.github.io/handfeel-ux-atlas/index/types/investor-pages/stock-page-chart-first.md) in Investor and annual report pages: A big price and a wide chart. Drag across it to see the change between any two days.
+- Alternative to [Key figures of a share with year range](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/key-figures-of-a-share.md): Today's price between the lowest and highest of the year, then each ratio beside similar companies.

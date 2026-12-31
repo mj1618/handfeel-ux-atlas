@@ -3,7 +3,7 @@
 
 The name of the game and one line: press any key. The press opens the menu with Continue on top.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first picture of any game, and of web games with sound
@@ -83,3 +83,4 @@ Name and buttons stand in the middle, buttons 56 px high. The line says "Tap to 
 - [Level map with a path](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/level-map.md): Levels stand along a path and your figure walks to the one you choose.
 - [Loading screen with tips](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/loading-tips.md): Names what is coming, shows a real bar, and gives one tip at a time to read.
 - [Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md): Hear or watch something from a band, a game or a team, then buy it or be told when more comes.
+- Alternative to [Game mode cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/game-mode-cards.md) in Game setup and controls: Cards under Alone, Together and Against others, each with players, length and what counts.

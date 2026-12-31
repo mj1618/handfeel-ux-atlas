@@ -3,7 +3,7 @@
 
 Take a ready text, set an end time, and a second person agrees before it shows on every page.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Recalls, sudden closures, false messages in your name, payments that fail: anything every visitor must know now.

@@ -3,7 +3,7 @@
 
 Type a name or code; each result shows its market, what kind it is and the price now.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finance sites, broker apps and news pages where people look up one share, fund, coin or currency at a time

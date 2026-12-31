@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trouble paying: choose a plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, dl, dd, ul, ol, fieldset { margin: 0; }
+h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin-inline: auto; gap: var(--sp-6); }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.ask { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--sp-5) var(--sp-6); align-items: start; }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); gap: 0 var(--sp-4); }
+.plan { display: grid; grid-row: span 7; grid-template-rows: subgrid; border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-4); cursor: pointer; align-content: start; }
+.plan:hover { background: var(--wash-1); } .plan:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .plan.is-no { cursor: default; background: var(--surface-2); border-color: var(--line); }
+.plan:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .plan input:focus-visible { outline: 0; box-shadow: none; }
+.plan__t { display: flex; gap: 10px; align-items: flex-start; } .plan__t b { font-size: var(--fs-16); line-height: 22px; } .fit { padding: 6px 0 10px 28px; min-height: 40px; font-size: var(--fs-13); line-height: 20px; } .fit.no { color: var(--text-muted); }
+.row { display: grid; gap: 0; padding: 8px 0; border-top: 1px solid var(--line); } .row span { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .row b { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .row b.big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+.go { display: grid; gap: var(--sp-2); justify-items: start; } .notes { display: grid; gap: 4px; }
+.after { display: grid; gap: var(--sp-6); max-width: 640px; }
+@media (max-width: 820px) { .ask { grid-template-columns: minmax(0, 1fr); } .plans { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: var(--sp-3); } .plan { grid-row: auto; grid-template-rows: none; } .row { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: baseline; } .row b { text-align: right; } .row.long { grid-template-columns: minmax(0, 1fr); } .row.long b { text-align: left; } .fit { min-height: 0; } .go, .go .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header><h1 class="ui-title" id="h" tabindex="-1">Trouble paying your car loan?</h1><p class="ui-muted" id="lead"></p></header>
+  <div id="form" class="ui-stack ui-stack--lg">
+    <div class="ask"><div class="ui-field"><label class="ui-label" for="what">What has changed?</label><span class="ui-select"><select id="what"><option>I earn less</option><option>I lost my job</option><option>I am ill or hurt</option><option>A big bill came in</option><option>We have separated</option><option>Something else</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="can">What can you pay a month?</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="can" inputmode="decimal" autocomplete="off" aria-describedby="can-e"></div><p class="ui-help" id="can-e"></p></div>
+      <div class="ui-field"><label class="ui-label" for="long">For how long?</label><span class="ui-select"><select id="long"><option value="3">About 3 months</option><option value="6">About 6 months</option><option value="0">For good, or I do not know</option></select></span></div></div>
+    <section class="ui-stack"><h2 id="pl-h">Three ways to make it easier</h2><div class="plans" id="plans" role="radiogroup" aria-labelledby="pl-h"></div><p class="ui-error" id="pl-e" hidden></p></section>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button><div class="notes ui-small ui-muted"><p>We answer by 18 January, 21 days from now. Pay what you can until then.</p><p>If payments just stop and nobody asks, they are late, and that can lower your credit score.</p></div></div>
+  </div>
+  <section class="after" id="after" hidden></section>
+  <p class="ui-small ui-muted" id="end">Not sure? <a class="ui-link" href="#help" id="help">Talk to a free financial counsellor first</a>. Example data for Australia, not financial advice.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), D = ui.date, m = (n) => ui.money(n), m0 = (n) => ui.money(Math.round(n)).replace(/\.00$/, ''), r2 = (n) => Math.round(n * 100) / 100;
+/* the same car loan as on the loan page: $18,000 over 60 months at 6.9%, 23 payments made */
+const BAL = 11820.5, R = .069 / 12, PMT = 355.57, FIRST = D.fromIso('2027-01-15'), my = (d) => `${D.MONTHS[d.getMonth()]} ${d.getFullYear()}`, LEAST = Math.ceil(BAL * R / 5) * 5;
+const run = (pays) => { let b = BAL, i = 0, n = 0; while (b > .005 && n < 240) { const x = r2(b * R), p = Math.min(pays(n), r2(b + x)); i += x; b = r2(b + x - p); if (b > 0 && b < 1) b = 0; n++; } return { i, end: D.addMonths(FIRST, n - 1) }; }, NORMAL = run(() => PMT);
+let can, long, pick, stage, reason;
+const num = (s) => { const t = String(s).replace(/[$,\s]/g, ''); return /^\d+(\.\d+)?$/.test(t) ? +t : NaN; }, amount = () => num(can);
+function plans() {
+  const a = amount(), n = long || 3, more = 24, far = r2(BAL * R / (1 - (1 + R) ** -(37 + more))), out = [];
+  const s = run((k) => k < n ? 0 : PMT); out.push({ id: 'pause', name: `Pause for ${n} months`, now: 'Nothing', big: `Then ${m(PMT)} again from ${my(D.addMonths(FIRST, n))}`, r: s, fit: !isNaN(a) });
+  const ok = a >= LEAST && a < PMT, t = ok ? run((k) => k < n ? a : PMT) : null; out.push({ id: 'less', name: `Pay less for ${n} months`, now: ok ? m(a) : '', big: `Then ${m(PMT)} again from ${my(D.addMonths(FIRST, n))}`, r: t, fit: ok, no: ok ? '' : a >= PMT ? 'You can pay the normal amount' : `From ${m0(LEAST)} a month, or the loan grows` });
+  const u = run(() => far); out.push({ id: 'longer', name: '2 years longer', now: m(far), big: 'The same until the end', r: u, fit: a >= far, far });
+  const fits = out.filter((p) => p.fit && (long || p.id === 'longer')), best = fits.length ? fits.reduce((x, y) => y.r.i < x.r.i ? y : x) : null; if (best && a < PMT) best.best = true; return out;
+}
+function draw() {
+  const P = plans(), a = amount(), had = $('plans').contains(document.activeElement);
+  $('plans').innerHTML = P.map((p) => { const cost = p.r ? p.r.i - NORMAL.i : 0; return `<label class="plan${p.no ? ' is-no' : ''}"><span class="plan__t"><input class="ui-radio" type="radio" name="plan" value="${p.id}"${p.id === pick && !p.no ? ' checked' : ''}${p.no ? ' disabled' : ''}><b>${p.name}</b></span><span class="fit${p.fit && (long || p.id === 'longer') ? '' : ' no'}">${p.no ? p.no : p.best ? '<span class="ui-badge ui-badge--good">Costs least of what you can pay</span>' : !long && p.id !== 'longer' ? 'Helps for 3 months only' : p.fit ? 'You can pay this' : isNaN(a) ? '' : `${m(p.far - a)} more than you can pay`}</span>${p.no ? '' : `<span class="row"><span>You pay a month</span><b class="big">${p.now}</b></span><span class="row long"><span>After that</span><b>${p.big}</b></span><span class="row"><span>Last payment</span><b>${my(p.r.end)}</b></span><span class="row"><span>Costs you more in all</span><b>${m0(cost)}</b></span><span class="row long"><span>Credit report</span><b>Shows an arrangement for 12 months. Score stays the same</b></span>`}</label>`; }).join('');
+  if (had) $('plans').querySelector(':checked')?.focus(); label();
+}
+const label = () => { const p = plans().find((x) => x.id === pick && !x.no); $('go').textContent = p ? `Ask for: ${p.name.toLowerCase()}` : 'Ask for a plan'; };
+function check(loud) { const a = amount(), bad = can.trim() && isNaN(a) ? 'Write an amount, such as 150' : !can.trim() && loud ? 'Write what you can pay, or 0' : ''; if (bad) $('can').setAttribute('aria-invalid', 'true'); else $('can').removeAttribute('aria-invalid'); $('can-e').className = bad ? 'ui-error' : 'ui-help'; $('can-e').textContent = bad || `Now it is ${m(PMT)}. Write 0 if nothing is left.`; return !bad; }
+function page() {
+  const f = stage === 'form'; $('form').hidden = !f; $('after').hidden = f; $('end').querySelector('a').parentNode.hidden = false;
+  $('lead').textContent = f ? 'Tell us early. Nothing changes before you and we agree.' : ''; $('h').textContent = { form: 'Trouble paying your car loan?', asked: 'We have your request', agreed: 'Your new plan has started', refused: 'We cannot agree to this plan' }[stage];
+  if (f) { $('can').value = can; $('long').value = String(long); check(); return draw(); }
+  const p = plans().find((x) => x.id === pick), name = p.name.toLowerCase();
+  const rows = `<dl class="ui-dl ui-dl--rows"><div><dt>You asked for</dt><dd>${p.name}</dd></div><div><dt>You pay a month</dt><dd>${p.now}</dd></div><div><dt>Last payment</dt><dd>${my(p.r.end)}</dd></div><div><dt>Costs you more in all</dt><dd>${m0(p.r.i - NORMAL.i)}</dd></div></dl>`;
+  $('after').innerHTML = stage === 'asked' ? `<p>You get an answer by <b>Monday 18 January</b>, by email and here.</p>${rows}<ol class="ui-timeline"><li class="is-done"><span>Request sent</span><time>Mon 28 Dec</time></li><li class="is-now"><b>Somebody looks at it</b><time>They may call to ask about your income and bills</time></li><li class="is-next"><span>You both agree, or you get the reasons</span><time>By 18 Jan</time></li></ol><p>On 15 January your normal payment of ${m(PMT)} is due. If you cannot pay all of it, pay what you can.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" id="back">Take the request back</button></div>`
+    : stage === 'agreed' ? `<p>Agreed on 11 January. ${p.id === 'pause' ? 'No payment is taken until it ends.' : `${p.now} is taken on the 15th.`}</p>${rows}<ul class="notes" style="padding-left:20px"><li>We write to you two weeks before the normal payment comes back.</li><li>Your credit report shows the arrangement for 12 months. Your score stays the same.</li><li>If things get better, you can go back to ${m(PMT)} at any time.</li></ul><div class="ui-row ui-row--wrap"><button class="ui-btn" id="change">Something has changed again</button></div>`
+    : `<p><b>Why:</b> after 3 months without payments, ${m(PMT)} a month would still be more than your income leaves over.</p><div class="ui-alert ui-alert--info">${ui.icon('info')}<div class="ui-alert__body"><p class="ui-alert__title">We can offer 2 years longer instead</p><p>${m(plans()[2].far)} a month until ${my(plans()[2].r.end)}.</p></div></div><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="take">Look at this plan</button><button class="ui-btn" id="complain">Make a complaint</button></div><p class="ui-small ui-muted">A complaint costs nothing. If you still do not agree after it, somebody independent can look at it.</p>`;
+}
+$('can').addEventListener('input', (e) => { can = e.target.value; if (!isNaN(amount())) check(); draw(); }); $('can').addEventListener('change', () => check()); $('long').onchange = (e) => { long = +e.target.value; draw(); };
+$('plans').addEventListener('change', (e) => { pick = e.target.value; $('pl-e').hidden = true; label(); });
+$('go').onclick = () => { if (!check(true)) return $('can').focus(); if (!plans().some((p) => p.id === pick && !p.no)) { $('pl-e').hidden = false; $('pl-e').textContent = 'Choose one of the plans first'; return $('plans').querySelector('input:not(:disabled)').focus(); } stage = 'asked'; page(); scrollTo(0, 0); ui.settle($('after')); $('h').focus(); };
+$('after').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'complain') return ui.toast('This would open the complaint form'); if (b.id === 'take') { pick = 'longer'; long = 0; can = String(Math.ceil(plans()[2].far)); } stage = 'form'; page(); $('h').focus(); if (b.id === 'back') ui.toast('Request taken back. Nothing has changed.'); };
+$('help').onclick = (e) => { e.preventDefault(); ui.toast('This would show free counsellors near you'); };
+document.addEventListener('ui:state', () => { const s = ui.state; can = '150'; long = 3; pick = ''; stage = 'form'; if (s === 'nothing-left') can = '0'; if (s === 'for-good') { can = '240'; long = 0; } if (s === 'chosen' || s === 'asked' || s === 'agreed') pick = 'less'; if (s === 'asked' || s === 'agreed') stage = s; if (s === 'refused') { stage = s; pick = 'pause'; can = '0'; } page(); });
+</script>
+</body>
+</html>

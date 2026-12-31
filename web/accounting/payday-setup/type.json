@@ -3,7 +3,7 @@
   "name": "Payday setup and automatic money rules",
   "section": "accounting",
   "job": "Get your wages paid into an account and have them shared out by themselves.",
-  "summary": "Direct deposit form, employer search, pay split, recurring transfers, if-then rules and sorting on payday.",
+  "summary": "Direct deposit form, employer search, pay split, recurring transfers, if-then rules, sorting on payday, early pay.",
   "usefulness": 23,
   "aka": [
     "direct deposit setup",
@@ -23,7 +23,17 @@
     "scheduled transfer",
     "auto transfer",
     "round up rule",
-    "sweep rule"
+    "sweep rule",
+    "earned wage advance",
+    "earned wage access",
+    "EWA",
+    "early pay",
+    "get paid early",
+    "pay on demand",
+    "on-demand pay",
+    "salary advance",
+    "wage advance",
+    "pay advance"
   ],
   "tags": [
     "banking",
@@ -63,6 +73,11 @@
       "if": "Money should also move for other reasons than payday",
       "use": "if-then-money-rules",
       "because": "Leftovers, low balance and card payments fit in the same sentence."
+    },
+    {
+      "if": "People need money before payday, and you know what they have earned",
+      "use": "part-of-pay-early",
+      "because": "They take a part of it, and see the fee and the smaller payday first."
     }
   ],
   "compare": {
@@ -122,6 +137,14 @@
         "Nothing, each payday",
         "Best: made for it",
         "Medium"
+      ],
+      "part-of-pay-early": [
+        "Can I have some of it now?",
+        "When asked, before payday",
+        "Follows what is earned",
+        "Nothing, each time",
+        "Best: made for it",
+        "High: shifts from the employer"
       ]
     }
   },
@@ -143,7 +166,9 @@
     "Not saying what happens when the pay is smaller. Show who goes short, and in which order accounts are paid.",
     "Asking for the payroll password in the look of the bank. Show clearly whose sign-in it is.",
     "Rules that move money without a trace. Each one says what it did and can be turned off at once.",
-    "No way back after sorting. Money between own accounts can always be put back."
+    "No way back after sorting. Money between own accounts can always be put back.",
+    "Pay early that hides the price. Show the fee and the smaller payday before the button, and choose the free way first.",
+    "Pay early that hides the price. Show the fee and the smaller payday before the button, and choose the free way first."
   ],
   "usedIn": [
     "bank-overview-pages",
@@ -158,7 +183,8 @@
     "send-money",
     "pay-runs",
     "automation-builders",
-    "connect-and-verify"
+    "connect-and-verify",
+    "rosters"
   ],
   "sources": [
     {
@@ -222,6 +248,14 @@
       "url": "https://monzo.com/blog/2019/09/26/introducing-salary-sorter-and-bills-pots/",
       "publisher": "Monzo",
       "howUsed": "Why an incoming payment is divided at once, with the rest left in the main balance to spend.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "What is earned wage access?",
+      "url": "https://www.nerdwallet.com/personal-loans/learn/what-is-earned-wage-access",
+      "publisher": "NerdWallet",
+      "howUsed": "Up to half of the earnings, free in a day or more or a few dollars at once, taken off the next pay. Basis for part-of-pay-early.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -853,6 +887,120 @@
       "width": "container",
       "apps": [
         "banking"
+      ]
+    },
+    {
+      "id": "part-of-pay-early",
+      "name": "Get part of your pay early",
+      "usefulness": 23,
+      "origin": "sourced",
+      "idea": "See what you have earned so far, take a part now, and see how much smaller payday will be.",
+      "bestFor": "Payroll, shift and staff apps, and banks that know the shifts or the regular pay of a person",
+      "avoidWhen": "Nobody knows what has been earned: a guess is a loan, and needs the rules of a loan",
+      "tradeoffs": {
+        "gains": [
+          "Helps with a bill before payday without a loan",
+          "The smaller payday is on the page before the money moves",
+          "The free way is there, and chosen first"
+        ],
+        "costs": [
+          "The next payday is short, and some people then need it again",
+          "Fees are small but high for a few days",
+          "Needs hours or shifts from the employer"
+        ]
+      },
+      "seenIn": [
+        "Payactiv",
+        "DailyPay"
+      ],
+      "spec": {
+        "anatomy": [
+          "Title",
+          "You have earned: the sum, large, with a bar of shifts worked and the day of the pay",
+          "How much do you need now: a field with a slider, and the most you can take",
+          "When: tomorrow for free, or in a few minutes for a fee",
+          "The sum: usual pay, already taken, you take now, fee, you get on payday",
+          "One button with the amount and when"
+        ],
+        "flow": [
+          "Type or slide the amount. Payday changes with it",
+          "Choose free tomorrow or now with the fee",
+          "Press \"Get $200.00 tomorrow\"",
+          "The page says where the money goes, what payday will be and what is left to take",
+          "A free one can be cancelled until it is sent"
+        ],
+        "behaviour": [
+          "At most half of what is earned so far, in steps of $10, less what was taken in this pay. The least is $10",
+          "The free way is chosen first. The fee is an amount, not a percentage",
+          "The fee comes off payday too, not off the money you get now",
+          "Earned is after tax and grows with each shift that is confirmed",
+          "Too much: the field says the most for today, and Enter marks the amount to type over",
+          "All taken: no form, only what comes on payday",
+          "No tip and no \"most popular\" amount"
+        ],
+        "states": [
+          "Default: $200 tomorrow, free",
+          "With a fee: in a few minutes",
+          "Too much: over the limit",
+          "Already taken: a second time in the same pay",
+          "All taken: no more until payday",
+          "Nothing earned: from which day it works",
+          "Sent: on its way, and the new payday"
+        ],
+        "keyboard": [
+          "Enter in the amount sends it",
+          "Arrow keys on the slider: $10 at a time",
+          "After sending, the focus is on the title"
+        ],
+        "phone": "This is a phone screen first. On a desktop it is the same column of 480 px.",
+        "a11y": [
+          "The sum is a live region and reads payday out after a change",
+          "The bar is one picture with a name: 4 of 10 shifts worked",
+          "The slider and the field do the same, so nobody has to drag"
+        ],
+        "copy": [
+          "\"You get on payday $2,637.00\"",
+          "\"$3.00 fee\", never \"small fee\" or a percentage",
+          "\"Up to $560.00: half of what you have earned\"",
+          "Not \"free money\" or \"advance\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same screen, opened from the shift list or the balance"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Earned so far, after each shift"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "\"You have earned $1,136. Up to $560 can come tomorrow, for free.\""
+        }
+      ],
+      "alternatives": [
+        "payday-setup/sort-pay-when-it-arrives",
+        "pay-runs/pay-preview-before-payday",
+        "budgets-forecasts/affordability-check"
+      ],
+      "states": [
+        "default",
+        "with-a-fee",
+        "too-much",
+        "already-taken",
+        "all-taken",
+        "nothing-earned",
+        "sent"
+      ],
+      "height": 720,
+      "width": "container",
+      "apps": [
+        "banking",
+        "hr"
       ]
     }
   ],

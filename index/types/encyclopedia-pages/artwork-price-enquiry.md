@@ -3,7 +3,7 @@
 
 The work, “Price on request” with a range, and a short form that asks the gallery.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Galleries, antiques, auctions, boats and other single things whose price is talked about

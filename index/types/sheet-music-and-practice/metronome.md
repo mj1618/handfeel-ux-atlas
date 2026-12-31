@@ -3,7 +3,7 @@
 
 A swinging arm and a click. Set the speed by number, by weight or by tapping.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Practising alone at home, in lessons, and inside practice apps
@@ -76,3 +76,4 @@ The arm is smaller and on top, the figure below it, Tap and Start side by side u
 - [Guitar tab with loop and slow down](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/guitar-tab.md): Numbers on six lines show the frets. Press bar numbers to repeat them, slower.
 - Alternative to [Instrument tuner](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/instrument-tuner.md): Pluck a string. A needle or lights show too low, right or too high, then it goes to the next.
 - Alternative to [Step sequencer](https://mj1618.github.io/handfeel-ux-atlas/index/types/beat-and-song-makers/step-sequencer.md) in Beat and song makers: Six sounds, sixteen steps. Press a step and that sound plays there on every round.
+- Alternative to [First aid, one big step at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help/first-aid-step-by-step.md) in Crisis help and safety plans: Say what has happened, then follow one picture and one sentence at a time, with a beat for CPR.

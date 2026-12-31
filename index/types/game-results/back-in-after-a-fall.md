@@ -3,7 +3,7 @@
 
 Says who got you, counts down, and lets you choose on a map where you come back.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team and arena games where the match goes on without you for 3 to 20 seconds, with more than one place to return to.
@@ -78,3 +78,4 @@ Who and the seconds share the top line, the map stands below with two places per
 
 - [Instant retry](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/instant-retry.md): You fail, the score stays for a moment, and the same press starts again at once.
 - [Game over with run summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/game-over-summary.md): Says what ended the run, shows how far you came, and offers a new run.
+- Alternative to [Revive by a teammate](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/a-friend-helps-you-up.md): You lie there with a clock, see who is near and can help, call for them, or give up.

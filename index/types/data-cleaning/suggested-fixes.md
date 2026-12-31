@@ -3,7 +3,7 @@
 
 It lists what is wrong, shows each fix in the table first, and you apply or skip it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who get a messy file now and then and do not know what is wrong with it.
@@ -78,5 +78,6 @@ Suggestions come first, and the open card holds three examples of old and new. T
 - [Table with a list of steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning/applied-steps.md): Every change is a step in a list. Press a step to see the table then, or take it out.
 - [Merge similar values](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning/merge-similar-values.md): Spellings that belong together are grouped. Check each group, choose the name, merge.
 - [Import preview](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/see-the-result-first.md) in Imports and exports: See the finished list before saving, with new, changed and troubled rows marked.
+- Alternative to [Values far from the rest](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning/values-far-from-the-rest.md): Odd amounts, furthest off first, each beside its usual range. Keep, correct or leave out.
 - Alternative to [Column from examples](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning/column-from-examples.md): Type the result you want in one row. The rest of the new column fills in by itself.
 - Alternative to [Error checking list](https://mj1618.github.io/handfeel-ux-atlas/index/types/formula-checking/error-checking-list.md) in Formula errors and checking: A list beside the sheet names every problem, also sums that miss a row, each with a fix.

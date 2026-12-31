@@ -3,7 +3,7 @@
 
 Shows how much life is left. The same value as a bar, as hearts, in parts or as a number.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any game where the player can take more than one hit

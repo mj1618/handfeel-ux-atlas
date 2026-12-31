@@ -3,7 +3,7 @@
 
 Purchases without points are listed to claim, with the receipt number or a photo for the rest.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Programs where people also buy at a till, with partners or as a guest, so some purchases miss.

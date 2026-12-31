@@ -3,7 +3,7 @@
 
 Cards beside the chat hold what was agreed, what is open and how far you are.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long talks that build one thing over days, where early decisions must hold to the end

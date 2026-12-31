@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooking time by weight</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:root { --m-crust: #6e3f22; --m-done: #a9826a; --m-pink: #d98a80; --m-red: #b8323a; --m-pale: #ead2b4; --m-pale2: #f5e8d6; }
+body { background: var(--surface); } h1, h2, p, ol, ul { margin: 0; } p { text-wrap: pretty; }
+.page { max-width: 960px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 28px; } .page > * { min-width: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.cols { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 32px 64px; align-items: start; } .cols > * { min-width: 0; }
+.done { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; } .done legend { padding: 0; margin-bottom: 6px; } .pic { position: relative; display: grid; gap: 2px; justify-items: center; padding: 10px 6px; border: 1px solid var(--line-press); border-radius: var(--r-lg); text-align: center; cursor: pointer; min-width: 0; }
+.pic input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .pic:hover { border-color: var(--text-muted); } .pic:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .pic:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .pic svg { width: 88px; max-width: 100%; height: auto; } .pic b { font-weight: var(--fw-medium); } .pic small { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.big { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.025em; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.lead { margin-top: 4px; font-size: var(--fs-16); line-height: 24px; color: var(--text-muted); }
+.plan { list-style: none; padding: 0; margin: 20px 0 0; } .plan li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 0 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: var(--fs-16); line-height: 24px; } .plan time { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; } .plan small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.chart { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .chart :is(th, td) { padding: 0 12px 0 0; height: 44px; border-bottom: 1px solid var(--line); text-align: left; font-weight: var(--fw-regular); } .chart thead th { color: var(--text-muted); font-size: var(--fs-13); height: 36px; } .chart td button { min-height: 32px; margin-left: -10px; padding: 4px 10px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; cursor: pointer; text-align: left; } .chart td button:hover { background: var(--wash-1); } .chart td button[aria-pressed="true"] { background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: var(--fw-strong); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .page { padding: 20px 16px 48px; gap: 24px; } .big { font-size: 34px; line-height: 40px; } .chart td button { min-height: 44px; } .chart :is(th, td) { padding-right: 4px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Roasting time by weight</h1>
+  <div class="cols">
+    <form class="ui-form" id="form" novalidate><div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="kind">Meat</label><span class="ui-select"><select id="kind"></select></span></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="kg">Weight</label><div class="ui-control"><input class="ui-input ui-input--num" id="kg" inputmode="decimal" value="1.5" aria-describedby="kg-e" autocomplete="off"><span class="ui-control__affix">kg</span></div><p class="ui-error" id="kg-e" hidden><i data-ui-icon="alert sm"></i><span>Type a weight from 0.5 to 8 kg</span></p></div>
+      <div class="ui-field is-half is-keep"><label class="ui-label" for="eat">Eat at</label><div class="ui-combo" data-ui-time="15" data-min="11am" data-max="10pm" id="eat-b"><div class="ui-control"><i data-ui-icon="clock"></i><input class="ui-input" id="eat" data-value="7:00 pm"></div><div class="ui-listbox" role="listbox" aria-label="Times"></div></div></div>
+      <div class="ui-field"><fieldset class="done" id="done"></fieldset></div></div></form>
+    <section aria-labelledby="big"><div role="status"><h2 class="big" id="big"></h2><p class="lead" id="lead"></p></div><ol class="plan" id="plan"></ol></section>
+  </div>
+  <section class="ui-stack ui-stack--sm"><h2 id="chart-t"></h2><table class="chart" id="chart" aria-labelledby="chart-t"></table></section>
+  <p class="ui-small ui-muted">The time is a guide, because ovens and cuts differ. The heat in the thickest part decides. Fan oven: 20 °C less.</p>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const $ = (id) => document.getElementById(id);
+/* Minutes for each 500 g, from and to, and the heat inside. first: a hot start of so many minutes */
+const KINDS = [
+  { id: 'rump', name: 'Beef: rump, rib eye, fillet', oven: 200, levels: [['Rare', 15, 20, '60'], ['Medium', 20, 25, '65 to 70'], ['Well done', 25, 30, '75']] },
+  { id: 'topside', name: 'Beef: topside, round, blade', oven: 160, levels: [['Rare', 20, 25, '60'], ['Medium', 25, 30, '65 to 70'], ['Well done', 30, 35, '75']] },
+  { id: 'lamb', name: 'Lamb: leg, loin, rack', oven: 180, levels: [['Rare', 20, 25, '60'], ['Medium', 25, 30, '65 to 70'], ['Well done', 30, 35, '75']] },
+  { id: 'pork', name: 'Pork with crackling', oven: 180, first: [25, 240], levels: [['Cooked through', 20, 20, '74 to 76']] },
+  { id: 'chicken', name: 'Whole chicken', oven: 180, levels: [['Cooked through', 30, 30, '75']] }];
+const REST = 15, WARM = 15, NOW = 15 * 60, INSIDE = { Rare: 'red', Medium: 'pink', 'Well done': 'done', 'Cooked through': 'pale' };
+let k = KINDS[0], lv = 1, eat = 19 * 60;
+const slice = (n) => { const c = { red: ['done', 'red'], pink: ['done', 'pink'], done: ['done', 'done'], pale: ['pale', 'pale2'] }[INSIDE[n]]; return `<svg viewBox="0 0 96 60" aria-hidden="true"><ellipse cx="48" cy="30" rx="44" ry="27" fill="var(--m-${c[1] === 'pale2' ? 'pale' : 'crust'})"/><ellipse cx="48" cy="30" rx="39" ry="22" fill="var(--m-${c[0]})"/><ellipse cx="48" cy="30" rx="${n === 'Rare' ? 33 : 26}" ry="${n === 'Rare' ? 17 : 12}" fill="var(--m-${c[1]})"/></svg>`; };
+const clock = (m) => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }, nb = (m) => clock(m).replace(' ', '\u00a0');
+const long = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`), five = (n) => Math.round(n / 5) * 5;
+const range = (kg, [, a, b]) => { const f = k.first?.[0] ?? 0, hi = five(kg * 2 * b) + f; return [a === b ? hi - 10 : five(kg * 2 * a) + f, hi]; };
+const weight = () => { const n = +$('kg').value.trim().replace(',', '.').replace(/\s*kg$/i, ''); return n >= 0.5 && n <= 8 ? n : null; };
+$('kind').innerHTML = KINDS.map((x) => `<option value="${x.id}">${x.name}</option>`).join('');
+function levels() { if (lv >= k.levels.length) lv = 0; $('done').innerHTML = `<legend class="ui-label">How done</legend>${k.levels.map((l, i) => `<label class="pic"><input type="radio" name="lv" value="${i}"${i === lv ? ' checked' : ''}>${slice(l[0])}<b>${l[0]}</b><small>${l[3]} °C inside</small></label>`).join('')}`; }
+function draw() {
+  const kg = weight(); chart(kg); if (kg == null) { $('big').textContent = 'How heavy is it?'; $('lead').textContent = 'With a weight from 0.5 to 8 kg you see here when to start.'; $('plan').innerHTML = ''; return; } const l = k.levels[lv], [lo, hi] = range(kg, l), total = WARM + hi + REST, late = eat - total < NOW, dinner = late ? five(NOW + total + 2) : eat, out = dinner - REST, put = out - hi, on = put - WARM, start = k.first ? k.first[1] : k.oven;
+  $('big').textContent = late ? `Ready at ${nb(dinner)} at the earliest` : `In the oven at ${nb(put)}`;
+  $('lead').textContent = late ? `Too late for ${clock(eat)}. It is ${clock(NOW)} now, and this takes ${long(total)}. Start now, or take a smaller piece.` : k.levels.length > 1 || lo !== hi - 10 ? `${long(lo)} to ${long(hi)} at ${k.oven} °C, until it is ${l[3]} °C inside.` : `${long(hi)} ${k.first ? 'in two heats' : `at ${k.oven} °C`}, until it is ${l[3]} °C inside.`;
+  const row = (t, a, b = '') => `<li><time>${clock(t)}</time><span>${a}${b ? `<small>${b}</small>` : ''}</span></li>`;
+  $('plan').innerHTML = row(on, `Turn the oven on, ${start} °C`) + row(put, 'Meat in') + (k.first ? row(put + k.first[0], `Turn the heat down to ${k.oven} °C`, 'The crackling has blistered by now.') : '') + row(put + lo, 'Start measuring', `Out when the thickest part is ${l[3]} °C.`) + row(out, `Out at the latest, rest for ${REST} minutes`, 'Loosely covered, in a warm place.') + row(dinner, 'Carve and eat'); }
+/* The table is only drawn again for another meat. A redraw at every change would swallow the press that caused it. */
+let drawn; function chart(kg) { const W = [1, 1.5, 2, 2.5, 3]; if (drawn !== k) { drawn = k; $('chart-t').textContent = `${k.name}, by weight`;
+  $('chart').innerHTML = `<thead><tr><th scope="col">Weight</th>${k.levels.map((x) => `<th scope="col">${x[0]}</th>`).join('')}</tr></thead><tbody>${W.map((w) => `<tr><th scope="row">${w} kg</th>${k.levels.map((x, i) => `<td><button type="button" data-w="${w}" data-l="${i}">${long(range(w, x)[1])}</button></td>`).join('')}</tr>`).join('')}</tbody>`; }
+  for (const b of $('chart').querySelectorAll('[data-w]')) b.setAttribute('aria-pressed', +b.dataset.w === kg && +b.dataset.l === lv); }
+const wrong = (on) => { $('kg-e').hidden = !on; on ? $('kg').setAttribute('aria-invalid', 'true') : $('kg').removeAttribute('aria-invalid'); };
+$('kind').addEventListener('change', () => { k = KINDS.find((x) => x.id === $('kind').value); lv = k.levels.length > 1 ? 1 : 0; levels(); draw(); });
+$('kg').addEventListener('input', () => { if (weight() != null) wrong(false); draw(); }); $('kg').addEventListener('change', () => wrong(weight() == null));
+$('done').addEventListener('change', (e) => { lv = +e.target.value; draw(); });
+const read = (t) => { const m = String(t).match(/^(\d+)(?::(\d+))?\s*(am|pm)?/i); return m ? (+m[1] % 12 + (/pm/i.test(m[3]) ? 12 : m[3] ? 0 : +m[1] >= 12 ? 12 : 0)) * 60 + +(m[2] || 0) : null; };
+$('eat-b').addEventListener('ui:change', (e) => { if (e.detail.bad) return; const t = read(e.detail.value); if (t != null) { eat = t; draw(); } });
+/* Enter in the time box counts at once, not only when the box is left */
+$('eat').addEventListener('keydown', (e) => { if (e.key === 'Enter') setTimeout(() => { const t = read($('eat').value.trim()); if (t != null) { eat = t; draw(); } }); });
+$('chart').addEventListener('click', (e) => { const b = e.target.closest('[data-w]'); if (!b) return; ui.write($('kg'), b.dataset.w); wrong(false); lv = +b.dataset.l; levels(); draw(); $('chart').querySelector(`[data-w="${b.dataset.w}"][data-l="${lv}"]`).focus({ preventScroll: true }); });
+$('form').addEventListener('submit', (e) => { e.preventDefault(); wrong(weight() == null); });
+const S = { 'one-way-only': ['chicken', '1.8', 19 * 60], 'two-heats': ['pork', '2', 19 * 60], 'too-late': ['topside', '2.5', 17 * 60] }[ui.state]; if (S) { k = KINDS.find((x) => x.id === S[0]); $('kind').value = k.id; $('kg').value = S[1]; eat = S[2]; addEventListener('load', () => $('eat-b').uiSet(clock(eat))); }
+if (ui.state === 'wrong-weight') { $('kg').value = '15'; wrong(true); } levels(); draw();
+});
+</script>
+</body>
+</html>

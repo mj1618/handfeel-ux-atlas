@@ -3,7 +3,7 @@
 
 A cursor stands in the score. Type A to G for the note and a number for its length.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Copying out music, long pieces, people who write scores every week

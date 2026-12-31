@@ -3,7 +3,7 @@
 
 A line shows costs climbing to the budget; the table below chooses what the line shows.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Seeing when a job goes over, and how much time is left to act
@@ -76,3 +76,4 @@ Sentence, chart, then the rows with name, difference, and "Forecast $8,040 of $6
 - [Job cost report](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/job-cost-report.md): Per trade: budget, spent, committed, still to buy and forecast, and how far over or under.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
 - [Cash flow forecast](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/cash-flow-forecast.md) in Budgets and cash forecasts: The bank balance ahead as a line, with the lowest day marked and what-ifs you switch on.
+- Alternative to [Planned, earned and spent (earned value)](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/planned-earned-and-spent.md): A third line shows what the work done is worth, so late and too dear can be told apart.

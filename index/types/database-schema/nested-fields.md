@@ -73,3 +73,4 @@ A switch: Fields or Example. Pressing a name goes to its place in the example, p
 
 - [Data dictionary table](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema/data-dictionary.md): Every field in one searchable table: type, required, what it holds and an example.
 - [API reference with a Try it panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/reference-with-try-it.md) in API explorers: Read about a call on the left, fill in its values, and send it from the panel on the right.
+- Alternative to [JSON document browser](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/documents-as-folding-trees.md) in Database browsers: Each record is a small tree you open and fold. Filter by any field inside it, and edit it in place.

@@ -3,7 +3,7 @@
 
 Fill in a short form on the left and watch the finished invoice on the right.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Small businesses and freelancers who send now and then and want to be sure of what the customer will see.

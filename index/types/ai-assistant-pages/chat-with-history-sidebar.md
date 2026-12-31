@@ -3,7 +3,7 @@
 
 One conversation fills the page. All earlier ones are in a list at the side.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: A general assistant, asked about many different things in a day

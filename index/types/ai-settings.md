@@ -4,7 +4,7 @@
 Decide what an AI may use, remember and do, and see it again later.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: AI configuration, AI preferences, AI privacy, AI feature controls, AI admin controls, turn AI off, bring your own key, BYOK, own API key, model settings, AI memory, system prompt, personalisation, connectors, MCP servers, model training opt-out, local or cloud AI, on-device AI, process data only on device, private or cloud mode, AI processing location, agent skills, AI skills library, AI plug-ins, skill library, AI know-how documents, save a job as a skill, on-device or cloud AI, local, mixed or cloud, process only on this device, AI privacy mode, agent browser cookies, cookie manager for an agent, logged-in sites of an agent, saved sign-ins, browser sessions of an assistant, cloud browser sign-in, agent logins.
+14 options, most useful first. Usefulness 49 of 100, which is how likely a normal product needs this. Also called: AI configuration, AI preferences, AI privacy, AI feature controls, AI admin controls, turn AI off, bring your own key, BYOK, own API key, model settings, AI memory, system prompt, personalisation, connectors, MCP servers, model training opt-out, local or cloud AI, on-device AI, process data only on device, private or cloud mode, AI processing location, agent skills, AI skills library, AI plug-ins, skill library, AI know-how documents, save a job as a skill, on-device or cloud AI, local, mixed or cloud, process only on this device, AI privacy mode, agent browser cookies, cookie manager for an agent, logged-in sites of an agent, saved sign-ins, browser sessions of an assistant, cloud browser sign-in, agent logins, sensitivity labels, sensitivity label blocking, AI content exclusion, block files from AI, AI access by label, local LLM, local model download, on-device AI model download, model download progress, model manager, built-in AI prompt, offline AI, AGENTS.md, agent rules file, rules for AI coding, project instructions file, active rule checks.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a whole kind of job has to be done the same way each time: a letter, a check, a report: **Skills the AI can load** (`skills-it-can-load`). The know-how is one document that opens by itself when it fits. Rules hold single wishes, and saved prompts have to be started by hand.
 - If people ask what leaves their computer, or some work must never leave it: **Choose where the AI runs** (`where-the-ai-runs`). Three places with what each one sends, how fast it is and what it costs, and a stricter one for a single project or call.
 - If the assistant works in a browser of its own, on sites that need a sign-in: **Sites it is signed in to** (`sites-it-is-signed-in-to`). You sign in yourself, see where it can act as you, and end it with one press.
+- If files already carry labels such as Confidential, and some must never reach an AI: **Files closed to AI by label** (`closed-to-ai-by-label`). The label decides, whoever asks and in whatever app, and the answer says what was left out.
+- If the AI is to run on this computer, and somebody has to choose and download a model: **Download a model to this device** (`model-on-this-device`). It says which one fits, how large it is, and lets the download pause and go on.
+- If several people work with an AI on one project, above all on code: **Rules file in the project (AGENTS.md)** (`rules-file-in-the-project`). One text file travels with the project, folders can add their own, and you see which rules were kept.
 
 ## Compare
 
@@ -33,9 +36,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | AI access by team | Functions per team | An administrator | When teams or laws change | Some minutes | A rule that overrides unseen |
 | Connect an app in the chat | One app, for this question | Each person | In the middle of work | Two presses | Asking before showing worth |
 | AI training consent | May chats train the AI | Each person, or the company | At first use | One press | Yes made easier than no |
+| Rules file in the project (AGENTS.md) | How it works in a project | Everybody in the project | After a repeated mistake | A line of text | Rules nobody checks |
 | AI rules list | Single wishes, per task | Person and company | After a repeated mistake | Seconds per rule | Rules that contradict |
 | Sites it is signed in to | Where it is signed in | Each person | When a job needs a site | A minute per site | Signed in means everything |
+| Download a model to this device | Which model runs here | Each person | Once, then rarely | One press, then a download | Too large for the memory |
 | Choose where the AI runs | What leaves the computer | Each person, or the company | Once, then per project | One press, or a download | “Private” that still sends something |
+| Files closed to AI by label | Which files it may open | An administrator, or the writer | Once, then with new labels | A minute | A file without a label |
 
 ## Options
 
@@ -79,20 +85,35 @@ When a question needs an app, a card in the chat asks to connect it, then answer
 Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later. Best for: Any product that wants to learn from what people write. Avoid when: Nothing is used for training. Then say that in one line and do not ask.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-training-consent.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-training-consent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-training-consent-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/ai-training-consent.html)
 
-### 9. AI rules list (`ai-rules-list`)
+### 9. Rules file in the project (AGENTS.md) (`rules-file-in-the-project`)
+
+One text file with rules for everybody. See which rules apply in a folder and which were kept. Best for: Teams that let an AI write code or texts in a shared project. Avoid when: The wishes belong to one person, or people do not work with files. Then a list with switches is easier.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/rules-file-in-the-project.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/rules-file-in-the-project.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/rules-file-in-the-project-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/rules-file-in-the-project.html)
+
+### 10. AI rules list (`ai-rules-list`)
 
 Standing wishes as single rules, each with a switch and the task it is for. Best for: Teams and heavy users with more than about five wishes, or different wishes per task. Avoid when: Someone only wants shorter answers; two text fields are quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-rules-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-rules-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/ai-rules-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/ai-rules-list.html)
 
-### 10. Sites it is signed in to (`sites-it-is-signed-in-to`)
+### 11. Sites it is signed in to (`sites-it-is-signed-in-to`)
 
 A list of the sites its browser is signed in to, with one press to sign out. Best for: Assistants that work in a browser of their own on sites without a connection. Avoid when: The other system can be connected properly: a connection says exactly what it may do.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/sites-it-is-signed-in-to.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/sites-it-is-signed-in-to.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/sites-it-is-signed-in-to-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/sites-it-is-signed-in-to.html)
 
-### 11. Choose where the AI runs (`where-the-ai-runs`)
+### 12. Download a model to this device (`model-on-this-device`)
+
+A list of models with size and fit. Download one, pause, go on, ask it offline, remove it. Best for: Desktop apps and browsers that offer an AI without internet or without sending anything. Avoid when: One small model is enough for all. Then fetch it by yourself and show only one line.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/model-on-this-device.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/model-on-this-device.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/model-on-this-device-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/model-on-this-device.html)
+
+### 13. Choose where the AI runs (`where-the-ai-runs`)
 
 On this computer, mixed or cloud: three cards with what leaves, how fast and what it costs. Best for: Products that can work with a model on the device: notes, calls, email, writing, health, law. Avoid when: Everything runs in your cloud anyway. Then a card with one choice is only an advert.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/where-the-ai-runs.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/where-the-ai-runs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/where-the-ai-runs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/where-the-ai-runs.html)
+
+### 14. Files closed to AI by label (`closed-to-ai-by-label`)
+
+Switch off the labels an AI may not open. The answer says which file was left out and why. Best for: Companies whose files already carry labels such as Internal and Confidential. Avoid when: Hardly any file has a label. Start with access by team, or with labels first.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/closed-to-ai-by-label.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/closed-to-ai-by-label.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/previews/closed-to-ai-by-label-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-settings/closed-to-ai-by-label.html)
 
 ## Pitfalls
 
@@ -111,9 +132,13 @@ On this computer, mixed or cloud: three cards with what leaves, how fast and wha
 - “Private mode” that still sends some jobs to a cloud. Say for each job where it runs.
 - A skill without a line on when to use it. It is never opened, and nobody finds out why.
 - Asking for a password in the chat. The person types it on the site’s own page, and the assistant does not look.
+- An answer without a word about the closed files behind it. People take it for complete.
+- Closing a label and believing that its sublabels are closed too. Say it, and offer to close them.
+- A model that is larger than the memory, offered without a warning after a download of 40 GB.
+- A rules file that grows to hundreds of lines. It is followed less and less.
 
 ## Often used with it
 
-[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md), [Team chat home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [AI warnings and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md), [Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [AI mode and model controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-mode-controls.md), [Checks before a prompt is sent](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks.md), [Choosing an assistant or AI model](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-pickers.md), [Building a chatbot](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.md), [Cloud and AI cost reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports.md)
+[Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [AI assistant pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md), [AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md), [Team chat home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Integrations, API keys and webhooks](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations.md), [AI warnings and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md), [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md), [Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md), [Personal data rules for a company](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules.md), [Choosing an assistant or AI model](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-pickers.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [AI mode and model controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-mode-controls.md), [Checks before a prompt is sent](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-checks.md), [Building a chatbot](https://mj1618.github.io/handfeel-ux-atlas/index/types/chatbot-builders.md), [Cloud and AI cost reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/usage-cost-reports.md), [Keep your work out of AI training](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-training-opt-out.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=ai-settings. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.json

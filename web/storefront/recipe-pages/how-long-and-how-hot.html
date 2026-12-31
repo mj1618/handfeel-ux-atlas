@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heating instructions finder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+.page { max-width: 760px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 28px; } .page > * { min-width: 0; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+.find { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+.set { display: flex; flex-wrap: wrap; gap: 12px 24px; } .set > div { display: grid; gap: 6px; justify-items: start; min-width: 0; } .set .ui-label { margin: 0; }
+.answer { padding: 28px 0; border-block: 1px solid var(--line); display: grid; gap: 12px; }
+.answer > h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-medium); color: var(--text-muted); }
+.big { display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 56px; line-height: 64px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .big span { white-space: nowrap; }
+.steps { padding: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; font-size: var(--fs-16); line-height: 24px; } .steps li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(0, 1fr); } .steps li::before { content: counter(s); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.groups { columns: 2; column-gap: 40px; padding: 0; list-style: none; } .groups li { break-inside: avoid; margin-bottom: 24px; } .groups h3 { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-weight: var(--fw-regular); } .groups button { display: block; width: 100%; min-height: 40px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; overflow-wrap: anywhere; } .groups button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cam { display: block; width: 100%; height: auto; border-radius: var(--r-lg); background: var(--strong); color: var(--on-strong); } .cam .pack { fill: color-mix(in oklab, var(--on-strong) 22%, var(--strong)); } .cam .lab { fill: var(--on-strong); } .cam .bar { fill: var(--strong); } .cam .edge { fill: none; stroke: var(--on-strong); stroke-width: 3; stroke-linecap: round; }
+@media (max-width: 640px) { .page { padding: 20px 16px 48px; gap: 24px; } .big { font-size: 48px; line-height: 54px; } .groups { columns: 1; } .groups button { min-height: 44px; } .set .ui-segment { max-width: 100%; } .answer .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>How long and how hot?</h1>
+  <div class="find"><div class="ui-field"><label class="ui-label" for="q">Name on the pack</label>
+    <div class="ui-combo" data-ui-combo id="food"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" placeholder="Such as lasagne"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show all products"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Products" id="list"></div></div></div>
+    <button class="ui-btn ui-btn--lg" type="button" id="scan"><i data-ui-icon="barcode"></i>Scan pack</button></div>
+  <div id="unknown" class="ui-alert ui-alert--warn" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title" tabindex="-1">We do not know this pack</p><p>Number 9 300 675 01482 is not one of ours. Choose the name below, or follow the back of the pack.</p></div></div>
+  <section id="none" hidden><h2 class="ui-sr">All products</h2><ul class="groups" id="groups"></ul></section>
+  <section id="found" style="display:grid;gap:24px" hidden>
+    <div class="set"><div><span class="ui-label" id="l-way">Heat it in</span><span class="ui-segment" role="group" aria-labelledby="l-way" id="way"></span></div><div id="size-b"><span class="ui-label" id="l-size">Pack</span><span class="ui-segment" role="group" aria-labelledby="l-size" id="size"></span></div><div><span class="ui-label" id="l-from">It comes from</span><span class="ui-segment" role="group" aria-labelledby="l-from" id="from"><button type="button" data-value="fridge" aria-pressed="true">Fridge</button><button type="button" data-value="frozen" aria-pressed="false">Freezer</button></span></div><div id="watt-b" hidden><label class="ui-label" for="watt">Microwave power</label><span class="ui-select"><select id="watt"><option value="700">700 W</option><option value="800" selected>800 W</option><option value="1000">1,000 W</option></select></span></div></div>
+    <div class="answer"><h2 id="what" tabindex="-1"></h2><p class="big" id="big" role="status"></p><p class="ui-muted" id="also"></p><div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="timer"></button></div></div>
+    <ol class="steps" id="steps"></ol>
+  </section>
+  <p class="ui-small ui-muted">Example data: the products and their times are invented. Always follow the pack in your hand.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="cam" aria-labelledby="cam-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="cam-t">Hold the barcode in the frame</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack">
+  <svg class="cam" viewBox="0 0 400 240" role="img" aria-label="Camera picture of the back of a pack"><path class="pack" d="M60 20h290l-14 230H44z"/><rect class="lab" x="130" y="82" width="140" height="76" rx="4"/><path class="bar" d="M142 92h4v48h-4zM150 92h2v48h-2zM156 92h6v48h-6zM166 92h2v48h-2zM172 92h4v48h-4zM181 92h2v48h-2zM187 92h7v48h-7zM198 92h3v48h-3zM205 92h2v48h-2zM211 92h5v48h-5zM220 92h2v48h-2zM226 92h6v48h-6zM236 92h3v48h-3zM243 92h2v48h-2zM249 92h8v48h-8z"/><path class="edge" d="M112 86V66h20M268 66h20v20M288 154v20h-20M132 174h-20v-20"/></svg>
+  <p role="status" id="cam-s">Looking for a barcode</p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close="type">Type the name instead</button></div></dialog>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* sizes: [grams, minutes in the oven, minutes at 800 W, minutes in the air fryer]. 0 means: not this way. frozen: minutes more, as a factor */
+const FOOD = [
+  { id: 'lasagne', group: 'Pasta and bakes', name: 'Beef lasagne', heat: 180, air: 0, frozen: 1.6, sizes: [[400, 30, 6, 0], [800, 40, 10, 0], [1600, 55, 0, 0]], open: 'Take off the sleeve. Pierce the film in four places.', mid: 'Take the film off for the last 10 minutes, so the top browns.', midMicro: 'Halfway, turn the tray round.' },
+  { id: 'mac', group: 'Pasta and bakes', name: 'Macaroni cheese', heat: 180, frozen: 1.6, sizes: [[400, 25, 5, 0], [800, 35, 8, 0]], open: 'Take off the sleeve. Pierce the film in four places.', mid: 'Take the film off for the last 10 minutes, so the top browns.', midMicro: 'Halfway, stir it once.' },
+  { id: 'pie', group: 'Pies and pastries', name: 'Chicken and leek pie', heat: 190, airHeat: 170, frozen: 1.5, sizes: [[250, 25, 0, 18], [1000, 45, 0, 0]], open: 'Take off all the packaging. Put the pie on a hot tray.', mid: 'If the top gets dark, lay foil over it.', no: 'Not in the microwave: the pastry goes soft.' },
+  { id: 'rolls', group: 'Pies and pastries', name: 'Sausage rolls', heat: 200, airHeat: 180, frozen: 1.4, sizes: [[300, 20, 0, 12]], open: 'Lay them on a tray with a finger of space between.', mid: 'Turn the tray round halfway.', no: 'Not in the microwave: the pastry goes soft.' },
+  { id: 'chicken', group: 'Meat and fish', name: 'Cooked roast chicken, half', heat: 180, airHeat: 170, frozen: 0, sizes: [[600, 30, 9, 22]], open: 'Put it in a dish, skin up, with 2 tablespoons of water.', mid: 'Spoon the juice over it halfway.', midMicro: 'Halfway, turn it over.' },
+  { id: 'soup', group: 'Soups and sides', name: 'Pumpkin soup', heat: 0, frozen: 1.8, sizes: [[300, 0, 3, 0], [600, 0, 6, 0]], open: 'Loosen the lid, do not take it off.', midMicro: 'Halfway, stir it well.', no: 'The tub cannot go in the oven.' },
+  { id: 'potato', group: 'Soups and sides', name: 'Potato gratin', heat: 190, frozen: 1.5, sizes: [[450, 35, 7, 0]], open: 'Take off the sleeve and the film.', mid: 'If the top gets dark, lay foil over it.', midMicro: 'Halfway, turn the tray round.' }];
+const WAYS = { oven: ['Oven', 1], micro: ['Microwave', 2], air: ['Air fryer', 3] };
+let f = null, way = 'oven', size = 0, from = 'fridge', end = 0, tick;
+const kg = (g) => (g >= 1000 ? `${g / 1000} kg` : `${g} g`), can = (w) => f.sizes.some((s) => s[WAYS[w][1]]), GROUPS = [...new Set(FOOD.map((x) => x.group))];
+$('list').innerHTML = GROUPS.map((g) => `<div class="ui-listbox__label">${g}</div>${FOOD.filter((x) => x.group === g).map((x) => `<div class="ui-option" role="option" data-value="${x.id}"><span class="ui-option__text">${x.name}</span></div>`).join('')}`).join('');
+$('groups').innerHTML = GROUPS.map((g) => `<li><h3>${g}</h3>${FOOD.filter((x) => x.group === g).map((x) => `<button type="button" data-food="${x.id}">${x.name}</button>`).join('')}</li>`).join('');
+const seg = (el, list, on) => { el.innerHTML = list.map(([v, t]) => `<button type="button" data-value="${v}" aria-pressed="${String(v) === String(on)}">${t}</button>`).join(''); };
+function minutes() { let m = f.sizes[size][WAYS[way][1]]; if (from === 'frozen') m *= f.frozen; if (way === 'micro') return Math.max(1, Math.round(m * 800 / +$('watt').value * 2) / 2); return Math.round(m / 5) * 5 || m; }
+const say = (m) => (m % 1 ? `${Math.floor(m)}½` : m) + ' min';
+function draw(fresh) {
+  $('found').hidden = !f; $('none').hidden = !!f; if (!f) return;
+  const ways = Object.keys(WAYS).filter(can); if (!ways.includes(way)) way = ways[0]; if (!f.sizes[size]?.[WAYS[way][1]]) size = f.sizes.findIndex((s) => s[WAYS[way][1]]); if (!f.frozen) from = 'fridge';
+  if (fresh !== false) { seg($('way'), ways.map((w) => [w, WAYS[w][0]]), way); seg($('size'), f.sizes.map((s, i) => [i, kg(s[0])]).filter(([i]) => f.sizes[i][WAYS[way][1]]), size); }
+  $('size-b').hidden = $('size').children.length < 2; $('from').parentElement.hidden = !f.frozen; for (const b of $('from').children) b.setAttribute('aria-pressed', b.dataset.value === from); $('watt-b').hidden = way !== 'micro';
+  const m = minutes(), heat = way === 'air' ? f.airHeat : f.heat;
+  $('what').textContent = `${f.name}, ${kg(f.sizes[size][0])}`;
+  $('big').innerHTML = way === 'micro' ? `<span>${say(m)}</span> <span>${(+$('watt').value).toLocaleString('en-AU')} W</span>` : `<span>${say(m)}</span> <span>${heat} °C</span>`;
+  const big = f.sizes.find((s) => !s[WAYS.micro[1]] && f.sizes.some((x) => x[2]));
+  $('also').textContent = [way === 'oven' && `Fan oven: ${heat - 20} °C, same time.`, f.no, !f.no && big && way !== 'oven' && `The ${kg(big[0])} pack does not fit a microwave: use the oven.`, !f.frozen && 'Do not freeze it again.'].filter(Boolean).join(' ');
+  $('steps').innerHTML = [way === 'oven' ? `Heat the oven to ${heat} °C first. The time starts when it is hot.` : null, f.open, way === 'micro' ? f.midMicro : f.mid, way === 'micro' ? 'Leave it for 2 minutes, so the heat spreads.' : null, 'It is ready when the middle is steaming hot: 74 °C if you measure.'].filter(Boolean).map((t) => `<li>${t}</li>`).join('');
+  if (!end) label(); }
+const label = () => { $('timer').textContent = `Start ${say(minutes())} timer`; };
+function stop() { clearInterval(tick); end = 0; $('timer').classList.add('ui-btn--primary'); label(); }
+$('timer').onclick = () => { if (end) return stop(); const name = f.name; end = Date.now() + minutes() * 6e4; const show = () => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); if (!s) { stop(); ui.toast(`${name} is ready`, { ms: 0 }); return; } $('timer').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} left. Stop`; }; $('timer').classList.remove('ui-btn--primary'); show(); tick = setInterval(show, 1000); };
+function choose(id, o = {}) { if (end) stop(); f = FOOD.find((x) => x.id === id) ?? null; way = o.way ?? 'oven'; size = o.size ?? (f?.sizes.length > 2 ? 1 : 0); from = o.from ?? 'fridge'; $('unknown').hidden = true; draw(); }
+const both = (id, o) => { choose(id, o); $('food').uiSet?.(id); };
+$('food').addEventListener('ui:change', (e) => choose(e.detail.value));
+$('q').addEventListener('input', () => { if (!$('q').value) { choose(null); } });
+$('groups').addEventListener('click', (e) => { const b = e.target.closest('[data-food]'); if (b) { both(b.dataset.food); $('what').focus(); scrollTo(0, 0); } });
+for (const [id, set] of [['way', (v) => { way = v; }], ['size', (v) => { size = +v; }], ['from', (v) => { from = v; }]]) $(id).addEventListener('ui:change', (e) => { set(e.detail.value); if (end) stop(); const was = id; draw(was === 'way' ? undefined : false); if (was === 'way') $('way').querySelector('[aria-pressed="true"]').focus(); });
+$('watt').addEventListener('change', () => { if (end) stop(); draw(false); });
+/* The camera is only drawn here. It "reads" the pack after a second and a half. */
+let reading; const scan = (known, hold) => { $('cam-s').textContent = 'Looking for a barcode'; ui.open('cam', $('scan')); clearTimeout(reading); if (!hold) reading = setTimeout(() => { ui.close('cam', known ? 'pie' : 'none'); }, 1500); };
+$('scan').onclick = () => scan(ui.state !== 'unknown-pack');
+$('cam').addEventListener('close', () => { clearTimeout(reading); const r = $('cam').returnValue; if (r === 'pie') { both('pie', { size: 0 }); setTimeout(() => $('what').focus()); ui.say('Found: Chicken and leek pie'); } if (r === 'none') unknown(true); if (r === 'type') setTimeout(() => $('q').focus()); });
+function unknown(focus) { f = null; $('food').uiSet?.(''); $('unknown').hidden = false; draw(); if (focus) setTimeout(() => $('unknown').querySelector('p').focus()); }
+const first = { 'no-choice': () => choose(null), microwave: () => both('lasagne', { way: 'micro', size: 0 }), 'not-in-the-microwave': () => both('pie', { size: 1, from: 'frozen' }), scanning: () => { both('lasagne'); scan(true, true); }, 'unknown-pack': () => unknown() }[ui.state] ?? (() => both('lasagne'));
+first(); addEventListener('load', () => { if (f) $('food').uiSet(f.id); });
+});
+</script>
+</body>
+</html>

@@ -79,5 +79,6 @@ The same order. Dates go under the step, buttons take the full width, the new da
 
 - [Closing checklist by person](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home/closing-checklist-by-person.md): One list per person with what they still owe. One press reminds them of all of it.
 - [Property chain](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home/property-chain.md): Linked sales in a row. The slowest home is marked, because it sets the date for all.
+- Alternative to [Closing checklist for a deal](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/everything-needed-to-close.md) in Send for signature: Papers, signatures and conditions in one list by who owes them. Signed pages go out together at the end.
 - Alternative to [Make an offer on a home](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home/make-an-offer.md): The buyer gives price, proof, conditions and an end time. The seller sees all offers in the same rows.
 - Alternative to [Sales in progress list](https://mj1618.github.io/handfeel-ux-atlas/index/types/selling-a-home/sales-in-progress-list.md): All sales of an agent, the slowest first, each with who holds it up and whom to call.

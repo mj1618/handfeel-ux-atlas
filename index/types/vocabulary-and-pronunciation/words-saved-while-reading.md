@@ -74,4 +74,4 @@ Two tabs, Read and Words (4). The card comes up from the bottom, so the finger d
 ## Also consider
 
 - [Word list with strength bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/vocabulary-and-pronunciation/word-list-with-strength.md): All words you learned, the fading ones first, with bars and one button to practise them.
-- [Encyclopedia and artwork pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md): Look closely at one animal, plant or work of art and find the facts about it in a fixed order.
+- [Encyclopedia and artwork pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md): Look closely at one animal, plant or work of art, find the facts about it, or add what you saw.

@@ -39,12 +39,12 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - web-desktops (browser desktop; taskbar): windows-and-panels, standalone-web-apps, launchers
 - windows-and-panels (split view; side by side): side-panels, list-and-detail, launchers, tabs, saved-views, menus
 - workout-plans (workout routine builder; programme designer): calendar-parts, trees-reordering, meal-planners, number-fields
-- game-results (level complete; victory screen): game-setup-screens, badges-and-streaks
-- game-screens (hud; heads-up display): keyboard-focus, quizzes, badges-and-streaks
+- game-results (level complete; victory screen): score-keeping, badges-and-streaks
+- game-screens (hud; heads-up display): keyboard-focus, quizzes, timers-and-stopwatches, badges-and-streaks
 - home-health-readings (blood pressure log; HBPM): trend-charts, reminders, number-fields, stat-tiles, timers-and-stopwatches
 - standalone-web-apps (Web apps without the browser around them; PWA window): back-and-history, share-dialogs
+- game-setup-screens (character select; hero pick): first-run, number-fields
 - workout-tracking (Start, follow and finish a workout; run tracker): maps, year-in-review, social-posts
-- puzzles-and-mini-games (crossword player; crossword and sudoku board): game-setup-screens, badges-and-streaks
 - browser-warning-pages (Connection error, unsafe site and unsafe program warnings; this site can't be reached): in-between-pages, saving-changes, blocked-by-the-browser, sync-presence
 - game-maps (world map; minimap): pan-and-zoom, touch-game-controls, skill-trees-and-game-shops
 - extension-and-add-on-panels (Extensions and add-ons inside another app; content script UI): side-panels, plugin-managers, connected-app-access, integrations
@@ -100,7 +100,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - staff-profile-pages (practitioner page; doctor details): proof-sections, small-marks, quick-contact-marks, enquiry-forms
 - download-pages (get the app; installers): quick-contact-marks, code-blocks, app-download-designs, hero-designs, council-websites
 - portfolio-pages (work samples; project gallery): card-grids, footers
-- course-catalogues (school programme; course catalogue by level): group-bookings, quizzes, comparisons
+- course-catalogues (school programme; course catalogue by level): group-bookings, quizzes, comparisons, enquiry-forms
 - course-sales-pages (online course landing; workshop page): proof-sections, calls-to-action, landing-page-designs
 - partner-pages (Partner, sponsor and referral; reseller page): proof-sections, calls-to-action, enquiry-forms, advert-slots
 - visit-pages (Plan your visit; visitor information): timetables, maps, quick-contact-marks, journey-planners, hotel-websites, footers
@@ -108,6 +108,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - quiz-and-campaign-pages (find your type; assessment page): quizzes, calls-to-action, proof-sections, terms-consent, polls, surveys
 - emergency-and-public-works-pages (crisis page; disaster page): council-websites, timelines, address-fields, ways-to-give
 - investor-pages (Investor and annual report; stock page): trend-charts, footers
+- crisis-help (helpline; hotline): clinic-websites, door-check-in, timers-and-stopwatches
 
 ## Messaging
 
@@ -212,7 +213,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - storefront-screen (Storefront: finding and buying; ecommerce page): navbars, product-listings, product-pages, baskets, checkouts, order-confirmation-pages, search-boxes, table-filters
 - shop-category-pages (Shop categories: menu and; subcategory page): navbars, phone-navigation, wayfinding, search-boxes, gift-registries
 - saved-items-pages (wishlist; wish list): comparisons, card-grids, share-dialogs
-- rewards-referrals (Loyalty points, referrals and delivery pass; refer a friend): discounts, usage-limits, plan-pickers, checkers-calculators, team-members, share-dialogs
+- rewards-referrals (Loyalty points, referrals and delivery pass; refer a friend): discounts, usage-limits, plan-pickers, checkers-calculators, team-members, share-dialogs, badges-and-streaks
 - buying-choices (Subscribe, sample, offer, bid, name a price and ask; repeat delivery): price-displays, related-products, returns-refunds, virtual-try-on, reminders, room-planners
 - selling-forms (sell an item; create listing): identity-checks, connect-and-verify, payouts, search-boxes, multi-step-forms, setup-checklists, advert-slots, product-mockups
 - seller-shop-pages (vendor storefront; merchant page): ratings, tabs, card-grids, message-threads
@@ -221,7 +222,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - fundraising-pages (crowdfunding page; campaign page): ways-to-give, meters-gauges, payment-fields, proof-sections, stacked-lists, share-dialogs
 - app-listings (App pages and install prompts; plugin detail): launchers, app-download-designs, quick-contact-marks, plugin-managers, connected-app-access, device-permission-prompts, software-catalogues, ratings
 - campaign-pages (sale landing; seasonal page): promotion-sections, discounts, price-displays, seller-offers
-- recipe-pages (cooking page; cook mode): number-fields, tabs
+- recipe-pages (cooking page; cook mode): number-fields, tabs, checkers-calculators, timers-and-stopwatches
 - vehicle-listings (car listing; used cars): table-filters, comparisons, product-galleries, maps, timelines
 - trade-in-and-rental (part exchange; buyback): price-displays, date-ranges, pickup-dropoff, claims-and-incidents, inspections, message-threads
 - book-pages (look inside; read sample): product-galleries, calls-to-action, related-products
@@ -281,7 +282,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - transaction-history-pages (transactions page; account activity): bank-reconciliation, bills-expenses, search-boxes, table-filters, pagination, date-ranges, send-money
 - banking-screen (Banking: accounts, payments and cards; account overview): list-and-detail, bank-overview-pages, transaction-history-pages, multi-step-forms, extra-checks, status-trackers, date-ranges, confirmations
 - bank-overview-pages (online banking home; accounts page): stat-tiles, trend-charts, bank-reconciliation, stacked-lists, send-money, start-investing, stock-tickers, alert-watch
-- working-with-suppliers (request for quotation; RFQ): purchase-requests, bills-expenses, stock-control, stat-tiles, contracts
+- working-with-suppliers (request for quotation; RFQ): purchase-requests, bills-expenses, stock-control, stat-tiles, contracts, subcontractor-bids
 - stock-screeners (share screener; filter shares): table-filters, data-tables, trading-orders, start-investing, comparisons
 
 ## AI

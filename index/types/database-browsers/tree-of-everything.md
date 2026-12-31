@@ -3,7 +3,7 @@
 
 Servers, databases, tables, columns and keys in one tree, with a search and the right actions on each.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Developers and administrators with several servers or databases, or more than about 30 tables
@@ -91,3 +91,4 @@ The tree fills the screen with rows of 44 px and 14 px per level. A press on a n
 - [Database tables and how they link](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-schema.md): Understand or plan which tables and fields a database has and how they belong together.
 - [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
 - [SQL editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/sql-editor.md) in Code, query and formula editors: Write a query, see the rows under it, and look at any change before it happens.
+- Alternative to [Key-value browser with time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers/keys-as-folders.md): Names such as customer:1001:cart become folders. Each key shows its kind and how long it still lives.

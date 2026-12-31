@@ -3,7 +3,7 @@
 
 Allergies, blood type, medicines and contacts that helpers open from the locked phone.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Health apps, clinics, travel, sport and care for older people. Anybody with an allergy, an implant or a long illness.
@@ -77,3 +77,4 @@ One part at a time: What helpers see, or Change it. The card opens first.
 - [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md): Let a patient understand a result or their history, and know if they must do something.
 - [Vaccinations and allergies](https://mj1618.github.io/handfeel-ux-atlas/index/types/vaccinations-allergies.md): See what was given, what is due and what to avoid
 - [Personal safety plan](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help/safety-plan.md): Six numbered steps in your own words, from warning signs to people to call. Read it or be led through.
+- Alternative to [Crash detected: asks if you are all right](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help/asks-if-you-are-all-right.md): The phone feels a crash or fall, asks loudly, and calls for help when nobody answers in time.

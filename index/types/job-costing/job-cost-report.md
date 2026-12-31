@@ -3,7 +3,7 @@
 
 Per trade: budget, spent, committed, still to buy and forecast, and how far over or under.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The weekly look at a running job, and the talk between site and office
@@ -81,5 +81,5 @@ Each trade is two rows: name and "1,450 over", then "Forecast $8,040, budget $6,
 - [Variance review (flux analysis)](https://mj1618.github.io/handfeel-ux-atlas/index/types/financial-reports/variance-review.md) in Financial reports and ledgers: Bars lead from last year’s profit to this one; you write why each large change happened.
 - [Project home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/project-home-pages.md): Open a project and see what it is for, how it is going and where everything is.
 - Alternative to [Profit by job](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/job-profit-list.md): All jobs in order of profit, with a bar to the left for a loss and the reason one press away.
+- Alternative to [Planned, earned and spent (earned value)](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/planned-earned-and-spent.md): A third line shows what the work done is worth, so late and too dear can be told apart.
 - Alternative to [Progress claim by percent done](https://mj1618.github.io/handfeel-ux-atlas/index/types/progress-claims/claim-by-percent-done.md) in Progress claims and extra work on site: Type how much of each line is done so far. What was claimed before and retention come off by themselves.
-- Alternative to [Crew timesheet by cost code](https://mj1618.github.io/handfeel-ux-atlas/index/types/timesheet-corrections/crew-timesheet.md) in Crew timesheets, overtime and corrections: One table for the day: crew down the side, cost codes across, totals checked against the clock.

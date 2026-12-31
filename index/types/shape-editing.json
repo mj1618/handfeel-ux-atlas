@@ -3,8 +3,8 @@
  "name": "Shape editing",
  "section": "files-content",
  "usefulness": 26,
- "job": "Get the shape you need by joining, cutting, bending or tidying simpler ones, or by tracing a picture.",
- "summary": "Boolean operations, shape builder, node editing, draw and hold, suggestions, and tracing a picture, on one map pin.",
+ "job": "Get the shape you need by joining, cutting, bending, rounding or tidying simpler ones, or by tracing a picture.",
+ "summary": "Join, cut, bend, round or offset shapes, draw them roughly, or trace a picture, all on a map pin.",
  "aka": [
   "boolean shape operations",
   "boolean operations",
@@ -35,7 +35,20 @@
   "bitmap to vector",
   "raster to vector",
   "PNG to SVG",
-  "auto trace"
+  "auto trace",
+  "corner radius handle",
+  "corner radius",
+  "live corners",
+  "rounded corners",
+  "fillet",
+  "chamfer",
+  "offset path",
+  "inset and outset",
+  "outset",
+  "contour",
+  "offset curve",
+  "parallel line",
+  "sticker outline"
  ],
  "tags": [
   "vector",
@@ -44,7 +57,9 @@
   "icons",
   "bezier",
   "canvas",
-  "trace"
+  "trace",
+  "corners",
+  "offset"
  ],
  "decide": [
   {
@@ -81,6 +96,16 @@
    "if": "The shape exists already, but only as a photo, a scan or a small picture",
    "use": "picture-to-shapes",
    "because": "It finds the outlines, and the line across the middle shows what was lost."
+  },
+  {
+   "if": "Corners are too hard, on one shape or on all of them",
+   "use": "round-the-corners",
+   "because": "One drag, and the radius stays a number that can be changed."
+  },
+  {
+   "if": "A shape needs a border, a cutting line or a ring at an even distance",
+   "use": "grow-or-shrink-an-outline",
+   "because": "Sizing makes the gap uneven. This keeps it the same everywhere."
   }
  ],
  "compare": {
@@ -148,17 +173,34 @@
     "Two sliders",
     "Good, panel below",
     "High: colours, outlines, curves"
+   ],
+   "round-the-corners": [
+    "A shape with corners",
+    "You, by dragging a dot",
+    "Yes, a radius per corner",
+    "One hint about single corners",
+    "Good, dots need room",
+    "Low to medium"
+   ],
+   "grow-or-shrink-an-outline": [
+    "One outline",
+    "You, by a distance",
+    "Yes, and it follows",
+    "Outside and inside",
+    "Good, pull the line",
+    "High: even outlines, holes"
    ]
   }
  },
  "smallVariations": [
-  "Rounded corners by a grip at each corner",
   "Turning a line with thickness into an outline",
   "Simplifying an outline to fewer points",
   "How long to hold: 0.4 to 1 second",
   "A small knock on the phone when the shape snaps",
   "Operations in a menu instead of a row of buttons",
-  "Smoothing a line a little even when no shape is meant"
+  "Smoothing a line a little even when no shape is meant",
+  "Several outlines at once, each a step further out",
+  "A small lock that keeps all corners the same"
  ],
  "pitfalls": [
   "Subtract that cuts the wrong one. Say which shape is in front and show the result on the button.",
@@ -170,7 +212,9 @@
   "Changing every drawn line into a shape. Handwriting and quick marks become a mess.",
   "A clean shape that cannot go back to the drawn line.",
   "Snapping that takes away the movement. After the snap people want to size and turn it in the same go.",
-  "A traced photo with thousands of points that nobody can edit. Show the count, and start with few colours."
+  "A traced photo with thousands of points that nobody can edit. Show the count, and start with few colours.",
+  "Rounding that goes past the middle of a side and folds the outline. Stop at the side and say so.",
+  "An offset made by sizing the shape. The gap is then wide at one end and narrow at the other."
  ],
  "usedIn": [
   "design-editors",
@@ -299,9 +343,146 @@
    "howUsed": "Changing the colours that were found and going back to the picture.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Adjust corner radius and smoothing",
+   "url": "https://help.figma.com/hc/en-us/articles/360050986854-Adjust-corner-radius-and-smoothing",
+   "publisher": "Figma",
+   "howUsed": "A handle in the corner rounds all, with Alt only one; numbers in the panel and per point. Basis for round-the-corners.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Inkscape tutorial: Advanced",
+   "url": "https://inkscape.org/doc/tutorials/advanced/tutorial-advanced.html",
+   "publisher": "Inkscape",
+   "howUsed": "Inset and outset, dynamic offset with a handle that keeps the original, linked offset that follows another path. Basis for grow-or-shrink-an-outline.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Draft Offset",
+   "url": "https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Draft_Offset.md",
+   "publisher": "FreeCAD",
+   "howUsed": "Distance by a point or a number, copy or change the original, limits with free curves.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
+  {
+   "id": "round-the-corners",
+   "name": "Round corners by dragging",
+   "usefulness": 29,
+   "idea": "Drag a dot inside a corner. All corners get rounder together, or only the one you choose.",
+   "bestFor": "Buttons, cards, badges, logos and icons: any shape with corners that should be softer.",
+   "avoidWhen": "The curve has to be free or uneven. Use node editing then.",
+   "tradeoffs": {
+    "gains": [
+     "Two seconds instead of two new points and four handles for each corner",
+     "The radius stays a number, so it can be changed or made sharp again at any time",
+     "All corners stay the same without counting"
+    ],
+    "costs": [
+     "Dots get in the way on small shapes",
+     "Not obvious that a click chooses one corner: the help line has to say it"
+    ]
+   },
+   "seenIn": [
+    "Figma",
+    "Illustrator"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Bar on top: name, Undo, Redo",
+     "Sheet with the shape and one dot for each corner, in the angle of the corner. In an inner corner the dot stands outside the shape, where the centre of the curve is",
+     "Filled dots change, hollow dots do not",
+     "Below: a help line, All corners or One corner, a box for the radius with minus and plus, and the kind of corner: Round, Cut, Inward"
+    ],
+    "flow": [
+     "Drag any dot away from its corner: all corners get rounder, and a label beside the dot shows the radius",
+     "Click one dot: only that corner is chosen and its dot stays filled",
+     "Drag it, or type a number",
+     "Click beside the shape: all corners are chosen again"
+    ],
+    "behaviour": [
+     "The dot stands 20 px from the corner when it is sharp, and moves inwards with the centre of the curve, so it stays under the pointer",
+     "A corner stops when the curves use up the whole side beside it. The others go on. The label says \"43, largest here\"",
+     "With all corners chosen they take one radius, that of the corner being dragged, even if they differed before",
+     "Different radii among the chosen corners: the box says Mixed, and plus and minus go on from the largest",
+     "Shift-click adds a corner or takes it out. A drag with Alt held changes only that corner",
+     "Whole pixels only. Smallest 0, which is sharp",
+     "Round is an arc, Cut a straight line, Inward an arc that bites into the shape. Each corner may have its own kind",
+     "A sharp corner that gets another kind starts with 16, so that the change can be seen",
+     "A drag, a number or a row of arrow presses is one step of undo"
+    ],
+    "states": [
+     "default: all corners at 24",
+     "sharp: all at 0, dots close to the corners",
+     "one-corner: only the tip is chosen and round",
+     "largest: every corner as round as its sides allow",
+     "cut-corners: straight cuts instead of arcs"
+    ],
+    "keyboard": [
+     "Up, Down: radius by 1, with Shift by 10",
+     "N, P: next or previous corner alone",
+     "A or Escape: all corners",
+     "Mod+Z, Mod+Shift+Z: undo and redo"
+    ],
+    "phone": "The shape fills the width. Each dot answers within 24 px around it. Tap chooses a corner, drag rounds. The controls stand below each other.",
+    "a11y": [
+     "Which corner is chosen, and its radius, are read out",
+     "The number box does all that dragging does",
+     "Chosen and not chosen differ by filled and hollow, not only by colour"
+    ],
+    "copy": [
+     "Corner 5 of 7. Only this one changes.",
+     "It cannot get rounder: the side beside it is used up."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Tap the shape, then one slider for all corners below it. A long press on a corner chooses it alone"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same dots, larger, with the number under the thumb"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "Same, with the number also in the side panel"
+    }
+   ],
+   "alternatives": [
+    "shape-editing/node-editing",
+    "shape-editing/grow-or-shrink-an-outline"
+   ],
+   "states": [
+    "default",
+    "sharp",
+    "one-corner",
+    "largest",
+    "cut-corners"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/shape-editing/round-the-corners.html",
+   "preview": "web/files-content/shape-editing/previews/round-the-corners.jpg",
+   "previewSize": [
+    1168,
+    724
+   ],
+   "previewPhone": "web/files-content/shape-editing/previews/round-the-corners-phone.jpg"
+  },
   {
    "origin": "sourced",
    "width": "container",
@@ -631,6 +812,10 @@
    ],
    "linkedFrom": [
     {
+     "ref": "shape-editing/round-the-corners",
+     "as": "alternative"
+    },
+    {
      "ref": "shape-editing/picture-to-shapes",
      "as": "alternative"
     },
@@ -739,6 +924,10 @@
    "linkedFrom": [
     {
      "ref": "shape-editing/shape-builder",
+     "as": "alternative"
+    },
+    {
+     "ref": "shape-editing/grow-or-shrink-an-outline",
      "as": "alternative"
     }
    ],
@@ -971,6 +1160,118 @@
     719
    ],
    "previewPhone": "web/files-content/shape-editing/previews/shape-builder-phone.jpg"
+  },
+  {
+   "id": "grow-or-shrink-an-outline",
+   "name": "Grow or shrink an outline evenly (offset path)",
+   "usefulness": 22,
+   "idea": "Drag a second outline out or in. It keeps the same distance from the first all the way round.",
+   "bestFor": "Sticker edges, cutting lines, borders around logos, seam allowances, rings inside a badge.",
+   "avoidWhen": "The whole shape should only be larger or smaller. Size it with its corner handles then.",
+   "tradeoffs": {
+    "gains": [
+     "The distance is the same everywhere, which sizing never gives",
+     "Can follow the original, so the border never has to be made again",
+     "Works with holes: they get smaller as the outline grows"
+    ],
+    "costs": [
+     "Sharp points become very long when corners stay sharp",
+     "Going in too far makes the shape fall apart or vanish"
+    ]
+   },
+   "seenIn": [
+    "Inkscape",
+    "FreeCAD"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Bar on top: name, Undo, Redo",
+     "Sheet with the original in a dark line and the new outline in the accent colour, the band between them tinted",
+     "A round grip with two small arrows on the new outline, a hollow one on the tip of the original",
+     "Below: help line, Distance with minus and plus, corners Round, Sharp or Cut, and the switch \"Follows the original\""
+    ],
+    "flow": [
+     "Drag the new line, anywhere along it: the distance follows the pointer, and a label says \"24 px outside\"",
+     "Drag across the original to go inside. At 0 both lie on each other",
+     "Or type the distance. Minus means inside",
+     "Choose how the corners of the new outline look",
+     "Move the tip of the original: the outline follows. Turn the switch off, and it stays as it is"
+    ],
+    "behaviour": [
+     "Distance is measured straight from the line, so it is even at curves, points and holes",
+     "Whole pixels. Up to 50 outside. Inside, up to the last pixel at which something is left",
+     "Holes shrink when the outline grows, and close when the distance is as large as their radius. The help line says so",
+     "Inside, narrow parts vanish first",
+     "Round corners turn around the point, Sharp lets the sides run on until they meet, Cut goes straight across",
+     "The original is never changed. The outline remembers its distance and corners and can always be changed",
+     "Switched off, the outline keeps the shape it has now. Switched on again, it goes back to the original as it is by then",
+     "A drag, a number or a row of arrow presses is one step of undo"
+    ],
+    "states": [
+     "default: 24 outside, round corners, linked",
+     "inside: 14 inside, the hole gets larger",
+     "sharp-corners: the tip runs out to a long point",
+     "on-its-own: not linked, the original was moved and the outline stayed",
+     "nothing-left: the furthest it can go in, with the reason"
+    ],
+    "keyboard": [
+     "Up, Down: distance by 1, with Shift by 10",
+     "Alt+arrow keys: move the tip of the original",
+     "Mod+Z, Mod+Shift+Z: undo and redo"
+    ],
+    "phone": "The line answers within a finger’s width along its whole length. The number and the corners stand below the sheet.",
+    "a11y": [
+     "The distance is read out with outside or inside",
+     "Number and segment do all that dragging does",
+     "Both lines differ in colour and in place, and the text says which side"
+    ],
+    "copy": [
+     "24 px outside, even all round.",
+     "52 px inside is the most. Further in, nothing would be left."
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Tap the shape, choose Border, and drag one slider. The number stands beside it"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Pull the line with the pen, two fingers go in finer steps"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The same as a command with a number and a live preview"
+    }
+   ],
+   "alternatives": [
+    "shape-editing/non-destructive-boolean",
+    "shape-editing/round-the-corners"
+   ],
+   "states": [
+    "default",
+    "inside",
+    "sharp-corners",
+    "on-its-own",
+    "nothing-left"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/shape-editing/grow-or-shrink-an-outline.html",
+   "preview": "web/files-content/shape-editing/previews/grow-or-shrink-an-outline.jpg",
+   "previewSize": [
+    1168,
+    724
+   ],
+   "previewPhone": "web/files-content/shape-editing/previews/grow-or-shrink-an-outline-phone.jpg"
   },
   {
    "origin": "sourced",

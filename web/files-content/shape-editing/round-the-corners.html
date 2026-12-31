@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round corners by dragging</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; } .ed__top { border-bottom: 1px solid var(--line); } .ed__foot { border-top: 1px solid var(--line); min-height: 56px; flex-wrap: wrap; column-gap: 16px; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot p { flex: 1 1 240px; margin: 0; min-width: 0; }
+  .stage { position: relative; overflow: hidden; }
+  .art { position: relative; display: block; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line-press); flex: none; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } }
+  @media (max-width: 639px) { .ed__foot p { flex-basis: 100%; min-height: 40px; } }
+  .stage { background: var(--surface); }
+  .dotgrid { fill: var(--line-press); } .shape { fill: color-mix(in oklab, var(--accent) 26%, transparent); stroke: var(--primary); stroke-linejoin: round; } .shape.is-off { fill: color-mix(in oklab, var(--text) 9%, transparent); stroke: var(--text-muted); }
+  .solid { fill: color-mix(in oklab, var(--accent) 42%, var(--surface)); stroke: var(--primary); stroke-linejoin: round; } .thin { fill: none; stroke: var(--primary); } .faint { fill: none; stroke: var(--text-muted); } .none { fill: transparent; stroke: none; }
+  .grip { fill: var(--surface); stroke: var(--primary); } .grip.is-on { fill: var(--primary); stroke: var(--surface); } .pen { fill: none; stroke: var(--text); stroke-linecap: round; stroke-linejoin: round; }
+  .tag rect { fill: var(--strong); } .tag text { fill: var(--on-strong); font: var(--fw-medium) 13px var(--font-ui); text-anchor: middle; }
+  @media (max-width: 859px) { .stage { border-bottom: 0; } }
+
+  .grab { fill: var(--surface); stroke: var(--primary); } .grab.is-on { fill: var(--primary); stroke: var(--surface); } .art { cursor: default; }
+  .num { display: flex; align-items: center; gap: 8px; } .num .ui-label { margin: 0; } .num .ui-stepper { flex: none; width: 132px; }
+  .ed__foot { padding-block: 12px; row-gap: 10px; }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Round corners by dragging</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+  </header>
+  <div class="stage" id="stage"><svg class="art" id="art" tabindex="0" role="application" aria-label="Square map pin with seven corners" aria-describedby="hint keys"></svg></div>
+  <footer class="ed__foot" data-ui-foot><p class="ui-small" id="hint"></p>
+    <span class="ui-segment" role="group" aria-label="Which corners" id="which"><button type="button" data-value="all" aria-pressed="true">All corners</button><button type="button" data-value="one" aria-pressed="false">One corner</button></span>
+    <span class="num"><label class="ui-label" for="rad">Radius</label><span class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="Less round"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="rad" type="number" min="0" max="200" value="24"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="Rounder"><i data-ui-icon="plus sm"></i></button></span></span>
+    <span class="ui-segment" role="group" aria-label="Kind of corner" id="kinds"><button type="button" data-value="round" aria-pressed="true">Round</button><button type="button" data-value="cut" aria-pressed="false">Cut</button><button type="button" data-value="in" aria-pressed="false">Inward</button></span></footer>
+  <p class="ui-sr" id="keys">Up and down change the radius by 1, with Shift by 10. N and P choose the next or previous corner alone. A or Escape chooses all corners.</p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), n1 = (v) => Math.round(v * 10) / 10, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), coarse = matchMedia('(pointer: coarse)').matches;
+const H = 560, art = $('#art'); let hist = [], ahead = [], view = { k: 1, x: -110, w: 1120 }, lastKey = 0;
+const grid = () => { const k = view.k; return `<defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse" x="10" y="10"><circle class="dotgrid" cx="10" cy="10" r="${.8 / k}"/></pattern></defs><rect x="${view.x}" y="0" width="${view.w}" height="${H}" fill="url(#dots)"/>`; };
+const at = (e) => { const r = art.getBoundingClientRect(); return { x: view.x + (e.clientX - r.left) / view.k, y: (e.clientY - r.top) / view.k }; };
+const reach = (e) => (e?.pointerType === 'touch' ? 24 : 12) / view.k;
+const keep = () => { hist.push(snap()); ahead = []; }, go = (from, to) => { if (!from.length) return; to.push(snap()); load(from.pop()); lastKey = 0; draw(); };
+/* a row of arrow presses is one step back */
+const keepKey = () => { const t = Date.now(); if (t - lastKey > 900) keep(); lastKey = t; };
+$('#undo').onclick = () => go(hist, ahead); $('#redo').onclick = () => go(ahead, hist);
+function size() { const w = art.parentNode.clientWidth; if (!w) return; const k = Math.min(1, w / 640); view = { k, x: 450 - w / k / 2, w: w / k }; art.style.height = `${H * k}px`; art.setAttribute('viewBox', `${view.x} 0 ${view.w} ${H}`); draw(); }
+const tag = (x, y, text) => { const k = view.k, w = (text.length * 7.4 + 22) / k; return `<g class="tag"><rect x="${x - w / 2}" y="${y - 13 / k}" width="${w}" height="${26 / k}" rx="${5 / k}"/><text x="${x}" y="${y + 4.5 / k}" style="font-size:${13 / k}px">${text}</text></g>`; };
+const pressed = (box, v) => document.querySelectorAll(`${box} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v)));
+
+const P = [[330, 100], [570, 100], [570, 310], [505, 310], [450, 450], [395, 310], [330, 310]], N = P.length, ALL = P.map((_, i) => i), HOLE = [450, 205, 46];
+/* what each corner needs to know: its two directions, half its angle, and which way it turns */
+const C = P.map((p, i) => { const a = P[(i + N - 1) % N], b = P[(i + 1) % N], la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]), u = [(a[0] - p[0]) / la, (a[1] - p[1]) / la], w = [(b[0] - p[0]) / lb, (b[1] - p[1]) / lb], half = Math.acos(clamp(u[0] * w[0] + u[1] * w[1], -1, 1)) / 2, m = Math.hypot(u[0] + w[0], u[1] + w[1]); return { p, u, w, next: lb, tan: Math.tan(half), sin: Math.sin(half), mid: [(u[0] + w[0]) / m, (u[1] + w[1]) / m], sweep: u[0] * w[1] - u[1] * w[0] < 0 ? 1 : 0 }; });
+let r = P.map(() => 24), kind = P.map(() => 'round'), sel = null, last = 4, drag = null;
+const snap = () => ({ r: [...r], kind: [...kind], sel: sel && [...sel] }), load = (s) => { ({ r, kind, sel } = s); }, group = () => sel || ALL, need = (i, v) => v / C[i].tan;
+/* The chosen corners grow together. One that has used up its side stops, the others go on. */
+function grow(ids, want, from) { const out = [...from]; ids.forEach((i) => { out[i] = 0; }); const live = new Set(ids), n = Math.max(1, Math.ceil(want * 2)); for (let s = 1; s <= n && live.size; s++) { const v = want * s / n, stop = new Set(), now = (i) => (live.has(i) ? v : out[i]); for (let i = 0; i < N; i++) { const j = (i + 1) % N; if (need(i, now(i)) + need(j, now(j)) > C[i].next + .01) { stop.add(i); stop.add(j); } } stop.forEach((i) => live.delete(i)); live.forEach((i) => { out[i] = v; }); } return out; }
+const dot = (i) => { const c = C[i], d = 20 / view.k + r[i] / c.sin; return { x: c.p[0] + c.mid[0] * d, y: c.p[1] + c.mid[1] * d }; };
+const full = (i) => { const j = (i + 1) % N, h = (i + N - 1) % N; return need(i, r[i] + .6) + need(j, r[j]) > C[i].next || need(i, r[i] + .6) + need(h, r[h]) > C[h].next; };
+const outline = () => C.map((c, i) => { const t = need(i, r[i]), a = [c.p[0] + c.u[0] * t, c.p[1] + c.u[1] * t], b = [c.p[0] + c.w[0] * t, c.p[1] + c.w[1] * t], go = `${i ? 'L' : 'M'}${n1(a[0])} ${n1(a[1])}`; return r[i] < .5 ? go : kind[i] === 'cut' ? `${go}L${n1(b[0])} ${n1(b[1])}` : kind[i] === 'in' ? `${go}A${n1(t)} ${n1(t)} 0 0 ${1 - c.sweep} ${n1(b[0])} ${n1(b[1])}` : `${go}A${n1(r[i])} ${n1(r[i])} 0 0 ${c.sweep} ${n1(b[0])} ${n1(b[1])}`; }).join('') + 'Z';
+function draw() {
+  const k = view.k, g = group(), [x, y, q] = HOLE, i0 = drag?.on ? drag.i : null;
+  let h = grid() + `<path class="solid" fill-rule="evenodd" d="${outline()}M${x - q} ${y}a${q} ${q} 0 1 1 ${2 * q} 0a${q} ${q} 0 1 1 ${-2 * q} 0z" stroke-width="${2.5 / k}"/>`;
+  ALL.forEach((i) => { const d = dot(i), on = g.includes(i); h += `<circle class="grab${on ? ' is-on' : ''}" cx="${n1(d.x)}" cy="${n1(d.y)}" r="${(on ? 7.5 : 6) / k}" stroke-width="${2 / k}"/>`; });
+  if (i0 !== null) { const d = dot(i0), v = Math.round(r[i0]); h += tag(clamp(d.x, view.x + 90 / k, view.x + view.w - 90 / k), d.y - 30 / k, full(i0) && v ? `${v}, largest here` : String(v)); }
+  art.innerHTML = h; $('#undo').disabled = !hist.length; $('#redo').disabled = !ahead.length;
+  const vs = [...new Set(g.map((i) => Math.round(r[i])))], ks = [...new Set(g.map((i) => kind[i]))], f = $('#rad'); if (document.activeElement !== f || drag) f.value = vs.length === 1 ? vs[0] : ''; f.placeholder = vs.length > 1 ? 'Mixed' : ''; pressed('#which', sel ? 'one' : 'all'); pressed('#kinds', ks.length === 1 ? ks[0] : '');
+  $('#which').lastElementChild.textContent = sel?.length > 1 ? `${sel.length} corners` : 'One corner';
+  const verb = coarse ? 'Tap' : 'Click'; $('#hint').textContent = !sel ? `Drag any dot to round all corners. ${verb} a dot to choose only that corner.` : sel.length > 1 ? `${sel.length} corners change together. ${verb} beside the shape for all of them.` : full(sel[0]) && r[sel[0]] > 1 ? `Corner ${sel[0] + 1} of ${N}. It cannot get rounder: the side beside it is used up.` : `Corner ${sel[0] + 1} of ${N}. Only this one changes. ${verb} beside the shape for all of them.`;
+}
+const set = (v) => { r = grow(group(), clamp(v, 0, 200), r); draw(); };
+art.addEventListener('pointerdown', (e) => { if (e.button || drag) return; const q = at(e); let i = null, best = reach(e); ALL.forEach((j) => { const d = dot(j), m = Math.hypot(d.x - q.x, d.y - q.y); if (m < best) { best = m; i = j; } }); art.setPointerCapture(e.pointerId); drag = { id: e.pointerId, i, q, was: snap(), r0: i === null ? 0 : r[i], shift: e.shiftKey, alt: e.altKey }; });
+art.addEventListener('pointermove', (e) => { const q = at(e); if (!drag) { art.style.cursor = ALL.some((j) => { const d = dot(j); return Math.hypot(d.x - q.x, d.y - q.y) < reach(e); }) ? 'grab' : ''; return; } if (drag.id !== e.pointerId || drag.i === null) return; const { i } = drag, dx = q.x - drag.q.x, dy = q.y - drag.q.y; if (!drag.on) { if (Math.hypot(dx, dy) < 3 / view.k) return; drag.on = true; keep(); if (drag.alt || (sel && !sel.includes(i))) sel = [i]; last = i; } const c = C[i]; r = grow(group(), clamp(Math.round(drag.r0 + (dx * c.mid[0] + dy * c.mid[1]) * c.sin), 0, 200), drag.was.r); draw(); });
+const end = (e) => { const d = drag; if (d?.id !== e.pointerId) return; drag = null; if (d.on) { if (e.type === 'pointercancel') { load(d.was); hist.pop(); } else ui.say(`Radius ${Math.round(r[d.i])}`); } else if (e.type === 'pointerup') { if (d.i === null) sel = null; else if (d.shift) { const s = sel ? (sel.includes(d.i) ? sel.filter((j) => j !== d.i) : [...sel, d.i]) : [d.i]; sel = s.length ? s : null; last = d.i; } else { sel = sel?.length === 1 && sel[0] === d.i ? null : [d.i]; last = d.i; } } draw(); };
+art.addEventListener('pointerup', end); art.addEventListener('pointercancel', end);
+$('#which').addEventListener('ui:change', (e) => { sel = e.detail.value === 'all' ? null : [last]; draw(); }); $('#kinds').addEventListener('ui:change', (e) => { keep(); group().forEach((i) => { kind[i] = e.detail.value; if (r[i] < 1) r = grow([i], 16, r); }); draw(); });
+/* with mixed corners the buttons go on from the largest */
+document.addEventListener('click', (e) => { if (e.target.closest('[data-ui-step]') && $('#rad').value === '') $('#rad').value = Math.round(Math.max(...group().map((i) => r[i]))); }, true);
+$('#rad').addEventListener('input', (e) => { if (e.target.value === '') return; keepKey(); set(+e.target.value); }); $('#rad').addEventListener('change', (e) => { lastKey = 0; queueMicrotask(() => { const v = [...new Set(group().map((i) => Math.round(r[i])))]; e.target.value = v.length === 1 ? v[0] : ''; }); });
+art.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey) return; const one = e.key.toLowerCase(), m = { arrowup: 1, arrowright: 1, arrowdown: -1, arrowleft: -1 }[one]; if (m) { e.preventDefault(); keepKey(); const g = group(); set(Math.max(...g.map((i) => r[i])) + m * (e.shiftKey ? 10 : 1)); ui.say(`Radius ${Math.round(Math.max(...g.map((i) => r[i])))}`); } else if (one === 'n' || one === 'p') { const i = !sel ? (one === 'n' ? 0 : N - 1) : (sel.at(-1) + (one === 'n' ? 1 : N - 1)) % N; sel = [i]; last = i; draw(); ui.say(`Corner ${i + 1} of ${N}, radius ${Math.round(r[i])}`); } else if (one === 'a' || one === 'escape') { sel = null; draw(); ui.say('All corners'); } });
+if (ui.state === 'sharp') r = P.map(() => 0); if (ui.state === 'one-corner') { r = P.map(() => 0); sel = [4]; r = grow([4], 24, r); } if (ui.state === 'largest') r = grow(ALL, 200, r); if (ui.state === 'cut-corners') kind = P.map(() => 'cut');
+new ResizeObserver(size).observe($('#stage'));
+</script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 
 Know what is in stock and where, keep the counts right, and order in time.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: stock-control/which-place-sends-first, stock-control/share-out-what-arrived, stock-control/forecast-with-your-changes, stock-control/spread-freight-and-duty, stock-control/state-first-then-scan, stock-control/map-of-the-warehouse, stock-control/refill-the-vans.
-14 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: inventory management, inventory, stock levels, stock adjustment, stocktake, stock take, cycle count, purchase order, goods receipt, receiving, reorder point, replenishment, warehouse, stock ledger, stock movements, stock transfer, order routing, location priority, fulfilment locations, backorders, backorder list, order allocation, allocate stock, scan to set status, batch scan, bin locations, landed cost, landed cost split, freight on goods, freight allocation, cost allocation, true cost, demand forecast, demand planning, sales forecast, forecast override, demand forecast editor, warehouse map, bin map, warehouse heat map, slotting, racks, van stock, truck stock, van inventory, trunk stock, van replenishment.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: stock-control/which-place-sends-first, stock-control/count-in-shelf-order, stock-control/share-out-what-arrived, stock-control/stock-day-by-day-ahead, stock-control/forecast-with-your-changes, stock-control/which-stock-leaves-first, stock-control/spread-freight-and-duty, stock-control/state-first-then-scan, stock-control/map-of-the-warehouse, stock-control/refill-the-vans.
+17 options, most useful first. Usefulness 58 of 100, which is how likely a normal product needs this. Also called: inventory management, inventory, stock levels, stock adjustment, stocktake, stock take, cycle count, purchase order, goods receipt, receiving, reorder point, replenishment, warehouse, stock ledger, stock movements, stock transfer, order routing, location priority, fulfilment locations, backorders, backorder list, order allocation, allocate stock, scan to set status, batch scan, bin locations, landed cost, landed cost split, freight on goods, freight allocation, cost allocation, true cost, demand forecast, demand planning, sales forecast, forecast override, demand forecast editor, warehouse map, bin map, warehouse heat map, slotting, racks, van stock, truck stock, van inventory, trunk stock, van replenishment, FEFO, FIFO, LIFO, first expired first out, stock rotation, batch picking rule, stock selection method, removal strategy, allocation strategy, projected stock, stock projection, forecast stock, projected available balance, stock forecast chart, food inventory, bar inventory, liquor inventory, shelf to sheet, stocktake by shelf, inventory value.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -13,7 +13,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody has to correct one count: broken, lost, found: **Stock adjustment with reason** (`change-with-a-reason`). A few presses, and the reason and the name are kept. Every stock tool needs this.
 - If goods arrive from suppliers against an order: **Receive purchase order** (`what-arrived`). The order is the checklist, so only what is missing, damaged or extra needs typing.
 - If a whole shelf, aisle or shop has to be counted: **Barcode stocktake** (`count-with-a-scanner`). Hands stay on the goods, and what the system expects does not sway the count.
+- If you count shelf by shelf without barcodes, with cases, bottles and open ones: **Count sheet in shelf order** (`count-in-shelf-order`). The list has the order of the shelf, and the value of the stock is there when you finish.
 - If regular goods run out, or are ordered by gut feeling: **Reorder suggestions** (`order-before-it-runs-out`). It turns sales and delivery times into an order per supplier that is ready to send.
+- If you must know whether a delivery comes in time, or when you can promise goods: **Projected stock line** (`stock-day-by-day-ahead`). It draws every order and delivery ahead and names the first day that is too low.
 - If people ask where the stock went: **Stock history with running balance** (`stock-history`). Every change is there with its cause and the count after it.
 - If a stocktake leaves many differences, and orders, deliveries and moves are all in the same system: **Stock difference finder** (`find-the-difference`). It names the likely cause of each one and repairs that, so less is written off as lost.
 - If online orders can go out from several places: **Locations in shipping order** (`which-place-sends-first`). The order of the list is the rule, and a test order shows what it does.
@@ -23,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you know about promotions and big orders that last year's sales do not show: **Demand forecast you can overrule** (`forecast-with-your-changes`). You type over the month and say why, and orders follow your number.
 - If people search for room, or walk too far for the goods they pick most: **Warehouse map** (`map-of-the-warehouse`). Colour on a plan shows a free place, or a badly placed product, at one look.
 - If parts leave on vans and are used up on jobs: **Van stock and refill list** (`refill-the-vans`). The jobs write the list, one per van, ready for the morning.
+- If batches expire, or old and new stock lie side by side: **Which stock leaves first** (`which-stock-leaves-first`). The rule picks the batch, and you see on real stock what it takes.
 
 ## Compare
 
@@ -35,9 +38,12 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Reorder suggestions | All that runs low | Ordering in time | Weekly | Sales history, delivery times | Good, better at a desk | High: the forecast |
 | Stock history with running balance | One product at one place | Answering where it went | When a count looks odd | Every change kept | Good | Medium |
 | Locations in shipping order | All places | Deciding who sends | Set once, seldom changed | Two or more places | Good, drag or menu | Medium: the choosing rule |
+| Count sheet in shelf order | A fridge, store room or bar | Parts, cases and stock value | Weekly | Products in shelf order, costs | Made for it | Low to medium |
 | Backorder allocation | One missing product | Fair shares when short | After each delivery | Open orders with dates | Good, product first | Medium |
+| Projected stock line | One product, 8 weeks ahead | Seeing when it gets tight | When you promise or order | Orders and deliveries with dates | Good, calendar instead of dragging | Medium: the chart |
 | Demand forecast you can overrule | All products, months ahead | Adding what you know | Monthly | A year of sales | Good, months go down | Medium, plus the forecast |
 | Stock difference finder | All differences of a count | Repairing the real cause | After each stocktake | Orders, deliveries, moves linked | Good, one card each | High: finding fits |
+| Which stock leaves first | Batches of one product | Using old stock first | Set once per product | Batches with dates and shelves | Good, rules below each other | Medium: the picking rule |
 | Landed cost split (freight and duty) | One delivery that arrived | Real cost and margin | Each delivery with freight | Bills, weights, prices | Good, one card each | Medium: rounding to the cent |
 | Scan to set a status | Single items, one by one | Many items, same new state | When a pile is sorted | States, barcodes, a scanner | Made for it | Low to medium |
 | Warehouse map | One warehouse | Finding room, shorter walks | When storing or tidying up | Numbered places, a plan | Usable, small boxes | Medium: drawing the plan |
@@ -80,37 +86,52 @@ Every change of one product in a list, with who, why and the count after it. Bes
 Drag places into the order in which they send, and switch what each may do. Best for: Shops with a warehouse and one or more stores that also send online orders. Avoid when: There is one place, or the nearest place should always send.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/which-place-sends-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/which-place-sends-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/which-place-sends-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/which-place-sends-first.html)
 
-### 8. Backorder allocation (`share-out-what-arrived`)
+### 8. Count sheet in shelf order (`count-in-shelf-order`)
+
+Goods listed as they stand on the shelf; type cases, bottles or parts of one, and the value adds up. Best for: Restaurants, bars, cafes and small shops that count every week and buy by the case but use single and open ones. Avoid when: Every piece has a barcode and thousands are counted. Scan them then.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/count-in-shelf-order.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/count-in-shelf-order.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/count-in-shelf-order-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/count-in-shelf-order.html)
+
+### 9. Backorder allocation (`share-out-what-arrived`)
 
 Pick a missing product, see who waits since when, and share out what came in. Best for: Wholesale and shops that sell goods before they are in, with more orders than pieces. Avoid when: Orders are always filled strictly by date. Let the system do it and show a list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/share-out-what-arrived.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/share-out-what-arrived.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/share-out-what-arrived-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/share-out-what-arrived.html)
 
-### 9. Demand forecast you can overrule (`forecast-with-your-changes`)
+### 10. Projected stock line (`stock-day-by-day-ahead`)
+
+One product drawn ahead: every order and delivery is a step, and the first day it is too low is marked. Best for: Buyers and planners who have to promise a date, or see whether a delivery comes in time. Avoid when: You only want to know what to order today. Reorder suggestions answer that for all products at once.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/stock-day-by-day-ahead.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/stock-day-by-day-ahead.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/stock-day-by-day-ahead-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/stock-day-by-day-ahead.html)
+
+### 11. Demand forecast you can overrule (`forecast-with-your-changes`)
 
 Months across with last year and the forecast; type over a month, say why, and see later who was closer. Best for: Shops and makers whose sales jump with promotions, big orders or seasons that last year does not show. Avoid when: Nobody knows more than the figures do, or goods come within days. Then reorder suggestions are enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/forecast-with-your-changes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/forecast-with-your-changes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/forecast-with-your-changes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/forecast-with-your-changes.html)
 
-### 10. Stock difference finder (`find-the-difference`)
+### 12. Stock difference finder (`find-the-difference`)
 
 New idea, not seen in a product yet. For each count that differs it names the likely cause, and one press repairs it. Best for: After a stocktake, when orders, deliveries and moves are all recorded in the same system. Avoid when: Sales or deliveries are kept elsewhere: then there is nothing to compare with. In the test: A detective who shows the evidence and then waits for your yes.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/find-the-difference.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/find-the-difference.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/find-the-difference-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/find-the-difference.html)
 
-### 11. Landed cost split (freight and duty) (`spread-freight-and-duty`)
+### 13. Which stock leaves first (`which-stock-leaves-first`)
+
+Choose a rule per product, such as first to expire, and see on real batches what the next order takes. Best for: Goods with dates or batches: food, cosmetics, medicine, chemicals, or old and new stock of the same thing. Avoid when: All pieces are alike and never go off. Then nobody needs a rule.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/which-stock-leaves-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/which-stock-leaves-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/which-stock-leaves-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/which-stock-leaves-first.html)
+
+### 14. Landed cost split (freight and duty) (`spread-freight-and-duty`)
 
 Share freight and duty over the goods by value, weight or number, and see what each really costs. Best for: Shops and wholesalers that import, or buy heavy, cheap goods with a separate freight bill. Avoid when: Suppliers deliver free, or freight is so small that nobody would change a price for it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/spread-freight-and-duty.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/spread-freight-and-duty.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/spread-freight-and-duty-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/spread-freight-and-duty.html)
 
-### 12. Scan to set a status (`state-first-then-scan`)
+### 15. Scan to set a status (`state-first-then-scan`)
 
 Choose a state or a place once; every scan then changes one item at once. Best for: Sorting a pile: damaged goods, returns, display pieces, moves to a shop, equipment in repair. Avoid when: You want to know how many there are. That is a stocktake.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/state-first-then-scan.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/state-first-then-scan.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/state-first-then-scan-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/state-first-then-scan.html)
 
-### 13. Warehouse map (`map-of-the-warehouse`)
+### 16. Warehouse map (`map-of-the-warehouse`)
 
 Racks and bays from above, coloured by how full they are or how often they are picked. Best for: One warehouse with fixed, numbered places, from about 30 bays, where people look for room or walk too far. Avoid when: Few shelves that everybody knows, or goods without a fixed place. A shelf number in the list does the job.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/map-of-the-warehouse.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/map-of-the-warehouse.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/map-of-the-warehouse-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/map-of-the-warehouse.html)
 
-### 14. Van stock and refill list (`refill-the-vans`)
+### 17. Van stock and refill list (`refill-the-vans`)
 
 Each van has a set it should carry; parts used on jobs make its refill list for the morning. Best for: Trades and field service with 2 to 100 vans that carry the same parts every day. Avoid when: Vans carry only what one job needs. Then the parts belong on the job sheet.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/refill-the-vans.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/refill-the-vans.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/previews/refill-the-vans-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/commerce-admin/stock-control/refill-the-vans.html)
@@ -135,6 +156,10 @@ Each van has a set it should carry; parts used on jobs make its refill list for 
 - A forecast that overwrites what people typed when it is worked out again.
 - A warehouse map coloured without numbers, or in red and green. Use one colour and write the figure in the box.
 - A van that is refilled by what is planned. Take parts off when the job is done.
+- A stock count that treats an empty field as 0. Nobody knows what was forgotten.
+- Cases typed as bottles. Say what the number adds up to, compared with last time.
+- Batches taken in by hand without a date, under a rule that needs one. Mark them.
+- A projected line that leaves out the everyday sales and says nothing about it.
 
 ## Test results
 
@@ -168,6 +193,6 @@ Goals:
 
 ## Often used with it
 
-[Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md)
+[Logistics and delivery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md), [Shop admin order pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-orders-screen.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [Product and variant editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-editors.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Editable tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids.md), [Repeating rows and line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Search and pick fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Job sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-sheets.md), [Expiring and blocked stock](https://mj1618.github.io/handfeel-ux-atlas/index/types/expiring-and-blocked-stock.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Alerts and inline messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/inline-messages.md), [Printed documents and PDFs](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Point of sale and till screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale.md), [Order entry by staff](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=stock-control. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.json

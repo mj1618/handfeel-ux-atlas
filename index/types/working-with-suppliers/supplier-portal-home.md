@@ -3,7 +3,7 @@
 
 The supplier signs in and sees what to do, the next payment, and their orders and bills.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Businesses with regular suppliers who call or email to ask about orders and payments.

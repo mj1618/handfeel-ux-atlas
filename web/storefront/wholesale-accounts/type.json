@@ -3,7 +3,7 @@
   "name": "Wholesale and trade accounts",
   "section": "storefront",
   "job": "See a maker's terms for shops and firms, ask for an account and get trade prices.",
-  "summary": "Wholesale page, trade account application, company lookup, prices after sign-in, and what happens while you wait.",
+  "summary": "Wholesale page, trade application, company lookup, prices after sign-in, buying without tax, and the wait.",
   "usefulness": 29,
   "aka": [
     "trade account",
@@ -14,13 +14,22 @@
     "reseller account",
     "trade prices",
     "B2B portal",
-    "stockist enquiry"
+    "stockist enquiry",
+    "tax exemption",
+    "tax exempt",
+    "exemption certificate",
+    "resale certificate",
+    "tax-free purchase",
+    "tax ID check",
+    "VAT number check"
   ],
   "tags": [
     "b2b",
     "wholesale",
     "application",
-    "prices"
+    "prices",
+    "tax",
+    "certificate"
   ],
   "decide": [
     {
@@ -52,6 +61,11 @@
       "if": "Many small shops apply and few are turned down",
       "use": "order-while-we-check",
       "because": "The first order is made while the interest is there, and nothing ships before the check."
+    },
+    {
+      "if": "Charities, schools or resellers buy from you and pay no tax",
+      "use": "tax-free-certificate",
+      "because": "A number is checked in seconds, and the tax goes from the basket for as long as it is valid."
     }
   ],
   "compare": {
@@ -104,6 +118,13 @@
         "At once",
         "Medium: prices seen early",
         "Good: total stays below"
+      ],
+      "tax-free-certificate": [
+        "Types a number or sends paper",
+        "Under a minute",
+        "Does not change prices, only tax",
+        "Low: ends on a date",
+        "Good: a photo will do"
       ]
     }
   },
@@ -113,7 +134,8 @@
     "Minimum order in money, in pieces or in cases",
     "A PDF catalogue or a price list to download after approval",
     "A named contact with a phone number for large customers",
-    "Which paper counts: resale certificate, business licence, tax number"
+    "Which paper counts: resale certificate, business licence, tax number",
+    "Asking for the certificate inside the checkout instead of on a page of its own"
   ],
   "pitfalls": [
     "Hiding the minimum order until after the application. It is the first thing a small shop wants to know.",
@@ -123,7 +145,9 @@
     "A second account for a company that already has one.",
     "Turning somebody down without a reason or a next step.",
     "Blocking the form because a scan is not at hand. Take it later.",
-    "A price without saying whether it is for one piece or a case."
+    "A price without saying whether it is for one piece or a case.",
+    "Tax that comes back without a word when a certificate ends. Write 30 days before, and say it in the basket.",
+    "Taking tax off everywhere because one state said yes. Look at the address of each delivery."
   ],
   "usedIn": [
     "shop-home-pages",
@@ -135,7 +159,9 @@
     "sign-up",
     "order-history-pages",
     "price-displays",
-    "status-trackers"
+    "status-trackers",
+    "uploads",
+    "tax-returns"
   ],
   "sources": [
     {
@@ -191,6 +217,30 @@
       "url": "https://barn2.com/kb/?p=247587",
       "publisher": "Barn2",
       "howUsed": "Registration form with files and conditional fields, placed on the wholesale sign-in page, and reviewed before approval.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Customer tax IDs",
+      "url": "https://docs.stripe.com/billing/customer/tax-ids",
+      "publisher": "Stripe",
+      "howUsed": "Numbers are checked in format, some also in the register, usually within seconds. The answer is pending, verified, unverified or unavailable.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Manage tax certificates",
+      "url": "https://docs.stripe.com/tax/certificates",
+      "publisher": "Stripe",
+      "howUsed": "A file belongs to an exemption, at most one active for each. The upload alone changes no tax.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Customer exemption certificates",
+      "url": "https://support.taxjar.com/article/930-customer-exemption-certificates",
+      "publisher": "TaxJar",
+      "howUsed": "An end date and a region are needed before a certificate can be stored. It sends no notice at the end, so the shop has to.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -783,6 +833,117 @@
         "not-confirmed"
       ],
       "height": 800
+    },
+    {
+      "id": "tax-free-certificate",
+      "name": "Buy without tax: number or certificate",
+      "usefulness": 31,
+      "idea": "Type a tax number or send the certificate, and the tax goes from the basket until it ends.",
+      "bestFor": "Shops that sell to charities, schools, public offices and resellers.",
+      "avoidWhen": "All customers are private, or the law gives tax back later and not at the till.",
+      "tradeoffs": {
+        "gains": [
+          "Shown once, it counts for every order",
+          "The basket says why tax is there or not",
+          "A paper that is being checked does not stop the order"
+        ],
+        "costs": [
+          "Every region has its own rules and papers",
+          "You must keep the paper and notice when it ends"
+        ]
+      },
+      "seenIn": [
+        "Stripe",
+        "TaxJar"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Heading that gives the state: “Buy without tax” or “You buy without tax until 30 June 2027”",
+          "Two ways: Tax number, or Certificate",
+          "Number: one field and “Check number”",
+          "Certificate: the file, the states it counts in, the day it ends",
+          "When it is valid: organisation, number or file, where it counts, when it ends, add a state, remove",
+          "Beside it the basket with “Deliver to”, goods, tax, total and one line that explains the tax"
+        ],
+        "flow": [
+          "Type the number and press Check: within seconds the organisation is named and the tax in the basket is struck through",
+          "No number at hand: choose Certificate, drop the file or take a photo, tick the states, type the end",
+          "A person checks it by the day given. An order placed before that pays tax and gets it back",
+          "Change the delivery address: the tax line follows at once"
+        ],
+        "behaviour": [
+          "Tax is worked out for each delivery address. Outside the named states it is due, with the reason",
+          "Spaces and dashes in the number do not matter",
+          "The register says until when. For a paper the customer types the day",
+          "A letter goes out 30 days before the end. On the day after, tax is added again and the basket says so",
+          "A number that has ended names the organisation and the day, and offers the certificate",
+          "Remove can be undone for 10 seconds",
+          "PDF or photo, up to 10 MB"
+        ],
+        "states": [
+          "Default: valid, no tax in the basket",
+          "Start: number field, tax in the basket",
+          "Not found: compare it with your letter, or send the certificate",
+          "Ended: since when",
+          "Certificate: file, states, end",
+          "Being checked: when the answer comes, tax is paid back",
+          "Other state: valid, but not for this address"
+        ],
+        "keyboard": [
+          "Enter in the number field: check",
+          "Arrow keys or Tab: change between number and certificate",
+          "After checking, the heading has the focus"
+        ],
+        "phone": "Proof first, basket below. The camera can take the photo of the certificate.",
+        "a11y": [
+          "Total and reason are read out when they change",
+          "Errors stand under their field, and the first gets the focus",
+          "The old tax is struck through and the new figure is text"
+        ],
+        "copy": [
+          "“You buy without tax until 30 June 2027”",
+          "“Your proof does not count in Ohio, so tax is due there.”",
+          "“You get the $48.00 back once the certificate is checked.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Take a photo of the certificate; the end date is read from it and asked back"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "30 days before the end: one button that opens the page at the certificate"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "At the till: the customer number brings the exemption with it"
+        }
+      ],
+      "alternatives": [
+        "company-lookup-application",
+        "trade-account-application",
+        "tax-returns/step-by-step-return"
+      ],
+      "states": [
+        "default",
+        "start",
+        "not-found",
+        "ended",
+        "certificate",
+        "being-checked",
+        "other-state"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "accounting"
+      ]
     }
   ],
   "created": "2026-12-31"

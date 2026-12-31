@@ -3,7 +3,7 @@
 
 Routers, switches and devices joined by their cables, site by site. A dead one shows all it cuts off.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: IT teams that look after offices, shops or depots with their own switches, Wi-Fi and tills.
@@ -86,3 +86,4 @@ The same tree standing up: each device is a row, moved in under what it hangs on
 - [Status cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/status-cards.md): One card per service and server, with its state, one figure and one action. Trouble comes first.
 - [Server page](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/server-page.md): One sentence says how the machine is, with the button that helps. Charts of its load follow.
 - [Alerts and monitoring](https://mj1618.github.io/handfeel-ux-atlas/index/types/alert-watch.md): Hear about real problems early, and about nothing else.
+- Alternative to [Host map: hundreds of machines as cells](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/map-of-many-machines.md): Every machine is a small cell, grouped by region or job and coloured by load. A hot group stands out.

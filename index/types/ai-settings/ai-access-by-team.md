@@ -3,7 +3,7 @@
 
 A table of functions and teams: a company rule for all, or a switch for each team.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies with several teams, IT or compliance duties, or costs per user.
@@ -84,3 +84,4 @@ No table. A select picks the team, below it one row per function with its switch
 - [Permission mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/permission-mode.md) in AI approvals and permissions: A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
 - Alternative to [AI training consent](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-training-consent.md): Asked once, at first use: may your chats improve the AI? Two equal answers, changeable later.
 - Alternative to [AI rules list](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/ai-rules-list.md): Standing wishes as single rules, each with a switch and the task it is for.
+- Alternative to [Files closed to AI by label](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/closed-to-ai-by-label.md): Switch off the labels an AI may not open. The answer says which file was left out and why.

@@ -3,7 +3,7 @@
 
 A list of know-how documents, each with a switch. The AI opens the right one and says so.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants that do whole jobs again and again: letters, monthly checks, reports, answers.
@@ -87,3 +87,4 @@ One column: Add skill at full width, then the list, then the chat. The document 
 - [Custom instructions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/custom-instructions.md): Two text fields, about you and how to answer, with an example that shows the difference.
 - [Prompt libraries and playgrounds](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-libraries.md): Try, keep and share the prompts that work.
 - [Installed plugins list](https://mj1618.github.io/handfeel-ux-atlas/index/types/plugin-managers/installed-plugins-list.md) in Plugins, modules and beta features: Every plugin in one table: what it does, its version, when it was last used, and a switch.
+- Alternative to [Rules file in the project (AGENTS.md)](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/rules-file-in-the-project.md): One text file with rules for everybody. See which rules apply in a folder and which were kept.

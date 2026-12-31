@@ -3,7 +3,7 @@
 
 Two columns: the list stays in view and marks what the step you are at needs.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Laptops and tablets on the counter, recipe sites with many visits from large screens, and recipes with more than 8 ingredients.

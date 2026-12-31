@@ -3,7 +3,7 @@
 
 Draw a rough shape and keep still at the end. It becomes a clean one.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Notes, sketches, whiteboards and marking pictures with a finger or a pen.

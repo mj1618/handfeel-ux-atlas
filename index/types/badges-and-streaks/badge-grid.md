@@ -80,4 +80,5 @@ Three across with 72 px medals. The dialog is a sheet from the bottom. In the li
 
 - [Points and levels (XP)](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/points-and-levels.md): Everything useful gives points; a bar shows how many are left to the next level.
 - [Loyalty card with barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/card-with-barcode.md) in Loyalty and membership cards: Your card on the screen; press it and the code fills the phone for the till.
+- Alternative to [Challenges you accept for extra points](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/challenges-you-accept.md) in Loyalty points, referrals and delivery pass: Pick an offer such as three orders this month. Only what you buy after Accept counts.
 - Alternative to [Achievement toast](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/achievement-toast.md) in Game scores and results: A medal slides in at the top, says what you unlocked, and leaves by itself.

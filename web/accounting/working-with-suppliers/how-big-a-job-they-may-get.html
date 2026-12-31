@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subcontractor prequalification</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul, dl, dd { margin: 0; } ul { padding: 0; list-style: none; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .page { max-width: 1080px; margin-inline: auto; } .page h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: var(--sp-6) var(--sp-12); align-items: end; } .big { display: grid; gap: 2px; } .big b { font-size: 40px; line-height: 48px; font-weight: var(--fw-strong); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big b.is-none { color: var(--bad); } .big span { font-size: var(--fs-16); line-height: 24px; }
+  .fits { display: grid; gap: 6px; } .fits output { display: flex; gap: 8px; min-height: 40px; font-size: var(--fs-13); line-height: 20px; } .fits output .ui-icon { flex: none; } .yes .ui-icon { color: var(--good); } .no .ui-icon { color: var(--bad); }
+  .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+  .chk > li { border-top: 1px solid var(--line); } .chk > li:last-child { border-bottom: 1px solid var(--line); } .row { display: grid; grid-template-columns: 210px minmax(0, 1fr) 128px 88px; gap: 4px var(--sp-5); align-items: center; padding: 14px 0; } .row > .ui-btn { justify-self: end; } .row .to { text-align: right; font-variant-numeric: tabular-nums; } .row .to b { display: block; font-weight: var(--fw-strong); } .row .to small, .row .nm small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .row .to small { white-space: nowrap; }
+  .track { position: relative; height: 16px; border-radius: 4px; background: var(--surface-2); } .track i { position: absolute; inset: 0 auto 0 0; width: var(--v); border-radius: 4px; background: var(--c1); transition: width var(--dur-3) var(--ease-out); } .is-low .track i { background: var(--text); } .is-out .track i { background: var(--bad); width: 4px; } .track::after { content: ""; position: absolute; inset: -14px auto -14px var(--lim); border-left: 2px dashed var(--text); transition: left var(--dur-3) var(--ease-out); }
+  .pts { display: grid; gap: 0; padding: 0 0 14px; } .pts > div { display: grid; grid-template-columns: 210px minmax(0, 1fr) 128px 88px; gap: 4px var(--sp-5); padding: 7px 0; line-height: 20px; } .pts dt { color: var(--text-muted); } .pts .p { text-align: right; font-variant-numeric: tabular-nums; } .pts .is-bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .wish > li { display: flex; gap: var(--sp-4); align-items: center; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--line); } .wish > li:last-child { border-bottom: 1px solid var(--line); } .wish .ui-choice { flex: 1; min-width: 0; } .wish > li > span { font-variant-numeric: tabular-nums; text-align: right; color: var(--text-muted); font-size: var(--fs-13); }
+  .now { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-8); } .now dt { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .now dd { font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .top { grid-template-columns: minmax(0, 1fr); } .ui-pagehead__actions .ui-btn:not(.ui-btn--icon) { flex: 1; } }
+  @media (max-width: 640px) { .ui-pagehead__actions { flex: 1 0 100%; flex-wrap: wrap; order: 3; } .big b { font-size: 34px; line-height: 42px; } .row { grid-template-columns: minmax(0, 1fr) auto; } .row .track { grid-column: 1 / -1; grid-row: 2; margin: 8px 0; } .row .to { grid-column: 2; grid-row: 1; } .row > .ui-btn { grid-column: 1; grid-row: 3; justify-self: start; margin-left: -10px; } .track::after { inset-block: -6px; } .pts > div { grid-template-columns: minmax(0, 1fr) auto; } .pts dt { grid-column: 1 / -1; } .now { grid-template-columns: minmax(0, 1fr); gap: 8px; } .now > div { display: flex; justify-content: space-between; gap: 12px; } .now dt { line-height: 24px; } }
+</style>
+</head>
+<body>
+
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Lightfoot Electrical</h1><span id="badge"></span></div><div class="ui-pagehead__actions"><button type="button" class="ui-btn" id="own">Set a lower limit</button><button type="button" class="ui-btn ui-btn--primary" id="yes"></button></div><p class="ui-pagehead__lead">Electrician, asked to wire the new Fernhill shop in Carlton. Papers came in on 21 December.</p></header>
+  <section class="top" aria-labelledby="big-h"><div class="big"><span id="big-h">Largest job they may get</span><b id="big" tabindex="-1"></b><span id="till"></span></div>
+    <div class="fits ui-field"><label class="ui-label" for="job">Does this job fit?</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="job" inputmode="decimal" value="48,000" aria-describedby="fit"></div><output id="fit" for="job"></output></div></section>
+  <section class="part" aria-labelledby="c-h"><div><h2 id="c-h">The lowest of three checks sets the limit</h2></div><ul class="chk" id="chk"></ul></section>
+  <section class="part" aria-labelledby="w-h"><div class="ui-spread"><h2 id="w-h">What would raise it</h2><button type="button" class="ui-btn ui-btn--sm" id="ask">Ask them for it</button></div><p class="ui-small ui-muted">Tick one to see the limit it would give. Nothing is saved.</p><ul class="wish" id="wish"></ul></section>
+  <section class="part" aria-labelledby="n-h"><h2 id="n-h">All their jobs with you together</h2><dl class="now" id="now"></dl></section>
+  <p class="ui-small ui-muted">Example data. Points and limits are this shop’s own rules, not a law or a standard.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="low" aria-labelledby="low-t"><button class="ui-sheet__grip" type="button"></button><form id="low-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="low-t">Set a lower limit</h2></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="lv">Largest job</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="lv" inputmode="decimal" value="30,000" aria-describedby="lv-e"></div><p class="ui-error" id="lv-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="lw">Why</label><input class="ui-input" id="lw" value="First job with us" aria-describedby="lw-e"><p class="ui-error" id="lw-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Set limit</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="msg" aria-labelledby="msg-t"><button class="ui-sheet__grip" type="button"></button><form id="msg-f"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="msg-t">Ask Lightfoot Electrical</h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="txt">Message to office@lightfoot.example</label><textarea class="ui-textarea" id="txt" rows="9"></textarea></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send message</button></div></form></dialog>
+<script>
+/* Fernhill Homewares, as in the other options of this type. It fits out a second shop and checks the electrician first. */
+const $ = (id) => document.getElementById(id), I = ui.icon, cash = (n) => ui.money(n).replace(/\.00$/, ''), num = (v) => { const n = parseFloat(String(v).replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? n : null; };
+const TOP = 250000, RUN = 38000;
+const WISH = [{ k: 'cover', t: 'Liability cover of $5 million', s: 'They have $2 million now', ask: 'a certificate for liability cover of $5 million' }, { k: 'height', t: 'A written plan for work on ladders', s: 'Worth 10 points in safety', ask: 'your written plan for work on ladders' }, { k: 'big', t: 'One finished job above $150,000', s: 'Their largest so far was $84,000', ask: 'the name of a customer with a finished job above $150,000' }];
+let want, own, out, open, done, asked;
+/* each check gives points or a cover, and that gives an amount */
+function checks(w = want) {
+  const safe = 74 + (w.has('height') ? 10 : 0), fin = 71 + (w.has('big') ? 12 : 0), cover = w.has('cover') ? 5 : 2;
+  return [
+    { k: 'safety', n: 'Safety record', s: `${safe} of 100 points`, v: safe >= 80 ? 250000 : 100000, d: [['Injuries, last 3 years', '0.92. Firms like it have 1.00', '30 of 40'], ['Training of their 9 people', '8 with a valid certificate', '24 of 30'], ['Written plan for work on ladders', w.has('height') ? 'Supposed' : 'Not sent', w.has('height') ? '10 of 10' : '0 of 10', !w.has('height')], ['Fines and stopped sites', 'None since 2021', '20 of 20']] },
+    { k: 'insurance', n: 'Insurance', s: out && !w.has('cover') ? 'Ran out on 20 December' : `$${cover} million cover`, v: out && !w.has('cover') ? 0 : cover === 5 ? 150000 : 60000, d: [['Public liability', out && !w.has('cover') ? '$2 million, until 20 December 2026' : `$${cover} million, until 31 March 2027`, out && !w.has('cover') ? 'Ran out' : 'Valid', out && !w.has('cover')], ['Cover for their workers', 'Until 30 June 2027', 'Valid'], ['Our rule', '$2 million covers a job of $60,000, $5 million one of $150,000', '']] },
+    { k: 'money', n: 'Finances', s: `${fin} of 100 points`, v: fin >= 80 ? 200000 : 125000, d: [['Turnover last year', '$1.28 million', '28 of 35'], ['Money left after short debts', '$46,000', '25 of 35'], ['Largest finished job', w.has('big') ? 'Above $150,000, supposed' : '$84,000', w.has('big') ? '20 of 20' : '8 of 20', !w.has('big')], ['Pays its own suppliers', 'On time', '10 of 10']] }];
+}
+const raw = (w) => Math.min(...checks(w).map((c) => c.v)), limit = () => (own ? Math.min(own.v, raw(want)) : raw(want));
+function fit() { const v = num($('job').value), l = limit(), free = Math.max(0, l * 2 - RUN), o = $('fit'); o.className = ''; if (!v) { o.innerHTML = '<span class="ui-muted">Type what the job costs.</span>'; return; }
+  const ok = v <= l && v <= free; o.className = ok ? 'yes' : 'no'; o.innerHTML = `${I(ok ? 'check-circle' : 'x-circle')}<span>${ok ? `Yes. ${cash(l - v)} below the limit.` : !l ? 'No. They may not get any job now.' : v > l ? `No. ${cash(v - l)} too much for one job.` : `No. With the job that is running it is ${cash(v - free)} too much.`}</span>`; }
+function draw() {
+  const c = checks(), l = limit(), low = Math.min(...c.map((x) => x.v)), sup = want.size > 0;
+  $('big').textContent = l ? cash(l) : 'No job now'; $('big').className = l ? '' : 'is-none';
+  $('till').innerHTML = own && own.v <= low ? `Set by you, below ${cash(low)}: ${ui.escape(own.why)}` : !l ? 'Their insurance ran out on 20 December' : `${sup ? 'If they had what you ticked. ' : ''}Until 31 March 2027, when the insurance ends`;
+  const lim = `${100 * l / TOP}%`;
+  $('chk').innerHTML = c.map((x) => { const isLow = x.v === low; return `<li class="${x.v ? isLow ? 'is-low' : '' : 'is-out'}"><div class="row"><div class="nm"><b>${x.n}</b><small>${x.s}</small></div><div class="track" style="--v:${100 * x.v / TOP}%;--lim:${lim}"><i></i></div><div class="to"><b>${x.v ? cash(x.v) : 'No job'}</b><small>${isLow ? 'sets the limit' : 'would be fine'}</small></div><button type="button" class="ui-btn ui-btn--sm ui-btn--ghost ui-btn--fold" data-open="${x.k}" aria-expanded="${open === x.k}" aria-controls="p-${x.k}">Details<span class="ui-sr"> of ${x.n.toLowerCase()}</span></button></div><dl class="pts" id="p-${x.k}"${open === x.k ? '' : ' hidden'}>${x.d.map(([a, b, p, bad]) => `<div><dt>${a}</dt><dd>${b}</dd><dd class="p${bad ? ' is-bad' : ''}">${p}</dd></div>`).join('')}</dl></li>`; }).join('');
+  if (!$('wish').children.length) $('wish').innerHTML = WISH.map((w) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" value="${w.k}"><span class="ui-choice__text"><span>${w.t}</span><span class="ui-small ui-muted">${w.s}</span></span></label><span></span></li>`).join('');
+  $('wish').querySelector('small, .ui-muted').textContent = out ? 'Their $2 million ran out on 20 December' : WISH[0].s;
+  $('wish').querySelectorAll('input').forEach((i) => { i.checked = want.has(i.value); const w = new Set(want); w.add(i.value); const g = raw(w); i.closest('li').lastElementChild.textContent = want.has(i.value) ? 'Supposed' : g > raw(want) ? `Up to ${cash(g)}` : 'No change by itself'; });
+  $('now').innerHTML = [['May run at the same time', l ? cash(l * 2) : 'Nothing new'], ['Running now: stockroom lights', cash(RUN)], ['Still free', cash(Math.max(0, l * 2 - RUN))]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('badge').innerHTML = done ? `<span class="ui-badge">Approved until 31 March</span>` : !l ? '<span class="ui-badge ui-badge--bad">Insurance ran out</span>' : '<span class="ui-badge">To decide</span>';
+  const y = $('yes'); y.textContent = done ? `Approved up to ${cash(done)}` : sup ? 'Approve' : l ? `Approve up to ${cash(l)}` : 'Ask for new insurance'; y.className = `ui-btn ${done ? 'ui-btn--done' : 'ui-btn--primary'}`; y.toggleAttribute('aria-disabled', !!done); if (done) y.setAttribute('aria-disabled', 'true'); y.disabled = !done && sup; $('own').hidden = !!done || !l; $('own').textContent = own ? 'Change your limit' : 'Set a lower limit';
+  $('ask').textContent = asked ? 'Asked today. Ask again' : 'Ask them for it'; fit();
+}
+const letter = () => { const l = WISH.filter((w) => want.has(w.k)); const a = (l.length ? l : out ? [{ ask: 'a new certificate for your liability insurance. The old one ran out on 20 December' }] : [WISH[0]]).map((w) => `- ${w.ask}`).join('\n'); return `Hello Lightfoot team,\n\n${out && !l.length ? 'Before we can give you a job, we need' : 'So that we can give you larger jobs, please send'}:\n${a}\n\nPriya Nair, Fernhill Homewares`; };
+const ask = () => { $('txt').value = letter(); ui.open('msg'); };
+$('job').oninput = fit; $('job').onchange = () => { const n = num($('job').value); if (n) ui.write($('job'), n.toLocaleString('en-AU')); };
+$('chk').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (!b) return; open = open === b.dataset.open ? '' : b.dataset.open; draw(); $('chk').querySelector(`[data-open="${b.dataset.open}"]`).focus({ preventScroll: true }); });
+$('wish').addEventListener('change', (e) => { e.target.checked ? want.add(e.target.value) : want.delete(e.target.value); draw(); ui.say(`Limit would be ${cash(limit())}`); });
+$('ask').onclick = ask; $('msg-f').onsubmit = (e) => { e.preventDefault(); if (!$('txt').value.trim()) return $('txt').focus(); ui.close('msg'); asked = true; want.clear(); draw(); ui.toast('Message sent to Lightfoot Electrical', { kind: 'good' }); };
+$('yes').onclick = () => { if (done) return; const l = limit(); if (!l) return ask(); done = l; draw(); ui.toast(`Approved up to ${cash(l)} a job`, { kind: 'good', action: 'Undo', onAction() { done = 0; draw(); } }); };
+$('own').onclick = () => ui.open('low');
+const err = (id, t) => { $(`${id}-e`).hidden = !t; $(`${id}-e`).lastElementChild.textContent = t || ''; t ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'); return !t; };
+$('low-f').onsubmit = (e) => { e.preventDefault(); const v = num($('lv').value), m = raw(new Set()), a = err('lv', !v ? 'Type an amount' : v >= m ? `The checks allow ${cash(m)}. Type less than that` : ''), b = err('lw', $('lw').value.trim() ? '' : 'Say why, so that a colleague understands it later'); if (!a) return $('lv').focus(); if (!b) return $('lw').focus(); own = { v, why: $('lw').value.trim() }; want.clear(); ui.close('low'); draw(); };
+document.addEventListener('ui:state', () => { const s = ui.state; want = new Set(s === 'suppose' ? ['cover'] : []); out = s === 'insurance-ran-out'; own = s === 'lower-limit' ? { v: 30000, why: 'First job with us' } : null; open = s === 'details' ? 'safety' : ''; done = s === 'approved' ? 60000 : 0; asked = s === 'asked'; $('job').value = s === 'too-big' ? '72,000' : '48,000'; draw(); });
+</script>
+</body>
+</html>

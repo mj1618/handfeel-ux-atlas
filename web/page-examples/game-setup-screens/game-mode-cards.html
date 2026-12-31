@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game mode cards</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: clip; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); background: var(--ground); z-index: -1; }
+.cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); } .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); } .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); } .h3 { fill: var(--ground); }
+.gs h1, .gs h2, .gs h3 { margin: 0; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
+.gs h1 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 850; }
+.gs p { margin: 0; }
+/* the figures */
+.hero { --h: var(--c2); overflow: visible; display: block; }
+.hero .b { fill: var(--h); } .hero .d { fill: color-mix(in oklab, var(--h) 68%, var(--text)); } .hero .l { fill: color-mix(in oklab, var(--h) 45%, var(--surface)); }
+.hero .e { fill: var(--on-accent); } .hero .m { fill: none; stroke: var(--on-accent); stroke-width: 3; stroke-linecap: round; } .hero .s { fill: color-mix(in oklab, var(--text) 20%, transparent); }
+[data-theme*="dark"] .hero .e, [data-theme*="dark"] .hero .dot { fill: var(--surface); } [data-theme*="dark"] .hero .m { stroke: var(--surface); }
+.hero.is-shut :is(.b, .d, .l) { fill: color-mix(in oklab, var(--text) 32%, var(--surface)); } .hero.is-shut :is(.e, .m) { opacity: 0; }
+.gs-play { position: fixed; inset: 0; z-index: 20; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(12vh, 48px) 24px 24px; text-align: center; }
+.gs-play[hidden] { display: none; }
+.gs-play p { font-size: var(--fs-16); } .gs-play h2 { font-size: clamp(30px, 5vw, 52px); font-weight: 800; } .gs-play h2:focus { outline: 0; }
+@keyframes hop { 50% { transform: translateY(-30px); } }
+.hop { animation: hop .7s var(--ease-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .hop { animation: none; } }
+/* This screen */
+html { --bar-bottom: 100px; } @media (max-width: 860px) { html { --bar-bottom: 124px; } }
+.md { --lift: 92px; display: grid; grid-template-rows: auto 1fr auto; gap: 18px; }
+.in { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+.md header { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; padding-top: clamp(20px, 5vh, 48px); } .with { display: flex; align-items: center; gap: 12px; padding: 6px 8px 6px 12px; border-radius: 14px; background: var(--surface); font-size: 16px; } .with .hero { width: 30px; } .with > .ui-icon { flex: none; }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-content: start; } .cols section { display: grid; gap: 12px; align-content: start; } .cols h2 { font-size: 20px; }
+.card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border: 3px solid transparent; border-radius: 18px; background: var(--surface); cursor: pointer; } .card:hover { border-color: var(--line-press); }
+.card .pic { position: relative; height: 104px; overflow: hidden; background: color-mix(in oklab, var(--sky) 70%, var(--surface)); display: flex; justify-content: center; align-items: flex-end; } .card .pic::after { content: ""; position: absolute; inset: auto 0 0; height: 22px; background: var(--ground); } .card .pic .hero { position: relative; z-index: 1; width: 74px; margin: 0 -7px 6px; } .card .pic .ob { position: relative; z-index: 1; width: 62px; height: 74px; margin: 0 4px 12px; } .ob { fill: none; stroke: var(--text); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; } .ob .y { fill: oklch(from var(--c4) .84 .16 h); } .ob .wh { fill: var(--surface); }
+.card .tx { padding: 12px 16px 14px; display: grid; gap: 4px; } .card b { font-size: 21px; font-weight: 800; letter-spacing: -.02em; } .card .say { font-size: 15px; line-height: 1.4; min-height: 2.8em; } .facts { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 14px; font-weight: 600; } .fc { display: inline-flex; gap: 5px; align-items: center; flex-wrap: nowrap; }
+.why { margin-top: 6px !important; display: flex; gap: 6px; font-size: 14px; font-weight: 600; } .why .ui-icon { flex: none; margin-top: 1px; }
+.card input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 2; } .card:has(input:checked) { border-color: var(--primary); background: color-mix(in oklab, var(--primary) 12%, var(--surface)); } .card:has(input:focus-visible) { outline: 3px solid var(--primary); outline-offset: 3px; }
+.card.is-off { background: color-mix(in oklab, var(--surface) 80%, var(--sky)); } .card.is-off .pic { filter: grayscale(1); } .card.is-off, .card.is-off input { cursor: not-allowed; } .card.is-off:hover { border-color: transparent; }
+.tag { position: absolute; z-index: 1; top: 118px; right: 12px; padding: 1px 10px; border-radius: 12px; background: var(--primary); color: var(--on-primary); font-size: 13px; line-height: 22px; }
+.bar { position: sticky; bottom: 0; z-index: 4; background: var(--surface); border-top: 1px solid var(--line); } .bar .in { display: flex; align-items: center; gap: 20px; min-height: 92px; } .bar p { flex: 1; min-width: 0; font-size: 16px; line-height: 1.4; } .bar .ui-btn { min-width: 190px; }
+@media (max-width: 860px) { .in { width: calc(100% - 32px); } .cols { grid-template-columns: minmax(0, 1fr); gap: 18px; } .cols section { gap: 8px; } .card { grid-template-columns: 104px minmax(0, 1fr); } .card .pic { height: auto; } .card .pic .hero { width: 52px; margin: 0 -10px 6px; } .card .pic .ob { width: 40px; height: 48px; margin: 0 0 14px; } .card .pic .hero:nth-of-type(n+4) { display: none; } .card .tx { padding: 10px 12px 12px; } .card b { font-size: 19px; } .tag { top: 10px; right: 10px; } .md h1 { font-size: 27px; } .card .say { display: none; min-height: 0; } .card:has(input:checked) .say { display: block; } .card .tx { align-content: center; min-height: 72px; } .facts { margin-top: 2px; font-size: 13px; } .facts { gap: 2px 12px; } .bar .in { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 0 14px; } .bar p { font-size: 14px; text-align: center; } .md { --lift: 110px; } }
+</style>
+</head>
+<body>
+<main class="gs md" id="screen">
+  <header class="in"><h1 id="t">What do you want to play?</h1><div class="with" id="with" role="status"></div></header>
+  <div class="in cols" id="cols" role="radiogroup" aria-labelledby="t"></div>
+  <footer class="bar" data-ui-foot><div class="in"><p id="line" aria-live="polite"></p><button class="ui-btn ui-btn--primary ui-btn--xl" id="go" type="button"></button></div></footer>
+</main>
+<section class="gs gs-play" id="play" aria-label="The game" hidden></section>
+<script>
+/* ---- the invented game, the same in every option ---- */
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const eyes = (x, y, g = 18, r = 5) => `<circle class="e" cx="${x}" cy="${y}" r="${r}"/><circle class="e" cx="${x + g}" cy="${y}" r="${r}"/>`;
+const smile = (x, y) => `<path class="m" d="M${x} ${y}q6 6 12 0"/>`;
+const HEROES = [
+  { id: 'pip', name: 'Pip', role: 'attack', c: '--c2', does: 'Jumps a second time in the air', stats: [3, 3, 5], art: `<path class="b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="d" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/>${eyes(2, -44)}${smile(5, -29)}` },
+  { id: 'bram', name: 'Bram', role: 'front', c: '--c3', does: 'Breaks walls with his head', stats: [2, 5, 2], art: `<path class="l" d="M-34-66c-18-2-24-16-18-30 6 10 14 14 30 14zM34-66c18-2 24-16 18-30-6 10-14 14-30 14z"/><path class="b" d="M-46-12v-38q0-28 28-28h36q28 0 28 28v38q0 12-12 12h-68q-12 0-12-12z"/><path class="d" d="M-22-56h16v5h-16zM8-56h16v5h-16z"/>${eyes(-13, -42, 28)}<path class="m" d="M-8-22h18"/>` },
+  { id: 'wren', name: 'Wren', role: 'attack', c: '--c1', does: 'Glides over wide gaps', stats: [4, 2, 4], art: `<path class="d" d="M-10-82l-12-20 16 8 4-14 10 26z"/><path class="b" d="M-28-26c0-38 14-60 30-60s28 24 28 60c0 18-10 26-28 26s-30-8-30-26z"/><path class="l" d="M-28-40c-20 0-22 20-14 32 8-2 14-8 16-14z"/><path class="l" d="M24-58l24 9-24 9z"/>${eyes(0, -58, 18)}` },
+  { id: 'moss', name: 'Moss', role: 'support', c: '--c6', does: 'Heals everybody nearby', stats: [2, 1, 3], art: `<path class="l" d="M-24-44h48v34q0 10-10 10h-28q-10 0-10-10z"/><path class="b" d="M-52-46c0-32 24-52 52-52s52 20 52 52q0 6-8 6h-88q-8 0-8-6z"/><circle class="e dot" cx="-24" cy="-66" r="8"/><circle class="e dot" cx="8" cy="-80" r="6"/><circle class="e dot" cx="28" cy="-58" r="7"/><circle class="d" cx="-8" cy="-26" r="4.5"/><circle class="d" cx="10" cy="-26" r="4.5"/>` },
+  { id: 'tilda', name: 'Tilda', role: 'attack', c: '--c4', does: 'Hits targets from far away', stats: [3, 4, 2], art: `<circle class="d" cx="0" cy="-90" r="14"/><path class="b" d="M-34-8v-36a34 34 0 0 1 68 0v36q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-34-54h68v12h-68z"/><circle class="e" cx="-9" cy="-48" r="12"/><circle class="e" cx="17" cy="-48" r="12"/><circle class="d" cx="-6" cy="-48" r="5"/><circle class="d" cx="20" cy="-48" r="5"/>${smile(-2, -24)}` },
+  { id: 'otto', name: 'Otto', role: 'front', c: '--c1', does: 'Holds a shield for the team', stats: [1, 4, 1], art: `<path class="b" d="M-34-8v-40a34 34 0 0 1 68 0v40q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-40-52a40 38 0 0 1 80 0z"/>${eyes(4, -40)}<path class="l" d="M-52-48h40v22q0 18-20 26-20-8-20-26z"/><path class="d" d="M-34-40h4v28h-4z"/>` },
+  { id: 'finn', name: 'Finn', role: 'support', c: '--c3', does: 'Puts friends in a safe bubble', stats: [4, 1, 3], art: `<path class="d" d="M-6-78c0-14 12-24 26-26-2 12 0 20 2 30z"/><path class="b" d="M-34-34c0-28 18-48 38-48s28 20 28 46-10 36-32 36-34-12-34-34z"/><path class="l" d="M-32-36l-22-14v34zM-4-4c0-18 8-26 26-28 6 14-2 28-22 32z"/>${eyes(2, -52)}` },
+  { id: 'juno', name: 'Juno', role: 'attack', c: '--c5', does: 'Dashes past everything', stats: [5, 2, 3], shut: 'Collect 24 stars. You have 17.', art: `<path class="b" d="M-22-60c-10-30-6-54 4-54s14 24 12 50zM8-62c0-28 8-50 18-48s8 28-4 54z"/><path class="b" d="M-28-8v-30a28 32 0 0 1 56 0v30q0 8-8 8h-40q-8 0-8-8z"/>${eyes(0, -42)}${smile(3, -27)}` },
+  { id: 'rook', name: 'Rook', role: 'front', c: '--c6', does: 'Turns into a tower to stand on', stats: [1, 5, 1], shut: 'Finish the Harbour.', art: `<path class="b" d="M-36-92h16v12h12v-12h16v12h12v-12h16v30h-6v54q0 8-8 8h-44q-8 0-8-8v-54h-6z"/>${eyes(-9, -46, 18)}` },
+];
+const heroOf = (id) => HEROES.find((h) => h.id === id);
+const hero = (h, cls = '') => `<svg class="hero ${cls}" style="--h:var(${h.c})" viewBox="-62 -118 124 126" aria-hidden="true"><ellipse class="s" cy="0" rx="40" ry="6"/><g>${h.art}</g></svg>`;
+const wave = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, sun = 1010, extra = '' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  return `<svg class="gs-pic" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="170" r="54"/>${cloud(sun - 400, 130, 1)}${cloud(sun + 110, 290, .7)}${hill('h1', wave(470, 34, 210, seed))}${hill('h2', wave(545, 26, 170, seed * 1.7))}${hill('h3', wave(628, 5, 240, seed))}${extra}</svg>`;
+}
+/* arrow keys move to the nearest one in that direction */
+function arrows(box, sel) {
+  box.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], from = e.target.closest(sel);
+    if (!d || !from || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const mid = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = mid(from);
+    const near = $$(sel, box).filter((el) => el !== from && el.offsetParent).map((el) => { const [a, b] = mid(el), on = (a - x) * d[0] + (b - y) * d[1], off = Math.abs((a - x) * d[1]) + Math.abs((b - y) * d[0]); return { el, on, k: on + off * 3 }; }).filter((n) => n.on > 6).sort((a, b) => a.k - b.k)[0];
+    near?.el.focus();
+  });
+}
+/* starting to play: the same small stand-in everywhere */
+function play(title, line, who = heroOf('pip'), back = 'Leave the game') {
+  const from = document.activeElement, el = $('#play');
+  el.innerHTML = `${scene({ seed: 3 })}<p>${ui.escape(line)}</p><h2 tabindex="-1">${ui.escape(title)}</h2><button class="ui-btn ui-btn--xl" id="leave">${back}</button><div class="hop" style="position:absolute;left:50%;bottom:7vh;width:150px;margin-left:-75px">${hero(who)}</div>`;
+  el.hidden = false; $('main').inert = true; $('h2', el).focus(); ui.settle(el);
+  $('#leave').onclick = () => { el.hidden = true; $('main').inert = false; document.dispatchEvent(new Event('left')); if (from?.isConnected) from.focus(); };
+}
+/* ---- this screen ---- */
+const OB = { flag: '<path d="M14 72V6"/><path class="y" d="M14 8h38l-10 13 10 13H14z"/>', watch: '<path d="M25 5h14M32 5v9"/><circle class="wh" cx="32" cy="42" r="27"/><path d="M32 42V26M32 42l11 7"/>', cage: '<path class="wh" d="M8 24h46v46H8z"/><path d="M31 24V8M20 24v46M31 24v46M43 24v46"/>' };
+const ob = (k) => `<svg class="ob" viewBox="0 0 62 74" aria-hidden="true">${OB[k]}</svg>`, h = (id) => hero(heroOf(id));
+const MODES = [
+  { id: 'story', g: 'Alone', name: 'Story', say: 'Follow the path over the hills to the lookout tower.', who: '1 player', long: '5 min a level', counts: 'Stars', pic: () => h('pip'), line: 'You are at Meadow 8, Windy Ridge.', max: 1, go: 'Go on with the story' },
+  { id: 'trial', g: 'Alone', name: 'Time trial', say: 'Run three laps against your own best.', who: '1 player', long: '1 min', counts: 'Your time', pic: () => ob('watch') + h('pip'), line: 'Your best is 1:02.8.', max: 1, go: 'Play Time trial' },
+  { id: 'rescue', g: 'Together', name: 'Rescue', say: 'Find four lost friends and bring them home.', who: '2 to 4', long: '20 min', counts: 'Friends saved', pic: () => h('pip') + h('moss') + ob('cage'), line: 'Usually starts in 40 seconds.', max: 4, net: 1, go: 'Play Rescue' },
+  { id: 'duo', g: 'Together', name: 'Story for two', say: 'The same path, side by side on one screen or two.', who: '2 players', long: '5 min a level', counts: 'Stars', pic: () => h('pip') + h('wren'), line: 'Invite a friend, or hand somebody the second controller.', max: 2, go: 'Play Story for two' },
+  { id: 'race', g: 'Against others', name: 'Meadow race', say: 'Three laps. First over the line wins.', who: '8 players', long: '2 min', counts: 'Your place', pic: () => h('wren') + h('pip') + h('finn') + h('tilda'), line: 'Usually starts in 20 seconds.', max: 8, net: 1, go: 'Play Meadow race' },
+  { id: 'flags', g: 'Against others', name: 'Flags', say: 'Take their flag and carry it to your camp.', who: '4 against 4', long: '8 min', counts: 'Flags', pic: () => h('pip') + ob('flag') + h('bram'), line: 'Usually starts in 30 seconds.', max: 4, net: 1, go: 'Play Flags', lock: 'Opens at level 8. You are at level 7.' },
+];
+let now, friend, off;
+const shut = (m) => m.lock || (off && m.net ? 'Needs a connection.' : friend && m.max < 2 ? 'For one player. You are with Priya.' : '');
+function draw() {
+  const s = ui.state;
+  $('#cols').innerHTML = ['Alone', 'Together', 'Against others'].map((g) => `<section aria-label="${g}"><h2>${g}</h2>${MODES.filter((m) => m.g === g).map((m) => { const w = shut(m); return `<label class="card ${w ? 'is-off' : ''}"><span class="pic" aria-hidden="true">${m.pic()}</span><span class="tx"><b>${m.name}</b><span class="say">${m.say}</span>${w ? `<span class="why">${ui.icon('lock', 'sm')}${w}</span>` : `<span class="facts"><span class="ui-row fc">${ui.icon('user', 'sm')}${m.who}</span><span class="ui-row fc">${ui.icon('clock', 'sm')}${m.long}</span><span class="ui-row fc">${ui.icon('star', 'sm')}${m.counts}</span></span>`}</span>${m.id === (s === 'new-player' ? 'story' : 'race') && !w ? `<span class="tag">${s === 'new-player' ? 'Start here' : 'Played last'}</span>` : ''}<input type="radio" name="mode" value="${m.id}" aria-label="${m.name}, ${w || `${m.who}, ${m.long}, what counts: ${m.counts.toLowerCase()}`}" ${w ? 'aria-disabled="true"' : ''} ${m.id === now ? 'checked' : ''}></label>`; }).join('')}</section>`).join('');
+  $('#with').hidden = !friend && !off; $('#with').innerHTML = off ? `${ui.icon('offline')}<span>You are offline</span><button class="ui-btn" id="retry" type="button">Try again</button>` : friend ? `${h('moss')}<span>You are with Priya</span><button class="ui-btn" id="leave2" type="button">Leave her</button>` : '';
+  if ($('#leave2')) $('#leave2').onclick = () => { friend = false; draw(); bar(); $('input:checked').focus(); ui.toast('You are on your own again', { action: 'Undo', onAction() { friend = true; if (shut(mode())) now = 'rescue'; draw(); bar(); } }); };
+  if ($('#retry')) $('#retry').onclick = () => { off = false; draw(); bar(); $('input:checked').focus(); ui.toast('Connected again'); };
+}
+const mode = () => MODES.find((m) => m.id === now);
+function bar() { const m = mode(); $('#line').textContent = `${m.name}: ${m.who}, ${m.long}. ${friend && m.id === 'duo' ? 'Priya comes with you.' : friend ? `Priya comes with you. ${m.line}` : m.line}`; $('#go').textContent = m.go; }
+/* A card you cannot play keeps its place and says why; the choice stays where it was. */
+function choose(id) { const m = MODES.find((x) => x.id === id), w = shut(m); if (w) { $(`input[value="${now}"]`).checked = true; ui.toast(`${m.name}: ${w}`); return false; } now = id; bar(); return true; }
+$('#cols').addEventListener('change', (e) => choose(e.target.value));
+$('#cols').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); $('#go').click(); return; }
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault();
+  const mid = (q) => { const r = q.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = mid(e.target);
+  const n = $$('input', $('#cols')).filter((q) => q !== e.target && !q.hasAttribute('aria-disabled')).map((q) => { const [a, b] = mid(q), on = (a - x) * d[0] + (b - y) * d[1], side = Math.abs((a - x) * d[1]) + Math.abs((b - y) * d[0]); return { q, on, k: on + side * 1.5 }; }).filter((q) => q.on > 6).sort((p, q) => p.k - q.k)[0] || (d[0] && innerWidth <= 860 ? ((l) => ({ q: l[(l.indexOf(e.target) + d[0] + l.length) % l.length] }))($$('input:not([aria-disabled])', $('#cols'))) : null);
+  if (n) { n.q.checked = true; n.q.focus(); choose(n.q.value); }
+});
+$('#go').onclick = () => { const m = mode(); play(m.name, m.net ? `${friend ? 'You and Priya are' : 'You are'} looking for players` : 'You are playing', heroOf('pip'), 'Back to the choice'); };
+$('#screen').insertAdjacentHTML('afterbegin', scene({ seed: 4 }));
+function start() { const s = ui.state; friend = s === 'with-a-friend'; off = s === 'offline'; now = { 'with-a-friend': 'rescue', offline: 'story', 'new-player': 'story' }[s] || 'race'; draw(); bar(); }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

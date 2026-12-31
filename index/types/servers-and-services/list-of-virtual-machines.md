@@ -3,7 +3,7 @@
 
 A table of machines, each with Start or Stop. Above it, what they take from the host together.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Test machines, small offices and hosting teams with their own host.
@@ -85,4 +85,6 @@ Cards with name, state, memory, Start or Stop and More. Host bars stand below ea
 - [Server page](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/server-page.md): One sentence says how the machine is, with the button that helps. Charts of its load follow.
 - [New server on one page with price](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/new-server-with-price.md): Region, size and system on one page. The price beside them changes with every choice.
 - [Restore previous version](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/restore-previous-version.md) in Change history and audit logs: Pick a version from a list, see the record as it was, and restore all or some fields.
+- Alternative to [Containers by machine](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/containers-by-machine.md): Hundreds of containers fold into machine, app and copy. What keeps stopping is open, with the reason.
 - Alternative to [Workspace list with start and stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/cloud-workspaces/workspace-list.md) in Cloud workspaces and remote machines: Each workspace is a row with its state and one next step: Start, or Open and Stop.
+- Alternative to [Put to sleep and wake up](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/put-to-sleep-and-wake.md): Awake and asleep side by side: what each costs and what stops. Then choose when it wakes up.

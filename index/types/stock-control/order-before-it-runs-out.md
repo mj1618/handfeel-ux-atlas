@@ -3,7 +3,7 @@
 
 See when each product runs out and send a ready-made order to each supplier.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 - Best for: Goods that are sold and bought again and again, from a handful of suppliers.
@@ -87,7 +87,7 @@ Each product is a card: name, the bar at full width, the amount with minus and p
 - [Line item grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/keyboard-grid.md) in Repeating rows and line items: A table you type straight into; Enter starts the next line.
 - Alternative to [Late orders by supplier](https://mj1618.github.io/handfeel-ux-atlas/index/types/purchase-requests/late-orders-by-supplier.md) in Purchase requests and suppliers: Late orders grouped by supplier, with one ready message about all of them.
 - Alternative to [Backorder allocation](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/share-out-what-arrived.md): Pick a missing product, see who waits since when, and share out what came in.
-- Alternative to [Demand forecast you can overrule](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/forecast-with-your-changes.md): Months across with last year and the forecast; type over a month, say why, and see later who was closer.
+- Alternative to [Projected stock line](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/stock-day-by-day-ahead.md): One product drawn ahead: every order and delivery is a step, and the first day it is too low is marked.
 
 ## Tested by agents, not by people
 

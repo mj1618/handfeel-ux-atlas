@@ -3,7 +3,7 @@
 
 Tick pages to add them. Drag links up or down, and to the right to put one under another.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Main menus with two or three levels, footers, shops with many collections

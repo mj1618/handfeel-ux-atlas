@@ -3,7 +3,7 @@
 
 A list of actions with their keys; press one, then press the key you want instead.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: PC and web games, and any tool with shortcuts people want to change

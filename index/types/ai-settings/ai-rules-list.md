@@ -3,7 +3,7 @@
 
 Standing wishes as single rules, each with a switch and the task it is for.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams and heavy users with more than about five wishes, or different wishes per task.
@@ -83,3 +83,4 @@ Same list; the menu comes up from the bottom, the form fills the width.
 - [Fix from a wrong answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup/fix-from-wrong-answer.md) in AI assistant setup: Open a bad answer, see which text or rule caused it, and repair that.
 - [Permission mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/permission-mode.md) in AI approvals and permissions: A menu in the message box sets the whole chat: only suggest, ask first, or act without asking.
 - Alternative to [Skills the AI can load](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/skills-it-can-load.md): A list of know-how documents, each with a switch. The AI opens the right one and says so.
+- Alternative to [Rules file in the project (AGENTS.md)](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/rules-file-in-the-project.md): One text file with rules for everybody. See which rules apply in a folder and which were kept.

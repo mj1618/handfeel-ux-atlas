@@ -4,7 +4,7 @@
 Work out what a job will cost, then see whether it stays within that and makes money.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: cost estimate builder, estimate builder, cost estimate sheet, cost estimate, construction estimate, quote calculator, job cost report, cost to complete, project cost report, budget vs actual by job, film cost report, top sheet, production accounting, estimate to complete, job profit view, job profitability, project profitability, profit projects table, margin trend, work in progress report, assembly takeoff, price book, pricebook, cost catalog, cost database, unit price list, item library, cost items.
+8 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: cost estimate builder, estimate builder, cost estimate sheet, cost estimate, construction estimate, quote calculator, job cost report, cost to complete, project cost report, budget vs actual by job, film cost report, top sheet, production accounting, estimate to complete, job profit view, job profitability, project profitability, profit projects table, margin trend, work in progress report, assembly takeoff, price book, pricebook, cost catalog, cost database, unit price list, item library, cost items, earned value, earned value chart, earned value management, EVM, S-curve, cost and schedule index, CPI and SPI, cost performance index, schedule performance index, estimate at completion, percent complete.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the question is when the money runs out, not where it went: **Cost chart over table** (`cost-chart-over-table`). The week in which two lines cross says how long there is to act.
 - If the customer has not decided how good it should be: **Good, better, best estimate** (`good-better-best`). They choose between three of your prices instead of yes or no.
 - If the same items come back in every estimate, and their prices change: **Cost catalogue with current prices** (`cost-catalogue`). One list holds the price and its date, and a change shows which open estimates it touches.
+- If you must know whether a job is late, too dear, or both: **Planned, earned and spent (earned value)** (`planned-earned-and-spent`). The worth of the work done stands between plan and spending, with a forecast of the end.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Cost catalogue with current prices | What does one of it cost now? | When a price changes | One price per item | Items and prices | Good, panel from below | Medium, lines linked to items |
 | Profit by job | Which work makes money? | Every month | Nothing | Jobs that lose money | Good | Low, if costs exist |
 | Assembly estimate by room | What does this room need? | Before the job | Sizes of the room | Price, then rooms | Good, on site | High, recipes needed |
+| Planned, earned and spent (earned value) | Is it late, or too dear? | Every week | Percent done per trade | Three lines and the gap | Good, chart above the trades | High, needs plan and progress |
 | Cost chart over table | When does it go over? | Every week | Nothing | Where the lines cross | Good | Medium, needs a plan |
 | Good, better, best estimate | How good should it be? | Before the job | Versions of a few parts | Three prices | One at a time | Medium |
 
@@ -56,12 +58,17 @@ All jobs in order of profit, with a bar to the left for a loss and the reason on
 Type the size of a room, choose the work, and quantities, hours and materials follow. Best for: Trades that do the same kinds of work in different sizes: tilers, painters, kitchens, floors. Avoid when: Every job is a one-off, or nobody keeps the recipes up to date.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/assembly-estimate.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/assembly-estimate.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/assembly-estimate-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/assembly-estimate.html)
 
-### 6. Cost chart over table (`cost-chart-over-table`)
+### 6. Planned, earned and spent (earned value) (`planned-earned-and-spent`)
+
+A third line shows what the work done is worth, so late and too dear can be told apart. Best for: Jobs of some months with a plan by week, where somebody can say how much of each part is done. Avoid when: The job is short, or nobody will update how much is done: the lines would look exact and be wrong.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/planned-earned-and-spent.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/planned-earned-and-spent.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/planned-earned-and-spent-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/planned-earned-and-spent.html)
+
+### 7. Cost chart over table (`cost-chart-over-table`)
 
 A line shows costs climbing to the budget; the table below chooses what the line shows. Best for: Seeing when a job goes over, and how much time is left to act. Avoid when: The job lasts a week or two, or costs are entered once at the end.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/cost-chart-over-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/cost-chart-over-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/cost-chart-over-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/cost-chart-over-table.html)
 
-### 7. Good, better, best estimate (`good-better-best`)
+### 8. Good, better, best estimate (`good-better-best`)
 
 Three versions of one job side by side; only the parts that differ are shown. Best for: Work for homes, repairs and packages where the customer decides on quality. Avoid when: The customer has a fixed specification or compares several companies line by line.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing/good-better-best.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/good-better-best.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/previews/good-better-best-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/job-costing/good-better-best.html)
@@ -79,6 +86,10 @@ Three versions of one job side by side; only the parts that differ are shown. Be
 - Drawing the grid again at each key: the cursor jumps and undo is lost
 - Prices with and without GST side by side without saying which
 - A new price that quietly changes an estimate the customer already has
+- Comparing spending with the budget alone. A job where nothing gets done looks cheap.
+- Taking percent done from the money spent. Then earned and spent are the same line, and it says nothing.
+- Comparing spending with the budget alone. A job where nothing gets done looks cheap.
+- Taking percent done from the money spent. Then earned and spent are the same line, and it says nothing.
 
 ## Often used with it
 

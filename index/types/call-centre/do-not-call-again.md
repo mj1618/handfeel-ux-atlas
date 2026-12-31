@@ -3,7 +3,7 @@
 
 One press marks the person and all their numbers, and gives you the sentence to say.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anybody who phones people from a list: sales, renewals, surveys, fundraising, debt.

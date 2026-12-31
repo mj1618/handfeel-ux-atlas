@@ -3,7 +3,7 @@
 
 One list of items with unit, price and date. A new price shows which open estimates it changes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-costing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Firms that write estimates every week and use the same items in most of them.

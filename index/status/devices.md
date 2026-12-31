@@ -514,7 +514,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Augmented reality navigation `augmented-reality-navigation` | screen | 20 | reviewed | `ar-road-ribbon` | 0 of 0 | Turn arrows drawn over live camera view |
 | Car health by plug `car-health-by-plug` | screen | 20 | mapped |  | 0 of 0 | Fault codes in plain words with urgency |
 | Conference room display mode `conference-room-display-mode` | screen | 20 | mapped |  | 0 of 0 | Tells guests how to show their screen |
-| Crash detected countdown `crash-detected` | screen | 20 | mapped |  | 0 of 2 | Asks if all right, then calls help |
+| Crash detected countdown `crash-detected` | screen | 20 | built | `crisis-help` | 1 of 3 | Asks if all right, then calls help |
 | Delay start `delay-start` | component | 20 | built | `smart-home-devices` | 2 of 2 | Start later or be ready at a time |
 | Drive-through menu board `drive-through-menu-board` | screen | 20 | mapped |  | 0 of 0 | Menu, your order as you speak |
 | Edit rights to a file prompt `edit-rights-to-a-file-prompt` | component | 20 | built | `local-file-access` | 3 of 3 | The browser asks if a page may change a file |

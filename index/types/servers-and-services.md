@@ -4,7 +4,7 @@
 Start a server, see whether it and its work run well, and act when they do not.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: server details, machine page, compute status, server or project status card, service health card, service card, lifecycle label, golden signals, launch instance, server create form, size and region picker, computing power request, GPU rental, VPS, cloud console, queue monitor, background jobs, job queue dashboard, dead letter queue, message queue, failed jobs, worker dashboard, virtual machines, VM manager, virtual machine console, hypervisor, VM snapshot, checkpoint, clone a virtual machine, uptime monitor, uptime monitor details, synthetic check, ping monitor, website monitor, response time by region, outage history, network map, network topology, network topology diagram, network diagram, LAN map, switches and routers, cable map, link status, root cause.
+13 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: server details, machine page, compute status, server or project status card, service health card, service card, lifecycle label, golden signals, launch instance, server create form, size and region picker, computing power request, GPU rental, VPS, cloud console, queue monitor, background jobs, job queue dashboard, dead letter queue, message queue, failed jobs, worker dashboard, virtual machines, VM manager, virtual machine console, hypervisor, VM snapshot, checkpoint, clone a virtual machine, uptime monitor, uptime monitor details, synthetic check, ping monitor, website monitor, response time by region, outage history, network map, network topology, network topology diagram, network diagram, LAN map, switches and routers, cable map, link status, root cause, containers and pods, container list, Kubernetes dashboard, pod list, Docker list, cluster workload view, Docker image layers, host map, infrastructure map, server heat map, container map, hexagon map of hosts, put to sleep, pause a database, pause a cluster, auto-pause, hibernate, resume a paused project, scale to zero.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,12 +19,16 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you run many virtual machines on your own host and start and stop them often: **Virtual machines with start and stop** (`list-of-virtual-machines`). Every machine has its button in the row, and the host shows what is still free.
 - If you want to know how reliable one web address is, as seen from outside: **Uptime monitor of one address** (`one-address-over-time`). It says how long it is up, how fast it answers from each region, and what came back each time it failed.
 - If many devices drop out at once and you ask which one is the cause: **Network map with devices and cables** (`network-map`). The cables show that one dead switch cuts off all the others behind it.
+- If apps run as many copies in containers, and one keeps restarting: **Containers by machine** (`containers-by-machine`). Hundreds fold into a few rows, and the one that stops opens by itself with its reason.
+- If you run several hundred machines and look for a pattern, not for one name: **Host map: hundreds of machines as cells** (`map-of-many-machines`). Every machine is in view at once, so a hot group shows before you know what to search for.
+- If a test server or database stands idle and still costs money: **Put to sleep and wake up** (`put-to-sleep-and-wake`). It says before the press what is saved, what stops working and when it wakes.
 
 ## Compare
 
 | Option | Question it answers | What stands out first | How many at once | Main action | Knowledge needed | Work to build |
 |---|---|---|---|---|---|---|
 | Server page | What is wrong with this machine? | A sentence with the verdict | One | Restart | Some | Medium |
+| Containers by machine | Which container fails, and why? | The app that keeps stopping | Hundreds, folded by machine | Raise the limit, restart | High | High: live states and limits |
 | Status cards | Does everything run? | The failing card | Up to about 30 | The repair on each card | Little | Low |
 | Service overview (golden signals) | Is it well, and what changed? | Verdict, then three figures | One | Roll back | Some | High: figures and changes on one time line |
 | New server on one page with price | What do I get, what does it cost? | The price | One | Create server | High | Medium |
@@ -33,7 +37,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Ready-made sizes | What fits my purpose? | Four purposes | One | Create for $36 a month | None | Low, but sizes must be right |
 | Virtual machines with start and stop | What runs, what is free? | Memory left on the host | Up to about 50 per host | Start, stop, keep state | Some | High: every action takes time |
 | Network map with devices and cables | Which device cuts off the others? | The dead device | Up to about 60 per site | Restart its power | Some | High: cables read from devices |
+| Host map: hundreds of machines as cells | Where is it hot? | The red group | Several hundred | Open a machine | Some | Medium: cells, groups, colours |
 | Machine by the hour | What will this job cost me? | The most it can cost | 1 to 8 | Start now | Some | High: free machines, timed stop |
+| Put to sleep and wake up | What do I save, what stops? | Awake and asleep side by side | One | Put to sleep, wake up | Little | Medium: timed wake, mails, copy |
 
 ## Options
 
@@ -42,50 +48,65 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 One sentence says how the machine is, with the button that helps. Charts of its load follow. Best for: Hosting panels and internal tools where people open one machine to check or repair it. Avoid when: Machines come and go by themselves: then watch the service, not the machine.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/server-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/server-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/server-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/server-page.html)
 
-### 2. Status cards (`status-cards`)
+### 2. Containers by machine (`containers-by-machine`)
+
+Hundreds of containers fold into machine, app and copy. What keeps stopping is open, with the reason. Best for: Teams that run apps in containers on their own cluster, from about 20 to a few thousand containers. Avoid when: You have a handful of long-lived machines: use the list of virtual machines. Or people only ask whether a service works: status cards.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/containers-by-machine.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/containers-by-machine.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/containers-by-machine-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/containers-by-machine.html)
+
+### 3. Status cards (`status-cards`)
 
 One card per service and server, with its state, one figure and one action. Trouble comes first. Best for: The first page of a hosting panel or team tool, up to about 30 things. Avoid when: There are hundreds: use a table with filters.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/status-cards.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/status-cards.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/status-cards-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/status-cards.html)
 
-### 3. Service overview (golden signals) (`service-overview`)
+### 4. Service overview (golden signals) (`service-overview`)
 
 Load, errors and speed on one time line, with a mark for each change. Press a change to find it. Best for: Teams that release often and are on duty for a service. Avoid when: Few requests: under about 10 a minute the figures jump around.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/service-overview.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/service-overview.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/service-overview-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/service-overview.html)
 
-### 4. New server on one page with price (`new-server-with-price`)
+### 5. New server on one page with price (`new-server-with-price`)
 
 Region, size and system on one page. The price beside them changes with every choice. Best for: Hosting products and internal tools whose users know memory, disk and regions. Avoid when: Most buyers cannot say how much memory they need.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/new-server-with-price.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/new-server-with-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/new-server-with-price-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/new-server-with-price.html)
 
-### 5. Uptime monitor of one address (`one-address-over-time`)
+### 6. Uptime monitor of one address (`one-address-over-time`)
 
 Up since when, the time to answer from each region, and every outage with the answer that came back. Best for: A website, a shop or an interface that customers reach over the internet. Avoid when: Customers should read it: they need a status page. For the inside of a machine use the server page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/one-address-over-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/one-address-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/one-address-over-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/one-address-over-time.html)
 
-### 6. Queues of background jobs (`queue-of-jobs`)
+### 7. Queues of background jobs (`queue-of-jobs`)
 
 How many jobs wait in each queue and for how long. Failed ones below, to look into and run again. Best for: Products that send, import or calculate in the background: emails, payments, PDFs, stock. Avoid when: People built the automation themselves and think in steps: use automation-runs/fix-and-replay.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/queue-of-jobs.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/queue-of-jobs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/queue-of-jobs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/queue-of-jobs.html)
 
-### 7. Ready-made sizes (`ready-made-server`)
+### 8. Ready-made sizes (`ready-made-server`)
 
 Choose what the server will run, such as a website or a shop. Size and software follow. Best for: People who start their first server, and teams who want everybody to use the same few kinds. Avoid when: Every machine is different, or experts would only look for the numbers.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/ready-made-server.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/ready-made-server.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/ready-made-server-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/ready-made-server.html)
 
-### 8. Virtual machines with start and stop (`list-of-virtual-machines`)
+### 9. Virtual machines with start and stop (`list-of-virtual-machines`)
 
 A table of machines, each with Start or Stop. Above it, what they take from the host together. Best for: Test machines, small offices and hosting teams with their own host. Avoid when: The question is whether a service runs well: use status cards or the server page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/list-of-virtual-machines.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/list-of-virtual-machines.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/list-of-virtual-machines-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/list-of-virtual-machines.html)
 
-### 9. Network map with devices and cables (`network-map`)
+### 10. Network map with devices and cables (`network-map`)
 
 Routers, switches and devices joined by their cables, site by site. A dead one shows all it cuts off. Best for: IT teams that look after offices, shops or depots with their own switches, Wi-Fi and tills. Avoid when: Everything runs in a cloud and nobody touches a cable, or you want to see which program needs which: that is a service map.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/network-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/network-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/network-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/network-map.html)
 
-### 10. Machine by the hour (`machine-by-the-hour`)
+### 11. Host map: hundreds of machines as cells (`map-of-many-machines`)
+
+Every machine is a small cell, grouped by region or job and coloured by load. A hot group stands out. Best for: Teams with 100 to a few thousand machines, on a screen in the room or as the first look in an incident. Avoid when: Fewer than about 50 machines: cards or a table say more in the same space.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/map-of-many-machines.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/map-of-many-machines.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/map-of-many-machines-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/map-of-many-machines.html)
+
+### 12. Machine by the hour (`machine-by-the-hour`)
 
 Choose the kind of machine and the hours. See the most it can cost and when it stops by itself. Best for: Graphics cards and large machines for training, video, exports and tests. Avoid when: The machine serves customers and must never stop.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/machine-by-the-hour.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/machine-by-the-hour.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/machine-by-the-hour-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/machine-by-the-hour.html)
+
+### 13. Put to sleep and wake up (`put-to-sleep-and-wake`)
+
+Awake and asleep side by side: what each costs and what stops. Then choose when it wakes up. Best for: Test servers, test databases and small projects that stand idle for days, on hosting with a monthly price. Avoid when: It serves customers all day, or a stop costs nothing and starts again in a second.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/servers-and-services/put-to-sleep-and-wake.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/put-to-sleep-and-wake.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/previews/put-to-sleep-and-wake-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/data-display/servers-and-services/put-to-sleep-and-wake.html)
 
 ## Pitfalls
 
@@ -99,6 +120,10 @@ Choose the kind of machine and the hours. See the most it can cost and when it s
 - Red for everything unusual. Red means failing now, amber means it soon will be.
 - A chart that does not show releases. Most trouble starts with a change.
 - Marking everything behind a dead switch as dead. Nobody knows its state, and the cause is lost among the red.
+- One row for each container. Two hundred identical copies hide the one that fails: fold them by app.
+- Saying "Out of memory" for a machine when only the container's own limit is reached.
+- Putting something to sleep without a mail before, or without saying what still costs money.
+- A map where most cells are green, yellow and orange. Keep the calm ones quiet, so red is rare.
 
 ## Often used with it
 

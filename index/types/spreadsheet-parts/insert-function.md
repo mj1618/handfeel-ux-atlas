@@ -3,7 +3,7 @@
 
 Say what the formula should do, pick a function, and fill in its parts as a form.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where many people need a sum or a condition now and then and do not type formulas.
@@ -81,3 +81,4 @@ A sheet from the bottom. The list fills it, with one line about the marked funct
 - [Formula builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/code-editors/formula-builder.md) in Code, query and formula editors: Pick a ready-made formula, or build one from steps that each show the value so far.
 - Alternative to [Spreadsheet add-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/integrations/work-from-a-spreadsheet.md) in Integrations, API keys and webhooks: Your figures inside people’s own workbook: formulas that refresh, and a side panel to send changes back.
 - Alternative to [Pick cells to fill a field](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/pick-cells-for-a-field.md): The dialog shrinks to one line while you mark cells in the sheet, and comes back with the range filled in.
+- Alternative to [Consolidate sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/add-up-several-sheets.md): Tables of the same shape from several sheets are added into one, matched by heading or by place.

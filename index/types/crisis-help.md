@@ -4,7 +4,7 @@
 Reach the right help at once in a moment of danger, and have your own plan and medical facts ready.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: crisis line, helpline, hotline, hotline card, helpline prompt, crisis helpline prompt, crisis line modal, get help now, suicide prevention, crisis resources, crisis resource panel, safety plan, support plan, crisis plan, quick exit, exit this page, escape button, hide this page, medical ID, medical ID card, medical ID form, emergency health card, emergency details, in case of emergency, ICE contacts, lock screen medical card.
+10 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: crisis line, helpline, hotline, hotline card, helpline prompt, crisis helpline prompt, crisis line modal, get help now, suicide prevention, crisis resources, crisis resource panel, safety plan, support plan, crisis plan, quick exit, exit this page, escape button, hide this page, medical ID, medical ID card, medical ID form, emergency health card, emergency details, in case of emergency, ICE contacts, lock screen medical card, first aid guide, first aid step guide, first aid app, CPR metronome, CPR beat, CPR guide, heart massage, choking steps, safety check, I am safe, mark yourself safe, are you safe, employee safety check-in, roll call, welfare check, head count, crash detected, crash detection, fall detection, collision alert, SOS countdown, lone worker alarm.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody at home could be watching the screen: **Quick exit page** (`quick-exit-page`). One press, or Shift three times, puts a harmless page in its place.
 - If somebody has bad times again and again, and a therapist or friend at their side: **Personal safety plan** (`safety-plan`). Written on a calm day in their own words, it says what to do next when thinking is hard.
 - If helpers must know allergies and medicines of somebody who cannot speak: **Emergency medical card** (`emergency-medical-card`). It opens from a locked phone, with what changes the treatment on top.
+- If somebody stands beside a hurt person and has to do something until help comes: **First aid, one big step at a time** (`first-aid-step-by-step`). One picture, one sentence and a beat are all that a shaking person can follow.
+- If after an alarm you must know of many people at once who is safe: **Say that you are safe** (`say-that-you-are-safe`). Everybody answers with one press, and those who have not are a short list.
+- If the person may be unable to press anything after a crash or fall: **Crash detected: asks if you are all right** (`asks-if-you-are-all-right`). It notices by itself, asks first, and calls when no answer comes.
 
 ## Compare
 
@@ -28,6 +31,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Quick exit page | The person, or whoever walks in | Nothing | One | Yes | History still shows it |
 | Crisis help shown after certain words | The system, after their words | A checked word list | One | Yes | Misses, and false alarms |
 | Helpline finder by country | The person | Nothing | One, after the country | Yes | Numbers go out of date |
+| First aid, one big step at a time | Whoever is there | Nothing | One, on every step | Yes | Steps that are out of date |
+| Say that you are safe | The organiser, asking everybody | Names and phone numbers | One, by the organiser | No, only people on the list | Old numbers, phones left behind |
+| Crash detected: asks if you are all right | The phone, by itself | A switch and a contact | None, it calls by itself | No, it is personal | False alarms |
 
 ## Options
 
@@ -66,6 +72,21 @@ Somebody searches or posts that they want to die, and a person to call stands ab
 Choose the country and the topic, and see the lines that answer there now. Best for: Apps and sites used in many countries, large employers, travel and games. Avoid when: You serve one country. Then the choice is one step too many.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help/helpline-finder-by-country.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crisis-help/previews/helpline-finder-by-country.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crisis-help/previews/helpline-finder-by-country-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crisis-help/helpline-finder-by-country.html)
 
+### 8. First aid, one big step at a time (`first-aid-step-by-step`)
+
+Say what has happened, then follow one picture and one sentence at a time, with a beat for CPR. Best for: First aid apps, workplaces, schools, sports clubs, travel and car apps, the screen on a first aid box. Avoid when: You cannot have the steps checked by a first aid organisation, and checked again every year.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help/first-aid-step-by-step.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crisis-help/previews/first-aid-step-by-step.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crisis-help/previews/first-aid-step-by-step-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crisis-help/first-aid-step-by-step.html)
+
+### 9. Say that you are safe (`say-that-you-are-safe`)
+
+After an alarm everybody is asked at once: I am safe, or I need help. You see who is missing. Best for: Employers, schools, hospitals, event teams, field crews, families in a disaster area. Avoid when: Fewer than about ten people are in one place. Counting heads is faster.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help/say-that-you-are-safe.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crisis-help/previews/say-that-you-are-safe.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crisis-help/previews/say-that-you-are-safe-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crisis-help/say-that-you-are-safe.html)
+
+### 10. Crash detected: asks if you are all right (`asks-if-you-are-all-right`)
+
+The phone feels a crash or fall, asks loudly, and calls for help when nobody answers in time. Best for: Phones, watches, car, cycling and motorbike apps, alarms for older people or people working alone. Avoid when: You cannot measure a crash well. Three false alarms, and people turn it off for good.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help/asks-if-you-are-all-right.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crisis-help/previews/asks-if-you-are-all-right.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crisis-help/previews/asks-if-you-are-all-right-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/crisis-help/asks-if-you-are-all-right.html)
+
 ## Pitfalls
 
 - Asking questions before the number: age, reason, account, consent to cookies.
@@ -78,9 +99,12 @@ Choose the country and the topic, and see the lines that answer there now. Best 
 - Tracking on these pages. Pressing Call must not end up in an advert profile.
 - A quick exit that promises safety. It hides the page, not the history, and not software that watches the phone.
 - Advice such as "stay positive". Say who is there, and that it is free and private.
+- An alarm that can be stopped only with a small button or a code. Cold, shaking hands must hit it.
+- First aid steps with three sentences and a reason on each screen.
+- A safety check that shows only how many are safe. The names without an answer are what counts.
 
 ## Often used with it
 
-[Team chat home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages.md), [Health topic pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages.md), [Clinic, hospital, vet and pharmacy websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md), [Emergency and public works pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Days since, fasting and habit counters](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md)
+[Team chat home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-home-pages.md), [Health topic pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-topic-pages.md), [Clinic, hospital, vet and pharmacy websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinic-websites.md), [Emergency and public works pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Legal and policy pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md), [Checking people in at the door](https://mj1618.github.io/handfeel-ux-atlas/index/types/door-check-in.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md), [Days since, fasting and habit counters](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-since-counters.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=crisis-help. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help.json

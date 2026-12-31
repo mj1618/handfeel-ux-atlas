@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files closed to AI by label</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+  body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, h4, p, dl, dd, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+  h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h3 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } :is(h1, h2, h3, p, div, li)[tabindex="-1"]:focus { outline: 0; }
+  .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+  .words { border: 0; padding: 2px 0; min-height: 24px; background: none; font: inherit; color: var(--text); text-align: left; text-decoration: underline; text-decoration-color: var(--line-press); text-underline-offset: 3px; cursor: pointer; } .words:hover { text-decoration-color: currentColor; }
+  .talk { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; } .said { align-self: flex-end; max-width: 86%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--surface-2); overflow-wrap: anywhere; white-space: pre-wrap; } .reply { line-height: 22px; max-width: 66ch; overflow-wrap: anywhere; } .reply p + p { margin-top: 8px; }
+  .doing { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .was { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; line-height: 20px; } .was > .ui-icon { color: var(--text-muted); } .was small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .box { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px; padding: 8px; border: 1px solid var(--line-field); border-radius: 12px; background: var(--surface); } .box:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .box textarea { display: block; width: 100%; min-width: 0; min-height: 32px; max-height: 144px; padding: 4px 6px; border: 0; outline: 0; background: none; color: var(--text); resize: none; font: inherit; font-size: var(--fs-16); line-height: 24px; field-sizing: content; } .box textarea::placeholder { color: var(--text-muted); opacity: 1; }
+  @media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } .words { min-height: 44px; } }
+  .page { max-width: 760px; margin: 0 auto; padding: 40px 32px 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } .page > header { display: grid; gap: 6px; }
+  .rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .rows > li:first-child { border-top: 1px solid var(--line); } .rows small { display: block; margin-top: 2px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  @media (max-width: 640px) { .page { padding: 24px 16px 48px; gap: 28px; } }
+  /* ---- this option ---- */
+  .page { max-width: 1120px; } .both { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; } .both > * { min-width: 0; } .part { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+  .lab > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-4); align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .lab > li:first-child { border-top: 1px solid var(--line); } .lab .is-sub { padding-left: 28px; } .lab small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .sw { display: flex; align-items: center; gap: 10px; } .sw span { min-width: 48px; text-align: right; font-size: var(--fs-13); } .is-shut .sw span { font-weight: var(--fw-strong); }
+  .see { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; } .see__head { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--bg); font-size: var(--fs-13); line-height: 20px; } .see .talk { padding: 18px 16px 8px; } .see form { padding: 8px 16px 16px; }
+  .files { display: grid; gap: 0; } .files > li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; padding: 9px 0; border-top: 1px solid var(--line); line-height: 20px; } .files .ui-icon { color: var(--text-muted); } .files small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .files .words { padding: 2px 0; min-height: 24px; margin-top: -2px; }
+  .shut { display: grid; gap: 4px; padding: 12px 14px 4px; border-radius: var(--r-md); background: var(--surface-2); } .shut b { font-weight: var(--fw-strong); } .shut small, .shut .ui-icon { color: var(--text) !important; } .shut .files > li { border-color: var(--line-press); }
+  @media (max-width: 860px) { .both { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .files > li { padding: 0 0 8px; } .files .words { min-height: 44px; display: flex; align-items: center; } .files .ui-icon { margin-top: 12px; } .files small { margin-top: -10px; } .lab .is-sub { padding-left: 16px; } }
+</style>
+</head>
+<body>
+
+<!-- handfeel:component:start -->
+<main class="page">
+  <header><h1>Files closed to AI</h1><p class="ui-muted">The label on a file decides. The assistant cannot open a file with a closed label, whoever asks.</p></header>
+  <div class="both">
+    <section class="part" aria-labelledby="lh"><h2 id="lh" tabindex="-1">Which labels may the AI open?</h2><ul class="lab" id="lab"></ul>
+      <label class="ui-choice" style="margin-top:8px"><input class="ui-switch" type="checkbox" role="switch" id="own"><span class="ui-choice__text"><span>Writers can close a single file themselves</span><span class="ui-small ui-muted" id="own-n"></span></span></label></section>
+    <section class="part" aria-labelledby="sh"><h2 id="sh">What people see</h2><div class="see"><div class="see__head"><span class="ui-avatar ui-avatar--sm ui-avatar--3">DO</span><span>Daniel Osei asks the assistant</span></div><div class="talk" id="talk" role="log" tabindex="-1"></div><form id="ask"><div class="box"><textarea id="q" rows="1" aria-label="Ask as Daniel" placeholder="Ask about a file or a subject"></textarea><button class="ui-btn ui-btn--primary ui-btn--icon" aria-label="Ask"><i data-ui-icon="arrow-up"></i></button></div></form></div></section>
+  </div>
+  <div class="ui-savebar" id="bar" hidden><p id="bar-t"></p><button class="ui-btn" type="button" id="undo">Discard</button><button class="ui-btn ui-btn--primary" type="button" id="save">Save</button></div>
+  <p class="fine">A label also has to be on the file: 2,310 files have none. Text that somebody pastes into the chat is not checked. The company, its files and numbers are examples.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sm ui-dialog--sheet" id="file" aria-labelledby="f-t"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="f-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="f-b"></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+/* Marlowe Office Supply, as in every option of this type. Priya Nair decides about labels, Daniel Osei asks. */
+const $ = (id) => document.getElementById(id), { icon, escape: esc } = ui;
+const LAB = [['pub', 'Public', 1204, 'Price lists, the website'], ['int', 'Internal', 3870, 'Most of the daily work'], ['conf', 'Confidential', 412, 'Contracts, customer prices'], ['conf-fin', 'Confidential, finance', 138, 'Costs and margins', 'sub'], ['conf-hr', 'Confidential, staff', 96, 'Pay, reviews, sick notes', 'sub'], ['high', 'Highly confidential', 38, 'Plans to buy or sell a company']], NAME = Object.fromEntries(LAB.map((l) => [l[0], l[1]]));
+const FILE = [{ n: 'Autumn catalogue costs.xlsx', l: 'int', by: 'Helen Marsh', re: /catalogue|cost|autumn/i, say: 'Printing the autumn catalogue costs $4,180 for 6,000 copies.' }, { n: 'Margins by product 2026.xlsx', l: 'conf-fin', by: 'Helen Marsh', re: /catalogue|cost|margin|price/i, say: 'The average margin in it is 31%.' }, { n: 'Catalogue notes.docx', l: 'int', by: 'Daniel Osei', re: /catalogue|note|autumn/i, say: 'Your notes say to leave out the desk lamps.' }, { n: 'Pay rise talks.docx', l: 'conf-hr', by: 'Priya Nair', re: /pay|salary|staff|rise/i, say: 'It lists the pay rises planned for March.' }, { n: 'Holiday calendar 2027.pdf', l: 'pub', by: 'Priya Nair', re: /holiday|leave|closed/i, say: 'The office is closed from 24 December to 4 January.' }];
+let live, now, own, saved, q, mine, busy, timer = 0, asked;
+const shut = (f) => now.has(f.l) ? `Label: ${NAME[f.l]}` : own && mine.has(f.n) ? `Closed by ${f.by === 'Daniel Osei' ? 'you' : f.by}` : '';
+const total = () => LAB.filter((l) => now.has(l[0])).reduce((t, l) => t + l[2], 0), same = () => own === saved && now.size === live.size && [...now].every((k) => live.has(k));
+function labels() {
+  if (!$('lab').children.length) $('lab').innerHTML = LAB.map(([k, n, c, w, sub]) => `<li class="${sub ? 'is-sub' : ''}" data-l="${k}"><div><label for="l-${k}">${n}</label><small>${c.toLocaleString('en-AU')} files. ${w}</small></div><span class="sw"><span></span><input class="ui-switch" type="checkbox" role="switch" id="l-${k}"></span></li>`).join('');
+  $('lab').querySelectorAll('li').forEach((li) => { const c = now.has(li.dataset.l); li.classList.toggle('is-shut', c); li.querySelector('.sw span').textContent = c ? 'Closed' : 'Open'; li.querySelector('input').checked = !c; });
+  $('own').checked = own; $('own-n').textContent = own ? `${mine.size || 'No'} ${mine.size < 2 ? 'file is' : 'files are'} closed this way` : 'Off. Only labels count'; $('bar').hidden = same(); $('bar-t').textContent = `${total().toLocaleString('en-AU')} files will be closed. The preview shows it already.`;
+}
+function answer() {
+  const l = FILE.filter((f) => f.re.test(q)), ok = l.filter((f) => !shut(f)), no = l.filter(shut), row = (f, s, i) => `<li>${icon(i)}<div><button type="button" class="words" data-f="${FILE.indexOf(f)}">${f.n}</button><small>${s}</small></div></li>`;
+  $('talk').innerHTML = `<p class="said">${esc(q)}</p>${busy ? '<p class="doing"><span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>Looking in your files</p>' : `<div class="reply">${ok.length ? ok.map((f) => `<p>${f.say}</p>`).join('') : `<p>${no.length ? 'I cannot answer this. The files about it are closed to me.' : 'I found no file about this.'}</p>`}</div>${no.length ? `<div class="shut"><p><b>${no.length === 1 ? 'One file was' : `${no.length} files were`} left out</b></p><p class="fine" style="color:inherit">The answer may be incomplete. ${no.length === 1 ? 'You can still open it yourself if you have access.' : 'You can still open them yourself if you have access.'}</p><ul class="files">${no.map((f) => row(f, shut(f), 'lock')).join('')}</ul></div>` : ''}${ok.length ? `<div><p class="fine">Read for this answer</p><ul class="files">${ok.map((f) => row(f, NAME[f.l], 'file')).join('')}</ul></div>` : ''}`}`;
+}
+const draw = () => { labels(); answer(); };
+function show(i) { const f = FILE[i], me = f.by === 'Daniel Osei', by = now.has(f.l); $('f-t').textContent = f.n; $('f-b').innerHTML = `<dl class="ui-dl"><dt>Label</dt><dd>${NAME[f.l]}</dd><dt>Written by</dt><dd>${me ? 'You' : f.by}</dd></dl>${by ? `<p>The label closes it to the AI. ${me ? 'Give it another label if it is wrong.' : 'If the label is wrong, its writer can change it.'}</p>${me ? '' : `<button class="ui-btn" data-ask="${i}">${asked.has(i) ? 'Asked. Ask again' : `Ask ${f.by} to check the label`}</button>`}` : me && own ? `<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-mine="${i}"${mine.has(f.n) ? '' : ' checked'}><span class="ui-choice__text"><span>The AI may read this file</span><span class="ui-small ui-muted">Counts for everybody. People can still open it.</span></span></label>` : `<p>${mine.has(f.n) && own ? `${f.by} closed this file to the AI.` : 'The AI may read this file. Only its writer can close it.'}</p>`}`; ui.open('file'); }
+$('lab').addEventListener('change', (e) => { const k = e.target.closest('li').dataset.l; e.target.checked ? now.delete(k) : now.add(k);
+  if (k === 'conf' && !e.target.checked && !(now.has('conf-fin') && now.has('conf-hr'))) ui.toast('The two labels below it stay open', { action: 'Close them too', onAction() { now.add('conf-fin'); now.add('conf-hr'); draw(); } }); draw(); });
+$('own').onchange = () => { own = $('own').checked; draw(); };
+$('undo').onclick = () => { now = new Set(live); own = saved; draw(); $('lh').focus({ preventScroll: true }); };
+$('save').onclick = () => { live = new Set(now); saved = own; draw(); $('lh').focus({ preventScroll: true }); ui.toast('Saved. It counts everywhere in a few minutes', { kind: 'good' }); };
+$('talk').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) show(+b.dataset.f); });
+$('file').addEventListener('change', (e) => { const f = FILE[e.target.dataset.mine]; if (!f) return; e.target.checked ? mine.delete(f.n) : mine.add(f.n); draw(); ui.toast(e.target.checked ? 'The AI may read it again' : 'Closed to the AI', { replace: true }); });
+$('file').addEventListener('click', (e) => { const b = e.target.closest('[data-ask]'); if (!b) return; asked.add(+b.dataset.ask); ui.close('file'); ui.toast(`${FILE[b.dataset.ask].by} gets your question`, { kind: 'good' }); });
+$('ask').onsubmit = (e) => { e.preventDefault(); const v = $('q').value.trim(); if (!v) return $('q').focus(); q = v; $('q').value = ''; busy = true; answer(); clearTimeout(timer); timer = setTimeout(() => { busy = false; answer(); ui.say($('talk').querySelector('.reply').textContent); }, 700); };
+$('q').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('ask').requestSubmit(); } };
+document.addEventListener('ui:state', () => { const s = ui.state; clearTimeout(timer); busy = false; asked = new Set(); live = new Set(s === 'all-open' ? [] : ['conf-fin', 'conf-hr', 'high']); now = new Set(live); own = saved = s !== 'all-open'; mine = new Set(s === 'closed-by-its-writer' ? ['Catalogue notes.docx'] : []); q = s === 'nothing-left' ? 'Who gets a pay rise?' : 'What does the autumn catalogue cost us?'; if (s === 'not-saved') now.add('int'); draw(); if (s === 'one-file') queueMicrotask(() => show(2)); });
+</script>
+</body>
+</html>

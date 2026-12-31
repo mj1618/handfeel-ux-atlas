@@ -71,4 +71,4 @@ Each row becomes the situation with the select under it, full width.
 
 - [Forward all calls with one switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-forwarding-and-blocking/one-switch-and-a-number.md): One switch sends every call to another number, until a time you choose.
 - [Short dial codes](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-forwarding-and-blocking/short-dial-codes.md): Choose what you want and get the code to dial, such as **61*number#.
-- [Call centre tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md): Take one call after another: say when you are ready, get help, pass a call on, and send calls somewhere when closed.
+- [Call centre tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md): Take one call after another: lead callers to the right team, say when you are ready, get help, pass a call or a message on.

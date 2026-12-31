@@ -3,7 +3,7 @@
 
 Every step says how much, and pressing "20 minutes" in the sentence starts a timer.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Recipes with several things on the go: roasts, baking, meals with side dishes. Also lab and cleaning instructions.
@@ -75,3 +75,4 @@ The time buttons are 44 px high. Timers stand under each other at the bottom, ea
 
 - [Cook mode, one step at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages/cook-mode.md): One step fills the screen in large type, with two huge buttons: Back and Next.
 - [Ingredients beside the steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages/ingredients-beside-steps.md): Two columns: the list stays in view and marks what the step you are at needs.
+- Alternative to [Cooking time by weight](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages/cooking-time-by-weight.md): Give the meat, weight, how done and when you eat; read when it goes into the oven.

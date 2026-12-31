@@ -263,7 +263,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Cron job monitor `cron-job-monitor` | screen | 21 | built | `alert-watch` | 1 of 1 | Did each nightly job run, and in time |
 | Cycle diagram `cycle-diagram` | component | 21 | built | `cycle-and-pyramid-diagrams` | 4 of 4 | Steps that go round |
 | Feature adoption report `feature-adoption-report` | component | 21 | built | `product-usage-reports` | 4 of 4 | How many people use each feature, and how often |
-| Market map `market-map` | component | 21 | mapped |  | 0 of 3 | Boxes sized by company value, coloured by change |
+| Market map `market-map` | component | 21 | built | `stock-tickers` | 1 of 3 | Boxes sized by company value, coloured by change |
 | Performance against a benchmark `performance-against-a-benchmark` | component | 21 | built | `bank-overview-pages` | 1 of 4 | Your result against an index, by period |
 | Trend recorder `trend-recorder` | component | 21 | reviewed | `trend-charts-on-panel` | 0 of 2 | Many live values on one time axis, with lines you add |
 | Animated infographic `animated-infographic` | component | 20 | built | `article-pages` | 1 of 1 | Facts shown as drawings that build up |
@@ -307,7 +307,7 @@ Generated from `map/charts.json` and the files. Mapped: we know it exists. Built
 | Consent statistics `consent-statistics` | screen | 19 | built | `privacy-choices` | 1 of 3 | Shows how many visitors said yes or no to cookies, by purpose, region and site over time |
 | Density plot `density-plot` | component | 19 | built | `pattern-charts` | 1 of 3 | Smooth curve of how values are spread |
 | Home energy balance `home-energy-balance` | screen | 19 | built | `home-energy` | 3 of 3 | Over a day, month or year: power made, used at once, stored, bought and sold, and what was saved |
-| Host map `host-map` | component | 19 | mapped |  | 0 of 2 | Many machines as coloured cells |
+| Host map `host-map` | component | 19 | built | `servers-and-services` | 1 of 2 | Many machines as coloured cells |
 | Learning curve `learning-curve` | component | 19 | reviewed | `trend-charts` | 1 of 3 | A model's error by training step |
 | Live visitor map `live-visitor-map` | component | 19 | built | `live-charts` | 1 of 6 | Where people are right now on a map or globe |
 | Monte Carlo forecast chart `monte-carlo-forecast-chart` | component | 19 | built | `retirement-planning` | 3 of 3 | Many possible futures, and in how many the money lasts |

@@ -3,7 +3,7 @@
 
 One row per document: a mark for each person, who it waits for, and Remind.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Everybody who sends more than a few documents a month
@@ -83,5 +83,5 @@ Each row is a card: document and button on top, then where it is and the end dat
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - [Signers and signing order](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/signing-order.md): List who approves, signs or gets a copy, in steps. Fields come afterwards.
 - Alternative to [Proof of signing (signing certificate)](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/proof-of-signing.md): One page says who signed, when and how they proved it, and checks that a file was not changed.
+- Alternative to [Closing checklist for a deal](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/everything-needed-to-close.md): Papers, signatures and conditions in one list by who owes them. Signed pages go out together at the end.
 - Alternative to [Discharge summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/discharge-summary.md) in Medical notes and discharge letters: A letter filled from the stay. It lists what is missing, and goes out only when nothing is.
-- Alternative to [Correct a document out for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/withdraw-after-sending/correct-sent-document.md) in Withdraw something already sent: Hold the document, fix a name, email or field in it, and see who has to act again.

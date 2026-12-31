@@ -3,7 +3,7 @@
 
 Say how much is due when, such as 30% now and the rest in 30 days, and see dates and sums.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trades, agencies and wholesalers who take a deposit, bill in stages or reward early payment.

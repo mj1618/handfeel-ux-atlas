@@ -3,7 +3,7 @@
   "name": "Sending and redirecting parcels",
   "section": "storefront",
   "job": "Send a parcel, or change where and when one on its way arrives.",
-  "summary": "Book a parcel, use a code instead of a label, book a pickup, find a courier now, redirect or pause.",
+  "summary": "Check what may go abroad, book a parcel, use a code for a label, book a pickup, find a courier, redirect or pause.",
   "usefulness": 33,
   "aka": [
     "send a parcel",
@@ -26,7 +26,15 @@
     "authority to leave",
     "vacation hold",
     "hold mail",
-    "holiday stop"
+    "holiday stop",
+    "shipping restrictions by country",
+    "prohibited goods",
+    "prohibited items",
+    "restricted goods",
+    "international shipping rules",
+    "country guide",
+    "customs papers",
+    "can I send this abroad"
   ],
   "tags": [
     "parcel",
@@ -34,7 +42,9 @@
     "delivery",
     "courier",
     "label",
-    "locker"
+    "locker",
+    "customs",
+    "country"
   ],
   "decide": [
     {
@@ -71,6 +81,11 @@
       "if": "People are away for days and several parcels are coming",
       "use": "holiday-parcel-hold",
       "because": "One pair of dates handles every parcel, also those not sent yet."
+    },
+    {
+      "if": "People send abroad and ask whether it may go at all",
+      "use": "what-may-go-to-this-country",
+      "because": "Country and contents give yes, no or only if, before anybody packs or pays."
     }
   ],
   "compare": {
@@ -130,6 +145,13 @@
         "No",
         "After you are back",
         "Things that go off"
+      ],
+      "what-may-go-to-this-country": [
+        "Sender, before packing",
+        "Country and contents",
+        "No",
+        "At once",
+        "Rules out of date"
       ]
     }
   },
@@ -140,7 +162,8 @@
     "A question about batteries, liquids and other goods the carrier refuses",
     "Saved receivers in the address step",
     "A small map beside lockers and shops",
-    "Morning and afternoon instead of two-hour windows"
+    "Morning and afternoon instead of two-hour windows",
+    "The country rules as one long page per country, for search engines"
   ],
   "pitfalls": [
     "Sizes in centimetres only. People do not measure: show what fits, and offer to work it out from three numbers.",
@@ -150,7 +173,8 @@
     "“Request sent” after a change. Say the new day and place, or say that it is not certain yet.",
     "No last moment given. People need to know until when they can still change it.",
     "A name and full address on a page that opens with the tracking number alone. Ask for the postcode first.",
-    "Raising an offer by itself, or hiding that waiting costs nothing."
+    "Raising an offer by itself, or hiding that waiting costs nothing.",
+    "A long list of banned goods in the words of the customs office. People look for “perfume”, not for “flammable liquids, class 3”."
   ],
   "usedIn": [
     "customer-account-pages",
@@ -162,7 +186,8 @@
     "status-trackers",
     "address-fields",
     "order-handling",
-    "uploads"
+    "uploads",
+    "checkers-calculators"
   ],
   "sources": [
     {
@@ -234,6 +259,14 @@
       "url": "https://www.lalamove.com/en-my/blog/get-your-goods-faster-with-priority-order",
       "publisher": "Lalamove",
       "howUsed": "A dearer kind of order that is matched with a driver sooner, chosen after the addresses and the vehicle. Informed the price against waiting time.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Country Conditions for Mailing: Canada",
+      "url": "https://pe.usps.com/text/imm/ce_003.htm",
+      "publisher": "United States Postal Service",
+      "howUsed": "One page for each country in a fixed order: prohibitions, restrictions, size limits, weight limits, customs forms. The parts of this option, in the order people ask.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -933,6 +966,112 @@
         "nothing-coming"
       ],
       "height": 760,
+      "width": "container",
+      "apps": [
+        "commerce",
+        "logistics"
+      ]
+    },
+    {
+      "id": "what-may-go-to-this-country",
+      "name": "What may be sent to this country",
+      "usefulness": 36,
+      "idea": "Pick country and contents and read yes, no or only if, with size limits and papers.",
+      "bestFor": "Post offices, carriers, marketplaces and shops whose customers send parcels abroad.",
+      "avoidWhen": "You send only inside one country. One line about batteries and liquids in the booking form is enough.",
+      "tradeoffs": {
+        "gains": [
+          "The answer comes before packing and paying",
+          "“Only if” says what to do, not just that there is a rule",
+          "Fewer parcels come back from the border"
+        ],
+        "costs": [
+          "Rules for each country and kind of goods have to be kept up to date",
+          "Somebody will ask for goods that are not in the list"
+        ]
+      },
+      "seenIn": [
+        "USPS"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Two fields side by side: Country, and “What is in the parcel?”",
+          "The answer as a large word with a sign: “Yes”, “Yes, but only if” or “No”",
+          "Under “only if”: the conditions, one line each. Under “No”: the reason and what to do instead",
+          "Size and weight: weight, longest side, length and around, days",
+          "Papers it needs: customs form, extra papers, when duty is due",
+          "“Book a parcel to Japan”",
+          "All other goods for this country: sign, name, a few words"
+        ],
+        "flow": [
+          "Choose the country: limits, papers and the full list for it appear",
+          "Choose what is inside: the answer appears on top",
+          "Press another thing in the list: it becomes the choice and the answer changes",
+          "Press Book: the booking form opens with country and contents filled in"
+        ],
+        "behaviour": [
+          "Either field can be filled first. With the country alone there is no verdict, only the list",
+          "A rule for one country goes before the rule for all",
+          "The list: No first, then Only if, then Yes",
+          "“No” hides limits, papers and the booking button: nobody should pack it",
+          "Search finds everyday words. Goods are named as people call them",
+          "Conditions are written so that each can be ticked in the head: closed pack, one month, battery inside"
+        ],
+        "states": [
+          "Default: tea to Japan, only if",
+          "Start: nothing chosen, one line",
+          "Country only: limits, papers, the list",
+          "Yes",
+          "No: reason and way out",
+          "Extra paper: a food notice that has to be sent before"
+        ],
+        "keyboard": [
+          "Type, arrow keys and Enter in both fields",
+          "Tab through the list, Enter: choose this"
+        ],
+        "phone": "Fields, answer, limits, papers and list below each other. The words of a rule stand under its name.",
+        "a11y": [
+          "The answer is read out when it changes",
+          "Yes, no and only if are words as well as signs and colours",
+          "The chosen row in the list has aria-current"
+        ],
+        "copy": [
+          "“Yes, but only if”, then conditions that start with It or You",
+          "“Instead: send sweets, tea or dry biscuits.”",
+          "“Your parcel”, never “the item” or “the consignment”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page; the camera can read what is on the pack and choose the kind of goods"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“May I send perfume to Japan?” gets no, and why"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "At the counter: the same two questions before the label is printed"
+        }
+      ],
+      "alternatives": [
+        "parcel-booking-form",
+        "checkers-calculators"
+      ],
+      "states": [
+        "default",
+        "start",
+        "country-only",
+        "yes",
+        "no",
+        "extra-paper"
+      ],
+      "height": 800,
       "width": "container",
       "apps": [
         "commerce",

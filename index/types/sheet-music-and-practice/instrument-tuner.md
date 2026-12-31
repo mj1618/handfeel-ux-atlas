@@ -3,7 +3,7 @@
 
 Pluck a string. A needle or lights show too low, right or too high, then it goes to the next.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps for learning, practising or recording with guitar, bass, ukulele or violin
@@ -86,3 +86,4 @@ The same order in one column. Strings are 44 px or more. The dial fills the widt
 
 - [Guitar chord diagrams](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/chord-diagrams.md): Choose a chord by name and see where the fingers go, with other ways to hold it and its sound.
 - [Metronome with tap tempo and accents](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/metronome.md): A swinging arm and a click. Set the speed by number, by weight or by tapping.
+- Alternative to [Name the note you hear (ear training)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sheet-music-and-practice/name-the-note-you-hear.md): Listen to a note or two, press what it was, and hear the difference when you were wrong.

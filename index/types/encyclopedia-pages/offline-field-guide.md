@@ -3,7 +3,7 @@
 
 Birds, first aid and local rules saved on the device; the top line says what works without signal.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hiking, boats, farms, field work, disaster help, fishing and hunting rules by place
@@ -83,3 +83,5 @@ Made for it: the list first, the entry over the full width with a way back.
 - [Web apps without the browser around them](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps.md): Show the same web app in its own window, inside another site or on a wall screen, without losing the way back.
 - [Field guide page](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages/field-guide-species-page.md): A drawing with numbered marks, then a side-by-side comparison with look-alikes.
 - [Medicines and interaction warnings](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md): Read how to take a medicine, find where to get it, add it to a list, keep to its plan, and find out if it clashes.
+- Alternative to [Record a sighting](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages/record-a-sighting.md): Add a photo, your guess, place and time. Others agree or correct it until the name is sure.
+- Alternative to [First aid, one big step at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help/first-aid-step-by-step.md) in Crisis help and safety plans: Say what has happened, then follow one picture and one sentence at a time, with a beat for CPR.

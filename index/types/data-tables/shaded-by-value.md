@@ -3,7 +3,7 @@
 
 Colour marks high, low and odd values: shades along a scale, a limit, an icon or a whole row.
 
-One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Margins, stock, returns, response times, grades, budgets: figures people scan for what is out of line
@@ -88,3 +88,4 @@ The legend wraps over two or three lines. Names stay at the left, figures scroll
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
 - [Best match, with the reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/sorting/best-first-with-reason.md) in Sorting a list: The product puts the best first and each row says why. A plain order is one menu away.
 - Alternative to [Table with statistics over each column](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/column-statistics.md): Each heading has a small chart, the share of empty cells and a typical value. Press it for more.
+- Alternative to [Values far from the rest](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning/values-far-from-the-rest.md) in Data cleaning and extraction: Odd amounts, furthest off first, each beside its usual range. Keep, correct or leave out.

@@ -3,7 +3,7 @@
 
 One page says who signed, when and how they proved it, and checks that a file was not changed.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts that may be questioned years later, audits, and anybody who receives a signed file
@@ -79,4 +79,5 @@ One column: verdict, people with their facts two by two, steps, then downloads a
 
 - [Signature status tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/signature-status-tracker.md): One row per document: a mark for each person, who it waits for, and Remind.
 - [Searchable audit log](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/log-for-everyone.md) in Change history and audit logs: One list of everything everybody did, narrowed by name, kind of change and date.
+- Alternative to [Online notary session](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests/notary-on-video.md): Meet a notary on video, show your ID, sign while she watches, and see the seal go on.
 - Alternative to [Proof of insurance as a PDF](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-insurance-policy/proof-as-pdf.md) in Your insurance policy: change it, prove it: Write who asks for it, see the letter beside it, then download it, send it or copy a link.

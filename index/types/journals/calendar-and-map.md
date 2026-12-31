@@ -75,3 +75,4 @@ Calendar or map on top, the entry below; a press scrolls to it. Days without a p
 - [Journal page and timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/journals/journal-page.md): An empty page with today’s date; all earlier days stand beside it, newest first.
 - [Photo map](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries/photo-map.md) in Personal photo libraries: Each photo stands where it was taken; press a stack to zoom in on it.
 - [Mood tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/mood-tracker.md) in Food, mood and health diaries: Press one face a day; a calendar fills up and shows what goes with your good days.
+- Alternative to [Record a sighting](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages/record-a-sighting.md) in Encyclopedia and artwork pages: Add a photo, your guess, place and time. Others agree or correct it until the name is sure.

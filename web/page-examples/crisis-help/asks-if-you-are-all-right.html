@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crash detected: asks if you are all right</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 32px 32px 48px; }
+h1 { font-size: 24px; line-height: 32px; margin: 0; }
+.two { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 72px; align-items: start; }
+.sw { display: none; margin-bottom: 16px; }
+.phone { --edge: color-mix(in srgb, var(--on-strong) 45%, transparent); border-radius: 40px; background: var(--strong); color: var(--on-strong); height: 700px; overflow: hidden; display: grid; }
+.scr { display: flex; flex-direction: column; min-height: 0; padding: 28px 24px 24px; text-align: center; }
+.scr p { margin: 0; } .scr h2 { margin: 4px 0 0; font-size: 32px; line-height: 38px; letter-spacing: -.02em; text-wrap: balance; outline: 0; } .scr .sp { flex: 1; min-height: 12px; }
+.scr .top { font-size: 16px; line-height: 24px; } .prac { align-self: center; margin-bottom: 8px; padding: 4px 12px; border: 1px solid var(--edge); border-radius: 14px; font-size: 14px; line-height: 20px; }
+.ring { position: relative; width: 224px; height: 224px; margin: 0 auto; display: grid; place-items: center; } .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); } .ring circle { fill: none; stroke-width: 10; stroke: color-mix(in srgb, var(--on-strong) 18%, transparent); } .ring .run { stroke: var(--on-strong); stroke-linecap: round; stroke-dasharray: 100; transition: stroke-dashoffset 1s linear; }
+.ring b { display: block; font-size: 84px; line-height: 80px; letter-spacing: -.04em; font-weight: 600; font-variant-numeric: tabular-nums; } .ring span { display: block; font-size: 16px; line-height: 22px; }
+.phone.is-last { background: var(--bad); color: var(--surface); --on-strong: var(--surface); --strong: var(--bad); }
+.pb { width: 100%; min-height: 60px; padding: 10px 20px; border: 1px solid var(--edge); border-radius: 30px; background: transparent; color: inherit; font: inherit; font-size: 18px; line-height: 24px; font-weight: 600; cursor: pointer; } .pb + .pb { margin-top: 12px; } .pb:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.pb--ok { min-height: 84px; border-radius: 42px; border-color: var(--on-strong); background: var(--on-strong); color: var(--strong); font-size: 24px; line-height: 30px; }
+.pb--red { border-color: var(--bad); background: var(--bad); color: var(--surface); } .is-last .pb--red { background: transparent; border-color: var(--edge); color: inherit; }
+.voice { padding: 16px; border-radius: 16px; background: color-mix(in srgb, var(--on-strong) 12%, transparent); text-align: left; font-size: 16px; line-height: 24px; } .voice small { display: block; margin-bottom: 4px; font-size: 14px; line-height: 20px; }
+.told { margin: 16px 0 0; padding: 0; list-style: none; text-align: left; font-size: 16px; line-height: 24px; } .told li { display: flex; gap: 10px; padding: 8px 0; } .told .ui-icon { flex: none; margin-top: 2px; }
+.why { display: grid; gap: 8px; margin-top: 12px; } .why .pb { min-height: 52px; margin: 0; font-weight: 500; font-size: 16px; } .why .pb[aria-pressed="true"] { background: var(--on-strong); color: var(--strong); }
+.set { display: grid; gap: 24px; padding-top: 8px; } .set .ui-segment { justify-self: start; } .set fieldset { margin: 0; padding: 0; border: 0; } .demo-line { margin: 24px 0 0; font-size: 13px; color: var(--text-muted); }
+@keyframes shake { 0%, 100% { translate: 0; } 25% { translate: -3px; } 75% { translate: 3px; } } .is-loud { animation: shake .12s linear 5; }
+@media (prefers-reduced-motion: reduce) { .is-loud { animation: none; } .ring .run { transition: none; } }
+@media (max-width: 860px) { .wrap { padding: 12px 12px 32px; } .two { grid-template-columns: minmax(0, 1fr); gap: 0; } .sw { display: flex; } .sw button { flex: 1; } .on-alarm .set, .on-set .phone { display: none; } .phone { height: min(700px, calc(100vh - 88px)); min-height: 600px; border-radius: 28px; } .set { padding: 8px 4px; } }
+@media (max-width: 380px) { .ring { width: 188px; height: 188px; } .ring b { font-size: 72px; line-height: 76px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="ui-segment sw" role="group" aria-label="Show" id="sw"><button type="button" aria-pressed="true" data-value="alarm">The alarm</button><button type="button" aria-pressed="false" data-value="set">Settings</button></span>
+  <div class="two on-alarm" id="two">
+    <section class="phone" id="phone" aria-label="Your phone">
+      <div class="scr" data-s="ask" role="alertdialog" aria-labelledby="ask-t" aria-describedby="ask-d"><span class="prac" hidden>Practice, nobody is called</span><p class="top" id="what"></p><h2 id="ask-t" tabindex="-1">Are you all right?</h2><span class="sp"></span>
+        <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle class="run" id="run" cx="60" cy="60" r="54" pathLength="100"/></svg><div id="ask-d"><b id="sec"></b><span>seconds until<br>we call 000</span></div></div><span class="sp"></span>
+        <button class="pb pb--ok" type="button" id="ok">I am all right</button><button class="pb pb--red" type="button" id="now">Call 000 now</button></div>
+      <div class="scr" data-s="call" hidden><span class="prac" hidden>Practice, nobody is called</span><p class="top" id="link" role="status"></p><h2 id="call-t" tabindex="-1">Calling 000</h2><span class="sp"></span><div class="voice" id="voice"></div><ul class="told" id="told"></ul><span class="sp"></span>
+        <button class="pb pb--ok" type="button" id="talk">I can talk</button><button class="pb" type="button" id="hang">End the call</button></div>
+      <div class="scr" data-s="none" hidden><p class="top">No signal</p><h2 id="none-t" tabindex="-1">We keep trying 000</h2><span class="sp"></span><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle class="run" id="run2" cx="60" cy="60" r="54" pathLength="100"/></svg><div><b id="sec2"></b><span>seconds until<br>the next try</span></div></div><span class="sp"></span><p class="top" style="margin-bottom:16px">The alarm stays loud, so that people near you hear it.</p>
+        <button class="pb pb--ok" type="button" id="ok2">I am all right</button></div>
+      <div class="scr" data-s="fine" hidden><span class="prac" hidden>Practice</span><span class="sp"></span><h2 id="fine-t" tabindex="-1"></h2><p class="top" id="fine-p" style="margin-top:8px"></p><span class="sp"></span><p class="top"><b>What was it?</b></p><div class="why" id="why" role="group" aria-label="What was it?"><button class="pb" type="button" aria-pressed="false">My phone fell</button><button class="pb" type="button" aria-pressed="false">I braked hard</button><button class="pb" type="button" aria-pressed="false">A crash, but I am fine</button></div><span class="sp"></span>
+        <button class="pb pb--red" type="button" id="after">I need help after all. Call 000</button></div>
+    </section>
+    <form class="set" id="set"><h1>Crash and fall alarm</h1>
+      <div class="ui-choices"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="crash" checked><span>Notice a car crash</span></label><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="fall" checked><span>Notice a hard fall</span></label></div>
+      <div class="ui-field"><span class="ui-label" id="wl">Wait for my answer</span><span class="ui-segment" role="group" aria-labelledby="wl" id="wait"><button type="button" aria-pressed="false" data-value="15">15 seconds</button><button type="button" aria-pressed="true" data-value="30">30</button><button type="button" aria-pressed="false" data-value="60">60</button></span></div>
+      <fieldset class="ui-choices"><legend>After calling 000, send my place to</legend><label class="ui-choice"><input class="ui-check" type="checkbox" value="Tomasz" checked><span class="ui-choice__text"><span>Tomasz Wierzbicki, husband</span><span class="ui-small ui-muted">0491 570 006</span></span></label><label class="ui-choice"><input class="ui-check" type="checkbox" value="Malik"><span class="ui-choice__text"><span>Malik Osei, friend</span><span class="ui-small ui-muted">0491 570 157</span></span></label></fieldset>
+      <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="loud" checked><span class="ui-choice__text"><span>Loud alarm</span><span class="ui-small ui-muted">Also when the phone is silent</span></span></label>
+      <div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="try">Try it</button><p class="ui-help" id="try-h" style="margin:8px 0 0">With the sound. Nobody is called.</p></div>
+    </form>
+  </div>
+  <p class="demo-line">This demo calls nobody.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), all = (s) => [...document.querySelectorAll(s)];
+let left, total, wait, prac, kind, view, clock, ring, ctx, gap;
+/* Two notes, louder as the time runs out. Browsers allow sound only after a press, so it starts with Try it. */
+function beep() { if (!ctx || !$('loud').checked) return; const t = ctx.currentTime, v = view === 'ask' ? .06 + .24 * (1 - left / total) : .25; [880, 660].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(v * .5, t + i * .22); g.gain.exponentialRampToValueAtTime(.001, t + i * .22 + .2); o.connect(g).connect(ctx.destination); o.start(t + i * .22); o.stop(t + i * .22 + .21); }); }
+const sound = () => { try { ctx ??= new AudioContext(); ctx.resume(); } catch { ctx = null; } };
+function show(v, focus) { view = v; all('[data-s]').forEach((s) => { s.hidden = s.dataset.s !== v; }); all('.prac').forEach((p) => { p.hidden = !prac; }); $('phone').classList.toggle('is-last', v === 'ask' && left <= 10); if (focus) { $(`${v}-t`).focus({ preventScroll: true }); ui.settle(document.querySelector(`[data-s="${v}"]`), 700); } }
+function face() { $('sec').textContent = left; $('run').style.strokeDashoffset = 100 - left / total * 100; $('phone').classList.toggle('is-last', view === 'ask' && left <= 10); }
+function start(n, of, k, focus) { clearInterval(clock); clearTimeout(ring); kind = k; left = n; total = of; $('what').textContent = k === 'fall' ? 'Your watch felt a hard fall' : 'Your phone felt a crash'; show('ask', focus); face(); $('phone').classList.remove('is-loud'); void $('phone').offsetWidth; $('phone').classList.add('is-loud'); beep();
+  clock = setInterval(() => { if (window.hf?.paused) return; left--; if (left <= 0) return call(); face(); beep(); if ([20, 10, 5].includes(left)) ui.say(`Calling 000 in ${left} seconds. Are you all right?`); }, 1000); }
+function call(quick) { clearInterval(clock); clearTimeout(ring); show('call', !quick || quick === 'press'); $('talk').hidden = quick === 'press'; $('talk').textContent = 'I can talk'; $('call-t').textContent = 'Calling 000'; $('link').textContent = quick === 'press' ? '' : 'You did not answer';
+  const said = `“This is the phone of Hanna Wierzbicka. It felt a ${kind === 'fall' ? 'hard fall' : 'crash'} and she does not answer. She is at 214 Harbour Road, Wardle.”`; $('voice').hidden = quick === 'press'; $('voice').innerHTML = `<small>Your phone says, again and again</small>${said}`;
+  const who = all('#set .ui-check:checked').map((c) => c.value); $('told').innerHTML = `<li>${ui.icon('map-pin')}<span>Your place goes to 000 with the call</span></li>${who.length ? `<li>${ui.icon('send')}<span>${prac ? `${who.join(' and ')} would get your place` : `${who.join(' and ')} got your place`}</span></li>` : ''}<li>${ui.icon('heart')}<span>Your medical card is open for helpers</span></li>`;
+  ring = setTimeout(() => { $('call-t').textContent = '000 is on the line'; }, quick === true ? 0 : 3000); }
+function none() { clearInterval(clock); show('none'); let n = 10; const f = () => { $('sec2').textContent = n; $('run2').style.strokeDashoffset = 100 - n * 10; }; f(); clock = setInterval(() => { if (window.hf?.paused) return; n = n > 1 ? n - 1 : 10; f(); beep(); }, 1000); }
+function fine(ended) { clearInterval(clock); clearTimeout(ring); $('fine-t').textContent = ended ? 'Call ended' : 'Good to hear'; $('fine-p').textContent = prac ? 'In a real alarm, one press here is all it takes.' : ended ? 'If 000 rings back, please answer.' : 'The alarm is off. Nobody was called.'; $('after').hidden = false; all('#why button').forEach((b) => b.setAttribute('aria-pressed', 'false')); show('fine', true); }
+$('ok').onclick = $('ok2').onclick = () => fine(); $('now').onclick = $('after').onclick = () => call('press'); $('hang').onclick = () => fine(true);
+$('talk').onclick = () => { $('voice').innerHTML = '<small>The voice is off</small>Speak now. 000 can hear you.'; $('talk').hidden = true; $('call-t').focus(); ui.say('Speak now. 000 can hear you.'); };
+$('why').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; all('#why button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); ui.say('Saved, thank you'); };
+const side = (v) => { $('two').className = `two on-${v}`; [...$('sw').children].forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v))); };
+$('sw').addEventListener('ui:change', (e) => side(e.detail.value)); $('wait').addEventListener('ui:change', (e) => { wait = +e.detail.value; });
+$('set').onsubmit = (e) => e.preventDefault();
+$('set').addEventListener('change', () => { const on = $('crash').checked || $('fall').checked; $('try').setAttribute('aria-disabled', String(!on)); $('try-h').textContent = on ? 'With the sound. Nobody is called.' : 'The alarm is off. Turn on crash or fall first.'; });
+$('try').onclick = () => { if ($('try').getAttribute('aria-disabled') === 'true') return; prac = true; sound(); side('alarm'); start(wait, wait, $('crash').checked ? 'crash' : 'fall', true); };
+document.addEventListener('ui:state', () => { const s = ui.state; prac = false; wait = 30; side(s === 'settings' ? 'set' : 'alarm');
+  if (s === 'answered') { kind = 'crash'; left = 21; fine(); } else if (s === 'calling') { kind = 'crash'; left = 0; call(true); } else if (s === 'no-signal') none(); else start(s === 'last-seconds' ? 9 : 30, 30, s === 'fall' ? 'fall' : 'crash'); });
+</script>
+</body>
+</html>

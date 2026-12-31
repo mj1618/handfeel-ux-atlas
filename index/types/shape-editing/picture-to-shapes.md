@@ -3,7 +3,7 @@
 
 Turn a photo or scan into shapes: set colours and detail, and compare it with the picture.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A logo that exists only as a small picture, a scanned drawing, a sticker to cut or print large.

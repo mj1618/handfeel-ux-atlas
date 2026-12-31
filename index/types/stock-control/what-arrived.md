@@ -3,7 +3,7 @@
 
 The order is the checklist: press All here, and type only what is missing or damaged.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. 
 
 - Best for: Deliveries from suppliers with an order, from 3 to about 60 lines.

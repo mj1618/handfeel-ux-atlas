@@ -3,7 +3,7 @@
 
 One to three stars, your time, and Next level. Each star says what it takes.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Games in levels of a few minutes, and lessons or exercises with a clear end

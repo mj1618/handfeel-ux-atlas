@@ -3,7 +3,7 @@
 
 Pick a day and a two-hour window; the courier comes to the door with the label.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Heavy or many parcels, sellers at home, offices without a post room

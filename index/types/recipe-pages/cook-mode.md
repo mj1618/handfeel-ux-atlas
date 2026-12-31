@@ -3,7 +3,7 @@
 
 One step fills the screen in large type, with two huge buttons: Back and Next.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cooking from a phone or tablet that stands a metre away, with hands that are wet or floury.
@@ -86,4 +86,4 @@ The same, with 28 px type. A swipe to the left or right turns the step as well. 
 - [Steps with amounts and timers in the text](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages/timers-in-the-steps.md): Every step says how much, and pressing "20 minutes" in the sentence starts a timer.
 - [Ingredients beside the steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages/ingredients-beside-steps.md): Two columns: the list stays in view and marks what the step you are at needs.
 - Alternative to [Recipe page with a recipe card](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages/recipe-card-page.md): A long page to read, with a button that jumps to the card you cook from.
-- Alternative to [Protocol runner, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/lab-notebooks-and-samples/protocol-runner.md) in Lab notebooks, methods and samples: One step fills the screen with its amount, a tick for each tube and a timer that keeps running.
+- Alternative to [Heating instructions finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/recipe-pages/how-long-and-how-hot.md): Find a ready meal by name or barcode, choose oven or microwave, read one time and one heat.

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy without tax</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1, h2, p, ul, dl, dd { margin: 0; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+.page { max-width: 1000px; margin: 0 auto; padding: 32px 32px 72px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px 64px; align-items: start; } .page > * { min-width: 0; } .page > header, .page > .fine { grid-column: 1 / -1; }
+h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; font-weight: var(--fw-strong); text-wrap: balance; } .lead { margin-top: 4px; color: var(--text-muted); max-width: 62ch; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.proof { display: grid; gap: 20px; justify-items: stretch; } .proof .ui-segment { justify-self: start; max-width: 100%; }
+.num { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.ok, .sum { background: var(--surface); } .ok { display: grid; gap: 16px; padding: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .ok h2 { font-size: 20px; line-height: 28px; overflow-wrap: anywhere; } .ok .ui-row { flex-wrap: wrap; }
+.sum { display: grid; gap: 16px; padding: 24px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .items { padding: 0; list-style: none; display: grid; gap: 8px; } .items li { display: flex; justify-content: space-between; gap: 16px; } .items span:last-child { font-variant-numeric: tabular-nums; }
+.sum s { color: var(--text-muted); margin-right: 8px; } .why { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; font-size: var(--fs-13); line-height: 20px; } .why svg { margin-top: 2px; color: var(--text-muted); } .why.is-good svg { color: var(--good); } .why.is-warn svg { color: var(--warn); }
+.states { display: flex; flex-wrap: wrap; gap: 4px 20px; border: 0; padding: 0; margin: 0; } .states legend { padding: 0; margin-bottom: 4px; }
+.file { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 12px; border: 1px solid var(--line); border-radius: var(--r-md); } .file .ui-two { flex: 1; min-width: 0; }
+@media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); max-width: 600px; } }
+@media (max-width: 640px) { .page { padding: 24px 16px 56px; } .ok, .sum { padding: 16px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#top">Marlow Kitchenware</a></header>
+<main class="page">
+  <header><h1 id="h" tabindex="-1"></h1><p class="lead" id="lead"></p></header>
+  <section class="proof" id="proof" aria-label="Proof"></section>
+  <aside class="sum" aria-label="Your basket"><h2>Your basket</h2><ul class="items"><li><span>Storage jar, 1 litre, 24</span><span>$408.00</span></li><li><span>Serving bowl, large, 6</span><span>$192.00</span></li></ul>
+    <div class="ui-field"><label class="ui-label" for="to">Deliver to</label><span class="ui-select"><select id="to"><option value="Texas">Austin, Texas</option><option value="Colorado">Denver, Colorado</option><option value="Ohio">Columbus, Ohio</option></select></span></div>
+    <div role="status" class="ui-stack ui-stack--sm"><dl class="ui-totals" id="tot"></dl><p class="why" id="why"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" id="pay">Go to payment</button></aside>
+  <p class="fine ui-small ui-muted">Example data, not tax advice: the numbers, the 8% and the rules are invented.</p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, GOODS = 600, TAX = 48, STATES = ['Colorado', 'Ohio', 'Texas'];
+const say = (iso) => { const d = ui.date.fromIso(iso); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()]} ${d.getFullYear()}`; }, today = () => ui.date.iso(ui.date.today()), and = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
+/* The register, as far as this example goes */
+const REG = { '842210936': { org: 'Riverbend Community Kitchen', kind: 'Registered charity', in: ['Colorado', 'Texas'], to: '2027-06-30' }, '841180457': { org: 'Eastgate After-School Club', kind: 'Registered charity', in: ['Texas'], to: '2026-11-30' } };
+let way = 'number', proof = null, typed = '', file = null, err = '', old = null, where = new Set(['Texas']), until = '';
+const live = () => proof?.ok && proof.to >= today(), pretty = (n) => `${n.slice(0, 2)}-${n.slice(2)}`;
+function left(focus) {
+  const p = proof, on = live();
+  $('h').textContent = on ? `You buy without tax until ${say(p.to)}` : p ? 'We are checking your certificate' : 'Buy without tax';
+  $('lead').textContent = on ? 'It is taken off by itself at every order. We write to you 30 days before it ends.' : p ? 'The answer comes by Wednesday 30 December. You can order now: the tax is paid back once we have checked.' : 'For charities, schools and shops that sell the goods on. Your tax number is the quickest way.';
+  if (p) { $('proof').innerHTML = `<div class="ok"><div><h2>${esc(p.org)}</h2><p class="ui-muted">${esc(p.kind)}</p></div><dl class="ui-dl ui-dl--rows"><div><dt>${p.no ? 'Tax number' : 'Certificate'}</dt><dd>${p.no ? pretty(p.no) : esc(p.file)}</dd></div><div><dt>Counts in</dt><dd>${and(p.in)}</dd></div><div><dt>Ends</dt><dd>${say(p.to)}</dd></div></dl><div class="ui-row"><button class="ui-btn" data-do="again">${p.ok ? 'Add another state' : 'Send another file'}</button><button class="ui-btn ui-btn--danger-quiet" data-do="remove">Remove</button></div></div>`; }
+  else { $('proof').innerHTML = `${old ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">This number ended on ${say(old.to)}</p><p>${esc(old.org)} pays tax until there is a new one. Renewed it? Send the new certificate.</p></div></div>` : ''}
+    <span class="ui-segment" role="group" aria-label="How to show it" id="way"><button type="button" data-value="number" aria-pressed="${way === 'number'}">Tax number</button><button type="button" data-value="paper" aria-pressed="${way === 'paper'}">Certificate</button></span>
+    ${way === 'number' ? `<form id="f-num" class="ui-field" novalidate><label class="ui-label" for="no">Tax number of your organisation</label><div class="num"><input class="ui-input" id="no" inputmode="numeric" autocomplete="off" value="${esc(typed)}" aria-describedby="no-h no-e"${err ? ' aria-invalid="true"' : ''}><button class="ui-btn ui-btn--primary ui-btn--lg" id="check">Check number</button></div><p class="ui-help" id="no-h">9 digits, at the top of your letter. Try 84-2210936.</p><p class="ui-error" id="no-e"${err ? '' : ' hidden'}><i data-ui-icon="alert sm"></i><span>${err}</span></p></form>`
+    : `<form id="f-pap" class="ui-fields" novalidate><div class="ui-field" id="slot"></div>
+      <div class="ui-field"><fieldset class="states" id="in"><legend class="ui-label">It counts in</legend>${STATES.map((s) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${s}"${where.has(s) ? ' checked' : ''}><span>${s}</span></label>`).join('')}</fieldset><p class="ui-error" id="in-e" hidden><i data-ui-icon="alert sm"></i><span>Tick at least one state</span></p></div>
+      <div class="ui-field"><label class="ui-label" for="until">It ends on</label><div class="ui-control" data-ui-date style="max-width:240px" id="until-b"><input class="ui-input" id="until" data-min="2026-12-29"${until ? ` data-value="${until}"` : ''} aria-describedby="until-e"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><p class="ui-error" id="until-e" hidden><i data-ui-icon="alert sm"></i><span>Type the end date printed on the certificate</span></p></div>
+      <div class="ui-field"><div><button class="ui-btn ui-btn--primary ui-btn--lg">Send certificate</button></div></div></form>`}`; if (way === 'paper') slot(); }
+  if (focus) { $('h').focus(); scrollTo(0, 0); ui.settle($('proof')); } sum(); }
+const slot = () => { $('slot').innerHTML = file ? `<span class="ui-label">Certificate</span><div class="file">${ui.icon('file')}<span class="ui-two"><span>${esc(file)}</span><small>Ready to send</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-do="nofile" aria-label="Remove file">${ui.icon('x', 'sm')}</button></div>` : `<span class="ui-label">Certificate</span><label class="ui-drop"><i data-ui-icon="upload"></i><b>Drop the certificate here</b><span>or choose a PDF or photo, up to 10 MB</span><input type="file" accept=".pdf,image/*" aria-label="Choose certificate"></label><p class="ui-error" id="file-e" hidden><i data-ui-icon="alert sm"></i><span>Add the certificate first</span></p>`; };
+function sum() {
+  const to = $('to').value, on = live(), free = on && proof.in.includes(to), wait = proof && !proof.ok && proof.in.includes(to);
+  $('tot').innerHTML = `<dt>Goods</dt><dd>${ui.money(GOODS)}</dd><dt>Tax, 8%</dt><dd>${free ? `<s>${ui.money(TAX)}</s>${ui.money(0)}` : ui.money(TAX)}</dd><div class="ui-totals__sum"><dt>Total</dt><dd>${ui.money(GOODS + (free ? 0 : TAX))}</dd></div>`;
+  const [k, t] = free ? ['good', `No tax: ${proof.org} is free of it in ${to}.`] : on ? ['warn', `Your proof does not count in ${to}, so tax is due there.`] : wait ? ['', `You get the ${ui.money(TAX)} back once the certificate is checked.`] : proof ? ['warn', `Your certificate does not name ${to}, so tax is due there.`] : ['', 'Tax goes away as soon as your number is checked.'];
+  $('why').className = `why is-${k}`; $('why').innerHTML = `${ui.icon({ good: 'check', warn: 'alert' }[k] ?? 'info', 'sm')}<span>${esc(t)}</span>`; }
+function check() { typed = $('no').value.trim(); const n = typed.replace(/\D/g, ''), hit = REG[n]; old = null;
+  if (n.length !== 9) { err = `A tax number has 9 digits. You typed ${n.length}.`; left(); $('no').focus(); return; }
+  $('check').setAttribute('aria-busy', 'true');
+  setTimeout(() => { err = ''; if (hit && hit.to >= today()) { proof = { ok: true, no: n, ...hit }; left(true); } else if (hit) { old = hit; left(); $('no').focus(); ui.say(`This number ended on ${say(hit.to)}`); } else { err = 'No organisation has this number. Compare it with your letter, or send the certificate.'; left(); $('no').focus(); } }, 700); }
+$('proof').addEventListener('submit', (e) => { e.preventDefault(); if (e.target.id === 'f-num') { if (!$('check').hasAttribute('aria-busy')) check(); return; }
+  until = $('until-b').uiValue || ''; const bad = [[!file, 'file-e', () => $('slot').querySelector('input')], [!where.size, 'in-e', () => $('in').querySelector('input')], [!until, 'until-e', () => $('until')]]; bad.forEach(([b, id]) => { if ($(id)) $(id).hidden = !b; }); const f = bad.find((b) => b[0]); if (f) return f[2]().focus();
+  proof = { ok: false, org: 'Riverbend Community Kitchen', kind: 'Certificate, being checked', file, in: STATES.filter((s) => where.has(s)), to: until }; old = null; left(true); });
+$('proof').addEventListener('ui:change', (e) => { if (e.target.closest('#way')) { way = e.detail.value; err = ''; left(); $('way').querySelector('[aria-pressed="true"]').focus(); } if (e.target.closest('#until-b') && e.detail.value) { until = e.detail.value; $('until-e').hidden = true; } });
+$('proof').addEventListener('ui:files', (e) => { const f = e.detail.files[0]; if (f) { file = f.name; slot(); $('slot').querySelector('button').focus(); } });
+$('proof').addEventListener('change', (e) => { if (e.target.closest('#in')) { where[e.target.checked ? 'add' : 'delete'](e.target.value); $('in-e').hidden = !!where.size; } });
+$('proof').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; const was = proof;
+  if (d === 'nofile') { file = null; slot(); $('slot').querySelector('input').focus(); } if (d === 'again') { proof = null; way = 'paper'; file = null; old = null; left(true); } if (d === 'remove') { proof = null; typed = ''; file = null; left(true); ui.toast('Removed. Tax is added again.', { action: 'Undo', ms: 10000, onAction() { proof = was; left(true); } }); } });
+$('to').addEventListener('change', sum); $('pay').onclick = () => ui.toast('The payment page is not part of this example', { kind: 'info', replace: 'pay' }); document.querySelector('.ui-navbar__brand').onclick = (e) => e.preventDefault();
+const good = { ok: true, no: '842210936', ...REG['842210936'] };
+({ start() {}, 'not-found'() { typed = '84-7719203'; err = 'No organisation has this number. Compare it with your letter, or send the certificate.'; }, ended() { typed = '84-1180457'; old = REG['841180457']; }, 'being-checked'() { proof = { ok: false, org: 'Riverbend Community Kitchen', kind: 'Certificate, being checked', file: 'exemption-certificate-2027.pdf', in: ['Texas'], to: '2027-12-31' }; }, 'other-state'() { proof = good; $('to').value = 'Ohio'; }, certificate() { way = 'paper'; } }[ui.state] ?? (() => { proof = good; }))(); left();
+</script>
+</body>
+</html>

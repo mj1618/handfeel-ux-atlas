@@ -3,7 +3,7 @@
 
 Your books as covers or as a list, with the one you are reading and its page on top.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reading apps, e-reader libraries and personal book collections

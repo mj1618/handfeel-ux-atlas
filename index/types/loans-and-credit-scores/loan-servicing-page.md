@@ -3,7 +3,7 @@
 
 What is left, the next payment and the rate, with Pay extra and what it would change.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Car, home, student and business loans with fixed payments

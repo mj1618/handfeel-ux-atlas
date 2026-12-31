@@ -3,7 +3,7 @@
  "name": "AI settings",
  "section": "ai",
  "job": "Decide what an AI may use, remember and do, and see it again later.",
- "summary": "Settings page, team access, memory, instructions, rules, skills, where it runs, training, apps and signed-in sites.",
+ "summary": "Settings page, teams, memory, instructions, rules, skills, closed files, where it runs, models, consent, apps, sites.",
  "usefulness": 49,
  "aka": [
   "AI configuration",
@@ -43,7 +43,24 @@
   "saved sign-ins",
   "browser sessions of an assistant",
   "cloud browser sign-in",
-  "agent logins"
+  "agent logins",
+  "sensitivity labels",
+  "sensitivity label blocking",
+  "AI content exclusion",
+  "block files from AI",
+  "AI access by label",
+  "local LLM",
+  "local model download",
+  "on-device AI model download",
+  "model download progress",
+  "model manager",
+  "built-in AI prompt",
+  "offline AI",
+  "AGENTS.md",
+  "agent rules file",
+  "rules for AI coding",
+  "project instructions file",
+  "active rule checks"
  ],
  "tags": [
   "ai",
@@ -54,7 +71,10 @@
   "connectors",
   "consent",
   "on-device",
-  "skills"
+  "skills",
+  "labels",
+  "offline",
+  "coding agents"
  ],
  "decide": [
   {
@@ -111,6 +131,21 @@
    "if": "The assistant works in a browser of its own, on sites that need a sign-in",
    "use": "sites-it-is-signed-in-to",
    "because": "You sign in yourself, see where it can act as you, and end it with one press."
+  },
+  {
+   "if": "Files already carry labels such as Confidential, and some must never reach an AI",
+   "use": "closed-to-ai-by-label",
+   "because": "The label decides, whoever asks and in whatever app, and the answer says what was left out."
+  },
+  {
+   "if": "The AI is to run on this computer, and somebody has to choose and download a model",
+   "use": "model-on-this-device",
+   "because": "It says which one fits, how large it is, and lets the download pause and go on."
+  },
+  {
+   "if": "Several people work with an AI on one project, above all on code",
+   "use": "rules-file-in-the-project",
+   "because": "One text file travels with the project, folders can add their own, and you see which rules were kept."
   }
  ],
  "compare": {
@@ -198,6 +233,27 @@
     "When a job needs a site",
     "A minute per site",
     "Signed in means everything"
+   ],
+   "closed-to-ai-by-label": [
+    "Which files it may open",
+    "An administrator, or the writer",
+    "Once, then with new labels",
+    "A minute",
+    "A file without a label"
+   ],
+   "model-on-this-device": [
+    "Which model runs here",
+    "Each person",
+    "Once, then rarely",
+    "One press, then a download",
+    "Too large for the memory"
+   ],
+   "rules-file-in-the-project": [
+    "How it works in a project",
+    "Everybody in the project",
+    "After a repeated mistake",
+    "A line of text",
+    "Rules nobody checks"
    ]
   }
  },
@@ -212,7 +268,9 @@
   "Colour, corner and size of the switches",
   "The name of the assistant in the headings",
   "The three places as cards or as radio lines",
-  "Skills shared as a file, by link or through a company list"
+  "Skills shared as a file, by link or through a company list",
+  "Labels as switches or as a list you add to",
+  "Rules file in one long text or one file per subject"
  ],
  "pitfalls": [
   "A main switch that leaves something on, such as summaries in emails. Off means nothing is sent to an AI anywhere.",
@@ -229,7 +287,11 @@
   "Settings that a company has locked shown as if they were broken. Say who decided.",
   "“Private mode” that still sends some jobs to a cloud. Say for each job where it runs.",
   "A skill without a line on when to use it. It is never opened, and nobody finds out why.",
-  "Asking for a password in the chat. The person types it on the site’s own page, and the assistant does not look."
+  "Asking for a password in the chat. The person types it on the site’s own page, and the assistant does not look.",
+  "An answer without a word about the closed files behind it. People take it for complete.",
+  "Closing a label and believing that its sublabels are closed too. Say it, and offer to close them.",
+  "A model that is larger than the memory, offered without a warning after a download of 40 GB.",
+  "A rules file that grows to hundreds of lines. It is followed less and less."
  ],
  "usedIn": [
   "settings-pages",
@@ -246,7 +308,9 @@
   "integrations",
   "ai-notices",
   "prompt-libraries",
-  "agent-work"
+  "agent-work",
+  "data-protection-rules",
+  "assistant-pickers"
  ],
  "sources": [
   {
@@ -384,6 +448,78 @@
    "product": "Eigent",
    "publisher": "Eigent",
    "howUsed": "A button opens the browser to sign in. Saved cookies are listed by site and deleted one by one or all together. Basis for the list in sites-it-is-signed-in-to.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Block sensitivity labels",
+   "url": "https://support.claude.com/en/articles/18549037.md",
+   "publisher": "Anthropic",
+   "howUsed": "An owner adds labels to a list of blocked ones. Sublabels are not blocked with their parent, people see a notice instead of the content, pasted text is not checked, and changes take a few minutes. Basis for closed-to-ai-by-label.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Content exclusion for GitHub Copilot",
+   "url": "https://docs.github.com/en/copilot/concepts/context/content-exclusion",
+   "publisher": "GitHub",
+   "howUsed": "Administrators exclude files. They inform no suggestion, chat or review, and it is called a guardrail, not a security boundary. Used for closed-to-ai-by-label.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Download an LLM",
+   "url": "https://lmstudio.ai/docs/app/basics/download-model",
+   "publisher": "LM Studio",
+   "howUsed": "Models are searched and fetched inside the app, with several sizes of one model. Used for model-on-this-device.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Manage models",
+   "url": "https://docs.jan.ai/desktop/manage-models",
+   "publisher": "Jan",
+   "howUsed": "Each model says fits, may be slow or will not fit on this computer, one is recommended, and deleting shows the space it frees. Used for model-on-this-device.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Local models in Cline Desktop",
+   "url": "https://docs.cline.bot/usage/cline-desktop-local-models",
+   "publisher": "Cline",
+   "howUsed": "Download size and memory for each model, runs well, slowly or too large, and a download that goes on while you work. Used for model-on-this-device.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Prompt API",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Prompt_API",
+   "publisher": "MDN",
+   "howUsed": "A page can ask whether a model is on the device, follow its download, and use it offline. Used for the progress in the prompt box of model-on-this-device.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How Claude remembers your project",
+   "url": "https://code.claude.com/docs/en/memory.md",
+   "publisher": "Anthropic",
+   "howUsed": "A rules file in the project and more in its folders, read when the work gets there. Advice to stay under 200 lines. Basis for rules-file-in-the-project.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "AGENTS.md",
+   "url": "https://agents.md/",
+   "publisher": "AGENTS.md",
+   "howUsed": "A plain text file with no fixed parts. The one closest to the edited file wins. Used for the folders in rules-file-in-the-project.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "ZORO: Active Controls to Support Rule Following in Vibe Coding",
+   "url": "https://arxiv.org/abs/2604.15625",
+   "publisher": "Columbia University",
+   "howUsed": "Rules files are passive. Asking the agent for evidence for each rule made it follow more of them. Basis for the kept and not kept marks in rules-file-in-the-project.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -651,7 +787,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "ai-assistant-pages/companion-with-a-character",
+     "as": "alternative"
+    }
+   ],
    "path": "web/ai/ai-settings/ai-memory-manager.html",
    "preview": "web/ai/ai-settings/previews/ai-memory-manager.jpg",
    "previewSize": [
@@ -1037,7 +1178,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "ai-settings/rules-file-in-the-project",
+     "as": "alternative"
+    }
+   ],
    "path": "web/ai/ai-settings/skills-it-can-load.html",
    "preview": "web/ai/ai-settings/previews/skills-it-can-load.jpg",
    "previewSize": [
@@ -1158,6 +1304,10 @@
     },
     {
      "ref": "ai-settings/ai-rules-list",
+     "as": "alternative"
+    },
+    {
+     "ref": "ai-settings/closed-to-ai-by-label",
      "as": "alternative"
     }
    ],
@@ -1431,6 +1581,129 @@
    "previewPhone": "web/ai/ai-settings/previews/ai-training-consent-phone.jpg"
   },
   {
+   "id": "rules-file-in-the-project",
+   "name": "Rules file in the project (AGENTS.md)",
+   "usefulness": 39,
+   "origin": "sourced",
+   "idea": "One text file with rules for everybody. See which rules apply in a folder and which were kept.",
+   "bestFor": "Teams that let an AI write code or texts in a shared project.",
+   "avoidWhen": "The wishes belong to one person, or people do not work with files. Then a list with switches is easier.",
+   "tradeoffs": {
+    "gains": [
+     "Written once, counts for everybody",
+     "Has a history, like every other file of the project",
+     "A folder can add rules or replace one",
+     "Shows which rule was not kept, with the place"
+    ],
+    "costs": [
+     "Plain text: nobody stops you from writing two rules that contradict",
+     "Kept or not is partly the word of the AI, so evidence has to be shown",
+     "Long files are followed less well"
+    ]
+   },
+   "seenIn": [
+    "AGENTS.md (one open format, read by many coding agents)",
+    "Claude Code (project file, files in folders, rules for some paths)",
+    "ZORO (research: evidence for each rule)"
+   ],
+   "spec": {
+    "anatomy": [
+     "Title, one line that it counts for everybody, \"Run the last job again\"",
+     "Left: folders of the project, with a mark where a folder has its own file",
+     "Middle: the file as plain text, its path, who changed it last, length, \"Save for everybody\"",
+     "Right: how many rules apply in this folder, the last run, \"6 of 7 kept\", then the rules by file: kept, not kept or not needed, with evidence"
+    ],
+    "flow": [
+     "Choose a folder. The nearest file opens, and the right side lists all rules that count there",
+     "Press a rule to jump to its line in the file",
+     "A rule that was not kept offers a clearer wording. \"Use this wording\" writes it into the file",
+     "Save for everybody, then run the last job again and see whether it is kept"
+    ],
+    "behaviour": [
+     "A rule is a line that starts with \"- \" or \"* \". Everything else is explanation for the reader",
+     "Files count from the top folder down to the chosen one. All rules add up",
+     "If two files say something about the same thing, the nearer one counts. The other is crossed out with \"Replaced here by emails/AGENTS.md\"",
+     "Results belong to the wording of a rule. A changed rule is \"New, not run yet\"",
+     "Kept always names its evidence: a file and line, a command, a count",
+     "Not needed: the job gave no occasion. It is left out of the count",
+     "The list follows every key typed in the file. The text field itself is never redrawn, so undo works",
+     "Save tells how many people it counts for and offers Undo. It counts from the next run",
+     "Over 200 lines a note says that long files are followed less well",
+     "A request in the chat goes before the file"
+    ],
+    "states": [
+     "One not kept: red mark, evidence, clearer wording",
+     "Whole project: only the top file",
+     "Nearer file counts: one rule crossed out",
+     "Changed: not saved, new rule without a result",
+     "All kept",
+     "No file: write a first one from the project, or start empty"
+    ],
+    "keyboard": [
+     "Tab: folders, file, Save, rules",
+     "Enter on a rule: go to its line, which is marked",
+     "Ctrl or Cmd and Z: undo, also after \"Use this wording\""
+    ],
+    "phone": "Folder as a select on top, then the rules with their marks, then the file. Press a rule and the page goes to its line.",
+    "a11y": [
+     "Kept, not kept and not needed are written out",
+     "The count is read out after a run",
+     "The file is a normal text field with the path as its name"
+    ],
+    "copy": [
+     "\"Kept. gift-card.ts, line 18\"",
+     "\"Not kept. Changed 3 files, added no test\"",
+     "Rules say what to do and where: \"Every change comes with a test in the same folder\"",
+     "\"Save for everybody\", not \"Save\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "The file in the editor you use, and a command that lists what was loaded."
+    },
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Read the rules and the last run. Editing long text is rare there."
+    },
+    {
+     "formFactor": "code review",
+     "ref": "",
+     "how": "A change to the file is reviewed like code, before it counts for all."
+    }
+   ],
+   "alternatives": [
+    "ai-settings/ai-rules-list",
+    "ai-settings/skills-it-can-load",
+    "ai-assistant-pages/ai-project-workspace"
+   ],
+   "states": [
+    "default",
+    "whole-project",
+    "nearer-file-counts",
+    "changed",
+    "all-kept",
+    "no-file"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "projects",
+    "content",
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/ai-settings/rules-file-in-the-project.html",
+   "preview": "web/ai/ai-settings/previews/rules-file-in-the-project.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/ai/ai-settings/previews/rules-file-in-the-project-phone.jpg"
+  },
+  {
    "id": "ai-rules-list",
    "name": "AI rules list",
    "usefulness": 38,
@@ -1540,6 +1813,10 @@
    "linkedFrom": [
     {
      "ref": "ai-settings/skills-it-can-load",
+     "as": "alternative"
+    },
+    {
+     "ref": "ai-settings/rules-file-in-the-project",
      "as": "alternative"
     }
    ],
@@ -1670,6 +1947,131 @@
    "previewPhone": "web/ai/ai-settings/previews/sites-it-is-signed-in-to-phone.jpg"
   },
   {
+   "id": "model-on-this-device",
+   "name": "Download a model to this device",
+   "usefulness": 36,
+   "origin": "sourced",
+   "idea": "A list of models with size and fit. Download one, pause, go on, ask it offline, remove it.",
+   "bestFor": "Desktop apps and browsers that offer an AI without internet or without sending anything.",
+   "avoidWhen": "One small model is enough for all. Then fetch it by yourself and show only one line.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody downloads 41 GB to learn that it does not run",
+     "A lost connection costs nothing, the download goes on",
+     "People see the space it takes and get it back"
+    ],
+    "costs": [
+     "Names and sizes mean little to most people, so one has to be recommended",
+     "Slower and less exact than a large model in a cloud",
+     "You have to know memory and free space of the computer"
+    ]
+   },
+   "seenIn": [
+    "LM Studio (search and download models in the app)",
+    "Jan (fits, may be slow, will not fit)",
+    "Cline Desktop (runs well, slowly or too large)"
+   ],
+   "spec": {
+    "anatomy": [
+     "Title, one line on what it means, memory and free space of this computer",
+     "Models as rows: name, what for, size, fit, one button. One carries \"Best for this computer\"",
+     "The row being fetched: bar, \"1.4 of 3.8 GB, about 4 minutes left\", Pause, cancel",
+     "Below: the prompt box with the name of the model, or with the progress while it is on its way"
+    ],
+    "flow": [
+     "Press Download at the recommended one",
+     "Go on working, pause it, or type a question already. The question is sent by itself when the model is there",
+     "Ask. The answer says model, seconds, and that nothing was sent",
+     "Without internet it answers just the same",
+     "Remove: says how much space it frees, asks once"
+    ],
+    "behaviour": [
+     "Fit comes from memory: up to 80% of it \"Runs well\", up to all of it \"Runs, but slowly\", above \"Too large for this computer\" with no button",
+     "Space: size and 1 GB of reserve must be free. Else \"1.7 GB too little space\" and Download is off",
+     "Recommended: the largest one that runs well. Only its button is filled, and only while there is no model",
+     "One download at a time. The others wait with their buttons off",
+     "Pause keeps what is there. A lost connection pauses it, and it goes on by itself",
+     "Cancel deletes the part, with Undo. A waiting question goes back into the box",
+     "The bar in the prompt box and the one in the row are the same",
+     "The first model is used at once. With two, \"Use\" chooses",
+     "Removing the one in use hands over to the other. Questions and answers stay",
+     "Time left is rounded to whole minutes"
+    ],
+    "states": [
+     "First visit: list, box off",
+     "Downloading: bar in the row and in the box",
+     "Paused: Go on",
+     "No internet: stopped, goes on by itself",
+     "Question waits: stands under the box",
+     "Ready: box on, In use",
+     "Asked offline: answer with \"without internet\"",
+     "Too little space: how much is missing"
+    ],
+    "keyboard": [
+     "Tab: buttons of the rows, then the box",
+     "Enter in the box: ask. Shift and Enter: new line",
+     "After Download the focus is on Pause, after the end on Remove"
+    ],
+    "phone": "Name and purpose across the width, size and fit under it, button at the right. On a phone as the device: only models up to its memory are listed, and downloads wait for Wi-Fi.",
+    "a11y": [
+     "The bar has the name of the model",
+     "Fit is written, not only coloured",
+     "Pause, end and answer are read out, not every step of the bar"
+    ],
+    "copy": [
+     "\"Runs well\", \"Runs, but slowly\", \"Too large for this computer\"",
+     "\"1.4 of 3.8 GB, about 4 minutes left. You can type already.\"",
+     "\"This frees 3.8 GB. Your questions and answers stay.\"",
+     "No technical names of model files in the first view"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One or two small models, fetched on Wi-Fi and while charging."
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "One command with a bar, and a list of what is there with sizes."
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same list. The box stays at the bottom."
+    }
+   ],
+   "alternatives": [
+    "ai-settings/where-the-ai-runs",
+    "assistant-pickers/model-library",
+    "ai-settings/ai-settings-page"
+   ],
+   "states": [
+    "default",
+    "downloading",
+    "paused",
+    "no-internet",
+    "question-waits",
+    "ready",
+    "asked-offline",
+    "too-little-space"
+   ],
+   "height": 780,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/ai-settings/model-on-this-device.html",
+   "preview": "web/ai/ai-settings/previews/model-on-this-device.jpg",
+   "previewSize": [
+    804,
+    731
+   ],
+   "previewPhone": "web/ai/ai-settings/previews/model-on-this-device-phone.jpg"
+  },
+  {
    "id": "where-the-ai-runs",
    "name": "Choose where the AI runs",
    "usefulness": 35,
@@ -1782,7 +2184,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "ai-settings/model-on-this-device",
+     "as": "alternative"
+    }
+   ],
    "path": "web/ai/ai-settings/where-the-ai-runs.html",
    "preview": "web/ai/ai-settings/previews/where-the-ai-runs.jpg",
    "previewSize": [
@@ -1790,6 +2197,128 @@
     906
    ],
    "previewPhone": "web/ai/ai-settings/previews/where-the-ai-runs-phone.jpg"
+  },
+  {
+   "id": "closed-to-ai-by-label",
+   "name": "Files closed to AI by label",
+   "usefulness": 34,
+   "origin": "sourced",
+   "idea": "Switch off the labels an AI may not open. The answer says which file was left out and why.",
+   "bestFor": "Companies whose files already carry labels such as Internal and Confidential.",
+   "avoidWhen": "Hardly any file has a label. Start with access by team, or with labels first.",
+   "tradeoffs": {
+    "gains": [
+     "One decision covers thousands of files, new ones too",
+     "Counts for everybody, the boss included",
+     "People know when an answer is incomplete"
+    ],
+    "costs": [
+     "Only as good as the labels: a file without one stays open",
+     "Text that is pasted into a chat slips through",
+     "A wrong label keeps a useful file away until its writer changes it"
+    ]
+   },
+   "seenIn": [
+    "Claude (blocked sensitivity labels, for documents and email)",
+    "GitHub Copilot (files left out of suggestions, chat and review)"
+   ],
+   "spec": {
+    "anatomy": [
+     "Title and one line: the label decides, whoever asks",
+     "Left: all labels, sublabels indented, each with number of files, what is in them, \"Open\" or \"Closed\" and a switch",
+     "Under it: \"Writers can close a single file themselves\"",
+     "Right: what a member sees. A question, the answer, a grey block \"One file was left out\" with name and reason, then the files that were read",
+     "At the bottom after a change: how many files will be closed, Discard, Save"
+    ],
+    "flow": [
+     "Switch a label off. The preview answers again at once",
+     "Ask your own question in the preview",
+     "Save. It counts everywhere after a few minutes",
+     "A member reads that a file was left out, opens it, and asks the writer to check the label if it is wrong",
+     "A writer opens an own file and switches off \"The AI may read this file\""
+    ],
+    "behaviour": [
+     "Closed means: no answer, summary, search text or change with this file. People can still open it as before",
+     "Closing a label does not close its sublabels. Say so at that moment and offer to close them too",
+     "The answer is written from the other files and says that it may be incomplete",
+     "If all files about a question are closed: \"I cannot answer this. The files about it are closed to me.\"",
+     "Name a left-out file only to people who may open it. For others say only that something was left out",
+     "The reason is the label, or \"Closed by Helen Marsh\"",
+     "A label goes before the switch of a writer: a writer can close, never open",
+     "What was already read stays in old chats. Say it when saving in a real product",
+     "Every change of a label setting is kept with name and time",
+     "Files without a label are counted on the page, because they stay open"
+    ],
+    "states": [
+     "Some labels closed, one file left out",
+     "All open: nothing left out",
+     "Not saved: bar with the number of files",
+     "Nothing left: no answer, two reasons why",
+     "Closed by its writer: \"Closed by you\"",
+     "One file: label, writer, and the switch for own files"
+    ],
+    "keyboard": [
+     "Tab: labels in order, then the question",
+     "Space: open or close a label",
+     "Enter: ask. Shift and Enter: new line",
+     "Escape: close the file"
+    ],
+    "phone": "Labels first, then the preview under them. The bar with Save stays at the bottom. A file opens from below.",
+    "a11y": [
+     "Open and Closed stand as words beside the switch",
+     "The left-out block comes before the list of files that were read",
+     "After saving the focus is on the heading of the labels"
+    ],
+    "copy": [
+     "\"One file was left out\"",
+     "\"Label: Confidential, finance\"",
+     "\"The answer may be incomplete. You can still open it yourself if you have access.\"",
+     "Not \"Access denied\": the person did nothing wrong"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The answer with the same grey block. Labels are set at a desk."
+    },
+    {
+     "formFactor": "document editor",
+     "ref": "",
+     "how": "A line over the text when the open document is closed to the AI, and its buttons are off."
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "To administrators once a month: how many files have no label."
+    }
+   ],
+   "alternatives": [
+    "ai-settings/ai-access-by-team",
+    "ai-permissions",
+    "data-protection-rules/field-sensitivity-labels"
+   ],
+   "states": [
+    "default",
+    "all-open",
+    "not-saved",
+    "nothing-left",
+    "closed-by-its-writer",
+    "one-file"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/ai/ai-settings/closed-to-ai-by-label.html",
+   "preview": "web/ai/ai-settings/previews/closed-to-ai-by-label.jpg",
+   "previewSize": [
+    1020,
+    697
+   ],
+   "previewPhone": "web/ai/ai-settings/previews/closed-to-ai-by-label-phone.jpg"
   }
  ],
  "created": "2026-12-29",
@@ -1797,9 +2326,9 @@
   "policy-pages",
   "ai-mode-controls",
   "prompt-checks",
-  "assistant-pickers",
   "chatbot-builders",
-  "usage-cost-reports"
+  "usage-cost-reports",
+  "ai-training-opt-out"
  ],
  "path": "web/ai/ai-settings",
  "doc": "index/types/ai-settings.md",

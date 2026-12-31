@@ -3,7 +3,7 @@
 
 One large number that runs up as you collect, with your best score under it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Games where points come in all the time, and practice tools with a running count
@@ -73,3 +73,4 @@ Score at the top in the centre, below the camera cut-out. The other forms stand 
 - [Health bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/health-bar.md) in Game screens: Shows how much life is left. The same value as a bar, as hearts, in parts or as a number.
 - [Figures and stat tiles](https://mj1618.github.io/handfeel-ux-atlas/index/types/stat-tiles.md): Show a few key numbers and whether they are good.
 - [Meters and gauges](https://mj1618.github.io/handfeel-ux-atlas/index/types/meters-gauges.md): Show how full, how far or how healthy something is against a limit or a goal.
+- Alternative to [Combo counter](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/combo-counter.md): Counts your hits in a row, shows what they multiply, and a bar for how long you have.

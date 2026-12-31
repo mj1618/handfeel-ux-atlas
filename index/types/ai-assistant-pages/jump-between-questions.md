@@ -3,7 +3,7 @@
 
 Your own questions stand as a list, or as ticks at the edge. Press one to go to that place.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long working chats, where people come back to an answer from an hour ago

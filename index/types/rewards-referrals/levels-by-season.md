@@ -3,7 +3,7 @@
 
 A few tasks lift you a level with its own reward, and every season starts at zero.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and seller clubs whose customers come often and like a goal within weeks.
@@ -81,3 +81,4 @@ One column, with the next level first, then the one you have. Earlier seasons an
 - [Membership tiers with a benefits table](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/membership-tiers.md): Your level and its last day, what is missing for the next one, and all levels side by side.
 - [Digital stamp card](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/stamp-card.md): Ten circles that fill up; when all are stamped, the next one is free.
 - [Points balance with rewards to claim](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/points-balance.md): Your points on top, the next reward and how far it is, then the rewards you can take today.
+- Alternative to [Challenges you accept for extra points](https://mj1618.github.io/handfeel-ux-atlas/index/types/rewards-referrals/challenges-you-accept.md): Pick an offer such as three orders this month. Only what you buy after Accept counts.

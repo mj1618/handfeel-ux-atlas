@@ -5,13 +5,13 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Shop: products, orders, stock, checkout
 
-- Screens: product-listings, baskets, order-handling, shop-category-pages, point-of-sale, buying-choices, selling-forms, campaign-pages
+- Screens: product-listings, baskets, shop-category-pages, point-of-sale, rewards-referrals, buying-choices, selling-forms, campaign-pages
 - Parts: price-displays, product-option-pickers, product-editors, promotion-sections, basket-extras, pickup-dropoff, product-personalisers, food-delivery
 
 ## Accounting: invoices, bills, bank, reports
 
 - Screens: approvals, accounting-screen, transaction-history-pages, bank-overview-pages, pay-runs, automation-runs, stock-dashboards, working-with-suppliers
-- Parts: chart-of-accounts, tax-returns, closing-the-books, correct-transactions, recurring-journals, group-accounts, supplier-returns, progress-claims
+- Parts: invoice-editors, chart-of-accounts, tax-returns, closing-the-books, correct-transactions, recurring-journals, group-accounts, supplier-returns
 
 ## CRM: contacts, deals, quotes
 
@@ -46,7 +46,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Analytics: reports, charts, metrics
 
 - Screens: dashboard-designs, docs-pages, analytics-report-pages, report-library-pages, analytics-screen, social-dashboards, daily-operations-dashboards, equipment-status
-- Parts: trend-charts, share-dialogs, budgets-forecasts, funnel-retention-charts, session-replays, customer-paths, dashboard-filters, ad-spending
+- Parts: trend-charts, budgets-forecasts, funnel-retention-charts, session-replays, customer-paths, dashboard-filters, ad-spending, stock-tickers
 
 ## Content: articles, pages, media
 
@@ -71,4 +71,4 @@ For somebody starting a product. These types have options made for that kind of 
 ## Logistics: shipments, routes, warehouse
 
 - Screens: order-handling, availability-results-pages, stock-dashboards, logistics-screen, working-with-suppliers, production-orders, expiring-and-blocked-stock, equipment-status
-- Parts: stock-control, purchase-requests, inspections, parcel-tracking, sending-parcels, freight-shipping, driver-and-courier-work, driving-trip-history
+- Parts: stock-control, purchase-requests, inspections, sending-parcels, parcel-tracking, freight-shipping, driver-and-courier-work, driving-trip-history

@@ -3,7 +3,7 @@
 
 Months across with last year and the forecast; type over a month, say why, and see later who was closer.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and makers whose sales jump with promotions, big orders or seasons that last year does not show.
@@ -86,3 +86,4 @@ Months go down instead of across: month, last year, forecast, and a large field 
 
 - [Reorder suggestions](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/order-before-it-runs-out.md): See when each product runs out and send a ready-made order to each supplier.
 - [Stock history with running balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/stock-history.md): Every change of one product in a list, with who, why and the count after it.
+- Alternative to [Projected stock line](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/stock-day-by-day-ahead.md): One product drawn ahead: every order and delivery is a step, and the first day it is too low is marked.

@@ -3,7 +3,7 @@
  "name": "Invoice editors",
  "section": "accounting",
  "job": "Let someone make a correct invoice and send it to the customer.",
- "summary": "Write, repeat or batch invoices, proforma first, terms in parts, bill several jobs, send, and correct a sent one.",
+ "summary": "Write, repeat or batch invoices, review hours first, hold a customer, print what the law asks, send and correct.",
  "usefulness": 74,
  "aka": [
   "create invoice",
@@ -55,7 +55,25 @@
   "pro forma invoice",
   "proforma",
   "bill before delivery",
-  "prepayment request"
+  "prepayment request",
+  "fiscal invoice",
+  "legal receipt",
+  "e-invoice fields",
+  "ATCUD",
+  "invoice QR code",
+  "reverse charge invoice",
+  "VAT exemption code",
+  "billing hold",
+  "withhold from batch",
+  "do not invoice",
+  "exclude from billing run",
+  "pause invoicing",
+  "pre-bill",
+  "prebill review",
+  "bill draft markup",
+  "write off hours",
+  "realisation rate",
+  "WIP review"
  ],
  "tags": [
   "invoice",
@@ -72,7 +90,13 @@
   "email",
   "schedule",
   "jobs",
-  "projects"
+  "projects",
+  "compliance",
+  "hold",
+  "review",
+  "compliance",
+  "hold",
+  "review"
  ],
  "decide": [
   {
@@ -129,6 +153,21 @@
    "if": "The customer needs a paper to pay or approve before you deliver",
    "use": "bill-before-the-real-one",
    "because": "It looks like the invoice but counts nowhere, and turns into the real one when the money is in."
+  },
+  {
+   "if": "The law asks for numbers, words or an official code on the invoice",
+   "use": "what-the-law-asks",
+   "because": "The customer's country decides the list, and what is missing is named before the invoice exists."
+  },
+  {
+   "if": "Somebody has to read and trim the hours before the customer sees them",
+   "use": "review-before-billing",
+   "because": "Each cut has a reason, and the share that is left shows whether the job paid."
+  },
+  {
+   "if": "One customer must not be billed for a while",
+   "use": "keep-a-customer-out-until",
+   "because": "They stay out of every run, the reason is on show, and what builds up is not lost."
   }
  ],
  "compare": {
@@ -228,6 +267,30 @@
     "One at a time",
     "Change and send it again",
     "Medium: own numbers, part payments"
+   ],
+   "what-the-law-asks": [
+    "A draft and its customer",
+    "Always, with gaps marked",
+    "None, only what is missing",
+    "One at a time",
+    "Not here: final once issued",
+    "High: rules for each country"
+   ],
+   "review-before-billing": [
+    "Hours already logged",
+    "After you approve",
+    "Text and hours",
+    "Slow on purpose",
+    "Not here: before it exists",
+    "Medium, needs logged work"
+   ],
+   "keep-a-customer-out-until": [
+    "A customer and a reason",
+    "Not here",
+    "None, only a date",
+    "Works for every run",
+    "Not here",
+    "Low to medium: runs respect it"
    ]
   }
  },
@@ -257,7 +320,11 @@
   "Sending later without looking at the due date. An invoice that waits a week has a week less to be paid, unless the date moves with it.",
   "Showing “Sent” when the email came back. Say “Not delivered” and open the address.",
   "One bill for several jobs without a heading and a sum for each. The customer cannot tell what to approve, and holds back all of it.",
-  "Payment terms as a code such as “2/10 net 30”. Show the dates and the sums, also on the invoice."
+  "Payment terms as a code such as “2/10 net 30”. Show the dates and the sums, also on the invoice.",
+  "A billing hold without a reason or an end. After three months nobody knows why, and nobody dares to release it.",
+  "Letting the tax office find the missing number. Name it before the invoice is issued.",
+  "A billing hold without a reason or an end. After three months nobody knows why, and nobody dares to release it.",
+  "Letting the tax office find the missing number. Name it before the invoice is issued."
  ],
  "usedIn": [
   "accounting-screen",
@@ -278,7 +345,9 @@
   "transactional-emails",
   "message-composers",
   "drawers",
-  "returns-refunds"
+  "returns-refunds",
+  "customer-credit",
+  "tax-returns"
  ],
  "sources": [
   {
@@ -484,6 +553,94 @@
    "url": "https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include",
    "publisher": "GOV.UK",
    "howUsed": "A real invoice has a number of its own, dates, both parties and tax. Basis for what changes when the proforma becomes one.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Issuer details in fiscal document",
+   "url": "https://myfrontdesk.cloudbeds.com/hc/en-us/articles/54953817490331-Issuer-details-in-Fiscal-Document",
+   "publisher": "Cloudbeds",
+   "howUsed": "Which legal details of the seller are printed on each fiscal document. Informed \"Filled in for you\" in what-the-law-asks.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Invoicing compliance in Portugal",
+   "url": "https://docs.invopop.com/compliance/portugal",
+   "publisher": "Invopop",
+   "howUsed": "When the tax number of the buyer is needed, code of the number series, and the square code on every invoice. Rules in what-the-law-asks.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Portugal FAQ",
+   "url": "https://docs.invopop.com/faq/portugal",
+   "publisher": "Invopop",
+   "howUsed": "Seller's register entry and share capital on the invoice. Used in what-the-law-asks.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Table of VAT exemption reason codes (in Portuguese)",
+   "url": "https://info.portaldasfinancas.gov.pt/pt/apoio_ao_contribuinte/Negocios/Faturacao/Regras_mecanismos_comunicacao/e_Fatura/e_Fatura_Comunicacao_elementos_docs_faturacao_2022_seguintes/Documents/Tabela_Codigos_Motivo_Isencao.pdf",
+   "publisher": "Autoridade Tributária e Aduaneira",
+   "howUsed": "Codes M05, M07, M16, M40 and M99 with their official words, as printed in what-the-law-asks.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Charging and deducting VAT and invoicing rules",
+   "url": "https://europa.eu/youreurope/business/finance-and-tax/vat/charging-deducting-vat/index_en.htm",
+   "publisher": "European Union",
+   "howUsed": "No VAT on the invoice to a business in another EU country or for goods that leave the EU. Basis for the countries in what-the-law-asks.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "The financial tab: manage family financials in the record",
+   "url": "https://help.campminder.com/en/articles/16529770-the-financial-tab-manage-family-financials-in-the-record",
+   "publisher": "Campminder",
+   "howUsed": "\"Withhold from Batch\" keeps one family out of batch invoices, statements and payments. Basis for keep-a-customer-out-until.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Hold bill generation",
+   "url": "https://docs.oracle.com/en/industries/financial-services/revenue-management-billing/70020/ormb-online-help/Topics/C1_Banking_Hold_Bill_Generation.html",
+   "publisher": "Oracle",
+   "howUsed": "A hold on a person or account for a range of dates, by hand and in batches. Informed the end date in keep-a-customer-out-until.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Assignment of hold codes to the customer billing instructions",
+   "url": "https://docs.oracle.com/en/applications/jd-edwards/supply-chain-manufacturing/9.2/eoaso/understanding-the-assignment-of-hold-codes-to-the-customer.html",
+   "publisher": "Oracle",
+   "howUsed": "A code on the customer holds all orders until the responsible person releases them. Informed \"until somebody releases it\".",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Pre-bill review and law firm profitability",
+   "url": "https://pointone.com/blog/law-firm-pre-bill-review",
+   "publisher": "PointOne",
+   "howUsed": "What reviewers look for: vague texts, the same work twice, hours to write off. Basis for the hints in review-before-billing.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Use the approval and posting process",
+   "url": "https://www.thomsonreuters.com/en-us/help/practice-cs/billing/use-the-approval-and-posting-process",
+   "publisher": "Thomson Reuters",
+   "howUsed": "A partner reviews and approves before anything is posted. Informed Approve in review-before-billing.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Invoicing written-off WIP",
+   "url": "https://help.deltek.com/Product/Ajera/8/Content/Invoicing_written-off_WIP.htm",
+   "publisher": "Deltek",
+   "howUsed": "Written-off work can be brought back on a later invoice. Informed write off and bill next time in review-before-billing.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1166,6 +1323,10 @@
     {
      "ref": "invoice-editors/one-bill-for-several-jobs",
      "as": "alternative"
+    },
+    {
+     "ref": "invoice-editors/review-before-billing",
+     "as": "alternative"
     }
    ],
    "path": "web/accounting/invoice-editors/from-work-done.html",
@@ -1547,7 +1708,7 @@
      "as": "alternative"
     },
     {
-     "ref": "recurring-journals/recurring-journal-schedule",
+     "ref": "invoice-editors/keep-a-customer-out-until",
      "as": "alternative"
     }
    ],
@@ -1558,6 +1719,135 @@
     960
    ],
    "previewPhone": "web/accounting/invoice-editors/previews/by-itself-every-month-phone.jpg"
+  },
+  {
+   "id": "what-the-law-asks",
+   "name": "Fiscal invoice (what the law asks)",
+   "usefulness": 47,
+   "origin": "sourced",
+   "idea": "The customer's country decides what must be printed. What is missing is named before you issue.",
+   "bestFor": "Countries with official codes on invoices, and companies that sell to businesses in other countries",
+   "avoidWhen": "You sell in one country whose rules are only a tax number and a total: put those in Settings",
+   "tradeoffs": {
+    "gains": [
+     "Nobody has to know the rules by heart",
+     "A missing number is asked for before the invoice exists, not by the tax office after",
+     "The right words and codes for no VAT are printed by themselves"
+    ],
+    "costs": [
+     "Rules for each country have to be written and kept up to date",
+     "An issued invoice is final, so a mistake costs a credit note",
+     "More to read than a plain form"
+    ]
+   },
+   "seenIn": [
+    "Cloudbeds",
+    "Invopop"
+   ],
+   "spec": {
+    "anatomy": [
+     "Header: invoice number and Draft or Issued",
+     "Customer, and one line that says from which country to which, and whether it is a business or a private person",
+     "\"2 things are missing\": one field for each missing thing, with a warning mark",
+     "\"Filled in for you\": what the program adds, each with its value",
+     "One button: Issue invoice, with the total",
+     "Right: the paper, with a dashed box at each place where something is missing, the official code above the square code, and a code at each line without VAT"
+    ],
+    "flow": [
+     "Choose the customer. The list and the paper change to what their country asks",
+     "Fill in the missing things. Each mark turns into a tick and the box on the paper into the value",
+     "Press a line under \"Filled in for you\" to see where it stands on the paper",
+     "Press Issue. A question says that the number is used up and nothing can be changed after",
+     "The paper gets its official code and square code. The next step is Send"
+    ],
+    "behaviour": [
+     "Demo rules, seller in Portugal: a business there needs its tax number, a private person only if they ask for it",
+     "A business in another EU country: no VAT, code M40 for services and M16 for goods, and its VAT number is needed",
+     "Goods that leave the EU: no VAT, code M05",
+     "A line without VAT at home needs a reason, chosen from a short list. The code and its official words are printed",
+     "\"They have no VAT number\" adds the VAT of the seller's country and takes the codes away",
+     "A number is checked by its length, and by its check digit where there is one, when the person leaves the field",
+     "The Issue button always works. With something missing it goes to the first field and explains",
+     "A new number series needs a code from the tax office first, asked for in the same place",
+     "The official code is the code of the series and the number of the invoice",
+     "After issuing nothing can be changed, only corrected with a credit note"
+    ],
+    "states": [
+     "Default: business in another EU country, two things missing",
+     "Same country: tax number and the reason for no VAT missing",
+     "Private person: nothing missing, the tax number is optional",
+     "Outside the EU: nothing missing",
+     "Something wrong: a number that is too short",
+     "New number series: no code yet",
+     "Nothing missing: ready to issue",
+     "Issued: code and square on the paper"
+    ],
+    "keyboard": [
+     "Tab goes through the missing things in order",
+     "Enter or Space on a filled-in line marks its place on the paper",
+     "Issue with something missing puts the focus on the first field"
+    ],
+    "phone": "Customer, missing things, what is filled in and the button come first. The paper stands below.",
+    "a11y": [
+     "The number of missing things is a live status",
+     "Each error stands under its field and is tied to it",
+     "Missing places on the paper are words in a box, not only colour",
+     "The square code has a name, and its code stands beside it as text"
+    ],
+    "copy": [
+     "\"2 things are missing\", not \"Validation failed\"",
+     "\"Without it you have to charge Portuguese VAT\"",
+     "\"A Portuguese tax number has 9 digits, this one has 8\"",
+     "The official words are printed in the language of the law, with a plain explanation on the screen"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Only what is missing, one field each, then Issue"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "The same paper. The square code has to stay large enough to scan"
+    },
+    {
+     "formFactor": "point of sale",
+     "ref": "",
+     "how": "The receipt printer adds the code. The till asks only: tax number on the receipt?"
+    }
+   ],
+   "alternatives": [
+    "tax-returns/invoices-sent-to-the-tax-office",
+    "invoice-editors/full-page-form",
+    "invoice-editors/bill-before-the-real-one"
+   ],
+   "states": [
+    "default",
+    "same-country",
+    "private-person",
+    "outside-the-eu",
+    "something-wrong",
+    "new-number-series",
+    "nothing-missing",
+    "issued"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "accounting",
+    "commerce",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/invoice-editors/what-the-law-asks.html",
+   "preview": "web/accounting/invoice-editors/previews/what-the-law-asks.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/accounting/invoice-editors/previews/what-the-law-asks-phone.jpg"
   },
   {
    "id": "many-in-one-go",
@@ -1819,6 +2109,130 @@
    "previewPhone": "web/accounting/invoice-editors/previews/terms-in-parts-phone.jpg"
   },
   {
+   "id": "review-before-billing",
+   "name": "Review hours before billing (pre-bill)",
+   "usefulness": 42,
+   "origin": "sourced",
+   "idea": "Read each logged hour, reword it, cut it with a reason, and see what share of the value is left.",
+   "bestFor": "Lawyers, accountants, agencies and consultants who bill by the hour, where one person answers for the bill",
+   "avoidWhen": "Work has a fixed price, or the one who did it also writes the bill: tick it in \"Invoice from unbilled work\"",
+   "tradeoffs": {
+    "gains": [
+     "The customer reads clear words, not \"misc\"",
+     "Every cut has a reason, so it can be talked about later",
+     "The share that is left shows at once when a job was too cheap"
+    ],
+    "costs": [
+     "One more step between the work and the money",
+     "Somebody senior has to read every line",
+     "Needs the hours to be logged with a text"
+    ]
+   },
+   "seenIn": [
+    "PointOne",
+    "Practice CS",
+    "Deltek Ajera"
+   ],
+   "spec": {
+    "anatomy": [
+     "Header: \"Review before billing\" and where it stands",
+     "Customer and the days it is about",
+     "A row per entry: read tick, day and person, the text the customer will read, hours logged, hours to bill, amount, more",
+     "Under a row when needed: a hint, the text as it was logged, or the reason for the cut",
+     "At the right: the share of the value you bill, logged, written off, next time, to bill, and Approve with the amount"
+    ],
+    "flow": [
+     "Read a line. Tick it, or change its text or hours, which ticks it too",
+     "Fewer hours than logged: a menu under the row asks why",
+     "More: write off, bill next time, or as it was logged",
+     "Approve, when every line is read and every cut has a reason",
+     "The page sums up what was cut and why, and opens the draft invoice"
+    ],
+    "behaviour": [
+     "The logged entry is never changed. Only the bill gets the new text and hours",
+     "The share is what is billed of what was logged. What waits for the next bill does not count",
+     "Below 80% the bar turns to the warning colour",
+     "Hints: a text that says little, and two people with the same text on the same day. A hint goes away when the line is read",
+     "More hours than logged are refused, with the number that was logged",
+     "Approve with something open goes to the first such line and says what is needed",
+     "A written-off line stays visible, crossed out",
+     "Written-off hours can be brought back until the invoice is made",
+     "Every action from the menu can be undone"
+    ],
+    "states": [
+     "Default: half read, one text reworded, one line written off",
+     "As it opens: nothing read",
+     "Reason missing: Approve was pressed too early",
+     "Much cut: under 80%",
+     "Approved: what was cut and why",
+     "Nothing to review"
+    ],
+    "keyboard": [
+     "Enter in a text or in the hours: line is read, the same field in the next line",
+     "Shift + Enter: new line in the text",
+     "Space: tick a line as read",
+     "Tab: text, hours, reason, more"
+    ],
+    "phone": "Each entry is a card: day, person and amount on top, the text over the full width, logged and billed hours below. The sum and Approve come after the last one.",
+    "a11y": [
+     "Every field is named after its day and person",
+     "The share is a live status",
+     "Crossed out is also 0.00 and a reason in words",
+     "After Approve the focus is on the result"
+    ],
+    "copy": [
+     "\"What the customer will read\" over the text column",
+     "\"Why $240.00 less?\"",
+     "\"Logged as “misc”\"",
+     "Reasons in plain words: our own mistake, took longer than it should, two people for one job"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One entry at a time as a card"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same rows, with the sum below"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "A list with wide margins, for people who mark up on paper"
+    }
+   ],
+   "alternatives": [
+    "invoice-editors/from-work-done",
+    "time-tracking",
+    "customer-credit/write-off-a-balance"
+   ],
+   "states": [
+    "default",
+    "as-it-opens",
+    "reason-missing",
+    "much-cut",
+    "approved",
+    "nothing-to-review"
+   ],
+   "height": 900,
+   "width": "full",
+   "apps": [
+    "accounting",
+    "projects"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/invoice-editors/review-before-billing.html",
+   "preview": "web/accounting/invoice-editors/previews/review-before-billing.jpg",
+   "previewSize": [
+    1020,
+    765
+   ],
+   "previewPhone": "web/accounting/invoice-editors/previews/review-before-billing-phone.jpg"
+  },
+  {
    "id": "bill-before-the-real-one",
    "name": "Proforma invoice",
    "usefulness": 41,
@@ -1931,7 +2345,12 @@
     "commerce",
     "projects"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "invoice-editors/what-the-law-asks",
+     "as": "alternative"
+    }
+   ],
    "path": "web/accounting/invoice-editors/bill-before-the-real-one.html",
    "preview": "web/accounting/invoice-editors/previews/bill-before-the-real-one.jpg",
    "previewSize": [
@@ -1939,6 +2358,121 @@
     833
    ],
    "previewPhone": "web/accounting/invoice-editors/previews/bill-before-the-real-one-phone.jpg"
+  },
+  {
+   "id": "keep-a-customer-out-until",
+   "name": "Billing hold on a customer",
+   "usefulness": 33,
+   "origin": "sourced",
+   "idea": "Keep one customer out of every billing run until a day or until released, with the reason shown.",
+   "bestFor": "Products that bill many customers in runs, when one has a dispute, a missing order number or new details",
+   "avoidWhen": "Somebody should miss only this one run: take off the tick in the batch",
+   "tradeoffs": {
+    "gains": [
+     "Nobody has to remember to leave them out each month",
+     "Everybody sees why, and until when",
+     "What builds up is counted, so nothing is lost"
+    ],
+    "costs": [
+     "A hold that is forgotten is money that never comes in",
+     "The first bill after it can be a shock for the customer"
+    ]
+   },
+   "seenIn": [
+    "Campminder",
+    "Oracle Revenue Management and Billing",
+    "JD Edwards"
+   ],
+   "spec": {
+    "anatomy": [
+     "Two tabs: the customer's billing, and the next run with the number on hold",
+     "Box at the top: on hold until when, why, who set it and when, with Release now and Change",
+     "Built up meanwhile: day, item, amount and the sum",
+     "Next billing runs: for each date, left out or billed, and the amount",
+     "In the run: those on hold first with reason, end and amount, each with Release. Below them the ones to bill"
+    ],
+    "flow": [
+     "Press Hold billing, choose a day or \"until somebody releases it\", say why",
+     "The coming runs change to \"Left out\"",
+     "The run shows the customer under \"on hold\", not in the list to bill",
+     "Release now asks what to do with what has built up: the next run, or a draft now",
+     "A hold with a day ends by itself, and the page says so"
+    ],
+    "behaviour": [
+     "A run on the last day of the hold still leaves the customer out. The first run after it bills everything since the last bill",
+     "Plans, hours and products are still counted during the hold",
+     "The reason is required, and common ones are one press",
+     "The customer never sees the reason",
+     "Without an end the team is reminded before every run",
+     "New invoice by hand is still possible, after a question that shows the reason",
+     "Released in the run: the customer moves to the ones to bill, and the count and the sum change",
+     "Setting, changing and releasing can be undone"
+    ],
+    "states": [
+     "Default: on hold until a day",
+     "Until released: no end, with the reminder",
+     "Not on hold: billed in every run",
+     "New hold: the window",
+     "Release: what to do with what has built up",
+     "Hold ended: by itself, and what is billed next",
+     "In the run: three on hold, the rest to bill"
+    ],
+    "keyboard": [
+     "Tab and arrow keys in the window, Enter saves",
+     "After releasing in the run the focus goes to the next Release"
+    ],
+    "phone": "Hold, built up and runs one below the other. Windows come from the bottom. In the run each held customer is a card with a wide Release button.",
+    "a11y": [
+     "The state is a heading in words, not only an icon",
+     "Each Release button is named after its customer",
+     "After a change the focus goes to the new state"
+    ],
+    "copy": [
+     "\"On hold until 31 January 2027\", not \"Status: withheld\"",
+     "\"$2,350.00 has built up. What should happen with it?\"",
+     "\"They get no invoice in this run\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The box with Release now, and a notice before each run"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The same page in one column"
+    }
+   ],
+   "alternatives": [
+    "invoice-editors/many-in-one-go",
+    "invoice-editors/by-itself-every-month",
+    "customer-credit/orders-on-hold"
+   ],
+   "states": [
+    "default",
+    "until-released",
+    "not-on-hold",
+    "new-hold",
+    "release",
+    "hold-ended",
+    "in-the-run"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "accounting",
+    "crm"
+   ],
+   "linkedFrom": [],
+   "path": "web/accounting/invoice-editors/keep-a-customer-out-until.html",
+   "preview": "web/accounting/invoice-editors/previews/keep-a-customer-out-until.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/accounting/invoice-editors/previews/keep-a-customer-out-until-phone.jpg"
   }
  ],
  "created": "2026-12-28",

@@ -3,7 +3,7 @@
 
 One code box for each place on the site, and a preview that runs it before it goes live.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Website builders, shops and portals whose customers add a visit counter, a chat or small changes to the look

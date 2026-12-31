@@ -3,7 +3,7 @@
 
 Spellings that belong together are grouped. Check each group, choose the name, merge.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Supplier, customer, city and product names that many people typed over the years.

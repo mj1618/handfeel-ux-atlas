@@ -3,7 +3,7 @@
 
 One button turns the table: each product becomes a column and its facts become the rows.
 
-One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two to about six records with ten or more facts: a filtered list, specifications, plans, the result of a query
@@ -83,3 +83,4 @@ Turned is the better form: the names of the facts stay at the left, two products
 - [Wide table with many columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/wide-table.md): Names stay at the left. Buttons above switch the set of columns, and a shadow shows that there is more.
 - [Details and inline editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists.md): Show the details of one record, and let people correct them.
 - [Plain table](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/plain-table.md): A few rows of facts under headings, with lines, stripes or borders. Nothing to press.
+- Alternative to [Table with several lines per record](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/record-over-several-lines.md): Each record takes three lines in a fixed pattern, under headings stacked the same way.

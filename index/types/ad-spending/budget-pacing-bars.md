@@ -3,7 +3,7 @@
 
 One bar per campaign: the fill is what was spent, a mark shows where it should be today.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ad-spending.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ad-spending.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Checking 3 to 30 running campaigns in a minute each morning.
@@ -80,3 +80,4 @@ One column. The button goes under its bar at full width, with the current budget
 - [Budget pacing chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/ad-spending/budget-pacing-chart.md): The line of what was spent runs on to the day the money is gone; change the daily budget and it moves.
 - [Budget cards with spending limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/spending-limits.md) in Budgets and cash forecasts: One card per budget: who looks after it, what is left, and a button to ask for more.
 - [Goals and OKR tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/goals-and-how-they-go.md) in Gantt charts, roadmaps and goals: Each goal has a few numbers with a start and a target. A line on the bar says where they should be today.
+- Alternative to [Words to block (negative keywords)](https://mj1618.github.io/handfeel-ux-atlas/index/types/ad-spending/searches-that-waste-money.md): What people typed before they pressed your advert, what it cost and brought; block a word and see what else it stops.

@@ -3,8 +3,8 @@
 
 Ask an AI for something, follow the answer, and find it again later.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: ai-assistant-pages/chat-with-several-people, ai-assistant-pages/jump-between-questions, ai-assistant-pages/agreed-so-far.
-9 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: AI chat interface, chatbot page, copilot, AI sidebar, chat with artifacts, canvas, AI workspace, prompt library, prompt gallery, AI spreadsheet, bulk AI, assistant UI, LLM app layout, AI chat page, AI project, AI start page, chat history, shared AI chat, multiplayer AI chat, group AI chat, collaborate on an AI chat, team chat with AI, chat outline, conversation outline, conversation minimap, conversation map, scroll marks, table of contents for a chat, jump to message, long chat navigation, conversation state, goal tracker, conversation goals, memory canvas for a chat, decisions in a chat, agreed points, notes beside a chat, chat summary cards.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: ai-assistant-pages/chat-with-several-people, ai-assistant-pages/jump-between-questions, ai-assistant-pages/agreed-so-far, ai-assistant-pages/companion-with-a-character.
+10 options, most useful first. Usefulness 63 of 100, which is how likely a normal product needs this. Also called: AI chat interface, chatbot page, copilot, AI sidebar, chat with artifacts, canvas, AI workspace, prompt library, prompt gallery, AI spreadsheet, bulk AI, assistant UI, LLM app layout, AI chat page, AI project, AI start page, chat history, shared AI chat, multiplayer AI chat, group AI chat, collaborate on an AI chat, team chat with AI, chat outline, conversation outline, conversation minimap, conversation map, scroll marks, table of contents for a chat, jump to message, long chat navigation, conversation state, goal tracker, conversation goals, memory canvas for a chat, decisions in a chat, agreed points, notes beside a chat, chat summary cards, AI companion, character chat, virtual friend, AI friend, AI companion builder, AI companion chat, roleplay chat, create a character, persona chat.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If two to ten colleagues work out one thing with the AI together: **AI chat with several people** (`chat-with-several-people`). All ask in the same chat and see the same answers, so nobody passes copies around.
 - If single chats get long, and people scroll up and down to find one answer again: **Outline of a long chat** (`jump-between-questions`). Their own questions are the list. One press leads there, one more leads back.
 - If a long talk builds one thing, and early decisions must hold to the end: **Agreed so far** (`agreed-so-far`). Points stand beside the chat as cards, every answer follows them, and a wrong one is corrected in one place.
+- If people come to talk, practise or be listened to, and not to get a task done: **AI companion with a character** (`companion-with-a-character`). They choose somebody, set how close it may get, and see what it knows about them.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Outline of a long chat | In the chat | What was said in this chat | Ask again for all of it | Best inside one chat | Good, “5 of 12” with arrows | Small |
 | Batch prompt table | In a table cell | Only its own row | One press, or edit the cell | By table, then by filter | Works, one column at a time | Large: runs, stops and retries |
 | Agreed so far | In the chat | Points agreed in this chat | Correct a card, write again | By card, then its message | Good, cards replace the chat | Large: noticing points well |
+| AI companion with a character | In the talk itself | What you told it before | Say it again, or correct its memory | One chat for each character | Very good, one column | Large: safety, age, memory |
 
 ## Options
 
@@ -80,6 +82,11 @@ A table where the AI fills a whole column, one answer for each row. Best for: Th
 Cards beside the chat hold what was agreed, what is open and how far you are. Best for: Long talks that build one thing over days, where early decisions must hold to the end. Avoid when: Short questions with one answer: the cards would stay empty and take the width.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/agreed-so-far.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/agreed-so-far.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/agreed-so-far-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/agreed-so-far.html)
 
+### 10. AI companion with a character (`companion-with-a-character`)
+
+Choose or make a character to talk to, set how close it may get, and see what it remembers. Best for: Practising a language or a hard talk, a daily check-in, stories and quizzes, for adults. Avoid when: People want a task done, are under age, or need care. A character is no therapist.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/companion-with-a-character.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/companion-with-a-character.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/previews/companion-with-a-character-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/ai/ai-assistant-pages/companion-with-a-character.html)
+
 ## Pitfalls
 
 - The page runs along while the answer is written, and nobody can read the beginning. Put the question at the top and let the answer grow.
@@ -101,6 +108,8 @@ Cards beside the chat hold what was agreed, what is open and how far you are. Be
 - Several people ask at once and the answers mix. Answer one at a time, and show who is next.
 - A jump without a way back. People lose the place where they were reading.
 - Notes the assistant takes about the talk without showing them. People then correct the answer again and again instead of the wrong note.
+- A character that says it misses you, or makes leaving hard. Let people go with one plain goodbye.
+- A photo of a face on a program. Use a drawn sign, and say "not a person" beside the name all the time.
 
 ## Test results
 
@@ -131,6 +140,6 @@ Goals:
 
 ## Often used with it
 
-[AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md)
+[AI product pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-screen.md), [Help desk pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen.md), [CRM screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/crm-screen.md), [Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [Prompt boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes.md), [AI answers and sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers.md), [AI approvals and permissions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions.md), [Agents at work](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work.md), [Writing and filling-in help](https://mj1618.github.io/handfeel-ux-atlas/index/types/writing-help.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Versions and suggested changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/versions-suggestions.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [AI settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Documentation pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/docs-pages.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [AI assistant setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/assistant-setup.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md), [AI warnings and limits](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=ai-assistant-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages.json

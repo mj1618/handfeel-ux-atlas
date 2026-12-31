@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply network map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; } p { text-wrap: pretty; } [tabindex="-1"]:focus { outline: 0; }
+  .page { max-width: 1280px; margin-inline: auto; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .regs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .regs > span { margin-right: 4px; }
+  .both { display: grid; grid-template-columns: minmax(0, 1fr) 316px; gap: var(--sp-8); align-items: start; }
+  .map { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 44px; } .map svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .map path { fill: none; stroke: var(--line-press); stroke-width: 1.5; } .map path.is-hit { stroke: var(--bad); stroke-width: 2.5; } .map path.is-need { stroke: var(--accent); stroke-width: 2.5; }
+  .tier { position: relative; display: grid; grid-template-rows: auto 1fr; gap: var(--sp-3); min-width: 0; } .tier h3 { font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-strong); } .tier ul { display: flex; flex-direction: column; justify-content: space-around; gap: 12px; }
+  .node { position: relative; display: block; width: 100%; min-height: 64px; padding: 9px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; line-height: 20px; text-align: left; cursor: pointer; overflow-wrap: anywhere; } .node:hover { background: color-mix(in oklab, var(--text) 4%, var(--surface)); } .node b { display: block; font-weight: var(--fw-medium); } .node small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .node.is-stop { background: var(--bad); border-color: var(--bad); color: var(--surface); } .node.is-stop small { color: inherit; } .node.is-hit { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); } .node.is-hit small:last-child { color: var(--bad); font-weight: var(--fw-medium); } .node.is-less { border-color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); } .node.is-less small:last-child { color: var(--warn); font-weight: var(--fw-medium); } .node.is-need { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .node.is-unk { border-style: dashed; } .node:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .panel > .ui-btn { justify-self: start; } .panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding-left: var(--sp-6); border-left: 1px solid var(--line); } .panel p { line-height: 20px; } .panel .big { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); } .long { display: grid; gap: 6px; justify-items: start; }
+  .out li { border-top: 1px solid var(--line); } .out li:last-child { border-bottom: 1px solid var(--line); } .out li > div, .out button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; padding: 10px 0; line-height: 20px; text-align: left; } .out button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .out button:hover b { text-decoration: underline; } .out b { font-weight: var(--fw-medium); } .out small { font-size: var(--fs-13); color: var(--text-muted); } .out .end { text-align: right; font-variant-numeric: tabular-nums; } .out .bad { color: var(--bad); font-weight: var(--fw-medium); }
+  @media (max-width: 1040px) { .both { grid-template-columns: minmax(0, 1fr); } .panel { padding: 0; border: 0; order: -1; } .map { gap: 0 28px; } }
+  @media (max-width: 760px) { .map { grid-template-columns: minmax(0, 1fr); gap: 20px; } .map svg { display: none; } .tier ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .tier { gap: 8px; } .node { height: 100%; } .regs > span { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+
+<main class="ui-page page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Supply network</h1></div><p class="ui-pagehead__lead">Press a plant or a region to see what stops with it. Press a product to see what it needs.</p></header>
+  <div class="regs" role="group" aria-labelledby="r-h"><span id="r-h" class="ui-small ui-muted">A whole region stops</span><span id="regs" style="display:contents"></span></div>
+  <div class="both"><div class="map" id="map"></div><section class="panel" aria-labelledby="p-h" id="panel"></section></div>
+  <p class="ui-small ui-muted">Example data. Stock and orders as of 28 December 2026.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="msg" aria-labelledby="msg-t"><button class="ui-sheet__grip" type="button"></button><form id="msg-f"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="msg-t"></h2></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="txt" id="to"></label><textarea class="ui-textarea" id="txt" rows="8"></textarea></div></div><div class="ui-dialog__foot"><button type="button" class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send message</button></div></form></dialog>
+<script>
+/* Fernhill Homewares and its suppliers, as in the other options of this type, one step further back: who supplies them. */
+const $ = (id) => document.getElementById(id), D = ui.date, cash = (n) => ui.money(n).replace(/\.00$/, '');
+const REG = { vn: 'Vietnam', pt: 'Portugal', vic: 'Victoria', tw: 'Taiwan', nsw: 'New South Wales' };
+const N = { thanh: ['Thanh Long Board Mill', 'vn', 'Cardboard', 0], gipps: ['Gippsland Paper Mill', 'vic', 'Paper', 0], beira: ['Beira Clay Works', 'pt', 'Clay', 0], glaze: ['Ovar Glazes', 'pt', 'Glaze', 0], unk: ['Not known yet', '', 'Bamboo', 0], taich: ['Taichung Pump Works', 'tw', 'Bottle pumps', 0],
+  cart: ['Cartwright Box Company', 'vic', 'Boxes', 1], lark: ['Larkfield Packaging', 'vic', 'Boxes, tissue paper', 1], olaria: ['Olaria Mendes', 'pt', 'Stoneware', 1], hoian: ['Hoi An Woodcraft', 'vn', 'Bamboo', 1], harb: ['Harbour Soap Company', 'nsw', 'Hand soap', 1] };
+/* a part: how many days the stock lasts, and each supplier with what that supplier needs for it */
+const PART = { box: ['Shipping boxes', 19, { cart: ['thanh'], lark: ['thanh'] }], tissue: ['Tissue paper', 41, { lark: ['gipps'] }], stone: ['Stoneware', 34, { olaria: ['beira', 'glaze'] }], bamboo: ['Bamboo boards and lids', 52, { hoian: ['unk'] }], soap: ['Soap in pump bottles', 27, { harb: ['taich'] }] };
+const PROD = { dinner: ['Stoneware dinner set', ['box', 'tissue', 'stone'], 41, 7380], jars: ['Storage jars, set of 3', ['box', 'stone', 'bamboo'], 33, 2970], board: ['Bamboo serving board', ['box', 'bamboo'], 28, 1680], pump: ['Refillable hand soap', ['box', 'soap'], 52, 1560] };
+const LONG = { 14: '2 weeks', 42: '6 weeks', 90: '3 months' };
+let stop, need, reg, long, sent;
+const plants = (r) => Object.keys(N).filter((k) => N[k][1] === r), date = (n) => { const d = D.addDays(D.today(), n); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}`; };
+/* what a stop does: a part is gone when no supplier can make it any more */
+function effect(set) {
+  const part = {}, prod = {}; for (const [k, [, days, src]] of Object.entries(PART)) { const all = Object.keys(src), live = all.filter((s) => !set.has(s) && !src[s].some((x) => set.has(x))); part[k] = !live.length ? 'gone' : live.length < all.length ? 'less' : ''; }
+  for (const [k, [, parts]] of Object.entries(PROD)) { const g = parts.filter((p) => part[p] === 'gone'); prod[k] = g.length ? { days: Math.min(...g.map((p) => PART[p][1])), by: g.sort((a, b) => PART[a][1] - PART[b][1])[0] } : null; }
+  return { part, prod };
+}
+const LINKS = [...Object.entries(PART).flatMap(([p, [, , src]]) => Object.entries(src).flatMap(([s, inn]) => [...inn.map((i) => [i, s, p]), [s, p, p]])), ...Object.entries(PROD).flatMap(([q, v]) => v[1].map((p) => [p, q, p]))];
+const nodes = () => document.querySelectorAll('.node');
+function build() {
+  $('regs').innerHTML = Object.entries(REG).map(([k, n]) => `<button type="button" class="ui-btn ui-btn--sm ui-btn--toggle" data-r="${k}">${n}</button>`).join('');
+  const li = (k, n, s, c = '') => `<li><button type="button" class="node${c}" data-n="${k}"><b>${n}</b><small></small><span hidden>${s}</span></button></li>`, col = (h, l) => `<section class="tier"><h3>${h}</h3><ul>${l}</ul></section>`;
+  $('map').innerHTML = `<svg aria-hidden="true"></svg>${col('Who supplies them', ['thanh', 'gipps', 'beira', 'glaze', 'unk', 'taich'].map((k) => li(k, N[k][0], '', k === 'unk' ? ' is-unk' : '')).join(''))}${col('Our suppliers', ['cart', 'lark', 'olaria', 'hoian', 'harb'].map((k) => li(k, N[k][0], '')).join(''))}${col('What we get', Object.entries(PART).map(([k, v]) => li(k, v[0], '')).join(''))}${col('What we sell', Object.entries(PROD).map(([k, v]) => li(k, v[0], '')).join(''))}`;
+}
+function lines(e, up) { const m = $('map').getBoundingClientRect(), at = (k) => document.querySelector(`[data-n="${k}"]`).getBoundingClientRect(); const bad = (a, b, p) => stop.size && (e.part[p] === 'gone' || (N[a] && (stop.has(a) || (N[b] && stop.has(a))))) && (N[a] ? (stop.has(a) || [...stop].some((s) => PART[p][2][a]?.includes(s))) : e.part[a] === 'gone' && PART[a][1] < long);
+  document.querySelector('.map svg').innerHTML = LINKS.map(([a, b, p]) => { const x = at(a), y = at(b), x1 = x.right - m.left, y1 = x.top + x.height / 2 - m.top, x2 = y.left - m.left, y2 = y.top + y.height / 2 - m.top, h = (x2 - x1) / 2, c = bad(a, b, p) ? 'is-hit' : up?.has(a) && up.has(b) ? 'is-need' : ''; return [c, `<path class="${c}" d="M${x1} ${y1}C${x1 + h} ${y1} ${x2 - h} ${y2} ${x2} ${y2}"/>`]; }).sort((a, b) => a[0].length - b[0].length).map((r) => r[1]).join(''); }
+function upstream(k) { const s = new Set([k]), parts = PROD[k] ? PROD[k][1] : [k]; parts.forEach((p) => { s.add(p); Object.entries(PART[p][2]).forEach(([a, i]) => { s.add(a); i.forEach((x) => s.add(x)); }); }); return s; }
+const names = (l) => l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`;
+const sole = (k) => { const e = effect(new Set([k])); return Object.keys(PART).filter((p) => e.part[p] === 'gone'); }, worth = (k) => { const e = effect(new Set([k])); return Object.entries(PROD).reduce((t, [q, v]) => t + (e.prod[q] ? v[3] : 0), 0); };
+function draw() {
+  const e = effect(stop), up = need ? upstream(need) : null, one = [...stop][0];
+  nodes().forEach((b) => { const k = b.dataset.n; let c = '', t = '';
+    if (N[k]) { const hit = !stop.has(k) && N[k][3] && Object.values(PART).filter((p) => p[2][k]); const gone = hit && hit.filter((p) => p[2][k].some((x) => stop.has(x))); t = [REG[N[k][1]], N[k][2]].filter(Boolean).join(', '); if (stop.has(k)) { c = 'is-stop'; t = 'Stops'; } else if (gone?.length) { c = gone.length === hit.length ? 'is-hit' : 'is-less'; t = `Cannot make ${gone[0][0].toLowerCase()}`; } }
+    else if (PART[k]) { const n = Object.keys(PART[k][2]).length; t = k === 'box' ? '2 suppliers, but one mill' : `${n === 1 ? 'Only 1 supplier' : `${n} suppliers`}`; if (e.part[k] === 'gone' && PART[k][1] >= long) t = 'Stock is enough'; else if (e.part[k] === 'gone') { c = 'is-hit'; t = `Stock ends ${date(PART[k][1])}`; } else if (e.part[k] === 'less') { c = 'is-less'; t = 'One supplier left'; } }
+    else { const p = e.prod[k]; t = `${PROD[k][2]} open orders`; if (p && p.days < long) { c = 'is-hit'; t = `Stops on ${date(p.days)}`; } else if (p) { c = ''; t = 'Stock is enough'; } }
+    if (up?.has(k)) c = 'is-need'; b.className = `node ${c}${k === 'unk' ? ' is-unk' : ''}`; b.querySelector('small').textContent = t; b.setAttribute('aria-pressed', stop.has(k) || need === k); });
+  document.querySelectorAll('[data-r]').forEach((b) => b.setAttribute('aria-pressed', reg === b.dataset.r));
+  let h;
+  if (need) { const v = PROD[need], ps = v ? v[1] : [need]; h = `<h2 class="big" id="p-h" tabindex="-1">${v ? v[0] : PART[need][0]}</h2><p>${v ? `Needs ${ps.length} things from ${new Set(ps.flatMap((p) => Object.keys(PART[p][2]))).size} suppliers.` : 'Where it comes from, and how long the stock lasts.'}</p><ul class="out">${ps.map((p) => `<li><div><b>${PART[p][0]}</b><span class="end">${PART[p][1]} days</span><small>${names(Object.keys(PART[p][2]).map((s) => N[s][0]))}</small><small class="end">in stock</small></div></li>`).join('')}</ul>${ps.includes('box') ? '<p>Both box suppliers buy their board from <b>Thanh Long Board Mill</b>. If it stops, both stop.</p>' : ''}<button type="button" class="ui-btn" data-clear>Show the whole network</button>`; }
+  else if (stop.size) { const hits = Object.entries(e.prod).filter(([, p]) => p).sort((a, b) => a[1].days - b[1].days), real = hits.filter(([, p]) => p.days < long), orders = real.reduce((t, [q]) => t + PROD[q][2], 0), sum = real.reduce((t, [q]) => t + PROD[q][3], 0), who = reg ? REG[reg] : N[one][0], gone = Object.keys(PART).filter((p) => e.part[p] === 'gone'), less = Object.keys(PART).filter((p) => e.part[p] === 'less');
+    h = `<div><p class="ui-muted">${one === 'unk' ? 'If the unknown bamboo source stops' : `If ${who} stops`}</p><h2 class="big" id="p-h" tabindex="-1">${real.length ? `${real.length} of 4 products ${real.length === 1 ? 'stops' : 'stop'}` : 'Nothing you sell stops'}</h2></div><div class="long"><span class="ui-small ui-muted" id="l-h">For how long?</span><span class="ui-segment" role="group" aria-labelledby="l-h" id="long">${Object.entries(LONG).map(([d, t]) => `<button type="button" aria-pressed="${long === +d}" data-value="${d}">${t}</button>`).join('')}</span></div>
+      <p>${real.length ? `<b>${orders} open orders, ${cash(sum)}</b>, need something you will run out of.` : hits.length ? `Your stock lasts longer than ${LONG[long]}.` : `Another supplier still makes ${names(less.map((p) => PART[p][0].toLowerCase()))}.`}</p>${hits.length ? `<ul class="out">${hits.map(([q, p]) => `<li><div><b>${PROD[q][0]}</b><span class="end${p.days < long ? ' bad' : ''}">${p.days < long ? date(p.days) : 'Enough'}</span><small>No ${PART[p.by][0].toLowerCase()}</small><small class="end">${PROD[q][2]} orders</small></div></li>`).join('')}</ul>` : ''}
+      ${one === 'thanh' && !reg ? '<p>You have two suppliers for boxes, but both buy their board here.</p>' : one === 'unk' ? '<p>Hoi An Woodcraft has not said where its bamboo comes from.</p>' : gone.length && !reg ? `<p>Nobody else makes your ${names(gone.map((p) => PART[p][0].toLowerCase()))}.</p>` : ''}
+      <div class="ui-row ui-row--wrap">${gone.length ? `<button type="button" class="ui-btn${sent.has(reg || one) ? '' : ' ui-btn--primary'}" data-ask>${sent.has(reg || one) ? 'Asked today. Ask again' : one === 'unk' ? 'Ask Hoi An Woodcraft' : 'Look for a second source'}</button>` : ''}<button type="button" class="ui-btn" data-clear>It runs again</button></div>`; }
+  else h = `<div><p class="ui-muted">Everything runs</p><h2 class="big" id="p-h" tabindex="-1">Where one stop is enough</h2></div><p>If one of these stops, nobody else can step in. Most orders at risk first.</p><ul class="out">${Object.keys(N).filter((k) => sole(k).length).sort((a, b) => worth(b) - worth(a)).slice(0, 6).map((k) => `<li><button type="button" data-go="${k}"><b>${k === 'unk' ? 'Bamboo, source not known' : N[k][0]}</b><span class="end">${cash(worth(k))}</span><small>${names(sole(k).map((p) => PART[p][0]))}</small><small class="end">in orders</small></button></li>`).join('')}</ul>`;
+  $('panel').innerHTML = h; lines(e, up);
+}
+const set = (l, r = '') => { stop = new Set(l); reg = r; need = ''; };
+function say() { ui.say($('p-h').textContent); }
+$('map').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (!b) return; const k = b.dataset.n; if (N[k]) { stop.has(k) && !reg ? set([]) : set([k]); } else { const same = need === k; set([]); need = same ? '' : k; } draw(); say(); if (innerWidth <= 760) $('panel').scrollIntoView({ block: 'start' }); });
+$('regs').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (!b) return; reg === b.dataset.r ? set([]) : set(plants(b.dataset.r), b.dataset.r); draw(); say(); });
+$('panel').addEventListener('click', (e) => { const t = e.target.closest('button'); if (!t) return; if (t.dataset.go) { set([t.dataset.go]); draw(); $('p-h').focus({ preventScroll: true }); } if ('clear' in t.dataset) { set([]); draw(); $('p-h').focus({ preventScroll: true }); } if ('ask' in t.dataset) ask(); });
+$('panel').addEventListener('ui:change', (e) => { if (!e.target.closest('#long')) return; long = +e.detail.value; draw(); document.querySelector(`#long [data-value="${long}"]`).focus({ preventScroll: true }); say(); });
+function ask() { const one = [...stop][0], e = effect(stop), gone = Object.keys(PART).filter((p) => e.part[p] === 'gone'), what = names(gone.map((p) => PART[p][0].toLowerCase())), unk = one === 'unk', deep = !N[one][3] && !reg, s = [...new Set(gone.flatMap((p) => Object.keys(PART[p][2])))];
+  $('msg-t').textContent = unk ? 'Ask where the bamboo comes from' : 'Look for a second source'; $('to').textContent = unk ? 'Message to Hoi An Woodcraft' : deep ? `Message to ${names(s.map((k) => N[k][0]))}` : `Message to suppliers who offer ${what}`;
+  $('txt').value = unk ? 'Hello,\n\nWho supplies your bamboo, and in which region? We want to know before something stops, not after.\n\nPriya Nair, Fernhill Homewares' : deep ? `Hello,\n\nAll our ${what} depend on ${N[one][0]}. Could you also buy ${N[one][2].toLowerCase()} from another place? From when, and what would it cost?\n\nPriya Nair, Fernhill Homewares` : `Hello,\n\nWe look for a second source of ${what}. Could you supply us, from when, and at what price?\n\nPriya Nair, Fernhill Homewares`; ui.open('msg'); }
+$('msg-f').onsubmit = (e) => { e.preventDefault(); if (!$('txt').value.trim()) return $('txt').focus(); sent.add(reg || [...stop][0]); ui.close('msg'); draw(); setTimeout(() => document.querySelector('[data-ask]')?.focus({ preventScroll: true }), 30); ui.toast('Message sent', { kind: 'good' }); };
+let again; new ResizeObserver(() => { clearTimeout(again); again = setTimeout(() => stop && lines(effect(stop), need ? upstream(need) : null), 60); }).observe($('map'));
+build();
+document.addEventListener('ui:state', () => { const s = ui.state; long = s === 'stock-is-enough' ? 14 : 42; sent = new Set(); set({ 'all-running': [], 'one-supplier-stops': ['cart'], 'not-known': ['unk'], 'what-a-product-needs': [], 'region-stops': plants('pt') }[s] || ['thanh'], s === 'region-stops' ? 'pt' : ''); if (s === 'what-a-product-needs') need = 'jars'; draw(); });
+</script>
+</body>
+</html>

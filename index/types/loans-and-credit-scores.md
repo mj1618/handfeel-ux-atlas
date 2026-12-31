@@ -4,7 +4,7 @@
 See what you still owe, what it costs to pay slowly, and how lenders judge you.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: credit card statement, card statement summary, minimum payment warning, my loan, loan servicing, extra repayment, payoff amount, credit score, credit report, credit file, score dial, credit score gauge, score meter, credit score factors, credit score simulator, dispute a credit report error, debt payoff planner, debt snowball, debt avalanche, snowball plan, debt-free date, pay down goal, debt pay down goal, debt repayment calculator.
+9 options, most useful first. Usefulness 25 of 100, which is how likely a normal product needs this. Also called: credit card statement, card statement summary, minimum payment warning, my loan, loan servicing, extra repayment, payoff amount, credit score, credit report, credit file, score dial, credit score gauge, score meter, credit score factors, credit score simulator, dispute a credit report error, debt payoff planner, debt snowball, debt avalanche, snowball plan, debt-free date, pay down goal, debt pay down goal, debt repayment calculator, hardship plan, hardship arrangement, financial hardship, payment holiday, repayment holiday, payment pause, deferment, forbearance, repayment help, loan modification, cannot pay my loan.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people plan a loan, a new card or a big payment: **Credit score simulator** (`credit-score-simulator`). They try a step and see the likely range before they take it.
 - If something in the credit file may be wrong: **Credit report with a way to fix errors** (`credit-report-dispute`). The late mark and the button to question it are in the same row.
 - If people owe on several cards and loans at once: **Debt payoff planner** (`which-debt-first`). It puts the debts in order, and one extra sum a month moves the last day of all.
+- If people cannot make their payments for a while, or for good: **Trouble paying: choose a plan (hardship)** (`when-you-cannot-pay`). They see a pause, less or longer with its price, and ask before they are late.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Minimum payment: years to clear | How long will this take? | Two lengths of time | Set a monthly amount | Calculated, no new purchases | Once or twice |
 | Credit report with a way to fix errors | Is my file right? | Accounts and late marks | Report an error | What lenders reported | Yearly, or after a refusal |
 | Credit score history | Why did it move? | Change over the period | Pick a month | Past scores | After a change |
+| Trouble paying: choose a plan (hardship) | What if I cannot pay? | Three plans side by side | Ask for a plan | Calculated, the lender decides | Rarely, in trouble |
 | Credit score simulator | What if I do this? | Likely new range | Try a step | Estimate, always a range | Before a decision |
 
 ## Options
@@ -68,7 +70,12 @@ Every account with its months, late marks in red, and a button to say it is wron
 A line of monthly scores; pick a point or a cause to see what moved it. Best for: People who work on their score, and after a sudden drop. Avoid when: There are fewer than three months of scores: show the gauge.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/credit-score-history.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/credit-score-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/credit-score-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/credit-score-history.html)
 
-### 8. Credit score simulator (`credit-score-simulator`)
+### 8. Trouble paying: choose a plan (hardship) (`when-you-cannot-pay`)
+
+Say what you can pay, compare a pause, less or longer side by side, and ask for one. Best for: Lenders, energy, phone and rent companies whose customers run into trouble before or after a missed payment. Avoid when: People can pay and want to be done sooner: show the payoff planner.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/when-you-cannot-pay.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/when-you-cannot-pay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/when-you-cannot-pay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/when-you-cannot-pay.html)
+
+### 9. Credit score simulator (`credit-score-simulator`)
 
 Choose a step such as paying off a card, and see the likely new score on a bar. Best for: Before a loan, a new card or a large payment. Avoid when: You cannot base it on the person's own file: a general tip is more honest.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/loans-and-credit-scores/credit-score-simulator.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/credit-score-simulator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/previews/credit-score-simulator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/loans-and-credit-scores/credit-score-simulator.html)
@@ -85,6 +92,10 @@ Choose a step such as paying off a card, and see the likely new score on a bar. 
 - Hiding the way to correct an error in a help page.
 - A payoff plan that forgets the minimum of a cleared debt. It has to move on to the next one.
 - Recommending one order without its price. Show the first debt gone and the interest beside each.
+- Hiding help for people who cannot pay behind a phone number. Put it beside the payment that is due.
+- A payment pause shown as free. Interest goes on: say what it costs in all.
+- Hiding help for people who cannot pay behind a phone number. Put it beside the payment that is due.
+- A payment pause shown as free. Interest goes on: say what it costs in all.
 
 ## Often used with it
 

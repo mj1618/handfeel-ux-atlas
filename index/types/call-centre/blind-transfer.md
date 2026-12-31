@@ -3,7 +3,7 @@
 
 Saved teams, people and numbers with their wait; one press sends the caller on.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reception, first-line support and shops that pass on many calls.
@@ -82,3 +82,4 @@ The same list, one row per target with the button at the right. The message fill
 
 - [Warm transfer](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/warm-transfer.md): The caller holds while you talk to a colleague, then you connect the two.
 - [Hand over a conversation](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes/hand-over-a-conversation.md) in Support inboxes and tickets: Pass an open chat to a colleague or team, with a note on what is known and what to do.
+- Alternative to [Phone menu and call routing map (IVR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/phone-menu-map.md): The way of a call as a map: greeting, press 1 or 2, team, voicemail. Try a call and its path lights up.

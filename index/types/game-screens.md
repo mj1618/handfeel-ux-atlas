@@ -4,7 +4,7 @@
 Start a game, choose a level, see while you play how you are doing and what to press, and follow the story.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 28 of 100, which is how likely a normal product needs this. Also called: game ui, game menu, hud, heads-up display, start screen, press any button, press start, tap to start screen, click to play, unmute gate, loading tips, game loading screen, stage select, chapter select, world select, track select, saga map, world map, hp bar, life bar, hearts and lives, player vitals, shield bar, stamina bar, mana bar, button glyphs, glyph hints, controller icons, button prompts, control legend, game hud, game display over play, in-game heads-up display, parameter hud, minimap, quest tracker, diegetic hud, text box, talk box, say window, speech bubble, visual novel text, role-play dialogue box, dialogue box, dialogue choices.
+11 options, most useful first. Usefulness 28 of 100, which is how likely a normal product needs this. Also called: game ui, game menu, hud, heads-up display, start screen, press any button, press start, tap to start screen, click to play, unmute gate, loading tips, game loading screen, stage select, chapter select, world select, track select, saga map, world map, hp bar, life bar, hearts and lives, player vitals, shield bar, stamina bar, mana bar, button glyphs, glyph hints, controller icons, button prompts, control legend, game hud, game display over play, in-game heads-up display, parameter hud, minimap, quest tracker, diegetic hud, text box, talk box, say window, speech bubble, visual novel text, role-play dialogue box, dialogue box, dialogue choices, race hud, racing hud, lap timer, race position and lap, race position, lap delta, sector times, gap to the car ahead, ghost lap, rank in play, race controls and results.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people play with keys, controllers and touch: **Controller button hints** (`button-hints`). The signs follow the device that was used last.
 - If the player has health, a goal and items to watch at once: **Game HUD (heads-up display)** (`game-hud`). It is the whole layer: a corner for each, or nothing until it changes, and players can move it.
 - If figures talk and the player answers: **Dialogue box** (`dialogue-box`). Each line waits for the reader, and the log keeps what was said.
+- If people race in laps, against others or their own best: **Race HUD with lap, place and gaps** (`lap-and-position`). Gap and difference say in each second whether you win or lose time.
 
 ## Compare
 
@@ -33,6 +34,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Controller button hints | What to press now | Several devices | None | Sign and one word | Becomes round buttons | Medium: signs per device |
 | Level select carousel | One level, large | Up to 12 places | One | One level only | Made for swiping | Medium: a picture each |
 | Dialogue box | What a figure says | Stories and talks | One per line | Name, then the line | Box over the width | Medium: text, answers, log |
+| Race HUD with lap, place and gaps | Place, lap, gaps, lap time | Races and time trials | None | Place first, then the gap | Two corners, gaps below | Medium: gaps and best lap |
 | Playable loading screen | A small game | 10 seconds or more | One, when you like | The game, then the bar | Tap to jump | High |
 
 ## Options
@@ -82,7 +84,12 @@ One large picture at a time. Swipe, or use the arrows, for the level before or a
 A figure speaks line by line, at your pace. Pick answers, and read it again in the log. Best for: Stories, role-playing games, tutorials with a guide, language learning with talks. Avoid when: Fast action: there use short subtitles that need no press.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/dialogue-box.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-screens/previews/dialogue-box.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-screens/previews/dialogue-box-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-screens/dialogue-box.html)
 
-### 10. Playable loading screen (`playable-loading`)
+### 10. Race HUD with lap, place and gaps (`lap-and-position`)
+
+Your place and lap, the seconds to the one ahead and behind, and each part of the lap against your best. Best for: Races with cars, boats, bikes or on foot, and time trials against yourself. Avoid when: No laps and no rivals: the general HUD with health, goal and map fits better.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/lap-and-position.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-screens/previews/lap-and-position.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-screens/previews/lap-and-position-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-screens/lap-and-position.html)
+
+### 11. Playable loading screen (`playable-loading`)
 
 A one-button game runs while the level loads, and goes on until you press Start. Best for: Waits of 10 seconds or more that cannot be made shorter. Avoid when: Loading takes less than about 8 seconds: nobody gets into it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/playable-loading.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-screens/previews/playable-loading.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-screens/previews/playable-loading-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-screens/playable-loading.html)
@@ -100,9 +107,10 @@ A one-button game runs while the level loads, and goes on until you press Start.
 - Text for a sofa or a phone at 12 px. Use 18 px or more in the game.
 - The press that closes one screen also choosing something on the next.
 - A press that finishes a line of dialogue also picking an answer. Let new answers rest for half a second.
+- Gaps that change sixty times a second, or are given in metres
 
 ## Often used with it
 
-[Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Focus rings and keyboard focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Game scores and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md), [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md), [Puzzles and mini games](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md), [Chess, board and card games](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md), [Game maps and waypoints](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps.md), [Game lobbies and matchmaking](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies.md)
+[Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Badges, ranks and streaks](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Loading states](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading.md), [Focus rings and keyboard focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/keyboard-focus.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Game scores and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md), [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md), [Puzzles and mini games](https://mj1618.github.io/handfeel-ux-atlas/index/types/puzzles-and-mini-games.md), [Chess, board and card games](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md), [Game maps and waypoints](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps.md), [Game lobbies and matchmaking](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies.md), [Skill trees, items and game shops](https://mj1618.github.io/handfeel-ux-atlas/index/types/skill-trees-and-game-shops.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=game-screens. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.json

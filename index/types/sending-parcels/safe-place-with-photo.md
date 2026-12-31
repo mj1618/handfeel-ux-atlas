@@ -3,7 +3,7 @@
 
 Take a photo of the spot, put a pin on it, and the courier sees it at your door.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Houses with a porch, a yard or a shed, and many different couriers

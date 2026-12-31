@@ -3,7 +3,7 @@
 
 Each series stands in reading order; the next book is larger, missing ones are outlines.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/book-and-film-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Readers of crime, fantasy and children's series, and e-reader libraries

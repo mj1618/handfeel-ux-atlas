@@ -3,7 +3,7 @@
 
 One slider each for speed, hearts, late jumps, restarts and hints, with a stone to try it on.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Action and puzzle games with players of all ages and abilities
@@ -70,4 +70,5 @@ The strip to try it is on top and small, sliders below, Start at the bottom.
 - [Difficulty cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/difficulty-cards.md): Three to five cards with a name, a picture and one sentence; the usual one is chosen.
 - [Accessibility settings by need](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/accessibility-settings.md): Seeing, Hearing, Moving, Reacting, Comfort: choose one and watch the game change beside it.
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
+- Alternative to [New world form](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/new-world-form.md): Name, size, seed and rules for a world you will keep, with a map of it that changes as you choose.
 - Alternative to [Host game setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends/host-game.md) in Playing a game with friends: Map on the left, name, players, who can join and rules on the right, then a code to share.

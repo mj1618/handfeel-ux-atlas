@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which stock leaves first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, ul, ol, fieldset { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  .ui-page { max-width: 1160px; margin-inline: auto; padding-bottom: 72px; }
+  .two { display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: 0 40px; align-items: start; } .prods .ui-list__row { width: 100%; text-align: left; } .phone { display: none; }
+  .one { display: grid; gap: 28px; min-width: 0; } .one h2 { font-size: var(--fs-20); line-height: 28px; } .one h3 { font-size: var(--fs-16); line-height: 24px; }
+  .rules { border: 0; padding: 0; min-width: 0; } .rules legend { padding: 0; margin-bottom: 8px; font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; }
+  .rules > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .rules .ui-choice--card { min-width: 0; } .rules label:has(:disabled) b { color: var(--text-muted); font-weight: var(--fw-medium); }
+  .try { display: grid; gap: 12px; } .try header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; } .amt { display: flex; align-items: center; gap: 12px; } .amt .ui-stepper { width: 136px; } .amt .ui-stepper input { flex: 1; min-width: 0; width: auto; }
+  .lots { border-top: 1px solid var(--line); } .lot { display: grid; grid-template-columns: 24px 104px minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1fr) 72px; gap: 4px 16px; align-items: center; min-height: 64px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .lot .no { color: var(--text-muted); font-variant-numeric: tabular-nums; } .take { font-size: var(--fs-20); line-height: 24px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .take small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .lot.is-taken { background: var(--wash-accent); box-shadow: -12px 0 0 var(--wash-accent), 12px 0 0 var(--wash-accent); } .lot:not(.is-taken) .take { font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-muted); }
+  .lot dl { margin: 0; min-width: 0; } .lot dt { font-size: var(--fs-12); line-height: 16px; color: var(--text-muted); } .lot dd { margin: 0; line-height: 20px; overflow-wrap: anywhere; } .lot dl.is-key dd { font-weight: var(--fw-strong); } .lot .bad { color: var(--bad); font-weight: var(--fw-medium); }
+  .sum { display: grid; gap: 2px; } .sum b { font-size: var(--fs-16); line-height: 24px; } .sum .warn { color: var(--warn); font-weight: var(--fw-medium); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .prods { display: none; } .phone { display: grid; } }
+  @media (max-width: 640px) { .rules > div { grid-template-columns: minmax(0, 1fr); } .one { gap: 24px; } .lot { grid-template-columns: 20px minmax(0, 1fr) minmax(0, 1fr); gap: 6px 12px; padding: 12px 0; align-items: start; } .lot .no { line-height: 24px; } .lot .take { grid-column: 2 / -1; } .lot .take small { display: inline; margin-left: 8px; } .lot dl.odd { grid-column: 2; } .lot.is-taken { box-shadow: -8px 0 0 var(--wash-accent), 8px 0 0 var(--wash-accent); } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Which stock leaves first</h1></div><p class="ui-pagehead__lead">Each product has a rule. It picks the batch for every new order.</p></header>
+  <div class="two">
+    <nav class="prods" aria-label="Products"><ul class="ui-list" id="prods"></ul></nav>
+    <section class="one" aria-labelledby="ph">
+      <div class="ui-field phone"><label class="ui-label" for="pick">Product</label><span class="ui-select"><select id="pick"></select></span></div>
+      <div><h2 id="ph" tabindex="-1"></h2><p class="ui-muted" id="ps"></p></div>
+      <fieldset class="rules"><legend>Send first</legend><div id="rules"></div></fieldset>
+      <section class="try" aria-labelledby="th"><header><h3 id="th">Try an order</h3><div class="amt"><label for="qty">Pieces ordered</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="qty" type="number" min="1" max="99" value="12"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One more"><i data-ui-icon="plus sm"></i></button></div></div></header>
+        <div class="sum" id="sum" role="status"></div><ol class="lots" id="lots" aria-label="Batches, in the order they leave"></ol></section>
+    </section>
+  </div>
+</main>
+<script>
+// Pinecone Outdoor Toys, the warehouse, on Monday 28 December 2026. The same products as in the other options, here with their batches.
+const $ = (id) => document.getElementById(id), E = ui.escape, D = ui.date, some = (n, w, m = w + 's') => `${n} ${n === 1 ? w : m}`;
+const RULES = { fefo: ['First to expire', 'For anything with a date on it'], fifo: ['First in', 'The oldest delivery goes first'], lifo: ['Last in', 'For stacks, where the newest is in front'], few: ['Fewest places to visit', 'The quickest walk, dates do not count'] };
+// batch: number, best before, arrived, shelf, pieces
+const GOODS = [
+  ['BUB', 'Bubble refill, 1 litre', 'fefo', [['B-2160', '2026-12-20', '2026-08-11', '2D', 4], ['B-2291', '2027-02-14', '2026-11-03', '2D', 9], ['B-2254', '2027-01-30', '2026-11-24', '5A', 7], ['B-2317', '2027-06-20', '2026-12-14', '2D', 11]]],
+  ['CHK', 'Pavement chalk, 20 sticks', 'fifo', [['C-131', '', '2026-11-30', '2D', 14], ['C-118', '', '2026-10-06', '5B', 12]]],
+  ['WTR', 'Water blaster, 800 ml', 'lifo', [['W-077', '', '2026-10-19', '3B', 6], ['W-081', '', '2026-12-02', '3B', 9]]],
+  ['FRB', 'Foam frisbee, Orange', 'few', [['F-402', '', '2026-09-14', '3A', 5], ['F-409', '', '2026-10-26', '6B', 11], ['F-415', '', '2026-12-09', '6C', 48]]],
+  ['GLV', 'Gardening gloves, Ages 4 to 6', 'fifo', [['G-055', '', '2026-11-16', '2D', 18]]]];
+const day = (iso) => D.fromIso(iso), TODAY = D.today(), nice = (iso) => { const d = day(iso); return `${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0, 3)}${d.getFullYear() === 2026 ? '' : ' ' + d.getFullYear()}`; }, left = (iso) => Math.round((day(iso) - TODAY) / 864e5);
+let P, cur, wants;
+const prod = (id = cur) => P.find((p) => p.id === id), dated = (p) => p.lots.some((l) => l.best);
+/* expired batches never leave; the rest in the order of the rule. Same rank: older delivery, then shelf */
+function order(p, n) {
+  const ok = p.lots.filter((l) => !l.best || left(l.best) >= 0), tie = (a, b) => a.came.localeCompare(b.came) || a.shelf.localeCompare(b.shelf);
+  const by = { fefo: (a, b) => (a.best || '9').localeCompare(b.best || '9') || tie(a, b), fifo: tie, lifo: (a, b) => b.came.localeCompare(a.came) || tie(a, b) }[p.rule];
+  if (by) ok.sort(by); else { /* shelves with the most pieces first, unless one shelf alone is enough: then the one that fits closest */
+    const on = {}; ok.forEach((l) => { on[l.shelf] = (on[l.shelf] || 0) + l.n; }); const S = Object.keys(on).sort((a, b) => on[b] - on[a]), one = S.filter((s) => on[s] >= n).pop(); if (one) S.unshift(...S.splice(S.indexOf(one), 1));
+    ok.sort((a, b) => S.indexOf(a.shelf) - S.indexOf(b.shelf) || tie(a, b)); }
+  let need = n; return [...ok.map((l) => { const t = Math.min(need, l.n); need -= t; return { ...l, t }; }), ...p.lots.filter((l) => !ok.includes(l)).map((l) => ({ ...l, t: 0, old: true }))];
+}
+function drawList() {
+  $('prods').innerHTML = P.map((p) => `<li><button class="ui-list__row" data-p="${p.id}" ${p.id === cur ? 'aria-current="true"' : ''}><span class="ui-two ui-two--wrap"><span>${E(p.name)}</span><small>${RULES[p.rule][0]}</small></span></button></li>`).join('');
+  $('pick').innerHTML = P.map((p) => `<option value="${p.id}" ${p.id === cur ? 'selected' : ''}>${E(p.name)}: ${RULES[p.rule][0].toLowerCase()}</option>`).join('');
+}
+function drawRules() {
+  const p = prod(); $('ph').textContent = p.name; $('ps').textContent = `${p.lots.reduce((s, l) => s + l.n, 0)} in stock at the warehouse, ${some(p.lots.length, 'batch', 'batches')}`;
+  $('rules').innerHTML = Object.entries(RULES).map(([k, [n, s]]) => { const no = k === 'fefo' && !dated(p); return `<label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="rule" value="${k}" ${p.rule === k ? 'checked' : ''} ${no ? 'disabled' : ''}><span class="ui-choice__text"><b>${n}</b><span class="ui-small ui-muted">${no ? 'These batches have no date' : s}</span></span></label>`; }).join('');
+}
+function drawLots(move) {
+  const p = prod(), L = order(p, wants), used = L.filter((l) => l.t), got = used.reduce((s, l) => s + l.t, 0), stops = new Set(used.map((l) => l.shelf)).size, was = {};
+  if (move) $('lots').querySelectorAll('li').forEach((x) => { was[x.dataset.l] = x.getBoundingClientRect().top; });
+  const stay = L.filter((l) => !l.old && l.t < l.n && l.best && left(l.best) <= 45).sort((a, b) => a.best.localeCompare(b.best))[0];
+  $('sum').innerHTML = `<b>${got < wants ? `Only ${got} of ${wants} can leave` : `${some(got, 'piece')} from ${some(stops, 'shelf', 'shelves')}`}</b>${got < wants ? `<span class="warn">${wants - got} short${L.some((l) => l.old) ? '. The expired batch is never sent' : ''}</span>` : ''}${stay && got >= wants ? `<span class="warn">${stay.n - stay.t} that expire on ${nice(stay.best)} stay behind</span>` : ''}`;
+  $('lots').innerHTML = L.map((l, i) => { const key = { fefo: 0, fifo: 1, lifo: 1, few: 2 }[p.rule], f = [l.best || dated(p) ? ['Best before', l.best ? nice(l.best) + (l.old ? '<br><span class="bad">Expired</span>' : '') : '<span class="bad">Date missing</span>'] : ['Batch', l.no], ['Arrived', nice(l.came)], ['Shelf', l.shelf]];
+    return `<li class="lot ${l.t ? 'is-taken' : ''}" data-l="${l.no}"><span class="no">${l.old ? '–' : i + 1}</span><span class="take">${l.old ? 'Held back' : l.t ? `Take ${l.t}` : 'Stays'}<small>${l.old || !l.t ? some(l.n, 'piece') : `of ${l.n}`}</small></span>${f.map(([t, v], k) => `<dl class="${k === key && !(k === 0 && !dated(p)) ? 'is-key' : ''} ${k % 2 ? '' : 'odd'}"><dt>${t}</dt><dd>${v}</dd></dl>`).join('')}<dl><dt>${dated(p) ? 'Batch' : ''}</dt><dd>${dated(p) ? l.no : ''}</dd></dl></li>`; }).join('');
+  if (move && !matchMedia('(prefers-reduced-motion: reduce)').matches) $('lots').querySelectorAll('li').forEach((x) => { const d = (was[x.dataset.l] ?? x.getBoundingClientRect().top) - x.getBoundingClientRect().top; if (d) x.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 220, easing: 'ease-out' }); });
+}
+function draw() { drawList(); drawRules(); drawLots(); }
+function setRule(p, r) { p.rule = r; drawList(); if (p.id === cur) { document.querySelector(`[name=rule][value=${r}]`).checked = true; drawLots(true); } }
+function go(id) { cur = id; draw(); }
+$('rules').addEventListener('change', (e) => { const p = prod(), old = p.rule; setRule(p, e.target.value); ui.toast(`${p.name}: ${RULES[p.rule][0].toLowerCase()}, from the next order`, { action: 'Undo', onAction: () => setRule(p, old) }); });
+$('prods').addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (b) { go(b.dataset.p); document.querySelector(`[data-p="${cur}"]`).focus(); } });
+$('prods').addEventListener('keydown', (e) => { if (!/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); const all = [...$('prods').querySelectorAll('button')]; all[all.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1)]?.focus(); });
+$('pick').addEventListener('change', () => go($('pick').value));
+$('qty').addEventListener('input', () => { const n = parseInt($('qty').value, 10); if (n > 0) { wants = Math.min(n, 99); drawLots(true); } });
+$('qty').addEventListener('blur', () => { $('qty').value = wants; });
+document.addEventListener('ui:state', () => {
+  const s = ui.state; P = GOODS.map(([id, name, rule, lots]) => ({ id, name, rule, lots: lots.map(([no, best, came, shelf, n]) => ({ no, best, came, shelf, n })) })); cur = { 'no-dates': 'CHK', 'fewest-places': 'BUB' }[s] || 'BUB'; wants = s === 'not-enough' ? 30 : 12; $('qty').value = wants;
+  const r = { 'first-in': 'fifo', 'last-in': 'lifo', 'fewest-places': 'few' }[s]; if (r) prod().rule = r; if (s === 'date-missing') prod().lots[3].best = ''; draw(); });
+</script>
+</body>
+</html>

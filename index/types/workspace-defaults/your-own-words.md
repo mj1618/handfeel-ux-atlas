@@ -78,5 +78,5 @@ Each thing has its two fields side by side under its name. The example stands be
 ## Also consider
 
 - [Numbering, currency and unit settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/company-defaults.md): Set the defaults that show up everywhere, and see what they do first.
-- [Website settings and menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md): Set a website's name, look, address, pages, menu, notices and code, and what search shows.
+- [Website settings and menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/site-settings.md): Set a website's name, look, address, pages, menu, notices, code and app, and what search shows.
 - [Translated pages and texts](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations.md): Read a page in your own language, find what exists in it, and mend what is translated wrongly.

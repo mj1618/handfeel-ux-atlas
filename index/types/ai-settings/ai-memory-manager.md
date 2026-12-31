@@ -3,7 +3,7 @@
 
 A list of all it remembers: find, correct or forget one, and a notice in the chat when it learns.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Assistants that keep facts, names and habits from chats.
@@ -86,3 +86,4 @@ One column; tabs scroll sideways, the two icon buttons stay beside each sentence
 - [Custom instructions](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-settings/custom-instructions.md): Two text fields, about you and how to answer, with an example that shows the difference.
 - [AI project workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/ai-project-workspace.md) in AI assistant pages: One page holds the files, instructions and chats of one project.
 - [Private AI chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-notices/private-ai-chat.md) in AI warnings and limits: Switched on before you start: the page looks different, and the chat is not saved or remembered.
+- Alternative to [AI companion with a character](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-assistant-pages/companion-with-a-character.md) in AI assistant pages: Choose or make a character to talk to, set how close it may get, and see what it remembers.

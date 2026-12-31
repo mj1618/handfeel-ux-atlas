@@ -74,4 +74,4 @@ First table on the left, the others below each other on the right. Ports have a 
 ## Also consider
 
 - [Join with two column menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/combine-tables/two-column-menus.md): Pick the column that is the same in both tables, tick what to add, and see how many match.
-- [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md): Look into the tables of a database and change rows with care.
+- [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md): Look into a database and change what is stored there with care.

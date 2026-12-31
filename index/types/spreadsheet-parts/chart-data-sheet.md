@@ -3,7 +3,7 @@
 
 Press Edit data: a small sheet opens beside the chart, and each number you type moves it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Charts in slides, documents, pages and emails that carry their own few numbers.

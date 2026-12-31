@@ -3,7 +3,7 @@
 
 Add kinds of record, give them fields and link them in plain sentences. See it all as a diagram.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Admins of a CRM, shop or no-code tool who keep something the product does not know yet: deliveries, contracts, pets

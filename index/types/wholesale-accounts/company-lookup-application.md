@@ -3,7 +3,7 @@
 
 Type a company name or number, say "Yes, this is us", add your name and email.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Countries with an open company register, and applicants that are mostly companies.
@@ -78,3 +78,4 @@ The field and the card fill the screen; the buttons are full width. A number ope
 - [Business and tax number field](https://mj1618.github.io/handfeel-ux-atlas/index/types/id-number-fields/tax-number-field.md) in ID, tax, PIN, expiry date and number plate fields: Type a company number and the register shows whose it is and fills the name.
 - [Sign-up with team discovery](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/finds-your-team.md) in Sign-up and joining: After you confirm your work email, it lists the teams you can join.
 - [Trade account application](https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts/trade-account-application.md): One form for company, contact, how to pay and proof that you resell.
+- Alternative to [Buy without tax: number or certificate](https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts/tax-free-certificate.md): Type a tax number or send the certificate, and the tax goes from the basket until it ends.

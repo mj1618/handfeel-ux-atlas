@@ -3,7 +3,7 @@
 
 Pick a size from pictures, then address, hand over and pay, with the price always in view.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Carriers, marketplaces and shops whose customers send a parcel now and then
@@ -84,5 +84,6 @@ Two cards in a row, steps show only the current name, the side column goes and t
 - [Return label to print](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff/printable-return-label.md) in Pick-up points and drop-off: See the label, pick the paper, print it, then see where to stick it.
 - [Bulk shipping labels](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/bulk-labels.md) in Orders and dispatch: Buy and print all labels at once; only orders with a problem ask you something.
 - [Saved address picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/saved-first.md) in Address and place fields: Your saved addresses are a list. Pick one, edit it in place, or add another.
+- Alternative to [What may be sent to this country](https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels/what-may-go-to-this-country.md): Pick country and contents and read yes, no or only if, with size limits and papers.
 - Alternative to [Add parcels from mail, a scan or a paste](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking/add-from-mail-scan-or-paste.md) in Parcel tracking and missing parcels: Paste any text with a number, scan the label, or add what was found in your mail.
 - Alternative to [Courier website: send in three steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/delivery-and-moving-websites/courier-website-send-in-three-steps.md) in Courier, freight and moving websites: Size, address, pay: one open step at a time, with the price always beside it.

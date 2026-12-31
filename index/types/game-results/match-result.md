@@ -3,7 +3,7 @@
 
 Your place or Victory in huge letters, everybody else in a table, and Play again.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Races, matches and quizzes between people or teams
@@ -73,4 +73,6 @@ Place, rank box, then the table. Race again and Leave stay fixed at the bottom.
 
 - [Points and levels (XP)](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/points-and-levels.md) in Badges, ranks and streaks: Everything useful gives points; a bar shows how many are left to the next level.
 - [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md): Show many records of one kind so people can find, compare and act on them.
+- Alternative to [Race HUD with lap, place and gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens/lap-and-position.md) in Game screens: Your place and lap, the seconds to the one ahead and behind, and each part of the lap against your best.
+- Alternative to [Scoreboard on a held key](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/scoreboard-while-you-play.md): Hold Tab and the table of all players lies over the running game. Let go and it is gone.
 - Alternative to [Tournament match lobby](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/tournament-match-lobby.md) in Game lobbies and matchmaking: Two teams check in, take out maps in turns, play and report the score.

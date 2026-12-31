@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review hours before billing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+  body { background: var(--surface); }
+  .top { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top h1:focus { outline: none; } .top h1 { margin: 0; min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  @media (max-width: 860px) { .top { padding-inline: var(--sp-4); min-height: 56px; gap: var(--sp-2); } }
+  /* ---- this option ---- */
+  h2, p, ul, dl { margin: 0; } h2 { font-size: var(--fs-16); line-height: 24px; } [tabindex="-1"]:focus { outline: 0; }
+  .ui-page { max-width: 1280px; margin-inline: auto; gap: var(--sp-5); padding-top: var(--sp-6); } .ui-with-aside { grid-template-columns: minmax(0, 1fr) 300px; gap: var(--sp-8); }
+  .lines { list-style: none; padding: 0; } .hd, .ln { display: grid; grid-template-columns: 40px 104px minmax(0, 1fr) 56px 76px 92px 36px; gap: 0 var(--sp-3); align-items: start; } .hd { padding-bottom: 6px; border-bottom: 1px solid var(--line-press); font-size: var(--fs-13); color: var(--text-muted); } .hd :nth-child(n + 4) { text-align: right; }
+  .ln { padding: 10px 0; border-bottom: 1px solid var(--line); } .ln .ok { margin: 8px 0 0 2px; } .ln .n { text-align: right; padding-top: 7px; } .ln .w { padding-top: 6px; } .ln .w small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+  .ln textarea { display: block; width: 100%; min-height: 36px; padding: 6px 8px; margin: 0; resize: none; field-sizing: content; border-color: var(--line); background: none; } .ln textarea:hover { border-color: var(--line-field); } .ln textarea:focus { border-color: var(--accent); background: var(--surface); } .ln .h { padding-inline: 8px; }
+  .under { padding: 4px 8px 0; display: grid; gap: 6px; justify-items: start; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .under:empty { display: none; } .under .flag { display: flex; gap: 6px; color: var(--text); } .under .flag .ui-icon { flex: none; margin-top: 2px; color: var(--warn); } .under .ui-select { width: 240px; max-width: 100%; } .under .bad { color: var(--bad); }
+  .ln.is-out .n b, .ln.is-out textarea { color: var(--text-muted); text-decoration: line-through; } .n b { font-weight: var(--fw-regular); }
+  .sum { position: sticky; top: 84px; display: grid; gap: var(--sp-4); } .left-of b { display: block; font-size: var(--fs-32); line-height: 40px; font-variant-numeric: tabular-nums; } .left-of .ui-progress { width: 100%; margin-top: var(--sp-2); }
+  .sum .ui-dl dd { font-variant-numeric: tabular-nums; } .go { display: grid; gap: var(--sp-2); } .short { display: none; }
+  .res { max-width: 640px; display: grid; gap: var(--sp-5); }
+  @media (max-width: 1000px) { .ui-with-aside { grid-template-columns: minmax(0, 1fr); } .sum { position: static; } .sum { padding-bottom: 96px; } }
+  @media (max-width: 700px) { .hd { display: none; } .lines { border-top: 1px solid var(--line-press); } .ln { grid-template-columns: 36px minmax(0, 1fr) 92px 44px; gap: 4px var(--sp-2); padding: 14px 0; } .ln .ok { grid-row: 1; margin-top: 4px; } .ln .w { grid-column: 2; grid-row: 1; padding: 0; } .ln .w small { display: inline; } .ln .w small::before { content: ' '; } .ln .t { grid-column: 1 / -1; grid-row: 2; } .ln .lg { grid-column: 1 / 3; grid-row: 3; text-align: left; padding: 10px 8px 0; color: var(--text-muted); } .ln .lg::before { content: 'Logged '; } .ln .lg::after { content: ' h, to bill'; } .ln .hh { grid-column: 3 / -1; grid-row: 3; } .ln .a { grid-column: 3; grid-row: 1; padding: 0; } .ln .mm { grid-column: 4; grid-row: 1; margin-top: -10px; } .short { display: inline; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="ui-btn ui-btn--ghost ui-btn--icon" href="#list" aria-label="Back to unbilled work" id="back"><i data-ui-icon="arrow-left"></i></a><h1 id="h" tabindex="-1">Review before billing</h1><span id="st"></span></header>
+<main class="ui-page" id="page"><div><h2 class="ui-title">Hartwell Property Group</h2><p class="ui-muted" id="lead"></p></div>
+  <div class="ui-with-aside" id="work"><section aria-label="Hours to review"><div class="hd" aria-hidden="true"><span>Read</span><span>Who</span><span style="padding-left:9px">What the customer will read</span><span>Logged</span><span>To bill</span><span>Amount</span><span></span></div><ul class="lines" id="lines"></ul></section>
+    <aside class="sum" aria-label="What is left"><div class="left-of"><span>Share of the value you bill</span><b id="pct" role="status"></b><progress class="ui-progress" id="bar" max="100" aria-label="Share of the value that is billed"></progress></div><dl class="ui-dl" id="dl"></dl><div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="ok"></button><p class="ui-small ui-muted" id="todo"></p></div></aside></div>
+  <section class="res" id="res" hidden></section></main>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item" data-do="off"><i data-ui-icon="scissors"></i><span>Write off</span></button><button class="ui-menu__item" data-do="next"><i data-ui-icon="calendar"></i><span>Bill next time</span></button><button class="ui-menu__item" data-do="back"><i data-ui-icon="undo"></i><span>As it was logged</span></button></div>
+<script>
+const $ = (id) => document.getElementById(id), E = ui.escape, money = (c) => ui.money(c / 100), cash = (c) => ui.money(c / 100, ''), hrs = (n) => String(Math.round(n * 100) / 100);
+const WHY = ['Our own mistake', 'Took longer than it should', 'Two people for one job', 'Learning time', 'Goodwill'];
+/* day, who, text, hours, price an hour in cents, what a careful reader would stop at */
+const LOG = [['3 Dec', 'Malik Osei', 'Planned the office move with Tomas Arvedson', 2, 12000], ['4 Dec', 'Priya Raghunathan', 'network stuff', 3.5, 12000, 'Says little. What was done?'], ['9 Dec', 'Malik Osei', 'Moved 14 desks, tested phones and printers', 6, 12000], ['9 Dec', 'Priya Raghunathan', 'Moved 14 desks, tested phones and printers', 6, 12000, 'Same day and same words as Malik Osei'], ['10 Dec', 'Malik Osei', 'Looked for a fault that came from our own cable plan', 2.5, 12000], ['15 Dec', 'Imogen Kerr', 'Call with Tomas Arvedson about door access', .5, 9500], ['17 Dec', 'Priya Raghunathan', 'misc', 1, 9500, 'Says little. What was done?'], ['22 Dec', 'Malik Osei', 'Set up door access for 22 staff', 4, 12000]];
+let L, at, approved;
+const num = (s) => { const t = String(s).trim().replace(',', '.'); return /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; };
+const bill = (l) => l.next ? 0 : isNaN(num(l.h)) ? 0 : Math.min(num(l.h), l.log), worth = (l) => Math.round(l.log * l.p), amt = (l) => Math.round(bill(l) * l.p), cut = (l) => !l.next && worth(l) - amt(l) > 0;
+const fault = (l) => l.next ? '' : isNaN(num(l.h)) ? 'Write the hours as a number, such as 1.5' : num(l.h) > l.log ? `Only ${hrs(l.log)} were logged` : cut(l) && !l.why ? 'Choose a reason' : !l.t.trim() ? 'Write what was done' : '';
+const li = (i) => $('lines').querySelector(`[data-i="${i}"]`);
+function under(i) {                                  // only what stands below the text: the fields are never drawn again
+  const l = L[i], b = li(i), u = b.querySelector('.under'), f = fault(l), key = [l.next, cut(l), l.t !== l.old, l.flag && !l.read && l.t === l.old, l.shout ? f : '', cut(l) && bill(l)].join('|');
+  b.classList.toggle('is-out', !l.next && cut(l) && !bill(l)); b.querySelector('.ok').checked = l.read; b.querySelector('.a b').textContent = cash(amt(l)); const h = b.querySelector('.h'); h.disabled = l.next; const bad = l.shout && f && f !== 'Choose a reason' && l.t.trim(); if (bad) h.setAttribute('aria-invalid', 'true'); else h.removeAttribute('aria-invalid');
+  if (u.dataset.key === key) return; u.dataset.key = key;
+  u.innerHTML = (l.flag && !l.read && l.t === l.old ? `<span class="flag">${ui.icon('alert', 'sm')}${l.flag}</span>` : '') + (l.t !== l.old ? `<span>Logged as “${E(l.old)}”</span>` : '') + (l.next ? '<span>Not on this bill. It waits for the next one.</span>' : '') + (cut(l) ? `<span class="ui-select ui-select--sm"><select data-why aria-label="Why ${money(worth(l) - amt(l))} less"${l.shout && !l.why ? ' aria-invalid="true"' : ''}><option value="">Why ${money(worth(l) - amt(l))} less?</option>${WHY.map((w) => `<option${w === l.why ? ' selected' : ''}>${w}</option>`).join('')}</select></span>` : '') + (l.shout && f ? `<span class="bad">${f}</span>` : '');
+}
+function sums() {
+  const all = L.reduce((t, l) => t + worth(l), 0), next = L.filter((l) => l.next).reduce((t, l) => t + worth(l), 0), on = L.reduce((t, l) => t + amt(l), 0), off = all - next - on, p = all - next ? Math.round(on / (all - next) * 100) : 0, read = L.filter((l) => l.read).length, wait = L.filter(fault).length;
+  if ($('pct').textContent !== p + '%') $('pct').textContent = p + '%'; $('bar').value = p; $('bar').classList.toggle('ui-progress--warn', p < 80);
+  $('dl').innerHTML = `<dt>Logged, ${hrs(L.reduce((t, l) => t + l.log, 0))} h</dt><dd>${money(all)}</dd><dt>Written off</dt><dd>${off ? '−' : ''}${money(off)}</dd>${next ? `<dt>Next time</dt><dd>−${money(next)}</dd>` : ''}<dt><b>To bill, before GST</b></dt><dd><b>${money(on)}</b></dd>`;
+  $('ok').textContent = `Approve ${money(on)}`; $('todo').textContent = read < L.length ? `${read} of ${L.length} lines read` : wait ? `${wait} ${wait === 1 ? 'line needs' : 'lines need'} a reason or a number` : 'All lines read. Next is the invoice.'; return { on, off, p, next };
+}
+function draw() {
+  $('st').innerHTML = `<span class="ui-badge${approved ? ' ui-badge--good' : ''}">${approved ? 'Approved' : 'Before the invoice'}</span>`; $('work').hidden = approved || !L.length; $('res').hidden = !approved && !!L.length; $('lead').textContent = L.length ? 'Hours from 3 to 22 December 2026. You approve, then the invoice is made.' : '';
+  if (!L.length) { $('res').innerHTML = `<div class="ui-empty">${ui.art('done')}<h3>Nothing to review</h3><p>Hours turn up here when they are logged and not billed yet.</p></div>`; return; }
+  const s = (() => { $('lines').innerHTML = L.map((l, i) => `<li class="ln" data-i="${i}"><input class="ui-check ok" type="checkbox" aria-label="Read: ${l.d}, ${l.who}"${l.read ? ' checked' : ''}><span class="w">${l.d}<small>${l.who}</small></span><div class="t"><textarea class="ui-textarea" rows="1" aria-label="Text for the customer, ${l.d}, ${l.who}">${E(l.t)}</textarea><div class="under"></div></div><span class="n lg ui-num">${hrs(l.log)}</span><span class="hh"><input class="ui-input ui-input--num h" inputmode="decimal" value="${l.h}" aria-label="Hours to bill, ${l.d}, ${l.who}"></span><span class="n a ui-num"><b></b></span><span class="mm"><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for ${l.d}, ${l.who}">${ui.icon('more')}</button></span></li>`).join(''); L.forEach((l, i) => under(i)); return sums(); })();
+  if (approved) { const by = {}; L.filter(cut).forEach((l) => by[l.why] = (by[l.why] || 0) + worth(l) - amt(l)); const re = L.filter((l) => l.t !== l.old).length;
+    $('res').innerHTML = `<div><h2 class="ui-title" id="done" tabindex="-1">${money(s.on)} approved for billing</h2><p class="ui-muted">Imogen Kerr, 28 December. Draft invoice INV-2046 has these lines, in your words.</p></div><dl class="ui-dl ui-dl--rows"><div><dt>Share of the value that is billed</dt><dd>${s.p}%</dd></div>${Object.entries(by).map(([k, v]) => `<div><dt>Written off: ${k.toLowerCase()}</dt><dd>${money(v)}</dd></div>`).join('')}${s.next ? `<div><dt>Waits for the next bill</dt><dd>${money(s.next)}</dd></div>` : ''}<div><dt>Texts rewritten</dt><dd>${re}</dd></div></dl><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="inv">Open the invoice</button><button class="ui-btn" id="again">Review again</button></div>`; }
+}
+const touch = (i) => { under(i); sums(); };
+$('lines').addEventListener('input', (e) => { const b = e.target.closest('[data-i]'), l = b && L[b.dataset.i]; if (!l || !e.target.matches('textarea, .h')) return; if (e.target.matches('textarea')) { l.t = e.target.value; l.read = true; } if (e.target.matches('.h')) { l.h = e.target.value; l.read = true; if (l.shout && !fault(l)) l.shout = false; } touch(b.dataset.i); });
+$('lines').addEventListener('change', (e) => { const b = e.target.closest('[data-i]'), l = L[b.dataset.i]; if (e.target.matches('.ok')) l.read = e.target.checked; if (e.target.matches('[data-why]')) { l.why = e.target.value; l.shout = false; } if (e.target.matches('.h') && (isNaN(num(l.h)) || num(l.h) > l.log)) l.shout = true; touch(b.dataset.i); });
+$('lines').addEventListener('keydown', (e) => { const b = e.target.closest('[data-i]'); if (!b || e.key !== 'Enter' || e.isComposing) return; const i = +b.dataset.i, same = e.target.matches('.h') ? '.h' : e.target.matches('textarea') ? 'textarea' : ''; if (!same || e.shiftKey) return; e.preventDefault(); L[i].read = true; touch(i); const next = li(i + 1); if (next) { const f = next.querySelector(same); f.focus(); f.select(); } else $('ok').focus(); });
+$('lines').addEventListener('click', (e) => { const b = e.target.closest('[data-ui-menu]'); if (b) at = +b.closest('[data-i]').dataset.i; });
+$('more').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d) return; ui.hide($('more')); const i = at, was = { ...L[i] }, l = L[i], b = li(i); const put = () => { b.querySelector('.h').value = l.h; b.querySelector('textarea').value = l.t; touch(i); };
+  if (d === 'off') { l.h = '0'; l.next = false; l.read = true; } if (d === 'next') { l.next = true; l.h = hrs(l.log); l.why = ''; l.read = true; } if (d === 'back') Object.assign(l, { h: hrs(l.log), next: false, why: '', t: l.old, shout: false }); put();
+  setTimeout(() => (d === 'off' ? b.querySelector('[data-why]') : b.querySelector('[data-ui-menu]'))?.focus()); ui.toast({ off: 'Written off. Say why', next: 'Waits for the next bill', back: 'As it was logged' }[d], { action: 'Undo', onAction() { Object.assign(l, was); put(); } }); });
+$('ok').onclick = () => { const i = L.findIndex((l) => fault(l) || !l.read); if (i >= 0) { const l = L[i], f = fault(l); if (f) { l.shout = true; touch(i); (li(i).querySelector(f === 'Choose a reason' ? '[data-why]' : f === 'Write what was done' ? 'textarea' : '.h')).focus(); } else { li(i).querySelector('.ok').focus(); ui.toast(`${L.filter((x) => !x.read).length} lines are not read yet. This is the first.`, { kind: 'info' }); } return; } approved = true; ui.toast.clear(); draw(); scrollTo(0, 0); ui.settle($('res')); setTimeout(() => $('done').focus()); };
+$('res').onclick = (e) => { const b = e.target.closest('button'); if (b?.id === 'again') { approved = false; draw(); $('h').focus(); } if (b?.id === 'inv') ui.toast('This would open draft INV-2046'); };
+$('back').onclick = (e) => { e.preventDefault(); ui.toast('This would go back to unbilled work'); };
+document.addEventListener('ui:state', () => { const s = ui.state; approved = s === 'approved'; L = LOG.map(([d, who, t, log, p, flag]) => ({ d, who, t, old: t, log, h: hrs(log), p, flag, why: '', next: false, read: false, shout: false }));
+  if (s !== 'as-it-opens') { L[0].read = L[1].read = L[2].read = L[4].read = true; L[1].t = 'Laid 6 network cables and set up the switch'; L[4].h = '0'; L[4].why = WHY[0]; }
+  if (approved || s === 'much-cut' || s === 'reason-missing') { L.forEach((l) => l.read = true); L[3].h = '4'; L[3].why = WHY[2]; L[6].next = true; } if (s === 'much-cut') { L[2].h = '4'; L[2].why = WHY[1]; L[7].h = '3'; L[7].why = WHY[3]; } if (s === 'reason-missing') L[3].why = ''; if (s === 'nothing-to-review') L = []; draw(); if (s === 'reason-missing') { L[3].shout = true; touch(3); } });
+</script>
+</body>
+</html>

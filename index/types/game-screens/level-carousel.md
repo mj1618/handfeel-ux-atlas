@@ -3,7 +3,7 @@
 
 One large picture at a time. Swipe, or use the arrows, for the level before or after.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Up to about 12 places that look different: tracks, worlds, chapters, characters

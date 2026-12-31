@@ -3,7 +3,7 @@
 
 Your own list of prices. Press a change to see percent, money or what you have gained.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps people open every day to look at the same five to thirty shares, funds or coins
@@ -79,4 +79,6 @@ The small chart is left out. Price stands above the change at the right, name an
 - [Stock price card](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/stock-price-card.md): A small block with name, price now, change today and a tiny chart. Only the digits move.
 - [Symbol search](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/symbol-search.md): Type a name or code; each result shows its market, what kind it is and the price now.
 - [Lists and feeds](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists.md): Let someone scan a list, spot the right item, and open it or deal with it.
+- Alternative to [Market overview by sector](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/market-overview.md): No name needed: indexes on top, sectors as blocks, then the biggest rises and falls.
+- Alternative to [Market map (stock heat map)](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/market-map.md): A block for each company, sized by its worth, grouped by trade and coloured by today's change.
 - Alternative to [Scrolling ticker tape](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers/ticker-tape.md): One thin line of prices runs across the page. A button stops it, or it stands still.

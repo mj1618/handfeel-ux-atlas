@@ -3,7 +3,7 @@
 
 The same amount moves on fixed days, listed by the day it leaves next.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Fixed amounts on known days: rent, bills, an allowance, saving every month

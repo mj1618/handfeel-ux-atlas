@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Count sheet in shelf order</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; } html { --bar-bottom: 88px; }
+  .ui-page { max-width: 980px; margin-inline: auto; padding-bottom: 24px; }
+  .shelf { margin-top: 24px; } .shelf > h2, .hd { display: grid; grid-template-columns: minmax(0, 1fr) 316px 92px; gap: 16px; align-items: end; } .shelf > h2 { font-size: var(--fs-16); line-height: 24px; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); } .shelf > h2 span + span { font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); } .shelf > h2 span:last-child { text-align: right; }
+  .it { display: grid; grid-template-columns: minmax(0, 1fr) 316px 92px; gap: 4px 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); background: var(--bg); } .it .nm { min-width: 0; } .it .nm b { font-weight: var(--fw-medium); display: block; } .it .nm small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; }
+  .qs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .qs label { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 6px; align-items: center; font-size: var(--fs-13); color: var(--text-muted); } .qs input { height: 36px; min-width: 0; width: 100%; box-sizing: border-box; padding: 0 8px; text-align: right; font: inherit; font-size: var(--fs-16); font-variant-numeric: tabular-nums; color: var(--text); background: var(--surface); border: 1px solid var(--line-field); border-radius: var(--r-md); } .qs input[aria-invalid="true"] { border-color: var(--bad); }
+  .val { text-align: right; font-variant-numeric: tabular-nums; } .it:not(.is-in) .val { color: var(--text-muted); } .hint { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--warn); font-weight: var(--fw-medium); } .hint.is-bad { color: var(--bad); }
+  .arr { display: none; gap: 4px; justify-content: flex-end; } .is-arr .it { grid-template-columns: 40px minmax(0, 1fr) auto; } .is-arr .qs, .is-arr .val, .is-arr .hint, .is-arr .shelf > h2 span + span { display: none; } .is-arr .arr { display: flex; } .grab { display: none; } .is-arr .grab { display: grid; place-items: center; width: 40px; height: 40px; cursor: grab; touch-action: none; color: var(--text-muted); } .it.is-held { box-shadow: var(--shadow); position: relative; z-index: 1; }
+  .foot { position: sticky; bottom: 0; z-index: 2; background: var(--bg); border-top: 1px solid var(--line-press); } .foot > div { max-width: 980px; margin-inline: auto; padding: 12px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; } .foot dl { margin: 0; } .foot dt { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .foot dd { margin: 0; font-variant-numeric: tabular-nums; line-height: 24px; } .foot dl:first-child dd { font-size: var(--fs-20); font-weight: var(--fw-strong); } .foot .ui-btn { margin-left: auto; }
+  .miss li { padding: 8px 0; border-bottom: 1px solid var(--line); } .end { display: grid; gap: 24px; } .end .big { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  @media (max-width: 720px) { .shelf > h2 { grid-template-columns: minmax(0, 1fr) auto; } .shelf > h2 span:nth-child(2) { display: none; } .it { grid-template-columns: minmax(0, 1fr) auto; } .it .nm { grid-column: 1; } .val { grid-column: 2; grid-row: 1; align-self: start; } .qs { grid-column: 1 / -1; } .qs input { height: 44px; } .foot > div { padding: 10px 16px; gap: 4px 20px; } .foot .ui-btn { flex: 1 1 100%; } .is-arr .it { grid-template-columns: 44px minmax(0, 1fr) auto; } .is-arr .it .nm { grid-column: 2; } html { --bar-bottom: 130px; } }
+  @media (max-width: 380px) { .qs label { grid-template-columns: 44px minmax(0, 1fr); } .qs { gap: 4px; } }
+</style>
+</head>
+<body>
+<main class="ui-page" id="count">
+  <header class="ui-pagehead"><div class="ui-pagehead__title"><h1>Stock count</h1></div><div class="ui-pagehead__actions"><button class="ui-btn" id="arr" aria-pressed="false"><i data-ui-icon="sort"></i><span>Change the order</span></button></div><p class="ui-pagehead__lead" id="lead">Marlow Street Kitchen. Listed as it stands on the shelf.</p></header>
+  <div class="ui-tabs" role="tablist" aria-label="Places" id="tabs"></div>
+  <div id="sheet" role="tabpanel"></div>
+</main>
+<main class="ui-page" id="done" hidden></main>
+<div class="foot" id="foot"><div><dl><dt>Counted so far</dt><dd id="sum"></dd></dl><dl><dt id="lastd">Last count, 21 Dec</dt><dd id="last"></dd></dl><dl><dt>Counted</dt><dd id="n" role="status"></dd></dl><button class="ui-btn ui-btn--primary ui-btn--lg" id="fin">Finish count</button></div></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="askt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="askt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ul class="miss" id="miss"></ul></div><div class="ui-dialog__foot"><button class="ui-btn is-start" data-ui-close="zero">They are all gone, 0</button><button class="ui-btn" data-ui-close="last">Use the last count</button><button class="ui-btn ui-btn--primary" data-ui-close="go" autofocus>Go and count</button></div></dialog>
+<script>
+// Marlow Street Kitchen: a small restaurant with a bar. Cases, bottles and open ones need goods like these, so this option has its own.
+const $ = (id) => document.getElementById(id), E = ui.escape, money = (n) => ui.money(n);
+// name, case word, units in a case, unit word, cost of one unit, last count in units, counted already [cases, units]
+const KITCHEN = [
+  ['Walk-in fridge', [['Top shelf', [['Cream, 1 litre', 'box', 12, 'bottle', 4.1, 19, [1, 5]], ['Butter, unsalted, 250 g', 'box', 40, 'block', 3.35, 58, [1, 12]], ['Parmesan wheel, quarter', '', 0, 'piece', 78, 1.5, [null, 1.25]]]], ['Middle shelf', [['Eggs, free range, 30 a tray', 'box', 6, 'tray', 11.5, 8, [1, 1]], ['Chicken stock, 2 litres', '', 0, 'tub', 9.8, 6, [null, 4]]]], ['Bottom shelf', [['Lemons', 'box', 75, 'piece', .48, 110, [1, 30]], ['Baby spinach, 1.5 kg', '', 0, 'bag', 14.2, 3, [null, 0]]]]]],
+  ['Dry store', [['Left wall', [['Olive oil, extra virgin, 4 litres', 'case', 4, 'tin', 46, 7, [1, 2.5]], ['Chopped tomatoes, 2.5 kg', 'case', 6, 'tin', 6.9, 27]]], ['Right wall', [['Carnaroli rice, 1 kg', 'case', 10, 'bag', 8.4, 24], ['Plain flour, 12.5 kg', '', 0, 'sack', 17.9, 3.5]]]]],
+  ['Bar', [['Behind the bar', [['Gin, 700 ml', 'case', 6, 'bottle', 41, 9.5], ['Aperitivo, 700 ml', 'case', 6, 'bottle', 29, 7.25], ['Lemons', 'box', 75, 'piece', .48, 12]]], ['Bar fridge', [['House white, Pinot Grigio, 750 ml', 'case', 12, 'bottle', 11.2, 31], ['Sparkling water, 750 ml', 'case', 12, 'bottle', 2.15, 44], ['Lager, 330 ml', 'case', 24, 'bottle', 2.05, 71]]]]]];
+let K, tab, arr;
+const all = () => K.flatMap((p) => p.shelves.flatMap((s) => s.items)), find = (id) => all().find((x) => x.id === id);
+/* 2, 0.5, .5, 1/2 and ½ are read. Empty is "not counted", 0 is "none" */
+function read(t) { t = String(t ?? '').trim().replace(',', '.').replace('½', '.5').replace('¼', '.25').replace('¾', '.75'); if (!t) return null; const f = t.match(/^(\d+)\/(\d+)$/); if (f && +f[2]) return f[1] / f[2]; return /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; }
+const units = (x) => { const c = read(x.c), u = read(x.u); if (c === null && u === null) return null; return Number.isNaN(c) || Number.isNaN(u) ? NaN : (c || 0) * x.per + (u || 0); };
+const many = (n, w) => w === 'box' ? (n === 1 ? 'box' : 'boxes') : n === 1 || (n > 0 && n < 1) ? w : w + 's', f2 = (n) => String(Math.round(n * 100) / 100);
+const words = (x, n) => { if (!x.per) return `${f2(n)} ${many(n, x.unit)}`; const c = Math.floor(n / x.per), u = Math.round((n - c * x.per) * 100) / 100; return [c ? `${c} ${many(c, x.pack)}` : '', u || !c ? `${f2(u)} ${many(u, x.unit)}` : ''].filter(Boolean).join(', '); };
+const value = (x) => { const n = units(x); return n > 0 ? n * x.cost : 0; };
+function hint(x) {
+  const n = units(x); if (n === null) return ''; if (Number.isNaN(n)) return `<p class="hint is-bad">Write a number, such as 3 or 0.5</p>`; const c = read(x.c);
+  if (x.per && c >= 2 && n > x.last * 3 + x.per) return `<p class="hint">${f2(c)} ${many(c, x.pack)} are ${f2(n)} ${many(n, x.unit)}. Last time it was ${words(x, x.last)}.<button class="ui-btn ui-btn--sm" data-swap="${x.id}">I meant ${f2(c)} ${many(c, x.unit)}</button></p>`;
+  return '';
+}
+const row = (x) => `<li class="it" data-it="${x.id}"><span class="grab" aria-hidden="true">${ui.icon('grip')}</span><div class="nm"><b>${E(x.name)}</b><small>Last ${words(x, x.last)}</small></div><div class="qs">${x.per ? `<label><input inputmode="decimal" autocomplete="off" data-q="c" value="${x.c}" aria-label="${E(x.name)}, ${many(2, x.pack)} of ${x.per}">` + `<span data-w="c"></span></label>` : '<span></span>'}<label style="grid-column:span 2"><input inputmode="decimal" autocomplete="off" data-q="u" value="${x.u}" aria-label="${E(x.name)}, ${many(2, x.unit)}"><span data-w="u"></span></label></div><span class="val"></span><span class="arr"><button class="ui-btn ui-btn--icon" data-mv="-1" aria-label="${E(x.name)} up">${ui.icon('arrow-up')}</button><button class="ui-btn ui-btn--icon" data-mv="1" aria-label="${E(x.name)} down">${ui.icon('arrow-down')}</button></span></li>`;
+function sheet() { $('sheet').className = arr ? 'is-arr' : ''; $('sheet').innerHTML = K[tab].shelves.map((s, i) => `<section class="shelf"><h2><span>${E(s.name)}</span><span>An open one is a part: 5.5</span><span>Value</span></h2><ol data-s="${i}" aria-label="${E(s.name)}">${s.items.map(row).join('')}</ol></section>`).join(''); $('sheet').querySelectorAll('.shelf:not(:first-child) h2 span:nth-child(2)').forEach((x) => { x.textContent = ''; }); $('sheet').querySelectorAll('.it').forEach((li) => paint(li)); }
+/* only texts change while somebody types, the fields stay */
+function paint(li) { const x = find(li.dataset.it), n = units(x), h = hint(x), old = li.querySelector('.hint'); li.classList.toggle('is-in', n !== null && !Number.isNaN(n)); li.querySelector('.val').textContent = n === null || Number.isNaN(n) ? '–' : money(value(x)); li.querySelectorAll('[data-w]').forEach((w) => { const v = read(x[w.dataset.w]); w.textContent = many(v === null || Number.isNaN(v) ? 2 : v, w.dataset.w === 'c' ? x.pack : x.unit); }); li.querySelectorAll('input').forEach((f) => f.setAttribute('aria-invalid', Number.isNaN(read(f.value)))); if ((old?.outerHTML || '') !== h) { old?.remove(); if (h) li.insertAdjacentHTML('beforeend', h); } }
+function totals() {
+  const A = all(), n = A.filter((x) => units(x) !== null).length; $('sum').textContent = money(A.reduce((s, x) => s + value(x), 0)); $('last').textContent = money(A.reduce((s, x) => s + x.last * x.cost, 0)); $('n').textContent = `${n} of ${A.length}`;
+  K.forEach((p, i) => { const I = p.shelves.flatMap((s) => s.items), c = I.filter((x) => units(x) !== null).length, t = $('tabs').children[i]?.querySelector('.ui-tab__n'); if (t) t.textContent = `${c}/${I.length}`; });
+}
+function draw() { $('tabs').innerHTML = K.map((p, i) => `<button class="ui-tab" role="tab" aria-controls="sheet" aria-selected="${i === tab}" data-value="${i}">${p.name} <span class="ui-tab__n"></span></button>`).join(''); $('arr').setAttribute('aria-pressed', arr); $('arr').lastElementChild.textContent = arr ? 'Done' : 'Change the order'; $('lead').textContent = arr ? 'Put each thing where it stands on the shelf, from left to right.' : 'Marlow Street Kitchen. Listed as it stands on the shelf.'; sheet(); totals(); }
+$('tabs').addEventListener('ui:change', (e) => { const v = +e.detail.value; if (v !== tab) { tab = v; sheet(); } });
+$('sheet').addEventListener('input', (e) => { const li = e.target.closest('.it'); if (!li) return; find(li.dataset.it)[e.target.dataset.q] = e.target.value; find(li.dataset.it).guess = false; paint(li); totals(); });
+$('sheet').addEventListener('focusin', (e) => { if (e.target.matches('input')) e.target.select(); });
+$('sheet').addEventListener('keydown', (e) => { if (e.key !== 'Enter' || !e.target.matches('input')) return; e.preventDefault(); const F = [...$('sheet').querySelectorAll('input')], n = F[F.indexOf(e.target) + (e.shiftKey ? -1 : 1)]; if (n) n.focus(); else if (!e.shiftKey && tab < K.length - 1) { $('tabs').children[tab + 1].click(); $('sheet').querySelector('input')?.focus(); } else if (!e.shiftKey) $('fin').focus(); });
+const shelfOf = (id) => K[tab].shelves.find((s) => s.items.some((x) => x.id === id));
+function store() { const by = Object.fromEntries(K[tab].shelves.flatMap((s) => s.items).map((x) => [x.id, x])); $('sheet').querySelectorAll('ol').forEach((o) => { K[tab].shelves[+o.dataset.s].items = [...o.children].map((li) => by[li.dataset.it]); }); }
+$('sheet').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const li = b.closest('.it'), x = find(li.dataset.it);
+  if (b.dataset.swap) { x.u = f2(read(x.c) + (read(x.u) || 0)); x.c = ''; li.querySelector('[data-q=c]').value = ''; li.querySelector('[data-q=u]').value = x.u; paint(li); totals(); li.querySelector('[data-q=u]').focus(); }
+  if (b.dataset.mv) { const up = b.dataset.mv < 0, sib = up ? li.previousElementSibling : li.nextElementSibling, O = [...$('sheet').querySelectorAll('ol')], o = O.indexOf(li.parentElement); if (sib) up ? sib.before(li) : sib.after(li); else if (O[o + (up ? -1 : 1)]) up ? O[o - 1].append(li) : O[o + 1].prepend(li); else return; store(); b.focus(); ui.say(`${x.name}, ${shelfOf(x.id).name}, ${[...li.parentElement.children].indexOf(li) + 1}`); } });
+let held = null;
+$('sheet').addEventListener('pointerdown', (e) => { const h = e.target.closest('.grab'); if (!h) return; held = h.closest('.it'); held.classList.add('is-held'); h.setPointerCapture(e.pointerId); });
+$('sheet').addEventListener('pointermove', (e) => { if (!held) return; const o = [...$('sheet').querySelectorAll('.it')].filter((x) => x !== held).find((x) => { const r = x.getBoundingClientRect(); return e.clientY > r.top && e.clientY < r.bottom; }); if (!o) return; const r = o.getBoundingClientRect(); e.clientY < r.top + r.height / 2 ? o.before(held) : o.after(held); });
+['pointerup', 'pointercancel'].forEach((t) => $('sheet').addEventListener(t, () => { if (held) { held.classList.remove('is-held'); held = null; store(); } }));
+$('arr').onclick = () => { arr = !arr; draw(); };
+const open = () => all().filter((x) => units(x) === null || Number.isNaN(units(x)));
+function ask() { const M = open(); $('askt').textContent = `${M.length} not counted yet`; $('miss').innerHTML = K.map((p) => { const m = p.shelves.flatMap((s) => s.items).filter((x) => M.includes(x)); return m.length ? `<li><b>${p.name}</b><br>${m.map((x) => E(x.name)).join('; ')}</li>` : ''; }).join(''); ui.open('ask', $('fin')); }
+$('fin').onclick = () => open().length ? ask() : end();
+$('ask').addEventListener('close', () => { const v = $('ask').returnValue, M = open(); if (v === 'go') { const x = M[0]; tab = K.findIndex((p) => p.shelves.some((s) => s.items.includes(x))); draw(); setTimeout(() => $('sheet').querySelector(`[data-it="${x.id}"] input`).focus(), 30); } if (v === 'last' || v === 'zero') { M.forEach((x) => { x.c = ''; x.u = v === 'zero' ? '0' : String(x.last); x.guess = v === 'last'; }); draw(); end(); } });
+function end() {
+  const A = all(), sum = (I, f) => I.reduce((s, x) => s + f(x), 0), was = (x) => x.last * x.cost, dif = (n) => `${n < 0 ? '−' : '+'}${money(Math.abs(n))}`; $('count').hidden = $('foot').hidden = true; $('done').hidden = false; const T = sum(A, value), L = sum(A, was), G = {}; A.forEach((x) => { const o = G[x.name] ||= { x, n: 0, l: 0 }; o.n += units(x); o.l += x.last; });
+  const big = Object.values(G).map((o) => ({ ...o, d: (o.n - o.l) * o.x.cost })).filter((o) => Math.abs(o.d) >= 5).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 5);
+  $('done').innerHTML = `<section class="end"><header><h1 class="ui-title" tabindex="-1" id="eh">Stock on hand, Monday 28 December</h1><p class="big">${money(T)}</p><p class="ui-muted">${dif(T - L)} since 21 December (${money(L)})${A.some((x) => x.guess) ? `. ${A.filter((x) => x.guess).length} not counted, taken from the last count` : ''}</p></header><div class="ui-tablewrap"><table class="ui-table"><thead><tr><th>Place</th><th class="is-num">Last count</th><th class="is-num">Now</th></tr></thead><tbody>${K.map((p) => { const I = p.shelves.flatMap((s) => s.items); return `<tr><td>${p.name}</td><td class="is-num">${money(sum(I, was))}</td><td class="is-num">${money(sum(I, value))}</td></tr>`; }).join('')}</tbody></table></div><div><div class="ui-heading"><h2>Changed most</h2></div><ul class="ui-list">${big.map((o) => `<li class="ui-list__row"><span class="ui-two ui-two--wrap ui-list__main"><span>${E(o.x.name)}</span><small>${words(o.x, o.l)}, now ${words(o.x, o.n)}</small></span><span class="ui-num">${dif(o.d)}</span></li>`).join('')}</ul></div><div><button class="ui-btn" id="again">Change the count</button></div></section>`;
+  $('again').onclick = () => { $('done').hidden = true; $('count').hidden = $('foot').hidden = false; $('arr').focus(); }; $('eh').focus({ preventScroll: true }); scrollTo(0, 0);
+}
+document.addEventListener('ui:state', () => { const s = ui.state; let id = 0; K = KITCHEN.map(([name, sh]) => ({ name, shelves: sh.map(([n, it]) => ({ name: n, items: it.map(([nm, pack, per, unit, cost, last, q]) => ({ id: 'i' + id++, name: nm, pack, per, unit, cost, last, c: q?.[0] != null ? String(q[0]) : '', u: q ? String(q[1]) : '' })) })) }));
+  arr = s === 'change-the-order'; tab = s === 'bar' ? 2 : 0; $('done').hidden = true; $('count').hidden = $('foot').hidden = false; if (s === 'not-started') all().forEach((x) => { x.c = x.u = ''; }); if (s === 'cases-or-bottles') { tab = 2; const x = all().find((y) => y.name.startsWith('House white')); x.c = '24'; } if (s === 'finished') all().forEach((x, i) => { if (units(x) === null) { x.c = ''; x.u = f2(Math.max(0, Math.round((x.last * (.7 + (i % 4) * .16)) * 4) / 4)); } });
+  draw(); if (s === 'finished') end(); if (s === 'not-counted') setTimeout(ask, 60); });
+</script>
+</body>
+</html>

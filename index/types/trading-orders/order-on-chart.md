@@ -85,4 +85,4 @@ Chart 340 px high on top, panel under it. Labels are 46 px to a finger, and drag
 
 - [Order type list with pictures](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders/order-type-list.md): Each order type has a small picture of what happens. Pick one and see it with your own prices.
 - [Order ticket with order type tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-orders/order-ticket.md): Buy or sell, then Market, Limit or Stop in one row. The sum to pay stands beside it.
-- [Share prices and share search](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md): Find the right share, fund or coin by its name or code, and see what it costs now.
+- [Share prices and share search](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-tickers.md): Find a share, fund or coin, see what it costs now, and see where the market moves.

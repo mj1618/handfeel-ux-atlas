@@ -3,7 +3,7 @@
 
 Drag places into the order in which they send, and switch what each may do.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
+One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with a warehouse and one or more stores that also send online orders.
@@ -83,3 +83,4 @@ Handle, number and name in the first line, the three switches with their names b
 - [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
 - [Branch list with map](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings/branch-list-with-map.md) in Organisation and branch settings: All branches in a table beside a map. Press one to edit or close it.
 - Alternative to [Order routing rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/rules-choose-who-sends.md) in Orders and dispatch: Rules in order decide which shop or store sends each order. Try one to see which rule won.
+- Alternative to [Which stock leaves first](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/which-stock-leaves-first.md): Choose a rule per product, such as first to expire, and see on real batches what the next order takes.

@@ -3,7 +3,7 @@
 
 The parts stay in a list. Move, size or switch any of them and the shape follows.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Logos, icon sets and templates that are changed for months.
@@ -73,3 +73,4 @@ The list stands under the sheet. Rows are 44 px high and the choice opens the ph
 - [Boolean operations](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing/boolean-operations.md): Select two shapes and press Unite, Subtract, Intersect, Exclude or Divide.
 - [Layers panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/layers-panel.md) in Canvas, whiteboard and drawing editors: Everything on the canvas as a list, top one first: hide, lock, name, group and reorder.
 - Alternative to [Shape builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing/shape-builder.md): Drag across the pieces of overlapping shapes to join them. Take away the others.
+- Alternative to [Grow or shrink an outline evenly (offset path)](https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing/grow-or-shrink-an-outline.md): Drag a second outline out or in. It keeps the same distance from the first all the way round.

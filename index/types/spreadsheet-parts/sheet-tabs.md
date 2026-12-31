@@ -3,7 +3,7 @@
 
 The sheets of one file as tabs along the bottom, with a menu on the open one.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Files with 2 to about 15 tables that belong together.
@@ -78,4 +78,5 @@ The same strip, swiped sideways; hold a tab 0.35 s to drag it. Menu and list com
 ## Also consider
 
 - [Saved views and columns](https://mj1618.github.io/handfeel-ux-atlas/index/types/saved-views.md): Come back to the same way of looking at a list, with only the columns you need.
-- [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md): Look into the tables of a database and change rows with care.
+- [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md): Look into a database and change what is stored there with care.
+- Alternative to [Consolidate sheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/add-up-several-sheets.md): Tables of the same shape from several sheets are added into one, matched by heading or by place.

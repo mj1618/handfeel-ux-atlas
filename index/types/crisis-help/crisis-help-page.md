@@ -3,7 +3,7 @@
 
 One page with the emergency number on top, then call, text or chat with a person now.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every health, school, community or public site. The page that footers, chat answers and posters link to.

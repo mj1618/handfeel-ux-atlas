@@ -3,7 +3,7 @@
 
 Each heading has a small chart, the share of empty cells and a typical value. Press it for more.
 
-One of 19 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Data somebody sees for the first time: an import before it is used, the result of a query, a file from a supplier
@@ -87,3 +87,4 @@ The table scrolls sideways under the same headings, with 148 px of the name fixe
 - [Table with a totals row](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/totals-row.md): Sums and averages stand in a row that stays in view and follows filters and ticked rows.
 - [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
 - [Sortable table with sticky header](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/sort-and-compare.md): Click a column header to sort. Header, first column and totals stay in view.
+- Alternative to [Values far from the rest](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning/values-far-from-the-rest.md) in Data cleaning and extraction: Odd amounts, furthest off first, each beside its usual range. Keep, correct or leave out.

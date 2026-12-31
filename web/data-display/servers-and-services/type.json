@@ -4,7 +4,7 @@
   "section": "data-display",
   "usefulness": 30,
   "job": "Start a server, see whether it and its work run well, and act when they do not.",
-  "summary": "Server page, status cards, network map, service overview, uptime, job queues, virtual machines, and ordering one.",
+  "summary": "Server page, status cards, containers, host map, network map, uptime, queues, virtual machines, sleep, and ordering one.",
   "aka": [
     "server details",
     "machine page",
@@ -50,7 +50,26 @@
     "switches and routers",
     "cable map",
     "link status",
-    "root cause"
+    "root cause",
+    "containers and pods",
+    "container list",
+    "Kubernetes dashboard",
+    "pod list",
+    "Docker list",
+    "cluster workload view",
+    "Docker image layers",
+    "host map",
+    "infrastructure map",
+    "server heat map",
+    "container map",
+    "hexagon map of hosts",
+    "put to sleep",
+    "pause a database",
+    "pause a cluster",
+    "auto-pause",
+    "hibernate",
+    "resume a paused project",
+    "scale to zero"
   ],
   "tags": [
     "hosting",
@@ -111,6 +130,21 @@
       "if": "Many devices drop out at once and you ask which one is the cause",
       "use": "network-map",
       "because": "The cables show that one dead switch cuts off all the others behind it."
+    },
+    {
+      "if": "Apps run as many copies in containers, and one keeps restarting",
+      "use": "containers-by-machine",
+      "because": "Hundreds fold into a few rows, and the one that stops opens by itself with its reason."
+    },
+    {
+      "if": "You run several hundred machines and look for a pattern, not for one name",
+      "use": "map-of-many-machines",
+      "because": "Every machine is in view at once, so a hot group shows before you know what to search for."
+    },
+    {
+      "if": "A test server or database stands idle and still costs money",
+      "use": "put-to-sleep-and-wake",
+      "because": "It says before the press what is saved, what stops working and when it wakes."
     }
   ],
   "compare": {
@@ -202,6 +236,30 @@
         "Restart its power",
         "Some",
         "High: cables read from devices"
+      ],
+      "containers-by-machine": [
+        "Which container fails, and why?",
+        "The app that keeps stopping",
+        "Hundreds, folded by machine",
+        "Raise the limit, restart",
+        "High",
+        "High: live states and limits"
+      ],
+      "map-of-many-machines": [
+        "Where is it hot?",
+        "The red group",
+        "Several hundred",
+        "Open a machine",
+        "Some",
+        "Medium: cells, groups, colours"
+      ],
+      "put-to-sleep-and-wake": [
+        "What do I save, what stops?",
+        "Awake and asleep side by side",
+        "One",
+        "Put to sleep, wake up",
+        "Little",
+        "Medium: timed wake, mails, copy"
       ]
     }
   },
@@ -212,7 +270,9 @@
     "Price by the month or by the hour first",
     "Access keys and private network under \"More choices\"",
     "A console in the browser as an entry in the menu",
-    "Owner and team on duty on the card"
+    "Owner and team on duty on the card",
+    "Hexagons instead of squares on the host map",
+    "Cells sized by memory or price on the host map"
   ],
   "pitfalls": [
     "Charts without a verdict. Say in words what is wrong and since when, then show the charts.",
@@ -224,7 +284,11 @@
     "Averages for speed. The slowest requests are the ones people complain about.",
     "Red for everything unusual. Red means failing now, amber means it soon will be.",
     "A chart that does not show releases. Most trouble starts with a change.",
-    "Marking everything behind a dead switch as dead. Nobody knows its state, and the cause is lost among the red."
+    "Marking everything behind a dead switch as dead. Nobody knows its state, and the cause is lost among the red.",
+    "One row for each container. Two hundred identical copies hide the one that fails: fold them by app.",
+    "Saying \"Out of memory\" for a machine when only the container's own limit is reached.",
+    "Putting something to sleep without a mail before, or without saying what still costs money.",
+    "A map where most cells are green, yellow and orange. Keep the calm ones quiet, so red is rare."
   ],
   "usedIn": [
     "app-home-pages",
@@ -424,6 +488,38 @@
       "url": "https://en.wikipedia.org/wiki/Network_topology",
       "publisher": "Wikipedia",
       "howUsed": "The usual shapes, the tree among them, and the difference between cables and logic.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Debug Running Pods",
+      "url": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/",
+      "publisher": "Kubernetes",
+      "howUsed": "Pods are listed with state and restarts. Reasons such as going over the memory limit or no machine with room, and the last lines of the stopped one. Basis for containers-by-machine.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Host and Container Maps",
+      "url": "https://docs.datadoghq.com/infrastructure/hostmap/",
+      "publisher": "Datadog",
+      "howUsed": "Machines as cells, grouped by one or two tags, coloured by processor use by default, or sized by a figure. Basis for map-of-many-machines.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Pause, Resume, or Terminate a Cluster",
+      "url": "https://www.mongodb.com/docs/atlas/pause-terminate-cluster/",
+      "publisher": "MongoDB",
+      "howUsed": "Storage is still paid, backups and alerts stop, it resumes after 30 days, and must run 60 minutes before the next pause. A mail comes 7 days before unused ones are paused. Basis for put-to-sleep-and-wake.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Free project pausing",
+      "url": "https://supabase.com/docs/guides/platform/free-project-pausing",
+      "publisher": "Supabase",
+      "howUsed": "Unused projects are paused after a warning mail about a week before, and can be restored for a limited time. Informed the mail and the last day in put-to-sleep-and-wake.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1545,6 +1641,340 @@
         "sites-folded"
       ],
       "height": 940,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "containers-by-machine",
+      "name": "Containers by machine",
+      "usefulness": 34,
+      "idea": "Hundreds of containers fold into machine, app and copy. What keeps stopping is open, with the reason.",
+      "bestFor": "Teams that run apps in containers on their own cluster, from about 20 to a few thousand containers.",
+      "avoidWhen": "You have a handful of long-lived machines: use the list of virtual machines. Or people only ask whether a service works: status cards.",
+      "tradeoffs": {
+        "gains": [
+          "Identical copies take one row until one of them fails",
+          "Load is shown against the limit, so the cause of a stop is visible",
+          "The same data by machine or by app in one press"
+        ],
+        "costs": [
+          "People must know what a limit and a release are",
+          "Copies come and go, so a name seen this morning may be gone"
+        ]
+      },
+      "seenIn": [
+        "Kubernetes: pods with state, restarts and age",
+        "Docker: layers of an image"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title says what is wrong: \"Order emails keeps stopping\". Below: how many copies, how many wait, how many run",
+          "Search for container, app or machine. By machine or By app. Only trouble, with a count",
+          "Table: name, state, processor used of limit, memory used of limit, restarts in 24 hours. Used-of-limit has a thin bar",
+          "Three levels: machine, app on that machine, container. By app has two: app, then containers with their machine",
+          "Containers that no machine can take stand on top as \"Not on a machine yet\"",
+          "Side panel for one container: reason in a sentence, app, release, machine, limits, last lines before it stopped, what the release is made of (layers with size), Restart and the fix"
+        ],
+        "flow": [
+          "Open the page: the machine and app with trouble are open, everything else is folded",
+          "Press the name of a container: the panel says why it stops",
+          "Press \"Raise limit to 512 MB\": all copies of that app start again, one row each says Starting, then Running",
+          "For a waiting one: the panel says what it needs and what is free. \"Add a machine\" places it there",
+          "Switch to By app to see whether all copies of one app are in trouble or only those on one machine"
+        ],
+        "behaviour": [
+          "Trouble first at every level, then the usual order. Restarted copies stand before calm ones",
+          "A group shows the sum of its containers. A machine shows use against what the machine has",
+          "Memory and processor turn red from 90% of the limit",
+          "Restarts count the last 24 hours and carry the time of the last one. Zero is grey",
+          "Each group shows 12 containers, then \"Show 30 more\"",
+          "Search and Only trouble open the groups that hold a hit",
+          "The wait between tries grows up to 5 minutes, and the panel says so",
+          "A new limit counts for all copies of the app, not for one",
+          "A container that waits shows no load at all, not zero",
+          "When a machine does not answer, its containers say \"Not known\", and the title says when they start elsewhere"
+        ],
+        "states": [
+          "default: one app keeps stopping, one container waits",
+          "by-app: the same grouped by app",
+          "why-it-stops: panel with reason, last lines and fix",
+          "no-room: panel of a container no machine can take",
+          "all-well: everything folded, the title counts",
+          "machine-lost: one machine silent, its containers not known",
+          "empty: no container yet"
+        ],
+        "keyboard": [
+          "Tab moves through group rows and containers",
+          "Enter on a group: open or close",
+          "Enter on a container: panel. Escape closes it and the focus returns"
+        ],
+        "phone": "Each row becomes a card: name and restarts on top, memory with its bar, then the state. Processor is left out and stands in the panel, which fills the width.",
+        "a11y": [
+          "Group rows are buttons with aria-expanded",
+          "Restarts and load are read with their words",
+          "The end of a start is read out: \"3 containers running\""
+        ],
+        "copy": [
+          "\"2 of its 3 copies run out of memory. The other 129 run.\"",
+          "\"It is stopped each time it needs more than 256 MB\"",
+          "\"It needs 1.3 GB of memory, and no machine has that much left to promise\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same cards, opened from an alert, straight at the failing app"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "One command lists containers with state and restarts, a second shows the last lines of one"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "Only the apps with trouble, large, and the count of all that run"
+        }
+      ],
+      "alternatives": [
+        "map-of-many-machines",
+        "list-of-virtual-machines",
+        "status-cards",
+        "log-explorers"
+      ],
+      "states": [
+        "default",
+        "by-app",
+        "why-it-stops",
+        "no-room",
+        "all-well",
+        "machine-lost",
+        "empty"
+      ],
+      "height": 870,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "map-of-many-machines",
+      "name": "Host map: hundreds of machines as cells",
+      "usefulness": 25,
+      "idea": "Every machine is a small cell, grouped by region or job and coloured by load. A hot group stands out.",
+      "bestFor": "Teams with 100 to a few thousand machines, on a screen in the room or as the first look in an incident.",
+      "avoidWhen": "Fewer than about 50 machines: cards or a table say more in the same space.",
+      "tradeoffs": {
+        "gains": [
+          "All machines in one look, without scrolling through names",
+          "Shows patterns no list shows: one job in one region is hot",
+          "Regrouping answers \"is it the region or the job?\" in one press"
+        ],
+        "costs": [
+          "A cell says nothing without pointing at it or pressing it",
+          "One figure at a time: a full disk is hidden while you look at processors"
+        ]
+      },
+      "seenIn": [
+        "Datadog: hosts grouped by tag, filled by processor use",
+        "Datadog: hosts and containers in one map"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title says what stands out: \"Picture resizing in Frankfurt is running hot\"",
+          "Group: Region, Job. Colour: Processor, Memory, Disk",
+          "Key that is also a filter: Under 40%, 40 to 60%, 60 to 80%, 80 to 90%, Over 90%, No answer, each with its count",
+          "One block per group: name, how many machines, average, and how many are over 90% if more than two",
+          "Cells of 26 px with 3 px between",
+          "Side panel, always there so that the cells never shift. Before a press: the five highest averages by job and region. After it, the chosen machine: name, job, region, all three figures, how its neighbours do, Open its page, Next in trouble"
+        ],
+        "flow": [
+          "Look for red. Point at a cell for its name and figure",
+          "Press it: the panel opens and says whether others with the same job have the same trouble",
+          "Press Next in trouble to go through all of them",
+          "Group by Job to see whether the trouble follows the job or the region",
+          "Press \"Over 90%\" in the key: all other cells go pale"
+        ],
+        "behaviour": [
+          "Inside a group, cells are sorted by the other grouping, then by name. So machines with the same job lie together and a hot job makes a patch",
+          "Cells never move when the load changes, only when the grouping does",
+          "Three calm steps in one colour, amber from 80%, red from 90%",
+          "A machine without an answer has a crossed cell without colour. It never counts in the average",
+          "The title names the job and region that hold more than three red cells. Without such a patch it gives the count",
+          "When a whole region goes silent in the same second, one message says so, and suspects the connection",
+          "A change of colour figure clears the filter",
+          "Pressing the chosen cell again closes the panel"
+        ],
+        "states": [
+          "default: by region and processor, one hot job",
+          "by-job: the same machines by job",
+          "by-disk: coloured by disk, one machine nearly full",
+          "one-machine: panel open",
+          "only-hot: filtered by the key",
+          "region-silent: one region without answers",
+          "all-well: no machine over 90%",
+          "loading: grey cells in their final places"
+        ],
+        "keyboard": [
+          "Tab enters the map once. Arrows go to the next cell in that direction, also across groups",
+          "Home and End: first and last cell",
+          "Enter opens the panel, Escape closes it"
+        ],
+        "phone": "Cells grow to 32 px, groups stand below each other, and the group in trouble comes first. The key has two columns. The list of averages is left out. The panel of a machine is fixed at the bottom, and the chosen cell scrolls to the middle.",
+        "a11y": [
+          "Each cell is a button with name, figure and group: \"pic-fra-05, 97% processor, Picture resizing\"",
+          "Red and no answer also differ in the key, in the count and in the cross",
+          "The key uses aria-pressed"
+        ],
+        "copy": [
+          "\"312 machines, 9 over 90% processor, 2 without an answer\"",
+          "\"8 of the 15 that do the same job here are in trouble. Look at the job, not at this machine.\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The groups as rows with their average and number of red ones. A press opens the cells of one group"
+        },
+        {
+          "formFactor": "tv",
+          "ref": "",
+          "how": "The whole map without controls, with the title in large type, for the wall of the operations room"
+        }
+      ],
+      "alternatives": [
+        "status-cards",
+        "containers-by-machine",
+        "network-map",
+        "data-maps/hexbin-map"
+      ],
+      "states": [
+        "default",
+        "by-job",
+        "by-disk",
+        "one-machine",
+        "only-hot",
+        "region-silent",
+        "all-well",
+        "loading"
+      ],
+      "height": 880,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "put-to-sleep-and-wake",
+      "name": "Put to sleep and wake up",
+      "usefulness": 23,
+      "idea": "Awake and asleep side by side: what each costs and what stops. Then choose when it wakes up.",
+      "bestFor": "Test servers, test databases and small projects that stand idle for days, on hosting with a monthly price.",
+      "avoidWhen": "It serves customers all day, or a stop costs nothing and starts again in a second.",
+      "tradeoffs": {
+        "gains": [
+          "Nobody is surprised by the bill or by a test shop that fails",
+          "A day to wake up means that nobody has to remember it",
+          "The mail before gives time to object"
+        ],
+        "costs": [
+          "More to read than a Stop button",
+          "The first use after a sleep waits, and waking can take minutes"
+        ]
+      },
+      "seenIn": [
+        "MongoDB Atlas: pause a cluster, wakes after 30 days at the latest",
+        "Supabase: projects without use are paused, with a mail a week before"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Name with a badge: Awake, Asleep, Waking up, Sleeps in 7 days",
+          "A sentence that asks: \"Nobody has used it for 19 days. Put it to sleep?\"",
+          "Table with two columns, Awake as now and Asleep: cost, your data, reading and writing, backups, who uses it",
+          "Wake it up: On a day (with a date), When somebody uses it, Only when I say so",
+          "\"Put to sleep until Tue 5 January\" and \"Download a copy, 412 MB\""
+        ],
+        "flow": [
+          "Read the two columns. Choose when it wakes: the Asleep column and the button change with it",
+          "Press Put to sleep: about a minute of going to sleep, open work is finished first",
+          "The page of a sleeping one says when it wakes, what it costs now and what does not work",
+          "Press Wake up now: steps with the time left, then \"It is awake, with everything in it\"",
+          "Unused for long: a mail and a badge come 7 days before. Any use, or the link in the mail, keeps it awake"
+        ],
+        "behaviour": [
+          "Storage is still paid while asleep. That amount is on the page before the press",
+          "\"Who uses it\" names each app and job that touched it in the last 30 days, and what happens to it",
+          "On a day: 7:00 am, 30 days ahead at most. The date is set to a week ahead",
+          "When somebody uses it: the first one waits about 40 seconds. A nightly job then wakes it every night, and the table says so",
+          "Only when I say so: after 90 days asleep it cannot be woken, only its copy can be taken. The page gives the last day for that",
+          "It cannot sleep while a backup runs. The button then offers to sleep after the backup",
+          "After waking it stays awake for at least 60 minutes, so that waiting updates get in",
+          "Backups made before stay. None are made while it sleeps",
+          "No question after the press: Wake up now undoes it"
+        ],
+        "states": [
+          "default: awake and unused, both columns",
+          "backup-running: not possible yet, with a way to do it after",
+          "asleep: when it wakes, cost now, Wake up now, change the day, copy",
+          "waking-up: steps and time left",
+          "sleeps-soon: 7 days before, with the mail as it was sent",
+          "too-long-asleep: only the copy is left, with its last day"
+        ],
+        "keyboard": [
+          "Arrow keys change when it wakes",
+          "Type or pick the date",
+          "After each step the focus goes to the new sentence"
+        ],
+        "phone": "The table keeps its two columns next to each other, with short words. The choice follows below, buttons fill the width.",
+        "a11y": [
+          "A real table with column headings, so each fact is read with Awake or Asleep",
+          "Going to sleep and waking are read out when they end",
+          "The badge is a word, not only a colour"
+        ],
+        "copy": [
+          "\"Put to sleep until Tue 5 January\", not \"Pause\"",
+          "\"$6.40 a month, for 40 GB of storage\"",
+          "Mail: \"shop-test goes to sleep on 4 January\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The mail or a message with one button, Keep awake, is the usual way in"
+        },
+        {
+          "formFactor": "terminal",
+          "ref": "",
+          "how": "A pause command that prints the wake day and what is still paid, and a start command"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Subject with name and day, one sentence on the data, one link to keep it awake"
+        }
+      ],
+      "alternatives": [
+        "machine-by-the-hour",
+        "list-of-virtual-machines",
+        "server-page"
+      ],
+      "states": [
+        "default",
+        "backup-running",
+        "asleep",
+        "waking-up",
+        "sleeps-soon",
+        "too-long-asleep"
+      ],
+      "height": 810,
       "width": "full",
       "apps": [
         "any"

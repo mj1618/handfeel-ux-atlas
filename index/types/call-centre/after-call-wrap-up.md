@@ -3,7 +3,7 @@
 
 Pick how the call ended and check the note before the next call comes.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that report why people call or promise a follow-up.
@@ -81,3 +81,4 @@ Results in two columns without key numbers. Buttons share the width at the end o
 - [Agent status menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/agent-status-menu.md): A button shows your status and how long; press it for break, lunch or training.
 - Alternative to [Call quality scorecard](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/score-a-call.md): A team leader listens, marks set questions at the moment they happened, and the agent can answer.
 - Alternative to [Do not call again](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/do-not-call-again.md): One press marks the person and all their numbers, and gives you the sentence to say.
+- Alternative to [Phone message for a colleague](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-centre/message-for-a-colleague.md): Write down who rang, for whom, why and when to ring back; it becomes a task and stays with the customer.

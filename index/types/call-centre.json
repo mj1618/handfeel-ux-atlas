@@ -2,8 +2,8 @@
  "id": "call-centre",
  "name": "Call centre tools",
  "section": "crm-support",
- "job": "Take one call after another: say when you are ready, get help, pass a call on, and send calls somewhere when closed.",
- "summary": "Agent status, after-call work, hints, script, transfers, closed hours, scoring calls and do not call.",
+ "job": "Take one call after another: lead callers to the right team, say when you are ready, get help, pass a call or a message on.",
+ "summary": "Phone menu, agent status, hints, script, transfers, messages, closed hours, scoring and do not call.",
  "usefulness": 31,
  "aka": [
   "contact centre",
@@ -50,7 +50,22 @@
   "DNC",
   "do not contact",
   "call opt-out",
-  "suppression list"
+  "suppression list",
+  "IVR",
+  "IVR builder",
+  "phone menu",
+  "phone tree",
+  "press 1 for sales",
+  "call flow designer",
+  "call flow builder",
+  "dial plan",
+  "call routing map",
+  "phone message",
+  "take a message",
+  "while you were out note",
+  "telephone message slip",
+  "message pad",
+  "call back request"
  ],
  "tags": [
   "phone",
@@ -63,6 +78,11 @@
   "voicemail"
  ],
  "decide": [
+  {
+   "if": "One number, several teams, and callers should find the right one themselves",
+   "use": "phone-menu-map",
+   "because": "The map shows every way a call can go, and a test call finds the dead ends."
+  },
   {
    "if": "Calls are shared out by the system, so it must know who is ready",
    "use": "agent-status-menu",
@@ -77,6 +97,11 @@
    "if": "The next person must know the story before they pick up",
    "use": "warm-transfer",
    "because": "The screen always says who hears you, so nothing is said to the wrong ear."
+  },
+  {
+   "if": "The person they want is not free, and nobody else can help",
+   "use": "message-for-a-colleague",
+   "because": "It becomes a task with a time, and the customer's page shows it."
   },
   {
    "if": "Customers ask many different questions and answers are spread over documents",
@@ -190,6 +215,22 @@
     "The person called",
     "Somebody is called again",
     "Low, but in every list"
+   ],
+   "phone-menu-map": [
+    "Before anybody calls",
+    "The way of a call",
+    "1 per key",
+    "The caller, by pressing keys",
+    "Callers get lost or cut off",
+    "High: live telephone routing"
+   ],
+   "message-for-a-colleague": [
+    "During a call",
+    "Who it is for",
+    "3",
+    "The colleague, later",
+    "Nobody rings back",
+    "Low to medium"
    ]
   }
  },
@@ -205,7 +246,10 @@
   "One rule for all closed hours, or one more for lunch",
   "Points per question, or only good, fine and not yet",
   "Scores drafted by a machine, checked by a person",
-  "A block for a while, such as 6 months, instead of for good"
+  "A block for a while, such as 6 months, instead of for good",
+  "The phone menu read by a voice, or your own recording",
+  "Speech in place of keys: \"say repair\"",
+  "A message on paper, printed for the desk"
  ],
  "pitfalls": [
   "Letting people choose Break during a call and then ignoring it. Keep the choice and start it when the call ends.",
@@ -223,7 +267,10 @@
   "A switch by hand that nobody turns back. Let it end by itself and say when.",
   "A score without the moment it is about. Nobody can learn from \"60\".",
   "Blocking only the number that was dialled. The next list has the work number.",
-  "A block that starts when the list is loaded again tomorrow."
+  "A block that starts when the list is loaded again tomorrow.",
+  "A phone menu with more than about five keys. Nobody remembers the first one at the end.",
+  "No way for people who press nothing.",
+  "A phone message without a time. \"Please ring back\" is never anybody's next task."
  ],
  "usedIn": [
   "support-inboxes",
@@ -237,7 +284,9 @@
   "customer-profiles",
   "support-inboxes",
   "working-hours",
-  "on-call-schedules"
+  "on-call-schedules",
+  "automation-builders",
+  "linked-tasks"
  ],
  "sources": [
   {
@@ -351,9 +400,164 @@
    "howUsed": "One listed number blocks the whole contact with all numbers, and changes are kept in a history.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Dial plan basics (Axivox)",
+   "url": "https://www.odoo.com/documentation/18.0/applications/productivity/voip/axivox/dial_plan_basics.html",
+   "publisher": "Odoo",
+   "howUsed": "Visual editor with linked elements from left to right: menu, queue, voicemail, and an end for every path.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to build an IVR",
+   "url": "https://www.twilio.com/docs/studio/tutorials/how-to-build-an-ivr",
+   "publisher": "Twilio",
+   "howUsed": "Steps on a canvas, one branch per key, publish, then test by calling.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Create a phone message",
+   "url": "https://support.smokeball.com/hc/en-us/articles/6099493594519-Create-a-phone-message",
+   "publisher": "Smokeball",
+   "howUsed": "Several recipients, caller from the contacts, a task on the matter, email as an extra.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Add a phone message",
+   "url": "https://www.thomsonreuters.com/en-us/help/practice-cs/client-management/add-phone-message",
+   "publisher": "Thomson Reuters",
+   "howUsed": "Who it is for, priority, what the caller asks for, and Return Call on the message.",
+   "accessed": "2026-12-31",
+   "verified": true
   }
  ],
  "variants": [
+  {
+   "id": "phone-menu-map",
+   "name": "Phone menu and call routing map (IVR)",
+   "usefulness": 32,
+   "idea": "The way of a call as a map: greeting, press 1 or 2, team, voicemail. Try a call and its path lights up.",
+   "bestFor": "Any business with more than one team behind one number, where the menu is changed by somebody who is not a telephone engineer.",
+   "avoidWhen": "One small team answers everything. A plain ring order and closed hours are enough.",
+   "tradeoffs": {
+    "gains": [
+     "Everybody sees where a caller can end up",
+     "A test call finds dead ends before a customer does",
+     "The text and the keys are checked against each other"
+    ],
+    "costs": [
+     "Large menus get wide; the list is better then",
+     "Steps stand where the tree puts them, not where you drag them",
+     "Long menus are easy to build and awful to listen to"
+    ]
+   },
+   "seenIn": [
+    "Odoo VoIP with Axivox (dial plan editor)",
+    "Twilio Studio",
+    "Microsoft Teams (auto attendant)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "\"Phone menu\", whether it is live or a draft, and Put it live after a change",
+     "Switch: Map or List",
+     "Map from left to right: Call comes in, then a box per step with the way that leads there (Press 1, When closed, Nothing pressed), its name and what it does",
+     "The same tree as a list with indents",
+     "Panel at the side: Try a call, or the settings of the chosen step"
+    ],
+    "flow": [
+     "Try a call: hear the text, press a key on the keypad, choose whether somebody answers. The way so far lights up in the map",
+     "Press a step: its settings open in the panel",
+     "In a menu: change the text, choose what each key does, add or remove a key, say what happens if nothing is pressed",
+     "A new key leads nowhere at first: a dashed red box, until you choose a step",
+     "Put it live. If something leads nowhere, it opens that key instead"
+    ],
+    "behaviour": [
+     "The tree draws itself. Nothing has to be lined up by hand",
+     "Steps: ring a team, voicemail, play a message, another menu, back to the main menu",
+     "A key that does nothing: the text is heard again once, then the way for nothing pressed",
+     "A team rings for a set time, then voicemail or the main menu",
+     "A key that the text does not name, or a named key that does nothing, is said below the text while you type",
+     "A change makes a draft and ends the test call. Callers hear the old menu until it is put live, and calls under way finish on the old one",
+     "Removing a key, or a menu with keys behind it, can be undone",
+     "Open and closed follow the hours set elsewhere"
+    ],
+    "states": [
+     "Test call at the main menu",
+     "A team rings",
+     "Called when closed",
+     "Nobody answered: voicemail",
+     "Settings of a menu",
+     "A key leads nowhere",
+     "List in place of the map"
+    ],
+    "keyboard": [
+     "0 to 9: press that key in the test call",
+     "Tab goes through the steps in the order of the tree, Enter opens one",
+     "Escape closes the settings, the focus goes back to the step"
+    ],
+    "phone": "The list with indents takes the place of the map. Try a call and the settings open over the whole width, with a way back.",
+    "a11y": [
+     "Steps are buttons that say how they are reached: \"Press 2, Order menu, 2 keys\"",
+     "The list has the same order and nesting, so it works without seeing the lines",
+     "What the caller hears is a status region",
+     "A dead end has a dashed line and words, not only red"
+    ],
+    "copy": [
+     "\"For a repair, press 1\": first what for, then the key",
+     "\"One key leads nowhere. Choose what happens there.\"",
+     "\"If they press nothing\", not \"Timeout\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "List with indents, test call on the whole screen"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The map scrolls sideways, or choose the list"
+    },
+    {
+     "formFactor": "desk phone",
+     "ref": "",
+     "how": "The menu itself: ring the number and press the keys"
+    }
+   ],
+   "alternatives": [
+    "call-centre/calls-when-closed",
+    "automation-builders",
+    "call-centre/blind-transfer"
+   ],
+   "states": [
+    "default",
+    "repairs-ring",
+    "closed",
+    "nobody-answers",
+    "change-a-menu",
+    "key-leads-nowhere",
+    "list"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "crm",
+    "support"
+   ],
+   "linkedFrom": [],
+   "path": "web/crm-support/call-centre/phone-menu-map.html",
+   "preview": "web/crm-support/call-centre/previews/phone-menu-map.jpg",
+   "previewSize": [
+    1200,
+    860
+   ],
+   "previewPhone": "web/crm-support/call-centre/previews/phone-menu-map-phone.jpg"
+  },
   {
    "id": "agent-status-menu",
    "name": "Agent status menu",
@@ -580,7 +784,12 @@
     "support",
     "crm"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "call-centre/phone-menu-map",
+     "as": "alternative"
+    }
+   ],
    "path": "web/crm-support/call-centre/blind-transfer.html",
    "preview": "web/crm-support/call-centre/previews/blind-transfer.jpg",
    "previewSize": [
@@ -699,7 +908,12 @@
     "support",
     "crm"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "call-centre/message-for-a-colleague",
+     "as": "alternative"
+    }
+   ],
    "path": "web/crm-support/call-centre/warm-transfer.html",
    "preview": "web/crm-support/call-centre/previews/warm-transfer.jpg",
    "previewSize": [
@@ -937,6 +1151,10 @@
     },
     {
      "ref": "call-centre/do-not-call-again",
+     "as": "alternative"
+    },
+    {
+     "ref": "call-centre/message-for-a-colleague",
      "as": "alternative"
     }
    ],
@@ -1179,7 +1397,12 @@
     "booking",
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "call-centre/phone-menu-map",
+     "as": "alternative"
+    }
+   ],
    "path": "web/crm-support/call-centre/calls-when-closed.html",
    "preview": "web/crm-support/call-centre/previews/calls-when-closed.jpg",
    "previewSize": [
@@ -1421,6 +1644,132 @@
     720
    ],
    "previewPhone": "web/crm-support/call-centre/previews/guided-call-script-phone.jpg"
+  },
+  {
+   "id": "message-for-a-colleague",
+   "name": "Phone message for a colleague",
+   "usefulness": 22,
+   "idea": "Write down who rang, for whom, why and when to ring back; it becomes a task and stays with the customer.",
+   "bestFor": "Offices, practices and small teams where callers want one certain person who is often not free.",
+   "avoidWhen": "Anybody in the team can help. Then pass the call on, or open a case.",
+   "tradeoffs": {
+    "gains": [
+     "The call back has a person and a time, so it is not forgotten",
+     "The caller hears it read back, so number and time are right",
+     "The customer's page shows who promised what"
+    ],
+    "costs": [
+     "The caller still waits for an answer",
+     "Works only if colleagues look at their tasks",
+     "Times come from the calendar, and that is not always right"
+    ]
+   },
+   "seenIn": [
+    "Smokeball (phone message)",
+    "Thomson Reuters Practice CS (phone message)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "For: one or more colleagues, with what each is doing now",
+     "Who rang and the number to ring, filled in from the call",
+     "What about",
+     "What they want: ring them back, they ring again, just tell them",
+     "When: two times that fit the colleague, or another time",
+     "Read it back to the caller: one sentence that writes itself",
+     "Urgent, Also by email, Send message",
+     "After that: the task in the colleague's list, and the line on the customer's page"
+    ],
+    "flow": [
+     "Choose the colleague. Below the name it says when they are free, and the times follow",
+     "Type the reason in a few words",
+     "Read the sentence aloud and correct what is wrong",
+     "Send. The task is in the colleague's list, and the call on the customer's page",
+     "The colleague presses I rang back, or No answer. Both are noted on the customer"
+    ],
+    "behaviour": [
+     "Name and number come from the call. A number is required for a call back",
+     "Times start when the colleague is free: \"Today after 3:30 pm\"",
+     "A colleague who is away for days: it says so and offers the person who stands in",
+     "Several people: the first one to take it has it, and it goes from the other lists",
+     "No answer keeps the task and counts the tries",
+     "Not done in time: it comes back to the one who took the message",
+     "Change it is possible until it is done",
+     "Email is only a copy. Done is done in the task"
+    ],
+    "states": [
+     "Filled in from the call",
+     "Empty",
+     "Colleague away, with a stand-in",
+     "For two people, also by email",
+     "Number missing",
+     "Sent",
+     "In the colleague's tasks",
+     "On the customer, after the call back"
+    ],
+    "keyboard": [
+     "Ctrl or Command and Enter: send",
+     "Backspace in For: takes the last colleague off",
+     "Arrow keys: what they want, and when"
+    ],
+    "phone": "One column, the buttons wrap. The sentence to read back stands right above Send.",
+    "a11y": [
+     "The sentence to read back is a live region",
+     "Errors stand below the field, and the focus goes there",
+     "The new task says Urgent in words"
+    ],
+    "copy": [
+     "\"Ring Mei Tanaka back today after 3:30 pm\" is the name of the task",
+     "\"Priya has the message\", not \"Submitted\"",
+     "\"Ask for the number\", in place of \"Required field\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same form; the colleague gets a notice with a button that dials"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The task as a notice: ring back, or in an hour"
+    },
+    {
+     "formFactor": "desk phone",
+     "ref": "",
+     "how": "The number is dialled from the task"
+    }
+   ],
+   "alternatives": [
+    "call-centre/warm-transfer",
+    "customer-profiles/log-a-call",
+    "call-centre/after-call-wrap-up"
+   ],
+   "states": [
+    "default",
+    "empty",
+    "colleague-away",
+    "several-people",
+    "number-missing",
+    "sent",
+    "their-task",
+    "on-the-customer"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "crm",
+    "support"
+   ],
+   "linkedFrom": [],
+   "path": "web/crm-support/call-centre/message-for-a-colleague.html",
+   "preview": "web/crm-support/call-centre/previews/message-for-a-colleague.jpg",
+   "previewSize": [
+    704,
+    784
+   ],
+   "previewPhone": "web/crm-support/call-centre/previews/message-for-a-colleague-phone.jpg"
   }
  ],
  "created": "2026-12-31",

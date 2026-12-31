@@ -3,7 +3,7 @@
 
 The supplier fills in company, tax, bank and papers in four short, saved steps.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any business that pays suppliers and has to hold tax, bank and insurance details for them.

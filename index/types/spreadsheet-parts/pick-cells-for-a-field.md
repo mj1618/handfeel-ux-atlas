@@ -3,7 +3,7 @@
 
 The dialog shrinks to one line while you mark cells in the sheet, and comes back with the range filled in.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any dialog over a sheet that asks for cells: totals, choices of a list, coloured cells, print area, a chart
@@ -85,3 +85,4 @@ The dialog is a sheet from the bottom. The line is three rows high: field and ra
 - [Insert function dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/insert-function.md): Say what the formula should do, pick a function, and fill in its parts as a form.
 - [Formula autocomplete with argument help](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/formula-autocomplete.md): Type = and a letter: functions are offered, then each part is explained as you fill it in.
 - [Report builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders.md): Get the figures you need from your data, trust them, and use them again next month.
+- Alternative to [Statistical analysis dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/statistics-dialog.md): Choose a question, such as whether two groups differ. Mark the data and get a result table and a sentence.

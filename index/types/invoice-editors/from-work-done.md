@@ -3,7 +3,7 @@
 
 Tick the hours, products and costs not billed yet, and the invoice writes itself.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. 
 
 - Best for: Businesses that log work first and bill later: agencies, trades, IT support, clinics, law firms.
@@ -91,6 +91,7 @@ The list takes the whole width, with date and quantity under the name. The invoi
 - [Bulk action with exceptions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/some-cannot.md) in Bulk actions: Before it runs, it shows which records will go, which will not, and why.
 - [Batch invoicing](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/many-in-one-go.md): Bill all customers together: look at the few odd ones first, then send the rest.
 - Alternative to [One bill for several jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/one-bill-for-several-jobs.md): Tick a customer's open jobs and get one invoice, with a heading and a sum for each job.
+- Alternative to [Review hours before billing (pre-bill)](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/review-before-billing.md): Read each logged hour, reword it, cut it with a reason, and see what share of the value is left.
 
 ## Tested by agents, not by people
 

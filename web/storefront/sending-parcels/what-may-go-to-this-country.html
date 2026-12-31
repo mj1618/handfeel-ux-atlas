@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What may be sent to this country</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 760px; margin-inline: auto; padding: 48px 24px 64px; display: grid; gap: 28px; } main > * { min-width: 0; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; } ul { padding: 0; list-style: none; } p { text-wrap: pretty; }
+h1 { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; } h3 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; padding: 24px; border-radius: var(--r-lg); --tone: var(--good); background: color-mix(in oklab, var(--tone) 9%, var(--surface)); border: 1px solid color-mix(in oklab, var(--tone) 35%, var(--surface)); } .verdict.is-if { --tone: var(--warn); } .verdict.is-no { --tone: var(--bad); }
+.verdict > svg { width: 32px; height: 32px; color: var(--tone); margin-top: 2px; } .verdict h2 { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .verdict > :not(svg, h2) { grid-column: 2; } .verdict ul { display: grid; gap: 6px; margin-top: 6px; font-size: var(--fs-16); line-height: 24px; } .verdict li { display: grid; grid-template-columns: 16px minmax(0, 1fr); } .verdict li::before { content: "–"; }
+#out:empty { margin-bottom: -28px; } .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; } .facts > * { min-width: 0; } .facts .ui-dl--rows { margin-top: 8px; } .paper { display: grid; gap: 12px; margin-top: 12px; } .paper li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; } .paper svg { color: var(--text-muted); } .paper small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.all { margin-top: 12px; border-top: 1px solid var(--line); } .all button { display: grid; grid-template-columns: 20px minmax(0, 200px) minmax(0, 1fr); gap: 2px 12px; width: 100%; min-height: 44px; align-items: start; padding: 10px 8px 10px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .all button:hover { background: var(--wash-1); } .all b { font-weight: var(--fw-medium); } .all [aria-current="true"] { background: var(--wash-accent); } .all span { color: var(--text-muted); } .is-no svg { color: var(--bad); } .is-if svg { color: var(--warn); } .is-yes svg { color: var(--good); }
+@media (max-width: 640px) { main { padding: 24px 16px 48px; gap: 24px; } h1 { font-size: 22px; line-height: 28px; } .pick, .facts { grid-template-columns: minmax(0, 1fr); } .verdict { padding: 16px; gap: 4px 12px; } .verdict h2 { font-size: 24px; line-height: 32px; } .verdict > svg { width: 28px; height: 28px; } .all button { grid-template-columns: 20px minmax(0, 1fr); } .all button span { grid-column: 2; } #book { width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>May I send this abroad?</h1>
+  <div class="pick"><div class="ui-field"><label class="ui-label" for="to">Country</label><div class="ui-combo" data-ui-combo id="to-b"><div class="ui-control"><input class="ui-input" id="to" placeholder="Where to?"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show countries"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Countries" id="to-l"></div></div></div>
+    <div class="ui-field"><label class="ui-label" for="what">What is in the parcel?</label><div class="ui-combo" data-ui-combo id="what-b"><div class="ui-control"><input class="ui-input" id="what" placeholder="Such as tea or a phone"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show goods"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Goods" id="what-l"></div></div></div></div>
+  <div id="out" role="status"></div>
+  <div class="facts" id="facts"></div>
+  <section id="all-s" hidden><h3 id="all-t"></h3><ul class="all" id="all"></ul></section>
+  <p class="ui-small ui-muted">Example data: these are not the real rules of any country.</p>
+</main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const $ = (id) => document.getElementById(id), esc = ui.escape, icon = { yes: 'check-circle', if: 'alert', no: 'x-circle' };
+/* For every kind of goods the rule that holds everywhere. A country can have its own. [verdict, short, conditions or reason, way out or paper] */
+const GOODS = {
+  clothes: ['Clothes and shoes', ['yes', 'New or worn']], books: ['Books and papers', ['yes', 'No limit on how many']], phone: ['Phone or laptop', ['if', 'Battery stays inside', ['The battery stays inside the device', 'The device is switched off', 'One device in each parcel']]],
+  tea: ['Tea, coffee and sweets', ['yes', 'In closed packs, for personal use']], meat: ['Meat and cheese', ['no', 'Food from animals', 'Food from animals is taken out and destroyed at the border.', 'Send sweets, tea or dry biscuits instead.']], wine: ['Wine and spirits', ['no', 'Not by post', 'The post does not carry alcohol to this country.', 'A wine shop with an import licence can deliver it.']],
+  medicine: ['Medicine', ['if', 'With a prescription, one month', ['It is for the person who receives it', 'No more than one month of it', 'It is in the box it was sold in'], ['Copy of the prescription', 'In English, inside the parcel']]], perfume: ['Perfume and aerosols', ['no', 'May catch fire', 'Parcels fly, and anything that burns or sprays may not.', 'Buy it there and have it delivered.']],
+  battery: ['Loose batteries and power banks', ['no', 'May catch fire', 'Batteries without a device may not fly.', 'Send the device with its battery inside.']], plants: ['Plants and seeds', ['no', 'May carry pests', 'Living plants and seeds are taken out at the border.', 'Dried and pressed flowers count as paper.']], jewel: ['Jewellery and watches', ['if', 'Only insured', ['You send it insured, for up to $1,000', 'It does not say on the outside what is inside']]], cash: ['Cash and gift cards', ['no', 'Not by post', 'Money in a parcel is not covered and may be taken out.', 'A bank transfer is safer.']] };
+const C = {
+  jp: { n: 'Japan', kg: 20, long: 150, around: 300, days: '6 to 9 working days', free: 'Gifts up to $100 are free of duty', own: { tea: ['if', 'Up to 10 kg, closed packs', ['It is in the closed pack it was sold in', 'All food together weighs 10 kg at most', 'The label says what is in it']], medicine: ['if', 'One month, permit for some', ['It is for the person who receives it', 'No more than one month of it', 'Strong painkillers need a permit before you send them'], ['Copy of the prescription', 'In English or Japanese, inside the parcel']] } },
+  de: { n: 'Germany', kg: 20, long: 120, around: 300, days: '7 to 10 working days', free: 'Gifts up to $75 are free of duty', own: { medicine: ['no', 'Only pharmacies may send it', 'Private people may not send medicine to Germany.', 'A doctor there can prescribe the same.'] } },
+  us: { n: 'United States', kg: 20, long: 105, around: 200, days: '5 to 8 working days', free: 'Duty is due on gifts too, and you pay it when you send', extra: ['Receiver’s phone or email', 'Asked for by customs, not printed on the label'], own: { tea: ['if', 'Tell customs the day before', ['It is in the closed pack it was sold in', 'You fill in the food notice before you post it'], ['Food notice', 'Online, 5 minutes, before you post it']] } },
+  nz: { n: 'New Zealand', kg: 22, long: 105, around: 250, days: '4 to 6 working days', free: 'Goods up to $1,000 are free of duty', own: { tea: ['if', 'No honey, no fresh food', ['It is in the closed pack it was sold in', 'There is no honey in it']], clothes: ['if', 'Shoes must be clean', ['Shoes and outdoor clothes are free of soil and seeds']] } },
+  br: { n: 'Brazil', kg: 10, long: 105, around: 200, days: '15 to 25 working days', free: 'Duty is due on nearly everything, paid by the receiver', extra: ['Tax number of the receiver', 'Eleven digits. Without it the parcel comes back'], own: { clothes: ['if', 'New only', ['Everything is new', 'You list each piece with its price']], phone: ['no', 'Kept at the border', 'Used phones and laptops sent by private people are kept at the border.', 'Order one in a shop there.'], jewel: ['no', 'Not insured there', 'We cannot insure parcels to Brazil.', 'Carry it with you, or use a valuables courier.'] } } };
+const rule = (c, g) => C[c].own[g] ?? GOODS[g][1], opt = (v, n) => `<div class="ui-option" role="option" data-value="${v}"><span class="ui-option__text">${n}</span></div>`;
+$('to-l').innerHTML = Object.entries(C).sort((a, b) => a[1].n.localeCompare(b[1].n)).map(([v, c]) => opt(v, c.n)).join(''); $('what-l').innerHTML = Object.entries(GOODS).map(([v, g]) => opt(v, g[0])).join('');
+let c = '', g = '';
+function draw() {
+  const r = c && g ? rule(c, g) : null, k = C[c], low = (s) => s[0].toLowerCase() + s.slice(1);
+  $('out').innerHTML = !k ? '<p class="ui-muted">Choose a country to see what may go there, how big the parcel may be and which papers it needs.</p>' : r ? `<div class="verdict is-${r[0]}">${ui.icon(icon[r[0]])}<h2>${{ yes: 'Yes', if: 'Yes, but only if', no: 'No' }[r[0]]}</h2>${r[0] === 'if' ? `<ul>${r[2].map((t) => `<li>${t}</li>`).join('')}</ul>` : r[0] === 'no' ? `<p>${r[2]}</p><p><b class="ui-strong">Instead:</b> ${r[3]}</p>` : `<p>You may send ${low(GOODS[g][0])} to ${k.n}. ${r[1]}.</p>`}</div>` : '';
+  const no = r?.[0] === 'no';
+  $('facts').hidden = !k || no; $('facts').innerHTML = !k ? '' : `<section><h3>Size and weight to ${k.n}</h3><dl class="ui-dl ui-dl--rows"><div><dt>Weight</dt><dd>Up to ${k.kg} kg</dd></div><div><dt>Longest side</dt><dd>Up to ${k.long} cm</dd></div><div><dt>Length and around</dt><dd>Up to ${k.around} cm together</dd></div><div><dt>Takes</dt><dd>${k.days}</dd></div></dl></section>
+    <section><h3>Papers it needs</h3><ul class="paper">${[['Customs form', 'We fill it in with you when you book'], r?.[0] === 'if' && r[3], k.extra].filter(Boolean).map(([a, b]) => `<li>${ui.icon('file')}<span>${a}<small>${b}</small></span></li>`).join('')}<li>${ui.icon('info')}<span>${k.free}</span></li></ul>${`<p style="margin-top:20px"><button class="ui-btn${r ? ' ui-btn--primary' : ''}" id="book" type="button">Book a parcel to ${k.n}</button></p>`}</section>`;
+  $('all-s').hidden = !k; if (k) { $('all-t').textContent = g ? `Other things to ${k.n}` : `What may go to ${k.n}`; const w = { no: 0, if: 1, yes: 2 }; $('all').innerHTML = Object.keys(GOODS).sort((a, b) => w[rule(c, a)[0]] - w[rule(c, b)[0]]).map((x) => { const q = rule(c, x); return `<li><button type="button" class="is-${q[0]}" data-g="${x}"${x === g ? ' aria-current="true"' : ''}>${ui.icon(icon[q[0]])}<b>${GOODS[x][0]}</b><span>${{ no: 'No', if: 'Only if', yes: 'Yes' }[q[0]]}: ${low(q[1])}</span></button></li>`; }).join(''); } }
+$('to-b').addEventListener('ui:change', (e) => { c = C[e.detail.value] ? e.detail.value : ''; draw(); }); $('what-b').addEventListener('ui:change', (e) => { g = GOODS[e.detail.value] ? e.detail.value : ''; draw(); });
+$('what').addEventListener('input', () => { if (!$('what').value && g) { g = ''; draw(); } }); $('to').addEventListener('input', () => { if (!$('to').value && c) { c = ''; draw(); } });
+$('all').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (!b) return; g = b.dataset.g; $('what-b').uiSet(g); draw(); $('what-b').scrollIntoView({ block: 'nearest' }); $('all').querySelector(`[data-g="${g}"]`).focus({ preventScroll: true }); scrollTo({ top: 0 }); });
+$('facts').addEventListener('click', (e) => { if (e.target.id === 'book') ui.toast(`The booking form opens with ${C[c].n}${g ? ` and “${GOODS[g][0]}”` : ''} filled in`, { kind: 'info', replace: 'book' }); });
+[c, g] = { start: ['', ''], 'country-only': ['nz', ''], yes: ['de', 'books'], no: ['jp', 'perfume'], 'extra-paper': ['us', 'tea'] }[ui.state] ?? ['jp', 'tea'];
+draw(); addEventListener('load', () => { if (c) $('to-b').uiSet(c); if (g) $('what-b').uiSet(g); });
+});
+</script>
+</body>
+</html>

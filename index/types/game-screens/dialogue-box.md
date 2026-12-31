@@ -3,7 +3,7 @@
 
 A figure speaks line by line, at your pace. Pick answers, and read it again in the log.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Stories, role-playing games, tutorials with a guide, language learning with talks

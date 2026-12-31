@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Put to sleep and wake up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, ul { margin: 0; } h1 { font-size: var(--fs-24); line-height: 32px; } h1:focus, h2:focus { outline: none; } .ui-page { max-width: 880px; margin-inline: auto; }
+  .big { font-size: var(--fs-20); line-height: 28px; } .cmp { width: 100%; border-collapse: collapse; table-layout: fixed; } .cmp th, .cmp td { text-align: left; vertical-align: top; padding: 10px 12px; border-top: 1px solid var(--line); font-weight: var(--fw-regular); overflow-wrap: anywhere; }
+  .cmp thead th { border: 0; font-weight: var(--fw-strong); } .cmp tbody th { color: var(--text-muted); padding-left: 0; width: 26%; } .cmp thead th:first-child { width: 26%; } .cmp .zz { background: var(--surface-2); } .cmp thead .zz { border-radius: var(--r-md) var(--r-md) 0 0; } .cmp tr:last-child .zz { border-radius: 0 0 var(--r-md) var(--r-md); }
+  .cmp .cost td { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .cmp small { display: block; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .cmp td > .ui-icon { vertical-align: -3px; margin-right: 4px; } .go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; } .when { margin: 4px 0 8px 30px; max-width: 240px; }
+  .mail { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 20px; background: var(--surface); display: grid; gap: 8px; max-width: 560px; } .mail dl { margin: 0 0 4px; } .steps { max-width: 480px; }
+  @media (max-width: 640px) { .cmp th, .cmp td { padding: 10px 8px; } .cmp tbody th { padding-left: 0; } .cmp thead th:first-child, .cmp tbody th { width: 27%; } .cmp .cost td { font-size: var(--fs-16); line-height: 24px; } .go .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x" data-go="the list of databases">Databases</a></li><li aria-current="page">shop-test</li></ol></nav><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">shop-test</h1><span class="ui-badge" id="b"></span></div></header>
+  <div id="v" class="ui-stack ui-stack--lg"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), D = ui.date; let st, how = 'day', day = '2027-01-05', run = 0, busyUntil = 0;
+const P = { on: '$52.00', off: '$6.40' }, nice = (s) => { const d = D.fromIso(s); return `${D.DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`; }, away = (s) => Math.round((D.fromIso(s) - D.today()) / 864e5), icon = (n) => ui.icon(n, 'sm');
+const wakes = () => how === 'day' ? `Wakes ${nice(day)} at 7:00 am` : how === 'use' ? 'Wakes when somebody uses it' : 'Wakes when you press Wake up';
+const copyBtn = '<button class="ui-btn" data-do="copy">' + ui.icon('download') + 'Download a copy, 412 MB</button>';
+const table = () => `<table class="cmp"><thead><tr><th><span class="ui-sr">What</span></th><th>Awake, as now</th><th class="zz">Asleep</th></tr></thead><tbody>
+  <tr class="cost"><th>Cost</th><td>${P.on}<small>a month</small></td><td class="zz">${P.off}<small>a month, for 40 GB of storage</small></td></tr>
+  <tr><th>Your data</th><td>Kept</td><td class="zz">Kept, unchanged</td></tr>
+  <tr><th>Reading and writing</th><td>Works</td><td class="zz"><span data-reach></span></td></tr>
+  <tr><th>Backups</th><td>Every night</td><td class="zz">None. The 7 you have stay</td></tr>
+  <tr><th>Who uses it</th><td>Test shop<br>Nightly export, 1:00 am</td><td class="zz">Test shop shows an error<br><span data-night></span></td></tr></tbody></table>`;
+const VIEW = {
+  awake: () => ['Awake', '', `<section class="ui-stack"><h2 class="big" tabindex="-1">Nobody has used it for 19 days. Put it to sleep?</h2>${table()}</section>
+    <fieldset class="ui-choices"><legend>Wake it up</legend>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="day"><span class="ui-choice__text"><span>On a day</span><span class="ui-small ui-muted">At 7:00 am. At the latest after 30 days</span></span></label>
+      <div class="when" id="when"><div class="ui-control" data-ui-date><input class="ui-input" id="date" aria-label="Day it wakes up" data-value="${day}" data-min="2026-12-29" data-max="2027-01-27"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar">${ui.icon('calendar')}</button></div></div>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="use"><span class="ui-choice__text"><span>When somebody uses it</span><span class="ui-small ui-muted">The first one waits about 40 seconds</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="me"><span class="ui-choice__text"><span>Only when I say so</span><span class="ui-small ui-muted">After 90 days you can only download a copy</span></span></label></fieldset>
+    <div class="go"><button class="ui-btn ui-btn--primary" data-do="sleep">Put to sleep</button>${copyBtn}</div>`],
+  busy: () => { const r = VIEW.awake(); r[2] = `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">It cannot sleep yet: a backup is running</p><p>It is done at about 2:55 pm.</p></div><button class="ui-btn ui-btn--sm" data-do="after">Sleep after the backup</button></div>` + r[2].replace('data-do="sleep"', 'data-do="sleep" disabled'); return r; },
+  after: () => ['Awake', '', `<section class="ui-stack"><h2 class="big" tabindex="-1">Goes to sleep after the backup, at about 2:55 pm</h2><p class="ui-muted">${wakes()}. You can close this page.</p></section><div class="go"><button class="ui-btn" data-do="cancel">Keep it awake</button></div>`],
+  going: () => ['Going to sleep', '', `<section class="ui-stack steps"><h2 class="big" tabindex="-1">Going to sleep</h2><progress class="ui-progress" aria-label="Going to sleep"></progress><p class="ui-muted">Open work is finished first. About 1 minute.</p></section>`],
+  asleep: () => ['Asleep', '', `<section class="ui-stack"><h2 class="big" tabindex="-1">${wakes()}${how === 'day' ? `, in ${away(day)} days` : ''}</h2><dl class="ui-dl ui-dl--rows"><div><dt>Costs now</dt><dd>${P.off} a month, not ${P.on}</dd></div><div><dt>Asleep since</dt><dd>Today, 2:47 pm</dd></div><div><dt>Does not work</dt><dd>${how === 'use' ? 'Backups' : 'Test shop, nightly export, backups'}</dd></div><div><dt>Newest backup</dt><dd>Today, 3:00 am</dd></div></dl></section><div class="go"><button class="ui-btn ui-btn--primary" data-do="wake">Wake up now</button><button class="ui-btn" data-do="change">Change when it wakes</button>${copyBtn}</div>`],
+  waking: () => ['Waking up', '', `<section class="ui-stack steps"><h2 class="big" tabindex="-1">Ready in about 40 seconds</h2><ol class="ui-timeline"><li class="is-done"><span>Machine found</span></li><li class="is-now"><b>Loading 40 GB of storage</b></li><li class="is-next"><span>Test shop and nightly export connected</span></li></ol><p class="ui-muted">It costs ${P.on} a month again from now on.</p></section>`],
+  up: () => ['Awake', '--good', `<section class="ui-stack"><h2 class="big" tabindex="-1">It is awake, with everything in it</h2><p class="ui-muted">Backups run again tonight. It can sleep again in 60 minutes, once waiting updates are in.</p></section><div class="go"><button class="ui-btn" data-do="open">Open the test shop</button></div>`],
+  soon: () => ['Sleeps in 7 days', '--warn', `<section class="ui-stack"><h2 class="big" tabindex="-1">Goes to sleep on Mon 4 January, because nobody uses it</h2><p>Free databases sleep after 30 days without use. The last use was on 5 December. Any use before then keeps it awake.</p></section><div class="go"><button class="ui-btn ui-btn--primary" data-do="keep">Keep it awake</button><button class="ui-btn" data-do="sleep">Let it sleep now</button>${copyBtn}</div>
+    <section class="ui-stack ui-stack--sm"><h3 class="ui-small ui-muted" style="font-weight:500">The mail we sent today</h3><div class="mail"><dl class="ui-dl ui-dl--start"><dt>To</dt><dd>Malik Osei, Priya Raghunathan</dd><dt>Subject</dt><dd><b>shop-test goes to sleep on 4 January</b></dd></dl><p>Nobody has used it since 5 December. Your data stays, and you can wake it up in about 40 seconds.</p><p>To keep it awake, use it once, or press here:</p><p><a class="ui-link" href="#x" data-do="keep">Keep shop-test awake</a></p></div></section>`],
+  late: () => ['Asleep for 92 days', '--bad', `<section class="ui-stack"><h2 class="big" tabindex="-1">Too long asleep to wake up. Take your copy by 27 March</h2><p>After 90 days its version is no longer kept ready. The data is whole. Load the copy into a new database to go on.</p></section><div class="go"><button class="ui-btn ui-btn--primary" data-do="copy">${ui.icon('download')}Download a copy, 412 MB</button><button class="ui-btn" data-do="new">New database from it</button></div>`]
+};
+function words() { const r = document.querySelector('[data-reach]'); if (!r) return; r.innerHTML = how === 'use' ? 'Works, but the first waits 40 seconds' : 'Does not work'; r.closest('.cmp').querySelector('[data-night]').innerHTML = how === 'use' ? 'The export wakes it every night' : 'The nightly export fails'; r.closest('tr').parentElement.querySelectorAll('td.zz')[4].firstChild.data = how === 'use' ? 'Test shop is slow at first' : 'Test shop shows an error'; $('when').hidden = how !== 'day'; const b = document.querySelector('[data-do="sleep"]'); if (b) b.textContent = how === 'day' ? `Put to sleep until ${nice(day)}` : 'Put to sleep'; }
+function show(s, focus = true) { st = s; const [t, k, html] = VIEW[s](); $('b').textContent = t; $('b').className = 'ui-badge' + (k ? ' ui-badge' + k : ''); $('v').innerHTML = html; const r = document.querySelector(`input[value="${how}"]`); if (r) r.checked = true; words(); if (focus) { $('v').querySelector('h2').focus({ preventScroll: true }); ui.say($('v').querySelector('h2').textContent); ui.settle($('v')); } }
+const later = (s, ms) => { const mine = run; setTimeout(() => { if (mine === run) show(s); }, ms); };
+const DO = { sleep() { show('going'); later('asleep', 2600); }, after() { show('after'); }, cancel() { show('awake'); }, wake() { show('waking'); later('up', 3600); }, change() { show('awake'); $('v').querySelector('input:checked').focus(); }, keep() { show('up'); $('v').querySelector('h2').textContent = 'It stays awake'; $('v').querySelector('p').textContent = 'You get a mail again if nobody uses it for 23 days.'; ui.toast('shop-test stays awake', { kind: 'good' }); }, open() { ui.toast('This opens the test shop'); }, new() { ui.toast('This opens the form for a new database, with the copy chosen'); },
+  copy(b) { if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast('The copy is ready: shop-test-28-dec.zip', { kind: 'good' }); }, 1500); } };
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-do]'), a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); ui.toast('This opens ' + a.dataset.go); } if (!b) return; e.preventDefault(); if (b.dataset.do === 'sleep' && how === 'day' && document.querySelector('#date')?.getAttribute('aria-invalid') === 'true') return $('date').focus(); DO[b.dataset.do](b); });
+$('v').addEventListener('change', (e) => { if (e.target.name === 'w') { how = e.target.value; words(); } });
+$('v').addEventListener('ui:change', (e) => { if (e.target.closest('[data-ui-date]') && e.detail.value) { day = e.detail.value; words(); } });
+document.addEventListener('ui:state', () => { run++; how = 'day'; day = '2027-01-05'; if (ui.state === 'too-long-asleep') how = 'me'; show({ default: 'awake', 'backup-running': 'busy', asleep: 'asleep', 'waking-up': 'waking', 'sleeps-soon': 'soon', 'too-long-asleep': 'late' }[ui.state] || 'awake', false); });
+</script>
+</body>
+</html>

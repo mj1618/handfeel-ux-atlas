@@ -4,7 +4,7 @@
 Find courses by subject, level and time, compare them, and register.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 43 of 100, which is how likely a normal product needs this. Also called: course catalogue, course catalog, course list, course finder, course library, school programme page, course catalogue by level, classes and courses section, class cards, programme cards, our programmes, our classes, gym classes, training programs, class schedule, learning paths, LMS catalogue, compare degrees, programme comparison, compare universities, course comparison, course registration, course registration cart, class sign-up, course basket, schedule planner, timetable clash, course waiting list, enrolment.
+9 options, most useful first. Usefulness 43 of 100, which is how likely a normal product needs this. Also called: course catalogue, course catalog, course list, course finder, course library, school programme page, course catalogue by level, classes and courses section, class cards, programme cards, our programmes, our classes, gym classes, training programs, class schedule, learning paths, LMS catalogue, compare degrees, programme comparison, compare universities, course comparison, course registration, course registration cart, class sign-up, course basket, schedule planner, timetable clash, course waiting list, enrolment, research project finder, PhD project search, PhD projects, thesis topic finder, supervisor search, find a supervisor, studentships, funded PhD.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people want a result and do not know which courses lead there: **Courses by goal** (`courses-by-goal`). It turns a wish into two or three courses in order, with one end date and one sum.
 - If people weigh two or three long, costly courses against each other: **Compare courses side by side** (`courses-side-by-side`). Fee, length and entry grades stand in one row each, and what is the same can go away.
 - If people take several courses in one term: **Course registration with clash check** (`basket-with-clashes`). Clashes, points and full classes show while choosing, not after sending.
+- If people choose a research topic together with the person who leads it: **Research project with a supervisor** (`project-with-a-supervisor`). Supervisor, funding and last day decide, and the next step is a message, not a booking.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Courses by level | What they can do now | 2 to 6 per subject | Next one per level | Before and after, per level | Levels one below the other |
 | Course registration with clash check | What fits the others | 20 to thousands of classes | Every class, in the week | Points, places, waiting list | Two tabs, bar at the bottom |
 | Courses by goal | What they want | 4 to 10 goals | A term per course | Why each course is in | Goals, then the plan |
+| Research project with a supervisor | A topic or a person | 10 to some hundreds | Last day to apply | Question, needs, supervisor, funding | List, then the project |
 
 ## Options
 
@@ -73,6 +75,11 @@ Pick several classes for a term. A week plan shows clashes and points, then regi
 Pick what you want to do and get two or three courses in order, with the total and end date. Best for: Training for a job or a change of job, and visitors who do not know the names of courses. Avoid when: Most people take one course for its own sake.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/courses-by-goal.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-catalogues/previews/courses-by-goal.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-catalogues/previews/courses-by-goal-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-catalogues/courses-by-goal.html)
 
+### 9. Research project with a supervisor (`project-with-a-supervisor`)
+
+Pick a research topic by field, funding and last day, meet the supervisor, and write to them. Best for: Universities and institutes with master, PhD or thesis projects that are each led by one person. Avoid when: The course runs with a class and a date. Then nobody has to be asked first.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues/project-with-a-supervisor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-catalogues/previews/project-with-a-supervisor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-catalogues/previews/project-with-a-supervisor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/course-catalogues/project-with-a-supervisor.html)
+
 ## Pitfalls
 
 - Levels with no explanation. “Intermediate” means something else to everybody: say what a person can do before and after.
@@ -85,9 +92,11 @@ Pick what you want to do and get two or three courses in order, with the total a
 - Empty pictures or the same stock photo on every card. No picture is better.
 - Losing the filters and the place in the list when somebody comes back from a course.
 - Saying that two classes clash only after everything is sent. Show it while choosing, with a time that fits.
+- Research projects without a word on funding. It is the first thing people need to know.
+- A contact address for the department instead of the person who decides.
 
 ## Often used with it
 
-[Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Course sales pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages.md), [Classes, guest lists and helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md), [Staff profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Closed, full or not eligible](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md), [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md), [Library catalogue, card and wishes](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md), [School and class reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports.md), [Course withdrawal and credit transfer](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-changes.md), [Follow-along workouts and meditation](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions.md)
+[Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Small business website pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/local-business-pages.md), [Course sales pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-sales-pages.md), [Classes, guest lists and helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md), [Search results pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages.md), [Directory pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages.md), [Staff profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Comparisons](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons.md), [Closed, full or not eligible](https://mj1618.github.io/handfeel-ux-atlas/index/types/closed-or-not-eligible-pages.md), [Enquiry and quote request forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md), [Public timetables](https://mj1618.github.io/handfeel-ux-atlas/index/types/timetables.md), [Library catalogue, card and wishes](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md), [School and class reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports.md), [Course withdrawal and credit transfer](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-changes.md), [Follow-along workouts and meditation](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=course-catalogues. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.json

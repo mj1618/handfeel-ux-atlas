@@ -3,7 +3,7 @@
 
 Every run is listed by day with time and rows. Press one to open it in a tab, or save and share it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any place where people write SQL: a database console, an analytics tool, an admin area for developers

@@ -79,4 +79,4 @@ The date and arrows stay above, every second month is named under the slider, an
 - [Values with from and to dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/values-with-from-and-to-dates.md): Each value has a first and a last day, so the record can be shown as it was on any date.
 - [Restore previous version](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/restore-previous-version.md): Pick a version from a list, see the record as it was, and restore all or some fields.
 - [Searchable audit log](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/log-for-everyone.md): One list of everything everybody did, narrowed by name, kind of change and date.
-- [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md): Look into the tables of a database and change rows with care.
+- [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md): Look into a database and change what is stored there with care.

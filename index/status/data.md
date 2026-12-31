@@ -220,11 +220,11 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Invert selection `invert-selection` | element | 21 | mapped |  | 0 of 0 | Swap what is chosen and what is not |
 | Line-up on the pitch `line-up` | component | 21 | built | `sports-fixtures` | 1 of 2 | Players in their places, with ratings |
 | Air, pollen and UV levels `air-and-sun` | component | 20 | built | `weather-forecasts` | 1 of 8 | Today's level in a word and colour, with advice by group and the days ahead |
-| Consolidate ranges `consolidate-ranges` | component | 20 | mapped |  | 0 of 0 | Sum tables of the same shape from several sheets into one |
-| Statistical analysis dialog `data-analysis-dialog` | component | 20 | mapped |  | 0 of 0 | Choose a test, the data and a place, and get a table of results |
+| Consolidate ranges `consolidate-ranges` | component | 20 | built | `spreadsheet-parts` | 1 of 1 | Sum tables of the same shape from several sheets into one |
+| Statistical analysis dialog `data-analysis-dialog` | component | 20 | built | `spreadsheet-parts` | 1 of 1 | Choose a test, the data and a place, and get a table of results |
 | Picture difference `image-diff` | component | 20 | built | `software-testing` | 1 of 4 | Shows where two versions of a picture differ. Hides near the before and after slider |
 | Links to other workbooks `linked-workbook-links` | component | 20 | built | `linked-project-files` | 1 of 3 | See which other files feed this sheet, then refresh, change or cut a link |
-| Record over several lines `multi-line-record` | component | 20 | mapped |  | 1 of 2 | Each record takes two or three lines of a wide table |
+| Record over several lines `multi-line-record` | component | 20 | built | `data-tables` | 2 of 2 | Each record takes two or three lines of a wide table |
 | Table at an earlier time `table-time-travel` | component | 20 | built | `change-history` | 1 of 4 | See all rows as they were on a chosen day. Hides near versions of one record |
 | Weather of several places `weather-places` | screen | 20 | built | `weather-forecasts` | 1 of 2 | Each saved place with now, high and low |
 | Biggest movers `market-movers` | component | 18 | mapped |  | 0 of 2 | Those that rose, fell or traded most today |

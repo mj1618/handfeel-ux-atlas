@@ -3,7 +3,7 @@
 
 A slider per channel shares out a fixed total; the others give way and expected orders follow.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ad-spending.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ad-spending.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sharing a fixed budget among 3 to 7 channels when earlier results are known.

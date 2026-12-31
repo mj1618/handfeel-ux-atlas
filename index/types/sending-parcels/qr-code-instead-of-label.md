@@ -3,7 +3,7 @@
 
 Give a size and a mobile number, get a code. The locker or shop prints the label.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Networks with lockers or shops that print; people who sell second-hand from home

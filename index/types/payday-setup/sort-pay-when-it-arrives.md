@@ -3,7 +3,7 @@
 
 On payday you see the money, type what goes where, and what is left to spend.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People whose pay changes, and people who want to decide each time
@@ -78,3 +78,4 @@ This is a phone screen first. On a desktop it is the same column of 480 px.
 - [Split pay between accounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup/split-pay-between-accounts.md): A row per account in dollars or percent. The last account gets the rest.
 - [Savings buckets with progress bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals/savings-buckets.md) in Savings goals: One savings account split into named bars. Share out what has no goal yet, all at once.
 - [Envelope budgeting](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts/envelope-budgeting.md) in Budgets and cash forecasts: Share out the money you have into named envelopes; cover one that is over from another.
+- Alternative to [Get part of your pay early](https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup/part-of-pay-early.md): See what you have earned so far, take a part now, and see how much smaller payday will be.

@@ -3,7 +3,7 @@
 
 A bill to pay or approve before delivery. It counts nowhere until one press makes the tax invoice.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Goods ordered specially, new customers, exports, and buyers who need a paper before they can pay.
@@ -84,3 +84,4 @@ The steps come first and the paper below. The money window is a sheet from the b
 
 - [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md): Price a job for a customer, and let them ask, choose, accept and sign.
 - [Payment terms in parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/terms-in-parts.md): Say how much is due when, such as 30% now and the rest in 30 days, and see dates and sums.
+- Alternative to [Fiscal invoice (what the law asks)](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors/what-the-law-asks.md): The customer's country decides what must be printed. What is missing is named before you issue.

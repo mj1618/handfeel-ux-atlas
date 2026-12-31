@@ -3,7 +3,7 @@
  "name": "Data tables",
  "section": "tables",
  "job": "Show many records of one kind so people can find, compare and act on them.",
- "summary": "Nineteen tables: plain, captioned, clickable, sortable, wide, grouped, nested, coloured, with statistics and more.",
+ "summary": "Twenty tables: plain, captioned, clickable, sortable, wide, lines per record, grouped, nested, coloured and more.",
  "usefulness": 97,
  "aka": [
   "datatable",
@@ -85,7 +85,15 @@
   "histogram in the header",
   "header charts",
   "summary statistics",
-  "missing values bar"
+  "missing values bar",
+  "multi-row grid",
+  "multi-line record",
+  "multi-row record grid",
+  "multirow",
+  "stacked cells row",
+  "stacked headings",
+  "record over two lines",
+  "two-line rows"
  ],
  "tags": [
   "rows",
@@ -93,7 +101,8 @@
   "sort",
   "select",
   "bulk actions",
-  "records"
+  "records",
+  "editing"
  ],
  "decide": [
   {
@@ -190,6 +199,11 @@
    "if": "People get a table they do not know, such as an import or a query result, and must judge it before using it",
    "use": "column-statistics",
    "because": "Gaps, odd values and the usual range stand over each column, so a bad import is seen before anybody reads a row."
+  },
+  {
+   "if": "People read and change about twenty fields of one record together, and hate to scroll sideways",
+   "use": "record-over-several-lines",
+   "because": "Three lines in a fixed pattern keep the whole record in view, and every heading still sorts."
   }
  ],
  "compare": {
@@ -333,6 +347,13 @@
     "Good for the spread, not rows",
     "A little: reading the small charts",
     "Works, scrolls sideways"
+   ],
+   "record-over-several-lines": [
+    "A cell opens for typing",
+    "About 8, with 21 fields each",
+    "Good down one line",
+    "Yes: the stacked headings",
+    "Good: three lines, few fields"
    ]
   }
  },
@@ -361,7 +382,8 @@
   "Divs instead of a real table. Use table, caption and th with scope, and role grid only when cells take the focus.",
   "A coloured cell without a legend. Say the rule in words above the table, and never let colour be the only sign.",
   "A running month stands beside full ones without a word, and looks like a crash. Mark it, and compare it with the same days.",
-  "Statistics worked out from the first 1,000 rows without a word. Say how many rows were counted, or count all of them."
+  "Statistics worked out from the first 1,000 rows without a word. Say how many rows were counted, or count all of them.",
+  "Several lines for each record, and another order in every record or in the headings. The pattern must be the same everywhere, or nobody finds a figure."
  ],
  "usedIn": [
   "shop-orders-screen",
@@ -388,7 +410,8 @@
   "table-cells",
   "kanban",
   "trees-reordering",
-  "imports-exports"
+  "imports-exports",
+  "editable-grids"
  ],
  "sources": [
   {
@@ -690,6 +713,22 @@
    "url": "https://learn.microsoft.com/en-us/power-query/data-profiling-tools",
    "publisher": "Microsoft",
    "howUsed": "Quality in percent and a small chart under each column name, distinct and unique counts, a larger profile of one column, and the choice between the first 1,000 rows and all. Used for column-statistics.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "MultiRow layout definition",
+   "url": "https://developer.mescius.com/wijmo/docs/Topics/Grid/MultiRow/MultiRow-LayoutDefinition.md",
+   "publisher": "MESCIUS (Wijmo)",
+   "howUsed": "Groups of cells wrap into rows like text into a paragraph, with a heading for each cell. The basis for columns that hold what belongs together.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "MultiRow: layout definition demo",
+   "url": "https://developer.mescius.com/wijmo/demos/Grid/MultiRow/LayoutDefinition",
+   "publisher": "MESCIUS (Wijmo)",
+   "howUsed": "The same orders with one, two and three rows for each record. With one row people have to scroll sideways.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1504,6 +1543,10 @@
    "linkedFrom": [
     {
      "ref": "data-tables/column-groups",
+     "as": "alternative"
+    },
+    {
+     "ref": "data-tables/record-over-several-lines",
      "as": "alternative"
     },
     {
@@ -2695,6 +2738,10 @@
     {
      "ref": "data-tables/column-statistics",
      "as": "alternative"
+    },
+    {
+     "ref": "data-cleaning/values-far-from-the-rest",
+     "as": "alternative"
     }
    ],
    "path": "web/tables/data-tables/shaded-by-value.html",
@@ -2822,6 +2869,125 @@
     612
    ],
    "previewPhone": "web/tables/data-tables/previews/column-groups-phone.jpg"
+  },
+  {
+   "id": "record-over-several-lines",
+   "name": "Table with several lines per record",
+   "usefulness": 48,
+   "idea": "Each record takes three lines in a fixed pattern, under headings stacked the same way.",
+   "bestFor": "Order entry, stock, bookings and accounts, where trained people need 15 to 25 fields of a record at once.",
+   "avoidWhen": "People compare one figure over many records, or need fewer than ten fields. One line each is faster then.",
+   "tradeoffs": {
+    "gains": [
+     "Twenty fields fit without sideways scrolling",
+     "Facts that belong together stand above each other: price, cost, margin",
+     "Sorting and typing work as in a plain table"
+    ],
+    "costs": [
+     "A third as many records on the screen",
+     "The pattern has to be learned",
+     "Only the first line is easy to scan"
+    ]
+   },
+   "seenIn": [
+    "Wijmo MultiRow"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Head: three lines of headings, in the same pattern as the records. It stays in view",
+     "Record: three lines, seven columns. A firm line between records, none inside",
+     "A column holds one topic: product, kind, money, sales, stock, place, dates",
+     "First line in 14 px and dark: name, status, price, sold, in stock, warehouse, last sold. Second and third in 13 px and grey",
+     "2 lines or 3 lines, and a search"
+    ],
+    "flow": [
+     "Press a heading in any of the three lines: sorts by that field. Again: the other way round. Third press: as it was",
+     "Press a price, cost, stock, order or bay: it turns into a field",
+     "Enter saves and goes to the same place in the next record for the arrow keys",
+     "Press the name: all 21 facts at the side"
+    ],
+    "behaviour": [
+     "Every record has all lines, also when values are missing: a dash keeps the pattern",
+     "Texts and dates sort up first, figures down first. Missing values stay at the end",
+     "A new value does not move the record. The order changes at the next press on a heading",
+     "Margin and stock value are worked out again at once",
+     "A saved cell is tinted for 2.5 seconds, with Undo",
+     "Wrong value: the field stays open with a red line, and a message says what fits",
+     "With 2 lines the third is left out. The side panel still has it",
+     "A long text is cut with dots, and the full text shows on hover and in the panel"
+    ],
+    "states": [
+     "Default: three lines",
+     "Two lines: a third more records",
+     "Sorted: by margin, a heading in the third line",
+     "Editing: a field in the second line",
+     "Nothing found: what was searched, and the way back"
+    ],
+    "keyboard": [
+     "Arrow keys: cell by cell, down through the lines and on into the next record",
+     "Page Down and Page Up: the same field in the next record",
+     "Enter, F2 or typing: change the cell. Tab: next field that can be changed",
+     "Escape: leaves the old value",
+     "Slash: search"
+    ],
+    "phone": "Another pattern: the name over the full width, then price, sold and stock, then margin, sales and on order, under the same stacked headings. A press on a record opens all 21 facts, and values are changed there.",
+    "a11y": [
+     "Role grid. Each record is a tbody with its name",
+     "Each cell says its heading and value, because the heading is not simply above it",
+     "aria-sort on the heading that sorts, in whichever line it stands"
+    ],
+    "copy": [
+     "Headings of one or two words, with the unit: “Margin %”",
+     "“Price saved”, with Undo",
+     "“A bay is a letter and a number, such as B12”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "small-screen-tables/two-line-rows",
+     "how": "Two lines for each record; the rest opens with a press"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "All three lines in landscape, two in portrait"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "The same pattern on A4 across, with the headings on every page"
+    }
+   ],
+   "alternatives": [
+    "wide-table",
+    "opens-in-the-row",
+    "table-cells",
+    "swap-rows-and-columns"
+   ],
+   "states": [
+    "default",
+    "two-lines",
+    "sorted",
+    "editing",
+    "nothing-found"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "logistics",
+    "accounting"
+   ],
+   "linkedFrom": [],
+   "path": "web/tables/data-tables/record-over-several-lines.html",
+   "preview": "web/tables/data-tables/previews/record-over-several-lines.jpg",
+   "previewSize": [
+    1020,
+    612
+   ],
+   "previewPhone": "web/tables/data-tables/previews/record-over-several-lines-phone.jpg"
   },
   {
    "id": "live-rows",
@@ -3071,7 +3237,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "data-cleaning/values-far-from-the-rest",
+     "as": "alternative"
+    }
+   ],
    "path": "web/tables/data-tables/column-statistics.html",
    "preview": "web/tables/data-tables/previews/column-statistics.jpg",
    "previewSize": [
@@ -3189,7 +3360,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "data-tables/record-over-several-lines",
+     "as": "alternative"
+    }
+   ],
    "path": "web/tables/data-tables/swap-rows-and-columns.html",
    "preview": "web/tables/data-tables/previews/swap-rows-and-columns.jpg",
    "previewSize": [

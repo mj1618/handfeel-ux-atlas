@@ -4,7 +4,7 @@
 Get your wages paid into an account and have them shared out by themselves.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: direct deposit setup, direct deposit form, salary switch, switch direct deposit, payroll switch, wages into account, salary sorter, payday sorter, paycheck split, split deposit, salary split, automatic money rules, money automation, standing order, scheduled transfer, auto transfer, round up rule, sweep rule.
+7 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: direct deposit setup, direct deposit form, salary switch, switch direct deposit, payroll switch, wages into account, salary sorter, payday sorter, paycheck split, split deposit, salary split, automatic money rules, money automation, standing order, scheduled transfer, auto transfer, round up rule, sweep rule, earned wage advance, earned wage access, EWA, early pay, get paid early, pay on demand, on-demand pay, salary advance, wage advance, pay advance.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If fixed amounts have to leave on fixed days: **Recurring transfers** (`recurring-transfers`). Everybody knows it, and one can be skipped.
 - If the pay is different each time: **Sort pay when it arrives** (`sort-pay-when-it-arrives`). People decide with the real amount in front of them.
 - If money should also move for other reasons than payday: **If-then money rules** (`if-then-money-rules`). Leftovers, low balance and card payments fit in the same sentence.
+- If people need money before payday, and you know what they have earned: **Get part of your pay early** (`part-of-pay-early`). They take a part of it, and see the fee and the smaller payday first.
 
 ## Compare
 
@@ -24,6 +25,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Recurring transfers | What leaves on which day? | On fixed days | Amount stays the same | One short form | Good: list by date | Low |
 | Split pay between accounts | Who gets how much of it? | With every pay | Percent follows, dollars may fall short | One page | Good: two lines each | Medium: order and rest |
 | Find your employer and switch | Who pays me? | When payroll changes it | Fine | A minute, with password | Best: four short steps | High: payroll connections |
+| Get part of your pay early | Can I have some of it now? | When asked, before payday | Follows what is earned | Nothing, each time | Best: made for it | High: shifts from the employer |
 | If-then money rules | When should money move? | When something happens | Percent follows | One sentence per rule | Fair: many menus | High: triggers and history |
 | Sort pay when it arrives | What do I do with this pay? | When you press Move | Best: real amount | Nothing, each payday | Best: made for it | Medium |
 
@@ -49,12 +51,17 @@ A row per account in dollars or percent. The last account gets the rest. Best fo
 Search who pays you, sign in to their payroll, and the switch is made for you. Best for: Bank and wallet apps in countries where payroll providers can be connected. Avoid when: There is no provider to connect to, or most customers work for small firms that pay by hand.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup/find-your-employer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/payday-setup/previews/find-your-employer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/payday-setup/previews/find-your-employer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/payday-setup/find-your-employer.html)
 
-### 5. If-then money rules (`if-then-money-rules`)
+### 5. Get part of your pay early (`part-of-pay-early`)
+
+See what you have earned so far, take a part now, and see how much smaller payday will be. Best for: Payroll, shift and staff apps, and banks that know the shifts or the regular pay of a person. Avoid when: Nobody knows what has been earned: a guess is a loan, and needs the rules of a loan.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup/part-of-pay-early.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/payday-setup/previews/part-of-pay-early.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/payday-setup/previews/part-of-pay-early-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/payday-setup/part-of-pay-early.html)
+
+### 6. If-then money rules (`if-then-money-rules`)
 
 Rules read as sentences: when this happens, move that much there. Best for: People who want more than a payday split: sweep what is left over, top up, round up card payments. Avoid when: All they need is the same split each payday: a rule list is more than they want to think about.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup/if-then-money-rules.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/payday-setup/previews/if-then-money-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/payday-setup/previews/if-then-money-rules-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/payday-setup/if-then-money-rules.html)
 
-### 6. Sort pay when it arrives (`sort-pay-when-it-arrives`)
+### 7. Sort pay when it arrives (`sort-pay-when-it-arrives`)
 
 On payday you see the money, type what goes where, and what is left to spend. Best for: People whose pay changes, and people who want to decide each time. Avoid when: Pay is always the same and nobody wants to think about it: split it by itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup/sort-pay-when-it-arrives.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/payday-setup/previews/sort-pay-when-it-arrives.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/payday-setup/previews/sort-pay-when-it-arrives-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/accounting/payday-setup/sort-pay-when-it-arrives.html)
@@ -69,9 +76,11 @@ On payday you see the money, type what goes where, and what is left to spend. Be
 - Asking for the payroll password in the look of the bank. Show clearly whose sign-in it is.
 - Rules that move money without a trace. Each one says what it did and can be turned off at once.
 - No way back after sorting. Money between own accounts can always be put back.
+- Pay early that hides the price. Show the fee and the smaller payday before the button, and choose the free way first.
+- Pay early that hides the price. Show the fee and the smaller payday before the button, and choose the free way first.
 
 ## Often used with it
 
-[Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md), [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Starting to invest](https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md), [Regular investing and pension saving](https://mj1618.github.io/handfeel-ux-atlas/index/types/regular-investing.md)
+[Bank account overview pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-overview-pages.md), [Savings goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/savings-goals.md), [Scheduled payments and direct debits](https://mj1618.github.io/handfeel-ux-atlas/index/types/scheduled-payments.md), [Budgets and cash forecasts](https://mj1618.github.io/handfeel-ux-atlas/index/types/budgets-forecasts.md), [Sending and asking for money](https://mj1618.github.io/handfeel-ux-atlas/index/types/send-money.md), [Pay runs and payslips](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md), [Automation builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/automation-builders.md), [Connecting and verifying domains, banks and email](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify.md), [Shift rosters](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md), [Starting to invest](https://mj1618.github.io/handfeel-ux-atlas/index/types/start-investing.md), [Regular investing and pension saving](https://mj1618.github.io/handfeel-ux-atlas/index/types/regular-investing.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=payday-setup. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/payday-setup.json

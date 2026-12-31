@@ -79,6 +79,6 @@ Points get the values of the area they lie in. Those outside every area stand ou
 
 ## Often used with it
 
-[Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md), [Duplicate and mixed-up records](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-records.md), [Data cleaning and extraction](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md)
+[Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Database browsers](https://mj1618.github.io/handfeel-ux-atlas/index/types/database-browsers.md), [Duplicate and mixed-up records](https://mj1618.github.io/handfeel-ux-atlas/index/types/duplicate-records.md), [Data cleaning and extraction](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-cleaning.md), [Data tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables.md), [Parts of a spreadsheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=combine-tables. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/combine-tables.json

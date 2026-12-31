@@ -3,7 +3,7 @@
 
 Draw it, lift the pen and choose from three clean versions, or keep your own.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/shape-editing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Diagrams, icons, floor plans and cards, where the product knows a set of symbols.

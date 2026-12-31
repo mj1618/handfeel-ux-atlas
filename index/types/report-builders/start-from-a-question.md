@@ -88,6 +88,7 @@ Cards become rows: a small picture at the left, the question at the right. In th
 - [Report gallery with previews](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-library-pages/report-gallery-with-previews.md) in Report library pages: Each report is a card with a small picture of its result, from your own data.
 - Alternative to [Single report explorer](https://mj1618.github.io/handfeel-ux-atlas/index/types/analytics-screen/single-report-explorer.md) in Analytics screens: Fill in a sentence to ask a question, then save the chart with what you found.
 - Alternative to [Report rebuilt from your spreadsheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/report-builders/rebuild-from-a-spreadsheet.md): Paste the table you make by hand; its figures show which live report it is.
+- Alternative to [Statistical analysis dialog](https://mj1618.github.io/handfeel-ux-atlas/index/types/spreadsheet-parts/statistics-dialog.md) in Parts of a spreadsheet: Choose a question, such as whether two groups differ. Mark the data and get a result table and a sentence.
 
 ## Tested by agents, not by people
 

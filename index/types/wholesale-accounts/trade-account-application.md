@@ -3,7 +3,7 @@
 
 One form for company, contact, how to pay and proof that you resell.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Wholesalers that give credit or need papers on file.
@@ -81,3 +81,4 @@ One column. What to have ready comes first, then the form. Phone, email and numb
 - [Supplier onboarding form](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-with-suppliers/supplier-onboarding-form.md) in Working with suppliers: The supplier fills in company, tax, bank and papers in four short, saved steps.
 - [Application with approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up/steps-with-approval.md) in Sign-up and joining: Apply in steps, then follow a status page until someone approves you.
 - Alternative to [Wholesale page with terms and a form](https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts/wholesale-page.md): Discount, first order, shipping and payment as four figures, then a short form.
+- Alternative to [Buy without tax: number or certificate](https://mj1618.github.io/handfeel-ux-atlas/index/types/wholesale-accounts/tax-free-certificate.md): Type a tax number or send the certificate, and the tax goes from the basket until it ends.

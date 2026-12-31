@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Race display with lap, place and gaps</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: clip; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); background: var(--ground); z-index: -1; }
+.cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); } .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); } .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); } .h3 { fill: var(--ground); }
+.gs h1, .gs h2, .gs h3 { margin: 0; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; }
+.gs h1 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 850; }
+.gs p { margin: 0; }
+/* the figures */
+.hero { --h: var(--c2); overflow: visible; display: block; }
+.hero .b { fill: var(--h); } .hero .d { fill: color-mix(in oklab, var(--h) 68%, var(--text)); } .hero .l { fill: color-mix(in oklab, var(--h) 45%, var(--surface)); }
+.hero .e { fill: var(--on-accent); } .hero .m { fill: none; stroke: var(--on-accent); stroke-width: 3; stroke-linecap: round; } .hero .s { fill: color-mix(in oklab, var(--text) 20%, transparent); }
+[data-theme*="dark"] .hero .e, [data-theme*="dark"] .hero .dot { fill: var(--surface); } [data-theme*="dark"] .hero .m { stroke: var(--surface); }
+.hero.is-shut :is(.b, .d, .l) { fill: color-mix(in oklab, var(--text) 32%, var(--surface)); } .hero.is-shut :is(.e, .m) { opacity: 0; }
+.gs-play { position: fixed; inset: 0; z-index: 20; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(12vh, 48px) 24px 24px; text-align: center; }
+.gs-play[hidden] { display: none; }
+.gs-play p { font-size: var(--fs-16); } .gs-play h2 { font-size: clamp(30px, 5vw, 52px); font-weight: 800; } .gs-play h2:focus { outline: 0; }
+@keyframes hop { 50% { transform: translateY(-30px); } }
+.hop { animation: hop .7s var(--ease-out) infinite; }
+@media (prefers-reduced-motion: reduce) { .hop { animation: none; } }
+/* This screen */
+.race { --lift: 96px; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.pl { position: absolute; left: clamp(16px, 4vw, 48px); top: clamp(16px, 4vh, 36px); } .pl .n { display: flex; align-items: baseline; gap: 10px; } .pl .n b { font-size: 132px; line-height: .86; font-weight: 850; letter-spacing: -.06em; } .pl .n span { font-size: 22px; font-weight: 600; }
+.pl .lap { margin-top: 14px !important; font-size: 24px; font-weight: 750; }
+@keyframes bump { 35% { transform: scale(1.14); } } .bump { animation: bump .35s var(--ease-out); transform-origin: 0 100%; }
+.gaps { margin: 18px 0 0; padding: 4px 14px; list-style: none; width: 290px; border-radius: 16px; background: var(--surface); } .gaps li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 52px; font-size: 17px; } .gaps li + li { border-top: 1px solid var(--line); } .gaps .hero { width: 34px; } .gaps small { display: block; font-size: 13px; } .gaps b { font-size: 22px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.tm { position: absolute; right: clamp(16px, 4vw, 48px); top: clamp(16px, 4vh, 36px); width: 330px; padding: 14px 16px 16px; border-radius: 18px; background: var(--surface); } .tm small { font-size: 14px; } .tm .t { display: block; font-size: 52px; line-height: 1.05; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.tm .d { display: flex; align-items: baseline; gap: 8px; font-size: 16px; margin: 4px 0 12px; } .tm .d b { font-size: 22px; font-variant-numeric: tabular-nums; } .good { color: var(--good); } .bad { color: var(--bad); }
+.sec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; } .sec div { display: grid; gap: 1px; padding: 6px 8px; border-radius: 8px; background: var(--surface-2); font-size: 13px; position: relative; overflow: hidden; } .sec dt { color: var(--text-muted); } .sec dd { margin: 0; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; min-height: 22px; } .sec .is-now { box-shadow: inset 0 0 0 2px var(--text); } .sec .is-good { background: color-mix(in oklab, var(--good) 16%, var(--surface)); } .sec .is-bad { background: color-mix(in oklab, var(--bad) 13%, var(--surface)); }
+.post { position: absolute; bottom: 104px; width: 8px; height: 46px; margin-left: -4px; border-radius: 3px; background: color-mix(in oklab, var(--text) 45%, var(--sky)); } .post.gate { width: 12px; height: 210px; background: var(--text); } .post.gate::after { content: attr(data-n); position: absolute; left: 12px; top: 0; padding: 4px 12px; background: var(--text); color: var(--surface); font: 700 16px/1.3 var(--font-ui); white-space: nowrap; }
+.r { position: absolute; bottom: 106px; width: 104px; margin-left: -52px; } .r.back { bottom: 124px; } .r .hero { width: 100%; } .r.go .hero { animation: hop .42s infinite; } @keyframes hop { 50% { transform: translateY(-14px); } } .r.ghost .hero { filter: grayscale(1) brightness(1.5); } .r span { position: absolute; left: 50%; translate: -50% 0; top: -24px; padding: 1px 9px; border-radius: 8px; background: var(--surface); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.foot { position: absolute; inset: auto 0 0; z-index: 3; min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px clamp(16px, 4vw, 48px); background: var(--surface); border-top: 1px solid var(--line); }
+.en { flex: 0 1 360px; display: grid; gap: 6px; font-size: 15px; font-weight: 600; } .en .ui-progress { width: 100%; height: 12px; } .foot .ui-btn { min-width: 170px; touch-action: none; } .foot .ui-btn:active { scale: .97; }
+.hint { position: absolute; left: 0; right: 0; bottom: 330px; z-index: 2; display: grid; justify-items: center; pointer-events: none; } .hint span { padding: 8px 18px; border-radius: 14px; background: var(--surface); font-size: 18px; font-weight: 700; } .hint[hidden] { display: none; }
+.sec :is(.is-good, .is-bad) dt { color: var(--text); }
+@media (max-width: 760px) { .pl .n b { font-size: 76px; } .pl .n { gap: 6px; } .pl .n span { font-size: 16px; } .hint { bottom: 300px; } .pl .lap { font-size: 18px; margin-top: 8px !important; } .tm { width: 176px; padding: 10px 12px 12px; border-radius: 14px; } .tm .t { font-size: 34px; } .tm .d { font-size: 13px; margin: 2px 0 8px; flex-wrap: wrap; gap: 0 6px; } .tm .d b { font-size: 18px; } .sec { gap: 4px; } .sec div { padding: 4px 5px; font-size: 12px; } .sec dd { font-size: 13px; min-height: 18px; } .sec dt .long { display: none; }
+  .gaps { position: absolute; top: 194px; left: 0; width: calc(100vw - 32px); padding: 2px 12px; margin: 0; } .gaps li { min-height: 50px; } .r { width: 78px; margin-left: -39px; } .foot { gap: 14px; } .foot .ui-btn { min-width: 0; flex: 1; } .en { flex: 1; } }
+@media (prefers-reduced-motion: reduce) { .r.go .hero, .bump { animation: none; } }
+</style>
+</head>
+<body>
+<main class="gs race" id="screen">
+  <h1 class="ui-sr">Race display with lap, place and gaps</h1>
+  <div id="track" aria-hidden="true"></div>
+  <section class="pl" aria-label="Place and lap"><p class="n" id="place"><b id="n"></b><span id="of"></span></p><p class="lap" id="lap"></p><ul class="gaps" id="gaps" aria-label="Gaps"></ul></section>
+  <section class="tm" aria-label="Lap time"><small id="tl"></small><b class="t" id="t"></b><p class="d" id="d"></p><dl class="sec" id="sec"></dl></section>
+  <p class="hint" id="hint"><span id="ht"></span></p>
+  <div class="foot" data-ui-foot><label class="en"><span>Energy</span><progress class="ui-progress" id="en" max="100"></progress></label><button class="ui-btn ui-btn--primary ui-btn--xl" id="go" type="button"></button></div>
+</main>
+<script>
+/* ---- the invented game, the same in every option ---- */
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const eyes = (x, y, g = 18, r = 5) => `<circle class="e" cx="${x}" cy="${y}" r="${r}"/><circle class="e" cx="${x + g}" cy="${y}" r="${r}"/>`;
+const smile = (x, y) => `<path class="m" d="M${x} ${y}q6 6 12 0"/>`;
+const HEROES = [
+  { id: 'pip', name: 'Pip', role: 'attack', c: '--c2', does: 'Jumps a second time in the air', stats: [3, 3, 5], art: `<path class="b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="d" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/>${eyes(2, -44)}${smile(5, -29)}` },
+  { id: 'bram', name: 'Bram', role: 'front', c: '--c3', does: 'Breaks walls with his head', stats: [2, 5, 2], art: `<path class="l" d="M-34-66c-18-2-24-16-18-30 6 10 14 14 30 14zM34-66c18-2 24-16 18-30-6 10-14 14-30 14z"/><path class="b" d="M-46-12v-38q0-28 28-28h36q28 0 28 28v38q0 12-12 12h-68q-12 0-12-12z"/><path class="d" d="M-22-56h16v5h-16zM8-56h16v5h-16z"/>${eyes(-13, -42, 28)}<path class="m" d="M-8-22h18"/>` },
+  { id: 'wren', name: 'Wren', role: 'attack', c: '--c1', does: 'Glides over wide gaps', stats: [4, 2, 4], art: `<path class="d" d="M-10-82l-12-20 16 8 4-14 10 26z"/><path class="b" d="M-28-26c0-38 14-60 30-60s28 24 28 60c0 18-10 26-28 26s-30-8-30-26z"/><path class="l" d="M-28-40c-20 0-22 20-14 32 8-2 14-8 16-14z"/><path class="l" d="M24-58l24 9-24 9z"/>${eyes(0, -58, 18)}` },
+  { id: 'moss', name: 'Moss', role: 'support', c: '--c6', does: 'Heals everybody nearby', stats: [2, 1, 3], art: `<path class="l" d="M-24-44h48v34q0 10-10 10h-28q-10 0-10-10z"/><path class="b" d="M-52-46c0-32 24-52 52-52s52 20 52 52q0 6-8 6h-88q-8 0-8-6z"/><circle class="e dot" cx="-24" cy="-66" r="8"/><circle class="e dot" cx="8" cy="-80" r="6"/><circle class="e dot" cx="28" cy="-58" r="7"/><circle class="d" cx="-8" cy="-26" r="4.5"/><circle class="d" cx="10" cy="-26" r="4.5"/>` },
+  { id: 'tilda', name: 'Tilda', role: 'attack', c: '--c4', does: 'Hits targets from far away', stats: [3, 4, 2], art: `<circle class="d" cx="0" cy="-90" r="14"/><path class="b" d="M-34-8v-36a34 34 0 0 1 68 0v36q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-34-54h68v12h-68z"/><circle class="e" cx="-9" cy="-48" r="12"/><circle class="e" cx="17" cy="-48" r="12"/><circle class="d" cx="-6" cy="-48" r="5"/><circle class="d" cx="20" cy="-48" r="5"/>${smile(-2, -24)}` },
+  { id: 'otto', name: 'Otto', role: 'front', c: '--c1', does: 'Holds a shield for the team', stats: [1, 4, 1], art: `<path class="b" d="M-34-8v-40a34 34 0 0 1 68 0v40q0 8-8 8h-52q-8 0-8-8z"/><path class="d" d="M-40-52a40 38 0 0 1 80 0z"/>${eyes(4, -40)}<path class="l" d="M-52-48h40v22q0 18-20 26-20-8-20-26z"/><path class="d" d="M-34-40h4v28h-4z"/>` },
+  { id: 'finn', name: 'Finn', role: 'support', c: '--c3', does: 'Puts friends in a safe bubble', stats: [4, 1, 3], art: `<path class="d" d="M-6-78c0-14 12-24 26-26-2 12 0 20 2 30z"/><path class="b" d="M-34-34c0-28 18-48 38-48s28 20 28 46-10 36-32 36-34-12-34-34z"/><path class="l" d="M-32-36l-22-14v34zM-4-4c0-18 8-26 26-28 6 14-2 28-22 32z"/>${eyes(2, -52)}` },
+  { id: 'juno', name: 'Juno', role: 'attack', c: '--c5', does: 'Dashes past everything', stats: [5, 2, 3], shut: 'Collect 24 stars. You have 17.', art: `<path class="b" d="M-22-60c-10-30-6-54 4-54s14 24 12 50zM8-62c0-28 8-50 18-48s8 28-4 54z"/><path class="b" d="M-28-8v-30a28 32 0 0 1 56 0v30q0 8-8 8h-40q-8 0-8-8z"/>${eyes(0, -42)}${smile(3, -27)}` },
+  { id: 'rook', name: 'Rook', role: 'front', c: '--c6', does: 'Turns into a tower to stand on', stats: [1, 5, 1], shut: 'Finish the Harbour.', art: `<path class="b" d="M-36-92h16v12h12v-12h16v12h12v-12h16v30h-6v54q0 8-8 8h-44q-8 0-8-8v-54h-6z"/>${eyes(-9, -46, 18)}` },
+];
+const heroOf = (id) => HEROES.find((h) => h.id === id);
+const hero = (h, cls = '') => `<svg class="hero ${cls}" style="--h:var(${h.c})" viewBox="-62 -118 124 126" aria-hidden="true"><ellipse class="s" cy="0" rx="40" ry="6"/><g>${h.art}</g></svg>`;
+const wave = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, sun = 1010, extra = '' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  return `<svg class="gs-pic" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="170" r="54"/>${cloud(sun - 400, 130, 1)}${cloud(sun + 110, 290, .7)}${hill('h1', wave(470, 34, 210, seed))}${hill('h2', wave(545, 26, 170, seed * 1.7))}${hill('h3', wave(628, 5, 240, seed))}${extra}</svg>`;
+}
+/* arrow keys move to the nearest one in that direction */
+function arrows(box, sel) {
+  box.addEventListener('keydown', (e) => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], from = e.target.closest(sel);
+    if (!d || !from || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    const mid = (el) => { const r = el.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [x, y] = mid(from);
+    const near = $$(sel, box).filter((el) => el !== from && el.offsetParent).map((el) => { const [a, b] = mid(el), on = (a - x) * d[0] + (b - y) * d[1], off = Math.abs((a - x) * d[1]) + Math.abs((b - y) * d[0]); return { el, on, k: on + off * 3 }; }).filter((n) => n.on > 6).sort((a, b) => a.k - b.k)[0];
+    near?.el.focus();
+  });
+}
+/* starting to play: the same small stand-in everywhere */
+function play(title, line, who = heroOf('pip'), back = 'Leave the game') {
+  const from = document.activeElement, el = $('#play');
+  el.innerHTML = `${scene({ seed: 3 })}<p>${ui.escape(line)}</p><h2 tabindex="-1">${ui.escape(title)}</h2><button class="ui-btn ui-btn--xl" id="leave">${back}</button><div class="hop" style="position:absolute;left:50%;bottom:7vh;width:150px;margin-left:-75px">${hero(who)}</div>`;
+  el.hidden = false; $('main').inert = true; $('h2', el).focus(); ui.settle(el);
+  $('#leave').onclick = () => { el.hidden = true; $('main').inert = false; document.dispatchEvent(new Event('left')); if (from?.isConnected) from.focus(); };
+}
+/* ---- this screen ---- */
+const LAP = 210, LAPS = 3, PARTS = [70, 140, 210], SLOW = 9.55, FAST = 11.5, NTH = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
+const text = (q, t) => { const e = typeof q === 'string' ? $(q) : q; if (e.textContent !== t) e.textContent = t; };
+const time = (s) => `${Math.floor(s / 60)}:${(Math.floor(s * 10) / 10 % 60).toFixed(1).padStart(4, '0')}`, diff = (s) => { const r = Math.round(s * 10) / 10; return `${r > 0 ? '+' : r < 0 ? '\u2212' : '\u00b1'}${Math.abs(r).toFixed(1)}`; };
+/* rivals: metres from the start, metres a second, their own rhythm */
+const FIELD = () => [['Mia', 'wren', 350.5, 10.05, 0], ['Jonas', 'finn', 329.8, 10.0, 2], ['theOneAndOnlyMossyWindmill', 'tilda', 309, 9.55, 1], ['Aiko', 'juno', 303, 9.6, 3], ['Sam', 'otto', 288, 9.1, 4], ['Priya', 'moss', 262, 8.8, 5], ['Leo', 'bram', 240, 8.5, 6]].map(([n, h, m, v, k]) => ({ n, h, m, v, k }));
+let R, m, clock, lapAt, parts, best, breath, sprint, run, done, solo, seen, shownGap, was, flash;
+const lapNo = () => Math.min(LAPS, Math.floor(m / LAP) + 1), inLap = () => m - (lapNo() - 1) * LAP, lapTime = () => clock - lapAt;
+const sumTo = (i) => best.slice(0, i).reduce((a, b) => a + b, 0);
+/* your best lap: when you were at this spot */
+const bestAt = (x) => { const i = Math.min(2, Math.floor(x / 70)); return sumTo(i) + best[i] * (x - i * 70) / 70; };
+const ghostAt = (t) => { let x = 0; for (const b of best) { if (t <= b) return x + 70 * t / b; t -= b; x += 70; } return LAP + t * 10; };
+const table = () => [...R, { n: 'You', h: 'pip', m, end: done || undefined, you: true }].sort((a, b) => (a.end ?? 1e9) - (b.end ?? 1e9) || b.m - a.m);
+function hud(force) {
+  const l = table(), i = l.findIndex((p) => p.you), place = i + 1;
+  $('#place').hidden = solo;
+  if (!solo) { text('#n', NTH[i]); text('#of', 'of 8'); if (was && was !== place) { $('#n').classList.remove('bump'); void $('#n').offsetWidth; $('#n').classList.add('bump'); ui.say(`${NTH[i]}. ${place < was ? 'You passed' : 'Passed by'} ${l[place < was ? i + 1 : i - 1].n}`); } was = place; }
+  text('#lap', done ? 'Finished' : lapNo() === LAPS ? 'Last lap' : `Lap ${lapNo()} of ${LAPS}`);
+  /* The gaps change twice a second. Faster than that nobody can read them. */
+  if (force || clock - shownGap >= .5) {
+    shownGap = clock;
+    const row = (p, dir) => { if (!p) return dir > 0 ? '<li><span></span><span>Nobody ahead</span><b></b></li>' : '<li><span></span><span>Nobody behind</span><b></b></li>'; const g = done ? Math.abs((p.end ?? clock + (LAP * LAPS - p.m) / 10) - done) : Math.abs(p.m - m) / 10, k = seen[p.n], tr = done || k === undefined || Math.abs(k - g) < .03 ? '' : k > g ? 'gap gets smaller' : 'gap gets larger'; seen[p.n] = g; return `<li>${hero(heroOf(p.h))}<span class="ui-truncate">${ui.escape(p.n)}<small>${dir > 0 ? 'ahead' : 'behind'}${tr ? `, ${tr}` : ''}</small></span><b>${g < 60 ? g.toFixed(1) : '1 lap'} s</b></li>`; };
+    if (solo) { const g = lapTime() - bestAt(Math.min(LAP, inLap())); $('#gaps').innerHTML = `<li>${hero(heroOf('pip'), 'is-shut')}<span>Your best lap<small>${g > 0 ? 'runs ahead of you' : 'runs behind you'}</small></span><b>${Math.abs(g).toFixed(1)} s</b></li>`; }
+    else $('#gaps').innerHTML = row(l[i - 1], 1) + row(l[i + 1], -1);
+  }
+  /* For three seconds after the line the finished lap stands there, then the new one runs on. */
+  const f = flash && clock - flash.at < 3 ? flash : null, dl = f ? f.t - f.old : lapTime() - bestAt(Math.min(LAP, inLap()));
+  text('#tl', done ? 'Your time' : f ? (dl < 0 ? 'Last lap, your best' : 'Last lap') : 'This lap'); text('#t', time(done || (f ? f.t : lapTime())));
+  const dd = done ? `${time(sumTo(3))} was your best lap` : `<b class="${dl < -.05 ? 'good' : dl > .05 ? 'bad' : ''}">${diff(dl)}</b><span>${dl < -.05 ? 'faster' : dl > .05 ? 'slower' : 'same'} than your best</span>`.replace('same than', 'the same as'); if ($('#d').innerHTML !== dd) $('#d').innerHTML = dd;
+  const now = done ? 9 : Math.floor(inLap() / 70), P = f && !done ? f.parts : parts, html = [0, 1, 2].map((q) => { const v = P[q]; return `<div class="${v === undefined ? (q === now && !f ? 'is-now' : '') : v < -.04 ? 'is-good' : v > .04 ? 'is-bad' : ''}"><dt><span class="long">Part </span>${q + 1}</dt><dd>${v === undefined ? '' : diff(v)}</dd></div>`; }).join(''); if ($('#sec').innerHTML !== html) $('#sec').innerHTML = html;
+  $('#en').value = breath;
+}
+/* ---- the picture: you stand still, the way moves ---- */
+const PX = () => innerWidth < 760 ? 13 : 24, X = () => innerWidth * (innerWidth < 760 ? .4 : .46);
+function draw() {
+  const px = PX(), x0 = X(), T = $('#track'), a = Math.ceil((m - x0 / px) / 10), posts = Array.from({ length: Math.ceil(innerWidth / px / 10) + 1 }, (_, i) => a + i).filter((p) => p >= 0);
+  const G = solo ? [{ n: 'Your best', h: 'pip', m: (lapNo() - 1) * LAP + ghostAt(lapTime()), ghost: true }] : R, near = G.filter((p) => Math.abs(p.m - m) * px < innerWidth);
+  const key = `${near.map((p) => p.n)}/${posts[0]}/${posts.length}`;
+  if (T.dataset.key !== key) { T.dataset.key = key; T.innerHTML = posts.map((p) => { const w = p * 10, g = w % 70 === 0; return `<i class="post ${g ? 'gate' : ''}" ${g ? `data-n="${w % LAP === 0 ? (w >= LAP * LAPS ? 'Finish' : 'Line') : `Part ${w % LAP / 70 + 1}`}"` : ''} data-m="${w}"></i>`; }).join('') + near.map((p) => `<div class="r back ${p.ghost ? 'ghost' : ''}" data-r="${p.n}"><span>${p.n.length > 12 ? `${p.n.slice(0, 11)}…` : p.n}</span>${hero(heroOf(p.h))}</div>`).join('') + `<div class="r" id="pip">${hero(heroOf('pip'))}</div>`; }
+  $$('.post', T).forEach((p) => { p.style.left = `${x0 + (p.dataset.m - m) * px}px`; }); $$('[data-r]', T).forEach((el) => { const p = near.find((q) => q.n === el.dataset.r); el.style.left = `${x0 + (p.m - m) * px}px`; }); $('#pip').style.left = `${x0}px`; $$('.r', T).forEach((el) => el.classList.toggle('go', run && !hf.paused));
+}
+const words = () => { const small = matchMedia('(pointer: coarse), (max-width: 760px)').matches; text('#go', done ? (solo ? 'Run again' : 'Race again') : 'Hold to sprint'); $('#hint').hidden = run; if (!run) text('#ht', done ? (solo ? 'Three laps done' : `${NTH[was - 1]} of 8`) : small ? 'Hold the button to start' : 'Hold Space to start'); };
+function step(dt) {
+  clock += dt; const fast = sprint && breath > 0; breath = Math.max(0, Math.min(100, breath + (fast ? -22 : 13) * dt)); if (!breath) sprint = false;
+  const before = inLap(), no = lapNo(); m += (fast ? FAST : SLOW) * dt;
+  R.forEach((p) => { if (p.end) return; p.m += (p.v + .7 * Math.sin(clock * .9 + p.k)) * dt; if (p.m >= LAP * LAPS) p.end = clock; });
+  const x = m - (no - 1) * LAP; PARTS.forEach((q, i) => { if (before < q && x >= q) { const t = lapTime() - sumTo(i) - parts.reduce((a, b) => a + b, 0); parts[i] = t - best[i]; ui.say(`Part ${i + 1}, ${Math.abs(parts[i]).toFixed(1)} ${parts[i] < 0 ? 'faster' : 'slower'}`); } });
+  if (x >= LAP) { const t = lapTime(), old = sumTo(3); flash = { at: clock, t, old, parts }; if (t < old) best = best.map((b, i) => b + parts[i]); if (no === LAPS) { done = clock; run = false; sprint = false; parts = flash.parts; hud(true); words(); return; } lapAt = clock; parts = []; ui.say(no + 1 === LAPS ? 'Last lap' : `Lap ${no + 1}`); }
+}
+let last = 0;
+function frame(now) { const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (run && !hf.paused) { step(dt); if (run) hud(); } if (!hf.paused) draw(); requestAnimationFrame(frame); }
+function press() { if (done) { begin(true); run = true; words(); return; } if (!run) { run = true; words(); } sprint = true; }
+const b = $('#go');
+b.addEventListener('pointerdown', (e) => { if (e.button) return; b.setPointerCapture(e.pointerId); press(); }); ['pointerup', 'pointercancel', 'blur'].forEach((t) => b.addEventListener(t, () => { sprint = false; })); b.addEventListener('contextmenu', (e) => e.preventDefault());
+addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey || e.altKey || !(e.key === ' ' || e.key === 'ArrowRight' || (e.key === 'Enter' && e.target === b))) return; e.preventDefault(); if (!e.repeat) press(); });
+addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'Enter') sprint = false; }); addEventListener('blur', () => { sprint = false; });
+function begin(fresh) {
+  const s = ui.state; solo = s === 'against-the-clock'; R = FIELD(); seen = {}; shownGap = -9; was = 0; done = 0; sprint = false; run = false; flash = null; best = [6.7, 7.1, 6.8]; breath = 80;
+  if (fresh) { m = 0; clock = 0; lapAt = 0; parts = []; breath = 100; R.forEach((p, i) => { p.m = 3 - i; }); }
+  else { m = 336; clock = 32.9; lapAt = 20.7; parts = [-.2]; if (s === 'last-lap') { m = 560; clock = 55.2; lapAt = 41.2; parts = [.3, -.1]; R.forEach((p) => { p.m += 222; }); R[1].m = 561.5; } if (s === 'finished') { m = 630; clock = 62.8; lapAt = 42.1; parts = [-.1, .2, 0]; done = 62.8; R.forEach((p, i) => { p.m = 630 - i * 6; }); R[0].end = 61.4; R[1].end = 64.1; } }
+  if (s === 'finished' && !fresh) was = 2; seen = solo || done ? {} : { [R[0].n]: 9, [R[1].n]: 0 }; hud(true); words(); draw();
+}
+$('#screen').insertAdjacentHTML('afterbegin', scene({ seed: 7, sun: 380 }));
+document.addEventListener('ui:state', () => begin()); addEventListener('resize', draw); begin(); if (!hf.preview) requestAnimationFrame(frame);
+</script>
+</body>
+</html>

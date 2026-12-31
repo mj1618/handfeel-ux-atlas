@@ -342,12 +342,12 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Pet sitter booking `pet-sitter-booking` | flow | 20 | built | `freelance-hiring` | 1 of 1 | Dates, pet facts and a first meeting |
 | Kitchen prep list `prep-list` | screen | 20 | built | `production-orders` | 1 of 1 | What to prepare by station, from what is there and needed |
 | Booking inside a processing gap `processing-gap` | component | 20 | built | `filling-appointment-gaps` | 1 of 2 | Uses the waiting time in one job to fit in another customer |
-| Research project and supervisor finder `research-project-finder` | page | 20 | mapped |  | 0 of 3 | Find an open research project by field, supervisor and funding |
+| Research project and supervisor finder `research-project-finder` | page | 20 | built | `course-catalogues` | 1 of 4 | Find an open research project by field, supervisor and funding |
 | Hotel activity booking `resort-activity-booking` | screen | 20 | built | `hotel-housekeeping-and-guests` | 1 of 2 | Guests book spa, tours and tables and charge the room |
 | Volunteer rota `serving-rota` | screen | 20 | built | `rosters` | 1 of 2 | Teams by week that people accept or decline |
 | School timetable builder `timetable-builder` | screen | 20 | built | `rosters` | 2 of 2 | Place teachers, rooms and groups with clash marks |
 | Create a habit `create-habit` | flow | 19 | built | `habit-and-fitness-trackers` | 1 of 2 | Name, how often, when and why |
-| Earned value chart `earned-value` | component | 19 | mapped |  | 0 of 2 | Planned, earned and spent as three lines |
+| Earned value chart `earned-value` | component | 19 | built | `job-costing` | 1 of 2 | Planned, earned and spent as three lines |
 | Earnings calendar `earnings-calendar` | component | 19 | built | `bank-overview-pages` | 1 of 5 | Company results by day, before or after trading |
 | Home maintenance planner `home-maintenance` | screen | 19 | built | `home-and-plant-care` | 2 of 2 | House jobs by season with when they were last done |
 | Plant care plan `plant-care` | screen | 19 | built | `home-and-plant-care` | 4 of 4 | Which plant or lawn needs what this week |

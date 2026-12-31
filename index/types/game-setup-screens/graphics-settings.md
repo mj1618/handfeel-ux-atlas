@@ -3,7 +3,7 @@
 
 Choose Low to Highest or set each part; a live picture and the frame rate change with it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Games and 3D tools that run on many computers and phones: how it looks against how smooth it moves.

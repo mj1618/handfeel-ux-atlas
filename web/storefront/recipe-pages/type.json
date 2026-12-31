@@ -3,7 +3,7 @@
   "name": "Recipe pages",
   "section": "storefront",
   "job": "Cook from a page with wet hands and never lose your place.",
-  "summary": "Five ways to show a recipe: long page with a card, two columns, tabs, cook mode, and timers in the steps.",
+  "summary": "Seven ways to show how to cook: card, two columns, tabs, cook mode, timers, heating finder, and time by weight.",
   "usefulness": 36,
   "aka": [
     "recipe page",
@@ -18,7 +18,18 @@
     "timer inside a recipe step",
     "recipe notes and rating",
     "step-by-step instructions",
-    "keep screen on"
+    "keep screen on",
+    "reheating guide",
+    "heating instructions",
+    "cooking instructions lookup",
+    "preparation instructions",
+    "how long to heat",
+    "roast calculator",
+    "cooking time calculator",
+    "turkey cooking time",
+    "meat temperature chart",
+    "doneness chart",
+    "minutes per kilo"
   ],
   "tags": [
     "recipe",
@@ -26,7 +37,10 @@
     "steps",
     "timers",
     "servings",
-    "food"
+    "food",
+    "heating",
+    "roast",
+    "weight"
   ],
   "decide": [
     {
@@ -53,6 +67,16 @@
       "if": "Several things cook at the same time",
       "use": "timers-in-the-steps",
       "because": "A press on the time in the sentence starts a timer that already has a name."
+    },
+    {
+      "if": "The roast has another weight each time, and dinner has a fixed hour",
+      "use": "cooking-time-by-weight",
+      "because": "It counts back from the meal and says when to put the meat in."
+    },
+    {
+      "if": "The food is ready made and only has to be heated",
+      "use": "how-long-and-how-hot",
+      "because": "The name or the barcode is enough for one time and one heat, also when the box is already in the bin."
     }
   ],
   "compare": {
@@ -104,6 +128,22 @@
         "Several, named, always in view",
         "Very good",
         "Medium"
+      ],
+      "cooking-time-by-weight": [
+        "When to put it in",
+        "No recipe: one piece of meat",
+        "Good: read once, few presses",
+        "None: five clock times",
+        "Very good",
+        "Medium: a table of times"
+      ],
+      "how-long-and-how-hot": [
+        "Time and heat, very large",
+        "No amounts, only the pack",
+        "Good: one look is enough",
+        "One, for this food",
+        "Very good, with the camera",
+        "Medium: data for each product"
       ]
     }
   },
@@ -115,7 +155,9 @@
     "Energy and nutrition as a line under the time",
     "Stars, or a plain \"would cook again\"",
     "Print view without picture and story",
-    "Groups in the ingredients: for the marinade, for the tray"
+    "Groups in the ingredients: for the marinade, for the tray",
+    "Heating instructions as a list by product group, without a search, when there are fewer than 20 products",
+    "Thawing time as one more line in the plan for a frozen roast"
   ],
   "pitfalls": [
     "Amounts that change in the list but not in the steps. Write amounts in the steps as data, not as text.",
@@ -126,7 +168,9 @@
     "A timer that ends without a name. \"Time is up\" is no use when two are running: say \"Potatoes\".",
     "A timer that stops when somebody leaves the step. Keep it running and in view.",
     "A long story before the recipe with no way past it.",
-    "Steps that hide a wait. Say \"rest for 10 minutes\" before people are hungry: put the whole time at the top."
+    "Steps that hide a wait. Say \"rest for 10 minutes\" before people are hungry: put the whole time at the top.",
+    "One time for every weight. A piece twice as heavy needs longer: ask for the weight, and let the heat inside decide.",
+    "A heating time without the power of the microwave. Ten minutes at 700 W is not ten minutes at 1,000 W."
   ],
   "usedIn": [
     "product-pages"
@@ -135,7 +179,9 @@
     "number-fields",
     "tabs",
     "baskets",
-    "docs-pages/task-recipe-page"
+    "docs-pages/task-recipe-page",
+    "checkers-calculators",
+    "timers-and-stopwatches"
   ],
   "sources": [
     {
@@ -179,6 +225,38 @@
       "url": "https://screensdesign.com/articles/recipe-cooking-mode-step-navigation-ux/",
       "publisher": "ScreensDesign",
       "howUsed": "Going to the next step, marking it done and starting a timer are three things. Timers stay findable, and leaving does not stop them.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Heating instructions",
+      "url": "https://www.hy-vee.com/corporate/heating-instructions/",
+      "publisher": "Hy-Vee",
+      "howUsed": "28 product groups with a count each, and a page per group. There is no search on it, which is why the finder starts with the name and the pack.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Turkey cooking time calculator",
+      "url": "https://www.omnicalculator.com/food/turkey-cooking-time",
+      "publisher": "Omni Calculator",
+      "howUsed": "Weight, stuffing and doneness in, time out, with the heat inside and 30 minutes of rest.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to cook roast beef, chicken, pork and lamb",
+      "url": "https://www.womensweeklyfood.com.au/how-to/how-to-cook-roast-beef-chicken-pork-lamb-1434/",
+      "publisher": "The Australian Women’s Weekly",
+      "howUsed": "Every figure in cooking time by weight: oven heat, minutes for each 500 g, heat inside, the hot start for crackling, and the rest of 10 to 20 minutes.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Safe internal cooking temperatures",
+      "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-internal-cooking-temperatures.html",
+      "publisher": "Health Canada",
+      "howUsed": "74 °C for food that is heated again. Its figures for roasts are higher than those of the roasting guide.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -676,6 +754,224 @@
         "content",
         "education",
         "health"
+      ]
+    },
+    {
+      "id": "cooking-time-by-weight",
+      "name": "Cooking time by weight",
+      "usefulness": 32,
+      "idea": "Give the meat, weight, how done and when you eat; read when it goes into the oven.",
+      "bestFor": "Roasts and whole birds: butchers, supermarkets, makers of ovens, recipe sites before the holidays.",
+      "avoidWhen": "The dish has more to it than one piece in the oven. Then write a recipe.",
+      "tradeoffs": {
+        "gains": [
+          "Answers the real question: when do I start?",
+          "Rare, medium and well done are pictures with their heat",
+          "Says at once when it is too late"
+        ],
+        "costs": [
+          "Times are a guide: people need a thermometer",
+          "Someone has to vouch for the figures and name the source"
+        ]
+      },
+      "seenIn": [
+        "Omni Calculator",
+        "The Australian Women’s Weekly (as a table)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Meat: a list with the cuts named, because rump and topside need another heat",
+          "Weight in kg and the time to eat, side by side",
+          "How done: three pictures of a slice, each with name and heat inside",
+          "The answer: “In the oven at 5:30 pm”, below it the span, the oven heat and the heat inside",
+          "A plan of five clock times: oven on, meat in, start measuring, out and rest, eat",
+          "A table for this meat: five weights down, how done across",
+          "A line that the heat inside decides, and what to do with a fan oven"
+        ],
+        "flow": [
+          "Choose the meat: the pictures, the plan and the table change",
+          "Type the weight: the plan follows at every key",
+          "Press a picture: the plan follows",
+          "Change the time to eat: every time in the plan moves with it",
+          "Press a time in the table: weight and doneness are taken over"
+        ],
+        "behaviour": [
+          "Time = weight in kg × 2 × minutes for each 500 g, rounded to 5 minutes",
+          "The plan uses the longer end of the span. Measuring starts at the shorter end, or 10 minutes earlier when the guide gives only one figure",
+          "15 minutes to heat the oven, 15 minutes to rest",
+          "Pork with crackling: 25 minutes at 240 °C first, then 20 minutes for each 500 g at 180 °C. The plan gets a line for turning the heat down",
+          "Pork and chicken have one choice only, “Cooked through”: no rare chicken",
+          "Start before now: the heading gives the earliest time to eat instead, and the plan starts now",
+          "Weights from 0.5 to 8 kg. A comma counts as a point",
+          "The table shows the longer time, and marks the chosen cell only when weight and doneness are the same"
+        ],
+        "states": [
+          "Default: beef, 1.5 kg, medium, at 7 pm",
+          "One way only: a chicken, one picture",
+          "Two heats: pork, with the line for turning the heat down",
+          "Too late: “Ready at 6:00 pm at the earliest”, and why",
+          "Wrong weight: the error under the field, “How heavy is it?” instead of an old answer"
+        ],
+        "keyboard": [
+          "Tab: meat, weight, time, pictures, table",
+          "Arrow keys: next picture",
+          "Enter in the time field: counts at once",
+          "Enter on a time in the table: takes it over"
+        ],
+        "phone": "One column: fields, pictures, answer, plan, table. The three pictures stay side by side.",
+        "a11y": [
+          "The pictures are one radio group; name and heat are the label",
+          "Heading and line of the answer are read out when they change",
+          "Chosen cell in the table has aria-pressed"
+        ],
+        "copy": [
+          "“In the oven at 5:30 pm”, not “Start time 17:30”",
+          "“Start measuring. Out when the thickest part is 65 to 70 °C.”",
+          "“Too late for 5:00 pm. It is 3:00 pm now, and this takes 3 h.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same page, and a notice when it is time for the next line of the plan"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“When do I put in a two kilo leg of lamb for seven?” gets one time and the heat"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "The next line of the plan with its clock time, and a tap when it is due"
+        }
+      ],
+      "alternatives": [
+        "how-long-and-how-hot",
+        "timers-in-the-steps"
+      ],
+      "states": [
+        "default",
+        "one-way-only",
+        "two-heats",
+        "too-late",
+        "wrong-weight"
+      ],
+      "height": 860,
+      "width": "full",
+      "apps": [
+        "content",
+        "commerce"
+      ]
+    },
+    {
+      "id": "how-long-and-how-hot",
+      "name": "Heating instructions finder",
+      "usefulness": 29,
+      "idea": "Find a ready meal by name or barcode, choose oven or microwave, read one time and one heat.",
+      "bestFor": "Supermarkets, butchers, bakeries and meal kits with ready food, and people who threw the box away.",
+      "avoidWhen": "You sell five products. Print the times on the pack and show a short table.",
+      "tradeoffs": {
+        "gains": [
+          "One answer instead of a table of packs, ovens and powers",
+          "Works without the box",
+          "Says what does not work, such as a pie in the microwave"
+        ],
+        "costs": [
+          "Every product, pack and way has to be tested and kept up to date",
+          "A wrong match gives a wrong time: show the name above the figures"
+        ]
+      },
+      "seenIn": [
+        "Hy-Vee (by product group)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "“Name on the pack”: a field that suggests products under their group, beside it “Scan pack”",
+          "Three choices in one row: oven, microwave or air fryer; the pack size; fridge or freezer",
+          "For the microwave also its power: 700, 800 or 1,000 W",
+          "The answer: product and size, then time and heat in 56 px, a line for the fan oven",
+          "“Start 40 min timer”",
+          "Three to five short steps, the last says how to tell that it is ready"
+        ],
+        "flow": [
+          "Type two or three letters and choose, or press Scan pack and hold the barcode in the frame",
+          "The answer for the oven and the usual pack is there at once",
+          "Change way, size or fridge and freezer: the figures and steps change in place",
+          "Press the timer: it counts down in the button; press again to stop"
+        ],
+        "behaviour": [
+          "Only ways that work are offered. What does not work is a line with the reason",
+          "A size that does not fit the way is left out, with a line about it",
+          "Frozen: the time from the fridge × a factor of the product, rounded to 5 minutes. Food that must not be frozen has no such choice",
+          "Microwave: minutes at 800 W × 800 ÷ power, to half a minute. The power is remembered",
+          "Any change stops a running timer",
+          "Without a choice the page lists all products by group",
+          "The scanner closes by itself when it has read a code"
+        ],
+        "states": [
+          "Default: a lasagne in the oven",
+          "No choice: all products by group",
+          "Scanning: the camera with a frame, and “Type the name instead”",
+          "Unknown pack: the number that was read, and the list",
+          "Microwave: with its power",
+          "Not in the microwave: a pie, and why"
+        ],
+        "keyboard": [
+          "Type and arrow keys, Enter: choose a product",
+          "Left and right arrow, or Tab, in the choices",
+          "Escape: closes the camera"
+        ],
+        "phone": "The same order. The choices wrap to two rows, the figures are 48 px, the timer button fills the width. The camera is a sheet.",
+        "a11y": [
+          "Time and heat are read out together after each change",
+          "After a scan the focus is on the name of the product found",
+          "The camera is never the only way: the name field is beside it"
+        ],
+        "copy": [
+          "“Take off the sleeve. Pierce the film in four places.”",
+          "“Not in the microwave: the pastry goes soft.”",
+          "“It is ready when the middle is steaming hot: 74 °C if you measure.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The code on the pack opens this page at the right product, without a search"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "“How long does the lasagne need?” asks back: oven or microwave?"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "At the deli counter: choose what you bought, get the times on the receipt"
+        }
+      ],
+      "alternatives": [
+        "cooking-time-by-weight",
+        "cook-mode",
+        "checkers-calculators"
+      ],
+      "states": [
+        "default",
+        "no-choice",
+        "scanning",
+        "unknown-pack",
+        "microwave",
+        "not-in-the-microwave"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "commerce",
+        "content"
       ]
     }
   ]

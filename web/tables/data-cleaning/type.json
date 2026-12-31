@@ -3,7 +3,7 @@
   "name": "Data cleaning and extraction",
   "section": "tables",
   "job": "Turn a messy table or a pile of documents into clean rows, and undo any change on the way.",
-  "summary": "Steps you can undo, suggested fixes, merging spellings, columns from examples, and fields to read from documents.",
+  "summary": "Steps you can undo, suggested fixes, odd values to check, merging spellings, columns from examples, document fields.",
   "usefulness": 26,
   "aka": [
     "data preparation",
@@ -20,7 +20,13 @@
     "structured output builder",
     "extraction template",
     "output fields editor",
-    "document extraction setup"
+    "document extraction setup",
+    "outliers",
+    "outlier detection",
+    "odd values",
+    "anomalies in a column",
+    "unusual amounts",
+    "values out of range"
   ],
   "tags": [
     "table",
@@ -28,7 +34,8 @@
     "documents",
     "AI",
     "undo",
-    "schema"
+    "schema",
+    "outliers"
   ],
   "decide": [
     {
@@ -65,6 +72,11 @@
       "if": "Developers keep the fields in their own code",
       "use": "fields-as-code",
       "because": "They can paste, copy and compare the schema, and mistakes are marked by line."
+    },
+    {
+      "if": "Some amounts look wrong, but may be right",
+      "use": "values-far-from-the-rest",
+      "because": "Each stands beside the usual range of its own kind, and a person says keep, correct or leave out."
     }
   ],
   "compare": {
@@ -132,6 +144,14 @@
         "Yes, every new document",
         "High",
         "Poor, for small edits"
+      ],
+      "values-far-from-the-rest": [
+        "The values furthest off",
+        "Keep, correct or leave out each",
+        "Undo each decision",
+        "Yes, the kept limits stay",
+        "Low",
+        "Very good, one card each"
       ]
     }
   },
@@ -142,7 +162,8 @@
     "Step names written by hand, with a note on why",
     "Bars above each column with how many values are empty or wrong",
     "Which kinds a field can have, and whether they are words or icons",
-    "Start from a ready set of fields: bill, receipt, contract, CV"
+    "Start from a ready set of fields: bill, receipt, contract, CV",
+    "Usual range as a box and line instead of a grey band with dots"
   ],
   "pitfalls": [
     "Changing the only copy. Keep the file as it came as the first step, and work everything out from there.",
@@ -153,7 +174,8 @@
     "A later step that breaks in silence after an earlier one was removed. Mark it and say which column is gone.",
     "Testing the fields on one perfect document. Always try a second and third, with something missing.",
     "Filling a missing value with a guess. “Not on this bill” is an answer.",
-    "A preview of the first rows only, when the trouble is in row 300. Offer the rows that change."
+    "A preview of the first rows only, when the trouble is in row 300. Offer the rows that change.",
+    "Deleting everything that is far off. The one large bill may be the new cold room: show what it was for before anybody decides."
   ],
   "usedIn": [
     "imports-exports",
@@ -165,7 +187,8 @@
     "data-tables",
     "editable-grids",
     "uploads",
-    "form-builders"
+    "form-builders",
+    "chart-parts"
   ],
   "sources": [
     {
@@ -221,6 +244,22 @@
       "url": "https://ui.retab.com/examples/schema-builder",
       "publisher": "Retab",
       "howUsed": "That a schema builder exists as a ready component for document extraction",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Outliers",
+      "url": "https://orange3.readthedocs.io/projects/orange-visual-programming/en/latest/widgets/data/outliers.html",
+      "publisher": "Orange Data Mining",
+      "howUsed": "Four methods, a share of values expected to be odd, and two tables out: odd and usual. It leaves the decision for each value to the person.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Exploring facets",
+      "url": "https://openrefine.org/docs/manual/facets",
+      "publisher": "OpenRefine",
+      "howUsed": "Numbers as a histogram with two handles, to look only at the highest or lowest values.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -939,6 +978,113 @@
       ],
       "height": 720,
       "width": "full"
+    },
+    {
+      "id": "values-far-from-the-rest",
+      "name": "Values far from the rest",
+      "usefulness": 28,
+      "idea": "Odd amounts, furthest off first, each beside its usual range. Keep, correct or leave out.",
+      "bestFor": "Bills, hours, stock counts and meter readings, where a slipped decimal point costs money.",
+      "avoidWhen": "There are fewer than about ten values of a kind. Then nobody can say what is usual.",
+      "tradeoffs": {
+        "gains": [
+          "The worst comes first, so two minutes already help",
+          "Right but unusual values stay",
+          "It learns, so the list gets shorter each month"
+        ],
+        "costs": [
+          "A mistake inside the usual range is not found",
+          "Every value is a decision by a person"
+        ]
+      },
+      "seenIn": [
+        "Orange Data Mining",
+        "OpenRefine (as a histogram)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "How many amounts are to check, out of how many rows",
+          "“Show what is”: A bit off, Far off, Very far",
+          "A row for each odd value: supplier, bill and date; a strip; the amount and “10 times the usual”; Keep, Correct, Leave out",
+          "The strip: the usual range as a grey band, other bills as small dots, this one as a large dot",
+          "Checked: every decision in words, with Undo"
+        ],
+        "flow": [
+          "Press the name: the bill opens, with what it was for and the last six from the same supplier",
+          "Keep: the row goes, and the usual range of this supplier grows to this value",
+          "Correct: a field opens in the row, with a better reading when the point seems to have slipped. Enter takes it",
+          "Leave out: the row is left out of the clean table, not deleted from the file"
+        ],
+        "behaviour": [
+          "Usual is worked out for each supplier, never over the whole column",
+          "How far = value ÷ top of the range, or bottom ÷ value. The furthest is on top",
+          "A bit off from 1.15 times, far off from 1.6 times, very far from 4 times",
+          "After Keep other values inside the new range leave the list too, and the page says how many",
+          "“Only this once” keeps the value but not the new range",
+          "A better reading is offered only when the value × or ÷ 10 falls into the usual range",
+          "After each decision the focus goes to the same button of the next row",
+          "Saving with values unchecked is possible: they are marked in the table"
+        ],
+        "states": [
+          "Default: nine far off",
+          "Correcting: the field with 312.00 for 3,120.00",
+          "Limit learned: one kept, one more gone with it",
+          "A bit off: a longer list",
+          "All checked: the decisions, and Save as the main button"
+        ],
+        "keyboard": [
+          "Tab: name, Keep, Correct, Leave out",
+          "Up and down arrow: the same button in the next row",
+          "Enter: takes the correction, Escape: closes it"
+        ],
+        "phone": "Each value is a card: name and amount on top, the strip over the full width, three equal buttons.",
+        "a11y": [
+          "The strip has its figures as text: usual from, to, and this one",
+          "How many are left is read out after each decision",
+          "The odd dot is larger and stands apart, not only in another colour"
+        ],
+        "copy": [
+          "“10 times the usual”, not “outlier, z = 4.2”",
+          "“The point may be missing: it stands at $3,120.00 now.”",
+          "“Up to $8,640.00 is now usual here, so 1 more bill is fine too.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "One card at a time, swipe to keep, press to correct"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "The list at the left, the photo of the bill at the right"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "Once a month: three amounts to look at, with a link to each"
+        }
+      ],
+      "alternatives": [
+        "suggested-fixes",
+        "data-tables/column-statistics",
+        "data-tables/shaded-by-value"
+      ],
+      "states": [
+        "default",
+        "correcting",
+        "limit-learned",
+        "a-bit-off",
+        "all-checked"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "accounting",
+        "commerce"
+      ]
     }
   ],
   "created": "2026-12-31"

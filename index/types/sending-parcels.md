@@ -4,7 +4,7 @@
 Send a parcel, or change where and when one on its way arrives.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: send a parcel, ship an item, buy postage, postage label, shipping label, courier booking, parcel size guide, book a courier, parcel collection, same-day courier, redirect parcel, reroute a parcel, change a delivery, reschedule delivery, delivery preferences, leave with neighbour, safe place, authority to leave, vacation hold, hold mail, holiday stop.
+8 options, most useful first. Usefulness 33 of 100, which is how likely a normal product needs this. Also called: send a parcel, ship an item, buy postage, postage label, shipping label, courier booking, parcel size guide, book a courier, parcel collection, same-day courier, redirect parcel, reroute a parcel, change a delivery, reschedule delivery, delivery preferences, leave with neighbour, safe place, authority to leave, vacation hold, hold mail, holiday stop, shipping restrictions by country, prohibited goods, prohibited items, restricted goods, international shipping rules, country guide, customs papers, can I send this abroad.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a parcel is on its way and nobody will be home: **Change delivery with a list of choices** (`change-delivery-options`). All ways out in one list, each with its day and its catch.
 - If couriers often leave parcels in the wrong spot: **Safe place with a photo and a pin** (`safe-place-with-photo`). A photo with a pin needs no words and works for a new courier each time.
 - If people are away for days and several parcels are coming: **Holiday stop for parcels** (`holiday-parcel-hold`). One pair of dates handles every parcel, also those not sent yet.
+- If people send abroad and ask whether it may go at all: **What may be sent to this country** (`what-may-go-to-this-country`). Country and contents give yes, no or only if, before anybody packs or pays.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Change delivery with a list of choices | Receiver | One choice from four | No | Same day or later | Asked too late |
 | QR code instead of a label | Sender | Size, name, mobile | No | 2 to 3 working days | Place cannot scan it |
 | Courier pickup with day and time | Sender | Day, time, where it is | No, courier brings it | Picked up tomorrow | Nobody opens the door |
+| What may be sent to this country | Sender, before packing | Country and contents | No | At once | Rules out of date |
 | Safe place with a photo and a pin | Receiver | A photo and a pin | No | No delay | Theft, rain |
 | On-demand courier with a raised offer | Sender | Two addresses, a price | No | Within the hour | No courier takes it |
 | Holiday stop for parcels | Receiver | Two dates | No | After you are back | Things that go off |
@@ -51,17 +53,22 @@ Give a size and a mobile number, get a code. The locker or shop prints the label
 Pick a day and a two-hour window; the courier comes to the door with the label. Best for: Heavy or many parcels, sellers at home, offices without a post room. Avoid when: The parcel is small and a shop is around the corner.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels/courier-pickup-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/sending-parcels/previews/courier-pickup-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/sending-parcels/previews/courier-pickup-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/sending-parcels/courier-pickup-time.html)
 
-### 5. Safe place with a photo and a pin (`safe-place-with-photo`)
+### 5. What may be sent to this country (`what-may-go-to-this-country`)
+
+Pick country and contents and read yes, no or only if, with size limits and papers. Best for: Post offices, carriers, marketplaces and shops whose customers send parcels abroad. Avoid when: You send only inside one country. One line about batteries and liquids in the booking form is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels/what-may-go-to-this-country.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/sending-parcels/previews/what-may-go-to-this-country.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/sending-parcels/previews/what-may-go-to-this-country-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/sending-parcels/what-may-go-to-this-country.html)
+
+### 6. Safe place with a photo and a pin (`safe-place-with-photo`)
 
 Take a photo of the spot, put a pin on it, and the courier sees it at your door. Best for: Houses with a porch, a yard or a shed, and many different couriers. Avoid when: Flats with a shared hall, or parcels that need a signature.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels/safe-place-with-photo.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/sending-parcels/previews/safe-place-with-photo.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/sending-parcels/previews/safe-place-with-photo-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/sending-parcels/safe-place-with-photo.html)
 
-### 6. On-demand courier with a raised offer (`on-demand-courier-with-raised-offer`)
+### 7. On-demand courier with a raised offer (`on-demand-courier-with-raised-offer`)
 
 Couriers nearby are asked at once. If nobody takes it, you raise your offer or keep waiting. Best for: Cities with free couriers: documents, forgotten keys, a cake, a spare part. Avoid when: Fixed prices are promised, or couriers are employed and simply sent.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels/on-demand-courier-with-raised-offer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/sending-parcels/previews/on-demand-courier-with-raised-offer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/sending-parcels/previews/on-demand-courier-with-raised-offer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/sending-parcels/on-demand-courier-with-raised-offer.html)
 
-### 7. Holiday stop for parcels (`holiday-parcel-hold`)
+### 8. Holiday stop for parcels (`holiday-parcel-hold`)
 
 Mark the days you are away; see which parcels wait and when they come. Best for: Carriers and post offices with accounts, and people away for a few days to a month. Avoid when: People are away for one day: another day is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels/holiday-parcel-hold.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/sending-parcels/previews/holiday-parcel-hold.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/sending-parcels/previews/holiday-parcel-hold-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/storefront/sending-parcels/holiday-parcel-hold.html)
@@ -76,9 +83,10 @@ Mark the days you are away; see which parcels wait and when they come. Best for:
 - No last moment given. People need to know until when they can still change it.
 - A name and full address on a page that opens with the tracking number alone. Ask for the postcode first.
 - Raising an offer by itself, or hiding that waiting costs nothing.
+- A long list of banned goods in the words of the customs office. People look for “perfume”, not for “flammable liquids, class 3”.
 
 ## Often used with it
 
-[My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Pick-up points and drop-off](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Parcel tracking and missing parcels](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking.md), [Courier, freight and moving websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/delivery-and-moving-websites.md)
+[My account pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages.md), [Order detail pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-detail-pages.md), [Returns and refunds](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds.md), [Pick-up points and drop-off](https://mj1618.github.io/handfeel-ux-atlas/index/types/pickup-dropoff.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Orders and dispatch](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md), [Parcel tracking and missing parcels](https://mj1618.github.io/handfeel-ux-atlas/index/types/parcel-tracking.md), [Courier, freight and moving websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/delivery-and-moving-websites.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=sending-parcels. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/sending-parcels.json

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Values far from the rest</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  html, body { height: 100%; } body { margin: 0; } h1, h2, p, ul { margin: 0; } ul { padding: 0; list-style: none; } [tabindex="-1"]:focus { outline: 0; }
+  .tool { background: var(--surface); min-height: 100%; }
+  .top { display: flex; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3) var(--sp-6); border-bottom: 1px solid var(--line); flex-wrap: wrap; } .top h1 { font-size: var(--fs-20); line-height: var(--lh-20); } .top .ui-two { flex: 1 1 200px; min-width: 0; }
+  .say { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 16px var(--sp-6) 8px; } .say h2 { flex: 1 1 260px; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .say label { color: var(--text-muted); font-size: var(--fs-13); }
+  .odd > li { display: grid; grid-template-columns: minmax(150px, 1.1fr) minmax(200px, 1.5fr) 150px auto; gap: 4px 28px; align-items: center; padding: 14px var(--sp-6); border-bottom: 1px solid var(--line); }
+  .name { display: block; min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; text-decoration: underline; text-decoration-color: var(--line-field); text-underline-offset: 3px; cursor: pointer; overflow-wrap: anywhere; } .sub { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .amt { text-align: right; } .amt b { display: block; font-size: var(--fs-16); line-height: 24px; font-variant-numeric: tabular-nums; } .amt span { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+  .strip { display: block; width: 100%; height: 36px; overflow: visible; } .strip .axis { stroke: var(--line-press); } .strip .band { fill: color-mix(in oklab, var(--text) 13%, var(--surface)); } .strip .dot { fill: color-mix(in oklab, var(--text) 50%, var(--surface)); } .strip .far { fill: var(--warn); stroke: var(--surface); stroke-width: 2; }
+  .usual { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .do { display: flex; gap: 8px; }
+  .fix { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: end; gap: 8px; padding: 12px 0 4px; } .fix .ui-field { flex: 0 1 200px; min-width: 0; } .fix .ui-error { flex: 1 1 100%; }
+  .done { padding: 24px var(--sp-6) 40px; } .done li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--line); } .done h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); margin-bottom: 4px; } .done svg { color: var(--text-muted); margin-top: 6px; } .done li > div { padding: 4px 0; } .done .ui-btn--link { padding: 0; min-height: 24px; height: auto; white-space: normal; text-align: left; }
+  .hist td, .hist th { font-variant-numeric: tabular-nums; }
+  @media (max-width: 1000px) { .odd > li { grid-template-columns: minmax(0, 1fr) auto; } .plot { grid-column: 1 / -1; grid-row: 2; } .do { grid-column: 1 / -1; } }
+  @media (max-width: 640px) { .top, .say, .odd > li, .done { padding-inline: var(--sp-4); } .do .ui-btn { flex: 1; } .odd > li { gap: 8px 16px; } .name { min-height: 28px; } }
+</style>
+</head>
+<body>
+<main class="tool">
+  <header class="top"><span class="ui-two"><h1>Supplier bills</h1><small id="sum"></small></span><button class="ui-btn" id="save">Save clean table</button></header>
+  <div class="say"><h2 id="say" tabindex="-1" aria-live="polite"></h2><span class="ui-row"><label id="l-far">Show what is</label><span class="ui-segment" role="group" aria-labelledby="l-far" id="far"><button type="button" data-value="1.15" aria-pressed="false">A bit off</button><button type="button" data-value="1.6" aria-pressed="true">Far off</button><button type="button" data-value="4" aria-pressed="false">Very far</button></span></span></div>
+  <ul class="odd" id="odd" aria-label="Amounts to check, furthest off first"></ul>
+  <div class="ui-empty" id="none" hidden><h3></h3><p></p></div>
+  <section class="done" id="done" hidden></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="bill" aria-labelledby="bill-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="bill-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack" id="bill-b"></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, n1 = (n, one, many = one + 's') => `${n.toLocaleString('en-AU')} ${n === 1 ? one : many}`, $$$ = (n) => ui.money(n), M = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+/* 412 bills of the same ten suppliers as in the other options, here with the amounts each of them usually asks for */
+const WHO = [['Harbour Bakery', 180, 420, 'Bread and pastries, weekly'], ['Harbour Brewery', 640, 1250, 'Six kegs'], ['Northside Paper Co', 60, 240, 'Paper and labels'], ['Okafor and Daughters', 320, 880, 'Furniture repairs'], ['Bellbird Coffee Roasters', 300, 700, 'Coffee, 20 kg'], ['Lindqvist Refrigeration and Electrical Services', 900, 2400, 'Service of the cold room'], ['Marchetti Produce', 240, 610, 'Fruit and vegetables'], ['Fitzroy Linen', 90, 160, 'Tablecloths, washed'], ['Pellrowe Print', 40, 210, 'Menus'], ['Tidewater Cleaning', 140, 180, 'Windows']];
+/* supplier, amount, what the bill says */
+const ODD = [[0, 3120, 'Bread and pastries, weekly'], [5, 8640, 'New compressor for cold room 2, with fitting'], [8, 2050, 'Menus, 400'], [2, 9.6, 'Paper and labels'], [3, 4410, '12 chairs, new seats'], [9, 410, 'Windows and front, after the storm'], [6, 1180, 'Fruit and vegetables, 24 December'], [5, 4150, 'New door seals and thermostat'], [7, 290, 'Tablecloths, washed, 60'], [4, 860, 'Coffee, 25 kg'], [0, 498, 'Christmas order'], [1, 1580, 'Eight kegs'], [9, 212, 'Windows, both floors']];
+const ROWS = (() => { let s = 11; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, out = [], at = new Map(ODD.map((o, i) => [17 + i * 29, o]));
+  for (let i = 0; i < 412; i++) { const o = at.get(i), w = o ? o[0] : Math.floor(rnd() * 10), [, lo, hi, what] = WHO[w], m = Math.floor(i / 412 * 12); out.push({ id: i, no: `B-${2041 + i}`, w, d: 1 + Math.floor(rnd() * 28), m, v: o ? o[1] : +(lo + (hi - lo) * (rnd() + rnd()) / 2).toFixed(2), what: o ? o[2] : what }); }
+  return out; })();
+let k = 1.6, acts = [], fixing = null, wrong = '', uid = 1;
+const act = (r) => acts.find((a) => a.id === r.id);
+/* What is usual: the supplier's own middle, wider for every value that was kept and may teach */
+const range = (w) => { let [, lo, hi] = WHO[w]; for (const a of acts) if (a.do === 'keep' && a.learn && ROWS[a.id].w === w) { hi = Math.max(hi, ROWS[a.id].v); lo = Math.min(lo, ROWS[a.id].v); } return [lo, hi]; };
+const off = (r) => { const [lo, hi] = range(r.w); return r.v > hi ? r.v / hi : r.v < lo ? lo / r.v : 1; };
+const odd = (o = {}) => ROWS.filter((r) => !act(r) && off(r) >= k).sort((a, b) => off(b) - off(a));
+const mid = (r) => (WHO[r.w][1] + WHO[r.w][2]) / 2, words = (r) => { const x = r.v / mid(r); return x >= 1.9 ? `${Math.round(x)} times the usual` : x < 0.5 ? `Usually ${Math.round(1 / x)} times as much` : `${$$$(r.v - range(r.w)[1])} above the usual`; };
+function strip(r) { const [lo, hi] = range(r.w), max = Math.max(r.v, hi) * 1.04, x = (v) => +(3 + v / max * 94).toFixed(1), mine = ROWS.filter((q) => q.w === r.w && q !== r && off(q) === 1).map((q) => q.v);
+  return `<svg class="strip" role="img" aria-label="Usual from ${$$$(lo)} to ${$$$(hi)}, this one ${$$$(r.v)}"><rect class="band" x="${x(lo)}%" y="6" width="${Math.max(1, x(hi) - x(lo))}%" height="24" rx="3"/><line class="axis" x1="0" x2="100%" y1="30" y2="30"/>${mine.slice(0, 24).map((v) => `<circle class="dot" cx="${x(v)}%" cy="18" r="2"/>`).join('')}<circle class="far" cx="${x(r.v)}%" cy="18" r="7"/></svg>`; }
+/* A better reading: ten times less or more, when that is a usual amount */
+const better = (r) => { const [, lo, hi] = WHO[r.w]; return [r.v / 10, r.v * 10].find((v) => v >= lo && v <= hi); };
+function row(r) { const [lo, hi] = range(r.w), guess = better(r), f = fixing === r.id;
+  return `<li data-id="${r.id}"><div><button class="name" type="button" data-do="open">${esc(WHO[r.w][0])}</button><span class="sub">${r.no}, ${r.d} ${M[r.m]}</span></div><div class="plot">${strip(r)}<p class="usual">Usual ${$$$(lo)} to ${$$$(hi)}</p></div><div class="amt"><b>${$$$(r.v)}</b><span>${words(r)}</span></div><div class="do"><button class="ui-btn" data-do="keep">Keep</button><button class="ui-btn" data-do="fix" aria-expanded="${f}">Correct</button><button class="ui-btn" data-do="out">Leave out</button></div>${f ? `<form class="fix" novalidate><div class="ui-field"><label class="ui-label" for="to">Right amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="to" inputmode="decimal" autocomplete="off" value="${(guess ?? r.v).toFixed(2)}" aria-describedby="to-e to-h"></div></div><button class="ui-btn ui-btn--primary ui-btn--lg">Correct it</button><button class="ui-btn ui-btn--lg" type="button" data-do="stop">Cancel</button><p class="ui-help" id="to-h" style="flex:1 1 100%">${guess ? `The point may be ${guess < r.v ? 'missing' : 'in the wrong place'}: it stands at ${$$$(r.v)} now.` : `It stands at ${$$$(r.v)} now.`}</p><p class="ui-error" id="to-e" hidden>${ui.icon('alert', 'sm')}<span>Type an amount, such as 312.00</span></p></form>` : ''}</li>`; }
+function draw(focus) {
+  const l = odd(), out = acts.filter((a) => a.do === 'out').length; $('sum').textContent = `${n1(ROWS.length - out, 'row')} from bills-export.csv${out ? `, ${out} left out` : ''}`;
+  $('say').textContent = l.length ? `${n1(l.length, 'amount')} to check in ${ROWS.length} bills` : 'Every amount is checked'; $('odd').innerHTML = l.map(row).join(''); $('none').hidden = !!l.length;
+  if (!l.length) { $('none').querySelector('h3').textContent = acts.length ? 'Nothing left to check' : 'Nothing this far off'; $('none').querySelector('p').textContent = k > 1.15 ? 'Choose “A bit off” to see smaller differences.' : 'All other amounts are in the usual range of their supplier.'; }
+  $('save').classList.toggle('ui-btn--primary', !l.length);
+  $('done').hidden = !acts.length; $('done').innerHTML = `<h2>Checked</h2><ul>${[...acts].reverse().map((a) => { const r = ROWS[a.id], n = WHO[r.w][0]; return `<li>${ui.icon({ keep: 'check', fix: 'edit', out: 'minus' }[a.do], 'sm')}<div>${a.do === 'keep' ? `Kept ${$$$(r.v)} for ${esc(n)}` : a.do === 'fix' ? `${esc(n)}: ${$$$(r.v)} is now ${$$$(a.to)}` : `Left out ${$$$(r.v)} for ${esc(n)}, bill ${r.no}`}${a.do === 'keep' ? `<span class="sub">${a.learn ? `${r.v > mid(r) ? 'Up to' : 'Down to'} ${$$$(r.v)} is now usual here${a.also ? `, so ${n1(a.also, 'more bill')} ${a.also === 1 ? 'is' : 'are'} fine too` : ''}.` : 'Only this once. The usual range stays as it was.'} <button class="ui-btn ui-btn--link ui-btn--sm" data-learn="${a.k}">${a.learn ? 'Only this once' : 'Make it usual'}</button></span>` : ''}</div><button class="ui-btn ui-btn--ghost ui-btn--sm" data-undo="${a.k}" aria-label="Undo: ${esc(n)}, ${$$$(r.v)}">Undo</button></li>`; }).join('')}</ul>`;
+  if (focus) (document.querySelector(focus) ?? $('say')).focus(); }
+const also = (a) => { a.also = 0; if (!a.learn) return; a.learn = false; const before = odd().length; a.learn = true; a.also = before - odd().length; };
+function take(r, what, to) { const l = odd(), at = l.findIndex((x) => x.id === r.id), a = { k: uid++, id: r.id, do: what, to, learn: what === 'keep' }; acts.push(a); also(a); fixing = null; const now = odd(), next = now[Math.min(at, now.length - 1)];
+  draw(next ? `[data-id="${next.id}"] [data-do="keep"]` : '#save'); ui.settle($('odd'));
+  ui.toast(what === 'keep' ? `Kept${a.also ? `. ${n1(a.also, 'more bill')} of this supplier ${a.also === 1 ? 'is' : 'are'} fine too` : ''}` : what === 'fix' ? `Corrected to ${$$$(to)}` : 'Left out of the table', { action: 'Undo', ms: 10000, onAction: () => undo(a.k) }); }
+function undo(key) { const a = acts.find((x) => x.k === key); if (!a) return; acts = acts.filter((x) => x !== a); draw(`[data-id="${a.id}"] [data-do="keep"]`); }
+$('odd').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const r = ROWS[+b.closest('li').dataset.id], d = b.dataset.do;
+  if (d === 'keep' || d === 'out') return take(r, d); if (d === 'fix') { fixing = fixing === r.id ? null : r.id; draw(fixing === null ? `[data-id="${r.id}"] [data-do="fix"]` : '#to'); if (fixing !== null) $('to').select(); } if (d === 'stop') { fixing = null; draw(`[data-id="${r.id}"] [data-do="fix"]`); }
+  if (d === 'open') { const past = ROWS.filter((q) => q.w === r.w && q !== r).sort((a, b) => b.m - a.m || b.d - a.d).slice(0, 6); $('bill-t').textContent = `${WHO[r.w][0]}, ${r.no}`; $('bill-b').innerHTML = `<dl class="ui-dl ui-dl--rows"><div><dt>For</dt><dd>${esc(r.what)}</dd></div><div><dt>Date</dt><dd>${r.d} ${M[r.m]} 2026</dd></div><div><dt>Amount</dt><dd class="ui-num"><b>${$$$(r.v)}</b></dd></div></dl><table class="ui-table ui-table--compact hist"><thead><tr><th scope="col">Other bills from them</th><th scope="col" class="is-num">Amount</th></tr></thead><tbody>${past.map((q) => `<tr><td>${q.d} ${M[q.m]}, ${esc(q.what)}</td><td class="is-num">${$$$(q.v)}</td></tr>`).join('')}</tbody></table>`; ui.open('bill', b); } });
+$('odd').addEventListener('submit', (e) => { e.preventDefault(); const t = $('to').value.replace(/[$,\s]/g, ''), n = +t; if (!t || !(n > 0)) { $('to-e').hidden = false; $('to').setAttribute('aria-invalid', 'true'); $('to').focus(); return; } take(ROWS[fixing], 'fix', n); });
+$('odd').addEventListener('keydown', (e) => { const li = e.target.closest('li'); if (e.key === 'Escape' && fixing !== null) { const id = fixing; fixing = null; return draw(`[data-id="${id}"] [data-do="fix"]`); } if (e.target.tagName !== 'BUTTON' || !/^Arrow(Up|Down)$/.test(e.key)) return; const to = li[e.key === 'ArrowDown' ? 'nextElementSibling' : 'previousElementSibling']; if (to) { e.preventDefault(); to.querySelector(`[data-do="${e.target.dataset.do}"]`)?.focus(); } });
+$('done').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.undo) undo(+b.dataset.undo); if (b.dataset.learn) { const a = acts.find((x) => x.k === +b.dataset.learn); a.learn = !a.learn; also(a); draw(`[data-learn="${a.k}"]`); } });
+$('far').addEventListener('ui:change', (e) => { k = +e.detail.value; fixing = null; draw(); });
+$('save').onclick = () => { const l = odd().length; ui.toast(`Saved ${n1(ROWS.length - acts.filter((a) => a.do === 'out').length, 'row')}${l ? `. ${n1(l, 'amount')} not checked, marked in the table` : ''}`, { kind: 'good' }); };
+document.addEventListener('ui:state', () => { acts = []; fixing = null; k = 1.6; const find = (v) => ROWS.find((r) => r.v === v), put = (v, d, to) => { const a = { k: uid++, id: find(v).id, do: d, to, learn: d === 'keep' }; acts.push(a); also(a); };
+  if (ui.state === 'correcting') fixing = find(3120).id; if (ui.state === 'limit-learned') put(8640, 'keep'); if (ui.state === 'a-bit-off') k = 1.15; for (const b of $('far').children) b.setAttribute('aria-pressed', +b.dataset.value === k);
+  if (ui.state === 'all-checked') { put(3120, 'fix', 312); put(2050, 'fix', 205); put(9.6, 'fix', 96); put(8640, 'keep'); put(410, 'out'); for (const r of odd()) put(r.v, 'keep'); } draw(); });
+</script>
+</body>
+</html>
