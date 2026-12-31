@@ -4,7 +4,7 @@
 Let people talk to each other, answer or refuse a call, read what is said, and finish well.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: call screen, call UI, in-call screen, call control bar, call controls, mute button, mic toggle, incoming call, ringing screen, caller ID, live captions, call transcript, softphone, video call, voice call, push to talk, raise hand, poor connection, network quality, unstable connection, call quality warning, reconnecting, end of call screen, call ended screen, post-call survey, call quality rating, rate your call, rejoin call, call feedback, rate my call, you left the meeting.
+11 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: call screen, call UI, in-call screen, call control bar, call controls, mute button, mic toggle, incoming call, ringing screen, caller ID, live captions, call transcript, softphone, video call, voice call, push to talk, raise hand, poor connection, network quality, unstable connection, call quality warning, reconnecting, end of call screen, call ended screen, post-call survey, call quality rating, rate your call, rejoin call, call feedback, rate my call, you left the meeting, user interview, moderated interview, moderated usability test, user test, research interview, observer room, hidden observers, backroom, timestamped notes.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people join late, take notes or need the exact words afterwards: **Live transcript beside the call** (`live-transcript-beside-the-call`). Everything said stays, and can be searched and marked.
 - If calls run over home or mobile internet and sometimes break up: **Weak connection notice** (`weak-connection-notice`). It says whose line it is and gives one press that saves the sound.
 - If somebody has just left a call, on purpose or by mistake: **Call ended screen: rejoin or rate the call** (`rate-or-rejoin`). The way back is one press, and a bad line is reported while people remember it.
+- If one person asks, and colleagues should watch without being seen: **User interview room with hidden observers** (`interview-with-hidden-observers`). The guest faces one person, and every note has its minute.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Call ended screen: rejoin or rate the call | Rejoin, stars, notes | Yes, the call is over | 1: rejoin, or stars | Buttons at full width | Low |
 | Full-screen incoming call with slide to answer | The caller | No | 1 slide or press | Made for it | Medium: the slide |
 | Caller ID, spam warning and call screening | Who calls and why | No | 1 to decide, 2 to ask first | One card | High: speech to text |
+| User interview room with hidden observers | The guest, questions beside | Yes, for those who watch | 1: mute, save a note | Picture on top, notes below | High: three screens, consent |
 
 ## Options
 
@@ -87,6 +89,11 @@ The caller fills the screen; slide the green knob to the right to answer. Best f
 Shows what is known about a number, and can ask the caller first. Best for: Small firms and anybody who gets calls from numbers they do not know. Avoid when: All calls come from inside the company, or from customers with an account.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/caller-id-and-call-screening.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/caller-id-and-call-screening.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/caller-id-and-call-screening-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/caller-id-and-call-screening.html)
 
+### 11. User interview room with hidden observers (`interview-with-hidden-observers`)
+
+The guest sees one person and is told that others watch. They write notes tied to the minute. Best for: User interviews, usability tests, job interviews with a panel, and training of advisers. Avoid when: Everybody is meant to talk, or you would rather not tell the guest who listens.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/interview-with-hidden-observers.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/interview-with-hidden-observers.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/previews/interview-with-hidden-observers-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-screens/interview-with-hidden-observers.html)
+
 ## Pitfalls
 
 - Controls that hide after some seconds, or change places when somebody shares. People press Leave instead of Mute.
@@ -101,6 +108,7 @@ Shows what is known about a number, and can ask the caller first. Best for: Smal
 - A ringing card that takes the focus away while somebody is typing, so that Enter answers.
 - Your connection is unstable, and nothing to press. Say whose line it is and what helps.
 - A survey between leaving and the next thing. Rating is an offer, and the way back into the call comes first.
+- Observers the guest was not told about, or a guest who can count them only by the names that pop up.
 
 ## Often used with it
 

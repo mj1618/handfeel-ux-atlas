@@ -3,7 +3,7 @@
 
 Every load of the day in one table: where it is, when it arrives, and how late that is.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customer service and office staff who answer “where is my delivery?” many times a day
@@ -89,3 +89,4 @@ Each load is a card: customer at the left, arrival and difference at the right, 
 - [Dispatch board with map](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/dispatch-board-with-map.md): All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
 - [Shipment tracking map](https://mj1618.github.io/handfeel-ux-atlas/index/types/freight-shipping/shipment-tracking-map.md) in Freight quotes and load tracking: The arrival time in large figures beside a map with the truck, the way done and the way to go.
 - [Live list filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-boxes/narrows-the-list.md) in Search and results: The list below gets shorter with every letter you type.
+- Alternative to [Supply disruption and the orders it hits](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/event-and-orders-it-hits.md): A closed port, the loads behind it, when each shelf is empty, and ways out with their cost.

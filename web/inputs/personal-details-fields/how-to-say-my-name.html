@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to say my name</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .stage { max-width: 1120px; margin: 0 auto; padding: 40px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 36px 40px; } .grid > * { min-width: 0; }
+  .cap { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); }
+  .form { display: grid; gap: 20px; align-content: start; min-width: 0; } .one { max-width: 440px; margin: 0 auto; }
+  .ui-label { justify-content: flex-start; } .opt { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .form > .ui-btn { justify-self: start; }
+  .done { margin: 0; display: flex; gap: 6px; min-height: 20px; } .done .ui-icon { color: var(--good); flex: none; }
+  @media (max-width: 640px) { .stage { padding: 24px 16px 40px; } .form > .ui-btn { --_h: var(--h-xl); font-size: var(--fs-16); justify-self: stretch; } }
+  .fix { display: grid; gap: 8px; } .fix[hidden] { display: none; }
+  .say { margin: 0; display: flex; gap: 6px; font-size: var(--fs-13); line-height: 20px; } .say[hidden] { display: none; } .say .ui-icon { flex: none; margin-top: 2px; } .say b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .say span { min-width: 0; } .say.is-good .ui-icon { color: var(--good); } .say.is-warn .ui-icon { color: var(--warn); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts[hidden] { display: none; }
+  .out { margin: 0; padding: 14px 16px; border-radius: var(--r-md); background: var(--bg); } .out h3 { margin: 0 0 8px; font-size: var(--fs-13); line-height: 18px; font-weight: var(--fw-regular); color: var(--text-muted); } .out dl { margin: 0; display: grid; gap: 6px; } .out dl > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; } .out dt { color: var(--text-muted); } .out dd { margin: 0; font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+  [hidden] { display: none !important; } .rec { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 8px 10px; border: 1px solid var(--line-field); border-radius: var(--r-md); min-height: 56px; } .rec > * { min-width: 0; } .rec .t { font-size: var(--fs-13); font-variant-numeric: tabular-nums; color: var(--text-muted); white-space: nowrap; } .rec.is-on { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+  .wave { display: flex; align-items: center; gap: 2px; height: 32px; min-width: 0; overflow: hidden; } .wave i { flex: 1 1 3px; max-width: 4px; min-width: 1px; height: calc(var(--v) * 1%); border-radius: 2px; background: var(--line-field); } .wave i.is-past { background: var(--accent); } .is-on .wave i { background: var(--bad); }
+  .round { border-radius: 50% !important; } .stop { background: var(--bad) !important; border-color: var(--bad) !important; color: oklch(1 0 0) !important; } .acts .ui-btn { min-width: 0; }
+  .say-as { color: var(--text-muted); } .person { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; } .person b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .person small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); overflow-wrap: anywhere; } .hear.is-playing { color: var(--accent); background: var(--wash-accent); }
+  .call { max-width: 620px; margin: 0 auto; display: grid; gap: 16px; } .call h1 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .call ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .call li { padding: 12px 8px; border-bottom: 1px solid var(--line); } .call li.is-said { color: var(--text-muted); } .call .big b { font-size: var(--fs-20); line-height: 28px; } .call .big { background: var(--wash-accent); border-radius: var(--r-md); } .fine { margin: 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .out .person { padding: 2px 0; }
+  .row2 { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; }
+</style>
+</head>
+<body>
+<main class="stage">
+<!-- handfeel:component:start -->
+<div class="grid" data-ui-when="default forms-and-states" id="grid"></div>
+<form class="form one" data-ui-when="try-it recording recorded written-only microphone-off" hidden novalidate aria-label="Your name">
+  <div class="ui-field"><label class="ui-label" for="n">Full name</label><input class="ui-input" id="n" autocomplete="name" spellcheck="false" value="Priya Raghunathan"></div>
+  <div class="ui-field"><span class="ui-label" id="rl"><span>Say your name <span class="opt">(optional)</span></span></span><p class="ui-help" id="rh">Up to 10 seconds. Say it as you would to somebody new.</p><div id="rec"></div></div>
+  <div class="ui-field"><label class="ui-label" for="w"><span>Written as it sounds <span class="opt">(optional)</span></span></label><p class="ui-help" id="wh">Capitals for the loud part, such as mar-GOH for Margaux.</p><input class="ui-input" id="w" maxlength="60" spellcheck="false" autocomplete="off" autocapitalize="none" aria-describedby="wh"></div>
+  <div class="out"><h3>How others see it</h3><div id="seen"></div></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg">Save</button><p class="done"></p>
+  <p class="fine">This demo does not use your microphone. Your computer’s own voice stands in for the recording.</p>
+</form>
+<section class="call" data-ui-when="before-a-ceremony" hidden aria-labelledby="ch"><div class="row2"><h1 id="ch">Names to call out</h1><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="slow"><span>Slowly</span></label></div><ol id="names"></ol><div class="row2"><p class="fine" id="count"></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="next">Next name</button></div><p class="fine">Your computer’s own voice stands in for the recordings.</p></section>
+<!-- handfeel:component:end -->
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, esc = ui.escape;
+const WAVE = [8, 14, 40, 72, 90, 64, 38, 20, 52, 84, 70, 44, 18, 10, 12, 46, 78, 96, 74, 50, 28, 60, 88, 66, 34, 56, 80, 62, 36, 22, 44, 58, 32, 16, 10, 8], LEN = 2.6;
+const wave = (past = 0) => `<span class="wave" aria-hidden="true">${WAVE.map((v, i) => `<i style="--v:${v}" class="${i / WAVE.length < past ? 'is-past' : ''}"></i>`).join('')}</span>`, secs = (s) => `0:${String(Math.floor(s)).padStart(2, '0')}`;
+/* One voice at a time. A second press stops it. The bars run along even where the computer has no voice. */
+let playing = null; const voice = (t, slow) => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.rate = slow ? .55 : .85; speechSynthesis.speak(u); } catch { /* no voice here */ } };
+const hush = () => { if (!playing) return; cancelAnimationFrame(playing.raf); try { speechSynthesis.cancel(); } catch { /* no voice here */ } const p = playing; playing = null; p.end(); };
+function play(btn, name, { slow = false, bars } = {}) { const same = playing?.btn === btn; hush(); if (same) return; const len = LEN * (slow ? 1.6 : 1) * 1000, t0 = performance.now(), set = (on) => { btn.classList.toggle('is-playing', on); btn.innerHTML = icon(on ? 'stop' : 'play'); btn.setAttribute('aria-label', `${on ? 'Stop' : 'Hear'} ${name}`); }, paint = (x) => bars && $$('i', bars).forEach((b, i) => b.classList.toggle('is-past', i / WAVE.length < x)); set(true); voice(name, slow); playing = { btn, raf: 0, end() { if (btn.isConnected) { set(false); paint(0); } } }; const step = (t) => { const x = (t - t0) / len; if (x >= 1) return hush(); paint(x); playing.raf = requestAnimationFrame(step); }; playing.raf = requestAnimationFrame(step); }
+hf.on('pause', hush);
+const hear = (name, x = '') => `<button class="ui-btn ui-btn--icon round hear" type="button" data-hear="${esc(name)}" aria-label="Hear ${esc(name)}" ${x}>${icon('play')}</button>`;
+const person = (name, as, has, cls, sub = '', where = '') => `<div class="person ${where}"><span class="ui-avatar ui-avatar--${cls}">${esc(name.split(' ').map((w) => w[0]).slice(0, 2).join(''))}</span><span><b>${esc(name)}</b>${as ? `<small>${esc(as)}</small>` : ''}${sub ? `<small>${sub}</small>` : ''}</span>${has ? hear(name) : ''}</div>`;
+/* The recorder: empty, running, done, or the microphone is off */
+const recorder = (s, t = 0) => s === 'on' ? `<div class="rec is-on"><button class="ui-btn ui-btn--icon round stop" type="button" data-r="stop" aria-label="Stop recording">${icon('stop')}</button>${wave()}<span class="t">${secs(t)} of 0:10</span></div>` : s === 'done' ? `<div class="rec"><button class="ui-btn ui-btn--icon round" type="button" data-r="play" aria-label="Hear your recording">${icon('play')}</button>${wave()}<span class="t">0:03</span></div><div class="acts" style="margin-top:8px"><button class="ui-btn ui-btn--sm" type="button" data-r="again">${icon('mic', 'sm')}Record again</button><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-r="drop">${icon('trash', 'sm')}Delete</button></div>` : `<button class="ui-btn ui-btn--lg" type="button" data-r="start">${icon('mic')}Record</button>${s === 'off' ? `<p class="ui-error" style="margin-top:8px">${icon('alert', 'sm')}<span>The microphone is switched off for this page. Allow it in the address bar, or write the name below.</span></p>` : ''}`;
+const cap = (t, h) => `<section><h2 class="cap">${t}</h2>${h}</section>`, field = (id, v) => `<div class="ui-field"><label class="ui-label" for="${id}"><span>Written as it sounds <span class="opt">(optional)</span></span></label><p class="ui-help">Capitals for the loud part.</p><input class="ui-input" id="${id}" spellcheck="false" value="${v}"></div>`, said = (s) => `<div class="ui-field"><span class="ui-label"><span>Say your name <span class="opt">(optional)</span></span></span><div class="demo">${recorder(s, 2)}</div></div>`;
+$('#grid').innerHTML = cap('A play button beside the name', person('Priya Raghunathan', 'PREE-ya ra-goo-NAH-tun', true, 5)) + cap('Record it yourself', said('none')) + cap('Hear it again before saving', said('done')) + cap('While it records', said('on')) + cap('Written as it sounds', field('g1', 'PREE-ya ra-goo-NAH-tun')) + cap('Only written, no recording', person('Siobhan Ní Dhomhnaill', 'shi-VAWN nee GOH-nil', false, 2)) + cap('In a message, before a call', `<p style="margin:0">Call with <b>Xiomara Quispe</b> ${hear('Xiomara Quispe', 'style="vertical-align:middle"')} at 2:30 pm</p>`) + cap('Nothing recorded yet: ask kindly', `${person('Nguyễn Thị Minh Khai', '', false, 3)}<button class="ui-btn ui-btn--sm" type="button" data-ask style="margin-top:10px">Ask how to say it</button>`);
+$('#grid').addEventListener('click', (e) => { const r = e.target.closest('[data-r]'); if (r) { const box = r.closest('.demo'); if (r.dataset.r === 'play') play(r, 'Priya Raghunathan', { bars: $('.wave', box) }); else { hush(); box.innerHTML = recorder({ start: 'on', again: 'on', stop: 'done', drop: 'none' }[r.dataset.r], 0); $('button', box).focus({ focusVisible: false }); } } });
+document.addEventListener('click', (e) => { const h = e.target.closest('[data-hear]'); if (h) play(h, h.dataset.hear, { slow: h.closest('.call') && $('#slow').checked }); const a = e.target.closest('[data-ask]'); if (a) { a.classList.add('ui-btn--done'); a.setAttribute('aria-disabled', 'true'); a.innerHTML = `${icon('check', 'sm')}Asked`; ui.say('Asked. You hear when it is there.'); } });
+/* Try it */
+const form = $('form.one'), n = $('#n'), w = $('#w'), box = $('#rec'); let has = 'none', left = 0, timer = 0;
+const finish = (t) => { const d = $('.done', form); d.innerHTML = t ? icon('check-circle') + `<span>${t}</span>` : ''; if (t) ui.say(d.textContent); }, seen = () => { $('#seen').innerHTML = person(n.value.trim() || 'Your name', w.value.trim(), has === 'done', 5, has !== 'done' && !w.value.trim() ? 'No sound yet' : 'Purchasing'); };
+const put = (s, focus) => { clearInterval(timer); has = s; box.innerHTML = recorder(s, 0); seen(); if (focus) $('button', box).focus({ focusVisible: false }); };
+const start = () => { hush(); if (ui.state === 'microphone-off') { put('off'); w.focus(); ui.say('The microphone is switched off'); return; } put('on', true); ui.say('Recording'); const t0 = Date.now(); timer = setInterval(() => { const t = (Date.now() - t0) / 1000; $('.t', box).textContent = `${secs(t)} of 0:10`; $$('.wave i', box).forEach((b, i) => b.style.setProperty('--v', 12 + Math.abs(Math.sin(t * 7 + i * .8) * Math.cos(t * 3 + i * .3)) * 84)); if (t >= 10) stop(); }, 90); }, stop = () => { put('done', true); ui.settle(box); ui.say('Recorded. Hear it before you save.'); };
+box.addEventListener('click', (e) => { const r = e.target.closest('[data-r]')?.dataset.r; if (r === 'start' || r === 'again') start(); if (r === 'stop') stop(); if (r === 'play') play(e.target.closest('button'), n.value, { bars: $('.wave', box) }); if (r === 'drop') { hush(); put('none', true); ui.toast('Recording deleted', { action: 'Undo', onAction: () => put('done') }); } finish(''); });
+for (const f of [n, w]) f.addEventListener('input', () => { hush(); seen(); finish(''); });
+form.addEventListener('submit', (e) => { e.preventDefault(); if (has === 'on') stop(); finish(has === 'done' ? 'Saved. A play button stands beside your name now.' : w.value.trim() ? 'Saved, as it is written.' : 'Saved without a sound.'); });
+/* Names to call out: the one now is large, those already said go grey */
+const LIST = [['Priya Raghunathan', 'PREE-ya ra-goo-NAH-tun', 1, 5], ['Siobhan Ní Dhomhnaill', 'shi-VAWN nee GOH-nil', 1, 2], ['Xiomara Quispe', 'see-oh-MAH-ra KEES-peh', 1, 4], ['Nguyễn Thị Minh Khai', '', 0, 3], ['Tomasz Wiśniewski', 'TOH-mash vish-NYEF-skee', 1, 1]]; let cur = 0;
+const names = () => { hush(); $('#names').innerHTML = LIST.map(([a, b, c, d], i) => `<li class="${i < cur ? 'is-said' : i === cur ? 'big' : ''}" ${i === cur ? 'aria-current="true"' : ''}>${c ? person(a, b, true, d) : person(a, '', false, d, 'No recording yet').replace(/<\/div>$/, '<button class="ui-btn ui-btn--sm" type="button" data-ask>Ask</button></div>')}</li>`).join(''); $('#count').textContent = cur < LIST.length ? `${cur + 1} of ${LIST.length}` : 'All five have been called'; $('#next').textContent = cur < LIST.length - 1 ? 'Next name' : cur < LIST.length ? 'Done' : 'Start again'; };
+$('#next').addEventListener('click', () => { cur = cur < LIST.length ? cur + 1 : 0; names(); if (LIST[cur]) ui.say(LIST[cur][0]); }); $('#slow').addEventListener('change', hush);
+document.addEventListener('ui:state', () => { const s = ui.state; hush(); w.value = ['recorded', 'written-only'].includes(s) ? 'PREE-ya ra-goo-NAH-tun' : ''; finish(''); put(s === 'recorded' ? 'done' : s === 'microphone-off' ? 'off' : 'none'); if (s === 'recording') queueMicrotask(start); cur = 1; names(); });
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
  "name": "Rule and condition builders",
  "section": "forms",
  "job": "Let someone say which records a rule applies to, and what then happens.",
- "summary": "Conditions and an action in rows, sentences, groups, tables or a grid, what they catch, and which goes first.",
+ "summary": "Conditions and actions in rows, sentences, groups, tables or a grid, which rule goes first, and which are unused.",
  "usefulness": 62,
  "aka": [
   "condition builder",
@@ -34,7 +34,18 @@
   "rule precedence",
   "first match wins",
   "event priority",
-  "stop processing more rules"
+  "stop processing more rules",
+  "rule check-up",
+  "unused rules",
+  "shadowed rules",
+  "rule conflicts",
+  "conflicting rules",
+  "rule hit counts",
+  "last hit",
+  "policy optimizer",
+  "rule cleanup",
+  "redundant rules",
+  "dead rules"
  ],
  "tags": [
   "conditions",
@@ -89,6 +100,11 @@
    "if": "There are several rules, and one record can fit more than one",
    "use": "which-rule-goes-first",
    "because": "The order decides then. It shows who wins on real records, and which rule never gets a turn."
+  },
+  {
+   "if": "There are many rules, some years old, and nobody dares to delete one",
+   "use": "rules-that-never-fire",
+   "because": "It shows which are unused, hidden or contradict each other, and turns them off before deleting."
   }
  ],
  "compare": {
@@ -172,6 +188,14 @@
     "Counts and clashes per rule",
     "Good, move by menu",
     "Medium to high"
+   ],
+   "rules-that-never-fire": [
+    "Not made, cleaned up",
+    "Whatever each rule holds",
+    "Good: every finding has a reason",
+    "Uses and last use per rule",
+    "Good, pairs stack",
+    "High: needs history and comparing"
    ]
   }
  },
@@ -201,7 +225,8 @@
   "Redrawing a row while somebody types in its select. The browser then starts the search again, and \"Deliv\" picks Earlier orders. Leave the control in use in the page.",
   "Two buttons with the same words, one inside the group and one outside. Say how it joins: And condition, Or condition.",
   "Reading \"but not if they collect it\" as its opposite. Try the exceptions first when a model or a parser writes the rule.",
-  "An empty cell in a grid of rules with nothing in it. Nobody knows if it means no, not set or the default. Show the value it takes and where from."
+  "An empty cell in a grid of rules with nothing in it. Nobody knows if it means no, not set or the default. Show the value it takes and where from.",
+  "Deleting a rule because it was not used for a while. It may be for Christmas or for the rare large case. Turn it off first and count what it would have caught."
  ],
  "usedIn": [
   "automation-builders",
@@ -356,6 +381,22 @@
    "url": "https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/custom-waf-rules-overview",
    "publisher": "Microsoft",
    "howUsed": "Each rule has its own priority number; lower runs first, and a match can stop the rest",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Azure Firewall Policy Analytics",
+   "url": "https://learn.microsoft.com/en-us/azure/firewall/policy-analytics",
+   "publisher": "Microsoft",
+   "howUsed": "Finds unused, duplicate, shadowed and overlapping rules, each with its evidence, and rules that are rarely used.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Security Policy Rule Optimization",
+   "url": "https://docs.paloaltonetworks.com/ngfw/administration/app-id/security-policy-rule-optimization",
+   "publisher": "Palo Alto Networks",
+   "howUsed": "Use per rule as the reason for cleaning up, with a warning about rules that only seem unused.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1015,7 +1056,12 @@
     "accounting",
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "rule-builders/rules-that-never-fire",
+     "as": "alternative"
+    }
+   ],
    "path": "web/forms/rule-builders/which-rule-goes-first.html",
    "preview": "web/forms/rule-builders/previews/which-rule-goes-first.jpg",
    "previewSize": [
@@ -1573,6 +1619,122 @@
     560
    ],
    "previewPhone": "web/forms/rule-builders/previews/grid-with-fallback-phone.jpg"
+  },
+  {
+   "id": "rules-that-never-fire",
+   "name": "Rule check-up: unused and clashing rules",
+   "usefulness": 40,
+   "idea": "A list of rules that never ran, hide behind another or contradict each other. Turn them off first.",
+   "bestFor": "Mail, order, routing, price and firewall rules that several people have added to for years",
+   "avoidWhen": "There are fewer than about six rules. People see them all at a glance.",
+   "tradeoffs": {
+    "gains": [
+     "Finds what nobody would find by reading",
+     "Every finding says why, with figures",
+     "Turning off first takes the fear out of deleting"
+    ],
+    "costs": [
+     "Needs weeks of history before it can say anything",
+     "Cannot know which rule is meant for a rare case"
+    ]
+   },
+   "seenIn": [
+    "Azure Firewall Policy Analytics",
+    "Palo Alto Networks Policy Optimizer"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "How many records of how many days were looked at",
+     "Three figures that are also the filter: To look at, Rules that are on, Turned off",
+     "Findings in this order: Never used, Hidden behind another rule, Contradict each other, Mostly ignored",
+     "Never used: rule, uses, last use, why it cannot fit any more, Turn off",
+     "Hidden and contradicting: the two rules side by side",
+     "Mostly ignored: “Acted on 4 of 343”, It is fine, Turn off",
+     "Last line: how many other rules are in order"
+    ],
+    "flow": [
+     "Read a finding and its reason",
+     "Never used: turn off one, or all of them",
+     "Hidden: move the rule up before the one that stops it, or turn it off",
+     "Contradicting: look at the orders both ran for, then let one win",
+     "After 60 days what is off is deleted. Until then it can be turned on again"
+    ],
+    "behaviour": [
+     "Looked at: 90 days. Below 30 days nothing is judged",
+     "Never used: fits no record. The reason is given when it is known, such as a code that has ended",
+     "Hidden: fits records, but an earlier rule with “stop” took every one of them. The rule that took most is named",
+     "Contradicting: two rules ran for the same record and their actions exclude each other. Which actions do is set once for each pair of actions",
+     "“Let this one win” adds an exception to the other rule: “not when … fits”",
+     "Mostly ignored: people acted on fewer than 5 of 100. “It is fine” keeps it quiet for 6 months",
+     "After every change all rules are looked at again, so one change can solve or make another finding",
+     "Off for 60 days, then deleted. During that time it counts what the rule would have caught",
+     "Every step can be undone, for 10 seconds in the message and later under Turned off"
+    ],
+    "states": [
+     "default: two never used, one hidden, one pair, one mostly ignored",
+     "the-orders: the orders both rules ran for",
+     "all-rules: ten rules with uses and last use",
+     "turned-off: three rules with the day they are deleted",
+     "nothing-to-do: all rules are used",
+     "too-early: only 6 days of history"
+    ],
+    "keyboard": [
+     "Arrow left and right on the three figures: change the list",
+     "Tab: from action to action",
+     "After an action the focus is on the next one"
+    ],
+    "phone": "Everything in one column, the two rules of a pair one above the other with the arrow between them.",
+    "a11y": [
+     "Buttons name their rule: “Turn off: Spring code”",
+     "What an action did is read out from the message",
+     "The three figures are tabs"
+    ],
+    "copy": [
+     "“Hidden behind another rule”, not “Shadowed”",
+     "“Used 0 times, would fit 33 orders”",
+     "“Turn off”, and the day it is deleted"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One finding below the other"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "A note every three months: 5 rules to look at, with a link"
+    }
+   ],
+   "alternatives": [
+    "rule-builders/which-rule-goes-first",
+    "rule-builders/test-on-past",
+    "rule-builders/decision-table"
+   ],
+   "states": [
+    "default",
+    "the-orders",
+    "all-rules",
+    "turned-off",
+    "nothing-to-do",
+    "too-early"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "commerce",
+    "support"
+   ],
+   "linkedFrom": [],
+   "path": "web/forms/rule-builders/rules-that-never-fire.html",
+   "preview": "web/forms/rule-builders/previews/rules-that-never-fire.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/forms/rule-builders/previews/rules-that-never-fire-phone.jpg"
   }
  ],
  "created": "2026-12-28",

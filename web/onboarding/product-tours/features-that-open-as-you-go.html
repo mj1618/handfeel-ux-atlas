@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features that open as you go</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  main { background: var(--surface); min-height: calc(100dvh - 52px); } .ui-main { padding-bottom: 32px; } @media (max-width: 859px) { .ui-navbar { display: none; } main { min-height: 100dvh; } } @media (min-width: 860px) { .ui-topbar { display: none; } } [hidden] { display: none !important; }
+  .steps.ui-aside { display: block; } td.do { width: 132px; text-align: right; white-space: nowrap; } .ui-table--reflow .do .ui-btn { white-space: nowrap; }
+  .steps h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .steps > p { margin: 4px 0 12px; color: var(--text-muted); } .steps ol { margin: 0; padding: 0; list-style: none; }
+  .st { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; padding: 12px 0; border-top: 1px solid var(--line); } .st > .ui-icon { margin-top: 2px; color: var(--text-muted); } .st b { font-weight: var(--fw-medium); } .st small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .st.is-open > .ui-icon { color: var(--good); } .st progress { width: 100%; margin: 8px 0 2px; } .st .ui-btn { justify-self: start; margin: 2px 0 -4px -10px; } .st__t { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+  .all { margin-top: 12px; }
+  /* the note stands beside the new tool, once */
+  .say { width: 300px; max-width: calc(100vw - 24px); margin: 0; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-float); color: var(--text); box-shadow: var(--shadow); } .say h3 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .say p { margin: 4px 0 12px; }
+  .is-target { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--r-md); }
+  .first { padding: 32px 0; } .first .ui-empty { padding: 0; }
+  @media (max-width: 859px) { .steps { padding-top: 8px; } }
+</style>
+</head>
+<body>
+<header class="ui-navbar"><a class="ui-navbar__brand" href="#x"><span class="ui-avatar ui-avatar--square ui-avatar--mark">L</span>Larkin Office Supplies</a><nav class="ui-navbar__links" aria-label="Main"><a class="ui-tab" href="#x" aria-current="page">Invoices</a><a class="ui-tab" href="#x">Customers</a></nav><div class="ui-navbar__end"><button class="ui-btn ui-btn--ghost" type="button" data-help><i data-ui-icon="help"></i>Help</button></div></header>
+<main>
+  <div class="ui-topbar"><b class="ui-truncate" style="flex:1">Larkin Office Supplies</b><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-help aria-label="Help"><i data-ui-icon="help"></i></button></div>
+  <div class="ui-main"><div class="ui-page">
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 tabindex="-1">Invoices</h1></div><div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" type="button" id="new"><i data-ui-icon="plus"></i>New invoice</button></div></header>
+    <div class="ui-with-aside"><div class="ui-stack">
+      <dl class="ui-stats" id="totals" hidden></dl>
+      <div class="ui-tablewrap" id="wrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Customer</th><th>Due</th><th>Status</th><th class="is-num">Amount</th><th id="do-h"><span class="ui-sr">Reminder</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="first" id="first" hidden><div class="ui-empty"><i data-ui-art="money"></i><h2 class="ui-title">Send your first invoice</h2><p>That is all there is here today. More tools come when you need them.</p></div></div></div>
+      <aside class="ui-aside steps" id="steps" aria-labelledby="steps-t"></aside></div></div></div>
+</main>
+<div class="say" id="say" popover="manual" role="dialog" aria-labelledby="say-t"><h3 id="say-t"></h3><p id="say-p"></p><button class="ui-btn ui-btn--sm" type="button" id="ok">Got it</button></div>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="make" aria-labelledby="make-t"><button class="ui-sheet__grip" type="button"></button><form id="form" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="make-t">New invoice</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="who">Customer</label><input class="ui-input" id="who" autocomplete="off" autofocus aria-describedby="who-e"><p class="ui-error" id="who-e" hidden><i data-ui-icon="alert sm"></i><span>Say who the invoice is for</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="amt">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" autocomplete="off" aria-describedby="amt-e"></div><p class="ui-error" id="amt-e" hidden><i data-ui-icon="alert sm"></i><span>Write an amount, such as 250.00</span></p></div>
+    <div class="ui-field" id="rep-f"><label class="ui-label" for="rep">Repeat</label><span class="ui-select"><select id="rep"><option value="">Does not repeat</option><option value="month">Every month</option><option value="quarter">Every 3 months</option></select></span></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send invoice</button></div></form></dialog>
+<script>
+const el = (i) => document.getElementById(i), esc = ui.escape, I = ui.icon;
+const TOOLS = [
+  { k: 'remind', t: 'Reminders', d: 'Ask a late customer with one press', need: 3, count: () => sent, how: (n) => `Opens after 3 invoices, ${n} sent so far`, say: ['New: reminders', 'You have three invoices out, and one is late. Press Remind and the customer gets a friendly email.'], at: () => document.querySelector('[data-remind]') ?? el('new') },
+  { k: 'repeat', t: 'Invoices that repeat', d: 'Send the same one every month', need: 1, count: () => reminded, how: () => 'Opens after your first reminder', say: ['New: invoices that repeat', 'Some customers get the same invoice every month. New invoice now has a field for it.'], at: () => el('new') },
+  { k: 'totals', t: 'Totals', d: 'What is owed, late and paid', need: 1, count: () => repeated, how: () => 'Opens after your first repeating invoice', say: ['New: totals', 'With invoices going out by themselves, these three figures tell you how you stand.'], at: () => el('totals') }];
+const INV = [['Bellbird Primary School', 1003, '11 Jan', 642.15, 0], ['Harbour Cafe Group', 1002, '8 Jan', 186.4, 0], ['City Library Service', 1001, '18 Dec', 1105, 10]];
+let list = [], sent = 0, reminded = 0, repeated = 0, open = new Set(), news = null, target = null;
+function draw() {
+  el('rows').innerHTML = list.map((r) => { const [who, no, due, amt, late, rem, rep] = r; return `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span>${esc(who)}</span><small>INV-${no}${rep ? `, ${rep === 'month' ? 'every month' : 'every 3 months'}` : ''}</small></span></td><td data-m="meta">${due}</td><td data-m="status">${late ? `<span class="ui-badge ui-badge--bad">${late} days late</span>` : '<span class="ui-status ui-status--part">Sent</span>'}</td><td class="is-num" data-m="end">${ui.money(amt)}</td>${open.has('remind') ? `<td class="do" data-m="status-end">${late ? (rem ? '<span class="ui-muted ui-small">Reminded today</span>' : `<button class="ui-btn ui-btn--sm" type="button" data-remind="${no}" aria-label="Remind ${esc(who)}">Remind</button>`) : ''}</td>` : ''}</tr>`; }).join('');
+  el('do-h').hidden = !open.has('remind'); el('wrap').hidden = !list.length; el('first').hidden = !!list.length; el('rep-f').hidden = !open.has('repeat'); el('totals').hidden = !open.has('totals');
+  const sum = (f) => ui.money(list.filter(f).reduce((a, r) => a + r[3], 0)); el('totals').innerHTML = `<div class="ui-stat"><dt>Owed to you</dt><dd>${sum(() => true)}</dd></div><div class="ui-stat"><dt>Late</dt><dd>${sum((r) => r[4])}</dd></div><div class="ui-stat"><dt>Repeats</dt><dd>${sum((r) => r[6])}</dd></div>`;
+  steps();
+}
+function steps() {
+  const all = TOOLS.every((t) => open.has(t.k)), next = TOOLS.find((t) => !open.has(t.k)), had = el('steps').contains(document.activeElement);
+  el('steps').innerHTML = all ? `<h2 id="steps-t">Everything is open</h2><p>This list goes away tomorrow.</p><button class="ui-btn" type="button" data-start>Start small again</button>` : `<h2 id="steps-t">Opens as you go</h2><p>We start with the basics. Nothing here costs extra.</p><ol><li class="st is-open">${I('check')}<div><span class="st__t"><b>Invoices</b></span><small>Write and send them</small></div></li>${TOOLS.map((t) => { const o = open.has(t.k), n = Math.min(t.need, t.count()); return `<li class="st ${o ? 'is-open' : ''}">${I(o ? 'check' : 'lock')}<div><span class="st__t"><b>${t.t}</b>${news === t.k ? '<span class="ui-badge ui-badge--accent">New</span>' : ''}</span><small>${o ? t.d : `${t.d}. ${t.how(n)}`}</small>${t === next && t.need > 1 ? `<progress class="ui-progress" max="${t.need}" value="${n}" aria-label="${n} of ${t.need} invoices sent"></progress>` : ''}${o ? '' : `<button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-open="${t.k}" aria-label="Open ${t.t.toLowerCase()} now" style="margin-left:0">Open now</button>`}</div></li>`; }).join('')}</ol><button class="ui-btn all" type="button" data-all>Open everything now</button>`;
+  if (had) (el('steps').querySelector('button'))?.focus({ preventScroll: true });
+}
+/* One new thing at a time: the tool appears, a ring and a note stand beside it until Got it or until it is used */
+function note(k) { hush(); const t = TOOLS.find((x) => x.k === k); news = k; steps(); el('say-t').textContent = t.say[0]; el('say-p').textContent = t.say[1]; target = t.at(); target.classList.add('is-target'); target.scrollIntoView({ block: 'nearest' }); ui.show(el('say'), target, { align: 'end', manual: true }); ui.say(`${t.say[0]}. ${t.say[1]}`); }
+function hush() { target?.classList.remove('is-target'); target = null; if (el('say').matches(':popover-open')) ui.hide(el('say')); if (news) { news = null; } }
+function unlock() { const t = TOOLS.find((x) => !open.has(x.k) && x.count() >= x.need); if (!t) return false; open.add(t.k); draw(); setTimeout(() => note(t.k), 350); return true; }
+el('ok').onclick = () => { const t = target; hush(); steps(); (t?.matches('button') ? t : document.querySelector('h1')).focus({ preventScroll: true }); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el('say').matches(':popover-open') && !el('make').open) el('ok').click(); });
+el('rows').addEventListener('click', (e) => { const b = e.target.closest('[data-remind]'); if (!b) return; const r = list.find((x) => x[1] === +b.dataset.remind); hush(); r[5] = true; reminded++; draw(); document.querySelector('h1').focus({ preventScroll: true }); ui.toast(`Reminder sent to ${r[0]}`); unlock(); });
+el('steps').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; hush();
+  if (b.dataset.open) { open.add(b.dataset.open); draw(); note(b.dataset.open); el('ok').focus({ preventScroll: true }); }
+  if ('all' in b.dataset) { const was = new Set(open); TOOLS.forEach((t) => open.add(t.k)); draw(); ui.toast('Everything is open', { action: 'Undo', onAction() { open = was; draw(); } }); }
+  if ('start' in b.dataset) begin('first-day'); });
+el('new').onclick = () => { const k = news; hush(); steps(); el('form').reset(); bad('who', false); bad('amt', false); ui.open('make', el('new')); if (k === 'repeat') el('rep').value = 'month'; };
+const bad = (i, on) => { el(`${i}-e`).hidden = !on; on ? el(i).setAttribute('aria-invalid', 'true') : el(i).removeAttribute('aria-invalid'); }, num = () => +el('amt').value.replace(/[$,\s]/g, '');
+el('form').addEventListener('input', (e) => { if (e.target.id !== 'rep') bad(e.target.id, false); });
+el('form').onsubmit = (e) => { e.preventDefault(); const w = el('who').value.trim(), n = num(); bad('who', !w); bad('amt', !(n > 0)); if (!w || !(n > 0)) return el(w ? 'amt' : 'who').focus();
+  const no = Math.max(1000, ...list.map((r) => r[1])) + 1, rep = open.has('repeat') ? el('rep').value : ''; list.unshift([w, no, '11 Jan', n, 0, 0, rep]); sent++; if (rep) repeated++; ui.close('make'); if (sent >= 3 && !list.some((r) => r[4])) { const o = list.at(-1); o[2] = '18 Dec'; o[4] = 10; } draw(); ui.toast(`INV-${no} sent to ${w}`); unlock(); };
+document.querySelectorAll('[data-help]').forEach((b) => { b.onclick = () => ui.toast('Help finds every tool, also those that are not open yet'); });
+document.documentElement.dataset.uiToasts = 'left';
+function begin(s) {
+  hush(); ui.toast.clear(); el('make').open && ui.close('make'); list = structuredClone(INV); sent = 3; reminded = repeated = 0; open = new Set(['remind']);
+  if (s === 'first-day') { list = []; sent = 0; open.clear(); } if (s === 'two-sent') { list = list.slice(1); sent = 2; open.clear(); }
+  if (s === 'second-tool') { list[2][5] = true; reminded = 1; open.add('repeat'); } if (s === 'all-open') { TOOLS.forEach((t) => open.add(t.k)); list[1][6] = 'month'; }
+  draw(); if (s === 'default') setTimeout(() => note('remind'), 60); if (s === 'second-tool') setTimeout(() => note('repeat'), 60);
+}
+document.addEventListener('ui:state', () => queueMicrotask(() => begin(ui.state)));
+</script>
+</body>
+</html>

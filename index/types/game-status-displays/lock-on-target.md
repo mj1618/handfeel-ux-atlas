@@ -3,7 +3,7 @@
 
 One press holds a target: brackets around it, its name and life on top, and every hit goes there.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Fights with moving opponents on a controller or a phone, and players who cannot aim finely

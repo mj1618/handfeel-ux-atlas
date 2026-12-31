@@ -3,7 +3,7 @@
 
 Two arrows at the top left: one step back to where you were, one step forward again.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Desktop apps and full-screen web apps where the browser's own arrows are missing or do not know the app's pages.
@@ -79,3 +79,4 @@ Only Back stays, with the name of the page before. Forward is dropped; the syste
 - [Back button with a list](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/back-button-with-list.md): Hold the back arrow, or press the small one beside it, and pick from the last ten pages.
 - [Back link](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/back-link.md) in Breadcrumbs and page contents: One link that returns to the list you came from, with its filter and scroll place.
 - [Breadcrumbs](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/breadcrumbs.md) in Breadcrumbs and page contents: One line of links from the top level down to this page.
+- Alternative to [Back to the view before](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/back-to-the-last-view.md) in Pan and zoom: Every place you stop at is remembered. Go back and forward through them, or keep one by name.

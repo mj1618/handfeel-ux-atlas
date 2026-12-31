@@ -3,7 +3,7 @@
 
 Pick a ready name tag, opening or end card and fill in the words. Place and movement are set.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that make many films: training, interviews, customer stories
@@ -82,3 +82,4 @@ The film stays at the top. Then titles, fields, and looks in two columns.
 - [Title editor on the video](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions/title-editor.md): Type on the film, drag the words to their place, and pull a bar to set how long they stay.
 - [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md): Let someone find the right logo, colour and font, and use them correctly.
 - [Presentation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/presentation-editors.md): Make slides, put them in order, and let others go through them.
+- Alternative to [Words that stick to a moving thing (motion tracking)](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions/words-that-stick-to-a-thing.md): Press a face or a lamp, and the label travels with it. If it gets lost, you put the mark back.

@@ -3,7 +3,7 @@
 
 One person’s pay as a line of steps, and below it each job, raise and move with date and reason.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The employee record in any HR app, and the minutes before a talk about pay.
@@ -81,4 +81,5 @@ The three facts stand below each other, the line keeps every second year, amount
 - [Salary bands by level](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/salary-bands-by-level.md): A bar for each job level from lowest to highest pay, with a dot for every person.
 - [Promotion or change of role](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/new-role-and-pay.md) in Performance reviews: The new role, manager and pay stand beside the old ones, start on a day, and go out for approval.
 - [Pay review grid with live budget](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/pay-review-grid.md): A row for each person: type the raise in percent or dollars and see what is left of the budget.
+- Alternative to [Everything you got this year](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/everything-you-got-this-year.md): One total for the year, split into pay, bonus, shares, pension and benefits, and each opens.
 - Alternative to [Pay change letters](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/pay-change-letter.md): One letter for each person, made from the approved raises. Add a line, send all, see who has read it.

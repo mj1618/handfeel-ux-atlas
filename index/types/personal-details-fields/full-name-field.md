@@ -3,7 +3,7 @@
 
 One field takes a name of any shape. A second asks what to call you.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-up, profiles, contacts, bookings and orders: nearly every form that asks for a name.
@@ -83,3 +83,4 @@ The same at full width. The keyboard starts each word with a capital and does no
 - [Text field](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields/hint-then-error.md) in Text fields: A label, a box and a hint. If the answer is wrong, the error replaces the hint.
 - [Username field](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/username-field.md): It suggests a username from your name, checks it and offers free ones.
 - Alternative to [Title and pronouns field](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/title-and-pronouns.md): A short list for title and pronouns, with room for own words and for none.
+- Alternative to [How to say my name](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/how-to-say-my-name.md): Record your name or write it as it sounds. Others press play beside your name.

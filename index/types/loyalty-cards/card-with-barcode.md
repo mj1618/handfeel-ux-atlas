@@ -71,6 +71,7 @@ The till view fills the screen. Cards stand below each other with 16 px at the s
 - phone: The same card among others in a wallet. See [Wallet Card Stack](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/component.json): Tap a card to pull it from an overlapping stack, or hold and drag to put your default card in front. [Demo](https://mj1618.github.io/handfeel-ux-atlas/components/phone/wallet-card-stack/)
 - watch: Only the code, as large as the screen, and the number below.
 - kiosk: The other side: "Hold your card to the reader", or type the mobile number.
+- Equivalent to [Pay in cash with a code](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/pay-in-cash-with-a-code.md) in Payment fields: You get a barcode with a deadline, pay at a shop near you, and this page changes by itself.
 
 ## Also consider
 
@@ -80,4 +81,3 @@ The till view fills the screen. Cards stand below each other with 16 px at the s
 - [Ticket or pass QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/ticket-qr-code.md) in QR codes, barcodes, date tiles, icon tiles and level marks: A code to show at the door: press it and it fills the screen in white.
 - Alternative to [Ticket with QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/mobile-tickets/ticket-with-code.md) in Tickets on the phone: The code fills the ticket, with gate, row and seat below. Press it to fill the screen.
 - Alternative to [Card holder with stacked cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/loyalty-cards/stacked-card-holder.md): All your cards in one stack with their names showing; press one to get its code.
-- Alternative to [Badge grid with locked ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/badges-and-streaks/badge-grid.md) in Badges, ranks and streaks: Earned badges in colour, missing ones as outlines with how far you are.

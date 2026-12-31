@@ -3,7 +3,7 @@
 
 Friends stand side by side as figures. The leader picks the game and finds a match.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Games played with the same few friends, where looks matter
@@ -80,3 +80,4 @@ Two by two. Game and Find a match stand below each other at the bottom.
 - [Character select grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens/character-select-grid.md) in Game setup and controls: Small pictures of everybody, one large figure of the chosen one, and a button with its name.
 - Alternative to [Friends list with Join](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends/friends-list.md) in Playing a game with friends: Friends in a game stand on top with what they play and how many places are free. Press Join.
 - Alternative to [Party panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends/party-panel.md) in Playing a game with friends: Your group stays in a corner over every game. When the leader goes on, everybody comes along.
+- Alternative to [Cross-play setting (who you are matched with)](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/who-you-are-matched-with.md): Three cards: everybody, same controls, or only your device. Each shows its waiting time.

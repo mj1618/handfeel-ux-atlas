@@ -3,7 +3,7 @@
 
 Press Close the day; it asks about empty meals and says where days like this lead.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Diaries that work with averages or advice: food, pain, sleep, drinking. Added to a food diary, not used alone.

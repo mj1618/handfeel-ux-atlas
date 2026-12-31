@@ -3,7 +3,7 @@
 
 Save works with gaps. Fields tagged Needed to send only hold back Send.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md
 Rebuild it with the product's own components. 
 
 - Best for: Invoices, quotes, orders, listings and cases that are started before every answer is known.

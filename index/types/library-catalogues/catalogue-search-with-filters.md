@@ -3,7 +3,7 @@
 
 Search by title, author or subject; each row says if the book is on the shelf.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The main page of any library, from a school room to a city with branches.
@@ -77,3 +77,4 @@ Filters move into a sheet behind one button that shows how many are on. Its foot
 - [Book page with wait time and pick-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues/book-page-with-wait-time.md): Every format with how long it takes, then where to collect it and from when.
 - [Results with filter sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/search-results-pages/results-with-filter-sidebar.md) in Search results pages: Filters with counts stay open beside the list; tick several to narrow it.
 - [Library website with catalogue and loans](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/library-search-and-loans.md) in Council and government websites: Search the catalogue, see which branch has it now and reserve it. Your loans stand beside it.
+- Alternative to [Search old records for a person](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues/person-in-old-records.md): Exact or alike for each name, years give or take, and each record says why it fits.

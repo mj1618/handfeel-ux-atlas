@@ -3,7 +3,7 @@
 
 The new role, manager and pay stand beside the old ones, start on a day, and go out for approval.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Promotions, moves to another team, new managers, other hours and raises in companies from about 20 people.

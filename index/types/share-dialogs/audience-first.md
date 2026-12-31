@@ -3,7 +3,7 @@
 
 One sentence says who can open it. Choose a wider or narrower audience below.
 
-One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 22 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Products where a page is private, open to the company or open to anyone, and people must not get it wrong.

@@ -3,7 +3,7 @@
 
 The instruction is the title, then four numbered steps, the numbers to call and dated updates.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The one page a town links to from everywhere during a flood, fire, storm or outage. Start here.
@@ -85,5 +85,5 @@ One column: title, call buttons at full width, steps, other areas, updates, then
 - [Today in town](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/today-in-town.md) in Council and government websites: What is open, moved or closed today, what is on, and any other day of the week.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
 - Alternative to [Recovery help by topic](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/recovery-help-by-topic.md): After the emergency: eight needs, and for each the help there is, for whom and until when.
+- Alternative to [Missing person page](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/missing-person.md): One face, what they wear, where they were last seen on a map, and one button to call.
 - Alternative to [Crisis help page](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help/crisis-help-page.md) in Crisis help and safety plans: One page with the emergency number on top, then call, text or chat with a person now.
-- Alternative to [Disaster map with warning areas](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps/disaster-map.md) in Hazard, air quality and crime maps: Says for your address: leave, get ready or keep watching. The map shows the edge and the levels.

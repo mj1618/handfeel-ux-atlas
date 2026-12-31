@@ -3,7 +3,7 @@
   "name": "Household and work questions",
   "section": "forms",
   "job": "Say who you live with, what work you do and where you pay tax, without leaving anything out, and later what changed.",
-  "summary": "Household, family status, relationships, job, occupation, work history, tax countries and reporting a change.",
+  "summary": "Household, family, relationships, job, work history, tax countries, reporting a change, income and outgoings.",
   "usefulness": 32,
   "aka": [
     "household members",
@@ -40,7 +40,17 @@
     "tell us about a change",
     "update my circumstances",
     "report income change",
-    "change of address for benefits"
+    "change of address for benefits",
+    "income and outgoings",
+    "income and expenditure form",
+    "means test",
+    "budget statement",
+    "budget for creditors",
+    "standard financial statement",
+    "debt advice budget",
+    "pro rata offers",
+    "household budget form",
+    "affordability check"
   ],
   "tags": [
     "application",
@@ -96,6 +106,11 @@
       "if": "People already told you everything and something is different now",
       "because": "They tick the one line that changed, and see at once what it does to their payment.",
       "use": "report-what-changed"
+    },
+    {
+      "if": "You need to know what a household can afford, such as for debts, aid or a loan",
+      "use": "money-in-and-money-out",
+      "because": "Each amount goes in as people know it, and what is left comes out at the end."
     }
   ],
   "compare": {
@@ -171,6 +186,14 @@
         "Yes: day and new value",
         "Changes with no exact day",
         "Good, one column"
+      ],
+      "money-in-and-money-out": [
+        "All money in and out",
+        "2 per line, about 20 lines",
+        "Asks about unusual amounts",
+        "Yes: money left, offers",
+        "Costs that come once a year",
+        "Good, but long"
       ]
     }
   },
@@ -197,7 +220,8 @@
     "An error about gaps without the dates. Say which months, next to the button that fills them.",
     "Calling a gap a problem. Caring, studying and looking for work are ordinary answers.",
     "One field for one country. People who are taxed in two leave the second out.",
-    "Sending somebody through the whole application again because one answer changed"
+    "Sending somebody through the whole application again because one answer changed",
+    "Asking for everything by the month. Wages come by the week and insurance by the year, so people guess. Let them choose and do the sum for them."
   ],
   "usedIn": [
     "multi-step-forms",
@@ -214,7 +238,9 @@
     "comboboxes",
     "line-items",
     "saving-changes",
-    "status-trackers"
+    "status-trackers",
+    "budgets-forecasts",
+    "insurance-and-loans"
   ],
   "sources": [
     {
@@ -341,6 +367,22 @@
       "url": "https://www.servicesaustralia.gov.au/report-change-circumstances-for-child-care-subsidy",
       "publisher": "Services Australia",
       "howUsed": "Changes told online, each with its own questions.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to make a budget",
+      "url": "https://www.stepchange.org/debt-info/how-to-make-a-budget.aspx",
+      "publisher": "StepChange",
+      "howUsed": "All money in, then all money out, by the month, with things paid less often shared over the months. What is left is the surplus.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Pro rata offers",
+      "url": "https://www.businessdebtline.org/sample-letters/pro-rata-offers",
+      "publisher": "Business Debtline",
+      "howUsed": "A letter with a share for every creditor from what the budget sheet leaves each month, with the sheet enclosed.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1199,6 +1241,117 @@
       "width": "full",
       "apps": [
         "any"
+      ]
+    },
+    {
+      "id": "money-in-and-money-out",
+      "name": "Income and outgoings form",
+      "usefulness": 25,
+      "idea": "All money in and out, weekly or monthly as you know it. It ends in what is left for each creditor.",
+      "bestFor": "Debt advice, aid, rent and loan checks, where the money left at the end decides",
+      "avoidWhen": "You only need one figure, such as yearly income. Ask for that.",
+      "tradeoffs": {
+        "gains": [
+          "People type amounts as they know them",
+          "Slips such as a month’s rent by the week are asked about at once",
+          "Ends in something to use: an offer for each creditor"
+        ],
+        "costs": [
+          "About 20 lines, ten minutes with papers at hand",
+          "What counts as usual has to be kept up to date"
+        ]
+      },
+      "seenIn": [
+        "StepChange",
+        "Business Debtline"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Steps: Money in, Money out, Debts, What is left",
+          "One line for each kind: name with a hint, amount, how often (a week, every 2 weeks, every 4 weeks, a month, a year), and the amount by the month",
+          "Money out in two groups: Home and Living, each ending in “Anything else” or a yearly line",
+          "At the side: money in, money out and what is left so far",
+          "Last page: what is left, how much of it to offer, and a table of creditors with owed, share and offer"
+        ],
+        "flow": [
+          "Type 320 and choose “a week”: “$1,386.67 a month” appears beside it",
+          "Type 1,280 by mistake: on leaving the field it says this is more than usual and asks if it is right",
+          "Press “Yes, it is right” or “Change it”",
+          "Type what is still owed to each creditor",
+          "See what is left, offer all or a part of it, and make the letters"
+        ],
+        "behaviour": [
+          "By the month: a week times 52, 2 weeks times 26, 4 weeks times 13, a year times 1, each divided by 12",
+          "Usual spans depend on the size of the household and come from a list you keep. Outside it: a question, never an error. An answer of “Yes” is kept until the amount changes",
+          "Nothing is left blank: people type 0 for what they do not have. Continue goes to the first empty line, then to the first open question",
+          "Share of a creditor: what is owed to it divided by all debts, times the offer. Cents that rounding leaves over go to the largest debt, so the sum is exact",
+          "The offer starts with all that is left. Less can be typed, and the page says how much stays for surprises. More is refused",
+          "Nothing left: no offers. It says how much is missing, shows the three largest costs and offers to ask creditors to wait",
+          "Going back keeps every answer. Finished steps are links"
+        ],
+        "states": [
+          "default: Money out, three lines still empty",
+          "money-in: wages, benefits",
+          "unusual: food is far above the usual, with a question",
+          "errors: a word in an amount, an empty line",
+          "debts: three creditors",
+          "offers: $507.17 left, shared among three",
+          "nothing-left: $749.50 missing"
+        ],
+        "keyboard": [
+          "Tab: amount, how often, next amount",
+          "Enter: Continue",
+          "First letter in “how often”: w, m or a"
+        ],
+        "phone": "Name above, amount and how often side by side, the month below. The sum so far comes after the buttons.",
+        "a11y": [
+          "Each amount is named by its line, each choice “Food and household: how often”",
+          "The question about an unusual amount is read out and tied to its field",
+          "The page title takes the focus after each step"
+        ],
+        "copy": [
+          "“Is it right?”, never “Invalid amount”",
+          "“What reaches your account, after tax”",
+          "“Do not offer creditors money you do not have”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "One line below the other, amount and how often side by side"
+        },
+        {
+          "formFactor": "paper",
+          "ref": "",
+          "how": "A sheet with a column for the amount and one for how often"
+        },
+        {
+          "formFactor": "voice",
+          "ref": "",
+          "how": "An adviser asks line by line on the phone and types"
+        }
+      ],
+      "alternatives": [
+        "budgets-forecasts",
+        "multi-step-forms",
+        "household-and-work-questions/report-what-changed"
+      ],
+      "states": [
+        "default",
+        "money-in",
+        "unusual",
+        "errors",
+        "debts",
+        "offers",
+        "nothing-left"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "banking",
+        "accounting"
       ]
     }
   ],

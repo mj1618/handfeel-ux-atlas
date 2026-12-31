@@ -3,7 +3,7 @@
 
 Press one name and one price on a page; all alike are found and shown as rows.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Supplier prices, listings and directories that exist only as a web page

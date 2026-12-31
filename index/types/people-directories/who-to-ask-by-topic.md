@@ -3,7 +3,7 @@
 
 A list of everyday questions; each shows the one person to ask today and how.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
 Rebuild it with the product's own components. 
 
 - Best for: Newcomers, several offices, and teams that keep getting messages meant for somebody else
@@ -85,7 +85,8 @@ The question stands above the photo and name, and an open row fills the width wi
 - [Ask the wiki, with sources](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages/ask-the-wiki-page.md) in Team wiki pages: Ask a question. The answer is on the left, the page it comes from is marked on the right.
 - [FAQ pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/faq-pages.md): Help visitors find the answer to a common question without contacting support.
 - Alternative to [Team status board](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/team-status-board.md) in Status and availability: The whole team sorted by who can answer now, later today or not today.
-- Alternative to [Mentor and coach list](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training/mentor-list.md) in Staff courses and mentors: People to learn from, with rate, rating and next free day. Pick a time and ask.
+- Alternative to [Mentor and coach list](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training/mentor-list.md) in Staff training: People to learn from, with rate, rating and next free day. Pick a time and ask.
+- Alternative to [Internal job market](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/jobs-inside-your-company.md) in Job board and careers pages: Jobs and part-time projects inside the firm, each with the skill you lack and who is told.
 
 ## Tested by agents, not by people
 

@@ -3,7 +3,7 @@
  "name": "Message composers",
  "section": "messaging",
  "job": "Let someone write a message to the right person and send it without regret.",
- "summary": "Twelve ways: chat, files, new talk, To and Cc, email, notes, saved replies, AI, later, checks, held, disappearing.",
+ "summary": "Thirteen ways: chat, files, big files, new talk, To and Cc, email, notes, saved replies, AI, later, checks, held, gone.",
  "usefulness": 72,
  "aka": [
   "chat input",
@@ -44,7 +44,14 @@
   "view once message",
   "message timer",
   "auto-delete messages",
-  "screenshot notice"
+  "screenshot notice",
+  "large attachment",
+  "attachment too large",
+  "send via cloud",
+  "mail drop",
+  "file as a link",
+  "expiring link",
+  "send large files"
  ],
  "tags": [
   "messaging",
@@ -116,6 +123,11 @@
    "if": "People send door codes, addresses or photos that should not stay in the chat",
    "use": "message-that-disappears",
    "because": "The sender picks how long it lives, and both see the time left. Not where the law or your records need the text."
+  },
+  {
+   "if": "People send films, drawings or folders that are too big for an email",
+   "use": "large-file-as-a-link",
+   "because": "Nothing bounces, writing goes on while it uploads, and the writer decides who may open it and until when."
   }
  ],
  "compare": {
@@ -223,6 +235,14 @@
     "Gone after reading, for both",
     "Works well, timer as sheet",
     "High: deleting on every device"
+   ],
+   "large-file-as-a-link": [
+    "Files too big for email",
+    "You type, during the upload",
+    "Bounced email, open links",
+    "Waits for the upload, then goes",
+    "Works well, choices stacked",
+    "High: storage, rights, end dates"
    ]
   }
  },
@@ -261,7 +281,8 @@
   "Holding an email without telling the sender. They believe it has arrived. Write at once, and say in the first line that it was not sent.",
   "Letting a held email go out by itself when nobody answers. When the time is up it goes back to the drafts.",
   "Promising that a disappearing message is secret. Say under the box that a photo of the screen is still possible.",
-  "A message that ends before the other person has read it. Start the time when it is read."
+  "A message that ends before the other person has read it. Start the time when it is read.",
+  "A link that the other person may not open. Give the people in To the right by default, and say so before sending."
  ],
  "usedIn": [
   "support-inboxes",
@@ -283,7 +304,8 @@
   "ai-assistant-pages",
   "multi-selects",
   "message-threads",
-  "file-viewers"
+  "file-viewers",
+  "share-dialogs"
  ],
  "sources": [
   {
@@ -515,6 +537,30 @@
    "url": "https://learn.microsoft.com/en-us/purview/retention-policies-teams",
    "publisher": "Microsoft",
    "howUsed": "Companies that must keep messages keep them even when they are gone from the chat. Basis for the state where it is not allowed",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Send attachments with your Gmail message",
+   "url": "https://support.google.com/mail/answer/6584?hl=en",
+   "publisher": "Google",
+   "howUsed": "Above 25 MB the attachment is taken out by itself and put into the email as a cloud link. Basis for large-file-as-a-link.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Send Google Drive attachments in Gmail",
+   "url": "https://support.google.com/mail/answer/2480713?hl=en",
+   "publisher": "Google",
+   "howUsed": "Before sending it checks whether the recipients may open the file, and offers anyone with the link or only the recipients.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Mail Drop limits",
+   "url": "https://support.apple.com/en-au/108329",
+   "publisher": "Apple",
+   "howUsed": "The link to a big attachment ends after 30 days. Basis for the end date in large-file-as-a-link.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -807,11 +853,11 @@
      "as": "alternative"
     },
     {
-     "ref": "message-kinds/video-message",
+     "ref": "message-composers/large-file-as-a-link",
      "as": "alternative"
     },
     {
-     "ref": "message-composers/message-that-disappears",
+     "ref": "message-kinds/video-message",
      "as": "alternative"
     }
    ],
@@ -954,15 +1000,15 @@
    ],
    "linkedFrom": [
     {
+     "ref": "conversation-tools/turn-a-chat-into-a-channel",
+     "as": "alternative"
+    },
+    {
      "ref": "people-and-gif-pickers/pick-one-contact",
      "as": "alternative"
     },
     {
      "ref": "people-and-gif-pickers/pick-several-contacts",
-     "as": "alternative"
-    },
-    {
-     "ref": "subscriber-lists/save-recipients-as-group",
      "as": "alternative"
     }
    ],
@@ -1577,6 +1623,122 @@
    "previewPhone": "web/messaging/message-composers/previews/ready-texts-phone.jpg"
   },
   {
+   "id": "large-file-as-a-link",
+   "name": "Large attachment as a link",
+   "usefulness": 54,
+   "idea": "A file too big for email uploads while you write, and goes as a link. You say who and until when.",
+   "bestFor": "Email with films, drawings, print files or many photos, to people outside the company.",
+   "avoidWhen": "The other person must keep the file for good, or has no internet where they need it.",
+   "tradeoffs": {
+    "gains": [
+     "No bounced email, no second tool",
+     "You can go on writing, and press Send before the upload ends",
+     "The link can be stopped after sending, an attachment cannot"
+    ],
+    "costs": [
+     "The file is gone when the link ends",
+     "Some companies block links to cloud files"
+    ]
+   },
+   "seenIn": [
+    "Gmail",
+    "Apple Mail"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "An ordinary email: To, subject, text",
+     "Files below the text. One that fits is a plain row with name and size",
+     "One that does not fit has a link sign, “goes as a link”, and why: “Bigger than 25 MB, the most an email can carry”",
+     "In the same card: the upload with a bar and megabytes, Who may open it, Until",
+     "Foot: Send, Attach, and a line that says what happens"
+    ],
+    "flow": [
+     "Attach or drop a big file. It turns into a link by itself and says so",
+     "Go on writing while it uploads",
+     "Leave “Only Dana Whitlock, for 30 days”, or change it",
+     "Press Send. If the upload is not done, it says that it goes by itself, and the button becomes “Don’t send yet”",
+     "After sending you see whether it was opened, and can stop the link"
+    ],
+    "behaviour": [
+     "The limit counts all files together. When they are over 25 MB, the biggest ones turn into links until the rest fits",
+     "No question in a dialog: who and until when stand open in the card, with the careful answer chosen",
+     "Who: only the people the email goes to (they confirm their address), or anybody who has the link. The second shows what that means when the email is forwarded",
+     "Until: 7, 30 or 90 days, or no last day. The date is written out",
+     "An upload that stops keeps what was sent. “Go on with the upload” continues from there",
+     "Send with an upload running waits and sends by itself, also when the window is closed",
+     "Taking the file out stops the upload, with Undo",
+     "Stopping the link later works at once, for everybody, and can be taken back"
+    ],
+    "states": [
+     "Uploading at 62% (default)",
+     "Uploaded",
+     "Anybody with the link: what that means",
+     "Sent before the upload was done: it waits",
+     "The upload stopped",
+     "Only small files: a plain email",
+     "Sent, as the writer sees it",
+     "The link has ended, as the other person sees it"
+    ],
+    "keyboard": [
+     "Tab from the text to each file: who, until, take out, then Send",
+     "Attach opens a menu with arrow keys",
+     "Focus stays in the choice after it changes"
+    ],
+    "phone": "The email fills the screen. Who and until stand below each other, Send stays at the foot. The upload goes on when the app is put away.",
+    "a11y": [
+     "That a file goes as a link, and that the upload is done, is announced",
+     "The bar has a name with the file",
+     "“Only” and “Anybody” are words in a list, not an icon of a lock"
+    ],
+    "copy": [
+     "“Bigger than 25 MB, the most an email can carry.”",
+     "“Only Dana Whitlock”, with the real name",
+     "To the other person: “The link has ended. Sam has to send the file again, or let the link work again.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same card; choosing a film in the share sheet asks once, small film or full size as a link"
+    },
+    {
+     "formFactor": "desktop app",
+     "ref": "",
+     "how": "Files dragged onto the app icon start an email with the link ready"
+    }
+   ],
+   "alternatives": [
+    "message-composers/with-attachments",
+    "share-dialogs/people-and-roles",
+    "message-composers/held-for-a-while"
+   ],
+   "states": [
+    "default",
+    "uploaded",
+    "open-to-anybody",
+    "goes-when-ready",
+    "upload-stopped",
+    "nothing-big",
+    "sent",
+    "link-ended"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/messaging/message-composers/large-file-as-a-link.html",
+   "preview": "web/messaging/message-composers/previews/large-file-as-a-link.jpg",
+   "previewSize": [
+    768,
+    768
+   ],
+   "previewPhone": "web/messaging/message-composers/previews/large-file-as-a-link-phone.jpg"
+  },
+  {
    "id": "draft-to-check",
    "name": "AI-drafted reply",
    "usefulness": 52,
@@ -2131,7 +2293,12 @@
     "support",
     "crm"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "message-composers/large-file-as-a-link",
+     "as": "alternative"
+    }
+   ],
    "path": "web/messaging/message-composers/held-for-a-while.html",
    "preview": "web/messaging/message-composers/previews/held-for-a-while.jpg",
    "previewSize": [

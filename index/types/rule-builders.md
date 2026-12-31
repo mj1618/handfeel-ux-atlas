@@ -3,8 +3,8 @@
 
 Let someone say which records a rule applies to, and what then happens.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: rule-builders/which-rule-goes-first, rule-builders/grid-with-fallback.
-9 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: condition builder, rule builder, segment builder, query builder, filter builder, if then rules, audience builder, workflow rules, automation rules, AND OR logic, decision table, bank rules, business rules, natural language rule builder, AI rule builder, if this then that, rules matrix, rule grid, fallback rules, default and exceptions, rules by customer and item type, circulation rules, loan policy matrix, price matrix, rule priority, rule precedence, first match wins, event priority, stop processing more rules.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: rule-builders/which-rule-goes-first, rule-builders/grid-with-fallback, rule-builders/rules-that-never-fire.
+10 options, most useful first. Usefulness 62 of 100, which is how likely a normal product needs this. Also called: condition builder, rule builder, segment builder, query builder, filter builder, if then rules, audience builder, workflow rules, automation rules, AND OR logic, decision table, bank rules, business rules, natural language rule builder, AI rule builder, if this then that, rules matrix, rule grid, fallback rules, default and exceptions, rules by customer and item type, circulation rules, loan policy matrix, price matrix, rule priority, rule precedence, first match wins, event priority, stop processing more rules, rule check-up, unused rules, shadowed rules, rule conflicts, conflicting rules, rule hit counts, last hit, policy optimizer, rule cleanup, redundant rules, dead rules.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If there are many fields and people do not know their names: **AI rule builder** (`describe-in-words`). Writing it is quickest, as long as the reading is shown phrase by phrase. Keep condition rows below it to correct it.
 - If two kinds decide together, such as customer and item, and most pairs follow a default: **Grid of two kinds with a fallback** (`grid-with-fallback`). Every pair shows its answer and where it comes from, and only the exceptions are filled in.
 - If there are several rules, and one record can fit more than one: **Which rule goes first** (`which-rule-goes-first`). The order decides then. It shows who wins on real records, and which rule never gets a turn.
+- If there are many rules, some years old, and nobody dares to delete one: **Rule check-up: unused and clashing rules** (`rules-that-never-fire`). It shows which are unused, hidden or contradict each other, and turns them off before deleting.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | AI rule builder | Write a sentence, check the reading | And only, one rule at once | Very good to start | Phrase by phrase, with count | Good, also dictated | High: AI and checks |
 | Decision table | Fill in cells | Many rules, first fit decides | Medium | Try a record, count per rule | Fair, rules become cards | High |
 | Grid of two kinds with a fallback | Fill in a cell | One answer per pair, with defaults | Good: look up row and column | Every result is in its cell | Good: one customer at a time | Medium |
+| Rule check-up: unused and clashing rules | Not made, cleaned up | Whatever each rule holds | Good: every finding has a reason | Uses and last use per rule | Good, pairs stack | High: needs history and comparing |
 
 ## Options
 
@@ -80,6 +82,11 @@ Every rule is a table row; the first row that fits decides what happens. Best fo
 Customers down, items across, a rule where they meet. An empty cell shows the default it follows. Best for: Return periods, loan rules, prices, fees, delivery times and access by two kinds: customer and item, role and place, plan and country. Avoid when: Three or more things decide, amounts and ranges matter, or the order of rules does. Take a decision table.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/grid-with-fallback.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/previews/grid-with-fallback.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/previews/grid-with-fallback-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/grid-with-fallback.html)
 
+### 10. Rule check-up: unused and clashing rules (`rules-that-never-fire`)
+
+A list of rules that never ran, hide behind another or contradict each other. Turn them off first. Best for: Mail, order, routing, price and firewall rules that several people have added to for years. Avoid when: There are fewer than about six rules. People see them all at a glance.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/rules-that-never-fire.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/previews/rules-that-never-fire.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/previews/rules-that-never-fire-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/rule-builders/rules-that-never-fire.html)
+
 ## Pitfalls
 
 - No sign of whom the rule catches. A typing mistake such as 50 for 500 then shows only when customers complain.
@@ -99,6 +106,7 @@ Customers down, items across, a rule where they meet. An empty cell shows the de
 - Two buttons with the same words, one inside the group and one outside. Say how it joins: And condition, Or condition.
 - Reading "but not if they collect it" as its opposite. Try the exceptions first when a model or a parser writes the rule.
 - An empty cell in a grid of rules with nothing in it. Nobody knows if it means no, not set or the default. Show the value it takes and where from.
+- Deleting a rule because it was not used for a while. It may be for Christmas or for the rare large case. Turn it off first and count what it would have caught.
 
 ## Test results
 

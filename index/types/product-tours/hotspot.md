@@ -3,7 +3,7 @@
 
 A small dot marks something new; press the dot to read what it does.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Small new features on a page people already know, wanted by some of them.

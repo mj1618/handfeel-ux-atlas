@@ -3,7 +3,7 @@
 
 One plain question at a time. At the end the official form is filled in, with what to do next.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Court, tax, visa and benefit forms that somebody fills in once, often under stress.
@@ -85,3 +85,4 @@ Made for it: one question fills the screen and Continue spans the width. At the 
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
 - [Questionnaire with live document](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers/questionnaire-live-document.md): Answer plain questions on the left and watch the contract write itself on the right.
 - [Checkers and calculators](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkers-calculators.md): Let someone put in their own facts and get an answer: may I, does it fit, how much, what if.
+- Alternative to [Power of attorney form](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers/who-may-act-for-you.md): Who may act for you, in what, from when until when. Then everybody signs in the right order.

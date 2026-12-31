@@ -3,7 +3,7 @@
 
 A searchable list of rooms with purpose, people and activity, and a Join button in the row.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies and communities with more than about 20 open rooms.
@@ -79,4 +79,5 @@ Suggestions scroll sideways, the next one peeks in. Rows show the button and the
 
 - [Message search with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools/message-search-with-filters.md): Search all conversations; from:, in: and after: narrow it, results show who said it where.
 - [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md): Show people which account, company or year they are in, and let them change it safely.
+- Alternative to [Turn a chat into a channel, or change who can see it](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools/turn-a-chat-into-a-channel.md): Name it, choose who can find it, and see from which message on new people can read.
 - Alternative to [Embedded chat community: who is online, and join](https://mj1618.github.io/handfeel-ux-atlas/index/types/embeds/who-is-online-and-join.md) in Embedded content and consent: A box shows who is there and which rooms are active now. One press and you are in the room.

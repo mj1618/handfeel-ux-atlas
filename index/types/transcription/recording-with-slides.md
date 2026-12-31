@@ -3,7 +3,7 @@
 
 Records screen, voice and pen, then puts every sentence beside the slide it was about.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lessons, trainings, presentations and meetings where people look at slides or drawings.
@@ -85,3 +85,4 @@ The slide and its time line stay at the top while the words scroll under them. T
 - [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md): Play sound or film, with controls, captions and a way back to where you stopped.
 - [Meeting summary with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/summary-with-transcript.md) in Meeting notes and action items: Press any line of the summary and the transcript beside it shows the words behind it.
 - Alternative to [Split into parts](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing/split-into-parts.md) in Sound editing: The recording is split at its pauses. Name each part, untick what you do not need, save files.
+- Alternative to [Rows for each speaker under the recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription/rows-for-each-speaker.md): One row for each voice, translation or gesture, all on the same line of time.

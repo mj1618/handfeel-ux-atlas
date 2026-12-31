@@ -3,7 +3,7 @@
 
 Pick one of four kinds of plan. The next doses stand beside it with day and hour.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Medicine lists with reminders: courses of antibiotics, pills with breaks, painkillers with a daily limit.
@@ -84,3 +84,5 @@ The four kinds stand two by two. Fields, then the next doses, then Save, so the 
 - [Medicines by time of day](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/medicines-by-time.md) in Patient records and visit notes: Today in order: morning, evening, bedtime. Press Taken for each.
 - [Medicine chart: sign for each dose (MAR)](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/sign-each-dose.md) in Patient records and visit notes: A grid of medicines and due times over seven days. Scan patient and pack, then sign each dose.
 - Alternative to [Weekly injection tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/weekly-injection.md): Log a weekly injection and see dose step, place on the body, side effects and weight together.
+- Alternative to [Fever log with next dose time](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/fever-and-next-dose.md) in Food, mood and health diaries: Note heat and medicine with one press; each medicine says when it is allowed again.
+- Alternative to [Contraceptive pill pack by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/pill-pack-by-day.md): The pack is on the screen. Press today’s pill, and a missed one says what to do now.

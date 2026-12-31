@@ -3,7 +3,7 @@
 
 Set the most that may be taken in a month. Payments below it go through by themselves.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Services whose sum changes every time: energy, parking, car charging, weekly groceries, cleaning with extras.

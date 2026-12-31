@@ -3,7 +3,7 @@
 
 The full text in numbered clauses, with a contents list that stays beside it.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: Any legal text longer than about two screens: terms, privacy, employee rules, contracts

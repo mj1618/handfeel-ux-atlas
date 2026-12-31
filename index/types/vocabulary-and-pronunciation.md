@@ -4,7 +4,7 @@
 Learn the words of a new language, keep the ones that fade, and hear how close you are when you say them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: speaking practice, pronunciation practice, speak and get scored, pronounce this, reading fluency recorder, tone trainer, pitch accent graph, intonation practice, vocabulary list, word list with strength, spaced repetition, shadowing.
+7 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: speaking practice, pronunciation practice, speak and get scored, pronounce this, reading fluency recorder, tone trainer, pitch accent graph, intonation practice, vocabulary list, word list with strength, spaced repetition, shadowing, conjugation table, verb conjugation, conjugator, declension table, verb chart, verb tables, inflection table, word forms, irregular verbs.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If learners want to train their ear, or a score would be unfair: **Compare two recordings, wave under wave** (`compare-two-recordings`). It plays both voices one after the other and judges nothing.
 - If melody changes the meaning: questions, Mandarin tones, Japanese pitch accent: **Pitch line over the speaker’s** (`pitch-line-practice`). Up and down can be seen, which most beginners cannot hear.
 - If a teacher wants to know how fluently somebody reads: **Reading aloud recorder** (`reading-aloud-recorder`). It times a whole text and marks each slip for the teacher.
+- If words change by person, tense or case, and learners mix the forms up: **Table of word forms (conjugation)** (`all-forms-of-a-word`). The whole pattern is on one page, and the odd forms can be hidden and practised.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Speak and get scored, with coloured words | Say one sentence | Coloured words, one tip | Speech recognition | Yes, with a way past | 20 seconds |
 | Word list with strength bars | Recall fading words | Bars and next date | Yourself | No | 2 minutes for 8 words |
 | Words saved while reading | Read, press unknown words | Own list with sentences | Yourself | No | As long as you read |
+| Table of word forms (conjugation) | Look up, or fill the gaps | All forms, odd ones marked | Spelling, letter by letter | No | 2 minutes for 8 forms |
 | Compare two recordings, wave under wave | Record, listen to both | Two waves, lengths in seconds | Your own ear | Yes | A minute |
 | Pitch line over the speaker’s | Follow a line with your voice | Where the melody leaves it | Measured pitch | Yes | 20 seconds |
 | Reading aloud recorder | Read a page aloud | Words a minute, marked slips | Recognition, then the teacher | Yes | 1 to 3 minutes |
@@ -44,17 +46,22 @@ All words you learned, the fading ones first, with bars and one button to practi
 Press a word in the text to see its meaning and save it with its sentence. Best for: Readers, news, books and work email in a new language, from about 500 known words. Avoid when: Complete beginners, for whom every second word would be marked.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/vocabulary-and-pronunciation/words-saved-while-reading.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/vocabulary-and-pronunciation/previews/words-saved-while-reading.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/vocabulary-and-pronunciation/previews/words-saved-while-reading-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/vocabulary-and-pronunciation/words-saved-while-reading.html)
 
-### 4. Compare two recordings, wave under wave (`compare-two-recordings`)
+### 4. Table of word forms (conjugation) (`all-forms-of-a-word`)
+
+All forms of a verb by person and tense, odd ones marked. Hide some and fill them in. Best for: Languages where words change a lot: Spanish, French, German, Italian, Latin, Polish. Avoid when: Languages with few forms, such as English or Mandarin, or the first weeks of a course.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/vocabulary-and-pronunciation/all-forms-of-a-word.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/vocabulary-and-pronunciation/previews/all-forms-of-a-word.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/vocabulary-and-pronunciation/previews/all-forms-of-a-word-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/vocabulary-and-pronunciation/all-forms-of-a-word.html)
+
+### 5. Compare two recordings, wave under wave (`compare-two-recordings`)
 
 Your voice as a wave under the native speaker’s; press a word to hear both in turn. Best for: Learners from the middle level on, accent training, languages without good recognition. Avoid when: Beginners, who do not hear the difference yet and need to be told.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/vocabulary-and-pronunciation/compare-two-recordings.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/vocabulary-and-pronunciation/previews/compare-two-recordings.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/vocabulary-and-pronunciation/previews/compare-two-recordings-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/vocabulary-and-pronunciation/compare-two-recordings.html)
 
-### 5. Pitch line over the speaker’s (`pitch-line-practice`)
+### 6. Pitch line over the speaker’s (`pitch-line-practice`)
 
 Your voice draws a line over the speaker’s melody; it turns red where it leaves it. Best for: Questions and statements, Mandarin tones, Japanese pitch accent, accent training. Avoid when: Single sounds are the problem, or the room is loud.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/vocabulary-and-pronunciation/pitch-line-practice.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/vocabulary-and-pronunciation/previews/pitch-line-practice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/vocabulary-and-pronunciation/previews/pitch-line-practice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/vocabulary-and-pronunciation/pitch-line-practice.html)
 
-### 6. Reading aloud recorder (`reading-aloud-recorder`)
+### 7. Reading aloud recorder (`reading-aloud-recorder`)
 
 Read a text aloud; get words a minute and every slip marked in the text. Best for: Schools, homework, reading tests, learners who can read whole texts. Avoid when: Beginners with single sentences, or when nobody looks at the result.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/vocabulary-and-pronunciation/reading-aloud-recorder.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/vocabulary-and-pronunciation/previews/reading-aloud-recorder.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/vocabulary-and-pronunciation/previews/reading-aloud-recorder-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/vocabulary-and-pronunciation/reading-aloud-recorder.html)
@@ -70,6 +77,7 @@ Read a text aloud; get words a minute and every slip marked in the text. Best fo
 - Comparing raw pitch: a low voice is not wrong. Move the line to the height of the speaker’s voice first.
 - A strength bar that only ever goes up. Words fade, and the list has to show it.
 - Asking for the microphone on arrival. Ask at the first press.
+- A table of forms where odd and regular ones look alike. The odd ones are the reason to open it.
 
 ## Often used with it
 

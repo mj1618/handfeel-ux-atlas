@@ -4,7 +4,7 @@
 Go through a new version before it goes out, and accept or report each step and each changed picture.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: visual change review, visual change check, visual regression, visual regression testing, visual test review, screenshot diff, screenshot testing, snapshot approval, test case runner, manual testing, test run, test management, exploratory testing, QA review, onion skin, image diff.
+8 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: visual change review, visual change check, visual regression, visual regression testing, visual test review, screenshot diff, screenshot testing, snapshot approval, test case runner, manual testing, test run, test management, exploratory testing, QA review, onion skin, image diff, ignored fields, dynamic values in tests, mask changing values, volatile fields, ignore region, ignore dates and times, flaky screenshots, false alarms in visual tests.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If designers or customers compare one page at full width: **Before and after slider** (`before-after-slider`). Dragging the line needs no explaining.
 - If a feature is new and nobody has written steps: **Exploratory testing session** (`exploratory-session`). One question and a box for notes are enough to start.
 - If you suspect that something moved by a few pixels: **Blink comparison** (`blink-comparison`). The eye sees movement that it misses side by side. Offer it as a second view.
+- If every comparison is red because of times, numbers or adverts: **Leave out what always changes** (`leave-out-what-always-changes`). These places are left out once, and what is still marked is a real change.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Highlighted difference | Change by change | Yes, every pixel | Medium | After a moment | Good |
 | Same change on many pages | Once for each change | Yes, listed in words | Fast | After a moment | Good |
 | Before and after slider | Page by page | When you pass over them | Slow | Very | Good |
+| Leave out what always changes | Change by change, places once | Yes, outside those places | Fast, rules count everywhere | After a moment | Good |
 | Exploratory testing session | No list, you write notes | No, looks at behaviour | You choose | Very | Good |
 | Blink comparison | Page by page | Best of all | Tiring | Yes | Good, with zoom |
 
@@ -56,12 +58,17 @@ One row for each change, not for each page. Accept it on all 20 pictures at once
 Both versions lie on top of each other. Drag the line to uncover one or the other. Best for: Colour, pictures and layout on one page, at full width. Avoid when: Things moved up or down over the whole page, or changes of a few pixels.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/before-after-slider.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/software-testing/previews/before-after-slider.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/software-testing/previews/before-after-slider-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/software-testing/before-after-slider.html)
 
-### 6. Exploratory testing session (`exploratory-session`)
+### 6. Leave out what always changes (`leave-out-what-always-changes`)
+
+Times, order numbers and adverts are left out, so only real changes are counted. Best for: Pages with dates, numbers, counters or adverts that differ in every picture. Avoid when: Pages with fixed test data, where every difference means something.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/leave-out-what-always-changes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/software-testing/previews/leave-out-what-always-changes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/software-testing/previews/leave-out-what-always-changes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/software-testing/leave-out-what-always-changes.html)
+
+### 7. Exploratory testing session (`exploratory-session`)
 
 A question, a clock and one box for notes. Mark a note as a bug and it becomes a report. Best for: New features, before steps are written, and people who know the product well. Avoid when: You must prove that the same list was checked each time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/exploratory-session.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/software-testing/previews/exploratory-session.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/software-testing/previews/exploratory-session-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/software-testing/exploratory-session.html)
 
-### 7. Blink comparison (`blink-comparison`)
+### 8. Blink comparison (`blink-comparison`)
 
 Before and after take turns in the same place. Whatever changed jumps. Best for: Shifts of a few pixels, spacing, font changes, that no other view makes plain. Avoid when: Large changes, or people who are bothered by movement.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/blink-comparison.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/software-testing/previews/blink-comparison.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/software-testing/previews/blink-comparison-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/software-testing/blink-comparison.html)

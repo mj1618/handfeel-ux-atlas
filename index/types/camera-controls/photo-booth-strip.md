@@ -3,7 +3,7 @@
 
 It counts down for four photos and puts them in one framed strip. Retake any single one.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Parties and trade fairs, a kiosk with a tablet, team pages, passport style pictures, a joke with friends.
@@ -81,4 +81,5 @@ Live picture on top, the four places as a row below it, then layout, frame and t
 ## Also consider
 
 - [Self-timer with countdown](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/self-timer.md): Choose 3 or 10 seconds, press, walk into the picture. Large numbers count down.
-- [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, or in the same pose as last time.
+- [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, in the same pose as last time, or good enough to measure.
+- Alternative to [Front and back camera at once](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/front-and-back-at-once.md): One press takes what you see and your face. The small picture can be moved or swapped.

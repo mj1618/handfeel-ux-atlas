@@ -3,7 +3,7 @@
 
 Lay materials into three by three squares. The right pattern makes a thing.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Building games where people learn patterns and like to try

@@ -4,7 +4,7 @@
 Get back to something you had open before, a moment or a week ago.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 34 of 100, which is how likely a normal product needs this. Also called: back button, forward button, history buttons, jump history, navigation history, long press back, back stack, history page, browsing history, visited pages, activity history, clear history, delete browsing data, journeys, branching history, history tree.
+7 options, most useful first. Usefulness 34 of 100, which is how likely a normal product needs this. Also called: back button, forward button, history buttons, jump history, navigation history, long press back, back stack, history page, browsing history, visited pages, activity history, clear history, delete browsing data, journeys, branching history, history tree, computer history, activity recall, screen recall, activity timeline, work memory, what was I working on, ask your history.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If work is dropped and picked up days later: **History grouped by visit** (`history-by-visit`). The whole sitting comes back, at the page where it stopped.
 - If you keep a history at all: **Clear history by time span** (`clear-history`). People must be able to make it forget. Pair it with a history page.
 - If people try several ways from one point and compare: **Branching history tree** (`branching-history`). Going back no longer throws the first way away.
+- If work goes across many apps, and people ask themselves where they stopped: **Timeline of your computer work** (`everything-done-on-this-computer`). It knows the job, not only the page, and answers a question in words.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | History grouped by visit | 90 days | 2 to 3 | The job you were doing | A page | Little |
 | Clear history by time span | Hour to everything | Removes, does not find | Time span | A dialog | None |
 | Branching history tree | This session | 1 | Where it branched off | A side column | Most |
+| Timeline of your computer work | 30 days, all apps | 1, from the answer | A question in your words | A page | Trust, more than learning |
 
 ## Options
 
@@ -59,6 +61,11 @@ Choose the last hour, today, a week or everything, see how many pages go, and cl
 Go back and take another way, and the first way stays as a branch you can jump to. Best for: Research and comparing: suppliers, cases, reports, design tools, where people try several ways from one point. Avoid when: Everyday office work: the tree answers a question few people ask.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/branching-history.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/back-and-history/previews/branching-history.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/back-and-history/previews/branching-history-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/back-and-history/branching-history.html)
 
+### 7. Timeline of your computer work (`everything-done-on-this-computer`)
+
+A private record across all apps, with short summaries. Ask in words where you stopped. Best for: Desktop assistants and tools for people who work on many jobs in many apps and get interrupted. Avoid when: You only see your own app: a history page is enough. Never as a way to watch employees.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/everything-done-on-this-computer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/back-and-history/previews/everything-done-on-this-computer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/back-and-history/previews/everything-done-on-this-computer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/back-and-history/everything-done-on-this-computer.html)
+
 ## Pitfalls
 
 - A back arrow that goes up a level instead of back. Up belongs to breadcrumbs.
@@ -71,9 +78,10 @@ Go back and take another way, and the first way stays as a branch you can jump t
 - A history other people can see, without saying so.
 - "Delete history" that sounds as if the records went too.
 - Back into a deleted page that shows an error.
+- A record of everything that starts by itself. Leave it off, keep it on the computer, and show on every screen that it runs.
 
 ## Often used with it
 
-[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Favourites and pins](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Web apps without the browser around them](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps.md), [Many open tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-tabs.md)
+[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [File managers](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-managers.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Favourites and pins](https://mj1618.github.io/handfeel-ux-atlas/index/types/favourites.md), [App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md), [Pan and zoom](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md), [Web apps without the browser around them](https://mj1618.github.io/handfeel-ux-atlas/index/types/standalone-web-apps.md), [Many open tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-tabs.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=back-and-history. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.json

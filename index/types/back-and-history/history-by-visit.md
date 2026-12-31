@@ -3,7 +3,7 @@
 
 Pages opened in one sitting are one entry with a name, and Continue takes you back in.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Work that is dropped and picked up days later: quotes, cases, research, month end.
@@ -75,3 +75,4 @@ Same page; the times inside stay on the right and long second lines wrap.
 - [History page by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/history-by-day.md): Everything you opened, one list under a heading per day, with search and removal.
 - [Return to draft bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding/return-to-draft-bar.md) in Breadcrumbs and page contents: Leave a half-filled form to fix something, and a bar takes you back to it.
 - [Recent and starred](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages/recent-and-starred.md) in App home pages: Shows the last thing you had open, then what you starred, then everything recent.
+- Alternative to [Timeline of your computer work](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/everything-done-on-this-computer.md): A private record across all apps, with short summaries. Ask in words where you stopped.

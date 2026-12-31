@@ -4,7 +4,7 @@
 See what there is to do at a place, whether there is room for you, and book it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: tourist attraction website, theme park website, amusement park website, zoo website, castle website, escape room website, bowling website, leisure venue website, swimming pool website, leisure centre website, ice rink website, swim school website, opening times, pool timetable.
+7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: tourist attraction website, theme park website, amusement park website, zoo website, castle website, escape room website, bowling website, leisure venue website, swimming pool website, leisure centre website, ice rink website, swim school website, opening times, pool timetable, ride height check, ride height requirements, height restriction finder, ride requirements, height limits, which rides can we go on.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If rooms or games are very different, and people choose by theme: **Escape room website, choose a room first** (`escape-room-website-choose-a-room-first`). Pictures, how hard and who fits come before the calendar.
 - If several pools, halls or rinks with their own hours: **Swimming pool website with open now per pool** (`swimming-pool-website-open-now-per-pool`). Each pool has its own line, so nobody comes for a closed one.
 - If lessons and courses bring most of the income: **Swimming pool website with lessons first** (`swimming-pool-website-lessons-first`). Parents do not know the level. Two questions find it.
+- If rides have limits by height or age, and families come: **Ride height check: which rides can we go on** (`which-rides-my-child-may-ride`). The whole family is sorted at once, and nobody finds out in the queue.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Attraction website with a map of the place | What do you want to see? | Map and next shows | One window | A drawn map, show times | Large parks |
 | Escape room website with free times first | How many of you? | Free times today | Two screens | One calendar for all rooms | Escape rooms, bowling, karaoke |
 | Swimming pool website with lessons first | How old? | Ages and levels | Three screens | Levels and free places | Swim schools, ski schools |
+| Ride height check: which rides can we go on | How tall is each child? | Rides for all of you | None: it only answers | Limits for each ride | Theme parks, water parks, karting |
 
 ## Options
 
@@ -59,6 +61,11 @@ Say how many you are, and see every free time today, room by room. Press one to 
 Choose an age and what the swimmer can do. The level and its free places appear. Best for: Swim schools, ski schools, riding and climbing courses. Avoid when: Most visitors only want to swim. Then opening hours go first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites/swimming-pool-website-lessons-first.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/leisure-and-attraction-websites/previews/swimming-pool-website-lessons-first.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/leisure-and-attraction-websites/previews/swimming-pool-website-lessons-first-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/leisure-and-attraction-websites/swimming-pool-website-lessons-first.html)
 
+### 7. Ride height check: which rides can we go on (`which-rides-my-child-may-ride`)
+
+Set height and age of each child. Rides sort into all of you, only some, and not yet. Best for: Theme parks, fairs, water parks, climbing halls and go-karts with limits. Avoid when: There are two or three limits in all: write them beside the rides.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites/which-rides-my-child-may-ride.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/leisure-and-attraction-websites/previews/which-rides-my-child-may-ride.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/leisure-and-attraction-websites/previews/which-rides-my-child-may-ride-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/leisure-and-attraction-websites/which-rides-my-child-may-ride.html)
+
 ## Pitfalls
 
 - Opening hours only as a table by season. Say if it is open today.
@@ -73,6 +80,7 @@ Choose an age and what the swimmer can do. The level and its free places appear.
 - A full class with no waiting list.
 - A map as a PDF.
 - Asking for an account to buy a day ticket.
+- Ride limits as a long table of centimetres. Ask how tall the child is, and sort the rides.
 
 ## Often used with it
 

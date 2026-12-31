@@ -3,7 +3,7 @@
 
 Your own patients at home, by risk and next call. Log the call in the row.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Care managers, community nurses and social workers who look after the same people for months.
@@ -84,3 +84,4 @@ A card per person with risk at the right and Call beside the last contact. The f
 - [Recall list](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/due-but-not-booked.md): Who is due for a check and has no visit: call, text or book in the row. Whoever books leaves the list.
 - [Patient list](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/patient-table.md): One row per patient: last visit, next visit and what is due. The latest due one is first.
 - [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md): See the right patient, what is dangerous for them and what they want, and keep the record right.
+- Alternative to [Contact tracing list](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/people-who-were-near.md): One ill person, and everybody they met: when, how close, watched until, and who to call today.

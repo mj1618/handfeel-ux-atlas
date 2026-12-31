@@ -3,7 +3,7 @@
 
 Speakers are large on top, listeners small below. You listen, and raise a hand to speak.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Town halls, question hours, talks and community evenings with a few speakers and many listeners.

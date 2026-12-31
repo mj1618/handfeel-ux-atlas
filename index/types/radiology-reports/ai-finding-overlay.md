@@ -3,7 +3,7 @@
 
 Numbered boxes on the scan, each with a name and how sure the AI is. Agree, or say it is not there.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Busy departments where the AI has proved itself on the same kind of scan and patients.
@@ -89,4 +89,5 @@ The picture stays at the top while the list scrolls below it. Pressing a box bri
 - [AI as second reader](https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports/ai-second-reader.md): Mark the scan yourself first. Then the AI’s marks appear, and you settle only the differences.
 - [Image annotation](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/annotate.md) in Image editors: Draw arrows, boxes and text on the photo, and cover what is private.
 - [Batch approval list](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/batch-approval.md) in AI approvals and permissions: All planned actions in one list. Odd cases are unticked on top, then one button runs the rest.
+- Alternative to [Older scan beside today's](https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports/older-scan-beside-todays.md): Two scans side by side move together, and each finding says how much it has changed.
 - Alternative to [Skin scan marked on the face](https://mj1618.github.io/handfeel-ux-atlas/index/types/body-scan-results/skin-map-on-the-face.md) in Body scan results: Your own photo with numbered marks where the app saw something. Press one to see it enlarged.

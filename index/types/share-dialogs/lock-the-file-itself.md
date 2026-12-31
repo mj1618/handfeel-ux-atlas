@@ -3,7 +3,7 @@
 
 Lock a copy of the document. It asks for the password wherever it is opened.
 
-One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 22 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Payslips, contracts, medical letters and statements that go out by email and are passed on.

@@ -3,7 +3,7 @@
 
 A table of grades. Type the lowest mark for each one, and the ranges follow.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rules set once for a school, a course or a test, before or after marking
@@ -78,3 +78,4 @@ Grade and mark side by side, range and number of students below each other at th
 
 - [Drag grade boundaries over the marks](https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales/grade-boundaries-over-marks.md): Each student is a dot on a line of marks. Drag the lines between grades and see who gets what.
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
+- Alternative to [Weighted grades: what counts how much](https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales/what-counts-how-much.md): Tests 40%, homework 20% and so on until it makes 100%. A sample student shows the effect.

@@ -3,7 +3,7 @@
 
 What each person is doing at this moment and since when; free or stuck people are on top.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team leads who hand out work during the day: warehouse, workshop, support, field teams.

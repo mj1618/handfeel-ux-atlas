@@ -4,7 +4,7 @@
 Move around something larger than the screen, and look at it closely.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: zoom controls, zoom buttons, pinch to zoom, pinch to zoom view, pan and zoom surface, zoomable canvas, infinite canvas, drag to pan, double tap to zoom, wheel zoom, scroll to zoom, ctrl scroll zoom, cooperative gestures, minimap, overview map, bird’s eye view, zoom to fit, zoom to area, optical zoom, image zoom, map navigation, hand tool, pan tool, space and drag, space-drag, grab to move, middle mouse button pan, pan mode, select tool.
+7 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: zoom controls, zoom buttons, pinch to zoom, pinch to zoom view, pan and zoom surface, zoomable canvas, infinite canvas, drag to pan, double tap to zoom, wheel zoom, scroll to zoom, ctrl scroll zoom, cooperative gestures, minimap, overview map, bird’s eye view, zoom to fit, zoom to area, optical zoom, image zoom, map navigation, hand tool, pan tool, space and drag, space-drag, grab to move, middle mouse button pan, pan mode, select tool, previous view, zoom previous, zoom last, view history, back to last view, saved views, spatial bookmarks, named views.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people work close up for a long time in something very large: **Minimap** (`overview-map`). The small map says where they are, and one drag goes to the other end.
 - If it has clear parts, such as rooms, areas or steps: **Press an area to zoom to it** (`zoom-to-area`). One press shows a part in full. Nobody has to aim, drag or get lost.
 - If a plain drag already does something else: it selects, moves or draws: **Hand tool, or Space and drag** (`hand-tool`). The hand moves the view without touching the work, and Space borrows it for a second.
+- If people compare two far places, or lose a spot they had just found: **Back to the view before** (`back-to-the-last-view`). One press leads back to the exact place and zoom, without undoing any work.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Hand tool, or Space and drag | Buttons, wheel, pinch, keys | Percentage | Yes, hand button | No, wants the screen | High: tools must take turns |
 | Minimap | Buttons, wheel, pinch, keys | Frame on a small map | Yes | No, wants the screen | High: second drawing |
 | Press an area to zoom to it | Press a part or its name | Name of the part, way back | Yes | Yes | Medium: parts need data |
+| Back to the view before | Buttons, wheel, pinch, keys | Name and picture of each stop | Yes | No, wants the screen | Low on top of zoom |
 
 ## Options
 
@@ -59,6 +61,11 @@ A small map in the corner shows all of it. Drag its frame to go somewhere else. 
 Press a room, on the plan or in the list, and it fills the view. One button leads back. Best for: Things with clear parts: floors, venues, sites, body maps, process charts, org charts. Avoid when: People need any spot at any size, as in drawings and photos.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/zoom-to-area.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/previews/zoom-to-area.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/previews/zoom-to-area-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/zoom-to-area.html)
 
+### 7. Back to the view before (`back-to-the-last-view`)
+
+Every place you stop at is remembered. Go back and forward through them, or keep one by name. Best for: Drawings, maps, boards and plans where people jump between details that lie far apart. Avoid when: The surface has a few clear parts: press an area and one way back is simpler.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/back-to-the-last-view.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/previews/back-to-the-last-view.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/previews/back-to-the-last-view-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/pan-and-zoom/back-to-the-last-view.html)
+
 ## Pitfalls
 
 - A map in a page that takes the wheel: the reader is stuck
@@ -72,9 +79,10 @@ Press a room, on the plan or in the list, and it fills the view. One button lead
 - Labels that grow to giant size or shrink to dust. Keep names readable at every size
 - A blurred picture up close, because only the small one was loaded
 - A plain drag that sometimes moves the view and sometimes the work. Say which, and give the view a way of its own
+- One Undo for the view and for the work. Ctrl+Z must never move the view, and Back must never change the drawing.
 
 ## Often used with it
 
-[Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Customer journey builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Markers, pop-ups and map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md), [Scroll areas, sticky parts and back to top](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [Touch gestures](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md), [Rulers, guides, snapping and exact sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides.md), [Encyclopedia and artwork pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md)
+[Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Gantt charts, roadmaps and goals](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt.md), [Customer journey builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/journey-builders.md), [Toolbars and menu bars](https://mj1618.github.io/handfeel-ux-atlas/index/types/toolbars.md), [Markers, pop-ups and map controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-parts.md), [Scroll areas, sticky parts and back to top](https://mj1618.github.io/handfeel-ux-atlas/index/types/scroll-areas.md), [Breadcrumbs and page contents](https://mj1618.github.io/handfeel-ux-atlas/index/types/wayfinding.md), [Back, forward and history](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.md), [Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md), [Design editor tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [Touch gestures](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md), [Rulers, guides, snapping and exact sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides.md), [Encyclopedia and artwork pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/encyclopedia-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=pan-and-zoom. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.json

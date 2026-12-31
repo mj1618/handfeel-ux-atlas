@@ -3,7 +3,7 @@
 
 The way without permission stands next to the button: type it, choose a file, get an email.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md
 Rebuild it with the product's own components. 
 
 - Best for: Place finders, address forms, scans of codes and papers, and updates that can also come by email.
@@ -77,6 +77,7 @@ Field and its button in one row, "or" centred below, then the quick button in fu
 - phone: When the computer has no good camera, a code moves the photo to the phone. See [Upload from phone by QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/upload-from-phone-by-qr-code.md) in File uploads: Scan a code with your phone, take a photo there, and it appears in the form on your computer.
 - kiosk: A keypad beside the scanner for codes that will not scan.
 - car: Say the place instead of allowing the position.
+- Equivalent to [Paste button without a question](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts/paste-without-a-question.md): The system’s own Paste button beside the field. The press itself is the yes, so nothing asks.
 
 ## Also consider
 

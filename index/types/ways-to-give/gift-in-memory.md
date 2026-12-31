@@ -3,7 +3,7 @@
 
 Say who the gift is for and who should be told, and see the card with your words.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hospices, hospitals, churches and any charity named in death notices or on wedding invitations.

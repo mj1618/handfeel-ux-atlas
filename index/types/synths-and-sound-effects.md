@@ -4,7 +4,7 @@
 Make or change a sound by turning its controls, and find your way back to one that was good.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: synth, synthesizer, synth panel, web synth, instrument panel, instrument or synth panel, drawbar and knob strip, plug-in window, plugin UI, VST interface, effect interface, audio effect, reverb, knob, rotary knob, dial, ADSR envelope, filter cutoff, pedalboard, guitar effects, device chain, effects rack, preset browser, macro knobs, A/B compare.
+6 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: synth, synthesizer, synth panel, web synth, instrument panel, instrument or synth panel, drawbar and knob strip, plug-in window, plugin UI, VST interface, effect interface, audio effect, reverb, knob, rotary knob, dial, ADSR envelope, filter cutoff, pedalboard, guitar effects, device chain, effects rack, preset browser, macro knobs, A/B compare, patchbay, patch bay, connection grid, routing matrix, cable routing, patch cables, patch cable connector, patch-cable wiring, signal wires, modular patch bay, modular synth, wire connect, audio routing.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people build sounds themselves or play live: **Synth panel with knobs and keys** (`synth-panel`). Every control is in sight, with keys below to hear it.
 - If several effects work on one sound: **Effects chain (pedalboard)** (`effects-chain`). The row shows the order, and the order changes the sound.
 - If the screen should teach what a filter or an envelope does: **Drag the curves** (`drag-the-curves`). The curve is the control, so cause and effect are one picture.
+- If one sound goes to several places, or several share an effect: **Outputs to inputs with cables** (`outputs-to-inputs`). Cables show every way the sound takes, and the grid keeps many of them readable.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Sound browser with four knobs | A list you listen to | 4 | Very easy | No, more or less only | Heard, Starred, Reset | Very good |
 | Synth panel with knobs and keys | A sound or nothing | 14 | Hard | Typed or turned | Undo, Reset | One group at a time |
 | Effects chain (pedalboard) | A row of effects | 2 or 3 for each effect | Good, one pedal at a time | Typed or turned | Undo, All off | Good, upright |
+| Outputs to inputs with cables | Boxes and a few cables | Joins, no knobs | Medium, the ways are visible | Does not apply | Undo, unplug | Good: press two sockets, or grid |
 | Drag the curves | A sound | 5 points, 7 values | Good, it explains itself | Shown, not typed | Undo, Reset | Good, needs scrolling |
 
 ## Options
@@ -47,7 +49,12 @@ Every part of the sound has its knob, in groups from left to right, with piano k
 Effects stand in a row as pedals. Switch them on, turn them, and drag them into another order. Best for: Several effects on one sound: guitar and voice apps, track effects, stream sound, any chain of steps where order matters. Avoid when: There is one effect, or the order is fixed: then a plain list of switches says it better.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects/effects-chain.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/synths-and-sound-effects/previews/effects-chain.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/synths-and-sound-effects/previews/effects-chain-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/synths-and-sound-effects/effects-chain.html)
 
-### 5. Drag the curves (`drag-the-curves`)
+### 5. Outputs to inputs with cables (`outputs-to-inputs`)
+
+Join any sound to any effect by a cable, or tick the joins in a grid. Best for: Setups where one sound goes to several places, or several sounds share an effect. Avoid when: One sound through a row of effects: a chain needs no cables.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects/outputs-to-inputs.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/synths-and-sound-effects/previews/outputs-to-inputs.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/synths-and-sound-effects/previews/outputs-to-inputs-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/synths-and-sound-effects/outputs-to-inputs.html)
+
+### 6. Drag the curves (`drag-the-curves`)
 
 The wave, the filter and the course of the note are pictures. Pull their points instead of turning knobs. Best for: Showing what a sound is made of: teaching, modern synthesisers, filters and envelopes with two values that belong together. Avoid when: People play and change the sound at the same time, or need exact values.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects/drag-the-curves.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/synths-and-sound-effects/previews/drag-the-curves.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/synths-and-sound-effects/previews/drag-the-curves-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/synths-and-sound-effects/drag-the-curves.html)

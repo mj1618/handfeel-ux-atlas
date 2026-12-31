@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine-box grid: performance and potential</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) 96px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .lead { margin: 4px 0 0; color: var(--text-muted); line-height: 22px; text-wrap: pretty; }
+  .top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: flex-end; margin-bottom: var(--sp-5); } .top > div:first-child { flex: 1 1 320px; min-width: 0; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); } .tools .ui-select { width: 200px; }
+  .new { margin: 0 0 var(--sp-5); padding: var(--sp-3) var(--sp-4); border: 1px dashed var(--line-press); border-radius: var(--r-lg); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  /* the grid: potential up the side, performance along the bottom */
+  .map { position: relative; display: grid; grid-template-columns: 124px repeat(3, minmax(0, 1fr)); }
+  .map > * { min-width: 0; }
+  .side { padding: var(--sp-3) var(--sp-3) var(--sp-3) 0; line-height: 20px; } .side b, .foot b { display: block; font-weight: var(--fw-strong); } .side small, .foot small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; text-wrap: pretty; }
+  .foot { padding: var(--sp-2) var(--sp-3) 0; line-height: 20px; }
+  .axis { font-size: var(--fs-13); color: var(--text-muted); line-height: 20px; align-self: start; padding-top: var(--sp-2); }
+  .box { position: relative; min-height: 148px; padding: var(--sp-2) var(--sp-3) var(--sp-3); border: 1px solid var(--line-press); margin: 0 0 -1px -1px; background: var(--surface); }
+  .box.is-top { background: var(--wash-accent); }
+  .box.is-over { box-shadow: inset 0 0 0 2px var(--accent); }
+  .bh { display: flex; justify-content: space-between; gap: var(--sp-2); width: 100%; margin: 0 0 var(--sp-2); padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); text-align: left; } .bh span { color: var(--text-muted); font-weight: var(--fw-regular); font-variant-numeric: tabular-nums; }
+  .names { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-grid; align-content: center; min-height: 30px; max-width: 100%; padding: 4px 10px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 18px; text-align: left; cursor: pointer; overflow-wrap: anywhere; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .chip:hover { background: linear-gradient(var(--wash-1), var(--wash-1)), var(--surface); } .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .chip small { font-size: 12px; color: var(--text-muted); } .chip.is-moved { border-color: var(--accent); } .chip.is-lift { opacity: .35; }
+  .ghost { position: fixed; z-index: 50; pointer-events: none; box-shadow: var(--shadow); translate: -50% -50%; }
+  #lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } #lines path { fill: none; stroke: var(--accent); stroke-width: 1.75; } #lines .head { fill: var(--accent); stroke: none; } #lines circle { fill: var(--surface); stroke: var(--accent); stroke-width: 1.75; }
+  .facts { list-style: none; margin: 0 0 var(--sp-5); padding: 0; } .facts li { display: flex; gap: var(--sp-4); justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); line-height: 20px; } .facts b { font-weight: var(--fw-strong); text-align: right; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); } .to { margin: 0; line-height: 20px; }
+  .moves { list-style: none; margin: var(--sp-2) 0 0; padding: 0; max-width: 760px; } .moves li { display: flex; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); line-height: 20px; } .moves li > span { flex: 1; min-width: 0; } .moves small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+  .here { display: none; }
+  @media (max-width: 760px) {
+    .wrap { padding: var(--sp-5) var(--sp-4) 96px; } .h1 { font-size: 22px; line-height: 29px; } .tools, .tools .ui-select { width: 100%; }
+    .map { grid-template-columns: 58px repeat(3, minmax(0, 1fr)); } .side small, .foot small, .box .names, #lines { display: none; } .side { padding: var(--sp-2) var(--sp-2) 0 0; font-size: var(--fs-13); } .foot { padding: var(--sp-1) 2px 0; font-size: var(--fs-13); text-align: center; } .foot b, .side b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .axis { visibility: hidden; padding: 0; height: 0; }
+    .box { min-height: 76px; padding: 0; } .bh { height: 100%; flex-direction: column-reverse; justify-content: flex-end; gap: 0; margin: 0; padding: 6px; font-size: 12px; line-height: 15px; cursor: pointer; overflow-wrap: anywhere; } .bh span { font-size: 20px; line-height: 26px; color: var(--text); font-weight: var(--fw-strong); }
+    .box.is-on { box-shadow: inset 0 0 0 2px var(--accent); z-index: 1; }
+    .here { display: block; margin-top: var(--sp-6); } .here .names { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); } .chip { min-height: 44px; padding: 6px 14px; font-size: var(--fs-14); }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div><h1 class="h1" tabindex="-1">Performance and potential</h1><p class="lead" id="lead"></p></div>
+    <div class="tools"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="since"><span>Who moved since June</span></label><span class="ui-select"><select id="team" aria-label="Team"></select></span></div></header>
+  <section class="new" id="new" aria-labelledby="newh" hidden><h2 class="h2" id="newh"></h2><div class="names" id="newn"></div></section>
+  <div class="map" id="map"></div>
+  <section class="here" id="here" aria-live="polite"></section>
+  <section id="changes" style="margin-top:var(--sp-8)" hidden><h2 class="h2">Changed today</h2><ul class="moves" id="moves"></ul></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="one" aria-labelledby="who">
+  <button class="ui-sheet__grip" type="button" aria-label="Close"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="who"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form class="ui-dialog__body" id="f" novalidate><ul class="facts" id="facts"></ul>
+    <div class="ui-stack"><div class="pair"><div class="ui-field"><label class="ui-label" for="perf">Performance</label><span class="ui-select"><select id="perf"></select></span></div><div class="ui-field"><label class="ui-label" for="pot">Potential</label><span class="ui-select"><select id="pot"></select></span></div></div>
+      <p class="to" id="to" role="status"></p>
+      <div class="ui-field" id="whyf"><label class="ui-label" for="why">Why there?</label><input class="ui-input" id="why" autocomplete="off" aria-describedby="whyh whye"><p class="ui-help" id="whyh">Something they did, not what they are like.</p><p class="ui-error" id="whye" hidden><i data-ui-icon="alert sm"></i><span>Write one example, so it can be explained later</span></p></div></div></form>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="save" form="f">Move</button></div>
+</dialog>
+<script>
+const e = ui.escape, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], S = ui.state;
+const PERF = [['Below goals', 'Some goals missed'], ['Meets goals', 'Does what was agreed'], ['Above goals', 'More than was agreed']];
+const POT = [['Low', 'Right where they are'], ['Medium', 'Can grow in this job'], ['High', 'Ready for a larger job soon']];
+/* what each box means: BOX[potential][performance] */
+const BOX = [['Agree a plan', 'Steady', 'Expert, keep'], ['Help now', 'Core of the team', 'Give more'], ['Find what blocks', 'Grow next', 'Next leader']];
+const TEAMS = ['Grace Nakamura, Support', 'Tom Becker, Warehouse', 'Hannah Lindqvist, Shops', 'Omar Haddad, Accounts'];
+/* name, team, performance, potential, both in June, what they did */
+const DATA = [['Priya Raghunathan', 0, 1, 2, 1, 1, 'Led the move to the new help desk'], ['Luca Ferrante', 0, 1, 1], ['Mei-Lin Zhou', 0, 1, 1], ['Samuel Adeyemi', 0, 0, 1, 1, 1, 'New product line, two of three goals missed'], ['Ines Carvalho', 0, 2, 2, 2, 1, 'Ran the team for five weeks in autumn'], ['Jonas Petersen', 0, 1, 1],
+  ['Dev Malhotra', 1, 2, 1], ['Rosa Quintero', 1, 2, 2, 1, 2, 'Halved the packing errors'], ['Callum Fraser', 1, 1, 0], ['Yuki Tanaka', 1, 1, 1], ['Eleni Papadaki', 1, 1, 0], ['Noah Whitfield', 1, 1, 1],
+  ['Amara Okafor', 2, 1, 2], ['Ben Castellano', 2, 1, 1], ['Sofia Marchetti', 2, 2, 0], ['Tariq Aziz', 2, 0, 1], ['Lena Hoffmann', 2, 1, 1], ['Marcus Oyelaran-Whitcombe', 2, 1, 0], ['Jess Tran', 2, 0, 2],
+  ['Aisha Bello', 3, 1, 1], ['Peter Novak', 3, 0, 0, 0, 1, 'Third half-year below his goals'], ['Chiara Romano', 3, 2, 1], ['Liam Doyle', 3, 0, 1], ['Nadia Karim', 3, 1, 1]];
+const people = DATA.map(([n, t, x, y, jx = x, jy = y, did = '']) => ({ n, t, x, y, jx, jy, did, wx: x, wy: y, why: '' }));
+let team = -1, since = S === 'moved-since-june', at = [2, 2], cur;
+if (S === 'not-placed-yet') ['Noah Whitfield', 'Lena Hoffmann', 'Nadia Karim'].forEach((n) => { const p = get(n); p.x = p.y = p.wx = p.wy = null; });
+if (S === 'changed') { const p = get('Dev Malhotra'); p.y = 2; p.why = 'Trained both new drivers and planned the December peak alone.'; }
+function get(n) { return people.find((p) => p.n === n); }
+$('#team').innerHTML = `<option value="-1">Everybody</option>${TEAMS.map((t, i) => `<option value="${i}">${t.split(', ')[1]}</option>`).join('')}`;
+$('#perf').innerHTML = PERF.map(([w], i) => `<option value="${i}">${w}</option>`).join(''); $('#pot').innerHTML = [2, 1, 0].map((i) => `<option value="${i}">${POT[i][0]}</option>`).join('');
+$('#since').checked = since;
+const moved = (p) => p.x !== null && (p.x !== p.jx || p.y !== p.jy), changed = (p) => p.x !== null && (p.x !== p.wx || p.y !== p.wy);
+const chip = (p) => `<button class="chip ${changed(p) ? 'is-moved' : ''}" data-p="${e(p.n)}">${e(p.n)}${p.x === null ? '' : since ? `<small>was ${BOX[p.jy][p.jx]}</small>` : changed(p) && p.wx !== null ? `<small>was ${BOX[p.wy][p.wx]}</small>` : ''}</button>`;
+function draw() {
+  const all = people.filter((p) => team < 0 || p.t === team), wait = all.filter((p) => p.x === null), list = all.filter((p) => p.x !== null && (!since || moved(p))); if (since) list.sort((a, b) => a.jx - b.jx);
+  $('#lead').textContent = since ? (list.length ? `${list.length} of ${all.length} people stand somewhere else than in June.` : 'Nobody here has moved since June.') : `${all.length} people, second half of 2026. Drag a name, or press it. Only managers see this page.`;
+  $('#new').hidden = !wait.length || since; $('#newh').textContent = `${wait.length} not placed yet`; $('#newn').innerHTML = wait.map(chip).join('');
+  $('#map').innerHTML = [2, 1, 0].map((y) => `<div class="side">${y === 2 ? '<small>Potential</small>' : ''}<b>${POT[y][0]}</b><small>${POT[y][1]}</small></div>` + PERF.map((_, x) => {
+    const here = list.filter((p) => p.x === x && p.y === y), on = at[0] === x && at[1] === y;
+    return `<div class="box ${x === 2 && y === 2 ? 'is-top' : ''} ${on ? 'is-on' : ''}" data-x="${x}" data-y="${y}" role="group" aria-label="${BOX[y][x]}: potential ${POT[y][0].toLowerCase()}, ${PERF[x][0].toLowerCase()}">${small() ? `<button class="bh" type="button" aria-pressed="${on}">` : '<div class="bh">'}${BOX[y][x]}<span>${here.length}</span>${small() ? '</button>' : '</div>'}<div class="names">${small() ? '' : here.map(chip).join('')}</div></div>`;
+  }).join('')).join('') + `<div class="axis">Performance</div>${PERF.map(([w, h]) => `<div class="foot"><b>${w}</b><small>${h}</small></div>`).join('')}<svg id="lines" aria-hidden="true"></svg>`;
+  const here = list.filter((p) => p.x === at[0] && p.y === at[1]);
+  $('#here').innerHTML = small() ? `<h2 class="h2">${BOX[at[1]][at[0]]}</h2><p class="lead">${POT[at[1]][0]} potential, ${PERF[at[0]][0].toLowerCase()}</p><div class="names">${here.map(chip).join('') || '<span class="ui-muted">Nobody here</span>'}</div>` : '';
+  const mv = people.filter(changed); $('#changes').hidden = !mv.length;
+  $('#moves').innerHTML = mv.map((p) => `<li><span><b>${e(p.n)}</b>: ${p.wx === null ? 'not placed' : BOX[p.wy][p.wx]} to ${BOX[p.y][p.x]}<small>${e(p.why)}</small></span><button class="ui-btn ui-btn--sm" data-undo="${e(p.n)}" aria-label="Undo for ${e(p.n)}">Undo</button></li>`).join('');
+  lines(list);
+}
+const small = () => matchMedia('(max-width: 760px)').matches;
+/* an arrow from the box in June to the name now */
+function lines(list) {
+  const svg = $('#lines'); if (!since || small()) { svg.innerHTML = ''; return; }
+  const o = $('#map').getBoundingClientRect(), used = {};
+  svg.innerHTML = list.map((p) => {
+    const c = $$('.chip').find((x) => x.dataset.p === p.n).getBoundingClientRect(), b = $(`.box[data-x="${p.jx}"][data-y="${p.jy}"]`).getBoundingClientRect(), k = p.jx + '' + p.jy, i = used[k] = (used[k] ?? -1) + 1;
+    const ax = b.left - o.left + b.width * (.3 + .17 * i), ay = b.top - o.top + b.height * (p.jy < p.y ? .5 : .62), cx = c.left - o.left + c.width / 2, cy = c.top - o.top + c.height / 2, dx = cx - ax, dy = cy - ay;
+    const flat = Math.abs(dx) / c.width > Math.abs(dy) / c.height, ex = flat ? cx - Math.sign(dx) * (c.width / 2 + 9) : cx + (dy > 0 ? c.width / 2 - 6 : Math.max(-c.width / 3, Math.min(c.width / 3, -dx * .2))), ey = flat ? cy : cy - Math.sign(dy) * (c.height / 2 + 9), r = Math.atan2(flat ? 0 : dy, flat ? dx : 0) * 180 / Math.PI;
+    const mid = flat ? `C${(ax + ex) / 2} ${ay} ${(ax + ex) / 2} ${ey}` : `C${ax} ${(ay + ey) / 2} ${ex} ${(ay + ey) / 2}`;
+    return `<path d="M${ax} ${ay}${mid} ${ex} ${ey}"/><circle cx="${ax}" cy="${ay}" r="4"/><path class="head" transform="translate(${ex} ${ey}) rotate(${r})" d="M8 0L-3 -5V5z"/>`;
+  }).join('');
+}
+function open(p, x, y) {
+  cur = p; $('#who').textContent = p.n;
+  $('#facts').innerHTML = `<li><span>Manager</span><b>${e(TEAMS[p.t])}</b></li><li><span>Rating this half-year</span><b>${PERF[p.wx ?? 1][0]}</b></li><li><span>In June</span><b>${BOX[p.jy][p.jx]}</b></li>${p.did ? `<li><span>Since then</span><b>${e(p.did)}</b></li>` : ''}`;
+  $('#perf').value = x ?? p.x ?? 1; $('#pot').value = y ?? p.y ?? 1; $('#why').value = p.why; clear(); preview(); ui.open('one'); if (x !== undefined) $('#why').focus();
+}
+const clear = () => { $('#whye').hidden = true; $('#why').removeAttribute('aria-invalid'); };
+function preview() { const x = +$('#perf').value, y = +$('#pot').value, same = x === cur.x && y === cur.y, back = x === cur.wx && y === cur.wy; $('#to').innerHTML = same ? `Stands in <b>${BOX[y][x]}</b>.` : `Moves to <b>${BOX[y][x]}</b>.`; $('#whyf').hidden = same || back; $('#save').disabled = same; $('#save').textContent = cur.x === null ? 'Place' : 'Move'; }
+$('#perf').onchange = $('#pot').onchange = preview; $('#why').oninput = clear;
+$('#f').onsubmit = (ev) => {
+  ev.preventDefault(); if ($('#save').disabled) return; const x = +$('#perf').value, y = +$('#pot').value, w = $('#why').value.trim();
+  if (!$('#whyf').hidden && !w) { $('#whye').hidden = false; $('#why').setAttribute('aria-invalid', 'true'); $('#why').focus(); return; }
+  const p = cur; p.x = x; p.y = y; p.why = $('#whyf').hidden ? '' : w; at = [x, y]; if (since) { since = false; $('#since').checked = false; } ui.close('one'); draw(); focus(p.n); ui.say(`${p.n} is now in ${BOX[y][x]}`);
+};
+const focus = (n) => setTimeout(() => $$('.chip').find((c) => c.dataset.p === n)?.focus(), 30);
+$('#team').onchange = (ev) => { team = +ev.target.value; draw(); }; $('#since').onchange = (ev) => { since = ev.target.checked; if (since && small()) { const p = people.find(moved); if (p) at = [p.x, p.y]; } draw(); };
+$('#moves').onclick = (ev) => { const b = ev.target.closest('[data-undo]'); if (!b) return; const p = get(b.dataset.undo); p.x = p.wx; p.y = p.wy; p.why = ''; if (p.x !== null) at = [p.x, p.y]; draw(); focus(p.n); };
+document.addEventListener('click', (ev) => { const c = ev.target.closest('.chip'), h = ev.target.closest('button.bh'); if (c && !swallow) open(get(c.dataset.p)); if (h) { const b = h.parentElement.dataset; at = [+b.x, +b.y]; draw(); $(`.box[data-x="${b.x}"][data-y="${b.y}"] .bh`).focus(); } });
+/* dragging a name with the mouse or a pen; the drop asks why */
+let d, swallow = false;
+document.addEventListener('pointerdown', (ev) => { const c = ev.target.closest('.chip'); if (c && ev.button === 0 && ev.pointerType !== 'touch' && !since) d = { c, x: ev.clientX, y: ev.clientY }; });
+addEventListener('pointermove', (ev) => {
+  if (!d) return;
+  if (!d.g) { if (Math.hypot(ev.clientX - d.x, ev.clientY - d.y) < 6) return; d.g = d.c.cloneNode(true); d.g.classList.add('ghost'); document.body.append(d.g); d.c.classList.add('is-lift'); }
+  d.g.style.left = ev.clientX + 'px'; d.g.style.top = ev.clientY + 'px';
+  const b = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.box'); if (b !== d.over) { d.over?.classList.remove('is-over'); d.over = b; b?.classList.add('is-over'); }
+});
+const drop = (ev) => { if (!d) return; const x = d; d = null; if (!x.g) return; x.g.remove(); x.c.classList.remove('is-lift'); x.over?.classList.remove('is-over'); swallow = true; setTimeout(() => { swallow = false; }, 50);
+  if (ev.type === 'pointerup' && x.over) { const p = get(x.c.dataset.p), X = +x.over.dataset.x, Y = +x.over.dataset.y; if (X !== p.x || Y !== p.y) open(p, X, Y); } };
+addEventListener('pointerup', drop); addEventListener('pointercancel', drop); addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && d?.g) drop(ev); });
+let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; draw(); } });
+draw();
+</script>
+</body>
+</html>

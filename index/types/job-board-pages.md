@@ -3,8 +3,8 @@
 
 Find a job that fits, read what it asks, apply, and follow what becomes of it.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: job-board-pages/job-advert, job-board-pages/job-application-form, job-board-pages/my-applications, job-board-pages/employer-with-score-and-pay, job-board-pages/what-the-job-is-like.
-11 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: careers page, job listings, open positions, open roles, vacancies, job search, jobs page, work with us, join us, recruitment site, job application form, apply for a job, application form, CV upload, resume upload, resume parsing, job advert, job posting, job description, job detail page, job details, single job, job page, employer profile page, company reviews page, employer rating, company profile, employers, company listing, employer reviews, salary by role, my applications, application status, applied jobs, candidate portal, track my application, career guide, occupation profile, job profile, how to become page, occupation guide.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: job-board-pages/job-advert, job-board-pages/job-application-form, job-board-pages/my-applications, job-board-pages/employer-with-score-and-pay, job-board-pages/what-the-job-is-like, job-board-pages/jobs-inside-your-company.
+12 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: careers page, job listings, open positions, open roles, vacancies, job search, jobs page, work with us, join us, recruitment site, job application form, apply for a job, application form, CV upload, resume upload, resume parsing, job advert, job posting, job description, job detail page, job details, single job, job page, employer profile page, company reviews page, employer rating, company profile, employers, company listing, employer reviews, salary by role, my applications, application status, applied jobs, candidate portal, track my application, career guide, occupation profile, job profile, how to become page, occupation guide, internal job market, internal job board, talent marketplace, internal talent marketplace, internal mobility, gigs, stretch assignments, internal vacancies.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If your board lists many employers and people want to know what one is like: **Employer profile page** (`employer-with-score-and-pay`). Score, pay and reviews from staff, by kind of work. Do not start it before you have enough reviews.
 - If people have applied and want to know where they stand: **My job applications** (`my-applications`). What they must do is on top, and each application says by when they hear. It saves the emails that ask.
 - If people do not know yet which kind of work they want: **Career guide** (`what-the-job-is-like`). It explains the occupation, its pay and the way there, and only then shows open jobs.
+- If your own staff look for a next job or a project beside theirs: **Internal job market** (`jobs-inside-your-company`). It shows the skill they lack and when their manager hears, the two things that keep people from asking.
 
 ## Compare
 
@@ -35,6 +36,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Employer profile page | The score by staff | Not for reading: one employer | One press, then its jobs | Pay and hours, told by staff | Any, on boards with many employers | Real reviews, checked by you | Good: one column, buttons stay |
 | Career guide | Pay, hours, way there, outlook | Not for reading: one occupation | One press to its open jobs | Good, before the search starts | Any; one guide per occupation | Pay and outlook, once a year | Good: long page, button stays |
 | Matched jobs feed | Jobs with reasons | Good: reasons first, text later | Poor, if your profile differs | Best, for the wishes it asks | 40 and up | Profiles, facts and fair rules | Good: one card at a time |
+| Internal job market | Your skills against each job | Good: reasons in the row | By skill, not by name | Good: also a few hours | Any, for one company’s staff | Skills, projects and who is told | Good: one row at a time |
 | Jobs by weekly availability | Your week, then matching shifts | Fair: shifts compare at a glance | Poor: a long A to Z | Best for shifts, ignores skills | 15 to 300 | Real shift times for every job | Good: tap the grid, then list |
 
 ## Options
@@ -89,7 +91,12 @@ One occupation explained: a normal day, the pay, how many are needed, and the co
 Jobs picked for you, each with what fits and what does not. Best for: People who come back, on boards that know what they want and can do. Avoid when: It is a first visit without a profile, there are few jobs, or you cannot say why a job was picked. In the test: Pleasant when it is about you. For your brother, or for nights, it is the wrong page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/matched-jobs-feed.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/matched-jobs-feed.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/matched-jobs-feed-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/matched-jobs-feed.html)
 
-### 11. Jobs by weekly availability (`jobs-by-weekly-availability`)
+### 11. Internal job market (`jobs-inside-your-company`)
+
+Jobs and part-time projects inside the firm, each with the skill you lack and who is told. Best for: Companies with a few hundred people or more, who want to keep staff that look for something new. Avoid when: Everybody knows everybody, or managers may block every move. Then a list by team is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/jobs-inside-your-company.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/jobs-inside-your-company.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/jobs-inside-your-company-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/jobs-inside-your-company.html)
+
+### 12. Jobs by weekly availability (`jobs-by-weekly-availability`)
 
 New idea, not seen in a product yet. Tick when you are free, and see each job’s shifts against your week. Best for: Shift work in shops, care, warehouses and cafés, for people with a week that is partly taken. Avoid when: Most jobs are Monday to Friday, or shifts are not known before somebody starts. In the test: The one page that proves a job fits the week. For one trade it is the slow way round.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/jobs-by-weekly-availability.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/jobs-by-weekly-availability.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/previews/jobs-by-weekly-availability-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/job-board-pages/jobs-by-weekly-availability.html)
@@ -113,6 +120,7 @@ New idea, not seen in a product yet. Tick when you are free, and see each job’
 - A status such as “Under review” for eight weeks. Say what comes next and by when.
 - A career guide with only the nice sides. Say what is hard, or people leave the course.
 - One pay figure for an occupation. Show the start, later, and where it comes from.
+- An internal application the manager learns of by accident. Say before the press who hears it, and when.
 
 ## Test results
 

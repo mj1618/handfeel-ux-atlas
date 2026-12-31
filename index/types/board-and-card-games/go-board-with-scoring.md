@@ -3,7 +3,7 @@
 
 Place stones on the crossings. After both pass, each point shows whose it is and the sum stands beside.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Go, and other games where the held area decides

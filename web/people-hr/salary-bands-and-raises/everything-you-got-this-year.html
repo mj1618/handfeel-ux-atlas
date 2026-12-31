@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Total rewards statement</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.ui-page { max-width: 860px; margin-inline: auto; }
+h1:focus { outline: 0; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; justify-content: space-between; } .bar h1 { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.018em; } .bar p { margin: 2px 0 0; color: var(--text-muted); } .bar .ui-row { flex-wrap: wrap; }
+.sum { margin: 0; } .big { display: block; font-size: 44px; line-height: 52px; font-weight: 600; letter-spacing: -.028em; font-variant-numeric: tabular-nums; } .sum p { margin: 4px 0 0; line-height: 22px; text-wrap: pretty; max-width: 62ch; } .sum b { font-weight: 600; }
+/* one bar, two groups: what came into the account, and what was paid on top */
+.whole { display: flex; gap: 3px; height: 28px; } .whole button { border: 0; padding: 0; margin: 0; min-width: 24px; background: var(--c); cursor: pointer; border-radius: 2px; } .whole button:first-child { border-radius: 6px 2px 2px 6px; } .whole button:last-child { border-radius: 2px 6px 6px 2px; } .whole button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .whole .gap { flex: 0 0 8px; }
+.k1 { --c: var(--accent); } .k2 { --c: color-mix(in oklab, var(--accent) 72%, var(--surface)); } .k3 { --c: color-mix(in oklab, var(--accent) 50%, var(--surface)); } .k4 { --c: color-mix(in oklab, var(--text) 58%, var(--surface)); } .k5 { --c: color-mix(in oklab, var(--text) 42%, var(--surface)); } .k6 { --c: color-mix(in oklab, var(--text) 30%, var(--surface)); }
+.grp { display: grid; } .grp > h2 { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--line-press); font-size: 16px; line-height: 24px; font-weight: 600; } .grp > h2 span:last-child { font-variant-numeric: tabular-nums; }
+.part { border-bottom: 1px solid var(--line); } .part summary { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 16px; gap: 0 12px; align-items: center; min-height: 60px; padding: 8px 0; cursor: pointer; list-style: none; line-height: 20px; } .part summary::-webkit-details-marker { display: none; } .part summary:hover { background: var(--wash-1); } .part summary::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--c); } .part summary > span:nth-child(1) b { font-weight: 500; } .part small { display: block; color: var(--text-muted); font-size: 13px; line-height: 19px; text-wrap: pretty; } .part .n { text-align: right; font-variant-numeric: tabular-nums; } .part[open] summary .ui-icon { rotate: 180deg; }
+.in { padding: 0 28px 20px 24px; } .in table { width: 100%; border-collapse: collapse; } .in td { padding: 7px 0; border-top: 1px solid var(--line); line-height: 20px; vertical-align: top; } .in td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 16px; } .in p { margin: 10px 0 0; color: var(--text-muted); font-size: 13px; line-height: 20px; text-wrap: pretty; }
+.not { margin: 0; color: var(--text-muted); line-height: 21px; text-wrap: pretty; } .not b { color: var(--text); font-weight: 500; }
+@media (max-width: 640px) { .ui-page { padding: 20px 16px 40px; } .big { font-size: 36px; line-height: 44px; } .bar .ui-row { width: 100%; } .bar .ui-select { flex: 1; } .in { padding: 0 0 16px; } .part summary { min-height: 64px; } }
+@media print { .part summary .ui-icon { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="bar"><div><h1 id="h" tabindex="-1">Everything you got in 2026</h1><p id="me">Ravi Menon, senior support agent</p></div><div class="ui-row ui-noprint"><span class="ui-select"><select id="year" aria-label="Year"><option value="2026">2026</option><option value="2025">2025</option></select></span><button class="ui-btn" id="pdf"><i data-ui-icon="download"></i>Save as PDF</button></div></header>
+  <section class="sum" aria-live="polite" id="sum"></section>
+  <div class="whole" id="whole" role="group" aria-label="Parts of the whole"></div>
+  <section class="grp" id="paid"></section>
+  <section class="grp" id="top"></section>
+  <p class="not" id="not"></p>
+  <p class="ui-small ui-muted" style="margin:0">All amounts before tax. Something looks wrong? <button class="ui-link" type="button" id="ask">Ask Grace or payroll</button></p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="q" aria-labelledby="qt"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="qt">What looks wrong?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="qp">About</label><span class="ui-select"><select id="qp"></select></span></div><div class="ui-field"><label class="ui-label" for="qx">Your question</label><textarea class="ui-textarea" id="qx" rows="3" aria-describedby="qe"></textarea><p class="ui-error" id="qe" hidden><i data-ui-icon="alert sm"></i><span>Write what you expected to see</span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="qs">Send to payroll</button></div></dialog>
+<script>
+const $ = (id) => document.getElementById(id), S = ui.state, usd = (n) => '$' + Math.round(n).toLocaleString('en-AU');
+/* key, name, one line, amount, colour, lines behind it, a remark. The first group is in the account, the second is paid on top */
+const Y = {
+  2026: { paid: [
+    ['pay', 'Pay', '$88,400 a year, all twelve months', 88400, 'k1', [['January to December, 12 times $7,366.67', 88400]], 'Your days off are in here: 20 days of leave and 3 sick days were paid like any other day.'],
+    ['bonus', 'Bonus', 'For 2025, paid in March', 6200, 'k2', [['Your part: goals exceeded', 4100], ['Company part: 105% of plan', 2100]], 'The bonus for 2026 is decided in February and counts for next year.'],
+    ['shares', 'Shares that became yours', '120 shares on 1 July, at $41.30', 4956, 'k3', [['120 shares at $41.30, the price of that day', 4956]], 'At yesterday’s price of $44.10 they are worth $5,292. Another 360 shares become yours by July 2029 and are not counted here.']],
+  top: [
+    ['pension', 'Pension', 'We paid $850 a month into your fund', 10200, 'k4', [['12 payments of $850', 10200]], 'What you put in yourself, $2,400, came out of your pay and is not counted twice.'],
+    ['health', 'Health cover', 'For you and two children', 2880, 'k5', [['We pay $240 a month', 2880], ['You pay nothing', 0]], 'Bought alone, the same cover costs about $310 a month.'],
+    ['rest', 'Training, phone and travel', 'Four smaller things', 2164, 'k6', [['Course: leading your first team', 1150], ['Phone plan, 12 times $32', 384], ['Bike repair, up to $300 a year', 180], ['Conference in Melbourne, ticket', 450]], 'Travel for work, $612, is not a reward. You got back what you had spent.']] },
+  2025: { paid: [
+    ['pay', 'Pay', 'Four days a week until June, a raise in October', 75400, 'k1', [['January to June, four days a week at $82,000', 32800], ['July to September at $82,000', 20500], ['October to December at $88,400', 22100]], 'Your days off are in here.'],
+    ['bonus', 'Bonus', 'For 2024, paid in March', 5100, 'k2', [['Your part: goals exceeded', 3400], ['Company part: 98% of plan', 1700]], ''],
+    ['shares', 'Shares that became yours', '120 shares on 1 July, at $36.80', 4416, 'k3', [['120 shares at $36.80, the price of that day', 4416]], '']],
+  top: [
+    ['pension', 'Pension', 'We paid into your fund every month', 8700, 'k4', [['January to June, 6 times $640', 3840], ['July to December, 6 times $810', 4860]], ''],
+    ['health', 'Health cover', 'For you and two children', 2760, 'k5', [['We paid $230 a month', 2760]], ''],
+    ['rest', 'Training and phone', 'Two smaller things', 744, 'k6', [['Course: difficult calls', 360], ['Phone plan, 12 times $32', 384]], '']] } };
+if (S === 'only-pay-and-pension') { Y[2026].paid = [['pay', 'Pay', 'From 2 November', 11000, 'k1', [['November, from the 2nd', 5500], ['December', 5500]], 'You started on 2 November, so this is two months.']]; Y[2026].top = [['pension', 'Pension', 'We paid $635 a month into your fund', 1270, 'k4', [['2 payments of $635', 1270]], '']]; $('year').options[1].remove(); $('me').textContent = 'Isla Petrov, support agent'; }
+let y = S === 'last-year' ? 2025 : 2026, open = S === 'shares-open' ? 'shares' : null; $('year').value = y;
+const total = (l) => l.reduce((t, p) => t + p[3], 0), money = (n) => n ? usd(n) : '$0';
+function draw() {
+  const d = Y[y], a = total(d.paid), b = total(d.top), all = a + b, before = y === 2026 && $('year').options.length > 1 && total(Y[2025].paid) + total(Y[2025].top);
+  $('h').textContent = `Everything you got in ${y}`;
+  $('sum').innerHTML = `<b class="big">${usd(all)}</b><p><b>${usd(a)}</b> went to you. On top of that we paid <b>${usd(b)}</b> for you.${before ? ` In 2025 it was ${usd(before)}.` : ''}</p>`;
+  const seg = (p) => `<button type="button" class="${p[4]}" style="flex:${p[3]} 1 0" data-go="${p[0]}" data-ui-tip="${p[1]}, ${usd(p[3])}" aria-label="${p[1]}, ${usd(p[3])}, ${Math.round(p[3] / all * 100)}%"></button>`;
+  $('whole').innerHTML = d.paid.map(seg).join('') + '<span class="gap"></span>' + d.top.map(seg).join('');
+  const part = (p) => `<details class="part ${p[4]}" id="p-${p[0]}" ${open === p[0] ? 'open' : ''}><summary><span><b>${p[1]}</b><small>${p[2]}</small></span><span class="n">${usd(p[3])}</span>${ui.icon('chevron-down', 'sm')}</summary><div class="in"><table><tbody>${p[5].map(([t, n]) => `<tr><td>${t}</td><td>${money(n)}</td></tr>`).join('')}</tbody></table>${p[6] ? `<p>${p[6]}</p>` : ''}</div></details>`;
+  $('paid').innerHTML = `<h2><span>Went to you</span><span>${usd(a)}</span></h2>${d.paid.map(part).join('')}`; $('top').innerHTML = `<h2><span>Paid for you, on top</span><span>${usd(b)}</span></h2>${d.top.map(part).join('')}`;
+  const n = S === 'only-pay-and-pension'; $('not').innerHTML = n ? '<b>Not yet:</b> health cover starts after three months. Your first shares can become yours in November 2027.' : y === 2026 ? '<b>Not counted:</b> 360 shares that are not yours yet, and travel costs you got back.' : '<b>Not counted:</b> 480 shares that were not yours yet.';
+  $('qp').innerHTML = [...d.paid, ...d.top].map((p) => `<option>${p[1]}, ${usd(p[3])}</option>`).join('');
+}
+$('year').onchange = () => { y = +$('year').value; open = document.querySelector('.part[open]')?.id.slice(2) ?? null; draw(); };
+$('whole').onclick = (e) => { const b = e.target.closest('[data-go]'); if (!b) return; const d = $('p-' + b.dataset.go); d.open = true; d.querySelector('summary').focus({ preventScroll: true }); d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+$('pdf').onclick = () => { const l = [...document.querySelectorAll('.part')], was = l.map((d) => d.open); l.forEach((d) => { d.open = true; }); window.print(); l.forEach((d, i) => { d.open = was[i]; }); };
+$('ask').onclick = (e) => { const d = document.querySelector('.part[open]'); if (d) $('qp').selectedIndex = [...document.querySelectorAll('.part')].indexOf(d); $('qe').hidden = true; $('qx').removeAttribute('aria-invalid'); ui.open('q', e.currentTarget); };
+$('qx').oninput = () => { $('qe').hidden = true; $('qx').removeAttribute('aria-invalid'); };
+$('qs').onclick = () => { if (!$('qx').value.trim()) { $('qe').hidden = false; $('qx').setAttribute('aria-invalid', 'true'); $('qx').focus(); return; } ui.close('q'); $('qx').value = ''; ui.toast('Sent to payroll. You get an answer by Thursday', { kind: 'good' }); };
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts a comparison should ignore</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } p, h1, h2, h3, ul { margin: 0; } ul { padding: 0; list-style: none; } [hidden] { display: none !important; } canvas { display: block; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; min-height: 100dvh; } .see { padding: 24px; display: grid; gap: 16px; align-content: start; min-width: 0; } .side { border-left: 1px solid var(--line); padding: 24px; display: grid; gap: 28px; align-content: start; min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .head div { margin-right: auto; } h1 { font-size: var(--fs-20); line-height: var(--lh-20); } h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); }
+  .shot { position: relative; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--sheet); touch-action: pan-y; } .shot canvas { width: 100%; height: auto; border-radius: var(--r-md); } .shot.is-drawing { cursor: crosshair; touch-action: none; }
+  .mark { position: absolute; padding: 0; border-radius: 6px; border: 3px solid var(--hit); background: none; cursor: pointer; } .mark b, .out b { position: absolute; right: -10px; top: -14px; min-width: 24px; height: 24px; display: grid; place-items: center; border-radius: 12px; background: var(--hit); color: var(--sheet); font-size: var(--fs-13); } .mark:focus-visible, .mark.is-hot { outline: 3px solid var(--hit); outline-offset: 3px; } .mark.is-done { border-color: var(--strong); } .mark.is-done b { background: var(--strong); color: var(--on-strong); }
+  .out { position: absolute; border-radius: 6px; border: 1.5px dashed var(--grey); background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--grey) 38%, transparent) 0 2px, color-mix(in srgb, var(--sheet) 45%, transparent) 2px 8px); pointer-events: none; } .out.is-hot { border: 3px solid var(--grey); }
+  .draft { position: absolute; border: 2px solid var(--primary); background: color-mix(in srgb, var(--primary) 16%, transparent); border-radius: 4px; cursor: move; touch-action: none; } .draft:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; } .draft i { position: absolute; right: -9px; bottom: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--primary); border: 2px solid var(--sheet); cursor: nwse-resize; } .draft i::after { content: ""; position: absolute; inset: -14px; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 40px; } .foot p { flex: 1 1 220px; }
+  .list { display: grid; margin-top: 8px; } .list > li { border-top: 1px solid var(--line); padding: 12px 0; } .list > li:last-child { border-bottom: 1px solid var(--line); }
+  .ch { display: grid; gap: 8px; } .ch__t { display: flex; align-items: center; gap: 8px; } .ch__t .no { flex: none; min-width: 24px; height: 24px; display: grid; place-items: center; border-radius: 12px; background: var(--hit); color: var(--sheet); font-size: var(--fs-13); } .ch__t b { font-weight: var(--fw-strong); min-width: 0; } .ch__t .ui-status { margin-left: auto; }
+  .ch__c { display: grid; grid-template-columns: 1fr 16px 1fr; align-items: center; gap: 6px; } .ch__c canvas { width: 100%; height: 52px; object-fit: contain; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--sheet); } .ch__b { display: flex; flex-wrap: wrap; gap: 6px; } .ch__b .ui-btn--ghost { margin-left: auto; }
+  .ru { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; } .ru .ui-two span, .ru .ui-two small { white-space: normal; } .ru .ui-alert { grid-column: 1 / -1; }
+  @media (max-width: 1000px) { main { grid-template-columns: minmax(0, 1fr); align-content: start; } .see, .side { padding: 16px; } .side { border: 0; border-top: 1px solid var(--line); } }
+  @media (max-width: 600px) { .mark b { transform: scale(.85); } .out { border-width: 1px; } .mark { border-width: 2px; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="see" aria-label="The page in version 4.8">
+    <div class="head"><div><h1>Order confirmation</h1><p class="ui-small ui-muted" id="sum" aria-live="polite"></p></div><label class="ui-choice" style="width:auto"><input class="ui-switch" type="checkbox" role="switch" id="see" checked><span>Show what is left out</span></label></div>
+    <div class="shot" id="shot"><canvas id="cv" role="img" aria-label="Order confirmation, version 4.8"></canvas><div id="marks"></div><div class="draft" id="draft" tabindex="0" role="group" aria-label="Area to leave out. Arrow keys move it, Shift and arrow keys change its size" hidden><i></i></div></div>
+    <div class="foot" id="foot"></div>
+  </section>
+  <section class="side" aria-label="Changes and what is left out"><div class="ui-alert" id="tip" hidden><div class="ui-alert__body"><p class="ui-alert__title">5 places always change</p><p>Version 4.7 was photographed twice, and they differed there too.</p></div><button class="ui-btn ui-btn--sm ui-btn--primary" id="auto">Leave out all 5</button></div>
+    <div><h2 id="ch"></h2><ul class="list" id="changes"></ul></div>
+    <div><h2 id="rh">Left out of every comparison</h2><ul class="list" id="rules"></ul></div></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="how" popover aria-label="Leave out"></div>
+<div class="ui-menu ui-menu--sheet" id="more" popover aria-label="This rule"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+/* the page of an online shop, drawn twice: live (4.7) and new (4.8). It keeps its own colours in every theme */
+const INK = 'oklch(0.25 0.02 265)', SOFT = 'oklch(0.5 0.02 265)', LINE = 'oklch(0.88 0.008 265)', PALE = 'oklch(0.96 0.006 265)', PAGE = 'oklch(1 0 0)', OLD = 'oklch(0.47 0.13 258)', NEW = 'oklch(0.46 0.1 155)', W = 960, H = 600;
+for (const [k, v] of [['hit', 'oklch(0.52 0.22 0)'], ['sheet', PAGE], ['grey', SOFT]]) document.documentElement.style.setProperty('--' + k, v);
+const GOODS = [['2 × Stoneware mug, speckled', '48.00', 'oklch(0.86 0.03 85)'], ['1 × Linen tea towel', '18.50', 'oklch(0.62 0.09 245)'], ['1 × Oak serving board', '18.00', 'oklch(0.68 0.08 62)']];
+/* id, name, kind (none = a real change), before, after, place */
+const PARTS = [['no', 'Order number', 'number', '4171', '4182', 36, 128, 116, 32], ['time', 'Time of the order', 'time', '9:02 am', '2:14 pm', 160, 128, 164, 32], ['eta', 'Delivery date', 'time', 'Wednesday 30 December', 'Thursday 31 December', 36, 164, 296, 32], ['count', 'People counter', 'number', '12', '38', 636, 116, 288, 36], ['ad', 'Advert', 'area', '', '', 640, 168, 280, 190], ['btn', 'Button colour', '', '', '', 40, 212, 220, 44], ['total', 'Order total', '', '', '', 530, 508, 94, 40]].map(([id, name, kind, was, now, x, y, w, h]) => ({ id, name, kind, was, now, x, y, w, h })), part = (id) => PARTS.find((p) => p.id === id);
+function shot(v) {
+  const cv = document.createElement('canvas'), g = cv.getContext('2d'), n = v === 'new'; cv.width = W * 2; cv.height = H * 2; g.scale(2, 2); g.textBaseline = 'middle';
+  const R = (x, y, w, h, f, r = 0) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = f; g.fill(); }, T = (t, x, y, s = 15, c = INK, w = 400, al = 'left') => { g.font = `${w} ${s}px system-ui, sans-serif`; g.fillStyle = c; g.textAlign = al; g.fillText(t, x, y); }, val = (id) => part(id)[n ? 'now' : 'was'];
+  R(0, 0, W, H, PAGE); T('Harrow Street', 40, 30, 17, INK, 700); ['Shop', 'Sale', 'About'].forEach((t, i) => T(t, 220 + i * 70, 30, 14, SOFT)); T('Basket (0)', W - 40, 30, 14, INK, 400, 'right'); R(0, 58, W, 1, LINE);
+  T('Thank you, Priya', 40, 100, 28, INK, 700); T(`Order ${val('no')},`, 42, 144); T(`placed at ${val('time')}`, 168, 144); T(`Arrives ${val('eta')}`, 42, 180, 15, INK, 600);
+  R(40, 212, 220, 44, n ? NEW : OLD, 8); T('Follow your order', 150, 234, 15, PAGE, 600, 'center');
+  GOODS.forEach(([t, p, c], i) => { const y = 284 + i * 72; R(40, y, 56, 56, PALE, 6); R(56, y + 15, 24, 28, c, 4); T(t, 116, y + 28); T('$' + p, 620, y + 28, 15, INK, 400, 'right'); });
+  R(40, 504, 580, 1, LINE); T('Total paid', 40, 530, 18, INK, 700); g.save(); g.beginPath(); g.rect(0, 500, 622, 60); g.clip(); T('$84.50', 620 + (n ? 24 : 0), 530, 18, INK, 700, 'right'); g.restore();
+  T(`${val('count')} people bought a mug today`, 646, 134, 14, SOFT);
+  if (n) { R(640, 168, 280, 190, 'oklch(0.9 0.06 85)', 10); T('New linen', 664, 210, 24, INK, 700); T('In six colours', 664, 240, 15); ['245', '20', '150', '85', '300', '45'].forEach((h, i) => R(664 + i * 38, 290, 30, 40, `oklch(0.62 0.1 ${h})`, 4)); } else { R(640, 168, 280, 190, 'oklch(0.32 0.05 260)', 10); T('Lamps', 664, 210, 24, PAGE, 700); T('20% off this week', 664, 240, 15, PAGE); R(830, 220, 50, 44, 'oklch(0.85 0.12 90)', 8); R(852, 264, 6, 60, 'oklch(0.7 0.1 75)'); }
+  return cv;
+}
+const A = shot('old'), B = shot('new'), KIND = { time: 'Times and dates', number: 'Counted numbers' }, MAY = { time: 'Any time or date is fine', number: 'Any number is fine', area: 'Anything may be here' };
+let rules = [], ans = {}, draft = null, who = null, uid = 1;
+const covers = (r, p) => r.kind ? p.kind === r.kind : r.part ? p.id === r.part : p.x < r.x + r.w && p.x + p.w > r.x && p.y < r.y + r.h && p.y + p.h > r.y;
+const active = () => rules.filter((r) => r.on), left = (p) => active().some((r) => covers(r, p) && !(r.not || []).includes(p.id)), real = () => PARTS.filter((p) => !left(p)), pc = (a) => `left:${a.x / W * 100}%;top:${a.y / H * 100}%;width:${a.w / W * 100}%;height:${a.h / H * 100}%`;
+const mk = (o) => ({ id: uid++, on: true, by: 'you', ...o }), auto = () => [mk({ kind: 'time', by: 'auto' }), mk({ kind: 'number', by: 'auto' }), mk({ part: 'ad', by: 'auto' })];
+const nameOf = (r) => r.kind ? KIND[r.kind] : r.part ? part(r.part).name : 'Marked area', may = (r) => r.any ? MAY.area : MAY[r.kind || (r.part ? part(r.part).kind || 'area' : 'area')];
+function crop(cv, src, p) { const m = 10, x = Math.max(0, p.x - m), y = Math.max(0, p.y - m), w = Math.min(W - x, p.w + 2 * m), h = Math.min(H - y, p.h + 2 * m); cv.width = w * 2; cv.height = h * 2; cv.getContext('2d').drawImage(src, x * 2, y * 2, w * 2, h * 2, 0, 0, w * 2, h * 2); }
+const n1 = (n, a, b = a + 's') => `${n} ${n === 1 ? a : b}`;
+function draw(focus) {
+  const l = real(), out = PARTS.filter(left), open = l.filter((p) => !ans[p.id]); $('#sum').textContent = `${n1(l.length, 'change')} between 4.7 and 4.8, ${n1(out.length, 'place')} left out`;
+  $('#marks').innerHTML = ($('#see').checked ? [...out.filter((p) => !active().some((r) => !r.kind && !r.part && covers(r, p))), ...active().filter((r) => !r.kind && !r.part)].map((p) => `<span class="out" data-out="${p.id}" style="${pc(p)}"></span>`).join('') : '') + l.map((p, i) => `<button class="mark ${ans[p.id] ? 'is-done' : ''}" type="button" data-p="${p.id}" style="${pc(p)}" aria-label="Change ${i + 1}: ${p.name}"><b>${ans[p.id] ? ui.icon('check', 'sm') : i + 1}</b></button>`).join('');
+  $('#ch').textContent = !l.length ? 'Nothing else changed' : open.length ? `${n1(open.length, 'change')} to look at` : 'All changes are answered';
+  $('#changes').innerHTML = l.map((p, i) => `<li class="ch" data-p="${p.id}"><div class="ch__t"><span class="no">${i + 1}</span><b>${p.name}</b>${ans[p.id] ? `<span class="ui-status ${ans[p.id] === 'Fine' ? 'ui-status--done' : 'ui-status--stopped ui-status--bad'}">${ans[p.id]}</span>` : ''}</div><div class="ch__c"><canvas data-c="a" role="img" aria-label="Before"></canvas>${ui.icon('arrow-right', 'sm')}<canvas data-c="b" role="img" aria-label="After"></canvas></div><div class="ch__b">${ans[p.id] ? `<button class="ui-btn ui-btn--sm" data-a="">Change answer</button>` : `<button class="ui-btn ui-btn--sm" data-a="Fine">Fine</button><button class="ui-btn ui-btn--sm" data-a="Problem">Problem</button><button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-menu="how" data-ui-align="end">Always leave out</button>`}</div></li>`).join('') || '<li class="ui-muted">Both versions look the same everywhere else.</li>';
+  for (const li of $$('#changes [data-p]')) { const p = part(li.dataset.p); crop($('[data-c=a]', li), A, p); crop($('[data-c=b]', li), B, p); }
+  $('#rules').innerHTML = rules.map((r) => { const hit = PARTS.filter((p) => covers(r, p) && !(r.not || []).includes(p.id)), bad = r.on ? hit.filter((p) => !p.kind) : [], ex = hit.find((p) => p.was), n = nameOf(r); return `<li class="ru" data-r="${r.id}"><input class="ui-switch" type="checkbox" role="switch" ${r.on ? 'checked' : ''} aria-label="Leave out: ${n}"><span class="ui-two"><span>${n}</span><small>${may(r)}. ${ex ? `${ex.was} → ${ex.now}${hit.length > 1 ? `, ${hit.length - 1} more` : ''}` : r.by === 'auto' ? 'Found by itself' : 'Marked by you'}</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for ${n}"><i data-ui-icon="more"></i></button>${bad.length ? `<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>${bad.map((p) => p.name).join(' and ')} also changed in here, and nobody would see it.</p></div><button class="ui-btn ui-btn--sm" data-keep="${bad.map((p) => p.id)}">Show ${bad.length > 1 ? 'them' : 'it'}</button></div>` : ''}</li>`; }).join('') || '<li class="ui-muted">Nothing yet. Choose “Always leave out” at a change, or mark an area on the page.</li>';
+  $('#tip').hidden = rules.length > 0; $('#foot').innerHTML = draft ? `<p class="ui-small">Move the box over what always changes. Its corner changes the size.</p><button class="ui-btn" id="no">Cancel</button><button class="ui-btn ui-btn--primary" id="yes">Leave out this area</button>` : `<button class="ui-btn" id="area"><i data-ui-icon="plus"></i>Mark an area</button>`;
+  $('#shot').classList.toggle('is-drawing', !!draft); $('#draft').hidden = !draft; if (draft) $('#draft').style.cssText = pc(draft); if (focus) $(focus)?.focus({ preventScroll: true });
+}
+const undo = (say) => { const was = JSON.stringify([rules, ans]); return () => ui.toast(say, { action: 'Undo', onAction() { [rules, ans] = JSON.parse(was); draw(); } }); };
+function add(r, say) { const u = undo(say); rules.push(r); draw(`[data-r="${r.id}"] input`); u(); }
+$('#auto').onclick = () => { const u = undo('5 places are left out from now on'); rules = auto(); draw('#rules input'); u(); };
+$('#changes').addEventListener('click', (e) => { const p = part(e.target.closest('[data-p]')?.dataset.p); if (!p) return; const b = e.target.closest('[data-a]'); if (b) { const v = b.dataset.a; v ? ans[p.id] = v : delete ans[p.id]; draw(`#changes [data-p="${p.id}"] button`); } });
+$('#changes').addEventListener('click', (e) => { const b = e.target.closest('[data-ui-menu]'); if (b) menu(part(b.closest('[data-p]').dataset.p)); }, true);
+function menu(p) { who = p; $('#how').innerHTML = `<div class="ui-menu__label">${p.name}</div>${p.kind === 'time' || p.kind === 'number' ? `<button class="ui-menu__item" type="button" data-h="kind"><span class="ui-two"><span>All ${KIND[p.kind].toLowerCase()}</span><small>On every page. It must still be a ${p.kind === 'time' ? 'time or a date' : 'number'}</small></span></button>` : ''}<button class="ui-menu__item" type="button" data-h="part"><span class="ui-two"><span>Only this place</span><small>${p.kind ? 'On this page' : 'You would no longer see it break'}</small></span></button>`; }
+$('#how').addEventListener('click', (e) => { const h = e.target.closest('[data-h]')?.dataset.h; if (!h) return; ui.hide($('#how')); delete ans[who.id]; add(mk(h === 'kind' ? { kind: who.kind } : { part: who.id }), h === 'kind' ? `${KIND[who.kind]} are left out` : `${who.name} is left out`); });
+$('#marks').addEventListener('click', (e) => { const b = e.target.closest('.mark'); if (!b || draft) return; const li = $(`#changes [data-p="${b.dataset.p}"]`); li.scrollIntoView({ block: 'nearest' }); $('button', li).focus(); });
+$('#rules').addEventListener('change', (e) => { const r = rules.find((x) => x.id === +e.target.closest('[data-r]').dataset.r); r.on = e.target.checked; draw(`[data-r="${r.id}"] input`); });
+$('#rules').addEventListener('click', (e) => { const li = e.target.closest('[data-r]'), k = e.target.closest('[data-keep]'); if (!li) return; const r = rules.find((x) => x.id === +li.dataset.r); if (k) { r.not = [...(r.not || []), ...k.dataset.keep.split(',')]; draw(`#changes [data-p="${r.not.at(-1)}"] button`); } if (e.target.closest('[data-ui-menu]')) { who = r; $('#more').innerHTML = `<div class="ui-menu__label">What may stand here</div>${[[false, r.kind === 'time' ? 'Any time or date' : r.kind === 'number' ? 'Any number' : ''], [true, 'Anything at all']].filter((x) => x[1]).map(([v, t]) => `<button class="ui-menu__item" type="button" role="menuitemradio" aria-checked="${r.kind ? !!r.any === v : v}" data-any="${v}"><i data-ui-icon="check"></i><span>${t}</span></button>`).join('')}<div class="ui-menu__sep"></div><button class="ui-menu__item" type="button" data-rm><i data-ui-icon="eye"></i><span>Compare it again</span></button>`; } }, true);
+$('#more').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ui.hide($('#more')); if (b.dataset.any) { who.any = b.dataset.any === 'true'; draw(`[data-r="${who.id}"] [data-ui-menu]`); } else { const u = undo(`${nameOf(who)} compared again`); rules = rules.filter((r) => r.id !== who.id); draw('#area'); u(); } });
+for (const [ev, on] of [['pointerover', 1], ['pointerout', 0]]) $('.side').addEventListener(ev, (e) => { const li = e.target.closest?.('[data-r], [data-p]'); if (!li) return; const r = rules.find((x) => x.id === +li.dataset.r); $$('.mark, .out').forEach((m) => m.classList.toggle('is-hot', !!on && (m.dataset.p ? m.dataset.p === li.dataset.p : !!r && (+m.dataset.out === r.id || !!part(m.dataset.out) && covers(r, part(m.dataset.out)))))); });
+$('#see').onchange = () => draw();
+/* an area by hand: draw it, or move the box that is offered */
+const stop = () => { draft = null; draw('#area'); };
+$('#foot').addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'area') { draft = { x: 330, y: 230, w: 260, h: 130 }; draw('#draft'); } if (id === 'no') stop(); if (id === 'yes') { const d = draft; draft = null; add(mk({ x: d.x, y: d.y, w: d.w, h: d.h }), 'This area is left out'); } });
+let g = null; const at = (e) => { const r = $('#cv').getBoundingClientRect(); return { x: clamp((e.clientX - r.left) / r.width * W, 0, W), y: clamp((e.clientY - r.top) / r.height * H, 0, H) }; }, put = () => { $('#draft').style.cssText = pc(draft); };
+$('#shot').addEventListener('pointerdown', (e) => { if (!draft || e.button) return; e.preventDefault(); const p = at(e), how = e.target.tagName === 'I' ? 'size' : e.target.closest('#draft') ? 'move' : 'new'; $('#shot').setPointerCapture(e.pointerId); g = { p, how, d: { ...draft } }; if (how !== 'new') $('#draft').focus({ preventScroll: true }); });
+$('#shot').addEventListener('pointermove', (e) => { if (!g) return; const p = at(e), dx = p.x - g.p.x, dy = p.y - g.p.y; if (g.how === 'move') { draft.x = clamp(g.d.x + dx, 0, W - g.d.w); draft.y = clamp(g.d.y + dy, 0, H - g.d.h); } else if (g.how === 'size') { draft.w = clamp(g.d.w + dx, 24, W - g.d.x); draft.h = clamp(g.d.h + dy, 24, H - g.d.y); } else if (Math.hypot(dx, dy) > 8) draft = { x: Math.min(p.x, g.p.x), y: Math.min(p.y, g.p.y), w: Math.max(24, Math.abs(dx)), h: Math.max(24, Math.abs(dy)) }; put(); });
+for (const t of ['pointerup', 'pointercancel']) $('#shot').addEventListener(t, () => { g = null; });
+$('#draft').addEventListener('keydown', (e) => { const d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key]; if (d) { e.preventDefault(); if (e.shiftKey) { draft.w = clamp(draft.w + d[0], 24, W - draft.x); draft.h = clamp(draft.h + d[1], 24, H - draft.y); } else { draft.x = clamp(draft.x + d[0], 0, W - draft.w); draft.y = clamp(draft.y + d[1], 0, H - draft.h); } put(); } if (e.key === 'Enter') { e.preventDefault(); $('#yes').click(); } if (e.key === 'Escape') stop(); });
+crop($('#cv'), B, { x: 10, y: 10, w: W - 20, h: H - 20 });
+document.addEventListener('ui:state', () => { const s = ui.state; ans = {}; draft = null; rules = s === 'first-time' ? [] : auto(); if (s === 'too-much') rules = [...rules.slice(0, 2), mk({ x: 500, y: 160, w: 430, h: 396 })]; if (s === 'mark-an-area') { rules.pop(); draft = { x: 632, y: 160, w: 296, h: 206 }; } draw(); });
+</script>
+</body>
+</html>

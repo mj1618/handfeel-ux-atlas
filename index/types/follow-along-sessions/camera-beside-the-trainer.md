@@ -3,7 +3,7 @@
 
 See yourself next to the trainer; a line shows how low to go and only clean reps count.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Strength and rehabilitation exercises where form matters, on a device that can stand still.

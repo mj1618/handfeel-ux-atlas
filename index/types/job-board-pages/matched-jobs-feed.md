@@ -3,7 +3,7 @@
 
 Jobs picked for you, each with what fits and what does not.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages.md
 Rebuild it with the product's own components. 
 
 - Best for: People who come back, on boards that know what they want and can do.
@@ -102,6 +102,7 @@ Rebuild it with the product's own components.
 - [Matching questionnaire directory](https://mj1618.github.io/handfeel-ux-atlas/index/types/directory-pages/matching-questionnaire-directory.md) in Directory pages: Four short questions, then three entries, each with the reasons why it fits.
 - [Swipe actions list](https://mj1618.github.io/handfeel-ux-atlas/index/types/stacked-lists/swipe-for-the-usual.md) in Lists and feeds: Swipe a row right or left to deal with it. Buttons do the same, and Undo stays in the row.
 - Alternative to [Job list with detail panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/job-list-with-detail-panel.md): Jobs in a list at the left. Press one and all of it opens at the right.
+- Alternative to [Internal job market](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/jobs-inside-your-company.md): Jobs and part-time projects inside the firm, each with the skill you lack and who is told.
 
 ## Tested by agents, not by people
 

@@ -75,5 +75,6 @@ The model stays on top at 42 % of the height while the choices scroll under it. 
 
 - [3D model viewer](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/3d-model-viewer.md): Drag the model to turn it, zoom in, or jump to front, side and top.
 - [Gallery with sticky buy box](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-pages/gallery-with-sticky-buy-box.md) in Product pages: Pictures at the left. Price, choices and button stay in view at the right.
+- Alternative to [Build your house: plan, rooms, finish](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/build-your-house-in-steps.md) in Estate agent, new building and rental manager websites: Choose house and plot, change rooms on the plan, then the finishes. The price grows with every choice.
 - Alternative to [Turn a 3D model](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-zoom/turn-a-3d-model.md) in Product image zoom and size views: Drag to see it from any side, open it to look inside, change its colour, or follow named stops.
 - Alternative to [Sample room visualiser](https://mj1618.github.io/handfeel-ux-atlas/index/types/room-planners/sample-room-visualiser.md) in Room, garden and paint planners: Pick a ready room and press a paint, floor or fabric to see it there at once.

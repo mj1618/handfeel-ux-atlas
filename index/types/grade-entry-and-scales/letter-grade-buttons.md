@@ -3,7 +3,7 @@
 
 Every student has A, B, C, D, F, Missing and Excused in a row. One press is the grade.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Letters or levels without points: speaking, effort, behaviour, levels 1 to 4

@@ -3,7 +3,7 @@
 
 Faces above, and one row of labelled buttons at the foot that never moves.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Meetings, lessons, appointments and support with two to about nine faces.

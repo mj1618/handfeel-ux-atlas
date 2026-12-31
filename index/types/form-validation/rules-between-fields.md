@@ -3,7 +3,7 @@
 
 When two fields clash, one message joins both and offers ways to settle it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md
 Rebuild it with the product's own components. 
 
 - Best for: Start and end dates, a deposit and its total, shares that must add up.
@@ -89,7 +89,7 @@ The two fields stay side by side, so the bracket still joins them. The box is un
 - [Date ranges and periods](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges.md): Let someone say which days they mean, from one date to another.
 - Alternative to [Start and end date fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-ranges/start-and-end-fields.md) in Date ranges and periods: Two date fields side by side, typed or filled one after the other from one calendar.
 - Alternative to [Section edit mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/edit-the-group.md) in Details and inline editing: Edit turns one section into a form, with Save and Cancel for that section.
-- Alternative to [Validation rules with a message](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-validation/validation-rules.md) in Rules for what goes into a table: Say when a record is refused and what the person reads, and see which records break it today.
+- Alternative to [Typed in twice by two people](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/typed-in-by-two-people.md): Two people type the same paper without seeing each other. Only the fields that differ are settled.
 
 ## Tested by agents, not by people
 

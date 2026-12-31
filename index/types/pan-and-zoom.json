@@ -3,7 +3,7 @@
  "name": "Pan and zoom",
  "section": "navigation",
  "job": "Move around something larger than the screen, and look at it closely.",
- "summary": "Six ways: zoom buttons, pinch and double tap, wheel zoom in a page, hand tool, minimap, press an area.",
+ "summary": "Seven ways: zoom buttons, pinch and double tap, wheel zoom in a page, hand tool, minimap, press an area, view before.",
  "usefulness": 41,
  "aka": [
   "zoom controls",
@@ -34,7 +34,15 @@
   "grab to move",
   "middle mouse button pan",
   "pan mode",
-  "select tool"
+  "select tool",
+  "previous view",
+  "zoom previous",
+  "zoom last",
+  "view history",
+  "back to last view",
+  "saved views",
+  "spatial bookmarks",
+  "named views"
  ],
  "tags": [
   "canvas",
@@ -74,6 +82,11 @@
    "if": "A plain drag already does something else: it selects, moves or draws",
    "use": "hand-tool",
    "because": "The hand moves the view without touching the work, and Space borrows it for a second."
+  },
+  {
+   "if": "People compare two far places, or lose a spot they had just found",
+   "use": "back-to-the-last-view",
+   "because": "One press leads back to the exact place and zoom, without undoing any work."
   }
  ],
  "compare": {
@@ -126,6 +139,13 @@
     "Yes, hand button",
     "No, wants the screen",
     "High: tools must take turns"
+   ],
+   "back-to-the-last-view": [
+    "Buttons, wheel, pinch, keys",
+    "Name and picture of each stop",
+    "Yes",
+    "No, wants the screen",
+    "Low on top of zoom"
    ]
   }
  },
@@ -150,7 +170,8 @@
   "Steps of 10%: ten presses for one look. Half as large again is right",
   "Labels that grow to giant size or shrink to dust. Keep names readable at every size",
   "A blurred picture up close, because only the small one was loaded",
-  "A plain drag that sometimes moves the view and sometimes the work. Say which, and give the view a way of its own"
+  "A plain drag that sometimes moves the view and sometimes the work. Say which, and give the view a way of its own",
+  "One Undo for the view and for the work. Ctrl+Z must never move the view, and Back must never change the drawing."
  ],
  "usedIn": [
   "maps",
@@ -165,7 +186,8 @@
   "toolbars",
   "map-parts",
   "scroll-areas",
-  "wayfinding"
+  "wayfinding",
+  "back-and-history"
  ],
  "sources": [
   {
@@ -269,6 +291,14 @@
    "url": "https://tldraw.dev/sdk-features/tools",
    "publisher": "tldraw",
    "howUsed": "Select and hand are tools that take all input in turn: with the hand, a drag moves the camera",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Main Menu",
+   "url": "https://docs.librecad.org/en/latest/ref/menu.html",
+   "publisher": "LibreCAD",
+   "howUsed": "Previous View goes back to the earlier zoom of the drawing, apart from Undo.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -856,6 +886,10 @@
     {
      "ref": "pan-and-zoom/hand-tool",
      "as": "alternative"
+    },
+    {
+     "ref": "pan-and-zoom/back-to-the-last-view",
+     "as": "alternative"
     }
    ],
    "path": "web/navigation/pan-and-zoom/overview-map.html",
@@ -970,7 +1004,12 @@
     "property",
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "pan-and-zoom/back-to-the-last-view",
+     "as": "alternative"
+    }
+   ],
    "path": "web/navigation/pan-and-zoom/zoom-to-area.html",
    "preview": "web/navigation/pan-and-zoom/previews/zoom-to-area.jpg",
    "previewSize": [
@@ -978,6 +1017,119 @@
     720
    ],
    "previewPhone": "web/navigation/pan-and-zoom/previews/zoom-to-area-phone.jpg"
+  },
+  {
+   "id": "back-to-the-last-view",
+   "name": "Back to the view before",
+   "usefulness": 30,
+   "idea": "Every place you stop at is remembered. Go back and forward through them, or keep one by name.",
+   "bestFor": "Drawings, maps, boards and plans where people jump between details that lie far apart.",
+   "avoidWhen": "The surface has a few clear parts: press an area and one way back is simpler.",
+   "tradeoffs": {
+    "gains": [
+     "A spot that was found is never lost",
+     "Compare two places with one key",
+     "Kept views can be shared with the team"
+    ],
+    "costs": [
+     "Takes a column or a menu",
+     "What counts as a stop has to be tuned"
+    ]
+   },
+   "seenIn": [
+    "QGIS",
+    "LibreCAD"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The plan, full size",
+     "Top left: Back with the name of the view it leads to, and forward",
+     "Bottom right: minus, percentage, plus, All",
+     "Side column: kept views with their names, then “Where you were”, newest on top",
+     "Each view is a small picture of the plan with a frame, a name and the zoom"
+    ],
+    "flow": [
+     "Drag and zoom to Sales, then to Design, then to the kitchen",
+     "Press “Back to Design”: the plan glides there, with the same zoom",
+     "Press forward to return to the kitchen",
+     "Press “Keep this view”, give it a name, and it stays in the list for next time"
+    ],
+    "behaviour": [
+     "A stop is made when the plan has been still for half a second. What was only passed on the way does not count",
+     "A small shift, less than 15% of the view and nearly the same zoom, changes no stop",
+     "Back glides in 0.4 seconds, so that people see the direction. With reduced motion it jumps",
+     "Moving on from an earlier stop drops the ones after it, as in a browser",
+     "Going back never changes the work: marked desks stay marked. Undo of the work never moves the view",
+     "The name comes from the part in the middle; the whole plan is “Whole floor”",
+     "The last 20 stops, for this visit. Kept views stay until removed",
+     "On another screen size a view is the same middle and the same zoom"
+    ],
+    "states": [
+     "Four stops and one kept view (default)",
+     "Just opened: Back is off",
+     "Gone back: later stops are still there, in grey",
+     "Two kept views",
+     "Naming a view"
+    ],
+    "keyboard": [
+     "On the plan: Alt+Left and Alt+Right go back and forward",
+     "Arrow keys move, + and - zoom, 0 shows all",
+     "Tab to the lists, Enter goes there"
+    ],
+    "phone": "Back with the name stays at the top left. The lists open from Views as a sheet, and choosing one closes it.",
+    "a11y": [
+     "Back says where it leads, in words",
+     "The name and zoom are announced after each jump",
+     "Alt+Left works only while the plan has the focus. Elsewhere it is the browser’s own"
+    ],
+    "copy": [
+     "“Back to Design”, not “Previous view”",
+     "“Keep this view”, not “Add bookmark”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Back at the top left; a swipe from the edge stays with the system"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "A two-finger tap goes back, three fingers forward"
+    },
+    {
+     "formFactor": "spatial",
+     "ref": "",
+     "how": "Kept views as small plans at the edge of the table; press one and the large plan glides there"
+    }
+   ],
+   "alternatives": [
+    "pan-and-zoom/zoom-to-area",
+    "pan-and-zoom/overview-map",
+    "back-and-history/back-forward-buttons"
+   ],
+   "states": [
+    "default",
+    "just-opened",
+    "gone-back",
+    "kept-views",
+    "naming"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/navigation/pan-and-zoom/back-to-the-last-view.html",
+   "preview": "web/navigation/pan-and-zoom/previews/back-to-the-last-view.jpg",
+   "previewSize": [
+    1200,
+    720
+   ],
+   "previewPhone": "web/navigation/pan-and-zoom/previews/back-to-the-last-view-phone.jpg"
   }
  ],
  "created": "2026-12-31",

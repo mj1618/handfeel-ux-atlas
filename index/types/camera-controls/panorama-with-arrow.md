@@ -3,7 +3,7 @@
 
 Turn slowly and keep the arrow on the line, while one wide picture grows behind it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Rooms to let or sell, views, building sites, groups that do not fit into one photo.
@@ -85,4 +85,5 @@ The same, with the band across the whole width. The finished picture stands high
 
 - [Panoramas and street view](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view.md): Let someone look around a place on the screen before they go there, or build such a tour.
 - [Zoom buttons and dial](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/zoom-buttons-and-dial.md): Press .5, 1 or 3 to jump closer. Drag over them and a dial sets it exactly.
-- [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, or in the same pose as last time.
+- [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, in the same pose as last time, or good enough to measure.
+- Alternative to [Walk round it for a 3D model](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos/walk-round-the-object.md) in Passport photos and same-pose photos: Walk round a thing in three rounds. A map shows which sides are still missing.

@@ -3,7 +3,7 @@
 
 Choose how often and how long. It says how many photos and how long the film will be.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Building sites, plants, sunsets, a day at an event, checking on something slow.

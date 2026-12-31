@@ -3,7 +3,7 @@
 
 A row for each person: type the raise in percent or dollars and see what is left of the budget.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Managers with 3 to 30 people, once or twice a year.

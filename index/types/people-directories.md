@@ -3,8 +3,8 @@
 
 Find out who somebody is, what they do, who they report to and how to reach them.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: people-directories/former-students-by-year.
-6 options, most useful first. Usefulness 54 of 100, which is how likely a normal product needs this. Also called: employee directory, staff directory, company directory, people directory, staff list, people page, team page, org chart, organisation chart, organization chart, reporting lines, employee profile, employee record, colleague page, who is who, who does what, staff photos, phone list, alumni directory, alumni network, alumni, former students list, class directory, class notes, former employees directory.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: people-directories/former-students-by-year, people-directories/try-another-structure.
+7 options, most useful first. Usefulness 54 of 100, which is how likely a normal product needs this. Also called: employee directory, staff directory, company directory, people directory, staff list, people page, team page, org chart, organisation chart, organization chart, reporting lines, employee profile, employee record, colleague page, who is who, who does what, staff photos, phone list, alumni directory, alumni network, alumni, former students list, class directory, class notes, former employees directory, org design, reorganisation planner, reorg planning, org chart scenario, org design sandbox, workforce planning.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people know what they need but not whom, above all in their first months: **Who to ask, by topic** (`who-to-ask-by-topic`). It starts from the question and names one person who is there today.
 - If up to about two hundred people meet each other and forget names: **Staff photo grid by team** (`staff-photo-grid-by-team`). You recognise a face faster than you remember a name.
 - If the people have left and keep their own entry: **Former students directory (alumni)** (`former-students-by-year`). Year and place find them, they say what they help with, and no address is shown.
+- If you plan to change who leads whom, and nobody may know yet: **Try out a new org chart** (`try-another-structure`). It is a private copy with cost, gaps and versions, and the real chart stays as it is.
 
 ## Compare
 
@@ -26,6 +27,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Who to ask, by topic | A question or a task | 15 to 60 topics | No | Stand-in takes the place | Very good: question, name, button | High: someone must own it |
 | Staff photo grid by team | A face or a team | Up to about 200 | One step up, in the dialog | Under the photo | Fair: long scrolling | Medium: people must add photos |
 | Former students directory (alumni) | A year, then a place | Hundreds to many thousands | No | Does not apply: they left | Good: bars, then people | Medium: people keep their own |
+| Try out a new org chart | Today’s chart, as a copy | 50 to a few hundred | Yes, and lets you change it | Does not matter here | Fair: menu instead of dragging | Low: the copy is thrown away |
 
 ## Options
 
@@ -59,6 +61,11 @@ Large photos with name and job, grouped by team, your own team first. Best for: 
 Find people by the year they left school and where they live, see who helps, write without an address. Best for: Schools, colleges, courses and companies that stay in touch with people who left. Avoid when: Present staff or students. Their employer or school keeps the facts, so use the staff directory.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/former-students-by-year.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/previews/former-students-by-year.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/previews/former-students-by-year-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/former-students-by-year.html)
 
+### 7. Try out a new org chart (`try-another-structure`)
+
+A private copy of the org chart: drag teams, see cost and who has no manager, compare versions. Best for: HR and leaders who plan a change of teams, from about fifty people on. Avoid when: One person changes team. Do that in the employee profile, with a date.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/try-another-structure.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/previews/try-another-structure.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/previews/try-another-structure-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/people-directories/try-another-structure.html)
+
 ## Pitfalls
 
 - Search that knows names only. Newcomers type payroll, laptop or parking.
@@ -74,7 +81,7 @@ Find people by the year they left school and where they live, see who helps, wri
 - A green dot that claims somebody is at the desk, when it only comes from the calendar.
 - Changing pay or job without a start date, so the old value is lost and payroll is wrong.
 - Entries of people who left, years old and without a date. Say as of when, and ask them again.
-- Entries of people who left, years old and without a date. Say as of when, and ask them again.
+- A draft of a new structure that somebody finds in search. Keep it out of search and share it by name.
 
 ## Test results
 

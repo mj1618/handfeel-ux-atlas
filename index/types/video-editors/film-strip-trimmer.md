@@ -3,7 +3,7 @@
 
 Pull the two ends of a strip of small pictures to cut the start and the end.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product where people record or upload short videos and only need to tidy the ends

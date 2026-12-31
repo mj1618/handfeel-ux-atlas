@@ -3,7 +3,7 @@
 
 One row for each AI feature: what it does, what it sees, who checks it, and a switch.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with three or more AI features, and customers who have to approve AI before they buy.

@@ -3,7 +3,7 @@
 
 Pick one or more people by name at the top. If you talked before, that conversation comes up.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chat inside a product: team chat, messages with customers, a school or clinic where people write to each other
@@ -94,6 +94,6 @@ Rebuild it with the product's own components. Not tested yet.
 - [Multi-select with chips](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-selects/chips-in-the-field.md) in Multi-selects and tag inputs: Every pick becomes a removable chip inside the text field.
 - [Chat bubbles](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads/chat-bubbles.md) in Conversations and threads: Your messages on the right, theirs on the left, like on a phone.
 - [Conversation inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-inbox/chat-style.md) in Inbox pages: People on the left, one running chat with each person on the right.
+- Alternative to [Turn a chat into a channel, or change who can see it](https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools/turn-a-chat-into-a-channel.md) in Search, pins and files of a conversation: Name it, choose who can find it, and see from which message on new people can read.
 - Alternative to [Pick one contact](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/pick-one-contact.md) in Contact, GIF and sticker pickers: Choose a person from your phone and their name and number fill the form.
 - Alternative to [Pick several contacts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/pick-several-contacts.md) in Contact, GIF and sticker pickers: Tick people, choose which number to use for each, and add them all at once.
-- Alternative to [Save recipients as a group](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscriber-lists/save-recipients-as-group.md) in Subscriber lists: Type the addresses once, press Save these 5 as a group, and next time type its name.

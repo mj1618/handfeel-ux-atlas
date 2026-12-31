@@ -3,7 +3,7 @@
 
 Conditions sit in boxes; each box says all or any, and boxes can hold boxes.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Trained people with real either-or logic: segments, fraud rules, permissions, report filters.

@@ -4,7 +4,7 @@
 Find out how fast or how hard to go in training and in a race, and check afterwards if you did.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 21 of 100, which is how likely a normal product needs this. Also called: pace calculator, race predictor, race time prediction, performance forecast, running calculator, split calculator, pace band, training zones, heart rate zones view, custom zones, time in zone, pace zones chart, max heart rate.
+7 options, most useful first. Usefulness 21 of 100, which is how likely a normal product needs this. Also called: pace calculator, race predictor, race time prediction, performance forecast, running calculator, split calculator, pace band, training zones, heart rate zones view, custom zones, time in zone, pace zones chart, max heart rate, fitness test, FTP test, ramp test, threshold test, step test, VO2 max test, fitness assessment, lactate threshold test.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If after a run: when and why did it get too hard?: **Heart rate graph coloured by zone** (`heart-rate-graph-by-zone`). The colour changes at the hill, and one press shows only that zone.
 - If during a run, at arm’s length: **Live heart rate zone dial** (`live-heart-rate-zone-dial`). Two words say what to do, and the dial shows how far off you are.
 - If the zones do not fit the person: **Heart rate zones setup** (`heart-rate-zones-setup`). Highest or resting heart rate or own limits, tried on the last run before saving.
+- If nobody knows the highest heart rate, and the zones must be right: **Guided fitness test that sets your zones** (`guided-fitness-test`). It finds the number and shows old and new zones before you accept.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Pace calculator | Before | Two of three numbers | The third number | Knows nothing about you | Good |
 | Time in heart rate zones | After | Nothing | Minutes against the goal | Not when it happened | Good |
 | Race time predictor | Before | One result | Likely finish times | Long races are a guess | Good |
+| Guided fitness test that sets your zones | Every two or three months | Half an hour of running | Old and new zones | Very tiring | Good, better on a watch |
 | Heart rate graph coloured by zone | After | Nothing | Where the colour changes | Needs a longer look | Good, zones as list |
 | Live heart rate zone dial | During | A goal zone | Slow down or just right | Only this moment | Best |
 | Heart rate zones setup | Once, then yearly | Highest heart rate | Five limits | Most people skip it | Good |
@@ -44,17 +46,22 @@ Five bars show the minutes in each effort zone, with a mark where the goal was. 
 Type one recent result and see likely finish times for 5 km, 10 km, half and marathon. Best for: Choosing a race goal, running apps, race sign-up pages. Avoid when: The person has not run hard for months. An old result promises too much.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones/race-time-predictor.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/running-pace-and-heart-rate-zones/previews/race-time-predictor.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/running-pace-and-heart-rate-zones/previews/race-time-predictor-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/running-pace-and-heart-rate-zones/race-time-predictor.html)
 
-### 4. Heart rate graph coloured by zone (`heart-rate-graph-by-zone`)
+### 4. Guided fitness test that sets your zones (`guided-fitness-test`)
+
+Run faster every minute until you stop. The result gives you new zones to accept. Best for: Sport apps and watches whose training levels must fit the person, every two or three months. Avoid when: People who are new to hard running, or only want a rough start. Use the age or the last race.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones/guided-fitness-test.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/running-pace-and-heart-rate-zones/previews/guided-fitness-test.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/running-pace-and-heart-rate-zones/previews/guided-fitness-test-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/running-pace-and-heart-rate-zones/guided-fitness-test.html)
+
+### 5. Heart rate graph coloured by zone (`heart-rate-graph-by-zone`)
 
 The heart rate over the run as one line that changes colour with the zone. Best for: Looking back at intervals, hills and races, and for coaches. Avoid when: A quick yes or no after an easy run. The bars are faster to read.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones/heart-rate-graph-by-zone.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/running-pace-and-heart-rate-zones/previews/heart-rate-graph-by-zone.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/running-pace-and-heart-rate-zones/previews/heart-rate-graph-by-zone-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/running-pace-and-heart-rate-zones/heart-rate-graph-by-zone.html)
 
-### 5. Live heart rate zone dial (`live-heart-rate-zone-dial`)
+### 6. Live heart rate zone dial (`live-heart-rate-zone-dial`)
 
 During the run: a dial with five zones, your heart rate in the middle, and “Slow down”. Best for: Treadmill and bike screens, a phone on the arm, classes. Avoid when: Looking back. The dial knows only this moment.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones/live-heart-rate-zone-dial.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/running-pace-and-heart-rate-zones/previews/live-heart-rate-zone-dial.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/running-pace-and-heart-rate-zones/previews/live-heart-rate-zone-dial-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/running-pace-and-heart-rate-zones/live-heart-rate-zone-dial.html)
 
-### 6. Heart rate zones setup (`heart-rate-zones-setup`)
+### 7. Heart rate zones setup (`heart-rate-zones-setup`)
 
 Give your highest heart rate and get five zones, or type your own limits. Best for: Settings of a sport app, coaches who set zones for others. Avoid when: First start. Use the age, and offer this later.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones/heart-rate-zones-setup.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/running-pace-and-heart-rate-zones/previews/heart-rate-zones-setup.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/running-pace-and-heart-rate-zones/previews/heart-rate-zones-setup-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/running-pace-and-heart-rate-zones/heart-rate-zones-setup.html)
@@ -69,9 +76,10 @@ Give your highest heart rate and get five zones, or type your own limits. Best f
 - Counting minutes without a pulse as very easy.
 - New zones that change old runs without a word.
 - Taking 220 minus age as a fact. It can be off by 10 to 12 beats.
+- A fitness test that changes the zones by itself. Show old and new, and ask.
 
 ## Often used with it
 
-[Start, follow and finish a workout](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Sports coaching tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-coaching.md), [Workout plans and challenges](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md)
+[Start, follow and finish a workout](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Sports coaching tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-coaching.md), [Workout plans and challenges](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md), [Follow-along workouts and meditation](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=running-pace-and-heart-rate-zones. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones.json

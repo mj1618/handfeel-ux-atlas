@@ -4,7 +4,7 @@
 Do a workout or a meditation in time with somebody who leads it, without touching the screen.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: workout video player, follow-along workout, home workout, trainer video, audio coach, guided run, coached run, exercise library, meditation player, guided meditation, meditation timer, interval bells, mindfulness player, fitness class player.
+6 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: workout video player, follow-along workout, home workout, trainer video, audio coach, guided run, coached run, exercise library, meditation player, guided meditation, meditation timer, interval bells, mindfulness player, fitness class player, workout video player with live stats, heart rate workout, studio workout, effort zones on screen, workout metrics overlay, live workout stats.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people move outdoors and the phone is in a pocket: **Audio-coached run** (`audio-coached-run`). Everything is said aloud. The screen is only for a glance.
 - If people are new to meditation, or want to be led to sleep: **Guided meditation player** (`guided-meditation-player`). A voice leads, and the screen goes dark by itself.
 - If people already meditate and only need the time kept: **Silent meditation timer with bells** (`silent-meditation-with-bells`). Bells replace the voice, so nobody opens their eyes to check.
+- If people wear a watch or a strap and ask whether they work hard enough: **Class video with your heart rate** (`your-heart-rate-over-the-class`). Their own zone stands beside the zone the trainer asks for, with one word: push, stay or ease.
 
 ## Compare
 
@@ -21,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Follow-along workout video | Trainer on film | Large screen, 2 m away | None | Helps, captions do too | Nothing, or an easier version | Medium, plus filming |
 | Guided meditation player | A calm voice | Nowhere, eyes closed | None | Yes | Length and background sound | Low, plus recording |
+| Class video with your heart rate | Trainer, corrected by your pulse | Large screen, 2 m away | None | Helps, captions do too | Which figures are shown | High: live link to a watch |
 | Audio-coached run | A voice in your ear | Nowhere, a glance at most | None | Yes | Music and coach volume | Medium: cues, GPS, music |
 | Silent meditation timer with bells | Nobody, only bells | Nowhere, eyes closed | None | Bells only | Length, bells, time to settle | Low |
 | Your camera beside the trainer | Trainer, and your own picture | Large screen, 2 m away | None | Helps with corrections | Camera and where you stand | High: reads body positions |
@@ -37,17 +39,22 @@ Copy the trainer on film, with a huge countdown and the next move shown before i
 A voice leads with long silences; one large button, the time left, and the screen goes dark. Best for: Beginners, falling asleep, breaks at work, and any app that adds a few calm minutes. Avoid when: People practise in silence, or cannot use sound.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions/guided-meditation-player.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/follow-along-sessions/previews/guided-meditation-player.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/follow-along-sessions/previews/guided-meditation-player-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/follow-along-sessions/guided-meditation-player.html)
 
-### 3. Audio-coached run (`audio-coached-run`)
+### 3. Class video with your heart rate (`your-heart-rate-over-the-class`)
+
+Your pulse and effort zone lie over the film, beside the zone the trainer asks for. Best for: Interval, cycling, rowing and cardio classes at home or in a studio, for people with a watch or chest strap. Avoid when: Strength or stretching, where the pulse says little, and people who feel judged by figures.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions/your-heart-rate-over-the-class.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/follow-along-sessions/previews/your-heart-rate-over-the-class.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/follow-along-sessions/previews/your-heart-rate-over-the-class-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/follow-along-sessions/your-heart-rate-over-the-class.html)
+
+### 4. Audio-coached run (`audio-coached-run`)
 
 A coach in your ear says when to speed up and slow down; the screen is only for a glance. Best for: Runs, walks and bike rides with the phone in a pocket or on the arm. Avoid when: People cannot wear headphones, or have to see a movement to copy it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions/audio-coached-run.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/follow-along-sessions/previews/audio-coached-run.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/follow-along-sessions/previews/audio-coached-run-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/follow-along-sessions/audio-coached-run.html)
 
-### 4. Silent meditation timer with bells (`silent-meditation-with-bells`)
+### 5. Silent meditation timer with bells (`silent-meditation-with-bells`)
 
 Set the minutes and where bells ring; then the screen shows almost nothing. Best for: People who already meditate, yoga teachers, groups, prayer and quiet work. Avoid when: Beginners who need to be told what to do.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions/silent-meditation-with-bells.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/follow-along-sessions/previews/silent-meditation-with-bells.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/follow-along-sessions/previews/silent-meditation-with-bells-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/follow-along-sessions/silent-meditation-with-bells.html)
 
-### 5. Your camera beside the trainer (`camera-beside-the-trainer`)
+### 6. Your camera beside the trainer (`camera-beside-the-trainer`)
 
 See yourself next to the trainer; a line shows how low to go and only clean reps count. Best for: Strength and rehabilitation exercises where form matters, on a device that can stand still. Avoid when: People feel watched, the room is small, or the exercise is done lying behind furniture.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions/camera-beside-the-trainer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/follow-along-sessions/previews/camera-beside-the-trainer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/follow-along-sessions/previews/camera-beside-the-trainer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/follow-along-sessions/camera-beside-the-trainer.html)
@@ -63,9 +70,10 @@ See yourself next to the trainer; a line shows how low to go and only clean reps
 - A voice that fights with music. Lower the music while the coach speaks, and let people set the balance.
 - Keeping camera pictures. Say before switching on where the picture goes, and show when the camera is off.
 - A screen lock that stops the session. Ask the system to keep the screen on, or play the sound on with the screen off.
+- Your pulse in large figures without a word on what to do. 141 means nothing: say push, stay or ease.
 
 ## Often used with it
 
-[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md), [Course catalogues](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md)
+[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md), [Videos inside a page](https://mj1618.github.io/handfeel-ux-atlas/index/types/videos-in-pages.md), [Course catalogues](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md), [Running pace and heart rate zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones.md), [Start, follow and finish a workout](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=follow-along-sessions. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions.json

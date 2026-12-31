@@ -3,7 +3,7 @@
 
 Numbered pictures in rows, scene by scene, each with its text, sound and seconds.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Agreeing the look and the order of a film with a customer or a team.

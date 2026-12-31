@@ -3,7 +3,7 @@
 
 Everybody who asked to connect, in a list. Confirm or delete each one; yours are under Sent.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who get requests now and then and want to decide each one

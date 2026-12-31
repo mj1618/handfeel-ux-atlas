@@ -3,7 +3,7 @@
 
 Skills for one age with a picture each: answer yes, not sure or not yet.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Baby apps, child nurses and nurseries, from the first weeks to school

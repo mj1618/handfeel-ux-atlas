@@ -3,7 +3,7 @@
 
 Large photos with name and job, grouped by team, your own team first.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
 Rebuild it with the product's own components. 
 
 - Best for: Up to about two hundred people, newcomers, schools, clinics and offices where people meet in the corridor

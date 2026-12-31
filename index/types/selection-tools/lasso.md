@@ -3,7 +3,7 @@
 
 Draw a line around it by hand, or click from corner to corner. The line closes by itself.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Uneven shapes where a little background is fine, and any product used with a pen or a finger.

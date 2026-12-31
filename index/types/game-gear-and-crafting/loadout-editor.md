@@ -3,7 +3,7 @@
 
 Save whole sets of gear under a name and change into one with one press.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shooters and task games with different gear for each task

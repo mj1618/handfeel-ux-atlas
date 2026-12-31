@@ -3,7 +3,7 @@
 
 Say an hour, a day or every week, and see the jobs that fit, each with its own sign-up.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Charities, clubs, schools and festivals with more than about six kinds of volunteer jobs.
@@ -80,3 +80,4 @@ The three times are rows with the number at the right. The two lists stand side 
 - [Ways to give page](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/ways-to-give-page.md): Five ways on top: money, time, goods, a will, your work. Each one starts on this page.
 - [Classes, guest lists and helpers](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings.md): Fill the places of a class or event, find helpers, and know who is coming.
 - Alternative to [Campaign events near you](https://mj1618.github.io/handfeel-ux-atlas/index/types/political-campaign-websites/campaign-events-near-you.md) in Political and environmental campaign websites: Type your postcode, see the nearest door-knocking, calls and talks, and pick a time.
+- Alternative to [Blood donor card with next date](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/give-blood-again.md): Your blood type, the first day you may give again and why, places to book, and your past gifts.

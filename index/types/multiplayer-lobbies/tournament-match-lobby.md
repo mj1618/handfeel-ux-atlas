@@ -3,7 +3,7 @@
 
 Two teams check in, take out maps in turns, play and report the score.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Leagues, cups and school tournaments with a set opponent and time
@@ -78,3 +78,4 @@ Teams stay side by side, maps are rows with a small picture.
 - [Game lobby with player list and ready ticks](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/lobby-player-list.md): Both teams as lists with a tick for who is ready. The match starts when all are.
 - [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md): Show how far something is, what is happening now, and when it will be done.
 - [Match result with scoreboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results/match-result.md) in Game scores and results: Your place or Victory in huge letters, everybody else in a table, and Play again.
+- Alternative to [Guild or clan page](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends/guild-with-shared-goals.md) in Playing a game with friends: A lasting group with a goal for the week, who gave what, members, and the next battle.

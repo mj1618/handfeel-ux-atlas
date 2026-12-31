@@ -3,7 +3,7 @@
 
 No name is asked. You get a code, and with it you read questions, answer them and see the outcome.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Whistleblowing, bullying, theft and safety reports where people fear what follows if they are known.

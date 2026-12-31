@@ -3,7 +3,7 @@
 
 A round button you drag to either side. It stays there on every screen, or you put it away.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Something wanted on every screen, where a fixed corner is always in somebody’s way: a chat, a running call, a scan, a quick note.
@@ -84,3 +84,4 @@ This is the phone form.
 - [Floating action button (FAB)](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/floating-action-button.md): One round or rounded button that floats over the bottom right corner of the list.
 - [Speed dial (FAB menu)](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/speed-dial.md): A floating plus that opens three to six named actions above it.
 - [Chat bubble with messenger window](https://mj1618.github.io/handfeel-ux-atlas/index/types/chat-widgets/launcher-messenger.md) in Chat widgets and live chat: A round button in the corner opens a small chat that stays open as you browse.
+- Alternative to [Pull the top down for one hand](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/pull-the-top-down.md): A short pull at the bottom edge slides the whole screen down, so the thumb reaches the top.

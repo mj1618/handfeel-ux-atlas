@@ -4,7 +4,7 @@
 Find other players, wait together and start the match when everybody is ready.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: lobby, waiting room, party lobby, party screen, match lobby, tournament lobby, esports match lobby, matchmaking queue, matchmaking screen, finding match, finding players, ready check, server browser, room code.
+9 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: lobby, waiting room, party lobby, party screen, match lobby, tournament lobby, esports match lobby, matchmaking queue, matchmaking screen, finding match, finding players, ready check, server browser, room code, cross-play, crossplay, cross-play switch, cross-platform matchmaking, cross-platform play, input-based matchmaking, console only matchmaking.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a match needs everybody at the keyboard: **Match found: accept in time (ready check)** (`match-found-accept`). A few seconds to accept keep out those who have walked away.
 - If players want to choose the game or the host themselves: **Open games list (server browser)** (`open-games-list`). Games with places, kind and connection, one press to join.
 - If two teams have an appointment in a tournament: **Tournament match lobby** (`tournament-match-lobby`). Check in, take out maps in turns, play, report: one step at a time.
+- If players on consoles, computers and phones can meet, and some do not want to: **Cross-play setting (who you are matched with)** (`who-you-are-matched-with`). Each choice shows its wait and which friend it leaves out. Not tested yet.
 
 ## Compare
 
@@ -29,6 +30,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Finding a match: full screen | Strangers | Time and filled places | The system | No | 2 to 10 | Widen, or computer players |
 | Match found: accept in time (ready check) | Strangers | Seconds left | Everybody accepts | For a moment no | 4 to 10 | Back in the queue, first |
 | Open games list (server browser) | Whom you choose | Games with free places | Full game, or host | No | 2 to 64 | Another row |
+| Cross-play setting (who you are matched with) | Strangers you allow, and friends | Three choices with their wait | You | No | Any number | Left out, and told why |
 | Tournament match lobby | A set opponent | What to do now | Both teams | No | 2 teams | They lose the match |
 
 ## Options
@@ -68,7 +70,12 @@ A ring counts down 12 seconds. Accept, and see who else has. Best for: Matches w
 A list of games others have opened, with free places. Press Join on the one you like. Best for: Games with own rules, hosts and communities, or few players online. Avoid when: There are thousands of equal games. A queue is faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/open-games-list.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/multiplayer-lobbies/previews/open-games-list.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/multiplayer-lobbies/previews/open-games-list-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/multiplayer-lobbies/open-games-list.html)
 
-### 8. Tournament match lobby (`tournament-match-lobby`)
+### 8. Cross-play setting (who you are matched with) (`who-you-are-matched-with`)
+
+Three cards: everybody, same controls, or only your device. Each shows its waiting time. Best for: Games on several devices where a mouse and a controller do not play alike. Avoid when: One device only, or players who are found in seconds whatever they choose.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/who-you-are-matched-with.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/multiplayer-lobbies/previews/who-you-are-matched-with.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/multiplayer-lobbies/previews/who-you-are-matched-with-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/multiplayer-lobbies/who-you-are-matched-with.html)
+
+### 9. Tournament match lobby (`tournament-match-lobby`)
 
 Two teams check in, take out maps in turns, play and report the score. Best for: Leagues, cups and school tournaments with a set opponent and time. Avoid when: Casual matches. The steps would only be in the way.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/tournament-match-lobby.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/multiplayer-lobbies/previews/tournament-match-lobby.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/multiplayer-lobbies/previews/tournament-match-lobby-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/multiplayer-lobbies/tournament-match-lobby.html)
@@ -86,9 +93,10 @@ Two teams check in, take out maps in turns, play and report the score. Best for:
 - A list of open games that jumps while you aim at a row.
 - A game that fills up while you join: say so and keep the list.
 - A punishment for leaving that is only explained afterwards.
+- A cross-play switch that says nothing about the wait, and drops a friend from the party without a word.
 
 ## Often used with it
 
-[Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md), [Game scores and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md), [Joining a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md), [Playing a game with friends](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends.md), [Sports predictions and bets](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-predictions-and-bets.md), [Virtual tabletops for role-playing games](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-tabletops.md), [Game launchers and overlays](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-launchers.md), [Card decks and fantasy teams](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-decks-and-fantasy-teams.md), [Game replays and watching others play](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-replays-and-spectating.md)
+[Game screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-screens.md), [Band, video game and esports websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-game-websites.md), [Game setup and controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-setup-screens.md), [Game scores and results](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-results.md), [Joining a call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up.md), [Playing a game with friends](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends.md), [Sports predictions and bets](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-predictions-and-bets.md), [Virtual tabletops for role-playing games](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-tabletops.md), [Game launchers and overlays](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-launchers.md), [Card decks and fantasy teams](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-decks-and-fantasy-teams.md), [Game replays and watching others play](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-replays-and-spectating.md), [Guessing games](https://mj1618.github.io/handfeel-ux-atlas/index/types/guessing-games.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=multiplayer-lobbies. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies.json

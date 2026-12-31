@@ -3,7 +3,7 @@
 
 One student at a time: press the mark on large keys, or Missing, Excused or Late, then Next.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tablets and phones, marking while walking around, people who rarely enter marks

@@ -3,7 +3,7 @@
 
 Your voting place in large letters, with the wait now, the way there and what to bring.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The weeks before an election and the day itself
@@ -89,4 +89,5 @@ Place, three facts and both buttons on the first screen, the map under them. The
 - [Location card with directions](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/one-place.md) in Maps and locations: Address, opening hours and the way in as text, with one place on a map beside it.
 - [Today in town](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/today-in-town.md): What is open, moved or closed today, what is on, and any other day of the week.
 - [Address autocomplete](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields/search-then-check.md) in Address and place fields: Start typing the street, pick a suggestion, and all the fields fill in.
+- Alternative to [What is on my ballot: voter guide](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/what-is-on-my-ballot.md): Every contest on your paper before the day: who stands, their answers side by side, a list to take along.
 - Alternative to [Am I registered to vote?](https://mj1618.github.io/handfeel-ux-atlas/index/types/elections-and-voter-registration/check-my-registration.md) in Elections and voter registration: Type name, birthday and postcode, and read yes or no. Moved? Change only the address.

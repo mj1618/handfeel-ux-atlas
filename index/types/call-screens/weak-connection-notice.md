@@ -3,7 +3,7 @@
 
 A bar in the call says whose line is weak and offers what helps: no video, or go on by phone.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any call over the internet, above all with people at home or on the move

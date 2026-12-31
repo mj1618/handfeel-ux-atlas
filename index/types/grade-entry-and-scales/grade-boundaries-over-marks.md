@@ -3,7 +3,7 @@
 
 Each student is a dot on a line of marks. Drag the lines between grades and see who gets what.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: After a test that was harder or easier than planned, and for exam boards

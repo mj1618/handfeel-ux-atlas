@@ -3,7 +3,7 @@
 
 Three short lists side by side. Tick what suits you, add an idea, and one person decides.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Friends, teams and families of 4 to 15 who want to do something but have no plan.

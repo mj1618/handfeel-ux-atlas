@@ -3,7 +3,7 @@
   "name": "Radiology reports and scan findings",
   "section": "people-hr",
   "job": "Look at a scan, judge what was marked on it, and write the report that goes back to the doctor.",
-  "summary": "Report from a template or by voice, AI marks on the scan, read first and compare, and a report linked to images.",
+  "summary": "Report from a template or by voice, AI marks, read first and compare, older scan beside today's, linked images.",
   "usefulness": 22,
   "aka": [
     "radiology report",
@@ -24,7 +24,17 @@
     "interactive multimedia report",
     "PACS",
     "DICOM viewer",
-    "speech recognition report"
+    "speech recognition report",
+    "prior study comparison",
+    "compare with prior",
+    "prior exam",
+    "compare scans",
+    "follow-up scan",
+    "side-by-side scans",
+    "synchronised scrolling",
+    "linked scrolling",
+    "tumour measurement",
+    "nodule growth"
   ],
   "tags": [
     "health",
@@ -60,6 +70,11 @@
       "if": "The doctor who asked, or the patient, reads the result",
       "use": "report-with-linked-images",
       "because": "The answer comes first, and each finding opens its place on the picture."
+    },
+    {
+      "if": "The question is what has changed since the last scan",
+      "use": "older-scan-beside-todays",
+      "because": "Both scans show the same place, and the change stands there in millimetres."
     }
   ],
   "compare": {
@@ -105,18 +120,25 @@
         "Press the scan and name it",
         "Your answer comes first",
         "Slowest"
+      ],
+      "older-scan-beside-todays": [
+        "Radiologist, tumour board",
+        "What grew, in both scans",
+        "Measure in both",
+        "Same place, checked by eye",
+        "Fast, once lined up"
       ]
     }
   },
   "smallVariations": [
     "CT or MRI with a slider through the slices",
-    "Earlier scan beside the new one",
     "Circles, arrows or outlines instead of boxes",
     "Sureness in three words without a percent",
     "Templates by body part: knee, breast, brain",
     "Drafted impression in the template editor too",
     "Urgent finding: a button that calls the doctor at once",
-    "Measuring lines drawn on the picture"
+    "Measuring lines drawn on the picture",
+    "Older scan under today's with a slider, or the two in turn at the same place"
   ],
   "pitfalls": [
     "Showing a percentage without saying what it means. It gets read as the chance of illness.",
@@ -127,7 +149,8 @@
     "Choosing the display people like best. In one study 8 of 10 radiologists preferred boxes with scores, but only plain text made them more accurate.",
     "Putting the impression last and small in what the other doctor reads. It is the answer.",
     "Changing a signed report without a trace. Add a correction and say what was wrong.",
-    "White page around a dark scan with bright buttons on the picture. Keep the picture area dark and quiet."
+    "White page around a dark scan with bright buttons on the picture. Keep the picture area dark and quiet.",
+    "Moving two scans together before anybody has checked that they show the same place. Offer to line them up, and say when they are not."
   ],
   "usedIn": [
     "patient-records",
@@ -210,6 +233,14 @@
       "url": "https://www.itnonline.com/content/improving-radiology-reporting-and-workflow-interactive-multimedia",
       "publisher": "Imaging Technology News",
       "howUsed": "Findings in the text link to the marked image, used by asking doctors and by patients in the portal.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Synchronize views",
+      "url": "https://weasis.org/en/tutorials/synch-view/",
+      "publisher": "Weasis",
+      "howUsed": "Views of two scans scroll, zoom and turn together, on their own when the geometry fits, with a switch to turn it off.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -764,6 +795,112 @@
         "compare",
         "two-names",
         "agree",
+        "in-the-report"
+      ],
+      "height": 800,
+      "width": "full",
+      "apps": [
+        "health"
+      ]
+    },
+    {
+      "id": "older-scan-beside-todays",
+      "name": "Older scan beside today's",
+      "usefulness": 23,
+      "idea": "Two scans side by side move together, and each finding says how much it has changed.",
+      "bestFor": "Follow-up scans: does it grow, does it shrink, is it new?",
+      "avoidWhen": "There is no older scan, or the question is only what today's shows",
+      "tradeoffs": {
+        "gains": [
+          "Growth stands as old size, new size and difference",
+          "One move shows the same place in both",
+          "The comparison goes into the report without typing"
+        ],
+        "costs": [
+          "Half the width for each picture",
+          "Wrong lining up leads to wrong sizes"
+        ]
+      },
+      "seenIn": [
+        "Weasis"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Two pictures, older left and today right, each with its date on top",
+          "Below: slice slider, smaller, larger, turn, soft tissue",
+          "At the side: menu with the older scans, \"Move both together\", \"Line up\"",
+          "Findings with place, old size, new size and the difference in words",
+          "One button: \"Put the comparison in the report\""
+        ],
+        "flow": [
+          "Open the scan: the latest older one stands beside it, already lined up",
+          "Press a finding: both pictures go to it, with a ring and the size",
+          "Scroll or drag in one picture, and the other comes along",
+          "Not lined up: press the same spot in both",
+          "Measure what has no size yet by drawing across it, or type it",
+          "Put the comparison in the report"
+        ],
+        "behaviour": [
+          "Slice, size of the picture, turning and light are the same in both while they move together",
+          "Turning it off lets each go its own way. Turning it on keeps the distance they have then",
+          "Another older scan changes all differences and the months between",
+          "A finding that was not there before says so, not 0 mm",
+          "The headline counts only what is measured in both"
+        ],
+        "states": [
+          "Default: lined up, the finding that grew is chosen",
+          "Not lined up: each picture moves alone, with a way to put it right",
+          "Not measured: a finding without a size, with a field and a ruler",
+          "Soft tissue: other light in both pictures",
+          "No older scan: today's alone, with a way to ask for one",
+          "In the report: the sentences that were written"
+        ],
+        "keyboard": [
+          "Arrow up and down in a picture: one slice, Page up and down: ten, plus and minus: larger and smaller",
+          "Tab goes from the pictures to the tools and then the findings",
+          "Enter on a finding goes to its place",
+          "A size can be typed, so nothing has to be drawn"
+        ],
+        "phone": "Both pictures stay side by side at the top, narrow, with the findings below. Good for a look, not for measuring.",
+        "a11y": [
+          "Each picture says date, slice and marks in words",
+          "Grew, same and new are words, never only a colour",
+          "Lining up and measuring also work without dragging"
+        ],
+        "copy": [
+          "\"9 mm to 14 mm, +5 mm in 6 months\": both sizes, then the difference with the time",
+          "\"Not there\" for the older scan, not a dash"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "wall of screens",
+          "ref": "",
+          "how": "Older and today's on one screen each"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The findings with both sizes, pictures small on top"
+        },
+        {
+          "formFactor": "slide",
+          "ref": "",
+          "how": "Two pictures at the same place with one ring"
+        }
+      ],
+      "alternatives": [
+        "file-viewers/medical-scan-slices",
+        "report-with-linked-images",
+        "ai-finding-overlay"
+      ],
+      "states": [
+        "default",
+        "not-lined-up",
+        "not-measured",
+        "soft-tissue",
+        "no-older-scan",
         "in-the-report"
       ],
       "height": 800,

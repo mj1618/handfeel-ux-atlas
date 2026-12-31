@@ -3,7 +3,7 @@
  "name": "Payment fields",
  "section": "forms",
  "job": "Let someone pay by card or another way, without typing errors or doubt.",
- "summary": "Card fields, scanning, saved cards, wallets, bank details, instalments, limits, several methods for one sum.",
+ "summary": "Card fields, saved cards, wallets, bank details, instalments, limits, split payments, currency choice, cash with a code.",
  "usefulness": 72,
  "aka": [
   "credit card form",
@@ -36,7 +36,24 @@
   "pay with two cards",
   "card scanner",
   "credit card scan",
-  "scan card with camera"
+  "scan card with camera",
+  "dynamic currency conversion",
+  "DCC",
+  "pay in your currency",
+  "currency choice on terminal",
+  "currency choice at checkout",
+  "pay in home currency",
+  "exchange rate at checkout",
+  "cash voucher",
+  "pay in cash",
+  "convenience store payment",
+  "pay slip",
+  "voucher payment",
+  "barcode payment",
+  "konbini",
+  "OXXO",
+  "boleto",
+  "pay at the counter"
  ],
  "tags": [
   "payment",
@@ -104,6 +121,16 @@
    "if": "People type a new card on a phone, standing up or in a hurry",
    "use": "scan-the-card",
    "because": "The camera reads the sixteen digits. They compare them and type only the code."
+  },
+  {
+   "if": "The card is in another currency than the price",
+   "use": "my-currency-or-theirs",
+   "because": "Both amounts stand side by side with rate and mark-up, and nobody is led into the dearer one."
+  },
+  {
+   "if": "Buyers have cash but no card or bank account, or do not want to use one online",
+   "use": "pay-in-cash-with-a-code",
+   "because": "A barcode is paid at a shop nearby, and the order waits until then."
   }
  ],
  "compare": {
@@ -203,6 +230,22 @@
     "Best: made for it",
     "In seconds",
     "Medium to high: reading, permission"
+   ],
+   "my-currency-or-theirs": [
+    "Nothing, one choice",
+    "High: rate and mark-up shown",
+    "Medium: needs one line of advice",
+    "Good, one above the other",
+    "In seconds",
+    "Medium: rates that run out"
+   ],
+   "pay-in-cash-with-a-code": [
+    "An email, the rest at a counter",
+    "High: amount and deadline on the code",
+    "High where shops offer it",
+    "Best: the code is on the phone",
+    "When the shop has taken the money",
+    "High: codes, places, orders that lapse"
    ]
   }
  },
@@ -235,7 +278,9 @@
   "A plan in instalments that shows only the monthly sum. Say the total and the interest in the same row.",
   "A spending limit that is raised without asking, or a payment that goes over it without a new yes.",
   "Charging the first of several methods before the last one is known to work. Hold all of them, then charge together or not at all.",
-  "Opening the camera without being asked, or keeping the picture. Start it on a press, read on the device, and say that nothing is kept."
+  "Opening the camera without being asked, or keeping the picture. Start it on a press, read on the device, and say that nothing is kept.",
+  "Choosing the home currency for people beforehand, or hiding the mark-up. They find it on the statement and ask for the money back.",
+  "A cash code without a clear end. Goods stay blocked and people pay for an order that is gone. Write day and time, remind the day before, and say what happens to late money."
  ],
  "usedIn": [
   "checkouts",
@@ -250,7 +295,10 @@
   "form-layouts",
   "billing-pages",
   "gift-vouchers",
-  "camera-capture"
+  "camera-capture",
+  "numbers-as-text",
+  "point-of-sale",
+  "order-confirmation-pages"
  ],
  "sources": [
   {
@@ -412,6 +460,38 @@
    "url": "https://support.apple.com/ur-in/guide/ipad/automatically-fill-in-forms-ipadf4bab20e/16.0/ipados/16.0",
    "publisher": "Apple",
    "howUsed": "Press the card field and choose Scan Card to photograph the front of the card.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Dynamic Currency Conversion",
+   "url": "https://docs.adyen.com/point-of-sale/currency-conversion",
+   "publisher": "Adyen",
+   "howUsed": "What a card machine has to show: both amounts, the rate and its source, the mark-up, and a statement of acceptance.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Dynamic currency conversion",
+   "url": "https://en.wikipedia.org/wiki/Dynamic_currency_conversion",
+   "publisher": "Wikipedia",
+   "howUsed": "Why the home currency mostly costs more, and that the mark-up must be shown.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Konbini payments",
+   "url": "https://docs.stripe.com/payments/konbini",
+   "publisher": "Stripe",
+   "howUsed": "Codes with a confirmation number and an end time for each chain of shops. Money is confirmed right after paying at the counter.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "OXXO payments",
+   "url": "https://docs.stripe.com/payments/oxxo",
+   "publisher": "Stripe",
+   "howUsed": "A voucher with a reference number, paid in cash at the shop, that ends after some days.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1217,6 +1297,10 @@
      "as": "alternative"
     },
     {
+     "ref": "payment-fields/pay-in-cash-with-a-code",
+     "as": "alternative"
+    },
+    {
      "ref": "connect-and-verify/small-deposit-proof",
      "as": "alternative"
     }
@@ -1594,6 +1678,124 @@
    "previewPhone": "web/forms/payment-fields/previews/agree-to-a-top-amount-phone.jpg"
   },
   {
+   "id": "pay-in-cash-with-a-code",
+   "name": "Pay in cash with a code",
+   "usefulness": 44,
+   "idea": "You get a barcode with a deadline, pay at a shop near you, and this page changes by itself.",
+   "bestFor": "Countries and customers where cash is usual, and people without a card",
+   "avoidWhen": "The goods must leave at once, or the sum is above what shops accept.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody needs a card or bank account",
+     "No card refused, no money charged back",
+     "Works from a phone or on paper"
+    ],
+    "costs": [
+     "Many codes are never paid",
+     "Goods or times stay blocked until the end",
+     "Money back needs another way"
+    ]
+   },
+   "seenIn": [
+    "Konbini in Japan",
+    "OXXO in Mexico",
+    "Boleto in Brazil"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title “Pay $960.00 in cash at a shop”, and what is kept until when",
+     "Slip: amount, pay by day and time, days left, barcode, its number in groups of four",
+     "Show large, Copy number, Print",
+     "Three steps: code sent, waiting for your payment, confirmed",
+     "Where to pay: search by suburb or postcode, each place with street, distance and opening hours"
+    ],
+    "flow": [
+     "Give an email, press “Get my code”",
+     "Find a place that is open",
+     "At the counter press “Show large” and hold out the phone",
+     "Pay in cash and keep the slip",
+     "The page and an email say that the money is in"
+    ],
+    "behaviour": [
+     "The amount is in the code, so nobody types it at the counter",
+     "The end is a day with a time, set so that the shops are open. 3 days is a good start. A reminder goes out the day before",
+     "Goods or times are kept until the end and are free again after it",
+     "The page asks for news every few seconds and changes by itself. An email comes as well, because most people have closed the page",
+     "Places: open ones first, then by distance. Closed ones say when they open",
+     "Large view: white behind the code in every theme, wide edges, the number below for typing",
+     "Paid too late: the shop refuses the code. Money that still comes in goes back",
+     "A new code after the end only if the goods are still there"
+    ],
+    "states": [
+     "default: the code, three days left",
+     "before: what will happen, and the email",
+     "at-the-counter: the code large",
+     "no-place-near: nothing near, other ways to pay",
+     "paid: received, with place and time",
+     "code-ended: not paid in time, get a new code"
+    ],
+    "keyboard": [
+     "Tab: Show large, Copy number, Print, search",
+     "Escape: closes the large code"
+    ],
+    "phone": "The slip first, over the full width, then the steps, then the places. “Show large” fills the screen.",
+    "a11y": [
+     "The number stands as text below the barcode",
+     "Changes from waiting to paid move the focus to the title and are read out",
+     "Opening hours in words, not only colour"
+    ],
+    "copy": [
+     "“Pay by Thu 31 December, 9 pm”, not “Valid for 72 hours”",
+     "“Waiting for your payment”, not “Pending”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "loyalty-cards/card-with-barcode",
+     "how": "The code fills the screen at the counter"
+    },
+    {
+     "formFactor": "paper",
+     "ref": "",
+     "how": "A printed slip with the same barcode"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "The barcode alone, with the amount"
+    }
+   ],
+   "alternatives": [
+    "payment-fields/payment-method-list",
+    "payment-fields/bank-account-mandate",
+    "loyalty-cards/card-with-barcode"
+   ],
+   "states": [
+    "default",
+    "before",
+    "at-the-counter",
+    "no-place-near",
+    "paid",
+    "code-ended"
+   ],
+   "height": 720,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/forms/payment-fields/pay-in-cash-with-a-code.html",
+   "preview": "web/forms/payment-fields/previews/pay-in-cash-with-a-code.jpg",
+   "previewSize": [
+    900,
+    640
+   ],
+   "previewPhone": "web/forms/payment-fields/previews/pay-in-cash-with-a-code-phone.jpg"
+  },
+  {
    "id": "approve-in-bank-app",
    "name": "Approve in bank app",
    "usefulness": 42,
@@ -1727,6 +1929,122 @@
     468
    ],
    "previewPhone": "web/forms/payment-fields/previews/approve-in-bank-app-phone.jpg"
+  },
+  {
+   "id": "my-currency-or-theirs",
+   "name": "Pay in my currency or theirs",
+   "usefulness": 41,
+   "idea": "Two amounts side by side with rate and mark-up. You choose; nothing is chosen for you.",
+   "bestFor": "Shops, hotels and card machines with guests from abroad, where conversion is offered",
+   "avoidWhen": "You do not convert yourself. Charge the price in your currency and say so.",
+   "tradeoffs": {
+    "gains": [
+     "Both prices can be compared before paying",
+     "No surprise on the statement",
+     "Works the same on a page and on a card machine"
+    ],
+    "costs": [
+     "One more decision at the till",
+     "The advice takes away some of the shop’s earnings from conversion"
+    ]
+   },
+   "seenIn": [
+    "Adyen terminals",
+    "Card machines in hotels and shops"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Question “In which currency do you want to pay?”, and the price with the currency of the card",
+     "Two equal cards: name of the currency, amount large, then rate, mark-up and what the statement will say",
+     "One line of advice: “Paying in AUD usually costs less”, with the amount at today’s bank rate",
+     "Pay, with the chosen amount on it",
+     "Until when the converted amount holds"
+    ],
+    "flow": [
+     "Compare the two amounts",
+     "Press one: the button says “Pay 960.00 AUD”",
+     "Pay. The receipt names the currency you chose, the rate and the mark-up",
+     "On a card machine: press an amount, and it is charged at once"
+    ],
+    "behaviour": [
+     "Asked only when the card’s currency differs from the price. The first digits of the card tell",
+     "Nothing is chosen beforehand. Both cards have the same size, order by the shop’s currency first",
+     "Pay without a choice: an error under the cards, focus on the first",
+     "Converted amount: price times the rate with mark-up, both rounded as shown. The mark-up is given in % and as an amount",
+     "The converted amount holds for a stated time. When it runs out the new amount is shown with the old one, and the choice is empty again",
+     "If the person does not choose, charge the shop’s currency, never the converted one"
+    ],
+    "states": [
+     "default: nothing chosen",
+     "nothing-chosen: Pay pressed without a choice",
+     "chosen: New Zealand dollars, the amount on the button",
+     "rate-changed: new amount, choose again",
+     "paid: receipt in Australian dollars",
+     "card-machine: two large keys on a terminal",
+     "machine-paid: charged, take the card"
+    ],
+    "keyboard": [
+     "Arrow keys: from one amount to the other",
+     "Enter: pay"
+    ],
+    "phone": "The two cards one above the other, both in the first screen, Pay over the full width.",
+    "a11y": [
+     "Two radio buttons, each named by its currency with the amount",
+     "The error is tied to both",
+     "A new rate moves the focus to the title and is read out"
+    ],
+    "copy": [
+     "Currency codes after the amount: “960.00 AUD”, never only “$”",
+     "“Exactly 1,098.62 NZD” and “About 1,056.38 NZD” say which one is fixed",
+     "Not “Recommended” and not “Guaranteed rate”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The two cards one above the other"
+    },
+    {
+     "formFactor": "terminal",
+     "ref": "",
+     "how": "Two large keys, one press pays"
+    },
+    {
+     "formFactor": "ATM",
+     "ref": "",
+     "how": "The same question before the notes come out, “without conversion” as the other key"
+    }
+   ],
+   "alternatives": [
+    "payment-fields/saved-card-picker",
+    "international-transfers",
+    "numbers-as-text/amount-with-currency"
+   ],
+   "states": [
+    "default",
+    "nothing-chosen",
+    "chosen",
+    "rate-changed",
+    "paid",
+    "card-machine",
+    "machine-paid"
+   ],
+   "height": 560,
+   "width": "container",
+   "apps": [
+    "commerce",
+    "booking"
+   ],
+   "linkedFrom": [],
+   "path": "web/forms/payment-fields/my-currency-or-theirs.html",
+   "preview": "web/forms/payment-fields/previews/my-currency-or-theirs.jpg",
+   "previewSize": [
+    700,
+    521
+   ],
+   "previewPhone": "web/forms/payment-fields/previews/my-currency-or-theirs-phone.jpg"
   },
   {
    "id": "scan-the-card",

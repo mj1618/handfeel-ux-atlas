@@ -3,7 +3,7 @@
 
 A short list for title and pronouns, with room for own words and for none.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team profiles, member and patient records, and letters that are addressed formally.
@@ -90,3 +90,4 @@ The same in one column. The title box takes the full width and every radio row i
 - [Full name field](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/full-name-field.md): One field takes a name of any shape. A second asks what to call you.
 - [First and last name](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/first-and-last-name.md): Two or three fields, for a ticket, a law or payroll that needs the parts.
 - [Sensitive personal questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/sensitive-question.md) in Surveys: Gender, background or health, each with its reason, own words and “Prefer not to say”.
+- Alternative to [How to say my name](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields/how-to-say-my-name.md): Record your name or write it as it sounds. Others press play beside your name.

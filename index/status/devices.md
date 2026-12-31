@@ -603,7 +603,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | ATM choose notes `atm-choose-notes` | screen | 18 | reviewed | `banknote-mix-picker` | 0 of 3 | Set how many of each note |
 | ATM talking mode `atm-talking-mode` | component | 18 | mapped |  | 0 of 0 | Spoken steps and blank screen when plugged in |
 | Audio only with the TV screen off `audio-only-with-the-tv-screen-off` | component | 18 | mapped |  | 0 of 0 | Music goes on while the picture is dark |
-| Automatic camera framing `automatic-camera-framing` | component | 18 | mapped |  | 0 of 2 | The camera moves and zooms by itself so that everybody in the room stays in the picture |
+| Automatic camera framing `automatic-camera-framing` | component | 18 | built | `call-set-up` | 1 of 2 | The camera moves and zooms by itself so that everybody in the room stays in the picture |
 | Blind and shutter control `blind-and-shutter-control` | component | 18 | built | `light-blind-and-fan-controls` | 2 of 2 | Drag to how open it should be |
 | Camera control overlay `camera-control-overlay` | component | 18 | mapped |  | 0 of 0 | Slide on a hardware button to change a camera setting |
 | Camera event timeline `camera-event-timeline` | component | 18 | built | `security-cameras` | 3 of 3 | Past clips to scrub, by person or car |
@@ -615,7 +615,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Comfort settings `comfort-settings` | screen | 18 | mapped |  | 0 of 0 | Seated, turning, vignette and brightness |
 | Database client in terminal `database-client-in-terminal` | page | 18 | mapped |  | 0 of 0 | Tables, query, result grid |
 | Date picker on e-ink `date-picker-on-e-ink` | component | 18 | reviewed | `date-time-fields-on-eink` | 0 of 0 | Many weeks on one still page; the chosen day turns black |
-| Donation terminal `donation-terminal` | screen | 18 | mapped |  | 0 of 0 | Three amounts, tap a card, thanks |
+| Donation terminal `donation-terminal` | screen | 18 | built | `ways-to-give` | 1 of 1 | Three amounts, tap a card, thanks |
 | Driver tiredness alert `driver-tiredness-alert` | component | 18 | mapped |  | 0 of 0 | Suggests a break when driving gets unsteady |
 | Drone flight screen `drone-flight-screen` | page | 18 | mapped |  | 0 of 0 | Height, distance, battery, home, video |
 | Emergency call in a car `emergency-call-in-a-car` | flow | 18 | mapped |  | 0 of 0 | Button or crash starts a call with place sent and a way to cancel |
@@ -627,10 +627,10 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Hand menu `hand-menu` | component | 18 | reviewed | `palm-up-hand-menu` | 0 of 2 | Menu that appears when you show your palm |
 | Handheld quick settings `handheld-quick-settings` | component | 18 | mapped |  | 0 of 0 | Speed, battery, brightness in game |
 | Hearing aid app control `hearing-aid-app-control` | screen | 18 | mapped |  | 0 of 1 | Left, right, both, noise setting |
-| Share a library to TVs at home `home-media-server` | component | 18 | mapped |  | 0 of 0 | Offer chosen albums to TVs and players on the home network |
+| Share a library to TVs at home `home-media-server` | component | 18 | built | `share-dialogs` | 1 of 1 | Offer chosen albums to TVs and players on the home network |
 | Indicator lamp `indicator-lamp` | element | 18 | reviewed | `status-labels` | 1 of 1 | On, off or fault light with word |
 | Ink and toner levels `ink-and-toner-levels` | component | 18 | built | `office-printing-and-scanning` | 1 of 1 | Bars by colour with order link |
-| Intercom and drop in `intercom-and-drop-in` | flow | 18 | mapped |  | 0 of 0 | Speak to one room or all |
+| Intercom and drop in `intercom-and-drop-in` | flow | 18 | built | `voice-rooms` | 1 of 1 | Speak to one room or all |
 | JSON viewer in a terminal `json-viewer-in-a-terminal` | screen | 18 | mapped |  | 0 of 0 | Fold, filter and copy the path of nested data |
 | Junction view `junction-view` | component | 18 | mapped |  | 0 of 0 | Drawn picture of the exit or fork ahead |
 | Laundry machine status `laundry-machine-status` | component | 18 | built | `court-and-equipment-booking` | 1 of 1 | Time left per machine |
@@ -652,11 +652,11 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Rotary encoder menu `rotary-encoder-menu` | component | 18 | mapped |  | 0 of 0 | Turn to move, push to go in or change |
 | Run now for a set time `run-now-for-a-set-time` | component | 18 | built | `machine-controls` | 1 of 2 | Starts a machine by hand for some minutes, shows how long it has run, then it stops by itself |
 | Scan to email `scan-to-email` | flow | 18 | built | `office-printing-and-scanning` | 2 of 4 | Choose where, name, format, send |
-| Screen time blocker `screen-time-blocker` | screen | 18 | mapped |  | 0 of 4 | Stops apps for a time |
+| Screen time blocker `screen-time-blocker` | screen | 18 | built | `habit-and-fitness-trackers` | 1 of 4 | Stops apps for a time |
 | Seat adjustment on picture `seat-adjustment-on-picture` | screen | 18 | mapped |  | 0 of 2 | Move parts of a drawn seat |
 | Set value then confirm `set-value-then-confirm` | component | 18 | built | `machine-controls` | 1 of 1 | Change shows pending until confirmed |
 | Sign-in by eye `sign-in-by-eye` | component | 18 | reviewed | `sign-in-on-spatial` | 0 of 0 | Look at a mark for a second to be recognised |
-| Sleep schedule `sleep-schedule` | component | 18 | mapped |  | 0 of 5 | Drag bedtime and waking time round a clock |
+| Sleep schedule `sleep-schedule` | component | 18 | built | `habit-and-fitness-trackers` | 1 of 5 | Drag bedtime and waking time round a clock |
 | Smart shopping cart screen `smart-shopping-cart-screen` | screen | 18 | built | `self-checkout` | 1 of 1 | Screen on the trolley: items, total, offers, pay and leave |
 | Staff assist screen `staff-assist-screen` | screen | 18 | built | `self-checkout` | 1 of 1 | Staff mode to approve, void or fix at the machine |
 | Start and stop control `start-and-stop-control` | component | 18 | built | `machine-controls` | 2 of 3 | Start, stop, state and interlock |
@@ -691,7 +691,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Cinema and event ticket kiosk `cinema-and-event-ticket-kiosk` | flow | 17 | built | `self-service-kiosks` | 1 of 1 | Film, time, seats, snacks, pay, print |
 | Clock setting screen `clock-setting-screen` | screen | 17 | mapped |  | 0 of 0 | Hours, minutes, summer time |
 | Command in progress state `command-in-progress-state` | component | 17 | built | `machine-controls` | 1 of 1 | Asked state and real state shown apart |
-| Currency choice on terminal `currency-choice-on-terminal` | screen | 17 | mapped |  | 0 of 0 | Two amounts with rate and mark-up |
+| Currency choice on terminal `currency-choice-on-terminal` | screen | 17 | built | `payment-fields` | 1 of 1 | Two amounts with rate and mark-up |
 | Curved text on a round screen `curved-text-on-a-round-screen` | element | 17 | mapped |  | 0 of 0 | Text that follows the round edge of the screen |
 | Disk use browser `disk-use-browser` | screen | 17 | built | `storage-and-backups` | 1 of 1 | Folders by size with bars |
 | Dog mode and camp mode `dog-mode-and-camp-mode` | screen | 17 | mapped |  | 0 of 1 | Keeps the cabin comfortable while parked and tells people outside |
@@ -719,7 +719,7 @@ Generated from `map/devices.json` and the files. Mapped: we know it exists. Buil
 | Prescription pick-up machine `prescription-pick-up-machine` | flow | 17 | built | `self-service-kiosks` | 1 of 1 | Code or ID, check the name, pay, take the bag |
 | Price checker `price-checker` | screen | 17 | built | `self-checkout` | 1 of 1 | Scan and see price for few seconds |
 | Process stage strip `process-stage-strip` | component | 17 | built | `status-trackers` | 1 of 1 | Stages with done, warning, open |
-| Pupil distance measure `pupil-distance-measure` | flow | 17 | mapped |  | 0 of 6 | A card held to the face gives the scale; drag marks on the pupils |
+| Pupil distance measure `pupil-distance-measure` | flow | 17 | built | `guided-photos` | 1 of 7 | A card held to the face gives the scale; drag marks on the pupils |
 | Quick food order in car `quick-food-order-in-car` | flow | 17 | mapped |  | 0 of 0 | Reorder a usual meal in few taps |
 | Robotaxi passenger screen `robotaxi-passenger-screen` | screen | 17 | mapped |  | 0 of 0 | Start the ride, see what the car sees, change stop, pull over, get help |
 | Scribble input on a watch `scribble-input-on-a-watch` | component | 17 | mapped |  | 0 of 0 | Draw letters one at a time on a small screen |

@@ -3,7 +3,7 @@
 
 One search over all staff by name, job or topic, with who is working today in each row.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
 Rebuild it with the product's own components. 
 
 - Best for: Any company or school with more than about thirty people, as the main people page

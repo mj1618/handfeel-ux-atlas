@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted grades: what counts how much</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 32px; }
+h1, h2, p, ul { margin: 0; }
+h1 { font-size: var(--fs-20); line-height: var(--lh-20); }
+.lead { margin-top: 4px; color: var(--text-muted); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px 56px; margin-top: 24px; align-items: start; }
+.two > * { min-width: 0; }
+.line { display: grid; grid-template-columns: minmax(0, 1fr) 104px 120px 40px; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.line.head { padding: 6px 0; color: var(--text-muted); font-size: var(--fs-13); border-bottom-color: var(--line-press); }
+.line.sum { border: 0; border-top: 1px solid var(--line-press); margin-top: -1px; padding: 14px 0; font-weight: var(--fw-strong); }
+.sum .t { text-align: right; padding-right: 12px; font-variant-numeric: tabular-nums; }
+.sum .say { grid-column: 3 / -1; font-weight: var(--fw-regular); }
+.sum .say.bad { color: var(--bad); font-weight: var(--fw-medium); }
+.after { display: flex; flex-wrap: wrap; gap: 8px; }
+.late { margin-top: 28px; display: grid; gap: 10px; }
+.late h2, .pupil h2 { font-size: var(--fs-16); line-height: var(--lh-16); }
+.late .r { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.late .ui-control { width: 88px; }
+.pupil { background: var(--wash-1); border-radius: var(--r-lg); padding: 20px; }
+.big { display: flex; align-items: baseline; gap: 12px; margin: 16px 0 2px; font-variant-numeric: tabular-nums; }
+.big b { font-size: var(--fs-32); line-height: var(--lh-32); } .big span { font-size: var(--fs-20); }
+.was { min-height: 20px; color: var(--text-muted); font-size: var(--fs-13); }
+.parts { list-style: none; padding: 0; margin-top: 14px; border-top: 1px solid var(--line-press); }
+.parts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.parts small { font-size: var(--fs-13); color: var(--text-muted); } .parts small.n { text-align: right; } .parts b { font-weight: var(--fw-medium); } .parts b + b { text-align: right; }
+.foot { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: start; justify-content: space-between; }
+.move { list-style: none; padding: 4px 0 0; } .foot > div { min-width: 0; flex: 1 1 280px; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 639px) {
+  .wrap { padding: 20px 16px 40px; }
+  .line { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 8px; }
+  .line.head { display: none; }
+  .line .nm { grid-column: 1 / 3; } .line .x { grid-column: 3; grid-row: 1; }
+  .line .w { grid-column: 1; } .line .d { grid-column: 2; }
+  .line.sum .t { text-align: left; } .line.sum > :first-child { grid-column: 1; } .line.sum .t { grid-column: 2 / -1; } .sum .say { grid-column: 1 / -1; }
+  .foot > .ui-btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>What counts in maths</h1><p class="lead">Marks are worked out from these parts. Then the grading scale makes them A to F.</p>
+  <div class="two"><div>
+    <div class="line head" aria-hidden="true"><span>Part</span><span>Counts</span><span>Leave out</span><span></span></div>
+    <div id="rows"></div>
+    <div class="line sum" role="status"><span>Together</span><span class="t" id="total"></span><span class="say" id="say"></span></div>
+    <div class="after"><button class="ui-btn" id="add" type="button"><i data-ui-icon="plus"></i>Add a part</button><button class="ui-btn" id="share" type="button"></button></div>
+    <section class="late"><h2>Late work</h2><div class="r"><label for="perday">Take off</label><span class="ui-control"><input class="ui-input ui-input--num" id="perday" inputmode="numeric" autocomplete="off"><span class="ui-control__affix">%</span></span><span>for each day, but never more than</span><span class="ui-control"><input class="ui-input ui-input--num" id="most" inputmode="numeric" autocomplete="off" aria-label="Most that late work loses"><span class="ui-control__affix">%</span></span></div></section>
+  </div>
+  <aside class="pupil" aria-labelledby="ph"><h2 id="ph" class="ui-sr">Try it on a student</h2>
+    <div class="ui-field"><label class="ui-label" for="who">Try it on a student</label><span class="ui-select"><select id="who"></select></span></div>
+    <p class="big" aria-live="polite"><b id="pct"></b><span id="gr"></span></p><p class="was" id="was"></p>
+    <ul class="parts" id="parts"></ul></aside></div>
+  <div class="foot"><div id="moved" aria-live="polite"></div><button class="ui-btn ui-btn--primary" id="save" type="button">Save for this class</button></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape;
+/* the same class as in the other options of this type */
+const CLASS = [['Amara Bell', 92], ['Benedikt Vogel', 83], ['Carla Nunes', 76], ['Daniel Okoro', 88], ['Elif Demir', 98], ['Femi Adeyemi', 72], ['Grace Whitlock', 83], ['Hugo Martens', 54], ['Ines Duarte', 78], ['Jonas Falk', 86], ['Kavita Subramaniam-Fotheringham', 92], ['Liam O’Rourke', 63], ['Mei Tan', 95], ['Noah Petersen', 73], ['Oskar Lind', 66], ['Priya Nair', 84], ['Quentin Moreau', 58], ['Rosa Keller', 79], ['Samir Haddad', 74], ['Tilda Berg', 93], ['Umar Sheikh', 68], ['Vera Novak', 85], ['William Achterberg', 44], ['Yara Costa', 78]];
+let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280, cap = (n) => Math.max(20, Math.min(100, Math.round(n)));
+/* a mark is [per cent, days late] */
+const MARKS = CLASS.map(([, p]) => ({ t: [0, 1, 2].map(() => [cap(p - 3 + (rnd() - .5) * 22), 0]), h: [0, 1, 2, 3, 4].map(() => [cap(p + 4 + (rnd() - .5) * 26), rnd() < .16 ? 1 + Math.floor(rnd() * 4) : 0]), p: [[cap(p + (rnd() - .5) * 20), rnd() < .2 ? 2 : 0]], e: [] }));
+MARKS[2] = { t: [[81, 0], [54, 0], [78, 0]], h: [[95, 0], [88, 2], [40, 0], [92, 0], [90, 0]], p: [[76, 0]], e: [] };
+const SCALE = [['A', 90], ['B', 80], ['C', 70], ['D', 60], ['F', 0]];
+const num = (n) => String(Math.round(n * 10) / 10), int = (s) => { const t = String(s).trim().replace('%', '').replace(',', '.'); return /^\d+(\.\d+)?$/.test(t) ? +t : NaN; };
+let S, saved, id = 0;
+const base = () => ({ parts: [{ id: ++id, k: 't', name: 'Tests', w: 40, drop: 0 }, { id: ++id, k: 'h', name: 'Homework', w: 20, drop: 1 }, { id: ++id, k: 'p', name: 'Project', w: 20, drop: 0 }, { id: ++id, k: 'e', name: 'Final exam', w: 20, drop: 0 }], day: 5, most: 20 });
+const copy = (s) => ({ ...s, parts: s.parts.map((p) => ({ ...p })) }), sig = (s) => JSON.stringify([s.parts.map((p) => [p.name, p.w, p.drop, p.k]), s.day, s.most]);
+const total = (s = S) => s.parts.reduce((n, p) => n + (Number.isFinite(p.w) ? p.w : 0), 0);
+function work(i, s) {
+  const parts = s.parts.map((p) => { const m = (MARKS[i][p.k] || []).map(([v, late], k) => ({ v, late, k, got: Math.max(0, v - Math.min(s.most || 0, (s.day || 0) * late)) }));
+    const drop = Math.min(p.drop, Math.max(0, m.length - 1)); [...m].sort((a, b) => a.got - b.got).slice(0, drop).forEach((x) => { x.out = true; });
+    const use = m.filter((x) => !x.out); return { p, m, avg: use.length ? use.reduce((n, x) => n + x.got, 0) / use.length : null }; });
+  const w = parts.reduce((n, x) => n + (x.avg === null ? 0 : x.p.w || 0), 0);
+  parts.forEach((x) => { x.real = x.avg === null || !w ? 0 : (x.p.w || 0) / w * 100; });
+  const pct = w ? Math.round(parts.reduce((n, x) => n + (x.avg || 0) * x.real / 100, 0) * 10) / 10 : null;
+  return { parts, pct, g: pct === null ? '' : SCALE.find((r) => pct >= r[1])[0] };
+}
+function draw(focus) {
+  $('rows').innerHTML = S.parts.map((p) => { const n = MARKS[0][p.k]?.length || 0; return `<div class="line" data-id="${p.id}"><span class="nm"><input class="ui-input" id="n${p.id}" aria-label="Name of this part" value="${esc(p.name)}" autocomplete="off" placeholder="Name of the part"></span><span class="ui-control w"><input class="ui-input ui-input--num" id="w${p.id}" inputmode="decimal" autocomplete="off" aria-label="${esc(p.name || 'New part')} counts" value="${Number.isFinite(p.w) ? num(p.w) : ''}"><span class="ui-control__affix">%</span></span><span class="ui-select d"><select id="d${p.id}" aria-label="${esc(p.name || 'New part')}: leave out"><option value="0">Nothing</option><option value="1"${p.drop === 1 ? ' selected' : ''}${n === 1 ? ' disabled' : ''}>Lowest</option><option value="2"${p.drop === 2 ? ' selected' : ''}${n === 1 || n === 2 ? ' disabled' : ''}>2 lowest</option></select></span>${S.parts.length > 1 ? `<button class="ui-btn ui-btn--ghost ui-btn--icon x" type="button" data-del aria-label="Remove ${esc(p.name || 'this part')}">${ui.icon('x')}</button>` : ''}</div>`; }).join('');
+  ui.enhance($('rows')); update(); if (focus) $(focus)?.focus();
+}
+function update(tried) {
+  const t = Math.round(total() * 10) / 10, off = Math.round((100 - t) * 10) / 10, bad = S.parts.find((p) => !Number.isFinite(p.w)), un = S.parts.find((p) => !p.name.trim()), ok = !off && !bad && !un;
+  $('total').textContent = `${num(t)}%`; const say = $('say'), text = bad ? 'Type a number for each part' : off > 0 ? `${num(off)}% still to give out` : off < 0 ? `${num(-off)}% too much` : un ? 'Give every part a name' : 'Adds up'; if (say.textContent !== text) say.textContent = text; say.classList.toggle('bad', !ok);
+  S.parts.forEach((p) => { const b = !Number.isFinite(p.w), e = $('w' + p.id); b ? e.setAttribute('aria-invalid', 'true') : e.removeAttribute('aria-invalid'); const n = $('n' + p.id); tried && !p.name.trim() ? n.setAttribute('aria-invalid', 'true') : n.removeAttribute('aria-invalid'); });
+  const last = S.parts.at(-1); $('share').hidden = !off || !!bad; if (off) $('share').textContent = 'Make it 100%';
+  const i = +$('who').value, r = work(i, S), old = work(i, saved);
+  $('pct').textContent = r.pct === null ? 'No marks' : `${num(r.pct)}%`; $('gr').textContent = r.g; $('was').textContent = off && !bad ? 'Reckoned as if the parts made 100%' : r.pct !== old.pct ? `Saved rules give ${num(old.pct)}%, ${old.g}` : '';
+  $('parts').innerHTML = r.parts.map((x) => { const nm = esc(x.p.name || 'New part'); if (x.avg === null) return `<li><b>${nm}</b><b>-</b><small>No marks yet. The other parts count more until then</small></li>`; return `<li><b>${nm}</b><b>${num(x.avg)}%</b><small>${x.m.map((m) => { const s = m.late && m.got !== m.v ? `${m.got} (${m.v}, ${m.late} ${m.late === 1 ? 'day' : 'days'} late)` : m.v; return m.out ? `<s aria-label="${m.got} left out">${s}</s>` : s; }).join(', ')}</small><small class="n">gives ${num(x.avg * x.real / 100)}</small></li>`; }).join('');
+  const dirty = sig(S) !== sig(saved), mv = dirty && ok ? CLASS.map(([n], k) => [n, work(k, saved), work(k, S)]).filter((m) => m[1].g !== m[2].g) : [];
+  $('moved').innerHTML = !dirty || !ok ? '' : `<p class="ui-strong">${mv.length ? `${mv.length} of 24 ${mv.length === 1 ? 'student gets' : 'students get'} another grade` : 'Nobody’s grade changes'}</p>${mv.length ? `<ul class="move">${mv.slice(0, 3).map((m) => `<li>${esc(m[0])}: ${m[1].g} becomes <b>${m[2].g}</b>, ${num(m[2].pct)}%</li>`).join('')}${mv.length > 3 ? `<li class="ui-muted">and ${mv.length - 3} more</li>` : ''}</ul>` : ''}`;
+  $('save').disabled = !dirty; return { ok, off, bad, un };
+}
+const of = (e) => S.parts.find((p) => p.id === +e.target.closest('[data-id]')?.dataset.id);
+$('rows').addEventListener('input', (e) => { const p = of(e); if (!p) return; const c = e.target.id[0]; if (c === 'n') p.name = e.target.value; if (c === 'w') p.w = int(e.target.value); if (c === 'd') p.drop = +e.target.value; update(); });
+$('rows').addEventListener('keydown', (e) => { const c = e.target.id?.[0], p = of(e); if (!p) return;
+  if (c === 'w' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); ui.write(e.target, num(Math.max(0, Math.min(100, (p.w || 0) + (e.key === 'ArrowUp' ? 5 : -5))))); p.w = int(e.target.value); update(); }
+  if (e.key === 'Enter' && (c === 'w' || c === 'n')) { e.preventDefault(); const n = S.parts[S.parts.indexOf(p) + 1]; (n ? $(c + n.id) : $('add')).focus(); } });
+$('rows').addEventListener('click', (e) => { if (!e.target.closest('[data-del]')) return; const p = of(e), before = copy(S), i = S.parts.indexOf(p); S.parts.splice(i, 1); draw('w' + S.parts[Math.min(i, S.parts.length - 1)].id); ui.toast(`${p.name || 'Part'} removed. ${p.w ? `${num(p.w)}% to give out` : ''}`, { action: 'Undo', onAction() { S = before; draw(); } }); });
+$('add').onclick = () => { const p = { id: ++id, k: 'new', name: '', w: Math.max(0, 100 - total()), drop: 0 }; S.parts.push(p); draw('n' + p.id); };
+$('share').onclick = () => { const before = copy(S), t = total(); if (!t) return; let left = 100; S.parts.forEach((p, i) => { const v = i === S.parts.length - 1 ? left : Math.round(p.w / t * 100); p.w = v; left -= v; }); draw(); $('save').focus(); ui.toast('Shared out, each part in proportion', { action: 'Undo', onAction() { S = before; draw(); } }); };
+['perday', 'most'].forEach((k) => $(k).addEventListener('input', () => { const v = int($(k).value); Number.isFinite(v) && v <= 100 ? $(k).removeAttribute('aria-invalid') : $(k).setAttribute('aria-invalid', 'true'); S[k === 'most' ? 'most' : 'day'] = Number.isFinite(v) ? Math.min(100, v) : 0; update(); }));
+$('who').innerHTML = CLASS.map(([n], i) => `<option value="${i}">${esc(n)}</option>`).join(''); $('who').onchange = () => update();
+$('save').onclick = () => { const r = update(true), wrong = document.querySelector('[aria-invalid="true"]'); if (wrong) return wrong.focus(); if (!r.ok) { $('w' + S.parts.at(-1).id).focus(); ui.toast(r.off > 0 ? `Give out ${num(r.off)}% more, then save` : `Take ${num(-r.off)}% away, then save`, { kind: 'bad' }); return; }
+  const before = saved; saved = copy(S); update(); ui.toast('Saved. All 24 grades are worked out again', { kind: 'good', action: 'Undo', onAction() { saved = before; S = copy(before); fill(); draw(); } }); };
+function fill() { $('perday').value = S.day; $('most').value = S.most; }
+document.addEventListener('ui:state', () => { S = base(); saved = copy(S); $('who').value = 2; const s = ui.state;
+  if (s === 'changed') { S.parts[0].w = 50; S.parts[0].drop = 1; S.parts[1].w = 10; } if (s === 'not-100') { S.parts[0].w = 50; S.parts[1].w = 10; S.parts[2].w = 10; }
+  if (s === 'exam-is-in') { MARKS.forEach((m, i) => { m.e = [[i === 2 ? 58 : cap(CLASS[i][1] - 6 + (i * 7 % 13)), 0]]; }); } else MARKS.forEach((m) => { m.e = []; }); fill(); draw(); });
+</script>
+</body>
+</html>

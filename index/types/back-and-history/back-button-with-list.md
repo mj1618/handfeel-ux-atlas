@@ -3,7 +3,7 @@
 
 Hold the back arrow, or press the small one beside it, and pick from the last ten pages.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who go eight pages deep and need the one from half an hour ago.

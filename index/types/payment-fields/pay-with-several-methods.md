@@ -3,7 +3,7 @@
 
 Add a gift card, credit or another card, each with its own amount, until nothing is left to pay.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops and services with gift cards or account credit, larger sums that go over one card’s limit, two people who share a bill, and the till.

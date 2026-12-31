@@ -3,7 +3,7 @@
 
 Field, comparison and value in rows, with the number and names that match beside them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Segments, order rules, inbox rules and any other list of records that exists already.

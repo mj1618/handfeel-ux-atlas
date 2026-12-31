@@ -76,5 +76,5 @@ The answer and table come first, the fields below. The column for the whole day 
 
 - [Weight-based dose calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators/weight-based-dose.md): Type the weight; see how many millilitres to draw up, on a syringe.
 - [Prescription form](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/prescription-form.md) in Prescriptions and treatment: Choose the medicine, strength, dose and days; the label beside it shows what the patient reads.
-- [Medicines and interaction warnings](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md): Read how to take a medicine, find where to get it, add it to a list, keep to its plan, and find out if it clashes.
+- [Medicines and interaction warnings](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md): Read how to take a medicine or how much to give, find it, keep to its plan, and find out if it clashes.
 - Alternative to [Drip and pump rate calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-calculators/drip-rate.md): Volume, time and speed belong together: type two, get the third, and count along with the drops.

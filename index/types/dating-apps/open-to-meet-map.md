@@ -82,4 +82,4 @@ The map fills the screen. Your part is at the bottom, and a chosen person takes 
 
 - [Nearby people grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/dating-apps/nearby-people-grid.md): Faces in a grid, nearest first, each with a rough distance. Press one to see more and say hello.
 - [Sharing your location](https://mj1618.github.io/handfeel-ux-atlas/index/types/location-sharing.md): Let others see where you are, only as exactly and as long as you want.
-- [Planning a meet-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning.md): Get a few people together: agree on what, when and where, and see who comes.
+- [Planning a meet-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning.md): Get a few people together: agree on what, when and where, who brings what, and see who comes.

@@ -4,7 +4,7 @@
 Find out which health tests you should have now, and do one from home up to the result.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: screening recommendations by age, preventive care by age, which screenings do I need, health screening, preventive health checks, at-home lab test, home test kit, register your kit, activate your kit, sample collection kit, mail-in test, test by post, finger prick test, test finder quiz.
+8 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: screening recommendations by age, preventive care by age, which screenings do I need, health screening, preventive health checks, at-home lab test, home test kit, register your kit, activate your kit, sample collection kit, mail-in test, test by post, finger prick test, test finder quiz, contact tracing, exposure alert, exposure notice, exposure notification, close contact warning, partner notification, you may have been exposed.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people know their worry, not the name of a test: **Which test fits? Questions first** (`which-test-questions`). Three answers lead to one test, or to a doctor.
 - If the sample is hard to take alone: **Step-by-step sample guide with video** (`sample-guide-with-video`). It shows each movement and helps where people get stuck.
 - If you explain when checks start and stop: **Health checks on an age chart** (`health-checks-age-chart`). All ages stand in one picture.
+- If you have to tell people that they were near an illness: **You were near someone who was ill (exposure alert)** (`you-were-near-someone-ill`). When, how close, the risk and the day of the test, without a word on who it was.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Which test fits? Questions first | Which test should I buy? | Three answers | One question | 30 seconds | A danger sign overlooked |
 | Step-by-step sample guide with video | How do I do it? | A press after each step | A moving picture | 10 minutes, 1 hour drying | Too little blood |
 | Health checks on an age chart | When does it start and stop? | Age on a slider | Bars and a line | 20 seconds | Chart not understood |
+| You were near someone who was ill (exposure alert) | What happened, what do I do? | Nothing, later a result | When and how close it was | 1 minute, then 10 days | Tested too early |
 
 ## Options
 
@@ -66,6 +68,11 @@ One step on each screen: a looping video, two short lines, a timer, and one big 
 Every check is a bar from the age it starts to the age it ends. Slide your age across them. Best for: Planning ahead, printed leaflets, and doctors who explain when something starts or stops. Avoid when: People want to know what to do now and nothing else.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests/health-checks-age-chart.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-checks-and-home-tests/previews/health-checks-age-chart.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-checks-and-home-tests/previews/health-checks-age-chart-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-checks-and-home-tests/health-checks-age-chart.html)
 
+### 8. You were near someone who was ill (exposure alert) (`you-were-near-someone-ill`)
+
+A warning says when and how close it was, how big the risk is, and on which day to test. Best for: Public health, clinics, schools and workplaces that warn contacts of an infection. Avoid when: You know the person and can call. A call by a nurse is kinder and gets more done.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests/you-were-near-someone-ill.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-checks-and-home-tests/previews/you-were-near-someone-ill.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-checks-and-home-tests/previews/you-were-near-someone-ill-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-checks-and-home-tests/you-were-near-someone-ill.html)
+
 ## Pitfalls
 
 - Old advice. Ages change: give each check a source, a country and a date of review.
@@ -77,6 +84,7 @@ Every check is a bar from the age it starts to the age it ends. Slide your age a
 - Putting the finding into the email or the push message. Others can read it.
 - Selling a test to somebody with a danger sign.
 - Instructions as a long page. With a bleeding finger nobody scrolls.
+- A warning that somebody nearby was ill, without what to do and on which day. It only frightens.
 
 ## Often used with it
 

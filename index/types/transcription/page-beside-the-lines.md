@@ -3,7 +3,7 @@
 
 The page on the left, a line to type on the right. The line you are on lights up in the picture.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Archives, libraries, family papers, old ledgers and forms that people type up together

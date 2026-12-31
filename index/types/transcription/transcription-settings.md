@@ -3,7 +3,7 @@
 
 Before it starts: language, how many people speak, and words to spell right in one field.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Uploads of recordings where language, number of people or names differ each time.

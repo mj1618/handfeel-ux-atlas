@@ -3,7 +3,7 @@
 
 A small map in the corner shows all of it. Drag its frame to go somewhere else.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Large boards, flows, site plans and drawings worked on close up
@@ -75,3 +75,4 @@ Rebuild it with the product's own components. Not tested yet.
 - [Timeline zoom with overview strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/gantt/zoom-and-overview.md) in Gantt charts, roadmaps and goals: A strip shows the whole plan. Drag its window to move, its edges to zoom, or fit it all.
 - [Press an area to zoom to it](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/zoom-to-area.md): Press a room, on the plan or in the list, and it fills the view. One button leads back.
 - Alternative to [Hand tool, or Space and drag](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/hand-tool.md): Pick the hand, or hold Space, and a drag moves the view, never the things on it.
+- Alternative to [Back to the view before](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/back-to-the-last-view.md): Every place you stop at is remembered. Go back and forward through them, or keep one by name.

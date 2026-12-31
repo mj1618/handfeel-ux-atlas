@@ -3,7 +3,7 @@
 
 Doors side by side by the hour, with a list of trucks that wait, are late or come next and one button for each.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: A warehouse with 3 to 15 doors and trucks that book a time
@@ -88,6 +88,7 @@ No grid. The same list on top, with large buttons, then all open bookings by tim
 - [Resource day schedule](https://mj1618.github.io/handfeel-ux-atlas/index/types/booking-screen/resource-day-schedule.md) in Appointment booking pages: One column per person or room over the day, with the waiting list beside it.
 - [Staff columns day view](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/staff-columns-day.md) in Team and resource planners: The appointment book: a column per person, hours down the side. Press a free time to book it.
 - [Receive purchase order](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/what-arrived.md) in Stock and receiving: The order is the checklist: press All here, and type only what is missing or damaged.
+- Alternative to [Trailer yard map](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/yard-map.md): The yard from above: each place with its trailer, full or empty, and how long it has stood.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intercom: speak to one room or all</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { margin: 0; background: var(--surface); } h1, h2, p { margin: 0; }
+.ic { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: 100vh; min-height: 100dvh; } .ic > * { min-width: 0; }
+.talk { display: grid; align-content: start; gap: 24px; padding: 28px 32px 24px; } h1 { font-size: 24px; line-height: 32px; }
+.rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-content: start; margin: 0; padding: 0; border: 0; min-width: 0; } .rooms legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.room { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 4px; min-height: 136px; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; } .room:hover { background: var(--wash-1); } .room input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.room:has(:checked) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: var(--wash-accent); } .room:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .room b { font-size: 18px; line-height: 24px; overflow-wrap: anywhere; } .room small { color: var(--text-muted); font-size: 13px; line-height: 18px; } .room .in { align-self: end; display: flex; gap: 6px; align-items: flex-start; font-size: 13px; line-height: 18px; } .room .in svg { flex: none; margin-top: 1px; }
+.room--all { grid-column: 1 / -1; min-height: 72px; grid-template: auto / 24px minmax(0, 1fr) auto; align-items: center; gap: 0 12px; } .room--all .in { align-self: center; }
+.room.is-hot { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); } .room.is-hot .in { color: var(--accent); font-weight: 600; }
+.do { display: grid; gap: 12px; justify-items: center; text-align: center; } .do > p { min-height: 20px; color: var(--text-muted); }
+.big { display: flex; align-items: center; justify-content: center; gap: 12px; width: min(440px, 100%); min-height: 72px; padding: 8px 24px; border: 0; border-radius: 36px; background: var(--primary); color: var(--on-primary); font: 600 18px/24px var(--font-ui); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } .big > * { pointer-events: none; } .big svg { width: 28px; height: 28px; flex: none; } .big.is-on { box-shadow: 0 0 0 8px color-mix(in oklab, var(--accent) 28%, var(--surface)); } .big:focus-visible { outline-offset: 10px; }
+.say { display: flex; gap: 8px; width: min(440px, 100%); } .say .ui-input { flex: 1; min-width: 0; } .hear { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; width: min(560px, 100%); padding: 16px; box-sizing: border-box; border-radius: var(--r-lg); background: var(--wash-accent); } .hear p { flex: 1 1 220px; text-align: left; }
+.log { display: flex; flex-direction: column; border-left: 1px solid var(--line); background: var(--bg); } .log h2 { padding: 30px 24px 8px; font-size: 16px; line-height: 24px; } .log ul { list-style: none; margin: 0; padding: 0 16px 24px; overflow: auto; } .log li { display: flex; align-items: center; gap: 12px; padding: 12px 8px; } .log li + li { border-top: 1px solid var(--line); } .log .t { flex: 1; min-width: 0; } .log b { font-weight: 600; } .log q { display: block; quotes: '“' '”'; overflow-wrap: anywhere; } .log small { color: var(--text-muted); font-size: 13px; line-height: 18px; } .log li.is-back { padding-left: 28px; }
+.listen { justify-self: center; }
+@media (max-width: 980px) { .ic { grid-template-columns: minmax(0, 1fr); } .log { border: 0; border-top: 1px solid var(--line); } .log h2 { padding-top: 20px; } }
+@media (max-width: 640px) { .talk { padding: 16px 16px 20px; gap: 16px; } h1 { font-size: 22px; line-height: 28px; } .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .room { min-height: 104px; padding: 12px; } .room b { font-size: 16px; } .room--all { min-height: 60px; grid-template-columns: 24px minmax(0, 1fr); } .room--all .in { display: none; } .do { position: sticky; bottom: 0; margin: 0 -16px; padding: 12px 16px; background: var(--surface); border-top: 1px solid var(--line); } .do > p:empty { display: none; } .log h2 { padding-inline: 20px; } .log ul { padding-inline: 12px; } }
+</style>
+</head>
+<body>
+<div class="ic">
+  <main class="talk"><h1 id="h">Speak to a room</h1><fieldset class="rooms" id="rooms"><legend>Where it plays</legend></fieldset><div class="do" id="do" data-ui-foot></div></main>
+  <section class="log" aria-labelledby="lh"><h2 id="lh">Said today</h2><ul id="log"></ul></section>
+</div>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, { icon } = ui, S = ui.state;
+const EARS = '<svg class="ui-icon ui-icon--sm" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8v4h3l4 3.500v-11L6 8zM13 7.500a3.500 3.500 0 0 1 0 5M15.500 5a7 7 0 0 1 0 10"/></svg>';
+/* what is true of each room now. quiet: plays later. off: no speaker reached. ok: this room said yes to listening in */
+const R = [['recep', 'Reception', 'Priya, Ben', 'ok'], ['ware', 'Warehouse', 'Aroha, Tomasz, 7 others'], ['dock', 'Loading dock', 'Malik, 3 others', 'ok'], ['shop', 'Shop floor', 'Chiara, 11 others'], ['studio', 'Photo studio', 'Farah', 'quiet'], ['meet', 'Meeting room', 'Nobody', 'off']].map(([id, n, who, f]) => ({ id, n, who, ok: f === 'ok', quiet: f === 'quiet', off: f === 'off' }));
+const ALL = { id: 'all', n: 'All rooms' }, of = (id) => id === 'all' ? ALL : R.find((r) => r.id === id), LIMIT = 20;
+const BACK = { recep: ['Priya', 'I will tell the visitor.'], ware: ['Aroha', 'On my way.'], dock: ['Malik', 'Two minutes, the truck is still here.'], shop: ['Chiara', 'Thanks, I am coming.'], all: ['Malik', 'Heard at the loading dock.'] };
+let to = S === 'to-all-rooms' ? 'all' : S === 'do-not-disturb' ? 'studio' : S === 'room-not-reached' ? 'meet' : 'dock', on = false, secs = 0, t0 = 0, tick, hot = [], hear = S === 'listening-in' ? 'dock' : '', wait = '', play = -1, timers = [];
+let LOG = S === 'nothing-said-yet' ? [] : [{ n: 'Malik', at: 'Loading dock', t: '2:09 pm', x: 'Yes, bay 2 is free.', back: true }, { n: 'You', at: 'Loading dock', t: '2:08 pm', x: 'Is there a free bay for the Merrin truck?' }, { n: 'Chiara', at: 'All rooms', t: '11:30 am', x: 'The fire alarm test starts in five minutes.' }, { n: 'You', at: 'Shop floor', t: '10:12 am', x: 'A customer is waiting at the lamps.' }];
+const reach = () => to === 'all' ? R.filter((r) => !r.off && !r.quiet) : [of(to)].filter((r) => !r.off && !r.quiet), at = (id) => id === 'all' ? 'all rooms' : `the ${of(id).n.toLowerCase()}`;
+function rooms() {
+  const line = (r) => hot.includes(r.id) ? `${EARS}Playing now` : hear === r.id ? `${EARS}You are listening in` : r.off ? `${icon('offline', 'sm')}Speaker is off` : r.quiet ? `${icon('moon', 'sm')}Quiet until 3 pm` : '';
+  const one = (r, all) => `<label class="room ${all ? 'room--all' : ''} ${hot.includes(r.id) || hear === r.id || (all && hot.length > 1) ? 'is-hot' : ''}"><input type="radio" name="to" value="${r.id}" ${to === r.id ? 'checked' : ''}>${all ? `${EARS.replace(' ui-icon--sm', '')}<b>${r.n}</b><span class="in">Plays in 4 of 6 now</span>` : `<b>${r.n}</b><small>${r.who}</small><span class="in">${line(r)}</span>`}</label>`;
+  const f = $('rooms').contains(document.activeElement); $('rooms').innerHTML = `<legend>Where it plays</legend>${one(ALL, true)}${R.map((r) => one(r)).join('')}`; if (f) $('rooms').querySelector(':checked').focus({ preventScroll: true });
+}
+const word = () => on ? `Let go to send, ${LIMIT - secs} s` : `Hold to speak to ${at(to)}`;
+function act(msg = '') {
+  const r = of(to); if (hear) { $('do').innerHTML = `<div class="hear" role="status"><p><b>You are listening in to ${at(hear)}.</b><br>The speaker there shows a light and chimed when you started.</p><button class="ui-btn ui-btn--lg" id="stop">Stop listening</button></div>`; return; }
+  $('do').innerHTML = `<p role="status" id="st"></p><button class="big" type="button" id="big">${icon('mic')}<span>${word()}</span></button><form class="say" id="say"><input class="ui-input" id="tx" maxlength="160" aria-label="Or type it, and the speaker reads it out" placeholder="Or type it, and the speaker reads it out"><button class="ui-btn ui-btn--lg">Say it</button></form>${to === 'all' || r.off ? '' : `<button class="ui-btn ui-btn--link listen" id="listen" ${wait === to ? 'aria-disabled="true"' : ''}>${wait === to ? `Asked. ${r.who.split(',')[0]} has to say yes` : r.ok ? `Listen in to ${at(to)}` : `Ask to listen in to ${at(to)}`}</button>`}`;
+  tell(msg || (to === 'all' ? 'Not in the photo studio, quiet until 3 pm, and the meeting room, speaker off' : r.off ? 'The speaker is off. It plays when the speaker is back' : r.quiet ? 'Do not disturb. It plays at 3 pm' : ''));
+}
+const tell = (t) => { if ($('st')) $('st').textContent = t; };
+const face = () => { const b = $('big'); if (!b) return; b.classList.toggle('is-on', on); b.querySelector('span').textContent = word(); };
+const log = () => { $('log').innerHTML = LOG.map((m, i) => `<li class="${m.back ? 'is-back' : ''}"><span class="t"><small>${esc(m.n)} ${m.back ? 'from' : 'to'} ${esc(m.at.toLowerCase())}, ${m.t}</small><q>${esc(m.x)}</q>${m.later ? `<small>${m.later}</small>` : ''}</span><button class="ui-btn ui-btn--icon" data-play="${i}" aria-label="${play === i ? 'Stop' : 'Play'} what ${esc(m.n)} said at ${m.t}">${icon(play === i ? 'stop' : 'play')}</button></li>`).join('') || '<li class="ui-muted">Nothing has been said yet. What is said is kept here until midnight.</li>'; };
+const later = (f, ms) => timers.push(setTimeout(f, ms));
+/* the sentence plays at once in every room that can be reached, and somebody answers from there */
+function send(x) {
+  const id = to, r = of(id), go = reach().map((q) => q.id); timers.forEach(clearTimeout); LOG.unshift({ n: 'You', at: r.n, t: '2:16 pm', x, later: go.length ? '' : r.off ? 'Waits for the speaker' : 'Plays at 3 pm' }); play = -1; log(); if (!go.length) return tell(r.off ? 'Kept. It plays when the speaker is back' : 'Kept. It plays at 3 pm');
+  hot = go; rooms(); tell(`Playing in ${id === 'all' ? `${go.length} rooms` : at(id)}`); later(() => { hot = []; rooms(); tell(`Played in ${id === 'all' ? `${go.length} rooms` : at(id)}`); }, 2600);
+  later(() => { const [n, w] = BACK[id]; LOG.unshift({ n, at: id === 'all' ? 'Loading dock' : r.n, t: '2:16 pm', x: w, back: true }); log(); tell(`${n} answered: ${w}`); }, 4600);
+}
+const start = () => { if (on) return; on = true; secs = 0; t0 = Date.now(); face(); tick = setInterval(() => { secs++; if (secs >= LIMIT) return stop(); face(); }, 1000); };
+const stop = () => { if (!on) return; on = false; clearInterval(tick); face(); if (Date.now() - t0 < 400) return tell('Keep the button down while you speak'); send({ all: 'We close ten minutes earlier today.', dock: 'The courier is at the front gate.', studio: 'Your parcel is here.', meet: 'Is anybody in there?' }[to] || 'Can somebody come to the front desk?'); };
+let held = false, key = false; const box = $('do');
+box.addEventListener('pointerdown', (e) => { const b = e.target.closest('#big'); if (!b || e.button) return; b.setPointerCapture(e.pointerId); held = true; start(); });
+for (const t of ['pointerup', 'pointercancel']) box.addEventListener(t, () => { if (held) { held = false; stop(); } }); box.addEventListener('contextmenu', (e) => { if (e.target.closest('#big')) e.preventDefault(); });
+box.addEventListener('keydown', (e) => { if (e.target.id !== 'big' || ![' ', 'Enter'].includes(e.key)) return; e.preventDefault(); if (!e.repeat) { key = true; start(); } }); document.addEventListener('keyup', (e) => { if (key && [' ', 'Enter'].includes(e.key)) { e.preventDefault(); key = false; stop(); } }); addEventListener('blur', () => { held = key = false; stop(); });
+box.addEventListener('submit', (e) => { e.preventDefault(); const i = $('tx'), x = i.value.trim(); if (!x) return i.focus(); i.value = ''; send(x); });
+box.addEventListener('click', (e) => { if (e.target.closest('#stop')) { hear = ''; rooms(); act('You stopped listening'); return $('listen')?.focus(); } if (!e.target.closest('#listen') || wait === to) return; const r = of(to);
+  if (r.ok) { hear = to; rooms(); act(); return $('stop').focus(); } wait = to; act(`${r.n} is asked. A person there says yes on the speaker`); $('listen').focus(); later(() => { if (wait !== r.id) return; wait = ''; r.ok = true; if (to === r.id && !hear) { const f = document.activeElement?.id === 'listen'; act(`${r.who.split(',')[0]} said yes. You can listen in until 6 pm`); if (f) $('listen').focus(); } }, 3500); });
+$('rooms').addEventListener('change', (e) => { to = e.target.value; const keep = $('tx')?.value; if (hear) hear = ''; rooms(); act(); if (keep) $('tx').value = keep; });
+$('log').addEventListener('click', (e) => { const b = e.target.closest('[data-play]'); if (!b) return; const i = +b.dataset.play; play = play === i ? -1 : i; log(); $('log').querySelector(`[data-play="${i}"]`).focus(); if (play >= 0) setTimeout(() => { if (play === i) { play = -1; const f = document.activeElement?.dataset?.play; log(); if (f) $('log').querySelector(`[data-play="${f}"]`)?.focus(); } }, 2500); });
+if (S === 'playing-and-answered') { hot = ['dock']; LOG.unshift({ n: 'Malik', at: 'Loading dock', t: '2:16 pm', x: BACK.dock[1], back: true }, { n: 'You', at: 'Loading dock', t: '2:16 pm', x: 'The courier is at the front gate.' }); }
+if (S === 'asked-to-listen') { to = 'ware'; wait = 'ware'; }
+rooms(); act(S === 'playing-and-answered' ? 'Malik answered: ' + BACK.dock[1] : ''); log();
+</script>
+</body>
+</html>

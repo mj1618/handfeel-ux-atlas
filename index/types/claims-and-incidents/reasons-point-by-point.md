@@ -3,7 +3,7 @@
 
 Write one reason at a time, each with its own proof, then order the list and send it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Objections, appeals and complaints with more than one point, where somebody has to answer each of them.
@@ -89,4 +89,4 @@ One column. The arrows stand under the text of a reason, and the main button goe
 - [Task list form](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/any-order.md) in Multi-step forms: A list of tasks with a status each; do them in any order and come back later.
 - Alternative to [Ask the insurer for permission first](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-billing/ask-the-insurer-first.md) in Medical bills and insurance claims: Answer their questions, attach the evidence from the record, then wait with a date and object if needed.
 - Alternative to [Appeal a decision step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims/appeal-step-by-step.md) in Appeal a decision or answer a claim: The date on the letter gives your last day. Then why, papers and hearing, one question at a time.
-- Alternative to [Data queries to answer (question list)](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-trials/data-queries.md) in Clinical trial forms: All questions about odd or missing values in one list; see the numbers around it and answer.
+- Alternative to [Insurance settlement offer](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/accept-or-refuse-the-offer.md): The sum line by line, each deduction with its reason. Accept, ask for more on one line, or have it repaired.

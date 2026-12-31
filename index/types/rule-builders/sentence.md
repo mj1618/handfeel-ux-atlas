@@ -3,7 +3,7 @@
 
 The rule is one readable sentence; press an underlined word to change it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: People who set up a rule now and then: reminders, alerts, simple order and booking rules.

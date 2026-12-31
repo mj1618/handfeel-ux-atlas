@@ -3,7 +3,7 @@
 
 Starts from sound only: choose a passage and get a film with picture, moving wave and words.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Podcasts, radio, interviews and songs that should be seen in places that only take films

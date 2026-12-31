@@ -464,8 +464,8 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Talking avatar video maker `avatar-video-maker` | screen | 18 | built | `ai-video-and-music` | 1 of 2 | A made-up speaker reads a script |
 | Certificate details `certificate-viewer` | component | 18 | mapped |  | 0 of 2 | Who signed, for whom and until when |
 | Needed command tools and their state `command-tools-status` | component | 18 | built | `local-development-setup` | 3 of 3 | Which outside command programs are found on this machine, their version, and how to install or update |
-| Timeline of my computer work for an AI `computer-work-timeline-for-ai` | screen | 18 | mapped |  | 0 of 3 | Private record of apps and steps used, so an AI can find things again or say where you stopped |
-| Copy live data to a test environment `copy-environment` | flow | 18 | mapped |  | 0 of 3 | Refresh a test copy from the real one, choosing what comes along and what is masked |
+| Timeline of my computer work for an AI `computer-work-timeline-for-ai` | screen | 18 | built | `back-and-history` | 1 of 4 | Private record of apps and steps used, so an AI can find things again or say where you stopped |
+| Copy live data to a test environment `copy-environment` | flow | 18 | built | `test-and-live-mode` | 1 of 4 | Refresh a test copy from the real one, choosing what comes along and what is masked |
 | GraphQL explorer `graphql-explorer` | screen | 18 | built | `api-explorers` | 1 of 2 | Tick fields to build a question to an API |
 | Job matrix `job-matrix` | component | 18 | mapped |  | 0 of 2 | Same job over versions and systems |
 | Model routing rules `model-routing` | screen | 18 | mapped |  | 0 of 2 | Which model answers which kind of request, and what if it fails |
@@ -488,7 +488,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Batch jobs for prompts `batch-prompt-jobs` | screen | 17 | built | `prompt-libraries` | 1 of 2 | Run thousands of requests cheaply and fetch the results later |
 | Tidy a graph `canvas-tidy-tools` | component | 17 | built | `large-flowchart-tools` | 4 of 4 | Line boxes up, frame them and find one |
 | Commit message helper `commit-message-help` | component | 17 | built | `pull-requests` | 1 of 2 | A short clear note about a change |
-| Parts a comparison should ignore `comparison-ignore-parts` | component | 17 | mapped |  | 0 of 1 | Leaves out values that differ on every run, such as times and numbers, so that only real changes show up |
+| Parts a comparison should ignore `comparison-ignore-parts` | component | 17 | built | `software-testing` | 1 of 1 | Leaves out values that differ on every run, such as times and numbers, so that only real changes show up |
 | Component tree inspector `component-tree-inspector` | screen | 17 | built | `browser-dev-tools` | 1 of 2 | Parts of a running app with their values |
 | Still there check `confirm-presence` | component | 17 | built | `agent-controls` | 1 of 2 | A long run stops unless a person confirms |
 | A tool controls this window `debug-in-control-banner` | component | 17 | built | `agent-controls` | 1 of 3 | Say that something else steers the browser, and end it |

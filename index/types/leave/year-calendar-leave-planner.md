@@ -3,7 +3,7 @@
 
 The whole year on one page: drag over days, add several leaves, request them together.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. 
 
 - Best for: Planning the year in January, families with school holidays, and teams that must hand in all leave at once.
@@ -88,6 +88,7 @@ One month under another with 44 px days. The line on top stays while you scroll 
 - [Year planner](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars/year-planner.md) in Calendars: Twelve months in twelve rows, with a bar for everything that lasts days or weeks.
 - [Leave request with balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-request-with-balance.md): A short form; beside it the days it costs, what is left, and who else is away.
 - Alternative to [Mark many days and people at once](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/mark-many-days-and-people.md): Pick days along the top and people down the side. Where they cross, leave is recorded in one go.
+- Alternative to [Parental leave planner for two parents](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/parental-leave-planner.md): Draw weeks for both parents on one line and see rules, pay by month and the last day to tell.
 
 ## Tested by agents, not by people
 

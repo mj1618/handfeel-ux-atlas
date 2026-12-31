@@ -3,7 +3,7 @@
 
 Choose shape, colours and letters, and see the pill as it will look in your reminder.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People with several pills at the same time, and carers who prepare them.

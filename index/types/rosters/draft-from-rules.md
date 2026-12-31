@@ -3,7 +3,7 @@
 
 Say what must hold and what would be nice. You get 3 complete plans and see which wishes each one breaks.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Weeks or terms with many people and rules, where a first draft by hand takes hours.

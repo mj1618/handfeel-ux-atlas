@@ -3,7 +3,7 @@
 
 A row per person, a column per day. Type 7-3 in a field to give somebody a shift.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A planner with 5 to 40 people whose weeks look alike and differ in details.

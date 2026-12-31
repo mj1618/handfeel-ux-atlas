@@ -4,7 +4,7 @@
 Take a sharp, straight and well lit photo or film with a camera inside a web page.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: camera UI, in-app camera, camera viewfinder, camera overlay controls, photo capture controls, camera mode strip, mode dial, shutter delay, time-lapse setup, intervalometer, focus ring, focus and exposure lock, AE/AF lock, rule of thirds grid, level overlay, zoom wheel, photo booth, photo strip, camera with frames, passport photo, event photo kiosk, panorama mode, panorama guide, sweep panorama, wide picture.
+10 options, most useful first. Usefulness 23 of 100, which is how likely a normal product needs this. Also called: camera UI, in-app camera, camera viewfinder, camera overlay controls, photo capture controls, camera mode strip, mode dial, shutter delay, time-lapse setup, intervalometer, focus ring, focus and exposure lock, AE/AF lock, rule of thirds grid, level overlay, zoom wheel, photo booth, photo strip, camera with frames, passport photo, event photo kiosk, panorama mode, panorama guide, sweep panorama, wide picture, front and back photo, dual camera, two cameras at once, daily photo moment, manual camera controls, pro mode, shutter speed dial, ISO dial, manual focus, focus peaking, white balance, exposure meter.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the thing is too small in the picture, or does not fit in it: **Zoom buttons and dial** (`zoom-buttons-and-dial`). Jump with a press, or drag for the exact size.
 - If people pose together, at a party, a fair or for the team page: **Photo booth with strip** (`photo-booth-strip`). It takes four by itself, frames them, and one bad photo is taken again alone.
 - If a whole room or view has to fit into one picture: **Panorama with a guiding arrow** (`panorama-with-arrow`). One slow turn makes one wide picture, and the arrow keeps the hand straight.
+- If the photo should show both the place and the person who took it: **Front and back camera at once** (`front-and-back-at-once`). One press takes both. Nobody has to turn the phone or hold a mirror.
+- If automatic gives blur, grain or the wrong colour, and the photographer knows why: **Manual camera: shutter, light and focus** (`shutter-light-and-focus-by-hand`). Each value is set alone. The rest stays automatic, and the cost shows at once.
 
 ## Compare
 
@@ -30,6 +32,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Photo booth with strip | Four photos in one frame | Press once, then pose | Yes, strip beside the picture | None | Yes, on every device |
 | Interval shots for a time-lapse | Things too slow to film | Set twice, press Start | It is its own screen | None, needs a stand | Screen must stay on |
 | Panorama with a guiding arrow | Too wide for one photo | Turn and follow the arrow | Yes, one sentence tells you | Both, slowly | Phones, you join the pictures |
+| Manual camera: shutter, light and focus | What automatic guesses wrong | Choose a value, turn the dial | Values yes, meaning no | One thumb, better a stand | Some phones only |
+| Front and back camera at once | The photographer is missing | Press once, then share | Yes, small picture on top | One hand | Often one after the other |
 
 ## Options
 
@@ -73,6 +77,16 @@ Choose how often and how long. It says how many photos and how long the film wil
 Turn slowly and keep the arrow on the line, while one wide picture grows behind it. Best for: Rooms to let or sell, views, building sites, groups that do not fit into one photo. Avoid when: People or cars move through the picture: they come out cut or twice. Step back or use the wide lens.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/panorama-with-arrow.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-controls/previews/panorama-with-arrow.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-controls/previews/panorama-with-arrow-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-controls/panorama-with-arrow.html)
 
+### 9. Manual camera: shutter, light and focus (`shutter-light-and-focus-by-hand`)
+
+Turn a dial for shutter, ISO, focus or colour. What you do not touch stays automatic. Best for: Product photos, moving people, dark rooms, and people who know a real camera. Avoid when: People just want a good photo. Tap to focus is enough for them.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/shutter-light-and-focus-by-hand.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-controls/previews/shutter-light-and-focus-by-hand.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-controls/previews/shutter-light-and-focus-by-hand-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-controls/shutter-light-and-focus-by-hand.html)
+
+### 10. Front and back camera at once (`front-and-back-at-once`)
+
+One press takes what you see and your face. The small picture can be moved or swapped. Best for: A daily photo in a team or among friends, reactions to something, proof that somebody was there. Avoid when: People do not want to be in the photo, or only the thing matters.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/front-and-back-at-once.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-controls/previews/front-and-back-at-once.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-controls/previews/front-and-back-at-once-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/camera-controls/front-and-back-at-once.html)
+
 ## Pitfalls
 
 - Showing a control the camera does not have. Ask the browser what this camera can do, and hide the rest.
@@ -86,9 +100,11 @@ Turn slowly and keep the arrow on the line, while one wide picture grows behind 
 - A countdown over the face: people cannot see themselves pose.
 - A new photo that replaces the old one before it is taken. Keep the old one until then.
 - A panorama that ends without saying why. Name it: turned back, too short, too fast.
+- Two cameras opened at once where the phone allows only one. Test it, and take one after the other there.
+- Manual values that stay set until next week. Show which are set by hand, and one button puts all on automatic.
 
 ## Often used with it
 
-[Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md), [Video recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md), [Profile picture and photo fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Panoramas and street view](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view.md), [Compass, light and noise meters](https://mj1618.github.io/handfeel-ux-atlas/index/types/compass-light-and-noise-meters.md), [Merging several photos into one](https://mj1618.github.io/handfeel-ux-atlas/index/types/merge-photos.md)
+[Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md), [Video recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md), [Profile picture and photo fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Image editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors.md), [Panoramas and street view](https://mj1618.github.io/handfeel-ux-atlas/index/types/panoramas-and-street-view.md), [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md), [Compass, light and noise meters](https://mj1618.github.io/handfeel-ux-atlas/index/types/compass-light-and-noise-meters.md), [Merging several photos into one](https://mj1618.github.io/handfeel-ux-atlas/index/types/merge-photos.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=camera-controls. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls.json

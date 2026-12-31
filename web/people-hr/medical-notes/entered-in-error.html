@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark a note as entered in error</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+[hidden] { display: none !important; }
+.wrap { max-width: var(--w, 1120px); margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; overflow-wrap: anywhere; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; } .stack > * { min-width: 0; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.end { margin: 0; padding: 0 var(--sp-4) var(--sp-8); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { --w: 1080px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--sp-6) var(--sp-10); align-items: start; } .two > * { min-width: 0; } .two.is-one { grid-template-columns: minmax(0, 760px); }
+.notes { display: grid; } .note { padding: var(--sp-5) 0; border-top: 1px solid var(--line); display: grid; gap: var(--sp-3); } .note__h { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .note__h > div { flex: 1 1 240px; min-width: 0; } .txt { display: grid; gap: var(--sp-2); margin: 0; line-height: 22px; } .txt dt { font-weight: var(--fw-medium); } .txt dd { margin: 0; } .txt > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 0 var(--sp-4); }
+.is-err .txt dd { text-decoration: line-through; text-decoration-color: var(--bad); color: var(--text-muted); } .is-err .h2 { text-decoration: line-through; color: var(--text-muted); font-weight: var(--fw-medium); } .strip { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 2px var(--sp-3); align-items: start; line-height: 20px; } .strip .ui-icon { color: var(--bad); } .strip b { color: var(--bad); }
+.panel { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-5); } .panel > * { min-width: 0; } .act { list-style: none; margin: var(--sp-2) 0 0; padding: 0; border-top: 1px solid var(--line); } .act li { border-bottom: 1px solid var(--line); padding: 9px 0; } .foot { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+@media (max-width: 860px) { .two, .two.is-one { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .panel { padding: var(--sp-4); } .txt > div { grid-template-columns: minmax(0, 1fr); } .strip { grid-template-columns: 20px minmax(0, 1fr); } .strip .ui-btn { grid-column: 2; justify-self: start; } .panel .foot .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap"><header class="head"><div><h1 class="h1" id="h" tabindex="-1"></h1><p class="quiet" id="lead"></p></div><button type="button" class="ui-btn" id="other" hidden></button></header>
+  <div class="two" id="two"><div class="notes" id="notes"></div><section class="panel" id="panel" aria-labelledby="pt" hidden></section></div></main>
+<p class="end">Example data, not medical advice.</p>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon, D = ui.date, S = ui.state;
+const ME = 'Dr Sofia Brandt', PEOPLE = [['Peter Vance', '14 Mar 1974', 'Ward 3, bed 12'], ['Peter Vannier', '2 Sep 1951', 'Ward 3, bed 4'], ['Grace Abara', '30 Jan 1952', 'Ward 3, bed 7']];
+const WRONG = [['Feels', 'Slept badly. The wound hurts when he coughs.'], ['Examination', 'No fever. Wound in the left groin clean and dry.'], ['Assessment', 'Day two after hernia repair.'], ['Plan', 'Walk today. Blood test in the morning.']];
+let N = [{ id: 1, k: 'Ward round note', by: ME, at: 'Today, 9:10 am', t: WRONG }, { id: 2, k: 'Nursing note', by: 'Nurse Amara Osei', at: 'Today, 7:30 am', t: [['Night', 'Slept well, mild pain when she moves. Ate breakfast.']] }, { id: 3, k: 'Ward round note', by: 'Dr Tomás Lindqvist', at: '27 December, 9:40 am', t: [['Feels', 'Tired, no sickness.'], ['Plan', 'Eat and drink. Walk twice.']], err: { why: 'Written twice', by: 'Dr Tomás Lindqvist', at: '27 December, 9:44 am', kept: 'The other copy stays' } }];
+const ACT = [['stop', 'Blood test tomorrow, 7 am', 'Ordered from this note. Stop it here and order it for the right patient', true], ['amara', 'Tell Nurse Amara Osei', 'Read it at 9:25 am', true], ['theo', 'Tell Theo Lindgren, physiotherapy', 'Read it at 10:05 am, walked with the patient at 10:30', true]];
+const WHY = [['patient', 'It belongs to another patient'], ['twice', 'It was written twice'], ['never', 'This did not happen'], ['part', 'Only a word or a value is wrong']];
+let F = null, open = new Set(), chart = 'helen', moved = null, signed = false;
+const txt = (t) => `<dl class="txt">${t.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`, P = () => PEOPLE.find((p) => p[0] === F?.who);
+function draw() {
+  const other = chart === 'other'; $('h').textContent = other ? `${moved}, 52` : 'Helen Marchetti, 68'; $('lead').textContent = other ? 'Born 14 March 1974. Ward 3, bed 12' : 'Born 6 August 1958. Ward 3, bed 9. Gallbladder removed on 26 December'; $('other').hidden = !moved; $('other').textContent = other ? 'Back to Helen Marchetti' : `Open ${moved}’s chart`; $('two').classList.toggle('is-one', !F);
+  $('notes').innerHTML = other ? `<article class="note"><div class="note__h"><div><h2 class="h2">Ward round note</h2><p class="quiet">${ME}. Written today, 9:10 am, in another chart. Moved here at 2:10 pm</p></div>${signed ? '<span class="ui-badge ui-badge--good">Signed</span>' : '<span class="ui-badge ui-badge--warn">Not signed here yet</span>'}</div>${txt(WRONG)}${signed ? '' : '<div class="foot"><button type="button" class="ui-btn ui-btn--primary" data-sign>Sign in this chart</button></div>'}</article>` : `<h2 class="ui-sr">Notes</h2>${N.map((n) => n.err ? `<article class="note is-err" data-n="${n.id}"><div class="strip">${icon('x-circle')}<div><b>Entered in error: ${n.err.why.charAt(0).toLowerCase() + n.err.why.slice(1)}</b><br><span class="h2" style="font-size:14px;line-height:20px">${n.k}, ${n.at.replace('Today', 'today')}</span><p class="quiet">Marked by ${n.err.by}, ${n.err.at}. ${n.err.kept}</p></div><button type="button" class="ui-btn ui-btn--sm" data-show="${n.id}" aria-expanded="${open.has(n.id)}">${open.has(n.id) ? 'Hide the text' : 'Show the text'}</button></div>${open.has(n.id) ? txt(n.t) : ''}</article>` : `<article class="note" data-n="${n.id}"><div class="note__h"><div><h2 class="h2">${n.k}</h2><p class="quiet">Signed by ${n.by}. ${n.at}</p></div>${n.by === ME ? `<button type="button" class="ui-btn ui-btn--sm" data-err="${n.id}" aria-expanded="${!!F}" aria-controls="panel">Entered in error</button>` : ''}</div>${txt(n.t)}</article>`).join('')}`;
+  $('panel').hidden = !F || other;
+}
+function form() { const w = F.why; $('panel').innerHTML = `<div><h2 class="h2" id="pt" tabindex="-1">Take this note out of use</h2><p class="quiet">Ward round note, today 9:10 am. It is never deleted.</p></div>
+  <fieldset class="ui-choices"><legend>What is wrong with it?</legend>${WHY.map(([k, t]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="why" value="${k}"${w === k ? ' checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>
+  ${w === 'part' ? `<p class="p">Then the note stays. Add a correction beside the line: the first text can still be read.</p><div class="foot"><button type="button" class="ui-btn ui-btn--primary" data-adden>Add a correction</button><button type="button" class="ui-btn" data-shut>Cancel</button></div>` : w ? `${w === 'patient' ? `<div class="ui-field"><label class="ui-label" for="pw">Whose is it?</label><div class="ui-combo" data-ui-combo id="pwb"><div class="ui-control"><input class="ui-input" id="pw" placeholder="Name or birth date"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show patients">${icon('up-down', 'sm')}</button></div><div class="ui-listbox" role="listbox" aria-label="Patients">${PEOPLE.map((p) => `<div class="ui-option" role="option" data-value="${p[0]}" data-label="${p[0]}"${F.who === p[0] ? ' aria-selected="true"' : ''}><span class="ui-two"><span>${p[0]}</span><small>Born ${p[1]}. ${p[2]}</small></span></div>`).join('')}</div></div><p class="ui-help" id="ph"></p><p class="ui-error" id="pe" hidden>${icon('alert', 'sm')}<span>Choose the patient, or “It was written twice”</span></p></div>` : ''}
+  <div><h3 class="h2">Who may have acted on it</h3><ul class="act">${ACT.map(([k, a, b], i) => `<li><label class="ui-choice"><input class="ui-check" type="checkbox" data-a="${i}"${F.a[i] ? ' checked' : ''}><span class="ui-choice__text"><span>${i ? a : `Stop: ${a}`}</span><span class="ui-small ui-muted">${w !== 'patient' && !i ? 'Ordered from this note' : b}</span></span></label></li>`).join('')}</ul></div>
+  <div class="foot"><button type="button" class="ui-btn ui-btn--primary" data-do>${w === 'patient' ? 'Strike out and move' : 'Strike out this note'}</button><button type="button" class="ui-btn" data-shut>Cancel</button></div>` : '<div class="foot"><button type="button" class="ui-btn" data-shut>Cancel</button></div>'}`; help(); }
+const help = () => { const p = P(); if ($('ph')) $('ph').textContent = p ? `Born ${p[1]}. ${p[2]}. The copy waits there for your signature.` : ''; };
+function start(why = '', who = '') { F = { why, who, a: ACT.map((a) => a[3]) }; form(); draw(); }
+function go(quiet) { const n = N[0], p = P(), was = F; n.err = { why: WHY.find((w) => w[0] === F.why)[1].replace('It belongs', 'Belongs').replace('It was written', 'Written').replace('This did', 'Did'), by: ME, at: 'today, 2:10 pm', kept: F.why === 'patient' ? 'A copy is in the right chart' : 'The text stays readable' }; moved = F.why === 'patient' ? p[0] : null; const told = F.a.slice(1).filter(Boolean).length; F = null; draw(); if (quiet) return; document.querySelector('[data-show="1"]').focus(); ui.toast(`Struck out${moved ? ` and moved to ${moved}` : ''}. ${told ? `${told} ${told === 1 ? 'person is' : 'people are'} told` : 'Nobody is told'}${was.a[0] ? ', the blood test is stopped' : ''}`, { kind: 'good', ms: 10000, action: 'Undo', onAction() { delete n.err; moved = null; chart = 'helen'; F = was; form(); draw(); } }); }
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.err) { if (F) return shut(); start(); $('pt').focus({ preventScroll: true }); if (matchMedia('(max-width: 860px)').matches) $('panel').scrollIntoView({ block: 'start' }); } if ('shut' in d) shut(); if (d.show) { const i = +d.show; open.has(i) ? open.delete(i) : open.add(i); draw(); document.querySelector(`[data-show="${i}"]`).focus(); }
+  if ('do' in d) { if (F.why === 'patient' && !P()) { $('pe').hidden = false; $('pw').setAttribute('aria-invalid', 'true'); return $('pw').focus(); } go(); } if ('adden' in d) { shut(); ui.toast('The correction opens beside the note'); } if (b.id === 'other') { chart = chart === 'other' ? 'helen' : 'other'; draw(); $('h').focus(); } if ('sign' in d) { signed = true; ui.toast.clear(); draw(); $('h').focus(); ui.toast(`Signed in ${moved}’s chart`, { kind: 'good' }); } });
+function shut() { F = null; draw(); document.querySelector('[data-err]')?.focus(); }
+document.addEventListener('change', (e) => { if (e.target.name === 'why') { F.why = e.target.value; form(); $('panel').querySelector(`[value="${F.why}"]`).focus(); } if (e.target.dataset.a) F.a[+e.target.dataset.a] = e.target.checked; });
+document.addEventListener('ui:change', (e) => { if (e.target.id === 'pwb') { F.who = e.detail.value || ''; if (P()) { $('pe').hidden = true; $('pw').removeAttribute('aria-invalid'); } help(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && F && e.target.closest('#panel') && !e.defaultPrevented && $('pw')?.getAttribute('aria-expanded') !== 'true') shut(); });
+if (S === 'default') start('patient', 'Peter Vance'); else if (S === 'only-a-word') start('part'); else if (S === 'struck-out' || S === 'in-the-right-chart') { start('patient', 'Peter Vance'); go(true); open.add(1); if (S === 'in-the-right-chart') chart = 'other'; draw(); } else draw();
+</script>
+</body>
+</html>

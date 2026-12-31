@@ -3,7 +3,7 @@
 
 Type a form number, an old number or what you want to do; fill it in online or take the PDF.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Councils, tax and health offices, universities, HR: twenty forms or more

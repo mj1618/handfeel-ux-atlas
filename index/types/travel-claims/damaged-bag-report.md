@@ -78,4 +78,4 @@ The picture first, at 300 px, with dots of 44 px to press. Damage, photos and th
 
 - [Guided photos of the damage](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/guided-damage-photos.md) in Claims, disputes and incident reports: The camera shows an outline for each photo that is needed and asks again if one is blurred.
 - [Bag shapes to pick from](https://mj1618.github.io/handfeel-ux-atlas/index/types/travel-claims/bag-shape-picker.md): Describe a missing bag by pictures: shape, colour and marks. Your bag is drawn as you go.
-- [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, or in the same pose as last time.
+- [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, in the same pose as last time, or good enough to measure.

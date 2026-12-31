@@ -3,7 +3,7 @@
 
 The page fades and only what changed is bright. Answer one change after the other.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pages with many parts, where some changes are wanted and others are not
@@ -79,3 +79,4 @@ Page on top, then the two small pictures side by side, then the answers.
 - [Side-by-side screenshot diff](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/side-by-side-diff.md): The page before and after next to each other, with a frame around what changed.
 - [Blink comparison](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/blink-comparison.md): Before and after take turns in the same place. Whatever changed jumps.
 - [Same change on many pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/grouped-changes.md): One row for each change, not for each page. Accept it on all 20 pictures at once.
+- Alternative to [Leave out what always changes](https://mj1618.github.io/handfeel-ux-atlas/index/types/software-testing/leave-out-what-always-changes.md): Times, order numbers and adverts are left out, so only real changes are counted.

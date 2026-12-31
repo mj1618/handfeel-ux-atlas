@@ -3,7 +3,7 @@
 
 Both teams as lists with a tick for who is ready. The match starts when all are.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A set group before a match: private games, teams, board games, quizzes, also training sessions

@@ -4,7 +4,7 @@
 Write down what was found and done, sign it, and pass it on.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: clinical notes, discharge summary, discharge letter, transfer summary, clinical dictation, medical dictation, voice notes, sign and lock note, e-sign encounter, addendum, amendment, co-sign, progress note, SOAP note, chart note.
+7 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: clinical notes, discharge summary, discharge letter, transfer summary, clinical dictation, medical dictation, voice notes, sign and lock note, e-sign encounter, addendum, amendment, co-sign, progress note, SOAP note, chart note, medical transcription, transcription queue, dictation typing, typed reports, typist, secretary typing, entered in error, mark in error, wrong patient, wrong chart, strike out note, strikethrough, retract chart entry.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If doctors talk faster than they type, and every note is different: **Clinical dictation by field name** (`dictate-by-field`). Saying the name of a field moves there, so hands and eyes stay with the patient.
 - If one doctor signs what a team writes: **Notes to sign, one after another** (`notes-to-sign`). Oldest first, one note at a time, and copied text is marked.
 - If the same examination is written many times a day and is mostly normal: **Voice template with blanks** (`voice-template-with-blanks`). The normal words are there already. Only what differs is spoken.
+- If somebody else types what the doctor said: **Dictation typed by someone else** (`typed-by-someone-else`). The typist marks what is unclear, so the doctor hears three places instead of reading it all.
+- If a signed note is in the wrong chart, or should not exist: **Mark a note as entered in error** (`entered-in-error`). It is struck out but readable, moved if need be, and those who read it are told.
 
 ## Compare
 
@@ -22,8 +24,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Discharge summary | Passing care on | Ward doctor, on the last day | Gaps the next doctor finds | Little: filled from the stay | Works, one long page | High: needs the whole record |
 | Sign and lock note, with addendum | Making a note final | Whoever wrote it | Silent changes afterwards | Only for an addendum | Very good | Medium |
 | Clinical dictation by field name | Writing by voice | Doctors with full notes | Text in the wrong field | None | Good, in a quiet room | High: speech with medical words |
+| Mark a note as entered in error | Taking a wrong note out | Whoever signed it | Care by the wrong note | None, or a patient’s name | Good, panel under the note | Medium: who read it, orders |
 | Notes to sign, one after another | Checking notes of others | Senior doctors | Notes that stay unsigned | Only to send back | Very good, one at a time | Medium |
 | Voice template with blanks | Mostly normal examinations | Doctors in one speciality | Forgotten parts | None | Good, stacked rows | Medium, with bought speech |
+| Dictation typed by someone else | Letters by voice, typed later | Typist, then the doctor | Guessed words nobody noticed | None for the doctor | Good for the doctor’s part | Medium: sound, list, marks |
 
 ## Options
 
@@ -42,15 +46,25 @@ Sign, and nobody can change the note any more. Corrections go below it, signed a
 Say “Examination” and it goes to that field; what you say next is written there. Best for: Ward rounds and visits where every note is different. Avoid when: Others can listen, or the room is loud.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/dictate-by-field.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-notes/previews/dictate-by-field.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-notes/previews/dictate-by-field-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-notes/dictate-by-field.html)
 
-### 4. Notes to sign, one after another (`notes-to-sign`)
+### 4. Mark a note as entered in error (`entered-in-error`)
+
+A wrong note is struck out with name and reason, stays readable, or moves to the right patient. Best for: Every record in which signed notes are kept for good: hospitals, practices, care homes. Avoid when: Only a word or a value is wrong. Then add a correction to the note.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/entered-in-error.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-notes/previews/entered-in-error.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-notes/previews/entered-in-error-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-notes/entered-in-error.html)
+
+### 5. Notes to sign, one after another (`notes-to-sign`)
 
 A list of unsigned notes, oldest first. Read one, sign, and the next one opens. Best for: Senior doctors who sign for a team, or anybody with a pile at the end of the day. Avoid when: Everybody signs their own note at once.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/notes-to-sign.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-notes/previews/notes-to-sign.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-notes/previews/notes-to-sign-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-notes/notes-to-sign.html)
 
-### 5. Voice template with blanks (`voice-template-with-blanks`)
+### 6. Voice template with blanks (`voice-template-with-blanks`)
 
 The normal findings are filled in. Say only what differs, and “Next field” for the rest. Best for: Examinations and operation notes that are nearly always the same. Avoid when: Every patient is different, or notes are audited for copied text.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/voice-template-with-blanks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-notes/previews/voice-template-with-blanks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-notes/previews/voice-template-with-blanks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-notes/voice-template-with-blanks.html)
+
+### 7. Dictation typed by someone else (`typed-by-someone-else`)
+
+The sound goes to a typist, who marks unclear words. The doctor checks only those and signs. Best for: Hospitals and practices with typists, many letters, and doctors who do not want to correct text. Avoid when: The note is needed within minutes. Dictate into the fields instead.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/typed-by-someone-else.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-notes/previews/typed-by-someone-else.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-notes/previews/typed-by-someone-else-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/medical-notes/typed-by-someone-else.html)
 
 ## Pitfalls
 
@@ -63,9 +77,11 @@ The normal findings are filled in. Say only what differs, and “Next field” f
 - A template that counts as examined what nobody looked at. Normal has to be confirmed
 - “Sign all” on a list. People sign what they never opened
 - Text copied from yesterday that looks like today’s finding
+- A typist who guesses an unclear side, dose or number. Mark it with the time in the sound.
+- A note for the wrong patient that disappears without a trace. Strike it out, and tell whoever read it.
 
 ## Often used with it
 
-[Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md), [Diagnoses and medical codes](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagnosis-lists.md), [Vital signs and shift handover](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md), [Patient lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md), [Speaking instead of typing](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Admission, transfer and discharge](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md), [Physical exam, tooth, eye and injection charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-exams.md), [Urgent results and consult requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults.md), [Radiology reports and scan findings](https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports.md), [Medical certificates and sick notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-certificates.md), [Wound photos and therapy progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/wound-and-therapy-records.md)
+[Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Health record and test result pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages.md), [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md), [Diagnoses and medical codes](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagnosis-lists.md), [Vital signs and shift handover](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs.md), [Patient lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md), [Speaking instead of typing](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Transcription](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md), [Admission, transfer and discharge](https://mj1618.github.io/handfeel-ux-atlas/index/types/admission-and-discharge.md), [Physical exam, tooth, eye and injection charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/clinical-exams.md), [Urgent results and consult requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults.md), [Radiology reports and scan findings](https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports.md), [Medical certificates and sick notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-certificates.md), [Wound photos and therapy progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/wound-and-therapy-records.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=medical-notes. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.json

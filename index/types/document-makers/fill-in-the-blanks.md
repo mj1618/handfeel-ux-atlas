@@ -3,7 +3,7 @@
 
 The template itself with yellow gaps: pick a contact, then fill in the rest one by one.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that send the same agreement or letter often: agencies, HR, property managers, law firms.

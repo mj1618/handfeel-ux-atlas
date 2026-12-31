@@ -4,7 +4,7 @@
 Show someone how to do something in the product, at the moment it helps them.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: product tour, tooltip tour, guided tour, walkthrough, coach marks, spotlight, teaching bubble, teaching popover, beacon, hotspot, contextual tip, feature callout, feature announcement, announcement modal, help panel, in-app help, in-app changelog, release notes widget, feature discovery, tip of the day, daily tip, did you know, loading tips, loading facts, loading carousel, loading tips carousel, tips card, tips app, suggestions feed, startup tips.
+9 options, most useful first. Usefulness 56 of 100, which is how likely a normal product needs this. Also called: product tour, tooltip tour, guided tour, walkthrough, coach marks, spotlight, teaching bubble, teaching popover, beacon, hotspot, contextual tip, feature callout, feature announcement, announcement modal, help panel, in-app help, in-app changelog, release notes widget, feature discovery, tip of the day, daily tip, did you know, loading tips, loading facts, loading carousel, loading tips carousel, tips card, tips app, suggestions feed, startup tips, progressive onboarding, staged features, gated features, unlock features by use, feature unlock, level up onboarding, progressive disclosure of features, locked features, start simple mode.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a page has something new that some people want: **Hotspots on new features** (`hotspot`). A small dot marks the place, and only the curious open it.
 - If one change matters to nearly everybody, a few times a year: **Feature announcement dialog** (`announcement-dialog`). It is seen by all, so it has to be worth stopping all.
 - If the product can do much that nobody would ever look for: **Tip of the day** (`tip-now-and-then`). One small lesson a day finds people who never open the help. It needs a way to end it for good.
+- If new people drown in tools, and each tool only makes sense after the one before: **Features that open as you go** (`features-that-open-as-you-go`). The page starts small and grows with them, one tool at a time. Everything can be opened at once.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Feature announcement dialog | The product, on arrival | Yes, fully | One idea, one picture | Accept or put off | Help or What’s new | Low |
 | Hotspots on new features | The person, by the dot | No | One thing per dot | Read, or start it | Help menu | Low |
 | Tip of the day | The product, once a day | A little; not while loading | One trick per tip | Read, sometimes try | Help, All tips | Low, plus writing the tips |
+| Features that open as you go | The product, after enough use | A little, at each new tool | One tool at a time | Use it at once | The list of what opens | High: every page in stages |
 
 ## Options
 
@@ -73,6 +75,11 @@ A small dot marks something new; press the dot to read what it does. Best for: S
 A small card teaches one trick at the start of the day, while loading, or in an empty corner. Best for: Tools used every day with many shortcuts and habits to learn: accounting, design, writing, code. Avoid when: People come once a month, or the tip would repeat what the screen already says.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/tip-now-and-then.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/previews/tip-now-and-then.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/previews/tip-now-and-then-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/tip-now-and-then.html)
 
+### 9. Features that open as you go (`features-that-open-as-you-go`)
+
+The page starts with the basics. The next tool appears with a short note once those were used. Best for: Products for beginners with many tools that build on each other: invoicing, music, drawing, learning. Avoid when: People come from a similar product, or work beside colleagues who have everything. They need all of it on day one.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours/features-that-open-as-you-go.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/previews/features-that-open-as-you-go.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/previews/features-that-open-as-you-go-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/product-tours/features-that-open-as-you-go.html)
+
 ## Pitfalls
 
 - Starting a tour by itself on the first visit. People came to do something, and close it unread.
@@ -85,9 +92,10 @@ A small card teaches one trick at the start of the day, while loading, or in an 
 - Explaining what is plain to see. If a button needs a tour stop, try a better label first.
 - Moving the keyboard focus to a card nobody asked for, or not moving it to one they did.
 - A tip beside a loading bar that keeps people waiting to be read. When the work is done, show the result at once.
+- Locking what somebody needs today or has paid for. Every closed tool needs an “Open now” that works at once.
 
 ## Often used with it
 
-[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators.md), [Touch gestures](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md), [Product usage and user growth reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-usage-reports.md)
+[App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Invoice editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/invoice-editors.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Support inboxes and tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/support-inboxes.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Changelog and release pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/changelog-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [Notification centres](https://mj1618.github.io/handfeel-ux-atlas/index/types/notification-centres.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Step indicators and steppers](https://mj1618.github.io/handfeel-ux-atlas/index/types/step-indicators.md), [Touch gestures](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-gestures.md), [Chess, board and card games](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md), [Product usage and user growth reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-usage-reports.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=product-tours. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.json

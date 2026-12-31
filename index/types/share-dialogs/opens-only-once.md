@@ -3,7 +3,7 @@
 
 Paste a password or note and get a link that shows it once. Then the text is gone.
 
-One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 22 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sending a password, a door code or a private note to somebody without a shared password manager.

@@ -3,7 +3,7 @@
 
 One day by the hour: a line of how many you need, and the shifts that fill it.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, cafes, call centres and wards with peaks, and a sales or visitor history to learn from.

@@ -3,7 +3,7 @@
 
 Press the face of a person near you. They accept on their screen and have it.
 
-One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 22 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Meetings, classrooms, counters and events, where the other person stands beside you.
@@ -85,3 +85,4 @@ A sheet with two faces in a row. This is where it is used most: open it from Sha
 - [Share menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-menu.md): Copy the link, send it by email or text, show a QR code, or get the code to embed it.
 - [Invite people with roles](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/people-and-roles.md): Add names, choose view, comment or edit, and see everyone who has access.
 - [Share link with expiry and password](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/link-with-limits.md): One link with an end date and a password. See how often it was opened, or turn it off.
+- Alternative to [Share albums with the TVs at home](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/show-on-the-tv-at-home.md): Tick albums and switch on the TVs that may see them. No link and no account, only at home.

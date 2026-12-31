@@ -3,7 +3,7 @@
 
 Rooms in the side list with the names of who is in them. One press and you are in.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams and communities with a few lasting places to talk, such as a support desk, an open office or a game group.
@@ -86,3 +86,4 @@ The list of rooms fills the screen. When you are in one, a bar at the foot holds
 - [Video call with control bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/video-call-with-control-bar.md) in Voice and video calls: Faces above, and one row of labelled buttons at the foot that never moves.
 - [Team status board](https://mj1618.github.io/handfeel-ux-atlas/index/types/availability-status/team-status-board.md) in Status and availability: The whole team sorted by who can answer now, later today or not today.
 - Alternative to [Live audio room with stage and audience](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms/stage-and-audience.md): Speakers are large on top, listeners small below. You listen, and raise a hand to speak.
+- Alternative to [Intercom: speak to one room or all](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms/speak-to-one-room-or-all.md): Choose a room or all, hold the button and speak. It plays there at once, and they can answer.

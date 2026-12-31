@@ -73,5 +73,5 @@ Three faces in a row. The card comes up from the bottom with the call button nea
 
 - [Student list](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records/student-list.md): One row per student: class, what to know, first contact and state. One search box finds them.
 - [Staff photo grid by team](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories/staff-photo-grid-by-team.md) in Staff directories and org charts: Large photos with name and job, grouped by team, your own team first.
-- [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md): See who is here, who is late, and how much each person got done.
+- [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md): See who is here, who is late, if there are enough people, and how much each got done.
 - Alternative to [Accounts for a whole class](https://mj1618.github.io/handfeel-ux-atlas/index/types/student-records/sign-ins-for-a-class.md): Paste the names of a class. Each child gets a sign-in without email, a simple password and a card to cut out.

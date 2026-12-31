@@ -84,4 +84,4 @@ One task fills the screen. Tools take two rows, the button the whole width. In t
 
 - [Drawing guess game (draw and guess)](https://mj1618.github.io/handfeel-ux-atlas/index/types/guessing-games/drawing-guess-game.md): One player draws a secret word. The others see every line and type what it could be.
 - [Drawing canvas](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/drawing-canvas.md) in Canvas, whiteboard and drawing editors: A sheet to draw on with a finger, pen or mouse: colours, thickness, eraser, undo.
-- [Playing a game with friends](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends.md): Get your friends into the same game as you, on one screen or over the internet.
+- [Playing a game with friends](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends.md): Get your friends into the same game as you, talk while you play, and stay together as a group.

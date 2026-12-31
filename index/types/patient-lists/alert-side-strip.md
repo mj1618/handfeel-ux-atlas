@@ -3,7 +3,7 @@
 
 Warnings stand in a column beside the record and stay there while you scroll and change tabs.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Doctors and nurses who read and write in one record for minutes.

@@ -3,8 +3,8 @@
 
 Get every delivery to the right door on time, and act early when it will not be.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: logistics-screen/all-loads-with-arrival.
-6 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: dispatch screen, dispatch board, delivery management page, driver app, route planning screen, fleet screen, transport management system, TMS, proof of delivery, delivery exceptions, truck loading plan, dock scheduling, yard management, courier software, shipment list, shipment tracking for staff, shipment table, loads board, shipments.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: logistics-screen/all-loads-with-arrival, logistics-screen/event-and-orders-it-hits, logistics-screen/yard-map.
+8 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: dispatch screen, dispatch board, delivery management page, driver app, route planning screen, fleet screen, transport management system, TMS, proof of delivery, delivery exceptions, truck loading plan, dock scheduling, yard management, courier software, shipment list, shipment tracking for staff, shipment table, loads board, shipments, supply chain disruption, supply disruption alert, control tower, port closure, stock-out risk, yard map, trailer yard, trailer tracking, yard driver moves.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If failed and late deliveries end up in mailboxes and phone calls: **Delivery exception queue** (`delivery-exception-queue`). Every problem has a time by which deciding still helps, a proposed answer and one owner.
 - If tomorrow has more orders than fit by themselves: **Load planning by vehicle** (`load-planning-by-vehicle`). You see pallets, weight and arrival times of a van before the order is in it, and which orders stay behind.
 - If trucks wait in your yard for a free door: **Dock door schedule** (`dock-door-schedule`). Doors stand side by side by the hour, and a truck that waits gets a free door in one press.
+- If a port, road or supplier stops and you ask what it does to you: **Supply disruption and the orders it hits** (`event-and-orders-it-hits`). It shows the first empty shelf, the orders behind it and what each way out costs.
+- If trailers stand outside and somebody walks around to find them: **Trailer yard map** (`yard-map`). Each place shows its trailer, and one press sends it to a door.
 
 ## Compare
 
@@ -25,7 +27,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Driver stop-by-stop view | Driver | One stop | At every door | Wrong entrance, missing proof | Hand over with a proof | Best: made for it | High: offline, camera, signature |
 | Delivery exception queue | Customer service, dispatcher | Six problems by time left | A few times an hour | Deciding after the van left | Take the proposed answer | Good: buttons under each problem | Medium: causes and deadlines |
 | Load planning by vehicle | Planner | Loose orders and nine vans | The day before | Too heavy, too full, left behind | Put an order in a van | Good: a sheet shows what fits | High: limits, stop order, times |
+| Supply disruption and the orders it hits | Buyer, supply planner | One event, loads, empty shelves | When a port or line stops | Running out without notice | Choose a way out | Good: loads, then ways | High: stock, orders, loads joined |
 | Dock door schedule | Dock lead | Five doors over the day | All day, at the dock | Trucks waiting, two at one door | Send a truck to a door | Good: lists, no grid | Medium: bookings and overlaps |
+| Trailer yard map | Yard lead, gate | Every trailer place outside | All day, at the gate | Walking to look for trailers | Send a trailer to a door | Good: rows of five | Medium: places, moves, gate |
 
 ## Options
 
@@ -54,10 +58,20 @@ Every failed or late delivery as a row, sorted by how long a decision still help
 Orders without a van at the left, every van drawn with its pallets at the right. Choose an order and see where it fits. Best for: Planning tomorrow for 3 to 30 vans with limits on pallets, weight, cold and promised times. Avoid when: Rounds are the same each day, or an optimiser plans hundreds of vans. Then show only what it could not place. In the test: Like packing with somebody who has already done the sums. You see the pallets in the van before you decide.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/load-planning-by-vehicle.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/logistics-screen/previews/load-planning-by-vehicle.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/logistics-screen/previews/load-planning-by-vehicle-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/logistics-screen/load-planning-by-vehicle.html)
 
-### 6. Dock door schedule (`dock-door-schedule`)
+### 6. Supply disruption and the orders it hits (`event-and-orders-it-hits`)
+
+A closed port, the loads behind it, when each shelf is empty, and ways out with their cost. Best for: Importers, wholesalers and makers with loads on the way and orders that depend on them. Avoid when: Deliveries that are late by hours. Use the exception queue.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/event-and-orders-it-hits.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/logistics-screen/previews/event-and-orders-it-hits.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/logistics-screen/previews/event-and-orders-it-hits-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/logistics-screen/event-and-orders-it-hits.html)
+
+### 7. Dock door schedule (`dock-door-schedule`)
 
 Doors side by side by the hour, with a list of trucks that wait, are late or come next and one button for each. Best for: A warehouse with 3 to 15 doors and trucks that book a time. Avoid when: One or two doors, or trucks that come without a booking: a waiting list in order of arrival does it. In the test: The left side tells you what to press, the grid shows why. You hardly need to work out anything.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/dock-door-schedule.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/logistics-screen/previews/dock-door-schedule.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/logistics-screen/previews/dock-door-schedule-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/logistics-screen/dock-door-schedule.html)
+
+### 8. Trailer yard map (`yard-map`)
+
+The yard from above: each place with its trailer, full or empty, and how long it has stood. Best for: Warehouses with 20 to 300 trailer places and a driver who only moves trailers in the yard. Avoid when: A yard with a few places at the doors. The dock schedule is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/yard-map.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/logistics-screen/previews/yard-map.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/logistics-screen/previews/yard-map-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/logistics-screen/yard-map.html)
 
 ## Pitfalls
 
@@ -74,6 +88,8 @@ Doors side by side by the hour, with a list of trucks that wait, are late or com
 - A plan that forgets the order of the stops. What comes off first must stand at the doors.
 - Leaving orders behind without saying so. Put the number on the button that sends the plan.
 - Undo only in a message that goes away. A plan or a door choice is often regretted a minute later: keep Undo on the page until the next step.
+- News of a closed port without your own orders. Start with which shelf is empty first and which customers it hits.
+- A yard map that nobody corrects. Let people say "It is not there", and make a job of finding it.
 
 ## Test results
 

@@ -3,7 +3,7 @@
 
 The preview is lighter so that it plays smoothly, says so, and still exports in full quality.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: 4K, several layers, colour and titles, slow laptops, and editing over a network.

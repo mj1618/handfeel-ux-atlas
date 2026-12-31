@@ -3,7 +3,7 @@
 
 People speak as they like. Captions under the picture are in your language.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translators.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Meetings and calls with two or more languages, also for people who hear badly
@@ -75,3 +75,4 @@ The caption box is as wide as the screen and stands above the bar. The list of a
 - [Live captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/live-captions.md) in Voice and video calls: What people say appears as text under the faces, with the name in front.
 - [Call with a spoken translation](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators/spoken-translation-call.md): You hear the other person in your language, and the screen says whose turn it is.
 - [Live transcript beside the call](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/live-transcript-beside-the-call.md) in Voice and video calls: A scrolling record of everything said, with names, times, search and marks.
+- Alternative to [Human interpreter on demand](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators/human-interpreter-on-demand.md): Bring a person who interprets into the call: choose language and subject, and connect.

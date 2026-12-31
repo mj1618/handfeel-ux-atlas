@@ -3,7 +3,7 @@
 
 Fill the front and back of a card, with the address area kept free, and see addresses and cost.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Customers who no longer open emails, shops with a place to visit, people without an email address
@@ -84,3 +84,4 @@ Front, back, addresses, cost and order below each other. The card takes the full
 - [Campaign checklist setup](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/who-what-when.md): One page with five parts, To, From, Subject, Email, Send time, each marked ready or missing.
 - [Barcode and label printing](https://mj1618.github.io/handfeel-ux-atlas/index/types/label-printing.md): Print the right labels in the right number, and be sure they scan and are on the right thing or person.
 - [Ordering printed things](https://mj1618.github.io/handfeel-ux-atlas/index/types/print-orders.md): Choose what to print and how many, hand over your file, and know it will come out right before you pay.
+- Alternative to [Direct mail by street and area](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns/letters-to-chosen-streets.md): Press delivery rounds on a map, choose the kind of household, and see letters and cost change.

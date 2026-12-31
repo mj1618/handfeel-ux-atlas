@@ -3,7 +3,7 @@
 
 Everything you opened, one list under a heading per day, with search and removal.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: "I had it open last Thursday": products with many records and long memories.
@@ -82,3 +82,4 @@ Search and day stand above each other, icons are left out, crosses are always vi
 - [What I changed today](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/what-i-changed-today.md) in Change history and audit logs: A list of your own changes today on every record, with "Put back" in each row.
 - Alternative to [Recently closed tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/browser-tabs/recently-closed.md) in Many open tabs: A list of what you closed, newest first. One key or press brings it back as it was.
 - Alternative to [Clear history by time span](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/clear-history.md): Choose the last hour, today, a week or everything, see how many pages go, and clear them.
+- Alternative to [Timeline of your computer work](https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history/everything-done-on-this-computer.md): A private record across all apps, with short summaries. Ask in words where you stopped.

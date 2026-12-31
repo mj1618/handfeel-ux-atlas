@@ -3,7 +3,7 @@
 
 The card with its barcode on the screen, one button per family member.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Libraries with self-checkout, a desk scanner or gates; families with several cards.

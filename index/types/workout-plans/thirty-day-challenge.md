@@ -3,7 +3,7 @@
 
 One small task a day and one button. Thirty circles fill, and three days may be missed.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Starting a habit alone
@@ -73,3 +73,4 @@ Task and button first, circles below, all on one screen.
 - [Habit tracker with a week of ticks](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/habit-tracker.md) in Habit and fitness trackers: A row per habit with the last 7 days; press the large circle to tick today.
 - [Group challenge with ranking](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/group-challenge.md): A month of moving 30 minutes a day. See your place, log today, cheer the others.
 - Alternative to [New habit tied to an old one](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/new-habit-after-an-old-one.md) in Habit and fitness trackers: Build one sentence: after something I already do, I will do something small.
+- Alternative to [Beginner plan: weeks that open one by one](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/weeks-that-open-one-by-one.md): Only the next run counts. Finish it and the next one opens, with no dates to miss.

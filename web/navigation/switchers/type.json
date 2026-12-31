@@ -3,7 +3,7 @@
   "name": "Account and workspace switchers",
   "section": "navigation",
   "job": "Show people which account, company or year they are in, and let them change it safely.",
-  "summary": "Account menu, lists of companies, all together, one year at a time, and marks for test mode.",
+  "summary": "Account menu, lists of companies, one year at a time, the network of a wallet, and marks for test mode.",
   "usefulness": 83,
   "aka": [
     "account menu",
@@ -40,7 +40,15 @@
     "season switcher",
     "tax year selector",
     "academic year selector",
-    "closed year"
+    "closed year",
+    "chain switcher",
+    "network switcher",
+    "choose chain",
+    "change network",
+    "wrong network",
+    "switch network",
+    "blockchain network menu",
+    "select network"
   ],
   "tags": [
     "account",
@@ -49,7 +57,10 @@
     "sign out",
     "impersonation",
     "sandbox",
-    "year"
+    "year",
+    "crypto",
+    "wallet",
+    "network"
   ],
   "decide": [
     {
@@ -101,6 +112,11 @@
       "if": "The company stays the same, but the work belongs to a tax, school or season year",
       "use": "working-year",
       "because": "One press turns every page to that year, and closed years are locked. It does not change company."
+    },
+    {
+      "if": "Payment comes from a crypto wallet that is set to one network at a time",
+      "use": "crypto-network-switcher",
+      "because": "The button shows the network the wallet is on now, and changing it is asked for in the wallet. It does not change company."
     }
   ],
   "compare": {
@@ -192,6 +208,14 @@
         "No",
         "Colour, a line on top, closed years locked",
         "Sheet from the bottom"
+      ],
+      "crypto-network-switcher": [
+        "The network beside the wallet",
+        "Three to about twelve",
+        "Two, then yes in the wallet",
+        "No",
+        "Yellow when the network is wrong",
+        "Sheet from the bottom"
       ]
     }
   },
@@ -202,7 +226,8 @@
     "Name in the sidebar or in the top bar",
     "Company and project in one menu, as two columns. As separate steps in the path: see breadcrumbs with dropdowns",
     "With an All row: groups between All and one company, such as a region or a brand",
-    "Name of the year: 2026–27, FY27, Season 26 or Term 1, as your customers say it"
+    "Name of the year: 2026–27, FY27, Season 26 or Term 1, as your customers say it",
+    "Network as logo and word, or as the logo alone once people know them. The word stays in the wrong-network case."
   ],
   "pitfalls": [
     "The current company is only in the menu, not on the page. People then post to the wrong one and have to reverse it.",
@@ -216,7 +241,8 @@
     "Sign out next to an often used row, or without asking when typed work would be lost.",
     "Two companies whose pictures show the same initials, in a place where only the picture is visible.",
     "An All view that quietly picks a company when something is created, or adds up two currencies as one figure.",
-    "A year that is chosen and then forgotten: people type into last year all morning. Mark every year that is not this one."
+    "A year that is chosen and then forgotten: people type into last year all morning. Mark every year that is not this one.",
+    "Showing the network your page wants instead of the one the wallet is on. Money sent on the wrong one can be lost."
   ],
   "usedIn": [
     "app-shells",
@@ -236,7 +262,8 @@
     "dashboards",
     "record-pages",
     "workspace-defaults",
-    "closing-the-books"
+    "closing-the-books",
+    "checkouts"
   ],
   "sources": [
     {
@@ -428,6 +455,30 @@
       "url": "https://studyaustralia.gov.au/en/work-in-australia/work-rights-and-responsibilities/tax-and-superannuation",
       "publisher": "Study Australia, Australian Government",
       "howUsed": "The Australian financial year starts on 1 July and ends on 30 June.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to change networks",
+      "url": "https://support.metamask.com/configure/networks/how-to-change-networks/",
+      "publisher": "MetaMask",
+      "howUsed": "Each site has its own network, chosen in the wallet.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "EIP-3326: Wallet Switch Ethereum Chain RPC Method",
+      "url": "https://eips.ethereum.org/EIPS/eip-3326",
+      "publisher": "Ethereum Improvement Proposals",
+      "howUsed": "A site asks for another chain, and the wallet may accept or refuse. Basis for asking, said no and new network.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "ConnectButton",
+      "url": "https://rainbowkit.com/docs/connect-button",
+      "publisher": "RainbowKit",
+      "howUsed": "Chain, balance and account beside each other in the header.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1631,6 +1682,117 @@
         "accounting",
         "education",
         "booking"
+      ]
+    },
+    {
+      "id": "crypto-network-switcher",
+      "name": "Network switcher for a crypto wallet",
+      "usefulness": 18,
+      "idea": "A button in the header shows the wallet’s network. Pick another, and the wallet asks for a yes.",
+      "bestFor": "Shops, bills and exchanges that take payment from a wallet and work on more than one network.",
+      "avoidWhen": "You support one network only: then ask for the change where people pay, and show no menu.",
+      "tradeoffs": {
+        "gains": [
+          "The network is in view before money moves",
+          "A wrong one is seen at once, and one press asks for the right one",
+          "Balance and fee help to choose"
+        ],
+        "costs": [
+          "The yes is given in another window, which people overlook",
+          "Names of networks mean nothing to newcomers",
+          "The wallet can change without your page"
+        ]
+      },
+      "seenIn": [
+        "MetaMask",
+        "RainbowKit"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Header button with coin, network name and arrow, beside the account",
+          "Menu: the networks you support, each with balance and fee, a check mark at the current one, “Needed for this bill” at the right one",
+          "Notice above the payment when wallet and bill differ, with “Change to Northlight”",
+          "The wallet’s own window: who asks, from which network to which, No and Yes",
+          "Pay button that says the amount"
+        ],
+        "flow": [
+          "Look at the button: it shows where the wallet is now",
+          "Wrong for this bill: the button and a notice turn yellow, Pay waits",
+          "Press the notice, or pick in the menu",
+          "The wallet opens and asks. The page says “Look in your wallet”",
+          "After a yes the button changes and Pay can be pressed",
+          "After a no all stays as it was, with a way to ask again"
+        ],
+        "behaviour": [
+          "The name follows the wallet, never the press in your menu",
+          "A network the wallet does not know yet is added first: the wallet shows its details and asks",
+          "Never ask on your own when the page opens. Ask after a press",
+          "While the wallet asks, the menu entry shows it is waiting and can be called off",
+          "If the wallet changes by itself, the page follows and says so",
+          "Networks you do not support are named “Not used here”, not hidden",
+          "Test networks stand at the end, with the word Test"
+        ],
+        "states": [
+          "Wrong network (default)",
+          "Right network",
+          "Asking: the wallet is open",
+          "Said no",
+          "Network new to the wallet",
+          "No wallet connected"
+        ],
+        "keyboard": [
+          "Enter or arrow down opens the menu, arrows move, Enter picks, Escape closes",
+          "Focus goes to the question and returns to the button after it"
+        ],
+        "phone": "The button keeps the coin and the name, the menu becomes a sheet from the bottom. The wallet is another app: say that it opens, and check the network again on the way back.",
+        "a11y": [
+          "The button reads “Network: Mainnet, not the one for this bill”",
+          "The check mark is also a state, not only a picture",
+          "The change is announced after the yes, not before"
+        ],
+        "copy": [
+          "“This bill is paid on Northlight. Your wallet is on Mainnet.”",
+          "“Look in your wallet and say yes there”",
+          "Never “Unsupported chain ID”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A sheet with the networks, then the wallet app opens and comes back"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "Menu in the header, and the wallet opens beside the page"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "A payment link says the network in words and carries it along"
+        }
+      ],
+      "alternatives": [
+        "short-list",
+        "marked-mode",
+        "checkouts",
+        "banners"
+      ],
+      "states": [
+        "default",
+        "same-network",
+        "asking",
+        "said-no",
+        "new-network",
+        "no-wallet"
+      ],
+      "height": 640,
+      "width": "container",
+      "apps": [
+        "commerce",
+        "accounting"
       ]
     }
   ],

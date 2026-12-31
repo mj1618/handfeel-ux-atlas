@@ -3,7 +3,7 @@
 
 What works, what does not yet and what to do instead, and how to tell you.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Public bodies, shops and services that must publish one by law, and every product that people with disabilities have to use for work.
@@ -86,3 +86,4 @@ One column: buttons full width, then what works, then help. In each problem the 
 - [Policy hub](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/policy-hub.md): One page lists every policy with its purpose, its readers and its date.
 - [Accessibility settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages/accessibility-settings.md) in Settings pages: Text size, contrast, motion and captions, starting from your device, with a live example.
 - [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md): Find the answer to a problem yourself, or reach a person without starting over.
+- Alternative to [Accessibility conformance report (ACR, VPAT)](https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages/accessibility-report-for-buyers.md): Every WCAG rule in a table with an answer and a remark. The gaps stand on top.

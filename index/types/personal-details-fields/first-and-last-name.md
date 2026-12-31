@@ -3,7 +3,7 @@
 
 Two or three fields, for a ticket, a law or payroll that needs the parts.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Travel, payroll, health, identity checks, and systems you pass the name on to in parts.

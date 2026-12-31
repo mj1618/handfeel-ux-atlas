@@ -3,7 +3,7 @@
 
 A row of slots at the bottom. Press its number to take a thing, press again to use it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Building, survival and role-playing games in which people carry 5 to 20 things and choose the order themselves

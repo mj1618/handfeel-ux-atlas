@@ -3,7 +3,7 @@
 
 The caller fills the screen; slide the green knob to the right to answer.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phones, tablets and wall panels that ring while locked or out of the hand.

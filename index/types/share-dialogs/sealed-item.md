@@ -3,7 +3,7 @@
 
 Others do not find it in lists, search or counts, or see only a line without a name.
 
-One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 22 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Records whose mere existence tells something: salary reviews, complaints, takeovers, adoption, protected patients.

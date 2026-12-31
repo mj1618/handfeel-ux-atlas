@@ -3,7 +3,7 @@
 
 Search, scan or pick recent foods; plus takes the usual amount, and several go in at once.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any food diary, recipe tool, canteen or hospital meal order with a large list of foods.
@@ -82,3 +82,4 @@ The tray becomes a bar at the bottom with number, sum and button. It appears wit
 - [New button and create menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/quick-create.md): Create something from anywhere, then carry on where you were.
 - Alternative to [Same meal as another day (copy meal)](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/same-meal-as-before.md): Your last dinners in a list: one press adds a whole one, or untick what was different.
 - Alternative to [Portion size by picture](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/portion-by-picture.md): Press the plate that looks like yours, a part of the pack, or type grams; the calories follow.
+- Alternative to [Say what you ate (voice food logging)](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/say-what-you-ate.md): One sentence becomes a list of foods; it asks only where you gave no amount.

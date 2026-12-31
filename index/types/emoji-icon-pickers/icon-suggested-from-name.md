@@ -3,7 +3,7 @@
 
 Type a name and a fitting icon is already chosen, with two others one press away.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 A new idea of this atlas, not seen in a product yet. Every icon picker asks people to open it and search for a word they have just typed as the name. Here the name is the search. The closest thing is the emoji offer of phone keyboards, which replaces a word and does not set an icon. It fails when names are codes, or when the word list lacks the language: then it falls back to the first letter and never blocks.

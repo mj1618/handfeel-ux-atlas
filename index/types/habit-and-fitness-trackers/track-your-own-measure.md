@@ -3,7 +3,7 @@
 
 Name it, say number, yes or no, or 0 to 10, and see at once how you enter it and its chart.
 
-One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
+One of 22 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps where people want to follow something nobody planned for: coffee, back pain, money spent on lunch.

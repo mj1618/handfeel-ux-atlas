@@ -4,7 +4,7 @@
 Put words over a film so that they suit it and can be read.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: title editor, text on video, add text to video, lower thirds, name tag, title templates, caption style picker, caption presets, subtitle styles, word highlight, karaoke captions, caption style panel, burned-in captions, safe zone overlay.
+7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: title editor, text on video, add text to video, lower thirds, name tag, title templates, caption style picker, caption presets, subtitle styles, word highlight, karaoke captions, caption style panel, burned-in captions, safe zone overlay, motion tracking, point tracker, planar tracker, tracked title, text that follows an object, sticker that sticks, pin text to object, reading speed, characters per second, CPS warning, caption too fast, subtitle too fast.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If short films get captions, and nobody wants to design: **Caption style presets** (`caption-style-presets`). One press gives all captions a finished look, tried on their own words.
 - If a brand needs its own caption look for every film: **Caption style panel** (`caption-style-panel`). Every value can be set and saved under a name.
 - If the same film goes out upright, square and wide: **Safe zones for titles and captions** (`safe-zones`). It shows what the app will cover, for all shapes at once.
+- If a name, price or arrow has to stay with something that moves: **Words that stick to a moving thing (motion tracking)** (`words-that-stick-to-a-thing`). Nobody wants to move it by hand in every picture. People only repair the places that got lost.
+- If captions come from speech, and people talk faster than others can read: **Captions too fast to read** (`too-fast-to-read`). It finds the few that are too fast and offers the fix, so nobody plays the whole film again.
 
 ## Compare
 
@@ -22,8 +24,10 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Title editor on the video | Everything, title by title | Minutes | Warns, with a fix | Yes, drag or type | Workable | High: handles, time line, undo |
 | Caption style presets | One look for all captions | Seconds | Warns when a look fails | Follows the speech | Made for it | Medium |
 | Title templates (lower thirds) | Words and one look | Under a minute | Yes, built into each look | Start and length only | Good | Medium |
+| Captions too fast to read | Text and time of each | Under a minute | Speed, not contrast | Yes, longer or split | Good, one list | Low: counting and gaps |
 | Caption style panel | Every value of the look | Minutes once, then none | Tested on the hardest pictures | Follows the speech | Long list to scroll | Medium |
 | Safe zones for titles and captions | Only the place, per shape | Seconds | Finds covered words | No | One shape after another | High: zones kept up to date |
+| Words that stick to a moving thing (motion tracking) | The thing and the words | A minute, plus repairs | No, check as in the editor | Follows the shot | Workable | Very high: finding the thing |
 
 ## Options
 
@@ -42,15 +46,25 @@ Press a ready look, shown on your own words, and every caption in the film has i
 Pick a ready name tag, opening or end card and fill in the words. Place and movement are set. Best for: Teams that make many films: training, interviews, customer stories. Avoid when: A title has to point at something in the picture.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions/title-templates.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-titles-and-captions/previews/title-templates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-titles-and-captions/previews/title-templates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-titles-and-captions/title-templates.html)
 
-### 4. Caption style panel (`caption-style-panel`)
+### 4. Captions too fast to read (`too-fast-to-read`)
+
+Counts the letters per second of each caption and offers the fix that suits: longer, split or shorter. Best for: Everybody who puts captions under talk: lessons, interviews, product films, films for children. Avoid when: Words appear one by one with the voice, as in short upright films. There the voice sets the speed.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions/too-fast-to-read.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-titles-and-captions/previews/too-fast-to-read.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-titles-and-captions/previews/too-fast-to-read-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-titles-and-captions/too-fast-to-read.html)
+
+### 5. Caption style panel (`caption-style-panel`)
 
 Set font, box, place and spoken word yourself, tested on the hardest pictures of the film. Best for: Brands and agencies that want one own look for every film. Avoid when: Somebody captions one short film and wants to be done.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions/caption-style-panel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-titles-and-captions/previews/caption-style-panel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-titles-and-captions/previews/caption-style-panel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-titles-and-captions/caption-style-panel.html)
 
-### 5. Safe zones for titles and captions (`safe-zones`)
+### 6. Safe zones for titles and captions (`safe-zones`)
 
 See the film upright, square and wide with the app's buttons on top, and move covered words clear. Best for: Films that go to several apps in several shapes. Avoid when: The film is only shown on your own page.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions/safe-zones.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-titles-and-captions/previews/safe-zones.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-titles-and-captions/previews/safe-zones-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-titles-and-captions/safe-zones.html)
+
+### 7. Words that stick to a moving thing (motion tracking) (`words-that-stick-to-a-thing`)
+
+Press a face or a lamp, and the label travels with it. If it gets lost, you put the mark back. Best for: Names beside people who walk, prices on a thing in the hand, arrows and stickers in short films and lessons. Avoid when: The thing stands still or is seen for a second. A plain title is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions/words-that-stick-to-a-thing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-titles-and-captions/previews/words-that-stick-to-a-thing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-titles-and-captions/previews/words-that-stick-to-a-thing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-titles-and-captions/words-that-stick-to-a-thing.html)
 
 ## Pitfalls
 
@@ -63,9 +77,11 @@ See the film upright, square and wide with the app's buttons on top, and move co
 - Captions that exist only as pixels. Keep a caption file as well, so that they can be switched off, searched and translated.
 - Safe zones from memory. Apps change their buttons: keep the zones as data with a date, and never print the overlay into the film.
 - Redrawing the title while somebody types: the cursor jumps and undo is lost.
+- A label that goes on with a guess after its thing is lost. Stop there, say so, and let people put the mark back.
+- Only telling that a caption is too fast. Offer the fix that is possible at that place.
 
 ## Often used with it
 
-[Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Publishing a video, podcast or live stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md), [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md), [Stories](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Transcription](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Font pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Text, captions and watermarks on photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos.md), [Video recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md), [Music and voice-over for videos](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-voice-for-videos.md), [Animation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors.md), [Automatic video cuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/automatic-video-cuts.md), [Clip speed and transitions](https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions.md), [Editing clips on a film timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/film-timeline-editing.md)
+[Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Publishing a video, podcast or live stream](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-publishing.md), [Post and broadcast composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/post-composers.md), [Stories](https://mj1618.github.io/handfeel-ux-atlas/index/types/stories.md), [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md), [Transcription](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md), [Export in many sizes and formats](https://mj1618.github.io/handfeel-ux-atlas/index/types/export-presets.md), [Font pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/font-pickers.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Text, captions and watermarks on photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Video recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md), [Music and voice-over for videos](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-and-voice-for-videos.md), [Animation editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/animation-editors.md), [Automatic video cuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/automatic-video-cuts.md), [Clip speed and transitions](https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions.md), [Editing clips on a film timeline](https://mj1618.github.io/handfeel-ux-atlas/index/types/film-timeline-editing.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=video-titles-and-captions. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions.json

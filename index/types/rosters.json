@@ -3,7 +3,7 @@
  "name": "Shift rosters",
  "section": "people-hr",
  "job": "Plan who works when, fill the gaps, and tell people their shifts.",
- "summary": "Weekly grid, roster by role, demand, swaps, cover, rules, volunteers, lessons, nurses per ward and crew duties.",
+ "summary": "Weekly grid, roster by role, demand, swaps, cover for a shift or a teacher, rules, volunteers, lessons and crews.",
  "usefulness": 50,
  "aka": [
   "staff rota",
@@ -44,7 +44,17 @@
   "crew rostering",
   "crew scheduling",
   "driver roster",
-  "duty Gantt chart"
+  "duty Gantt chart",
+  "substitute teacher",
+  "substitute teacher scheduling",
+  "substitution plan",
+  "supply teacher",
+  "relief teacher",
+  "cover lesson",
+  "cover board",
+  "cover manager",
+  "daily cover",
+  "teacher absence"
  ],
  "tags": [
   "shifts",
@@ -63,7 +73,8 @@
   "volunteers",
   "school",
   "hospital",
-  "crew"
+  "crew",
+  "substitute"
  ],
  "decide": [
   {
@@ -130,6 +141,11 @@
    "if": "Duties cross midnight or include a night away",
    "use": "duties-with-rest-between",
    "because": "Bars and rest share one time line, so a duty that breaks the rest cannot be placed."
+  },
+  {
+   "if": "A teacher is ill this morning and five classes need somebody",
+   "use": "lessons-of-an-absent-teacher",
+   "because": "It goes lesson by lesson, and only offers colleagues who are free then."
   }
  ],
  "compare": {
@@ -237,6 +253,14 @@
     "Nights, long duties, rest",
     "Fair: thin bars and lists",
     "High: time line, rules, dragging"
+   ],
+   "lessons-of-an-absent-teacher": [
+    "Lessons of one teacher",
+    "School office",
+    "Lessons without a teacher",
+    "A day covered before school starts",
+    "Good: names under the lesson",
+    "Medium: timetable, order of names"
    ]
   }
  },
@@ -267,7 +291,8 @@
   "Taking a shift from somebody deletes the shift. The work is still there: leave it open.",
   "A plan made by the computer without saying which wishes it broke. People find out themselves and stop trusting it.",
   "Treating no answer from a volunteer as yes. Show it as its own state, with the days since you asked.",
-  "A clash that only says “conflict”. Name the teacher, the room or the rest that is missing."
+  "A clash that only says “conflict”. Name the teacher, the room or the rest that is missing.",
+  "A list of free teachers without how often each has covered already. The kind ones then do it every week."
  ],
  "usedIn": [
   "app-home-pages",
@@ -492,6 +517,22 @@
    "url": "https://blog.optibus.com/announcements/launching-our-re-designed-roster",
    "publisher": "Optibus",
    "howUsed": "Duties as cards with type, number and length, totals per line, and duties without a driver in reach at the side.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Cover management software",
+   "url": "https://www.timetablemaster.com/cover-management-software",
+   "publisher": "TimetableMaster",
+   "howUsed": "Every lesson of the absent teacher with class, room and period, free staff by subject and fewest covers, and the day as a sheet.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Substitute teacher scheduler",
+   "url": "https://knwdle.com/tools/substitute-teacher-scheduler",
+   "publisher": "Knwdle",
+   "howUsed": "Puts free teachers into open periods without booking anybody twice, and prints the cover sheet of the day.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1194,7 +1235,7 @@
      "as": "alternative"
     },
     {
-     "ref": "rosters/volunteers-accept-or-decline",
+     "ref": "rosters/lessons-of-an-absent-teacher",
      "as": "alternative"
     }
    ],
@@ -1494,6 +1535,117 @@
     784
    ],
    "previewPhone": "web/people-hr/rosters/previews/publish-roster-changes-phone.jpg"
+  },
+  {
+   "id": "lessons-of-an-absent-teacher",
+   "name": "Cover for an absent teacher",
+   "usefulness": 35,
+   "idea": "The teacher's lessons of the day in a list, each with the free colleagues who fit best.",
+   "bestFor": "School offices that hear at seven that a teacher is ill, and have an hour to cover the day",
+   "avoidWhen": "One shift with one person is missing, or an agency sends somebody for the whole day",
+   "tradeoffs": {
+    "gains": [
+     "Only people who are free in that lesson can be chosen",
+     "Fair: covers this term stand beside each name",
+     "Ends with one sheet for the staff room"
+    ],
+    "costs": [
+     "Needs a timetable that is up to date",
+     "The best name for one lesson may be needed for the next"
+    ]
+   },
+   "seenIn": [
+    "TimetableMaster",
+    "Knwdle"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Headline: who is away and how many lessons still need somebody",
+     "Left: the lessons of the day with time, class, room and who covers",
+     "Right: free teachers for the chosen lesson, best first, with subject, knows the class, covers this term and free lessons left",
+     "\"Possible, with a catch\" and the library as a way out",
+     "Closed below: who is in class and cannot",
+     "The work the teacher left"
+    ],
+    "flow": [
+     "Choose the first lesson",
+     "Press Choose beside a name: the lesson is covered, and the next open one comes up",
+     "Or \"Fill all 5\", and change what does not fit",
+     "Tell everybody and print: the day sheet with all changes"
+    ],
+    "behaviour": [
+     "Subject first, then who knows the class, then fewest covers this term",
+     "Nobody can be in two rooms: whoever takes the third lesson leaves the list for the third lesson",
+     "Fill all takes no one with a catch if somebody without one is free",
+     "Nobody free: two classes together or the library, with a supervisor",
+     "The work the teacher left goes along with the message"
+    ],
+    "states": [
+     "Default: five lessons, none covered",
+     "Two filled: the third lesson is open",
+     "All filled: ready to tell everybody",
+     "Nobody free: the ways out",
+     "Day sheet: the changes to print"
+    ],
+    "keyboard": [
+     "Tab through the lessons, Enter opens one",
+     "Then through the names, Enter chooses",
+     "After a choice the focus is on the next open lesson"
+    ],
+    "phone": "The names open under the lesson that was pressed, so there is one column. The day sheet is a list.",
+    "a11y": [
+     "The lesson says in words whether it is covered and by whom",
+     "A choice is read out with the class and the name",
+     "Catch and reason are text, not a colour"
+    ],
+    "copy": [
+     "\"Covers this term: 2\", not a score",
+     "\"Tell everybody and print\": says both things that happen"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "One sheet for the staff room: lesson, class, room, who"
+    },
+    {
+     "formFactor": "phone message",
+     "ref": "",
+     "how": "Two lines for the colleague: time, class, room, and what the class does"
+    },
+    {
+     "formFactor": "wall screen",
+     "ref": "",
+     "how": "Changes today, next lesson on top"
+    }
+   ],
+   "alternatives": [
+    "find-shift-cover",
+    "lessons-from-a-tray",
+    "leave"
+   ],
+   "states": [
+    "default",
+    "two-filled",
+    "all-filled",
+    "nobody-free",
+    "day-sheet"
+   ],
+   "height": 820,
+   "width": "full",
+   "apps": [
+    "education"
+   ],
+   "linkedFrom": [],
+   "path": "web/people-hr/rosters/lessons-of-an-absent-teacher.html",
+   "preview": "web/people-hr/rosters/previews/lessons-of-an-absent-teacher.jpg",
+   "previewSize": [
+    1200,
+    820
+   ],
+   "previewPhone": "web/people-hr/rosters/previews/lessons-of-an-absent-teacher-phone.jpg"
   },
   {
    "id": "draft-from-rules",
@@ -1855,6 +2007,10 @@
     "education"
    ],
    "linkedFrom": [
+    {
+     "ref": "rosters/lessons-of-an-absent-teacher",
+     "as": "alternative"
+    },
     {
      "ref": "exam-timetables-and-check-in/timetable-by-day-and-room",
      "as": "alternative"

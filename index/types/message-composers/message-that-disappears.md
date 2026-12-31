@@ -3,7 +3,7 @@
 
 Choose beside the text how long it stays, or that it opens once. Both sides see the time left.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Door codes, addresses, private photos and talks between people who trust each other.

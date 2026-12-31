@@ -3,7 +3,7 @@
 
 Double-click a group to work inside it. The rest fades and cannot be touched.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors for designs, diagrams, maps and slides, where shapes are grouped and lie on top of each other.
@@ -79,3 +79,4 @@ Tap to choose, double-tap or Open group to go in. Path and Exit group stay above
 
 - [Layers panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/layers-panel.md) in Canvas, whiteboard and drawing editors: Everything on the canvas as a list, top one first: hide, lock, name, group and reorder.
 - [Select same](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/select-same.md): Choose one shape, then pick from a list what the others must share with it.
+- Alternative to [Only these kinds can be selected](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/only-these-kinds.md): Tick which kinds a click or a box may take. Everything else is passed over.

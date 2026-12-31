@@ -3,7 +3,7 @@
 
 Say if you rent or own. Report a repair, pay rent or see the statement. New homes come below.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Firms that manage rented homes or whole blocks

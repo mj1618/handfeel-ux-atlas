@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shot chart</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; }
+.page { max-width: 1160px; margin: 0 auto; padding: 24px; }
+h1 { font-size: var(--fs-24); line-height: 32px; margin: 0; letter-spacing: -.015em; } p { margin: 0; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 16px 0; align-items: center; } .bar .ui-select { max-width: 100%; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; } .cols > * { min-width: 0; }
+.pitch { display: block; width: 100%; height: auto; border-radius: var(--r-lg); --grass: color-mix(in oklab, var(--good) 14%, var(--surface)); --chalk: color-mix(in oklab, var(--good) 48%, var(--surface)); background: var(--grass); font-family: var(--font-ui); }
+.chalk { fill: none; stroke: var(--chalk); stroke-width: .3; } .spot { fill: var(--chalk); }
+.shot { cursor: pointer; outline: none; } .shot .hit { fill: transparent; } .shot .goal { fill: var(--primary); stroke: var(--surface); stroke-width: .2; } .shot .save { fill: var(--surface); stroke: var(--text); stroke-width: .3; } .shot .miss { stroke: var(--text); stroke-width: .38; stroke-linecap: round; fill: none; }
+.shot .ring { fill: none; stroke: none; } .shot:focus-visible .ring, .shot.is-on .ring { stroke: var(--text); stroke-width: .35; }
+.hex { fill: var(--primary); } .hexn { fill: var(--on-primary); font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+.zone { stroke: var(--surface); stroke-width: .5; cursor: pointer; outline: none; } .zone:focus-visible, .zone.is-on { stroke: var(--text); stroke-width: .5; } .z-up { fill: color-mix(in oklab, var(--accent) 42%, var(--surface)); } .z-same { fill: color-mix(in oklab, var(--text) 13%, var(--surface)); } .z-down { fill: color-mix(in oklab, var(--warn) 32%, var(--surface)); } .z-few { fill: var(--surface); }
+.zt { text-anchor: middle; fill: var(--text); font-weight: 600; pointer-events: none; } .zs { text-anchor: middle; fill: var(--text); pointer-events: none; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: var(--fs-13); color: var(--text-muted); } .key span { display: inline-flex; gap: 6px; align-items: center; } .key svg { width: 14px; height: 14px; flex: none; }
+.one { min-height: 76px; padding: 12px 0; border-block: 1px solid var(--line); margin-bottom: 12px; } .one b { font-size: var(--fs-16); }
+.who { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .who th { font-weight: 400; font-size: var(--fs-13); color: var(--text-muted); text-align: right; padding: 4px 8px; } .who th:first-child { text-align: left; }
+.who td { text-align: right; padding: 0 8px; height: 40px; border-top: 1px solid var(--line); } .who td:first-child { text-align: left; padding: 0; } .who tr.is-on td { background: var(--wash-accent); }
+.who button { font: inherit; color: inherit; background: none; border: 0; padding: 0 8px; width: 100%; min-height: 40px; text-align: left; cursor: pointer; border-radius: var(--r-md); } .who button:hover { background: var(--wash-1); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+@media (max-width: 640px) { .page { padding: 16px; } h1 { font-size: 22px; line-height: 28px; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; min-width: 0; white-space: normal; } .bar .ui-select { flex: 1 1 100%; } .who button, .who td { min-height: 44px; height: 44px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 id="h" aria-live="polite"></h1><p class="ui-muted" id="sub"></p>
+  <div class="bar">
+    <span class="ui-segment" role="group" aria-label="Show as" id="view"><button type="button" data-value="dots" aria-pressed="true">Every shot</button><button type="button" data-value="hex" aria-pressed="false">Most from</button><button type="button" data-value="zones" aria-pressed="false">Zones</button></span>
+    <span class="ui-select"><select id="match" aria-label="Match"></select></span>
+    <span class="ui-segment" role="group" aria-label="Part of the match" id="half"><button type="button" data-value="all" aria-pressed="true">Whole match</button><button type="button" data-value="1" aria-pressed="false">1st half</button><button type="button" data-value="2" aria-pressed="false">2nd half</button></span>
+  </div>
+  <div class="cols">
+    <div><svg class="pitch" id="p" viewBox="-1 -3 70 41" role="group" aria-label="Half of the pitch, goal at the top"></svg><div class="key" id="key"></div></div>
+    <aside><div class="one" id="one" aria-live="polite"></div>
+      <table class="who"><thead><tr><th scope="col">Player</th><th scope="col">Shots</th><th scope="col">Goals</th></tr></thead><tbody id="who"></tbody></table></aside>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const P = { 9: 'Mia Torres', 7: 'Nina Costa', 11: 'Kaya Demir', 10: 'Clara Weiss', 8: 'Leila Haddad', 2: 'Ella Novak', 5: 'Sofia Lind' };
+const M = [['northside', 'Northside', 'Sat 19 Dec', '3 : 1'], ['harbour', 'Harbour United', 'Sat 12 Dec', '1 : 1'], ['eastfield', 'Eastfield', 'Sat 5 Dec', '0 : 2'], ['valley', 'Valley Rovers', 'Sat 28 Nov', '4 : 2'], ['kings', 'Kings Park', 'Sat 21 Nov', '1 : 0']];
+// across (0 to 68), metres from the goal line, player, minute, result, how. Goal at the top
+const RAW = `northside|35,8,9,12,goal,Low cross from the right;29,14,9,24,save,Turned and shot;44,11,7,31,miss,Cut inside;33,26,10,38,miss,From a short pass;36,5,9,44,save,Header from a corner;47,16,7,52,save,After a run down the line;31,10,8,58,goal,Pass through the middle;22,18,11,63,miss,First touch;39,23,10,67,save,Free kick;34,11,9,71,goal,Penalty;27,29,8,77,miss,Loose ball;41,9,7,85,miss,Counter-attack
+harbour|24,12,11,9,save,Cut inside;34,28,10,17,miss,From a clearance;37,7,9,29,goal,Low cross from the right;45,20,7,41,miss,Cut inside;30,31,8,49,miss,Loose ball;38,13,9,66,save,Turned and shot;50,14,7,74,miss,After a run down the line;32,25,10,88,save,Free kick
+eastfield|28,27,8,11,miss,Loose ball;40,30,10,22,miss,From a short pass;21,15,11,35,save,First touch;36,24,10,54,miss,Free kick;44,28,2,61,miss,From a clearance;33,12,9,70,save,Header from a cross;26,22,11,83,miss,Cut inside
+valley|32,6,9,6,goal,Header from a corner;38,10,9,19,goal,Pass through the middle;47,13,7,27,save,Counter-attack;35,27,10,33,miss,From a short pass;30,9,8,42,goal,Low cross from the left;42,18,7,56,miss,Cut inside;34,4,5,64,goal,Header from a corner;25,16,11,72,save,Cut inside;37,22,10,80,miss,Loose ball;40,12,9,87,miss,Counter-attack
+kings|33,24,10,14,save,Free kick;36,9,9,37,goal,Low cross from the right;43,17,7,46,miss,Cut inside;29,20,11,59,miss,First touch;34,14,9,68,save,Turned and shot;48,24,2,79,miss,From a clearance`;
+const SHOTS = RAW.split('\n').flatMap((l) => { const [m, r] = l.split('|'); return r.split(';').map((s) => { const [x, y, no, min, res, how] = s.split(','); return { m, x: +x, y: +y, no: +no, min: +min, res, how }; }); }).map((s, id) => ({ ...s, id }));
+const Z = [['Close in front', 24.8, 0, 18.4, 10, 34], ['Middle of the box', 24.8, 10, 18.4, 6.5, 24], ['Left of the box', 13.8, 0, 11, 16.5, 10], ['Right of the box', 43.2, 0, 11, 16.5, 11], ['Far out, left', 0, 16.5, 24.8, 18, 5], ['Far out, middle', 24.8, 16.5, 18.4, 18, 6], ['Far out, right', 43.2, 16.5, 24.8, 18, 4]].map(([n, x, y, w, h, usual], i) => ({ i, n, x, y, w, h, usual }));
+const inZ = (z, s) => s.x >= z.x && s.x < z.x + z.w && s.y >= z.y && s.y < z.y + z.h, RES = { goal: 'Goal', save: 'Saved', miss: 'Missed' };
+let view, match, half, who, on;
+const base = () => SHOTS.filter((s) => (match === 'all' || s.m === match) && (half === 'all' || (s.min <= 45) === (half === '1'))), list = () => base().filter((s) => !who || s.no === who);
+const goals = (l) => l.filter((s) => s.res === 'goal').length, n = (k, a, b = a + 's') => `${k} ${k === 1 ? a : b}`;
+const field = `<g aria-hidden="true"><rect class="chalk" x="0" y="0" width="68" height="60"/><rect class="chalk" x="13.84" y="0" width="40.32" height="16.5"/><rect class="chalk" x="24.84" y="0" width="18.32" height="5.5"/><rect class="chalk" x="30.34" y="-2" width="7.32" height="2" style="stroke-width:.6"/><circle class="spot" cx="34" cy="11" r=".4"/><path class="chalk" d="M26.7 16.5a9.15 9.15 0 0 0 14.6 0"/></g>`;
+const mark = (s) => s.res === 'goal' ? '<circle class="goal" r="1.25"/>' : s.res === 'save' ? '<circle class="save" r="1.05"/>' : '<path class="miss" d="M-.8-.8L.8 .8M.8-.8L-.8 .8"/>';
+const say = (s) => `${RES[s.res]}, ${P[s.no]}, ${s.min} min, against ${M.find((m) => m[0] === s.m)[1]}`;
+const far = (s) => Math.max(1, Math.round(Math.hypot(s.x - 34, s.y)));
+function draw(focus) {
+  const l = list(), g = goals(l), close = l.filter((s) => s.y < 16.5 && s.x > 13.8 && s.x < 54.2), out = l.filter((s) => !close.includes(s));
+  $('h').textContent = !l.length ? 'No shots here' : `${n(g, 'goal')} from ${n(l.length, 'shot')}` + (out.length > 2 && close.length > 2 ? `, ${goals(out) ? goals(out) : 'none'} from outside the box` : '');
+  const m = M.find((x) => x[0] === match); $('sub').textContent = (who ? P[who] + '. ' : '') + (m ? `${m[2]}, ${m[1]} ${m[3]}` : 'Our last 5 matches') + (out.length > 2 ? `. ${out.length} of ${l.length} shots were from outside the box.` : '.');
+  let s = '', key = '', tx = '';
+  if (view === 'dots') { s = [...l].sort((a, b) => (a.res === 'goal') - (b.res === 'goal')).map((x) => `<g class="shot ${on === x.id ? 'is-on' : ''}" role="button" tabindex="${on === x.id || (!l.some((q) => q.id === on) && x.id === l[0].id) ? 0 : -1}" data-id="${x.id}" aria-label="${say(x)}" aria-pressed="${on === x.id}" transform="translate(${x.x} ${x.y})"><circle class="hit" r="2.1"/><circle class="ring" r="1.9"/>${mark(x)}</g>`).join('');
+    key = ['goal', 'save', 'miss'].map((r) => `<span><svg viewBox="-1.5 -1.5 3 3" class="shot" aria-hidden="true">${mark({ res: r })}</svg>${RES[r]} ${l.filter((x) => x.res === r).length}</span>`).join(''); }
+  if (view === 'hex') { const R = 3.4, W = R * Math.sqrt(3), cells = {}; l.forEach((x) => { let best, bd = 1e9; const r0 = Math.round(x.y / (R * 1.5)); for (const r of [r0 - 1, r0, r0 + 1]) { const off = r & 1 ? W / 2 : 0, c = Math.round((x.x - 34 - off) / W), cx = 34 + off + c * W, cy = r * R * 1.5, d = Math.hypot(cx - x.x, cy - x.y); if (d < bd) { bd = d; best = [cx, cy]; } } const k = best.map((v) => v.toFixed(2)).join(); (cells[k] ||= { c: best, k: 0, g: 0 }).k++; if (x.res === 'goal') cells[k].g++; });
+    const most = Math.max(1, ...Object.values(cells).map((c) => c.k)); s = Object.values(cells).map(({ c, k, g }) => { const r = R * (.42 + .55 * k / most), pts = [0, 1, 2, 3, 4, 5].map((i) => { const a = Math.PI / 180 * (60 * i - 90); return `${(c[0] + r * Math.cos(a)).toFixed(2)},${(Math.max(1.6, c[1]) + r * Math.sin(a)).toFixed(2)}`; }).join(' '); return `<g><title>${n(k, 'shot')}, ${n(g, 'goal')}</title><polygon class="hex" points="${pts}"/>${k > 1 ? `<text class="hexn" x="${c[0]}" y="${Math.max(1.6, c[1])}" font-size="1.9">${k}</text>` : ''}</g>`; }).join('');
+    key = '<span>The larger, the more shots from there. The number counts them.</span>'; }
+  if (view === 'zones') { s = Z.map((z) => { const q = l.filter((x) => inZ(z, x)), g = goals(q), rate = q.length ? g / q.length * 100 : 0, w = q.length < 3 ? 'few' : rate > z.usual + 5 ? 'up' : rate < z.usual - 5 ? 'down' : 'same', word = { few: 'Too few', up: 'Better', down: 'Worse', same: 'As usual' }[w]; z.now = { q, g, word, w };
+      return `<rect class="zone z-${w} ${on === 'z' + z.i ? 'is-on' : ''}" role="button" tabindex="0" data-z="${z.i}" aria-pressed="${on === 'z' + z.i}" aria-label="${z.n}: ${n(g, 'goal')} from ${n(q.length, 'shot')}. ${word}" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}"/>`; }).join(''); tx = Z.map((z) => `<g transform="translate(${z.x + z.w / 2} ${z.i === 0 ? 7.4 : z.i === 1 ? 12.9 : z.y + z.h / 2}) scale(.1)"><text class="zt" font-size="21">${z.now.g} of ${z.now.q.length}</text><text class="zs" y="20" font-size="18">${z.now.word}</text></g>`).join('');
+    key = '<span>Goals of shots, against last season from the same place. Under 3 shots says nothing.</span>'; }
+  $('p').innerHTML = view === 'zones' ? s + field + tx : field + s; $('p').querySelectorAll('.chalk').forEach((c) => { c.style.pointerEvents = 'none'; }); $('key').innerHTML = key;
+  const x = view === 'dots' && l.find((q) => q.id === on), z = view === 'zones' && typeof on === 'string' && Z[+on.slice(1)];
+  $('one').innerHTML = x ? `<b>${RES[x.res]}, ${P[x.no]}</b><p>${x.how}, ${far(x)} m out</p><p class="ui-small ui-muted">${x.min} min, against ${M.find((q) => q[0] === x.m)[1]}</p>` : z ? `<b>${z.n}</b><p>${n(z.now.g, 'goal')} from ${n(z.now.q.length, 'shot')}. ${z.now.word === 'Too few' ? 'Too few to compare.' : z.now.word + (z.now.word === 'As usual' ? '.' : ' than usual.')}</p><p class="ui-small ui-muted">Last season ${z.usual} of 100 went in</p>` : `<p class="ui-muted">${!l.length ? 'Choose another player, match or half.' : view === 'hex' ? 'Press a player to see only that one.' : view === 'zones' ? 'Press a zone to see last season.' : 'Press a shot to see who, when and how.'}</p>`;
+  const b = base(), row = (no, name, q) => `<tr class="${(who || 0) === no ? 'is-on' : ''}"><td><button type="button" data-who="${no}" aria-pressed="${(who || 0) === no}">${name}</button></td><td>${q.length}</td><td>${goals(q)}</td></tr>`;
+  $('who').innerHTML = row(0, 'Whole team', b) + Object.entries(P).map(([no, name]) => [+no, name, b.filter((q) => q.no === +no)]).sort((a, c) => c[2].length - a[2].length || goals(c[2]) - goals(a[2])).map((a) => row(...a)).join('');
+  if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
+}
+$('match').innerHTML = '<option value="all">Last 5 matches</option>' + M.map((m) => `<option value="${m[0]}">${m[1]}, ${m[2]}</option>`).join('');
+$('match').onchange = () => { match = $('match').value; on = null; draw(); };
+$('view').addEventListener('ui:change', (e) => { view = e.detail.value; on = null; draw(); }); $('half').addEventListener('ui:change', (e) => { half = e.detail.value; on = null; draw(); });
+$('who').addEventListener('click', (e) => { const b = e.target.closest('[data-who]'); if (b) { who = +b.dataset.who; on = null; draw(`[data-who="${who}"]`); } });
+const press = (el) => { const v = el.dataset.id ? +el.dataset.id : 'z' + el.dataset.z; on = on === v ? null : v; draw(el.dataset.id ? `.shot[data-id="${el.dataset.id}"]` : `.zone[data-z="${el.dataset.z}"]`); };
+$('p').addEventListener('click', (e) => { let el = e.target.closest('[data-z]'); if (view === 'dots') { const m = $('p').getScreenCTM().inverse(), c = new DOMPoint(e.clientX, e.clientY).matrixTransform(m), near = list().map((s) => [Math.hypot(s.x - c.x, s.y - c.y), s.id]).sort((a, b) => a[0] - b[0])[0]; if (near && near[0] < 5) el = $('p').querySelector(`[data-id="${near[1]}"]`); } if (el) press(el); else if (view !== 'hex' && on !== null) { on = null; draw(); } });
+$('p').addEventListener('keydown', (e) => { const el = e.target.closest('[data-id],[data-z]'); if (!el) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(el); } const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); if (el.dataset.id) { const l = list(), i = l.findIndex((s) => s.id === +el.dataset.id), x = l[(i + d + l.length) % l.length]; on = x.id; draw(`.shot[data-id="${x.id}"]`); } else $('p').querySelector(`[data-z="${(+el.dataset.z + d + 7) % 7}"]`).focus(); } if (e.key === 'Escape') { on = null; draw(el.dataset.id ? '.shot[tabindex="0"]' : `[data-z="${el.dataset.z}"]`); } });
+function begin() { const s = ui.state; view = s === 'zones' ? 'zones' : s === 'hexagons' ? 'hex' : 'dots'; match = s === 'one-match' ? 'northside' : s === 'none' ? 'eastfield' : 'all'; half = 'all'; who = s === 'none' ? 5 : 0; on = s === 'one-match' ? 6 : null; $('match').value = match; [['view', view], ['half', half]].forEach(([k, v]) => $(k).querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v)))); draw(); }
+document.addEventListener('ui:state', begin); begin();
+</script>
+</body>
+</html>

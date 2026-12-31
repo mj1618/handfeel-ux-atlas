@@ -3,7 +3,7 @@
 
 One sentence per pair, such as Maya is Daniel's . . ., completed by the answer you choose.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Censuses, benefits, court and family services whose rules depend on all relations in a home

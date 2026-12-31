@@ -3,7 +3,7 @@
 
 Stuck? A first hint, a second hint, then the answer. Each step costs a point.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tasks with a typed or worked answer, where people practise alone.
@@ -78,3 +78,4 @@ The two buttons share one row at the bottom, the message stands above them. Hint
 
 - [Quiz with instant feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/instant-feedback-quiz.md) in Quizzes and tests: One question at a time. Press Check and see at once if you were right, and why.
 - [Split-screen lesson with exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/split-screen-lesson-with-exercise.md) in Lesson pages: Explanation and task on the left, the place to do it on the right, answers at once.
+- Alternative to [Show your working](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises/show-your-working.md): Write or draw line by line. The first line that is wrong is pointed out; the rest still counts.

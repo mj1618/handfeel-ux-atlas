@@ -3,7 +3,7 @@
 
 Hold the big button and everybody on the channel hears you. Let go to listen.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Warehouses, shop floors, events, building sites and drivers: short sentences, busy hands, noise.
@@ -84,3 +84,4 @@ The button fills the upper half, under the thumb, and the list follows below. In
 - [Voice channel with people listed](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms/voice-channel.md): Rooms in the side list with the names of who is in them. One press and you are in.
 - [Huddle in a chat](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms/huddle-in-a-chat.md): A strip above the messages shows who is talking in this chat. Press Join to come in.
 - [Voice call screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/voice-call-screen.md) in Voice and video calls: One name, the time, six round buttons and a red one to hang up.
+- Alternative to [Intercom: speak to one room or all](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms/speak-to-one-room-or-all.md): Choose a room or all, hold the button and speak. It plays there at once, and they can answer.

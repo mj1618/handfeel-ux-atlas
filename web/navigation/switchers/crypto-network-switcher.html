@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto network switcher</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } [hidden] { display: none !important; }
+  .stagebox { padding: 24px; }
+  .frame { position: relative; display: flex; flex-direction: column; max-width: 1120px; min-height: 572px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .bar { display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 8px 16px 8px 20px; border-bottom: 1px solid var(--line); }
+  .co { display: flex; align-items: center; gap: 10px; min-width: 0; margin-right: auto; }
+  #net { font-weight: var(--fw-strong); min-width: 0; } #net.is-off { background: color-mix(in oklab, var(--warn) 14%, var(--surface)); border-color: color-mix(in oklab, var(--warn) 55%, var(--surface)); }
+  .dot { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: color-mix(in oklab, var(--k) 20%, var(--surface)); color: var(--text); font-size: var(--fs-12); font-weight: var(--fw-strong); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--k) 60%, var(--surface)); } .dot.is-lg { width: 40px; height: 40px; font-size: var(--fs-16); }
+  .nets { width: 360px; max-width: calc(100vw - 16px); } .nets .ui-menu__item { min-height: 56px; } .nets .ui-menu__item > .ui-icon:first-child { color: var(--accent); } .nets .ui-menu__item:not([aria-checked="true"]) > .ui-icon:first-child { visibility: hidden; } .nets .ui-menu__item > .dot { flex: none; width: 28px; height: 28px; } .nets .ui-menu__item > .ui-two { flex: 1; } .nets .end { flex: none; margin-left: auto; font-variant-numeric: tabular-nums; } .nets .need { color: var(--text); font-weight: var(--fw-medium); }
+  .pg { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 20px; width: min(560px, 100%); padding: 32px 20px 32px 56px; }
+  .pg h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; letter-spacing: -.018em; font-weight: var(--fw-strong); } .pg h1:focus { outline: 0; } .pg p { margin: 0; text-wrap: pretty; } .pg .big { font-size: 32px; line-height: 40px; font-weight: var(--fw-strong); letter-spacing: -.02em; } .pg .ui-dl { margin: 0; }
+  .on { display: inline-flex; align-items: center; gap: 8px; } .on .dot { width: 20px; height: 20px; font-size: 11px; }
+  /* the wallet: a window of its own, drawn. It asks, the page never does */
+  .wal { position: absolute; z-index: 6; top: 68px; right: 16px; width: min(340px, calc(100% - 32px)); padding: 16px; border-radius: 16px; background: var(--surface-float); box-shadow: 0 0 0 1px var(--line-press), var(--shadow); outline: 0; } .wal:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wal header { display: flex; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); } .wal h2 { margin: 16px 0 4px; font-size: var(--fs-16); line-height: 24px; } .wal p { margin: 0; color: var(--text-muted); } .wal b { color: var(--text); }
+  .way { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin: 16px 0; text-align: center; } .way div { display: grid; justify-items: center; gap: 6px; font-weight: var(--fw-medium); } .wal__do { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+  .shade { position: absolute; z-index: 5; inset: 0; border-radius: inherit; background: var(--scrim); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; max-width: 1120px; margin: 12px auto 0; color: var(--text-muted); font-size: var(--fs-13); }
+  @media (max-width: 767px) { .stagebox { padding: 0; } .frame { min-height: calc(100dvh - 72px); border-width: 0 0 1px; border-radius: 0; } .bar { position: sticky; top: 0; z-index: 4; background: var(--surface); padding: 8px; } .bar .co b { display: none; } #who span { display: none; } .bar .ui-btn { min-height: 44px; } .pg { padding: 20px 16px 24px; } .shade { position: fixed; z-index: 20; } .wal { position: fixed; z-index: 21; top: auto; right: 0; left: 0; bottom: 0; width: 100%; padding-bottom: 24px; border-radius: 16px 16px 0 0; } .wal .ui-btn { min-height: 48px; } .try { margin: 12px 16px; } }
+</style>
+</head>
+<body>
+<div class="stagebox"><div class="frame" id="frame">
+  <header class="bar"><div class="co"><span class="ui-avatar ui-avatar--sm ui-avatar--square ui-avatar--2" aria-hidden="true">NC</span><b class="ui-truncate">Northside Cafe</b></div>
+    <button class="ui-btn ui-btn--lg" type="button" id="net" data-ui-menu="nets" data-ui-align="end"></button>
+    <button class="ui-btn ui-btn--lg" type="button" id="who"><i data-ui-icon="wallet"></i><span class="ui-num" id="addr">0x7a41…3f2c</span></button></header>
+  <main class="pg" id="pg"></main>
+  <div class="shade" id="shade" hidden></div>
+  <div class="wal" id="wal" role="dialog" aria-modal="true" aria-labelledby="wal-t" tabindex="-1" hidden></div>
+</div><div class="try" id="try"><span>For this demo:</span><button class="ui-btn ui-btn--sm" type="button" id="inwallet"></button></div></div>
+<div class="ui-menu ui-menu--sheet nets" id="nets" popover aria-label="Network"></div>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape, money = ui.money;
+/* Invented networks. The balance is a different one on each: the same address, but money does not move along. */
+const NETS = { main: { n: 'Mainnet', i: 'M', k: '--c1', fee: 2.4, own: 1240 }, north: { n: 'Northlight', i: 'N', k: '--c3', fee: .02, own: 612.35 }, quay: { n: 'Quayside', i: 'Q', k: '--c2', fee: .05, own: 0 }, tide: { n: 'Tidemark', i: 'T', k: '--c5', fee: .01, own: 0, add: true }, test: { n: 'Test network', i: 't', k: '--c6', fee: 0, own: 500, test: true } };
+const BILL = { who: 'Coast Coffee Roasters', no: 'Bill 2411', sum: 486.2, on: 'north' };
+let on = 'main', joined = true, ask = null, said = '', paid = false;
+const dot = (k, big) => `<span class="dot${big ? ' is-lg' : ''}" style="--k:var(${NETS[k].k})" aria-hidden="true">${NETS[k].i}</span>`, fee = (k) => NETS[k].test ? 'Play money for trying' : `Fee about ${money(NETS[k].fee)}`;
+function draw() {
+  const N = NETS[on], need = NETS[BILL.on], off = on !== BILL.on && !paid, b = $('#net');
+  b.hidden = !joined; b.classList.toggle('is-off', off); b.innerHTML = ask ? `<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span><span class="ui-truncate">Say yes in your wallet</span>` : `${off ? ui.icon('alert', 'sm') : dot(on)}<span class="ui-truncate">${N.n}</span>${ui.icon('chevron-down', 'sm')}`;
+  b.setAttribute('aria-label', ask ? 'Waiting for your wallet' : `Network: ${N.n}.${off ? ` This bill needs ${need.n}.` : ''} Change network`);
+  $('#addr').textContent = joined ? '0x7a41…3f2c' : 'Connect wallet'; $('#who').setAttribute('aria-label', joined ? 'Wallet 0x7a41…3f2c' : 'Connect wallet'); $('#who').classList.toggle('ui-btn--primary', !joined);
+  $('#nets').innerHTML = `<div class="ui-menu__label">Network, and what you have on it</div>${Object.entries(NETS).map(([k, x]) => `${x.test ? '<div class="ui-menu__sep"></div>' : ''}<button class="ui-menu__item" role="menuitemradio" aria-checked="${k === on}" data-net="${k}">${ui.icon('check', 'sm')}${dot(k)}<span class="ui-two"><span>${x.n}</span><small>${k === BILL.on && !paid ? '<span class="need">Needed for this bill</span>' : x.add ? 'Not in your wallet yet' : fee(k)}</small></span><span class="end">${x.add ? 'Add' : money(x.own)}</span></button>`).join('')}`;
+  $('#pg').innerHTML = paid ? `<div><h1 tabindex="-1">Paid</h1><p class="ui-muted">${money(BILL.sum)} went to ${BILL.who} on ${need.n}.</p></div><dl class="ui-dl"><dt>Left on ${need.n}</dt><dd class="ui-num">${money(need.own)}</dd></dl><div><button class="ui-btn" type="button" data-do="again">Pay another bill</button></div>`
+    : `<div><h1 tabindex="-1">Pay ${BILL.who}</h1><p class="ui-muted">${BILL.no}, due 11 Jan</p></div><div class="big ui-num">${money(BILL.sum)}</div>
+    <dl class="ui-dl"><dt>They take it on</dt><dd><span class="on">${dot(BILL.on)}${need.n}</span></dd>${joined ? `<dt>Your wallet is on</dt><dd><span class="on">${dot(on)}${N.n}</span></dd><dt>You have there</dt><dd class="ui-num">${money(N.own)}</dd><dt>Network fee</dt><dd class="ui-num">${off ? '–' : `about ${money(N.fee)}`}</dd>` : ''}</dl>
+    ${!joined ? '' : off ? `<div class="ui-alert ui-alert--warn">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">Your wallet is on another network</p><p>${said || `They cannot receive it on ${N.n}. Change first; it costs nothing.`}</p></div></div>` : ''}
+    <button class="ui-btn ui-btn--primary ui-btn--xl ui-btn--block" type="button" data-do="${!joined ? 'join' : off ? 'change' : 'pay'}" ${ask ? 'aria-busy="true"' : ''}>${!joined ? 'Connect wallet' : off ? `Change to ${need.n}` : `Pay ${money(BILL.sum)}`}</button>`;
+  $('#inwallet').textContent = on === 'main' ? 'Change to Quayside in the wallet itself' : 'Change to Mainnet in the wallet itself'; $('#try').hidden = !joined || !!ask || paid;
+}
+/* The page can only ask. The wallet shows its own window, and only a yes there changes anything. */
+function wallet(kind, to, from) {
+  ask = { kind, to, from }; said = ''; draw(); const N = NETS[on], T = NETS[to];
+  $('#wal').innerHTML = `<header>${ui.icon('wallet', 'sm')}<b>Your wallet</b><span class="ui-muted" style="margin-left:auto">0x7a41…3f2c</span></header>
+    ${kind === 'pay' ? `<h2 id="wal-t">Pay ${money(BILL.sum)}?</h2><p><b>northside.example</b> asks to send it to ${BILL.who} on ${N.n}. Fee about ${money(N.fee)}.</p>`
+      : `<h2 id="wal-t">${T.add ? `Add ${T.n} and change to it?` : 'Change the network?'}</h2><p><b>northside.example</b> asks for this. No money moves.</p><div class="way"><div>${dot(on, 1)}<span>${N.n}</span></div>${ui.icon('arrow-right')}<div>${dot(to, 1)}<span>${T.n}</span></div></div>${T.add ? '<p>New to this wallet. Add it only if you trust the site that asks.</p>' : ''}`}
+    <div class="wal__do"><button class="ui-btn" type="button" data-w="no">Cancel</button><button class="ui-btn ui-btn--primary" type="button" data-w="yes">${kind === 'pay' ? 'Pay' : T.add ? 'Add and change' : 'Change'}</button></div>`;
+  $('#wal').hidden = $('#shade').hidden = false; ui.settle($('#wal')); $('#wal').focus({ preventScroll: true });
+}
+function answer(yes) {
+  const { kind, to, from } = ask; ask = null; $('#wal').hidden = $('#shade').hidden = true;
+  if (yes && kind === 'pay') { NETS[on].own -= BILL.sum + NETS[on].fee; paid = true; draw(); $('h1').focus(); return ui.say('Paid'); }
+  if (yes) { NETS[to].add = false; on = to; } else if (kind !== 'pay') said = `You said no in your wallet, so it is still on ${NETS[on].n}.`;
+  draw(); (from === 'menu' ? $('#net') : $('#pg [data-do]')).focus({ preventScroll: true }); ui.settle($('#pg'));
+  ui.say(yes ? `Now on ${NETS[on].n}. You have ${money(NETS[on].own)} there.` : 'Nothing changed');
+}
+$('#wal').addEventListener('click', (e) => { const b = e.target.closest('[data-w]'); if (b) answer(b.dataset.w === 'yes'); });
+$('#wal').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); answer(false); } if (e.key === 'Tab') { const f = [...$('#wal').querySelectorAll('button')], i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } });
+$('#nets').addEventListener('click', (e) => { const b = e.target.closest('[data-net]'); if (!b) return; const k = b.dataset.net; ui.hide($('#nets')); if (k === on) return $('#net').focus(); wallet('net', k, 'menu'); });
+$('#net').addEventListener('click', (e) => { if (ask) { e.stopImmediatePropagation(); e.preventDefault(); $('#wal').focus(); } }, true);
+$('#pg').addEventListener('click', (e) => { const d = e.target.closest('[data-do]')?.dataset.do; if (!d || ask) return; if (d === 'change') wallet('net', BILL.on); if (d === 'pay') wallet('pay', on); if (d === 'join') { joined = true; draw(); $('#net').focus(); } if (d === 'again') { paid = false; draw(); $('h1').focus(); } });
+$('#who').onclick = () => { if (!joined) { joined = true; draw(); $('#net').focus(); } else ui.toast('This would open your wallet'); };
+/* Changed on the other side: the page hears of it and follows, without a reload and without a question */
+$('#inwallet').onclick = () => { on = on === 'main' ? 'quay' : 'main'; said = ''; draw(); ui.toast(`Your wallet is now on ${NETS[on].n}`); };
+draw();
+document.addEventListener('ui:state', () => setTimeout(() => { const s = ui.state; ask = null; paid = false; said = ''; $('#wal').hidden = $('#shade').hidden = true; joined = s !== 'no-wallet'; on = s === 'same-network' ? 'north' : 'main'; draw();
+  if (s === 'default') $('#net').click(); if (s === 'asking') wallet('net', 'north'); if (s === 'said-no') { wallet('net', 'north'); answer(false); document.activeElement.blur(); } if (s === 'new-network') wallet('net', 'tide', 'menu'); }));
+</script>
+</body>
+</html>

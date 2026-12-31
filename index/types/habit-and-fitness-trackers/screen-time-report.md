@@ -3,7 +3,7 @@
 
 Time on the phone per day and app, with a limit you set on the bar itself.
 
-One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
+One of 22 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phone systems, browsers and family apps that can see which app is open.
@@ -77,3 +77,4 @@ One column. The limit opens below its app and the slider has the full width.
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
 - [Activity rings](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/activity-rings.md): Three goals are three rings that close during the day; press one to see its hours.
 - [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md): Show how far goals and projects are, what they cost, and what is in danger.
+- Alternative to [Close distracting apps for a time (app blocker)](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/apps-closed-for-a-time.md): Chosen apps stay closed until a set time, and getting back in is slow on purpose.

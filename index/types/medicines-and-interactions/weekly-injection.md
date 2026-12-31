@@ -3,7 +3,7 @@
 
 Log a weekly injection and see dose step, place on the body, side effects and weight together.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People on a weekly injection whose dose goes up in steps, such as semaglutide or tirzepatide.
@@ -82,3 +82,4 @@ Only the present and the next dose step show. The curve covers the last seven we
 - [Medicines by time of day](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/medicines-by-time.md) in Patient records and visit notes: Today in order: morning, evening, bedtime. Press Taken for each.
 - [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md): Note something about yourself every day, and see what it shows.
 - [Weight log with a trend line](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/weight-log.md) in Habit and fitness trackers: Drag the ruler or type today’s weight; a smoothed line shows where it is going.
+- Alternative to [Injection site map](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/where-the-last-shot-was.md): Front and back of a body with recent spots fading by age, and the next spot marked.

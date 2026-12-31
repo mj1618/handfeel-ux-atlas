@@ -3,7 +3,7 @@
 
 After the emergency: eight needs, and for each the help there is, for whom and until when.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The weeks after a disaster, and long crises such as a pandemic, with help from many offices.
@@ -73,4 +73,4 @@ The needs are fold-outs, all closed at first. One opens at a time, its help dire
 
 - [Life event guide, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/life-event-guide.md) in Council and government websites: Say what happened and when. You get the steps in order, each with its last day.
 - [Emergency information page](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/emergency-information-page.md): The instruction is the title, then four numbered steps, the numbers to call and dated updates.
-- [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md): Give money, time, goods or a name, once or often, and trust where it goes.
+- [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md): Give money, goods, blood, time or a name, once or often, and trust where it goes.

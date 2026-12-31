@@ -3,7 +3,7 @@
 
 Pick a few seconds, see if the end meets the start, and watch the file size before you make it.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Showing one small step in help pages, messages and release notes, without sound.

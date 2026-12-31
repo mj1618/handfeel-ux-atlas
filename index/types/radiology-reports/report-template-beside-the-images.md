@@ -3,7 +3,7 @@
 
 Scan on the left, a report that already says normal on the right. Change only what is not.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Routine scans where most body parts are normal, and reports that must look the same from every doctor.

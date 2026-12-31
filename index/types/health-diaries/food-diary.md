@@ -3,7 +3,7 @@
 
 Calories left stand at the top; each meal lists its foods and has its own Add food.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Calorie, protein or carbohydrate targets, and diets a professional asked for.

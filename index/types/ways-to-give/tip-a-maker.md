@@ -3,7 +3,7 @@
 
 A small card beside the work: three sums, a few words to the maker, once or every month.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Writers, cooks, musicians, open source and streamers who give their work away and have their own page.
@@ -83,3 +83,4 @@ The card comes after the work, in full width. Until it is in view a bar at the b
 - [Donation form with amounts](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/donation-form.md): Pick an amount and see what it does, then your details and card, all on one page.
 - [Join as a member with level cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/membership-join-form.md): Compare the levels, pick one, add who lives with you, and pay for the year.
 - [Payment fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md): Let someone pay by card or another way, without typing errors or doubt.
+- Alternative to [Tap a card to give, at a stand](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give/tap-a-card-at-a-stand.md): Three amounts fill the screen. Press one, tap your card, and it is ready for the next person.

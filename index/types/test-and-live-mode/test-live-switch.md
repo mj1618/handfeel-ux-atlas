@@ -3,7 +3,7 @@
 
 A switch in the top bar shows the same screens with test data or with real data.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Payments, messages, automations and APIs, where every change is tested before customers see it.
@@ -82,5 +82,6 @@ The switch stays in the top bar and does not scroll away. The band wraps to two 
 - [Separate demo company](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/demo-company.md): A second, made-up company stands beside your own; practise there and start it over any time.
 - [Sandbox with test scenarios](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers/test-scenarios.md) in API explorers: Pick the result you want to see, such as a declined card, and run the request that causes it.
 - [A value for each environment](https://mj1618.github.io/handfeel-ux-atlas/index/types/key-value-editors/value-per-environment.md) in Key and value editors: One row per name, one column each for default, test and live. Empty means default.
+- Alternative to [Copy live data to a test environment](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/fresh-copy-of-live-data.md): Fills Test with today’s live data. Names are hidden on the way, and the old test data is overwritten.
 - Alternative to [Parallel run of old and new system](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/old-and-new-side-by-side.md): One real month runs in both systems. Each difference is fixed or explained before the old one stops.
 - Alternative to [Test data panel that fills the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-data-generators/test-data-panel.md) in Test data and made-up records: A panel beside your form: press “Card declined” and every field is filled in.

@@ -3,7 +3,7 @@
 
 Kind, place, plans, fee: four steps with the price and the decision date beside them.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Councils, landlords, event sites and authorities that must check a plan and charge for it.

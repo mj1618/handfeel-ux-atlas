@@ -3,7 +3,7 @@
 
 Pay all of it, accept a part, or contest it. Each answer says what happens then.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Money claims, unpaid invoices in court, parking and other fines.
@@ -85,3 +85,4 @@ Cards below each other, the photo over the full width, buttons one above the oth
 - [Pay or contest a fine](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/pay-or-contest-a-fine.md) in Pay an invoice online: Notice number and plate open the photos. Pay the lower sum, or object and have it held.
 - [Evidence checklist by reason](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes/evidence-checklist-by-reason.md) in Payment disputes and chargebacks: A list of the proof this reason needs, most important first, filled in from the order.
 - [Answer a claim point by point](https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims/answer-point-by-point.md): Say true, not true or I don’t know to each statement. Only the disputed ones go on.
+- Alternative to [Answer a jury summons](https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims/answer-a-jury-summons.md): Come, move the date or ask to be excused. Each answer shows what the court wants to see and what follows.

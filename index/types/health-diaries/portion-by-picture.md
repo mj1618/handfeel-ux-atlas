@@ -3,7 +3,7 @@
 
 Press the plate that looks like yours, a part of the pack, or type grams; the calories follow.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Food diaries, diabetes and diet apps where people eat home-made or served food.
@@ -81,3 +81,4 @@ Two plates in a row. The result and Add stay at the bottom.
 - [Food search and add](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/food-search-and-add.md): Search, scan or pick recent foods; plus takes the usual amount, and several go in at once.
 - [Photo food diary](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/photo-food-diary.md): Photos of meals by the hour, no counting; a week view shows when you eat.
 - [Ingredients and nutrition](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md): See what is in a product, where it comes from and whether it is good for you.
+- Alternative to [Say what you ate (voice food logging)](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/say-what-you-ate.md): One sentence becomes a list of foods; it asks only where you gave no amount.

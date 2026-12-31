@@ -3,7 +3,7 @@
 
 Press a muscle on the body, say what equipment you have, and watch the movements that fit.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The library behind a workout builder, and training apps for people without a coach.
@@ -85,3 +85,4 @@ Map across the full width, select under it, then equipment and two cards in a ro
 - [Template grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages/template-grid-with-filters.md) in Template gallery pages: A grid of filled-in previews, with search, filters and sorting on top.
 - Alternative to [Exercise page with film and history](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/how-to-do-an-exercise.md): One exercise on one page: a film that repeats, the usual mistakes, and your own last and best sets.
 - Alternative to [Swap an exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/swap-an-exercise.md): Say why you cannot do it, pick a similar one, and swap it for today or for good.
+- Alternative to [Training split: muscles by weekday](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/muscles-by-weekday.md): Put muscles on weekdays, and see which are trained twice, never or without a day of rest.

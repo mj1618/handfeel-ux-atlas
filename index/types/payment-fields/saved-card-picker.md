@@ -3,7 +3,7 @@
 
 Pick a card you used before, renew its date, or add a new one.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Customers who sign in and pay again: shops, bookings, subscriptions, travel.

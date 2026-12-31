@@ -3,7 +3,7 @@
 
 Your text on the left, the translation on the right. It changes as you type.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translators.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Emails, forms, product texts, and any product that needs a plain translator
@@ -82,3 +82,4 @@ The boxes stand one above the other and grow with the text. Saved phrases show b
 - [Translation panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/translation-panel.md) in Translated pages and texts: Your text at the left, the translation at the right; press a word to see its partner or change it.
 - [Phrases to show: turn the phone](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators/turn-the-phone-translator.md): Pick a phrase and show it, large. The other person presses an answer in their language.
 - [Camera translator](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators/camera-translator.md): Point the camera at a sign. The translation stands in place of the words.
+- Alternative to [Languages kept on the device](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators/languages-kept-on-the-device.md): Load languages before the trip, and see what each pair can do without internet.

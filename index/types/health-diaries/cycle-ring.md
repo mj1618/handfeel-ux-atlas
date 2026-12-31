@@ -3,7 +3,7 @@
 
 The cycle is a ring with a mark for today; the middle says how many days to your period.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The home screen of a period tracker, a tile, or a watch.

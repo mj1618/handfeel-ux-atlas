@@ -3,7 +3,7 @@
 
 Everybody who wants to speak, longest wait on top, with Let speak beside each name.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Whoever runs a live audio room, class, town hall or question hour with more than about ten people.

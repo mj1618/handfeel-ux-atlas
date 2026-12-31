@@ -3,7 +3,7 @@
 
 The heart rate over the run as one line that changes colour with the zone.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Looking back at intervals, hills and races, and for coaches

@@ -3,7 +3,7 @@
 
 Hold the money first, explain after. Then both banks’ steps, the last day for an answer and what came back.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Banks and payment apps with instant transfers, when a customer sent the money themselves but was tricked.

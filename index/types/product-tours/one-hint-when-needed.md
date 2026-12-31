@@ -3,7 +3,7 @@
 
 After you do something the slow way three times, one tip shows the faster way.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shortcuts, bulk actions and settings that save time for people who already work here.

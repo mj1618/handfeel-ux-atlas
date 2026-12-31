@@ -3,7 +3,7 @@
 
 Choose one shape, then pick from a list what the others must share with it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Changing a brand colour, a line width or all symbols of one kind through a whole drawing.
@@ -74,3 +74,4 @@ The list comes up from the bottom. In a selection of several, a tap on one takes
 - [Select similar with a tolerance](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/select-similar.md): Click a shape, tick what counts and slide how different the others may be.
 - [Layers panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/layers-panel.md) in Canvas, whiteboard and drawing editors: Everything on the canvas as a list, top one first: hide, lock, name, group and reorder.
 - Alternative to [Isolation mode](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/isolation-mode.md): Double-click a group to work inside it. The rest fades and cannot be touched.
+- Alternative to [Only these kinds can be selected](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/only-these-kinds.md): Tick which kinds a click or a box may take. Everything else is passed over.

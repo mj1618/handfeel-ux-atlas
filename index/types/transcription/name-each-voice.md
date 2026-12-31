@@ -3,7 +3,7 @@
 
 One row per voice: play a few seconds, choose the name, and the whole transcript has it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Right after transcribing a meeting or interview with two to eight people.

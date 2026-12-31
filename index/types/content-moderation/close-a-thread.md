@@ -3,7 +3,7 @@
 
 The thread stays readable but takes no more replies: now, on a day, or after days of silence.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Forums, comments under articles, support communities and issue lists.
@@ -83,4 +83,5 @@ The panel is a sheet behind Close thread at the top. The button there shows Clos
 - [Removal notice with appeal](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/removal-notice-and-appeal.md): “Your post was removed”: which words, which rule, who decided, fix it or object.
 - [Moderation queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/moderation-queue.md): A list of reported posts, each with the reason, the writer’s past, Keep and Remove.
 - [Discussion and question pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/discussion-pages.md): Read what was said, find the answer that counts, and add mine.
+- Alternative to [Fold away comments from newcomers (crowd control)](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/fold-away-newcomers.md): Choose a level, and comments by people who are new or had posts removed are folded or held.
 - Alternative to [Move posts to another topic (split or merge)](https://mj1618.github.io/handfeel-ux-atlas/index/types/moderator-tools/move-posts-to-another-topic.md) in Tools for a team of moderators: Tick the posts that left the subject, send them to a new or existing topic, and leave a line.

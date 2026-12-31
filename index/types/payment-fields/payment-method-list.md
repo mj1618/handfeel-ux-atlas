@@ -3,7 +3,7 @@
 
 Choose card, wallet, bank or invoice; only the chosen one opens.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Two to six ways to pay, where different customers prefer different ones.

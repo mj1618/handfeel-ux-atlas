@@ -3,7 +3,7 @@
  "name": "Testing a new version by hand and by picture",
  "section": "files-content",
  "job": "Go through a new version before it goes out, and accept or report each step and each changed picture.",
- "summary": "Visual change review in five ways, a test case runner, and exploratory sessions with notes.",
+ "summary": "Visual change review in five ways, what always changes left out, a test case runner, and exploratory sessions.",
  "usefulness": 26,
  "aka": [
   "visual change review",
@@ -21,7 +21,15 @@
   "exploratory testing",
   "QA review",
   "onion skin",
-  "image diff"
+  "image diff",
+  "ignored fields",
+  "dynamic values in tests",
+  "mask changing values",
+  "volatile fields",
+  "ignore region",
+  "ignore dates and times",
+  "flaky screenshots",
+  "false alarms in visual tests"
  ],
  "tags": [
   "testing",
@@ -66,6 +74,11 @@
    "if": "You suspect that something moved by a few pixels",
    "use": "blink-comparison",
    "because": "The eye sees movement that it misses side by side. Offer it as a second view."
+  },
+  {
+   "if": "Every comparison is red because of times, numbers or adverts",
+   "use": "leave-out-what-always-changes",
+   "because": "These places are left out once, and what is still marked is a real change."
   }
  ],
  "compare": {
@@ -125,6 +138,13 @@
     "Tiring",
     "Yes",
     "Good, with zoom"
+   ],
+   "leave-out-what-always-changes": [
+    "Change by change, places once",
+    "Yes, outside those places",
+    "Fast, rules count everywhere",
+    "After a moment",
+    "Good"
    ]
   }
  },
@@ -217,6 +237,42 @@
    "howUsed": "Not more than three flashes in one second. Sets the pace in blink-comparison.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Testing",
+   "url": "https://www.tines.com/stories/docs/stories/testing/",
+   "publisher": "Tines",
+   "howUsed": "Fields such as event_id and timestamps are left out of a comparison by themselves. Basis for the known sorts.",
+   "accessed": "2026-12-31",
+   "verified": true,
+   "product": "Tines"
+  },
+  {
+   "title": "Ignore elements",
+   "url": "https://www.chromatic.com/docs/ignoring-elements/",
+   "publisher": "Chromatic",
+   "howUsed": "Elements that change in every picture are left out of the comparison.",
+   "accessed": "2026-12-31",
+   "verified": true,
+   "product": "Chromatic"
+  },
+  {
+   "title": "Match levels and regions",
+   "url": "https://applitools.com/docs/eyes/concepts/best-practices/match-levels",
+   "publisher": "Applitools",
+   "howUsed": "Regions can be ignored, or hold text that may differ in a set way. Basis for what a rule allows.",
+   "accessed": "2026-12-31",
+   "verified": true,
+   "product": "Applitools"
+  },
+  {
+   "title": "Visual comparisons",
+   "url": "https://playwright.dev/docs/test-snapshots",
+   "publisher": "Playwright",
+   "howUsed": "A style sheet can hide elements that change every time before the picture is taken.",
+   "accessed": "2026-12-31",
+   "verified": true,
+   "product": "Playwright"
   }
  ],
  "variants": [
@@ -565,7 +621,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "software-testing/leave-out-what-always-changes",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/software-testing/highlighted-diff.html",
    "preview": "web/files-content/software-testing/previews/highlighted-diff.jpg",
    "previewSize": [
@@ -670,7 +731,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "software-testing/leave-out-what-always-changes",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/software-testing/grouped-changes.html",
    "preview": "web/files-content/software-testing/previews/grouped-changes.jpg",
    "previewSize": [
@@ -790,6 +856,105 @@
     760
    ],
    "previewPhone": "web/files-content/software-testing/previews/before-after-slider-phone.jpg"
+  },
+  {
+   "id": "leave-out-what-always-changes",
+   "name": "Leave out what always changes",
+   "usefulness": 21,
+   "idea": "Times, order numbers and adverts are left out, so only real changes are counted.",
+   "bestFor": "Pages with dates, numbers, counters or adverts that differ in every picture",
+   "avoidWhen": "Pages with fixed test data, where every difference means something",
+   "tradeoffs": {
+    "gains": [
+     "The list shows two real changes in place of seven",
+     "A rule for all times and dates works on every page",
+     "You can see what is left out at any moment"
+    ],
+    "costs": [
+     "A place that is left out can hide a real mistake",
+     "Somebody has to look through the rules now and then"
+    ]
+   },
+   "seenIn": [
+    "Tines",
+    "Chromatic",
+    "Applitools",
+    "Playwright"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The new picture: real changes with a frame and a number, places left out with stripes",
+     "List of changes to look at, each cut out before and after, with Fine, Problem and Always leave out",
+     "\"Left out of every comparison\": each place with a switch and its last values",
+     "Mark an area",
+     "Switch \"Show what is left out\""
+    ],
+    "flow": [
+     "The first time, the page offers the places that differ in every picture: \"Leave out all 5\"",
+     "Look at what is left: Fine or Problem",
+     "If something is only a time or a number: Always leave out, for this place or for all of that sort"
+    ],
+    "behaviour": [
+     "A known sort, such as dates and times, is found by itself; other places are marked by hand",
+     "A rule says what may differ: any time or date, or anything at all",
+     "If the text beside it changes too, a warning says so and Show it opens the place",
+     "Switching a rule off puts the place back in the list",
+     "An area can be moved and resized until it is saved",
+     "Every rule can be undone right away"
+    ],
+    "states": [
+     "default: two changes left, five places left out",
+     "first-time: the offer to leave out what always changes",
+     "too-much: an area hides a real change",
+     "mark-an-area: drawing an area by hand"
+    ],
+    "keyboard": [
+     "Tab: changes, then rules",
+     "Mark an area: arrow keys move it, Shift and arrows resize it, Enter saves, Escape cancels",
+     "Menus open with Enter and close with Escape"
+    ],
+    "phone": "The picture on top, changes and rules below it. An area is moved and pulled with a finger on large corners.",
+    "a11y": [
+     "Stripes and a label mark a place that is left out, not only a colour",
+     "The number of changes left is announced after each answer",
+     "Every area can be placed without dragging"
+    ],
+    "copy": [
+     "\"Left out of every comparison\", not \"Ignore regions\"",
+     "Say what may differ: \"Any time or date\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The list alone, each change with its two cut-outs"
+    }
+   ],
+   "alternatives": [
+    "software-testing/highlighted-diff",
+    "software-testing/grouped-changes"
+   ],
+   "states": [
+    "default",
+    "first-time",
+    "too-much",
+    "mark-an-area"
+   ],
+   "height": 780,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/software-testing/leave-out-what-always-changes.html",
+   "preview": "web/files-content/software-testing/previews/leave-out-what-always-changes.jpg",
+   "previewSize": [
+    1020,
+    663
+   ],
+   "previewPhone": "web/files-content/software-testing/previews/leave-out-what-always-changes-phone.jpg"
   },
   {
    "id": "exploratory-session",

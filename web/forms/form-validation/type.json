@@ -4,7 +4,7 @@
   "section": "forms",
   "usefulness": 90,
   "job": "Show people what is wrong in a form and how to fix it.",
-  "summary": "Inline errors, summaries, warnings, duplicate checks, drafts with gaps, gaps with a reason, and rules across fields.",
+  "summary": "Inline errors, summaries, warnings, duplicate checks, double entry, drafts with gaps, gaps with a reason, linked rules.",
   "aka": [
     "form errors",
     "inline validation",
@@ -40,14 +40,25 @@
     "reason for missing value",
     "not known",
     "refused to answer",
-    "null flavour"
+    "null flavour",
+    "double data entry",
+    "double keying",
+    "double key entry",
+    "second entry",
+    "verification entry",
+    "two-person data entry",
+    "key verification",
+    "data reconciliation"
   ],
   "tags": [
     "form",
     "error",
     "warning",
     "accessibility",
-    "missing data"
+    "missing data",
+    "double entry",
+    "data entry",
+    "paper forms"
   ],
   "decide": [
     {
@@ -94,6 +105,11 @@
       "if": "A needed value sometimes does not exist, and others must know why",
       "use": "say-why-it-is-empty",
       "because": "A reason closes the gap for good. A draft only moves it to later."
+    },
+    {
+      "if": "Values are typed from paper, and one wrong digit is costly",
+      "use": "typed-in-by-two-people",
+      "because": "No rule knows the right account number. A second person who types blind finds the slip."
     }
   ],
   "compare": {
@@ -167,6 +183,13 @@
         "Yes, after giving a reason",
         "Yes",
         "Medium: reasons in all reports"
+      ],
+      "typed-in-by-two-people": [
+        "After the second typing",
+        "In a list of differences",
+        "Only when all are settled",
+        "Yes, shows only differences",
+        "Medium"
       ]
     }
   },
@@ -195,7 +218,8 @@
     "Showing every record with one common word in its name as a possible duplicate. After a few of those nobody reads the list.",
     "An asterisk on every field that some later step needs. People type n/a to get past it.",
     "Saving a likely duplicate without a word. Do not block it, but say once more what it matched and offer the way back.",
-    "No way to say that a value does not exist. People type n/a, 0 or 01/01/1900, and it is counted as real."
+    "No way to say that a value does not exist. People type n/a, 0 or 01/01/1900, and it is counted as real.",
+    "A second typing that sees the first one. The eye copies the mistake."
   ],
   "usedIn": [
     "form-layouts",
@@ -216,7 +240,8 @@
     "confirmations",
     "long-jobs",
     "comboboxes",
-    "record-pages"
+    "record-pages",
+    "personal-details-fields"
   ],
   "sources": [
     {
@@ -400,6 +425,22 @@
       "url": "https://intercom.help/datacapt/en/articles/11940291-declare-and-track-missing-data",
       "publisher": "Datacapt",
       "howUsed": "A menu on the question, a reason with a comment, codes in the export (not done, unknown, not asked, asked but unknown), and a page that counts them.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "REDCap double data entry and data validation",
+      "url": "https://lifespan.ku.edu/news/article/2023/12/06/redcap-double-data-entry-and-data-validation",
+      "publisher": "University of Kansas, Life Span Institute",
+      "howUsed": "Two people type, a third compares and makes the final record.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Double data entry",
+      "url": "https://bdeveer.github.io/REDCap_KB_RAG/RC-DDE-01_Double-Data-Entry/",
+      "publisher": "REDCap Knowledge Base",
+      "howUsed": "Only fields that differ are listed, keep one of the two or enter another value, both copies stay. Basis for typed-in-by-two-people.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1482,6 +1523,110 @@
         "health",
         "crm",
         "hr",
+        "any"
+      ]
+    },
+    {
+      "id": "typed-in-by-two-people",
+      "name": "Typed in twice by two people",
+      "usefulness": 38,
+      "idea": "Two people type the same paper without seeing each other. Only the fields that differ are settled.",
+      "bestFor": "Values from paper where a slip is costly: bank accounts, study records, meter readings, votes.",
+      "avoidWhen": "The person types their own details, or a check digit finds the slip.",
+      "tradeoffs": {
+        "gains": [
+          "Finds slips that no rule can find",
+          "Only the differences need a look",
+          "The history shows who typed what"
+        ],
+        "costs": [
+          "Costs the time of a second person",
+          "A mistake that both make stays hidden"
+        ]
+      },
+      "seenIn": [
+        "REDCap (double data entry with a third person who compares)"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "How many fields differ, as the title",
+          "The paper on the left, with the fields that differ marked",
+          "For each: first typing, second typing, and neither. The letters that differ stand out",
+          "How many are settled, and the save button",
+          "The fields that agree, folded away"
+        ],
+        "flow": [
+          "The first person types the paper",
+          "The second types it again and does not see the first",
+          "Press Compare",
+          "Look at the paper for each difference and choose, or type it new",
+          "Save. Both typings stay in the history"
+        ],
+        "behaviour": [
+          "The second person is told that they work blind, and why",
+          "Spaces, capitals and a currency sign do not count as a difference",
+          "Nothing is chosen from the start. A first choice would be taken without a look",
+          "Saving with an open field goes to that field",
+          "\"Neither\" opens a field for a third reading",
+          "With no differences there is only the save button",
+          "For strict work a third person settles, and nobody who typed"
+        ],
+        "states": [
+          "Default: three fields differ",
+          "Typing: the blind second round",
+          "One settled: two to go",
+          "Neither: typed new from the paper",
+          "Still open: saving names what is missing",
+          "All agree: nothing to settle",
+          "Saved: values with where they came from"
+        ],
+        "keyboard": [
+          "Enter goes to the next field while typing, so the hands stay on the keys",
+          "Arrow keys move between first, second and neither",
+          "Tab goes to the next difference"
+        ],
+        "phone": "Each field shows its own strip of the paper above it, so nobody scrolls back and forth.",
+        "a11y": [
+          "Each difference is a named group of radio buttons",
+          "Letters that differ are bold and underlined, not only coloured",
+          "Progress is read out in one line"
+        ],
+        "copy": [
+          "\"3 of 8 fields differ\", not \"Reconciliation required\"",
+          "\"First typing, Malik Osei\": say who, without blame",
+          "\"Neither, I type it\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The strip of paper and its field, one below the other."
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Paper on the left, typing on the right."
+        }
+      ],
+      "alternatives": [
+        "duplicate-check",
+        "warn-but-allow",
+        "rules-between-fields"
+      ],
+      "states": [
+        "default",
+        "typing",
+        "one-settled",
+        "neither",
+        "still-open",
+        "all-agree",
+        "saved"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
         "any"
       ]
     }

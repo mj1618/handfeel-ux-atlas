@@ -3,7 +3,7 @@
 
 The headline says until when it is open today. Beside it: day, people, total, buy.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Zoos, castles, towers, museums and gardens with a day ticket

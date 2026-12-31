@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip pool split</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+[hidden] { display: none !important; }
+.wrap { max-width: var(--w, 1120px); margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; overflow-wrap: anywhere; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; } .stack > * { min-width: 0; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.end { margin: 0; padding: 0 var(--sp-4) var(--sp-8); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { --w: 1080px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-6) var(--sp-10); align-items: start; } .cols > * { min-width: 0; }
+.in { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-4) var(--sp-6); } .in .ui-field { width: 150px; } .pool { margin-left: auto; text-align: right; } .pool b { display: block; font-size: 32px; line-height: 38px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.t { width: 100%; border-collapse: collapse; } .t th { text-align: left; font-size: var(--fs-13); font-weight: var(--fw-regular); color: var(--text-muted); padding: 0 var(--sp-3) var(--sp-2) 0; border-bottom: 1px solid var(--line); } .t td { padding: 9px var(--sp-3) 9px 0; border-bottom: 1px solid var(--line); vertical-align: middle; line-height: 20px; } .t .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; } .t th:last-child, .t td:last-child { padding-right: 0; }
+.t tfoot td { font-weight: var(--fw-strong); border-bottom: 0; border-top: 1px solid var(--text); } .t .sum { font-weight: var(--fw-strong); } .t .ui-input { width: 76px; text-align: right; } .t small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .t .bar { display: block; height: 6px; border-radius: 3px; background: var(--primary); min-width: 0; } .t .barcell { width: 26%; }
+.off { color: var(--text-muted); }
+.pts { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-2); } .pts li { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); } .pts .ui-stepper { width: 132px; flex: none; }
+.cent { display: flex; gap: var(--sp-2); } .cent .ui-icon { flex: none; color: var(--text-muted); } .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .t .barcell, .t .w { display: none; } .t td, .t th { padding-right: var(--sp-2); } .in .ui-field { flex: 1 1 120px; width: auto; min-width: 0; } .pool { flex: 1 0 100%; margin: 0; text-align: left; } .foot .ui-btn { width: 100%; } #way { width: 100%; } #way button { flex: 1; padding-inline: 6px; } .t .ui-input { width: 64px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head"><div><div class="row"><h1 class="h1" id="h" tabindex="-1">Tips, Saturday 26 December</h1><span class="ui-badge" id="badge"></span></div><p class="quiet">Evening shift, 4 pm to midnight. Hours come from the clock.</p></div>
+    <span class="ui-segment" role="group" aria-label="Split by" id="way"><button type="button" data-value="points" aria-pressed="true">Hours and role</button><button type="button" data-value="hours" aria-pressed="false">Hours only</button><button type="button" data-value="equal" aria-pressed="false">Equal</button></span></header>
+  <div class="in"><div class="ui-field"><label class="ui-label" for="card">Tips by card</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="card" inputmode="decimal" value="412.60"></div></div>
+    <div class="ui-field"><label class="ui-label" for="cash">Tips in cash</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="cash" inputmode="decimal" value="96.00"></div></div>
+    <p class="p pool"><span class="quiet">To share</span><b id="pool" aria-live="polite"></b></p></div>
+  <div class="cols"><section class="stack"><table class="t"><thead><tr><th scope="col">Person</th><th scope="col" class="n">Hours</th><th scope="col" class="n w" id="wh">Points</th><th scope="col" class="barcell"><span class="ui-sr">Part of the pool</span></th><th scope="col" class="n">Share</th></tr></thead><tbody id="rows"></tbody><tfoot id="sum"></tfoot></table>
+      <p class="p cent" id="cent"></p><div class="foot" id="foot"></div></section>
+    <aside id="side"><h2 class="h2">Points for an hour</h2><p class="quiet">The same for every shift. A change counts from this one on.</p><ul class="pts" id="pts"></ul></aside></div>
+</main>
+<p class="end">Example rules, not legal advice. Who may share tips depends on the country.</p>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon, D = ui.date, S = ui.state;
+let P = [['Imogen Kessler', 'Server', 8], ['Luca Ferrante', 'Server', 7.5], ['Aisha Bello', 'Server', 5], ['Jordan Ellery', 'Bar', 8], ['Mei-Lin Hartono', 'Kitchen', 8], ['Tomasz Wieczorek', 'Kitchen', 6.5], ['Hana Suzuki', 'Runner', 4], ['Rosa Delgado', 'Manager', 8]].map(([n, r, h], id) => ({ id, n, r, h }));
+const PT = { Server: 10, Bar: 8, Kitchen: 6, Runner: 5 }; let way = S === 'hours-only' ? 'hours' : 'points', done = S === 'in-the-pay-run';
+if (S === 'hours-missing') P[4].h = null; if (S === 'no-tips-yet') { $('card').value = ''; $('cash').value = ''; }
+const num = (v) => { const n = Number(String(v).replace(/[$,\s]/g, '')); return Number.isFinite(n) && n >= 0 ? n : NaN; }, pool = () => Math.round((num($('card').value || 0) + num($('cash').value || 0)) * 100);
+const cash = (c) => ui.money(c / 100), weight = (p) => p.r === 'Manager' || !p.h ? 0 : way === 'equal' ? 1 : way === 'hours' ? p.h : Math.round(p.h * PT[p.r] * 100) / 100;
+/* whole cents down for everybody, then one cent each to those who lost the largest part of a cent */
+function split() { const c = pool(), w = P.map(weight), t = w.reduce((a, b) => a + b, 0); if (!c || !t) return { c: c || 0, w, t, s: P.map(() => 0), extra: [] }; const raw = w.map((x) => c * x / t), s = raw.map((r) => Math.floor(r + 1e-9)), left = c - s.reduce((a, b) => a + b, 0); const extra = raw.map((r, i) => [r - s[i], i]).filter(([, i]) => w[i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, left).map(([, i]) => i); extra.forEach((i) => s[i]++); return { c, w, t, s, extra }; }
+const first = () => { $('rows').innerHTML = P.map((p) => `<tr data-id="${p.id}" class="${p.r === 'Manager' ? 'off' : ''}"><td>${esc(p.n)}<small>${p.r}</small></td><td class="n">${p.r === 'Manager' ? p.h : `<input class="ui-input ui-input--sm ui-input--num" inputmode="decimal" aria-label="Hours of ${esc(p.n)}" value="${p.h ?? ''}"${done ? ' readonly' : ''}>`}</td><td class="n w"></td><td class="barcell"><span class="bar"></span></td><td class="n sum"></td></tr>`).join('');
+  $('pts').innerHTML = Object.entries(PT).map(([r, v]) => `<li><label for="p-${r}">${r}</label><div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One point fewer, ${r}">${icon('minus', 'sm')}</button><input class="ui-input" id="p-${r}" type="number" min="0" max="20" value="${v}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One point more, ${r}">${icon('plus', 'sm')}</button></div></li>`).join(''); };
+function draw() {
+  const r = split(), max = Math.max(...r.s, 1), gap = P.filter((p) => p.r !== 'Manager' && p.h === null), wrong = Number.isNaN(pool());
+  $('pool').textContent = wrong ? 'Not a number' : cash(r.c); $('badge').textContent = done ? 'In the pay run' : 'Not shared yet'; $('badge').className = `ui-badge${done ? ' ui-badge--good' : ''}`; $('side').hidden = way !== 'points'; $('wh').textContent = way === 'points' ? 'Hours × points' : way === 'hours' ? 'Part' : '';
+  P.forEach((p, i) => { const tr = $('rows').children[i], c = tr.children, m = p.r === 'Manager'; c[2].textContent = m ? '' : way === 'points' ? (p.h ? `${p.h} × ${PT[p.r]} = ${r.w[i]}` : '') : way === 'hours' && r.t ? `${Math.round(r.w[i] / r.t * 100)}%` : ''; c[3].firstChild.style.width = `${r.s[i] / max * 100}%`; c[4].innerHTML = m ? '<span style="font-weight:400">Does not share</span>' : p.h === null ? '<span class="bad">No hours</span>' : cash(r.s[i]); const f = c[1].querySelector('input'); if (f) p.h === null ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid'); });
+  $('sum').innerHTML = `<tr><td>${P.filter((p, i) => r.w[i]).length} people</td><td class="n">${P.reduce((a, p, i) => a + (r.w[i] ? p.h : 0), 0)}</td><td class="n w">${way === 'points' ? Math.round(r.t * 100) / 100 : ''}</td><td class="barcell"></td><td class="n">${cash(r.s.reduce((a, b) => a + b, 0))}</td></tr>`;
+  const who = r.extra.map((i) => P[i].n.split(' ')[0]); $('cent').hidden = !r.c; $('cent').innerHTML = `${icon('check-circle')}<span>${who.length ? `${who.length === 1 ? '1 cent was' : `${who.length} cents were`} left over after rounding down. ${who.length === 1 ? 'It went' : 'One each went'} to ${who.join(', ').replace(/, ([^,]*)$/, ' and $1')}, who lost most by it.` : 'It comes out even, no cent is left.'}</span>`;
+  $('foot').innerHTML = done ? `<p class="p">Everybody sees their share on the payslip of Thursday 31 December.</p><button type="button" class="ui-btn" id="undo">Take it out again</button>` : `<button type="button" class="ui-btn ui-btn--primary" id="ok"${!r.c || gap.length || wrong ? ' aria-disabled="true"' : ''}>Add ${r.c ? cash(r.c) : 'tips'} to the pay run</button><span class="quiet">${wrong ? 'Write the tips as a number, such as 96.00' : !r.c ? 'Type what came in by card and in cash' : gap.length ? `${gap[0].n} has no hours. Type them, or 0 if they did not work` : ''}</span>`;
+  ['card', 'cash'].forEach((k) => { $(k).readOnly = done; }); document.querySelectorAll('#way button, #pts button').forEach((b) => { b.disabled = done; }); document.querySelectorAll('#rows input, #pts input').forEach((b) => { b.readOnly = done; });
+}
+document.addEventListener('input', (e) => { const t = e.target, tr = t.closest('[data-id]'); if (tr) { const v = num(t.value); P[+tr.dataset.id].h = t.value.trim() === '' || Number.isNaN(v) || v > 24 ? null : v; } if (t.id.startsWith('p-')) PT[t.id.slice(2)] = Math.max(0, Math.min(20, +t.value || 0)); draw(); });
+document.addEventListener('change', (e) => { if (e.target.id === 'card' || e.target.id === 'cash') { const n = num(e.target.value); if (e.target.value && !Number.isNaN(n)) ui.write(e.target, n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')); draw(); } });
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#way')) { way = e.detail.value; draw(); } });
+document.addEventListener('keydown', (e) => { const i = e.target.closest?.('#rows input'); if (!i || !['Enter', 'ArrowDown', 'ArrowUp'].includes(e.key)) return; e.preventDefault(); const l = [...document.querySelectorAll('#rows input')], n = l[l.indexOf(i) + (e.key === 'ArrowUp' ? -1 : 1)]; if (n) { n.focus(); n.select(); } });
+document.addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'ok') { if (e.target.closest('button').getAttribute('aria-disabled')) { const f = document.querySelector('#rows [aria-invalid]') || $('card'); return f.focus(); } done = true; draw(); $('h').focus(); ui.toast(`${cash(pool())} added to the pay run`, { kind: 'good', action: 'Undo', onAction() { done = false; draw(); } }); } if (id === 'undo') { done = false; draw(); $('ok').focus(); } });
+first(); if (way !== 'points') document.querySelectorAll('#way button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === way)); draw();
+</script>
+</body>
+</html>

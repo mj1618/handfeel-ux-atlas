@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure your face with a card in the photo</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* ---- the same in every option of this type ---- */
+body { background: var(--surface); overflow-wrap: break-word; } h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+h1 { font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); text-wrap: balance; } h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } h1:focus, h2:focus { outline: 0; }
+.fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-wrap: pretty; } .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px 32px 36px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 40px; align-items: start; } .wrap > * { min-width: 0; } .side { display: grid; gap: 20px; } .side > * { min-width: 0; } .full { grid-column: 1 / -1; }
+.checks { display: grid; gap: 10px; } .checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; line-height: 20px; } .checks .ui-icon { color: var(--text-muted); } .checks .ok .ui-icon { color: var(--good); } .checks .no { font-weight: var(--fw-medium); } .checks .no .ui-icon { color: var(--bad); } .checks small { display: block; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); }
+.cam { position: relative; overflow: hidden; border-radius: var(--r-lg); background: oklch(.25 .01 240); touch-action: none; } .cam > svg { display: block; width: 100%; height: 100%; }
+.cam > svg.see { overflow: visible; } .cam svg { text-rendering: geometricPrecision; }
+.tell { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 28px); padding: 8px 16px; border-radius: 20px; background: oklch(.18 0 0 / .92); color: oklch(1 0 0); font-size: var(--fs-16); font-weight: var(--fw-medium); line-height: 22px; text-align: center; }
+.shut { width: 64px; height: 64px; padding: 0; border: 4px solid var(--surface); border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 2px var(--primary); cursor: pointer; } .shut:hover { background: color-mix(in oklab, var(--primary) 85%, var(--surface)); } .shut:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 28px; gap: 16px; } }
+@media (max-width: 640px) { h1 { font-size: 22px; line-height: 28px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---- this option ---- */
+.cam { height: min(600px, 78vh); min-height: 430px; } .cam > svg { touch-action: none; user-select: none; -webkit-user-select: none; } .step { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .head { display: grid; gap: 2px; }
+.mark { cursor: grab; } .mark:active { cursor: grabbing; } .mark:focus { outline: 0; } .mark .hit { fill: transparent; } .mark .a { fill: none; stroke: oklch(.12 0 0 / .75); stroke-width: 1.500; } .mark .b { fill: none; stroke: oklch(.88 .19 100); stroke-width: .7; } .mark .grip { fill: oklch(.88 .19 100); stroke: oklch(.12 0 0); stroke-width: .5; } .mark:focus-visible .ringf, .mark.is-on .ringf { stroke: oklch(1 0 0); stroke-width: .8; } .ringf { fill: none; stroke: none; }
+.loupe { position: absolute; top: 14px; width: 132px; height: 132px; border: 3px solid oklch(1 0 0); border-radius: 50%; overflow: hidden; background: oklch(.2 0 0); box-shadow: var(--shadow); pointer-events: none; } .loupe svg { width: 100%; height: 100%; display: block; }
+.fig { font-size: var(--fs-32); line-height: 40px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .fig small { font-size: var(--fs-16); font-weight: var(--fw-regular); color: var(--text-muted); } .tries { display: grid; gap: 0; border-top: 1px solid var(--line); } .tries li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; } .word { display: flex; gap: 8px; line-height: 20px; } .word .ui-icon { flex: none; } .word.ok .ui-icon { color: var(--good); } .word.no .ui-icon { color: var(--warn); } .place { display: grid; gap: 8px; justify-items: start; } .place > span { font-weight: var(--fw-medium); }
+@media (max-width: 860px) { .cam { height: 54vh; min-height: 340px; margin: 0 -16px; border-radius: 0; } .loupe { width: 108px; height: 108px; } .acts .ui-btn--lg { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="wrap"><div class="head full"><p class="step" id="step"></p><h1 id="h" tabindex="-1"></h1></div>
+  <div class="cam" id="cam"><svg id="pic" viewBox="-66 -26 132 150" aria-label="Your photo with marks" role="group"><g id="face"></g><g id="marks"></g></svg><div class="loupe" id="loupe" aria-hidden="true"><svg id="lens"></svg></div><p class="tell" id="tell" hidden></p></div>
+  <div class="side" id="side"></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], icon = ui.icon, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+/* ---- this option ---- */
+/* a drawn portrait: the top of the head is at 0, the chin at 100, the middle of the face at x = 0 */
+const portrait = ({ glasses, shade, shirt = 'oklch(.42 .06 250)' } = {}) => `<rect x="-400" y="-300" width="800" height="1000" fill="oklch(.92 .004 240)"/><path d="M-120 262C-120 178-84 156-30 140H30C84 156 120 178 120 262V700H-120Z" fill="${shirt}"/><path d="M-30 140Q0 176 30 140L22 133H-22Z" fill="oklch(.36 .055 250)"/><path d="M-20 84V138Q0 160 20 138V84Z" fill="oklch(.66 .075 55)"/><path d="M-20 98Q2 124 20 96V112Q0 130-20 112Z" fill="oklch(.58 .075 50)"/>
+<ellipse cx="-35" cy="55" rx="6" ry="11" fill="oklch(.7 .08 55)"/><ellipse cx="35" cy="55" rx="6" ry="11" fill="oklch(.66 .08 52)"/><path d="M-35 44C-36 18-20 8 0 8S36 18 35 44C35 68 28 84 15 95 6 102-6 102-15 95-28 84-35 68-35 44Z" fill="oklch(.76 .075 60)"/><path d="M35 44C35 68 28 84 15 95 9 100 4 100 0 100 16 88 24 66 22 30L30 26Q35 34 35 44Z" fill="oklch(.68 .078 55 / .55)"/>
+<path d="M-38 54C-46 14-26 0 0 0S46 14 38 54C37 42 34 33 28 27 10 33-14 31-25 23-33 32-36 42-38 54Z" fill="oklch(.27 .03 50)"/><path d="M-24 14C-12 5 8 4 20 10 6 10-10 12-24 14Z" fill="oklch(.36 .035 50)"/>
+<g fill="none" stroke="oklch(.3 .03 50)" stroke-linecap="round"><path d="M-25 43Q-17 38-9 42M9 42Q17 38 25 43" stroke-width="2.8"/><path d="M-24 52Q-16 46.500-8.500 52M8.500 52Q16 46.500 24 52" stroke-width="1.600"/></g><path d="M-24 52Q-16 47-8.500 52-16 56.500-24 52ZM8.500 52Q16 47 24 52 16 56.500 8.500 52Z" fill="oklch(.97 .005 80)"/><g fill="oklch(.34 .05 60)"><circle cx="-16.200" cy="51.600" r="3.300"/><circle cx="16.200" cy="51.600" r="3.300"/></g><g fill="oklch(1 0 0)"><circle cx="-15.200" cy="50.600" r=".9"/><circle cx="17.200" cy="50.600" r=".9"/></g>
+<path d="M-2 54Q-4 64-6 68-3 71 0 71T6 68" fill="none" stroke="oklch(.58 .08 48)" stroke-width="1.700" stroke-linecap="round"/><path d="M-12 82Q-5 79 0 80.500 5 79 12 82 0 88-12 82Z" fill="oklch(.58 .1 28)"/><path d="M-12.500 82Q0 83.500 12.500 82" fill="none" stroke="oklch(.42 .08 28)" stroke-width="1"/>
+${glasses ? '<g fill="oklch(.95 .02 230 / .45)" stroke="oklch(.22 .01 250)" stroke-width="2.400"><rect x="-28" y="43" width="23" height="18" rx="7"/><rect x="5" y="43" width="23" height="18" rx="7"/><path d="M-5 50Q0 47 5 50M-28 49-37 47M28 49 37 47" fill="none"/></g><path d="M-24 58-14 45M9 58 19 45" stroke="oklch(1 0 0 / .9)" stroke-width="3"/>' : ''}${shade ? '<path d="M0-60H400V400H0Q10 140 2 60Z" fill="oklch(.2 .02 260 / .42)"/>' : ''}`;
+/* Every bank card is 85.6 mm wide. In the drawing that is 44 units, so the eyes stand 63 mm apart */
+const CARD = 85.6, W = 44, H = 27.7, hold = { nose: 73, brow: -1 };
+const fingers = (y) => [-1, 1].map((s) => `<g transform="scale(${s} 1)">${[0, 1].map((i) => `<rect x="${9 + i * 7}" y="${y + H - 6}" width="6.400" height="34" rx="3.200" fill="oklch(.74 .075 58)" stroke="oklch(.6 .08 50)" stroke-width=".6"/>`).join('')}</g>`).join('');
+const cardOf = (where) => { const y = hold[where]; return `<g><rect x="${-W / 2}" y="${y}" width="${W}" height="${H}" rx="1.600" fill="oklch(.5 .11 255)"/><rect x="${-W / 2}" y="${y + 3.200}" width="${W}" height="5.600" fill="oklch(.2 .01 250)"/><rect x="${-W / 2 + 3}" y="${y + 12}" width="26" height="4.200" fill="oklch(.95 .01 90)"/></g>${where === 'nose' ? fingers(y) : `<g transform="translate(0 ${2 * y + H}) scale(1 -1)">${fingers(y)}</g>`}`; };
+const SHOTS = [{ x: 0, y: 0, s: 1, r: 0 }, { x: 3, y: 2, s: 1.100, r: -3 }, { x: -3, y: 1, s: .96, r: 2 }], at = (p, t) => { const a = t.r * Math.PI / 180, x = p[0] * t.s, y = p[1] * t.s; return [x * Math.cos(a) - y * Math.sin(a) + t.x, x * Math.sin(a) + y * Math.cos(a) + t.y]; };
+let step = 'photo', where = 'nose', tries = [], M = {}, on = 'pl', shot = 0;
+const EYE = 16.200, truth = () => { const t = SHOTS[shot % 3], y = hold[where] + H / 2; return { cl: at([-W / 2, y], t), cr: at([W / 2, y], t), pl: at([-EYE, 51.600], t), pr: at([EYE, 51.600], t) }; };
+const NAMES = { cl: 'Left edge of the card', cr: 'Right edge of the card', pl: 'Pupil on the left', pr: 'Pupil on the right' };
+/* The marks are set near the right places. The person puts them exactly there. */
+const guess = () => { const t = truth(), k = shot % 2 ? -1 : 1, o = { cl: [-1.800 * k, 1], cr: [1.500 * k, -1], pl: [-1.700, 1.600], pr: [1.800, -1.500] }; for (const m in t) M[m] = [t[m][0] + o[m][0], t[m][1] + o[m][1]]; };
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), mm = (m = M) => dist(m.pl, m.pr) / dist(m.cl, m.cr) * CARD, half = (v) => Math.round(v * 2) / 2, txt = (v) => half(v).toFixed(1);
+const scene = () => { const t = SHOTS[shot % 3]; return `<g transform="translate(${t.x} ${t.y}) rotate(${t.r}) scale(${t.s})">${portrait({ shirt: 'oklch(.42 .06 250)' })}${cardOf(where)}</g>`; };
+const active = () => (step === 'card' ? ['cl', 'cr'] : step === 'eyes' ? ['pl', 'pr'] : []);
+function markup(m, live) { const [x, y] = M[m], card = m[0] === 'c', a = Math.atan2(M.cr[1] - M.cl[1], M.cr[0] - M.cl[0]) * 180 / Math.PI, d = card ? 'M0-19V19' : 'M-6 0H-1.500M1.500 0H6M0-6V-1.500M0 1.500V6', shape = `<path class="a" d="${d}"/><path class="b" d="${d}"/>${card ? '<circle class="grip" cy="21.500" r="3"/><circle class="ringf" cy="21.500" r="4.600"/>' : '<circle class="b" r="3.400"/><circle class="ringf" r="7.500"/>'}`; return `<g class="mark ${live && m === on ? 'is-on' : ''}" ${live ? `role="slider" tabindex="0" data-m="${m}" aria-label="${NAMES[m]}. Arrow keys move it" aria-valuemin="-66" aria-valuemax="66" aria-valuenow="${x.toFixed(1)}" aria-valuetext="${words(m)}"` : ''} transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${card ? a.toFixed(2) : 0})">${live ? (card ? '<rect class="hit" x="-7" y="-20" width="14" height="49"/>' : '<circle class="hit" r="11"/>') : ''}${shape}</g>`; }
+const words = (m) => `${(M[m][0]).toFixed(1)} across, ${(M[m][1]).toFixed(1)} down`;
+function marks() { const live = active(); if (!$$('.mark[data-m]').length || $$('.mark[data-m]').map((e) => e.dataset.m).join() !== live.join()) $('#marks').innerHTML = live.map((m) => markup(m, true)).join(''); else live.forEach((m) => { const e = $(`[data-m="${m}"]`), n = document.createElementNS('http://www.w3.org/2000/svg', 'g'); n.innerHTML = markup(m, true); const c = n.firstElementChild; for (const k of ['transform', 'class', 'aria-valuenow', 'aria-valuetext']) e.setAttribute(k, c.getAttribute(k)); });
+  const show = live.length > 0; $('#loupe').hidden = !show; if (show) { const [x, y] = M[on]; $('#lens').setAttribute('viewBox', `${x - 9} ${y - 9} 18 18`); $('#lens .mk').innerHTML = markup(on, false); const left = x > 0; $('#loupe').style.left = left ? '14px' : ''; $('#loupe').style.right = left ? '' : '14px'; } }
+const TIP = '<p class="fine">Drag a mark, or press Tab and use the arrow keys. The round window shows it larger.</p>', DEMO = '<p class="fine">This demo shows a drawn face, not your camera.</p>';
+function draw(focus) {
+  $('#face').innerHTML = scene(); $('#lens').innerHTML = `<g>${scene()}</g><g class="mk"></g>`; $('#marks').innerHTML = ''; const n = tries.length + 1;
+  $('#step').textContent = step === 'result' ? 'Distance between your pupils' : `Try ${n}, step ${{ photo: 1, card: 2, eyes: 3 }[step]} of 3`; $('#tell').hidden = step !== 'photo'; $('#tell').textContent = where === 'nose' ? 'Hold the card flat under your nose' : 'Hold the card flat on your forehead';
+  $('#h').textContent = { photo: 'Hold a bank card to your face', card: 'Put the lines on the edges of the card', eyes: 'Put the crosses on your pupils' }[step] || '';
+  $('.cam').hidden = false; let s = '';
+  if (step === 'photo') s = `<div class="acts"><button class="shut" id="shut" type="button" aria-label="Take the photo"></button></div><ul class="checks"><li>${icon('check')}<span>The black strip faces the camera, no numbers in the photo</span></li><li>${icon('check')}<span>Glasses off, look straight into the camera</span></li><li>${icon('check')}<span>An arm’s length away</span></li></ul><div class="place"><span id="pw">Where the card is</span><span class="ui-segment" role="group" aria-labelledby="pw" id="where"><button type="button" aria-pressed="${where === 'nose'}" data-value="nose">Under the nose</button><button type="button" aria-pressed="${where === 'brow'}" data-value="brow">Forehead</button></span></div>${DEMO}`;
+  if (step === 'card') s = `<p>A bank card is always 85.6 mm wide. That tells us how large everything else is.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-go="eyes">Next</button><button class="ui-btn ui-btn--lg" type="button" data-go="photo">New photo</button></div>${TIP}`;
+  if (step === 'eyes') s = `<p class="fig" id="now"></p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-go="result">Done</button><button class="ui-btn ui-btn--lg" type="button" data-go="card">Back</button></div>${TIP}`;
+  if (step === 'result') s = result();
+  $('#side').innerHTML = s; marks(); live(); if (focus) { ui.settle($('#side')); $('#h').focus({ preventScroll: true }); }
+}
+const live = () => { const n = $('#now'); if (n) n.innerHTML = `${txt(mm())} <small>mm apart</small>`; };
+/* Two tries must agree within 1 mm. If not, a third decides: the two that are closest count */
+const pair = () => { let best = null; tries.forEach((a, i) => tries.forEach((b, j) => { if (j > i && (!best || Math.abs(a - b) < best.d)) best = { d: Math.abs(half(a) - half(b)), v: (a + b) / 2 }; })); return best; };
+function result() {
+  const p = pair(), v = p ? p.v : tries[0], ok = p && p.d <= 1, odd = v < 50 || v > 70; $('#h').textContent = !p ? `${txt(v)} mm. Measure once more to be sure` : ok ? `${txt(v)} mm` : 'The tries do not agree';
+  const w = odd ? ['no', 'alert', 'Most adults have between 50 and 70 mm. Check that the marks were on the pupils and on the card.'] : !p ? ['', 'info', 'One slip of a mark changes the figure. A second photo shows if it is right.'] : ok ? ['ok', 'check-circle', `The two closest tries are ${p.d.toFixed(1)} mm apart. That is close enough.`] : ['no', 'alert', `They are ${p.d.toFixed(1)} mm apart. Take one more photo with the card flat on your face.`];
+  return `<ul class="tries">${tries.map((t, i) => `<li><span>Try ${i + 1}</span><b>${txt(t)} mm</b></li>`).join('')}</ul><p class="word ${w[0]}">${icon(w[1])}<span>${w[2]}</span></p><div class="acts">${ok && !odd ? `<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="use">Use ${txt(v)} mm</button><button class="ui-btn ui-btn--lg" type="button" id="more">Measure again</button>` : `<button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="more">${tries.length === 1 ? 'Second try' : 'One more try'}</button>${!p ? `<button class="ui-btn ui-btn--lg" type="button" id="use">Use ${txt(v)} mm</button>` : ''}`}</div><p class="fine">An optician measures more exactly. Ask one if you need glasses for near and far, or if your eyes do not look the same way.</p>`;
+}
+const go = (s, quiet) => { if (s === 'result') tries.push(mm()); if (s === 'photo' && step !== 'photo') shot = tries.length; if (s === 'card' && step === 'photo') guess(); step = s; on = s === 'card' ? 'cl' : 'pl'; draw(!quiet); };
+$('#side').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'shut') go('card'); else if (b.dataset.go) go(b.dataset.go); else if (b.id === 'more') { if (tries.length > 2) tries.shift(); shot++; step = 'result'; const n = shot; go('photo'); shot = n; draw(); } else if (b.id === 'use') { const v = b.textContent.match(/[\d.]+/)[0]; ui.toast(`${v} mm added to your order`, { action: 'Undo', onAction() {} }); } });
+$('#side').addEventListener('ui:change', (e) => { where = e.detail.value; $('#face').innerHTML = scene(); $('#tell').textContent = where === 'nose' ? 'Hold the card flat under your nose' : 'Hold the card flat on your forehead'; });
+const pic = $('#pic'), pt = (e) => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(pic.getScreenCTM().inverse()); return [p.x, p.y]; }; let g = null;
+pic.addEventListener('pointerdown', (e) => { const k = e.target.closest('[data-m]'); if (!k || e.button) return; e.preventDefault(); on = k.dataset.m; const p = pt(e); g = [M[on][0] - p[0], M[on][1] - p[1]]; pic.setPointerCapture(e.pointerId); k.focus({ focusVisible: false, preventScroll: true }); marks(); });
+pic.addEventListener('pointermove', (e) => { if (!g) return; const p = pt(e); move(p[0] + g[0], p[1] + g[1]); }); for (const t of ['pointerup', 'pointercancel']) pic.addEventListener(t, () => { g = null; });
+const move = (x, y) => { M[on] = [clamp(x, -62, 62), clamp(y, -20, 118)]; marks(); live(); };
+$('#cam').addEventListener('keydown', (e) => { const k = e.target.closest('[data-m]'), d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!k || !d) return; e.preventDefault(); on = k.dataset.m; const f = e.shiftKey ? 2 : .2; move(M[on][0] + d[0] * f, M[on][1] + d[1] * f); }); $('#cam').addEventListener('focusin', (e) => { const k = e.target.closest('[data-m]'); if (k && k.dataset.m !== on) { on = k.dataset.m; marks(); } });
+const st = ui.state; guess(); if (st === 'photo') draw(); else if (st === 'card-edges') { step = 'card'; on = 'cl'; draw(); } else if (['one-try', 'tries-agree', 'tries-differ'].includes(st)) { tries = { 'one-try': [63], 'tries-agree': [63, 62.5], 'tries-differ': [63, 58.5] }[st]; shot = tries.length - 1; step = 'result'; M = truth(); draw(); } else { step = 'eyes'; const t = truth(); M = { ...t, pr: M.pr, pl: t.pl }; on = 'pr'; draw(); }
+</script>
+</body>
+</html>

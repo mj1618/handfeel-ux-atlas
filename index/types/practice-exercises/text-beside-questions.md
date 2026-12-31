@@ -3,7 +3,7 @@
 
 A long text stays on one side while its questions change on the other.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Reading tasks, case studies, contracts, instructions, data tables: several questions about one source.
@@ -77,3 +77,4 @@ Text above, question below, with the divider between them as a bar to pull up or
 - [Split-screen lesson with exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/split-screen-lesson-with-exercise.md) in Lesson pages: Explanation and task on the left, the place to do it on the right, answers at once.
 - [Full test with question navigator](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/test-with-question-navigator.md) in Quizzes and tests: One question, beside it a numbered map of all: answered, open, marked. Hand in once.
 - [List with detail and split views](https://mj1618.github.io/handfeel-ux-atlas/index/types/list-and-detail.md): Go through many items and look closely at one, without going back and forth.
+- Alternative to [Branching scenario: choose what to say](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises/choose-what-to-say.md): Someone speaks to you. Each reply leads to another scene; the end shows what your choices did.

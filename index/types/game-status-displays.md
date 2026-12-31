@@ -4,7 +4,7 @@
 See in the middle of a game what you have, what acts on you and what to do next, without looking away.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: HUD elements, heads-up display parts, hotbar, quickbar, action bar, ability bar, weapon bar, weapon switch strip, hotbar and cooldowns, quick slots, quest tracker, objective tracker, current mission, buff and debuff icons, status effect icons, overhead health bar, nameplate, enemy health bar, ammo counter, magazine display, ammo and resource counter, crosshair, reticle, aiming mark, lock-on indicator, target frame, trajectory preview, aim line.
+9 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: HUD elements, heads-up display parts, hotbar, quickbar, action bar, ability bar, weapon bar, weapon switch strip, hotbar and cooldowns, quick slots, quest tracker, objective tracker, current mission, buff and debuff icons, status effect icons, overhead health bar, nameplate, enemy health bar, ammo counter, magazine display, ammo and resource counter, crosshair, reticle, aiming mark, lock-on indicator, target frame, trajectory preview, aim line, resource bar, currency header, currency bar, stock and income, resource counter, top bar of a strategy game.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,11 +17,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the player has to hit a point by aiming: **Crosshair** (`crosshair`). A mark in the middle shows the exact point, and a line shows a throw before it is made.
 - If opponents move fast and aiming by hand is not the fun of the game: **Lock-on and target frame** (`lock-on-target`). The game holds the target, and the player is free to move and hit.
 - If the game is played with a controller and has a few things of four kinds: **Cross hotbar for a controller** (`cross-hotbar`). Four directions are found without looking. Nine slots are not.
+- If players collect goods and spend them on building: **Resource bar with stock and growth** (`resource-bar`). Stock, growth and room in the store stand on top, and the good that runs out turns red in time.
 
 ## Compare
 
 | Option | Answers | Where the eye goes | Read by | Covers the game | Input it suits | Work to build |
 |---|---|---|---|---|---|---|
+| Resource bar with stock and growth | What do I own, what grows? | Top edge | Number, then rate | One strip, always | Mouse, touch | Medium: rates, reasons |
 | Hotbar | What can I use? | Bottom edge | Icon, then count | One strip, always | Keys, mouse, touch | Medium: moving, counts |
 | Quest tracker | What do I do now? | Top right corner | One line of text | A corner, or nothing | Any | Low |
 | Buff and debuff icons | What acts on me? | Top left corner | Shape, then time | Grows with each effect | Any | Medium: many timers |
@@ -33,42 +35,47 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Hotbar (`hotbar`)
+### 1. Resource bar with stock and growth (`resource-bar`)
+
+Each good on top with what you own, what comes in a minute and how full the store is. Best for: Building, farming, strategy and idle games with three to seven goods. Avoid when: One kind of coin only. A single number in the corner does that.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/resource-bar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/resource-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/resource-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/resource-bar.html)
+
+### 2. Hotbar (`hotbar`)
 
 A row of slots at the bottom. Press its number to take a thing, press again to use it. Best for: Building, survival and role-playing games in which people carry 5 to 20 things and choose the order themselves. Avoid when: A controller is the usual input, or people carry four things or fewer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/hotbar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/hotbar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/hotbar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/hotbar.html)
 
-### 2. Quest tracker (`quest-tracker`)
+### 3. Quest tracker (`quest-tracker`)
 
 The next thing to do stands in a corner, with how far you are and how far away it is. Best for: Games with goals that take longer than a minute, and players who come back after days. Avoid when: There is only one obvious goal, such as reaching the end of the level.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/quest-tracker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/quest-tracker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/quest-tracker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/quest-tracker.html)
 
-### 3. Buff and debuff icons (`buff-and-debuff-icons`)
+### 4. Buff and debuff icons (`buff-and-debuff-icons`)
 
 An icon for every effect on you, with the time left: round ones help, square ones harm. Best for: Role-playing and team games with effects that last between a few seconds and some minutes. Avoid when: There are one or two effects. Show them on the figure itself.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/buff-and-debuff-icons.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/buff-and-debuff-icons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/buff-and-debuff-icons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/buff-and-debuff-icons.html)
 
-### 4. Overhead health bar (`overhead-health-bar`)
+### 5. Overhead health bar (`overhead-health-bar`)
 
 Name, level and life float over each figure: always, when hurt, or when you aim at it. Best for: Games with several opponents or team mates in view, seen from outside or in first person. Avoid when: One opponent at a time. A large bar at the edge is calmer.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/overhead-health-bar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/overhead-health-bar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/overhead-health-bar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/overhead-health-bar.html)
 
-### 5. Ammo counter (`ammo-counter`)
+### 6. Ammo counter (`ammo-counter`)
 
 Shots loaded in large figures, spare ones small beside them, and a word when to reload. Best for: Anything that runs out while it is used: shots, arrows, paint, water, energy. Avoid when: Nothing ever runs out. Then a counter is only noise.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/ammo-counter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/ammo-counter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/ammo-counter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/ammo-counter.html)
 
-### 6. Crosshair (`crosshair`)
+### 7. Crosshair (`crosshair`)
 
 A mark in the middle shows where the shot goes: dot, cross, opening cross or throwing line. Best for: First-person and over-the-shoulder games in which people aim by hand. Avoid when: Aiming is not what the game is about, or most people play with thumbs. Lock on instead.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/crosshair.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/crosshair.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/crosshair-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/crosshair.html)
 
-### 7. Lock-on and target frame (`lock-on-target`)
+### 8. Lock-on and target frame (`lock-on-target`)
 
 One press holds a target: brackets around it, its name and life on top, and every hit goes there. Best for: Fights with moving opponents on a controller or a phone, and players who cannot aim finely. Avoid when: Aiming well is the skill people come for.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/lock-on-target.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/lock-on-target.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/lock-on-target-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/lock-on-target.html)
 
-### 8. Cross hotbar for a controller (`cross-hotbar`)
+### 9. Cross hotbar for a controller (`cross-hotbar`)
 
 Four slots like the direction buttons. Press a side to go to the next thing of that kind. Best for: Controller games with a few things of four kinds, such as spell, shield, weapon and item. Avoid when: People carry more than about five things on one side.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/cross-hotbar.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/cross-hotbar.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/previews/cross-hotbar-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/game-status-displays/cross-hotbar.html)
@@ -85,6 +92,7 @@ Four slots like the direction buttons. Press a side to go to the next thing of t
 - Icons change their order while a time runs, and the hand presses the wrong one.
 - Lock-on jumps to somebody behind a wall or outside the picture.
 - Something fades away and nobody says how to bring it back.
+- A stock without its direction. 320 wood is good or bad only with “+19 a minute” beside it.
 
 ## Often used with it
 

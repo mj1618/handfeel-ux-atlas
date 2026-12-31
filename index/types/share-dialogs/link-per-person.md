@@ -3,7 +3,7 @@
 
 Everybody gets their own link. See whose was opened and switch off just one.
 
-One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 22 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Quotes, proposals, reports and applications that go to several people without an account.

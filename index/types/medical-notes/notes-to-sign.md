@@ -3,7 +3,7 @@
 
 A list of unsigned notes, oldest first. Read one, sign, and the next one opens.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Senior doctors who sign for a team, or anybody with a pile at the end of the day
@@ -76,3 +76,5 @@ First the list, then one note with both buttons at the bottom. After signing the
 
 - [Sign and lock note, with addendum](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/sign-and-lock-note.md): Sign, and nobody can change the note any more. Corrections go below it, signed again.
 - [Test results inbox](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/test-results-inbox.md) in Health app screens: Results sorted by how unusual they are; none can be signed without saying what happens next.
+- Alternative to [Mark a note as entered in error](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/entered-in-error.md): A wrong note is struck out with name and reason, stays readable, or moves to the right patient.
+- Alternative to [Dictation typed by someone else](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/typed-by-someone-else.md): The sound goes to a typist, who marks unclear words. The doctor checks only those and signs.

@@ -3,7 +3,7 @@
 
 Start from one record and tick which of its facts make the rule.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
 Rebuild it with the product's own components. 
 
 - Best for: Bank rules, mail filters, ticket routing and order checks: whenever one case shows what is wanted.

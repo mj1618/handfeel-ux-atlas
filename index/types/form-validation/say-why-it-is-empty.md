@@ -3,7 +3,7 @@
 
 A required field may stay empty once you say why: not known, not asked yet, or did not want to say.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Records that others rely on later: patients, customers, inspections, studies, staff files.

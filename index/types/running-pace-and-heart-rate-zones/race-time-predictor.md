@@ -3,7 +3,7 @@
 
 Type one recent result and see likely finish times for 5 km, 10 km, half and marathon.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Choosing a race goal, running apps, race sign-up pages
@@ -73,3 +73,4 @@ Distance and time side by side, weekly distance over the width. Each row is dist
 
 - [Pace calculator](https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones/pace-calculator.md): Distance, time and pace are linked: type any two and the third is worked out.
 - [Ready-made workout plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/ready-made-plans.md) in Workout plans and challenges: Pick a plan by days a week, choose your training days and a start date.
+- Alternative to [Guided fitness test that sets your zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones/guided-fitness-test.md): Run faster every minute until you stop. The result gives you new zones to accept.

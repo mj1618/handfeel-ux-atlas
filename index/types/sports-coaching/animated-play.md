@@ -3,7 +3,7 @@
 
 Move the players for each step. Play shows them moving from one to the next.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-coaching.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-coaching.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Plays with two or more passes, and players who find arrows hard to read.

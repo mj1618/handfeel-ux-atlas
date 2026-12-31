@@ -84,4 +84,4 @@ The six kinds are two rows of buttons above the keyboard, because there is no Ta
 - [Guided template editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/guided-template.md): The headings are there; each asks a question, and your answer becomes the text.
 - [Document editor with toolbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/document-editor.md): A sheet of paper under one bar with every tool, and a list of contents at the left.
 - [Distraction-free editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-editors/distraction-free-editor.md): All buttons fade away while you type, and only the current paragraph stays dark.
-- [Storyboards and shot lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists.md): Plan a film picture by picture before the shoot, and tick off what has been filmed.
+- [Storyboards and shot lists](https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists.md): Plan a film picture by picture before the shoot, tick off what has been filmed, and follow each shot until it is finished.

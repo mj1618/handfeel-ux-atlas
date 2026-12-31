@@ -3,7 +3,7 @@
 
 Who is due for a check and has no visit: call, text or book in the row. Whoever books leaves the list.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Practices, dentists, clinics and vets, for the half hour a day when somebody calls people back.

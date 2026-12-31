@@ -3,7 +3,7 @@
 
 Your group stays in a corner over every game. When the leader goes on, everybody comes along.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groups of two to five who play several games in an evening
@@ -76,3 +76,5 @@ The panel goes over the full width at the top, the games to choose from stand at
 - [Party lobby: figures in a row](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/party-figures.md) in Game lobbies and matchmaking: Friends stand side by side as figures. The leader picks the game and finds a match.
 - [Invite friends to your game](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends/invite-friends.md): Free places on top, Invite beside each friend, and the answer comes in the same row.
 - Alternative to [In-game overlay with windows](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-launchers/in-game-overlay-windows.md) in Game launchers and overlays: One key lays chat, web and notes over the game. Pinned windows stay while you play.
+- Alternative to [In-game chat box](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends/chat-box-in-the-corner.md): Enter opens a line in the corner. A sign says who reads it, and it fades by itself.
+- Alternative to [Guild or clan page](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends/guild-with-shared-goals.md): A lasting group with a goal for the week, who gave what, members, and the next battle.

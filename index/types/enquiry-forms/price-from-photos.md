@@ -3,7 +3,7 @@
 
 Three photos and a few ticks go in. The price comes back pinned to the photos, item by item.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Painters, removals, roofers, car body shops and cleaners who can judge most of a job from pictures.
@@ -87,3 +87,4 @@ Slots stand two and one, and open the camera. Pins stay on the photo, their text
 - [Guided job description](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/guided-job-description.md): One question per step with sizes and photos, then the whole text to check before it goes.
 - [Estimate while you answer](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/estimate-while-you-answer.md): A price range narrows with each answer. Your email comes last, only to keep it.
 - [Guided photos of the damage](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/guided-damage-photos.md) in Claims, disputes and incident reports: The camera shows an outline for each photo that is needed and asks again if one is blurred.
+- Alternative to [Draw the area, get a price](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/draw-the-area-get-a-price.md): Type the address, draw round the lawn on the photo from above, and the size and price follow the line.

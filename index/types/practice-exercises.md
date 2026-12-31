@@ -4,7 +4,7 @@
 Practise something new in small tasks, with help when you are stuck and an answer at once.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: matching exercise, match pairs exercise, matching question, word match game, categorise exercise, drag and drop exercise, sentence builder, word order builder, word scramble, ordering question, lesson exercise screen, listen and type exercise, dictation, reveal answer, step by step hints, reading comprehension split screen, passage-based questions, stimulus panel, case study questions, handwriting practice, letter tracing, practice strokes, stroke order animation, kanji stroke order, character writing practice, trace the alphabet.
+10 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: matching exercise, match pairs exercise, matching question, word match game, categorise exercise, drag and drop exercise, sentence builder, word order builder, word scramble, ordering question, lesson exercise screen, listen and type exercise, dictation, reveal answer, step by step hints, reading comprehension split screen, passage-based questions, stimulus panel, case study questions, handwriting practice, letter tracing, practice strokes, stroke order animation, kanji stroke order, character writing practice, trace the alphabet, show your work, working-out pad, step by step maths, multi-step maths, line by line checking, learner drawing response, follow-through marks, equivalence reasoning, branching scenario, choose a reply training, dialogue simulation, conversation practice, decision scenario, role play exercise, choose your own path, soft skills training.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If word order is the difficulty: **Build a sentence from word tiles** (`build-the-sentence`). Tiles take spelling out of the way.
 - If a procedure has to be known by heart: **Put steps in order** (`put-steps-in-order`). Whole lines are moved until the order is right, as in the real job.
 - If the hand has to learn a letter or a sign: **Trace a letter, stroke by stroke** (`trace-the-letter`). Shown, traced, then alone: order and direction are judged at each stroke.
+- If the way to the answer matters as much as the answer: **Show your working** (`show-your-working`). Every line is checked against the one above, so one slip costs one point, not all.
+- If people have to learn how to talk to a customer, patient or colleague: **Branching scenario: choose what to say** (`choose-what-to-say`). Each reply has a consequence they can see, and trying a worse one costs nothing.
 
 ## Compare
 
@@ -30,6 +32,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Build a sentence from word tiles | Word order | When you check | No | 20 seconds | Medium: other right orders |
 | Put steps in order | The order of a procedure | When you check, right ones stay | No | 1 minute | Low: a list of steps |
 | Trace a letter, stroke by stroke | Writing by hand | After each stroke | No, drawing | Half a minute | High: strokes drawn in order |
+| Show your working | Working in clean steps | When you check, line by line | Yes, or drawing | 2 to 5 minutes | Medium: the task and typical slips |
+| Branching scenario: choose what to say | Judging a situation | Only at the end | No | 2 to 5 minutes, again and again | High: every reply needs a next scene |
 
 ## Options
 
@@ -73,6 +77,16 @@ All lines are there in the wrong order. Drag them, or use the arrows, until they
 Watch the strokes drawn in order, trace them over the grey shape, then write the sign from memory. Best for: First letters for children, a new script for adults: Latin, Japanese, Chinese, Arabic, music signs. Avoid when: Only reading matters, or people have neither a touch screen nor a pen.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises/trace-the-letter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/practice-exercises/previews/trace-the-letter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/practice-exercises/previews/trace-the-letter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/practice-exercises/trace-the-letter.html)
 
+### 9. Show your working (`show-your-working`)
+
+Write or draw line by line. The first line that is wrong is pointed out; the rest still counts. Best for: Maths, physics and accounts, where a right idea with a slip deserves something. Avoid when: Only the result matters, or there is just one step. Use a plain answer field.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises/show-your-working.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/practice-exercises/previews/show-your-working.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/practice-exercises/previews/show-your-working-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/practice-exercises/show-your-working.html)
+
+### 10. Branching scenario: choose what to say (`choose-what-to-say`)
+
+Someone speaks to you. Each reply leads to another scene; the end shows what your choices did. Best for: Service, sales, care and leadership training, where several answers are possible. Avoid when: There is one right answer. Ask it straight and say so at once.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises/choose-what-to-say.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/practice-exercises/previews/choose-what-to-say.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/practice-exercises/previews/choose-what-to-say-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/practice-exercises/choose-what-to-say.html)
+
 ## Pitfalls
 
 - Dragging as the only way. Every drag needs a way by pressing, and one by keyboard.
@@ -86,9 +100,11 @@ Watch the strokes drawn in order, trace them over the grey shape, then write the
 - Speech recognition that says “wrong” when it only did not hear.
 - Everything repeated after one mistake. Bring back only what was missed.
 - Judging how a letter looks when the order of its strokes is what should be learned.
+- Marking every line after the first slip as wrong. Check each line against the one above it, not against the model answer.
+- A scenario with one good reply among silly ones. Every reply should be something a sensible person says, and the best one must not always stand first.
 
 ## Often used with it
 
-[Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Staff courses and mentors](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Course builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md), [Lesson notes and questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-notes-and-questions.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Pen and brush tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md), [Rubrics and marking](https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics.md), [Career and aptitude tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/career-and-aptitude-tests.md), [Grade entry and grading scales](https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales.md)
+[Lesson pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages.md), [Course home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages.md), [Staff training](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Course builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md), [Lesson notes and questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-notes-and-questions.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Pen and brush tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md), [Rubrics and marking](https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics.md), [Career and aptitude tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/career-and-aptitude-tests.md), [Grade entry and grading scales](https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=practice-exercises. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.json

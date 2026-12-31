@@ -3,7 +3,7 @@
 
 See the finished list before saving, with new, changed and troubled rows marked.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
 Rebuild it with the product's own components. 
 
 - Best for: People who fear breaking the list they have, and files that update existing records.

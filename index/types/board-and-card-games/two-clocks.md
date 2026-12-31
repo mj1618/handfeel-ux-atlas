@@ -3,7 +3,7 @@
 
 Each player has a clock. Press yours when you have moved, and the other one starts.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chess, Go, draughts and word games on a real board, with one phone or tablet between two people
@@ -82,3 +82,4 @@ The phone lies between the players: one half at each end, the far one turned rou
 
 - [Chess board](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/chess-board.md): Press a piece and dots show where it can go. Then press a square, or drag it there.
 - [Countdowns and time left](https://mj1618.github.io/handfeel-ux-atlas/index/types/countdowns.md): Show how long is left, and what happens then.
+- Alternative to [Turn banner and end-turn button](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/whose-turn-it-is.md): A banner says whose turn it is and what is left. The button leads to the next piece, then ends the turn.

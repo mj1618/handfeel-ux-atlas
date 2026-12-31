@@ -3,7 +3,7 @@
  "name": "Transcription",
  "section": "files-content",
  "job": "Turn a recording or a picture of a page into text with the right words and names.",
- "summary": "Speaker names, language, words to spell right, slides beside the text, and typing up a page picture.",
+ "summary": "Speaker names, language, words to spell right, slides, rows for each speaker, and typing up a page picture.",
  "usefulness": 30,
  "aka": [
   "speech to text",
@@ -29,7 +29,15 @@
   "volunteer transcription",
   "OCR text correction",
   "correct machine reading",
-  "transcribe an old document"
+  "transcribe an old document",
+  "tier viewer",
+  "tiers",
+  "multi-layer annotation",
+  "speech annotation",
+  "gesture annotation",
+  "annotation timeline",
+  "overlapping speech",
+  "interlinear translation"
  ],
  "tags": [
   "audio",
@@ -39,7 +47,8 @@
   "recording",
   "handwriting",
   "archive",
-  "OCR"
+  "OCR",
+  "research"
  ],
  "decide": [
   {
@@ -76,6 +85,11 @@
    "if": "The words are on paper: old letters, ledgers, forms",
    "use": "page-beside-the-lines",
    "because": "The line you type is lit up in the picture, and a second person checks it."
+  },
+  {
+   "if": "Who spoke when matters, people talk at once, or gestures and a translation belong to it",
+   "use": "rows-for-each-speaker",
+   "because": "Each has a row of its own on the same line of time."
   }
  ],
  "compare": {
@@ -135,6 +149,13 @@
     "High: typing line by line",
     "No",
     "Fair: picture above, lines below"
+   ],
+   "rows-for-each-speaker": [
+    "While listening, piece by piece",
+    "Who, when, and what else happened",
+    "High: piece by piece",
+    "No",
+    "Fair, rows scroll sideways"
    ]
   }
  },
@@ -171,7 +192,8 @@
   "media-players",
   "voice-input-fields",
   "uploads",
-  "file-viewers"
+  "file-viewers",
+  "video-editors"
  ],
  "sources": [
   {
@@ -237,6 +259,24 @@
    "howUsed": "Pages that need review, compared with the picture by somebody else and approved; changes stay possible.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Timeline Viewer",
+   "url": "https://www.mpi.nl/corpus/html/elan/ch01s05s13.html",
+   "publisher": "Max Planck Institute for Psycholinguistics",
+   "howUsed": "Tiers under each other on one line of time, with the pieces as boxes. Basis for the rows.",
+   "accessed": "2026-12-31",
+   "verified": true,
+   "product": "ELAN"
+  },
+  {
+   "title": "ELAN, chapter 2: Annotations",
+   "url": "https://www.mpi.nl/corpus/html/elan/ch02.html",
+   "publisher": "Max Planck Institute for Psycholinguistics",
+   "howUsed": "Independent tiers, and tiers that are tied to a parent tier, such as a translation. Basis for rows that follow a speaker.",
+   "accessed": "2026-12-31",
+   "verified": true,
+   "product": "ELAN"
   }
  ],
  "variants": [
@@ -349,7 +389,12 @@
     "support",
     "content"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "transcription/rows-for-each-speaker",
+     "as": "alternative"
+    }
+   ],
    "path": "web/files-content/transcription/speaker-names-in-transcript.html",
    "preview": "web/files-content/transcription/previews/speaker-names-in-transcript.jpg",
    "previewSize": [
@@ -702,6 +747,10 @@
    "linkedFrom": [
     {
      "ref": "sound-editing/split-into-parts",
+     "as": "alternative"
+    },
+    {
+     "ref": "transcription/rows-for-each-speaker",
      "as": "alternative"
     }
    ],
@@ -1070,6 +1119,117 @@
     680
    ],
    "previewPhone": "web/files-content/transcription/previews/learn-from-corrections-phone.jpg"
+  },
+  {
+   "id": "rows-for-each-speaker",
+   "name": "Rows for each speaker under the recording",
+   "usefulness": 23,
+   "idea": "One row for each voice, translation or gesture, all on the same line of time.",
+   "bestFor": "Research, language work and court recordings, where who spoke when and what they did matters",
+   "avoidWhen": "You only need the words: a running text is faster to read and to correct",
+   "tradeoffs": {
+    "gains": [
+     "People talking at the same time stay apart",
+     "A translation always keeps the time of its sentence",
+     "Gestures and slides stand beside the words"
+    ],
+    "costs": [
+     "You see half a minute at a time, not the whole talk",
+     "Slow for a long recording"
+    ]
+   },
+   "seenIn": [
+    "ELAN"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The sound wave with times and a playing line",
+     "One row for each speaker, with a box for each thing said",
+     "Rows under a speaker: the translation in the same boxes, gestures with their own times",
+     "The chosen piece below, with From, To, Play piece, Edit text and Delete",
+     "Zoom, Add row"
+    ],
+    "flow": [
+     "Drag over an empty stretch of a row",
+     "Type in the box, Enter",
+     "In the translation, Enter goes on to the next empty box",
+     "Pull an end if the time is not right"
+    ],
+    "behaviour": [
+     "A tied row has one box for each piece of the row above it, and the same times: move one and both move",
+     "Pieces in one row cannot overlap; pieces in two rows can",
+     "The chosen piece colours its time through all rows",
+     "Play piece plays that piece only",
+     "Rows under a speaker fold away",
+     "A box left empty disappears, an empty translation stays with a dashed edge",
+     "Deleting a piece also deletes what is tied to it, says so, and can be undone"
+    ],
+    "states": [
+     "default: one piece is chosen",
+     "typing: typing a translation in its box",
+     "speech-only: the rows under a speaker are folded",
+     "zoomed-out: more time in sight",
+     "empty: a new recording without pieces"
+    ],
+    "keyboard": [
+     "Left and right: next piece in the row; up and down: the piece at the same time in another row",
+     "Enter: type; Enter again: done",
+     "Alt and left or right: move the piece by 0.1 s",
+     "Space: play the piece",
+     "Delete: delete, with Undo",
+     "Escape: leave without a change"
+    ],
+    "phone": "The names stand above their rows and stay while the rows scroll sideways. New pieces come from a button, ends are pulled with a finger.",
+    "a11y": [
+     "A piece reads its row, from, to and its text",
+     "Times can be typed as well as pulled",
+     "Empty and chosen pieces differ by the kind of edge, not only by colour"
+    ],
+    "copy": [
+     "\"Row\", not \"Tier\"",
+     "\"The same times as Priya\", not \"Symbolic association\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "One speaker at a time, the rows of that person below each other"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A foot pedal plays the piece again while the hands type"
+    }
+   ],
+   "alternatives": [
+    "transcription/speaker-names-in-transcript",
+    "video-editors/timeline-with-tracks",
+    "transcription/recording-with-slides"
+   ],
+   "states": [
+    "default",
+    "typing",
+    "speech-only",
+    "zoomed-out",
+    "empty"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "education",
+    "content",
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/files-content/transcription/rows-for-each-speaker.html",
+   "preview": "web/files-content/transcription/previews/rows-for-each-speaker.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/files-content/transcription/previews/rows-for-each-speaker-phone.jpg"
   }
  ],
  "created": "2026-12-31",
@@ -1077,9 +1237,9 @@
   "video-galleries",
   "affinity-maps",
   "video-recording",
+  "medical-notes",
   "ai-tutors",
-  "model-results",
-  "sound-editing"
+  "model-results"
  ],
  "path": "web/files-content/transcription",
  "doc": "index/types/transcription.md",

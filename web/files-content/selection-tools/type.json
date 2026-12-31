@@ -4,7 +4,7 @@
  "section": "files-content",
  "usefulness": 26,
  "job": "Pick out exactly the part of a picture, or the shapes in a drawing, that you want to change.",
- "summary": "Marquee, lassos and magic wand for photos, refining the edge; select same and isolation mode for drawings.",
+ "summary": "Marquee, lassos, magic wand and refining the edge; select same, isolation mode and only some kinds for drawings.",
  "aka": [
   "selection tools",
   "selection tools for pixels",
@@ -36,7 +36,14 @@
   "matting",
   "hair selection",
   "cut out hair",
-  "decontaminate colours"
+  "decontaminate colours",
+  "what can be picked",
+  "selection filter",
+  "selectable kinds",
+  "select only text",
+  "filter by object type",
+  "click through objects",
+  "pick filter"
  ],
  "tags": [
   "selection",
@@ -87,6 +94,11 @@
    "if": "The selection is right, but its edge is hard, or hair and fur are missing",
    "use": "refine-the-edge",
    "because": "A brush finds the hair, and black, white and mask show what is still wrong."
+  },
+  {
+   "if": "Shapes, lines, text and measurements lie on top of each other",
+   "use": "only-these-kinds",
+   "because": "You say once what a click may take, and everything else is passed over."
   }
  ],
  "compare": {
@@ -162,6 +174,14 @@
     "Two or three tries",
     "Good, ring under the finger",
     "High: judging every pixel"
+   ],
+   "only-these-kinds": [
+    "Shapes, lines, text",
+    "Ticks for the kinds",
+    "Exact, by kind",
+    "None: a list of ticks",
+    "Good, ticks below the drawing",
+    "Low"
    ]
   }
  },
@@ -199,7 +219,8 @@
   "toolbars",
   "colour-pickers",
   "number-fields",
-  "image-editors"
+  "image-editors",
+  "canvas-editors"
  ],
  "sources": [
   {
@@ -352,6 +373,24 @@
    "howUsed": "What softening the edge of a selection does.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "PCB Editor 9.0",
+   "url": "https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html",
+   "publisher": "KiCad",
+   "howUsed": "The selection filter panel sets which object types the mouse can select, has All items and a separate Locked items, and a right-click allows one type only. Basis for only these kinds.",
+   "accessed": "2026-12-31",
+   "verified": true,
+   "product": "KiCad"
+  },
+  {
+   "title": "Object Type Visibility",
+   "url": "https://docs.blender.org/manual/en/latest/editors/3dview/display/visibility.html",
+   "publisher": "Blender",
+   "howUsed": "Whether objects can be selected is set for each type, apart from whether they are seen.",
+   "accessed": "2026-12-31",
+   "verified": true,
+   "product": "Blender"
   }
  ],
  "variants": [
@@ -1150,6 +1189,103 @@
     "soft-edge"
    ],
    "height": 720,
+   "width": "container",
+   "apps": [
+    "any"
+   ]
+  },
+  {
+   "id": "only-these-kinds",
+   "name": "Only these kinds can be selected",
+   "usefulness": 21,
+   "idea": "Tick which kinds a click or a box may take. Everything else is passed over.",
+   "bestFor": "Crowded drawings and plans where shapes, lines, text and measurements lie on top of each other",
+   "avoidWhen": "Drawings with one kind of thing, or few enough that every click hits the right one",
+   "tradeoffs": {
+    "gains": [
+     "One box over the whole drawing takes only the texts",
+     "Nothing has to be hidden or locked for it",
+     "It stays set for the next twenty selections"
+    ],
+    "costs": [
+     "A forgotten tick makes clicks seem broken, so the drawing has to say it",
+     "Takes room beside the drawing all the time"
+    ]
+   },
+   "seenIn": [
+    "KiCad",
+    "Blender"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Panel \"Can be selected\": All kinds, then one tick for each kind with its number",
+     "\"Only\" at the end of each row",
+     "Locked objects apart from the kinds, below a line",
+     "The drawing. What is not ticked stays in full colour",
+     "Bar with the number selected, Change colour, Undo"
+    ],
+    "flow": [
+     "Tick the kinds, or press Only beside one",
+     "Click a thing, or drag a box over many",
+     "Change all of them at once"
+    ],
+    "behaviour": [
+     "A click takes the topmost thing of a ticked kind, even when something else lies over it",
+     "A box takes what lies fully inside; Shift adds to the selection",
+     "Unticking a kind leaves what is selected now as it is",
+     "A click that only meets unticked kinds says which: \"Mug was passed over: shapes are not ticked.\" with Tick shapes",
+     "All kinds shows a dash when only some are ticked",
+     "Locked objects can be selected when ticked, but do not change",
+     "The ticks stay until somebody changes them"
+    ],
+    "states": [
+     "default: only lines are ticked, a box took the lines of the plant",
+     "only-text: only text is ticked and all texts are selected",
+     "every-kind: a box with every kind ticked took too much",
+     "passed-over: a click on a kind that is not ticked"
+    ],
+    "keyboard": [
+     "Tab: ticks and Only buttons, then the drawing",
+     "Space: tick or untick",
+     "Arrow keys in the drawing: next or previous thing of a ticked kind; with Shift, add it",
+     "Escape: select nothing"
+    ],
+    "phone": "The panel stands under the drawing. Rows are 44 px high. A finger drags the box.",
+    "a11y": [
+     "The number selected is announced, by kind",
+     "The dash of All kinds is a real mixed state",
+     "The message about a passed over thing is text, not only a cursor"
+    ],
+    "copy": [
+     "\"Can be selected\", not \"Filter\": nothing is hidden",
+     "Name kinds as people do: \"Measurements\", not \"Dimensions layer\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "A sheet with the ticks, opened from the button that shows how many kinds are ticked"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Panel at the side, pencil draws the box"
+    }
+   ],
+   "alternatives": [
+    "selection-tools/select-same",
+    "selection-tools/isolation-mode",
+    "canvas-editors/layers-panel"
+   ],
+   "states": [
+    "default",
+    "only-text",
+    "every-kind",
+    "passed-over"
+   ],
+   "height": 780,
    "width": "container",
    "apps": [
     "any"

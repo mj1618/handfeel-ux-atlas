@@ -3,7 +3,7 @@
 
 A risky email is stopped after Send. A notice comes back: change it, send it as it is, or do not send.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies where one wrong address or file does real harm: health, law, finance, staff records
@@ -87,3 +87,4 @@ The notice fills the screen, with “Inbox” to go back. The three buttons stan
 - [Reply with pre-send checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/checks-before-you-send.md): Beside your text: what does not match the order, and which questions are still open.
 - [Warning you may ignore (non-blocking)](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/warn-but-allow.md) in Validation and errors: An unusual value gets a warning with two buttons: change it or keep it.
 - [Approve before publishing](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/approve-before-publishing.md) in Reporting and moderating content: Posts wait, seen only by their writer and the team, until somebody publishes them.
+- Alternative to [Large attachment as a link](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers/large-file-as-a-link.md): A file too big for email uploads while you write, and goes as a link. You say who and until when.

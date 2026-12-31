@@ -4,7 +4,7 @@
 Find the right emoji, icon or sign among hundreds, by look or by word.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: emoji picker, emoji selector, emoji keyboard, emoji autocomplete, emoji shortcodes, emoji reactions, reaction picker, reaction bar, icon picker, icon chooser, icon selector, icon and color picker, page icon, custom emoji, emoji upload, skin tone picker, smiley picker, special character picker, special characters, symbol picker, character map, accent picker, accented letters, quick accent, press and hold letters, insert symbol, glyph picker, diacritics.
+8 options, most useful first. Usefulness 47 of 100, which is how likely a normal product needs this. Also called: emoji picker, emoji selector, emoji keyboard, emoji autocomplete, emoji shortcodes, emoji reactions, reaction picker, reaction bar, icon picker, icon chooser, icon selector, icon and color picker, page icon, custom emoji, emoji upload, skin tone picker, smiley picker, special character picker, special characters, symbol picker, character map, accent picker, accented letters, quick accent, press and hold letters, insert symbol, glyph picker, diacritics, custom emoji manager, emote manager, server emoji, emoji slots, emoji settings, member emotes, sticker upload.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people create many such things one after the other: **Icon suggested from the name** (`icon-suggested-from-name`). The name already says what the icon should be. Nobody opens a picker.
 - If a team wants its own logo or stamp among the emoji: **Custom emoji upload** (`custom-emoji-upload`). Showing it at its real size on light and dark avoids most of the bad ones.
 - If people write names, prices or measures with signs their keyboard lacks: **Letters and signs** (`letters-and-signs`). Accents come from holding the letter, everything else from a search by name.
+- If a group has many of its own emoji and somebody has to keep order: **Custom emoji list with free places** (`custom-emoji-list-with-free-places`). Use, owner and level stand beside each one, and the places left are always in sight.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Icon suggested from the name | Under the name field | 0, or 1 to change | Behind More icons | Yes | Low, plus a word list |
 | Letters and signs | On the letter, or a panel | 1 key, or search and Enter | Yes, in seven groups | Yes, accents by the phone | Medium, plus a word list |
 | Custom emoji upload | Settings, or from the picker | Choose, name, add | Not needed | Yes | Medium |
+| Custom emoji list with free places | A page in the settings | 2: menu, action | Yes, all of your own | Yes, rows become cards | Medium |
 
 ## Options
 
@@ -66,6 +68,11 @@ Hold a letter for its accents, or search signs such as € ° × by name and put
 Upload a picture, name it, and see it at real size on light and dark before you add it. Best for: Team chat and communities with their own logos, stamps and jokes. Avoid when: Public places without somebody who looks at what is added.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/custom-emoji-upload.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/custom-emoji-upload.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/custom-emoji-upload-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/custom-emoji-upload.html)
 
+### 8. Custom emoji list with free places (`custom-emoji-list-with-free-places`)
+
+All emoji your group has added: who added each, how often it is used, and places left. Best for: Team chat and communities with more than ten emoji of their own, or with paid levels. Avoid when: There are only a few. The upload with a short list below it is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/custom-emoji-list-with-free-places.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/custom-emoji-list-with-free-places.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/previews/custom-emoji-list-with-free-places-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/emoji-icon-pickers/custom-emoji-list-with-free-places.html)
+
 ## Pitfalls
 
 - Search that knows only official names: people type lol, yes, party
@@ -80,9 +87,10 @@ Upload a picture, name it, and see it at real size on light and dark before you 
 - No names for icons: search and screen readers have nothing
 - Own emoji with a white square around them in dark mode
 - Signs that can only be found by their official name: people type dots, not diaeresis
+- A full list that only says no. Show which emoji nobody uses, and offer to swap or remove it there.
 
 ## Often used with it
 
-[Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Contact, GIF and sticker pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers.md), [Waiting room, people, screen sharing and webinar controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md)
+[Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md), [Message composers](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md), [Comments and mentions](https://mj1618.github.io/handfeel-ux-atlas/index/types/comments.md), [Feed pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/social-feeds.md), [Kanban boards](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Team wiki pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-wiki-pages.md), [Colour pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/colour-pickers.md), [Text fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-fields.md), [Tooltips and popovers](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Contact, GIF and sticker pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers.md), [Canvas, whiteboard and drawing editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Waiting room, people, screen sharing and webinar controls](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-controls.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=emoji-icon-pickers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.json

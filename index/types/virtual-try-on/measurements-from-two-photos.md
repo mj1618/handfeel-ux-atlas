@@ -73,6 +73,6 @@ Made for the phone: the camera fills most of the height, words on top in large l
 
 ## Also consider
 
-- [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, or in the same pose as last time.
+- [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, in the same pose as last time, or good enough to measure.
 - [Height, weight and age fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/height-weight-age-fields.md): Give your height, weight or age quickly, in the units you think in.
 - [My sizes profile](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-try-on/my-sizes-profile.md): Say which brands and sizes fit you, and the shop shows your size everywhere.

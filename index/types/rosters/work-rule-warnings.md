@@ -3,7 +3,7 @@
 
 Each shift says at once which work rule it breaks and what that costs, with a change that puts it right.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Planners who have to keep rest, break and overtime rules, and pay for it when they do not.

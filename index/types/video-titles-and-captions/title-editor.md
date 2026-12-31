@@ -3,7 +3,7 @@
 
 Type on the film, drag the words to their place, and pull a bar to set how long they stay.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Films with a few titles that each need their own place and time
@@ -88,3 +88,4 @@ The film stays at the top while the rest scrolls. Below: play and Add title, the
 - [Text box with handles](https://mj1618.github.io/handfeel-ux-atlas/index/types/text-on-photos/text-box-with-handles.md) in Text, captions and watermarks on photos: Drag the words to their place, pull a corner to size them, and set font and colour above.
 - [Timeline with video and caption tracks](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/timeline-with-tracks.md) in Video editors: Clips and captions are blocks on a time line. Drag, split or delete them.
 - Alternative to [Safe zones for titles and captions](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions/safe-zones.md): See the film upright, square and wide with the app's buttons on top, and move covered words clear.
+- Alternative to [Words that stick to a moving thing (motion tracking)](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions/words-that-stick-to-a-thing.md): Press a face or a lamp, and the label travels with it. If it gets lost, you put the mark back.

@@ -3,7 +3,7 @@
 
 Press a drink; a falling curve says how much is left at bedtime and when it is nearly gone.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sleep and habit apps, and anybody who wonders about a coffee at four.

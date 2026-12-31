@@ -4,7 +4,7 @@
 Find the right person or picture without leaving what you write.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: contact picker, address book picker, select contacts, people picker, phone contacts, limited contact access, GIF picker, insert GIF, GIF search, GIF keyboard, sticker picker, sticker drawer, sticker packs, sticker maker, custom stickers, emoji GIF sticker tray, emoji keyboard.
+8 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: contact picker, address book picker, select contacts, people picker, phone contacts, limited contact access, GIF picker, insert GIF, GIF search, GIF keyboard, sticker picker, sticker drawer, sticker packs, sticker maker, custom stickers, emoji GIF sticker tray, emoji keyboard, emoji mixer, emoji mashup, combine two emoji, emoji kitchen, sticker mixer, make your own emoji, avatar face maker.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a chat has its own characters, or sells or gives away sets: **Sticker picker with packs** (`sticker-packs`). A pack keeps one style together, and one press sends.
 - If people want their dog or their team in the chat: **Sticker from your own photo** (`sticker-from-your-photo`). The phone cuts it out. Nobody needs a drawing program.
 - If a messenger offers all three: **Emoji, GIF and sticker tray** (`emoji-gif-sticker-tray`). One button and one search in place of three.
+- If people want a feeling that no ready emoji has, and like to play: **Mix two emoji into a new one** (`mix-two-emoji`). Two presses make a new one. The first gives the shape, the second the feeling.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Share only some contacts | Lasting access | Once, then 1 each | Nothing is sent | Only who you allow | Medium |
 | Sticker picker with packs | A sticker | 2 | Goes at once, with Undo | Nothing | Medium, plus artwork |
 | Sticker from your own photo | Your own sticker | 3 | Goes to your stickers | One photo | High |
+| Mix two emoji into a new one | A new emoji | 3 with Send | You see it large | Nothing | Medium, plus artwork |
 
 ## Options
 
@@ -66,6 +68,11 @@ Swipe through your packs and press a sticker to send it; the plus adds more pack
 Pick a photo, press the person or thing to keep, and it becomes your sticker. Best for: Families, friends, teams with a dog in the office. Avoid when: Company chats with rules about pictures of people.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/sticker-from-your-photo.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/people-and-gif-pickers/previews/sticker-from-your-photo.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/people-and-gif-pickers/previews/sticker-from-your-photo-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/people-and-gif-pickers/sticker-from-your-photo.html)
 
+### 8. Mix two emoji into a new one (`mix-two-emoji`)
+
+Choose two emoji and see them as one new face. Or build one from eyes, mouth and hat. Best for: Chat among friends and teams, communities, games and products for children. Avoid when: Messages have to be short and plain, such as customer service.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/mix-two-emoji.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/people-and-gif-pickers/previews/mix-two-emoji.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/people-and-gif-pickers/previews/mix-two-emoji-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/people-and-gif-pickers/mix-two-emoji.html)
+
 ## Pitfalls
 
 - Asking for the whole address book on first start
@@ -79,6 +86,7 @@ Pick a photo, press the person or thing to keep, and it becomes your sticker. Be
 - A sticker that goes off when you only wanted to look at it
 - The tray covers the message being answered
 - Closing the tray loses the half-written message
+- A pair that gives nothing, found out after choosing. Make a rule that works for every pair, or grey out what does not fit.
 
 ## Often used with it
 

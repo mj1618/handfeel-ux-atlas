@@ -3,7 +3,7 @@
 
 Before it goes out: what is still wrong, who has a change, and what each one is told.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Changes to a roster people already have, and planners who answer for rest times and cost.

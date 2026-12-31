@@ -3,7 +3,7 @@
 
 Answer age, sex, smoking and family first, then get only the checks that are due for you.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Clinics and health apps that can book, and people with a risk that changes the rules

@@ -4,7 +4,7 @@
 Understand and be understood in a language you do not speak, in writing, face to face or in a call.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: translator, translation app, text translator, camera translation, conversation translator, two-way conversation translator, phrasebook, interpreter, interpreter mode, live call translation, live translation, translated captions, speech translation, face to face translation, dual screen interpreter.
+9 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: translator, translation app, text translator, camera translation, conversation translator, two-way conversation translator, phrasebook, interpreter, interpreter mode, live call translation, live translation, translated captions, speech translation, face to face translation, dual screen interpreter, download languages, offline translation, voice download, dictionary download, language packs, language pack, translate without internet, interpreter on demand, video relay, video relay call, video remote interpreting, sign language interpreter, telephone interpreter, human translator.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several people meet in a video call: **Video call with captions in your language** (`captions-in-your-language`). Everybody reads in their own language, the voices stay as they are, and nobody waits.
 - If two people phone each other, or cannot look at a screen: **Call with a spoken translation** (`spoken-translation-call`). It can be heard, and it shows when the other person is still listening.
 - If staff at a counter talk with visitors all day: **Translator with a second or outer screen** (`second-screen-translator`). The visitor has a screen of their own and confirms day, time and number on it.
+- If it has to work without a network, abroad or on a building site: **Languages kept on the device** (`languages-kept-on-the-device`). People load the pair before they go and see what it can do.
+- If a wrong word would do harm: health, law, contracts, or a sign language is needed: **Human interpreter on demand** (`human-interpreter-on-demand`). A person interprets, asks back and has a name and a number.
 
 ## Compare
 
@@ -28,6 +30,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Video call with captions in your language | Video call | Sees their own captions | Speaking | Fast | Reading yes, speaking needed | Text is late or wrong |
 | Call with a spoken translation | Phone call | Hears their language | Speaking | Slow: each line twice | No | Talking over each other |
 | Translator with a second or outer screen | Counter, foldable phone | Has a whole screen | Typing or speaking | Medium | Yes | Needs a second screen |
+| Languages kept on the device | Before a trip | Is not there | Choosing languages | No talk | Yes | Thinking of it too late |
+| Human interpreter on demand | Any call | Hears or sees their language | Speaking or signing | Medium | Yes, with sign languages | Cost, wait for rare languages |
 
 ## Options
 
@@ -65,6 +69,16 @@ You hear the other person in your language, and the screen says whose turn it is
 
 You write on your screen. The other person reads and answers on theirs, in their language. Best for: Reception, counters, clinics, council offices, and folding phones with an outer screen. Avoid when: There is one ordinary phone: use the split screen or show a phrase.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators/second-screen-translator.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translators/previews/second-screen-translator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translators/previews/second-screen-translator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translators/second-screen-translator.html)
+
+### 8. Languages kept on the device (`languages-kept-on-the-device`)
+
+Load languages before the trip, and see what each pair can do without internet. Best for: Travel, building sites, cellars and anywhere the network is weak. Avoid when: Translators that only ever run in an office with a network.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators/languages-kept-on-the-device.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translators/previews/languages-kept-on-the-device.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translators/previews/languages-kept-on-the-device-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translators/languages-kept-on-the-device.html)
+
+### 9. Human interpreter on demand (`human-interpreter-on-demand`)
+
+Bring a person who interprets into the call: choose language and subject, and connect. Best for: Health, law, public offices and complaints, where a wrong word does harm. Sign languages too. Avoid when: Small talk or a quick question, where a machine is good enough and costs nothing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators/human-interpreter-on-demand.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translators/previews/human-interpreter-on-demand.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translators/previews/human-interpreter-on-demand-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/translators/human-interpreter-on-demand.html)
 
 ## Pitfalls
 

@@ -3,7 +3,7 @@
 
 One step on each screen: a looping video, two short lines, a timer, and one big Next button.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Finger pricks, swabs and saliva samples, done alone with one hand busy

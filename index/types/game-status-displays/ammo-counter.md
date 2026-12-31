@@ -3,7 +3,7 @@
 
 Shots loaded in large figures, spare ones small beside them, and a word when to reload.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Anything that runs out while it is used: shots, arrows, paint, water, energy
@@ -77,3 +77,4 @@ The panel goes over the full width above the two buttons Spray and Reload, with 
 
 - [Ability with charges](https://mj1618.github.io/handfeel-ux-atlas/index/types/touch-game-controls/cooldown-charges.md) in Touch controls and ability buttons: Dots show how many uses are left, and a ring around the button fills up the next one.
 - [Hotbar](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/hotbar.md): A row of slots at the bottom. Press its number to take a thing, press again to use it.
+- Alternative to [Resource bar with stock and growth](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays/resource-bar.md): Each good on top with what you own, what comes in a minute and how full the store is.

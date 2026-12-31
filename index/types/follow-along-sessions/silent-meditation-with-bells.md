@@ -3,7 +3,7 @@
 
 Set the minutes and where bells ring; then the screen shows almost nothing.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who already meditate, yoga teachers, groups, prayer and quiet work.

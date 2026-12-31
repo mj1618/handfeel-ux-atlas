@@ -3,7 +3,7 @@
 
 Mark lines in the text of a long recording and get a short clip of them with captions.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Webinars, interviews, podcasts, lectures and meetings that give many short clips.

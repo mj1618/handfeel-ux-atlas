@@ -3,7 +3,7 @@
 
 All gifts of a year with what counts for tax, and one paper to download or send again.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Charities, churches and clubs whose donors need a receipt for their tax.

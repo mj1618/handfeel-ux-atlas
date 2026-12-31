@@ -3,7 +3,7 @@
 
 Meet strangers one card at a time. Drag it or press No or Yes; a chat opens only when both said yes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dating, flatmates, language partners, study groups, mentors: strangers who must both want it.

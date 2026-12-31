@@ -3,7 +3,7 @@
 
 Give one chat its own colour, pattern or picture, for you alone or for everybody in it.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/conversation-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who write in many chats side by side, and private chats that should feel like their own

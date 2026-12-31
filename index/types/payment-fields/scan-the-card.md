@@ -3,7 +3,7 @@
 
 Hold the card before the camera: number and date fill in, you check them and type the code.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phone checkouts and apps where many people add a new card, and staff who take cards that are in front of them.

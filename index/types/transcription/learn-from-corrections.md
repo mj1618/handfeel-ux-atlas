@@ -3,7 +3,7 @@
 
 Correct a word in the text; it offers to change the others and to remember the spelling.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products where people correct transcripts anyway and nobody looks after a word list.

@@ -3,7 +3,7 @@
 
 Spots marked on a body; each has its photos by date, two of them side by side or under a slider.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Moles, eczema, wounds, scars, hair, and the time after skin surgery.

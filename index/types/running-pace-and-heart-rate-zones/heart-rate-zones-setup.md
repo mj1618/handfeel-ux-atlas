@@ -3,7 +3,7 @@
 
 Give your highest heart rate and get five zones, or type your own limits.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Settings of a sport app, coaches who set zones for others
@@ -76,3 +76,4 @@ The way over the full width, then the numbers side by side. Each zone has its na
 
 - [Time in heart rate zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones/time-in-heart-rate-zones.md): Five bars show the minutes in each effort zone, with a mark where the goal was.
 - [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md): Let someone enter a number, an amount of money or a range.
+- Alternative to [Guided fitness test that sets your zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones/guided-fitness-test.md): Run faster every minute until you stop. The result gives you new zones to accept.

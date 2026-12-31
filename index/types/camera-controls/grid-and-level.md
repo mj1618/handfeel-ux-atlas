@@ -3,7 +3,7 @@
 
 Lines over the picture, and a level that turns green when the camera is straight.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Product photos, rooms, buildings, flat things photographed from above.
@@ -78,3 +78,4 @@ The same. The word Grid is left out, the choices speak for themselves.
 - [Tap to focus with exposure slider](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/tap-to-focus.md): Tap what must be sharp. Slide up or down for the brightness. Hold to lock both.
 - [Rulers, guides, snapping and exact sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides.md): Put things in a design at an exact place and size, and in line with each other.
 - [Ghost overlay of the last photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos/ghost-of-last-photo.md) in Passport photos and same-pose photos: Your last photo lies see-through over the camera, so you can match it.
+- Alternative to [Manual camera: shutter, light and focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/shutter-light-and-focus-by-hand.md): Turn a dial for shutter, ISO, focus or colour. What you do not touch stays automatic.

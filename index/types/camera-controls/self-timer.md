@@ -3,7 +3,7 @@
 
 Choose 3 or 10 seconds, press, walk into the picture. Large numbers count down.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Group photos, photos of yourself, and any phone that stands on something.
@@ -81,3 +81,4 @@ Timer and number of photos on two lines above the shutter. The number fills the 
 - [Pose outline with self-timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos/pose-outline-with-timer.md) in Passport photos and same-pose photos: Step into an outline; it counts down and takes front, side and back by itself.
 - [Camera with live checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos/camera-with-live-checks.md) in Passport photos and same-pose photos: An oval and one short instruction at a time; it takes the photo when all is right.
 - Alternative to [Photo booth with strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/photo-booth-strip.md): It counts down for four photos and puts them in one framed strip. Retake any single one.
+- Alternative to [Front and back camera at once](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/front-and-back-at-once.md): One press takes what you see and your face. The small picture can be moved or swapped.

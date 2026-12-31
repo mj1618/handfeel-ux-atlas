@@ -3,7 +3,7 @@
 
 The shot being filmed fills the screen; Got it brings the next, and the delay stands on top.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The set: a crew with a phone or tablet, a fixed end and changing plans.

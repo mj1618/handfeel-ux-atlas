@@ -4,7 +4,7 @@
 See who is here, who is worst and what is due
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-11 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: patient list, my patients, ward list, ward whiteboard, patient flags, patient alert badge, clinical alerts, chart alerts, reference range bar, normal range, result with reference range, lab result bar, vitals range chart, early warning score, NEWS2, recall list, dental recall list, follow-up due list, due for check-up, hygiene recall, patient recall, callback list, overdue patients, patient list builder, patient cohort builder, cohort list, population query, patient group, patient registry, smart patient list, saved patient search, radiology worklist, imaging worklist, study list, reading list, reading worklist, PACS worklist, caseload, care manager caseload, case management, caseload tracker, care coordination list.
+12 options, most useful first. Usefulness 37 of 100, which is how likely a normal product needs this. Also called: patient list, my patients, ward list, ward whiteboard, patient flags, patient alert badge, clinical alerts, chart alerts, reference range bar, normal range, result with reference range, lab result bar, vitals range chart, early warning score, NEWS2, recall list, dental recall list, follow-up due list, due for check-up, hygiene recall, patient recall, callback list, overdue patients, patient list builder, patient cohort builder, cohort list, population query, patient group, patient registry, smart patient list, saved patient search, radiology worklist, imaging worklist, study list, reading list, reading worklist, PACS worklist, caseload, care manager caseload, case management, caseload tracker, care coordination list, contact tracing, contact tracing list, exposure tracing, outbreak list, contact follow-up, close contacts.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you need a group no ready list has, such as diabetes and no test for a year: **Patient list by rule** (`list-by-rule`). You set the rule yourself, see the number change, and it keeps itself up to date.
 - If several people report on scans, slides or tests against the clock: **Radiology worklist** (`scans-waiting-to-be-read`). The one with the least time left comes first, is locked for others, and the next opens after it.
 - If one person looks after the same patients at home for months: **Care manager caseload** (`caseload-by-next-call`). Risk and next call set the order, and the call is logged where you stand.
+- If one person has something catching and others were near: **Contact tracing list** (`people-who-were-near`). It starts from the ill person, works out until when each one is watched, and puts no answer on top.
 
 ## Compare
 
@@ -36,6 +37,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Patient list by rule | Who fits my rule? | Practice managers, doctors, studies | How many people fit | People with gaps in the record | A whole page |
 | Care manager caseload | Whom do I call today? | Care managers, community nurses | High risk, call today | Hardly, too long is marked | A whole page |
 | Radiology worklist | Which scan is next? | Radiologists, others who report | The one that is late | No, it rises with time | A page, then a large picture |
+| Contact tracing list | Who was near, still well? | Health offices, schools, hospitals | No answer yet, in red | Hardly, tries are counted | A whole page |
 
 ## Options
 
@@ -94,6 +96,11 @@ Your own patients at home, by risk and next call. Log the call in the row. Best 
 Scans by time left, narrowed to a body part. Take one, sign it, and the next opens. Best for: Radiologists and others who report on scans, slides or heart traces all day, several at the same time. Avoid when: One person reads a few a day. A plain list by date is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/scans-waiting-to-be-read.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/patient-lists/previews/scans-waiting-to-be-read.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/patient-lists/previews/scans-waiting-to-be-read-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/patient-lists/scans-waiting-to-be-read.html)
 
+### 12. Contact tracing list (`people-who-were-near`)
+
+One ill person, and everybody they met: when, how close, watched until, and who to call today. Best for: Health offices, hospitals, schools and care homes when something catching goes round. Avoid when: The people on the list are ill themselves. Use the caseload or the ward list.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists/people-who-were-near.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/patient-lists/previews/people-who-were-near.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/patient-lists/previews/people-who-were-near-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/patient-lists/people-who-were-near.html)
+
 ## Pitfalls
 
 - Two people with the same name. Always show the birth date, and say it when a name is there twice.
@@ -111,6 +118,7 @@ Scans by time left, narrowed to a body part. Take one, sign it, and the next ope
 - Two people reading the same scan. Lock it when somebody opens it, and free it again when nothing happens.
 - A routine scan that never comes up because urgent ones keep arriving. Sort by time left, not by urgency alone.
 - A risk that nobody ever changes. Ask at each call whether it got worse.
+- Telling a contact who the ill person is. Say only that they were near somebody.
 
 ## Often used with it
 

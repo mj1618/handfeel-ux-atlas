@@ -3,7 +3,7 @@
 
 Send a link. Your friend types a name and plays, without the game and without an account.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Games one person owns, and first games with somebody new

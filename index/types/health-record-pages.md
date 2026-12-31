@@ -3,8 +3,8 @@
 
 Let a patient understand a result or their history, and know if they must do something.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: health-record-pages/share-with-doctor-or-family, health-record-pages/bring-records-from-elsewhere, health-record-pages/illnesses-in-the-family, health-record-pages/glasses-prescription-by-year.
-10 options, most useful first. Usefulness 32 of 100, which is how likely a normal product needs this. Also called: patient record, test results page, lab results, medical history, health summary, patient portal record, personal health record, blood test results, care plan, vitals chart, share health data, family sharing, share my record, proxy access, who can see my record, health records import, import medical records, link another clinic, document reconcile, reconcile records, connect health provider, family health history, family tree, pedigree, genogram, eye test, glasses prescription, lens values, optician record.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: health-record-pages/share-with-doctor-or-family, health-record-pages/bring-records-from-elsewhere, health-record-pages/illnesses-in-the-family, health-record-pages/glasses-prescription-by-year, health-record-pages/organ-donation-choice.
+11 options, most useful first. Usefulness 32 of 100, which is how likely a normal product needs this. Also called: patient record, test results page, lab results, medical history, health summary, patient portal record, personal health record, blood test results, care plan, vitals chart, share health data, family sharing, share my record, proxy access, who can see my record, health records import, import medical records, link another clinic, document reconcile, reconcile records, connect health provider, family health history, family tree, pedigree, genogram, eye test, glasses prescription, lens values, optician record, organ donor registration, organ donation decision, organ donor register, opt out of organ donation, donor card, last wishes.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If patients have records at another clinic, or on paper: **Bring in records from another clinic** (`bring-records-from-elsewhere`). Every item stands beside their own, so nothing is doubled and no contradiction goes in unseen.
 - If a doctor asks which illnesses run in the family: **Family health history as a tree** (`illnesses-in-the-family`). The same illness lights up across the tree, with the side and the ages.
 - If people order glasses or ask if their eyes got worse: **Eye test and glasses prescription** (`glasses-prescription-by-year`). Two eyes, four values in plain words, the last test beside them, and a copy button.
+- If adults should record whether they want to give organs: **Organ donation choice** (`organ-donation-choice`). Every answer has the same weight, and the family hears of it.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Results table by date | A grid of numbers | One line above the table | Best: all tests, all dates | Only tests | Highest: numbers before meaning | Fair: two dates at a time |
 | Eye test and glasses prescription | Two eyes, four values each | When a new test is due | Best for lens values, with copy | Older eye tests, one press | Low: each value explained | Good: same small table |
 | Care plan with daily tasks | Tasks for today | Best for today, booking lower down | Goals only, rest one press | One press, then a long scroll | Low | Very good, used daily |
+| Organ donation choice | Four answers of equal weight | What each answer leads to | Not for that | Earlier answers with dates | Low: calm, no pressure | Good: one column |
 
 ## Options
 
@@ -87,6 +89,11 @@ Right and left eye as two rows of lens values, in plain words, beside the last t
 Today's tasks to tick off, what the clinic does and when, and how close the goals are. Best for: Living with a condition, recovering after an operation, pregnancy, and coaching over months. Avoid when: Single visits, or clinics where nobody looks at the ticks. In the test: A short list for today that is friendly about missed days and strict about dangerous readings.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/care-plan-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/care-plan-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/care-plan-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/care-plan-page.html)
 
+### 11. Organ donation choice (`organ-donation-choice`)
+
+Yes, only some organs, no, or somebody decides; beside it stands what each answer means. Best for: Patient portals, health apps and government registers where adults record a wish. Avoid when: Care wishes for the time before death. They need a talk with a doctor and another form.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/organ-donation-choice.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/organ-donation-choice.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/previews/organ-donation-choice-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-record-pages/organ-donation-choice.html)
+
 ## Pitfalls
 
 - A red number is the first news. Say in words what it means and what happens next, then show the number.
@@ -106,6 +113,8 @@ Today's tasks to tick off, what the clinic does and when, and how close the goal
 - Records from two places are joined without asking. "Every day" and "every second day" for the same tablet is a question for the person, and later for the doctor.
 - A family page that only takes facts. “I do not know” is an answer, and different from “healthy”.
 - Lens values in small type without the minus. A lost minus makes the wrong glasses, so copy the values, never retype them.
+- A donation page that praises Yes. Give all answers the same size and tone, or people stop trusting the record.
+- A choice nobody knows about. The family is asked in the hospital, so offer a message to them right after saving.
 
 ## Test results
 

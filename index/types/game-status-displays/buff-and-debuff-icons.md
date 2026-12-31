@@ -3,7 +3,7 @@
 
 An icon for every effect on you, with the time left: round ones help, square ones harm.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Role-playing and team games with effects that last between a few seconds and some minutes

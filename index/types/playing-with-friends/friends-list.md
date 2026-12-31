@@ -3,7 +3,7 @@
 
 Friends in a game stand on top with what they play and how many places are free. Press Join.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any game people play with the same friends again and again
@@ -77,3 +77,4 @@ Same list over the full width. The text goes on to a second line, the button sta
 - [Open games list (server browser)](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/open-games-list.md) in Game lobbies and matchmaking: A list of games others have opened, with free places. Press Join on the one you like.
 - [Party lobby: figures in a row](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/party-figures.md) in Game lobbies and matchmaking: Friends stand side by side as figures. The leader picks the game and finds a match.
 - Alternative to [Corner button with game dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-launchers/corner-button-game-dashboard.md) in Game launchers and overlays: A round button in the corner of the menu opens medals, best times and friends.
+- Alternative to [Guild or clan page](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends/guild-with-shared-goals.md): A lasting group with a goal for the week, who gave what, members, and the next battle.

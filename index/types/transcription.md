@@ -4,7 +4,7 @@
 Turn a recording or a picture of a page into text with the right words and names.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: speech to text, transcript editor, speaker labels, diarisation, diarization, fix speaker names in transcript, transcription view, language choice for transcription, custom words, transcription dictionary, personal dictionary, keyword boosting, meeting recorder, lesson recorder, voice to text, transcribe a handwritten page, page transcription, handwriting transcription, manuscript transcription, crowdsourced transcription, volunteer transcription, OCR text correction, correct machine reading, transcribe an old document.
+8 options, most useful first. Usefulness 30 of 100, which is how likely a normal product needs this. Also called: speech to text, transcript editor, speaker labels, diarisation, diarization, fix speaker names in transcript, transcription view, language choice for transcription, custom words, transcription dictionary, personal dictionary, keyword boosting, meeting recorder, lesson recorder, voice to text, transcribe a handwritten page, page transcription, handwriting transcription, manuscript transcription, crowdsourced transcription, volunteer transcription, OCR text correction, correct machine reading, transcribe an old document, tier viewer, tiers, multi-layer annotation, speech annotation, gesture annotation, annotation timeline, overlapping speech, interlinear translation.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If nobody will ever fill in a word list: **Vocabulary learned from corrections** (`learn-from-corrections`). The list grows out of corrections people make anyway.
 - If somebody presents slides or draws while talking: **Recording with slides and transcript** (`recording-with-slides`). The words stay beside the slide they were about.
 - If the words are on paper: old letters, ledgers, forms: **Transcribe a page picture** (`page-beside-the-lines`). The line you type is lit up in the picture, and a second person checks it.
+- If who spoke when matters, people talk at once, or gestures and a translation belong to it: **Rows for each speaker under the recording** (`rows-for-each-speaker`). Each has a row of its own on the same line of time.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Name each voice by its sample | Right after transcribing | Who said what, everywhere | One name per voice | Yes, if voices are kept | Good |
 | Transcribe a page picture | While reading the page | Every word on a page | High: typing line by line | No | Fair: picture above, lines below |
 | Vocabulary learned from corrections | While correcting the text | Wrong words, everywhere | One press after a correction | Yes, word by word | Good, a bar at the bottom |
+| Rows for each speaker under the recording | While listening, piece by piece | Who, when, and what else happened | High: piece by piece | No | Fair, rows scroll sideways |
 
 ## Options
 
@@ -66,6 +68,11 @@ The page on the left, a line to type on the right. The line you are on lights up
 Correct a word in the text; it offers to change the others and to remember the spelling. Best for: Products where people correct transcripts anyway and nobody looks after a word list. Avoid when: Transcripts are read and never corrected: then nothing is ever learned.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription/learn-from-corrections.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/transcription/previews/learn-from-corrections.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/transcription/previews/learn-from-corrections-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/transcription/learn-from-corrections.html)
 
+### 8. Rows for each speaker under the recording (`rows-for-each-speaker`)
+
+One row for each voice, translation or gesture, all on the same line of time. Best for: Research, language work and court recordings, where who spoke when and what they did matters. Avoid when: You only need the words: a running text is faster to read and to correct.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription/rows-for-each-speaker.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/transcription/previews/rows-for-each-speaker.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/transcription/previews/rows-for-each-speaker-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/transcription/rows-for-each-speaker.html)
+
 ## Pitfalls
 
 - Renaming everywhere when somebody meant one passage. Say how many passages will change, and offer Undo.
@@ -81,6 +88,6 @@ Correct a word in the text; it offers to change the others and to remember the s
 
 ## Often used with it
 
-[Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md), [Calls and recordings](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Speaking instead of typing](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Video galleries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md), [Sorting notes into groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md), [Video recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md), [AI tutors and practice partners](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-tutors.md), [What a model found and why](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md), [Sound editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/sound-editing.md)
+[Meeting notes and action items](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes.md), [Calls and recordings](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-recordings.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Video editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Speaking instead of typing](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-input-fields.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Video galleries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md), [Sorting notes into groups](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps.md), [Video recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-recording.md), [Medical notes and discharge letters](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md), [AI tutors and practice partners](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-tutors.md), [What a model found and why](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-results.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=transcription. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.json

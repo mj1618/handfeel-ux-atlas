@@ -3,7 +3,7 @@
 
 One page for one test: register the kit by its number, take the sample, post it, read the result.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any test by post, bought here or in a shop, where people come back several times in two weeks
@@ -85,3 +85,4 @@ The task comes first, the six steps stand below it. The camera can read the numb
 - [Test result with a doctor's call](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests/result-with-doctor-call.md): A result that needs care comes with the time a doctor calls you, above the number itself.
 - [Test results in plain words](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/results-explained.md) in Health record and test result pages: Each result says what it means and what to do. The number and its range come after.
 - Alternative to [Which test fits? Questions first](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests/which-test-questions.md): Three questions, one at a time, end in one test with its price, or in better advice than a test.
+- Alternative to [You were near someone who was ill (exposure alert)](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests/you-were-near-someone-ill.md): A warning says when and how close it was, how big the risk is, and on which day to test.

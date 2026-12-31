@@ -3,7 +3,7 @@
 
 Type an address with its size and read the first, the last and how many it covers.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Firewall rules, allowed networks, cloud networks, routers

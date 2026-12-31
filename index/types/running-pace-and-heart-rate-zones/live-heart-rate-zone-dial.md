@@ -3,7 +3,7 @@
 
 During the run: a dial with five zones, your heart rate in the middle, and “Slow down”.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Treadmill and bike screens, a phone on the arm, classes

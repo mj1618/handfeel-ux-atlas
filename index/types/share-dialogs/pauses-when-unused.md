@@ -3,7 +3,7 @@
 
 Shows when each person last opened it. After 90 days without use, access pauses.
 
-One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 22 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 A new idea of this atlas, not seen in a product yet. Lists go stale because removing people feels risky, and a fixed end date cuts off people who still need it. Here use decides, and coming back costs one press. Closest: Microsoft Entra, where an admin's review blocks guests who do not sign in, and Android, which resets permissions of unused apps. We found neither for a single document. Weak where people come once a year, do not want their last visit seen, or a stolen account wakes old access: then let the owner say yes first.

@@ -3,8 +3,8 @@
 
 Ask for time off, answer requests, see who is away, and set the rules.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: leave/change-or-cancel-approved-leave, leave/mark-many-days-and-people, leave/kinds-of-leave, leave/time-off-in-lieu, leave/what-happens-to-unused-days.
-11 options, most useful first. Usefulness 54 of 100, which is how likely a normal product needs this. Also called: time off request, PTO, annual leave, vacation request, holiday booking, leave management, absence calendar, holiday planner, wallchart, who's away, leave balance, vacation tracker, sick leave, bulk leave entry, batch leave, office closure, company shutdown days, record leave for several employees, time-off calendar, leave types, leave types setup, leave policy, leave settings, accrual rules, carry-over rules, time off policy, entitlement, cancel time off, amend leave, shorten holiday, cancel approved leave, change approved leave, return early from leave, TOIL, time off in lieu, comp time, compensatory leave, overtime balance, flexitime balance, leave year rollover, leave carry-over, carry forward leave, leave encashment, holiday rollover, sell leave, PTO payout, use it or lose it.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: leave/change-or-cancel-approved-leave, leave/mark-many-days-and-people, leave/kinds-of-leave, leave/time-off-in-lieu, leave/what-happens-to-unused-days, leave/parental-leave-planner.
+12 options, most useful first. Usefulness 54 of 100, which is how likely a normal product needs this. Also called: time off request, PTO, annual leave, vacation request, holiday booking, leave management, absence calendar, holiday planner, wallchart, who's away, leave balance, vacation tracker, sick leave, bulk leave entry, batch leave, office closure, company shutdown days, record leave for several employees, time-off calendar, leave types, leave types setup, leave policy, leave settings, accrual rules, carry-over rules, time off policy, entitlement, cancel time off, amend leave, shorten holiday, cancel approved leave, change approved leave, return early from leave, TOIL, time off in lieu, comp time, compensatory leave, overtime balance, flexitime balance, leave year rollover, leave carry-over, carry forward leave, leave encashment, holiday rollover, sell leave, PTO payout, use it or lose it, parental leave planner, maternity leave, paternity leave, shared parental leave, maternity pay calculator, adoption leave.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -20,6 +20,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If plans change after the leave was agreed: **Change or cancel approved leave** (`change-or-cancel-approved-leave`). You give back single days or all, see what returns, and the old dates hold until the approver agrees.
 - If people work over now and then and get the hours back: **Time off in lieu: overtime as hours to take back** (`time-off-in-lieu`). Each piece of overtime keeps its own end date, so hours are used before they are lost.
 - If the leave year ends and days are left over: **Unused leave at year end** (`what-happens-to-unused-days`). It shows what each person keeps, gets paid or loses while it can still be changed.
+- If two parents share the weeks around a birth: **Parental leave planner for two parents** (`parental-leave-planner`). The birth sets what is allowed, not a balance. It shows broken rules, pay by month and the days to tell.
 
 ## Compare
 
@@ -35,6 +36,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Time off in lieu: overtime as hours to take back | Everybody who works overtime | Overtime you worked | No | In hours, each with its end | A few hours | Good: list, then form |
 | Unused leave at year end | HR, and each person once | Days left on the last day | Everybody’s days, no dates | Split three ways | None: it settles the rest | Good: a block per person |
 | Leave balance over time | People who save up days | Your balance | No | For any day, as a line | Several, to try | Good: drag the line |
+| Parental leave planner for two parents | Two parents, once per child | The day of the birth | The other parent | Pay by month instead | Several, for two people | Good: tap, then set weeks |
 | Suggested leave dates | People with free dates | How long you want | Leaves out thin days | After each suggestion | One | Good: short rows |
 
 ## Options
@@ -89,7 +91,12 @@ A preview for each person: how many days move on, are paid out or end, before th
 A line shows the balance day by day: earned, taken, and what ends with the leave year. Best for: Leave that is earned month by month, limits on what moves into the next year, and anybody saving up for a long trip. Avoid when: Everybody gets a flat 25 days on 1 January. Then "18 left" is enough. In the test: One clear answer to one question. The red drop in March is what makes people act.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/leave-balance-over-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/leave-balance-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/leave-balance-over-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/leave-balance-over-time.html)
 
-### 11. Suggested leave dates (`suggested-leave-dates`)
+### 11. Parental leave planner for two parents (`parental-leave-planner`)
+
+Draw weeks for both parents on one line and see rules, pay by month and the last day to tell. Best for: Employers, unions and offices whose people plan a year around a birth and share the weeks. Avoid when: One parent, one fixed length. Then two dates in the request form do it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/parental-leave-planner.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/parental-leave-planner.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/parental-leave-planner-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/parental-leave-planner.html)
+
+### 12. Suggested leave dates (`suggested-leave-dates`)
 
 Say how long you want to be away; get dates that use the fewest leave days and fit the team. Best for: "I need ten days off some time this spring." People with free dates, and teams where requests are often turned down. Avoid when: The dates are fixed by a wedding, a flight or school holidays. In the test: Feels like a favour: the hard sum is done and the answer is a short list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/leave/suggested-leave-dates.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/suggested-leave-dates.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/previews/suggested-leave-dates-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/leave/suggested-leave-dates.html)
@@ -110,6 +117,7 @@ Say how long you want to be away; get dates that use the fewest leave days and f
 - Entering a closed week for everybody without leaving out people who are away or do not work then. They lose the days twice.
 - Changing a rule in the middle of the year for days people already have. Let it count from the next leave year.
 - Deleting the approved dates as soon as somebody asks to change them. Until the yes, the old dates hold.
+- Parental leave fixed to calendar dates. Babies come early: count from the birth and move everything.
 
 ## Test results
 

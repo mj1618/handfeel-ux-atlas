@@ -3,7 +3,7 @@
 
 Choose role, place and experience. See what others pay, with your band and people on the same scale.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Before an ad goes out, when somebody has another offer, and once a year when bands are looked at.

@@ -3,7 +3,7 @@
 
 The next pay with its deadline and what is missing, then the cost of each month and its pay runs.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The first page of a payroll product, and owners who ask what staff cost.

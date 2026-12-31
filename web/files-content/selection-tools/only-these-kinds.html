@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Only these kinds can be selected</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 24px; background: var(--bg); }
+  .ed { max-width: 1120px; margin: 0 auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: clip; }
+  .ed__top, .ed__foot { display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-width: 0; } .ed__top { border-bottom: 1px solid var(--line); } .ed__foot { border-top: 1px solid var(--line); min-height: 56px; flex-wrap: wrap; column-gap: 16px; }
+  .ed__top h1 { flex: 1; min-width: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0; }
+  .ed__foot p { flex: 1 1 240px; margin: 0; min-width: 0; }
+  .stage { position: relative; overflow: hidden; }
+  .art { position: relative; display: block; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -3px; }
+  .art:focus-visible { outline: 3px solid var(--accent); }
+  .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line-press); flex: none; }
+  @media (max-width: 859px) { body { padding: 0; background: var(--surface); } .ed { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; } }
+  @media (max-width: 639px) { .ed__foot p { flex-basis: 100%; min-height: 40px; } }
+  .hit { fill: none; stroke: transparent; } .art [data-id] { cursor: pointer; }
+  .under { fill: none; stroke: var(--on-strong); stroke-linejoin: round; stroke-linecap: round; pointer-events: none; } .line { fill: none; stroke: var(--primary); stroke-linejoin: round; stroke-linecap: round; pointer-events: none; } .grip { fill: var(--surface); stroke: var(--primary); pointer-events: none; }
+  .art [data-id] { cursor: default; } .art.can { cursor: pointer; } .art text { font-family: var(--font-ui); font-weight: 700; pointer-events: none; user-select: none; }
+  .rub { fill: var(--primary); fill-opacity: .1; stroke: var(--primary); pointer-events: none; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) 288px; } .side { border-left: 1px solid var(--line); padding: 20px; min-width: 0; } .side h2 { font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); margin: 0 0 8px; }
+  .kinds { list-style: none; margin: 0; padding: 0; } .kinds li { display: flex; align-items: center; gap: 4px; min-height: 48px; } .kinds li.sep { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
+  .kinds label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; } .kinds .n { margin-left: auto; color: var(--text-muted); font-variant-numeric: tabular-nums; } .kinds .ui-btn { min-width: 52px; } .kinds .gap { width: 52px; flex: none; }
+  .ed__foot p b { font-weight: var(--fw-strong); }
+  @media (max-width: 859px) { .split { grid-template-columns: minmax(0, 1fr); } .side { border-left: 0; border-top: 1px solid var(--line); padding: 12px 16px; } .kinds li.sep { margin-top: 0; padding-top: 0; } }
+</style>
+</head>
+<body>
+<main class="ed">
+  <header class="ed__top"><h1>Drawing</h1>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" type="button" data-ui-tip="Undo" data-ui-tip-key="mod+z" data-ui-key="mod+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="undo"></i></button>
+    <button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" type="button" data-ui-tip="Redo" data-ui-key="mod+shift+z" data-ui-tip-side="bottom" disabled><i data-ui-icon="redo"></i></button>
+    <button class="ui-btn ui-btn--primary" id="paint" type="button" data-ui-menu="colours" data-ui-align="end" disabled>Change colour</button>
+  </header>
+  <div class="ui-menu" id="colours" popover aria-label="New colour"></div>
+  <div class="split">
+    <div class="stage" id="stage"><svg class="art" id="art" tabindex="0" role="application" aria-label="Drawing of a plant, a mug, a picture and a clock" aria-describedby="keys"></svg></div>
+    <aside class="side" aria-labelledby="kh"><h2 id="kh">Can be selected</h2><ul class="kinds" id="kinds"></ul></aside>
+  </div>
+  <footer class="ed__foot" data-ui-foot><p id="hint" aria-live="polite"></p><button class="ui-btn" id="on" type="button" hidden></button></footer>
+  <p class="ui-sr" id="keys">Arrow keys go from object to object among the ticked kinds. Escape deselects.</p>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), tone = (v, a = 1) => `rgb(${v.join(' ')} / ${a})`, n1 = (v) => Math.round(v * 10) / 10, dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), coarse = matchMedia('(pointer: coarse)').matches;
+
+/* The sample picture, drawn here. Its colours belong to the picture and stay the same in every theme. */
+const COL = { green: [70, 122, 86], green2: [86, 138, 96], green3: [58, 104, 78], clay: [196, 104, 72], cream: [244, 232, 212], ink: [48, 52, 62], yellow: [238, 186, 62], wood: [122, 84, 58], sky: [186, 214, 224], hill: [122, 164, 116], hill2: [112, 156, 92], pot: [226, 206, 180], navy: [52, 84, 128], red: [178, 62, 58], glass: [46, 92, 84] };
+const box = (x, y, w, h, r = 0) => ({ d: `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}z`, b: [x, y, w, h] });
+const ell = (x, y, rx, ry = rx) => ({ d: `M${x - rx} ${y}a${rx} ${ry} 0 1 1 ${2 * rx} 0a${rx} ${ry} 0 1 1 ${-2 * rx} 0z`, b: [x - rx, y - ry, 2 * rx, 2 * ry] });
+const seg = (x, y, a, b) => ({ d: `M${x} ${y}L${a} ${b}`, b: [Math.min(x, a), Math.min(y, b), Math.abs(a - x), Math.abs(b - y)] });
+const LEAVES = [[-162, 118, 24, 'green'], [-18, 118, 24, 'green'], [-140, 168, 28, 'green2'], [-40, 160, 28, 'green'], [-116, 196, 31, 'green'], [-64, 192, 31, 'green3'], [-90, 214, 34, 'green'], [-103, 124, 26, 'green3'], [-77, 124, 26, 'green2']];
+function leaf(ang, len, wid) {
+  const r = ang * Math.PI / 180, c = Math.cos(r), s = Math.sin(r), q = (x, y) => [265 + x * c - y * s, 388 + x * s + y * c], P = [[0, 0], [len * .3, -wid], [len * .75, -wid * .9], [len, 0], [len * .75, wid * .9], [len * .3, wid], [0, 0]].map((p) => q(...p)), f = (p) => p.map((v) => v.toFixed(1)).join(' ');
+  const mid = [P[0], P[3], q(len * .5, wid * .72), q(len * .5, -wid * .72)], xs = mid.map((p) => p[0]), ys = mid.map((p) => p[1]), x = Math.min(...xs), y = Math.min(...ys);
+  return { leaf: { d: `M${f(P[0])}C${f(P[1])} ${f(P[2])} ${f(P[3])}C${f(P[4])} ${f(P[5])} ${f(P[6])}z`, b: [x, y, Math.max(...xs) - x, Math.max(...ys) - y] }, vein: seg(...q(len * .2, 0).map((v) => +v.toFixed(1)), ...q(len * .84, 0).map((v) => +v.toFixed(1))) };
+}
+const ITEMS = [];
+const add = (id, name, kind, group, shape, fill, line, lw = 0) => ITEMS.push({ id, name, kind, group, ...shape, fill: fill && COL[fill], line: line && COL[line], lw });
+add('sky', 'Sky', 'Rectangle', 'picture', box(425, 70, 150, 200), 'sky'); add('sun', 'Sun', 'Circle', 'picture', ell(530, 125, 22), 'yellow');
+add('hill', 'Hill', 'Free shape', 'picture', { d: 'M425 206C462 168 500 172 575 214V270H425z', b: [425, 178, 150, 92] }, 'hill'); add('hill2', 'Front hill', 'Free shape', 'picture', { d: 'M425 246C480 236 520 206 575 196V270H425z', b: [425, 196, 150, 74] }, 'hill2');
+add('frame', 'Frame', 'Rectangle', 'picture', box(425, 70, 150, 200, 2), null, 'wood', 12);
+add('face', 'Clock face', 'Circle', 'clock', ell(690, 165, 54), 'cream', 'ink', 8);
+[[690, 121, 690, 131], [734, 165, 724, 165], [690, 209, 690, 199], [646, 165, 656, 165]].forEach((t, i) => add('tick' + i, 'Hour mark', 'Line', 'clock', seg(...t), null, 'ink', 4));
+add('hour', 'Hour hand', 'Line', 'clock', seg(690, 165, 668, 150), null, 'ink', 6); add('minute', 'Minute hand', 'Line', 'clock', seg(690, 165, 713, 137), null, 'ink', 4);
+LEAVES.forEach(([a, l, w, c], i) => { const o = leaf(a, l, w); add('leaf' + i, 'Leaf', 'Leaf', 'leaves', o.leaf, c); add('vein' + i, 'Leaf vein', 'Line', 'leaves', o.vein, null, 'hill', 2); });
+add('pot', 'Pot', 'Free shape', 'potgroup', { d: 'M205 400H325L311 492Q310 500 302 500H228Q220 500 219 492z', b: [205, 400, 120, 100] }, 'pot'); add('rim', 'Pot rim', 'Rectangle', 'potgroup', box(198, 380, 134, 28, 4), 'pot');
+add('handle', 'Mug handle', 'Free shape', 'mug', { d: 'M566 384C632 372 632 470 562 462', b: [558, 376, 64, 92] }, null, 'clay', 16);
+add('body', 'Mug', 'Free shape', 'mug', { d: 'M440 350H574V464Q574 500 538 500H476Q440 500 440 464z', b: [440, 350, 134, 150] }, 'clay'); add('stripe1', 'Stripe', 'Rectangle', 'mug', box(440, 392, 134, 12), 'cream'); add('stripe2', 'Stripe', 'Rectangle', 'mug', box(440, 412, 134, 12), 'cream');
+add('lemon1', 'Lemon', 'Ellipse', 'lemons', ell(664, 478, 31, 23), 'yellow'); add('lemon2', 'Lemon', 'Ellipse', 'lemons', ell(716, 488, 31, 23), 'yellow');
+add('book1', 'Book', 'Rectangle', 'books', box(10, 468, 138, 32, 3), 'navy'); add('book2', 'Book', 'Rectangle', 'books', box(22, 438, 118, 30, 3), 'red'); add('book3', 'Book', 'Rectangle', 'books', box(14, 412, 106, 26, 3), 'cream');
+add('glass', 'Bottle', 'Free shape', 'bottle', { d: 'M842 262H872V318C872 340 894 344 894 372V488Q894 500 882 500H832Q820 500 820 488V372C820 344 842 340 842 318z', b: [820, 262, 74, 238] }, 'glass'); add('label', 'Bottle label', 'Rectangle', 'bottle', box(820, 392, 74, 62), 'cream'); add('cap', 'Bottle cap', 'Rectangle', 'bottle', box(840, 250, 34, 20, 3), 'wood');
+/* what gets in the way in a real drawing: words, measurements, and a locked background */
+const words = (id, name, x, y, w, h, text, size, fill) => ITEMS.push({ id, name, kind: 'text', text, size, ...box(x, y, w, h), tx: x + w / 2, ty: y + h / 2, fill: COL[fill], line: null, lw: 0 });
+words('t1', 'Book title', 34, 473, 92, 22, 'BREAD', 15, 'cream'); words('t2', 'Book title', 36, 443, 92, 20, 'GARDEN', 14, 'cream'); words('t3', 'Label text', 826, 404, 62, 38, 'OIL', 24, 'ink'); words('t4', 'Picture title', 440, 78, 74, 20, 'June', 16, 'ink');
+const dim = (id, x, y, y2, text) => ITEMS.push({ id, name: 'Measurement', kind: 'dim', text, size: 14, d: `M${x - 7} ${y}h14M${x} ${y}V${y2}M${x - 7} ${y2}h14`, b: [x - 7, y, 14, y2 - y], tx: x - 30, ty: (y + y2) / 2, fill: null, line: COL.navy, lw: 2 });
+dim('d1', 186, 380, 500, '12 cm'); ITEMS.at(-1).tx = 186; ITEMS.at(-1).ty = 517; dim('d2', 420, 350, 500, '15 cm');
+ITEMS.unshift({ id: 'wall', name: 'Wall', locked: 1, ...box(-400, 0, 2000, 450), fill: [238, 231, 220], line: null, lw: 0 }, { id: 'table', name: 'Table', locked: 1, ...box(-400, 450, 2000, 110), fill: [214, 196, 172], line: null, lw: 0 });
+ITEMS.forEach((o) => { if (o.kind !== 'text' && o.kind !== 'dim') o.kind = o.fill ? 'shape' : 'line'; });
+const KINDS = [['shape', 'Shapes', 'shape'], ['line', 'Lines', 'line'], ['text', 'Text', 'text'], ['dim', 'Measurements', 'measurement']], NAME = Object.fromEntries(KINDS.map(([k, n]) => [k, n]));
+
+const H = 560, art = $('#art'), COLOURS = [['Blue', [52, 104, 176]], ['Red', [190, 58, 62]], ['Green', [64, 136, 84]], ['Yellow', [232, 178, 48]], ['Grey', [128, 130, 136]]];
+let objs = ITEMS.map((o) => ({ ...o })), hist = [], ahead = [], view = { k: 1, x: 0, w: 900 }, sel = [], on = { shape: false, line: true, text: false, dim: false }, locked = false, over = null, rub = null, said = null;
+const by = (id) => objs.find((o) => o.id === id), can = (o) => on[o.kind] && (!o.locked || locked), dot = (c) => `<i class="dot" style="background:${tone(c)}"></i>`;
+const many = (l) => { const k = new Set(l.map((id) => by(id).kind)), w = k.size === 1 ? KINDS.find(([x]) => k.has(x))[2] : 'object'; return `${l.length} ${w}${l.length === 1 ? '' : 's'}`; };
+const label = (o) => o.text ? `<text x="${o.tx}" y="${o.ty}" font-size="${o.size}" text-anchor="middle" dominant-baseline="central" fill="${tone(o.fill || o.line)}">${o.text}</text>` : '';
+const shape = (o) => o.kind === 'text' ? `<path d="${o.d}" data-id="${o.id}" fill="transparent"/>${label(o)}` : `<path d="${o.d}" data-id="${o.id}" fill="${o.fill ? tone(o.fill) : 'none'}"${o.line ? ` stroke="${tone(o.line)}" stroke-width="${o.lw}" stroke-linecap="${o.lw < 10 ? 'round' : 'butt'}"` : ''}/>${o.fill ? '' : `<path d="${o.d}" data-id="${o.id}" class="hit" stroke-width="${Math.max(o.lw, 14 / view.k)}"/>`}${label(o)}`;
+const ring = (o, dash) => { const k = view.k, thin = !o.fill && o.lw < 10, c = `d="${o.d}"`; return thin ? `<path class="under" ${c} stroke-width="${o.lw + 6 / k}"/><path class="line" ${c} stroke-width="${o.lw + 1.5 / k}"/>` : `<path class="under" ${c} stroke-width="${5 / k}"/><path class="line" ${c} stroke-width="${2.5 / k}"${dash ? ` stroke-dasharray="${5 / k} ${5 / k}"` : ''}/>`; };
+const at = (e) => { const r = art.getBoundingClientRect(); return { x: view.x + (e.clientX - r.left) / view.k, y: (e.clientY - r.top) / view.k }; };
+/* everything under the pointer, from front to back: the first one of a ticked kind is taken */
+const under = (e) => [...new Set(document.elementsFromPoint(e.clientX, e.clientY).map((x) => art.contains(x) && x.dataset.id).filter(Boolean))].map(by);
+const inside = (b) => objs.filter((o) => can(o) && o.b[0] >= b.x && o.b[1] >= b.y && o.b[0] + o.b[2] <= b.x + b.w && o.b[1] + o.b[3] <= b.y + b.h).map((o) => o.id);
+const snap = () => ({ objs: objs.map((o) => ({ ...o })), sel }), keep = () => { hist.push(snap()); ahead = []; }, go = (from, to) => { if (!from.length) return; to.push(snap()); ({ objs, sel } = from.pop()); draw(); };
+$('#undo').onclick = () => go(hist, ahead); $('#redo').onclick = () => go(ahead, hist);
+function size() { const w = $('#stage').clientWidth; if (!w) return; const k = Math.min(1.1, w / (w < 640 ? 640 : 900)); view = { k, x: 450 - w / k / 2, w: w / k }; art.style.height = `${H * k}px`; art.setAttribute('viewBox', `${view.x} 0 ${view.w} ${H}`); draw(); }
+function draw() {
+  const live = rub ? [...new Set([...(rub.plus ? sel : []), ...inside(rub)])] : sel;
+  art.innerHTML = objs.map(shape).join('') + (over && !live.includes(over) && !rub ? ring(by(over), true) : '') + live.map((id) => ring(by(id))).join('') + (rub ? `<rect class="rub" x="${rub.x}" y="${rub.y}" width="${rub.w}" height="${rub.h}" stroke-width="${1.5 / view.k}"/>` : '');
+  $('#paint').disabled = !sel.length; $('#undo').disabled = !hist.length; $('#redo').disabled = !ahead.length;
+  const none = !KINDS.some(([k]) => on[k]), t = said ? said.text : none ? 'Nothing can be selected. Tick a kind first.' : live.length ? `<b>${many(live)} selected</b>` : `Click, or drag a box around ${KINDS.filter(([k]) => on[k]).length === 4 ? 'things' : KINDS.filter(([k]) => on[k]).map(([, n]) => n.toLowerCase()).join(', ')}.`;
+  if ($('#hint').innerHTML !== t) $('#hint').innerHTML = t; $('#on').hidden = !said?.kind; if (said?.kind) $('#on').textContent = said.kind === 'locked' ? 'Allow locked objects' : `Tick ${NAME[said.kind].toLowerCase()}`;
+}
+/* the list is drawn once; ticking only changes the boxes */
+$('#kinds').innerHTML = `<li><label><input class="ui-check" type="checkbox" id="all"><span>All kinds</span></label></li>` + KINDS.map(([k, n]) => `<li><label><input class="ui-check" type="checkbox" data-k="${k}"><span>${n}</span><span class="n">${objs.filter((o) => o.kind === k && !o.locked).length}</span></label><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-only="${k}" aria-label="Only ${n.toLowerCase()}">Only</button></li>`).join('') + `<li class="sep"><label><input class="ui-check" type="checkbox" id="lock"><i data-ui-icon="lock sm"></i><span>Locked objects</span><span class="n">2</span></label><span class="gap"></span></li>`;
+function ticks() { const n = KINDS.filter(([k]) => on[k]).length; KINDS.forEach(([k]) => { $(`[data-k="${k}"]`).checked = on[k]; }); $('#all').checked = n === 4; $('#all').indeterminate = n > 0 && n < 4; $('#lock').checked = locked; said = null; draw(); }
+$('#kinds').addEventListener('change', (e) => { const t = e.target; if (t.id === 'all') { for (const [k] of KINDS) on[k] = t.checked; } else if (t.id === 'lock') locked = t.checked; else on[t.dataset.k] = t.checked; ticks(); });
+$('#kinds').addEventListener('click', (e) => { const k = e.target.closest('[data-only]')?.dataset.only; if (!k) return; for (const [x] of KINDS) on[x] = x === k; ticks(); ui.say(`Only ${NAME[k].toLowerCase()} can be selected`); });
+$('#on').onclick = () => { const s = said; if (s.kind === 'locked') { locked = true; on[by(s.id).kind] = true; } else on[s.kind] = true; sel = [s.id]; ticks(); art.focus({ preventScroll: true }); };
+function take(l, plus) { const hit = l.find(can), top = l[0]; said = null; if (!hit) { if (!plus) sel = []; const real = l.find((o) => !o.locked) || top; if (real) said = { id: real.id, kind: real.locked ? 'locked' : real.kind, text: real.locked ? `${real.name} is locked, so the click passed over it.` : `<b>${real.name}</b> was passed over: ${NAME[real.kind].toLowerCase()} are not ticked.` }; } else if (plus) sel = sel.includes(hit.id) ? sel.filter((x) => x !== hit.id) : [...sel, hit.id]; else sel = [hit.id]; over = null; draw(); }
+let g = null;
+art.addEventListener('pointerdown', (e) => { if (e.button) return; const p = at(e); g = { p, x: e.clientX, y: e.clientY, l: under(e), plus: e.shiftKey }; art.setPointerCapture(e.pointerId); });
+art.addEventListener('pointermove', (e) => { if (g) { if (!rub && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 5) return; const p = at(e); said = null; rub = { x: Math.min(p.x, g.p.x), y: Math.min(p.y, g.p.y), w: Math.abs(p.x - g.p.x), h: Math.abs(p.y - g.p.y), plus: g.plus }; draw(); return; } if (e.pointerType !== 'mouse') return; const o = under(e).find(can)?.id || null; art.classList.toggle('can', !!o); if (o !== over) { over = o; draw(); } });
+art.addEventListener('pointerup', (e) => { if (!g) return; const q = g; g = null; if (rub) { const l = inside(rub); sel = rub.plus ? [...new Set([...sel, ...l])] : l; rub = null; draw(); ui.say(`${many(sel)} selected`); } else take(q.l, q.plus || (e.pointerType === 'touch' && sel.length > 1)); });
+art.addEventListener('pointercancel', () => { g = rub = null; draw(); }); art.addEventListener('pointerleave', () => { if (over) { over = null; draw(); } });
+art.addEventListener('keydown', (e) => { const s = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (s) { e.preventDefault(); const l = objs.filter((o) => can(o) && (o.locked || (o.b[0] + o.b[2] > view.x + 12 && o.b[0] < view.x + view.w - 12))); if (!l.length) return; const i = l.findIndex((o) => o.id === sel.at(-1)), o = l[i < 0 ? 0 : (i + s + l.length) % l.length]; said = null; sel = e.shiftKey ? [...new Set([...sel, o.id])] : [o.id]; draw(); ui.say(o.name); } if (e.key === 'Escape') { e.preventDefault(); sel = []; said = null; draw(); } });
+$('#colours').innerHTML = COLOURS.map(([n, c], i) => `<button class="ui-menu__item" type="button" data-i="${i}">${dot(c)}<span>${n}</span></button>`).join('');
+$('#colours').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b || !sel.length) return; ui.hide($('#colours')); const [n, c] = COLOURS[b.dataset.i], l = sel.filter((id) => !by(id).locked), left = sel.length - l.length; if (!l.length) { ui.toast('Locked objects keep their colour. Unlock them first.'); return; } keep(); l.forEach((id) => { const o = by(id); if (o.fill) o.fill = c; else o.line = c; }); draw(); ui.toast(`${many(l)} changed to ${n.toLowerCase()}${left ? `, ${left} locked left as they were` : ''}`, { action: 'Undo', onAction: () => go(hist, ahead) }); });
+const PLANT = { x: 130, y: 180, w: 260, h: 246 };
+document.addEventListener('ui:state', () => { const s = ui.state; on = { shape: s === 'every-kind', line: s !== 'only-text', text: s === 'every-kind' || s === 'only-text', dim: s === 'every-kind' }; sel = s === 'only-text' ? ['t1', 't2', 't3', 't4'] : s === 'passed-over' ? [] : inside(PLANT); ticks(); if (s === 'passed-over') take([by('body')]); });
+new ResizeObserver(size).observe($('#stage'));
+</script>
+</body>
+</html>

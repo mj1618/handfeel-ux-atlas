@@ -81,7 +81,7 @@ Lists below each other, the button fixed at the bottom, Fill in as a sheet.
 ## Also consider
 
 - [Response inbox with status and owner](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/response-inbox.md): New answers wait in a list until somebody takes them, replies and marks them as done.
-- [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md): See who is here, who is late, and how much each person got done.
+- [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md): See who is here, who is late, if there are enough people, and how much each got done.
 - [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
 - [Time tracking and timesheets](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking.md): Record how long work took, correct it easily, and get it approved.
 - Alternative to [Safety check (roll call)](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-planning/safety-roll-call.md) in Emergency and business continuity plans: Ask everybody “Are you safe?” and watch who needs help and who has not answered.

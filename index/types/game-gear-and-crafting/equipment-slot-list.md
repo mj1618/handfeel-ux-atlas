@@ -3,7 +3,7 @@
 
 Pick a place on the left, and everything that fits it is listed with its difference.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Controller and phone games, and players who compare numbers
@@ -72,3 +72,4 @@ The list of places fills the screen. A tap opens what fits as its own page with 
 
 - [Equipment on a figure (paper doll)](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting/paper-doll-equipment.md): Your character stands in the middle and wears what you put on. Places sit around the body.
 - [Loadout editor](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting/loadout-editor.md): Save whole sets of gear under a name and change into one with one press.
+- Alternative to [Upgrade a thing, with cost and odds](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting/upgrade-with-cost-and-odds.md): Values now and after, what it costs and the chance that it works, all before you press.

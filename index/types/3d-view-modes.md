@@ -71,6 +71,6 @@ Draw a line across the scan from above. Below, see that thin slice from the side
 
 ## Often used with it
 
-[3D scene editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md), [3D modelling tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [CAD viewers with measuring](https://mj1618.github.io/handfeel-ux-atlas/index/types/cad-viewers.md), [Rulers, guides, snapping and exact sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides.md)
+[3D scene editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-editors.md), [3D modelling tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-modelling.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [CAD viewers with measuring](https://mj1618.github.io/handfeel-ux-atlas/index/types/cad-viewers.md), [Rulers, guides, snapping and exact sizes](https://mj1618.github.io/handfeel-ux-atlas/index/types/rulers-and-guides.md), [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=3d-view-modes. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-view-modes.json

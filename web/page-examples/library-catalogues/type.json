@@ -3,7 +3,7 @@
   "name": "Library catalogue, card and wishes",
   "section": "page-examples",
   "job": "Find a book in the library, borrow or reserve it, and ask for one that is missing.",
-  "summary": "Catalogue search, virtual shelf, wait times, loans, library card and purchase suggestions.",
+  "summary": "Catalogue search, virtual shelf, wait times, loans, recalls, library card, wishes and old records.",
   "usefulness": 27,
   "aka": [
     "OPAC",
@@ -20,7 +20,17 @@
     "membership card",
     "purchase suggestion",
     "suggest a title",
-    "acquisitions"
+    "acquisitions",
+    "recall request",
+    "recall a loan",
+    "early return request",
+    "genealogy search",
+    "family history search",
+    "census search",
+    "historical records search",
+    "fuzzy name search",
+    "sounds-like search",
+    "soundex"
   ],
   "tags": [
     "library",
@@ -29,7 +39,9 @@
     "reservations",
     "education",
     "council",
-    "barcode"
+    "barcode",
+    "archive",
+    "genealogy"
   ],
   "decide": [
     {
@@ -66,6 +78,16 @@
       "if": "Staff decide what to buy from readers’ wishes",
       "use": "purchase-suggestion-queue",
       "because": "Every suggestion gets an answer, and accepted ones become one order."
+    },
+    {
+      "if": "Somebody looks for a person in old papers with odd spelling",
+      "use": "person-in-old-records",
+      "because": "Names may sound alike and years may be off, and each record says why it fits."
+    },
+    {
+      "if": "A reader needs a book by a date and somebody else has it",
+      "use": "ask-for-a-loan-back",
+      "because": "The borrower gets a shorter date with the reason, and the reader sees the new day."
     }
   ],
   "compare": {
@@ -125,6 +147,20 @@
         "The book and who asked",
         "Accept",
         "List, then one wish"
+      ],
+      "person-in-old-records": [
+        "Researchers and families",
+        "A person and a year",
+        "Records, and why they fit",
+        "Keep a record",
+        "Search folds, records first"
+      ],
+      "ask-for-a-loan-back": [
+        "Reader, borrower and staff",
+        "A book on loan",
+        "Two dates to choose from",
+        "Ask for it back",
+        "One column, message with date"
       ]
     }
   },
@@ -142,7 +178,9 @@
     "An exact date for a wait that depends on other people: give a range",
     "A call number nobody explains: put it after the branch, so it reads as a place",
     "A barcode in the dark theme’s colours: scanners need black on white",
-    "Taking suggestions and never answering them"
+    "Taking suggestions and never answering them",
+    "Showing a reader who has the book. Say why it is needed, never by whom",
+    "An old record that is listed without a reason: say what fits, what is only close and what is missing"
   ],
   "usedIn": [
     "council-websites",
@@ -211,6 +249,54 @@
       "url": "https://koha-community.org/manual/latest/en/html/acquisitions.html",
       "publisher": "Koha",
       "howUsed": "Pending, accepted, ordered and rejected tabs, a reason for each answer, a notice to the reader, an order made from a suggestion.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Searching with Wild Cards",
+      "url": "https://help.ancestry.com/hc/en-us/articles/53933334751763-Searching-with-Wild-Cards",
+      "publisher": "Ancestry",
+      "howUsed": "Names in old records are spelled in several ways, and a search has to allow for it.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Soundex System",
+      "url": "https://www.archives.gov/research/census/soundex",
+      "publisher": "US National Archives",
+      "howUsed": "Census names filed by how they sound, so that different spellings stand together.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Census records",
+      "url": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/",
+      "publisher": "The National Archives",
+      "howUsed": "What a census page holds: names, ages, place and the others in the house.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Circulation: recalls",
+      "url": "https://koha-community.org/manual/latest/en/html/circulation.html",
+      "publisher": "Koha",
+      "howUsed": "The borrower gets an adjusted due date, the requester is told when it is ready, staff see a queue, a late fine of its own.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Recall policy",
+      "url": "https://library.unt.edu/policies/recall/",
+      "publisher": "University of North Texas Libraries",
+      "howUsed": "Due 10 days after the recall or on the old date, whichever is sooner. No renewing.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Recalled items",
+      "url": "https://library.leeds.ac.uk/info/1201/borrow_renew_return/21/recalled_items",
+      "publisher": "University of Leeds",
+      "howUsed": "The borrower is told when a recall is cancelled and the loan goes on.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -893,6 +979,222 @@
         "declining",
         "declined",
         "all-answered"
+      ],
+      "height": 720,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "person-in-old-records",
+      "name": "Search old records for a person",
+      "usefulness": 20,
+      "idea": "Exact or alike for each name, years give or take, and each record says why it fits.",
+      "bestFor": "Archives, local history, family research, and any old list with names written by ear.",
+      "avoidWhen": "Clean customer data. There a plain search with suggestions is quicker.",
+      "tradeoffs": {
+        "gains": [
+          "Finds Cathrine Carr when you look for Catherine Kerr",
+          "Each record says what fits, what is close and what is missing",
+          "Parents or a partner sort out people of the same name"
+        ],
+        "costs": [
+          "More fields than one search box",
+          "Rules for names are different in each language"
+        ]
+      },
+      "seenIn": [
+        "Ancestry"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Form at the left: first name and last name, each with Exact or Alike. Born about with years give or take. Lived in with a distance",
+          "Buttons to add father, mother, husband or wife",
+          "Number of records",
+          "One row per record: name as written, kind, year, place. Beside it why it fits: one line for all that is the same, one line each for what is only close, one quiet line for what is not written",
+          "Open row: the text of the paper, others on the same page, Keep it, Somebody else, Search with father and mother too"
+        ],
+        "flow": [
+          "Type the name and a year. Records change while you type",
+          "Read why a record fits. Open it to see the other people on the page",
+          "Take over the parents from a good record into the search",
+          "Keep the records of your person. The number at the top shows only these"
+        ],
+        "behaviour": [
+          "Alike means: short forms such as Kate and Wm, other spellings, and names that sound the same",
+          "Exact counts for one field, not for the whole search",
+          "A record that lacks a field stays in, marked not written here",
+          "Records with another father, mother or partner go into a group of their own at the end",
+          "With a husband entered, his last name counts too, so later records are found",
+          "Same counts 3, close 2, missing 0, different minus 4. Then by year",
+          "If Exact hides records, say how many and offer Alike",
+          "Nothing found: offer 10 years and the whole county"
+        ],
+        "states": [
+          "Records, best first",
+          "Exact: fewer, with a line how many are spelled differently",
+          "With relatives: two groups",
+          "A record is open",
+          "Nothing found",
+          "Only the kept ones"
+        ],
+        "keyboard": [
+          "Tab: fields, then records",
+          "Enter on a record: open or close it",
+          "Left and right: Exact or Alike"
+        ],
+        "phone": "The search folds into one line with name, years and place, and a Change button. The reasons stand below the name.",
+        "a11y": [
+          "The number of records is read out after each change",
+          "Marks have words: close, different",
+          "Rows are buttons with aria-expanded"
+        ],
+        "copy": [
+          "\"Last name: Carr, sounds the same\"",
+          "\"Born: 1873, 1 year off\"",
+          "\"Not written here\", never \"no match\""
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Records first, the search folded into one line"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "Form and records side by side, the paper opens large"
+        },
+        {
+          "formFactor": "desktop",
+          "ref": "",
+          "how": "The same, with the photo of the paper beside its text"
+        }
+      ],
+      "alternatives": [
+        "catalogue-search-with-filters",
+        "search-results-pages/strength-of-each-match",
+        "search-boxes/advanced-search-form"
+      ],
+      "states": [
+        "default",
+        "exact",
+        "with-relatives",
+        "record-open",
+        "nothing-found",
+        "kept"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "ask-for-a-loan-back",
+      "name": "Recall a book someone else has",
+      "usefulness": 19,
+      "idea": "Ask for a book on loan; the borrower gets a shorter date with the reason, you see the new day.",
+      "bestFor": "University and school libraries, and shared tools or equipment that somebody needs by a date.",
+      "avoidWhen": "Public libraries with short loans. A place in the line is fairer and less work.",
+      "tradeoffs": {
+        "gains": [
+          "Weeks sooner than waiting in line",
+          "The borrower knows why and can ask for more time",
+          "Staff only decide the odd case"
+        ],
+        "costs": [
+          "Somebody has to cut their reading short",
+          "Needs a rule for the shortest loan and for late returns"
+        ]
+      },
+      "seenIn": [
+        "Koha",
+        "University of North Texas Libraries",
+        "University of Leeds Library"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Who asks: the book, two answers with their dates (wait, or ask for it back early), what it is needed for, one button. Then four steps with dates",
+          "Who has it: the new date large, the old one struck out, why, where to return it, what late costs, I will bring it by then, I need more time",
+          "Library desk: one row per recall with who has it, who waits, how it stands and the next step. What needs a decision is on top",
+          "In the demo a switch at the top shows the same recall for all three"
+        ],
+        "flow": [
+          "The reader compares the two dates and asks for the book back",
+          "The borrower gets the new date and the reason at once",
+          "They say yes, or ask for 3, 5 or 7 more days with a few words why",
+          "The desk allows it or keeps the date. Both readers are told",
+          "The book comes back and goes to the reader’s shelf"
+        ],
+        "behaviour": [
+          "Everybody keeps a book for at least 14 days",
+          "New date: 10 days from the request, never before those 14 days, never later than the old date",
+          "No renewing after a recall",
+          "The borrower sees the reason, not the name. The reader does not see who has it",
+          "More time can be asked for once. Until the answer the new date counts",
+          "If the reader no longer needs it, the old date is back",
+          "Late after a recall costs more than usual, and the message says how much"
+        ],
+        "states": [
+          "Not asked yet: wait or ask",
+          "Asked: steps with dates",
+          "New date for the borrower",
+          "Borrower asked for more time",
+          "Desk with something to decide, late ones in red",
+          "Nothing to decide",
+          "Ready to collect"
+        ],
+        "keyboard": [
+          "Up and down: the two ways",
+          "Enter: ask",
+          "Escape: close the question about more time"
+        ],
+        "phone": "One column with a small cover. The rows of the desk stack, buttons below the text.",
+        "a11y": [
+          "Two dates are read with their answer",
+          "The old date is struck out and still read",
+          "Focus goes to the new headline after each step"
+        ],
+        "copy": [
+          "\"Another reader needs this book. Please bring it back by Thu 7 Jan\"",
+          "\"$2.00 a day instead of $0.30\"",
+          "Say please, and never \"recalled\" to a reader"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "A message with the new date and two buttons"
+        },
+        {
+          "formFactor": "kiosk",
+          "ref": "",
+          "how": "The return machine says: somebody waits for this one, shelf K"
+        },
+        {
+          "formFactor": "email",
+          "ref": "",
+          "how": "New date in the subject, the reason and one link"
+        }
+      ],
+      "alternatives": [
+        "book-page-with-wait-time",
+        "loans-and-reservations"
+      ],
+      "states": [
+        "default",
+        "asked",
+        "new-date-sent",
+        "more-time",
+        "desk",
+        "nothing-to-decide",
+        "ready"
       ],
       "height": 720,
       "width": "full",

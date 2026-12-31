@@ -3,7 +3,7 @@
 
 Press a ready look, shown on your own words, and every caption in the film has it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short films for social media, and anybody who does not want to design

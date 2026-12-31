@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who brings what</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--bg); } h1, h2, p, ul { margin: 0; }
+.stage { max-width: 800px; margin-inline: auto; padding: var(--sp-8) var(--sp-6) 96px; display: grid; gap: var(--sp-5); font-size: var(--fs-14); } .stage > * { min-width: 0; }
+h1 { font-size: var(--fs-24); line-height: 30px; font-weight: var(--fw-strong); text-wrap: balance; } .by { margin-top: 4px; color: var(--text-muted); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; } .bar h2 { font-size: var(--fs-16); line-height: 24px; }
+.list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+.it { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) 128px; gap: 4px 16px; align-items: center; min-height: 60px; padding: 8px 16px 8px 20px; } .it + .it { border-top: 1px solid var(--line); } .it.is-open { background: var(--wash-accent); }
+.it b { display: block; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .it small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .it > .ui-btn { justify-self: end; }
+.ppl { display: flex; flex-wrap: wrap; gap: 6px 14px; min-width: 0; } .ppl > span { display: inline-flex; align-items: center; gap: 8px; min-width: 0; } .none { color: var(--text-muted); } .free { color: var(--accent); font-weight: var(--fw-strong); }
+.add { display: flex; gap: 8px; padding: 12px 16px 12px 20px; border-top: 1px solid var(--line); } .add .ui-input { flex: 1; min-width: 0; }
+.it.is-me { box-shadow: inset 3px 0 0 var(--primary); } .it time { display: block; font-size: var(--fs-16); line-height: 22px; font-weight: var(--fw-medium); }
+@media (max-width: 640px) { .stage { padding: var(--sp-5) 0 96px; } .stage > header, .bar { padding-inline: var(--sp-4); } .stage > .ui-tabs { margin-inline: var(--sp-4); } .list { border-inline: 0; border-radius: 0; } .it { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 16px; } .it > .ppl { grid-row: 2; grid-column: 1; } .it > .ui-btn { grid-row: 1 / span 2; grid-column: 2; } .add { padding-inline: 16px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <header><h1>Saturday walk to Harrow Point</h1><p class="by">16 January, 10:00 am, with lunch on the way. 6 people are coming.</p></header>
+  <div class="ui-tabs" role="tablist" aria-label="What to see"><button class="ui-tab" role="tab" aria-controls="t1" data-value="list" id="b1">To bring</button><button class="ui-tab" role="tab" aria-controls="t2" data-value="turns" id="b2">Lunch, by turns</button></div>
+  <section id="t1" class="ui-stack"><div class="bar"><h2 id="left" aria-live="polite"></h2><span class="ui-segment" role="group" aria-label="Show" id="show"><button aria-pressed="true" data-value="all">Everything</button><button aria-pressed="false" data-value="open">Still needed</button></span></div><div class="list"><ul class="list" style="border:0;border-radius:0" id="list"></ul><form class="add" id="add"><input class="ui-input" id="new" aria-label="Something else we need" placeholder="Something else we need" maxlength="60"><button class="ui-btn ui-btn--lg">Add</button></form></div></section>
+  <section id="t2" class="ui-stack" hidden><div class="bar"><h2 id="mine"></h2></div><ul class="list" id="turns"></ul></section>
+</main>
+<div class="ui-menu ui-menu--sheet" id="swap" popover></div>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape, S = ui.state;
+const P = { me: ['You', 'AM', 6], imogen: ['Imogen', 'IK', 1], priya: ['Priya', 'PR', 5], tom: ['Tom', 'TB', 2], rosa: ['Rosa', 'RD', 3], yuki: ['Yuki', 'YT', 4] };
+const who = (k, n = '') => `<span><span class="ui-avatar ui-avatar--sm ui-avatar--${P[k][2]}" aria-hidden="true">${P[k][1]}</span>${k === 'me' ? '<b style="font-size:inherit;line-height:inherit">You</b>' : P[k][0]}${n ? ` <span class="ui-muted">${n}</span>` : ''}</span>`;
+/* name, note, how many people are needed, who brings it */
+let L = [['Bread rolls', '12', 1, ['rosa']], ['Cheese and spreads', 'One without nuts', 1, []], ['Fruit', '', 2, ['yuki']], ['Tea in a flask', '1 litre each', 2, ['tom', 'imogen']], ['Cups', 'For 6', 1, []], ['First-aid kit', '', 1, ['priya']]].map(([n, d, need, by], id) => ({ id, n, d, need, by }));
+let T = [['2027-01-16', 'rosa'], ['2027-02-13', 'tom'], ['2027-03-13', 'me'], ['2027-04-10', ''], ['2027-05-08', 'priya'], ['2027-06-12', 'imogen'], ['2027-07-10', 'yuki']].map(([d, by]) => ({ d, by, ask: '' }));
+let show = 'all', shown = null, fresh = 6, timer, from = 2;
+if (S === 'nothing-yet') L.forEach((x) => { x.by = []; }); if (S === 'all-taken') L.forEach((x) => { while (x.by.length < x.need) x.by.push(x.by.includes('me') || x.id === 2 ? 'priya' : 'me'); }); if (S === 'empty') L = [];
+if (S === 'swap-asked') { T[2].ask = 'priya'; T[4].ask = 'me'; }
+const free = (x) => x.need - x.by.length;
+function list() {
+  const open = L.filter((x) => free(x) > 0), rows = show === 'open' ? L.filter((x) => shown?.has(x.id) || free(x) > 0) : L;
+  $('#left').textContent = !L.length ? 'What do we need?' : open.length ? `${open.length} ${open.length === 1 ? 'thing is' : 'things are'} still needed` : 'Somebody brings everything';
+  $('#list').innerHTML = rows.map((x) => { const f = free(x), me = x.by.includes('me');
+    return `<li class="it ${f > 0 ? 'is-open' : ''}" data-id="${x.id}"><div><b>${esc(x.n)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ''}</div><div class="ppl">${x.by.map((k) => who(k)).join('')}${f > 0 ? `<span class="free">${x.by.length ? `${f} more needed` : x.need > 1 ? `Nobody yet, ${x.need} needed` : 'Nobody yet'}</span>` : ''}</div>${me ? `<button class="ui-btn" data-off aria-label="I can’t bring ${esc(x.n)}">I can’t</button>` : f > 0 ? `<button class="ui-btn" data-on aria-label="I’ll bring ${esc(x.n)}">I’ll bring it</button>` : ''}</li>`; }).join('') || `<li class="it" style="display:block;padding-block:20px;color:var(--text-muted)">${L.length ? 'Nothing is missing.' : 'Nothing on the list yet. Write the first thing below.'}</li>`;
+}
+const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], long = (d) => { const x = ui.date.fromIso(d); return `${WD[x.getDay()]} ${x.getDate()} ${ui.date.MONTHS[x.getMonth()]}`; }, small = (d) => long(d).replace(/^\w+ /, '');
+function turns() {
+  const mine = T.filter((t) => t.by === 'me').map((t) => small(t.d)); $('#mine').textContent = mine.length > 1 ? `Your turns are on ${mine.slice(0, -1).join(', ')} and ${mine.at(-1)}` : mine.length ? `Your turn is on ${mine[0]}` : 'You have no turn yet';
+  $('#turns').innerHTML = T.map((t, i) => `<li class="it ${t.by === 'me' ? 'is-me' : ''} ${t.by ? '' : 'is-open'}"><div><time datetime="${t.d}">${long(t.d)}</time>${i === 0 ? '<small>Next walk</small>' : ''}</div><div class="ppl">${t.by ? who(t.by) : '<span class="free">Nobody yet</span>'}${t.ask && t.by === 'me' ? `<small>${P[t.ask][0]} is asked to swap</small>` : ''}</div>${t.by === 'me' ? t.ask ? `<button class="ui-btn" data-stop="${i}">Don’t ask</button>` : `<button class="ui-btn" data-ui-menu="swap" data-ui-align="end" data-from="${i}">Swap</button>` : t.by ? '' : `<button class="ui-btn" data-take="${i}" aria-label="I’ll do ${small(t.d)}">I’ll do it</button>`}</li>`).join(''); ui.enhance($('#turns'));
+}
+const focus = (s) => document.querySelector(s)?.focus({ preventScroll: true });
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const x = L.find((y) => y.id === +b.closest('li').dataset.id), was = [...x.by]; shown?.add(x.id);
+  if ('on' in b.dataset) { x.by.push('me'); list(); ui.toast(`You bring: ${x.n}. A reminder comes the evening before`, { action: 'Undo', onAction() { x.by = was; list(); } }); } else { x.by = x.by.filter((k) => k !== 'me'); list(); ui.toast(`${x.n} is open again. The others see it`, { action: 'Undo', onAction() { x.by = was; list(); } }); }
+  focus(`[data-id="${x.id}"] button`); });
+$('#show').addEventListener('ui:change', (e) => { show = e.detail.value; shown = show === 'open' ? new Set() : null; list(); });
+$('#add').addEventListener('submit', (e) => { e.preventDefault(); const i = $('#new'), n = i.value.trim(); if (!n) return i.focus(); const same = L.find((x) => x.n.toLowerCase() === n.toLowerCase()); if (same) { ui.toast(`${same.n} is on the list already`); return i.select(); } const x = { id: fresh++, n, d: 'Added by you', need: 1, by: [] }; L.push(x); i.value = ''; list(); i.focus(); ui.toast(`${n} is on the list`, { action: 'Undo', onAction() { L = L.filter((y) => y !== x); list(); } }); });
+$('#swap').addEventListener('beforetoggle', (e) => { if (e.newState !== 'open') return; $('#swap').innerHTML = '<div class="ui-menu__label">Swap with</div>' + T.map((t, i) => t.by === 'me' ? '' : `<button class="ui-menu__item" data-to="${i}"><span>${t.by ? P[t.by][0] : 'Nobody yet'}</span><span class="ui-menu__end">${small(t.d)}</span></button>`).join(''); });
+$('#swap').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; ui.hide($('#swap')); const to = T[+b.dataset.to], me = T[from];
+  if (!to.by) { me.by = ''; to.by = 'me'; turns(); ui.toast(`Your turn is now ${small(to.d)}. ${small(me.d)} is open`, { action: 'Undo', onAction() { me.by = 'me'; to.by = ''; turns(); } }); return focus('#turns .is-me button'); }
+  const k = to.by; me.ask = k; turns(); focus('#turns [data-stop]'); ui.toast(`${P[k][0]} is asked. Nothing changes until ${P[k][0]} says yes`); clearTimeout(timer); T.forEach((t) => { if (t !== me) t.ask = ''; }); turns(); focus(`#turns [data-stop="${from}"]`); /* in the demo the answer comes after 4 seconds */
+  timer = setTimeout(() => { if (me.ask !== k) return; const had = $('#turns').contains(document.activeElement); me.ask = ''; me.by = k; to.by = 'me'; turns(); if (had) focus('#turns .is-me button'); ui.toast(`${P[k][0]} said yes. Your turn is now ${small(to.d)}`, { kind: 'good', replace: true }); }, 4000); });
+document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-from]'); if (b) from = +b.dataset.from; }, true);
+$('#turns').addEventListener('click', (e) => { const b = e.target.closest('[data-take], [data-stop]'); if (!b) return; if (b.dataset.stop) { clearTimeout(timer); T.forEach((t) => { t.ask = ''; }); turns(); return focus('#turns .is-me button'); } const t = T[+b.dataset.take]; t.by = 'me'; turns(); ui.toast(`You do ${small(t.d)}`, { action: 'Undo', onAction() { t.by = ''; turns(); } }); focus(`#turns li:nth-child(${+b.dataset.take + 1}) button`); });
+if (S === 'turns' || S === 'swap-asked') { $('#b2').setAttribute('aria-selected', 'true'); $('#t1').hidden = true; $('#t2').hidden = false; } if (S === 'still-needed') { show = 'open'; shown = new Set(); document.querySelectorAll('#show button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'open')); }
+list(); turns();
+</script>
+</body>
+</html>

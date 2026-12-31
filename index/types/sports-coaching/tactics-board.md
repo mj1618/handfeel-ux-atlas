@@ -3,7 +3,7 @@
 
 Drag players on a pitch and draw runs, passes and spaces, like on a whiteboard.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-coaching.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-coaching.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team talks, training and set pieces: one idea explained in a minute.
@@ -80,4 +80,5 @@ The pitch stands upright and we attack upwards. Tools become one row of five wor
 - [Ready-made runs (route tree)](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-coaching/ready-made-runs.md): Press a player and numbered runs fan out. Press a number and the run is drawn.
 - [Pen and brush tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/drawing-tools.md): Draw an exact outline or a painted stroke, with the pen or brush that suits it.
 - [Diagram editors](https://mj1618.github.io/handfeel-ux-atlas/index/types/diagram-editors.md): Let someone explain how something works, with shapes, lines and few words.
+- Alternative to [Shot chart](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-coaching/where-shots-were-taken.md): Every shot on the drawn pitch, in or not. Filter by player, or see which zones are good.
 - Alternative to [Lineup and formation builder](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-coaching/lineup-builder.md): Put your squad into a formation. The bench list says who fits each place.

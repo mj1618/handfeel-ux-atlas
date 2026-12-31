@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice logbook with sign-off</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { border: 0; padding: 0; min-width: 0; } legend { padding: 0; }
+main { max-width: 1120px; margin-inline: auto; padding: 32px 32px 72px; } main *, dialog * { min-width: 0; }
+h1 { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; } h1:focus, h2:focus { outline: none; }
+h2, legend { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.lead { margin-top: 4px; color: var(--text-muted); max-width: 62ch; text-wrap: pretty; } .q { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+@media (max-width: 640px) { main { padding: 20px 16px 48px; } }
+/* This option */
+main { max-width: 880px; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; } .head > div { flex: 1 1 320px; } .all { margin: 16px 0 28px; } .all .ui-progress { height: 10px; }
+.tk { border-top: 1px solid var(--line-press); } .tk > li { display: grid; grid-template-columns: minmax(0, 1fr) 210px 148px; gap: 4px 24px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); min-height: 64px; } .tk b { font-weight: var(--fw-medium); line-height: 20px; display: block; }
+/* a square for each time it is needed: signed, waiting, still to do */
+.sq { display: flex; flex-wrap: wrap; gap: 4px; } .sq i { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--line-field); } .sq .y { background: var(--accent); border-color: var(--accent); } .sq .w { border-color: var(--accent); background: repeating-linear-gradient(135deg, var(--accent) 0 2px, transparent 2px 5px); }
+.lv { display: grid; gap: 5px; font-size: var(--fs-13); line-height: 18px; } .st { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; } .st i { height: 5px; border-radius: 3px; background: var(--line-press); } .st i.y { background: var(--text); }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 12px 0 36px; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .key span { display: inline-flex; gap: 7px; align-items: center; } .key .sq { flex: none; }
+.en { border-top: 1px solid var(--line-press); margin-top: 10px; } .en li { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 2px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: center; line-height: 20px; } .en time { color: var(--text-muted); font-size: var(--fs-13); } .en b { font-weight: var(--fw-medium); } .en small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 19px; } .en .back { color: var(--bad); } .ok { display: inline-flex; gap: 6px; align-items: center; color: var(--text-muted); font-size: var(--fs-13); } .ok .ui-icon { color: var(--good); }
+.lvls { display: grid; gap: 8px; } .hand { display: grid; gap: 4px; padding: 14px 16px; background: var(--surface-2); border-radius: var(--r-md); line-height: 21px; } dialog .ui-stack { gap: 20px; } .pin { max-width: 160px; letter-spacing: .3em; }
+@media (max-width: 640px) { .head .ui-btn { width: 100%; } .tk > li { grid-template-columns: minmax(0, 1fr) 108px; } .tk > li > :first-child { grid-column: 1 / -1; } .en li { grid-template-columns: minmax(0, 1fr); gap: 6px; } .en li .ui-btn { justify-self: start; } .en time { order: -1; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="head"><div><h1 id="h" tabindex="-1"></h1><p class="lead" id="l"></p></div><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>Log a task</button></header>
+  <div class="all"><progress class="ui-progress ui-progress--thick" id="bar" max="30" value="0" aria-label="Signed tasks"></progress></div>
+  <ul class="tk" id="tk"></ul>
+  <div class="key"><span><span class="sq"><i class="y"></i></span>Signed</span><span><span class="sq"><i class="w"></i></span>Waiting, does not count yet</span><span><span class="sq"><i></i></span>Still needed</span></div>
+  <h2>Your entries</h2><ul class="en" id="en"></ul>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="log" aria-labelledby="logt"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="logt">Log a task</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="what">What did you do?</label><span class="ui-select"><select id="what" autofocus></select></span></div>
+    <fieldset class="ui-choices"><legend class="ui-label">How did you do it?</legend><div class="lvls" id="how"></div></fieldset>
+    <div class="ui-field"><label class="ui-label" for="note">What was special <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="note" maxlength="90" placeholder="Wet ramp, two pallets"></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" id="later">Sign later</button><button class="ui-btn ui-btn--primary" id="now">Get it signed now</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="sign" data-ui-strict aria-labelledby="signt"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="signt">Hand the phone to who saw it</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <form class="ui-dialog__body ui-stack" id="f" novalidate><div class="hand" id="sum"></div>
+    <div class="ui-field"><label class="ui-label" for="by">You are</label><span class="ui-select"><select id="by" autofocus><option>Omar Said</option><option>Malik Osei</option></select></span></div>
+    <fieldset class="ui-choices"><legend class="ui-label">What did you see?</legend><div class="lvls" id="saw"></div></fieldset>
+    <div class="ui-field"><label class="ui-label" for="say">A word for Jonas <span class="ui-label__hint" id="sayh">Optional</span></label><input class="ui-input" id="say" maxlength="120" aria-describedby="saye"><p class="ui-error" id="saye" hidden><i data-ui-icon="alert sm"></i><span>Say what to do differently next time</span></p></div>
+    <div class="ui-field"><label class="ui-label" for="pin">Your 4-digit code</label><input class="ui-input pin" id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="pinh pine"><p class="ui-help" id="pinh">Not Jonas’s. In this example any four digits work.</p><p class="ui-error" id="pine" hidden><i data-ui-icon="alert sm"></i><span>Type your four digits to sign</span></p></div></form>
+  <div class="ui-dialog__foot"><button class="ui-btn is-start" id="no" type="button">Not yet good enough</button><button class="ui-btn ui-btn--primary" type="submit" form="f">Sign</button></div></dialog>
+<script>
+(() => {
+const $ = (id) => document.getElementById(id), E = ui.escape, LV = [['Watched', 'Somebody else did it, you looked on'], ['With help', 'You did it, with a hand or a word'], ['Somebody near', 'You did it, nobody had to step in'], ['Alone', 'Nobody had to be there']];
+const TASKS = [['Unload a delivery', 6], ['Drive the forklift', 10], ['Pack a fragile order', 6], ['Load the van', 4], ['Close the warehouse', 4]];
+/* task, level, day, note, state: ok, wait or back, who signed, what they said */
+const LOG = [[1, 1, '28 Dec', 'High shelf, two pallets', 'wait'], [0, 3, '23 Dec', '', 'wait'], [2, 2, '22 Dec', 'Twelve glass bowls', 'back', 'Omar', 'Two layers of paper, not one. Do the next one with me.'], [0, 3, '22 Dec', '', 'ok', 'Omar'], [1, 1, '21 Dec', '', 'ok', 'Omar', 'Good line into the rack. Slower backwards.'], [3, 2, '18 Dec', 'Van of 11 boxes', 'ok', 'Malik'], [1, 1, '17 Dec', '', 'ok', 'Omar'], [0, 2, '16 Dec', '', 'ok', 'Malik'], [2, 2, '15 Dec', '', 'ok', 'Omar'], [2, 1, '14 Dec', '', 'ok', 'Omar'], [1, 0, '11 Dec', '', 'ok', 'Omar'], [0, 2, '10 Dec', '', 'ok', 'Omar'], [3, 1, '9 Dec', '', 'ok', 'Omar'], [1, 0, '8 Dec', '', 'ok', 'Omar'], [0, 1, '7 Dec', '', 'ok', 'Omar'], [2, 0, '4 Dec', '', 'ok', 'Malik'], [0, 0, '3 Dec', 'First day', 'ok', 'Omar']];
+let L, cur, more = false; const mk = (a) => ({ t: a[0], v: a[1], d: a[2], n: a[3] || '', s: a[4], by: a[5], say: a[6] });
+const of = (t, s) => L.filter((x) => x.t === t && x.s === s), level = (t) => of(t, 'ok').length ? Math.max(...of(t, 'ok').map((x) => x.v)) : -1, need = TASKS.reduce((a, t) => a + t[1], 0), signed = () => TASKS.reduce((a, t, i) => a + Math.min(t[1], of(i, 'ok').length), 0);
+function draw() {
+  const n = signed(), w = L.filter((x) => x.s === 'wait').length; $('h').textContent = n >= need ? 'All signed. You can work alone' : `${n} of ${need} tasks signed`; $('l').textContent = n >= need ? 'Your logbook went to Malik Osei on 28 December.' : `Jonas Beck, learning the warehouse.${w ? ` ${w} ${w === 1 ? 'waits' : 'wait'} for a signature.` : ''}`; $('bar').max = need; $('bar').value = n; $('add').hidden = n >= need;
+  $('tk').innerHTML = TASKS.map(([t, m], i) => { const a = Math.min(m, of(i, 'ok').length), b = Math.min(m - a, of(i, 'wait').length), v = level(i); return `<li><div><b>${t}</b><span class="q">${a >= m ? 'Enough' : `${a} of ${m} signed`}${b ? `, ${b} waiting` : ''}</span></div><div class="sq" aria-hidden="true">${Array.from({ length: m }, (_, k) => `<i class="${k < a ? 'y' : k < a + b ? 'w' : ''}"></i>`).join('')}</div><div class="lv"><span class="st" aria-hidden="true">${LV.map((_, k) => `<i class="${k <= v ? 'y' : ''}"></i>`).join('')}</span><span>${v < 0 ? 'Not started' : LV[v][0]}</span></div></li>`; }).join('');
+  const rows = more ? L : L.slice(0, 6); $('en').innerHTML = rows.map((x) => `<li><time>${x.d}</time><div><b>${TASKS[x.t][0]}</b>, ${LV[x.v][0].toLowerCase()}<small>${E(x.n)}</small>${x.say ? `<small class="${x.s === 'back' ? 'back' : ''}">${x.by}: ${E(x.say)}</small>` : ''}</div>${x.s === 'wait' ? `<button class="ui-btn ui-btn--sm" data-sign="${L.indexOf(x)}" aria-label="Get ${TASKS[x.t][0]} of ${x.d} signed">Get it signed</button>` : x.s === 'back' ? '<span class="ok">Does not count</span>' : `<span class="ok">${ui.icon('check', 'sm')}${x.by}</span>`}</li>`).join('') + (L.length > 6 && !more ? `<li style="display:block"><button class="ui-btn ui-btn--ghost ui-btn--sm" id="more">Show all ${L.length}</button></li>` : '') || '<li style="display:block" class="q">Nothing yet. Log the first task right after you did it.</li>';
+}
+const SAW = ['Jonas looked on', 'You had to give a hand or a word', 'You were there and did not step in', 'You did not have to be there'];
+const radios = (name, v) => LV.map(([a, b], i) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="${name}" value="${i}" ${i === v ? 'checked' : ''}><span class="ui-choice__text"><span>${a}</span><span class="q">${name === 'saw' ? SAW[i] : b}</span></span></label>`).join(''), val = (n) => +document.querySelector(`[name=${n}]:checked`).value;
+$('what').innerHTML = TASKS.map(([t], i) => `<option value="${i}">${t}</option>`).join('');
+const next = (t) => Math.max(0, level(t)); $('what').onchange = () => { $('how').innerHTML = radios('how', next(+$('what').value)); };
+function openLog() { const t = TASKS.map((x, i) => i).find((i) => of(i, 'ok').length < TASKS[i][1] && of(i, 'ok').length) ?? 0; $('what').value = L.length ? 1 : t; $('what').onchange(); $('note').value = ''; ui.open('log', $('add')); }
+$('add').onclick = openLog;
+function keep() { const x = { t: +$('what').value, v: val('how'), d: '28 Dec', n: $('note').value.trim(), s: 'wait' }; L.unshift(x); draw(); return x; }
+$('later').onclick = () => { const x = keep(); ui.close('log'); ui.toast('Logged. It counts once somebody has signed', { action: 'Undo', onAction() { L = L.filter((y) => y !== x); draw(); } }); };
+$('now').onclick = () => { const x = keep(); ui.close('log'); openSign(x); };
+const errs = () => { for (const [i, e] of [['say', 'saye'], ['pin', 'pine']]) { $(e).hidden = true; $(i).removeAttribute('aria-invalid'); } }, bad = (i, e) => { $(e).hidden = false; $(i).setAttribute('aria-invalid', 'true'); $(i).focus(); };
+function openSign(x) { cur = x; $('sum').innerHTML = `<b>${TASKS[x.t][0]}</b><span>Jonas Beck, ${x.d}. He says: ${LV[x.v][0].toLowerCase()}.</span>${x.n ? `<span class="q">${E(x.n)}</span>` : ''}`; $('saw').innerHTML = radios('saw', x.v); $('say').value = $('pin').value = ''; errs(); ui.open('sign'); ui.settle($('sign')); }
+$('say').oninput = $('pin').oninput = errs;
+function end(s) { if (s === 'back' && !$('say').value.trim()) return bad('say', 'saye'); if (!/^\d{4}$/.test($('pin').value)) return bad('pin', 'pine'); const was = level(cur.t), x = cur; x.s = s; x.v = val('saw'); x.by = $('by').value.split(' ')[0]; x.say = $('say').value.trim(); ui.close('sign'); draw(); $('h').focus({ preventScroll: true }); ui.toast(s === 'back' ? `${x.by} did not sign. It stays in the book and does not count` : level(x.t) > was ? `Signed. New level: ${LV[level(x.t)][0].toLowerCase()}` : 'Signed. Give the phone back to Jonas', { kind: s === 'back' ? 'warn' : 'good' }); }
+$('f').onsubmit = (e) => { e.preventDefault(); end('ok'); }; $('no').onclick = () => end('back');
+$('en').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'more') { more = true; draw(); } else openSign(L[+b.dataset.sign]); };
+document.addEventListener('ui:state', () => { const s = ui.state; more = false; L = s === 'first-day' ? [] : LOG.map(mk); if (s === 'all-signed') { L = TASKS.flatMap(([, m], t) => Array.from({ length: m }, (_, k) => mk([t, Math.min(3, Math.round(3 - k * 3 / (m - 1))), `${22 - k} Dec`, '', 'ok', k % 3 ? 'Omar' : 'Malik']))).sort((a, b) => parseInt(b.d) - parseInt(a.d)); } draw(); if (s === 'logging') queueMicrotask(openLog); if (s === 'signing') queueMicrotask(() => openSign(L[0])); });
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 All rounds and a live map, with the van that will be late on top and one answer that saves the promise.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: A dispatcher with 5 to 40 vans that are on the road and may still swap orders

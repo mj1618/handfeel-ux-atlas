@@ -3,7 +3,7 @@
 
 Go back and take another way, and the first way stays as a branch you can jump to.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Research and comparing: suppliers, cases, reports, design tools, where people try several ways from one point.

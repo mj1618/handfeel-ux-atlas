@@ -4,7 +4,7 @@
 Get into the right call on time, with working sound and picture, and share the right thing.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: join meeting, meeting link, pre-join screen, green room, waiting room, lobby, join call, meeting starting soon, next meeting widget, dial in, call me, audio device picker, microphone select, choose what to share, share my screen, screen share dialog, background blur, virtual background, video effects, video call effects panel, touch up my appearance, microphone mode, voice isolation, noise suppression, meeting embed, embedded video meeting, embed video call, video call iframe, video call widget, join before host, waiting for host, meeting room embed, join a call from a page, video consultation page.
+10 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: join meeting, meeting link, pre-join screen, green room, waiting room, lobby, join call, meeting starting soon, next meeting widget, dial in, call me, audio device picker, microphone select, choose what to share, share my screen, screen share dialog, background blur, virtual background, video effects, video call effects panel, touch up my appearance, microphone mode, voice isolation, noise suppression, meeting embed, embedded video meeting, embed video call, video call iframe, video call widget, join before host, waiting for host, meeting room embed, join a call from a page, video consultation page, auto framing, automatic camera framing, follow-me camera, centre stage, speaker tracking, group framing, keep faces centred, automatic screen position, pan tilt zoom.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people change between headset, laptop and earbuds: **Microphone and speaker picker** (`microphone-and-speaker-picker`). A moving meter and a test sound prove that the choice works.
 - If somebody shows a page, a program or a part of the screen: **Screen sharing picker** (`screen-share-picker`). Pictures show what others will see before they see it.
 - If people call from home and do not want to show their room: **Video background and effects** (`background-and-effects`). They see the blur or picture themselves first, and the others only after a press.
+- If several people share one camera, or somebody walks about: **Automatic camera framing** (`camera-keeps-all-in-frame`). It shows what each way does with people who come, go and talk.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Video background and effects | Before and during a call | 1, after choosing | Showing your home | Picture on top, tiles below | High: cutting out a person |
 | Choose app, browser or phone | After opening the link | 1, then the join page | A missing app, no internet | Calls and types the PIN | Medium: phone lines cost |
 | Video meeting embedded in your own page | On the page of the booking | 1, plus a name | Leaving your site, empty rooms | Frame from edge to edge | Low to medium: embed a service |
+| Automatic camera framing | Before and during a call | 1, after choosing | People cut off or tiny | Picture on top, ways below | High: finding faces, wide camera |
 
 ## Options
 
@@ -80,6 +82,11 @@ Three ways in, one below the other: this browser, the app, or a phone call. Best
 The call runs in a frame on your page: write your name, and Join opens when the host is there. Best for: Bookings with customers, patients or students: advice, lessons, consultations on your own site. Avoid when: Calls among colleagues all day: use an app, or join-page-with-preview.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/meeting-inside-your-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/meeting-inside-your-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/meeting-inside-your-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/meeting-inside-your-page.html)
 
+### 10. Automatic camera framing (`camera-keeps-all-in-frame`)
+
+The camera keeps everybody in the picture, follows whoever talks, or stays where you set it. Best for: Meeting rooms, families in front of a television, and people who walk about while they talk. Avoid when: One person sits in front of a laptop: the picture is right as it is.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-set-up/camera-keeps-all-in-frame.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/camera-keeps-all-in-frame.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/previews/camera-keeps-all-in-frame-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/messaging/call-set-up/camera-keeps-all-in-frame.html)
+
 ## Pitfalls
 
 - Asking for an account, or an app, from somebody who only got a link.
@@ -94,6 +101,7 @@ The call runs in a frame on your page: write your name, and Join opens when the 
 - Building your own picker for the screen on the web: the browser shows its own, and yours comes before it.
 - A background that the others see while you are still choosing. Show it to its owner first.
 - A frame for a call without permission for camera and microphone. The browser refuses, and nobody sees why.
+- A camera that jumps at every “yes”. Wait until somebody has talked for two seconds, and glide.
 
 ## Often used with it
 

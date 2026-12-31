@@ -3,7 +3,7 @@
 
 Copy the link, send it by email or text, show a QR code, or get the code to embed it.
 
-One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 22 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. 
 
 - Best for: Anything that is public already: products, articles, events, forms, videos, published reports.

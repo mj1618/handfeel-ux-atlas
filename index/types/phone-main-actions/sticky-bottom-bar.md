@@ -3,7 +3,7 @@
 
 A bar fixed at the bottom with one wide button, and room for the amount beside it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Orders, carts, bookings, forms and record pages: one screen, one next step.

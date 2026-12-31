@@ -3,7 +3,7 @@
 
 Somebody is off sick: pick from people ranked by rest, hours and cost, and ask them.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sick calls and late dropouts, handled by a planner or whoever runs the shift that day.
@@ -88,4 +88,4 @@ The shifts stand side by side on top. Each person takes two lines, with the butt
 - [Suggested staff and times](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-schedulers/suggested-people-and-times.md) in Team and resource planners: Choose a job and get a short ranked list: this person, at this time, for these reasons.
 - Alternative to [Manager team dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/hr-screen/manager-team-dashboard.md) in HR screens: What a team lead must settle, most urgent first and answered in place; beside it, who is in today.
 - Alternative to [Today's attendance list](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance/todays-attendance-list.md) in Attendance and staff activity: Late people stand on top with a Call button; everybody who is in follows as a quiet list.
-- Alternative to [Volunteer rota with accept or decline](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/volunteers-accept-or-decline.md): Weeks across, roles down. Each name shows yes, no or no answer, and a no lists whom to ask next.
+- Alternative to [Cover for an absent teacher](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/lessons-of-an-absent-teacher.md): The teacher's lessons of the day in a list, each with the free colleagues who fit best.

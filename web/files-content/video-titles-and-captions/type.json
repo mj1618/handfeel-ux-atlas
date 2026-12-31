@@ -3,7 +3,7 @@
  "name": "Video titles and caption styles",
  "section": "files-content",
  "job": "Put words over a film so that they suit it and can be read.",
- "summary": "Title editor, title templates, caption presets, caption style panel and safe zones.",
+ "summary": "Title editor, templates, words that follow a moving thing, caption presets, styles, reading speed and safe zones.",
  "usefulness": 26,
  "aka": [
   "title editor",
@@ -19,7 +19,19 @@
   "karaoke captions",
   "caption style panel",
   "burned-in captions",
-  "safe zone overlay"
+  "safe zone overlay",
+  "motion tracking",
+  "point tracker",
+  "planar tracker",
+  "tracked title",
+  "text that follows an object",
+  "sticker that sticks",
+  "pin text to object",
+  "reading speed",
+  "characters per second",
+  "CPS warning",
+  "caption too fast",
+  "subtitle too fast"
  ],
  "tags": [
   "video",
@@ -28,7 +40,9 @@
   "subtitle",
   "text",
   "animation",
-  "overlay"
+  "overlay",
+  "tracking",
+  "reading speed"
  ],
  "decide": [
   {
@@ -55,6 +69,16 @@
    "if": "The same film goes out upright, square and wide",
    "use": "safe-zones",
    "because": "It shows what the app will cover, for all shapes at once."
+  },
+  {
+   "if": "A name, price or arrow has to stay with something that moves",
+   "use": "words-that-stick-to-a-thing",
+   "because": "Nobody wants to move it by hand in every picture. People only repair the places that got lost."
+  },
+  {
+   "if": "Captions come from speech, and people talk faster than others can read",
+   "use": "too-fast-to-read",
+   "because": "It finds the few that are too fast and offers the fix, so nobody plays the whole film again."
   }
  ],
  "compare": {
@@ -106,6 +130,22 @@
     "No",
     "One shape after another",
     "High: zones kept up to date"
+   ],
+   "words-that-stick-to-a-thing": [
+    "The thing and the words",
+    "A minute, plus repairs",
+    "No, check as in the editor",
+    "Follows the shot",
+    "Workable",
+    "Very high: finding the thing"
+   ],
+   "too-fast-to-read": [
+    "Text and time of each",
+    "Under a minute",
+    "Speed, not contrast",
+    "Yes, longer or split",
+    "Good, one list",
+    "Low: counting and gaps"
    ]
   }
  },
@@ -127,7 +167,9 @@
   "Highlighting many words. One or two in a sentence stand out, five do not.",
   "Captions that exist only as pixels. Keep a caption file as well, so that they can be switched off, searched and translated.",
   "Safe zones from memory. Apps change their buttons: keep the zones as data with a date, and never print the overlay into the film.",
-  "Redrawing the title while somebody types: the cursor jumps and undo is lost."
+  "Redrawing the title while somebody types: the cursor jumps and undo is lost.",
+  "A label that goes on with a guess after its thing is lost. Stop there, say so, and let people put the mark back.",
+  "Only telling that a caption is too fast. Offer the fix that is possible at that place."
  ],
  "usedIn": [
   "video-editors",
@@ -143,7 +185,8 @@
   "font-pickers",
   "colour-pickers",
   "brand-kits",
-  "text-on-photos"
+  "text-on-photos",
+  "media-players"
  ],
  "sources": [
   {
@@ -215,6 +258,30 @@
    "url": "https://www.w3.org/TR/WCAG21/",
    "publisher": "W3C",
    "howUsed": "Contrast of 4.5 to 1 for text and 3 to 1 for large text. The options warn below 3 to 1, because words on a film are large.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Motion Tracker",
+   "url": "https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/motion_tracker.html",
+   "publisher": "Kdenlive",
+   "howUsed": "Choose a region, analyse, and what happens when the thing is covered. Basis for words-that-stick-to-a-thing.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Attach effects to moving objects",
+   "url": "https://support.apple.com/guide/final-cut-pro/vera2cbb5ce9/mac",
+   "publisher": "Apple",
+   "howUsed": "A title is dragged onto an object in the picture and follows it.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "English (USA) Timed Text Style Guide",
+   "url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide",
+   "publisher": "Netflix",
+   "howUsed": "20 letters a second for adults, 17 for children, 42 letters in a line, two lines. The limits in too-fast-to-read.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -573,6 +640,103 @@
    ]
   },
   {
+   "id": "too-fast-to-read",
+   "name": "Captions too fast to read",
+   "usefulness": 23,
+   "idea": "Counts the letters per second of each caption and offers the fix that suits: longer, split or shorter.",
+   "bestFor": "Everybody who puts captions under talk: lessons, interviews, product films, films for children.",
+   "avoidWhen": "Words appear one by one with the voice, as in short upright films. There the voice sets the speed.",
+   "tradeoffs": {
+    "gains": [
+     "The reason is a number, not a feeling",
+     "Each fix is one press and shows what it does first",
+     "One list covers the whole film"
+    ],
+    "costs": [
+     "The limits differ by language and by viewer",
+     "A shorter text leaves something out",
+     "Splitting only helps where there is time left"
+    ]
+   },
+   "seenIn": [
+    "Netflix (reading speed limits for its caption makers)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Film with the caption as it will look",
+     "Captions as blocks under the film, the fast ones marked",
+     "A list: time, words, letters per second, and a bar with a mark at the limit",
+     "At each fast one the reason and its fixes, the best one first",
+     "A choice of who watches: adults or children"
+    ],
+    "flow": [
+     "The list opens at the first one that is too fast",
+     "Press a fix, or write a shorter text",
+     "The next one opens",
+     "When none is left, save"
+    ],
+    "behaviour": [
+     "Letters per second is the length of the text, spaces included, divided by its time",
+     "\"Show it longer\" appears only when there is a free gap after it, and says how much",
+     "A split falls between sentences, or else at a pause",
+     "The bar changes while somebody types, so they stop as soon as it is enough",
+     "Saving with fast ones left is possible. It is a warning and no error",
+     "The other limit counts everything again at once"
+    ],
+    "states": [
+     "Default: three of six are too fast",
+     "For children: the lower limit finds more",
+     "After a split: two captions in place of one",
+     "All good: nothing left to do"
+    ],
+    "keyboard": [
+     "Tab goes from caption to caption and through its fixes",
+     "Enter takes a fix, and the focus goes to the next fast one",
+     "Undo takes back the last fix"
+    ],
+    "phone": "Film on top, then the list. Fixes stand below each other over the whole width.",
+    "a11y": [
+     "Too fast is said in words and with an icon beside the number",
+     "After a fix the new number and how many are left are read out",
+     "The text field keeps the caption’s own line breaks"
+    ],
+    "copy": [
+     "\"Too fast to read\", not \"CPS 24.6\"",
+     "The fix says its effect: \"Show it 0.8 s longer\"",
+     "No blame for the speaker"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same list under the film."
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "Pull the end of a block with the finger, the number follows."
+    }
+   ],
+   "alternatives": [
+    "caption-style-panel",
+    "transcription",
+    "media-players/subtitles-and-captions"
+   ],
+   "states": [
+    "default",
+    "for-children",
+    "after-split",
+    "all-good"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "any"
+   ]
+  },
+  {
    "id": "caption-style-panel",
    "name": "Caption style panel",
    "usefulness": 22,
@@ -803,6 +967,108 @@
    "apps": [
     "content",
     "commerce",
+    "any"
+   ]
+  },
+  {
+   "id": "words-that-stick-to-a-thing",
+   "name": "Words that stick to a moving thing (motion tracking)",
+   "usefulness": 20,
+   "idea": "Press a face or a lamp, and the label travels with it. If it gets lost, you put the mark back.",
+   "bestFor": "Names beside people who walk, prices on a thing in the hand, arrows and stickers in short films and lessons.",
+   "avoidWhen": "The thing stands still or is seen for a second. A plain title is quicker.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody moves the label picture by picture",
+     "You see at once where it held and where not",
+     "One correction repairs the rest of the shot"
+    ],
+    "costs": [
+     "Needs a program that finds the thing in each picture",
+     "Thin, plain or blurred things get lost",
+     "Takes a while for a long shot"
+    ]
+   },
+   "seenIn": [
+    "Final Cut Pro (drag a title onto an object in the viewer)",
+    "Kdenlive (motion tracker)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The film, with a mark round the thing and the label tied to it by a thin line",
+     "A line under the film says what is happening, with the one button that comes next",
+     "Time bar of the shot in three looks: followed, out of sight, lost",
+     "A list of the parts with their times, and \"Go there\" at the lost one",
+     "The words, where they sit, and what they do while the thing is out of sight"
+    ],
+    "flow": [
+     "Stop where the thing is easy to see",
+     "Press it. Things the program knows are outlined with their names",
+     "\"Follow it\" runs through the shot. Stop works at any moment",
+     "At a lost place: go there, pull the mark back onto the thing, follow from here",
+     "Type the words and choose above, beside or below"
+    ],
+    "behaviour": [
+     "It stops where it is no longer sure and says so. It never goes on with a guess",
+     "Behind something the label hides, or glides on to where the thing comes out",
+     "A correction holds from its picture on. What was good before stays",
+     "The label can be pulled to any place beside the thing and keeps that distance",
+     "The label stays inside the picture, also when the thing walks out of it",
+     "One undo takes back the last step, tracking too"
+    ],
+    "states": [
+     "Default: lost at 0:09.4, with the way back",
+     "Nothing yet: things to press are outlined",
+     "Thing chosen: ready to follow",
+     "Put back: the mark is on the thing again",
+     "Followed: the whole shot is good"
+    ],
+    "keyboard": [
+     "Tab goes through the outlined things, Enter takes one",
+     "Arrow keys move the mark, with Shift further. Enter follows from there",
+     "Space plays, comma and full stop go one picture back and on"
+    ],
+    "phone": "The film stays on top. The mark has a large handle, and the settings come below it.",
+    "a11y": [
+     "Every outlined thing is a button with a name",
+     "Followed, out of sight and lost differ in pattern and in words, not only in colour",
+     "Found and lost are read out",
+     "Dragging always has the arrow keys as a second way"
+    ],
+    "copy": [
+     "\"Follow it\", not \"Analyse track\"",
+     "Say what was lost and when: \"Lost the face at 0:09.4\"",
+     "\"Out of sight\", not \"occluded\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Press and hold the thing, then pull the label where it should sit."
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "A pen draws the line round a thing with an odd shape."
+    }
+   ],
+   "alternatives": [
+    "title-editor",
+    "title-templates",
+    "video-editors"
+   ],
+   "states": [
+    "default",
+    "nothing-yet",
+    "thing-chosen",
+    "put-back",
+    "followed"
+   ],
+   "height": 720,
+   "width": "full",
+   "apps": [
     "any"
    ]
   }

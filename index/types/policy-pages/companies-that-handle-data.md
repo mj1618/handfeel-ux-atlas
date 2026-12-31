@@ -3,7 +3,7 @@
 
 A table of every company that gets data: what it does, what it gets and where. New ones are named first.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/policy-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Services that other companies buy, and anybody whose customers ask who else sees their data.

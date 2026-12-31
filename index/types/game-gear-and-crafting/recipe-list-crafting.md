@@ -3,7 +3,7 @@
 
 Choose what you want to make, see which parts you have, set a number and press Make.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Survival, farming and building games with ten to hundreds of recipes
@@ -74,4 +74,5 @@ List and recipe are two pages. "Make planks" stands below its part. Number and b
 
 - [Crafting grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting/crafting-grid.md): Lay materials into three by three squares. The right pattern makes a thing.
 - [Cooking minigame](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting/cooking-minigame.md): Put things into the pot, then hold to heat and keep the mark inside the frame for ten seconds.
+- Alternative to [Upgrade a thing, with cost and odds](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting/upgrade-with-cost-and-odds.md): Values now and after, what it costs and the chance that it works, all before you press.
 - Alternative to [Random table](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-tabletops/random-table.md) in Virtual tabletops for role-playing games: Roll once and one line of the list happens. Only you see it until you show it.

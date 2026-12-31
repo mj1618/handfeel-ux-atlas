@@ -3,7 +3,7 @@
 
 What is due, what is ready and what you wait for, with Renew and Deliver later.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every library where readers sign in; most visits after the first are for this.
@@ -72,5 +72,5 @@ Rows keep their order, buttons stand under the text. The Deliver later choices c
 - [Book page with wait time and pick-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues/book-page-with-wait-time.md): Every format with how long it takes, then where to collect it and from when.
 - [My account with a public body](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/my-letters-and-payments.md) in Council and government websites: After sign-in: what you must do and by when, your applications, letters, payments and details.
 - Alternative to [Course reading list by week](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/reading-list-by-week.md) in Course home pages: What to read each week, must or extra, with one button to get each book, scan or page.
+- Alternative to [Recall a book someone else has](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues/ask-for-a-loan-back.md): Ask for a book on loan; the borrower gets a shorter date with the reason, you see the new day.
 - Alternative to [Library checkout desk](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-desk/library-checkout-desk.md) in Library desk and loans: Scan the card, then the books; each book gets a due date in one list.
-- Alternative to [No dues certificate](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-desk/nothing-owed-certificate.md) in Library desk and loans: See what is in the way, settle it, and get a certificate that you owe nothing.

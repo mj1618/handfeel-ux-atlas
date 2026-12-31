@@ -77,4 +77,4 @@ Map above, figures and buttons below. In the photo step the camera takes the pla
 
 - [Start and stop parking](https://mj1618.github.io/handfeel-ux-atlas/index/types/parking-and-charging/start-and-stop.md) in Parking and car charging: Press start when you park and stop when you leave. You pay for the minutes between.
 - [Live delivery map](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers/live-until-the-door.md) in Progress and status trackers: Minutes left in large type, a moving van on a map, and how old its position is.
-- [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, or in the same pose as last time.
+- [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, in the same pose as last time, or good enough to measure.

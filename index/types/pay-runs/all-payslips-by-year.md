@@ -3,7 +3,7 @@
 
 Years at the side, each with its payslips and tax form. Download one, a year, or the last three.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every staff portal. People come for a bank, a landlord or the tax return, also after they have left.

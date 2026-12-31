@@ -3,7 +3,7 @@
 
 A page before the call shows your picture and sound level, and names what does not work.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md
 Rebuild it with the product's own components. 
 
 - Best for: Video visits, lessons, interviews, sales calls, webinars: anything that starts at a fixed time with somebody waiting.

@@ -3,7 +3,7 @@
 
 One letter for each person, made from the approved raises. Add a line, send all, see who has read it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: After a pay review, for teams of any size. Also for one raise during the year.
@@ -88,3 +88,4 @@ The list comes first. A letter opens in its place with a way back. Old and new p
 - [Promotion or change of role](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/new-role-and-pay.md) in Performance reviews: The new role, manager and pay stand beside the old ones, start on a day, and go out for approval.
 - [Job and pay history](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/pay-and-jobs-over-time.md): One person’s pay as a line of steps, and below it each job, raise and move with date and reason.
 - [Send for signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-requests.md): Get a document signed by the right people, in the right order, and see where it is stuck.
+- Alternative to [Everything you got this year](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/everything-you-got-this-year.md): One total for the year, split into pay, bonus, shares, pension and benefits, and each opens.

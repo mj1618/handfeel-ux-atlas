@@ -3,7 +3,7 @@
 
 For each role: what is judged, how much it counts, and what each level means. Then try it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Companies where more than one manager gives ratings. Before the first review, then once a year.

@@ -3,7 +3,7 @@
 
 Say who belongs on the list, such as diabetes and no test for a year. The people stand below at once.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Practices and clinics that write to, call or study a group: illness, age, last test, doctor.

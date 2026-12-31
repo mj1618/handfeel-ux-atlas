@@ -3,7 +3,7 @@
 
 The film with its music and cuts is finished. Fill the numbered places with your photos.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops, clubs and families who have photos and want a short film without editing.
@@ -90,3 +90,4 @@ Film on top over the full width, the places as a row that scrolls, the photos be
 - [Personal photo libraries](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md): Bring your own photos together, say who, when and where, and find the one you mean.
 - Alternative to [Transition button between clips](https://mj1618.github.io/handfeel-ux-atlas/index/types/clip-speed-and-transitions/transition-button.md) in Clip speed and transitions: A small button on every cut opens the transitions. Pick one, set its length, or use it everywhere.
 - Alternative to [Film cut to a song automatically](https://mj1618.github.io/handfeel-ux-atlas/index/types/automatic-video-cuts/film-cut-to-a-song.md) in Automatic video cuts: Choose a song and calm or fast cuts. The film is ready, and you change only shots you dislike.
+- Alternative to [Several films in one frame](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/several-films-in-one-frame.md): Choose a frame with two to four places, put a film in each, and say whose sound is heard.

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps and websites used during work</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; }
+.page { max-width: 1120px; margin: 0 auto; padding: 32px; } h1, h2, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; } h2 { font-size: var(--fs-16); line-height: 24px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 20px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; align-items: start; margin-top: 20px; } .cols > * { min-width: 0; }
+.days { display: grid; gap: 4px; margin-bottom: 20px; } .dy { font: inherit; color: inherit; background: none; border: 0; border-radius: var(--r-md); display: grid; grid-template-columns: 92px minmax(0, 1fr) 84px; gap: 12px; align-items: center; min-height: 40px; padding: 0 8px; margin: 0 -8px; text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; } .dy:hover { background: var(--wash-1); } .dy[aria-pressed="true"] { background: var(--wash-accent); } .dy > :last-child { text-align: right; } .stk { display: flex; height: 14px; gap: 2px; } .stk i { min-width: 0; border-radius: 2px; }
+.w { background: var(--c1); } .o { background: var(--c2); } .u { background: color-mix(in oklab, var(--text) 30%, var(--surface)); }
+.gh { display: flex; gap: 8px; align-items: baseline; padding: 20px 0 6px; border-bottom: 1px solid var(--line-press); } .gh .ui-num { margin-left: auto; font-weight: 600; } .gh i { width: 10px; height: 10px; border-radius: 3px; align-self: center; }
+.rows { list-style: none; margin: 0; padding: 0; } .rows li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 92px 40px; gap: 12px; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); } .rows .ui-num { text-align: right; } .tr { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .tr i { display: block; height: 100%; border-radius: 4px; }
+.info { border-left: 1px solid var(--line); padding-left: 24px; display: grid; gap: 16px; } .info ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; } .info li { display: flex; gap: 8px; } .info .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); } .info h3 { font-size: var(--fs-14); margin: 0; }
+.few { padding: 32px 0; max-width: 460px; display: grid; gap: 8px; }
+@media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; } .info { border-left: 0; padding: 20px 0 0; border-top: 1px solid var(--line-press); } }
+@media (max-width: 640px) { .page { padding: 16px; } h1 { font-size: 22px; line-height: 28px; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; } .rows li { grid-template-columns: minmax(0, 1fr) auto 44px; gap: 4px 8px; padding: 8px 0; } .rows .tr { grid-column: 1 / 3; grid-row: 2; } .rows li > button { grid-column: 3; grid-row: 1 / 3; } .dy { grid-template-columns: 64px minmax(0, 1fr) 76px; min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="bar"><span class="ui-segment" role="group" aria-label="Whose time" id="view"><button type="button" data-value="team" aria-pressed="true">My team</button><button type="button" data-value="me" aria-pressed="false">Only me</button></span><span class="ui-select" id="tw"><select id="team" aria-label="Team"><option>Sales</option><option>Warehouse</option><option>Office</option></select></span><button class="ui-btn" type="button" id="stop" hidden></button></div>
+  <h1 id="h" aria-live="polite"></h1><p class="ui-muted" id="sub"></p>
+  <div class="cols"><div id="main"></div>
+    <aside class="info"><h2>What is recorded</h2>
+      <div><h3>Recorded</h3><ul><li><i data-ui-icon="check sm"></i><span>Name of the program or website</span></li><li><i data-ui-icon="check sm"></i><span>Minutes it was in front, only while you are clocked in</span></li></ul></div>
+      <div><h3>Never recorded</h3><ul><li><i data-ui-icon="x sm"></i><span>What you type or read</span></li><li><i data-ui-icon="x sm"></i><span>Pictures of the screen</span></li><li><i data-ui-icon="x sm"></i><span>Anything on a break</span></li></ul></div>
+      <div><h3>Who sees it</h3><ul><li><i data-ui-icon="user sm"></i><span>You: all of yours, and you can delete it</span></li><li><i data-ui-icon="users sm"></i><span>Team leads: totals of 5 people or more, never one person</span></li><li><i data-ui-icon="clock sm"></i><span>Deleted after 90 days</span></li></ul></div></aside></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="kind" popover></div>
+<script>
+const $ = (id) => document.getElementById(id), KIND = { w: 'Work', o: 'Not work', u: 'Not sorted yet' };
+const A = { crm: ['Customer list', 'Program', 'w'], mail: ['Email', 'Program', 'w'], phone: ['Phone calls', 'Program', 'w'], quote: ['Quotes and invoices', 'Program', 'w'], chat: ['Team chat', 'Program', 'w'], video: ['Video calls', 'Program', 'w'], sheet: ['Spreadsheets', 'Program', 'w'], cal: ['Calendar', 'Program', 'w'], stock: ['Stock list', 'Program', 'w'], label: ['Parcel labels', 'Program', 'w'], truck: ['Truck bookings', 'portside-freight.example', 'w'], news: ['Morning Post', 'morningpost.example', 'o'], shop: ['Fern and Field shop', 'fernandfield.example', 'o'], music: ['Music player', 'Program', 'o'], route: ['Route planner', 'quickroute.example', 'u'], pdf: ['PDF tools', 'pdf-tools.example', 'u'] };
+const TEAM = { Sales: { n: 6, a: { crm: 92, mail: 71, phone: 58, quote: 43, chat: 34, video: 31, sheet: 22, cal: 11, news: 9, shop: 5, route: 14, pdf: 4 } }, Warehouse: { n: 5, a: { stock: 88, label: 61, truck: 24, chat: 17, mail: 12, music: 21, news: 6, pdf: 5 } }, Office: { n: 4 } };
+const DAYS = ['Mon 21 Dec', 'Tue 22 Dec', 'Wed 23 Dec', 'Thu 24 Dec'], MINE = { crm: [104, 88, 97, 60], mail: [66, 82, 59, 48], phone: [71, 54, 63, 22], quote: [38, 51, 46, 30], chat: [29, 33, 27, 18], video: [30, 0, 45, 0], cal: [9, 12, 8, 5], news: [6, 11, 4, 14], shop: [0, 0, 7, 16], route: [18, 0, 22, 0] };
+let view, team, day, kinds, mine, said, off, menu;
+const hm = (m) => { m = Math.round(m); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`; }, sum = (a) => a.reduce((s, x) => s + x, 0), kd = (k) => view === 'me' && said.has(k) ? 'w' : kinds[k];
+function draw(focus) {
+  const me = view === 'me', T = TEAM[team], few = !me && T.n < 5; $('view').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === view))); $('tw').hidden = me; $('team').value = team; $('stop').hidden = !me; $('stop').innerHTML = `${ui.icon(off ? 'play' : 'pause')}${off ? 'Record again' : 'Pause recording'}`;
+  if (few) { $('h').textContent = `${team} is too small to show`; $('sub').textContent = 'Last week, 21 to 24 December'; $('main').innerHTML = `<div class="few"><p>${T.n} people work in this team. With fewer than 5, a total would say too much about one person.</p><p>Everybody can still see their own time under “Only me”.</p></div>`; return; }
+  const L = Object.keys(me ? mine : T.a).map((k) => ({ k, m: me ? (day === null ? sum(mine[k]) / 4 : mine[k][day]) : T.a[k] })).filter((x) => x.m > 0), all = sum(L.map((x) => x.m)), by = (g) => L.filter((x) => kd(x.k) === g).sort((a, b) => b.m - a.m), max = Math.max(1, ...L.map((x) => x.m));
+  $('h').textContent = !L.length ? 'Nothing recorded' : `${hm(sum(by('w').map((x) => x.m)))}${me && day !== null ? '' : ' a day'} in work programs, ${hm(sum(by('o').map((x) => x.m)))} in others`;
+  $('sub').textContent = me ? (off ? 'Recording is paused until you start it again or clock out. ' : '') + `Your ${day === null ? 'average for last week, 21 to 24 December' : `time on ${DAYS[day]}`}. Only you see this.` : `Average for each of ${T.n} people, last week, 21 to 24 December. Leave is not counted.`;
+  const stack = (f, tot, scale) => `<span class="stk" aria-hidden="true">${['w', 'o', 'u'].map((g) => { const v = f(g); return v ? `<i class="${g}" style="flex:0 0 calc(${v / scale * 100}% - 2px)"></i>` : ''; }).join('')}</span>`;
+  const dt = (d) => sum(Object.values(mine).map((v) => v[d])), top = Math.max(1, ...DAYS.map((_, d) => dt(d)));
+  $('main').innerHTML = (me ? `<div class="days" role="group" aria-label="Choose a day">${DAYS.map((n, d) => `<button type="button" class="dy" data-d="${d}" aria-pressed="${day === d}"><span>${n}</span>${stack((g) => sum(Object.keys(mine).filter((k) => kd(k) === g).map((k) => mine[k][d])), 0, top)}<span>${hm(dt(d))}</span></button>`).join('')}</div>` : stack((g) => sum(by(g).map((x) => x.m)), 0, all).replace('height', ''))
+    + ['u', 'w', 'o'].map((g) => { const l = by(g); return l.length ? `<section aria-label="${KIND[g]}"><div class="gh"><i class="${g}"></i><h2>${KIND[g]}</h2><span class="ui-num">${hm(sum(l.map((x) => x.m)))}</span></div><ul class="rows">${l.map((x) => { const a = A[x.k]; return `<li><span class="ui-two"><span>${a[0]}</span><small>${me && said.has(x.k) ? 'You said it was for work' : a[1]}</small></span><span class="tr" aria-hidden="true"><i class="${g}" style="width:${x.m / max * 100}%"></i></span><span class="ui-num">${hm(x.m)}</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="kind" data-ui-align="end" data-k="${x.k}" aria-label="${me ? 'Change' : 'Sort'} ${a[0]}">${ui.icon('more')}</button></li>`; }).join('')}</ul></section>` : ''; }).join('');
+  if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; menu = b.dataset.k; const n = A[menu][0]; $('kind').innerHTML = `<div class="ui-menu__label">${n}</div>` + (view === 'team' ? ['w', 'o', 'u'].map((g) => `<button type="button" class="ui-menu__item" role="menuitemradio" aria-checked="${kinds[menu] === g}" data-g="${g}">${ui.icon('check')}<span>${KIND[g]}</span></button>`).join('') : (kinds[menu] !== 'w' ? `<button type="button" class="ui-menu__item" data-say="1">${ui.icon(said.has(menu) ? 'undo' : 'check')}<span>${said.has(menu) ? 'It was not for work' : 'It was for work'}</span></button>` : '') + `<button type="button" class="ui-menu__item ui-menu__item--danger" data-del="1">${ui.icon('trash')}<span>Delete ${day === null ? 'last week’s time' : 'this day’s time'}</span></button>`); }, true);
+$('kind').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; ui.hide($('kind')); const k = menu, n = A[k][0], f = `[data-k="${k}"]`; if (b.dataset.g) { const was = kinds[k]; if (was === b.dataset.g) return; kinds[k] = b.dataset.g; draw(f); ui.toast(`${n} counts as “${KIND[b.dataset.g].toLowerCase()}” for ${team} now. The team can see this`, { action: 'Undo', onAction() { kinds[k] = was; draw(); } }); }
+  if (b.dataset.say) { said.has(k) ? said.delete(k) : said.add(k); draw(f); } if (b.dataset.del) { const was = mine[k]; mine[k] = day === null ? [0, 0, 0, 0] : was.map((v, i) => i === day ? 0 : v); draw('.dy'); ui.toast(`${n} is deleted, also from the team’s total`, { action: 'Undo', onAction() { mine[k] = was; draw(); } }); } });
+$('main').addEventListener('click', (e) => { const b = e.target.closest('.dy'); if (b) { const d = +b.dataset.d; day = day === d ? null : d; draw(`.dy[data-d="${d}"]`); } });
+$('view').addEventListener('ui:change', (e) => { view = e.detail.value; day = null; draw(); }); $('team').onchange = () => { team = $('team').value; draw(); };
+$('stop').onclick = () => { off = !off; draw(); ui.toast(off ? 'Paused. Nothing is recorded, and nobody is told' : 'Recording again'); };
+function begin() { const s = ui.state; view = s === 'only-me' || s === 'paused' ? 'me' : 'team'; team = s === 'small-team' ? 'Office' : 'Sales'; day = null; off = s === 'paused'; said = new Set(); kinds = Object.fromEntries(Object.entries(A).map(([k, a]) => [k, a[2]])); mine = JSON.parse(JSON.stringify(MINE)); draw(); }
+document.addEventListener('ui:state', begin); begin();
+</script>
+</body>
+</html>

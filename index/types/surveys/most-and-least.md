@@ -3,7 +3,7 @@
 
 Four things at a time: mark the most and the least important. Six sets give a clear order.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Features, wishes, reasons or messages to put in order, with 8 to 20 of them
@@ -80,4 +80,5 @@ The same three columns. The outer ones are 64 px wide, rows are 72 px high, and 
 - [One page in sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/one-page-in-sections.md): All questions on one page in groups, with the time it takes and how many are left.
 - [Ranked list with a cut-off line](https://mj1618.github.io/handfeel-ux-atlas/index/types/prioritise-ideas/ranked-list-cut-line.md) in Putting ideas and tasks in order of importance: Drag ideas into order. A line shows how far your weeks reach; what is below it waits.
 - [Radio groups and choice cards](https://mj1618.github.io/handfeel-ux-atlas/index/types/choice-lists.md): Let someone answer from a few options, with all of them in view.
+- Alternative to [Card sorting question](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/sort-cards-into-groups.md): Drag cards into groups, given or named by you. The results show what most people put together.
 - Alternative to [Interest test with pairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/career-and-aptitude-tests/would-you-rather-pairs.md) in Career and aptitude tests: Two tasks side by side: press the one you would rather do. 15 pairs give an order.

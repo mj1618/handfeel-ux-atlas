@@ -3,7 +3,7 @@
 
 Existing records that match appear beside the form as you type. Pick one instead.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md
 Rebuild it with the product's own components. 
 
 - Best for: New customers, contacts, suppliers, products or tickets, made by people who do not search first.
@@ -104,8 +104,8 @@ The box stands under the field that brought the match and stays there as long as
 - [Combobox with create option](https://mj1618.github.io/handfeel-ux-atlas/index/types/comboboxes/create-if-missing.md) in Search and pick fields: The last row adds what you typed as a new record, after similar names.
 - [Inline validation on blur](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/beside-each-field.md): The message appears under a field when you leave it, and goes once it is right.
 - Alternative to [New patient form at the front desk](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/front-desk-registration.md) in Patient registration and requests: One page with everything, and a list of what is needed now and what can follow.
+- Alternative to [Typed in twice by two people](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation/typed-in-by-two-people.md): Two people type the same paper without seeing each other. Only the fields that differ are settled.
 - Alternative to [Match check before adding a patient](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/match-before-adding.md) in Patient records and visit notes: As you type a new patient, records of the same person show side by side.
-- Alternative to [Pin on a map, reported nearby](https://mj1618.github.io/handfeel-ux-atlas/index/types/problem-reports/map-first-report.md) in Reporting a problem and putting it right: Press the spot on a map and see what others reported there before you write.
 
 ## Tested by agents, not by people
 

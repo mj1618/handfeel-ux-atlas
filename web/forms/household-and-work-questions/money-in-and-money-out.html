@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Income and outgoings form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 32px 24px 48px; }
+h1, h2, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: var(--lh-24); } h1:focus { outline: 0; }
+.lead { margin-top: 6px; color: var(--text-muted); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px 56px; align-items: start; margin-top: 24px; } .two > * { min-width: 0; }
+.set { margin: 20px 0 0; } .set h2 { font-size: var(--fs-16); line-height: var(--lh-16); padding-bottom: 8px; border-bottom: 1px solid var(--line-press); }
+.ln { display: grid; grid-template-columns: minmax(0, 1fr) 120px 132px 136px; gap: 4px 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.ln small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .ln .m { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: var(--fs-13); }
+.ln .ui-error, .odd { grid-column: 1 / -1; margin: 0; }
+.odd { margin: 4px 0 6px; padding: 12px; border-radius: var(--r-md); background: color-mix(in oklab, var(--warn) 10%, var(--surface)); display: grid; gap: 10px; }
+.odd div { display: flex; flex-wrap: wrap; gap: 8px; }
+.sofar { position: sticky; top: 24px; background: var(--wash-1); border-radius: var(--r-lg); padding: 18px 20px; } .sofar h2 { font-size: var(--fs-14); }
+.sofar dl { margin: 10px 0 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-variant-numeric: tabular-nums; } .sofar dd { margin: 0; text-align: right; } .sofar .s { font-weight: var(--fw-strong); border-top: 1px solid var(--line-press); padding-top: 8px; }
+.go { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+.left { font-size: var(--fs-32); line-height: var(--lh-32); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; margin-top: 4px; }
+.eq { color: var(--text-muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.offer { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; margin-top: 24px; } .offer .ui-control { width: 150px; } .offer .ui-field { min-width: 0; }
+.sh { width: 100%; border-collapse: collapse; margin-top: 16px; font-variant-numeric: tabular-nums; } .sh th { text-align: left; font-weight: var(--fw-regular); } .sh thead th { color: var(--text-muted); font-size: var(--fs-13); border-bottom: 1px solid var(--line-press); padding: 6px 0; } .sh tbody :is(th, td), .sh tfoot :is(th, td) { padding: 12px 0; border-bottom: 1px solid var(--line); } .sh .r { text-align: right; padding-left: 12px; } .sh tfoot :is(th, td), .sh .o { font-weight: var(--fw-strong); } .sh tfoot :is(th, td) { border-bottom: 0; }
+.note { margin-top: 32px; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .sofar { position: static; } }
+@media (max-width: 639px) { .wrap { padding: 20px 16px 40px; } h1 { font-size: 22px; } .ln { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 10px; padding: 12px 0; } .ln .nm { grid-column: 1 / -1; } .ln .m { grid-column: 1 / -1; text-align: left; } .ln .m:empty { display: none; } .sh .p { display: none; } .go .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="wrap"><ol class="ui-steps" id="steps"></ol><div class="two" id="two"><form id="f" novalidate></form><aside class="sofar" id="sofar" aria-label="So far"></aside></div><p class="note">Example figures, also what is usual. Not debt advice.</p></main>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, money = (n) => ui.money(n);
+const PER = { week: ['a week', 52 / 12], fort: ['every 2 weeks', 26 / 12], four: ['every 4 weeks', 13 / 12], month: ['a month', 1], year: ['a year', 1 / 12] };
+/* name, hint, usual span a month for a home of four (made up for this demo) */
+const DEF = { in: [['', [['wage', 'Your wages', 'What reaches your account, after tax'], ['wage2', 'Your partner’s wages', ''], ['ben', 'Benefits and child payments', ''], ['otherin', 'Anything else', 'Rent from a lodger, money from family']]]],
+  out: [['Home', [['rent', 'Rent or mortgage', '', 900, 2800], ['power', 'Power, gas and water', '', 120, 420], ['net', 'Phone and internet', '', 40, 220], ['ins', 'Insurance', 'Home, car, health', 0, 420]]], ['Living', [['food', 'Food and household', '', 700, 1500], ['car', 'Car and fuel', '', 0, 700], ['bus', 'Bus and train', '', 0, 300], ['kids', 'Children and school', '', 0, 700], ['year', 'Once a year', 'Presents, holidays, car repairs', 0, 500], ['otherout', 'Anything else', '', 0, 500]]]],
+  debts: [['', [['d1', 'Harbour Bank credit card', 'Ending 4242'], ['d2', 'Brightloan personal loan', ''], ['d3', 'Kauri Energy', 'Bills not paid since August']]]] };
+const STEPS = [['in', 'Money in'], ['out', 'Money out'], ['debts', 'Debts'], ['left', 'What is left']], NAME = {}; Object.values(DEF).flat().forEach(([, l]) => l.forEach((x) => { NAME[x[0]] = x; }));
+let A, step, tried, offer;
+const read = (t) => { const s = String(t).replace(/[$\s,]/g, ''); return s === '' ? null : /^\d+(\.\d{1,2})?$/.test(s) ? +s : NaN; };
+const month = (k) => { const a = A[k], v = read(a?.t ?? ''); return v ? Math.round(v * PER[a.per][1] * 100) / 100 : 0; };
+const keys = (s) => DEF[s].flatMap(([, l]) => l.map((x) => x[0])), sum = (s) => Math.round(keys(s).reduce((n, k) => n + month(k), 0) * 100) / 100;
+const odd = (k) => { const [, , , lo, hi] = NAME[k], m = month(k); if (hi === undefined || A[k].ok || !Number.isFinite(read(A[k].t))) return ''; return m > hi ? 'more' : m < lo && read(A[k].t) !== null ? 'less' : ''; };
+const wrong = (k) => { const v = read(A[k].t); return Number.isNaN(v) ? 'Type only the amount, such as 85 or 85.50' : tried && v === null ? (step === 'debts' ? 'Type what you still owe, or 0' : 'Type an amount, or 0 if there is none') : ''; };
+const row = (k) => { const [, n, h] = NAME[k], a = A[k], debt = step === 'debts'; return `<div class="ln" data-k="${k}"><label class="nm" for="i-${k}">${n}${h ? `<small>${h}</small>` : ''}</label><span class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="i-${k}" inputmode="decimal" autocomplete="off" value="${esc(a.t)}"></span>${debt ? '<span>still owed</span><span class="m"></span>' : `<span class="ui-select"><select id="p-${k}" aria-label="${n}: how often">${Object.entries(PER).map(([v, [t]]) => `<option value="${v}"${v === a.per ? ' selected' : ''}>${t}</option>`).join('')}</select></span><span class="m"></span>`}<div class="x" style="display:contents"></div></div>`; };
+function paint(k) { const el = document.querySelector(`[data-k="${k}"]`); if (!el) return; const m = month(k), a = A[k], e = wrong(k), o = !e && step === 'out' ? odd(k) : '', box = el.querySelector('.x'), inp = $('i-' + k), t = step === 'debts' || a.per === 'month' || !m ? '' : `${money(m)} a month`; el.querySelector('.m').textContent = t;
+  const key = e || (o && !a.quiet ? o + m : ''); if (box.dataset.key === key) return; box.dataset.key = key; e ? inp.setAttribute('aria-invalid', 'true') : inp.removeAttribute('aria-invalid'); e || o ? inp.setAttribute('aria-describedby', 'x-' + k) : inp.removeAttribute('aria-describedby');
+  const [, n, , lo, hi] = NAME[k]; box.innerHTML = e ? `<p class="ui-error" id="x-${k}">${ui.icon('alert', 'sm')}<span>${e}</span></p>` : key ? `<div class="odd"><p id="x-${k}">${n}: ${money(m)} a month is ${o} than usual. Homes of four mostly pay ${ui.money(lo).replace('.00', '')} to ${ui.money(hi).replace('.00', '')}. Is it right?</p><div><button class="ui-btn ui-btn--sm" type="button" data-ok="${k}">Yes, it is right</button><button class="ui-btn ui-btn--sm" type="button" data-fix="${k}">Change it</button></div></div>` : ''; if (key) ui.say(box.textContent); }
+function side() { const i = sum('in'), o = sum('out'), l = Math.round((i - o) * 100) / 100; $('sofar').innerHTML = `<h2>So far, each month</h2><dl><dt>Money in</dt><dd>${money(i)}</dd><dt>Money out</dt><dd>${money(o)}</dd><dt class="s">${l < 0 ? 'Missing' : 'Left'}</dt><dd class="s">${money(Math.abs(l))}</dd></dl>`; }
+/* shares in cents; what rounding leaves over goes to the largest debt */
+function shares(total) { const d = keys('debts').map((k) => ({ k, owed: read(A[k].t) || 0 })).filter((x) => x.owed), all = d.reduce((n, x) => n + x.owed, 0); let left = Math.round(total * 100); d.forEach((x) => { x.c = Math.floor(Math.round(total * 100) * x.owed / all); left -= x.c; x.p = x.owed / all * 100; }); d.sort((a, b) => b.owed - a.owed); if (d[0]) d[0].c += left; return { d, all }; }
+function table() { const v = offer; if (!Number.isFinite(v)) return; const { d, all } = shares(v); $('tb').innerHTML = d.map((x) => `<tr><th scope="row">${NAME[x.k][1]}</th><td class="r">${money(x.owed)}</td><td class="r p">${Math.round(x.p)}%</td><td class="r o">${money(x.c / 100)}</td></tr>`).join(''); $('ft').innerHTML = `<tr><th scope="row">Together</th><td class="r">${money(all)}</td><td class="r p">100%</td><td class="r">${money(v)}</td></tr>`; }
+function draw(focus = true) {
+  const at = STEPS.findIndex((s) => s[0] === step); $('steps').innerHTML = STEPS.map(([k, n], i) => `<li ${i < at ? 'class="is-done"' : i === at ? 'aria-current="step"' : ''}>${i < at ? `<a href="#x" data-step="${k}">${n}</a>` : n}</li>`).join('');
+  $('sofar').hidden = step === 'left'; $('two').style.gridTemplateColumns = step === 'left' ? 'minmax(0, 680px)' : '';
+  const H = { in: ['What money comes in?', 'Type each amount as you know it, by the week or by the month. We work out the month.'], out: ['What do you spend?', 'As you know it: by the week, the month or the year. Type 0 for what you do not have.'], debts: ['Whom do you owe money?', 'What is still owed today, with interest and fees.'] }[step];
+  if (step !== 'left') { $('f').innerHTML = `<h1 id="h" tabindex="-1">${H[0]}</h1><p class="lead">${H[1]}</p>${DEF[step].map(([t, l]) => `<div class="set" ${t ? `role="group" aria-label="${t}"` : ''}>${t ? `<h2>${t}</h2>` : ''}${l.map((x) => row(x[0])).join('')}</div>`).join('')}<div class="go">${at ? '<button class="ui-btn ui-btn--lg" type="button" data-back>Back</button>' : ''}<button class="ui-btn ui-btn--primary ui-btn--lg">Continue</button></div>`; keys(step).forEach(paint); side(); }
+  else { const i = sum('in'), o = sum('out'), l = Math.round((i - o) * 100) / 100, big = keys('out').map((k) => [k, month(k)]).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    if (offer === undefined || offer > l) offer = Math.max(0, l);
+    $('f').innerHTML = l > 0 ? `<h1 id="h" tabindex="-1">What is left each month</h1><p class="left">${money(l)}</p><p class="eq">${money(i)} in, ${money(o)} out</p><div class="offer"><div class="ui-field"><label class="ui-label" for="of">Offer to creditors each month</label><span class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="of" inputmode="decimal" autocomplete="off" value="${offer.toFixed(2)}" aria-describedby="of-e"></span></div><p class="ui-muted" id="keep" style="padding-bottom:10px"></p></div><p class="ui-error" id="of-e" hidden></p><p style="margin-top:20px">Whoever is owed more gets more. Everybody gets the same share of their debt.</p><table class="sh"><thead><tr><th scope="col">Creditor</th><th scope="col" class="r">Owed</th><th scope="col" class="r p">Share</th><th scope="col" class="r">A month</th></tr></thead><tbody id="tb"></tbody><tfoot id="ft"></tfoot></table><div class="go"><button class="ui-btn ui-btn--lg" type="button" data-back>Back</button><button class="ui-btn ui-btn--primary ui-btn--lg">Make the letters</button></div>`
+      : `<h1 id="h" tabindex="-1">Nothing is left each month</h1><p class="left">${money(-l)} missing</p><p class="eq">${money(i)} in, ${money(o)} out</p><p style="margin-top:20px">Do not offer creditors money you do not have. We can ask them to wait while you look for help.</p><div class="set"><h2>Where most of it goes</h2>${big.map(([k, m]) => `<div class="ln" style="grid-template-columns:minmax(0,1fr) auto"><span>${NAME[k][1]}</span><span class="ui-num">${money(m)}</span></div>`).join('')}</div><div class="go"><button class="ui-btn ui-btn--lg" type="button" data-back>Back</button><button class="ui-btn ui-btn--primary ui-btn--lg">Ask creditors to wait</button></div>`;
+    if (l > 0) { table(); keep(l); $('of').oninput = () => { const v = read($('of').value), bad = v === null || Number.isNaN(v) ? 'Type an amount, such as 200' : v > l ? `Only ${money(l)} is left` : v === 0 ? 'Offer at least a little, or go back and check your figures' : ''; $('of-e').hidden = !bad; $('of-e').textContent = bad; bad ? $('of').setAttribute('aria-invalid', 'true') : $('of').removeAttribute('aria-invalid'); if (!bad) { offer = v; table(); keep(l); } }; } }
+  if (focus) { $('h').focus({ preventScroll: true }); scrollTo(0, 0); }
+}
+const keep = (l) => { $('keep').textContent = offer < l ? `${money(l - offer)} stays with you for surprises` : 'Nothing stays with you for surprises'; };
+$('f').addEventListener('input', (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; const a = A[k]; if (e.target.id[0] === 'i') { a.t = e.target.value; a.ok = false; a.quiet = true; if (!tried && !Number.isNaN(read(a.t))) paint(k); } else { a.per = e.target.value; a.ok = false; a.quiet = false; paint(k); } if (e.target.getAttribute('aria-invalid') && !wrong(k)) paint(k); offer = undefined; const box = document.querySelector(`[data-k="${k}"] .m`), m = month(k); box.textContent = step === 'debts' || a.per === 'month' || !m ? '' : `${money(m)} a month`; side(); });
+$('f').addEventListener('change', (e) => { const k = e.target.closest('[data-k]')?.dataset.k; if (k && e.target.id[0] === 'i') setTimeout(() => { A[k].quiet = false; paint(k); }, 200); });
+$('f').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.ok) { const k = b.dataset.ok; A[k].ok = true; paint(k); const l = keys(step), n = l[l.indexOf(k) + 1]; (n ? $('i-' + n) : document.querySelector('.go .ui-btn--primary')).focus(); } if (b.dataset.fix) { $('i-' + b.dataset.fix).focus(); $('i-' + b.dataset.fix).select(); } if ('back' in b.dataset) { step = STEPS[STEPS.findIndex((s) => s[0] === step) - 1][0]; tried = false; draw(); } });
+$('steps').addEventListener('click', (e) => { const a = e.target.closest('[data-step]'); if (a) { e.preventDefault(); step = a.dataset.step; tried = false; draw(); } });
+$('f').addEventListener('submit', (e) => { e.preventDefault(); if (step === 'left') { const bad = $('of')?.getAttribute('aria-invalid'); if (bad) return $('of').focus(); ui.toast(sum('in') > sum('out') ? 'Letters ready. Read them before they go' : 'Letters ready, asking for 30 days', { kind: 'good' }); return; }
+  tried = true; keys(step).forEach((k) => { A[k].quiet = false; paint(k); }); const bad = keys(step).find((k) => wrong(k)), o = step === 'out' && keys(step).find((k) => odd(k)); if (bad) return $('i-' + bad).focus(); if (o) return document.querySelector(`[data-ok="${o}"]`).focus(); step = STEPS[STEPS.findIndex((s) => s[0] === step) + 1][0]; tried = false; draw(); ui.settle($('f')); });
+const FILL = { wage: ['980', 'week'], wage2: ['290', 'week'], ben: ['310', 'fort'], otherin: ['0', 'month'], rent: ['540', 'week'], power: ['285', 'month'], net: ['139', 'month'], ins: ['2,640', 'year'], food: ['320', 'week'], car: ['410', 'month'], bus: ['38', 'week'], kids: ['260', 'month'], year: ['3,600', 'year'], otherout: ['1,950', 'year'], d1: ['8,420.15', 'month'], d2: ['11,300', 'month'], d3: ['1,264.80', 'month'] };
+document.addEventListener('ui:state', () => { const s = ui.state; A = Object.fromEntries(Object.keys(NAME).map((k) => [k, { t: FILL[k][0], per: FILL[k][1], ok: k === 'rent' || false }])); step = 'out'; tried = false; offer = undefined;
+  A.car.t = '410'; if (s === 'default') ['kids', 'year', 'otherout'].forEach((k) => { A[k].t = ''; }); if (s === 'money-in') step = 'in'; if (s === 'unusual') { A.food = { t: '1,280', per: 'week' }; } if (s === 'errors') { A.net.t = '139 or so'; A.otherout.t = ''; tried = true; } if (s === 'debts') step = 'debts'; if (s === 'offers') { step = 'left'; } if (s === 'nothing-left') { step = 'left'; A.wage2.t = '0'; } draw(false); });
+</script>
+</body>
+</html>

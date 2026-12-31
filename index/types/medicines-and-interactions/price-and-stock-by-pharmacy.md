@@ -3,7 +3,7 @@
 
 Name, strength and pack; then each pharmacy with price and stock, brand and no-brand side by side.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Countries where the price of a medicine differs by pharmacy, and medicines that are often out of stock.
@@ -81,3 +81,4 @@ Each pharmacy is a block with two price buttons side by side, each with the name
 - [Medicine page](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/medicine-page.md): One page per medicine: how much to take is on top, who must not take it comes next.
 - [Move a prescription to this pharmacy](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/move-a-prescription.md) in Patient registration and requests: Name your old pharmacy, send a photo of the label or its number, and the new one asks for you.
 - [Send in your prescription](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/send-in-your-prescription.md) in Prescriptions and treatment: You have a prescription already: photograph it, type the values, let us ask for it, or send it later.
+- Alternative to [Medicine cabinet inventory](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/what-is-in-the-cabinet.md): Everything at home with what is left and until when. Search by complaint before you buy.

@@ -3,7 +3,7 @@
 
 Seven questions, one at a time, lead from a bad moment to a fairer thought.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Therapy between two sessions, and self-help for worry and low mood.
@@ -80,3 +80,4 @@ One question a screen, a bar and "3 of 7" on top, Next at the bottom.
 - [Mood tracker](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/mood-tracker.md): Press one face a day; a calendar fills up and shows what goes with your good days.
 - [Mood meter with feeling words](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/mood-meter.md): Feelings on a field: right is pleasant, up is high energy; press the word that fits.
 - [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md): Get someone through a long form in parts, without losing answers or giving up.
+- Alternative to [Feelings wheel (emotion wheel)](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/feelings-wheel.md): Broad feelings in the middle, exact words at the edge; press your way outward.

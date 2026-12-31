@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label that follows a moving thing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.film { --ink: oklch(0.17 0.012 60); --white: oklch(0.99 0.003 80); position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: var(--ink); color: var(--white); container: film / size; user-select: none; -webkit-user-select: none; }
+.film > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+body { margin: 0; } main { --side: 312px; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) var(--side); }
+.left { min-width: 0; padding: 20px 24px; display: grid; gap: 12px; align-content: start; } .film { border-radius: var(--r-lg); width: min(100%, calc((100vh - 236px) * 16 / 9)); min-width: min(100%, 480px); justify-self: center; touch-action: pan-y; }
+.tl { position: relative; padding-top: 22px; user-select: none; -webkit-user-select: none; touch-action: pan-y; } .rule { position: absolute; inset: 0 0 auto; height: 20px; font-size: 12px; line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .rule span { position: absolute; translate: -50% 0; } .rule span:first-child { translate: 0; }
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: 40px; border-radius: var(--r-md); overflow: hidden; cursor: ew-resize; } .strip .film { width: 100%; min-width: 0; border-radius: 0; height: 40px; aspect-ratio: auto; pointer-events: none; }
+.ph { position: absolute; top: 14px; bottom: 0; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; z-index: 2; } .ph button { pointer-events: auto; position: absolute; left: -11px; top: -9px; width: 24px; height: 24px; border: 0; padding: 0; background: none; cursor: ew-resize; touch-action: none; } .ph button::after { content: ''; position: absolute; left: 3px; top: 5px; width: 18px; height: 14px; border-radius: 4px 4px 9px 9px; background: var(--text); } .ph button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.film { cursor: crosshair; } .strip .film { cursor: inherit; }
+.mk { position: absolute; translate: -50% -50%; cursor: grab; touch-action: none; border-radius: 6px; border: 2px solid var(--white); box-shadow: 0 0 0 2px var(--accent); z-index: 2; } .mk::before { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; translate: -50% -50%; background: linear-gradient(var(--white), var(--white)) center / 2px 100% no-repeat, linear-gradient(var(--white), var(--white)) center / 100% 2px no-repeat; } .mk.is-lost { border-style: dashed; box-shadow: 0 0 0 2px var(--bad); background: oklch(0 0 0 / .25); } .mk:focus-visible, .cand:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; } .is-play .mk { display: none; }
+.cand { position: absolute; translate: -50% -50%; padding: 0; border: 2px dashed var(--white); border-radius: 6px; background: oklch(0 0 0 / .08); color: var(--white); cursor: pointer; } .cand span { position: absolute; left: 50%; bottom: 4px; translate: -50% 0; padding: 0 8px; border-radius: 4px; background: var(--ink); font: 500 13px/22px var(--font-ui); } .cand:hover { background: oklch(1 0 0 / .22); border-style: solid; }
+.lb { position: absolute; translate: -50% -50%; width: max-content; max-width: 60cqw; padding: .16em .5em; border-radius: .16em; background: color-mix(in oklab, var(--ink) 88%, transparent); color: var(--white); font: 700 4.2cqw/1.25 var(--font-ui); text-align: center; overflow-wrap: anywhere; cursor: grab; touch-action: none; z-index: 3; } .ln { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .ln line { stroke: var(--white); stroke-width: 3; }
+.bar { display: flex; align-items: center; gap: 4px; min-height: 36px; flex-wrap: wrap; } .bar output { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--text-muted); white-space: nowrap; margin-left: 8px; } .note { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 12px; font-size: 14px; } .note .ui-icon { flex: none; } .note > .ui-icon { color: var(--bad); }
+.lane { position: relative; height: 36px; margin-top: 6px; } .sg { position: absolute; top: 0; height: 32px; box-sizing: border-box; border: 1px solid var(--accent); border-radius: 6px; background: color-mix(in oklab, var(--accent) 18%, var(--surface)); color: var(--text); font: 500 13px/30px var(--font-ui); padding: 0 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .sg.lost { border: 1px dashed var(--bad); color: var(--text); background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--bad) 20%, var(--surface)) 0 5px, var(--surface) 5px 11px); } .sg.lost span { background: var(--surface); padding: 2px 6px; border-radius: 4px; } .sg.gap { border: 1px dashed var(--line-field); background: var(--surface); padding: 0; } .ky { position: absolute; top: 28px; width: 8px; height: 8px; margin-left: -4px; rotate: 45deg; background: var(--text); border: 1px solid var(--surface); z-index: 1; }
+.side { border-left: 1px solid var(--line); background: var(--surface); padding: 20px; display: grid; gap: 20px; align-content: start; } .side h2 { margin: 0; font-size: 16px; line-height: 24px; } .side h3 { margin: 0 0 4px; font-size: 14px; line-height: 20px; font-weight: 500; } .side p { margin: 0; } .f { display: grid; gap: 6px; font-size: 14px; } .f > span:first-child { font-weight: 500; } .f .ui-segment { display: flex; } .f .ui-segment button { flex: 1; padding-inline: 4px; } #set { display: grid; gap: 20px; } .parts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .parts li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-height: 40px; border-bottom: 1px solid var(--line); font-size: 14px; } .parts li > span { flex: 1; min-width: 80px; } .parts .t { white-space: nowrap; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+@media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); } .left { padding: 0 16px 16px; } .left > .film { position: sticky; top: 0; z-index: 4; width: auto; margin: 0 -16px; border-radius: 0; justify-self: stretch; } .side { border-left: 0; border-top: 1px solid var(--line); padding: 16px; } .note { flex: 1 1 100%; order: 9; justify-content: space-between; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="left" aria-label="Video">
+    <div class="film" id="film"><svg class="ln" viewBox="0 0 1280 720" aria-hidden="true" id="ln"><line></line></svg></div>
+    <div class="bar"><button class="ui-btn ui-btn--icon" data-play></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="b5" aria-label="Back half a second"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="f5" aria-label="On half a second"><i data-ui-icon="chevron-right"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-key="mod+z" data-ui-tip="Undo"><i data-ui-icon="undo"></i></button><output id="clock"></output><div class="note" id="note"></div></div>
+    <div class="tl" id="tl"><div class="rule" aria-hidden="true"></div><div class="strip" id="strip" aria-hidden="true"></div><div class="lane" id="lane" aria-hidden="true"></div><div class="ph" id="ph"><button role="slider" aria-label="Place in the video" aria-valuemin="0" aria-valuemax="24" id="head"></button></div></div>
+  </section>
+  <section class="side" aria-label="Label settings">
+    <div class="ui-spread"><h2 id="sh">Label</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="del" data-ui-tip="Delete label"><i data-ui-icon="trash"></i></button></div>
+    <p class="ui-muted" id="none">Press a thing in the film. A label is put on it and moves along.</p>
+    <div id="set"><div class="ui-field"><label class="ui-label" for="words">Words</label><input class="ui-input" id="words" autocomplete="off"></div>
+    <div class="f"><span>Place</span><span class="ui-segment" role="group" aria-label="Place" id="place"><button data-value="above">Above</button><button data-value="beside">Beside</button><button data-value="below">Below</button></span></div>
+    <div class="f"><span>While it is out of sight</span><span class="ui-segment" role="group" aria-label="While it is out of sight" id="hide"><button data-value="hide">Hide label</button><button data-value="glide">Glide on</button></span></div>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="line"><span>Line to the thing</span></label>
+    <div id="pw"><h3>Followed</h3><ul class="parts" id="parts"></ul></div></div>
+  </section>
+</main>
+<script>
+/* ---- the film, the same in every option of this type: 24 seconds about a bakery that takes orders on the phone ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const LEN = 24, SCENES = [0, 6.2, 15.9, LEN], MIDDLE = [500, 800, 640];
+const SAID = [[0.6, 3, 'Every loaf we sell is ordered the night before.'], [3.4, 6, 'That used to mean forty phone calls.'], [6.5, 9.2, 'Now our customers order on their phone,'], [9.4, 12.4, 'and at five in the morning I open one list.'],
+  [12.8, 15.6, 'I know exactly what to bake.'], [16.2, 19.2, 'We throw away almost nothing now.'], [19.6, 23.2, 'And I have my evenings back.']];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), r1 = (v) => Math.round(v * 10) / 10;
+const clock = (s) => { s = r1(s); const m = Math.floor(s / 60); return `${m}:${(s - m * 60).toFixed(1).padStart(4, '0')}`; };
+const lineAt = (t) => SAID.findIndex((s) => t >= s[0] && t < s[1]), sceneAt = (t) => (t < SCENES[1] ? 0 : t < SCENES[2] ? 1 : 2);
+/* when each word is spoken: the time of the line, shared out by the length of the words */
+const WORDS = SAID.map(([a, b, s]) => { const w = s.split(' '), all = w.reduce((n, x) => n + x.length + 2, 0); let at = a; return w.map((x) => { const from = at; at += (b - a - 0.15) * (x.length + 2) / all; return { x, from, to: at }; }); });
+const loaf = (x, y, k = 1, c = 0.62) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-46 18c-8-34 14-46 46-46s54 12 46 46z" fill="oklch(${c} 0.11 62)"/><path d="M-26-16l10 20M-4-22l8 22M20-20l6 18" stroke="oklch(${c + 0.2} 0.07 75)" stroke-width="6" stroke-linecap="round"/></g>`;
+const row = (n, x, y, d, k, c) => Array.from({ length: n }, (_, i) => loaf(x + i * d, y, k, c + (i % 3) * 0.035)).join('');
+const PIC = [
+  () => `<rect width="1280" height="720" fill="oklch(0.94 0.025 225)"/><rect y="610" width="1280" height="110" fill="oklch(0.83 0.012 80)"/><rect y="610" width="1280" height="8" fill="oklch(0.73 0.012 80)"/>
+    <rect x="150" y="60" width="760" height="554" fill="oklch(0.955 0.022 85)"/><rect x="150" y="60" width="760" height="22" fill="oklch(0.88 0.03 85)"/><rect x="910" y="150" width="370" height="464" fill="oklch(0.87 0.04 40)"/><path d="M970 220h90v120h-90zM1130 220h90v120h-90zM970 420h90v194h-90zM1130 420h90v120h-90z" fill="oklch(0.78 0.035 230)"/>
+    <rect x="215" y="112" width="630" height="70" rx="4" fill="oklch(0.34 0.05 165)"/><text x="530" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="42" fill="oklch(0.96 0.02 85)">Harbour Bakery</text>
+    <rect x="215" y="262" width="400" height="260" fill="oklch(0.42 0.06 60)"/><rect x="225" y="272" width="380" height="240" fill="oklch(0.86 0.09 80)"/><path d="M225 356h380M225 444h380" stroke="oklch(0.5 0.07 55)" stroke-width="9"/>${row(4, 278, 334, 92, 0.72, 0.58)}${row(4, 278, 422, 92, 0.72, 0.62)}${row(4, 278, 494, 92, 0.72, 0.56)}
+    <rect x="675" y="262" width="170" height="352" fill="oklch(0.34 0.05 165)"/><rect x="697" y="286" width="126" height="190" fill="oklch(0.86 0.09 80)"/><circle cx="820" cy="510" r="7" fill="oklch(0.86 0.09 80)"/>
+    <path d="M196 208h670l26 62H170z" fill="oklch(0.97 0.012 80)"/><path d="M196 208h67l-9 62h-84zM330 208h67l-3 62h-72zM464 208h67v62h-67zM598 208h67l5 62h-72zM732 208h67l11 62h-73z" fill="oklch(0.62 0.14 35)"/>
+    <path d="M240 590h54l-8 40h-38zM600 590h54l-8 40h-38z" fill="oklch(0.55 0.1 40)"/><path d="M267 592c-34-14-40-50-22-70 4 24 14 30 22 40 6-14 14-22 28-32 6 28-4 52-28 62zM627 592c-34-14-40-50-22-70 4 24 14 30 22 40 6-14 14-22 28-32 6 28-4 52-28 62z" fill="oklch(0.52 0.09 150)"/>`,
+  () => `<rect width="1280" height="720" fill="oklch(0.3 0.035 175)"/><rect y="560" width="1280" height="160" fill="oklch(0.25 0.03 175)"/>
+    <path d="M40 250h330M40 400h330M1010 210h270M1010 350h270M1010 490h270" stroke="oklch(0.44 0.05 60)" stroke-width="14"/>${row(3, 100, 226, 104, 0.95, 0.5)}${row(3, 100, 376, 104, 0.95, 0.46)}${row(3, 1062, 186, 104, 0.95, 0.52)}${row(3, 1062, 326, 104, 0.95, 0.48)}${row(3, 1062, 466, 104, 0.95, 0.5)}
+    <path d="M556 0v70M1000 0v50" stroke="oklch(0.16 0.01 175)" stroke-width="4"/><path d="M516 110c0-26 18-42 40-42s40 16 40 42z" fill="oklch(0.62 0.12 50)"/><ellipse cx="556" cy="112" rx="26" ry="8" fill="oklch(0.95 0.08 90)"/>
+    <g transform="translate(800 330)"><path d="M-210 400c0-170 70-226 210-226s210 56 210 226z" fill="oklch(0.9 0.02 85)"/><path d="M-120 400c-6-110 10-170 26-214l40 30h108l40-30c16 44 32 104 26 214z" fill="oklch(0.62 0.13 38)"/><path d="M-40 110h80v78q-40 44-80 0z" fill="oklch(0.6 0.075 52)"/>
+      <g class="head"><path d="M-98 6c-10-96 26-140 98-140s108 44 98 140c-2 40 4 66-14 86h-168c-18-20-12-46-14-86z" fill="oklch(0.24 0.02 40)"/><ellipse cy="26" rx="76" ry="96" fill="oklch(0.68 0.08 55)"/><path d="M-80 14c0-60 28-90 82-90 50 0 80 26 78 90-18-38-44-56-78-54-34-4-62 12-82 54z" fill="oklch(0.24 0.02 40)"/><circle cx="8" cy="-140" r="38" fill="oklch(0.24 0.02 40)"/><circle cx="-28" cy="22" r="6.500" fill="oklch(0.2 0.02 40)"/><circle cx="28" cy="22" r="6.500" fill="oklch(0.2 0.02 40)"/><path d="M-42 4q14-9 28-2M14 2q14-7 28 2" stroke="oklch(0.3 0.03 40)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0 28v20q-6 4-10 2" stroke="oklch(0.55 0.08 50)" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse class="mouth" cy="72" rx="21" ry="4" fill="oklch(0.42 0.11 28)"/></g></g>`,
+  () => `<rect width="1280" height="720" fill="oklch(0.33 0.045 55)"/><path d="M0 144h1280M0 288h1280M0 432h1280M0 576h1280" stroke="oklch(0.28 0.04 55)" stroke-width="5"/><path d="M80 60h260M700 210h300M160 360h180M900 500h260M380 650h300" stroke="oklch(0.37 0.045 55)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M60 330c10-110 110-190 230-180s190 100 180 210-120 200-240 180S50 440 60 330z" fill="oklch(0.88 0.02 85)"/>${loaf(210, 290, 1.5, 0.6)}${loaf(330, 370, 1.5, 0.56)}${loaf(200, 430, 1.4, 0.64)}
+    <g transform="rotate(5 680 340)"><rect x="560" y="90" width="250" height="490" rx="32" fill="oklch(0.18 0.01 260)"/><rect x="573" y="104" width="224" height="462" rx="20" fill="oklch(0.985 0.004 90)"/><text x="595" y="152" font-family="Arial, sans-serif" font-weight="700" font-size="22" fill="oklch(0.25 0.02 260)">Orders for today</text><g class="rows">${['24 Sourdough', '18 Rye', '40 Rolls', '12 Fruit loaf', '9 Baguettes'].map((s, i) => `<g transform="translate(0 ${i * 74})"><path d="M595 180h180" stroke="oklch(0.88 0.005 260)" stroke-width="2"/><text x="595" y="222" font-family="Arial, sans-serif" font-size="20" fill="oklch(0.3 0.02 260)">${s}</text><circle cx="764" cy="215" r="11" fill="${i < 3 ? 'oklch(0.55 0.12 155)' : 'oklch(0.9 0.005 260)'}"/></g>`).join('')}</g></g>
+    ${loaf(980, 220, 1.6, 0.6)}${loaf(1130, 330, 1.7, 0.55)}${loaf(960, 470, 1.6, 0.63)}<path d="M1090 520l130 90" stroke="oklch(0.75 0.01 90)" stroke-width="16" stroke-linecap="round"/><path d="M1080 512l40 28" stroke="oklch(0.25 0.03 50)" stroke-width="24" stroke-linecap="round"/>`];
+/* one picture box. ratio: width / height; upright and square ones show the part around the middle of the scene */
+class Film {
+  constructor(el, ratio = 16 / 9) { this.el = el; this.w = Math.min(1280, 720 * ratio); this.n = -1; this.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); this.svg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); this.svg.setAttribute('aria-hidden', 'true'); el.prepend(this.svg); }
+  static left(n, w) { return clamp(MIDDLE[n] - w / 2, 0, 1280 - w); }
+  show(t) {
+    const n = sceneAt(t); if (n !== this.n) { this.n = n; this.svg.setAttribute('viewBox', `${Film.left(n, this.w)} 0 ${this.w} 720`); this.svg.innerHTML = `<g class="pan">${PIC[n]()}</g>`; }
+    const p = (t - SCENES[n]) / (SCENES[n + 1] - SCENES[n]); this.svg.firstChild.setAttribute('transform', `translate(${-p * 18} ${-p * 14}) scale(${1 + p * 0.04})`);
+    if (n === 1) { $('.mouth', this.svg).setAttribute('ry', lineAt(t) >= 0 ? 3 + 10 * Math.abs(Math.sin(t * 8)) : 3); $('.head', this.svg).setAttribute('transform', `translate(0 ${Math.sin(t * 1.6) * 5}) rotate(${Math.sin(t * 0.9) * 2})`); }
+  }
+}
+/* time: one clock for all pictures on the page */
+const T = { t: 0, on: false, hear: [], to: null,
+  go(t) { T.t = clamp(t, 0, LEN); T.hear.forEach((f) => f(T.t)); },
+  play(on = !T.on, to = null) { if (on && T.t >= LEN - 0.05) T.t = 0; T.on = on; T.to = to; T.last = 0; if (on) requestAnimationFrame(T.step); T.go(T.t); $$('[data-play]').forEach((b) => { b.innerHTML = ui.icon(on ? 'pause' : 'play'); b.setAttribute('aria-label', on ? 'Pause' : 'Play'); }); },
+  step(now) { if (!T.on) return; if (T.last && !hf.paused) T.t += Math.min(0.1, (now - T.last) / 1000); T.last = now; const end = T.to ?? LEN; if (T.t >= end) { T.t = end; T.play(false); return; } T.go(T.t); requestAnimationFrame(T.step); } };
+function transport() {
+  const r = $('#seek'), o = $('#clock'); $$('[data-play]').forEach((b) => { b.innerHTML = ui.icon('play'); b.setAttribute('aria-label', 'Play'); b.onclick = () => T.play(); });
+  if (r) { r.max = LEN; r.step = 0.1; r.oninput = () => { T.on && T.play(false); T.go(+r.value); }; }
+  T.hear.push((t) => { if (r && Math.abs(r.value - t) > 0.04) r.value = r1(t); r?.setAttribute('aria-valuetext', clock(t)); if (o) o.textContent = `${clock(t)} of ${clock(LEN)}`; });
+  document.addEventListener('keydown', (e) => { if (e.key === ' ' && !e.target.closest('input:not([type=range]), textarea, button, select, a, [contenteditable], [role=group], [role=slider], [role=radio], dialog')) { e.preventDefault(); T.play(); } });
+}
+/* ---- end of the shared part ---- */
+/* This option needs somebody who walks: the owner crosses the shop and goes behind a rack. */
+const X = (t) => 980 - (t - SCENES[1]) * 69, Y = 400, BOB = (t) => Math.sin(t * 6) * 5, shop = PIC[1];
+PIC[1] = () => shop().replace('<g transform="translate(800 330)">', '<g class="who">') + `<g><rect x="586" y="170" width="188" height="560" fill="oklch(0.38 0.012 230)"/>${[0, 1, 2, 3, 4].map((i) => `<rect x="596" y="${184 + i * 108}" width="168" height="98" fill="oklch(0.24 0.012 230)"/><rect x="590" y="${268 + i * 108}" width="180" height="12" fill="oklch(0.7 0.012 230)"/>${row(3, 628, 254 + i * 108, 52, 0.52, 0.56 + (i % 2) * 0.05)}`).join('')}<path d="M586 170v550M774 170v550" stroke="oklch(0.76 0.012 230)" stroke-width="10"/></g>`;
+class Walk extends Film { show(t) { super.show(t); if (this.n === 1) $('.who', this.svg).setAttribute('transform', `translate(${X(t)} ${Y + BOB(t)}) scale(.85)`); } }
+const narrow = innerWidth < 861, film = new Walk($('#film')), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* what can be followed: place in the scene, size, name */
+const walks = (n, dy, w, h) => ({ n, w, h, s: 1, at: (t) => [X(t), Y + dy + BOB(t)], seen: (t) => Math.abs(X(t) - 680) > 78 }), still = (s, n, x, y, w, h) => ({ n, w, h, s, at: () => [x, y], seen: () => true });
+const THINGS = { face: walks('Face', 20, 160, 200), apron: walks('Apron', 230, 210, 170), lamp: still(1, 'Lamp', 556, 92, 110, 70), sign: still(0, 'Shop sign', 530, 147, 640, 78), door: still(0, 'Door', 760, 440, 178, 350), phone: still(2, 'Phone', 684, 335, 280, 500) };
+const thing = (id) => THINGS[id] ?? (([, s, x, y]) => still(+s, 'This spot', +x, +y, 120, 120))(id.split(':'));
+const pan = (t, x, y) => { const n = sceneAt(t), p = (t - SCENES[n]) / (SCENES[n + 1] - SCENES[n]), k = 1 + p * 0.04; return [x * k - p * 18, y * k - p * 14]; }, back = (t, x, y) => { const n = sceneAt(t), p = (t - SCENES[n]) / (SCENES[n + 1] - SCENES[n]), k = 1 + p * 0.04; return [(x + p * 18) / k, (y + p * 14) / k]; };
+const where = (id, t) => pan(t, ...thing(id).at(t));
+function hit(x, y, t) { const n = sceneAt(t), [bx, by] = back(t, x, y), a = Object.entries(THINGS).filter(([, o]) => o.s === n && o.seen(t) && Math.abs(o.at(t)[0] - bx) < o.w / 2 && Math.abs(o.at(t)[1] - by) < o.h / 2).sort((p, q) => p[1].w * p[1].h - q[1].w * q[1].h); return a[0]?.[0] ?? `spot:${n}:${Math.round(bx)}:${Math.round(by)}`; }
+/* R: one label. segs = stretches in which it is followed, keys = times at which somebody set the mark */
+const fresh = (id, t) => ({ text: 'Your label', scene: sceneAt(t), first: id, segs: [], keys: [], place: 'above', off: null, hide: 'hide', line: true });
+let R = null, past = [], man = null, busy = null, act = null;
+const save = () => { past.push(JSON.stringify(R)); if (past.length > 60) past.shift(); }, span = () => [SCENES[R.scene], SCENES[R.scene + 1]];
+const segAt = (t) => R?.segs.find((s) => t >= s.a - 0.001 && t <= s.b + 0.001), inShot = (t) => R && t >= span()[0] && t < span()[1] - 0.0005, lastEnd = () => R.segs.at(-1)?.b ?? span()[0];
+function pos(t) { const s = segAt(t); if (s) return { ok: true, id: s.id, at: where(s.id, t) }; const l = R.segs.findLast((q) => q.b < t), r = R.segs.find((q) => q.a > t); if (l && r) { const p = (t - l.b) / (r.a - l.b), a = where(l.id, l.b), b = where(r.id, r.a); return { gap: true, id: l.id, at: [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p] }; } const n = l ?? r; return n ? { lost: true, id: n.id, at: where(n.id, l ? l.b : r.a) } : { lost: true, wait: true, id: R.first, at: where(R.first, clamp(t, ...span())) }; }
+function stretch(id, t) { const o = thing(id), [a, b] = span(); let l = t, r = t; while (r < b && o.seen(r + 0.05)) r += 0.05; while (l > a && o.seen(l - 0.05)) l -= 0.05; return [Math.max(a, l), Math.min(b, r)]; }
+/* follow from the mark: back as far as it is seen, then forward picture by picture */
+function follow(quick) {
+  const t = T.t, id = man?.id ?? pos(t).id, before = R.segs.filter((s) => s.a < t && !(man && segAt(t) === s && s.a >= t)); save(); let [a, b] = stretch(id, t); const cur = before.at(-1);
+  if (cur && cur.b >= t) cur.b = Math.max(cur.a, t - 0.05); if (cur) a = Math.max(a, cur.b + 0.05); const s = { id, a, b: t }; R.segs = [...before, s]; R.keys = [...R.keys.filter((k) => k < t), r1(t)]; man = null;
+  if (quick || calm) { s.b = b; done(quick); return; } busy = { s, b, from: t }; let last = 0; draw();
+  requestAnimationFrame(function go(now) { if (!busy) return; const d = last ? Math.min(60, now - last) / 1000 : 0; last = now; s.b = Math.min(b, s.b + d * 3.5); T.go(Math.min(s.b, span()[1] - 0.02)); draw(); if (s.b >= b) { busy = null; done(); } else requestAnimationFrame(go); });
+}
+function done(quiet) { const e = lastEnd(), all = e > span()[1] - 0.1; ui.say(all ? 'Followed to the end of the shot' : `Lost at ${clock(e)}`); draw(); if (!all && !quiet) $('#note button')?.focus({ preventScroll: true }); }
+const PLACE = { above: (o) => [0, -o.h / 2 - 56], beside: (o) => [-o.w / 2 - 40, 0], below: (o) => [0, o.h / 2 + 52] };
+function paint(t) {
+  film.show(t); const F = $('#film'); F.classList.toggle('is-play', T.on); let m = $('.mk', F), l = $('.lb', F); if (R && !m) { F.insertAdjacentHTML('beforeend', '<div class="mk" tabindex="0" role="group"></div><div class="lb"></div>'); m = $('.mk', F); l = $('.lb', F); } if (!R && m) { m.remove(); l.remove(); m = null; }
+  const on = R && inShot(t); $('#ln').style.visibility = on && R.line ? 'visible' : 'hidden';
+  if (R) { m.hidden = l.hidden = !on; if (on) { const p = pos(t), o = thing(man?.id ?? p.id), at = man?.at ?? p.at, bad = !p.ok && !man && !p.wait; m.style.cssText = `left:${at[0] / 12.8}%;top:${at[1] / 7.2}%;width:${o.w / 12.8}%;height:${o.h / 7.2}%`; m.classList.toggle('is-lost', bad); m.setAttribute('aria-label', `Mark on: ${o.n}. ${bad ? 'Lost here. ' : ''}Arrow keys move it, Enter follows from here`);
+    const show = p.ok || p.wait || man || (p.gap && R.hide === 'glide'); l.hidden = !show; if (l.textContent !== R.text) l.textContent = R.text; l.style.width = 'max-content'; const w = l.offsetWidth / F.offsetWidth * 1280, h = l.offsetHeight / F.offsetHeight * 720, d = R.off ?? PLACE[R.place](o), side = !R.off && R.place === 'beside' ? -w / 2 : 0, x = clamp(at[0] + d[0] + side, w / 2 + 12, 1268 - w / 2), y = clamp(at[1] + d[1], h / 2 + 12, 708 - h / 2); l.style.left = x / 12.8 + '%'; l.style.top = y / 7.2 + '%';
+    const e = $('#ln line'), dx = x - at[0], dy = y - at[1], k = Math.min(1, o.w / 2 / Math.abs(dx || 1), o.h / 2 / Math.abs(dy || 1)); for (const [n, v] of [['x1', x], ['y1', y], ['x2', at[0] + dx * k], ['y2', at[1] + dy * k]]) e.setAttribute(n, v); if (!show) $('#ln').style.visibility = 'hidden'; } }
+  $$('.cand', F).forEach((c) => c.remove()); if (!R && !T.on) for (const [id, o] of Object.entries(THINGS)) if (o.s === sceneAt(t) && o.seen(t)) { const [x, y] = where(id, t); F.insertAdjacentHTML('beforeend', `<button class="cand" type="button" data-id="${id}" style="left:${x / 12.8}%;top:${y / 7.2}%;width:${o.w / 12.8}%;height:${o.h / 7.2}%"><span>${o.n}</span></button>`); }
+  $('#ph').style.left = t / LEN * 100 + '%'; $('#head').setAttribute('aria-valuenow', r1(t)); $('#head').setAttribute('aria-valuetext', clock(t));
+}
+const put = (el, h) => { if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; } }, btn = (id, t, main) => `<button class="ui-btn ${main ? 'ui-btn--primary' : ''}" id="${id}">${t}</button>`;
+function draw() {
+  paint(T.t); $('#undo').disabled = !past.length || !!busy; $('#none').hidden = !!R; $('#set').hidden = !R; $('#del').hidden = !R; let n = '';
+  if (!R) n = '<span>Press the thing that the label should follow.</span>';
+  else { const [a, b] = span(), e = lastEnd(), lost = R.segs.length && e < b - 0.1, p = pos(clamp(T.t, a, b - 0.01)), inside = inShot(T.t);
+    if (busy) n = `<span class="ui-num">Following, ${Math.round((busy.s.b - busy.from) / (busy.b - busy.from || 1) * 100)}%</span>${btn('stop', 'Stop')}`;
+    else if (man || !R.segs.length) n = `<span>${thing(man?.id ?? R.first).n === 'This spot' ? 'The mark is on a spot, not on a thing' : `The mark is on: ${thing(man?.id ?? R.first).n.toLowerCase()}`}</span>${inside ? btn('go', R.segs.length ? 'Follow from here' : 'Follow it', true) : ''}`;
+    else if (lost && inside && p.lost) n = `${ui.icon('alert')}<span>Lost here. Move on until you see it, then put the mark back on it.</span>`;
+    else if (lost) n = `${ui.icon('alert')}<span>Lost at ${clock(e)}</span>${btn('there', 'Go there')}`;
+    else n = `<span>${p.gap && inside ? 'Out of sight here' : 'Followed to the end of the shot'}</span>`;
+    const pc = (x) => x / LEN * 100, L = []; let at = a; const seg = (x, y, c, t) => L.push(`<div class="sg ${c}" style="left:${pc(x)}%;width:${pc(y - x)}%">${t}</div>`); const li = []; const part = (x, y, t, go) => li.push(`<li><span>${t}</span><span class="t">${clock(x)} to ${clock(y)}</span>${go !== undefined ? `<button class="ui-btn ui-btn--sm" data-go="${go}">Go there</button>` : ''}</li>`);
+    R.segs.forEach((s, i) => { if (s.a - at > 0.15) { seg(at, s.a, 'gap', ''); part(at, s.a, i ? 'Out of sight' : 'Not seen yet'); } seg(s.a, s.b, '', ui.escape(R.text)); part(s.a, s.b, thing(s.id).n); at = s.b; }); if (b - at > 0.15 && R.segs.length && !busy) { seg(at, b, 'lost', '<span>Lost</span>'); part(at, b, '<b>Lost</b>', Math.min(at + 0.1, b)); }
+    put($('#lane'), L.join('') + R.keys.map((k) => `<i class="ky" style="left:${pc(k)}%"></i>`).join('')); put($('#parts'), li.join('')); $('#pw').hidden = !R.segs.length; if (document.activeElement !== $('#words')) $('#words').value = R.text; for (const id of ['place', 'hide']) for (const x of $('#' + id).children) x.setAttribute('aria-pressed', x.dataset.value === R[id] && !(id === 'place' && R.off)); $('#line').checked = R.line; }
+  if (!R) put($('#lane'), ''); put($('#note'), n);
+}
+const seek = (t) => { if (busy) return; T.on && T.play(false); man = null; T.go(r1(clamp(t, 0, LEN))); draw(); };
+function choose(id, at) { save(); R = fresh(id, T.t); man = null; if (id.startsWith('spot') && at) R.first = id; draw(); $('#go')?.focus({ preventScroll: true }); }
+const point = (e) => { const r = $('#film').getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1280, (e.clientY - r.top) / r.height * 720]; };
+$('#film').addEventListener('pointerdown', (e) => { if (busy) return; if (T.on) { T.play(false); draw(); return; } const [x, y] = point(e); if (!R) { if (!e.target.closest('.cand')) choose(hit(x, y, T.t), true); return; } const k = e.target.closest('.lb') ? 'lb' : e.target.closest('.mk') ? 'mk' : null; if (!k) return; const p = pos(T.t), l = $('.lb'), F = $('#film'); act = { k, x, y, at: man?.at ?? p.at, l: [parseFloat(l.style.left) * 12.8, parseFloat(l.style.top) * 7.2] }; e.target.setPointerCapture(e.pointerId); });
+$('#film').addEventListener('click', (e) => { const c = e.target.closest('.cand'); if (c) choose(c.dataset.id); });
+$('#film').addEventListener('pointermove', (e) => { if (!act) return; const [x, y] = point(e), dx = x - act.x, dy = y - act.y; if (!act.went) { if (Math.hypot(dx, dy) < 6) return; act.went = true; if (act.k === 'lb') save(); } if (act.k === 'lb') { R.off = [act.l[0] + dx - act.at[0], act.l[1] + dy - act.at[1]]; } else moveTo(clamp(act.at[0] + dx, 20, 1260), clamp(act.at[1] + dy, 20, 700), true); draw(); });
+for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { if (!act) return; if (act.went && act.k === 'mk') { man = { ...man, at: where(man.id, T.t) }; if (!R.segs.length) { R.first = man.id; man = null; } draw(); } act = null; });
+/* while it is dragged the mark is under the pointer; let go, and it closes round the thing there */
+function moveTo(x, y, drag) { const id = hit(x, y, T.t); man = { id, at: drag ? [x, y] : where(id, T.t) }; }
+$('#film').addEventListener('keydown', (e) => { if (!e.target.closest('.mk') || busy) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); const k = e.shiftKey ? 80 : 16, a = man?.at ?? pos(T.t).at, x = clamp(a[0] + d[0] * k, 20, 1260), y = clamp(a[1] + d[1] * k, 20, 700); moveTo(x, y, true); if (!R.segs.length) R.first = man.id; draw(); } if (e.key === 'Enter' && inShot(T.t)) { e.preventDefault(); follow(); } });
+$('#note').onclick = (e) => { const id = e.target.closest('button')?.id; if (id === 'go') follow(); if (id === 'stop') { busy = null; done(); } if (id === 'there') { seek(lastEnd() + 0.1); $('.mk').focus({ preventScroll: true }); } };
+$('#parts').onclick = (e) => { const b = e.target.closest('[data-go]'); if (b) { seek(+b.dataset.go); $('.mk').focus({ preventScroll: true }); } };
+$('#words').onfocus = () => { $('#words').dataset.was = R.text; }; $('#words').oninput = (e) => { if ($('#words').dataset.was !== undefined) { save(); delete $('#words').dataset.was; } R.text = e.target.value || ' '; draw(); };
+$('#place').addEventListener('ui:change', (e) => { save(); R.place = e.detail.value; R.off = null; draw(); }); $('#hide').addEventListener('ui:change', (e) => { save(); R.hide = e.detail.value; draw(); }); $('#line').onchange = (e) => { save(); R.line = e.target.checked; draw(); };
+const undo = () => { if (!past.length || busy) return; R = JSON.parse(past.pop()); man = null; draw(); }; $('#undo').onclick = undo;
+$('#del').onclick = () => { if (busy) return; save(); R = null; man = null; draw(); ui.toast('Label deleted', { action: 'Undo', onAction: undo }); $('#undo').focus({ preventScroll: true }); };
+$('#b5').onclick = () => seek(T.t - 0.5); $('#f5').onclick = () => seek(T.t + 0.5);
+$('.rule').innerHTML = [0, 5, 10, 15, 20].map((s) => `<span style="left:${s / LEN * 100}%">0:${String(s).padStart(2, '0')}</span>`).join('');
+for (let i = 0, k = narrow ? 5 : 9; i < k; i++) { const d = document.createElement('div'); d.className = 'film'; $('#strip').append(d); new Walk(d).show((i + 0.5) / k * LEN); }
+const to = (e) => { const W = $('#strip').getBoundingClientRect(); seek((e.clientX - W.left) / W.width * LEN); }; let dragTl = false; $('#tl').addEventListener('pointerdown', (e) => { dragTl = true; $('#tl').setPointerCapture(e.pointerId); to(e); }); $('#tl').addEventListener('pointermove', (e) => { if (dragTl) to(e); }); for (const k of ['pointerup', 'pointercancel']) $('#tl').addEventListener(k, () => { dragTl = false; });
+$('#head').onkeydown = (e) => { const d = { ArrowLeft: -0.1, ArrowRight: 0.1, Home: -LEN, End: LEN }[e.key]; if (d) { e.preventDefault(); seek(T.t + d * (e.shiftKey ? 10 : 1)); } };
+transport(); T.hear.push(paint); T.hear.push((t) => { $('#clock').textContent = narrow ? clock(t) : `${clock(t)} of ${clock(LEN)}`; }); let was = false; T.hear.push(() => { if (was !== T.on) { was = T.on; man = null; draw(); } });
+const S0 = ui.state; T.t = 8; if (S0 !== 'nothing-yet') { R = fresh('face', 8); R.text = 'Priya Nair, owner'; if (S0 !== 'thing-chosen') follow(true); if (S0 === 'put-back' || S0 === 'followed') { T.t = 12.6; if (S0 === 'followed') { man = { id: 'face', at: where('face', T.t) }; follow(true); } } past = []; } T.go(T.t); draw();
+</script>
+</body>
+</html>

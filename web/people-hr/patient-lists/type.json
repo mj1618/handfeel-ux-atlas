@@ -3,7 +3,7 @@
   "name": "Patient lists",
   "section": "people-hr",
   "job": "See who is here, who is worst and what is due",
-  "summary": "Patients, ward, recall, caseload, scans to read, your own rule, flags, pop-up or strip, results with range bar.",
+  "summary": "Patients, ward, recall, caseload, contact tracing, scans to read, own rule, flags, pop-up or strip, range bar.",
   "usefulness": 37,
   "aka": [
     "patient list",
@@ -47,7 +47,13 @@
     "care manager caseload",
     "case management",
     "caseload tracker",
-    "care coordination list"
+    "care coordination list",
+    "contact tracing",
+    "contact tracing list",
+    "exposure tracing",
+    "outbreak list",
+    "contact follow-up",
+    "close contacts"
   ],
   "tags": [
     "health",
@@ -67,7 +73,9 @@
     "scans",
     "care manager",
     "risk",
-    "community nurse"
+    "community nurse",
+    "outbreak",
+    "contacts"
   ],
   "decide": [
     {
@@ -124,6 +132,11 @@
       "if": "One person looks after the same patients at home for months",
       "use": "caseload-by-next-call",
       "because": "Risk and next call set the order, and the call is logged where you stand."
+    },
+    {
+      "if": "One person has something catching and others were near",
+      "use": "people-who-were-near",
+      "because": "It starts from the ill person, works out until when each one is watched, and puts no answer on top."
     }
   ],
   "compare": {
@@ -211,6 +224,13 @@
         "High risk, call today",
         "Hardly, too long is marked",
         "A whole page"
+      ],
+      "people-who-were-near": [
+        "Who was near, still well?",
+        "Health offices, schools, hospitals",
+        "No answer yet, in red",
+        "Hardly, tries are counted",
+        "A whole page"
       ]
     }
   },
@@ -240,7 +260,8 @@
     "A rule that finds nobody and does not say why. Show after each rule how many people are left.",
     "Two people reading the same scan. Lock it when somebody opens it, and free it again when nothing happens.",
     "A routine scan that never comes up because urgent ones keep arriving. Sort by time left, not by urgency alone.",
-    "A risk that nobody ever changes. Ask at each call whether it got worse."
+    "A risk that nobody ever changes. Ask at each call whether it got worse.",
+    "Telling a contact who the ill person is. Say only that they were near somebody."
   ],
   "usedIn": [
     "health-screen",
@@ -436,6 +457,22 @@
       "url": "https://www.mindbowser.com/ccm-care-coordinator-dashboard/",
       "publisher": "Mindbowser",
       "howUsed": "Risk and due today before the rest, and logging the call on the same screen.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "COVID-19 Case Surveillance and Contact Tracing Design",
+      "url": "https://docs.dhis2.org/en/implement/health/disease-surveillance/covid-19-surveillance/covid-19-case-surveillance/design.html",
+      "publisher": "DHIS2",
+      "howUsed": "Each contact is a person linked to the case, with follow-ups that repeat; whoever falls ill becomes a case.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Contact tracing in Indonesia",
+      "url": "https://dhis2.org/indonesia-covid-contact-tracing",
+      "publisher": "DHIS2",
+      "howUsed": "Tracers follow their own open contacts in one table.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1576,6 +1613,117 @@
       "width": "full",
       "apps": [
         "health"
+      ]
+    },
+    {
+      "id": "people-who-were-near",
+      "name": "Contact tracing list",
+      "usefulness": 26,
+      "idea": "One ill person, and everybody they met: when, how close, watched until, and who to call today.",
+      "bestFor": "Health offices, hospitals, schools and care homes when something catching goes round.",
+      "avoidWhen": "The people on the list are ill themselves. Use the caseload or the ward list.",
+      "tradeoffs": {
+        "gains": [
+          "Who has not answered is on top until reached",
+          "The last day to watch is worked out from the last meeting",
+          "Somebody who falls ill becomes a patient in the same step"
+        ],
+        "costs": [
+          "Only as good as what the ill person remembers",
+          "Many calls, every day"
+        ]
+      },
+      "seenIn": [
+        "DHIS2",
+        "SILACAK, Indonesia"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Head: 5 to call today, and Add a person",
+          "The ill person in one line: name, test, since when they could pass it on, how long the others are watched",
+          "Groups: Ill now, No answer yet, To call today, Done for today, Watch is over",
+          "A row for each person: name and how they met; last met and how close; watch until, with a bar for the days; today’s state; Call",
+          "Opened row: the number, a reminder not to say who is ill, Reached?, Feels, Save"
+        ],
+        "flow": [
+          "Go through the days with the ill person and add everybody they met",
+          "Work down the calls: Call opens the row with the number",
+          "No answer: the try is counted and the person stays on top",
+          "Well: next call tomorrow, until the last day",
+          "Ill: saving makes them a patient, books a test and starts a list of their own"
+        ],
+        "behaviour": [
+          "Watch until = last meeting plus the days for this illness (5 here, invented)",
+          "Somebody who still lives with the ill person starts again each day",
+          "Met before the ill person could pass it on: the form says so and does not add them",
+          "Order: most tries without an answer, then closest, then the earliest last day",
+          "After three tries: send somebody to the door",
+          "Short or far away: gets a text and no calls",
+          "Undo after each saved call",
+          "The ill person’s name is never told to the others"
+        ],
+        "states": [
+          "default: five to call, two did not answer",
+          "on-a-call: the form, feels ill",
+          "one-is-ill: a contact fell ill",
+          "adding: the form for a new person",
+          "all-called: done for today",
+          "nobody-yet: asks for the first person"
+        ],
+        "keyboard": [
+          "Enter on Call: open, focus on Reached?",
+          "Left and Right: between answers",
+          "Escape: close, back to Call",
+          "Enter on Save: next person without an answer"
+        ],
+        "phone": "A card for each person with Call at the right, last met and watch until side by side. The number is a link that calls.",
+        "a11y": [
+          "How close and the state are words, never only a colour",
+          "The day bar has a name: 3 of 5 days",
+          "After saving, the focus goes to the next person to call"
+        ],
+        "copy": [
+          "“Today, last day”",
+          "“No answer, 3 tries”",
+          "“Say that they were near somebody who is ill. Do not say who.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Call, ask, save, next"
+        },
+        {
+          "formFactor": "tablet",
+          "ref": "",
+          "how": "At the door, when nobody answers"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only for the person watched: how do you feel today?"
+        }
+      ],
+      "alternatives": [
+        "patient-lists/due-but-not-booked",
+        "patient-lists/caseload-by-next-call",
+        "call-centre"
+      ],
+      "states": [
+        "default",
+        "on-a-call",
+        "one-is-ill",
+        "adding",
+        "all-called",
+        "nobody-yet"
+      ],
+      "height": 820,
+      "width": "full",
+      "apps": [
+        "health",
+        "education"
       ]
     }
   ],

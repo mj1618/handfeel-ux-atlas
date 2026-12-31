@@ -3,7 +3,7 @@
 
 The action stands at the top right, beside the title, and stays there while you scroll.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Save and Done in forms and editors, and adding things that are not added every day.

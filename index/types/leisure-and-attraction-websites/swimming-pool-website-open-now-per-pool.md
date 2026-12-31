@@ -3,7 +3,7 @@
 
 Each pool has its own line: open or not, how busy, and its hours drawn across the day.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Pools, ice rinks, sports halls and gyms with several areas

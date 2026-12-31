@@ -3,7 +3,7 @@
 
 Turn a message into a plan. It is a card in the chat, pinned on top, with Coming, Maybe, Can’t.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Groups of friends, teams and parents who already talk in your chat.
@@ -83,4 +83,5 @@ The same over the full width. The Plan button keeps only its icon, the dialog is
 - [Date poll](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/date-poll.md) in Polls and date polls: Each time is a row: say yes, if needed or no. The time that suits most is marked.
 - [Activity card with Join](https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning/activity-card.md): One card says when, where, which way and who is coming. Press Join.
 - [Conversations and threads](https://mj1618.github.io/handfeel-ux-atlas/index/types/message-threads.md): Let people follow what was said, see what is new, and answer.
+- Alternative to [Who brings what](https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning/who-brings-what.md): A list of things needed. Press “I’ll bring it” on a free row, or take turns by date.
 - Alternative to [Change the plan and tell everyone](https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning/change-and-tell-everyone.md): Change the time or place, see the message people will get, then see who still comes.

@@ -3,7 +3,7 @@
 
 A small card points at one thing after another; press Next to go on.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/product-tours.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Two or three useful things on one busy page that people overlook.

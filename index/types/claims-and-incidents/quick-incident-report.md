@@ -3,7 +3,7 @@
 
 Three answers send the report; people, photos and witness words are added afterwards.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Workplaces, shops, schools and sites, where the report has to come in while people are still busy.

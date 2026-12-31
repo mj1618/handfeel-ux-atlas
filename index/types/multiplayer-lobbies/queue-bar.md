@@ -3,7 +3,7 @@
 
 The search runs in a bar with the time and Cancel while you go on with other things.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Waits of a minute or more in games with something else to do: looks, friends, results
@@ -79,3 +79,4 @@ The bar takes the whole width at the bottom, its button on a line of its own.
 - [Match found: accept in time (ready check)](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/match-found-accept.md): A ring counts down 12 seconds. Accept, and see who else has.
 - [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
 - Alternative to [Party lobby: figures in a row](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/party-figures.md): Friends stand side by side as figures. The leader picks the game and finds a match.
+- Alternative to [Cross-play setting (who you are matched with)](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/who-you-are-matched-with.md): Three cards: everybody, same controls, or only your device. Each shows its waiting time.

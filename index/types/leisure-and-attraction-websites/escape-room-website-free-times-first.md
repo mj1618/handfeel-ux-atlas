@@ -3,7 +3,7 @@
 
 Say how many you are, and see every free time today, room by room. Press one to book.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Escape rooms, bowling, karaoke, laser tag, climbing: anything by the hour

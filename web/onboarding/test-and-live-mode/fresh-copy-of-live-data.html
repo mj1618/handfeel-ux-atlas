@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy live data to a test environment</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; }
+.top { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; padding: 8px var(--sp-8); border-bottom: 1px solid var(--line); } .top__co { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: var(--fw-strong); }
+.page { max-width: 1040px; margin: 0 auto; padding: var(--sp-8); } .page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); outline: 0; } .page h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .page p { margin: 0; text-wrap: pretty; }
+/* from live, to test: the first thing to read */
+.route { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); align-items: stretch; gap: 12px; margin: var(--sp-5) 0 var(--sp-8); } .route > .ui-icon { align-self: center; justify-self: center; width: 28px; height: 28px; color: var(--text-muted); }
+.env { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 14px 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); } .env > .ui-two { flex: 1; } .env b { font-size: var(--fs-16); line-height: 24px; } .env .ui-badge { flex: none; }
+.env .ui-select { width: 100%; } .env label { display: block; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8) var(--sp-12); align-items: start; } .col { display: grid; gap: var(--sp-6); min-width: 0; } .block { display: grid; gap: var(--sp-3); min-width: 0; }
+.what { margin: 0; padding: 0; border: 0; min-width: 0; } .kinds { display: grid; margin-left: 32px; } .kinds .ui-choice { min-height: 36px; } .kinds .ui-choice > span { flex: 1; display: flex; justify-content: space-between; gap: 12px; } .kinds small { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; }
+.mask { width: 100%; border-collapse: collapse; } .mask th { padding: 6px 8px 6px 0; font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); text-align: left; } .mask td { padding: 8px 8px 8px 0; border-top: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; } .mask td:first-child { color: var(--text-muted); } .mask .same { color: var(--text-muted); }
+.lost { padding: 0; margin: 4px 0 0; list-style: none; } .lost li { padding: 2px 0; }
+.do { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-8); padding-top: var(--sp-5); border-top: 1px solid var(--line); } .do p { flex: 1 1 240px; color: var(--text-muted); }
+.run { max-width: 560px; margin-top: var(--sp-5); display: grid; gap: var(--sp-5); } .run ol { margin: 0; padding: 0; list-style: none; } .run li { display: grid; grid-template-columns: 20px 1fr auto; gap: 12px; align-items: center; min-height: 40px; border-top: 1px solid var(--line); color: var(--text-muted); } .run li.is-now, .run li.is-done { color: var(--text); } .run li.is-done .ui-icon { color: var(--good); } .run li small { color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .top { padding: 8px var(--sp-4); } .page { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .page h1 { font-size: 22px; } .route { grid-template-columns: minmax(0, 1fr); gap: 6px; } .route > .ui-icon { rotate: 90deg; width: 20px; height: 20px; } .do .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<header class="top"><span class="top__co"><span class="ui-avatar ui-avatar--square ui-avatar--mark" aria-hidden="true">H</span><span class="ui-truncate">Harrow Street Interiors</span></span></header>
+<main class="page">
+  <h1 id="h" tabindex="-1">Copy live data to test</h1>
+  <div id="set">
+    <div class="route"><div class="env"><span class="ui-two ui-two--wrap"><b>Live</b><small>As it is now, 10:20 am. Nothing changes here.</small></span></div><i data-ui-icon="arrow-right"></i>
+      <div class="env"><span class="ui-two ui-two--wrap"><label for="to"><b class="ui-sr">Copy to</b><span class="ui-select"><select id="to"><option value="test">Test</option><option value="train">Training</option></select></span></label><small id="to-n"></small></span></div></div>
+    <div class="two">
+      <div class="col"><fieldset class="what" id="what"><legend class="ui-sr">What comes along</legend><div class="block"><h2 aria-hidden="true">What comes along</h2>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="all"><span class="ui-choice__text"><span>Everything</span><span class="ui-small ui-muted">To test with real amounts and long lists</span></span></label>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="set"><span class="ui-choice__text"><span>Settings only</span><span class="ui-small ui-muted">Taxes, templates, rules and roles, without any customer</span></span></label>
+          <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="own"><span class="ui-choice__text"><span>Let me choose</span></span></label>
+          <div class="kinds" id="kinds" role="group" aria-label="Kinds of data"></div></div></fieldset></div>
+      <div class="col"><section class="block" id="hide-s"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="hide"><span class="ui-choice__text"><b>Hide personal data</b><span class="ui-small ui-muted">Done before anything leaves live. Nobody can get it back from the copy.</span></span></label><div id="mask" aria-live="polite"></div></section>
+        <section class="block" id="over"></section></div>
+    </div>
+    <div class="do"><p id="sum"></p><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="go"></button></div>
+  </div>
+  <div class="run" id="run" hidden></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sm" id="sure" aria-labelledby="sure-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="sure-t"></h2></div><div class="ui-dialog__body ui-stack" id="sure-p"></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close autofocus>Cancel</button><button class="ui-btn ui-btn--danger" type="button" id="yes"></button></div></dialog>
+<script>
+const $ = (s) => document.querySelector(s), I = ui.icon;
+const KINDS = [['cust', 'Customers', '628', 1], ['inv', 'Invoices and payments', '1,284', 1], ['prod', 'Products and prices', '214', 0], ['files', 'Files and photos', '3.1 GB', 1], ['set', 'Settings and roles', '', 0]];
+const ENV = { test: { n: 'Test', was: 'A copy from 3 November', by: 'Malik Osei', lost: ['43 invoices made for testing', '2 reminder rules that Malik Osei changed on 21 December'], user: 'Malik' }, train: { n: 'Training', was: 'Never filled from live', by: '', lost: ['6 made-up customers for the course'], user: '' } };
+const MASK = [['Name', 'Bellbird Primary School', 'Customer 0412'], ['Email', 'office@<wbr>bellbird.example', 'c0412@<wbr>nobody.example'], ['Phone', '(03) 5550 0148', '(00) 0000 0412'], ['Bank account', '•••• 4471', 'Left empty'], ['Amount', '$4,290.00', null]];
+let to = 'test', what = 'all', pick = new Set(KINDS.map((k) => k[0])), hide = true, may = true, timer = 0;
+const has = () => what === 'all' ? new Set(KINDS.map((k) => k[0])) : what === 'set' ? new Set(['set']) : pick, personal = () => KINDS.some((k) => k[3] && has().has(k[0]));
+$('#kinds').innerHTML = KINDS.map(([k, w, n]) => `<label class="ui-choice"><input class="ui-check" type="checkbox" value="${k}"><span>${w}<small>${n}</small></span></label>`).join('');
+function draw() {
+  const E = ENV[to]; $('#to').value = to; $('#to-n').textContent = `${E.was}${E.by ? `, made by ${E.by}` : ''}`; $(`[name=w][value=${what}]`).checked = true; $('#kinds').hidden = what !== 'own'; document.querySelectorAll('#kinds input').forEach((c) => { c.checked = pick.has(c.value); });
+  $('#hide-s').hidden = !personal(); $('#hide').checked = hide;
+  $('#mask').innerHTML = hide ? `<table class="mask"><thead><tr><th><span class="ui-sr">Field</span></th><th>In live</th><th>In the copy</th></tr></thead><tbody>${MASK.map(([f, a, b]) => `<tr><td>${f}</td><td>${a}</td><td${b ? '' : ' class="same"'}>${b ?? 'The same'}</td></tr>`).join('')}</tbody></table>` : `<div class="ui-alert ui-alert--warn">${I('alert')}<div class="ui-alert__body"><p class="ui-alert__title">9 people will see real names and bank accounts</p><p>Everybody who can open ${E.n}, two of them from outside your company.</p></div></div>`;
+  $('#over').innerHTML = `<div class="ui-alert ui-alert--warn">${I('alert')}<div class="ui-alert__body"><p class="ui-alert__title">All that is in ${E.n} now is overwritten</p><ul class="lost">${E.lost.map((l) => `<li>${l}</li>`).join('')}</ul></div></div>`;
+  const none = !has().size; $('#go').textContent = `Overwrite ${E.n}`; $('#sum').textContent = none ? 'Choose at least one kind of data.' : `${has().has('files') ? 'Takes about 20 minutes.' : 'Takes about 3 minutes.'} Emails, payments and other apps stay switched off in ${E.n}.`; $('#go').disabled = none || !may; if (!may) $('#sum').textContent = 'Only an owner can take live data out. Ask Imogen Kerr or Priya Raman.';
+}
+$('#what').addEventListener('change', (e) => { const t = e.target; if (t.name === 'w') what = t.value; else t.checked ? pick.add(t.value) : pick.delete(t.value); draw(); });
+$('#to').onchange = (e) => { to = e.target.value; draw(); }; $('#hide').onchange = (e) => { hide = e.target.checked; draw(); };
+function ask() { const E = ENV[to]; $('#sure-t').textContent = `Overwrite ${E.n}?`; $('#sure-p').innerHTML = `<p>${E.lost.join(' and ')} go away.${E.user ? ` ${E.user} is working in it right now and will be signed out.` : ''}</p><p>The old content is kept for 7 days, so you can go back to it.</p>`; $('#yes').textContent = `Overwrite ${E.n}`; ui.open('sure', $('#go')); }
+$('#go').onclick = ask; $('#yes').onclick = () => { ui.close('sure'); copy(0); };
+const view = (run) => { $('#set').hidden = run; $('#run').hidden = !run; };
+function copy(at, still) {
+  clearInterval(timer); view(true); const E = ENV[to], h = has(), steps = [`Keep the old ${E.n} for 7 days`, personal() && hide ? 'Hide personal data' : 'Read the live data', ...KINDS.filter((k) => h.has(k[0])).map((k) => `Copy ${k[1].toLowerCase()}`), 'Switch off emails and payments'];
+  const paint = () => { $('#h').textContent = `Copying live to ${E.n}`; $('#run').innerHTML = `<div class="block"><progress class="ui-progress" max="${steps.length}" value="${at}" aria-label="Copying"></progress><p class="ui-muted">You can close this page. We send you an email when it is done.</p></div><ol>${steps.map((s, i) => `<li class="${i < at ? 'is-done' : i === at ? 'is-now' : ''}">${i < at ? I('check', 'sm') : i === at ? '<span class="ui-spinner ui-spinner--sm"></span>' : '<span></span>'}<span>${s}</span><small>${i === at ? 'Now' : ''}</small></li>`).join('')}</ol><div class="acts"><button class="ui-btn" type="button" data-r="stop">Stop and keep the old ${E.n}</button></div>`; };
+  const had = $('#run').contains(document.activeElement); paint(); if (!still && !had) $('#h').focus(); if (still) return; timer = setInterval(() => { at++; if (at >= steps.length) { clearInterval(timer); return done(); } const f = $('#run').contains(document.activeElement); paint(); if (f) $('[data-r]').focus(); }, 900);
+}
+function done(quiet) { clearInterval(timer); view(true); const E = ENV[to]; $('#h').textContent = `${E.n} is a copy of live from today, 10:24 am`; $('#run').innerHTML = `<div class="block"><p>${!has().has('cust') ? 'It has no customers in it. Live was not touched.' : `628 customers${personal() && hide ? ', none of them with a real name' : ', with their real names'}. Live was not touched.`}</p></div><dl class="ui-dl ui-dl--rows"><div><dt>Emails and payments</dt><dd>Off in ${E.n}</dd></div><div><dt>The old ${E.n}</dt><dd>Kept until 4 January</dd></div><div><dt>Next copy</dt><dd>When you start one</dd></div></dl><div class="acts"><button class="ui-btn ui-btn--primary" type="button" data-r="open">Open ${E.n}</button><button class="ui-btn" type="button" data-r="old">Put the old ${E.n} back</button></div>`; if (!quiet) { $('#h').focus(); ui.settle($('#run')); } }
+$('#run').addEventListener('click', (e) => { const r = e.target.closest('[data-r]')?.dataset.r, E = ENV[to]; if (!r) return; if (r === 'open') return ui.toast(`This would open ${E.n}`); clearInterval(timer); view(false); $('#h').textContent = 'Copy live data to test'; draw(); $('#h').focus(); ui.toast(r === 'stop' ? `Stopped. ${E.n} is as it was` : `The old ${E.n} is back`); });
+function begin(s) {
+  clearInterval(timer); may = s !== 'not-allowed'; $('#sure').open && ui.close('sure'); to = 'test'; hide = s !== 'names-visible'; what = s === 'settings-only' ? 'set' : s === 'choosing' ? 'own' : 'all'; pick = new Set(s === 'choosing' ? ['cust', 'inv', 'set'] : KINDS.map((k) => k[0])); view(false); $('#h').textContent = 'Copy live data to test'; draw();
+  if (s === 'confirm') ask(); if (s === 'copying') copy(3, true); if (s === 'done') done(true);
+}
+document.addEventListener('ui:state', () => begin(ui.state));
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Pick a friend and a time for each move. They answer today or tomorrow, and you play in turns.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Chess, cards, words and quizzes for two, and friends in other time zones

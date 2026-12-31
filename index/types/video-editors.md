@@ -4,7 +4,7 @@
 Sort the recordings, cut them, put words on them, and send the finished film out.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-17 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: video trimmer, clip trimmer, trim handles, trim range, cut start and end, subtitle editor, caption editor, caption timing, edit video by text, video timeline, render and share, video export, silence removal, clip maker, make a clip, create clip from transcript, cut and share a clip, quote clip, audiogram, podcast clip, clip from text, clip finder, AI clips, highlights from a long video, highlight clips, auto clips, find good clips, repurpose video, suggested highlights, video template, slideshow maker, photo video maker, photos to video, template video maker, promo video template, transport controls, transport bar, jog wheel, shuttle wheel, JKL keys, frame by frame, frame step, fast forward and rewind, loop in and out, media bin, project bin, event browser, footage browser, clip library, hover scrub, skim clips, favourite and reject clips, GIF maker, video to GIF, loop maker, boomerang, perfect loop, animated GIF, proxy editing, proxy media, playback resolution, preview quality, draft mode, instant preview, quality for speed switch, audiogram maker, sound to video, podcast to video, waveform video, lyric video maker, sync by sound, clip sync, multicam sync, out of sync badge, precision editor, precision trim, trim window, ripple and roll, sound wave video, audio visualiser, synchronise clips, audio waveform sync, offset flag, line up picture and sound, precision trim view, trim monitor, ripple and roll edit, two-up display, micro edits, last and first picture.
+18 options, most useful first. Usefulness 35 of 100, which is how likely a normal product needs this. Also called: video trimmer, clip trimmer, trim handles, trim range, cut start and end, subtitle editor, caption editor, caption timing, edit video by text, video timeline, render and share, video export, silence removal, clip maker, make a clip, create clip from transcript, cut and share a clip, quote clip, audiogram, podcast clip, clip from text, clip finder, AI clips, highlights from a long video, highlight clips, auto clips, find good clips, repurpose video, suggested highlights, video template, slideshow maker, photo video maker, photos to video, template video maker, promo video template, transport controls, transport bar, jog wheel, shuttle wheel, JKL keys, frame by frame, frame step, fast forward and rewind, loop in and out, media bin, project bin, event browser, footage browser, clip library, hover scrub, skim clips, favourite and reject clips, GIF maker, video to GIF, loop maker, boomerang, perfect loop, animated GIF, proxy editing, proxy media, playback resolution, preview quality, draft mode, instant preview, quality for speed switch, audiogram maker, sound to video, podcast to video, waveform video, lyric video maker, sync by sound, clip sync, multicam sync, out of sync badge, precision editor, precision trim, trim window, ripple and roll, sound wave video, audio visualiser, synchronise clips, audio waveform sync, offset flag, line up picture and sound, precision trim view, trim monitor, ripple and roll edit, two-up display, micro edits, last and first picture, split screen, split screen templates, split screen video, picture in picture, side by side video, video collage, reaction video, video layout.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -26,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If there is only sound, such as a podcast, and it should be posted as a film: **Audiogram maker** (`sound-into-a-film`). A picture, a moving wave and the words make a film of it in a minute.
 - If the same event was recorded by several cameras and microphones: **Sync clips by sound** (`line-up-by-sound`). It finds the place of each one by what it heard and says where it is not sure.
 - If a cut clips a word or comes a moment too early: **Precision trim at a cut** (`last-and-first-picture-at-the-cut`). Both sides are seen large and move by single pictures.
+- If two to four films should be seen at the same time: **Several films in one frame** (`several-films-in-one-frame`). People fill places in a frame. No tracks, no typing of sizes.
 
 ## Compare
 
@@ -48,6 +49,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Audiogram maker | Makes a film from sound | A passage of the wave | No | 0.1 s with handles | Very good | Medium: drawing, speech to text |
 | Sync clips by sound | Puts recordings at one time | Blocks and two waves | Does not cut | One picture | Fair, steps by button | High: comparing sound |
 | Precision trim at a cut | Moves one cut | The two pictures beside it | No, moves cuts | One picture | Good | Medium: exact single pictures |
+| Several films in one frame | Shows several films at once | Places in a frame | No | Borders by the percent | Good: place, then film | Medium: several films in step |
 
 ## Options
 
@@ -135,6 +137,11 @@ Several cameras and microphones are lined up by what they heard. Doubtful ones a
 
 Last and first picture of a cut side by side. Move either side, or both, one picture at a time. Best for: The last round on a film: cuts that clip a word, jump, or come a moment too early. Avoid when: People only shorten the start and the end. Two handles on a strip are enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/last-and-first-picture-at-the-cut.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/previews/last-and-first-picture-at-the-cut.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/previews/last-and-first-picture-at-the-cut-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/last-and-first-picture-at-the-cut.html)
+
+### 18. Several films in one frame (`several-films-in-one-frame`)
+
+Choose a frame with two to four places, put a film in each, and say whose sound is heard. Best for: Reactions, comparisons, a speaker beside a screen, two cameras of one event. Avoid when: Films that belong after each other: cut them on a timeline.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/several-films-in-one-frame.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/previews/several-films-in-one-frame.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/previews/several-films-in-one-frame-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/video-editors/several-films-in-one-frame.html)
 
 ## Pitfalls
 

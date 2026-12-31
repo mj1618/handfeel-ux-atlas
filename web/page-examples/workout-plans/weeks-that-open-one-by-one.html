@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beginner plan, weeks that open one by one</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.page { max-width: 980px; } h1, h2, p { margin: 0; } h1 { font-size: var(--fs-24); line-height: 32px; letter-spacing: -.015em; } h2 { font-size: var(--fs-32); line-height: 40px; letter-spacing: -.02em; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: start; } .cols > * { min-width: 0; }
+.now { display: grid; gap: 16px; position: sticky; top: 24px; } .now .ui-btn--primary { justify-self: stretch; } .acts { display: flex; flex-wrap: wrap; gap: 8px; } .acts .ui-btn { flex: 1 1 auto; }
+.rw { display: flex; gap: 2px; height: 44px; } .rw i { flex: var(--d) 0 0; min-width: 3px; border-radius: 4px; background: color-mix(in oklab, var(--text) 14%, var(--surface)); } .rw i.r { background: color-mix(in oklab, var(--accent) 40%, var(--surface)); } .rw i.on { background: color-mix(in oklab, var(--text) 50%, var(--surface)); } .rw i.r.on { background: var(--accent); }
+.key { display: flex; gap: 16px; flex-wrap: wrap; font-size: var(--fs-13); color: var(--text-muted); } .key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: color-mix(in oklab, var(--text) 14%, var(--surface)); } .key i.r { background: color-mix(in oklab, var(--accent) 40%, var(--surface)); }
+.big { font-size: 88px; line-height: 1; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.path { position: relative; display: grid; grid-template-columns: 64px repeat(3, minmax(0, 1fr)); row-gap: 14px; align-items: center; } .path > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .path > svg path { fill: none; stroke: color-mix(in oklab, var(--text) 16%, var(--surface)); stroke-width: 6; } .path > svg path.d { stroke: var(--primary); }
+.wk { font-size: var(--fs-13); color: var(--text-muted); } .wk.is-now { color: var(--text); font-weight: 600; }
+.n { position: relative; justify-self: center; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; padding: 0; border: 1px solid var(--line-press); background: var(--surface); color: var(--text-muted); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; } .n .ui-icon { width: 20px; height: 20px; } .n:hover { border-color: var(--text); } .n.is-done { background: var(--primary); border-color: var(--primary); color: var(--on-primary); } .n.is-next { border: 3px solid var(--accent); color: var(--text); font-weight: 600; } .n.is-shut { background: var(--surface-2); border-color: transparent; } .n[aria-pressed="true"] { outline: 2px solid var(--text); outline-offset: 3px; }
+.weeks { margin: 0; padding: 0; list-style: none; } .weeks li { border-bottom: 1px solid var(--line); } .weeks button { width: 100%; font: inherit; color: inherit; text-align: left; background: none; border: 0; display: grid; grid-template-columns: 24px 64px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 54px; padding: 6px 4px; cursor: pointer; } .weeks button:hover { background: var(--wash-1); } .weeks button[aria-pressed="true"] { background: var(--wash-accent); } .weeks small { font-size: var(--fs-13); color: var(--text-muted); } .weeks .is-now b, .weeks b { font-weight: 600; }
+#info { margin-top: 16px; min-height: 76px; padding-top: 12px; border-top: 1px solid var(--line-press); display: grid; gap: 8px; justify-items: start; }
+.end { font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 760px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 32px; } .now { position: static; } .weeks button { grid-template-columns: 24px minmax(0, 1fr) auto; } .weeks button > :nth-child(3) { grid-column: 2; grid-row: 2; } .weeks button > :nth-child(4) { grid-column: 3; grid-row: 1; } }
+</style>
+</head>
+<body>
+<main class="ui-page page">
+  <header><h1>From the couch to 5 km</h1><p class="ui-muted" id="lead"></p></header>
+  <div class="cols"><section class="now" id="now" aria-label="Next run"></section>
+    <section aria-label="The whole plan"><div class="top"><b id="cnt"></b><span class="ui-segment" role="group" aria-label="Show as" id="view"><button type="button" data-value="path" aria-pressed="true">Path</button><button type="button" data-value="list" aria-pressed="false">List</button></span></div><div id="plan"></div><div id="info" aria-live="polite"></div></section></div>
+  <p class="end" id="end"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), rep = (a, k) => Array.from({ length: k }, () => a).flat();
+// minutes: plus is running, minus is walking. The weeks of the NHS Couch to 5K plan
+const W = [[[...rep([1, -1.5], 7), 1]], [[...rep([1.5, -2], 5), 1.5]], [[1.5, -1.5, 3, -3, 1.5, -1.5, 3]], [[3, -1.5, 5, -2.5, 3, -1.5, 5]], [[5, -3, 5, -3, 5], [8, -5, 8], [20]], [[5, -3, 8, -3, 5], [10, -3, 10], [25]], [[25]], [[28]], [[30]]];
+const run = (i) => W[Math.floor(i / 3)][i % 3] || W[Math.floor(i / 3)][0], full = (i) => [-5, ...run(i), -5], sum = (a) => a.reduce((s, x) => s + Math.abs(x), 0), jog = (i) => run(i).filter((x) => x > 0).reduce((s, x) => s + x, 0);
+const m = (x) => x === 1.5 ? '1½' : x === 2.5 ? '2½' : x === .5 ? '½' : String(x), name = (i) => `Week ${Math.floor(i / 3) + 1}, run ${i % 3 + 1}`, FAST = 40;
+const words = (i) => { const r = run(i), p = r.filter((x) => x > 0); return r.length === 1 ? `Run ${m(r[0])} minutes without a break` : `Run ${[...new Set(p)].map(m).join(' and ')} minutes at a time, ${p.length} times, with walks between`; };
+let done, view, sel, mode, t, paused, rested;
+const bar = (i, at = 0) => { let s = 0; return `<div class="rw" role="img" aria-label="${sum(full(i))} minutes: ${jog(i)} running, the rest walking">${full(i).map((x) => { const on = at > s; s += Math.abs(x); return `<i class="${x > 0 ? 'r' : ''} ${on ? 'on' : ''}" style="--d:${Math.abs(x)}"></i>`; }).join('')}</div>`; };
+function now(focus) {
+  const w = Math.floor(done / 3) + 1, el = $('now');
+  if (mode === 'run') el.innerHTML = `<p class="ui-muted">${name(done)}</p><h2 id="act" tabindex="-1"></h2><div class="big" id="left"></div><p id="then" class="ui-muted"></p><div id="rb"></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="pause">Pause</button><button class="ui-btn ui-btn--xl" type="button" id="quit">Stop for today</button></div>`;
+  else if (mode === 'ask') el.innerHTML = `<p class="ui-muted">${name(done - 1)} is done</p><h2 tabindex="-1">How was it?</h2><div class="acts"><button class="ui-btn ui-btn--xl" type="button" data-how="ok">Good</button><button class="ui-btn ui-btn--xl" type="button" data-how="hard">Too hard</button></div><p class="ui-muted">${done === 27 ? 'That was the last one.' : done % 3 ? `${name(done)} is open now.` : `Week ${w} is open now.`}</p>`;
+  else if (mode === 'hard') { const k = Math.floor((done - 1) / 3); el.innerHTML = `<h2 tabindex="-1">Do week ${k + 1} once more?</h2><p>Many people need a week twice. Nothing is lost, and week ${Math.min(9, k + 2)} waits.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="rep" data-w="${k}">Repeat week ${k + 1}</button><button class="ui-btn ui-btn--xl" type="button" id="goon">Go on</button></div>`; }
+  else if (done >= 27) el.innerHTML = `<h2 tabindex="-1">You can run for 30 minutes</h2><p>27 runs, in your own time. Keep two or three runs a week to hold it.</p><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="hold">Run 30 minutes again</button></div>`;
+  else el.innerHTML = `<p class="ui-muted">${done ? 'Next' : 'Your first run'}</p><h2 tabindex="-1">${name(done)}</h2><p>${words(done)}.</p>${bar(done)}<div class="key"><span><i class="r"></i>Run, ${m(jog(done))} min</span><span><i></i>Walk, ${m(sum(full(done)) - jog(done))} min</span></div><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="go">Start run, ${m(sum(full(done)))} min</button><p class="ui-muted">${rested ? 'Last run on Friday 25 December. You are rested.' : done ? 'You ran today. Rest a day, then come back.' : 'There are no dates. Run when it suits you, with a day of rest between.'}</p>${done > 2 ? `<button class="ui-btn ui-btn--ghost" type="button" id="back" data-w="${done % 3 ? w - 1 : w - 2}" style="justify-self:start">${ui.icon('undo')}Repeat week ${done % 3 ? w : w - 1}</button>` : ''}`;
+  if (focus) { el.querySelector('h2').focus({ preventScroll: innerWidth > 760 }); ui.settle(el); } if (mode === 'run') tick();
+  $('end').textContent = 'Example data, not medical advice.' + (mode === 'run' ? ` The clock runs ${FAST} times as fast.` : '');
+}
+function plan(focus) {
+  $('lead').textContent = 'Three runs a week, no dates. The next run opens when this one is done.'; $('cnt').textContent = `${done} of 27 runs done`; const cw = Math.min(8, Math.floor(done / 3));
+  if (view === 'path') { let h = ''; for (let w = 0; w < 9; w++) { const o = w % 2 ? [2, 1, 0] : [0, 1, 2]; h += `<span class="wk ${w === cw && done < 27 ? 'is-now' : ''}">Week ${w + 1}</span>` + o.map((r) => { const i = w * 3 + r, s = i < done ? 'done' : i === done ? 'next' : 'shut'; return `<button type="button" class="n is-${s}" data-i="${i}" aria-pressed="${sel === i}" aria-label="${name(i)}, ${s === 'done' ? 'done' : s === 'next' ? 'next' : 'not open yet'}">${s === 'done' ? ui.icon('check') : s === 'next' ? m(jog(i)) : m(jog(i))}</button>`; }).join(''); }
+    $('plan').innerHTML = `<div class="path"><svg aria-hidden="true"></svg>${h}</div><p class="ui-small ui-muted" style="margin-top:12px">Numbers are minutes of running.</p>`; line(); }
+  else $('plan').innerHTML = `<ul class="weeks">${W.map((_, w) => { const d = Math.max(0, Math.min(3, done - w * 3)), s = d === 3 ? 'done' : w === cw ? 'now' : 'shut'; return `<li><button type="button" class="is-${s}" data-i="${w * 3 + Math.min(2, d)}" aria-pressed="${sel !== null && Math.floor(sel / 3) === w}">${ui.icon(s === 'done' ? 'check' : s === 'now' ? 'play' : 'lock', 'sm')}<b>Week ${w + 1}</b><small>${W[w].length > 1 ? `Longest run ${Math.max(...W[w].flat())} min` : jogLine(w)}</small><small>${s === 'done' ? 'Done' : s === 'now' ? `${d} of 3` : `After week ${w}`}</small></button></li>`; }).join('')}</ul>`;
+  $('view').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === view)));
+  $('info').innerHTML = sel === null ? `<p class="ui-muted">Press a run to see what it holds.</p>` : `<div><b>${name(sel)}</b><p>${words(sel)}. ${m(sum(full(sel)))} minutes with warm-up and cool-down.</p></div>` + (sel > done ? `<p class="ui-muted">Opens after ${name(sel - 1).toLowerCase()}.</p>${sel % 3 === 0 ? `<button class="ui-btn" type="button" id="jump">I can already do this, start here</button>` : ''}` : sel < done ? `<button class="ui-btn" type="button" id="redo">Go back to this run</button>` : '');
+  if (focus) $('plan').querySelector(`[data-i="${focus}"]`)?.focus({ preventScroll: true });
+}
+const jogLine = (w) => { const r = W[w][0]; return r.length === 1 ? `Run ${r[0]} min in one go` : `Run ${[...new Set(r.filter((x) => x > 0))].map(m).join(' and ')} min at a time`; };
+function line() { const p = $('plan').querySelector('.path'); if (!p) return; const b = p.getBoundingClientRect(), c = [...p.querySelectorAll('.n')].sort((a, z) => a.dataset.i - z.dataset.i).map((n) => { const r = n.getBoundingClientRect(); return [r.left + r.width / 2 - b.left, r.top + r.height / 2 - b.top]; }); const d = (l) => l.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const [a, z] = l[i - 1]; if (Math.abs(z - y) < 2) return `L${x} ${y}`; const o = x > b.width / 2 ? 1 : -1; return `C${a + 34 * o} ${z} ${x + 34 * o} ${y} ${x} ${y}`; }).join(''); p.querySelector('svg').innerHTML = `<path d="${d(c)}"/>${done ? `<path class="d" d="${d(c.slice(0, Math.min(27, done + 1)))}"/>` : ''}`; }
+function tick() { const f = full(Math.min(26, done)); let s = 0, k = 0; while (k < f.length && t >= s + Math.abs(f[k]) * 60) s += Math.abs(f[k++]) * 60; if (k >= f.length) { finish(); return; } const left = Math.ceil(s + Math.abs(f[k]) * 60 - t), a = k === 0 ? 'Walk, warm up' : k === f.length - 1 ? 'Walk, cool down' : f[k] > 0 ? 'Run' : 'Walk'; if ($('act').textContent !== a) { $('act').textContent = a; ui.say(`${a}, ${m(Math.abs(f[k]))} minutes`); } $('left').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; $('then').textContent = f[k + 1] ? `Then ${f[k + 1] > 0 ? 'run' : 'walk'} ${m(Math.abs(f[k + 1]))} min` : 'Then you are done'; $('rb').innerHTML = bar(Math.min(26, done), t / 60); }
+function finish() { if (done < 27) done++; rested = false; mode = 'ask'; sel = null; plan(); now(true); }
+const jump = (i, text) => { const was = done; done = i; sel = null; mode = 'next'; plan(); now(true); ui.toast(text, { action: 'Undo', onAction() { done = was; mode = 'next'; plan(); now(); } }); };
+$('now').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const k = b.id;
+  if (k === 'go' || k === 'hold') { if (k === 'hold') done = 26; mode = 'run'; t = 0; paused = false; now(true); } if (k === 'pause') { paused = !paused; b.textContent = paused ? 'Go on' : 'Pause'; }
+  if (k === 'quit') { mode = 'next'; now(true); ui.toast(`${name(done)} stays open. Try it again when you are ready`); } if (b.dataset.how) { mode = b.dataset.how === 'hard' && done > 0 ? 'hard' : 'next'; now(true); }
+  if (k === 'goon') { mode = 'next'; now(true); } if (k === 'rep' || k === 'back') jump(+b.dataset.w * 3, `Week ${+b.dataset.w + 1} starts again`); });
+$('plan').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { const i = +b.dataset.i; sel = sel === i ? null : i; plan(i); } });
+$('plan').addEventListener('keydown', (e) => { const b = e.target.closest('.n'), d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (b && d) { e.preventDefault(); $('plan').querySelector(`[data-i="${+b.dataset.i + d}"]`)?.focus(); } });
+$('info').addEventListener('click', (e) => { if (e.target.closest('#jump')) jump(sel, `You start at week ${sel / 3 + 1}`); if (e.target.closest('#redo')) jump(sel, `Back at ${name(sel).toLowerCase()}`); });
+$('view').addEventListener('ui:change', (e) => { view = e.detail.value; sel = null; plan(); }); addEventListener('resize', line);
+setInterval(() => { if (mode !== 'run' || paused || hf.paused || document.hidden) return; t += .1 * FAST; tick(); }, 100);
+function begin() { const s = ui.state; done = s === 'first-run' ? 0 : s === 'finished' ? 27 : 7; view = s === 'list' ? 'list' : 'path'; sel = s === 'closed-week' ? 12 : null; mode = s === 'running' ? 'run' : s === 'too-hard' ? 'hard' : 'next'; t = 460; paused = s === 'running'; rested = s !== 'too-hard'; if (s === 'too-hard') done = 9; plan(); now(); if (paused) $('pause').textContent = 'Go on'; }
+document.addEventListener('ui:state', begin); begin();
+</script>
+</body>
+</html>

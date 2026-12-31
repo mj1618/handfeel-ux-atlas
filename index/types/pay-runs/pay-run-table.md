@@ -3,7 +3,7 @@
 
 A row per person. Type hours, overtime and extras, and the net pay beside them follows.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hourly pay, overtime, commission: many figures that differ each time, entered by somebody who does it often.
@@ -99,3 +99,5 @@ No table. A list of people with the net pay at the right and what is different b
 - [Inline cell editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
 - [Spreadsheet grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/like-a-spreadsheet.md) in Editable tables: Select blocks of cells, copy, paste and drag to fill, with sums at the bottom.
 - Alternative to [Contractors paid by invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/contractors-by-invoice.md): The invoice is written from approved hours. The contractor confirms it, and it is paid once all papers are there.
+- Alternative to [Tip pool split](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/share-out-the-tips.md): Type the tips of a shift. They split by hours and points for each role, down to the last cent.
+- Alternative to [Pay per class or per person](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/pay-per-class-or-head.md): A rule for each class and coach, tried with 4 or 15 people, then filled from attendance.

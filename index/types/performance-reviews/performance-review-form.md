@@ -3,7 +3,7 @@
 
 Goal by goal: the result, what the employee said, and the manager's rating beside it.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Half-yearly or yearly reviews in any company. Also the self-review, which is the same form with one side.

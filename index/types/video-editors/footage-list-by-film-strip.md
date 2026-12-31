@@ -3,7 +3,7 @@
 
 All recordings as strips. Move over one to look through it, mark the good part, add it to the film.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Films made from more than about five recordings: interviews, lessons, product films, events.
@@ -86,5 +86,6 @@ The large picture and the three buttons stay on top, the strips scroll under the
 - [Timeline with video and caption tracks](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/timeline-with-tracks.md): Clips and captions are blocks on a time line. Drag, split or delete them.
 - [Suggested clips from a long video](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors/suggested-clips.md): Get the best short parts of a recording with a reason for each. Play, trim, then keep or drop.
 - [Personal photo libraries](https://mj1618.github.io/handfeel-ux-atlas/index/types/photo-libraries.md): Bring your own photos together, say who, when and where, and find the one you mean.
+- Alternative to [Shots by stage of work](https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists/shots-by-stage-of-work.md) in Storyboards and shot lists: After the shoot: every shot with its picture, and how far edit, sound and colour are.
 - Alternative to [Source and program monitors](https://mj1618.github.io/handfeel-ux-atlas/index/types/film-timeline-editing/source-and-program-monitors.md) in Editing clips on a film timeline: The raw recording on the left, the film on the right. Mark a part, then put it in.
 - Alternative to [Take picker in the clip](https://mj1618.github.io/handfeel-ux-atlas/index/types/film-timeline-editing/take-picker.md) in Editing clips on a film timeline: All takes of a scene sit in one clip. Press one and it plays in its place in the film.

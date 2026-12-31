@@ -3,7 +3,7 @@
   "name": "Reporting and moderating content",
   "section": "messaging",
   "job": "Say that a post is wrong, decide on it fairly, and tell both sides.",
-  "summary": "Report dialog, request from outside, queue, approval, rules, case page, close, ban, notice, standing, mute.",
+  "summary": "Report dialog, request from outside, queue, approval, rules, newcomers, case page, close, ban, notice, standing, mute.",
   "usefulness": 52,
   "aka": [
     "report content",
@@ -49,7 +49,13 @@
     "remove my personal information",
     "right to be forgotten form",
     "defamation complaint",
-    "legal request page"
+    "legal request page",
+    "crowd control",
+    "collapse comments from outsiders",
+    "limit newcomers",
+    "comment throttling",
+    "fold comments by new members",
+    "trust levels"
   ],
   "tags": [
     "report",
@@ -123,6 +129,11 @@
       "if": "People without an account find their data, their work or a lie about them on your pages",
       "use": "removal-request-from-outside",
       "because": "The kind decides the questions, many addresses go in at once, and a number shows the answer."
+    },
+    {
+      "if": "One post suddenly draws people nobody knows, and the comments turn bad",
+      "use": "fold-away-newcomers",
+      "because": "It goes by who writes, works at once, and good newcomers can still be read with one press."
     }
   ],
   "compare": {
@@ -210,6 +221,13 @@
         "Minutes, with proof to read",
         "False claims to silence others",
         "Good: one column"
+      ],
+      "fold-away-newcomers": [
+        "Moderators",
+        "The moment it is sent",
+        "One choice, trust some people",
+        "Good newcomers feel ignored",
+        "Good: a sheet, thread below"
       ]
     }
   },
@@ -232,7 +250,8 @@
     "Telling the writer who reported them, or giving it away by the time or the wording.",
     "Blocking that tells the blocked person, or leaves them able to write by another way.",
     "Removed posts that vanish for their writer too, so they cannot take the text and correct it.",
-    "A ban as the only tool. Then small things get no answer and big ones come too late."
+    "A ban as the only tool. Then small things get no answer and big ones come too late.",
+    "Folding newcomers without telling them. Say on their own comment that others see it folded, and when that ends."
   ],
   "usedIn": [
     "discussion-pages",
@@ -253,7 +272,8 @@
     "rule-builders",
     "status-trackers",
     "settings-pages",
-    "privacy-choices"
+    "privacy-choices",
+    "community-groups"
   ],
   "sources": [
     {
@@ -383,6 +403,22 @@
       "howUsed": "What a copyright claim has to hold: the address, contact details and a statement.",
       "accessed": "2026-12-31",
       "verified": true
+    },
+    {
+      "title": "Understanding Discourse trust levels",
+      "url": "https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/",
+      "publisher": "Discourse",
+      "howUsed": "New members start with less trust and earn more by taking part. Basis for what counts as a newcomer in fold-away-newcomers.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Crowd Control",
+      "url": "https://support.reddithelp.com/hc/en-us/articles/15484545006996-Crowd-Control",
+      "publisher": "Reddit Help",
+      "howUsed": "Named as the best known example of folding comments by people who are not yet trusted. The page could not be opened, only read about.",
+      "accessed": "2026-12-31",
+      "verified": false
     }
   ],
   "variants": [
@@ -1585,6 +1621,112 @@
         "decided"
       ],
       "height": 900,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "fold-away-newcomers",
+      "name": "Fold away comments from newcomers (crowd control)",
+      "usefulness": 36,
+      "idea": "Choose a level, and comments by people who are new or had posts removed are folded or held.",
+      "bestFor": "Open communities, shops and news pages where one post can suddenly draw a crowd from outside.",
+      "avoidWhen": "Nearly everybody who writes is new, as under product questions: then most of the page is folded.",
+      "tradeoffs": {
+        "gains": [
+          "Works at once, without reading a single comment",
+          "Nothing is removed: one press opens a folded comment",
+          "For one heated post or for the whole community"
+        ],
+        "costs": [
+          "Good comments by newcomers are read less",
+          "Goes by the person, so a known member can still insult people"
+        ]
+      },
+      "seenIn": [
+        "Reddit crowd control",
+        "YouTube comment settings",
+        "Discourse trust levels"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title of the thread with the number of comments and how many are folded or waiting",
+          "Thread: a folded comment is one line with the name, the reason (“joined today”) and Show",
+          "Panel “Comments from newcomers”: This post or Whole community",
+          "Whose comments: As in the community, Off, Low, Medium, High, each with who it means and how many comments it catches here",
+          "What happens to them: Fold, or Hold for the team",
+          "Until: tomorrow, in three days, or until somebody changes it (one post only)"
+        ],
+        "flow": [
+          "Open the panel on a post that gets heated",
+          "Pick a level: the thread beside it folds at once, and the counts say what each level would do",
+          "Choose Hold when even folded comments do harm: they wait for Publish or Remove",
+          "Open a folded comment by somebody good and press “Always show Owen”"
+        ],
+        "behaviour": [
+          "Low: people who had a post removed. Medium: also people who joined in the last 7 days. High: also people with fewer than 5 posts that stayed. Each level includes the one before",
+          "The level of a post wins over the level of the community. “As in the community” gives it back",
+          "A level for one post ends by itself after 24 hours unless another end is chosen",
+          "Changes work at once, for comments that are there and for new ones. No Save",
+          "Folded: everybody sees the line and can open it. Held: only the writer and the team see the comment, and the count that others see leaves it out",
+          "The team and people marked “Always show” are never folded",
+          "The writer is told on their own comment that it is folded or waiting, and why",
+          "Publish, Remove and Always show can be undone"
+        ],
+        "states": [
+          "One post at Medium (default)",
+          "A folded comment opened",
+          "Level for the whole community",
+          "Held for the team: Publish and Remove under each",
+          "Off: every comment open",
+          "As a reader sees it",
+          "As the newcomer sees it"
+        ],
+        "keyboard": [
+          "Tab to the panel, arrow keys change the level and the thread follows",
+          "Enter or Space on Show and Fold",
+          "Focus stays on the comment that was opened or folded"
+        ],
+        "phone": "A button “Newcomers” above the thread opens the same form as a sheet from the bottom. The thread folds behind it.",
+        "a11y": [
+          "Show and Fold are buttons with aria-expanded and the name of the writer",
+          "The number of folded comments is announced after each change",
+          "The reason stands in words, not only as a grey line"
+        ],
+        "copy": [
+          "“Folded: joined today”, never “low quality comment”",
+          "To the newcomer: “Folded for others because you are new. They can open it with one press.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same levels in a sheet; the push notice “This post is getting busy” opens it"
+        },
+        {
+          "formFactor": "watch",
+          "ref": "",
+          "how": "Only the notice, with one button: fold newcomers for 24 hours"
+        }
+      ],
+      "alternatives": [
+        "content-moderation/automatic-rules",
+        "content-moderation/approve-before-publishing",
+        "content-moderation/close-a-thread"
+      ],
+      "states": [
+        "default",
+        "opened",
+        "whole-community",
+        "held",
+        "off",
+        "reader",
+        "the-newcomer"
+      ],
+      "height": 760,
       "width": "full",
       "apps": [
         "any"

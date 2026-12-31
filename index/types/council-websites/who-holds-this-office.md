@@ -3,7 +3,7 @@
 
 One office: who has it now, what it answers for, how to write, and everybody who had it before.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Ministers, mayors, judges, ombudsmen, school heads: offices that outlive the person

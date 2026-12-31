@@ -3,7 +3,7 @@
 
 See the film upright, square and wide with the app's buttons on top, and move covered words clear.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Films that go to several apps in several shapes

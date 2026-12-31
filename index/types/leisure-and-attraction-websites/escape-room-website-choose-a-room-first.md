@@ -3,7 +3,7 @@
 
 Rooms as large pictures with how hard and who fits. Press one for its story and free times.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Venues whose rooms or games differ in theme and level

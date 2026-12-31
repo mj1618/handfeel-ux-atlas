@@ -3,7 +3,7 @@
  "name": "Fields for hard-to-type things",
  "section": "inputs",
  "job": "Get a number, an address, details or a need right the first time, with little typing.",
- "summary": "Autofill, contact details, confirm, serial number, split input, scan a code, hold near a tag, help needed and more.",
+ "summary": "Autofill, contact details, confirm, serial number, split input, scan, tag, measuring device, help needed and more.",
  "usefulness": 52,
  "aka": [
   "confirm email",
@@ -46,7 +46,14 @@
   "hold near to scan",
   "NFC scan sheet",
   "NFC reader",
-  "read a tag"
+  "read a tag",
+  "laser measure input",
+  "bluetooth tape measure",
+  "digital gauge input",
+  "scale reading",
+  "bluetooth scale",
+  "measurement entry",
+  "reading from a device"
  ],
  "tags": [
   "forms",
@@ -58,7 +65,9 @@
   "autofill",
   "accessibility",
   "network",
-  "nfc"
+  "nfc",
+  "measure",
+  "bluetooth"
  ],
  "decide": [
   {
@@ -120,6 +129,11 @@
    "if": "The thing carries a tag, and people stand in front of it with a phone",
    "use": "hold-near-a-tag",
    "because": "No aiming and no light needed. The sheet shows where to hold the phone and says when it is done."
+  },
+  {
+   "if": "The answer is a length, a weight or a value that a device shows",
+   "use": "reading-from-a-measuring-device",
+   "because": "The reading goes into the marked field with its unit, and the next one is marked."
   }
  ],
  "compare": {
@@ -201,6 +215,12 @@
     "Hold still for a second",
     "A tag on each thing",
     "Only there"
+   ],
+   "reading-from-a-measuring-device": [
+    "Misreading, wrong unit, impossible values",
+    "Pair once, then none",
+    "Bluetooth, a device that sends",
+    "Good, some browsers only"
    ]
   }
  },
@@ -214,7 +234,8 @@
   "Preferred way as radio buttons, or as a list when there are more than four",
   "Where the suggestion stands: under the field, in a strip above the keyboard, or in a sheet",
   "The support question as part of a booking form, or in the profile",
-  "A picture that shows where the reader sits in this very phone: top edge, or middle of the back"
+  "A picture that shows where the reader sits in this very phone: top edge, or middle of the back",
+  "The device types like a keyboard and ends with Tab, in place of a connection by the page"
  ],
  "pitfalls": [
   "Asking for everything twice. Keep it for the one answer whose mistake cannot be mended later.",
@@ -231,7 +252,8 @@
   "Asking for a diagnosis. Ask what would help, and say who sees the answer.",
   "Asking about help and then not arranging it. Name what happens next beside each answer.",
   "Taking 10.24.18.7/16 without a word: it opens 65,536 addresses, not one.",
-  "Saying \"tap the NFC tag\". People knock the phone against it and pull it away too early. Say \"hold near\", name the thing, and say when it is done."
+  "Saying \"tap the NFC tag\". People knock the phone against it and pull it away too early. Say \"hold near\", name the thing, and say when it is done.",
+  "A reading that lands in whatever field has the cursor. Mark the field, and check that the unit fits."
  ],
  "usedIn": [
   "checkouts",
@@ -407,6 +429,22 @@
    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_NFC_API",
    "publisher": "MDN",
    "howUsed": "A web page can read tags that hold a formatted message, in browsers that support it",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Using Bluetooth measurement devices to capture lengths",
+   "url": "https://support.arcsite.com/en/articles/7258203-using-bluetooth-measurement-devices-to-capture-lengths",
+   "publisher": "ArcSite",
+   "howUsed": "Choose a line, press the button on the laser, and the reading is in it. Basis for reading-from-a-measuring-device.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Web Bluetooth API",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API",
+   "publisher": "MDN",
+   "howUsed": "The person chooses the device after a press, the site may remember it, and not all browsers can do it. Used for reading-from-a-measuring-device.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -993,6 +1031,10 @@
     {
      "ref": "number-fields/two-part-reading",
      "as": "alternative"
+    },
+    {
+     "ref": "field-helpers/reading-from-a-measuring-device",
+     "as": "alternative"
     }
    ],
    "path": "web/inputs/field-helpers/split-input.html",
@@ -1438,6 +1480,10 @@
     {
      "ref": "field-helpers/hold-near-a-tag",
      "as": "alternative"
+    },
+    {
+     "ref": "field-helpers/reading-from-a-measuring-device",
+     "as": "alternative"
     }
    ],
    "path": "web/inputs/field-helpers/scan-into-field.html",
@@ -1826,7 +1872,12 @@
     "logistics",
     "commerce"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "field-helpers/reading-from-a-measuring-device",
+     "as": "alternative"
+    }
+   ],
    "path": "web/inputs/field-helpers/hold-near-a-tag.html",
    "preview": "web/inputs/field-helpers/previews/hold-near-a-tag.jpg",
    "previewSize": [
@@ -1834,6 +1885,136 @@
     594
    ],
    "previewPhone": "web/inputs/field-helpers/previews/hold-near-a-tag-phone.jpg"
+  },
+  {
+   "id": "reading-from-a-measuring-device",
+   "name": "Reading from a measuring device",
+   "usefulness": 22,
+   "idea": "Press the button on the laser or scale: the number lands in the marked field.",
+   "bestFor": "Parcels, rooms, windows, stock on a scale, checks with a gauge: many values, hands full.",
+   "avoidWhen": "One value now and then. Typing it is quicker than pairing.",
+   "tradeoffs": {
+    "gains": [
+     "No reading, remembering or typing",
+     "Hands stay on the thing, eyes too",
+     "The unit is always right"
+    ],
+    "costs": [
+     "Pairing, batteries and lost connections",
+     "Some browsers cannot talk to such devices",
+     "Each maker sends in its own way"
+    ]
+   },
+   "seenIn": [
+    "ArcSite with Leica and Bosch lasers"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "One line with the paired devices, connected or not, and the charge",
+     "One row for each value: name, box with its unit, and where the value came from: Laser, Scale or Typed",
+     "The marked row has a coloured edge and says “Measure now”",
+     "Beside it a drawing of the thing with the side to measure in red",
+     "Save"
+    ],
+    "flow": [
+     "First time: choose the device from those nearby. After that it connects by itself",
+     "The first empty field is marked, and the drawing shows which side it is",
+     "Press the button on the device: the number lands with its unit, the box lights up, the phone buzzes",
+     "The next empty field is marked by itself",
+     "For the weight, put the thing on the scale. It is taken when it stands still",
+     "To correct one, press its row and measure again. The old value stands below with “Put it back”"
+    ],
+    "behaviour": [
+     "A reading goes to the marked field only, never to the place of the cursor in another form",
+     "Units are changed for you: 402 mm on the device is 40.2 cm in the field",
+     "The scale value is taken after one second without a change",
+     "A value above the limit is shown but the mark stays there: “Did the beam miss it?” with Measure again",
+     "Typing works at any time. Enter goes to the next empty field",
+     "Without a connection the device keeps the reading and sends it when it is back",
+     "Save says which value is missing and marks it"
+    ],
+    "states": [
+     "Default: length is in, width is marked",
+     "Measured again: new value, with the old one below",
+     "Too large: 412.3 cm for a parcel",
+     "On the scale: the weight is marked",
+     "Connection lost: typing works, Connect again",
+     "Pairing: devices nearby",
+     "All in: ready to save"
+    ],
+    "keyboard": [
+     "Up to the device: its own button",
+     "Tab or a press: mark another field",
+     "Enter: next empty field, or Save when all are in"
+    ],
+    "phone": "The rows fill the screen. The drawing and what to do stand at the bottom, so the marked side is always in sight.",
+    "a11y": [
+     "Each reading is spoken with name, value and unit, then what comes next",
+     "The mark is also in words: Measure now",
+     "All fields can be typed"
+    ],
+    "copy": [
+     "“412.3 cm is more than a parcel may have (120 cm). Did the beam miss it?”",
+     "Laser, Scale, Typed: where the value came from"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same. A native app reaches more devices than the browser"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "The drawing large, with the values on its sides"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Shows the side to measure and the last reading on the wrist"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "A scale or gauge on a cable that types like a keyboard"
+    }
+   ],
+   "alternatives": [
+    "field-helpers/scan-into-field",
+    "field-helpers/split-input",
+    "field-helpers/hold-near-a-tag"
+   ],
+   "states": [
+    "default",
+    "measured-again",
+    "too-large",
+    "on-the-scale",
+    "connection-lost",
+    "pairing",
+    "all-in"
+   ],
+   "height": 600,
+   "width": "container",
+   "apps": [
+    "logistics",
+    "commerce",
+    "property"
+   ],
+   "linkedFrom": [
+    {
+     "ref": "guided-photos/card-gives-the-size",
+     "as": "alternative"
+    }
+   ],
+   "path": "web/inputs/field-helpers/reading-from-a-measuring-device.html",
+   "preview": "web/inputs/field-helpers/previews/reading-from-a-measuring-device.jpg",
+   "previewSize": [
+    944,
+    442
+   ],
+   "previewPhone": "web/inputs/field-helpers/previews/reading-from-a-measuring-device-phone.jpg"
   }
  ],
  "created": "2026-12-31",

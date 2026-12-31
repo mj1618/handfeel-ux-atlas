@@ -3,7 +3,7 @@
 
 Choose the last hour, today, a week or everything, see how many pages go, and clear them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/back-and-history.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shared computers, screen sharing, and any product that keeps a history of what people opened.

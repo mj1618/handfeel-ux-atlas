@@ -234,7 +234,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Race results `race-results` | component | 18 | mapped |  | 0 of 3 | Place, gap and lap times, live or final |
 | Recode values `recode-values` | component | 18 | mapped |  | 0 of 3 | Merge or rename categories, or cut a number into groups, as a new column |
 | Several recordings of one event `two-recordings-of-one-event` | component | 18 | mapped |  | 0 of 2 | Keeps readings from more than one device in one record and picks the main one |
-| Table of word forms `word-forms-table` | component | 18 | mapped |  | 0 of 4 | All forms of a verb or noun by person, tense or case, odd ones marked |
+| Table of word forms `word-forms-table` | component | 18 | built | `vocabulary-and-pronunciation` | 1 of 4 | All forms of a verb or noun by person, tense or case, odd ones marked |
 | Serpentine timeline `serpentine-timeline` | component | 17 | mapped |  | 0 of 2 | Long timeline folded to fit |
 | Box score `box-score` | component | 16 | mapped |  | 0 of 2 | Numbers of each player in one game |
 | Match events by minute `match-timeline` | component | 16 | mapped |  | 0 of 4 | Goals, cards and changes of both sides in order |

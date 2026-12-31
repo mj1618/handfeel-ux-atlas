@@ -3,7 +3,7 @@
 
 You hear the other person in your language, and the screen says whose turn it is.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translators.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Phone calls between two people: customers, suppliers, patients, family
@@ -75,3 +75,4 @@ The same order, with smaller faces. The four buttons stand two by two at the bot
 
 - [Video call with captions in your language](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators/captions-in-your-language.md): People speak as they like. Captions under the picture are in your language.
 - [Voice call screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/voice-call-screen.md) in Voice and video calls: One name, the time, six round buttons and a red one to hang up.
+- Alternative to [Human interpreter on demand](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators/human-interpreter-on-demand.md): Bring a person who interprets into the call: choose language and subject, and connect.

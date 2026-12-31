@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-play: who you are matched with</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The picture behind every screen of the game. All colours come from the tokens. */
+.gs { --w: var(--c6); --lift: 0px; --v: oklch(from var(--w) .68 .16 h); --sky: color-mix(in oklab, oklch(from var(--accent) .72 .13 h) 30%, var(--surface)); --ground: color-mix(in oklab, var(--v) 88%, var(--text)); position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; background: var(--sky); color: var(--text); }
+.gs-pic { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--lift)); z-index: -1; }
+/* --lift keeps the ground above whatever stands at the bottom edge */
+.gs::before { content: ""; position: absolute; inset: auto 0 0; height: var(--lift); margin-top: -1px; background: var(--ground); z-index: -1; }
+.gs-pic .cloud { fill: color-mix(in oklab, var(--surface) 70%, var(--sky)); }
+.gs-pic .sun { fill: oklch(from var(--c4) .84 .14 h); }
+.gs-pic .h1 { fill: color-mix(in oklab, var(--v) 34%, var(--sky)); }
+.gs-pic .h2 { fill: color-mix(in oklab, var(--v) 64%, var(--sky)); }
+.gs-pic .h3 { fill: var(--ground); }
+.gs-pic .t1 { fill: color-mix(in oklab, var(--v) 80%, var(--text)); }
+.gs-pic .t2 { fill: color-mix(in oklab, var(--text) 45%, var(--sky)); }
+.gs-pic .t3 { fill: color-mix(in oklab, var(--surface) 75%, var(--sky)); }
+.gs-pic .t4 { fill: none; stroke: color-mix(in oklab, var(--text) 45%, var(--sky)); stroke-width: 6; }
+.pip-b { fill: var(--accent-2); } .pip-e { fill: var(--on-accent-2); } .pip-m { fill: none; stroke: var(--on-accent-2); stroke-width: 3; stroke-linecap: round; }
+.pip-l { fill: color-mix(in oklab, var(--c6) 80%, var(--text)); } .pip-s { fill: color-mix(in oklab, var(--text) 22%, transparent); }
+.gs :is(h1, h2, h3, p, ul, ol, dl) { margin: 0; } .gs :is(ul, ol) { padding: 0; list-style: none; } .gs h1 { font-weight: 800; letter-spacing: -.03em; line-height: 1.08; text-wrap: balance; } [tabindex="-1"]:focus { outline: 0; }
+.pan { background: var(--surface); border-radius: 20px; } .big { font-size: var(--fs-16); line-height: 24px; } .ok { color: var(--good); font-weight: var(--fw-strong); } .nm { overflow-wrap: anywhere; min-width: 0; }
+.face { width: 36px; height: 44px; flex: none; overflow: visible; } .face .pip-s { display: none; } .ghost .pip-b { fill: color-mix(in oklab, var(--surface) 45%, transparent); stroke: color-mix(in oklab, var(--text) 55%, transparent); stroke-width: 2.5; stroke-dasharray: 7 6; } .ghost :is(.pip-l, .pip-e, .pip-m, .pip-s) { display: none; }
+@keyframes hop { 50% { transform: translateY(-26px); } } .is-hop .pip-g { animation: hop .7s var(--ease-out) infinite; } @keyframes land { from { transform: translateY(-60px); opacity: 0; } } .is-new .pip-g { animation: land .45s var(--ease-out); }
+.go { position: fixed; inset: 0; z-index: 30; display: grid; justify-items: center; align-content: start; gap: 16px; padding: max(14vh, 56px) 24px 24px; text-align: center; } .go[hidden] { display: none; } .go h2 { font-size: clamp(34px, 6vw, 60px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+@media (prefers-reduced-motion: reduce) { .is-hop .pip-g, .is-new .pip-g { animation: none; } }
+/* ---- this option ---- */
+.gs { --lift: 96px; } .cp { width: min(980px, 100%); margin: 0 auto; box-sizing: border-box; padding: 32px 24px 128px; display: grid; gap: 20px; } .cp > * { min-width: 0; } .cp h1 { font-size: clamp(28px, 4vw, 40px); } .cp .sub { font-size: 16px; line-height: 24px; margin-top: 6px; }
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border: 0; margin: 0; padding: 0; min-width: 0; } .way { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 6px; padding: 20px; cursor: pointer; box-shadow: inset 0 0 0 1px var(--line-press); } .way input { position: absolute; right: 18px; top: 18px; } .way:has(:checked) { box-shadow: inset 0 0 0 3px var(--accent); } .way:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; } .way:has(:disabled) { cursor: default; background: var(--surface-2); }
+.way .dev { display: flex; gap: 10px; height: 36px; align-items: center; } .way .dev svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; } .way b { font-size: 20px; line-height: 26px; letter-spacing: -.01em; margin-top: 8px; } .way p { font-size: 14px; line-height: 20px; color: var(--text-muted); }
+.wait { display: grid; gap: 6px; margin-top: 10px; font-size: 14px; } .wait strong { font-size: 16px; } .wait i { height: 8px; border-radius: 9px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; display: block; } .wait i::before { content: ""; display: block; height: 100%; width: var(--p); background: var(--text-muted); } .way:has(:checked) .wait i::before { background: var(--accent); }
+.crew { padding: 14px 20px 16px; } .crew h2 { font-size: 16px; line-height: 24px; } .crew ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 4px 20px; margin-top: 6px; } .crew li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 56px; font-size: 16px; line-height: 20px; } .crew small { display: block; font-size: 14px; color: var(--text-muted); } .crew .no .face { filter: grayscale(1); } .crew .no small b { color: var(--bad); font-weight: 600; } .fix { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); } .fix p { flex: 1 1 300px; }
+.foot { position: fixed; z-index: 5; inset: auto 0 0; padding: 16px 24px; } .foot > div { width: min(932px, 100%); margin: 0 auto; display: flex; gap: 12px 20px; align-items: center; justify-content: flex-end; flex-wrap: wrap; box-sizing: border-box; padding: 12px 12px 12px 20px; } .foot p { flex: 1 1 260px; min-width: 0; } .foot b { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .cp { padding: 20px 12px 170px; gap: 14px; } .ways { grid-template-columns: minmax(0, 1fr); gap: 10px; } .way { padding: 14px 52px 14px 16px; gap: 2px; grid-template-rows: none; } .way .dev { height: 26px; } .cp .sub { margin-top: 2px; } .way .dev svg { width: 26px; height: 26px; } .way b { font-size: 18px; margin-top: 2px; } .wait { margin-top: 4px; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; } .crew { padding: 12px 16px; } .foot { padding: 0; } .foot > div { border-radius: 20px 20px 0 0; padding: 14px 16px 18px; } .foot p { flex-basis: 100%; } .foot .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<div class="gs" id="screen"><main class="cp" id="main"><header><h1>Who can you be matched with?</h1><p class="sub">You play on a console, with a controller.</p></header>
+  <fieldset class="ways" id="ways"><legend class="ui-sr">Matched with</legend></fieldset>
+  <section class="pan crew" id="crew" aria-label="Your party"></section></main>
+  <section class="foot" data-ui-foot><div class="pan" id="foot"></div></section></div>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const THINGS = ['trees', 'bridge', 'pond', 'wall', 'mill', 'trees', 'wall', 'mill', 'bridge', 'trees', 'pond', 'tower'];
+/* ---- drawing ---- */
+const PIP = '<ellipse class="pip-s" rx="36" ry="6"/><g class="pip-g"><path class="pip-b" d="M-30-8v-34a30 30 0 0 1 60 0v34a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/><path class="pip-l" d="M-2-70c0-16 12-24 28-22 0 14-12 24-28 22z"/><circle class="pip-e" cx="2" cy="-44" r="5"/><circle class="pip-e" cx="20" cy="-44" r="5"/><path class="pip-m" d="M5-29q6 6 12 0"/></g>';
+const hillY = (y, a, l, s) => (x) => y + a * Math.sin(x / l + s) + a * .4 * Math.sin(x / l * 2.3 + s * 2);
+function thing(kind, x, y) {
+  const tree = (dx, r) => `<path class="t2" d="M${x + dx - 4} ${y + 10}v-${r * 1.6}h8v${r * 1.6}z"/><circle class="t1" cx="${x + dx}" cy="${y - r * 1.7}" r="${r}"/>`;
+  if (kind === 'mill') return `<path class="t3" d="M${x - 26} ${y + 14}l9-104h34l9 104z"/><path class="t2" d="M${x - 20} ${y - 88}a20 20 0 0 1 40 0z"/><g transform="translate(${x} ${y - 88}) rotate(24)"><path class="t2" d="M-4-74h22v60h-22zM4 74h-22v-60h22zM74-4v22h-60v-22zM-74 4v-22h60v22z"/></g>`;
+  if (kind === 'tower') return `<path class="t3" d="M${x - 24} ${y + 14}v-140h48v140z"/><path class="t2" d="M${x - 34} ${y - 124}l34-44 34 44z"/><path class="t2" d="M${x - 8} ${y - 96}h16v26h-16z"/>`;
+  if (kind === 'bridge') return `<path class="t4" d="M${x - 110} ${y - 8}q110 60 220 0M${x - 110} ${y - 48}q110 60 220 0M${x - 110} ${y - 60}v70M${x + 110} ${y - 60}v70M${x - 40} ${y - 24}v40M${x + 40} ${y - 24}v40"/>`;
+  if (kind === 'pond') return `<ellipse class="t3" cx="${x}" cy="${y + 40}" rx="120" ry="20"/>${tree(130, 28)}`;
+  if (kind === 'wall') return `<path class="t2" d="M${x - 110} ${y + 16}v-46h44v-14h40v14h52v-14h40v14h44v46z"/>${tree(-150, 32)}`;
+  return tree(-70, 32) + tree(0, 44) + tree(66, 30);
+}
+const cloud = (x, y, k) => `<path class="cloud" transform="translate(${x} ${y}) scale(${k})" d="M-70 20a24 24 0 0 1 8-46 36 36 0 0 1 66-12 30 30 0 0 1 46 24 18 18 0 0 1 4 34z"/>`;
+function scene({ seed = 1, kind = 'mill', x = 880, pip = null, box = '0 0 1200 700', extra = '', sun = 760 + seed * 37 % 200, fit = 'xMidYMax' } = {}) {
+  const hill = (c, f) => { let d = 'M0 700'; for (let i = 0; i <= 1200; i += 20) d += `L${i} ${f(i).toFixed(1)}`; return `<path class="${c}" d="${d}V700z"/>`; };
+  const back = hillY(470, 34, 210, seed), mid = hillY(545, 26, 170, seed * 1.7);
+  return `<svg class="gs-pic" viewBox="${box}" preserveAspectRatio="${fit} slice" aria-hidden="true"><circle class="sun" cx="${sun}" cy="250" r="54"/>${cloud(sun - 330, 200, 1)}${cloud(sun + 190, 330, .7)}${hill('h1', back)}${hill('h2', mid)}${thing(kind, x, mid(x))}${hill('h3', hillY(628, 5, 240, seed))}${extra}${pip === null ? '' : `<g transform="translate(${pip} 634)">${PIP}</g>`}</svg>`;
+}
+const WHO = { you: ['You', 2], mia: ['Mia', 1], jonas: ['Jonas', 5], aiko: ['Aiko', 3], sam: ['Sam', 6], priya: ['Priya', 4], leo: ['Leo', 1], moss: ['theOneAndOnlyMossyWindmill', 5] };
+const face = (c, cls = '') => `<svg class="face ${cls}" viewBox="-36 -98 72 102" aria-hidden="true" style="--accent-2:var(--c${c});--on-accent-2:var(--surface)">${PIP}</svg>`;
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const names = (list) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`);
+/* one clock for the whole screen; it rests in the picture and while the demo is paused */
+let beat = null; const every = (fn) => { clearInterval(beat); beat = setInterval(() => { if (!hf.preview && !hf.paused) fn(); }, 1000); }, rest = () => clearInterval(beat);
+/* a stand-in for the match, so that every way in leads somewhere */
+function startMatch(title, back) {
+  rest(); let el = $('#go'); if (!el) { el = document.createElement('section'); el.id = 'go'; el.className = 'gs go'; el.setAttribute('aria-label', 'The match'); document.body.append(el); }
+  el.innerHTML = `${scene({ seed: 4, kind: 'mill', pip: 600 })}<p class="big">The match has started</p><h2 tabindex="-1">${title}</h2><button class="ui-btn ui-btn--xl" id="go-back">Leave the match</button>`; $('.gs-pic > g:last-child', el).classList.add('is-hop');
+  el.hidden = false; $('main').inert = true; $$('dialog[open]').forEach((d) => d.close()); $('h2', el).focus(); ui.settle(el);
+  $('#go-back').onclick = () => { el.hidden = true; $('main').inert = false; back(); };
+}
+/* ---- this option ---- */
+$('#screen').insertAdjacentHTML('afterbegin', scene({ seed: 4, kind: 'mill', x: 1080 }));
+const ic = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${{ pad: '<path d="M7.5 7h9a5 5 0 0 1 4.9 4l.9 4.4a2.3 2.3 0 0 1-4 1.9L16 15H8l-2.3 2.3a2.3 2.3 0 0 1-4-1.9l.9-4.4a5 5 0 0 1 4.9-4zM8 9.5v3M6.5 11h3M15.5 10h.01M17.5 12h.01"/>', tv: '<rect x="3" y="5" width="18" height="11" rx="1.5"/><path d="M8 20h8M12 16v4"/>', pc: '<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 18.5h19"/>', phone: '<rect x="7.5" y="3" width="9" height="18" rx="2"/><path d="M11 18h2"/>' }[n]}</svg>`;
+/* wait in seconds, now in the evening */
+const WAY = { all: ['Everybody', 'All devices: consoles, computers and phones.', ['tv', 'pc', 'phone'], 40], same: ['Same controls as you', 'Only players with a controller, on any device.', ['pad'], 130], mine: ['Only your kind of console', 'Nobody on another console, a computer or a phone.', ['tv'], 420] };
+const PARTY = [['Aiko', 3, 'Another console, controller', ['all', 'same']], ['Mia', 1, 'Computer, mouse and keys', ['all']]];
+let way = 'all', party = [], locked = false, mode = 'idle', secs = 0, tonight = false, keep = 'all';
+const say = (s) => (s < 60 ? `About ${s} seconds` : `About ${Math.round(s / 60)} minutes`), gone = () => party.filter((p) => !p[3].includes(way));
+function ways() { $('#ways').innerHTML = `<legend class="ui-sr">Matched with</legend>${Object.entries(WAY).map(([k, [n, d, i, s]]) => `<label class="way pan"><span class="dev">${i.map(ic).join('')}</span><b>${n}</b><p>${d}</p><span class="wait"><span><strong>${say(s)}</strong> to wait</span><i style="--p:${Math.max(9, s / 420 * 100)}%"></i></span><input class="ui-radio ui-radio--lg" type="radio" name="w" value="${k}" ${k === way ? 'checked' : ''} ${locked && k !== 'mine' ? 'disabled' : ''}></label>`).join('')}`; }
+function rest2() { const g = gone(), who = names(g.map((p) => p[0])), one = g.length === 1; $('#crew').hidden = !party.length && !locked;
+  $('#crew').innerHTML = locked ? '<h2>Chosen by a parent</h2><p class="big">This account plays only with people on the same kind of console. A parent can change it in the family settings.</p>' : `<h2>Your party</h2><ul>${party.map((p) => { const no = g.includes(p); return `<li class="${no ? 'no' : ''}">${face(p[1])}<span class="nm"><b>${p[0]}</b><small>${no ? `<b>Cannot come along.</b> ${p[2]}` : p[2]}</small></span></li>`; }).join('')}</ul>${g.length ? `<div class="fix"><p><b>${who} ${one ? 'plays' : 'play'} on something else.</b> To play together, you have to be matched with ${g.some((p) => !p[3].includes('same')) ? 'everybody' : 'all controllers'}.</p><button class="ui-btn ui-btn--lg" id="with">Do that for tonight</button></div>` : tonight ? `<div class="fix"><p>Only for tonight. Tomorrow it is “${WAY[keep][0]}” again.</p></div>` : ''}`;
+  foot(); }
+function foot(focus) { const g = gone(), u = WAY[way][3], late = secs > u * 1.5; $('#ways').disabled = mode !== 'idle';
+  $('#foot').innerHTML = mode === 'idle' ? `<p><b>${WAY[way][0]}</b><br><span class="ui-muted">${say(u)} at this time of day</span></p><button class="ui-btn ui-btn--xl ui-btn--primary" id="find">${g.length ? `Find a match without ${names(g.map((p) => p[0]))}` : 'Find a match'}</button>` : `<p role="status"><b><span id="sec">${clock(secs)}</span> Finding a match</b><br><span class="ui-muted">${late ? 'Longer than usual. Few players fit your choice now.' : `${WAY[way][0]}. ${say(u)}.`}</span></p>${late && way !== 'all' && !locked ? '<button class="ui-btn ui-btn--xl" id="wide">Search everybody this time</button>' : ''}<button class="ui-btn ui-btn--xl" id="stop">Cancel</button>`;
+  $('#foot').dataset.late = late; if (focus) $(focus)?.focus(); }
+const go = () => { mode = 'search'; secs = 0; foot('#stop'); ui.settle($('#foot')); };
+$('#ways').addEventListener('change', (e) => { way = e.target.value; tonight = false; rest2(); });
+$('#crew').addEventListener('click', (e) => { if (e.target.id !== 'with') return; keep = way; way = gone().some((p) => !p[3].includes('same')) ? 'all' : 'same'; tonight = true; ways(); rest2(); $(`[value=${way}]`).focus(); ui.say(`Matched with ${WAY[way][0]} for tonight`); });
+$('#foot').addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'find') go(); if (id === 'stop') { mode = 'idle'; foot('#find'); ui.settle($('#foot')); } if (id === 'wide') { keep = way; way = 'all'; tonight = true; secs = 0; ways(); rest2(); foot('#stop'); } });
+document.addEventListener('ui:state', () => { const s = ui.state; party = s === 'alone' || s === 'set-by-a-parent' ? [] : PARTY; locked = s === 'set-by-a-parent'; way = locked || s === 'only-your-device' ? 'mine' : s === 'same-controls' || s === 'taking-long' ? 'same' : 'all'; mode = s === 'searching' || s === 'taking-long' ? 'search' : 'idle'; secs = s === 'taking-long' ? 205 : s === 'searching' ? 12 : 0; tonight = false; ways(); rest2();
+  every(() => { if (mode !== 'search') return; secs++; if (way === 'all' && secs >= 22) { mode = 'idle'; secs = 0; foot(); return startMatch('Team relay', () => { foot('#find'); document.dispatchEvent(new Event('ui:state')); }); } const l = secs > WAY[way][3] * 1.5; if (String(l) !== $('#foot').dataset.late) foot(); else $('#sec').textContent = clock(secs); }); });
+</script>
+</body>
+</html>

@@ -76,7 +76,8 @@ First the list of tasks, then one task with a way back. Who saw it stands under 
 ## Also consider
 
 - [Observed skill checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/practical-skill-tests/observed-skill-checklist.md): Watch the task and mark each step Met or Not yet, with a note or photo as proof.
-- [Training matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training/training-matrix.md) in Staff courses and mentors: People down, courses across. Missing ones stand out, and one press books them.
+- [Training matrix](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training/training-matrix.md) in Staff training: People down, courses across. Missing ones stand out, and one press books them.
 - [Performance reviews](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md): Look back on goals and work from both sides and agree what is next.
+- Alternative to [Logbook with sign-off](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training/logbook-with-sign-off.md) in Staff training: Each task has to be done so many times, and only times that somebody signed count.
 - Alternative to [Sign-off request](https://mj1618.github.io/handfeel-ux-atlas/index/types/practical-skill-tests/sign-off-request.md): The learner says “I am ready”, picks who and when, or sends proof. The assessor signs or sends it back.
 - Alternative to [Belt and grade progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/practical-skill-tests/belt-progress.md): The belt someone wears now, with its stripes, and by name what is missing for the next one.

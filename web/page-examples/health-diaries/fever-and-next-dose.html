@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fever log with next dose time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+  h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; } h1:focus, h2:focus { outline: 0; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 24px; } }
+  .wrap { max-width: 1040px; } h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.4; } p { margin: 0; }
+  .who { margin-bottom: 6px; color: var(--text-muted); font-size: 16px; } h1 { font-size: 32px; } h1 + p { margin-top: 6px; font-size: 17px; color: var(--text-muted); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--sp-6) var(--sp-12); align-items: start; margin-top: var(--sp-6); } .col { display: grid; gap: var(--sp-6); }
+  .med { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 18px 0; border-top: 1px solid var(--line-press); } .meds { border-bottom: 1px solid var(--line-press); }
+  .med h2 { font-size: 16px; } .med .when { font-size: 26px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; } .med small { display: block; font-size: 14px; line-height: 20px; color: var(--text-muted); } .med .ui-btn { min-width: 132px; }
+  .big { height: auto; min-height: 60px; font-size: 17px; padding-inline: 20px; } .n { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; margin-right: 8px; } .n i { width: 11px; height: 11px; border: 2px solid var(--text-muted); border-radius: 50%; } .n i.on { background: var(--text); border-color: var(--text); }
+  .temp { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; } .temp b { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; } .temp small { display: block; font-size: 14px; color: var(--text-muted); }
+  svg.day { display: block; width: 100%; height: auto; } .day text { font-family: var(--font-ui); font-size: 14px; fill: var(--text-muted); } .day .g { stroke: var(--line); } .day .f { stroke: var(--text-muted); stroke-dasharray: 3 4; } .day .l { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; } .day circle { fill: var(--accent); } .day .m { stroke: var(--text); stroke-width: 3; stroke-linecap: round; }
+  .log { margin: 0; padding: 0; list-style: none; } .log button { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 48px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; font-size: 15px; text-align: left; cursor: pointer; } .log button:hover { background: var(--wash-1); } .log span:first-child { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .log em { font-style: normal; color: var(--bad); }
+  .call summary { min-height: 44px; display: flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; } .call ul { margin: 4px 0 0; padding-left: 20px; line-height: 1.55; font-size: 15px; } .fine { margin-top: var(--sp-8); font-size: 13px; color: var(--text-muted); }
+  .dial { display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; gap: 12px; align-items: center; } .dial .ui-btn { width: 72px; height: 72px; } .dial output { text-align: center; font-size: 40px; font-weight: 600; font-variant-numeric: tabular-nums; } .set { display: grid; gap: 16px; } .set > div > span { display: block; margin-bottom: 6px; font-weight: 500; }
+  .ui-alert .ui-btn { margin-top: 8px; }
+  @media (max-width: 860px) { h1 { font-size: 27px; } .cols { grid-template-columns: minmax(0, 1fr); } .wrap { padding-bottom: 40px; } .med .when { font-size: 23px; } .med .ui-btn { min-width: 112px; } }
+  @media (max-width: 340px) { .med { grid-template-columns: minmax(0, 1fr); } .med .ui-btn { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="who" id="who"></p><h1 id="head" tabindex="-1"></h1><p id="sub"></p>
+  <div id="alert"></div>
+  <div class="cols"><div class="col"><section class="meds" id="meds" aria-label="Medicines"></section><section class="temp" id="temp" aria-label="Temperature"></section></div>
+  <div class="col"><section aria-label="Last 24 hours"><h2>Last 24 hours</h2><div id="chart"></div><ul class="log" id="log"></ul></section>
+  <details class="call"><summary>When to call a doctor<i data-ui-icon="chevron-down sm"></i></summary><ul><li>Under 3 months old, with 38 °C or more</li><li>3 to 6 months old, with 39 °C or more</li><li>Fever for 5 days or more</li><li>A rash, dry nappies, no tears, or not eating</li><li>Medicine does not help, or you are worried</li></ul><p style="margin-top:10px;font-size:15px"><b>Call an ambulance</b> for a stiff neck, trouble breathing, a first fit, a rash that stays under a glass, or a child who is hard to wake.</p></details></div></div>
+  <p class="fine">Example data, not medical advice. The leaflet in the box and your doctor come first.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="dt" aria-labelledby="dt-h"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt-h">Temperature</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="dial"><button class="ui-btn ui-btn--icon" type="button" data-t="-1" aria-label="0.1 lower"><i data-ui-icon="minus"></i></button><output id="tv" aria-live="polite"></output><button class="ui-btn ui-btn--icon" type="button" data-t="1" aria-label="0.1 higher" autofocus><i data-ui-icon="plus"></i></button></div></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--block big" type="button" id="tsave">Save</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="early" aria-labelledby="ea-h"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ea-h"></h2></div><div class="ui-dialog__body"><p id="ea-p" style="font-size:16px;line-height:1.5"></p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" id="ea-yes">I already gave it</button><button class="ui-btn ui-btn--primary" data-ui-close autofocus>Wait</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="edit" aria-labelledby="ed-h"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ed-h"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body set" id="ed-b"></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--danger-quiet is-start" type="button" id="ed-x">Delete</button><button class="ui-btn ui-btn--primary" type="button" id="ed-ok">Save</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="alt" aria-labelledby="al-h"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="al-h">How long between the two?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><p style="margin-bottom:12px">Enter the hours the doctor or nurse gave you.</p><span class="ui-segment" role="group" aria-label="Hours between the two" id="gap"><button type="button" aria-pressed="false" data-value="2">2 hours</button><button type="button" aria-pressed="true" data-value="3">3 hours</button><button type="button" aria-pressed="false" data-value="4">4 hours</button></span></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" type="button" id="al-ok">Save</button></div></dialog>
+<script>
+/* minutes from midnight on 28 December; yesterday is negative. Hours and counts per 24 hours: NHS pages for children's paracetamol and ibuprofen. */
+const $ = id => document.getElementById(id), NOW = 130, H = 60, own = new URLSearchParams(location.search).get('theme');
+const MED = { p: { n: 'Paracetamol', ml: 10, every: 4, max: 4, k: '120 mg in 5 ml' }, i: { n: 'Ibuprofen', ml: 7.5, every: 6, max: 3, k: '100 mg in 5 ml' } };
+const clock = m => { m = ((m % 1440) + 1440) % 1440; return `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}\u00a0${m < 720 ? 'am' : 'pm'}`; };
+const inside = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`, other = m => m === 'p' ? 'i' : 'p';
+let D, T, both, gap, day, kid, tv, cur, ask;
+const of = m => D.filter(d => d.m === m && d.t > NOW - 1440).sort((a, b) => b.t - a.t);
+function next(m) { const d = of(m), o = of(other(m))[0], M = MED[m], r = []; /* the latest of all rules counts, and says why */
+  if (d[0]) r.push([d[0].t + M.every * H, `At least ${M.every} hours between two doses`]); if (d.length >= M.max) r.push([d[M.max - 1].t + 1440, `${d.length} given in 24 hours, no more until then`]); if (both && o) r.push([o.t + gap * H, `${gap} hours apart from ${MED[other(m)].n.toLowerCase()}, as the nurse said`]);
+  const b = r.sort((a, b) => b[0] - a[0])[0]; return b ? { t: b[0], why: b[1], ok: b[0] <= NOW } : { t: NOW, why: 'None given yet', ok: true }; }
+const using = () => both ? ['p', 'i'] : of('p').length ? ['p'] : of('i').length ? ['i'] : ['p', 'i'];
+function row(m) { const M = MED[m], d = of(m);
+  if (!using().includes(m)) return `<div class="med"><div><h2>${M.n}</h2><small>Do not swap between the two unless a doctor or nurse told you to.</small></div><button class="ui-btn" type="button" data-ui-dialog="alt">They told us to</button></div>`;
+  const x = next(m), first = x.ok && using().find(k => next(k).ok) === m;
+  return `<div class="med"><div><h2>${M.n}, ${M.ml} ml</h2><div class="when">${x.ok ? 'Now' : `From ${clock(x.t)}`}</div><small>${x.ok ? (d[0] ? `Last given ${clock(d[0].t)}` : M.k) : `In ${inside(x.t - NOW)}. ${x.why}`}</small><small style="margin-top:6px"><span class="n" aria-hidden="true">${Array.from({ length: M.max }, (_, i) => `<i class="${i < d.length ? 'on' : ''}"></i>`).join('')}</span>${d.length} of ${M.max} in 24 hours</small></div><button class="ui-btn big ${first ? 'ui-btn--primary' : ''}" type="button" data-give="${m}" aria-label="I gave ${M.n.toLowerCase()}">Gave it</button></div>`; }
+function chart() { const x = t => 34 + (t - NOW + 1440) / 1440 * 396, y = v => 20 + (40.5 - v) / 4 * 130, s = T.filter(a => a.t > NOW - 1440).sort((a, b) => a.t - b.t);
+  const h = [40, 39, 38, 37].map(v => `<line class="${v === 38 ? 'f' : 'g'}" x1="34" x2="436" y1="${y(v)}" y2="${y(v)}"/><text x="26" y="${y(v) + 5}" text-anchor="end">${v}</text>`).join('') + [-1080, -720, -360, 0].map(t => `<text x="${x(t)}" y="222" text-anchor="middle">${clock(t).replace(':00', '')}</text>`).join('');
+  return `<svg class="day" viewBox="0 0 440 230" role="img" aria-label="Temperature in the last 24 hours: ${s.map(a => `${a.v} at ${clock(a.t)}`).join(', ')}. Marks below show each medicine.">${h}<path class="l" d="M${s.map(a => `${x(a.t).toFixed(1)} ${y(a.v).toFixed(1)}`).join('L')}"/>${s.map(a => `<circle cx="${x(a.t)}" cy="${y(a.v)}" r="4.5"/>`).join('')}${D.filter(d => d.t > NOW - 1440).map(d => `<line class="m" x1="${x(d.t)}" x2="${x(d.t)}" y1="166" y2="182"/><text x="${x(d.t)}" y="200" text-anchor="middle" style="fill:var(--text)">${MED[d.m].n[0]}</text>`).join('')}</svg><p class="ui-sr">P is paracetamol, I is ibuprofen.</p>`; }
+function draw() {
+  const u = using(), ready = u.filter(m => next(m).ok), soon = [...u].sort((a, b) => next(a).t - next(b).t)[0], l = [...T].sort((a, b) => b.t - a.t)[0], baby = kid === 'baby', early = D.find(d => d.early);
+  $('who').textContent = baby ? 'Otis, 10 weeks' : `Mila, 4 years${day ? `. Day ${day} of fever` : ''}`;
+  $('head').textContent = baby ? 'Call a doctor now' : !D.length && !T.length ? 'Start with the temperature' : ready.length === 2 && !D.length ? 'No medicine given yet' : ready.length ? `${MED[ready[0]].n} can be given now` : `Next: ${MED[soon].n.toLowerCase()} from ${clock(next(soon).t)}`;
+  $('sub').textContent = `It is ${clock(NOW)}` + (baby ? '' : ready.length || !D.length ? '. Give it only if she is in pain or upset.' : `. That is in ${inside(next(soon).t - NOW)}.`);
+  $('alert').innerHTML = baby ? al('38 °C or more under 3 months always needs a doctor', 'Do not give medicine first.') : day >= 5 ? al('Fever for 5 days', 'Have a doctor look at her today, even if she seems better.') : early ? al(`${MED[early.m].n} was given ${inside(early.early)} too early`, 'Ask a pharmacist or the health line what to do. Give no more until then.') : '';
+  $('meds').hidden = baby; $('meds').innerHTML = ['p', 'i'].map(row).join('');
+  $('temp').innerHTML = `<div>${l ? `<b>${l.v.toFixed(1)} °C</b><small>${l.t === NOW ? 'Just now' : `At ${clock(l.t)}, ${inside(NOW - l.t)} ago`}</small>` : '<b>No reading yet</b>'}</div><button class="ui-btn big ${l || baby ? '' : 'ui-btn--primary'}" type="button" data-ui-dialog="dt">${ui.icon('plus')}Temperature</button>`;
+  if (!l) $('meds').querySelectorAll('.ui-btn--primary').forEach(b => b.classList.remove('ui-btn--primary'));
+  $('chart').innerHTML = T.length ? chart() : '<p style="padding:12px 0;color:var(--text-muted)">Temperatures and medicines show here.</p>';
+  $('log').innerHTML = [...D.map(d => ({ ...d, d })), ...T.map(d => ({ ...d, d }))].filter(a => a.t > NOW - 1440).sort((a, b) => b.t - a.t).slice(0, 6).map(a => `<li><button type="button" data-ed="${a.d.id}"><span>${clock(a.t)}</span><span>${a.m ? `${MED[a.m].n}${a.early ? ' <em>too early</em>' : ''}` : 'Temperature'}</span><span class="ui-num">${a.m ? `${a.ml} ml` : `${a.v.toFixed(1)} °C`}</span></button></li>`).join('');
+}
+const al = (t, p) => `<div class="ui-alert ui-alert--bad" style="margin-top:20px">${ui.icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${t}</p><p>${p}</p><button class="ui-btn ui-btn--sm" type="button" id="line">${ui.icon('phone')}Call the health line</button></div></div>`;
+let id = 0; const dose = (m, t) => ({ id: `n${id++}`, m, t, ml: MED[m].ml }), heat = (t, v) => ({ id: `n${id++}`, t, v });
+const keep = () => { const a = D.map(d => ({ ...d })), b = T.map(d => ({ ...d })); return { action: 'Undo', ms: 10000, onAction() { D = a; T = b; draw(); } }; };
+function give(m, early) { const u = keep(), d = dose(m, NOW); if (early) d.early = early; D.push(d); draw(); $('head').focus({ preventScroll: true }); scrollTo({ top: 0 }); ui.settle($('meds')); ui.toast(`${MED[m].n}, ${d.ml} ml, noted at ${clock(NOW)}`, u); }
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.give) { const m = b.dataset.give, x = next(m); if (x.ok) return give(m); ask = m; $('ea-h').textContent = `Too early for ${MED[m].n.toLowerCase()}`; $('ea-p').textContent = `You can give it from ${clock(x.t)}, in ${inside(x.t - NOW)}. ${x.why}.`; ui.open('early', b); }
+  else if (b.id === 'ea-yes') { ui.close('early'); give(ask, next(ask).t - NOW); }
+  else if (b.dataset.t) { tv = Math.min(42, Math.max(35, Math.round(tv * 10 + +b.dataset.t) / 10)); $('tv').textContent = `${tv.toFixed(1)} °C`; }
+  else if (b.id === 'tsave') { const u = keep(); T.push(heat(NOW, tv)); if (tv >= 38 && !day) day = 1; ui.close('dt'); draw(); ui.toast(`${tv.toFixed(1)} °C noted at ${clock(NOW)}`, u); }
+  else if (b.id === 'al-ok') { both = true; ui.close('alt'); draw(); $('head').focus({ preventScroll: true }); }
+  else if (b.id === 'line') ui.toast('Opens the phone with the number of the health line');
+  else if (b.dataset.ed) { cur = { ...[...D, ...T].find(d => d.id === b.dataset.ed) }; $('ed-h').textContent = cur.m ? MED[cur.m].n : 'Temperature'; edit(); ui.open('edit', b); }
+  else if (b.dataset.by) { const [k, s] = b.dataset.by.split(','); cur[k] = Math.round((cur[k] + +s) * 10) / 10; if (k === 't') cur.t = Math.min(NOW, cur.t); if (k === 'ml') cur.ml = Math.max(.5, cur.ml); edit(); $('ed-b').querySelector(`[data-by="${b.dataset.by}"]`).focus(); }
+  else if (b.id === 'ed-ok') { const u = keep(); [D, T] = [D, T].map(l => l.map(d => d.id === cur.id ? { ...cur, early: undefined } : d)); ui.close('edit'); draw(); ui.toast('Changed', u); }
+  else if (b.id === 'ed-x') { const u = keep(); D = D.filter(d => d.id !== cur.id); T = T.filter(d => d.id !== cur.id); ui.close('edit'); draw(); ui.toast('Deleted', u); } });
+const dial = (l, v, k, s, a, z) => `<div><span>${l}</span><div class="dial"><button class="ui-btn ui-btn--icon" type="button" data-by="${k},${-s}" aria-label="${a}">${ui.icon('minus')}</button><output style="font-size:28px">${v}</output><button class="ui-btn ui-btn--icon" type="button" data-by="${k},${s}" aria-label="${z}">${ui.icon('plus')}</button></div></div>`;
+function edit() { $('ed-b').innerHTML = dial('Time', clock(cur.t), 't', 5, '5 minutes earlier', '5 minutes later') + (cur.m ? dial('Amount', `${cur.ml} ml`, 'ml', .5, 'Half a millilitre less', 'Half a millilitre more') : dial('Reading', `${cur.v.toFixed(1)} °C`, 'v', .1, '0.1 lower', '0.1 higher')); }
+$('dt').addEventListener('ui:open', () => { tv = [...T].sort((a, b) => b.t - a.t)[0]?.v || 37.5; $('tv').textContent = `${tv.toFixed(1)} °C`; });
+$('gap').addEventListener('ui:change', e => { gap = +e.detail.value; });
+function start() { const s = ui.state; if (!own || own === 'plain') document.documentElement.dataset.theme = 'plain-dark'; kid = s === 'baby' ? 'baby' : ''; both = s !== 'one-medicine' && s !== 'first-entry'; gap = 3; day = s === 'day-five' ? 5 : 2;
+  D = [dose('p', -530), dose('p', -270), dose('i', -75)]; T = [heat(-1110, 38.4), heat(-840, 38.9), heat(-530, 39.4), heat(-440, 38.3), heat(-270, 39.0), heat(-75, 39.2), heat(125, 38.8)];
+  if (s === 'wait') D.push(dose('p', 105)); if (s === 'one-medicine') D = [dose('p', -530), dose('p', 20)]; if (s === 'no-more-today') D = [dose('p', -1090), dose('p', -750), dose('p', -440), dose('p', -115), dose('i', 60)]; if (s === 'first-entry') D = [], T = [], day = 0; if (s === 'baby') D = [], T = [heat(110, 38.2)], day = 1;
+  draw(); }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

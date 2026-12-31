@@ -4,7 +4,7 @@
 Note a baby’s feeds, sleep and nappies with one hand, time the birth, listen to the room, and see how the child grows.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: baby log, feeding and sleep log, nappy tracker, diaper log, newborn tracker, nursing timer, percentile curves, centile chart, growth percentile chart, weight gain curve, child growth, milestones checklist, child milestone checklist, developmental milestones, baby milestone tracker, screening checklist, skills by age, baby monitor, baby camera, sound and video monitor, baby monitor view, contraction timer, contraction counter, labour timer, labor timer, time between contractions.
+8 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: baby log, feeding and sleep log, nappy tracker, diaper log, newborn tracker, nursing timer, percentile curves, centile chart, growth percentile chart, weight gain curve, child growth, milestones checklist, child milestone checklist, developmental milestones, baby milestone tracker, screening checklist, skills by age, baby monitor, baby camera, sound and video monitor, baby monitor view, contraction timer, contraction counter, labour timer, labor timer, time between contractions, baby food tracker, solids tracker, baby food introduction, allergen introduction tracker, allergen checklist, weaning, starting solids, food reactions log, baby led weaning log.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If parents ask if their child does what others do at this age: **Milestones by age** (`skills-by-age`). A list for one age with pictures. One answer of Not yet already says to talk to the doctor.
 - If the baby sleeps in the next room: **Baby monitor with picture and sound** (`baby-monitor`). A look says if he is quiet, and it rings only from the loudness you choose.
 - If the birth is near, and the question is when to ring or go: **Contraction timer** (`time-between-contractions`). One button gives length and gap, and the advice stands on top.
+- If he starts to eat, and the question is what he has tried and how it went: **First foods, liked or reaction** (`first-foods`). It goes by food, not by time: tries, liked or not, reactions, and allergens still to try.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Baby monitor with picture and sound | Is he quiet now? | None, it listens | Yes, four large buttons | Little | Nothing to fix |
 | Contraction timer | When do we ring? | Two: start, over | Yes, one large button | Made for the call | Pencil, “I forgot to press” |
 | Breastfeeding timer | Which side, how long? | Two: start, finish | Yes, two large circles | Minutes per side | Started earlier, Undo |
+| First foods, liked or reaction | What has he tried? | Three: food, how, add | Yes, large faces | Reactions with a photo | Undo, or press the food |
 
 ## Options
 
@@ -66,6 +68,11 @@ One big button for start and stop. It works out length and gap, and says when to
 Two large circles, left and right. Press the side; the next feed starts on the other one. Best for: Breastfeeding in the first months. Avoid when: Bottles: an amount is enough. People who feel watched by minutes: offer an entry without time.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers/breastfeeding-timer.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/baby-trackers/previews/breastfeeding-timer.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/baby-trackers/previews/breastfeeding-timer-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/baby-trackers/breastfeeding-timer.html)
 
+### 8. First foods, liked or reaction (`first-foods`)
+
+One card per food: how often, liked or not, any reaction. Allergens still to try stand first. Best for: Parents who start with solid food, from about six months, often two people who feed in turn. Avoid when: A doctor has given a plan for an allergy that is known. Then the app shows that plan and suggests nothing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers/first-foods.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/baby-trackers/previews/first-foods.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/baby-trackers/previews/first-foods-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/baby-trackers/first-foods.html)
+
 ## Pitfalls
 
 - Asking for amount, side, mood and a note before anything is saved
@@ -78,9 +85,10 @@ Two large circles, left and right. Press the side; the next feed starts on the o
 - A score or a percentage for the child. Say which skills to talk about, not how good he is.
 - A frozen picture that still says Live. Say that the connection is lost, loudly
 - A contraction timer that says all is well. It may only say when to ring, never when not to
+- A food diary that calls a rash an allergy, or says all is well. It may only say whom to ask, and when to call for help.
 
 ## Often used with it
 
-[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md)
+[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Food, mood and health diaries](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Patient records and visit notes](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md), [Ingredients and nutrition](https://mj1618.github.io/handfeel-ux-atlas/index/types/ingredients-and-nutrition.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=baby-trackers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.json

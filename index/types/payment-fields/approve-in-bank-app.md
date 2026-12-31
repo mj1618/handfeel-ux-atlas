@@ -3,7 +3,7 @@
 
 Enter your mobile number, then approve the payment in your own bank app.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Countries where banks support it (PayTo, pay by bank and similar), larger sums, and people who do not trust card forms.

@@ -3,7 +3,7 @@
 
 Several apps share one tile. Press it and the folder opens over the grid; drag apps in and out.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Products with 15 or more apps, where each person sorts their own

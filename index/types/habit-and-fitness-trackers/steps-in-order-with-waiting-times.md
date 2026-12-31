@@ -3,7 +3,7 @@
 
 Steps in a line with the days they are used and minutes to wait, then one at a time on screen.
 
-One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
+One of 22 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Skin care, hair care, physiotherapy at home, opening and closing a shop: things with an order.

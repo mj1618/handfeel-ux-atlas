@@ -3,7 +3,7 @@
 
 Press a room, on the plan or in the list, and it fills the view. One button leads back.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Things with clear parts: floors, venues, sites, body maps, process charts, org charts
@@ -75,3 +75,4 @@ The plan takes the upper 46% of the screen, the list is below. The list rows are
 - [Minimap](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/overview-map.md): A small map in the corner shows all of it. Drag its frame to go somewhere else.
 - [Area first, then seats](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/area-then-seats.md) in Seat, desk and room finders: Pick a part of the venue by price and view, then seats or a table in it.
 - [Zoom buttons and drag](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/zoom-buttons.md): Minus, percentage and plus in a corner. Drag to move, or use the wheel, a pinch or keys.
+- Alternative to [Back to the view before](https://mj1618.github.io/handfeel-ux-atlas/index/types/pan-and-zoom/back-to-the-last-view.md): Every place you stop at is remembered. Go back and forward through them, or keep one by name.

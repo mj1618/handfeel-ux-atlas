@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay in my currency or theirs</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+main { max-width: 700px; margin-inline: auto; padding: 32px 24px 40px; }
+h1, h2, p, dl, dd, fieldset { margin: 0; } fieldset { padding: 0; border: 0; min-width: 0; }
+h1 { font-size: var(--fs-20); line-height: 28px; } h1:focus { outline: 0; } .lead { margin-top: 4px; color: var(--text-muted); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.opt { position: relative; display: grid; grid-template-rows: auto auto 1fr; gap: 4px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; min-width: 0; }
+.opt:hover { background: var(--wash-1); } .opt:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); } .opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt .h { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-medium); } .opt .h input:focus-visible { outline: 0; }
+.amt { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; margin-top: 8px; }
+.opt dl { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); display: grid; gap: 6px; align-content: start; font-size: var(--fs-13); } .opt dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; } .opt dt { color: var(--text-muted); } .opt dd { font-variant-numeric: tabular-nums; }
+.tip { display: flex; gap: 10px; margin-top: 16px; } .tip .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); }
+.err { margin-top: 12px; } .go { margin-top: 20px; } .go .ui-btn { min-width: 220px; }
+.sub { margin-top: 10px; font-size: var(--fs-13); color: var(--text-muted); }
+.done { display: grid; gap: 14px; } .done h1 { display: flex; gap: 8px; align-items: center; } .done h1 .ui-icon { color: var(--good); flex: none; }
+.try { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: var(--fs-13); color: var(--text-muted); } .try button { min-height: 24px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .try button:hover { color: var(--text); }
+.term { width: 100%; max-width: 340px; margin: 0 auto; padding: 14px 14px 18px; border: 1px solid var(--line-press); border-radius: 26px; background: var(--surface-2); }
+.scr { min-height: 380px; border-radius: 16px; background: var(--surface); padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; } .scr h1 { font-size: var(--fs-16); line-height: 22px; }
+.key { display: grid; gap: 2px; width: 100%; text-align: left; padding: 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: none; color: inherit; font: inherit; cursor: pointer; } .key:hover { background: var(--wash-1); } .key b { font-size: var(--fs-20); line-height: 26px; font-variant-numeric: tabular-nums; } .key small { font-size: var(--fs-13); color: var(--text-muted); }
+.scr .end { margin-top: auto; font-size: var(--fs-13); color: var(--text-muted); }
+@media (max-width: 560px) { main { padding: 20px 16px 40px; } .pair { grid-template-columns: minmax(0, 1fr); } .go .ui-btn { width: 100%; } .try > span { flex-basis: 100%; } .try button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main><div id="v"></div><p class="try" id="try"></p></main>
+<script>
+const $ = (id) => document.getElementById(id), n2 = (n) => ui.money(n, '');
+/* the bank rate and the mark-up are made up for this demo */
+const BILL = 960, MARK = 4; let bank, pick, view, err, note;
+const rate = () => Math.round(bank * (1 + MARK / 100) * 10000) / 10000, theirs = () => Math.round(BILL * rate() * 100) / 100, mid = () => Math.round(BILL * bank * 100) / 100;
+const TIP = () => `<b>Paying in AUD usually costs less.</b> At today’s bank rate it is about ${n2(mid())} NZD, plus your bank’s own fee if it has one.`;
+const done = () => { const a = pick === 'aud'; return [['Paid to', 'Bright Rooms Cleaning'], ['Charged', a ? `${n2(BILL)} AUD` : `${n2(theirs())} NZD`], a ? ['On your statement', `About ${n2(mid())} NZD, at your bank’s rate`] : ['For', `${n2(BILL)} AUD, 1 AUD = ${rate()} NZD`], ...(a ? [] : [['Mark-up in it', `${MARK}%, ${n2(theirs() - mid())} NZD`]]), ['Card', 'Credit ending 4242']]; };
+function draw(focus) {
+  const v = $('v');
+  if (view === 'form') v.innerHTML = `<form id="f" novalidate><h1 tabindex="-1" id="h">In which currency do you want to pay?</h1><p class="lead">Your move-in clean on 11 January costs ${n2(BILL)} AUD. Your card ending 4242 is in New Zealand dollars.</p>
+    ${note ? `<div class="ui-alert ui-alert--warn" style="margin-top:16px"><i data-ui-icon="refresh"></i><div class="ui-alert__body"><p class="ui-alert__title">The rate has changed</p><p>${note}</p></div></div>` : ''}
+    <fieldset><legend class="ui-sr">Currency</legend><div class="pair">
+      <label class="opt"><span class="h"><input class="ui-radio" type="radio" name="c" value="aud" ${pick === 'aud' ? 'checked' : ''} aria-describedby="err">Australian dollars</span><span class="amt">${n2(BILL)} AUD</span><dl><div><dt>Rate</dt><dd>Your bank sets it</dd></div><div><dt>Mark-up here</dt><dd>None</dd></div><div><dt>On your statement</dt><dd>About ${n2(mid())} NZD</dd></div></dl></label>
+      <label class="opt"><span class="h"><input class="ui-radio" type="radio" name="c" value="nzd" ${pick === 'nzd' ? 'checked' : ''} aria-describedby="err">New Zealand dollars</span><span class="amt">${n2(theirs())} NZD</span><dl><div><dt>Rate</dt><dd>1 AUD = ${rate()} NZD</dd></div><div><dt>Mark-up in it</dt><dd>${MARK}%, ${n2(theirs() - mid())} NZD</dd></div><div><dt>On your statement</dt><dd>Exactly ${n2(theirs())} NZD</dd></div></dl></label></div></fieldset>
+    <p class="tip">${ui.icon('info')}<span>${TIP()}</span></p><p class="ui-error err" id="err" ${err ? '' : 'hidden'}>${ui.icon('alert', 'sm')}<span>Choose one of the two amounts first</span></p>
+    <div class="go"><button class="ui-btn ui-btn--primary ui-btn--lg" id="pay">${label()}</button></div><p class="sub">The New Zealand amount holds until ${note ? '2:55' : '2:45'} pm.</p></form>`;
+  if (view === 'paid') v.innerHTML = `<div class="done"><h1 tabindex="-1" id="h">${ui.icon('check-circle')}<span>Paid ${pick === 'aud' ? `${n2(BILL)} AUD` : `${n2(theirs())} NZD`}</span></h1><dl class="ui-dl ui-dl--rows">${done().map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="ui-muted">You chose the currency yourself. The receipt says so too.</p></div>`;
+  if (view === 'machine') v.innerHTML = `<div class="term"><div class="scr"><h1 tabindex="-1" id="h">Choose your currency</h1><button class="key" type="button" data-c="aud"><b>${n2(BILL)} AUD</b><small>Your bank changes it, at its rate</small></button><button class="key" type="button" data-c="nzd"><b>${n2(theirs())} NZD</b><small>1 AUD = ${rate()} NZD, with ${MARK}% mark-up</small></button><p class="ui-small">Paying in AUD usually costs less.</p><p class="end">Leave the card in. It is charged when you press an amount.</p></div></div>`;
+  if (view === 'machine-paid') v.innerHTML = `<div class="term"><div class="scr"><div class="done"><h1 tabindex="-1" id="h">${ui.icon('check-circle')}<span>Paid</span></h1><p class="amt" style="margin:0">${pick === 'aud' ? `${n2(BILL)} AUD` : `${n2(theirs())} NZD`}</p><p class="ui-small ui-muted">${pick === 'aud' ? 'Your bank sets the rate.' : `1 AUD = ${rate()} NZD, with ${MARK}% mark-up: ${n2(theirs() - mid())} NZD.`}</p></div><p class="end">Take your card.</p></div></div>`;
+  $('try').innerHTML = view.startsWith('machine') ? `<span>Show it</span><button type="button" data-t="${view === 'machine' ? 'form' : 'machine'}">${view === 'machine' ? 'on a web page' : 'from the start'}</button>` : view === 'paid' ? '<span>Show it</span><button type="button" data-t="form">from the start</button>' : '<span>Show it</span><button type="button" data-t="machine">on a card machine</button><button type="button" data-t="rate">when the rate changes</button>';
+  ui.enhance(v); if (focus) { $('h').focus({ preventScroll: true }); ui.say($('h').textContent); }
+}
+const label = () => pick === 'aud' ? `Pay ${n2(BILL)} AUD` : pick === 'nzd' ? `Pay ${n2(theirs())} NZD` : 'Pay';
+$('v').addEventListener('change', (e) => { if (e.target.name !== 'c') return; pick = e.target.value; err = false; $('err').hidden = true; $('pay').textContent = label(); });
+$('v').addEventListener('submit', (e) => { e.preventDefault(); if (!pick) { err = true; $('err').hidden = false; ui.say('Choose one of the two amounts first'); document.querySelector('[name=c]').focus(); return; } const b = $('pay'); if (b.getAttribute('aria-busy')) return; b.setAttribute('aria-busy', 'true'); setTimeout(() => { if (view !== 'form') return; view = 'paid'; draw(true); }, 700); });
+$('v').addEventListener('click', (e) => { const k = e.target.closest('[data-c]'); if (k) { pick = k.dataset.c; view = 'machine-paid'; draw(true); ui.settle($('v')); } });
+function change() { const old = theirs(); bank = 1.1088; note = `New Zealand dollars are now ${n2(theirs())} instead of ${n2(old)}. Please choose again.`; pick = null; err = false; view = 'form'; draw(true); }
+$('try').addEventListener('click', (e) => { const t = e.target.closest('[data-t]')?.dataset.t; if (!t) return; if (t === 'rate') { if (note) start(); return change(); } start(); view = t; draw(true); });
+function start() { bank = 1.1004; pick = null; view = 'form'; err = false; note = ''; }
+document.addEventListener('ui:state', () => { const s = ui.state; start(); if (s === 'nothing-chosen') err = true; if (s === 'chosen') pick = 'nzd'; if (s === 'rate-changed') change(); if (s === 'paid') { pick = 'aud'; view = 'paid'; } if (s === 'card-machine') view = 'machine'; if (s === 'machine-paid') { view = 'machine-paid'; pick = 'nzd'; } draw(false); });
+</script>
+</body>
+</html>

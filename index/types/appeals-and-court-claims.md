@@ -4,7 +4,7 @@
 Disagree with an official decision or a claim against you, in time, and know what happens next.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 21 of 100, which is how likely a normal product needs this. Also called: appeal, appeal form, appeal a decision, ask for a review, ask to look again, request a review, respond to a claim, answer a complaint, defend a claim, admit or dispute, contest a fine, challenge a fine, parking fine appeal, notice of appeal, small claims, review of marking, remark, grade appeal, hearing, tribunal.
+6 options, most useful first. Usefulness 21 of 100, which is how likely a normal product needs this. Also called: appeal, appeal form, appeal a decision, ask for a review, ask to look again, request a review, respond to a claim, answer a complaint, defend a claim, admit or dispute, contest a fine, challenge a fine, parking fine appeal, notice of appeal, small claims, review of marking, remark, grade appeal, hearing, tribunal, jury summons, jury duty, jury service, juror questionnaire, reply to a summons, postpone jury duty, excused from jury duty, defer jury service.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,6 +14,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If the case takes weeks, with papers, a hearing or a next level: **Appeal case page with the next deadline** (`appeal-case-page`). People ask one thing: is it my turn, and until when? Build it together with the form.
 - If the court wants an answer to each numbered statement: **Answer a claim point by point** (`answer-point-by-point`). What is left open can count as true. Each point gets its own answer.
 - If it is about marks, a score or an inspection with a record: **See the marked work, then choose the check** (`marked-work-then-check`). Whoever sees the marked work first asks for the check that can help, or for none.
+- If a court or office calls somebody up and needs to know if they come: **Answer a jury summons** (`answer-a-jury-summons`). Most say yes in a minute. The others see which reasons count, and that a later date is possible.
 
 ## Compare
 
@@ -22,6 +23,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Appeal a decision step by step | The date on the letter | Why, papers, hearing | A sentence per reason | A no from an office | Medium |
 | Accept or contest a claim or fine | Three answers | Pay, part or contest | Sums and one reason | Claims and fines | Medium: rules per answer |
 | Appeal case page with the next deadline | The next deadline | Reply, wait or go further | None | Weeks between sending and end | Medium: needs true dates |
+| Answer a jury summons | The day to come | Come, later, or excused | A sentence, a phone number | A call to jury service | Medium: rules and weeks |
 | Answer a claim point by point | The first statement | True, not true, don’t know | Only where not true | Court claims in numbered points | Low |
 | See the marked work, then choose the check | The marked work | Which check fits | Almost none | Exams, scores, inspections | High: needs the record |
 
@@ -42,12 +44,17 @@ Pay all of it, accept a part, or contest it. Each answer says what happens then.
 The title says what to do and by when. Below: the levels, the hearing and both sides’ papers. Best for: Cases that run for weeks after sending, with papers, a hearing and a possible next level. Avoid when: The answer comes within a day: a message is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims/appeal-case-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/appeals-and-court-claims/previews/appeal-case-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/appeals-and-court-claims/previews/appeal-case-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/appeals-and-court-claims/appeal-case-page.html)
 
-### 4. Answer a claim point by point (`answer-point-by-point`)
+### 4. Answer a jury summons (`answer-a-jury-summons`)
+
+Come, move the date or ask to be excused. Each answer shows what the court wants to see and what follows. Best for: Courts, councils and other bodies that call people up and get three kinds of answer. Avoid when: Nobody has to come and there is nothing to excuse. An invitation with yes and no is enough.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims/answer-a-jury-summons.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/appeals-and-court-claims/previews/answer-a-jury-summons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/appeals-and-court-claims/previews/answer-a-jury-summons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/appeals-and-court-claims/answer-a-jury-summons.html)
+
+### 5. Answer a claim point by point (`answer-point-by-point`)
 
 Say true, not true or I don’t know to each statement. Only the disputed ones go on. Best for: Court claims and formal complaints written in numbered statements. Avoid when: The person only needs to say whether they pay: accept-or-contest-claim.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims/answer-point-by-point.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/appeals-and-court-claims/previews/answer-point-by-point.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/appeals-and-court-claims/previews/answer-point-by-point-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/appeals-and-court-claims/answer-point-by-point.html)
 
-### 5. See the marked work, then choose the check (`marked-work-then-check`)
+### 6. See the marked work, then choose the check (`marked-work-then-check`)
 
 Read your marked exam, mark what looks wrong, and get the kind of check that fits. Best for: Exams and tests, and other results with a record: inspections, scores, assessments. Avoid when: There is no record to show, or the reason has nothing to do with it: appeal-step-by-step.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims/marked-work-then-check.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/appeals-and-court-claims/previews/marked-work-then-check.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/appeals-and-court-claims/previews/marked-work-then-check-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/appeals-and-court-claims/marked-work-then-check.html)
@@ -63,9 +70,10 @@ Read your marked exam, mark what looks wrong, and get the kind of check that fit
 - Legal words: respondent, particulars, set aside
 - “In progress” for weeks. Say whose turn it is, and until when
 - Giving advice on what to answer when you also decide the case
+- Asking for a reason and answering weeks later that it never counts. Say it when it is chosen, with the way out
 
 ## Often used with it
 
-[Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Claims, disputes and incident reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Case files and case intake](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md)
+[Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [Help centres, articles and portals](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-centres.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Progress and status trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-trackers.md), [Claims, disputes and incident reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md), [Signature fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields.md), [Date and time fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/date-time-fields.md), [Case files and case intake](https://mj1618.github.io/handfeel-ux-atlas/index/types/case-files.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=appeals-and-court-claims. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims.json

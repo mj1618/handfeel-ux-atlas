@@ -3,7 +3,7 @@
 
 Tap what must be sharp. Slide up or down for the brightness. Hold to lock both.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Close things, faces in front of a window, anything the camera guesses wrong.
@@ -73,7 +73,6 @@ The same. The slider below is for people who do not find the slide on the pictur
 - phone: The same. A buzz when it locks.
 - tablet: The same.
 - watch: Tap the picture on the watch to set the focus of the phone.
-- Equivalent to [Focus stacking](https://mj1618.github.io/handfeel-ux-atlas/index/types/merge-photos/focus-stacking.md) in Merging several photos into one: Photos focused from near to far become one that is sharp everywhere.
 
 ## Also consider
 
@@ -81,4 +80,5 @@ The same. The slider below is for people who do not find the slide on the pictur
 - [Filters and adjustments](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/filters-adjustments.md) in Image editors: Press a ready-made look, or move sliders for brightness, contrast, colour and warmth.
 - [Camera with live checks](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos/camera-with-live-checks.md) in Passport photos and same-pose photos: An oval and one short instruction at a time; it takes the photo when all is right.
 - Alternative to [Bracket shooting](https://mj1618.github.io/handfeel-ux-atlas/index/types/merge-photos/bracket-shooting.md) in Merging several photos into one: One press takes a row of photos from dark to bright. You set how many and how far apart.
+- Alternative to [Manual camera: shutter, light and focus](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-controls/shutter-light-and-focus-by-hand.md): Turn a dial for shutter, ISO, focus or colour. What you do not touch stays automatic.
 - Alternative to [Exposure meter](https://mj1618.github.io/handfeel-ux-atlas/index/types/compass-light-and-noise-meters/exposure-meter.md) in Compass, light and noise meters: Press a spot in the picture; it works out the shutter time or the aperture.

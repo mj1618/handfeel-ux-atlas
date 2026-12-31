@@ -3,7 +3,7 @@
 
 Name, level and life float over each figure: always, when hurt, or when you aim at it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Games with several opponents or team mates in view, seen from outside or in first person

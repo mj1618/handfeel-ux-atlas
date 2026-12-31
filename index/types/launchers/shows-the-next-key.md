@@ -3,7 +3,7 @@
 
 Press one key, wait a moment, and see every key that can follow and what it does.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tools used all day by people who like keys: editors, inboxes, front desks
@@ -85,3 +85,4 @@ There are no keys. The same table opens from the button on top as a sheet with g
 - [Command palette](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/command-palette.md): Press Cmd+K, type a few letters, and open a page or start an action.
 - [Keyboard shortcut list](https://mj1618.github.io/handfeel-ux-atlas/index/types/popovers-tooltips/shortcut-sheet.md) in Tooltips and popovers: Press ? and a window lists every keyboard shortcut, with a search field on top.
 - [Command palette with action panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/action-panel.md): Find a record, then press Cmd+K again to see everything you can do to it.
+- Alternative to [Go by code (transaction codes)](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/short-codes-for-experts.md): Every screen has a short code. Type it with a name or number, and the screen opens filled in.

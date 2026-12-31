@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay per class or per person</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+[hidden] { display: none !important; }
+.wrap { max-width: var(--w, 1120px); margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; overflow-wrap: anywhere; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; } .stack > * { min-width: 0; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.end { margin: 0; padding: 0 var(--sp-4) var(--sp-8); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { --w: 1160px; }
+.cols { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: var(--sp-6) var(--sp-10); align-items: start; } .cols > * { min-width: 0; }
+.rules { list-style: none; margin: var(--sp-3) 0 0; padding: 0; border-top: 1px solid var(--line); } .rules button { width: 100%; display: grid; gap: 1px; text-align: left; font: inherit; line-height: 20px; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 10px var(--sp-3); cursor: pointer; min-height: 60px; } .rules button:hover { background: var(--wash-1); } .rules button[aria-current] { background: var(--wash-accent); } .rules small { font-size: var(--fs-13); color: var(--text-muted); }
+.ed { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: var(--sp-6) var(--sp-8); align-items: start; } .ed > * { min-width: 0; } .amts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+.try { display: grid; gap: var(--sp-3); } .big { margin: 0; line-height: 38px; } .big b { font-size: 32px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.plot { display: block; width: 100%; height: auto; overflow: visible; } .plot .g { stroke: var(--line); fill: none; } .plot .l { stroke: var(--primary); stroke-width: 2.5; fill: none; stroke-linejoin: round; } .plot .d { fill: var(--primary); stroke: var(--surface); stroke-width: 2; } .plot text { fill: var(--text-muted); font-size: 12px; font-family: var(--font-ui); }
+.why { white-space: normal; } .is-this td { background: var(--wash-accent); } .ui-table .ui-input { width: 72px; } .ui-table td { vertical-align: middle; } .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); }
+@media (max-width: 1060px) { .ed { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { #by { width: 100%; } #by button { flex: 1; padding-inline: 6px; } .foot .ui-btn { width: 100%; } table.cards { display: block; } table.cards thead { display: none; } table.cards tbody { display: block; border-top: 1px solid var(--line); } table.cards tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); height: auto; padding: var(--sp-3) var(--sp-2); border-bottom: 1px solid var(--line); } table.cards tbody tr.is-this { background: var(--wash-accent); } table.cards tbody tr td { display: block; height: auto !important; padding: 0; border: 0; background: none; line-height: 20px; } table.cards td.pay { grid-column: 2; grid-row: 1; } table.cards td.co { grid-column: 1; } table.cards td.came { grid-column: 2; grid-row: 2; } table.cards td.came .ui-sr { position: static; width: auto; height: auto; clip: auto; clip-path: none; margin: 0; } table.cards td.why { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><h1 class="h1" id="h" tabindex="-1">What a class pays</h1><p class="quiet">Pay period 14 to 27 December. The closest rule counts: class and coach first, then class, then the rate for every other class.</p></header>
+  <div class="cols"><section><div class="head"><h2 class="h2" style="flex:1">Rules</h2><button type="button" class="ui-btn ui-btn--sm" id="new"><i data-ui-icon="plus sm"></i>Own rate for a coach</button></div><ul class="rules" id="rules"></ul></section>
+    <section class="stack"><div class="head"><h2 class="ui-title" id="rt" tabindex="-1" style="margin:0"></h2><button type="button" class="ui-btn ui-btn--sm ui-btn--danger-quiet" id="del">Remove</button></div>
+      <div class="ed"><div class="stack"><div class="ui-field"><span class="ui-label" id="byl">Paid by</span><span class="ui-segment" role="group" aria-labelledby="byl" id="by"><button type="button" data-value="class">Class</button><button type="button" data-value="head">Person</button><button type="button" data-value="both">Both</button></span></div><div class="amts" id="amts"></div></div>
+        <div class="try"><h3 class="h2">Try it</h3><p class="big" aria-live="polite"><b id="res"></b></p><p class="quiet" id="how"></p><div class="ui-field"><label class="ui-label" for="n" id="nl"></label><input class="ui-range" type="range" id="n" min="0" max="25" value="15"></div><div class="row"><button type="button" class="ui-btn ui-btn--sm" data-n="4">4 people</button><button type="button" class="ui-btn ui-btn--sm" data-n="15">15 people</button></div><svg class="plot" id="plot" viewBox="0 0 300 130" role="img"></svg></div></div></section></div>
+  <section class="stack"><div><h2 class="h2">Classes held, from attendance</h2><p class="quiet" id="mark"></p></div><div class="ui-tablewrap"><table class="ui-table cards"><thead><tr><th>Class</th><th>Coach</th><th class="is-num">Came</th><th>Worked out</th><th class="is-num">Pay</th></tr></thead><tbody id="rows"></tbody></table></div><div class="foot" id="foot"></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="own" aria-labelledby="own-t"><button class="ui-sheet__grip" type="button"></button><form method="dialog" id="ownf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="own-t">Own rate for a coach</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="oc">Coach</label><span class="ui-select"><select id="oc"><option>Hana Suzuki</option><option>Silas Achterberg</option><option>Priya Raghunathan</option></select></span></div><div class="ui-field"><label class="ui-label" for="ok">Class</label><span class="ui-select"><select id="ok"><option>Yoga</option><option>Strength</option><option>Kids dance</option></select></span></div><p class="ui-error" id="oe" hidden><i data-ui-icon="alert sm"></i><span>This coach already has a rate for this class. Choose it in the list.</span></p><p class="quiet">It starts as a copy of the rule that counts now.</p></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Add rate</button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon, D = ui.date, S = ui.state;
+/* c class ('' = every class), w coach ('' = everybody), by, a per class, h per person, min, max in dollars; null = none */
+let R = [['', '', 'class', 45, 0, null, null], ['Yoga', '', 'head', 0, 5, 35, 90], ['Yoga', 'Priya Raghunathan', 'head', 0, 6, 45, null], ['Strength', '', 'both', 30, 2, null, 70]].map(([c, w, by, a, h, min, max], id) => ({ id, c, w, by, a, h, min, max }));
+const H = [['Mon 14 Dec, 6 pm', 'Yoga', 'Hana Suzuki', 15], ['Tue 15 Dec, 7 am', 'Strength', 'Silas Achterberg', 9], ['Wed 16 Dec, 6 pm', 'Yoga', 'Priya Raghunathan', 18], ['Thu 17 Dec, 4 pm', 'Kids dance', 'Hana Suzuki', 11], ['Sat 19 Dec, 9 am', 'Yoga', 'Hana Suzuki', 21], ['Mon 21 Dec, 6 pm', 'Yoga', 'Hana Suzuki', 4], ['Tue 22 Dec, 7 am', 'Strength', 'Silas Achterberg', 22], ['Wed 23 Dec, 6 pm', 'Yoga', 'Priya Raghunathan', null]].map(([t, c, w, n], id) => ({ id, t, c, w, n, typed: false }));
+let cur = S === 'own-rate' ? 2 : S === 'only-one-rule' ? 0 : 1, n = S === 'four-people' ? 4 : 15, done = false; if (S === 'only-one-rule') R = [R[0]]; if (S === 'all-counted' || S === 'in-the-pay-run') { H[7].n = 12; H[7].typed = true; } if (S === 'in-the-pay-run') done = true;
+const $$ = (v) => ui.money(v).replace(/\.00$/, ''), rule = () => R.find((r) => r.id === cur), name = (r) => r.c || 'Every other class', who = (r) => r.w || 'Every coach';
+const raw = (r, k) => (r.by === 'head' ? 0 : r.a) + (r.by === 'class' ? 0 : r.h * k), pay = (r, k) => { let v = raw(r, k); if (r.by !== 'class') { if (r.max !== null) v = Math.min(v, r.max); if (r.min !== null) v = Math.max(v, r.min); } return v; };
+const words = (r) => r.by === 'class' ? `${$$(r.a)} a class` : `${r.by === 'both' ? `${$$(r.a)} and ` : ''}${$$(r.h)} a person${r.min !== null ? `, at least ${$$(r.min)}` : ''}${r.max !== null ? `, at most ${$$(r.max)}` : ''}`;
+const sum = (r, k) => { if (r.by === 'class') return 'Fixed for the class'; const s = `${r.by === 'both' ? `${$$(r.a)} + ` : ''}${k} × ${$$(r.h)}`, v = raw(r, k), p = pay(r, k); return v === p ? s : `${s} = ${$$(v)}, ${p > v ? 'so the minimum' : 'so the maximum'}`; };
+const find = (c, w) => R.find((r) => r.c === c && r.w === w) || R.find((r) => r.c === c && !r.w) || R.find((r) => !r.c);
+function form() { const r = rule(); $('rt').textContent = `${name(r)}, ${r.w || 'every coach'}`; $('del').hidden = !r.c; document.querySelectorAll('#by button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === r.by));
+  const f = (k, l, opt) => `<div class="ui-field"><label class="ui-label" for="f-${k}">${l}${opt ? ' <span class="ui-label__hint">Optional</span>' : ''}</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="f-${k}" inputmode="decimal" value="${r[k] ?? ''}"></div></div>`;
+  $('amts').innerHTML = (r.by !== 'head' ? f('a', 'For the class') : '') + (r.by !== 'class' ? f('h', 'For each person') + (r.by === 'both' ? '' : '<span></span>') + f('min', 'At least', 1) + f('max', 'At most', 1) : ''); }
+function draw() {
+  const r = rule(); $('rules').innerHTML = [...R].sort((a, b) => !a.c - !b.c || a.c.localeCompare(b.c) || a.w.localeCompare(b.w)).map((x) => `<li><button type="button" data-r="${x.id}"${x.id === cur ? ' aria-current="true"' : ''}><span><b>${name(x)}</b>, ${x.w || 'every coach'}</span><small>${words(x)}</small></button></li>`).join('');
+  $('res').textContent = $$(pay(r, n)); $('how').textContent = sum(r, n); $('nl').textContent = `${n} ${n === 1 ? 'person comes' : 'people come'}`; if (+$('n').value !== n) $('n').value = n;
+  const top = Math.max(60, pay(r, 25)) * 1.1, X = (k) => 34 + k * 10.4, Y = (v) => 108 - v / top * 98, tick = Math.ceil(top / 30) * 10; let g = ''; for (let v = 0; v < top; v += tick) g += `<path class="g" d="M34 ${Y(v)}H298"/><text x="28" y="${Y(v) + 4}" text-anchor="end">$${v}</text>`; $('plot').innerHTML = `${g}<path class="l" d="M${Array.from({ length: 26 }, (_, k) => `${X(k)} ${Y(pay(r, k))}`).join('L')}"/><circle class="d" cx="${X(n)}" cy="${Y(pay(r, n))}" r="6"/>${[0, 5, 10, 15, 20, 25].map((k) => `<text x="${X(k)}" y="126" text-anchor="middle">${k}</text>`).join('')}`; $('plot').setAttribute('aria-label', `Pay by number of people: ${$$(pay(r, 0))} for nobody, ${$$(pay(r, 25))} for 25`);
+  const hit = H.filter((h) => find(h.c, h.w) === r).length; $('mark').textContent = hit ? `The ${hit === 1 ? 'marked class uses' : `${hit} marked classes use`} the rule above.` : 'No class in this period used the rule above.';
+  H.forEach((h, i) => { let tr = $('rows').children[i]; if (!tr) { $('rows').insertAdjacentHTML('beforeend', `<tr><td><span class="ui-two"><span>${h.c}</span><small>${h.t}</small></span></td><td class="co">${h.w}</td><td class="is-num came"></td><td class="why ui-muted"></td><td class="is-num pay"></td></tr>`); tr = $('rows').children[i]; }
+    const x = find(h.c, h.w), c = tr.children; tr.classList.toggle('is-this', x === r); if (i === 7 && !done) { if (!c[2].querySelector('input')) c[2].innerHTML = `<input class="ui-input ui-input--sm ui-input--num" inputmode="numeric" id="came" aria-label="How many came to ${h.c}, ${h.t}" value="${h.n ?? ''}">`; } else c[2].innerHTML = `${h.n}<span class="ui-sr"> came</span>`; c[3].innerHTML = h.n === null ? '<span class="bad">Attendance was not taken. Type how many came</span>' : sum(x, h.n); c[4].innerHTML = h.n === null ? '–' : `<b>${ui.money(pay(x, h.n))}</b>`; });
+  const t = H.reduce((a, h) => a + (h.n === null ? 0 : pay(find(h.c, h.w), h.n)), 0), miss = H.some((h) => h.n === null); const html = done ? `<p class="p">${icon('check', 'sm')} ${ui.money(t)} for 3 coaches is in the pay run.</p><button type="button" class="ui-btn" id="un">Take it out again</button>` : `<button type="button" class="ui-btn ui-btn--primary" id="go"${miss ? ' aria-disabled="true"' : ''}>Add ${ui.money(t)} to the pay run</button><span class="quiet">${miss ? '1 class has no attendance yet' : '8 classes, 3 coaches'}</span>`; if ($('foot').dataset.h !== html) { $('foot').innerHTML = html; $('foot').dataset.h = html; }
+}
+const pick = (id, focus) => { cur = id; form(); draw(); if (focus) (matchMedia('(max-width: 860px)').matches ? $('rt') : document.querySelector(`[data-r="${id}"]`)).focus(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.r) pick(+b.dataset.r, true); if (b.dataset.n) { n = +b.dataset.n; draw(); } if (b.id === 'new') { $('oe').hidden = true; ui.open('own', b); }
+  if (b.id === 'del') { const r = rule(), i = R.indexOf(r), back = R.find((x) => x.c === r.c && !x.w && x !== r) || R.find((x) => !x.c); R.splice(i, 1); pick(back.id, true); ui.toast(`${name(r)}, ${r.w || 'every coach'}: rule removed`, { action: 'Undo', onAction() { R.splice(i, 0, r); pick(r.id); } }); }
+  if (b.id === 'go') { if (b.getAttribute('aria-disabled')) return $('came').focus(); done = true; draw(); $('un').focus(); ui.toast('Added to the pay run', { kind: 'good' }); } if (b.id === 'un') { done = false; draw(); $('go').focus(); } });
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#by')) { const r = rule(); r.by = e.detail.value; if (r.by !== 'head' && !r.a) r.a = 30; if (r.by !== 'class' && !r.h) r.h = 2; form(); draw(); } });
+document.addEventListener('input', (e) => { const t = e.target; if (t.id === 'n') { n = +t.value; draw(); } if (t.id === 'came') { const v = t.value.trim(); H[7].n = /^\d{1,3}$/.test(v) ? +v : null; draw(); } if (/^f-/.test(t.id)) { const k = t.id.slice(2), v = t.value.trim() === '' ? null : Number(t.value.replace(',', '')), opt = k === 'min' || k === 'max', ok = v === null ? opt : v >= 0; if (ok) { rule()[k] = v; t.removeAttribute('aria-invalid'); draw(); } else t.setAttribute('aria-invalid', 'true'); const r = rule(), cross = r.min !== null && r.max !== null && r.min > r.max; [$('f-min'), $('f-max')].forEach((x) => x && (cross ? x.setAttribute('aria-invalid', 'true') : x.value === '' || +x.value >= 0 ? x.removeAttribute('aria-invalid') : 0)); $('how').textContent = cross ? 'The least is more than the most. Change one of them.' : sum(r, n); } });
+$('ownf').addEventListener('submit', (e) => { e.preventDefault(); const w = $('oc').value, c = $('ok').value; if (R.some((r) => r.c === c && r.w === w)) { $('oe').hidden = false; return $('oc').focus(); } const id = Math.max(...R.map((r) => r.id)) + 1; R.push({ ...find(c, w), id, c, w }); ui.close('own', 'yes'); setTimeout(() => { pick(id); $('rt').focus(); ui.settle($('amts')); }); });
+form(); draw();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Brush over hair and fur to find each strand, soften or move the edge, and check it on black or white.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People, animals, plants and fabric that are cut out and put on another background.

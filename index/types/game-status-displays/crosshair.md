@@ -3,7 +3,7 @@
 
 A mark in the middle shows where the shot goes: dot, cross, opening cross or throwing line.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First-person and over-the-shoulder games in which people aim by hand

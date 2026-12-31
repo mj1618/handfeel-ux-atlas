@@ -78,7 +78,7 @@ Made for it. The arrow is at most 74% of the width; words and distance stand und
 ## Also consider
 
 - [Compass strip](https://mj1618.github.io/handfeel-ux-atlas/index/types/compass-light-and-noise-meters/compass-strip.md): A flat band of degrees over the view, with a pin for each place in that direction.
-- [Planning a meet-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning.md): Get a few people together: agree on what, when and where, and see who comes.
+- [Planning a meet-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning.md): Get a few people together: agree on what, when and where, who brings what, and see who comes.
 - [Indoor and illustrated maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps.md): Find a shop, a room, a sight or a product on its shelf, and the way to it.
 - [Arrows at the screen edge](https://mj1618.github.io/handfeel-ux-atlas/index/types/game-maps/off-screen-arrows.md) in Game maps and waypoints: What lies outside the picture gets a round sign at the edge that points to it, with the distance.
 - Alternative to [Compass dial](https://mj1618.github.io/handfeel-ux-atlas/index/types/compass-light-and-noise-meters/compass-dial.md): The card turns under a fixed mark; read the direction as one large number.

@@ -3,7 +3,7 @@
 
 Play the frames as a film. Each is as wide as it is long; pull its edge to change it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Films with a fixed length, a voice or music: adverts, explainers, trailers.

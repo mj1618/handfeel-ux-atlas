@@ -3,7 +3,7 @@
 
 No switching: each new bill has a Company field that says where it is saved.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md
 Rebuild it with the product's own components. 
 
 - Best for: Creating things for several companies in one go, such as a pile of bills, posts or tasks.

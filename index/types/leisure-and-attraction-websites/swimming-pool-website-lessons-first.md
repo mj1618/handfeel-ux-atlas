@@ -3,7 +3,7 @@
 
 Choose an age and what the swimmer can do. The level and its free places appear.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Swim schools, ski schools, riding and climbing courses
@@ -83,4 +83,5 @@ Ages in two columns, then as a strip on top. The level follows below the choices
 - [Language school website with level check](https://mj1618.github.io/handfeel-ux-atlas/index/types/class-and-studio-websites/language-school-level-check.md) in Yoga studio, music, language and driving school websites: Pick the hardest sentence you understand. Your level and its courses appear beside it.
 - [Dance classes by age](https://mj1618.github.io/handfeel-ux-atlas/index/types/class-and-studio-websites/dance-classes-by-age.md) in Yoga studio, music, language and driving school websites: Press an age. A chart shows which classes span it, and a list gives their times.
 - [Service, staff, then time](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/what-who-when.md) in Booking pages and time slots: Choose the service, then the person, then a time that fits both.
+- Alternative to [Ride height check: which rides can we go on](https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites/which-rides-my-child-may-ride.md): Set height and age of each child. Rides sort into all of you, only some, and not yet.
 - Alternative to [Riding school website, lessons by level](https://mj1618.github.io/handfeel-ux-atlas/index/types/boat-golf-and-riding-websites/riding-school-website-lessons-by-level.md) in Boat hire, golf, riding and outdoor guide websites: Say what you can do on a horse. You get the right lesson, its price and the next free dates.

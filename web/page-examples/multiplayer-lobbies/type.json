@@ -3,7 +3,7 @@
   "name": "Game lobbies and matchmaking",
   "section": "page-examples",
   "job": "Find other players, wait together and start the match when everybody is ready.",
-  "summary": "Lobby with ready ticks, party figures, room code, open games list, queue bar, queue screen and match accept.",
+  "summary": "Lobby with ready ticks, party, room code, open games, queue, match accept, and whom you are matched with.",
   "usefulness": 23,
   "aka": [
     "lobby",
@@ -19,7 +19,14 @@
     "finding players",
     "ready check",
     "server browser",
-    "room code"
+    "room code",
+    "cross-play",
+    "crossplay",
+    "cross-play switch",
+    "cross-platform matchmaking",
+    "cross-platform play",
+    "input-based matchmaking",
+    "console only matchmaking"
   ],
   "tags": [
     "game",
@@ -69,6 +76,11 @@
       "if": "Two teams have an appointment in a tournament",
       "use": "tournament-match-lobby",
       "because": "Check in, take out maps in turns, play, report: one step at a time."
+    },
+    {
+      "if": "Players on consoles, computers and phones can meet, and some do not want to",
+      "use": "who-you-are-matched-with",
+      "because": "Each choice shows its wait and which friend it leaves out. Not tested yet."
     }
   ],
   "compare": {
@@ -144,6 +156,14 @@
         "No",
         "2 teams",
         "They lose the match"
+      ],
+      "who-you-are-matched-with": [
+        "Strangers you allow, and friends",
+        "Three choices with their wait",
+        "You",
+        "No",
+        "Any number",
+        "Left out, and told why"
       ]
     }
   },
@@ -167,7 +187,8 @@
     "Codes with O and 0 or I and 1.",
     "A list of open games that jumps while you aim at a row.",
     "A game that fills up while you join: say so and keep the list.",
-    "A punishment for leaving that is only explained afterwards."
+    "A punishment for leaving that is only explained afterwards.",
+    "A cross-play switch that says nothing about the wait, and drops a friend from the party without a word."
   ],
   "usedIn": [
     "game-screens",
@@ -177,7 +198,8 @@
     "game-setup-screens",
     "game-screens",
     "game-results",
-    "call-set-up"
+    "call-set-up",
+    "playing-with-friends"
   ],
   "sources": [
     {
@@ -258,6 +280,30 @@
       "product": "Interface In Game",
       "publisher": "Interface In Game",
       "howUsed": "A collection with 217 lobby screens, filed among others under lobby, searching for a match and match found. Used to check that the usual kinds are covered.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Crossplay in Call of Duty: Black Ops 6",
+      "url": "https://support.activision.com/black-ops-6/articles/crossplay-in-black-ops-6",
+      "publisher": "Activision",
+      "howUsed": "Three settings: on, on for consoles only, off, and the warning that matchmaking gets worse",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "How to cross-play in Battlefield 6",
+      "url": "https://help.ea.com/en/articles/battlefield/battlefield-6/cross-play/",
+      "publisher": "EA",
+      "howUsed": "On by default, friends on other devices, turning it off",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Cross-play is now live",
+      "url": "https://news.blizzard.com/en-us/article/23684155/cross-play-is-now-live",
+      "publisher": "Blizzard",
+      "howUsed": "Consoles and computers in separate pools for ranked play, parties across devices",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1075,6 +1121,116 @@
         "report-the-score"
       ],
       "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "who-you-are-matched-with",
+      "name": "Cross-play setting (who you are matched with)",
+      "usefulness": 19,
+      "idea": "Three cards: everybody, same controls, or only your device. Each shows its waiting time.",
+      "bestFor": "Games on several devices where a mouse and a controller do not play alike.",
+      "avoidWhen": "One device only, or players who are found in seconds whatever they choose.",
+      "tradeoffs": {
+        "gains": [
+          "The price of the choice, the wait, stands on each card",
+          "Says which friend cannot come along before the search starts",
+          "A friend can be let in for one evening without changing the setting"
+        ],
+        "costs": [
+          "Splits the players into smaller groups",
+          "Waiting times have to be real, by hour and region"
+        ]
+      },
+      "seenIn": [
+        "Call of Duty: on, consoles only, or off, with a warning about matchmaking",
+        "Battlefield 6: on by default, can be turned off",
+        "Overwatch: consoles and computers apart in ranked play"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Title, and what you play on now",
+          "Three cards to choose from: Everybody, Same controls as you, Only your kind of console. Each with devices, one line, and the usual wait as words and bar",
+          "Your party: each friend with device and controls, and “Cannot come along” where it applies",
+          "If somebody is left out: why, and “Do that for tonight”",
+          "Bar at the bottom: the choice, its wait, Find a match"
+        ],
+        "flow": [
+          "Choose a card. Wait, friends and button change at once",
+          "If a friend is left out, the button says “Find a match without Mia”",
+          "“Do that for tonight” chooses the narrowest card that takes everybody along",
+          "Find a match: the bar counts, the cards rest, Cancel"
+        ],
+        "behaviour": [
+          "Everybody is the default",
+          "Waits are the usual ones for this hour and region, in seconds under a minute, else in whole minutes. The longest fills the bar",
+          "Whoever plays with a mouse counts as mouse, also on a console",
+          "A choice for tonight goes back by itself the next day",
+          "After one and a half times the usual wait: “Longer than usual” and “Search everybody this time”. It never widens the search without asking",
+          "A parent can fix the choice. The other cards are then closed and it says who can change it",
+          "Asked once at the first match and found in the settings after that; the bar of the search shows the choice"
+        ],
+        "states": [
+          "Default: everybody, all friends come along",
+          "same-controls: one friend is left out",
+          "only-your-device: both are left out",
+          "searching: time runs",
+          "taking-long: offer to widen",
+          "alone: no party",
+          "set-by-a-parent: two cards closed"
+        ],
+        "keyboard": [
+          "Arrow keys: card",
+          "Tab: friends, then Find a match"
+        ],
+        "phone": "Cards under each other with the wait in one line. The bar with the button stays at the bottom.",
+        "a11y": [
+          "Radio buttons in a named group",
+          "Left out is written, not only grey",
+          "The search is a status, the time itself is not read out every second"
+        ],
+        "copy": [
+          "“Everybody”, “Same controls as you”, not “Cross-play on” and “Input-based matchmaking”",
+          "“About 7 minutes to wait”",
+          "“Mia plays on something else”, never “incompatible platform”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The same three choices as a list before the first match"
+        },
+        {
+          "formFactor": "console",
+          "ref": "",
+          "how": "Three cards, left and right, A to choose"
+        },
+        {
+          "formFactor": "TV",
+          "ref": "",
+          "how": "Large cards with the wait below"
+        }
+      ],
+      "alternatives": [
+        "queue-bar",
+        "queue-full-screen",
+        "party-figures",
+        "game-setup-screens"
+      ],
+      "states": [
+        "default",
+        "same-controls",
+        "only-your-device",
+        "searching",
+        "taking-long",
+        "alone",
+        "set-by-a-parent"
+      ],
+      "height": 800,
       "width": "full",
       "apps": [
         "any"

@@ -3,7 +3,7 @@
 
 Move your photo until head and chin meet two lines; three checks say what is off.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who already have a photo, on a computer or a phone.

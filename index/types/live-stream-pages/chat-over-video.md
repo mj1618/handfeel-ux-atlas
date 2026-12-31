@@ -78,4 +78,4 @@ This is the phone form: edge to edge, the buttons in reach of the thumb. On a co
 
 - [Live video with chat beside](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages/live-video-with-chat.md): The video on the left, a chat that everybody can write in on the right.
 - [Live shopping](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages/live-shopping.md): The product being shown stands beside the video with its own Add to basket.
-- [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md): Give money, time, goods or a name, once or often, and trust where it goes.
+- [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md): Give money, goods, blood, time or a name, once or often, and trust where it goes.

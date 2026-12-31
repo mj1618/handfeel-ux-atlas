@@ -3,7 +3,7 @@
 
 The invoice is written from approved hours. The contractor confirms it, and it is paid once all papers are there.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Paying freelancers for hours or fixed sums, with papers that have to be valid.
@@ -84,3 +84,4 @@ The invoice with its button comes first, then papers and hours. In payroll’s l
 - [Payroll dashboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/next-run-and-year-so-far.md): The next pay with its deadline and what is missing, then the cost of each month and its pay runs.
 - [Explained payslip](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/explained-payslip.md): The amount in your account, why it differs from last time, and each step from gross to net.
 - [Timesheet exceptions review](https://mj1618.github.io/handfeel-ux-atlas/index/types/time-tracking/only-the-odd-ones.md) in Time tracking and timesheets: For the approver: one press for all weeks that match the plan, a closer look at the rest.
+- Alternative to [Pay per class or per person](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-runs/pay-per-class-or-head.md): A rule for each class and coach, tried with 4 or 15 people, then filled from attendance.

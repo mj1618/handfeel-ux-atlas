@@ -4,7 +4,7 @@
 Get the right file for this device and know how to start.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: download page, get the app, installers, download button, file download page, secure download, app store page, store listing, store page screenshots, app preview, install command, PWA install prompt, rich install dialog, driver download finder, drivers and downloads page, support downloads by model, firmware downloads, find my driver, serial number lookup, form library, forms library, find a form, forms and publications, government forms, form finder, form number search.
+10 options, most useful first. Usefulness 46 of 100, which is how likely a normal product needs this. Also called: download page, get the app, installers, download button, file download page, secure download, app store page, store listing, store page screenshots, app preview, install command, PWA install prompt, rich install dialog, driver download finder, drivers and downloads page, support downloads by model, firmware downloads, find my driver, serial number lookup, form library, forms library, find a form, forms and publications, government forms, form finder, form number search, download countdown, your download will start, download thank you page, auto download, download starts automatically, direct download link.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If your app runs in the browser and people use it often: **Install box with pictures (PWA)** (`install-box-with-pictures`). No store and no file. The browser asks, with your pictures in the box.
 - If the file has to fit a printer, scanner or other thing the visitor owns: **Driver finder by model or serial number** (`driver-for-my-model`). The number on the label decides, so nobody picks from 40 files.
 - If an office has many forms, and people know a number, an old name or only the need: **Find a form by number or need** (`find-a-form`). One field reads all three, online comes before paper, and old editions are caught.
+- If a press has been made, and the file should come without another one: **Download that starts by itself, with a spare link** (`starts-by-itself`). It starts alone, says where to look, and a plain link helps when nothing happens.
 
 ## Compare
 
@@ -25,6 +26,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 |---|---|---|---|---|---|---|
 | Download button for this device | Installer for this computer | One | The page | Steps with pictures | Detection and steps per system | Everybody |
 | File details, then the button | A document | One | Nobody, one file | Look inside, date, size | New edition each year | Readers |
+| Download that starts by itself, with a spare link | The file chosen before | None | The page before | Name, size, a spare link | Hints for each browser | Everybody after the button |
 | Driver finder by model or serial number | Driver for a device they own | One, after the number | The model and the system | Picture and name of the device | Files per model and system | Owners of a device |
 | Password-protected download | Private files | Password, then one | The sender | Sender’s name, end date | Links that expire | Clients, patients, staff |
 | Table of all files | Any file, any version | One, after looking | The visitor | Checksums, version dates | Generated at each release | IT and experts |
@@ -45,37 +47,42 @@ One big button already names your system; other devices stand below. Best for: D
 A page for one document: cover, kind, size, pages and date, with a look inside before you take it. Best for: Guides, forms, reports, price lists, manuals, templates. Avoid when: An app, or a dozen files of equal weight.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/file-details.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/file-details.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/file-details-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/file-details.html)
 
-### 3. Driver finder by model or serial number (`driver-for-my-model`)
+### 3. Download that starts by itself, with a spare link (`starts-by-itself`)
+
+The file starts at once or after a few seconds. The page says where it lands and has a link if nothing happens. Best for: The page after any download button, above all for apps and large files. Avoid when: The browser can open the file itself, or people pick from many files: link straight to the file.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/starts-by-itself.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/starts-by-itself.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/starts-by-itself-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/starts-by-itself.html)
+
+### 4. Driver finder by model or serial number (`driver-for-my-model`)
 
 Type the model or serial number of your device and get the one driver that fits it, first in line. Best for: Makers of printers, scanners, tills, cameras, sound cards and network devices. Avoid when: The device finds its own updates, or you make only one model.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/driver-for-my-model.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/driver-for-my-model.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/driver-for-my-model-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/driver-for-my-model.html)
 
-### 4. Password-protected download (`password-download`)
+### 5. Password-protected download (`password-download`)
 
 The link shows who sent the files; a password opens the list and the Download buttons. Best for: Accounts, contracts, health letters, payslips: private files for people without an account. Avoid when: People come back every month: give them a portal with sign-in.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/password-download.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/password-download.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/password-download-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/password-download.html)
 
-### 5. Table of all files (`all-files-table`)
+### 6. Table of all files (`all-files-table`)
 
 Every installer in one table with system, kind, size and checksum; pick a version above it. Best for: IT staff, developers, open source, old computers. Avoid when: Most visitors do not know what .deb or ARM means.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/all-files-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/all-files-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/all-files-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/all-files-table.html)
 
-### 6. App store listing (`app-store-listing`)
+### 7. App store listing (`app-store-listing`)
 
 The page in the store: icon, name, rating, and a row of pictures or a film that sells the app. Best for: Every phone app: this is where people decide. Avoid when: People come from your own website, which can say more.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/app-store-listing.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/app-store-listing.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/app-store-listing-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/app-store-listing.html)
 
-### 7. Install command to copy (`install-command`)
+### 8. Install command to copy (`install-command`)
 
 One line for your terminal with a Copy button, for each system and package tool. Best for: Command line tools, libraries, servers, anything developers install. Avoid when: People who have never opened a terminal.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/install-command.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-command.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-command-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/install-command.html)
 
-### 8. Find a form by number or need (`find-a-form`)
+### 9. Find a form by number or need (`find-a-form`)
 
 Type a form number, an old number or what you want to do; fill it in online or take the PDF. Best for: Councils, tax and health offices, universities, HR: twenty forms or more. Avoid when: Fewer than about ten forms: a plain list is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/find-a-form.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/find-a-form.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/find-a-form-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/find-a-form.html)
 
-### 9. Install box with pictures (PWA) (`install-box-with-pictures`)
+### 10. Install box with pictures (PWA) (`install-box-with-pictures`)
 
 The browser asks “Install?” with the app’s icon, a line of text and pictures to swipe. Best for: Web apps people use every week: accounting, booking, chat, dashboards. Avoid when: First-time visitors, or features that need a real phone app.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/download-pages/install-box-with-pictures.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-box-with-pictures.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/previews/install-box-with-pictures-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/download-pages/install-box-with-pictures.html)
@@ -95,6 +102,8 @@ The browser asks “Install?” with the app’s icon, a line of text and pictur
 - An install box on the first visit. Wait until somebody has come back.
 - A long list of drivers with the needed one in the middle. Put it first, and say which printer it is for.
 - Old editions of a form that people still have at home. Let them type the number and edition, and say if you take it.
+- A countdown of 30 seconds with adverts and three false buttons. Start at once, or within five seconds.
+- “Download complete”, although the page cannot know. Ask if the file is there.
 
 ## Often used with it
 

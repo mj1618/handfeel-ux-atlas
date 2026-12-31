@@ -4,7 +4,7 @@
 Find out what is happening where you live, what to do now and when it will be over.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-9 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: crisis page, disaster page, emergency hub, emergency information, flood warning page, bushfire page, storm page, evacuation page, recovery hub, capital works page, renewal project page, community project update, construction project page, road works, road closures, text-only website, outage map, power cut map, power outage, water outage, utilities response, estimated restoration time, report an outage, snow plough tracker, snow plow tracker, snow plow map, snow removal map, street sweeping map, street cleaning map, gritting map, winter road service.
+10 options, most useful first. Usefulness 31 of 100, which is how likely a normal product needs this. Also called: crisis page, disaster page, emergency hub, emergency information, flood warning page, bushfire page, storm page, evacuation page, recovery hub, capital works page, renewal project page, community project update, construction project page, road works, road closures, text-only website, outage map, power cut map, power outage, water outage, utilities response, estimated restoration time, report an outage, snow plough tracker, snow plow tracker, snow plow map, snow removal map, street sweeping map, street cleaning map, gritting map, winter road service, missing person page, missing person profile, appeal page, appeal poster, missing poster, report a sighting, have you seen.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -18,6 +18,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If several roads are closed for different reasons: **Road closure map by day** (`road-closure-map`). One press on a day answers whether you can drive there.
 - If homes are without power, water or internet, and people ask until when: **Power cut map with time back** (`power-cut-map`). The time it comes back stands on the map and for each address, with the cause.
 - If ploughs, sweepers or gritters are out, and people ask when theirs comes: **Which streets are ploughed (snow plough map)** (`which-streets-are-done`). Streets are coloured by the time since the last pass, and an address gets one answer.
+- If somebody is missing, and people nearby may have seen them: **Missing person page** (`missing-person`). Face, clothes and the last place come first, and a call is one press.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Which streets are ploughed (snow plough map) | Streets done, your answer | Is my street done? | Your address | Positions of the vehicles | Answer, map, then list |
 | Recovery help by topic | Eight needs | Who helps me? | A need | One editor for all help | Fold-outs |
 | Text-only emergency page | The instruction, plain | The same, offline | Check for news | One text, two versions | Made for it |
+| Missing person page | The face and the name | Have I seen them? | Call | Somebody who answers, consent | Face, facts, call button |
 
 ## Options
 
@@ -80,6 +82,11 @@ After the emergency: eight needs, and for each the help there is, for whom and u
 Only words: the instruction, the steps, the numbers. Loads on a bad connection and stays offline. Best for: The second version of every emergency page: weak networks, old phones, low battery, screen readers. Avoid when: It is the only version, and people have to find a street on a map.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/text-only-emergency-page.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/emergency-and-public-works-pages/previews/text-only-emergency-page.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/emergency-and-public-works-pages/previews/text-only-emergency-page-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/emergency-and-public-works-pages/text-only-emergency-page.html)
 
+### 10. Missing person page (`missing-person`)
+
+One face, what they wear, where they were last seen on a map, and one button to call. Best for: Police, search teams and charities who ask the public for help. Avoid when: The search does not need the public, or the family does not want it.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages/missing-person.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/emergency-and-public-works-pages/previews/missing-person.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/emergency-and-public-works-pages/previews/missing-person-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/emergency-and-public-works-pages/missing-person.html)
+
 ## Pitfalls
 
 - A warning in a thin coloured banner. People skip it like an advert. The instruction is the page title.
@@ -94,9 +101,10 @@ Only words: the instruction, the steps, the numbers. Loads on a bad connection a
 - Two versions with different content, because the text-only one is written by hand.
 - A time that everybody knows is a guess. Say "News by 4:00 pm" until a crew has seen it, and show the old time when it moves.
 - Moving ploughs on a map and no word on your own street. People want to know if theirs is done, and when it comes.
+- An appeal that stays online after the person was found. Take picture, name and health away the same hour.
 
 ## Often used with it
 
-[Council and government websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Claims, disputes and incident reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md), [Crisis help and safety plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help.md), [Energy supplier and solar websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/energy-and-solar-websites.md), [Public consultations and planning notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md), [Hazard, air quality and crime maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps.md)
+[Council and government websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [Service status pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/status-pages.md), [Activity and timelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/timelines.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Donation pages and forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Maps and locations](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps.md), [Claims, disputes and incident reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md), [Crisis help and safety plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/crisis-help.md), [Energy supplier and solar websites](https://mj1618.github.io/handfeel-ux-atlas/index/types/energy-and-solar-websites.md), [Public consultations and planning notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations.md), [Hazard, air quality and crime maps](https://mj1618.github.io/handfeel-ux-atlas/index/types/hazard-and-crime-maps.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=emergency-and-public-works-pages. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.json

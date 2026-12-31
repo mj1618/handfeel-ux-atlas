@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go by code</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* Shared by every launcher option: the clinic's own screens behind the launcher */
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 6px; margin-bottom: 8px; font-weight: var(--fw-strong); }
+  .ui-sidebar .ui-nav { margin-top: 12px; }
+  .launch { width: 100%; justify-content: flex-start; font-weight: var(--fw-regular); color: var(--text-muted); border-color: var(--line-field); }
+  .launch kbd { margin-left: auto; }
+  .page h1:focus { outline: 0; }
+  .page td .ui-link { display: inline-block; padding-block: 4px; margin-block: -4px; }
+  .page .is-new { background: var(--wash-accent); } .page tbody tr:has([data-go]) { cursor: pointer; }
+  @media (max-width: 640px) { .page .ui-pagehead__actions:not(:empty) { flex: 1 0 100%; order: 3; } }
+  .page .ui-table td:first-child { white-space: nowrap; }
+  .only-phone { display: none; }
+  @media (max-width: 860px) { .only-phone { display: inline-flex; } .not-phone { display: none !important; } }
+  @media (max-width: 860px) { .ui-btn { min-height: 44px; } .ui-control > .ui-btn { min-height: 0; } .page td .ui-link { padding-block: 13px; margin-block: -13px; } }
+/* This option */
+  h1, h2, p { margin: 0; } .ui-main { min-width: 0; }
+  .go { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 12px 32px; background: var(--surface); border-bottom: 1px solid var(--line); } .go label { font-weight: var(--fw-strong); } .go .ui-control { width: 460px; min-width: 0; } .go .ui-input { font-family: var(--font-mono); font-size: 16px; } .go .ui-input::placeholder { font-family: var(--font-ui); font-size: 14px; } .go__in { position: relative; min-width: 0; }
+  .sug { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; width: 460px; max-width: calc(100vw - 32px); box-sizing: border-box; padding: 6px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: 0 0 0 1px var(--line), var(--shadow); } .sug[hidden] { display: none; } .sug .ui-option { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 12px; } .sug .ui-two { min-width: 0; }
+  .sug > p { padding: 8px 12px; color: var(--text-muted); font-size: var(--fs-13); } .sug > p.is-bad { color: var(--bad); }
+  .cd { font: 600 13px/20px var(--font-mono); } .ui-nav__item .cd { margin-left: auto; color: var(--text-muted); font-weight: 500; } .ui-pagehead__title .cd { padding: 2px 8px; border: 1px solid var(--line-press); border-radius: var(--r-sm); }
+  .how { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--text-muted); font-size: var(--fs-13); } .how .cd { color: var(--text); } .form { display: grid; gap: 20px; max-width: 480px; } .form .ui-btn { justify-self: start; } .filled .ui-control, .filled.ui-input { background: var(--wash-accent); }
+  .ref { max-width: 800px; } .ref td:first-child, .ref th:first-child { width: 72px; }
+  @media (max-width: 860px) { .go { padding: 8px 16px; top: 0; } .go label { display: none; } .go__in, .go .ui-control { flex: 1; width: 100%; } .how, .go .ui-kbd { display: none; } .ui-topbar { display: none; } }
+</style>
+</head>
+<body>
+<div class="ui-app"><aside class="ui-sidebar"><div class="brand"><span class="ui-avatar ui-avatar--square ui-avatar--mark">M</span>Mistral Street Clinic</div><nav aria-label="Main"><ul class="ui-nav" id="nav"></ul></nav></aside>
+  <main class="ui-main"><form class="go" id="go" role="search"><label for="c">Code</label><div class="go__in"><div class="ui-control"><input class="ui-input" id="c" role="combobox" aria-expanded="false" aria-controls="sug" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="A code, and what you want: INV 2046" data-ui-key="/"><kbd class="ui-kbd">/</kbd></div><div class="sug" id="sug" role="listbox" aria-label="Codes" hidden></div></div><button class="ui-btn ui-btn--lg not-phone" type="submit">Go</button><button class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--lg only-phone" type="button" id="allp" aria-label="All codes"><i data-ui-icon="list"></i></button></form>
+  <div class="ui-page page ui-stack ui-stack--lg" id="page"></div></main></div>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape, S = ui.state, D = ui.date;
+const PAT = [['Kofi Lindgren', '14 Mar 1979'], ['Iris Delacourt', '2 Sep 1991'], ['Wren Halloran', '30 Jan 2004'], ['Theo Marsh', '8 Nov 1966'], ['Ondine Marchetti', '21 Jun 1985'], ['Anneliese Vandersloot-Papadimitriou', '11 Feb 1958'], ['Martin Abara', '5 May 1973']].map(([n, b]) => ({ n, b }));
+const DAY = [['9:00 am', 0, 'Hana Field, room 1', 2], ['9:45 am', 1, 'Jonas Reeve, room 2', 2], ['10:00 am', 2, 'Hana Field, room 1', 0], ['11:15 am', 4, 'Hana Field, room 1', 0], ['1:00 pm', 5, 'Jonas Reeve, room 2', 0], ['2:00 pm', 6, 'Hana Field, room 1', 0]];
+const INV = [['2046', 4, '185.00', 'Sent'], ['2045', 0, '92.50', 'Paid'], ['2044', 5, '310.00', 'Late'], ['2043', 1, '92.50', 'Paid']];
+/* code, name, icon, what may follow, example. A code never changes and is never given to another screen. */
+const C = [['DAY', 'Day list', 'calendar', 'a day', 'DAY 30 dec'], ['BK', 'Book a visit', 'plus', 'patient, day, time', 'BK marchetti 30 dec 10:15'], ['PAT', 'Patient card', 'users', 'a name', 'PAT marchetti'], ['INV', 'Invoices', 'receipt', 'a number', 'INV 2046'], ['TEAM', 'Team', 'user', '', 'TEAM'], ['SET', 'Settings', 'settings', '', 'SET'], ['CODES', 'All codes', 'list', '', 'CODES']].map(([c, n, i, v, x]) => ({ c, n, i, v, x }));
+let now = 'DAY', past = [], at = -1;
+$('#nav').innerHTML = C.map((x) => `<li><a class="ui-nav__item" href="#${x.c}" data-run="${x.c}">${ui.icon(x.i)}<span>${x.n}</span><span class="cd">${x.c}</span></a></li>`).join('');
+const code = (t) => C.find((x) => x.c === t.toUpperCase()), pat = (t) => t ? PAT.filter((p) => ui.matches(p.n, t)) : [], long = (d) => D.text(d);
+/* "BK marchetti 30 dec 10:15" or "2046 INV": the code first or last */
+function read(line) {
+  const w = line.trim().split(/\s+/).filter(Boolean); if (!w.length) return null; let k = code(w[0]), rest = w.slice(1); if (!k && w.length > 1 && code(w.at(-1))) { k = code(w.at(-1)); rest = w.slice(0, -1); }
+  if (!k) { const u = w[0].toUpperCase(), near = C.find((x) => x.c.startsWith(u) || u.startsWith(x.c) || [...x.c].sort().join() === [...u].sort().join()); return { bad: `There is no code ${esc(u)}.${near ? ` Did you mean ${near.c}?` : ' CODES shows them all.'}`, near }; }
+  const v = rest.join(' '), r = { k, v };
+  if (k.c === 'DAY') { r.day = v ? D.parse(v) : D.today(); if (!r.day) r.bad = `“${esc(v)}” is not a day. Write it like 30 dec or fri.`; else r.says = long(r.day); }
+  if (k.c === 'INV' && v) { r.inv = INV.find((i) => i[0] === v.replace(/^inv-?/i, '')); if (!r.inv) r.bad = `There is no invoice ${esc(v)}.`; else r.says = `${PAT[r.inv[1]].n}, $${r.inv[2]}`; }
+  if (k.c === 'PAT' && v) { r.p = pat(v); if (!r.p.length) r.bad = `No patient called “${esc(v)}”.`; else r.says = r.p.length > 1 ? `${r.p.length} patients` : r.p[0].n; }
+  if (k.c === 'BK' && v) { let left = rest; for (let n = Math.min(3, left.length); n > 0; n--) { const p = pat(left.slice(0, n).join(' ')); if (p.length) { r.p = p; left = left.slice(n); break; } } const t = left.at(-1); if (t && /^\d{1,2}([:.]\d{2})?\s?(am|pm)?$/i.test(t) && (/[:.]|am|pm/i.test(t))) { r.time = t.replace('.', ':'); left = left.slice(0, -1); } if (left.length) { r.day = D.parse(left.join(' ')); if (!r.day) r.bad = r.p ? `“${esc(left.join(' '))}” is not a day.` : `No patient called “${esc(left[0])}”.`; } if (!r.bad) r.says = [r.p?.length === 1 ? r.p[0].n : r.p ? `${r.p.length} patients` : '', r.day ? long(r.day) : '', r.time].filter(Boolean).join(', '); }
+  return r;
+}
+const head = (k, t, more = '') => `<header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="h" tabindex="-1">${t}</h1><span class="cd" title="Code of this screen">${k}</span></div>${more}</header>`;
+const row = (cells) => `<tr>${cells}</tr>`, table = (h, b, c = '') => `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow ${c}"><thead><tr>${h.map((x) => `<th${x.startsWith('$') ? ' class="is-num"' : ''}>${x.replace('$', '')}</th>`).join('')}</tr></thead><tbody>${b}</tbody></table></div>`;
+const HOW = `<p class="how"><span>Press <kbd class="ui-kbd">/</kbd> and type:</span><span><span class="cd">BK marchetti 30 dec 10:15</span> books</span><span><span class="cd">INV 2046</span> opens that invoice</span><span><span class="cd">2046 INV</span> does the same</span></p>`;
+const SHOW = {
+  DAY: (r) => { const t = D.iso(r.day) === D.iso(D.today()); return head('DAY', t ? 'Today' : long(r.day), `<p class="ui-pagehead__lead">${t ? 'Monday 28 December' : 'Two visits are booked'}</p>`) + HOW + table(['Time', 'Patient', 'With', 'Progress'], (t ? DAY : DAY.slice(1, 3)).map(([a, p, w, s]) => row(`<td data-m="end" class="ui-num">${a}</td><td data-m="title">${PAT[p].n}</td><td data-m="meta">${w}</td><td data-m="status"><span class="ui-status ${s && t ? 'ui-status--done' : ''}">${s && t ? 'Finished' : 'Booked'}</span></td>`)).join('')); },
+  PAT: (r) => r.p?.length === 1 ? head('PAT', r.p[0].n) + `<dl class="ui-dl ui-dl--start"><dt>Born</dt><dd>${r.p[0].b}</dd><dt>Next visit</dt><dd>Today, ${DAY.find((d) => PAT[d[1]] === r.p[0])?.[0] ?? 'none'}</dd><dt>Seen by</dt><dd>Hana Field</dd></dl>` : head('PAT', r.v ? `Patients for “${esc(r.v)}”` : 'Patients') + table(['Name', 'Born'], (r.p ?? PAT).map((p) => row(`<td data-m="title"><a class="ui-link" href="#p" data-run="PAT ${p.n}">${p.n}</a></td><td data-m="end">${p.b}</td>`)).join('')),
+  INV: (r) => r.inv ? head('INV', `Invoice ${r.inv[0]}`) + `<dl class="ui-dl ui-dl--start"><dt>Patient</dt><dd>${PAT[r.inv[1]].n}</dd><dt>Amount</dt><dd class="ui-num">$${r.inv[2]}</dd><dt>Progress</dt><dd>${r.inv[3]}</dd></dl>` : head('INV', 'Invoices') + table(['Number', 'Patient', 'Progress', '$Amount'], INV.map((i) => row(`<td data-m="meta"><a class="ui-link" href="#i" data-run="INV ${i[0]}">${i[0]}</a></td><td data-m="title">${PAT[i[1]].n}</td><td data-m="status">${i[3]}</td><td class="is-num" data-m="end">$${i[2]}</td>`)).join('')),
+  BK: (r) => head('BK', 'Book a visit') + `<form class="form" id="bk"><div class="ui-field ${r.p?.length === 1 ? 'filled' : ''}"><label class="ui-label" for="b1">Patient</label><span class="ui-select"><select id="b1"><option value="">Choose a patient</option>${(r.p?.length > 1 ? r.p : PAT).map((p) => `<option ${r.p?.length === 1 && r.p[0] === p ? 'selected' : ''}>${p.n}</option>`).join('')}</select></span></div><div class="ui-field ${r.day ? 'filled' : ''}"><label class="ui-label" for="b2">Day</label><div class="ui-control" data-ui-date><input class="ui-input" id="b2" data-value="${r.day ? D.iso(r.day) : ''}" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div><div class="ui-field"><label class="ui-label" for="b3">Time</label><input class="ui-input ${r.time ? 'filled' : ''}" id="b3" value="${esc(r.time ?? '')}" placeholder="10:15"></div><button class="ui-btn ui-btn--primary">Book</button></form>`,
+  TEAM: () => head('TEAM', 'Team') + table(['Name', 'Room'], [['Hana Field', 'Room 1'], ['Jonas Reeve', 'Room 2'], ['Bea Toomey', 'Front desk']].map(([a, b]) => row(`<td data-m="title">${a}</td><td data-m="end">${b}</td>`)).join('')),
+  SET: () => head('SET', 'Settings') + '<label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked><span>Show the codes in the menu</span></label>',
+  CODES: () => head('CODES', 'All codes') + `<div class="ref">${table(['Code', 'Opens', 'You can add', 'Example'], C.map((x) => row(`<td data-m="end"><span class="cd">${x.c}</span></td><td data-m="title">${x.n}</td><td data-m="meta">${x.v || '<span class="ui-muted">nothing</span>'}</td><td data-m="status"><a class="ui-link cd" href="#x" data-run="${x.x}">${x.x}</a></td>`)).join(''))}</div>` };
+const input = $('#c'), box = $('#sug');
+const nav = ui.listbox(input, box, { first: false, pick(o) { const x = code(o.dataset.c); if (o.dataset.run) return run(o.dataset.run); if (!x.v) return run(x.c); input.value = x.c + ' '; hint(); input.focus(); } });
+const hide = () => { box.hidden = true; input.setAttribute('aria-expanded', 'false'); };
+function hint(bad) {
+  const v = input.value, w = v.trim(); let h = '', r = w && read(v);
+  if (bad) h = `<p class="is-bad" role="alert">${bad.bad}</p>${bad.near ? opt(bad.near, bad.near.c + v.trim().slice(v.trim().split(/\s+/)[0].length)) : ''}`;
+  else if (!w) { h = past.length ? '' : ''; h = C.map((x) => opt(x)).join(''); }
+  else if (r.k && (/\s/.test(v))) h = r.v ? r.bad ? `<p>${r.bad}</p>` : `<div class="ui-option" role="option" data-run="${esc(w)}"><span class="cd">${r.k.c}</span><span class="ui-two ui-two--wrap"><span>${esc(r.says || r.k.n)}</span><small>${r.k.n}, press Enter</small></span></div>` : `<p>${r.k.v ? `Now ${r.k.v}. For example <span class="cd">${r.k.x}</span>` : `${r.k.n}, press Enter`}</p>`;
+  else h = C.filter((x) => x.c.startsWith(w.toUpperCase()) || ui.matches(x.n, w)).map((x) => opt(x)).join('') || '<p>No code starts like this. Names work too, such as invoices.</p>';
+  box.innerHTML = h; box.hidden = !h; input.setAttribute('aria-expanded', String(!!h)); nav.refresh();
+}
+const opt = (x, line) => `<div class="ui-option" role="option" data-c="${x.c}" ${line ? `data-run="${esc(line)}"` : ''}><span class="cd">${x.c}</span><span class="ui-two"><span>${line && line !== x.c ? `${x.n}: ${esc(line)}` : x.n}</span>${line ? '' : `<small>${x.v ? 'and ' + x.v : 'nothing to add'}</small>`}</span></div>`;
+function run(line, quiet) { const r = read(line); if (!r) return; if (r.bad) { input.value = line; hint(r); input.setAttribute('aria-invalid', 'true'); input.focus(); input.select(); return; }
+  input.removeAttribute('aria-invalid'); now = r.k.c; if (!quiet && past[0] !== line.trim()) past.unshift(line.trim()); at = -1; input.value = ''; hide(); $('#page').innerHTML = SHOW[now](r); ui.enhance($('#page')); $('#nav').querySelectorAll('a').forEach((a) => a.dataset.run === now ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (!quiet) { scrollTo(0, 0); const first = now === 'BK' && [...document.querySelectorAll('#b1, #b2, #b3')].find((f, i) => ![r.p?.length === 1, r.day, r.time][i]); (first || (now === 'BK' ? $('#bk .ui-btn--primary') : $('#h'))).focus(); ui.say(`${r.k.n}${r.says ? ', ' + r.says : ''}`); } }
+input.addEventListener('focus', () => { if (box.hidden) hint(); }); input.addEventListener('input', () => { input.removeAttribute('aria-invalid'); at = -1; hint(); }); input.addEventListener('blur', () => setTimeout(() => { if (!$('.go').contains(document.activeElement)) hide(); }, 120)); box.addEventListener('pointerdown', (e) => e.preventDefault());
+/* Up in an empty field brings back what was typed before, as a terminal does */
+input.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); if (!box.hidden) hide(); else { input.value = ''; input.blur(); } } if (e.key === 'ArrowUp' && past.length && (!input.value || at >= 0)) { e.preventDefault(); e.stopImmediatePropagation(); at = Math.min(past.length - 1, at + 1); input.value = past[at]; hint(); } }, true);
+$('#go').addEventListener('submit', (e) => { e.preventDefault(); if (nav.active && !box.hidden) return; run(input.value); });
+input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.defaultPrevented && !nav.active) { e.preventDefault(); run(input.value); } });
+document.addEventListener('click', (e) => { const a = e.target.closest('a[data-run]'); if (a) { e.preventDefault(); run(a.dataset.run); } }); $('#allp').onclick = () => run('CODES');
+$('#page').addEventListener('submit', (e) => { if (e.target.id !== 'bk') return; e.preventDefault(); const f = [['#b1', !$('#b1').value], ['#b2', !$('#b2').value || $('#b2').getAttribute('aria-invalid') === 'true'], ['#b3', !/^\d{1,2}[:.]?\d{0,2}\s?(am|pm)?$/i.test($('#b3').value.trim())]].find((x) => x[1]); if (f) { $(f[0]).setAttribute('aria-invalid', 'true'); return $(f[0]).focus(); } const n = $('#b1').value; ui.toast(`${n} is booked`, { kind: 'good' }); run('DAY', true); input.focus(); });
+run('DAY', true); const open = (t) => { input.focus({ preventScroll: true }); input.value = t; hint(); };
+if (S === 'default') open('BK marchetti 30 dec 10:15'); if (S === 'codes-as-you-type') open('p'); if (S === 'opened-filled-in') run('BK marchetti 30 dec 10:15'); if (S === 'wrong-code') run('VNI 2046'); if (S === 'wrong-value') run('INV 9999'); if (S === 'all-codes') run('CODES'); if (S === 'code-last') open('2046 INV');
+</script>
+</body>
+</html>

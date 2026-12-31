@@ -3,7 +3,7 @@
 
 Clients who wrote or missed sessions stand on top, with a week of ticks and two buttons.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Personal trainers, physiotherapists and gyms with 5 to 100 clients on a plan.

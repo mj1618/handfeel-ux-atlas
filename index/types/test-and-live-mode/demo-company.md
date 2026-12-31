@@ -3,7 +3,7 @@
 
 A second, made-up company stands beside your own; practise there and start it over any time.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Accounting, payroll, banking and health, where made-up records must never touch real ones.
@@ -79,3 +79,4 @@ The two companies stand side by side as two large buttons above the page. The ba
 - [Sample data with a removal bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/sample-data-bar.md): The account starts filled with marked examples, and one button takes them all out.
 - [Mode banner (test or view-as)](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/marked-mode.md) in Account and workspace switchers: A coloured band and edge say you are in test mode or viewing as a customer.
 - [Test and live mode switch](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/test-live-switch.md): A switch in the top bar shows the same screens with test data or with real data.
+- Alternative to [Copy live data to a test environment](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/fresh-copy-of-live-data.md): Fills Test with today’s live data. Names are hidden on the way, and the old test data is overwritten.

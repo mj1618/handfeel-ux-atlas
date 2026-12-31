@@ -3,7 +3,7 @@
 
 Type a page, date, cell or folder. The box says if it exists, and Enter takes you there.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Long documents, calendars, large tables and folders, where somebody was told the place: "see page 14".
@@ -90,3 +90,4 @@ The button keeps the short form of the place. The box is a sheet from below, wit
 - [Numbered pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/pagination/numbered-pages.md) in Pagination and loading more: The list is cut into pages, and you press a number or Next.
 - [Calendars](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendars.md): See what is on which day, find a gap, and move things.
 - [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.
+- Alternative to [Go by code (transaction codes)](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/short-codes-for-experts.md): Every screen has a short code. Type it with a name or number, and the screen opens filled in.

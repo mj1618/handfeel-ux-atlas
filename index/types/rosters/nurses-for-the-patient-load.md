@@ -3,7 +3,7 @@
 
 Needed and present nurses per ward, counted from how ill the patients are. Move one and both gaps change.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The person in charge of a hospital at the start of a shift, with several wards and one pool of nurses.

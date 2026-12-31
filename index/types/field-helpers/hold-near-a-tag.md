@@ -3,7 +3,7 @@
 
 A sheet shows where to hold the phone; the sticker is read without aiming, and the number is in the box.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Registering products, checking equipment in and out, loyalty and staff cards, on a phone and in poor light.
@@ -89,3 +89,4 @@ Made for it. The sheet comes from the bottom and leaves the top edge of the phon
 - [Scan a barcode into a field](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/scan-into-field.md): Press Scan, hold the code in the frame, and the number is in the box.
 - [Serial or tracking number field](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/serial-number-field.md): Groups the characters as printed, counts them and offers a fix for look-alikes.
 - [Where to find the number](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/where-to-find-it.md): A picture of the label, the box or the letter, with a ring around the number.
+- Alternative to [Reading from a measuring device](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/reading-from-a-measuring-device.md): Press the button on the laser or scale: the number lands in the marked field.

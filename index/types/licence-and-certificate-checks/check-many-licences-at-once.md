@@ -78,4 +78,4 @@ Results are cards: name and date, then number, result and reason. Pasting works,
 - [Check by number or code](https://mj1618.github.io/handfeel-ux-atlas/index/types/licence-and-certificate-checks/check-by-number.md): Type the number from the card and get one clear answer: valid, expired, suspended or unknown.
 - [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md): Bring a list of records in, or take it out, without damage or surprises.
 - [Paste text and fill the form](https://mj1618.github.io/handfeel-ux-atlas/index/types/paste-to-fill.md): Turn an email, a list or a scan into filled fields, and check them.
-- [Staff courses and mentors](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training.md): Pick a course or a person to learn from at work, and get a place.
+- [Staff training](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training.md): Learn something at work: get a place, find a person, keep the proof, and see what is still missing.

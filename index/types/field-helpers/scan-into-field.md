@@ -3,7 +3,7 @@
 
 Press Scan, hold the code in the frame, and the number is in the box.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Parcels at reception, stock, assets, guarantees on a phone.
@@ -81,3 +81,4 @@ Made for it: the camera has the full width and the back camera is used. A short 
 - [Scan-to-pack station](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/scan-to-pack.md) in Orders and dispatch: Scan each item as it goes in the box; a wrong or extra item is caught at once.
 - [Barcode stocktake](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/count-with-a-scanner.md) in Stock and receiving: Scan item after item along the shelf; only at the end you see which counts differ.
 - Alternative to [Hold near a tag (NFC scan)](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/hold-near-a-tag.md): A sheet shows where to hold the phone; the sticker is read without aiming, and the number is in the box.
+- Alternative to [Reading from a measuring device](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/reading-from-a-measuring-device.md): Press the button on the laser or scale: the number lands in the marked field.

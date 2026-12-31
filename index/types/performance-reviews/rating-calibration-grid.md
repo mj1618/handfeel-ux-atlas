@@ -3,7 +3,7 @@
 
 Managers down, ratings across, names in the squares. See who rates higher than the rest.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: A meeting of managers before any rating is told, when ratings touch pay or promotion.

@@ -4,7 +4,7 @@
  "section": "onboarding",
  "usefulness": 70,
  "job": "Bring a list of records in, or take it out, without damage or surprises.",
- "summary": "File settings, column mapping, preview, people, map, web pages, import result, paste, export, scheduled export.",
+ "summary": "File settings, column mapping, preview, people, map, web pages, watched folder, result, paste and export.",
  "aka": [
   "CSV import",
   "import wizard",
@@ -64,7 +64,18 @@
   "scrape a web page",
   "crawl a site",
   "extract data from website",
-  "point and click scraper"
+  "point and click scraper",
+  "hot folder",
+  "watched folder",
+  "watch folder",
+  "automatic import",
+  "auto import",
+  "auto add",
+  "folder action",
+  "drop folder",
+  "monitored folder",
+  "folder import",
+  "SFTP import"
  ],
  "tags": [
   "csv",
@@ -80,7 +91,9 @@
   "people",
   "map",
   "web page",
-  "scraping"
+  "scraping",
+  "automation",
+  "folder"
  ],
  "decide": [
   {
@@ -152,6 +165,11 @@
    "if": "The list is only on a web page, and there is no file",
    "use": "collect-from-a-web-page",
    "because": "One press on a name and a price picks all of them, and it can be repeated."
+  },
+  {
+   "if": "The same kind of file comes again and again from another program or a scanner",
+   "use": "every-new-file-in-a-folder",
+   "because": "It is set up once. Each file that lands in the folder is taken in, and a log says what came of it."
   }
  ],
  "compare": {
@@ -275,6 +293,14 @@
     "One screen, two presses",
     "Works, choosing is fiddly",
     "Very high: pages change"
+   ],
+   "every-new-file-in-a-folder": [
+    "In, by itself",
+    "File by file, any number",
+    "The log, files not taken",
+    "Set up once, then none",
+    "Good for the log",
+    "High: must never fail quietly"
    ]
   }
  },
@@ -287,7 +313,8 @@
   "What happens to records already here: update, leave alone, or ask",
   "File name, separator and date format as extra export settings",
   "A label put on everything one import brought in",
-  "More file settings for rare files: quote sign, columns of fixed width, several signs in a row count as one"
+  "More file settings for rare files: quote sign, columns of fixed width, several signs in a row count as one",
+  "Files that came in stay, move to a folder Done, or are deleted after some days"
  ],
  "pitfalls": [
   "Saving before showing. Nothing goes in until somebody saw counts and pressed the button with the number on it.",
@@ -308,7 +335,8 @@
   "Reading a postcode or phone number as a number. The zero in front is gone, and nobody notices for weeks.",
   "Dropping an address that was not found. Import the record without a pin and say how many there are.",
   "Pairing two people because the names look alike. Pair by email alone; a name is only a suggestion.",
-  "Collecting from a page without asking what its owner allows, or so fast that the site slows down."
+  "Collecting from a page without asking what its owner allows, or so fast that the site slows down.",
+  "A watched folder that takes a file while it is still being copied. Wait until its size has not changed for some seconds."
  ],
  "usedIn": [
   "first-run",
@@ -336,7 +364,8 @@
   "image-editors",
   "maps",
   "address-fields",
-  "integrations"
+  "integrations",
+  "photo-libraries"
  ],
  "sources": [
   {
@@ -584,6 +613,14 @@
    "url": "https://webscraper.io/documentation/selectors/element-selector",
    "publisher": "Web Scraper",
    "howUsed": "Repeated blocks become rows, details inside them columns, one value per block.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Understand Monitored File Folders",
+   "url": "https://docs.oracle.com/en/cloud/paas/content-cloud/capturing-content/understand-monitored-file-folders.html",
+   "publisher": "Oracle",
+   "howUsed": "An import job watches a folder and takes in every file that is put there.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -1157,7 +1194,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "imports-exports/every-new-file-in-a-folder",
+     "as": "alternative"
+    }
+   ],
    "path": "web/onboarding/imports-exports/what-came-in.html",
    "preview": "web/onboarding/imports-exports/previews/what-came-in.jpg",
    "previewSize": [
@@ -2141,6 +2183,125 @@
     765
    ],
    "previewPhone": "web/onboarding/imports-exports/previews/pair-the-people-phone.jpg"
+  },
+  {
+   "id": "every-new-file-in-a-folder",
+   "name": "Watched folder: every new file comes in",
+   "usefulness": 38,
+   "idea": "Name a folder once. Each file that lands there is taken in, and a log shows what came of it.",
+   "bestFor": "Files another program or a scanner writes every day: web orders, bank files, stock counts, scans.",
+   "avoidWhen": "The files look different every time, or it is one file only. Then match the columns by hand.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody has to remember it",
+     "Works with any program that can save a file",
+     "Every file leaves a line in the log"
+    ],
+    "costs": [
+     "Mistakes happen while nobody looks, so somebody must be told",
+     "Folder rights and passwords break one day",
+     "A half-copied or doubled file has to be caught"
+    ]
+   },
+   "seenIn": [
+    "Oracle Content Capture"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Title with the state as a switch: Watching or Stopped",
+     "Left: folder with Test, which files, columns, what to do with customers who are here already, where the file goes, whom to tell",
+     "Right: “What came in”, one line a file with counts and time, and a filter Not taken",
+     "A file that was not taken: the reason in words, and what to do",
+     "In the demo: buttons that put a file into the folder"
+    ],
+    "flow": [
+     "Name the folder and press Test",
+     "Choose the columns from an import you did before",
+     "Say what happens to customers who exist, and to the file afterwards",
+     "Switch it on",
+     "A file lands: it is read, counted and moved to Done",
+     "A file that does not fit moves to Not taken, and one person gets an email with the reason"
+    ],
+    "behaviour": [
+     "A file is taken whole or not at all. Rows left out are counted and listed",
+     "The same file again is noticed by its content, not by its name, and left out",
+     "Wait until a file has stopped growing before reading it",
+     "Never delete. Files move to Done or Not taken, so they can be put back",
+     "An import can be undone from its line in the log",
+     "Changes to the settings count from the next file on, and the page says so",
+     "If the folder cannot be reached, say since when, try again by itself, and email once, not each minute",
+     "Files that do not match the pattern stay where they are"
+    ],
+    "states": [
+     "Watching, with a log (default)",
+     "A file not taken, opened",
+     "Reading a file",
+     "First time: nothing came in yet",
+     "Stopped",
+     "Folder cannot be reached"
+    ],
+    "keyboard": [
+     "Tab follows the settings, then the log",
+     "Enter opens and closes a file’s line",
+     "Focus stays on the line while new files come in above it"
+    ],
+    "phone": "The log stands first, because that is what people check on the way. The settings follow below.",
+    "a11y": [
+     "New lines are announced politely, with the count",
+     "“Not taken” is a word with a sign, not only red",
+     "The switch says what it switches: “Watch this folder”"
+    ],
+    "copy": [
+     "“14 new, 2 updated”",
+     "“Not taken: no column named Email”",
+     "“Files wait there and nothing is lost.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Read the log and answer a file that was not taken"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "One email for each file that was not taken, with the reason and a link"
+    },
+    {
+     "formFactor": "any",
+     "ref": "integrations",
+     "how": "A direct connection between the two programs, where there is one"
+    }
+   ],
+   "alternatives": [
+    "match-check-import",
+    "what-came-in",
+    "scheduled-export",
+    "integrations"
+   ],
+   "states": [
+    "default",
+    "not-taken",
+    "reading",
+    "first-time",
+    "paused",
+    "folder-gone"
+   ],
+   "height": 860,
+   "width": "container",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/onboarding/imports-exports/every-new-file-in-a-folder.html",
+   "preview": "web/onboarding/imports-exports/previews/every-new-file-in-a-folder.jpg",
+   "previewSize": [
+    938,
+    699
+   ],
+   "previewPhone": "web/onboarding/imports-exports/previews/every-new-file-in-a-folder-phone.jpg"
   },
   {
    "id": "sample-record-mapping",

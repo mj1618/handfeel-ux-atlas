@@ -3,7 +3,7 @@
 
 The child's weight, length or head as a line between the usual curves, with one plain sentence.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Parents and doctors who follow a child from birth to 2 years, and later to 18 with other tables

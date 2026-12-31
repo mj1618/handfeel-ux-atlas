@@ -3,7 +3,7 @@
 
 Get the best short parts of a recording with a reason for each. Play, trim, then keep or drop.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Teams that record talks every week and post short parts of them.

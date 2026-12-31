@@ -3,7 +3,7 @@
 
 A line per driver over the week, with duties as bars and rest drawn in. A duty that breaks the rest does not fit.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Trains, buses, planes, ships and long-haul trucks, where duties cross midnight and people sleep away.

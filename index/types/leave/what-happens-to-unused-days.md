@@ -3,7 +3,7 @@
 
 A preview for each person: how many days move on, are paid out or end, before the new year opens.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leave.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The office, once a year, when a limit decides how many days may move on.

@@ -3,7 +3,7 @@
 
 Press a floor on the building. See which homes are free, with plan, view and price.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Developers with one building or project of 10 to 200 homes
@@ -81,3 +81,4 @@ Filters, building, then the floor under it. Floor labels keep large letters. A h
 - [Property search first](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/property-search-first.md): A search box on a street picture, homes right below, then selling, areas and agents.
 - [Seat map](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps/seat-map.md) in Seat, desk and room finders: All seats on one plan; press the free ones you want.
 - [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md): Find a home, room, vehicle or thing to hire, judge it from its page, then ask for it, book it or go and see it.
+- Alternative to [Build your house: plan, rooms, finish](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/build-your-house-in-steps.md): Choose house and plot, change rooms on the plan, then the finishes. The price grows with every choice.

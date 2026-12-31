@@ -3,7 +3,7 @@
 
 Swipe through your packs and press a sticker to send it; the plus adds more packs.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Messengers, communities, brands with characters
@@ -81,3 +81,5 @@ In the place of the keyboard, four in a row. The row of packs slides sideways, t
 - [Sticker from your own photo](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/sticker-from-your-photo.md): Pick a photo, press the person or thing to keep, and it becomes your sticker.
 - [Custom emoji upload](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/custom-emoji-upload.md) in Emoji, icon and special character pickers: Upload a picture, name it, and see it at real size on light and dark before you add it.
 - Alternative to [GIF picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/gif-picker.md): Popular GIFs first, search by feeling, and the chosen one waits in your message.
+- Alternative to [Custom emoji list with free places](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/custom-emoji-list-with-free-places.md) in Emoji, icon and special character pickers: All emoji your group has added: who added each, how often it is used, and places left.
+- Alternative to [Mix two emoji into a new one](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/mix-two-emoji.md): Choose two emoji and see them as one new face. Or build one from eyes, mouth and hat.

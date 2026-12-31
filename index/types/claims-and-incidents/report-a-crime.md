@@ -3,7 +3,7 @@
 
 Asks first whether it is happening now. Then what, when, what was taken and who saw it, up to a crime number.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Police and city services: theft, damage and fraud that are over, reported from home for the crime number.

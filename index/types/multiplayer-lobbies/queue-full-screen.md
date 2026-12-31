@@ -3,7 +3,7 @@
 
 One screen for the wait: the time in large figures and places that fill up.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Short waits, phones and consoles, games with nothing else to do
@@ -79,3 +79,4 @@ The same order. Places in two rows of four, Cancel across the whole width at the
 - [Match found: accept in time (ready check)](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/match-found-accept.md): A ring counts down 12 seconds. Accept, and see who else has.
 - [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md): Start something that takes minutes, carry on, and come back to a clear result.
 - Alternative to [Open games list (server browser)](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/open-games-list.md): A list of games others have opened, with free places. Press Join on the one you like.
+- Alternative to [Cross-play setting (who you are matched with)](https://mj1618.github.io/handfeel-ux-atlas/index/types/multiplayer-lobbies/who-you-are-matched-with.md): Three cards: everybody, same controls, or only your device. Each shows its waiting time.

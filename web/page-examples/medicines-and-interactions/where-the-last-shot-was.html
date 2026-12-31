@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Injection site map with the next spot</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body{background:var(--surface)}h1,h2,p,ul{margin:0}ul{padding:0;list-style:none}[tabindex="-1"]:focus{outline:0}
+.wrap{max-width:1040px;margin:0 auto;padding:var(--sp-6) var(--sp-8) var(--sp-8);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--sp-4) var(--sp-12);align-items:start}.wrap>*{min-width:0}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);border:0;margin:0;padding:0;min-width:0}.fig{min-width:0;text-align:center;font-size:13px;color:var(--text-muted)}.body{position:relative;margin:0 auto;max-width:290px}.body svg{display:block;width:100%}.skin{fill:var(--surface-2);stroke:var(--line-press)}.crease{fill:none;stroke:var(--line-press)}
+.zone{fill:none;stroke:transparent}.zone.is-on{fill:color-mix(in oklab,var(--accent) 12%,var(--surface));stroke:var(--accent);stroke-dasharray:3 3;stroke-width:.8}
+.sp{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;display:grid;place-items:center;cursor:pointer}.sp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.sp span{display:grid;place-items:center;width:10px;height:10px;border-radius:50%;border:1px solid var(--line-field);background:var(--surface);font-size:11px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}.sp:hover span{border-color:var(--text)}
+.sp.is-used span{width:22px;height:22px;border:0;background:color-mix(in oklab,var(--c2) var(--a),var(--surface));box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--c2) calc(var(--a)*3),var(--surface))}.sp.is-sore span{width:20px;height:20px;border:1.5px solid var(--bad);color:var(--bad);background:var(--surface)}
+.sp.is-next span{width:22px;height:22px;border:0;background:var(--primary);color:var(--on-primary);box-shadow:0 0 0 4px color-mix(in oklab,var(--primary) 28%,transparent)}.sp:has(:checked) span{outline:2.5px solid var(--text);outline-offset:2px}.sp:has(:focus-visible) span{outline:3px solid var(--accent);outline-offset:3px}
+.key{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:4px var(--sp-5);font-size:13px;color:var(--text-muted)}.key span{display:inline-flex;align-items:center;gap:6px}.key i{width:14px;height:14px;border-radius:50%;background:color-mix(in oklab,var(--c2) var(--a),var(--surface));box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--c2) calc(var(--a)*3),var(--surface))}
+.say{display:grid;gap:var(--sp-5);padding-top:var(--sp-4)}h1{font-size:30px;line-height:37px;font-weight:600;letter-spacing:-.02em;text-wrap:balance}.say .due{color:var(--text-muted)}.say .why{font-size:16px;line-height:24px}.acts{display:flex;flex-wrap:wrap;gap:var(--sp-3)}
+.last h2{font-size:14px;line-height:20px;font-weight:600;padding-bottom:6px;border-bottom:1px solid var(--line)}.last li{display:flex;justify-content:space-between;gap:var(--sp-3);padding:9px 0;border-bottom:1px solid var(--line)}.last li span:last-child{color:var(--text-muted);white-space:nowrap}
+.side{display:none}.foot{grid-column:1/-1}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);padding:var(--sp-4) var(--sp-4) var(--sp-8);gap:var(--sp-4)}.side{display:block}.side .ui-segment{width:100%}.maps{grid-template-columns:minmax(0,1fr)}.fig[data-off]{display:none}.fig figcaption{display:none}.body{max-width:min(300px,82vw)}.say{order:-1;gap:var(--sp-3);padding:0}h1{font-size:24px;line-height:31px}.side{order:-1}.acts .ui-btn{flex:1 1 auto}.last{margin-top:var(--sp-4)}.maps{order:-1}.say .last{display:none}.last--p{display:block!important}}.last--p{display:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="side"><span class="ui-segment" role="group" aria-label="Side of the body" id="face"><button aria-pressed="true" data-value="front">Front</button><button aria-pressed="false" data-value="back">Back</button></span></div>
+  <fieldset class="maps" id="maps"><legend class="ui-sr">Where on the body</legend></fieldset>
+  <section class="say"><div id="say" aria-live="polite" style="display:grid;gap:var(--sp-3)"></div><div class="acts" id="acts"></div><div class="last" id="last"></div></section>
+  <section class="last last--p" id="last2"></section>
+  <p class="ui-small ui-muted foot">Your plan: 3 injections a week, one part of the body per week, each spot rests 4 weeks. Agree yours with your nurse. Example data, not medical advice.</p>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),D=ui.date,T=D.today(),REST=28,on=n=>D.addDays(T,-n),dt=n=>{const d=on(n);return`${D.DAYS[d.getDay()].slice(0,3)} ${d.getDate()} ${D.MONTHS[d.getMonth()].slice(0,3)}`},full=n=>{const d=on(n);return`${D.DAYS[d.getDay()]} ${d.getDate()} ${D.MONTHS[d.getMonth()]}`}
+/* the figure of the weekly tracker, cut at the knee. Front faces you, back is seen from behind. */
+const H=[[8,50],[9,66],[24,73],[41,82],[49,106],[53,150],[60,198],[64,222],[58,234],[52,220],[49,196],[43,152],[35,112],[32,128],[25,166],[33,206],[36,240],[33,282],[26,318],[28,346],[18,402],[24,428],[8,431],[8,402],[9,346],[8,318],[5,264],[0,232]],pts=[...H.map(([x,y])=>[100+x,y]),...H.slice(0,-1).reverse().map(([x,y])=>[100-x,y])]
+const skin=pts.map((p,i)=>{if(!i)return`M${p}`;const a=pts[Math.max(0,i-2)],b=pts[i-1],n=pts[Math.min(pts.length-1,i+1)],k=.16;return`C${[b[0]+(p[0]-a[0])*k,b[1]+(p[1]-a[1])*k,p[0]-(n[0]-b[0])*k,p[1]-(n[1]-b[1])*k].map(v=>v.toFixed(1))} ${p}`}).join('')+'Z'
+/* parts in the order they take turns: [name, side, box, four spots clockwise] */
+const Z={bul:['Belly, upper left','front',[102,150,27,26]],bll:['Belly, lower left','front',[102,180,27,26]],blr:['Belly, lower right','front',[71,180,27,26]],bur:['Belly, upper right','front',[71,150,27,26]],tl:['Left thigh','front',[109,250,23,42]],tr:['Right thigh','front',[68,250,23,42]],ul:['Left buttock','back',[70,196,27,27]],ur:['Right buttock','back',[103,196,27,27]]},KEYS=Object.keys(Z),CL=['upper inside','upper outside','lower outside','lower inside']
+const spots={};KEYS.forEach(k=>{const[,,[x,y,w,h]]=Z[k],l=x<90;[[l?1:0,0],[l?0:1,0],[l?0:1,1],[l?1:0,1]].forEach(([a,b],i)=>{spots[`${k}${i}`]={z:k,i,x:x+w*(a?.79:.21),y:y+h*(b?.8:.2)}})})
+let log=[],sore=new Set,pick,sure=false,side='front'
+const ago=id=>log.find(l=>l.id===id)?.n??null,name=id=>`${Z[spots[id].z][0]}, ${CL[spots[id].i]}`,free=id=>!sore.has(id)&&(ago(id)===null||ago(id)>=REST),zoneAgo=k=>Math.min(...[0,1,2,3].map(i=>ago(k+i)??999))
+function next(){const last=log[0]&&spots[log[0].id].z,week=log.filter(l=>l.n<=T.getDay()-1&&l.n>=0).map(l=>spots[l.id].z)[0],go=k=>[0,1,2,3].map(i=>k+i).find(free);if(week&&go(week))return go(week);const s=last?KEYS.indexOf(last):-1;for(let i=1;i<=8;i++){const k=KEYS[(s+i+8)%8];if(go(k))return go(k)}return null}
+function map(){const nx=next(),nz=nx&&spots[nx].z;$('#maps').innerHTML='<legend class="ui-sr">Where on the body</legend>'+['front','back'].map(f=>`<figure class="fig" style="margin:0" ${f===side?'':'data-off'}><div class="body"><svg viewBox="28 64 144 244" aria-hidden="true"><path class="skin" d="${skin}"/>${f==='front'?'<circle class="crease" cx="100" cy="178" r="2.2"/>':'<path class="crease" d="M100 196v32M80 230q10 5 18 0M102 230q9 5 18 0M100 84v96"/>'}${nz&&Z[nz][1]===f?(([x,y,w,h])=>`<rect class="zone is-on" x="${x-1}" y="${y-1}" width="${w+2}" height="${h+2}" rx="6"/>`)(Z[nz][2]):''}</svg>${Object.entries(spots).filter(([,s])=>Z[s.z][1]===f).map(([id,s])=>{const n=ago(id),u=n!==null&&n<REST,c=sore.has(id)?'is-sore':u?'is-used':id===nx?'is-next':'';return`<label class="sp ${c}" style="left:${((s.x-28)/144*100).toFixed(2)}%;top:${((s.y-64)/244*100).toFixed(2)}%;--a:${u?Math.round(33-n/REST*26):0}%"><input type="radio" name="spot" value="${id}" ${id===pick?'checked':''} aria-label="${name(id)}, ${sore.has(id)?'marked as sore':n===null?'not used yet':`used ${n?`${n} days ago`:'today'}`}${id===nx?', next':''}"><span>${sore.has(id)?ui.icon('x','sm'):u?n:''}</span></label>`}).join('')}</div><figcaption>${f==='front'?'Front':'Back'}</figcaption></figure>`).join('')+`<p class="key"><span><i style="--a:33%"></i>Just used</span><span><i style="--a:7%"></i>4 weeks ago</span><span>Number: days ago</span></p>`}
+const isDone=()=>log[0]?.n===0
+function say(){const nx=next(),id=pick,n=ago(id),z=Z[spots[id].z],done=isDone();let h,w,b,tone='';
+ const lead=done?`<p class="due">Done for today. Next injection on ${full(-2)}.</p>`:`<p class="due">Injection due today, ${full(0)}</p>`
+ if(sore.has(id)){h=name(id);w='Marked as sore or lumpy. Leave it alone until your nurse has seen it.';tone='bad';b=`<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="next">Show the next spot</button><button class="ui-btn ui-btn--lg" data-do="heal">It is fine again</button>`}
+ else if(done&&id===log[0].id){h=name(id);w=`Used today. It rests until ${full(-REST)}.`;b=`<button class="ui-btn ui-btn--lg" data-do="undo">Undo</button><button class="ui-btn ui-btn--lg" data-do="sore">It is sore or lumpy</button>`}
+ else if(n!==null&&n<REST){h=name(id);w=`Used ${n} days ago. Let it rest until ${full(n-REST)}.`;tone='warn';b=`<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="next">Take the next spot instead</button>${done?'':`<button class="ui-btn ui-btn--lg" data-do="any">Use it anyway</button>`}`}
+ else{const s=id===nx;h=done?name(id):s?`Next: ${name(id).toLowerCase()}`:name(id);w=n===null?'Not used yet.':`Last used ${full(n)}, ${n} days ago.`;if(s&&!done)w+=` This part of the body has its turn this week.`;b=done?`<button class="ui-btn ui-btn--lg" data-do="sore">It is sore or lumpy</button>`:`<button class="ui-btn ui-btn--primary ui-btn--lg" data-do="use">I injected here</button><button class="ui-btn ui-btn--lg" data-do="sore">It is sore or lumpy</button>`}
+ $('#say').innerHTML=`${lead}<h1 tabindex="-1">${h}</h1>${tone?`<div class="ui-alert ui-alert--${tone}">${ui.icon('alert')}<div class="ui-alert__body"><p>${w}</p></div></div>`:`<p class="why">${w}</p>`}`;$('#acts').innerHTML=b
+ $('#last').innerHTML=$('#last2').innerHTML=log.length?`<h2>Last injections</h2><ul>${log.slice(0,4).map(l=>`<li><span>${name(l.id)}</span><span>${l.n?dt(l.n):'Today'}</span></li>`).join('')}</ul>`:'<h2>No injections yet</h2>'}
+const setSide=f=>{side=f;for(const b of $('#face').children)b.setAttribute('aria-pressed',b.dataset.value===f);document.querySelectorAll('.fig').forEach((g,i)=>g.toggleAttribute('data-off',(i?'back':'front')!==f))}
+const go=id=>{pick=id;side=Z[spots[id].z][1];map();setSide(side);say()}
+$('#maps').addEventListener('change',e=>{pick=e.target.value;say()});$('#face').addEventListener('ui:change',e=>setSide(e.detail.value))
+$('#acts').addEventListener('click',e=>{const a=e.target.closest('[data-do]')?.dataset.do;if(!a)return;const id=pick;if(a==='use'||a==='any'){const old=log;log=[{id,n:0},...log.filter(l=>l.id!==id)];go(id);ui.toast(`Saved: ${name(id).toLowerCase()}`,{action:'Undo',ms:10000,onAction(){log=old;go(id)}})}if(a==='undo'){log=log.slice(1);go(next()||id)}if(a==='next')go(next()||id);if(a==='sore'){sore.add(id);go(isDone()?id:next()||id);ui.toast(`${name(id)} is left out until you say it is fine`,{action:'Undo',onAction(){sore.delete(id);go(id)}})}if(a==='heal'){sore.delete(id);go(id)}$('#say h1').focus({preventScroll:true});ui.settle($('#acts'))})
+/* Monday, Wednesday, Friday for eight weeks; one part a week. Today is a Monday. */
+const past=()=>{const l=[];for(let w=1;w<=8;w++)[0,1,2].forEach(j=>l.push({id:KEYS[(12-w)%8]+(2-j),n:w*7-4+j*2}));return l.sort((a,b)=>a.n-b.n)}
+document.addEventListener('ui:state',()=>{const s=ui.state;log=s==='nothing-yet'?[]:past();sore=new Set(s==='sore-spot'?[log[3].id]:[]);if(s==='saved'){const id=next();log=[{id,n:0},...log];return go(id)}go(s==='too-soon'?log[1].id:s==='sore-spot'?log[3].id:s==='back'?'ul0':next())})
+}
+</script>
+</body>
+</html>

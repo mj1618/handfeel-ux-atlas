@@ -4,7 +4,7 @@
 Pick out exactly the part of a picture, or the shapes in a drawing, that you want to change.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: selection tools, selection tools for pixels, marquee, lasso, magic wand, magnetic lasso, polygonal lasso, elliptical marquee, fuzzy select, scissors select, intelligent scissors, select similar, select same fill, select everything alike, magic selection by property, select matching, isolation mode, enter group, edit in place, local view, focus on group, marching ants, select by colour, refine edge, select and mask, edge brush, feather, matting, hair selection, cut out hair, decontaminate colours.
+9 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: selection tools, selection tools for pixels, marquee, lasso, magic wand, magnetic lasso, polygonal lasso, elliptical marquee, fuzzy select, scissors select, intelligent scissors, select similar, select same fill, select everything alike, magic selection by property, select matching, isolation mode, enter group, edit in place, local view, focus on group, marching ants, select by colour, refine edge, select and mask, edge brush, feather, matting, hair selection, cut out hair, decontaminate colours, what can be picked, selection filter, selectable kinds, select only text, filter by object type, click through objects, pick filter.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,6 +17,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If many shapes should change together and share an exact colour, line or kind: **Select same** (`select-same`). Two clicks, and the list says how many it will take.
 - If the shapes were coloured by eye, or came from different files: **Select similar with a tolerance** (`select-similar`). It takes near matches too, and shows where the next ones begin.
 - If the selection is right, but its edge is hard, or hair and fur are missing: **Refine the edge of a selection** (`refine-the-edge`). A brush finds the hair, and black, white and mask show what is still wrong.
+- If shapes, lines, text and measurements lie on top of each other: **Only these kinds can be selected** (`only-these-kinds`). You say once what a click may take, and everything else is passed over.
 
 ## Compare
 
@@ -30,6 +31,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Refine the edge of a selection | A selection of pixels | A brush along the edge | Highest, down to single hairs | Two or three tries | Good, ring under the finger | High: judging every pixel |
 | Select similar with a tolerance | Shapes | One shape and how close | You set it | Short | Good, panel below | Medium: measuring colours |
 | Magnetic lasso | Pixels with clear edges | A rough line along the edge | High on strong edges | A few tries | Good, lift and go on | High: edge search |
+| Only these kinds can be selected | Shapes, lines, text | Ticks for the kinds | Exact, by kind | None: a list of ticks | Good, ticks below the drawing | Low |
 
 ## Options
 
@@ -72,6 +74,11 @@ Click a shape, tick what counts and slide how different the others may be. Best 
 
 Move roughly along an edge and the line clings to it. Best for: Things with a clear edge but many colours: products, people against a plain wall. Avoid when: The edge is soft, or hair and leaves run into a busy background.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/magnetic-lasso.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/previews/magnetic-lasso.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/previews/magnetic-lasso-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/magnetic-lasso.html)
+
+### 9. Only these kinds can be selected (`only-these-kinds`)
+
+Tick which kinds a click or a box may take. Everything else is passed over. Best for: Crowded drawings and plans where shapes, lines, text and measurements lie on top of each other. Avoid when: Drawings with one kind of thing, or few enough that every click hits the right one.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/selection-tools/only-these-kinds.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/previews/only-these-kinds.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/previews/only-these-kinds-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/files-content/selection-tools/only-these-kinds.html)
 
 ## Pitfalls
 

@@ -3,7 +3,7 @@
  "name": "Game status displays",
  "section": "page-examples",
  "job": "See in the middle of a game what you have, what acts on you and what to do next, without looking away.",
- "summary": "Hotbar, quest tracker, buff icons, bars over figures, ammo counter, crosshair and lock-on.",
+ "summary": "Resource bar, hotbar, quest tracker, buff icons, bars over figures, ammo counter, crosshair and lock-on.",
  "usefulness": 20,
  "aka": [
   "HUD elements",
@@ -33,7 +33,13 @@
   "lock-on indicator",
   "target frame",
   "trajectory preview",
-  "aim line"
+  "aim line",
+  "resource bar",
+  "currency header",
+  "currency bar",
+  "stock and income",
+  "resource counter",
+  "top bar of a strategy game"
  ],
  "tags": [
   "game",
@@ -41,7 +47,8 @@
   "status",
   "overlay",
   "keyboard",
-  "controller"
+  "controller",
+  "resources"
  ],
  "decide": [
   {
@@ -83,6 +90,11 @@
    "if": "The game is played with a controller and has a few things of four kinds",
    "use": "cross-hotbar",
    "because": "Four directions are found without looking. Nine slots are not."
+  },
+  {
+   "if": "Players collect goods and spend them on building",
+   "use": "resource-bar",
+   "because": "Stock, growth and room in the store stand on top, and the good that runs out turns red in time."
   }
  ],
  "compare": {
@@ -158,6 +170,14 @@
     "One corner",
     "Controller",
     "Low"
+   ],
+   "resource-bar": [
+    "What do I own, what grows?",
+    "Top edge",
+    "Number, then rate",
+    "One strip, always",
+    "Mouse, touch",
+    "Medium: rates, reasons"
    ]
   }
  },
@@ -173,7 +193,8 @@
   "Size, gap, thickness, outline and colour of the crosshair, chosen by the player",
   "Circle, chevron or angle marks instead of a cross",
   "Sound with a low magazine and with a hit",
-  "Seeing the parts only when they change, as in game-screens/game-hud"
+  "Seeing the parts only when they change, as in game-screens/game-hud",
+  "Rates by the minute, the hour or the turn in a resource bar"
  ],
  "pitfalls": [
   "Everything is always on the screen. Leave away what does not change a decision in the next few seconds.",
@@ -185,7 +206,8 @@
   "The quest says \"Continue the story\". Say what to do: \"Pick apples, 2 of 5\".",
   "Icons change their order while a time runs, and the hand presses the wrong one.",
   "Lock-on jumps to somebody behind a wall or outside the picture.",
-  "Something fades away and nobody says how to bring it back."
+  "Something fades away and nobody says how to bring it back.",
+  "A stock without its direction. 320 wood is good or bad only with “+19 a minute” beside it."
  ],
  "usedIn": [
   "game-screens",
@@ -302,9 +324,142 @@
    "howUsed": "Why the life of an opponent is shown: players see whether their plan works and how many hits are left.",
    "accessed": "2026-12-31",
    "verified": true
+  },
+  {
+   "title": "Resources",
+   "url": "https://wiki.kittensgame.com/en/general-information/resources",
+   "publisher": "Kittens Game Wiki",
+   "howUsed": "Each good has a store with a limit that buildings raise, and a rate made of what is produced less what is used. Basis for resource-bar.",
+   "accessed": "2026-12-31",
+   "verified": true,
+   "product": "Kittens Game"
+  },
+  {
+   "title": "Production statistics",
+   "url": "https://wiki.factorio.com/Production_statistics",
+   "publisher": "Factorio Wiki",
+   "howUsed": "What is produced and what is consumed, side by side and by the minute. Informed the window that opens from resource-bar.",
+   "accessed": "2026-12-31",
+   "verified": true,
+   "product": "Factorio"
   }
  ],
  "variants": [
+  {
+   "id": "resource-bar",
+   "name": "Resource bar with stock and growth",
+   "usefulness": 23,
+   "idea": "Each good on top with what you own, what comes in a minute and how full the store is.",
+   "bestFor": "Building, farming, strategy and idle games with three to seven goods",
+   "avoidWhen": "One kind of coin only. A single number in the corner does that",
+   "tradeoffs": {
+    "gains": [
+     "Trouble shows minutes before it happens",
+     "The reason is one press away, with the cure",
+     "The price of a building shows on the goods it takes"
+    ],
+    "costs": [
+     "A strip across the top at all times",
+     "More than seven goods do not fit on a phone"
+    ]
+   },
+   "seenIn": [
+    "Kittens Game",
+    "Factorio, in a window of its own"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Dark strip along the top edge with one field for each good: wood, stone, grain, iron, people",
+     "In a field: picture, stock in 24 px, limit in small, below it the rate (“+19 a min”), and a thin bar for how full the store is",
+     "Along the bottom edge the buildings",
+     "A window under the field: “Grain: 17 of 500”, one sentence, what brings and what takes it, the sum, and one button that helps"
+    ],
+    "flow": [
+     "The stock counts up or down by itself",
+     "Grain gets less: under five minutes its field turns red, and the rate becomes “Gone in 2:15”",
+     "Press the field: farm +20, bread −10, horses −18, together −8. The button offers a farm",
+     "Point at a building, or reach it with Tab: its price stands on the goods as “−60”. A good that is short has a yellow mark",
+     "Build: the stock drops, the rate changes at once, the house stands in the village. Undo is offered"
+    ],
+    "behaviour": [
+     "The rate is the sum of everything that brings and takes. Field and window use the same list",
+     "Red when a good falls and lasts less than five minutes, or is used up",
+     "Yellow “Store is full” when more comes in than fits. The window says how much is lost, and offers a store",
+     "No change is written as ±0, not left out",
+     "People have beds in place of a store, and free beds in place of a rate",
+     "Too little for a building: the message says what is missing and when it will be there",
+     "The order of the goods never changes"
+    ],
+    "states": [
+     "Default: grain runs out, its field is red",
+     "Calm: all goods grow",
+     "Why: the window for grain is open",
+     "Price: a building is pointed at, the prices stand on the goods",
+     "Full: wood is at its limit",
+     "Empty: no grain left"
+    ],
+    "keyboard": [
+     "Tab: through the goods, then the buildings",
+     "Enter: opens the window, or builds",
+     "Escape: closes the window"
+    ],
+    "phone": "Five narrow fields next to each other: picture, stock, short rate (“+19”, “2:15 left”), bar. The limit is left to the window, which comes up from the bottom.",
+    "a11y": [
+     "A field is a button with the name “Grain: 18 of 500, Gone in 2:15”",
+     "A good that turns red is read out once",
+     "Red comes with words, and so does yellow"
+    ],
+    "copy": [
+     "“Gone in 2:15”, not “Low”",
+     "“Full. 19 a minute are lost.”",
+     "“35 stone missing. There in about 5 min.”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "Short figures without limits, the rest in a sheet"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "As on a desktop"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "Only the goods that change a decision now, the rest on a button"
+    }
+   ],
+   "alternatives": [
+    "ammo-counter",
+    "game-screens/game-hud",
+    "stat-tiles"
+   ],
+   "states": [
+    "default",
+    "calm",
+    "why",
+    "price",
+    "full",
+    "empty"
+   ],
+   "height": 800,
+   "width": "full",
+   "apps": [
+    "any"
+   ],
+   "linkedFrom": [],
+   "path": "web/page-examples/game-status-displays/resource-bar.html",
+   "preview": "web/page-examples/game-status-displays/previews/resource-bar.jpg",
+   "previewSize": [
+    1200,
+    800
+   ],
+   "previewPhone": "web/page-examples/game-status-displays/previews/resource-bar-phone.jpg"
+  },
   {
    "id": "hotbar",
    "name": "Hotbar",
@@ -865,7 +1020,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "game-status-displays/resource-bar",
+     "as": "alternative"
+    }
+   ],
    "path": "web/page-examples/game-status-displays/ammo-counter.html",
    "preview": "web/page-examples/game-status-displays/previews/ammo-counter.jpg",
    "previewSize": [

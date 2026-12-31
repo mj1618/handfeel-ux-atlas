@@ -3,7 +3,7 @@
 
 Say why you cannot do it, pick a similar one, and swap it for today or for good.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Training apps with a fixed plan, used in a gym where machines are taken.

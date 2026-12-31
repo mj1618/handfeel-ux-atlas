@@ -3,7 +3,7 @@
 
 Mark a sentence in the script and choose a size: it becomes a shot, with a line beside it.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Films with dialogue or a written script, where nothing may be forgotten.

@@ -3,7 +3,7 @@
 
 A result that needs care comes with the time a doctor calls you, above the number itself.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Tests that can find something serious: blood sugar, infections, cancer checks
@@ -83,3 +83,4 @@ One column. The button of the call is as wide as its box. Times come as a sheet.
 - [Home test, from kit to result](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests/home-test-kit-steps.md): One page for one test: register the kit by its number, take the sample, post it, read the result.
 - [Share your record with a doctor or family](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-record-pages/share-with-doctor-or-family.md) in Health record and test result pages: Choose who, which parts and until when; beside it you see exactly what they will see.
 - Alternative to [Mole and skin spot photos over time](https://mj1618.github.io/handfeel-ux-atlas/index/types/body-scan-results/mole-photo-comparison.md) in Body scan results: The same spot on two dates at the same scale, with its size, and when to show it to a doctor.
+- Alternative to [You were near someone who was ill (exposure alert)](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests/you-were-near-someone-ill.md): A warning says when and how close it was, how big the risk is, and on which day to test.

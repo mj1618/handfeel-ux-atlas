@@ -3,7 +3,7 @@
 
 After you leave: go back in, open the notes, or give stars. Few stars ask what was wrong.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every product with video or voice calls. It is the last thing people see of a call.

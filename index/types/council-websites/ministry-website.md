@@ -3,7 +3,7 @@
 
 The latest decision first, then news, the minister, open plans and contacts.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Departments, agencies and mayors' offices that explain decisions
@@ -78,3 +78,4 @@ Picture, story, services, news, minister, plans. The header links are in a menu 
 - [About pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/about-pages.md): Find out who is behind a company, and whether to trust them.
 - Alternative to [What we heard and what was decided](https://mj1618.github.io/handfeel-ux-atlas/index/types/public-consultations/consultation-outcome.md) in Public consultations and planning notices: The decision first, then what people said beside what was changed, or why it was not.
 - Alternative to [Office holder page: who holds it, now and before](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/who-holds-this-office.md): One office: who has it now, what it answers for, how to write, and everybody who had it before.
+- Alternative to [Embassy website: where are you from](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/embassy-website.md): Two questions, your passport and what you want, give the visa, fee and papers. Help in trouble stands on top.

@@ -3,7 +3,7 @@
 
 Say what you see while you look at the scan. Each sentence goes to its part, the impression is drafted.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Radiologists who read many scans a day and must keep their eyes on the picture.

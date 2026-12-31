@@ -3,7 +3,7 @@
 
 Every format with how long it takes, then where to collect it and from when.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Libraries with waiting lists, several branches, or e-books beside paper.
@@ -78,3 +78,4 @@ Small cover beside the title, then one column. The button is as wide as the scre
 - [Library catalogue search with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues/catalogue-search-with-filters.md): Search by title, author or subject; each row says if the book is on the shelf.
 - [My loans and reservations](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues/loans-and-reservations.md): What is due, what is ready and what you wait for, with Renew and Deliver later.
 - Alternative to [Course reading list by week](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-home-pages/reading-list-by-week.md) in Course home pages: What to read each week, must or extra, with one button to get each book, scan or page.
+- Alternative to [Recall a book someone else has](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues/ask-for-a-loan-back.md): Ask for a book on loan; the borrower gets a shorter date with the reason, you see the new day.

@@ -3,7 +3,7 @@
 
 Point the camera at a sign. The translation stands in place of the words.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translators.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/translators.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Signs, labels, menus, instructions, letters on paper
@@ -76,3 +76,4 @@ This is its home: the picture fills the screen and the buttons are under the thu
 
 - [Translator with two boxes](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators/two-box-translator.md): Your text on the left, the translation on the right. It changes as you type.
 - [Line by line translation](https://mj1618.github.io/handfeel-ux-atlas/index/types/translations/line-by-line-translation.md) in Translated pages and texts: The meaning stands in grey under every sentence, or under every single word.
+- Alternative to [Languages kept on the device](https://mj1618.github.io/handfeel-ux-atlas/index/types/translators/languages-kept-on-the-device.md): Load languages before the trip, and see what each pair can do without internet.

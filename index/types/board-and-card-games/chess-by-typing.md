@@ -3,7 +3,7 @@
 
 Type a move such as Nf3. While you type, the moves that fit are listed and shown on the board.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Club players, fast games on a keyboard, and people who cannot see or point
@@ -78,3 +78,4 @@ The board stays in sight because the phone’s own keyboard does not open. Three
 
 - [Chess board](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/chess-board.md): Press a piece and dots show where it can go. Then press a square, or drag it there.
 - Alternative to [Chess move list](https://mj1618.github.io/handfeel-ux-atlas/index/types/chess-analysis/move-list.md) in Chess analysis and training: The whole game stands beside the board in two columns. Press a move and the board shows it.
+- Alternative to [How to play: rules beside the board](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/rules-beside-the-board.md): The rule that matters now stands beside the board, with a small board to try it on.

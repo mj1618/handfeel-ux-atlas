@@ -4,7 +4,7 @@
 Tell a business what you want, once, and know what happens next and when.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: enquiry form, inquiry form, quote request form, request a quote, get a quote, RFQ form, lead form, request a callback form, estimate form, project brief form, quote cart, compare quotes, photo estimate, photo quote, quote from photos, price from pictures, virtual estimate, send photos for a quote.
+8 options, most useful first. Usefulness 60 of 100, which is how likely a normal product needs this. Also called: enquiry form, inquiry form, quote request form, request a quote, get a quote, RFQ form, lead form, request a callback form, estimate form, project brief form, quote cart, compare quotes, photo estimate, photo quote, quote from photos, price from pictures, virtual estimate, send photos for a quote, lawn measure tool, measure my lawn, turf area, lawn size calculator, area calculator with price, draw on map quote, roof measure quote, instant quote from map.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If they want several products in numbers: wholesale, hire, furniture: **List of items to price** (`list-of-items-to-price`). The list is built while looking around, and one price comes back for all of it.
 - If you run a marketplace or directory of firms: **Ask several firms at once** (`ask-several-firms`). One description goes to three firms, and the answers can be compared line by line.
 - If most of the price can be seen: painting, moving, repairs to a car: **Photos in, a price back** (`price-from-photos`). Three photos say more than ten questions, and the pins show what the price is made of.
+- If the price goes by area, and the area is seen from above: **Draw the area, get a price** (`draw-the-area-get-a-price`). People draw the place themselves and see the price at once. Nobody drives there to measure.
 
 ## Compare
 
@@ -27,6 +28,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Estimate while you answer | Five choices, then an email | A price range at once | Immediately | About a minute | Yes, as a range | Price stays at the top |
 | Photos in, a price back | Three photos, a few ticks | A range pinned to the photos | By noon the next day | One to two minutes | Yes, as a range before the visit | Made for it: opens the camera |
 | List of items to price | Products, numbers, notes | One price for the list | One working day | As long as you browse | List prices only | List opens as a sheet |
+| Draw the area, get a price | Address and an outline | Size and a firm price | At once | One or two minutes | Yes | Good, corners for fingers |
 | Ask several firms at once | One description, three firms | Three offers side by side | Hours to three days | Two to three minutes | Usual prices per firm | Offers one below the other |
 
 ## Options
@@ -61,7 +63,12 @@ Three photos and a few ticks go in. The price comes back pinned to the photos, i
 Collect products and numbers while you look around, then send the list for one price. Best for: Wholesale, hire, furniture, building supplies, print: many pieces, negotiable prices. Avoid when: Prices are fixed. Then it is a basket.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/list-of-items-to-price.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/enquiry-forms/previews/list-of-items-to-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/enquiry-forms/previews/list-of-items-to-price-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/enquiry-forms/list-of-items-to-price.html)
 
-### 7. Ask several firms at once (`ask-several-firms`)
+### 7. Draw the area, get a price (`draw-the-area-get-a-price`)
+
+Type the address, draw round the lawn on the photo from above, and the size and price follow the line. Best for: Work priced by area that is seen from above: lawns, roofs, drives, fences, snow, solar panels. Avoid when: The price hangs on what is inside, or trees hide the ground. Ask for photos or a visit.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/draw-the-area-get-a-price.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/enquiry-forms/previews/draw-the-area-get-a-price.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/enquiry-forms/previews/draw-the-area-get-a-price-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/enquiry-forms/draw-the-area-get-a-price.html)
+
+### 8. Ask several firms at once (`ask-several-firms`)
 
 Describe the job once, choose up to three firms and compare their answers side by side. Best for: Marketplaces, directories, venue finders and buyers inside large companies. Avoid when: You are one firm: do not send your visitors to others.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms/ask-several-firms.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/enquiry-forms/previews/ask-several-firms.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/enquiry-forms/previews/ask-several-firms-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/enquiry-forms/ask-several-firms.html)
@@ -80,9 +87,10 @@ Describe the job once, choose up to three firms and compare their answers side b
 - A receipt that does not repeat what was sent. Send a copy.
 - Passing one enquiry to many firms without saying so. Calls from strangers end trust in the site.
 - A sum for the photos without saying what it is for. Pin each item to the place it belongs to.
+- An outline found by the computer and shown as a fact. Let people pull the corners, and offer the size as a number too.
 
 ## Often used with it
 
-[Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Solution pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages.md), [Staff profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md), [Course catalogues](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md), [Partner, sponsor and referral pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md)
+[Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Services sections and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/services-pages.md), [Form sent and thank-you pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-sent-pages.md), [Validation and errors](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-validation.md), [File uploads](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads.md), [Quotes and approvals by customers](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md), [Name, title, email, username and web address fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md), [Sales pipelines](https://mj1618.github.io/handfeel-ux-atlas/index/types/pipelines.md), [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md), [Measure on maps and plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/measure-on-maps-and-plans.md), [Address and place fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/address-fields.md), [Shop home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/shop-home-pages.md), [Offline, sync and live presence](https://mj1618.github.io/handfeel-ux-atlas/index/types/sync-presence.md), [Solution pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/solution-pages.md), [Staff profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md), [Course catalogues](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-catalogues.md), [Partner, sponsor and referral pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/partner-pages.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=enquiry-forms. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.json

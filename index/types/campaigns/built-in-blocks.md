@@ -3,7 +3,7 @@
 
 Build the email from blocks: add, drag and type right in it, with settings at the side.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/campaigns.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Newsletters and offers with pictures, products and buttons, made by people who do not write code.

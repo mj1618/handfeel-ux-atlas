@@ -3,7 +3,7 @@
 
 Pick a photo, press the person or thing to keep, and it becomes your sticker.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Families, friends, teams with a dog in the office
@@ -77,3 +77,4 @@ Photo on top, the sticker below it, the button at full width. Press and hold in 
 - [Sticker picker with packs](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/sticker-packs.md): Swipe through your packs and press a sticker to send it; the plus adds more packs.
 - [Custom emoji upload](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/custom-emoji-upload.md) in Emoji, icon and special character pickers: Upload a picture, name it, and see it at real size on light and dark before you add it.
 - [Image frame with drag to reposition](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields/drag-to-reposition-frame.md) in Profile picture and photo fields: The empty frame has the real shape; drop a picture in and drag it until it sits right.
+- Alternative to [Mix two emoji into a new one](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/mix-two-emoji.md): Choose two emoji and see them as one new face. Or build one from eyes, mouth and hat.

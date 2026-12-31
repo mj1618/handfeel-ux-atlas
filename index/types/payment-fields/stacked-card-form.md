@@ -3,7 +3,7 @@
 
 Number, expiry, security code and name, each in its own labelled field.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Almost every product that takes cards: checkouts, subscriptions, adding a card in settings.

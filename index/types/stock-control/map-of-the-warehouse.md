@@ -85,3 +85,4 @@ The same map in full width with six bays of 44 px or more across. The bay opens 
 - [Stock by location](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/counts-by-place.md): Every product shows what can be sold; open it to see where it is and what is promised.
 - [Barcode stocktake](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/count-with-a-scanner.md): Scan item after item along the shelf; only at the end you see which counts differ.
 - Alternative to [Which stock leaves first](https://mj1618.github.io/handfeel-ux-atlas/index/types/stock-control/which-stock-leaves-first.md): Choose a rule per product, such as first to expire, and see on real batches what the next order takes.
+- Alternative to [Trailer yard map](https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen/yard-map.md) in Logistics and delivery pages: The yard from above: each place with its trailer, full or empty, and how long it has stood.

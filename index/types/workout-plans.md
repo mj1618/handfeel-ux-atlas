@@ -4,7 +4,7 @@
 Set the training for the coming weeks, for one person or a group, and see who keeps to it.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-13 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: workout builder, workout routine builder, workout planner, workout programme builder, workout program builder, programme designer, exercise plan, coach planner, training plan, workout calendar, season plan, annual training plan, periodisation, periodization, fitness challenge, wellness challenge, 30-day challenge, step contest, step challenge, leaderboard, exercise library, exercise finder, exercise database, muscle map, body map, exercises by muscle, exercise video grid, exercise detail page, exercise page, exercise instructions, exercise demo video, how-to video loop, form check, exercise history, personal records, PT dashboard, coach dashboard, client list for trainers, client compliance, missed workouts, one-rep max, 1RM calculator, one-rep max estimate, strength estimate, rep max table, training percentages, substitute exercise, replace exercise, alternative exercises, exercise substitution.
+16 options, most useful first. Usefulness 29 of 100, which is how likely a normal product needs this. Also called: workout builder, workout routine builder, workout planner, workout programme builder, workout program builder, programme designer, exercise plan, coach planner, training plan, workout calendar, season plan, annual training plan, periodisation, periodization, fitness challenge, wellness challenge, 30-day challenge, step contest, step challenge, leaderboard, exercise library, exercise finder, exercise database, muscle map, body map, exercises by muscle, exercise video grid, exercise detail page, exercise page, exercise instructions, exercise demo video, how-to video loop, form check, exercise history, personal records, PT dashboard, coach dashboard, client list for trainers, client compliance, missed workouts, one-rep max, 1RM calculator, one-rep max estimate, strength estimate, rep max table, training percentages, substitute exercise, replace exercise, alternative exercises, exercise substitution, interval workout builder, structured workout editor, interval blocks, custom workout, couch to 5k, C25K, beginner running plan, learn to run, training split, split planner, body part split, push pull legs, upper lower split, muscle groups by day.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If a coach has many clients and asks each morning who needs a word: **Coach's client list: who trained, who slipped** (`who-trained-who-slipped`). Those who wrote or missed stand on top, with the reason and the two usual answers.
 - If the machine is taken, or a movement hurts today: **Swap an exercise** (`swap-an-exercise`). The reason sorts similar exercises, and the sets are carried over.
 - If a plan needs weights, and nobody wants to test a maximum: **One-rep max calculator** (`one-rep-max-calculator`). One normal set gives a weight for every number of repeats.
+- If a run or ride changes between hard and easy parts: **Interval workout builder with blocks** (`interval-blocks`). The blocks show the shape, and a group is repeated with one number.
+- If beginners stop when they miss a date: **Beginner plan: weeks that open one by one** (`weeks-that-open-one-by-one`). There are no dates. The next run waits, and a week can be done twice.
+- If somebody lifts weights and asks what to train on which day: **Training split: muscles by weekday** (`muscles-by-weekday`). It shows what is forgotten and what gets no rest, before any exercise is chosen.
 
 ## Compare
 
@@ -40,6 +43,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Coach's client list: who trained, who slipped | Coach | Last seven days, all clients | Message, or easier week | Only the coach | Good: cards | Medium: needs logged workouts |
 | Swap an exercise | Member in the gym | One exercise | Say why, pick, swap | Only you, or coach | Good: list and bar | High: muscles, equipment, strain |
 | One-rep max calculator | Strength trainees, coaches | One lift | Enter one set | Only you | Good: one column | Low |
+| Interval workout builder with blocks | Coach, runners, riders | One workout | Drag blocks, repeat groups | Coach, then member | Good: list, small chart | High: dragging, groups |
+| Beginner plan: weeks that open one by one | Beginner | 27 runs, no dates | Start the next run | Only you | Best: one button | Medium: guided run |
+| Training split: muscles by weekday | Strength trainees, coaches | One usual week | Press muscle and day | Only you, or coach | Good: two lines a muscle | Low |
 
 ## Options
 
@@ -108,6 +114,21 @@ Say why you cannot do it, pick a similar one, and swap it for today or for good.
 Weight and repeats of one set give your strongest single lift and a weight for every number of repeats. Best for: Strength training with percentages, and coaches who set weights without a maximum test. Avoid when: Beginners in their first months. The estimate is far off, let them add weight slowly.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/one-rep-max-calculator.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/one-rep-max-calculator.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/one-rep-max-calculator-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/one-rep-max-calculator.html)
 
+### 14. Interval workout builder with blocks (`interval-blocks`)
+
+Blocks in a row: width is time, height is effort. Drag them, and repeat a group six times. Best for: Coaches and keen runners, riders, rowers and swimmers who plan hard and easy parts. Avoid when: Strength workouts with sets and weights: use the workout builder.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/interval-blocks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/interval-blocks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/interval-blocks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/interval-blocks.html)
+
+### 15. Beginner plan: weeks that open one by one (`weeks-that-open-one-by-one`)
+
+Only the next run counts. Finish it and the next one opens, with no dates to miss. Best for: Beginners who follow one fixed programme: first 5 km, first pull-up, back to sport. Avoid when: People with a race on a fixed day, or who train several things a week.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/weeks-that-open-one-by-one.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/weeks-that-open-one-by-one.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/weeks-that-open-one-by-one-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/weeks-that-open-one-by-one.html)
+
+### 16. Training split: muscles by weekday (`muscles-by-weekday`)
+
+Put muscles on weekdays, and see which are trained twice, never or without a day of rest. Best for: People and coaches who set up a strength week before choosing exercises. Avoid when: Running, classes or full-body beginners, who need no split.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans/muscles-by-weekday.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/muscles-by-weekday.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/previews/muscles-by-weekday-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/workout-plans/muscles-by-weekday.html)
+
 ## Pitfalls
 
 - Rest time is left out, and a 45-minute workout takes 70.
@@ -125,9 +146,12 @@ Weight and repeats of one set give your strongest single lift and a weight for e
 - An exercise page that shows only how to do it right. People ask what they do wrong.
 - An exercise swapped for today that stays in the plan for good, because nobody asked.
 - A coach’s list in alphabetical order. The one who needs help stands at the bottom.
+- Six repeats drawn as twelve loose blocks, so that a change has to be made six times.
+- A beginner’s plan with dates. One missed week and the whole plan is red.
+- A split that checks Monday to Sunday but not Sunday to Monday.
 
 ## Often used with it
 
-[Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Calendar toolbar, mini calendar, events and search](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Meal planners and recipe sites](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Start, follow and finish a workout](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md), [Sports coaching tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-coaching.md), [Running pace and heart rate zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones.md)
+[Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Calendar toolbar, mini calendar, events and search](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md), [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md), [Meal planners and recipe sites](https://mj1618.github.io/handfeel-ux-atlas/index/types/meal-planners.md), [Template gallery pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/template-gallery-pages.md), [Staff directories and org charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md), [Number, money and slider fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/number-fields.md), [Running pace and heart rate zones](https://mj1618.github.io/handfeel-ux-atlas/index/types/running-pace-and-heart-rate-zones.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md), [Start, follow and finish a workout](https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-tracking.md), [Sports coaching tools](https://mj1618.github.io/handfeel-ux-atlas/index/types/sports-coaching.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=workout-plans. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.json

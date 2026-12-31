@@ -79,6 +79,6 @@ The tables become a list: topic, first names and Sit down. Your table stands abo
 ## Also consider
 
 - [Suggested people to meet](https://mj1618.github.io/handfeel-ux-atlas/index/types/online-events/suggested-people.md): Say what you look for, see a few people with the reasons, and ask for ten minutes.
-- [Voice rooms](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms.md): Talk or listen in a room that people enter and leave as they like, without calling anyone.
+- [Voice rooms](https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms.md): Talk or listen in a room that people enter and leave as they like, or speak to a room, without calling anyone.
 - [Video call with control bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/call-screens/video-call-with-control-bar.md) in Voice and video calls: Faces above, and one row of labelled buttons at the foot that never moves.
 - Alternative to [Request and accept a meeting](https://mj1618.github.io/handfeel-ux-atlas/index/types/event-programme-planning/request-and-accept.md) in Event programme planning: Ask a person for one of the times you both have free. After the yes you both get a table.

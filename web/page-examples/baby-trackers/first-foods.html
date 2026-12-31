@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-02-22">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First foods, liked or reaction</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.bb { width: min(960px, calc(100% - 64px)); margin: 0 auto; padding: 32px 0 48px; display: grid; gap: 28px; align-content: start; grid-template-columns: minmax(0, 1fr); } [hidden] { display: none !important; }
+.bb h1, .bb h2, .bb p { margin: 0; } .bb h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; } .bb h2 { font-size: 16px; line-height: 24px; }
+.top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .top > div { flex: 1; min-width: 0; }
+.next { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); } .next > div { flex: 1 1 260px; } .next b { font-size: 20px; line-height: 28px; letter-spacing: -.01em; } .next .ui-select { width: auto; }
+.sec { display: grid; gap: 12px; } .sec header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; min-height: 36px; }
+.foods { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.food { display: grid; justify-items: center; align-content: start; gap: 2px; width: 100%; height: 100%; min-height: 136px; padding: 12px 6px 10px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: inherit; font: inherit; text-align: center; cursor: pointer; } .food:hover { background: var(--wash-1); } .food:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .food svg.pic { width: 52px; height: 52px; margin-bottom: 4px; } .food b { font-weight: 600; font-size: 15px; line-height: 20px; overflow-wrap: anywhere; } .food small { display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); font-size: 13px; line-height: 18px; } .food small svg { width: 16px; height: 16px; }
+.food.is-todo { border-style: dashed; border-color: var(--line-press); background: transparent; } .food.is-bad { border-color: var(--bad); } .food.is-bad small { color: var(--bad); font-weight: 600; } .food.is-fresh { background: var(--wash-accent); }
+.face { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.note { font-size: 13px; line-height: 18px; color: var(--text-muted); } .none { color: var(--text-muted); }
+/* the sheet */
+.hd { flex: 1; display: flex; align-items: center; gap: 12px; min-width: 0; } .hd svg { width: 44px; height: 44px; flex: none; } .hd .ui-two small { font-weight: 400; }
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .how button { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 84px; padding: 8px 4px; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); color: inherit; font: inherit; font-weight: 500; cursor: pointer; } .how .face { width: 32px; height: 32px; stroke-width: 1.3; } .how button:hover { background: var(--wash-1); } .how button[aria-pressed="true"] { border-color: var(--accent); background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.signs { display: flex; flex-wrap: wrap; gap: 8px; } .signs .ui-btn { height: 44px; border-radius: 22px; } #sb .ui-alert p { margin: 0; } #sb p { margin: 0; } .rx { display: grid; gap: 16px; }
+.photo { display: flex; align-items: center; gap: 12px; } .photo svg { width: 96px; height: 72px; border-radius: 10px; flex: none; }
+@media (max-width: 640px) { .bb { width: calc(100% - 32px); padding: 16px 0 32px; gap: 20px; } .bb h1 { font-size: 24px; } .next { padding: 14px; } .foods { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .food { padding-inline: 4px; } .food b { font-size: 14px; } }
+</style>
+</head>
+<body>
+<main class="bb">
+  <div class="top"><div><h1 tabindex="-1">Theo’s first foods</h1><p class="ui-muted" id="lead"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="add"><i data-ui-icon="plus"></i>Add a food</button></div>
+  <section class="next" aria-label="Next new food"><div><b id="when"></b><p class="ui-muted" id="why"></p></div><span class="ui-select"><select id="gap" aria-label="Days between new foods"><option value="3">3 days between</option><option value="4">4 days between</option><option value="5">5 days between</option></select></span></section>
+  <section class="sec" aria-labelledby="al-t"><header><h2 id="al-t"></h2></header><ul class="foods" id="allergens"></ul></section>
+  <section class="sec" aria-labelledby="ot-t"><header><h2 id="ot-t">Other foods</h2><span class="ui-segment" role="group" aria-label="Which foods" id="which"><button type="button" aria-pressed="true" data-value="all">All</button><button type="button" aria-pressed="false" data-value="yes">Liked</button><button type="button" aria-pressed="false" data-value="no">Not keen</button></span></header><ul class="foods" id="others"></ul><p class="none" id="none" hidden></p></section>
+  <p class="note">The nine common allergens are from ASCIA, the days between new foods from the CDC, the signs of a reaction from the Royal Children’s Hospital Melbourne. Theo and his foods are example data, not medical advice.</p>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="sheet" aria-labelledby="st"><button class="ui-sheet__grip" type="button" aria-label="Close"></button>
+  <div class="ui-dialog__head"><div class="hd" id="hd"></div><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg" id="sb"></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" id="save"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="pick" aria-labelledby="pt"><button class="ui-sheet__grip" type="button" aria-label="Close"></button><form id="pf" novalidate>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="pt">Which food?</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack ui-stack--lg"><div class="ui-field"><label class="ui-label" for="nm">Food</label><input class="ui-input" id="nm" autocomplete="off" autofocus placeholder="Such as mango" aria-describedby="nm-e"><p class="ui-error" id="nm-e" hidden><i data-ui-icon="alert sm"></i><span>Write what he ate</span></p></div><div><p class="ui-label" style="margin:0 0 8px">Or an allergen still to try</p><div class="signs" id="todo"></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary ui-btn--lg">Next</button></div></form></dialog>
+<script>
+const $ = (q) => document.querySelector(q), D = ui.date, esc = ui.escape, I = ui.icon, today = D.today();
+/* drawn foods, in the chart colours of the theme */
+const c = (n, p = 100) => p === 100 ? `var(--c${n})` : `color-mix(in oklab, var(--c${n}) ${p}%, var(--surface))`, f = (d, col) => `<path d="${d}" fill="${col}"/>`, l = (d, col, w = 2) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, o = (x, y, r, col) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
+const PIC = {
+  milk: f('M10 18h28l-3 20q-1 3-4 3H17q-3 0-4-3z', c(1, 35)) + f('M8 13h32v6H8z', c(1)) + l('M30 13l5-8', c(2), 3), egg: f('M24 6c8 0 14 13 14 21a14 14 0 0 1-28 0C10 19 16 6 24 6z', c(2, 30)) + o(24, 28, 7, c(2)),
+  peanut: f('M17 6c6-2 11 3 10 9-1 5 1 6 4 9 6 6 5 15-2 18-7 2-13-2-13-9 0-5-2-6-4-10-3-7-1-15 5-17z', c(2, 65)) + l('M18 13l4 4M17 19l5-3M23 28l6 5M22 34l6-4', c(2)), nuts: f('M24 9c10 0 15 7 15 14 0 9-8 17-15 17S9 32 9 23c0-7 5-14 15-14z', c(2, 70)) + f('M9 21c0-8 6-13 15-13s15 5 15 13c-10-4-20-4-30 0z', c(6, 75)),
+  wheat: f('M9 16c-3-8 6-10 15-10s18 2 15 10l-2 2v20q0 3-3 3H14q-3 0-3-3V18z', c(2, 70)) + f('M14 17c-2-5 4-6 10-6s12 1 10 6l-1 2v17H15V19z', c(2, 28)), soy: f('M8 18l16-8 16 8v14l-16 8-16-8z', c(6, 22)) + f('M24 26l16-8v14l-16 8z', c(6, 45)) + l('M8 18l16 8 16-8M24 26v14', c(6), 1.5),
+  sesame: f('M7 22h34c0 11-7 18-17 18S7 33 7 22z', c(3, 70)) + f('M9 22c2-6 28-6 30 0z', c(2, 40)) + [[17, 20], [23, 18], [29, 20], [24, 21.5]].map(([x, y]) => o(x, y, 1.4, c(2))).join(''), fish: f('M6 24c6-10 20-13 28-3l8-7v20l-8-7C26 37 12 34 6 24z', c(1, 70)) + o(14, 22, 2, 'var(--surface)') + l('M21 17q4 7 0 14', c(1), 2),
+  shell: f('M12 14c12-7 27 0 26 14-1 8-8 12-15 10l2-6c4 0 6-3 5-6-2-5-9-6-13-2z', c(5, 65)) + l('M12 14L6 8M14 13l-2-7M22 17l-2 6M29 20l-4 4M32 27l-6-1', c(5), 2) + o(16, 16, 1.5, 'var(--surface)'),
+  avocado: f('M24 5c7 0 9 9 13 17 5 11-3 20-13 20S6 33 11 22c4-8 6-17 13-17z', c(6)) + f('M24 10c5 0 6 7 9 14 4 8-2 14-9 14s-13-6-9-14c3-7 4-14 9-14z', c(6, 35)) + o(24, 28, 6, c(2)), banana: f('M12 7c2 14 11 25 28 25-3 8-13 10-21 5C10 31 7 18 9 8z', c(2, 75)) + l('M10 7l2-2', c(6), 3), carrot: f('M15 16q10-6 16 2L14 41q-4 2-3-3z', c(2)) + l('M26 14q2-7 8-9M29 17q6-4 12-3M27 15l9-9', c(6), 3),
+  pumpkin: f('M24 14c-20-5-20 25 0 25s20-30 0-25z', c(2)) + l('M24 14v25M16 16q-5 10 0 21M32 16q5 10 0 21', c(2, 55)) + l('M24 13q0-6 5-7', c(6), 3), broccoli: f('M20 24h8l2 16H18z', c(6, 45)) + o(15, 20, 8, c(6)) + o(33, 20, 8, c(6)) + o(24, 14, 9, c(6, 85)) + o(24, 23, 6, c(6)), pear: f('M24 11c6 0 5 7 8 12 7 10 1 19-8 19s-15-9-8-19c3-5 2-12 8-12z', c(6, 60)) + l('M24 11q0-4 3-6', c(2), 2.5),
+  oats: f('M7 22h34c0 11-7 17-17 17S7 33 7 22z', c(1, 70)) + f('M9 22q3-6 8-4 4-5 9-1 8-3 13 5z', c(2, 35)), lentils: f('M7 22h34c0 11-7 17-17 17S7 33 7 22z', c(5, 55)) + [[14, 20], [20, 18], [26, 20], [32, 18], [36, 21], [23, 21]].map(([x, y]) => o(x, y, 3, c(2))).join(''), other: f('M7 22h34c0 11-7 17-17 17S7 33 7 22z', c(3, 55)) + l('M30 20l8-12', c(1), 3) };
+const pic = (k) => `<svg class="pic" viewBox="0 0 48 48" aria-hidden="true">${PIC[k] || PIC.other}</svg>`;
+const FACE = { yes: ['Liked it', '<path d="M6.500 12q3.500 3.500 7 0"/>'], so: ['Not sure', '<path d="M7 13h6"/>'], no: ['Not keen', '<path d="M6.500 13.500q3.500-3 7 0"/>'] }, face = (k) => `<svg class="face" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.500"/><path d="M7.500 8v.5M12.500 8v.5"/>${FACE[k][1]}</svg>`;
+const d = (n) => D.addDays(today, -n), day = (x) => `${D.DAYS[x.getDay()].slice(0, 3)} ${x.getDate()} ${D.MONTHS[x.getMonth()].slice(0, 3)}`;
+/* tries: days ago and how it was, newest first */
+const FULL = () => [['egg', 'Egg', 1, [[3, 'yes'], [9, 'yes'], [16, 'so'], [24, 'no']]], ['peanut', 'Peanut', 1, [[4, 'yes'], [11, 'yes'], [20, 'yes']]], ['milk', 'Cow’s milk', 1, [[1, 'yes'], [5, 'yes'], [8, 'yes'], [14, 'yes'], [28, 'so']]], ['wheat', 'Wheat', 1, [[1, 'so'], [6, 'yes'], [12, 'yes']]], ['sesame', 'Sesame', 1, [[2, 'yes']]], ['fish', 'Fish', 1, [[13, 'so', { signs: ['hives'], soon: 'min', photo: true }]]], ['soy', 'Soy', 1, []], ['nuts', 'Tree nuts', 1, []], ['shell', 'Shellfish', 1, []],
+  ['banana', 'Banana', 0, [[0, 'yes'], [2, 'yes'], [7, 'yes'], [15, 'yes']]], ['pumpkin', 'Pumpkin', 0, [[1, 'yes'], [10, 'yes'], [30, 'yes']]], ['avocado', 'Avocado', 0, [[5, 'so'], [18, 'no']]], ['broccoli', 'Broccoli', 0, [[8, 'no'], [17, 'no']]], ['pear', 'Pear', 0, [[4, 'yes'], [22, 'yes']]], ['carrot', 'Carrot', 0, [[6, 'yes'], [27, 'yes']]], ['oats', 'Oats', 0, [[1, 'yes'], [3, 'yes'], [26, 'yes']]], ['lentils', 'Lentils', 0, [[7, 'so']]]].map(([k, n, a, t]) => ({ k, n, a, tries: t.map(([x, how, rx]) => ({ at: d(x), how, rx })) }));
+const SIGNS = { mouth: ['Red only around the mouth', 0], hives: ['Red, lumpy rash', 1], face: ['Swollen face or lips', 1], sick: ['Being sick or runny tummy', 1], breath: ['Hard to breathe, wheezing', 2], tongue: ['Swollen tongue or throat', 2], floppy: ['Pale and floppy', 2] }, SOON = { min: 'Within minutes', hours: 'Within 2 hours', later: 'Later' };
+let foods = [], gap = 3, only = 'all', fresh = '', ed = null;
+const bad = (x) => x.tries.find((t) => t.rx && level(t.rx) > 0), level = (rx) => Math.max(-1, ...rx.signs.map((s) => SIGNS[s][1])), times = (n) => n === 1 ? 'Once' : n === 2 ? 'Twice' : `${n} times`;
+const card = (x) => { const b = bad(x), t = x.tries[0]; return `<li><button class="food${b ? ' is-bad' : ''}${t ? '' : ' is-todo'}${x.n === fresh ? ' is-fresh' : ''}" type="button" data-n="${esc(x.n)}">${pic(x.k)}<b>${esc(x.n)}</b><small>${b ? `${I('alert', 'sm')}Reaction` : t ? `${face(t.how)}<span>${times(x.tries.length)}<span class="ui-sr">, ${FACE[t.how][0].toLowerCase()}</span></span>` : 'To try'}</small></button></li>`; };
+const firsts = () => foods.filter((x) => x.tries.length).map((x) => ({ n: x.n, at: x.tries.at(-1).at })).sort((a, b) => b.at - a.at)[0];
+const wait = () => { const n = firsts(); if (!n) return null; const from = D.addDays(n.at, gap); return { n, from, left: Math.round((from - today) / 864e5) }; };
+function draw() {
+  const had = document.activeElement?.dataset?.n, w = wait(), al = foods.filter((x) => x.a), tried = foods.filter((x) => x.tries.length).length, a2 = al.filter((x) => x.tries.length).length;
+  $('#lead').textContent = `7 months old, ${tried ? `${tried} ${tried === 1 ? 'food' : 'foods'} tried` : 'nothing tried yet'}`;
+  const next = al.find((x) => !x.tries.length); $('#when').textContent = !w || w.left <= 0 ? 'Ready for a new food' : w.left === 1 ? 'Next new food: from tomorrow' : `Next new food: from ${D.DAYS[w.from.getDay()]}`;
+  $('#why').textContent = !w ? 'One new food at a time, so you know which one it was.' : w.left > 0 ? `${w.n.n} was new on ${D.DAYS[w.n.at.getDay()]}. What he knows already is fine any day.` : next ? `${next.n} is still to try.` : 'All common allergens have been tried.'; $('#gap').value = gap;
+  $('#al-t').textContent = `Common allergens, ${a2} of ${al.length} tried`; $('#allergens').innerHTML = al.map(card).join('');
+  const list = foods.filter((x) => !x.a && (only === 'all' || (x.tries[0]?.how === only))); $('#others').innerHTML = list.map(card).join(''); $('#none').hidden = !!list.length; $('#none').textContent = foods.some((x) => !x.a) ? 'None of the other foods.' : 'Nothing yet. Press Add a food after the first spoon.';
+  if (had) [...document.querySelectorAll('.food')].find((b) => b.dataset.n === had)?.focus({ preventScroll: true });
+}
+/* What to do, from the signs that are ticked: the worst one decides */
+function advice(rx, name) { const v = level(rx); if (v < 0) return ''; const box = (k, t, p, b = '') => `<div class="ui-alert ui-alert--${k}">${I(k === 'info' ? 'info' : 'alert')}<div class="ui-alert__body"><p class="ui-alert__title">${t}</p><p>${p}</p></div>${b}</div>`;
+  return v === 2 ? box('bad', 'Call 000 now', 'This can be a severe reaction. Do not wait to see if it passes. You can write the rest down later.', '<button class="ui-btn ui-btn--danger" type="button" data-call>Call 000</button>') : v === 1 ? box('warn', `No more ${esc(name.toLowerCase())} for now`, 'Take a photo and see the doctor before he has it again. Go on with the other foods. If breathing gets hard, call 000.') : box('info', 'Usually not an allergy', 'Food can make the skin around the mouth red. Offer it again another day. If you are not sure, ask the doctor.'); }
+const PHOTO = `<svg viewBox="0 0 96 72" role="img" aria-label="Photo: red spots on the cheek"><path d="M0 0h96v72H0z" fill="${c(2, 22)}"/><path d="M20 72C10 40 30 10 60 12s40 34 30 60z" fill="${c(2, 42)}"/>${[[40, 40, 5], [50, 34, 4], [48, 48, 6], [60, 44, 4], [38, 52, 4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c(5, 70)}"/>`).join('')}<path d="M66 34q4-3 8 0M62 60q7 4 13-1" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round"/></svg>`;
+function body() {
+  const { x, t, see } = ed, w = wait(), soonNew = !x.tries.length && w && w.left > 0;
+  $('#hd').innerHTML = `${pic(x.k)}<span class="ui-two ui-two--wrap"><h2 class="ui-dialog__title" id="st">${esc(x.n)}</h2><small class="ui-muted">${x.tries.length ? `${times(x.tries.length)} so far, last on ${day(x.tries[0].at)}` : 'New for Theo'}</small></span>`;
+  if (see) { const r = see.rx; $('#sb').innerHTML = `${advice(r, x.n)}<dl class="ui-dl ui-dl--rows"><div><dt>When</dt><dd>${day(see.at)}, ${SOON[r.soon].toLowerCase()}</dd></div><div><dt>What showed</dt><dd>${r.signs.map((s) => SIGNS[s][0]).join(', ')}</dd></div></dl>${r.photo ? `<div class="photo">${PHOTO}<span class="ui-muted">Photo from ${day(see.at)}</span></div>` : ''}<div><button class="ui-btn" type="button" data-clear>The doctor said it is fine</button></div>`; $('#save').textContent = 'Show to the doctor'; return; }
+  $('#sb').innerHTML = `${soonNew ? `<div class="ui-alert ui-alert--info">${I('info')}<div class="ui-alert__body"><p class="ui-alert__title">${esc(w.n.n)} was new ${w.n.at.getTime() === today.getTime() ? 'today' : `on ${D.DAYS[w.n.at.getDay()]}`}</p><p>If a rash shows now, you will not know which food it was.</p></div></div>` : ''}
+    <div class="ui-field"><span class="ui-label" id="hw">How was it today?</span><div class="how" role="group" aria-labelledby="hw">${Object.keys(FACE).map((k) => `<button type="button" data-how="${k}" aria-pressed="${t.how === k}">${face(k)}<span>${FACE[k][0]}</span></button>`).join('')}</div></div>
+    <label class="ui-choice"><input class="ui-switch ui-switch--lg" type="checkbox" role="switch" id="rx" ${t.rx ? 'checked' : ''}><span>There was a reaction</span></label><div class="rx" id="rxb" ${t.rx ? '' : 'hidden'}></div>`;
+  if (t.rx) rxDraw(); $('#save').textContent = `Add ${x.n.toLowerCase()}`;
+}
+function rxDraw(keep) { const { t, x } = ed, r = t.rx; $('#rxb').innerHTML = `<div class="ui-field"><span class="ui-label" id="sg">What do you see?</span><div class="signs" role="group" aria-labelledby="sg">${Object.entries(SIGNS).map(([k, [w]]) => `<button class="ui-btn ui-btn--toggle" type="button" data-sign="${k}" aria-pressed="${r.signs.includes(k)}">${w}</button>`).join('')}</div></div><div id="adv" aria-live="assertive">${advice(r, x.n)}</div>
+    <div class="ui-field"><span class="ui-label" id="sn">How soon after eating?</span><div class="signs" role="group" aria-labelledby="sn">${Object.entries(SOON).map(([k, w]) => `<button class="ui-btn ui-btn--toggle" type="button" data-soon="${k}" aria-pressed="${r.soon === k}">${w}</button>`).join('')}</div></div>
+    <div class="photo">${r.photo ? `${PHOTO}<button class="ui-btn" type="button" data-photo>Remove photo</button>` : `<button class="ui-btn ui-btn--lg" type="button" data-photo>${I('image')}Add a photo</button>`}</div>`; if (keep) $(keep)?.focus({ preventScroll: true }); }
+function show(n, from) { const x = foods.find((y) => y.n === n), b = bad(x); ed = { x, see: b, t: { at: today, how: '' } }; body(); ui.open('sheet', from); }
+document.addEventListener('click', (e) => { const b = e.target.closest('.food'); if (b) show(b.dataset.n, b); });
+$('#sb').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const s = b.dataset, r = ed.t.rx;
+  if (s.how) { ed.t.how = s.how; $('#sb').querySelectorAll('[data-how]').forEach((y) => y.setAttribute('aria-pressed', y === b)); } if (s.soon) { r.soon = s.soon; rxDraw(`[data-soon="${s.soon}"]`); } if ('photo' in s) { r.photo = !r.photo; rxDraw('[data-photo]'); }
+  if (s.sign) { r.signs = r.signs.includes(s.sign) ? r.signs.filter((y) => y !== s.sign) : [...r.signs, s.sign]; rxDraw(`[data-sign="${s.sign}"]`); } if ('call' in s) ui.toast('This would call 000');
+  if ('clear' in s) { const { x, see } = ed, was = see.rx; delete see.rx; ui.close('sheet'); draw(); ui.toast(`${x.n} can be given again`, { action: 'Undo', onAction() { see.rx = was; draw(); } }); } });
+$('#sb').addEventListener('change', (e) => { if (e.target.id !== 'rx') return; ed.t.rx = e.target.checked ? { signs: [], soon: 'min', photo: false } : undefined; $('#rxb').hidden = !e.target.checked; if (e.target.checked) { rxDraw(); $('#rxb').scrollIntoView({ block: 'nearest' }); } });
+$('#save').onclick = () => { const { x, t, see } = ed; if (see) return ui.toast('This would open a page to print or send'); if (!t.how && !t.rx?.signs.length) { ui.say('Choose how it was'); return $('[data-how]').focus(); } if (!t.how) t.how = 'so'; if (t.rx && !t.rx.signs.length) delete t.rx;
+  if (!foods.includes(x)) foods.push(x); x.tries.unshift(t); fresh = x.n; only = 'all'; $('#which').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'all')); ui.close('sheet'); draw(); [...document.querySelectorAll('.food')].find((b) => b.dataset.n === x.n)?.focus(); ui.toast(`${x.n} added, ${times(x.tries.length).toLowerCase()}`, { action: 'Undo', ms: 10000, onAction() { x.tries.shift(); if (!x.a && !x.tries.length) foods = foods.filter((y) => y !== x); fresh = ''; draw(); } }); };
+$('#add').onclick = () => { $('#nm').value = ''; $('#nm-e').hidden = true; $('#nm').removeAttribute('aria-invalid'); const td = foods.filter((x) => x.a && !x.tries.length); $('#todo').parentElement.hidden = !td.length; $('#todo').innerHTML = td.map((x) => `<button class="ui-btn" type="button" data-t="${esc(x.n)}">${x.n}</button>`).join(''); ui.open('pick', $('#add')); };
+$('#todo').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) { ui.close('pick'); show(b.dataset.t, $('#add')); } });
+$('#nm').oninput = () => { $('#nm-e').hidden = true; $('#nm').removeAttribute('aria-invalid'); };
+$('#pf').onsubmit = (e) => { e.preventDefault(); const v = $('#nm').value.trim(); if (!v) { $('#nm-e').hidden = false; $('#nm').setAttribute('aria-invalid', 'true'); return $('#nm').focus(); } ui.close('pick'); const x = foods.find((y) => y.n.toLowerCase() === v.toLowerCase()); if (x) return show(x.n, $('#add')); ed = { x: { k: 'other', n: v[0].toUpperCase() + v.slice(1), a: 0, tries: [] }, t: { at: today, how: '' } }; body(); ui.open('sheet', $('#add')); };
+$('#gap').onchange = (e) => { gap = +e.target.value; draw(); }; $('#which').addEventListener('ui:change', (e) => { only = e.detail.value; draw(); });
+function begin(s) { document.querySelectorAll('dialog[open]').forEach((x) => x.close()); foods = FULL(); gap = 3; only = 'all'; fresh = ''; if (s === 'first-day') { foods = foods.filter((x) => x.a); foods.forEach((x) => { x.tries = []; }); } if (s === 'ready') foods.find((x) => x.k === 'sesame').tries[0].at = d(4); draw();
+  if (s === 'reaction') show('Fish', $('#add')); if (s === 'new-too-soon') show('Soy', $('#add')); if (s === 'severe') { show('Shellfish', $('#add')); ed.t.how = 'so'; ed.t.rx = { signs: ['hives', 'breath'], soon: 'min', photo: false }; body(); $('#adv').scrollIntoView({ block: 'nearest' }); } }
+document.addEventListener('ui:state', () => setTimeout(() => begin(ui.state)));
+</script>
+</body>
+</html>

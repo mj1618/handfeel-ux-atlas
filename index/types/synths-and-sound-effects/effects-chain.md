@@ -3,7 +3,7 @@
 
 Effects stand in a row as pedals. Switch them on, turn them, and drag them into another order.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Several effects on one sound: guitar and voice apps, track effects, stream sound, any chain of steps where order matters.
@@ -75,3 +75,4 @@ The row turns upright: one pedal under the other with the line between them, dra
 
 - [Plug-in window with presets](https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects/plug-in-window.md): One effect in its own window: pick a preset, turn five knobs, compare two versions.
 - [Sound browser with four knobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects/sound-browser.md): Go down a list and hear each sound, then change the one you like with four plain knobs.
+- Alternative to [Outputs to inputs with cables](https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects/outputs-to-inputs.md): Join any sound to any effect by a cable, or tick the joins in a grid.

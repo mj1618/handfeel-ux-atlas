@@ -4,7 +4,7 @@
 Set which jobs there are and what each is paid, share out raises within the budget, and tell people.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-8 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: departments, job titles, designations, positions, job levels, job architecture, salary bands, pay bands, pay grades, salary ranges, salary structure, salary components, earnings and deductions, pay review, salary review, compensation review, compensation planning, compensation cycle, merit increase, merit matrix, salary increase matrix, raise planning, compa-ratio, employment timeline, job history, pay history, salary history, compensation history, employment history, career history, pay change letter, salary increase letter, salary revision, raise letter, pay rise letter, compensation statement, salary benchmark, salary benchmarking, market pay, market rate, pay comparison, salary survey, wage lookup.
+9 options, most useful first. Usefulness 26 of 100, which is how likely a normal product needs this. Also called: departments, job titles, designations, positions, job levels, job architecture, salary bands, pay bands, pay grades, salary ranges, salary structure, salary components, earnings and deductions, pay review, salary review, compensation review, compensation planning, compensation cycle, merit increase, merit matrix, salary increase matrix, raise planning, compa-ratio, employment timeline, job history, pay history, salary history, compensation history, employment history, career history, pay change letter, salary increase letter, salary revision, raise letter, pay rise letter, compensation statement, salary benchmark, salary benchmarking, market pay, market rate, pay comparison, salary survey, wage lookup, total rewards statement, total compensation statement, total remuneration statement, benefits statement, bonus statement, share statement, equity statement, vesting statement, employee share plan, annual pay statement.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -17,11 +17,13 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you talk with one person about pay, or ask when the last raise was: **Job and pay history** (`pay-and-jobs-over-time`). Each job, raise and move stands on one line, with its date and reason.
 - If the raises are approved, and people must hear about them: **Pay change letters** (`pay-change-letter`). All letters come from the figures, and each still has a line from the manager.
 - If you hire, somebody has another offer, or a band may be too low: **Market pay lookup** (`what-others-pay`). The market, your band and your people stand on one scale.
+- If people only look at their salary, though they get more: **Everything you got this year** (`everything-you-got-this-year`). One total for the year, and every part of it can be opened.
 
 ## Compare
 
 | Option | Who uses it | How often | What you change | What you see at once | On a phone |
 |---|---|---|---|---|---|
+| Everything you got this year | Each person | Once a year | Nothing, you only look | The total, and its parts | Good: bar, then rows |
 | Job and pay history | HR, the manager, the person | Before a talk about pay | One entry: date, pay, reason | When the last raise was | Good: line above, list below |
 | Departments and job titles | HR, office manager | When something changes | Names, levels, leads | Titles and people by department | Good: rows become cards |
 | Pay review grid with live budget | Every manager | Once or twice a year | One raise for each person | What is left of the budget | Good: one card a person |
@@ -33,42 +35,47 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 
 ## Options
 
-### 1. Job and pay history (`pay-and-jobs-over-time`)
+### 1. Everything you got this year (`everything-you-got-this-year`)
+
+One total for the year, split into pay, bonus, shares, pension and benefits, and each opens. Best for: Employees who only know their salary, and talks about pay once a year. Avoid when: Pay is the only thing people get, or the amounts are not final yet.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/everything-you-got-this-year.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/everything-you-got-this-year.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/everything-you-got-this-year-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/everything-you-got-this-year.html)
+
+### 2. Job and pay history (`pay-and-jobs-over-time`)
 
 One person’s pay as a line of steps, and below it each job, raise and move with date and reason. Best for: The employee record in any HR app, and the minutes before a talk about pay. Avoid when: You compare people with each other. Use the bands or the pay review grid.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/pay-and-jobs-over-time.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/pay-and-jobs-over-time.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/pay-and-jobs-over-time-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/pay-and-jobs-over-time.html)
 
-### 2. Departments and job titles (`departments-and-job-titles`)
+### 3. Departments and job titles (`departments-and-job-titles`)
 
 One list: each department with its lead, and under it the job titles with level, pay and people. Best for: Every HR, payroll or hiring app. The first thing to set up, and rarely changed later. Avoid when: You want to see who reports to whom. Then use an org chart.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/departments-and-job-titles.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/departments-and-job-titles.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/departments-and-job-titles-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/departments-and-job-titles.html)
 
-### 3. Pay review grid with live budget (`pay-review-grid`)
+### 4. Pay review grid with live budget (`pay-review-grid`)
 
 A row for each person: type the raise in percent or dollars and see what is left of the budget. Best for: Managers with 3 to 30 people, once or twice a year. Avoid when: Everybody gets the same percentage. Then one figure is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/pay-review-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/pay-review-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/pay-review-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/pay-review-grid.html)
 
-### 4. Salary structure (`salary-structure`)
+### 5. Salary structure (`salary-structure`)
 
 A list of the parts of a salary and how each is worked out, tried on one example salary. Best for: Payroll set-up, and countries where a salary has allowances and contributions. Avoid when: Salaries are one figure with nothing beside it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/salary-structure.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/salary-structure.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/salary-structure-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/salary-structure.html)
 
-### 5. Merit matrix (`merit-matrix`)
+### 6. Merit matrix (`merit-matrix`)
 
 A table of rating against place in the pay band: one raise in each cell, with its cost. Best for: HR and finance, from about 30 people, before managers fill in their grids. Avoid when: Fewer than about 15 people. Most cells stay empty, so decide by name.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/merit-matrix.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/merit-matrix.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/merit-matrix-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/merit-matrix.html)
 
-### 6. Salary bands by level (`salary-bands-by-level`)
+### 7. Salary bands by level (`salary-bands-by-level`)
 
 A bar for each job level from lowest to highest pay, with a dot for every person. Best for: Checking fair pay, making or moving bands, and the talk with the owner about what it costs. Avoid when: You only need to look up one band. A line of text on the job title does that.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/salary-bands-by-level.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/salary-bands-by-level.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/salary-bands-by-level-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/salary-bands-by-level.html)
 
-### 7. Pay change letters (`pay-change-letter`)
+### 8. Pay change letters (`pay-change-letter`)
 
 One letter for each person, made from the approved raises. Add a line, send all, see who has read it. Best for: After a pay review, for teams of any size. Also for one raise during the year. Avoid when: The raise is not approved yet, or a new contract is needed. Then use the approval or a contract to sign.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/pay-change-letter.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/pay-change-letter.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/pay-change-letter-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/pay-change-letter.html)
 
-### 8. Market pay lookup (`what-others-pay`)
+### 9. Market pay lookup (`what-others-pay`)
 
 Choose role, place and experience. See what others pay, with your band and people on the same scale. Best for: Before an ad goes out, when somebody has another offer, and once a year when bands are looked at. Avoid when: Nobody buys or keeps market figures. Old or guessed ones do more harm than none.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/salary-bands-and-raises/what-others-pay.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/what-others-pay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/previews/what-others-pay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/salary-bands-and-raises/what-others-pay.html)
@@ -90,6 +97,7 @@ Choose role, place and experience. See what others pay, with your band and peopl
 - "I have read it" taken as "I agree". Say that it is not.
 - A market figure without how many people it rests on, and from when.
 - Showing a range from two companies. People can work out who pays what.
+- Adding things to somebody's total that they never see as pay, such as the office or the coffee. Count what they got, and say what is not counted.
 
 ## Often used with it
 

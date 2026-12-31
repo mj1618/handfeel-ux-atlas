@@ -2,8 +2,8 @@
   "id": "conversation-tools",
   "name": "Search, pins and files of a conversation",
   "section": "messaging",
-  "job": "Find, keep, quieten or take out things in a long conversation, give it its own look, and find others.",
-  "summary": "Search in chat, search with filters, pins, shared files, mute or leave, own look, export, channel directory.",
+  "job": "Find, keep, quieten or take out things in a long conversation, turn it into a channel, and find others.",
+  "summary": "Search in chat, search with filters, pins, shared files, mute or leave, chat into channel, own look, export, directory.",
   "usefulness": 48,
   "aka": [
     "chat search",
@@ -39,7 +39,12 @@
     "chat background",
     "conversation theme",
     "room colours",
-    "chat colour"
+    "chat colour",
+    "convert group message to channel",
+    "convert channel to private",
+    "make channel public",
+    "change channel visibility",
+    "name a group chat"
   ],
   "tags": [
     "chat",
@@ -97,6 +102,11 @@
       "if": "People have many chats open and write in the wrong one, or want one to feel like theirs",
       "use": "own-look-for-a-chat",
       "because": "Colour is noticed before the name is read. Everybody chooses for themselves."
+    },
+    {
+      "if": "A group chat has become a lasting project, or a private channel should be open to all",
+      "use": "turn-a-chat-into-a-channel",
+      "because": "It shows which old messages and files others will be able to read, before anybody can."
     }
   ],
   "compare": {
@@ -180,6 +190,14 @@
         "Panel beside the chat",
         "Row of looks under the chat",
         "Medium: shades, own pictures"
+      ],
+      "turn-a-chat-into-a-channel": [
+        "Who can find and read it",
+        "Whoever may change it",
+        "Everybody, now or later",
+        "Panel beside the chat",
+        "Full screen, form only",
+        "Medium: rights by date"
       ]
     }
   },
@@ -207,7 +225,8 @@
     "\"Dana left the group\" posted to everybody when somebody leaves quietly.",
     "Letting the last owner leave, so that nobody can manage the room.",
     "A directory that lists rooms by name only. Nobody knows what #proj-x2 is for.",
-    "Private rooms missing without a word, so people start the same one again."
+    "Private rooms missing without a word, so people start the same one again.",
+    "Opening a private conversation without saying what becomes readable. Count the old messages and name the files first."
   ],
   "usedIn": [
     "chat-home-pages",
@@ -226,7 +245,8 @@
     "team-members",
     "message-kinds",
     "imports-exports",
-    "colour-pickers"
+    "colour-pickers",
+    "share-dialogs"
   ],
   "sources": [
     {
@@ -354,6 +374,22 @@
       "url": "https://telegram.org/blog/chat-themes-interactive-emoji-read-receipts",
       "publisher": "Telegram",
       "howUsed": "Eight themes for one private chat, seen by both sides, each with a day and a night version.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Convert a group direct message to a private channel",
+      "url": "https://slack.com/help/articles/217555437-Convert-a-group-direct-message-to-a-private-channel",
+      "publisher": "Slack",
+      "howUsed": "Old messages and files become visible to everybody who is added later, a name is asked, and members are told in the channel. Basis for turn-a-chat-into-a-channel.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Convert a channel to private or public",
+      "url": "https://slack.com/help/articles/213185467-Convert-a-channel-to-private-or-public",
+      "publisher": "Slack",
+      "howUsed": "Files become public with the channel and stay public when it is made private again. Basis for the warnings in turn-a-chat-into-a-channel.",
       "accessed": "2026-12-31",
       "verified": true
     }
@@ -1377,6 +1413,106 @@
         "changed-by-rosa",
         "not-a-picture",
         "list-of-chats"
+      ],
+      "height": 760,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "turn-a-chat-into-a-channel",
+      "name": "Turn a chat into a channel, or change who can see it",
+      "usefulness": 41,
+      "idea": "Name it, choose who can find it, and see from which message on new people can read.",
+      "bestFor": "Team chat where a group talk turns into a project, or a closed channel should be open to all.",
+      "avoidWhen": "The old talk is private. Start a new channel and leave the chat as it is.",
+      "tradeoffs": {
+        "gains": [
+          "The talk goes on in one place, with its files",
+          "Nobody opens old messages by mistake: the line shows where reading starts",
+          "Works both ways, private to open and back"
+        ],
+        "costs": [
+          "Files that were open stay open",
+          "Rights by date are more work than all or nothing"
+        ]
+      },
+      "seenIn": [
+        "Slack"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "The chat, with “Turn into a channel” in its header",
+          "Panel beside it: name with # in front, who can find it, and old messages for people who come later",
+          "In the chat: a line “New people read from here”. Everything above it is tinted and stays with the people who were there",
+          "List of the files that others will be able to open",
+          "At the foot, always in view: “46 people can read 14 messages and 8 files”, the button and Cancel"
+        ],
+        "flow": [
+          "Press “Turn into a channel” in the header",
+          "Give it a name; small letters and dashes are put in for you",
+          "Choose: only people who are added, or everybody in the company",
+          "Choose from which day on others can read, and see the line move in the chat",
+          "Press the button. The chat is now the channel, and a note in it says who did it and from when on others can read",
+          "Later the same button says “Open to everybody” or “Make private”"
+        ],
+        "behaviour": [
+          "Starts with the closed kind and one recent month, never with “everything”",
+          "Three ways for old messages: from a day on, nothing from before today, everything",
+          "The sentence at the foot counts people, messages and files, and changes with every choice",
+          "Name: up to 40 letters, numbers and dashes. Spaces turn into dashes while typing. A name that exists is refused at once",
+          "Opening a private channel keeps the day that was chosen before. Making it private asks nothing, but says that people may have kept files",
+          "The members are told by a note in the conversation, not by a push",
+          "Undo for 10 seconds, before anybody was told outside the chat",
+          "Without the right to do it the button is not there, and the header names who can"
+        ],
+        "states": [
+          "Group chat with the panel open (default)",
+          "Group chat, nothing pressed",
+          "Nothing from before today",
+          "The name is taken",
+          "It is a channel now, with the note",
+          "Private channel to open",
+          "Open channel to private"
+        ],
+        "keyboard": [
+          "Tab goes through name, who, old messages, button",
+          "Enter in the name turns it into a channel",
+          "Escape closes the panel and gives the focus back to the button"
+        ],
+        "phone": "The panel fills the screen, without the chat behind it. The sentence with the numbers stands above the button, so the line in the chat is not needed.",
+        "a11y": [
+          "The sentence with the numbers is a status and is read after each choice",
+          "The line in the chat is text, not only a colour",
+          "The error of the name is tied to the field"
+        ],
+        "copy": [
+          "“46 people can read 14 messages and 8 files”, not “History will be shared”",
+          "“Files stay open even if you make the channel private again.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "Three short steps on full screens: name, who, from when; the numbers stand on the last one"
+        }
+      ],
+      "alternatives": [
+        "message-composers/start-a-conversation",
+        "share-dialogs/people-and-roles",
+        "conversation-tools/channel-directory"
+      ],
+      "states": [
+        "default",
+        "group-chat",
+        "nothing-from-before",
+        "name-taken",
+        "now-a-channel",
+        "private-to-open",
+        "open-to-private"
       ],
       "height": 760,
       "width": "full",

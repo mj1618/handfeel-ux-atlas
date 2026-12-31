@@ -3,7 +3,7 @@
 
 Rules stand in order, and each one says how many it still gets to see.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists of rules that can catch the same record: mail, routing, discounts, blocks
@@ -77,3 +77,4 @@ Rules take the full width with grip and menu; the records that fit several rules
 - [Rule test on past records](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/test-on-past.md): Before it goes live, see which past records the rule would have caught, held or missed.
 - [Drag-and-drop list with move buttons](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/drag-or-move.md) in Trees and reordering: Drag a row by its handle, or press the arrows to move it up or down.
 - [Numbered position input](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/type-the-position.md) in Trees and reordering: Every row has its number in a field. Type another number to send it there.
+- Alternative to [Rule check-up: unused and clashing rules](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/rules-that-never-fire.md): A list of rules that never ran, hide behind another or contradict each other. Turn them off first.

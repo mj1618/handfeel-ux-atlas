@@ -3,7 +3,7 @@
 
 Type gmial.com and it asks “Did you mean gmail.com?” One press corrects it.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/personal-details-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Sign-up, checkout, booking and invitations: wherever a wrong address means a lost message.

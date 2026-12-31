@@ -3,7 +3,7 @@
 
 Change the time or place, see the message people will get, then see who still comes.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any plan with people who have said yes and might stand in the wrong place.

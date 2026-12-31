@@ -3,7 +3,7 @@
 
 Type your address or press your street on the map, and get the instruction for that one place.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Emergencies where one street must leave and the next one stays: floods, bushfires, gas leaks.

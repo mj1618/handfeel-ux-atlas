@@ -4,7 +4,7 @@
 Plan who works when, fill the gaps, and tell people their shifts.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-12 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: staff rota, rota, shift schedule, shift planner, employee scheduling, work schedule, duty roster, shift swap, shift cover, roster by role, labour demand, auto scheduling, auto roster, timetable generator, school timetable, AI timetable maker, shift generator, rest rule alert, overtime warning, break compliance, award interpretation, fatigue rules, working time rules, volunteer rota, volunteer schedule, serving rota, serving team schedule, church rota, accept or decline a shift, timetable builder, master schedule, school timetabling, nurse staffing grid, ward staffing, patient acuity staffing, crew rostering, crew scheduling, driver roster, duty Gantt chart.
+13 options, most useful first. Usefulness 50 of 100, which is how likely a normal product needs this. Also called: staff rota, rota, shift schedule, shift planner, employee scheduling, work schedule, duty roster, shift swap, shift cover, roster by role, labour demand, auto scheduling, auto roster, timetable generator, school timetable, AI timetable maker, shift generator, rest rule alert, overtime warning, break compliance, award interpretation, fatigue rules, working time rules, volunteer rota, volunteer schedule, serving rota, serving team schedule, church rota, accept or decline a shift, timetable builder, master schedule, school timetabling, nurse staffing grid, ward staffing, patient acuity staffing, crew rostering, crew scheduling, driver roster, duty Gantt chart, substitute teacher, substitute teacher scheduling, substitution plan, supply teacher, relief teacher, cover lesson, cover board, cover manager, daily cover, teacher absence.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you place school lessons by hand: **School timetable: place lessons from a tray** (`lessons-from-a-tray`). Free places light up, and each clash names the teacher or class in the way.
 - If need depends on how ill the patients are: **Nurse staffing by patient load** (`nurses-for-the-patient-load`). It counts nurses from the patients and shows what a move does to both wards.
 - If duties cross midnight or include a night away: **Crew duties with rest rules** (`duties-with-rest-between`). Bars and rest share one time line, so a duty that breaks the rest cannot be placed.
+- If a teacher is ill this morning and five classes need somebody: **Cover for an absent teacher** (`lessons-of-an-absent-teacher`). It goes lesson by lesson, and only offers colleagues who are free then.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Find cover for a shift | People for one shift | Planner or shift lead | One hole at a time | Sick calls | Good: call or ask | Medium: ranking and replies |
 | Roster with staffing demand | Shifts of one day | Planner with sales data | By the half hour | Peaks and labour cost | Chart, then lists | High: forecast, chart, dragging |
 | Publish roster changes | People with changes | Planner | As a list to settle | Telling only those concerned | Good: one long page | Low to medium: comparing two versions |
+| Cover for an absent teacher | Lessons of one teacher | School office | Lessons without a teacher | A day covered before school starts | Good: names under the lesson | Medium: timetable, order of names |
 | Timetable made from rules | People, or lesson times | Planner, once a week or term | Those no plan can fill | A first draft under many rules | Fair: choose, not edit | Very high: a solver |
 | Volunteer rota with accept or decline | Roles, with service days across | Planner, and each volunteer | A red name or empty place | Asking until somebody says yes | Good: one day; answers one press | Medium: requests, answers, reminders |
 | School timetable: place lessons from a tray | Lesson times, days across | Timetable planner | Lessons left in the tray | Placing by hand without clashes | One day, tray below | Medium: clash check, dragging |
@@ -77,27 +79,32 @@ One day by the hour: a line of how many you need, and the shifts that fill it. B
 Before it goes out: what is still wrong, who has a change, and what each one is told. Best for: Changes to a roster people already have, and planners who answer for rest times and cost. Avoid when: It is the first roster of a small team: a plain Publish button with one question is enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/publish-roster-changes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/publish-roster-changes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/publish-roster-changes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/publish-roster-changes.html)
 
-### 8. Timetable made from rules (`draft-from-rules`)
+### 8. Cover for an absent teacher (`lessons-of-an-absent-teacher`)
+
+The teacher's lessons of the day in a list, each with the free colleagues who fit best. Best for: School offices that hear at seven that a teacher is ill, and have an hour to cover the day. Avoid when: One shift with one person is missing, or an agency sends somebody for the whole day.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/lessons-of-an-absent-teacher.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/lessons-of-an-absent-teacher.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/lessons-of-an-absent-teacher-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/lessons-of-an-absent-teacher.html)
+
+### 9. Timetable made from rules (`draft-from-rules`)
 
 Say what must hold and what would be nice. You get 3 complete plans and see which wishes each one breaks. Best for: Weeks or terms with many people and rules, where a first draft by hand takes hours. Avoid when: Fewer than ten people, or the rules are only in somebody’s head.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/draft-from-rules.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/draft-from-rules.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/draft-from-rules-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/draft-from-rules.html)
 
-### 9. Volunteer rota with accept or decline (`volunteers-accept-or-decline`)
+### 10. Volunteer rota with accept or decline (`volunteers-accept-or-decline`)
 
 Weeks across, roles down. Each name shows yes, no or no answer, and a no lists whom to ask next. Best for: Churches, clubs, food banks and events, where people help every few weeks and have to be asked. Avoid when: People are paid and the planner decides. Then a weekly roster grid is faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/volunteers-accept-or-decline.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/volunteers-accept-or-decline.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/volunteers-accept-or-decline-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/volunteers-accept-or-decline.html)
 
-### 10. School timetable: place lessons from a tray (`lessons-from-a-tray`)
+### 11. School timetable: place lessons from a tray (`lessons-from-a-tray`)
 
 Pick a lesson from the tray. Free places light up, and each clash says who or what is taken. Best for: A school or college that builds its timetable by hand, or repairs one that a computer made. Avoid when: There are dozens of classes and nobody has placed anything yet. Let rules make the first draft.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/lessons-from-a-tray.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/lessons-from-a-tray.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/lessons-from-a-tray-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/lessons-from-a-tray.html)
 
-### 11. Nurse staffing by patient load (`nurses-for-the-patient-load`)
+### 12. Nurse staffing by patient load (`nurses-for-the-patient-load`)
 
 Needed and present nurses per ward, counted from how ill the patients are. Move one and both gaps change. Best for: The person in charge of a hospital at the start of a shift, with several wards and one pool of nurses. Avoid when: Need comes from opening hours or sales. Then use the roster with staffing demand.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/nurses-for-the-patient-load.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/nurses-for-the-patient-load.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/nurses-for-the-patient-load-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/nurses-for-the-patient-load.html)
 
-### 12. Crew duties with rest rules (`duties-with-rest-between`)
+### 13. Crew duties with rest rules (`duties-with-rest-between`)
 
 A line per driver over the week, with duties as bars and rest drawn in. A duty that breaks the rest does not fit. Best for: Trains, buses, planes, ships and long-haul trucks, where duties cross midnight and people sleep away. Avoid when: Everybody has one shift a day between morning and evening. The weekly grid is easier to read.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters/duties-with-rest-between.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/duties-with-rest-between.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/previews/duties-with-rest-between-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/rosters/duties-with-rest-between.html)
@@ -117,6 +124,7 @@ A line per driver over the week, with duties as bars and rest drawn in. A duty t
 - A plan made by the computer without saying which wishes it broke. People find out themselves and stop trusting it.
 - Treating no answer from a volunteer as yes. Show it as its own state, with the days since you asked.
 - A clash that only says “conflict”. Name the teacher, the room or the rest that is missing.
+- A list of free teachers without how often each has covered already. The kind ones then do it every week.
 
 ## Often used with it
 

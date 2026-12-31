@@ -3,7 +3,7 @@
 
 Boxes joined by lines from the top down; press a number to open one team at a time.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/people-directories.md
 Rebuild it with the product's own components. 
 
 - Best for: Understanding who leads what, finding the right manager, and planning teams with empty places

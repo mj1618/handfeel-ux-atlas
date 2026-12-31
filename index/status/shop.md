@@ -479,7 +479,7 @@ Generated from `map/shop.json` and the files. Mapped: we know it exists. Built: 
 | Stand booking on a floor plan `booth-sales` | flow | 18 | mapped |  | 1 of 3 | Exhibitors choose and pay for a place in a hall |
 | Weekly box planner `box-scheme` | screen | 18 | mapped |  | 0 of 2 | What goes in each box from this week's harvest |
 | Order a car and follow it to handover `car-order-to-handover` | flow | 18 | mapped |  | 0 of 3 | The weeks between order and keys: build, finance, insurance, news, handover date and walk-round |
-| Pay in cash with a voucher `cash-voucher-payment` | flow | 18 | mapped |  | 0 of 2 | Order online, pay at a counter with a code |
+| Pay in cash with a voucher `cash-voucher-payment` | flow | 18 | built | `payment-fields` | 1 of 2 | Order online, pay at a counter with a code |
 | Consignment account `consignment` | screen | 18 | built | `second-hand-shop-stock` | 2 of 2 | Goods you sell for others and what you owe them |
 | Everything ready at the same time `cook-together-timeline` | screen | 18 | mapped |  | 0 of 3 | Counts back from the time to eat, so several dishes or a long dough finish together |
 | Trade-in at the counter `counter-buyback` | flow | 18 | built | `second-hand-shop-stock` | 2 of 2 | Take in used goods against a price |

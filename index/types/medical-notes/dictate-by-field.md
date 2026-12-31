@@ -3,7 +3,7 @@
 
 Say “Examination” and it goes to that field; what you say next is written there.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Ward rounds and visits where every note is different
@@ -84,4 +84,4 @@ The same page. The round button is at the bottom, under the thumb; the listening
 - [Spoken handover with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/vital-signs/spoken-handover.md) in Vital signs and shift handover: Press and talk. Your words are sorted into four parts, and figures are compared with the record.
 - [AI visit note review](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen/ai-visit-note-review.md) in Health app screens: An AI drafts the note from the recording; press a sentence to see the words it came from.
 - Alternative to [Radiology report editor with a template](https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports/report-template-beside-the-images.md) in Radiology reports and scan findings: Scan on the left, a report that already says normal on the right. Change only what is not.
-- Alternative to [Dictated report with a drafted impression](https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports/dictated-report.md) in Radiology reports and scan findings: Say what you see while you look at the scan. Each sentence goes to its part, the impression is drafted.
+- Alternative to [Dictation typed by someone else](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/typed-by-someone-else.md): The sound goes to a typist, who marks unclear words. The doctor checks only those and signs.

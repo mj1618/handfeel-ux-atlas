@@ -3,7 +3,7 @@
 
 The account starts filled with marked examples, and one button takes them all out.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: CRMs, project tools and shops, where people learn on the screens they will use every day.
@@ -85,3 +85,4 @@ The bar is a block with a button over the full width. Rows become cards with the
 - [Separate demo company](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/demo-company.md): A second, made-up company stands beside your own; practise there and start it over any time.
 - [Sample workspace](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run/sample-workspace.md) in First-run questions and templates: Look around a filled example company first, then start your own account.
 - [Sample data state](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states/example-filled-in.md) in Empty states: Fills the page with marked sample data until the first real data arrives.
+- Alternative to [Copy live data to a test environment](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/fresh-copy-of-live-data.md): Fills Test with today’s live data. Names are hidden on the way, and the old test data is overwritten.

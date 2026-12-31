@@ -78,4 +78,5 @@ The request comes up as a sheet. Actions stand under the task, full width.
 
 - [Observed skill checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/practical-skill-tests/observed-skill-checklist.md): Watch the task and mark each step Met or Not yet, with a note or photo as proof.
 - [Supervision levels](https://mj1618.github.io/handfeel-ux-atlas/index/types/practical-skill-tests/supervision-levels.md): For each task, choose how much help the person still needs, from only watching to teaching others.
-- [Training request with approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training/training-request.md) in Staff courses and mentors: Ask for a course, see your budget shrink as you type the price, and your manager decides.
+- [Training request with approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training/training-request.md) in Staff training: Ask for a course, see your budget shrink as you type the price, and your manager decides.
+- Alternative to [Logbook with sign-off](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training/logbook-with-sign-off.md) in Staff training: Each task has to be done so many times, and only times that somebody signed count.

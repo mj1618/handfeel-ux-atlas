@@ -3,7 +3,7 @@
 
 Every part of the sound has its knob, in groups from left to right, with piano keys below.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Making sounds from nothing, learning how a synthesiser works, and instruments people play live.

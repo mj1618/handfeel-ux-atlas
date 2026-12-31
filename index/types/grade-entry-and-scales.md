@@ -4,7 +4,7 @@
 Enter marks quickly, also for missing or excused work, and decide which marks make which grade.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: score with codes, enter marks, mark entry, gradebook cell, missing and excused, score inspector, grade boundaries, grading scheme, letter grades, grade cutoffs, grading curve, percentage to letter grade.
+6 options, most useful first. Usefulness 20 of 100, which is how likely a normal product needs this. Also called: score with codes, enter marks, mark entry, gradebook cell, missing and excused, score inspector, grade boundaries, grading scheme, letter grades, grade cutoffs, grading curve, percentage to letter grade, weighted grades, weighted grade setup, grade categories, grade rules setup, assignment group weights, drop lowest score, late work penalty, category weights.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,12 +14,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If only a letter or a level is given, no points: **Letter grade buttons** (`letter-grade-buttons`). All choices are in view and one press is the grade.
 - If the rules are known before the marks: **Grading scale table** (`grading-scale-table`). One lowest mark for each grade. Gaps and overlaps cannot happen.
 - If the marks are in and somebody has to decide where a B starts: **Drag grade boundaries over the marks** (`grade-boundaries-over-marks`). You see how many get each grade and who just misses it before you decide.
+- If tests, homework and projects do not count the same: **Weighted grades: what counts how much** (`what-counts-how-much`). You see on a real student what each part gives, and who gets another grade, before you save.
 
 ## Compare
 
 | Option | What you do | Speed for a class | Missing and excused | Needs learning | On a phone |
 |---|---|---|---|---|---|
 | Grade cell with codes | Type, press Enter | Fastest at a keyboard | Type M or E | Three codes, always shown | Good, buttons replace codes |
+| Weighted grades: what counts how much | Type shares that make 100% | Set once for a course | Leaves out the lowest marks | Little | Good, two lines per part |
 | Grading scale table | Type lowest marks | Set once | Not part of it | Little | Good |
 | Grade keypad | Press large keys | Slower, one at a time | A button each | Nothing | Best |
 | Letter grade buttons | Press one letter | Fast | A button each | Nothing | Good, but long |
@@ -32,22 +34,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 Type a number, or M for missing, E for excused, L for late. Enter goes to the next student. Best for: Marks from paper, typed for a whole class at a computer. Avoid when: Only letters are given, or marks are entered while walking around.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales/grade-cell-with-codes.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/previews/grade-cell-with-codes.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/previews/grade-cell-with-codes-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/grade-cell-with-codes.html)
 
-### 2. Grading scale table (`grading-scale-table`)
+### 2. Weighted grades: what counts how much (`what-counts-how-much`)
+
+Tests 40%, homework 20% and so on until it makes 100%. A sample student shows the effect. Best for: Courses with several kinds of work, set up at the start of a term. Avoid when: Every mark simply counts by its points. Then add the points up and skip the shares.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales/what-counts-how-much.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/previews/what-counts-how-much.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/previews/what-counts-how-much-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/what-counts-how-much.html)
+
+### 3. Grading scale table (`grading-scale-table`)
 
 A table of grades. Type the lowest mark for each one, and the ranges follow. Best for: Rules set once for a school, a course or a test, before or after marking. Avoid when: The boundaries depend on how hard the test was. Look at the marks first.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales/grading-scale-table.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/previews/grading-scale-table.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/previews/grading-scale-table-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/grading-scale-table.html)
 
-### 3. Grade keypad (`grade-keypad`)
+### 4. Grade keypad (`grade-keypad`)
 
 One student at a time: press the mark on large keys, or Missing, Excused or Late, then Next. Best for: Tablets and phones, marking while walking around, people who rarely enter marks. Avoid when: A long list typed at a computer. Going down a column is faster.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales/grade-keypad.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/previews/grade-keypad.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/previews/grade-keypad-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/grade-keypad.html)
 
-### 4. Letter grade buttons (`letter-grade-buttons`)
+### 5. Letter grade buttons (`letter-grade-buttons`)
 
 Every student has A, B, C, D, F, Missing and Excused in a row. One press is the grade. Best for: Letters or levels without points: speaking, effort, behaviour, levels 1 to 4. Avoid when: Marks out of 50, or more than 7 choices.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales/letter-grade-buttons.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/previews/letter-grade-buttons.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/previews/letter-grade-buttons-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/letter-grade-buttons.html)
 
-### 5. Drag grade boundaries over the marks (`grade-boundaries-over-marks`)
+### 6. Drag grade boundaries over the marks (`grade-boundaries-over-marks`)
 
 Each student is a dot on a line of marks. Drag the lines between grades and see who gets what. Best for: After a test that was harder or easier than planned, and for exam boards. Avoid when: Students were promised fixed boundaries, or fewer than 5 marks are in.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales/grade-boundaries-over-marks.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/previews/grade-boundaries-over-marks.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/previews/grade-boundaries-over-marks-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/forms/grade-entry-and-scales/grade-boundaries-over-marks.html)
@@ -61,9 +68,10 @@ Each student is a dot on a line of marks. Drag the lines between grades and see 
 - Changing a scale without saying whose grade changes.
 - Showing codes only by colour.
 - A page that saves without saying so. Keep each mark as soon as the cell is left.
+- A part without marks counted as 0. Leave it out until its first mark, and say that the other parts count more until then.
 
 ## Often used with it
 
-[Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [Parent portals and school reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md), [School and class reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports.md), [Rubrics and marking](https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Practice exercises](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md)
+[Education screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/education-screen.md), [Parent portals and school reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/parent-portals.md), [School and class reports](https://mj1618.github.io/handfeel-ux-atlas/index/types/school-reports.md), [Rubrics and marking](https://mj1618.github.io/handfeel-ux-atlas/index/types/marking-with-rubrics.md), [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md), [Practice exercises](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md), [Course builders](https://mj1618.github.io/handfeel-ux-atlas/index/types/course-builders.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=grade-entry-and-scales. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/grade-entry-and-scales.json

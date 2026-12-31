@@ -4,7 +4,7 @@
 Note something about yourself every day, and see what it shows.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-15 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: calorie log, food log, calorie counter, mood journal, mood check-in, mental health diary, period tracker, symptom diary, health tracker, smiley scale, self tracking, portion size picker, serving size, portion size pictures, how much did you eat, close the day button, complete diary, complete entry, finish logging, end of day summary, weight forecast, copy meal, copy yesterday, skin tracker, mole tracker, mole map, skin photo diary, migraine diary, headache diary, caffeine tracker, alcohol tracker, CBT journal, thought diary, cognitive distortions, body map of spots, skin progress photos, units of alcohol, caffeine half-life.
+18 options, most useful first. Usefulness 41 of 100, which is how likely a normal product needs this. Also called: calorie log, food log, calorie counter, mood journal, mood check-in, mental health diary, period tracker, symptom diary, health tracker, smiley scale, self tracking, portion size picker, serving size, portion size pictures, how much did you eat, close the day button, complete diary, complete entry, finish logging, end of day summary, weight forecast, copy meal, copy yesterday, skin tracker, mole tracker, mole map, skin photo diary, migraine diary, headache diary, caffeine tracker, alcohol tracker, CBT journal, thought diary, cognitive distortions, body map of spots, skin progress photos, units of alcohol, caffeine half-life, feelings wheel, emotion wheel, wheel of emotions, emotional vocabulary, fever tracker, temperature log, next dose calculator, children's medicine log, paracetamol and ibuprofen timer, voice food logging, voice calorie log, dictate a meal, log food by voice.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -24,6 +24,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If something on the skin has to be watched over weeks or months: **Skin photo log** (`photos-of-the-same-spot`). Same place, same size, two dates beside each other.
 - If people ask whether one more coffee will cost them their sleep: **Caffeine or alcohol still in your body** (`still-in-your-body`). The curve shows what is left at bedtime, before they drink it.
 - If people work on worrying thoughts, alone or with a therapist: **Thought record (CBT)** (`thought-record`). One question at a time leads from the thought to a fairer one.
+- If a child has a fever and medicine is given only when needed: **Fever log with next dose time** (`fever-and-next-dose`). It works out the next allowed time from all rules, also at two in the morning.
+- If meals have several foods and people have their hands full: **Say what you ate (voice food logging)** (`say-what-you-ate`). One sentence brings the whole list, and only a missing amount is asked.
+- If people only know "bad" and look for a better word: **Feelings wheel (emotion wheel)** (`feelings-wheel`). It starts from the broad word and offers closer ones, step by step.
 
 ## Compare
 
@@ -44,6 +47,9 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Mood meter with feeling words | One word, and why | Half a minute | Where your feelings gather | High for feelings | Good, in two steps | Low |
 | Caffeine or alcohol still in your body | Drinks and their time | One press a drink | What is left at bedtime | Low: an average curve | Very good | Low |
 | Thought record (CBT) | One bad moment, in seven steps | Five to ten minutes | The feeling before and after | Words, not figures | Good, one question a screen | Low |
+| Fever log with next dose time | Temperature, medicine and time | One press a dose | When each medicine is allowed again | High for times | Made for it: large, dark | Medium: rules per medicine |
+| Say what you ate (voice food logging) | A whole meal in one sentence | Seconds, plus one question | What was understood, and the sum | Medium: usual amounts | Made for it | High: speech and food names |
+| Feelings wheel (emotion wheel) | One word, or several | Two or three presses | An exact word and its meaning | High for feelings | Good, one level at a time | Low |
 
 ## Options
 
@@ -122,6 +128,21 @@ Press a drink; a falling curve says how much is left at bedtime and when it is n
 Seven questions, one at a time, lead from a bad moment to a fairer thought. Best for: Therapy between two sessions, and self-help for worry and low mood. Avoid when: People want to note a mood in passing. Seven steps are too many for that.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/thought-record.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/thought-record.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/thought-record-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/thought-record.html)
 
+### 16. Fever log with next dose time (`fever-and-next-dose`)
+
+Note heat and medicine with one press; each medicine says when it is allowed again. Best for: Parents at night with a sick child, and anybody who takes two medicines only when needed. Avoid when: Medicines with fixed times. Use a plan with set times and reminders.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/fever-and-next-dose.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/fever-and-next-dose.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/fever-and-next-dose-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/fever-and-next-dose.html)
+
+### 17. Say what you ate (voice food logging) (`say-what-you-ate`)
+
+One sentence becomes a list of foods; it asks only where you gave no amount. Best for: Meals with several foods, people who cook or drive, and everybody who finds searching too slow. Avoid when: Loud or shared rooms, and packets with a barcode. Scanning is exact there.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/say-what-you-ate.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/say-what-you-ate.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/say-what-you-ate-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/say-what-you-ate.html)
+
+### 18. Feelings wheel (emotion wheel) (`feelings-wheel`)
+
+Broad feelings in the middle, exact words at the edge; press your way outward. Best for: Therapy, coaching, schools and journals, for people who only know "bad" or "fine". Avoid when: A quick daily check-in, or when you want to compare days. A word has no place on a scale.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/feelings-wheel.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/feelings-wheel.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/previews/feelings-wheel-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/health-diaries/feelings-wheel.html)
+
 ## Pitfalls
 
 - Red when somebody eats over the target. Say "162 calories over" in plain text and leave it there.
@@ -140,9 +161,11 @@ Seven questions, one at a time, lead from a bad moment to a fairer thought. Best
 - Questions during a headache attack. Take the start and the medicine; ask the rest when it is over.
 - A curve of alcohol that people read as permission to drive. Say on the page that it never is.
 - A thought record that asks for a happy thought. Ask for a fairer one, and accept that the feeling stays.
+- A next dose time that counts only the last dose. The number in 24 hours and the gap to the other medicine count too, and the latest of them wins.
+- A sentence that goes into the food diary unseen. Show what was understood, and ask where no amount was said.
 
 ## Often used with it
 
-[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Calendar toolbar, mini calendar, events and search](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Emoji, icon and special character pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md), [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Medicines and interaction warnings](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md), [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md), [Journals and memories](https://mj1618.github.io/handfeel-ux-atlas/index/types/journals.md), [Baby trackers and growth charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md)
+[Health app screens](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-screen.md), [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md), [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md), [Calendar toolbar, mini calendar, events and search](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts.md), [Reminders and appointment reminders](https://mj1618.github.io/handfeel-ux-atlas/index/types/reminders.md), [Emoji, icon and special character pickers](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [File viewers, galleries and players](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers.md), [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md), [Medicines and interaction warnings](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md), [Prescriptions and treatment](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions.md), [Habit and fitness trackers](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md), [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md), [Journals and memories](https://mj1618.github.io/handfeel-ux-atlas/index/types/journals.md), [Baby trackers and growth charts](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers.md), [Care programmes after a visit or diagnosis](https://mj1618.github.io/handfeel-ux-atlas/index/types/care-programmes.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=health-diaries. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.json

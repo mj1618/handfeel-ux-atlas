@@ -358,12 +358,12 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Game controller settings `controller-settings` | page | 18 | mapped |  | 0 of 1 | Test buttons and sticks, and set dead zones |
 | Transfer a domain name `domain-transfer` | flow | 18 | mapped |  | 0 of 3 | Move a web address to another provider: unlock, code, approve, wait |
 | Legal hold `legal-hold` | page | 18 | mapped |  | 0 of 2 | Stop deletion for a case, for chosen people and kinds |
-| Language packs `offline-language-packs` | page | 18 | mapped |  | 0 of 3 | Load languages, voices or dictionaries for use without a net, with size and removal |
+| Language packs `offline-language-packs` | page | 18 | built | `translators` | 1 of 3 | Load languages, voices or dictionaries for use without a net, with size and removal |
 | Pause billing for all customers `pause-billing-for-all-members` | flow | 18 | built | `price-setup` | 1 of 3 | A seller stops charging every subscriber for a while and says why and until when |
 | Payment routing rules `payment-routing` | page | 18 | built | `checkout-and-return-rules` | 1 of 2 | Which provider takes a payment, and which is next if it fails |
 | Privacy impact assessment `privacy-assessment` | flow | 18 | mapped |  | 0 of 2 | Questions, risks and measures before a new use of data |
 | Private browsing `private-browsing` | screen | 18 | mapped |  | 0 of 0 | Browse without leaving a history on this device |
-| Rules check-up `rule-check-up` | screen | 18 | mapped |  | 0 of 4 | Finds rules that never fire, hide behind another or contradict each other |
+| Rules check-up `rule-check-up` | screen | 18 | built | `rule-builders` | 1 of 4 | Finds rules that never fire, hide behind another or contradict each other |
 | Screen saver settings `screen-saver-settings` | component | 18 | mapped |  | 0 of 3 | What shows when nobody uses the screen, and after how long |
 | Search scope settings `search-indexing` | page | 18 | mapped |  | 0 of 1 | What search looks in and what it leaves out |
 | Switch port view `switch-port-view` | component | 18 | built | `devices-on-a-network` | 2 of 3 | Front of a network switch with each socket's state, speed and use |

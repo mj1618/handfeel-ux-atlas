@@ -3,8 +3,8 @@
 
 Let someone open any page or record, or start an action, without going through menus.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: launchers/answers-as-you-type, launchers/apps-in-folders, launchers/go-to-exact-place, launchers/shows-where-it-is-in-the-menu, launchers/shows-the-next-key.
-13 options, most useful first. Usefulness 84 of 100, which is how likely a normal product needs this. Also called: command palette, command menu, command bar, cmd+k, ctrl+k, quick switcher, quick open, omnibox, global search, spotlight, slash commands, quick actions, action menu, ask bar, app launcher, app switcher, waffle menu, nine dots menu, universal search, calculator in search, inline calculator, unit converter, currency converter, instant answers, command box, run any command, go to line, go to page, go to date, go to cell, go to folder, go to dialog, jump to, name box, search the menus, menu search, find a command, tell me, find action, help menu search, which-key, leader key menu, key chords, key sequences, keyboard shortcut hints, app folder, home screen folder, group apps.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: launchers/answers-as-you-type, launchers/apps-in-folders, launchers/go-to-exact-place, launchers/shows-where-it-is-in-the-menu, launchers/shows-the-next-key, launchers/short-codes-for-experts.
+14 options, most useful first. Usefulness 84 of 100, which is how likely a normal product needs this. Also called: command palette, command menu, command bar, cmd+k, ctrl+k, quick switcher, quick open, omnibox, global search, spotlight, slash commands, quick actions, action menu, ask bar, app launcher, app switcher, waffle menu, nine dots menu, universal search, calculator in search, inline calculator, unit converter, currency converter, instant answers, command box, run any command, go to line, go to page, go to date, go to cell, go to folder, go to dialog, jump to, name box, search the menus, menu search, find a command, tell me, find action, help menu search, which-key, leader key menu, key chords, key sequences, keyboard shortcut hints, app folder, home screen folder, group apps, transaction code, t-code, function code, go by code, terminal command line, command field, short codes, fast path.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -22,6 +22,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If your product has a menu bar with many commands, and people should learn it: **Menu search that shows the place** (`shows-where-it-is-in-the-menu`). The menu opens with an arrow at the command, so next time they find it alone.
 - If people have 15 apps or more and want to sort them themselves: **App folder that opens in place** (`apps-in-folders`). Dozens of apps fit on one screen, for one press more.
 - If people work by keyboard all day and there are too many keys to remember: **Next keys shown after the first (which-key)** (`shows-the-next-key`). The list appears only when somebody hesitates after the first key.
+- If trained people open the same few screens hundreds of times a day: **Go by code (transaction codes)** (`short-codes-for-experts`). A code never changes place, needs no list to read, and opens the screen filled in.
 
 ## Compare
 
@@ -40,6 +41,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Go to box (page, date, cell, folder) | The place shown, or G | Land on a known place | Very fast | High: it says what to type | Good, sheet with a number pad | Low |
 | Menu search that shows the place | A field in the menu bar | Learn where a command lives | Fast, and Enter does it | High: a field beside the menus | Good, opens the right fold | Medium: menus as data |
 | Next keys shown after the first (which-key) | One key and a short wait | Run commands by letters | Fastest: two keys, no list | Medium: first key must be known | Not made for it | Low: one table of keys |
+| Go by code (transaction codes) | A field on top, or / | Known screens, already filled in | Fastest with a value | Low: codes are learned | Works, but people tap | Low: a table of codes |
 
 ## Options
 
@@ -108,6 +110,11 @@ Type a command. Its menu opens and an arrow points at it. Enter runs it. Best fo
 Press one key, wait a moment, and see every key that can follow and what it does. Best for: Tools used all day by people who like keys: editors, inboxes, front desks. Avoid when: People who come once a week, or work by touch: menus and buttons are enough.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/shows-the-next-key.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/shows-the-next-key.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/shows-the-next-key-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/shows-the-next-key.html)
 
+### 14. Go by code (transaction codes) (`short-codes-for-experts`)
+
+Every screen has a short code. Type it with a name or number, and the screen opens filled in. Best for: Clinics, banks, warehouses, trading and back offices, where trained people use the same screens all day. Avoid when: People come once a week, or work with a finger: nobody learns codes for that.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers/short-codes-for-experts.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/short-codes-for-experts.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/previews/short-codes-for-experts-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/launchers/short-codes-for-experts.html)
+
 ## Pitfalls
 
 - Actions that exist only in the launcher. Everything in it also needs a visible place in the product.
@@ -126,6 +133,7 @@ Press one key, wait a moment, and see every key that can follow and what it does
 - Answering a number that was meant as a record. 2041 is an invoice: only work something out when there is a sign, a unit or a place.
 - A shortcut that waits for a second key without showing that it waits.
 - Apps that can only be sorted by dragging. Offer the same in a menu.
+- Codes that change or are given to another screen. People type them without looking, for years.
 
 ## Test results
 

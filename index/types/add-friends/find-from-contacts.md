@@ -3,7 +3,7 @@
 
 Says why it asks, looks through your contacts, and lists who is already here.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: First run of a product that is empty without people you know
@@ -80,4 +80,5 @@ Made for the phone. On a computer the same page asks for the address book of the
 
 - [Find people by name](https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends/search-for-people.md): Type a name, username or phone number and add the right person from the list.
 - [Device permission prompts](https://mj1618.github.io/handfeel-ux-atlas/index/types/device-permission-prompts.md): Get a yes from the browser for something the task needs, and carry on well after a no.
+- Alternative to [Starter pack: follow a whole list](https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends/follow-a-whole-list.md): Somebody has put a list together. See who is on it and why, untick a few, follow the rest at once.
 - Alternative to [Personal QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends/personal-code.md): Show your own code and a friend scans it. Both agree on the spot, so you are friends at once.

@@ -3,7 +3,7 @@
 
 All words you learned, the fading ones first, with bars and one button to practise them.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vocabulary-and-pronunciation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vocabulary-and-pronunciation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any course that teaches more than about 50 words
@@ -81,3 +81,4 @@ The button is full width under the heading. Rows have two lines: word and meanin
 
 - [Words saved while reading](https://mj1618.github.io/handfeel-ux-atlas/index/types/vocabulary-and-pronunciation/words-saved-while-reading.md): Press a word in the text to see its meaning and save it with its sentence.
 - [Quiz with instant feedback](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/instant-feedback-quiz.md) in Quizzes and tests: One question at a time. Press Check and see at once if you were right, and why.
+- Alternative to [Table of word forms (conjugation)](https://mj1618.github.io/handfeel-ux-atlas/index/types/vocabulary-and-pronunciation/all-forms-of-a-word.md): All forms of a verb by person and tense, odd ones marked. Hide some and fill them in.

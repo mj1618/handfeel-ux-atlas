@@ -3,7 +3,7 @@
 
 Weeks across, roles down. Each name shows yes, no or no answer, and a no lists whom to ask next.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/rosters.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Churches, clubs, food banks and events, where people help every few weeks and have to be asked.

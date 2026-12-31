@@ -40,8 +40,8 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## HR: staff, leave, rosters, pay
 
-- Screens: pay-runs, hiring, hr-screen, job-board-pages, course-home-pages, candidate-pages, course-builders, attendance
-- Parts: leave, performance-reviews, staff-news, staff-training, salary-bands-and-raises, timesheet-corrections, work-injury-and-return-to-work, career-and-aptitude-tests
+- Screens: people-directories, pay-runs, hiring, hr-screen, course-home-pages, candidate-pages, course-builders, attendance
+- Parts: leave, performance-reviews, staff-news, staff-training, practice-exercises, salary-bands-and-raises, timesheet-corrections, work-injury-and-return-to-work
 
 ## Analytics: reports, charts, metrics
 
@@ -51,7 +51,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Content: articles, pages, media
 
 - Screens: page-builders, video-pages, media-players, draft-previews, streaming-homes, music-libraries, journals, giving-a-talk
-- Parts: rulers-and-guides, sports-fixtures, book-and-film-lists, 3d-editors, animation-editors, ai-training-opt-out, storyboards-and-shot-lists, setlists-and-stage-plots
+- Parts: rulers-and-guides, sports-fixtures, book-and-film-lists, 3d-editors, animation-editors, storyboards-and-shot-lists, ai-training-opt-out, setlists-and-stage-plots
 
 ## Health: patients, records, appointments
 
@@ -60,7 +60,7 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Education: courses, lessons, students
 
-- Screens: video-pages, media-players, hiring, education-screen, course-home-pages, lesson-pages, course-builders, encyclopedia-pages
+- Screens: video-pages, media-players, hiring, education-screen, course-home-pages, course-builders, video-editors, encyclopedia-pages
 - Parts: student-records, parent-portals, practice-exercises, sports-fixtures, vocabulary-and-pronunciation, virtual-instruments, marking-with-rubrics, exam-timetables-and-check-in
 
 ## Property: listings, tenants, viewings

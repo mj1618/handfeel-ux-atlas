@@ -3,7 +3,7 @@
 
 One row per shot: size, angle, movement, state and notes, each changed in its cell.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Directors and camera people who plan 10 to 150 shots and want every detail in columns.
@@ -79,4 +79,5 @@ Under 920 px a list: tick at the left, picture, text, then number, size and angl
 - [Storyboard grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists/storyboard-grid.md): Numbered pictures in rows, scene by scene, each with its text, sound and seconds.
 - [Shoot day view](https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists/shoot-day-view.md): The shot being filmed fills the screen; Got it brings the next, and the delay stands on top.
 - [Inline cell editing](https://mj1618.github.io/handfeel-ux-atlas/index/types/editable-grids/cell-by-cell.md) in Editable tables: Looks like a normal table. Click a value to change it, and it saves itself.
+- Alternative to [Shots by stage of work](https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists/shots-by-stage-of-work.md): After the shoot: every shot with its picture, and how far edit, sound and colour are.
 - Alternative to [Shots marked on the script](https://mj1618.github.io/handfeel-ux-atlas/index/types/storyboards-and-shot-lists/shots-from-script.md): Mark a sentence in the script and choose a size: it becomes a shot, with a line beside it.

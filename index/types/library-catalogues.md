@@ -4,7 +4,7 @@
 Find a book in the library, borrow or reserve it, and ask for one that is missing.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: OPAC, library catalogue, library catalog, library management system, library app, book search, holds, place a hold, reserve a book, renew a loan, library card, membership card, purchase suggestion, suggest a title, acquisitions.
+9 options, most useful first. Usefulness 27 of 100, which is how likely a normal product needs this. Also called: OPAC, library catalogue, library catalog, library management system, library app, book search, holds, place a hold, reserve a book, renew a loan, library card, membership card, purchase suggestion, suggest a title, acquisitions, recall request, recall a loan, early return request, genealogy search, family history search, census search, historical records search, fuzzy name search, sounds-like search, soundex.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If readers borrow at a desk or a machine: **Digital library card** (`digital-library-card`). The barcode fills the screen, also for the children’s cards.
 - If readers ask for books you do not own: **Suggest a purchase form** (`suggest-a-purchase-form`). It searches the catalogue first, so half the requests turn into reservations.
 - If staff decide what to buy from readers’ wishes: **Purchase suggestion queue for staff** (`purchase-suggestion-queue`). Every suggestion gets an answer, and accepted ones become one order.
+- If somebody looks for a person in old papers with odd spelling: **Search old records for a person** (`person-in-old-records`). Names may sound alike and years may be off, and each record says why it fits.
+- If a reader needs a book by a date and somebody else has it: **Recall a book someone else has** (`ask-for-a-loan-back`). The borrower gets a shorter date with the reason, and the reader sees the new day.
 
 ## Compare
 
@@ -28,6 +30,8 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Suggest a purchase form | Readers | A missing title | What the library already has | Suggest this | One column |
 | Virtual shelf browse | Readers | A book or a subject | Covers side by side | Pick a neighbour | Swipe along the shelf |
 | Purchase suggestion queue for staff | Staff | The oldest wish | The book and who asked | Accept | List, then one wish |
+| Search old records for a person | Researchers and families | A person and a year | Records, and why they fit | Keep a record | Search folds, records first |
+| Recall a book someone else has | Reader, borrower and staff | A book on loan | Two dates to choose from | Ask for it back | One column, message with date |
 
 ## Options
 
@@ -66,6 +70,16 @@ Covers stand in shelf order; go left or right to see what is next to a book. Bes
 Accept or decline each wish with a reason, then turn the accepted ones into an order. Best for: Anybody who buys from other people’s wishes: libraries, schools, offices, labs. Avoid when: There are fewer than about five wishes a month: a shared mailbox does it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues/purchase-suggestion-queue.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/library-catalogues/previews/purchase-suggestion-queue.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/library-catalogues/previews/purchase-suggestion-queue-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/library-catalogues/purchase-suggestion-queue.html)
 
+### 8. Search old records for a person (`person-in-old-records`)
+
+Exact or alike for each name, years give or take, and each record says why it fits. Best for: Archives, local history, family research, and any old list with names written by ear. Avoid when: Clean customer data. There a plain search with suggestions is quicker.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues/person-in-old-records.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/library-catalogues/previews/person-in-old-records.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/library-catalogues/previews/person-in-old-records-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/library-catalogues/person-in-old-records.html)
+
+### 9. Recall a book someone else has (`ask-for-a-loan-back`)
+
+Ask for a book on loan; the borrower gets a shorter date with the reason, you see the new day. Best for: University and school libraries, and shared tools or equipment that somebody needs by a date. Avoid when: Public libraries with short loans. A place in the line is fairer and less work.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues/ask-for-a-loan-back.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/library-catalogues/previews/ask-for-a-loan-back.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/library-catalogues/previews/ask-for-a-loan-back-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/page-examples/library-catalogues/ask-for-a-loan-back.html)
+
 ## Pitfalls
 
 - Saying “Unavailable” when the book is only out: say how long the wait is
@@ -74,6 +88,8 @@ Accept or decline each wish with a reason, then turn the accepted ones into an o
 - A call number nobody explains: put it after the branch, so it reads as a place
 - A barcode in the dark theme’s colours: scanners need black on white
 - Taking suggestions and never answering them
+- Showing a reader who has the book. Say why it is needed, never by whom
+- An old record that is listed without a reason: say what fits, what is only close and what is missing
 
 ## Often used with it
 

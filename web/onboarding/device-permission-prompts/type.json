@@ -3,7 +3,7 @@
   "name": "Device permission prompts",
   "section": "onboarding",
   "job": "Get a yes from the browser for something the task needs, and carry on well after a no.",
-  "summary": "When and how to ask for camera, microphone, location or notifications, and what to do after a no.",
+  "summary": "When and how to ask for camera, microphone, location or notifications, paste without asking, and after a no.",
   "usefulness": 60,
   "aka": [
     "permission prompt",
@@ -28,7 +28,14 @@
     "camera and mic test",
     "ask for camera access",
     "location or notification prompt",
-    "permission primer"
+    "permission primer",
+    "paste button",
+    "paste control",
+    "clipboard permission",
+    "allow paste",
+    "read clipboard",
+    "paste from another app",
+    "system paste button"
   ],
   "tags": [
     "permissions",
@@ -39,7 +46,9 @@
     "push",
     "privacy",
     "video call",
-    "scan"
+    "scan",
+    "clipboard",
+    "paste"
   ],
   "decide": [
     {
@@ -71,6 +80,11 @@
       "if": "Other people wait at the other end: a call, a lesson, a video visit",
       "use": "pre-call-device-check",
       "because": "Permission alone does not prove that the microphone works. Here they see and hear it before it matters."
+    },
+    {
+      "if": "People bring a code, a link or a number that they have just copied",
+      "use": "paste-without-a-question",
+      "because": "The phone’s own Paste button is the permission, so no question comes up."
     }
   ],
   "compare": {
@@ -130,6 +144,14 @@
         "Everybody who joins",
         "Calls, lessons, interviews",
         "High: devices, sound levels"
+      ],
+      "paste-without-a-question": [
+        "Never",
+        "1: press Paste",
+        "There is no question",
+        "Nobody",
+        "Codes, links, numbers",
+        "Low: the system draws it"
       ]
     }
   },
@@ -141,7 +163,8 @@
     "Camera and microphone asked together or one after the other",
     "A connection test beside the camera and microphone",
     "The button drawn by the browser itself (the geolocation element, Chrome 144 and later). It asks on a press and also helps after a block. Put your own button inside it for other browsers",
-    "Showing the scanned or detected value at once, or filling it into a field first"
+    "Showing the scanned or detected value at once, or filling it into a field first",
+    "The system’s Paste button as word and picture, word only or picture only, in your colours but with good contrast"
   ],
   "pitfalls": [
     "Asking when the page opens. Nobody knows yet what for, so they block it, and that is hard to undo.",
@@ -155,7 +178,8 @@
     "Trusting the location without a look. Work networks and VPNs put people in another city.",
     "Stopping at the browser. The computer, the employer or another app may hold the camera as well.",
     "Leaving the camera light on after the photo is taken or the page is left.",
-    "Letting people in without a microphone and giving them no field to type in."
+    "Letting people in without a microphone and giving them no field to type in.",
+    "Reading the clipboard when the page opens. The phone asks at once, and people wonder what you want with it."
   ],
   "usedIn": [
     "my-bookings-pages",
@@ -175,7 +199,8 @@
     "checkboxes-switches",
     "dialogs",
     "maps",
-    "banners"
+    "banners",
+    "paste-to-fill"
   ],
   "sources": [
     {
@@ -272,6 +297,30 @@
       "publisher": "Apple",
       "howUsed": "The way through the page menu to Website Settings, used in the steps for Safari.",
       "accessed": "2026-12-28",
+      "verified": true
+    },
+    {
+      "title": "PasteButton",
+      "url": "https://developer.apple.com/documentation/swiftui/pastebutton",
+      "publisher": "Apple Developer",
+      "howUsed": "A button of the system that hands over what was copied when it is pressed.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "UIPasteControl",
+      "url": "https://developer.apple.com/documentation/uikit/uipastecontrol",
+      "publisher": "Apple Developer",
+      "howUsed": "Reading by the app itself brings up a question, this control does not. It goes grey when the copied kind does not fit.",
+      "accessed": "2026-12-31",
+      "verified": true
+    },
+    {
+      "title": "Clipboard API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API",
+      "publisher": "MDN",
+      "howUsed": "How browsers guard reading: a press by the person, a permission or a small Paste prompt.",
+      "accessed": "2026-12-31",
       "verified": true
     }
   ],
@@ -938,6 +987,111 @@
         "joined"
       ],
       "height": 680,
+      "width": "full",
+      "apps": [
+        "any"
+      ]
+    },
+    {
+      "id": "paste-without-a-question",
+      "name": "Paste button without a question",
+      "usefulness": 34,
+      "idea": "The system’s own Paste button beside the field. The press itself is the yes, so nothing asks.",
+      "bestFor": "Fields for something people have just copied elsewhere: codes, referral numbers, links, addresses.",
+      "avoidWhen": "You want to read the clipboard by yourself to offer something. That always asks, and it feels like spying.",
+      "tradeoffs": {
+        "gains": [
+          "No question and no way to say no by mistake",
+          "Quicker than a long press in the field",
+          "The app sees one thing, once"
+        ],
+        "costs": [
+          "The system decides much of the look",
+          "Browsers have no such button: there a small prompt or Ctrl V remains",
+          "People can still paste the wrong thing"
+        ]
+      },
+      "seenIn": [
+        "iPhone and iPad apps with the system’s paste button"
+      ],
+      "origin": "sourced",
+      "spec": {
+        "anatomy": [
+          "Label, field and to its right the Paste button in the look of the system",
+          "One line below: “The app cannot see what you copied until you press Paste.”",
+          "Main button to go on",
+          "In the demo: chips for what was copied last, and a switch that shows the app’s own button for comparison"
+        ],
+        "flow": [
+          "Copy the number in the message",
+          "Come back and press Paste",
+          "The text stands in the field and is checked at once",
+          "Press Add referral"
+        ],
+        "behaviour": [
+          "Never read the clipboard before the press, also not to show or hide the button",
+          "When the copied kind does not fit, such as a photo for a text field, the button is grey",
+          "Trim spaces and line ends, and take the number out of a longer text if it is the only one",
+          "Wrong text stays in the field with a reason, so people see what they copied",
+          "An own button that reads the clipboard makes the system ask each time. A no leaves the field free to type",
+          "Typing and the usual paste in the field always work too",
+          "On the web: keep the field focused, offer Ctrl V in words, and use a reading button only where the browser allows it"
+        ],
+        "states": [
+          "Nothing pasted yet (default)",
+          "Pasted and right",
+          "Wrong text",
+          "A photo was copied",
+          "Nothing copied",
+          "Own button: the system asks"
+        ],
+        "keyboard": [
+          "Ctrl or Cmd V in the field does the same",
+          "Tab goes from the field to Paste, Enter presses it",
+          "After pasting focus goes to the main button if the text is right, otherwise into the field"
+        ],
+        "phone": "Its real home. Field and button share one line, the button at least 44 px high.",
+        "a11y": [
+          "The button is named “Paste”, the system’s word",
+          "The result is announced: “Pasted, REF-4471-KM2”",
+          "Grey comes with a reason in words"
+        ],
+        "copy": [
+          "“This is not a referral number. It looks like REF-4471-KM2.”",
+          "“The app cannot see what you copied until you press Paste.”"
+        ]
+      },
+      "equivalents": [
+        {
+          "formFactor": "desktop",
+          "ref": "paste-to-fill",
+          "how": "Ctrl V in the field, or anywhere on the page"
+        },
+        {
+          "formFactor": "phone",
+          "ref": "",
+          "how": "The system’s Paste button beside the field"
+        },
+        {
+          "formFactor": "any",
+          "ref": "manual-option-alongside",
+          "how": "Typing stays possible beside it"
+        }
+      ],
+      "alternatives": [
+        "manual-option-alongside",
+        "permission-on-click",
+        "paste-to-fill"
+      ],
+      "states": [
+        "default",
+        "pasted",
+        "wrong-text",
+        "a-photo",
+        "nothing-copied",
+        "own-button"
+      ],
+      "height": 600,
       "width": "full",
       "apps": [
         "any"

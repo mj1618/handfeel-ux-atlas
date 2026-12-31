@@ -3,7 +3,7 @@
 
 Pick a day and see which roads are closed, on a numbered map and in a list with the way around.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emergency-and-public-works-pages.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Towns, regions and utilities with several works at once, and people who plan a drive or a delivery.

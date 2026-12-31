@@ -70,7 +70,7 @@ Photo at full width, strip of four under it, then the list. “Take or choose a 
 
 ## The same job elsewhere
 
-- phone: The camera with an outline for each of the four photos, then the circles. See [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, or in the same pose as last time.
+- phone: The camera with an outline for each of the four photos, then the circles. See [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, in the same pose as last time, or good enough to measure.
 - tablet: Large photo, drawn with a pen.
 - desktop: Photos dropped in from a camera; circles with the mouse.
 

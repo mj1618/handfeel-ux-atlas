@@ -3,7 +3,7 @@
 
 Orders without a van at the left, every van drawn with its pallets at the right. Choose an order and see where it fits.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/logistics-screen.md
 Rebuild it with the product's own components. 
 
 - Best for: Planning tomorrow for 3 to 30 vans with limits on pallets, weight, cold and promised times

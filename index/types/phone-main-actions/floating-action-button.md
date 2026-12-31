@@ -3,7 +3,7 @@
 
 One round or rounded button that floats over the bottom right corner of the list.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Lists people add to many times a day: orders, notes, messages, tasks, expenses.
@@ -84,3 +84,4 @@ This is the phone form.
 - [Center button in the tab bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/action-in-tab-bar.md): A filled plus in the middle of the tab bar, the same on every screen.
 - [Sticky bottom bar with the main button](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/sticky-bottom-bar.md): A bar fixed at the bottom with one wide button, and room for the amount beside it.
 - Alternative to [Draggable floating bubble](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/bubble-you-can-drag.md): A round button you drag to either side. It stays there on every screen, or you put it away.
+- Alternative to [Pull the top down for one hand](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/pull-the-top-down.md): A short pull at the bottom edge slides the whole screen down, so the thumb reaches the top.

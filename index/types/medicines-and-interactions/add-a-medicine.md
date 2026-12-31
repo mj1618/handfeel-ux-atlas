@@ -3,7 +3,7 @@
 
 Type three letters, pick the name, press the strength. Time and amount are already filled in.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
+One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Medicine lists and reminder apps for patients and the people who care for them.
@@ -82,3 +82,5 @@ One column, time and amount side by side, Add medicine over the full width.
 - [Medicines by time of day](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/medicines-by-time.md) in Patient records and visit notes: Today in order: morning, evening, bedtime. Press Taken for each.
 - [Prescription form](https://mj1618.github.io/handfeel-ux-atlas/index/types/prescriptions/prescription-form.md) in Prescriptions and treatment: Choose the medicine, strength, dose and days; the label beside it shows what the patient reads.
 - Alternative to [Set the times for a medicine](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/set-the-times.md): Pick one of four kinds of plan. The next doses stand beside it with day and hour.
+- Alternative to [Contraceptive pill pack by day](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/pill-pack-by-day.md): The pack is on the screen. Press today’s pill, and a missed one says what to do now.
+- Alternative to [Medicine cabinet inventory](https://mj1618.github.io/handfeel-ux-atlas/index/types/medicines-and-interactions/what-is-in-the-cabinet.md): Everything at home with what is left and until when. Search by complaint before you buy.

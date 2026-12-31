@@ -72,6 +72,6 @@ Picture on top, then name, size and items. The examples stand two by two.
 
 ## Also consider
 
-- [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, or in the same pose as last time.
+- [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, in the same pose as last time, or good enough to measure.
 - [Profile picture and photo fields](https://mj1618.github.io/handfeel-ux-atlas/index/types/picture-fields.md): Put the right picture in place, from a file, the camera or nothing at all.
 - [Models like you](https://mj1618.github.io/handfeel-ux-atlas/index/types/virtual-try-on/models-like-you.md): Type your height and size: the model closest to you comes first, wearing it.

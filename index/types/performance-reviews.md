@@ -4,7 +4,7 @@
 Look back on goals and work from both sides and agree what is next.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-10 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: performance review, performance appraisal, appraisal form, annual review, half-year review, self-assessment, manager review, staff evaluation, 360 feedback, 1-on-1, rating calibration, review cycle, skills matrix, competency matrix, competency grid, training matrix, skill gap analysis, competence sign-off, promotion, change of role, job change, employee transfer, change of manager, pay rise, probation tracking, probation period, probation review, trial period, notice period tracker, probation end date, confirmation of employment, review template, appraisal template, performance measures, performance indicators, KPI setup, key result areas, KRA, weighted goals, rating scale, rating descriptions, career path, career ladder, career lattice, career framework, career map, job ladder, internal mobility, next role.
+11 options, most useful first. Usefulness 45 of 100, which is how likely a normal product needs this. Also called: performance review, performance appraisal, appraisal form, annual review, half-year review, self-assessment, manager review, staff evaluation, 360 feedback, 1-on-1, rating calibration, review cycle, skills matrix, competency matrix, competency grid, training matrix, skill gap analysis, competence sign-off, promotion, change of role, job change, employee transfer, change of manager, pay rise, probation tracking, probation period, probation review, trial period, notice period tracker, probation end date, confirmation of employment, review template, appraisal template, performance measures, performance indicators, KPI setup, key result areas, KRA, weighted goals, rating scale, rating descriptions, career path, career ladder, career lattice, career framework, career map, job ladder, internal mobility, next role, nine box, 9-box grid, nine-box matrix, talent grid, talent review, performance and potential, succession planning, high potentials.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If new people have a trial time, and the day to decide passes unnoticed: **Probation and notice dates** (`probation-end-dates`). It counts to the last day you can still decide, not only to the end.
 - If each manager judges by other things, or a rating word means something else to each: **Review template: measures, levels and weights** (`what-is-judged-and-how`). The role has its measures, weights and words before the first review starts.
 - If somebody asks what comes next, or good people leave to grow: **Career path map** (`roles-you-can-move-to`). It starts from the person and shows every way on, with the few skills that are missing.
+- If leaders talk about who could take on more, and who needs help: **Nine-box grid** (`nine-box-grid`). Performance and potential stand apart, and each box suggests the next step.
 
 ## Compare
 
@@ -32,6 +33,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Probation and notice dates | Manager and HR | Once for each new person | The manager | Stays, more time or notice | About two minutes | Good: the line below the name |
 | Review progress tracker | HR | In the review weeks | Nobody, it only counts | Every review done | One press to remind | Good: rows become cards |
 | Promotion or change of role | Manager and HR | When something was agreed | Two to four approvers | A change on a day | About five minutes | Good: one change below another |
+| Nine-box grid | Leaders together, HR | Once or twice a year | All leaders | A next step per person | A minute a person | Counts first, then names |
 | Career path map | The person and the manager | In a talk about the future | The person | One role as the goal | Two minutes to look | Good: a list, nearest first |
 | Rating calibration grid | Managers together, HR | Once, before the talks | All managers | Locked ratings | One meeting | One manager at a time |
 
@@ -77,12 +79,17 @@ How many reviews are done, and who holds up the rest, with one button to remind 
 The new role, manager and pay stand beside the old ones, start on a day, and go out for approval. Best for: Promotions, moves to another team, new managers, other hours and raises in companies from about 20 people. Avoid when: Pay changes for everybody at once. That is a table of raises, not one form per person.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/new-role-and-pay.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/new-role-and-pay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/new-role-and-pay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/new-role-and-pay.html)
 
-### 9. Career path map (`roles-you-can-move-to`)
+### 9. Nine-box grid (`nine-box-grid`)
+
+Performance along the bottom, potential up the side. Managers put each name in one of nine boxes. Best for: Leaders who talk once or twice a year about who grows, who stays and who needs help. Avoid when: The team is under about ten people, or nobody agrees what potential means.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/nine-box-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/nine-box-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/nine-box-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/nine-box-grid.html)
+
+### 10. Career path map (`roles-you-can-move-to`)
 
 One person’s role in the middle of a map: roles above and beside it, with the skills still missing. Best for: The talk about the future after a review, and companies from about 50 people with several teams. Avoid when: There are only two or three roles. Then talk about new tasks instead of new titles.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/roles-you-can-move-to.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/roles-you-can-move-to.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/roles-you-can-move-to-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/roles-you-can-move-to.html)
 
-### 10. Rating calibration grid (`rating-calibration-grid`)
+### 11. Rating calibration grid (`rating-calibration-grid`)
 
 Managers down, ratings across, names in the squares. See who rates higher than the rest. Best for: A meeting of managers before any rating is told, when ratings touch pay or promotion. Avoid when: One manager, no ratings, or fewer than about fifteen people. The spread then says nothing.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/rating-calibration-grid.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/rating-calibration-grid.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/previews/rating-calibration-grid-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/performance-reviews/rating-calibration-grid.html)
@@ -102,6 +109,7 @@ Managers down, ratings across, names in the squares. See who rates higher than t
 - Showing only the day probation ends. By then the notice no longer fits in: show the last day to decide.
 - Weights that do not come to 100, found out when the first review is finished. Show the sum while people type.
 - Showing only the way up. Most people who move go sideways first.
+- A place in the nine-box grid that people hear about as a verdict. It is a view of today: write down why, and look again in half a year.
 
 ## Often used with it
 

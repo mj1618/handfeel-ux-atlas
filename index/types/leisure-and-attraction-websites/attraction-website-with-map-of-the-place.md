@@ -3,7 +3,7 @@
 
 A drawn map fills the page. Press what you want to see, and it plans the way and the times.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Zoos, theme parks, gardens and old towns with many things to see
@@ -81,5 +81,5 @@ The whole map on top in the width of the phone, with larger signs. The list, the
 - [Visitor route by time available](https://mj1618.github.io/handfeel-ux-atlas/index/types/visit-pages/visitor-route.md) in Plan your visit pages: Say how much time you have and get a numbered route on the floor plan.
 - [Split list and map](https://mj1618.github.io/handfeel-ux-atlas/index/types/maps/list-with-map.md) in Maps and locations: The same places as a list and as pins. Point at one and it lights up in the other.
 - Alternative to [Attraction website with open today and tickets first](https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites/attraction-website-open-today-and-tickets.md): The headline says until when it is open today. Beside it: day, people, total, buy.
+- Alternative to [Ride height check: which rides can we go on](https://mj1618.github.io/handfeel-ux-atlas/index/types/leisure-and-attraction-websites/which-rides-my-child-may-ride.md): Set height and age of each child. Rides sort into all of you, only some, and not yet.
 - Alternative to [Illustrated map](https://mj1618.github.io/handfeel-ux-atlas/index/types/indoor-maps/illustrated-map.md) in Indoor and illustrated maps: The whole park as a drawing. Press an animal, the café or the gate to learn more.
-- Alternative to [Golf course website, hole by hole](https://mj1618.github.io/handfeel-ux-atlas/index/types/boat-golf-and-riding-websites/golf-course-website-hole-by-hole.md) in Boat hire, golf, riding and outdoor guide websites: One hole from above fills the page: length, par, a tip, and where your first shot would land.

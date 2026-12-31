@@ -4,7 +4,7 @@
 Let someone practise with made-up data, then switch to real work when everything is ready, or check a new system against the old one.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-6 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: sample data, demo data, seed data, clear sample data, remove sample data, dummy data, demo company, sandbox, test mode, live mode, practice mode, trial mode, leave trial mode, leave sandbox, go live, launch checklist, production access, launch request, request to go live, approve a new service request, admin approval steps, parallel run, parallel running, dual running, parallel testing, parallel payroll run, cutover, system migration check, switch over from old system, shadow mode.
+7 options, most useful first. Usefulness 36 of 100, which is how likely a normal product needs this. Also called: sample data, demo data, seed data, clear sample data, remove sample data, dummy data, demo company, sandbox, test mode, live mode, practice mode, trial mode, leave trial mode, leave sandbox, go live, launch checklist, production access, launch request, request to go live, approve a new service request, admin approval steps, parallel run, parallel running, dual running, parallel testing, parallel payroll run, cutover, system migration check, switch over from old system, shadow mode, sandbox refresh, refresh sandbox, clone environment, copy environment, database refresh, copy production to test, staging copy, data masking, anonymize test data, overwrite test environment.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -15,6 +15,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If you can check by machine that an account is ready: **Go-live checklist** (`go-live-checklist`). Nobody waits: each check shows its proof, and the owner goes live alone.
 - If somebody on your side has to agree, because of fraud, law or cost: **Request to go live** (`request-to-go-live`). A short form, a named person and a time for the answer.
 - If a new system takes over from an old one that pays, bills or counts: **Parallel run of old and new system** (`old-and-new-side-by-side`). One real month in both shows every difference while the old one still does the work.
+- If people want to try a change on their own real data, without touching it: **Copy live data to a test environment** (`fresh-copy-of-live-data`). It copies live into test, hides names on the way, and says what gets overwritten.
 
 ## Compare
 
@@ -23,6 +24,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Sample data with a removal bar | Learning by trying | Among your own records | Add it again any time | The owner | Examples mixed with real work | Medium: mark every example |
 | Test and live mode switch | Testing for good | Second set, same screens | Always there | Anybody with access | Acting in the wrong mode | High: everything exists twice |
 | Go-live checklist | Leaving practice mode | Removed on going live | Until the first real action | The owner | A check that proves little | Medium: one test per check |
+| Copy live data to a test environment | Trying changes on real data | None: a copy, names hidden | Old test kept 7 days | An owner | Personal data gets out | High: mask, copy, undo |
 | Separate demo company | Learning by trying | In a company of its own | Always there | Nobody has to | Real work typed into demo | Low to medium |
 | Request to go live | Leaving a limited trial | Trial limits, own data | Take the request back | A reviewer on your side | Waiting without news | Medium, plus people who review |
 | Parallel run of old and new system | Replacing an old system safely | None: real data, calculated twice | Old system stays until agreed | The owner, once all agree | Two systems running too long | High: compare every line |
@@ -44,17 +46,22 @@ A switch in the top bar shows the same screens with test data or with real data.
 A short list of checks, each with its proof; when all are passed, you go live yourself. Best for: Products where mistakes reach customers or money, and a machine can check what matters. Avoid when: A person on your side must agree, or nothing bad happens without the checks.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/go-live-checklist.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/test-and-live-mode/previews/go-live-checklist.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/test-and-live-mode/previews/go-live-checklist-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/test-and-live-mode/go-live-checklist.html)
 
-### 4. Separate demo company (`demo-company`)
+### 4. Copy live data to a test environment (`fresh-copy-of-live-data`)
+
+Fills Test with today’s live data. Names are hidden on the way, and the old test data is overwritten. Best for: Business systems where rules, prices or reports are changed and tried out on real cases first. Avoid when: A few made-up records are enough, or the law does not let the data leave live even with names hidden.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/fresh-copy-of-live-data.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/test-and-live-mode/previews/fresh-copy-of-live-data.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/test-and-live-mode/previews/fresh-copy-of-live-data-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/test-and-live-mode/fresh-copy-of-live-data.html)
+
+### 5. Separate demo company (`demo-company`)
 
 A second, made-up company stands beside your own; practise there and start it over any time. Best for: Accounting, payroll, banking and health, where made-up records must never touch real ones. Avoid when: People have one thing to learn and would not look in a second place.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/demo-company.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/test-and-live-mode/previews/demo-company.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/test-and-live-mode/previews/demo-company-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/test-and-live-mode/demo-company.html)
 
-### 5. Request to go live (`request-to-go-live`)
+### 6. Request to go live (`request-to-go-live`)
 
 Fill in a short form, then see who is checking it and when you get an answer. Best for: Payments, bulk messages, public services and marketplaces, where a person must rule out abuse. Avoid when: A machine could check the same things in a second.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/request-to-go-live.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/test-and-live-mode/previews/request-to-go-live.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/test-and-live-mode/previews/request-to-go-live-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/test-and-live-mode/request-to-go-live.html)
 
-### 6. Parallel run of old and new system (`old-and-new-side-by-side`)
+### 7. Parallel run of old and new system (`old-and-new-side-by-side`)
 
 One real month runs in both systems. Each difference is fixed or explained before the old one stops. Best for: Payroll, accounting, billing, stock: anything where a wrong figure costs money and the old system still works. Avoid when: There is no old system, both would send or pay for real, or entering everything twice is more work than the risk is worth.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode/old-and-new-side-by-side.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/test-and-live-mode/previews/old-and-new-side-by-side.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/test-and-live-mode/previews/old-and-new-side-by-side-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/onboarding/test-and-live-mode/old-and-new-side-by-side.html)
@@ -72,9 +79,10 @@ One real month runs in both systems. Each difference is fixed or explained befor
 - Not saying what going live changes: who gets emails, what is deleted, where numbering starts.
 - A request with no name, no time for the answer and no page to look at while waiting.
 - Comparing only the totals of an old and a new system. Two mistakes can cancel each other out.
+- A copy that still sends: customers get reminders from the test system. Switch off emails, payments and other apps first.
 
 ## Often used with it
 
-[First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [API explorers](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Changes to important settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes.md), [Test data and made-up records](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-data-generators.md), [Elections and voter registration](https://mj1618.github.io/handfeel-ux-atlas/index/types/elections-and-voter-registration.md)
+[First-run questions and templates](https://mj1618.github.io/handfeel-ux-atlas/index/types/first-run.md), [Setup checklists](https://mj1618.github.io/handfeel-ux-atlas/index/types/setup-checklists.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Account and workspace switchers](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.md), [Empty states](https://mj1618.github.io/handfeel-ux-atlas/index/types/empty-states.md), [API explorers](https://mj1618.github.io/handfeel-ux-atlas/index/types/api-explorers.md), [Imports and exports](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md), [Progress and long jobs](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs.md), [Privacy settings and data requests](https://mj1618.github.io/handfeel-ux-atlas/index/types/privacy-choices.md), [Confirmations and undo](https://mj1618.github.io/handfeel-ux-atlas/index/types/confirmations.md), [Changes to important settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes.md), [Test data and made-up records](https://mj1618.github.io/handfeel-ux-atlas/index/types/test-data-generators.md), [Elections and voter registration](https://mj1618.github.io/handfeel-ux-atlas/index/types/elections-and-voter-registration.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=test-and-live-mode. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/test-and-live-mode.json

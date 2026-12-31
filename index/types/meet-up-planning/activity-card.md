@@ -3,7 +3,7 @@
 
 One card says when, where, which way and who is coming. Press Join.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/meet-up-planning.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Walks, runs, rides, team lunches and club evenings where one person has the plan.

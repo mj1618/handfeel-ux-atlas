@@ -3,7 +3,7 @@
 
 One person’s role in the middle of a map: roles above and beside it, with the skills still missing.
 
-One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
+One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The talk about the future after a review, and companies from about 50 people with several teams.
@@ -81,3 +81,4 @@ The map becomes a list: one level up, to another team, after that. Pressing a ro
 - [Promotion or change of role](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/new-role-and-pay.md): The new role, manager and pay stand beside the old ones, start on a day, and go out for approval.
 - [One-on-one check-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/one-on-one-check-in.md): A list both can add to. What you do not get to moves to the next talk by itself.
 - [Goals and project progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/goals-pages.md): Show how far goals and projects are, what they cost, and what is in danger.
+- Alternative to [Nine-box grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/performance-reviews/nine-box-grid.md): Performance along the bottom, potential up the side. Managers put each name in one of nine boxes.

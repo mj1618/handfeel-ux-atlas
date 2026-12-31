@@ -3,8 +3,8 @@
 
 Show people which account, company or year they are in, and let them change it safely.
 
-Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: switchers/what-you-looked-at-last, switchers/working-year.
-10 options, most useful first. Usefulness 83 of 100, which is how likely a normal product needs this. Also called: account menu, user menu, profile menu, avatar menu, org switcher, organization switcher, team switcher, workspace switcher, tenant switcher, store switcher, company switcher, impersonation banner, view as customer, test mode, sandbox banner, sign out, all locations, all stores, multi-store admin, location switcher, scope switcher, organization picker, switch account, recently viewed, recent items menu, recent records, history in the user menu, last viewed, fiscal year switcher, financial year switcher, school year switcher, season switcher, tax year selector, academic year selector, closed year.
+Read this page, choose, then open "Full behaviour" of the one option you take. Tested by agents: results below. Not tested yet: switchers/what-you-looked-at-last, switchers/working-year, switchers/crypto-network-switcher.
+11 options, most useful first. Usefulness 83 of 100, which is how likely a normal product needs this. Also called: account menu, user menu, profile menu, avatar menu, org switcher, organization switcher, team switcher, workspace switcher, tenant switcher, store switcher, company switcher, impersonation banner, view as customer, test mode, sandbox banner, sign out, all locations, all stores, multi-store admin, location switcher, scope switcher, organization picker, switch account, recently viewed, recent items menu, recent records, history in the user menu, last viewed, fiscal year switcher, financial year switcher, school year switcher, season switcher, tax year selector, academic year selector, closed year, chain switcher, network switcher, choose chain, change network, wrong network, switch network, blockchain network menu, select network.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -19,6 +19,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If people arrive with several companies and no last one to open: **Workspace picker page** (`picker-page`). One press on a large row at sign-in. Pair it with a dropdown for changes later.
 - If people go back and forth between the same few records all day: **Account menu with recently viewed** (`what-you-looked-at-last`). Two presses lead back to any of the last five, from every page. It does not change company either.
 - If the company stays the same, but the work belongs to a tax, school or season year: **Working year switcher** (`working-year`). One press turns every page to that year, and closed years are locked. It does not change company.
+- If payment comes from a crypto wallet that is set to one network at a time: **Network switcher for a crypto wallet** (`crypto-network-switcher`). The button shows the network the wallet is on now, and changing it is asked for in the wallet. It does not change company.
 
 ## Compare
 
@@ -34,6 +35,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Workspace field in the form | A field in the form | Two to dozens | Two, per record | One list for all | Place named on the button | Save button names the place |
 | Workspace rail | A picture in the strip | Three to ten | One, on a phone two | Yes, always | Weak: two letters until hover | Drawer with names and counts |
 | Working year switcher | The year in the top bar | About five years | Two | No | Colour, a line on top, closed years locked | Sheet from the bottom |
+| Network switcher for a crypto wallet | The network beside the wallet | Three to about twelve | Two, then yes in the wallet | No | Yellow when the network is wrong | Sheet from the bottom |
 
 ## Options
 
@@ -87,6 +89,11 @@ All your companies stay in a strip at the left, with a count of what is new in e
 Pick a year in the top bar and every page shows that year; closed years are locked. Best for: Bookkeeping, schools, clubs and bookings, where all work belongs to one tax, school or season year. Avoid when: Records run on over many years, as customers and projects do. Use a date filter on the list.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/working-year.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/previews/working-year.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/previews/working-year-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/working-year.html)
 
+### 11. Network switcher for a crypto wallet (`crypto-network-switcher`)
+
+A button in the header shows the wallet’s network. Pick another, and the wallet asks for a yes. Best for: Shops, bills and exchanges that take payment from a wallet and work on more than one network. Avoid when: You support one network only: then ask for the change where people pay, and show no menu.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers/crypto-network-switcher.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/previews/crypto-network-switcher.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/previews/crypto-network-switcher-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/switchers/crypto-network-switcher.html)
+
 ## Pitfalls
 
 - The current company is only in the menu, not on the page. People then post to the wrong one and have to reverse it.
@@ -101,6 +108,7 @@ Pick a year in the top bar and every page shows that year; closed years are lock
 - Two companies whose pictures show the same initials, in a place where only the picture is visible.
 - An All view that quietly picks a company when something is created, or adds up two currencies as one figure.
 - A year that is chosen and then forgotten: people type into last year all morning. Mark every year that is not this one.
+- Showing the network your page wants instead of the one the wallet is on. Money sent on the wrong one can be lost.
 
 ## Test results
 
@@ -138,6 +146,6 @@ Goals:
 
 ## Often used with it
 
-[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Defaults, layouts and shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md), [Closing the books](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Create a workspace or company account](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md)
+[App shells](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-shells.md), [App home pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/app-home-pages.md), [Settings pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/settings-pages.md), [Sign-in](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-in.md), [Password reset and session timeout](https://mj1618.github.io/handfeel-ux-atlas/index/types/account-recovery.md), [Sidebars](https://mj1618.github.io/handfeel-ux-atlas/index/types/sidebars.md), [Navbars](https://mj1618.github.io/handfeel-ux-atlas/index/types/navbars.md), [Menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/menus.md), [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md), [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md), [Launchers and command menus](https://mj1618.github.io/handfeel-ux-atlas/index/types/launchers.md), [Team members and invitations](https://mj1618.github.io/handfeel-ux-atlas/index/types/team-members.md), [Dashboards](https://mj1618.github.io/handfeel-ux-atlas/index/types/dashboards.md), [Record pages and their headers](https://mj1618.github.io/handfeel-ux-atlas/index/types/record-pages.md), [Defaults, layouts and shortcuts](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-defaults.md), [Closing the books](https://mj1618.github.io/handfeel-ux-atlas/index/types/closing-the-books.md), [Checkouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/checkouts.md), [Tabs](https://mj1618.github.io/handfeel-ux-atlas/index/types/tabs.md), [Sign-up and joining](https://mj1618.github.io/handfeel-ux-atlas/index/types/sign-up.md), [Profile and account security](https://mj1618.github.io/handfeel-ux-atlas/index/types/profile-security.md), [Organisation and branch settings](https://mj1618.github.io/handfeel-ux-atlas/index/types/organisation-settings.md), [Create a workspace or company account](https://mj1618.github.io/handfeel-ux-atlas/index/types/workspace-setup.md), [Change history and audit logs](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=switchers. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/switchers.json

@@ -82,3 +82,4 @@ The question stands below a shortened picture, answers one below the other.
 - [Video lesson with outline](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/video-lesson-with-outline.md): The video on top, its transcript, practice and notes in tabs, all lessons beside it.
 - [Quizzes and tests](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes.md): Answer questions, find out what I know, and get better at the rest.
 - [Split-screen lesson with exercise](https://mj1618.github.io/handfeel-ux-atlas/index/types/lesson-pages/split-screen-lesson-with-exercise.md): Explanation and task on the left, the place to do it on the right, answers at once.
+- Alternative to [Branching scenario: choose what to say](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises/choose-what-to-say.md) in Practice exercises: Someone speaks to you. Each reply leads to another scene; the end shows what your choices did.

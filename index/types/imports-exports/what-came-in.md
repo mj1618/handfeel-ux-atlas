@@ -3,7 +3,7 @@
 
 See how many rows were added, updated, skipped or left out, open each list, or undo it all.
 
-One of 14 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
+One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every import of more than about 20 rows, whatever way the rows came in
@@ -99,3 +99,4 @@ The figures stand two by two. Every row becomes a block: who and Import on one l
 - [Partial success result](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/partly-done.md) in Progress and long jobs: The result counts what worked, then lists what failed, by cause, to fix and resend.
 - [Notify when ready](https://mj1618.github.io/handfeel-ux-atlas/index/types/long-jobs/ready-later.md) in Progress and long jobs: You ask for a file and leave. An email tells you when it is ready to download.
 - [Toasts and undo messages](https://mj1618.github.io/handfeel-ux-atlas/index/types/toasts.md): Tell someone that an action worked or failed, and let them undo it.
+- Alternative to [Watched folder: every new file comes in](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/every-new-file-in-a-folder.md): Name a folder once. Each file that lands there is taken in, and a log shows what came of it.

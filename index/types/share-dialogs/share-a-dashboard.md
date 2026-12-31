@@ -3,7 +3,7 @@
 
 Four tabs: people, public link, embed code, PDF. A picture shows what they will see.
 
-One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 22 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Dashboards and reports with live figures that go to colleagues, clients, a website or a meeting

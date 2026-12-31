@@ -4,7 +4,7 @@
 Keep the most important action of a screen easy to reach with a thumb.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: fab, floating action button, floating button, sticky button, sticky footer button, sticky cta, bottom action bar, mobile call to action, speed dial, primary action on mobile, add button, sticky add to cart, draggable bubble, floating bubble, movable button, draggable fab, chat head, assistive touch, snap to edge.
+8 options, most useful first. Usefulness 69 of 100, which is how likely a normal product needs this. Also called: fab, floating action button, floating button, sticky button, sticky footer button, sticky cta, bottom action bar, mobile call to action, speed dial, primary action on mobile, add button, sticky add to cart, draggable bubble, floating bubble, movable button, draggable fab, chat head, assistive touch, snap to edge, reachability, one-handed mode, one-handed use, thumb zone, pull down screen, shrink screen, slide the page down.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If there is a tab bar, and the same action makes sense in every part of the app: **Center button in the tab bar** (`action-in-tab-bar`). It is in the same spot on every screen, one press away.
 - If people create three to six kinds of things, about equally often: **Speed dial (FAB menu)** (`speed-dial`). One button holds them all, with words. With one clear favourite, use a button for that one.
 - If something is wanted on every screen, and any fixed corner is in the way: **Draggable floating bubble** (`bubble-you-can-drag`). People move it aside themselves, once, and it stays there.
+- If it is a large phone, people hold it in one hand, and the actions have to stay at the top: **Pull the top down for one hand** (`pull-the-top-down`). It brings the whole top of the screen to the thumb for a moment. Put your own main action at the bottom first.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Center button in the tab bar | No | Yes, both hands | Usually only a plus | 1 | 1, the same everywhere | Is part of it |
 | Speed dial (FAB menu) | Closed a little, open everything | Yes, up to four rows | Only when open | 2 | 3 to 6 | Stands above it |
 | Draggable floating bubble | Yes, but where you want | Yes, either hand | No, an icon only | 1 | 1, the same everywhere | Rests above it |
+| Pull the top down for one hand | No, moves everything | Yes, for a moment | No, nothing shows it | 2: pull, press | All at the top | Goes down with the rest |
 
 ## Options
 
@@ -66,6 +68,11 @@ A floating plus that opens three to six named actions above it. Best for: Home s
 A round button you drag to either side. It stays there on every screen, or you put it away. Best for: Something wanted on every screen, where a fixed corner is always in somebody’s way: a chat, a running call, a scan, a quick note. Avoid when: The action belongs to one screen, or everybody needs to find it at once. A thing that moves is not where the help page says.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/bubble-you-can-drag.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/previews/bubble-you-can-drag.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/previews/bubble-you-can-drag-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/bubble-you-can-drag.html)
 
+### 8. Pull the top down for one hand (`pull-the-top-down`)
+
+A short pull at the bottom edge slides the whole screen down, so the thumb reaches the top. Best for: Large phones and tills held in one hand, in apps whose actions have to stay in the top bar. Avoid when: You can put the main action at the bottom. That is better for everybody and needs no gesture.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/pull-the-top-down.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/previews/pull-the-top-down.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/previews/pull-the-top-down-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/navigation/phone-main-actions/pull-the-top-down.html)
+
 ## Pitfalls
 
 - The last row of a list can never be read or pressed, because the button stands on it: add its height plus 32 px at the end
@@ -78,6 +85,7 @@ A round button you drag to either side. It stays there on every screen, or you p
 - A button that stands there and does nothing because something is missing: let it be pressed and say what
 - The same button twice in view, in the page and in the bar
 - On a computer the floating button stays in the far corner of a wide page: move it into the page header
+- Leaving the main button at the top because the screen can be pulled down. Few people know the gesture or turn it on.
 
 ## Often used with it
 

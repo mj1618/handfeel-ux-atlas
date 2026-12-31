@@ -76,7 +76,7 @@ Levels become four buttons in a row above the list. Rows are 56 px high.
 
 - [Class skills grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records/class-skills-grid.md): Children down, skills across. Press a circle: nearly, then can do it.
 - [Milestones by age](https://mj1618.github.io/handfeel-ux-atlas/index/types/baby-trackers/skills-by-age.md) in Baby trackers and growth charts: Skills for one age with a picture each: answer yes, not sure or not yet.
-- [Staff courses and mentors](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training.md): Pick a course or a person to learn from at work, and get a place.
+- [Staff training](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-training.md): Learn something at work: get a place, find a person, keep the proof, and see what is still missing.
 - Alternative to [Observed skill checklist](https://mj1618.github.io/handfeel-ux-atlas/index/types/practical-skill-tests/observed-skill-checklist.md) in Practical skill tests and levels: Watch the task and mark each step Met or Not yet, with a note or photo as proof.
 - Alternative to [Driving lesson record](https://mj1618.github.io/handfeel-ux-atlas/index/types/practical-skill-tests/driving-lesson-record.md) in Practical skill tests and levels: Skills down, lessons across. After each lesson give a level from 1 to 5 to what was practised.
 - Alternative to [Belt and grade progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/practical-skill-tests/belt-progress.md) in Practical skill tests and levels: The belt someone wears now, with its stripes, and by name what is missing for the next one.

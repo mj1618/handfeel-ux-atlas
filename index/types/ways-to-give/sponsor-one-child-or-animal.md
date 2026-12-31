@@ -3,7 +3,7 @@
 
 Choose one child, animal or place, pay each month, and get letters on a page of its own.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/ways-to-give.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Charities, animal homes, farms and museums that can send news about one of many.

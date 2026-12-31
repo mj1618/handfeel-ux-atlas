@@ -3,7 +3,7 @@
 
 Go down a list and hear each sound, then change the one you like with four plain knobs.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who need a sound, not a synthesiser: video and podcast makers, songwriters, music classes.

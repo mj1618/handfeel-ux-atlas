@@ -3,7 +3,7 @@
 
 Answer plain questions on the left and watch the contract write itself on the right.
 
-One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Contracts and agreements for people who are not lawyers and want to know what they are signing.
@@ -87,4 +87,4 @@ One column. “See agreement” sits beside Next in a bar at the bottom and swap
 - [Guided contract signing](https://mj1618.github.io/handfeel-ux-atlas/index/types/quotes/guided-contract-signing.md) in Quotes and approvals by customers: Next takes you through a contract, from one place to initial or sign to the following one.
 - Alternative to [CV maker](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers/cv-maker.md): Write your facts once, tick what this job should see, and watch the page in the design you choose.
 - Alternative to [Privacy policy generator](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-protection-rules/policy-generator.md) in Personal data rules for a company: Answer questions on the left and watch your privacy policy or terms write themselves.
-- Alternative to [Lease builder with live document](https://mj1618.github.io/handfeel-ux-atlas/index/types/letting-a-home/lease-builder.md) in Letting a home: free units, viewings, lease and deposit: Fill in the terms on the left and watch the sentences of the lease change on the right.
+- Alternative to [Power of attorney form](https://mj1618.github.io/handfeel-ux-atlas/index/types/document-makers/who-may-act-for-you.md): Who may act for you, in what, from when until when. Then everybody signs in the right order.

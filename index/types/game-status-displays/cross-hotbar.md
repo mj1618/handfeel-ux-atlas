@@ -3,7 +3,7 @@
 
 Four slots like the direction buttons. Press a side to go to the next thing of that kind.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-status-displays.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Controller games with a few things of four kinds, such as spell, shield, weapon and item

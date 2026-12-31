@@ -3,7 +3,7 @@
 
 Sign, and nobody can change the note any more. Corrections go below it, signed again.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Every record that may be read in court, or by a colleague at night
@@ -82,4 +82,5 @@ One column. The bar with the one button stays at the bottom, the question comes 
 - [Record history panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/record-history-panel.md) in Change history and audit logs: A panel beside the record lists each save: who, when, and every old and new value.
 - [Draw your signature](https://mj1618.github.io/handfeel-ux-atlas/index/types/signature-fields/draw-signature.md) in Signature fields: An empty box with a line. Sign on it with a finger, pen or mouse.
 - Alternative to [Discharge summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/discharge-summary.md): A letter filled from the stay. It lists what is missing, and goes out only when nothing is.
+- Alternative to [Mark a note as entered in error](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/entered-in-error.md): A wrong note is struck out with name and reason, stays readable, or moves to the right patient.
 - Alternative to [Sick note form](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-certificates/sick-note-form.md) in Medical certificates and sick notes: Say if she can work and for how long; the paper fills in beside the form.

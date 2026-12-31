@@ -78,3 +78,4 @@ The list comes first, the groups under it. Ticking brings up a bar at the bottom
 - [Kanban board](https://mj1618.github.io/handfeel-ux-atlas/index/types/kanban/columns-and-cards.md) in Kanban boards: One column per status, one card per task. Drag a card to move it on.
 - [Affinity map](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/affinity-map.md): Loose sticky notes on a surface. Drop one on another and they become a group.
 - [Sort one at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/sort-one-at-a-time.md): One note in the middle, the groups as big buttons below. Press one, the next note comes.
+- Alternative to [Card sorting question](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/sort-cards-into-groups.md) in Surveys: Drag cards into groups, given or named by you. The results show what most people put together.

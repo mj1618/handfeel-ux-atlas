@@ -3,7 +3,7 @@
 
 Enter bank details, have the name checked, then allow clearly written terms.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Regular bills: memberships, rent, cleaning, school fees, business subscriptions.
@@ -91,6 +91,7 @@ BSB and account number stay side by side with a number keypad. The permission st
 - [Payment method list](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/payment-method-list.md): Choose card, wallet, bank or invoice; only the chosen one opens.
 - [Bank transfer with details to copy](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/bank-transfer-first.md) in Pay an invoice online: Amount, account and reference, each with a Copy button, and a code for the bank app.
 - Alternative to [Agree to a spending limit](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/agree-to-a-top-amount.md): Set the most that may be taken in a month. Payments below it go through by themselves.
+- Alternative to [Pay in cash with a code](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields/pay-in-cash-with-a-code.md): You get a barcode with a deadline, pay at a shop near you, and this page changes by itself.
 - Alternative to [Micro-deposit verification](https://mj1618.github.io/handfeel-ux-atlas/index/types/connect-and-verify/small-deposit-proof.md) in Connecting and verifying domains, banks and email: We send 1 cent with a code to your bank account, and you type the code here.
 
 ## Tested by agents, not by people

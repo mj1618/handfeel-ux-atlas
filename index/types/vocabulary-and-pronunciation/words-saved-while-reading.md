@@ -3,7 +3,7 @@
 
 Press a word in the text to see its meaning and save it with its sentence.
 
-One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vocabulary-and-pronunciation.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/vocabulary-and-pronunciation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Readers, news, books and work email in a new language, from about 500 known words

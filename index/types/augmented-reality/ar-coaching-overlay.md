@@ -82,5 +82,5 @@ Made for it. Text and picture stay in the middle, away from both thumbs; the but
 ## Also consider
 
 - [Place things on the floor](https://mj1618.github.io/handfeel-ux-atlas/index/types/augmented-reality/things-on-the-floor.md): Press a thing and it stands on your real floor in its real size. Drag to move it, press to turn it.
-- [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, or in the same pose as last time.
+- [Passport photos and same-pose photos](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md): Take a photo that has to come out in a set way: right for a passport, in the same pose as last time, or good enough to measure.
 - [Camera scanners](https://mj1618.github.io/handfeel-ux-atlas/index/types/camera-capture.md): Point the camera at something printed and have the form filled in.

@@ -3,7 +3,7 @@
 
 Go back, stop and forward with J, K and L, faster each press, or turn a wheel picture by picture.
 
-One of 17 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-editors.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Editors, reviewers and people who write captions: everybody who looks for one exact picture again and again.

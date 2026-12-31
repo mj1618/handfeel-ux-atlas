@@ -3,7 +3,7 @@
 
 Your cards lie open at the bottom. The ones you may play stand higher. The others sit around.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Card games for two to five with hidden hands: rummy, hearts, crazy eights, poker
@@ -78,3 +78,4 @@ The seats stand in one row on top, pack and card in the middle, the hand in rows
 ## Also consider
 
 - [Solitaire card table](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/solitaire-table.md): Tap a card and it goes to the best place. Drag it, or press Hint when you are stuck.
+- Alternative to [Turn banner and end-turn button](https://mj1618.github.io/handfeel-ux-atlas/index/types/board-and-card-games/whose-turn-it-is.md): A banner says whose turn it is and what is left. The button leads to the next piece, then ends the turn.

@@ -3,7 +3,7 @@
 
 Three questions, one at a time, end in one test with its price, or in better advice than a test.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Shops with more than five tests, and people who know their worry but not the name of a test
@@ -77,3 +77,4 @@ The same. Answers are as wide as the screen, 60 px high.
 
 - [Find your checks with questions](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests/health-check-questions.md): Answer age, sex, smoking and family first, then get only the checks that are due for you.
 - [Home test, from kit to result](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests/home-test-kit-steps.md): One page for one test: register the kit by its number, take the sample, post it, read the result.
+- Alternative to [You were near someone who was ill (exposure alert)](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-checks-and-home-tests/you-were-near-someone-ill.md): A warning says when and how close it was, how big the risk is, and on which day to test.

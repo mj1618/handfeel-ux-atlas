@@ -3,7 +3,7 @@
 
 What you told us stands there. Tick only what is different, and see what it does to your payment.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Benefits, allowances, insurance and student aid, where people must tell you about changes for years.
@@ -85,3 +85,4 @@ One column. The two payments stand one below the other with the reasons under th
 - [Last answers beside the new ones](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/last-answers-beside.md) in Form layouts: The old answer stands beside an empty field. Press Same, or type what is true now.
 - [Household members list](https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions/household-member-list.md): Add people one at a time in a small form. The list shows everyone, with Change and Remove.
 - [Prefilled form to check](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-layouts/already-filled-in.md) in Form layouts: The form is already filled in. You only check the few doubtful answers.
+- Alternative to [Income and outgoings form](https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions/money-in-and-money-out.md): All money in and out, weekly or monthly as you know it. It ends in what is left for each creditor.

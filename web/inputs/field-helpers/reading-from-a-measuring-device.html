@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading from a measuring device</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } [hidden] { display: none !important; } h1, h2, p { margin: 0; }
+.stage { max-width: 960px; margin: 0 auto; padding: 36px 32px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 28px 48px; align-items: start; } .stage > * { min-width: 0; } h1 { font-size: var(--fs-20); line-height: var(--lh-20); }
+.form { display: grid; gap: 16px; } .dev { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: var(--fs-13); line-height: 20px; } .dev span { display: inline-flex; gap: 6px; align-items: center; } .dev .on .ui-icon { color: var(--good); } .dev .off .ui-icon { color: var(--warn); }
+.rows { display: grid; gap: 10px; } .row { display: grid; grid-template-columns: 92px minmax(0, 1fr) 92px; gap: 0 14px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-lg); } .row label { font-weight: var(--fw-medium); } .row.is-now { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--wash-accent); } .row .ui-input { font-size: var(--fs-20); font-variant-numeric: tabular-nums; } .row .ui-control { background: var(--surface); } .row .st { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); display: flex; gap: 6px; align-items: center; } .row .st .ui-icon { flex: none; } .row.is-new .ui-control { animation: land .8s var(--ease-out); } @keyframes land { from { background: color-mix(in oklab, var(--good) 35%, var(--surface)); } }
+.row .msg { grid-column: 2 / -1; padding-top: 8px; font-size: var(--fs-13); line-height: 20px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; } .msg .ui-icon { color: var(--warn); flex: none; } .msg > span { min-width: 0; flex: 1 1 200px; display: flex; gap: 6px; } .form > .ui-btn { justify-self: start; }
+.tool { display: grid; gap: 14px; justify-items: center; padding: 20px; border-radius: var(--r-lg); background: var(--bg); position: sticky; top: 20px; } .tool svg.dr { width: 100%; max-width: 260px; height: auto; display: block; } .tool .ui-btn { min-width: 180px; } .tool p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); text-align: center; text-wrap: balance; }
+.find { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .find li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-md); } .say { display: flex; gap: 6px; font-size: var(--fs-14); line-height: 20px; } .say .ui-icon { color: var(--good); flex: none; }
+.beam { opacity: 0; } .is-firing .beam { opacity: 1; } @media (prefers-reduced-motion: reduce) { .row.is-new .ui-control { animation: none; } }
+@media (max-width: 760px) { .stage { grid-template-columns: minmax(0, 1fr); padding: 20px 16px 250px; gap: 20px; } .tool { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; top: auto; border-radius: 0; border-top: 1px solid var(--line); padding: 12px 16px; grid-template-columns: 104px minmax(0, 1fr); gap: 6px 14px; } .tool svg.dr { grid-row: 1 / 3; } .tool p { text-align: left; } .tool .ui-btn { width: 100%; min-width: 0; } .row { grid-template-columns: 70px minmax(0, 1fr); } .row .st { grid-column: 2; padding-top: 6px; } .row .st:empty { display: none; } .row .msg { grid-column: 1 / -1; } .form > .ui-btn { justify-self: stretch; --_h: var(--h-xl); } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <form class="form" id="form" novalidate aria-label="Measure a parcel"><h1>Measure the parcel</h1><div class="dev" id="dev"></div><div class="ui-alert ui-alert--warn" id="lost" hidden><i data-ui-icon="alert"></i><div class="ui-alert__body"><p class="ui-alert__title">The laser measure is out of reach</p><p>Readings it takes now are kept and sent later. You can type them too.</p></div><button class="ui-btn ui-btn--sm" type="button" id="re">Connect again</button></div>
+    <ul class="find" id="find" hidden></ul><div class="rows" id="rows"></div><button class="ui-btn ui-btn--primary ui-btn--lg">Save parcel</button><p class="say" id="done" role="status" hidden></p></form>
+  <aside class="tool" id="tool" aria-label="Your measuring device"></aside>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], icon = ui.icon, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/* Which device fits which field, how it is written, and what is possible. True sizes in the drawn parcel */
+const F = [{ id: 'l', name: 'Length', unit: 'cm', dev: 'laser', max: 200, real: 60.4 }, { id: 'w', name: 'Width', unit: 'cm', dev: 'laser', max: 120, real: 40.2 }, { id: 'h', name: 'Height', unit: 'cm', dev: 'laser', max: 120, real: 32.7 }, { id: 'kg', name: 'Weight', unit: 'kg', dev: 'scale', max: 40, real: 12.4 }].map((f) => ({ ...f, v: '', how: '', was: null, odd: false }));
+const DEV = { laser: { name: 'Laser measure', on: true, charge: 82 }, scale: { name: 'Bench scale', on: true, charge: 0 } }; let at = 0, busy = false, keptBack = 0, last = '';
+$('#rows').innerHTML = F.map((f, i) => `<div class="row" data-i="${i}"><label for="${f.id}">${f.name}</label><div class="ui-control"><input class="ui-input ui-input--num" id="${f.id}" inputmode="decimal" autocomplete="off" aria-describedby="${f.id}-s"><span class="ui-control__affix">${f.unit}</span></div><span class="st" id="${f.id}-s"></span><div class="msg" hidden></div></div>`).join('');
+const inp = (i) => $(`#${F[i].id}`), row = (i) => $(`.row[data-i="${i}"]`), show = (v) => (v === '' ? '' : Number(v).toFixed(1));
+/* The parcel, with the side that is measured now, and the device below it */
+function drawTool(live) {
+  const f = F[at], s = f.dev === 'scale', L = { l: 'M46 122L150 152', w: 'M150 152L226 118', h: 'M46 74V122', kg: '' }[f.id], lbl = { l: [88, 158], w: [200, 156], h: [26, 102] }[f.id], now = live ?? (s ? show(f.v) : last), d = DEV[f.dev];
+  $('#tool').innerHTML = `<svg class="dr" viewBox="-16 0 276 250" role="img" aria-label="${s ? 'The parcel on a scale' : `The parcel, with its ${f.name.toLowerCase()} marked`}"><g ${s ? 'transform="translate(0 6)"' : ''}><path d="M46 74 122 48 226 72 150 102Z" fill="oklch(.82 .06 74)"/><path d="M46 74 150 102V152L46 122Z" fill="oklch(.74 .066 70)"/><path d="M150 102 226 72V118L150 152Z" fill="oklch(.62 .065 66)"/><path d="M84 61 188 87 184 116 192 113V86L92 58Z" fill="oklch(.9 .03 80)" opacity=".85"/>${L ? `<path d="${L}" stroke="oklch(.6 .23 27)" stroke-width="5" stroke-linecap="round" fill="none"/><text x="${lbl[0]}" y="${lbl[1]}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)" font-family="var(--font-ui)">${f.name}</text>` : ''}</g>${s ? `<path d="M30 162H230L238 176H22Z" fill="oklch(.8 .01 240)"/><rect x="22" y="176" width="216" height="58" rx="8" fill="oklch(.45 .015 240)"/><rect x="78" y="186" width="104" height="38" rx="5" fill="oklch(.88 .06 140)"/><text x="130" y="213" text-anchor="middle" font-size="24" font-weight="700" fill="oklch(.25 .03 140)" font-family="var(--font-mono)">${now || '0.0'}</text>` : `<g class="${busy ? 'is-firing' : ''}"><path class="beam" d="M130 178V60" stroke="oklch(.62 .25 27)" stroke-width="2"/><rect x="82" y="176" width="96" height="66" rx="12" fill="oklch(.32 .02 240)"/><rect x="82" y="176" width="96" height="10" rx="5" fill="oklch(.72 .17 60)"/><rect x="92" y="191" width="76" height="26" rx="4" fill="oklch(.88 .06 140)"/><text x="130" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="oklch(.25 .03 140)" font-family="var(--font-mono)">${now || '-.---'}</text><circle cx="130" cy="230" r="7" fill="${d.on ? 'oklch(.62 .22 27)' : 'oklch(.5 .01 240)'}"/></g>`}</svg><button class="ui-btn ui-btn--lg" type="button" id="fire" ${busy ? 'aria-busy="true"' : ''}>${s ? 'Put it on the scale' : `Measure the ${f.name.toLowerCase()}`}</button><p>${s ? 'It waits until the weight stands still.' : 'Stands in for the button on the real device.'}</p>`;
+}
+function draw() {
+  F.forEach((f, i) => { const r = row(i), on = i === at && !allIn(); r.classList.toggle('is-now', on); if (inp(i).value !== show(f.v) && document.activeElement !== inp(i)) inp(i).value = show(f.v); $('.st', r).innerHTML = on && !f.v ? `<span>${DEV[f.dev].on ? 'Measure now' : 'Type it'}</span>` : f.how === 'dev' ? `${icon(f.dev === 'scale' ? 'download' : 'bolt', 'sm')}<span>${f.dev === 'scale' ? 'Scale' : 'Laser'}</span>` : f.how === 'hand' ? '<span>Typed</span>' : '';
+    const m = $('.msg', r), html = f.odd ? `<span>${icon('alert', 'sm')}<span>${show(f.v)} ${f.unit} is more than a parcel may have (${f.max} ${f.unit}). Did the beam miss it?</span></span><button class="ui-btn ui-btn--sm" type="button" data-redo="${i}">Measure again</button>` : f.was !== null ? `<span style="color:var(--text-muted)">Was ${show(f.was)} ${f.unit}</span><button class="ui-btn ui-btn--sm ui-btn--ghost" type="button" data-old="${i}">Put it back</button>` : ''; m.hidden = !html; if (m.innerHTML !== html) m.innerHTML = html; });
+  const pairing = ui.state === 'pairing' && !DEV.laser.on; $('#dev').innerHTML = Object.entries(DEV).map(([k, d]) => `<span class="${d.on ? 'on' : 'off'}">${icon(d.on ? 'check-circle' : 'alert', 'sm')}${d.name}${d.on ? (d.charge ? `, ${d.charge}% charged` : '') : ' not connected'}</span>`).join('');
+  $('#lost').hidden = DEV.laser.on || pairing; $('#find').hidden = !pairing; $('.stage').querySelector('#rows').hidden = false; drawTool();
+}
+const allIn = () => F.every((f) => f.v !== ''), mark = (i, focus) => { at = i; if (focus) inp(i).focus({ preventScroll: true, focusVisible: false }); draw(); };
+/* A reading lands in the marked field. Then the next empty one is marked, unless the value looks wrong. */
+function land(i, v, dev) {
+  const f = F[i]; if (f.v !== '' && f.v !== v) f.was = f.v; else f.was = null; f.v = v; f.how = 'dev'; f.odd = v > f.max; ui.write(inp(i), show(v)); const r = row(i); r.classList.remove('is-new'); void r.offsetWidth; r.classList.add('is-new');
+  if (navigator.vibrate) try { navigator.vibrate(20); } catch { /* not allowed here */ }
+  const n = F.findIndex((x, k) => x.v === '' && k > i), m = n < 0 ? F.findIndex((x) => x.v === '') : n; if (!f.odd && m >= 0) at = m; draw(); ui.say(`${f.name} ${show(v)} ${dev === 'scale' ? 'kilos' : 'centimetres'}. ${f.odd ? 'That looks too large.' : m >= 0 ? `Next: ${F[m].name}` : 'All four are in.'}`);
+}
+async function fire() {
+  if (busy) return; const i = at, f = F[i]; busy = true; done('');
+  if (f.dev === 'scale') { for (const v of ['4.8', '13.9', '11.7', '12.6', '12.4']) { drawTool(v); await wait(220); } busy = false; land(i, f.real, 'scale'); $('#fire')?.focus({ focusVisible: false }); return; }
+  drawTool(); await wait(500); busy = false; const v = f.v !== '' && !f.odd ? Math.round((f.real + .3) * 10) / 10 : f.real; last = (v / 100).toFixed(3);
+  if (!DEV.laser.on) { keptBack = v; drawTool(); ui.toast('Measured, but not sent. The device keeps it until it is connected.'); return; }
+  land(i, v, 'laser'); $('#fire').focus({ focusVisible: false });
+}
+const connect = async (b) => { b.setAttribute('aria-busy', 'true'); await wait(900); b.removeAttribute('aria-busy'); DEV.laser.on = true; draw(); ui.toast('Laser measure connected'); if (keptBack) { const v = keptBack; keptBack = 0; land(at, v, 'laser'); } $('#fire').focus({ focusVisible: false }); };
+$('#tool').addEventListener('click', (e) => { if (e.target.closest('#fire')) fire(); }); $('#re').addEventListener('click', (e) => connect(e.currentTarget));
+$('#find').innerHTML = [['Laser measure LM-60', 'Close by'], ['Tape T-8', 'Further away']].map(([n, s]) => `<li><span class="ui-two"><span>${n}</span><small>${s}</small></span><button class="ui-btn ui-btn--sm" type="button">Connect</button></li>`).join(''); $('#find').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) connect(b); });
+$('#rows').addEventListener('focusin', (e) => { const r = e.target.closest('.row'); if (r && e.target.matches('input') && at !== +r.dataset.i) mark(+r.dataset.i); });
+$('#rows').addEventListener('input', (e) => { if (!e.target.matches('input') || !e.isTrusted) return; const f = F[+e.target.closest('.row').dataset.i], v = parseFloat(e.target.value.replace(',', '.')); f.v = Number.isFinite(v) ? v : ''; f.how = f.v === '' ? '' : 'hand'; f.was = null; f.odd = f.v > f.max; done(''); });
+$('#rows').addEventListener('change', (e) => { const r = e.target.closest('.row'); if (r) { const f = F[+r.dataset.i]; ui.write(e.target, show(f.v)); setTimeout(draw, 200); } });
+$('#rows').addEventListener('keydown', (e) => { if (e.key !== 'Enter' || !e.target.matches('input')) return; e.preventDefault(); const i = +e.target.closest('.row').dataset.i, n = F.findIndex((x, k) => x.v === '' && k > i); if (n >= 0) mark(n, true); else $('#form .ui-btn--primary').focus(); });
+$('#rows').addEventListener('click', (e) => { const a = e.target.closest('[data-redo]'), o = e.target.closest('[data-old]'); if (a) { const i = +a.dataset.redo; F[i].v = ''; F[i].odd = false; F[i].how = ''; ui.write(inp(i), ''); mark(i); $('#fire').focus({ focusVisible: false }); } else if (o) { const f = F[+o.dataset.old]; f.v = f.was; f.was = null; ui.write(inp(+o.dataset.old), show(f.v)); draw(); inp(+o.dataset.old).focus({ focusVisible: false }); } else { const r = e.target.closest('.row'); if (r && !e.target.closest('input,label,button')) mark(+r.dataset.i, true); } });
+const done = (t) => { const d = $('#done'); d.hidden = !t; d.innerHTML = t ? icon('check-circle') + `<span>${t}</span>` : ''; };
+$('#form').addEventListener('submit', (e) => { e.preventDefault(); const i = F.findIndex((f) => f.v === '' || f.odd); if (i >= 0) { mark(i, true); ui.toast(F[i].odd ? `Check the ${F[i].name.toLowerCase()} first` : `${F[i].name} is still missing`, { kind: 'warn', replace: true }); return; } done(`Saved: ${F.slice(0, 3).map((f) => show(f.v)).join(' × ')} cm, ${show(F[3].v)} kg`); });
+document.addEventListener('ui:state', () => queueMicrotask(() => { const s = ui.state, n = { default: 1, 'measured-again': 2, 'too-large': 1, 'on-the-scale': 3, 'connection-lost': 1, 'all-in': 4, pairing: 0 }[s] ?? 1; F.forEach((f, i) => { f.v = i < n ? f.real : ''; f.how = i < n ? 'dev' : ''; f.was = null; f.odd = false; }); at = Math.min(n, 3); last = n > 0 && n < 4 ? (F[n - 1].v / 100).toFixed(3) : ''; DEV.laser.on = !['connection-lost', 'pairing'].includes(s); if (s === 'too-large') { F[1].v = 412.3; F[1].how = 'dev'; F[1].odd = true; last = '4.123'; } if (s === 'measured-again') { F[0].v = 60.7; F[0].was = 60.4; } done(''); draw(); }));
+</script>
+</body>
+</html>

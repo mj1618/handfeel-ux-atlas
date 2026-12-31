@@ -3,7 +3,7 @@
 
 Cards with large faces and a reason: requests on top, suggestions below. Add or remove each.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Growing a network after the first few friends
@@ -72,4 +72,5 @@ Two cards side by side; Confirm and Delete under each other.
 
 - [Friend requests list](https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends/friend-requests.md): Everybody who asked to connect, in a list. Confirm or delete each one; yours are under Sent.
 - [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- Alternative to [Starter pack: follow a whole list](https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends/follow-a-whole-list.md): Somebody has put a list together. See who is on it and why, untick a few, follow the rest at once.
 - Alternative to [One profile at a time: yes or no (swipe)](https://mj1618.github.io/handfeel-ux-atlas/index/types/add-friends/one-profile-at-a-time.md): Meet strangers one card at a time. Drag it or press No or Yes; a chat opens only when both said yes.

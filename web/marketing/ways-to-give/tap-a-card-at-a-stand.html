@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap a card to give, at a stand</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  p, h1, h2 { margin: 0; } [hidden] { display: none !important; } [tabindex="-1"]:focus { outline: 0; }
+  body { background: var(--surface-2); }
+  .hall { display: grid; grid-template-columns: minmax(0, 760px) 250px; gap: 48px; justify-content: center; align-content: center; align-items: center; min-height: 100dvh; padding: 32px 24px; }
+  /* the stand: one screen, the card reader under it */
+  .stand { min-width: 0; padding: 14px; border-radius: 26px; background: var(--strong); box-shadow: var(--shadow); }
+  .screen { position: relative; display: grid; grid-template-rows: auto 1fr auto; min-height: 452px; border-radius: 14px; background: var(--surface); overflow: hidden; }
+  .screen > header { display: flex; align-items: center; gap: 10px; padding: 18px 24px 0; font-weight: var(--fw-strong); } .screen > header svg { flex: none; }
+  .view { display: grid; align-content: center; justify-items: center; gap: 12px; padding: 16px 24px; text-align: center; min-width: 0; }
+  .view h1 { font-size: 38px; line-height: 44px; letter-spacing: -.025em; text-wrap: balance; } .view p { font-size: 18px; line-height: 26px; color: var(--text-muted); text-wrap: balance; }
+  .sums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 100%; margin-top: 16px; }
+  .sum { display: grid; gap: 4px; justify-items: center; align-content: center; min-height: 148px; padding: 12px 8px; border: 2px solid var(--line-press); border-radius: 16px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; touch-action: manipulation; } .sum b { font-size: 46px; line-height: 52px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .sum span { font-size: 16px; line-height: 22px; color: var(--text-muted); }
+  .sum:hover { background: var(--wash-1); border-color: var(--accent); } .sum:active { background: var(--wash-accent); } .sum:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .big { font-size: 72px; line-height: 76px; font-weight: var(--fw-strong); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .foot { display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 60px; padding: 0 24px 16px; color: var(--text-muted); font-size: 16px; text-align: center; }
+  .left { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: var(--line); } .left i { display: block; height: 100%; background: var(--text-muted); }
+  .reader { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 76px; color: var(--on-strong); font-size: 16px; font-weight: var(--fw-medium); border-radius: 12px; margin-top: 10px; outline: 2px solid transparent; } .reader.is-on { outline-color: var(--on-strong); } .reader.is-over { background: color-mix(in oklab, var(--on-strong) 18%, var(--strong)); }
+  .reader .lights { display: flex; gap: 6px; } .reader .lights i { width: 9px; height: 9px; border-radius: 5px; background: color-mix(in oklab, var(--on-strong) 28%, var(--strong)); } .reader.is-lit .lights i { background: var(--on-strong); }
+  .you { display: grid; gap: 12px; justify-items: center; text-align: center; }
+  .plastic { position: relative; display: block; width: 216px; aspect-ratio: 1.586; padding: 0; border: 0; border-radius: 13px; background: color-mix(in oklab, var(--c1) 78%, var(--text)); color: var(--surface); box-shadow: var(--shadow); cursor: grab; touch-action: none; font: inherit; } .plastic:active { cursor: grabbing; } .plastic:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .plastic::before { content: ""; position: absolute; left: 18px; top: 42px; width: 34px; height: 26px; border-radius: 5px; background: color-mix(in oklab, var(--c4) 60%, var(--surface)); } .plastic svg { position: absolute; right: 16px; top: 42px; width: 26px; height: 26px; } .plastic span { position: absolute; left: 18px; bottom: 14px; font-size: 14px; }
+  .plastic.is-going { transition: transform .32s var(--ease-out); }
+  .qr { width: 168px; height: 168px; padding: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  @media (max-width: 1000px) { .hall { grid-template-columns: minmax(0, 620px); gap: 24px; } }
+  @media (max-width: 640px) { .hall { padding: 12px; gap: 16px; align-content: start; } .stand { padding: 8px; border-radius: 20px; } .screen { min-height: 470px; } .screen > header { padding: 14px 16px 0; } .view { padding: 12px 16px; } .view h1 { font-size: 28px; line-height: 34px; } .view p { font-size: 16px; line-height: 23px; } .sums { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 8px; } .sum { grid-template-columns: 84px minmax(0, 1fr); justify-items: start; text-align: left; align-items: center; min-height: 76px; padding: 8px 16px; } .sum b { font-size: 34px; line-height: 40px; } .foot { padding: 0 16px 12px; } .reader { min-height: 64px; margin-top: 6px; } .plastic { width: 150px; } .plastic::before, .plastic svg { top: 28px; } }
+</style>
+</head>
+<body>
+<main class="hall">
+  <section class="stand" aria-label="The stand">
+    <div class="screen" id="screen"><header><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="var(--strong)"/><path d="M6 14 13 7l7 7M8.500 12.500V19h9v-6.500" fill="none" stroke="var(--on-strong)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Harbour Community Centre</span></header>
+      <div class="view" id="view"></div><div class="foot" id="foot"></div><div class="left" id="left" hidden><i></i></div></div>
+    <div class="reader" id="reader"><span class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="rt">Card reader</span></div>
+  </section>
+  <aside class="you"><button class="plastic" id="card" type="button" aria-label="Hold the card on the reader"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M7 9q3 4 0 8M12 6q5 7 0 14M17 3q7 10 0 20"/></svg><span>Your card</span></button><p class="ui-small ui-muted">Press the card, or drag it to the reader</p></aside>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const SUMS = [[5, '1 hot meal'], [10, '2 hot meals'], [20, '4 hot meals']], WAIT = 30, BYE = 8;
+const S = { step: 'choose', sum: 0, refuse: false }; let timer = 0, clock = 0;
+const does = (n) => (SUMS.find((s) => s[0] === n) || [0, ''])[1];
+const qr = () => { let r = ''; const n = 21, corner = (x, y) => (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!corner(x, y) && (x * 7 + y * 13 + x * y * 3) % 5 < 2) r += `<rect x="${x}" y="${y}" width="1" height="1"/>`; for (const [x, y] of [[0, 0], [14, 0], [0, 14]]) r += `<path fill-rule="evenodd" d="M${x} ${y}h7v7h-7zM${x + 1} ${y + 1}v5h5v-5z"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`; return `<svg class="qr" viewBox="0 0 21 21" role="img" aria-label="Code that opens the receipt on your phone" fill="var(--text)" shape-rendering="crispEdges">${r}</svg>`; };
+const VIEW = {
+  choose: () => [`<h1 tabindex="-1">Give a hot meal</h1><p>Press an amount, then tap your card</p><div class="sums">${SUMS.map(([n, d]) => `<button class="sum" data-sum="${n}" aria-label="Give $${n}: ${d}"><b>$${n}</b><span>${d}</span></button>`).join('')}</div>`, ''],
+  card: () => [`<p>You give</p><div class="big">$${S.sum}</div><h1 tabindex="-1">Tap your card below</h1><p>Card, phone or watch</p>`, '<button class="ui-btn ui-btn--xl" data-go="choose">Change the amount</button>'],
+  busy: () => [`<span class="ui-spinner" role="img" aria-label="Asking your bank"></span><h1 tabindex="-1">One moment</h1><p>You can take the card away</p>`, ''],
+  thanks: () => [`<h1 tabindex="-1">Thank you</h1><p>Your $${S.sum} pays for ${does(S.sum)}.</p>`, '<button class="ui-btn ui-btn--xl" data-go="receipt">I want a receipt</button>'],
+  receipt: () => [`<h1 tabindex="-1">Your receipt for $${S.sum}</h1>${qr()}<p>Point the camera of your phone at it</p>`, '<button class="ui-btn ui-btn--xl" data-go="choose">Done</button>'],
+  refused: () => [`<h1 tabindex="-1">That card did not work</h1><p>Nothing was taken. Try another card, or a smaller amount.</p><div class="big" style="font-size:40px;line-height:48px">$${S.sum}</div>`, '<button class="ui-btn ui-btn--xl" data-go="choose">Change the amount</button>'],
+  offline: () => ['<h1 tabindex="-1">No card payments right now</h1><p>The line is down. The box beside the door takes coins, or give at harbour.example/give.</p>', 'Comes back by itself'] };
+const LIMIT = { card: WAIT, refused: WAIT, thanks: BYE, receipt: WAIT };
+function count(step) { clearInterval(timer); const max = LIMIT[step], bar = $('#left'); bar.hidden = !max; if (!max) return; clock = max; $('i', bar).style.width = '100%';
+  timer = setInterval(() => { clock -= .25; $('i', bar).style.width = `${Math.max(0, clock / max * 100)}%`; if (clock <= 0) go('choose', false); }, 250); }
+function go(step, focus = true) { S.step = step; const [v, f] = VIEW[step](); $('#view').innerHTML = v; $('#foot').innerHTML = f; ui.settle($('#screen'), 350); const on = step === 'card' || step === 'refused'; $('#reader').classList.toggle('is-on', on); $('#reader').classList.toggle('is-lit', step === 'busy' || step === 'thanks'); $('#rt').textContent = on ? 'Hold your card here' : step === 'busy' ? 'Reading' : step === 'thanks' ? 'Paid' : 'Card reader'; if (focus) $('#view h1').focus(); ui.say($('#view h1').textContent); count(step); }
+function pay() { if (S.step === 'choose') { ui.say('Choose an amount first'); $('#view p').textContent = 'Choose an amount first. Nothing was taken.'; return; } if (S.step !== 'card' && S.step !== 'refused') return; go('busy'); setTimeout(() => { if (S.step === 'busy') go(S.refuse ? 'refused' : 'thanks'); S.refuse = false; }, 1100); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-sum]'), g = e.target.closest('[data-go]'); if (b) { S.sum = +b.dataset.sum; go('card'); } if (g) go(g.dataset.go); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && ['card', 'refused', 'receipt', 'thanks'].includes(S.step)) go('choose'); });
+/* any press starts the time again */
+['pointerdown', 'keydown'].forEach((n) => addEventListener(n, () => { if (LIMIT[S.step]) clock = LIMIT[S.step]; }));
+/* the card: press it, or drag it on the reader */
+const card = $('#card'); let from = null, moved = false;
+const over = () => { const a = card.getBoundingClientRect(), r = $('#reader').getBoundingClientRect(); return a.left < r.right && a.right > r.left && a.top < r.bottom && a.bottom > r.top; };
+const home = () => { card.classList.add('is-going'); card.style.transform = ''; $('#reader').classList.remove('is-over'); setTimeout(() => card.classList.remove('is-going'), 340); };
+card.addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY]; moved = false; card.setPointerCapture(e.pointerId); });
+card.addEventListener('pointermove', (e) => { if (!from) return; const x = e.clientX - from[0], y = e.clientY - from[1]; if (Math.hypot(x, y) > 6) moved = true; if (moved) { card.style.transform = `translate(${x}px, ${y}px)`; $('#reader').classList.toggle('is-over', over()); } });
+card.addEventListener('pointerup', () => { if (!from) return; from = null; if (moved) { const hit = over(); home(); if (hit) pay(); } }); card.addEventListener('pointercancel', () => { from = null; home(); });
+card.addEventListener('click', () => { if (moved) { moved = false; return; } const a = card.getBoundingClientRect(), r = $('#reader').getBoundingClientRect(); card.classList.add('is-going'); card.style.transform = `translate(${(r.left + r.width / 2 - a.left - a.width / 2) * .6}px, ${(r.top - a.top - a.height / 2) * .8}px)`; setTimeout(() => { home(); pay(); }, 380); });
+const start = () => { const s = ui.state; S.sum = 10; S.refuse = s === 'refused'; go({ 'tap-your-card': 'card', thanks: 'thanks', receipt: 'receipt', refused: 'refused', offline: 'offline' }[s] || 'choose', false); if (s !== 'default') { clearInterval(timer); } S.refuse = false; };
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

@@ -72,3 +72,4 @@ The same column. The answer fits the first screen, with the button beside the ad
 
 - [Voter registration, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/elections-and-voter-registration/voter-registration-steps.md): Four short steps: identity, address, party, check. Then: sent, and when you hear from us.
 - [Where to vote: polling place finder](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/where-to-vote.md) in Council and government websites: Your voting place in large letters, with the wait now, the way there and what to bring.
+- Alternative to [What is on my ballot: voter guide](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/what-is-on-my-ballot.md) in Council and government websites: Every contest on your paper before the day: who stands, their answers side by side, a list to take along.

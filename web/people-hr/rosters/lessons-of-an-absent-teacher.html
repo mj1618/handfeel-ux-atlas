@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2027-02-09">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Substitute teachers for each lesson</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1:focus, h2:focus { outline: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: var(--sp-6) var(--sp-8) 72px; }
+  .h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; text-wrap: balance; }
+  .h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; }
+  .lead { margin: 2px 0 0; color: var(--text-muted); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); } .top > div:first-child { flex: 1 1 300px; min-width: 0; } .acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .two { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: var(--sp-10); margin-top: var(--sp-6); align-items: start; }
+  /* the day: one row for each lesson */
+  .day { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+  .day > li > button { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 0 var(--sp-3); width: 100%; min-height: 64px; align-content: center; padding: 10px 14px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .day > li > button:hover { background: var(--wash-1); } .day > li > button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+  .day b { font-weight: var(--fw-strong); } .day time { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .day .in { grid-column: 2; display: flex; align-items: center; gap: 4px; } .day .none { color: var(--warn); } .day .in .ui-icon { flex: none; color: var(--good); }
+  .work { margin: var(--sp-3) 0 0; padding: var(--sp-3) 0; border-block: 1px solid var(--line); line-height: 21px; text-wrap: pretty; } .work b { font-weight: var(--fw-medium); }
+  .r h3 { margin: var(--sp-5) 0 0; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); color: var(--text-muted); }
+  .l { list-style: none; margin: 4px 0 0; padding: 0; border-bottom: 1px solid var(--line); } .l li { display: grid; grid-template-columns: 28px minmax(0, 1fr) 128px auto; align-items: center; gap: var(--sp-3); min-height: 60px; padding: 8px 0; border-top: 1px solid var(--line); } .l li:first-child { border-top: 0; } .l b { display: block; font-weight: var(--fw-medium); line-height: 20px; } .l small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); } .l small.warn { color: var(--warn); } .l .n { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); font-variant-numeric: tabular-nums; } .l .is-in { background: var(--wash-accent); margin-inline: calc(-1 * var(--sp-3)); padding-inline: var(--sp-3); border-radius: var(--r-md); }
+  .no { margin-top: var(--sp-4); } .no summary { cursor: pointer; min-height: 32px; padding: 6px 0; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .no p { margin: 0 0 4px; font-size: var(--fs-13); line-height: 20px; }
+  .way { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line); } .way p { margin: 0; flex: 1 1 260px; text-wrap: pretty; } .way small { display: block; font-size: var(--fs-13); line-height: 19px; color: var(--text-muted); }
+  .sheetbar { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: space-between; align-items: center; max-width: 760px; margin: 0 auto var(--sp-5); }
+  .paper { max-width: 760px; margin: 0 auto; } .paper h1 { margin: 0; font-size: 24px; line-height: 32px; } .paper p { margin: 4px 0 0; } .paper table { width: 100%; border-collapse: collapse; margin-top: var(--sp-5); } .paper th, .paper td { padding: 10px 12px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid currentColor; line-height: 20px; } .paper td:last-child { font-weight: var(--fw-strong); } .paper s { font-weight: var(--fw-regular); } .paper td small { display: block; font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  .mini { display: none; }
+  @media (max-width: 860px) {
+    .wrap { padding: var(--sp-4) var(--sp-4) 72px; } .h1 { font-size: 22px; line-height: 29px; } .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); } .acts { width: 100%; } .acts .ui-btn { flex: 1 1 100%; }
+    .day > li > button { min-height: 56px; } .r { padding: 0 0 var(--sp-4); } .two > .r { display: none; } .mini { display: block; padding: var(--sp-3) 2px var(--sp-5); }
+    .l li { grid-template-columns: 28px minmax(0, 1fr) auto; } .l .n { display: none; } .l small.also { display: block; }
+    .paper { padding: var(--sp-5) var(--sp-4); } .paper .room { display: none; }
+  }
+  @media (min-width: 861px) { .l small.also { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div id="plan"><header class="top"><div><h1 class="h1" id="title" tabindex="-1">Ms Farouk is away today</h1><p class="lead" id="lead" role="status"></p></div><div class="acts"><button class="ui-btn" id="fill">Fill all</button><button class="ui-btn ui-btn--primary" id="send">Tell everybody and print</button></div></header>
+    <div class="two"><ol class="day" id="day" aria-label="Lessons of Ms Farouk today"></ol><section class="r" id="r" aria-live="off"></section></div></div>
+  <div id="sheet" hidden><div class="sheetbar ui-noprint"><button class="ui-btn ui-btn--ghost" id="back"><i data-ui-icon="arrow-left"></i>Change something</button><button class="ui-btn ui-btn--primary" id="print"><i data-ui-icon="printer"></i>Print for the staff room</button></div><article class="ui-paper paper" id="paper"></article></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), S = ui.state, many = (n, a, b) => `${n} ${n === 1 ? a : b}`, small = () => matchMedia('(max-width: 860px)').matches;
+const TIME = ['8:45 am', '9:40 am', '11:00 am', '11:55 am', '1:40 pm'];
+/* what Ms Farouk teaches today: class, subject, room, the work she left, needs a science teacher for the lab */
+const LESSONS = [{ c: '8A', s: 'Science', room: 'Lab 1', work: 'Experiment 4: salt from salt water. Boxes are packed.', lab: true }, { c: '9B', s: 'Science', room: 'Lab 1', work: 'Worksheet on cells, pages 2 and 3, on the front desk.' }, { c: '8C', s: 'Science', room: 'Lab 1', work: 'Finish the poster on the water cycle.' }, { c: '10A', s: 'Science', room: 'Lab 2', work: 'Practice test on forces. Collect it at the end.' }, { c: '8B', s: 'Science', room: 'Lab 1', work: 'Read chapter 5, then questions 1 to 6.' }];
+/* teacher, subject, lessons today (x = teaches this class, - = free), covers this term, classes they teach */
+const T = [['Mr Tran', 'Science', ['-', '9A', '9A', '10B', '-'], 3, ['10A', '9A']], ['Ms Adler', 'English', ['8B', '-', '-', '8A', '9A'], 1, ['8A', '8B', '9B']], ['Mr Osei', 'Mathematics', ['8C', '-', '8A', '-', '9B'], 4, ['8A', '8C', '10A', '9B']], ['Mr Vance', 'History', ['9A', '10A', '-', '8C', '-'], 0, ['8A', '8B', '8C']], ['Ms Okoye', 'French', ['-', '8A', '9B', '-', '10B'], 2, ['8A', '10A']], ['Mr Brandt', 'Art', ['10B', '8C', '-', '9A', '10A'], 1, ['8C']], ['Ms Tupou', 'Music', ['-', '-', '10A', '8B', '8C'], 5, ['8B', '9B']], ['Mr Doyle', 'Sport', ['9B', '8B', '-', '9B', '-'], 2, ['8B', '9B']]].map(([name, sub, day, n, cls], i) => ({ name, sub, day, n, cls, av: i % 6 + 1 }));
+if (S === 'nobody-free') { T[2].day[3] = '9A'; T[4].day[3] = '10B'; }
+const by = LESSONS.map(() => null); let at = S === 'nobody-free' ? 3 : 0;
+const got = (t, not) => by.filter((x, i) => x === t && i !== not).length, freeNow = (t, not) => t.day.filter((d) => d === '-').length - got(t, not);
+/* knows the subject, then knows the class, then has covered least; nobody loses the last free lesson without a word */
+function rank(i) {
+  const l = LESSONS[i];
+  return T.map((t) => { const busy = t.day[i] !== '-' ? `teaches ${t.day[i]}` : '', left = freeNow(t, i) - 1, sci = t.sub === 'Science', knows = t.cls.includes(l.c), n = t.n + got(t, i); return { t, busy, left, sci, knows, n, catch: l.lab && !sci ? 'Not allowed to run the experiment' : left < 1 ? 'Would have no free lesson today' : '' }; })
+    .sort((a, b) => !!a.busy - !!b.busy || !!a.catch - !!b.catch || b.sci - a.sci || b.knows - a.knows || a.n - b.n);
+}
+const label = (x) => x === 'library' ? 'Library, with Ms Lind' : x.name;
+function draw() {
+  const open = by.filter((x) => !x).length; $('lead').textContent = open ? `${open === 5 ? 'All 5 lessons need' : many(open, 'lesson still needs', 'lessons still need')} somebody. Tuesday 9 February.` : `All 5 lessons are covered by ${new Set(by).size} people. Nobody has been told yet.`;
+  $('fill').hidden = !open; $('fill').textContent = open === 5 ? 'Fill all 5' : `Fill the other ${open}`; $('send').disabled = !!open; 
+  $('day').innerHTML = LESSONS.map((l, i) => `<li><button type="button" data-l="${i}" aria-pressed="${i === at}"><b>${l.c}</b><b>${l.s}, ${l.room}</b><time>${TIME[i]}</time><span class="in ${by[i] ? '' : 'none'}">${by[i] ? ui.icon('check', 'sm') + label(by[i]) : 'Nobody yet'}</span></button>${small() && i === at ? `<section class="mini r">${detail(i)}</section>` : ''}</li>`).join('');
+  $('r').innerHTML = small() ? '' : detail(at);
+}
+function detail(i) {
+  const l = LESSONS[i], all = rank(i), can = all.filter((o) => !o.busy && !o.catch), some = all.filter((o) => !o.busy && o.catch), no = all.filter((o) => o.busy);
+  const row = (o) => { const on = by[i] === o.t, k = o.sci ? 'Teaches science' : o.knows ? `Knows ${l.c}, teaches ${o.t.sub.toLowerCase().replace('english', 'English').replace('french', 'French')}` : `Teaches ${o.t.sub}`, n = o.n ? `Covered ${o.n} this term` : 'None this term'; return `<li class="${on ? 'is-in' : ''}"><span class="ui-avatar ui-avatar--sm ui-avatar--${o.t.av}" aria-hidden="true">${o.t.name.split(' ')[1][0]}</span><span><b>${o.t.name}</b><small class="${o.catch ? 'warn' : ''}">${o.catch || k}</small><small class="also">${n}</small></span><span class="n">${n}<br>${many(Math.max(o.left, 0), 'free lesson', 'free lessons')} left</span>${on ? `<button class="ui-btn ui-btn--sm" data-off="${i}">Take off</button>` : `<button class="ui-btn ui-btn--sm" data-put="${T.indexOf(o.t)}" aria-label="Choose ${o.t.name} for ${l.c}">Choose</button>`}</li>`; };
+  return `<h2 class="h2" tabindex="-1">Who takes ${l.c} at ${TIME[i]}?</h2><p class="work"><b>Work she left:</b> ${l.work}</p>${can.length ? `<ul class="l">${can.map(row).join('')}</ul>` : `<h3>Nobody is free without a catch</h3>`}${some.length ? `<h3>Possible, with a catch</h3><ul class="l">${some.map(row).join('')}</ul>` : ''}
+  ${!can.length || by[i] === 'library' ? `<div class="way"><p>Send ${l.c} to the library<small>Ms Lind has room for one more class at ${TIME[i]}.</small></p>${by[i] === 'library' ? `<button class="ui-btn ui-btn--sm" data-off="${i}">Take off</button>` : '<button class="ui-btn ui-btn--sm" data-lib>Choose</button>'}</div>` : ''}
+  <details class="no"><summary>${many(no.length, 'teacher is', 'teachers are')} in class</summary>${no.map((o) => `<p>${o.t.name} ${o.busy}</p>`).join('')}</details>`;
+}
+/* choosing goes on to the next lesson that is still open */
+function choose(who) { const i = at, was = by[i]; by[i] = who; const next = [1, 2, 3, 4].map((k) => (i + k) % 5).find((k) => !by[k]); if (next !== undefined) at = next; draw(); $('day').querySelector(`[data-l="${at}"]`).focus({ preventScroll: !small() }); if (next === undefined) $('send').focus(); ui.settle(small() ? $('day') : $('r')); ui.toast(`${label(who)} takes ${LESSONS[i].c} at ${TIME[i]}`, { action: 'Undo', onAction() { by[i] = was; at = i; draw(); } }); }
+function fill() { [0, 3, 1, 2, 4].forEach((i) => { if (by[i]) return; const o = rank(i).filter((x) => !x.busy); by[i] = o.length && !(LESSONS[i].lab && !o[0].sci) && !o[0].catch ? o[0].t : 'library'; }); }
+function sheet() {
+  const covers = by.map((x, i) => `<tr><td>${TIME[i]}</td><td>${LESSONS[i].c}</td><td>${LESSONS[i].s}</td><td class="room">${by[i] === 'library' ? 'Library' : LESSONS[i].room}</td><td><s>Ms Farouk</s><br>${by[i] === 'library' ? 'Ms Lind' : by[i].name}<small>${LESSONS[i].work}</small></td></tr>`).join('');
+  $('paper').innerHTML = `<h1 tabindex="-1">Changes today</h1><p>Tuesday 9 February 2027. Away: Ms Farouk.</p><table><thead><tr><th>Time</th><th>Class</th><th>Lesson</th><th class="room">Room</th><th>Who takes it</th></tr></thead><tbody>${covers}</tbody></table>`;
+  $('plan').hidden = true; $('sheet').hidden = false;
+}
+document.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.l) { at = +d.l; draw(); $('day').querySelector(`[data-l="${at}"]`).focus(); } else if (d.put) choose(T[+d.put]); else if ('lib' in d) choose('library'); else if (d.off) { by[+d.off] = null; draw(); $('day').querySelector(`[data-l="${at}"]`).focus(); } });
+$('fill').onclick = () => { const was = [...by]; fill(); draw(); $('send').focus(); ui.toast('Filled. Press a lesson to change who takes it', { action: 'Undo', onAction() { was.forEach((x, i) => { by[i] = x; }); draw(); } }); };
+$('send').onclick = () => { sheet(); scrollTo(0, 0); $('paper').querySelector('h1').focus({ preventScroll: true }); ui.settle($('sheet')); ui.toast(`${new Set(by).size} people have a message with class, room and work`, { kind: 'good' }); };
+$('back').onclick = () => { $('sheet').hidden = true; $('plan').hidden = false; draw(); $('title').focus(); }; $('print').onclick = () => window.print();
+let was = small(); addEventListener('resize', () => { if (small() !== was) { was = small(); draw(); } });
+if (S === 'two-filled') { by[0] = T[0]; by[1] = T[1]; at = 2; } if (S === 'all-filled' || S === 'day-sheet') fill(); if (S === 'nobody-free') { by[0] = T[0]; by[1] = T[1]; by[2] = T[3]; }
+draw(); if (S === 'day-sheet') sheet();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 Look the book up first: reserve it if we have it, suggest it if we do not.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Public, school and university libraries; also staff wishes for tools or equipment.

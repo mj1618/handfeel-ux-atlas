@@ -3,7 +3,7 @@
 
 Type a credit card, then choose to pay it all now or in 3, 6 or 12 monthly payments.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Larger one-off sums in countries where banks split card payments, such as Brazil, Mexico and Japan: furniture, travel, courses, repairs.

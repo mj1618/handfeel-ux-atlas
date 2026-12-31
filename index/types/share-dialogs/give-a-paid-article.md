@@ -3,7 +3,7 @@
 
 A subscriber opens one paid article for a friend, and sees how many gifts are left this month.
 
-One of 21 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
+One of 22 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Newspapers, magazines, course sites and research libraries behind a subscription

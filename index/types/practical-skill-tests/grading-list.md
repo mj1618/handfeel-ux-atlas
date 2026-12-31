@@ -78,4 +78,4 @@ Each student is a card: name, belts, what is missing. On the day the two marks a
 
 - [Belt and grade progress](https://mj1618.github.io/handfeel-ux-atlas/index/types/practical-skill-tests/belt-progress.md): The belt someone wears now, with its stripes, and by name what is missing for the next one.
 - [Class skills grid](https://mj1618.github.io/handfeel-ux-atlas/index/types/tutor-lesson-records/class-skills-grid.md) in Lesson records for tutors and coaches: Children down, skills across. Press a circle: nearly, then can do it.
-- [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md): See who is here, who is late, and how much each person got done.
+- [Attendance and staff activity](https://mj1618.github.io/handfeel-ux-atlas/index/types/attendance.md): See who is here, who is late, if there are enough people, and how much each got done.

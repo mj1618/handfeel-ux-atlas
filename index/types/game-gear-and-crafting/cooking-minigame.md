@@ -3,7 +3,7 @@
 
 Put things into the pot, then hold to heat and keep the mark inside the frame for ten seconds.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/game-gear-and-crafting.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Cozy and survival games where a meal is a small event

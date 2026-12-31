@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paste button without a question</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option: a drawn window with a page of Northside Physio in it ---- */
+  body { min-height: 100dvh; display: flex; flex-direction: column; gap: 10px; padding: 14px 20px 20px; background: var(--bg); }
+  .scene { display: flex; align-items: center; gap: 4px 16px; flex-wrap: wrap; width: min(1120px, 100%); min-height: 28px; margin: 0 auto; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .scene p { flex: 1 1 260px; min-width: 0; margin: 0; }
+  .win { position: relative; flex: 1; display: flex; flex-direction: column; width: min(1120px, 100%); margin: 0 auto; border: 1px solid var(--line-press); border-radius: 14px; background: var(--surface); overflow: clip; }
+  .web { position: relative; z-index: 3; display: flex; align-items: center; gap: 8px; flex: none; min-height: 48px; padding: 6px 12px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+  .web__box { flex: 1; display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 36px; padding: 0 12px 0 4px; border-radius: 18px; background: var(--surface); font-size: var(--fs-13); } .web__box > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .web__site { display: grid; place-items: center; flex: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 15px; background: var(--surface-2); color: var(--text); cursor: pointer; } .web__site:hover { background: var(--wash-3); }
+  .web__no { display: inline-flex; align-items: center; gap: 4px; flex: none; margin-left: auto; color: var(--text-muted); font-size: var(--fs-12); } .web__no[hidden] { display: none; }
+  .view { position: relative; flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .site { display: flex; align-items: center; gap: 10px; flex: none; min-height: 52px; padding: 8px 32px; border-bottom: 1px solid var(--line); font-weight: var(--fw-strong); }
+  .duo { flex: 1; display: grid; grid-template-columns: minmax(0, 364px) minmax(0, 1fr); } .duo > aside { padding: 32px; border-right: 1px solid var(--line); min-width: 0; } .duo > section { padding: 32px 40px 40px; min-width: 0; }
+  .appt h1 { margin: 0 0 4px; font-size: var(--fs-24); line-height: var(--lh-24); font-weight: var(--fw-strong); } .appt p { margin: 0; } .appt ul { display: grid; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; } .appt li { display: flex; gap: 10px; min-width: 0; } .appt li .ui-icon { flex: none; color: var(--text-muted); }
+  h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); font-weight: var(--fw-strong); } h3 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); font-weight: var(--fw-strong); } section p { margin: 0; }
+  /* the system's own question: drawn, never real */
+  .ask { position: absolute; z-index: 6; top: 46px; left: 14px; width: min(340px, calc(100% - 28px)); padding: 16px; border-radius: 14px; background: var(--surface-float); color: var(--text); box-shadow: 0 0 0 1px var(--line-press), var(--shadow); outline: 0; } .ask:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ask__top { display: flex; gap: 8px; align-items: flex-start; } .ask__top p { flex: 1; min-width: 0; margin: 4px 0 0; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .ask ul { display: grid; gap: 8px; margin: 8px 0 16px; padding: 0; list-style: none; } .ask li { display: flex; gap: 10px; align-items: center; } .ask__btns { display: grid; gap: 8px; } .ask__btns.is-two { grid-template-columns: 1fr 1fr; } .ask__btns .ui-btn { width: 100%; background: var(--wash-accent); border-color: transparent; color: var(--text); white-space: normal; }
+  .shade { position: absolute; z-index: 5; inset: 48px 0 0; background: var(--scrim); } .shade[hidden] { display: none; }
+  @media (max-width: 860px) {
+    body { padding: 0; gap: 0; background: var(--surface); } .win { border: 0; border-radius: 0; order: -1; } .scene { padding: 8px 16px 12px; border-top: 1px solid var(--line); background: var(--bg); } .web { padding: 6px 8px; } .web__site { width: 44px; height: 44px; border-radius: 22px; } .web__box { min-height: 44px; border-radius: 22px; padding-left: 0; }
+    .site { padding: 8px 16px; } .duo { grid-template-columns: minmax(0, 1fr); align-content: start; } .duo > aside { padding: 20px 16px 16px; border-right: 0; border-bottom: 1px solid var(--line); } .duo > section { padding: 24px 16px 32px; } .appt h1 { font-size: 22px; } .appt ul { margin-top: 12px; gap: 6px; }
+    .ask { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 21; } .shade { position: fixed; inset: 0; z-index: 20; } .shade[hidden] { display: none; }
+  }
+  @media (min-width: 861px) { .shade:not(.is-wanted) { display: none; } }
+  /* ---- this option ---- */
+  .web b { font-weight: var(--fw-medium); font-size: var(--fs-13); margin: 0 auto; }
+  .form { display: grid; gap: 20px; max-width: 460px; } .form h2 + p { margin-top: 4px; } .line { display: flex; gap: 8px; } .line .ui-input { flex: 1; min-width: 0; }
+  /* the system draws this button; the page only says where it stands */
+  .paste { flex: none; display: inline-flex; align-items: center; gap: 8px; height: var(--h-xl); padding: 0 18px; border: 0; border-radius: 22px; background: var(--strong); color: var(--on-strong); font: inherit; font-weight: var(--fw-strong); cursor: pointer; } .paste:hover { background: color-mix(in oklab, var(--strong) 86%, var(--surface)); } .paste:active { background: color-mix(in oklab, var(--strong) 74%, var(--surface)); } .paste:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; } .paste[aria-disabled="true"] { background: var(--surface-2); color: var(--text-muted); cursor: default; }
+  .line .ui-input { height: var(--h-xl); font-size: 16px; } .got { display: flex; gap: 12px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface-2); } .got .ui-icon { flex: none; color: var(--good); } .got p { margin: 0; } .got[hidden] { display: none; }
+  .saw { display: flex; gap: 8px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .saw .ui-icon { flex: none; }
+  .clip { display: grid; gap: 8px 16px; width: min(1120px, 100%); margin: 0 auto; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; min-height: 44px; } .clip > b { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .chips { display: flex; flex-wrap: wrap; gap: 6px; } .chips .ui-btn { min-width: 0; }
+  @media (max-width: 860px) { .clip { order: 1; grid-template-columns: minmax(0, 1fr); padding: 12px 16px 16px; border-top: 1px solid var(--line); background: var(--bg); } .chips .ui-btn { flex: 1 1 40%; min-height: 44px; } .win { flex: 1 0 auto; } }
+</style>
+</head>
+<body>
+<div class="clip"><b id="clip-l">For this demo, you last copied</b><div class="chips" role="group" aria-labelledby="clip-l" id="chips"></div><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="own"><span>Compare: the app’s own button</span></label></div>
+<div class="win" id="win">
+  <div class="web"><b>Northside Physio</b></div>
+  <div class="shade" id="shade" hidden></div>
+  <div class="view">
+    <div class="duo">
+      <aside class="appt"><h1>Today, 2:30 pm</h1><p>Physiotherapy with Priya Raman</p><ul><li><i data-ui-icon="clock"></i><span>45 minutes</span></li><li><i data-ui-icon="map-pin"></i><span>212 Smith Street, Fitzroy</span></li></ul></aside>
+      <section><form class="form" id="form" novalidate><div><h2>Your referral</h2><p class="ui-muted">Your doctor sent you a number by text message.</p></div>
+        <div class="ui-field"><label class="ui-label" for="ref">Referral number</label><div class="line"><input class="ui-input" id="ref" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="REF-0000-AA0" aria-describedby="ref-e"><span id="spot"></span></div><p class="ui-error" id="ref-e" role="alert" hidden></p></div>
+        <div class="got" id="got" role="status" hidden></div>
+        <p class="saw" id="saw"></p>
+        <div><button class="ui-btn ui-btn--primary ui-btn--lg" id="next">Add referral</button></div></form></section>
+    </div>
+  </div>
+</div>
+<script>
+  // Nothing here reads the real clipboard. What was copied, the button of the system and its question are drawn stand-ins.
+  const by = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon;
+  const COPIED = { number: ['Referral number', 'text', 'REF-4471-KM2', 'Messages'], message: ['Another message', 'text', 'See you at 6, bring milk', 'Messages'], photo: ['A photo', 'photo', '', 'Photos'], nothing: ['Nothing', '', '', ''] };
+  const RIGHT = /^REF-\d{4}-[A-Z]{2}\d$/, clean = (t) => t.trim().toUpperCase().replace(/\s+/g, '');
+  let clip = 'number', own = false, pasted = false;
+  const SAW = () => own ? 'An app’s own button makes the system ask every time.' : pasted ? 'The app saw this text and nothing else you copied. To paste again, you press again.' : 'The app cannot see what you copied until you press Paste.';
+  function chips() { by('chips').innerHTML = Object.entries(COPIED).map(([k, c]) => '<button class="ui-btn ui-btn--sm ui-btn--toggle" type="button" data-clip="' + k + '" aria-pressed="' + (k === clip) + '">' + c[0] + '</button>').join(''); }
+  /* The button is pale when there is nothing of the right kind: the system knows the kind, the app still knows nothing */
+  function button() { const fits = COPIED[clip][1] === 'text', had = document.activeElement?.id === 'paste'; by('spot').innerHTML = own ? '<button class="ui-btn ui-btn--xl" type="button" id="paste">Get from clipboard</button>' : '<button class="paste" type="button" id="paste"' + (fits ? '' : ' aria-disabled="true" aria-describedby="saw"') + '>' + icon('clipboard' in ui.icons ? 'clipboard' : 'copy') + 'Paste</button>'; if (had) by('paste').focus();
+    by('saw').innerHTML = icon(own ? 'info' : 'lock', 'sm') + '<span>' + (!own && !fits ? (clip === 'photo' ? 'You copied a photo. This field takes text.' : 'You have not copied anything yet.') : SAW()) + '</span>'; }
+  function check(loud) {
+    const v = clean(by('ref').value), ok = RIGHT.test(v), bad = loud && !ok; by('ref-e').hidden = !bad; by('ref').toggleAttribute('aria-invalid', bad); if (bad) by('ref').setAttribute('aria-invalid', 'true');
+    if (bad) by('ref-e').innerHTML = icon('alert', 'sm') + '<span>' + (v ? 'This is not a referral number. It looks like REF-4471-KM2.' : 'Paste or type the number from the message.') + '</span>';
+    by('got').hidden = !ok; if (ok) by('got').innerHTML = icon('check-circle') + '<p><b>Found: Dr Helen Moss</b><br><span class="ui-muted">Knee, five visits, until 14 March</span></p>'; return ok;
+  }
+  function put() { const c = COPIED[clip]; ui.write(by('ref'), RIGHT.test(clean(c[2])) ? clean(c[2]) : c[2]); pasted = true; button(); if (check(true)) { by('next').focus(); ui.say('Referral number pasted'); } else { by('ref').focus(); by('ref').select(); } }
+  /* What an own button brings: the question of the system */
+  function question() {
+    const c = COPIED[clip], box = document.createElement('div'); box.className = 'ask'; box.tabIndex = -1; box.setAttribute('role', 'alertdialog'); box.setAttribute('aria-labelledby', 'ask-t');
+    box.innerHTML = '<div class="ask__top"><p id="ask-t">Northside Physio wants to paste from ' + c[3] + '</p></div><p class="ui-small ui-muted" style="margin:8px 0 16px">It will see everything you copied last.</p><div class="ask__btns is-two"><button class="ui-btn" data-a="no">Do not allow</button><button class="ui-btn" data-a="yes">Allow</button></div>';
+    const done = (yes) => { box.remove(); by('shade').hidden = true; by('shade').classList.remove('is-wanted'); by('paste').focus(); if (yes && c[1] === 'text') put(); else ui.toast(yes ? 'You copied a photo. This field takes text' : 'Nothing was pasted'); };
+    box.onclick = (e) => { const b = e.target.closest('[data-a]'); if (b) done(b.dataset.a === 'yes'); }; box.onkeydown = (e) => { if (e.key === 'Escape') done(false); if (e.key === 'Tab') { const f = [...box.querySelectorAll('button')], i = f.indexOf(document.activeElement); e.preventDefault(); f[e.shiftKey ? (i <= 0 ? 1 : 0) : i === 0 ? 1 : 0].focus(); } };
+    by('win').append(box); by('shade').hidden = false; by('shade').classList.add('is-wanted'); ui.settle(box); box.focus();
+  }
+  by('spot').addEventListener('click', (e) => { if (!e.target.closest('#paste')) return; if (own) return clip === 'nothing' ? ui.toast('You have not copied anything yet') : question(); if (COPIED[clip][1] === 'text') put(); else ui.say(by('saw').textContent); });
+  by('chips').addEventListener('click', (e) => { const b = e.target.closest('[data-clip]'); if (!b) return; clip = b.dataset.clip; pasted = false; chips(); by('chips').querySelector('[data-clip="' + clip + '"]').focus(); button(); });
+  by('own').addEventListener('change', (e) => { own = e.target.checked; pasted = false; button(); });
+  by('ref').addEventListener('input', () => { pasted = false; check(false); if (by('ref').value === '') button(); });
+  by('form').addEventListener('submit', (e) => { e.preventDefault(); if (!check(true)) return by('ref').focus(); ui.toast('Referral added. Priya sees it before you come'); });
+  function begin(s) { document.querySelector('.ask')?.remove(); by('shade').hidden = true; by('ref').value = ''; own = s === 'own-button'; by('own').checked = own; pasted = false; clip = s === 'wrong-text' ? 'message' : s === 'a-photo' ? 'photo' : s === 'nothing-copied' ? 'nothing' : 'number'; chips(); check(false); button(); if (s === 'pasted' || s === 'wrong-text') put(); if (own) question(); if (s !== 'default' && !own) document.activeElement?.blur(); }
+  document.addEventListener('ui:state', () => begin(ui.state));
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 
 One press starts the clock on a dark, quiet screen; the questions come when it is over.
 
-One of 15 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
+One of 18 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Migraine, cluster headache, cramps, seizures: anything that starts, hurts and ends.
@@ -82,3 +82,4 @@ Same order. Buttons are 68 px high and as wide as the screen.
 - [Cycle calendar](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/cycle-calendar.md): A month with past, expected and fertile days as bands; press a day to note how you feel.
 - [Timers and stopwatches](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches.md): Measure how long something takes, or be told when a time or a round is over.
 - [Chronic condition diary](https://mj1618.github.io/handfeel-ux-atlas/index/types/home-health-readings/condition-diary.md) in Health readings taken at home: Sugar, meals and pills stand in one day by time, with the readings drawn above them.
+- Alternative to [Fever log with next dose time](https://mj1618.github.io/handfeel-ux-atlas/index/types/health-diaries/fever-and-next-dose.md): Note heat and medicine with one press; each medicine says when it is allowed again.

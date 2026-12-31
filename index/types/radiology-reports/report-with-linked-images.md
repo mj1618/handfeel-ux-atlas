@@ -3,7 +3,7 @@
 
 What the other doctor gets: the answer first, and each finding opens its place on the picture.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: The doctor who asked for the scan, and patients who read their own result.
@@ -86,3 +86,4 @@ The picture stays on top while the text scrolls under it, so a pressed finding i
 - [Consult answer with steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/urgent-results-and-consults/consult-answer.md) in Urgent results and consult requests: The answer in one sentence, then each step to accept or refuse, and when to call again.
 - [PDF viewer with thumbnails](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/paper-with-pages.md) in File viewers, galleries and players: Pages scroll one under another; small pages, contents and search results sit at the side.
 - [Discharge summary](https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes/discharge-summary.md) in Medical notes and discharge letters: A letter filled from the stay. It lists what is missing, and goes out only when nothing is.
+- Alternative to [Older scan beside today's](https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports/older-scan-beside-todays.md): Two scans side by side move together, and each finding says how much it has changed.

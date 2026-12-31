@@ -3,7 +3,7 @@
 
 Number, expiry and code in one box that moves on by itself.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-fields.md
 Rebuild it with the product's own components. 
 
 - Best for: Small panels, popovers and inline "update card" rows, for people who know such fields.

@@ -3,7 +3,7 @@
 
 Press a name in the transcript to correct it, here only or everywhere that voice speaks.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Any product that shows transcripts of meetings, calls or interviews with more than one person.
@@ -85,3 +85,4 @@ The panel comes up from the bottom as a sheet, names are 44 px high and the penc
 - [Name each voice by its sample](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription/name-each-voice.md): One row per voice: play a few seconds, choose the name, and the whole transcript has it.
 - [Audio player with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/file-viewers/sound-with-its-words.md) in File viewers, galleries and players: The words light up as they are spoken; press a word to hear it, search to jump there.
 - [Meeting summary with transcript](https://mj1618.github.io/handfeel-ux-atlas/index/types/meeting-notes/summary-with-transcript.md) in Meeting notes and action items: Press any line of the summary and the transcript beside it shows the words behind it.
+- Alternative to [Rows for each speaker under the recording](https://mj1618.github.io/handfeel-ux-atlas/index/types/transcription/rows-for-each-speaker.md): One row for each voice, translation or gesture, all on the same line of time.

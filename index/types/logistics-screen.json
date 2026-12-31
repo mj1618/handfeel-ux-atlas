@@ -3,7 +3,7 @@
  "name": "Logistics and delivery pages",
  "section": "page-examples",
  "job": "Get every delivery to the right door on time, and act early when it will not be.",
- "summary": "Six whole pages: shipment list, dispatch board, driver view, delivery problems, load planning, dock doors.",
+ "summary": "Eight whole pages: shipments, dispatch, driver, problems, load planning, docks, yard and disruptions.",
  "usefulness": 38,
  "aka": [
   "dispatch screen",
@@ -24,7 +24,16 @@
   "shipment tracking for staff",
   "shipment table",
   "loads board",
-  "shipments"
+  "shipments",
+  "supply chain disruption",
+  "supply disruption alert",
+  "control tower",
+  "port closure",
+  "stock-out risk",
+  "yard map",
+  "trailer yard",
+  "trailer tracking",
+  "yard driver moves"
  ],
  "tags": [
   "logistics",
@@ -38,7 +47,10 @@
   "loading",
   "page layout",
   "shipments",
-  "tracking"
+  "tracking",
+  "yard",
+  "trailers",
+  "supply chain"
  ],
  "decide": [
   {
@@ -70,6 +82,16 @@
    "if": "Trucks wait in your yard for a free door",
    "use": "dock-door-schedule",
    "because": "Doors stand side by side by the hour, and a truck that waits gets a free door in one press."
+  },
+  {
+   "if": "A port, road or supplier stops and you ask what it does to you",
+   "use": "event-and-orders-it-hits",
+   "because": "It shows the first empty shelf, the orders behind it and what each way out costs."
+  },
+  {
+   "if": "Trailers stand outside and somebody walks around to find them",
+   "use": "yard-map",
+   "because": "Each place shows its trailer, and one press sends it to a door."
   }
  ],
  "compare": {
@@ -136,6 +158,24 @@
     "Find a load, read its arrival",
     "Good: a card per load",
     "Medium: places and arrival times"
+   ],
+   "event-and-orders-it-hits": [
+    "Buyer, supply planner",
+    "One event, loads, empty shelves",
+    "When a port or line stops",
+    "Running out without notice",
+    "Choose a way out",
+    "Good: loads, then ways",
+    "High: stock, orders, loads joined"
+   ],
+   "yard-map": [
+    "Yard lead, gate",
+    "Every trailer place outside",
+    "All day, at the gate",
+    "Walking to look for trailers",
+    "Send a trailer to a door",
+    "Good: rows of five",
+    "Medium: places, moves, gate"
    ]
   }
  },
@@ -163,7 +203,9 @@
   "Counting only pallets. A van can be half empty and too heavy.",
   "A plan that forgets the order of the stops. What comes off first must stand at the doors.",
   "Leaving orders behind without saying so. Put the number on the button that sends the plan.",
-  "Undo only in a message that goes away. A plan or a door choice is often regretted a minute later: keep Undo on the page until the next step."
+  "Undo only in a message that goes away. A plan or a door choice is often regretted a minute later: keep Undo on the page until the next step.",
+  "News of a closed port without your own orders. Start with which shelf is empty first and which customers it hits.",
+  "A yard map that nobody corrects. Let people say \"It is not there\", and make a job of finding it."
  ],
  "usedIn": [],
  "goesWith": [
@@ -304,6 +346,30 @@
    "url": "https://intercom.help/sixfold/en/articles/6062688-filters-in-transports-view",
    "publisher": "Sixfold",
    "howUsed": "Counts on top work as quick filters: on time, delayed, unknown when no arrival can be worked out, completed. Basis for the four figures and for “No time yet” as its own case.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "FourKites platform",
+   "url": "https://www.fourkites.ai/platform",
+   "publisher": "FourKites",
+   "howUsed": "From a port closure to the containers, orders and stock-outs behind it, with other stock and carriers as ways out.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Site intelligence",
+   "url": "https://www.fourkites.ai/domains/site-intelligence",
+   "publisher": "FourKites",
+   "howUsed": "Trailers in the yard with how long they stand, and moves for the yard driver.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Best yard management software",
+   "url": "https://datadocks.com/posts/best-yard-management-options",
+   "publisher": "DataDocks",
+   "howUsed": "What yard tools share: a map of the yard, moves for the driver, warnings for trailers that stand too long.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -575,7 +641,12 @@
    "apps": [
     "any"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "logistics-screen/event-and-orders-it-hits",
+     "as": "alternative"
+    }
+   ],
    "path": "web/page-examples/logistics-screen/all-loads-with-arrival.html",
    "preview": "web/page-examples/logistics-screen/previews/all-loads-with-arrival.jpg",
    "previewSize": [
@@ -855,6 +926,10 @@
      "as": "alternative"
     },
     {
+     "ref": "logistics-screen/event-and-orders-it-hits",
+     "as": "alternative"
+    },
+    {
      "ref": "taxi-and-tow-dispatch/automatic-dispatch-exceptions",
      "as": "alternative"
     }
@@ -998,6 +1073,122 @@
    "previewPhone": "web/page-examples/logistics-screen/previews/load-planning-by-vehicle-phone.jpg"
   },
   {
+   "id": "event-and-orders-it-hits",
+   "name": "Supply disruption and the orders it hits",
+   "usefulness": 30,
+   "idea": "A closed port, the loads behind it, when each shelf is empty, and ways out with their cost.",
+   "bestFor": "Importers, wholesalers and makers with loads on the way and orders that depend on them",
+   "avoidWhen": "Deliveries that are late by hours. Use the exception queue",
+   "tradeoffs": {
+    "gains": [
+     "Shows the first empty shelf before a customer calls",
+     "Compares ways out by cost and orders saved",
+     "Says which loads can simply wait"
+    ],
+    "costs": [
+     "Needs stock, orders and loads in one place",
+     "Dates of a storm or strike are guesses"
+    ]
+   },
+   "seenIn": [
+    "FourKites"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "What happened, since when, who says so, and a menu of other events",
+     "When it ends, as a switch with two or three dates",
+     "One sentence: orders that will be late, their value, the first empty shelf",
+     "One block per load that waits: its products as bars over 12 days. Grey is stock, striped red is an empty shelf, a blue line is the day the load is here. At the right how many orders are late",
+     "Beside it for the chosen load: ways out with cost, late orders and arrival. Then the orders with promised dates. A tick to tell customers, one button"
+    ],
+    "flow": [
+     "Read the sentence, then the block with red stripes",
+     "Choose a load. The way that costs least in the end is marked and chosen",
+     "Try another way: bars and orders change at once",
+     "Press Do this for $2,600. The next load that needs a decision opens",
+     "When all is decided, the sentence says what stays late and what it costs"
+    ],
+    "behaviour": [
+     "Blocks stand in the order in which shelves get empty. Loads with enough stock come last and say Can wait",
+     "An order is late if it is promised after the stock ends and before the load is here",
+     "Costs least in the end: value of the orders saved, less the extra cost",
+     "A later opening moves only what waits for the port, and the best way is worked out again",
+     "Customers that stay late are named on the tick",
+     "Undo for 10 seconds, and a decision can be changed later"
+    ],
+    "states": [
+     "Orders hit, nothing decided",
+     "Opens later: more red",
+     "Wait is chosen: what that costs in orders",
+     "One load decided",
+     "Everything decided",
+     "A load that can wait",
+     "An event that hits none of your loads"
+    ],
+    "keyboard": [
+     "Tab: opening date, loads, ways, button",
+     "Up and down: ways out",
+     "Enter on a load: open its ways"
+    ],
+    "phone": "Loads first, bars below the names. Pressing a load goes to its ways below.",
+    "a11y": [
+     "Each bar has a text: in stock until, next load",
+     "Late is written as a word, not only red",
+     "The sentence at the top is read out after a change"
+    ],
+    "copy": [
+     "\"The first shelf is empty after Tue 29 Dec\"",
+     "\"Do this for $1,840\"",
+     "Give the source and age of the news"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The sentence and the loads. Ways out below"
+    },
+    {
+     "formFactor": "email",
+     "ref": "",
+     "how": "One message per event: orders hit, first empty shelf, one link"
+    },
+    {
+     "formFactor": "tv",
+     "ref": "",
+     "how": "In the control room: open events with the day the first shelf is empty"
+    }
+   ],
+   "alternatives": [
+    "delivery-exception-queue",
+    "stock-control/stock-day-by-day-ahead",
+    "all-loads-with-arrival"
+   ],
+   "states": [
+    "default",
+    "opens-later",
+    "just-wait",
+    "one-decided",
+    "all-decided",
+    "can-wait",
+    "no-load-hit"
+   ],
+   "height": 860,
+   "width": "full",
+   "apps": [
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/page-examples/logistics-screen/event-and-orders-it-hits.html",
+   "preview": "web/page-examples/logistics-screen/previews/event-and-orders-it-hits.jpg",
+   "previewSize": [
+    1020,
+    731
+   ],
+   "previewPhone": "web/page-examples/logistics-screen/previews/event-and-orders-it-hits-phone.jpg"
+  },
+  {
    "origin": "sourced",
    "height": 820,
    "width": "full",
@@ -1111,7 +1302,12 @@
     "new-booking",
     "on-time"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "logistics-screen/yard-map",
+     "as": "alternative"
+    }
+   ],
    "path": "web/page-examples/logistics-screen/dock-door-schedule.html",
    "preview": "web/page-examples/logistics-screen/previews/dock-door-schedule.jpg",
    "previewSize": [
@@ -1119,6 +1315,124 @@
     697
    ],
    "previewPhone": "web/page-examples/logistics-screen/previews/dock-door-schedule-phone.jpg"
+  },
+  {
+   "id": "yard-map",
+   "name": "Trailer yard map",
+   "usefulness": 28,
+   "idea": "The yard from above: each place with its trailer, full or empty, and how long it has stood.",
+   "bestFor": "Warehouses with 20 to 300 trailer places and a driver who only moves trailers in the yard",
+   "avoidWhen": "A yard with a few places at the doors. The dock schedule is enough",
+   "tradeoffs": {
+    "gains": [
+     "Find a trailer by number without walking",
+     "Trailers that stand too long show by themselves",
+     "A move is one press and lands on the driver’s phone"
+    ],
+    "costs": [
+     "Wrong as soon as somebody parks without saying so",
+     "Has to be redrawn when the yard changes"
+    ]
+   },
+   "seenIn": [
+    "FourKites",
+    "DataDocks"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Left: free places, a search for number or company, the chosen trailer, jobs for the yard driver",
+     "Map: the warehouse with its doors on top, below it rows of places as they stand outside",
+     "A place: its number, the trailer number, days here. Filled is full, white is empty, dashed is free",
+     "Above the map: All, Full, Empty, 5 days or more, each with its number"
+    ],
+    "flow": [
+     "Type a part of the number: the others fade, a line says B9",
+     "Press the trailer: company, load, since when",
+     "Press Move to Door 2, free now. Or Another place: free places turn blue, press one",
+     "The driver gets the job. The place is kept, the trailer says where it goes",
+     "Done: the trailer changes its place on the map"
+    ],
+    "behaviour": [
+     "The first free door that suits is offered, a cooled load only for the cooled door",
+     "A place that is promised to a job is not free",
+     "Days in colour from 5 days on",
+     "One job at a time for a driver, the others wait in order",
+     "It is not there: the place gets a red dashed line and the driver a job to look. Found asks for the place",
+     "A number that left is answered with when it left",
+     "Filters and search make the others pale, nothing moves on the map"
+    ],
+    "states": [
+     "The whole yard",
+     "A trailer is open",
+     "Choosing a place",
+     "Only those that stand too long",
+     "Found by number",
+     "A trailer that already left",
+     "A trailer that is not in its place"
+    ],
+    "keyboard": [
+     "/: search. Enter: open the first that fits",
+     "Arrows: next trailer in that direction",
+     "Escape: stop moving, then close the trailer"
+    ],
+    "phone": "Five places side by side, each row of ten in two lines. The chosen trailer comes up from the bottom.",
+    "a11y": [
+     "Each place is a button with number, place, company, full or empty, days",
+     "Full and empty differ in fill and in words",
+     "The answer to a search is read out"
+    ],
+    "copy": [
+     "\"TPL 866 is on B9\"",
+     "\"12 days\", not a date",
+     "\"It is not there\""
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The driver sees one job: number, from, to, Done"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "In the cab of the yard truck, map with large places"
+    },
+    {
+     "formFactor": "kiosk",
+     "ref": "sign-in-on-kiosk",
+     "how": "At the gate the driver gets a place on this map"
+    }
+   ],
+   "alternatives": [
+    "dock-door-schedule",
+    "maps/live-fleet",
+    "stock-control/map-of-the-warehouse",
+    "seat-maps/desk-floor-plan"
+   ],
+   "states": [
+    "default",
+    "trailer-open",
+    "choose-a-place",
+    "stands-too-long",
+    "found",
+    "already-left",
+    "not-there"
+   ],
+   "height": 760,
+   "width": "full",
+   "apps": [
+    "logistics"
+   ],
+   "linkedFrom": [],
+   "path": "web/page-examples/logistics-screen/yard-map.html",
+   "preview": "web/page-examples/logistics-screen/previews/yard-map.jpg",
+   "previewSize": [
+    1200,
+    760
+   ],
+   "previewPhone": "web/page-examples/logistics-screen/previews/yard-map-phone.jpg"
   }
  ],
  "created": "2026-12-28",

@@ -3,7 +3,7 @@
 
 Set font, box, place and spoken word yourself, tested on the hardest pictures of the film.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Brands and agencies that want one own look for every film
@@ -84,3 +84,4 @@ The film stays at the top, the three pictures and all settings scroll below it i
 - [Caption style presets](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions/caption-style-presets.md): Press a ready look, shown on your own words, and every caption in the film has it.
 - [Character panel (all letter settings)](https://mj1618.github.io/handfeel-ux-atlas/index/types/design-editors/all-letter-settings.md) in Design editor tools: Font, size, line height, spacing, capitals and digits for the whole text or only some words.
 - [Brand kits](https://mj1618.github.io/handfeel-ux-atlas/index/types/brand-kits.md): Let someone find the right logo, colour and font, and use them correctly.
+- Alternative to [Captions too fast to read](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-titles-and-captions/too-fast-to-read.md): Counts the letters per second of each caption and offers the fix that suits: longer, split or shorter.

@@ -3,7 +3,7 @@
 
 The normal findings are filled in. Say only what differs, and “Next field” for the rest.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Examinations and operation notes that are nearly always the same

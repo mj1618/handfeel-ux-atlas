@@ -3,7 +3,7 @@
 
 One effect in its own window: pick a preset, turn five knobs, compare two versions.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/synths-and-sound-effects.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: One effect or one processing step with 3 to 10 settings: reverb, compressor, noise filter, voice changer.

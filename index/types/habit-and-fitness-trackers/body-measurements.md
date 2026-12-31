@@ -3,7 +3,7 @@
 
 Press waist, arm or hips on a figure, type what the tape says, and see what changed.
 
-One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
+One of 22 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: People who train or change how they eat, and measure every week or two. Trainers with clients.

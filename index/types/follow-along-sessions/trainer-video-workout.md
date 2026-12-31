@@ -3,7 +3,7 @@
 
 Copy the trainer on film, with a huge countdown and the next move shown before it starts.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Home workouts, physiotherapy classes, stretching breaks at work: anybody with a screen they can see from the mat.
@@ -84,4 +84,5 @@ The film takes the upper part of the screen. Name, time, caption and next move s
 - [Your camera beside the trainer](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions/camera-beside-the-trainer.md): See yourself next to the trainer; a line shows how low to go and only clean reps count.
 - [Interval list of exercises](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/interval-list.md) in Timers and stopwatches: The workout is a list. The current exercise is large and fills up while it runs.
 - [Workout with one exercise at a time](https://mj1618.github.io/handfeel-ux-atlas/index/types/habit-and-fitness-trackers/one-exercise-at-a-time.md) in Habit and fitness trackers: The current set fills the screen; one big button, then the rest counts down.
+- Alternative to [Class video with your heart rate](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions/your-heart-rate-over-the-class.md): Your pulse and effort zone lie over the film, beside the zone the trainer asks for.
 - Alternative to [Audio-coached run](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions/audio-coached-run.md): A coach in your ear says when to speed up and slow down; the screen is only for a glance.

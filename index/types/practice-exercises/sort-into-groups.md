@@ -3,7 +3,7 @@
 
 Drag each item into its box, or press the item and then the box. Then check them all.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: 6 to 12 items and 2 to 4 groups: kinds, steps, allowed and not allowed.
@@ -77,3 +77,4 @@ Tray on top, boxes below each other as wide rows. Everything stays on one screen
 
 - [Match the pairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises/match-the-pairs.md): Two columns. Press a word, then what belongs to it, and a line joins them at once.
 - [Fill the gaps](https://mj1618.github.io/handfeel-ux-atlas/index/types/quizzes/fill-the-gaps.md) in Quizzes and tests: The answer goes into the sentence: choose it, type it or drag it. Each gap is marked alone.
+- Alternative to [Card sorting question](https://mj1618.github.io/handfeel-ux-atlas/index/types/surveys/sort-cards-into-groups.md) in Surveys: Drag cards into groups, given or named by you. The results show what most people put together.

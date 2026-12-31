@@ -4,7 +4,7 @@
 Look at a scan, judge what was marked on it, and write the report that goes back to the doctor.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-5 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: radiology report, structured report, structured imaging report, imaging report, X-ray report, CT report, radiology reporting, findings and impression, AI finding overlay, image AI marks, CAD marks, heat map on X-ray, confidence score, second reader, key images, interactive multimedia report, PACS, DICOM viewer, speech recognition report.
+6 options, most useful first. Usefulness 22 of 100, which is how likely a normal product needs this. Also called: radiology report, structured report, structured imaging report, imaging report, X-ray report, CT report, radiology reporting, findings and impression, AI finding overlay, image AI marks, CAD marks, heat map on X-ray, confidence score, second reader, key images, interactive multimedia report, PACS, DICOM viewer, speech recognition report, prior study comparison, compare with prior, prior exam, compare scans, follow-up scan, side-by-side scans, synchronised scrolling, linked scrolling, tumour measurement, nodule growth.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -14,12 +14,14 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If an AI has marked the scan, and speed matters: **AI finding overlay** (`ai-finding-overlay`). The eye goes to the place, and every mark gets a yes or a no.
 - If you fear that people just follow the AI: **AI as second reader** (`ai-second-reader`). They commit first. In a study, doctors with boxes were right in only 24% of cases when the AI was wrong.
 - If the doctor who asked, or the patient, reads the result: **Report with linked key images** (`report-with-linked-images`). The answer comes first, and each finding opens its place on the picture.
+- If the question is what has changed since the last scan: **Older scan beside today's** (`older-scan-beside-todays`). Both scans show the same place, and the change stands there in millimetres.
 
 ## Compare
 
 | Option | Who uses it | What the eye lands on | How a finding gets in | What guards against mistakes | Speed |
 |---|---|---|---|---|---|
 | Radiology report editor with a template | Radiologist | Findings in bold | Pick, then fill the blanks | Missing size, wrong side | About a minute |
+| Older scan beside today's | Radiologist, tumour board | What grew, in both scans | Measure in both | Same place, checked by eye | Fast, once lined up |
 | AI finding overlay | Radiologist with an AI | Boxes on the scan | Agree with a mark | Yes or no per mark | Seconds per mark |
 | Dictated report with a drafted impression | Radiologist reading many scans | Microphone, then marked number | Say it | Unclear words, unchecked draft | Fastest for long findings |
 | Report with linked key images | Asking doctor, patient | The answer | Written before, only read | Correction shown on top | Read in seconds |
@@ -32,22 +34,27 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 Scan on the left, a report that already says normal on the right. Change only what is not. Best for: Routine scans where most body parts are normal, and reports that must look the same from every doctor. Avoid when: The case is rare or complicated and does not fit a list of body parts. Dictate it.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports/report-template-beside-the-images.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/previews/report-template-beside-the-images.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/previews/report-template-beside-the-images-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/report-template-beside-the-images.html)
 
-### 2. AI finding overlay (`ai-finding-overlay`)
+### 2. Older scan beside today's (`older-scan-beside-todays`)
+
+Two scans side by side move together, and each finding says how much it has changed. Best for: Follow-up scans: does it grow, does it shrink, is it new?. Avoid when: There is no older scan, or the question is only what today's shows.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports/older-scan-beside-todays.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/previews/older-scan-beside-todays.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/previews/older-scan-beside-todays-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/older-scan-beside-todays.html)
+
+### 3. AI finding overlay (`ai-finding-overlay`)
 
 Numbered boxes on the scan, each with a name and how sure the AI is. Agree, or say it is not there. Best for: Busy departments where the AI has proved itself on the same kind of scan and patients. Avoid when: Nobody has measured how often it is wrong here. Boxes make people follow it, also when it errs.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports/ai-finding-overlay.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/previews/ai-finding-overlay.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/previews/ai-finding-overlay-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/ai-finding-overlay.html)
 
-### 3. Dictated report with a drafted impression (`dictated-report`)
+### 4. Dictated report with a drafted impression (`dictated-report`)
 
 Say what you see while you look at the scan. Each sentence goes to its part, the impression is drafted. Best for: Radiologists who read many scans a day and must keep their eyes on the picture. Avoid when: Shared or loud rooms, or a language or accent that the speech engine gets wrong.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports/dictated-report.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/previews/dictated-report.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/previews/dictated-report-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/dictated-report.html)
 
-### 4. Report with linked key images (`report-with-linked-images`)
+### 5. Report with linked key images (`report-with-linked-images`)
 
 What the other doctor gets: the answer first, and each finding opens its place on the picture. Best for: The doctor who asked for the scan, and patients who read their own result. Avoid when: The scan has nothing to show, or the reader may not see the pictures. Send the text.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports/report-with-linked-images.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/previews/report-with-linked-images.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/previews/report-with-linked-images-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/report-with-linked-images.html)
 
-### 5. AI as second reader (`ai-second-reader`)
+### 6. AI as second reader (`ai-second-reader`)
 
 Mark the scan yourself first. Then the AI’s marks appear, and you settle only the differences. Best for: Screening and training, and anywhere people might lean on the AI too much. Avoid when: Every minute counts, as in an emergency. Showing the marks at once is quicker.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/radiology-reports/ai-second-reader.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/previews/ai-second-reader.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/previews/ai-second-reader-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/people-hr/radiology-reports/ai-second-reader.html)
@@ -63,6 +70,7 @@ Mark the scan yourself first. Then the AI’s marks appear, and you settle only 
 - Putting the impression last and small in what the other doctor reads. It is the answer.
 - Changing a signed report without a trace. Add a correction and say what was wrong.
 - White page around a dark scan with bright buttons on the picture. Keep the picture area dark and quiet.
+- Moving two scans together before anybody has checked that they show the same place. Offer to line them up, and say when they are not.
 
 ## Often used with it
 

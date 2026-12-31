@@ -3,7 +3,7 @@
 
 A window in the corner with To, Subject and text, while the page behind stays usable.
 
-One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
+One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/message-composers.md
 Rebuild it with the product's own components. 
 
 - Best for: Writing a new email from a record: order, deal, customer. You look things up while you write

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Older scan beside today's</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+[hidden] { display: none !important; }
+h1:focus, h2:focus { outline: 0; }
+.rx { display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 100vh; align-items: start; } .rx > * { min-width: 0; }
+/* the picture stays dark in every theme: system colours of a dark page */
+.scans { color-scheme: dark; background: Canvas; color: CanvasText; position: sticky; top: 0; height: 100vh; min-height: 480px; max-height: 900px; display: grid; grid-template: auto minmax(0, 1fr) auto / repeat(2, minmax(0, 1fr)); gap: 0 2px; }
+.scans.is-one { grid-template-columns: minmax(0, 1fr); }
+.cap { padding: 10px var(--sp-4); font-size: var(--fs-13); line-height: 20px; } .cap b { display: block; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+.pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; outline: 0; cursor: grab; border-inline: 1px solid GrayText; margin-inline: -1px 0; } .pane.is-pick, .pane.is-measure { cursor: crosshair; } .pane:focus-visible::after { content: ""; position: absolute; inset: 0; border: 3px solid Mark; pointer-events: none; }
+.pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .pane svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; } .pane svg circle, .pane svg line, .pane svg path { fill: none; stroke: Mark; stroke-width: 2; } .pane svg rect { fill: Mark; } .pane svg text { fill: MarkText; font: 600 14px/1 var(--font-ui); }
+.ask { position: absolute; inset: var(--sp-3) var(--sp-3) auto; margin: 0 auto; max-width: 300px; background: Mark; color: MarkText; padding: 8px 12px; border-radius: 6px; line-height: 20px; text-align: center; font-weight: var(--fw-medium); pointer-events: none; text-wrap: balance; }
+.lr { position: absolute; top: 50%; left: 8px; font-size: var(--fs-13); } .lr + .lr { left: auto; right: 8px; }
+.tools { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(120px, 1fr) auto; gap: var(--sp-2) var(--sp-5); align-items: center; padding: var(--sp-3) var(--sp-4); } .tools > div { display: flex; flex-wrap: wrap; gap: var(--sp-1); align-items: center; } .tools label.sl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-3); align-items: center; font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; } .tools input[type="range"] { width: 100%; accent-color: CanvasText; min-height: 24px; }
+.scans .ui-btn { background: Canvas; color: CanvasText; border-color: GrayText; } .scans .ui-btn[aria-pressed="true"] { background: CanvasText; color: Canvas; } .scans :is(button, input):focus-visible { outline: 2px solid Mark; outline-offset: 2px; }
+.side { padding: var(--sp-6) var(--sp-6) var(--sp-8); display: grid; gap: var(--sp-5); align-content: start; } .side > * { min-width: 0; }
+.who { margin: 0 0 var(--sp-1); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .h1 { margin: 0; font-size: var(--fs-20); line-height: 27px; font-weight: var(--fw-strong); letter-spacing: -.012em; text-wrap: balance; }
+.row { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; }
+.fd { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .fd li { border-bottom: 1px solid var(--line); } .fd .go { display: grid; gap: 2px; width: 100%; min-height: 44px; margin: 0; padding: 12px 10px; border: 0; background: none; color: var(--text); font: inherit; line-height: 20px; text-align: left; cursor: pointer; } .fd .go:hover { background: var(--wash-1); } .fd .go[aria-pressed="true"] { background: var(--wash-accent); } .fd .sz { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .fd .sz .up { color: var(--bad); font-size: var(--fs-14); } .fd small { font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.mm { display: grid; grid-template-columns: auto minmax(0, 96px); gap: var(--sp-2); padding: 0 10px 14px; align-items: center; justify-content: start; }
+.txt { margin: 0; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); line-height: 21px; text-wrap: pretty; } .fine { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+@media (max-width: 959px) { .rx { grid-template-columns: minmax(0, 1fr); } .scans { position: relative; height: 62vh; } .side { max-width: 640px; } }
+@media (max-width: 640px) { .scans { height: auto; min-height: 0; max-height: none; grid-template-rows: auto auto auto; } .pane { aspect-ratio: 1 / 1.12; } .cap { padding: 8px 12px; } .tools { grid-template-columns: minmax(0, 1fr); padding: 8px 12px 12px; } .side { padding: var(--sp-5) var(--sp-4) var(--sp-8); } .side > .ui-btn { width: 100%; } .ask { font-size: var(--fs-13); inset: 6px; } }
+</style>
+</head>
+<body>
+<main class="rx">
+  <section class="scans" id="scans" aria-label="Two scans">
+    <div class="cap" id="capa"><b id="olda"></b><span>Older scan</span></div><div class="cap"><b>Today</b><span>28 December 2026</span></div>
+    <div class="pane" id="p0" tabindex="0" role="group"><canvas></canvas><svg aria-hidden="true"></svg><span class="lr" aria-hidden="true">R</span><span class="lr" aria-hidden="true">L</span><p class="ask" hidden></p></div>
+    <div class="pane" id="p1" tabindex="0" role="group"><canvas></canvas><svg aria-hidden="true"></svg><span class="lr" aria-hidden="true">R</span><span class="lr" aria-hidden="true">L</span><p class="ask" hidden></p></div>
+    <div class="tools"><label class="sl"><span id="sln"></span><input type="range" id="sl" min="1" max="60" aria-label="Slice"></label>
+      <div><button class="ui-btn ui-btn--icon" id="zout" aria-label="Zoom out"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--icon" id="zin" aria-label="Zoom in"><i data-ui-icon="plus"></i></button><button class="ui-btn ui-btn--icon" id="turn" aria-label="Turn both a quarter"><i data-ui-icon="redo"></i></button><button class="ui-btn" id="soft" aria-pressed="false">Soft tissue</button></div></div>
+  </section>
+  <section class="side">
+    <div><p class="who">Harold Lindgren, 67. CT of the chest.</p><h1 class="h1" id="ttl" tabindex="-1"></h1></div>
+    <div class="ui-field" id="pickf"><label class="ui-label" for="prior">Compare with</label><span class="ui-select"><select id="prior"><option value="0">30 June 2026, 6 months ago</option><option value="1">8 January 2026, 12 months ago</option></select></span></div>
+    <div class="row" id="linkrow"><label class="ui-choice"><input class="ui-check" type="checkbox" id="link" checked><span>Move both together</span></label><button class="ui-btn ui-btn--sm" id="line">Line up</button></div>
+    <ul class="fd" id="fd"></ul>
+    <button class="ui-btn ui-btn--primary" id="put">Put the comparison in the report</button>
+    <div id="rep" hidden><p class="fine">In the report</p><p class="txt" id="rept"></p></div>
+    <p class="fine">Drawn pictures and invented sizes. Example data, not medical advice.</p>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), S = ui.state, N = 60, TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+/* ---- a body drawn in millimetres: x to the patient's left, y to the back, z in slices from the top ---- */
+let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+const LUNG = [-1, 1].map((s) => (z) => { const t = z / N, k = Math.sin(Math.PI * clamp(.16 + t * .72, 0, 1)); return { x: s * (62 + 14 * k), y: -4, a: (34 + 26 * k), b: 52 + 40 * k }; });
+/* vessels: branches from the root of each lung outwards, each cut where it crosses the slice */
+const TREE = []; (function grow() { for (const s of [-1, 1]) for (let i = 0; i < 34; i++) { const a = rnd() * TAU, up = (rnd() - .5) * 1.5; let p = { x: s * 34, y: 2, z: 30 }, dir = a, r = 3.6 + rnd() * 1.4; for (let k = 0; k < 7; k++) { const q = { x: p.x + Math.cos(dir) * 13 + s * 4, y: p.y + Math.sin(dir) * 13, z: p.z + up * 5 }; TREE.push([p, q, r]); if (k > 1 && rnd() > .45) { const d2 = dir + (rnd() > .5 ? .7 : -.7); TREE.push([q, { x: q.x + Math.cos(d2) * 12, y: q.y + Math.sin(d2) * 12, z: q.z + up * 4 }, r * .7]); } p = q; r *= .8; dir += (rnd() - .5) * .8; } } })();
+/* small vessels seen end on */
+const DOTS = Array.from({ length: 900 }, () => ({ x: (rnd() - .5) * 270, y: (rnd() - .5) * 168, z: rnd() * N, r: .5 + rnd() * .9, dx: rnd() - .5, dy: rnd() - .5 }));
+/* what was found: place, and its size on 8 January, 30 June and today */
+const F = [{ id: 'a', name: 'Nodule, right upper lung', x: -84, y: -26, z: 21, mm: [7, 9, 14] }, { id: 'b', name: 'Nodule, left lower lung', x: 88, y: 34, z: 41, mm: [4, 4, 4] }, { id: 'c', name: 'Nodule, left upper lung', x: 66, y: -40, z: 17, mm: [0, 0, 5] }];
+const DATE = ['8 January 2026', '30 June 2026'], AGO = ['12 months', '6 months'];
+/* how the person lay in the older scan: shifted a little, and the first slice began higher */
+const LAY = [{ x: -11, y: 9, z: -5, t: -.035 }, { x: 13, y: -8, z: 4, t: .04 }, { x: 0, y: 0, z: 0, t: 0 }];
+let soft = false, turn = 0, when = 1, mode = '', first = null, on = 'a', drag = null, line = null;
+const lined = [true, true]; const V = [{ x: 0, y: 0, z: 30, k: 1 }, { x: 0, y: 0, z: 30, k: 1 }], el = [$('p0'), $('p1')], linked = () => $('link').checked;
+const scanOf = (n) => n ? 2 : when, today = { a: S === 'not-measured' ? null : 14, b: S === 'not-measured' ? null : 4, c: S === 'not-measured' ? null : 5 };
+const measured = (f, n) => n ? today[f.id] : f.mm[when];
+/* from the body to where it lies in a scan, and back */
+const lay = (p, n) => { const l = LAY[scanOf(n)], c = Math.cos(l.t), s = Math.sin(l.t); return { x: p.x * c - p.y * s + l.x, y: p.x * s + p.y * c + l.y, z: p.z + l.z }; };
+const g = (hu) => { const [lo, hi] = soft ? [-160, 240] : [-1120, 150], v = clamp((hu - lo) / (hi - lo), 0, 1) * 96; return `hsl(0 0% ${v}%)`; };
+const grain = (() => { const c = document.createElement('canvas'); c.width = c.height = 160; const x = c.getContext('2d'), im = x.createImageData(160, 160); for (let i = 0; i < im.data.length; i += 4) { const v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 20; } x.putImageData(im, 0, 0); return c; })();
+const view = (n) => { const b = el[n], w = b.clientWidth, h = b.clientHeight; return { w, h, s: Math.min(w / 330, h / 262) * V[n].k }; };
+const R = () => turn * Math.PI / 2;
+const toScreen = (p, n) => { const { w, h, s } = view(n), c = Math.cos(R()), k = Math.sin(R()), x = (p.x - V[n].x) * s, y = (p.y - V[n].y) * s; return { x: w / 2 + x * c - y * k, y: h / 2 + x * k + y * c }; };
+const toScan = (e, n) => { const { w, h, s } = view(n), b = el[n].getBoundingClientRect(), X = e.clientX - b.left - w / 2, Y = e.clientY - b.top - h / 2, c = Math.cos(R()), k = Math.sin(R()); return { x: (X * c + Y * k) / s + V[n].x, y: (-X * k + Y * c) / s + V[n].y, z: V[n].z }; };
+function paint(n) {
+  const b = el[n]; if (b.hidden || !b.clientWidth) return; const { w, h, s } = view(n), d = Math.min(2, devicePixelRatio || 1), cv = b.querySelector('canvas'), v = V[n]; if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+  const x = cv.getContext('2d'), l = LAY[scanOf(n)], z = v.z - l.z; x.setTransform(d, 0, 0, d, 0, 0); x.fillStyle = g(-1000); x.fillRect(0, 0, w, h); x.translate(w / 2, h / 2); x.rotate(R()); x.scale(s, s); x.translate(-v.x, -v.y); x.save(); x.translate(l.x, l.y); x.rotate(l.t);
+  const oval = (cx, cy, a, c, hu, r = 0) => { x.fillStyle = g(hu); x.beginPath(); x.ellipse(cx, cy, a, c, r, 0, TAU); x.fill(); }, t = z / N, wide = 146 + 10 * Math.sin(t * 3);
+  x.filter = `blur(${.5 * s * d}px)`; oval(0, 0, wide, 104, -90); oval(0, 1, wide - 12, 93, 45); oval(0, 0, wide - 22, 84, -60); oval(0, 1, wide - 25, 82, 40);
+  for (const L of LUNG) { const q = L(z); oval(q.x, q.y, q.a, q.b * .84, -860, q.x > 0 ? -.1 : .1); }
+  /* middle of the chest: fat, great vessels, heart lower down, airway, spine */
+  oval(0, 4, 25, 66, 30); oval(-4, -30, 15, 13, 60); if (t > .42) oval(16, -18, 26 + 26 * (t - .42) * 1.5, 24 + 22 * (t - .42) * 1.4, 50, -.5); oval(-9, -24, 12.5, 12.5, 190); oval(20, 26, 9.5, 9.5, 185);
+  if (t < .5) oval(0, 4, 7.5, 7, -980); else { oval(-13 - 20 * (t - .5), 6, 5.6, 5.4, -980); oval(13 + 20 * (t - .5), 6, 5, 5, -980); }
+  x.lineCap = 'round'; x.strokeStyle = g(20); for (const [p, q, r] of TREE) { const lo = Math.min(p.z, q.z), hi = Math.max(p.z, q.z); if (z < lo - r * .5 || z > hi + r * .5) continue; const f = (u) => ({ x: p.x + (q.x - p.x) * u, y: p.y + (q.y - p.y) * u }), dz = q.z - p.z || 1e-6, m = clamp((z - p.z) / dz, 0, 1), span = clamp(1.1 / Math.abs(dz), .06, 1), A = f(clamp(m - span, 0, 1)), B = f(clamp(m + span, 0, 1)), L = LUNG[p.x > 0 ? 1 : 0](z); if (((B.x - L.x) / (L.a * .94)) ** 2 + ((B.y - L.y) / (L.b * .8)) ** 2 > 1) continue; x.lineWidth = r * .62; x.beginPath(); x.moveTo(A.x, A.y); x.lineTo(B.x, B.y); x.stroke(); }
+  x.fillStyle = g(-120); for (const o of DOTS) { const dz = z - o.z; if (Math.abs(dz) > 5) continue; const px = o.x + o.dx * dz, py = o.y + o.dy * dz, L = LUNG[px > 0 ? 1 : 0](z); if (((px - L.x) / (L.a * .92)) ** 2 + ((py - L.y) / (L.b * .77)) ** 2 > 1) continue; x.beginPath(); x.arc(px, py, o.r, 0, TAU); x.fill(); }
+  for (const f of F) { const mm = f.mm[scanOf(n)] / 2 - Math.abs(f.z - z) * 1.1; if (mm > .4 && f.mm[scanOf(n)]) { x.fillStyle = g(35); x.beginPath(); for (let i = 0; i <= 22; i++) { const a = i / 22 * TAU, r = mm * (1 + .09 * Math.sin(a * 3 + f.x) + (f.id === 'a' ? .07 * Math.sin(a * 7) : 0)); x[i ? 'lineTo' : 'moveTo'](f.x + Math.cos(a) * r, f.y + Math.sin(a) * r); } x.fill(); } }
+  oval(0, 60, 17, 14, 420); oval(0, 60, 13, 10.5, 240); oval(0, 79, 7, 6, 15); oval(-15, 78, 9, 4, 420, .5); oval(15, 78, 9, 4, 420, -.5); oval(0, -80, 17, 5, 420); oval(0, -80, 13, 2.8, 220);
+  for (let i = 0; i < 7; i++) for (const sd of [-1, 1]) { const a = -1.12 + i * .38 + ((z / 9) % 1) * .3; if (a > 1.25) continue; oval(sd * Math.cos(a) * (wide - 27), Math.sin(a) * 79, 11, 3.6, 480, sd * (Math.PI / 2 + a * .82) + (sd < 0 ? Math.PI : 0)); }
+  x.filter = 'none'; x.restore(); x.setTransform(d, 0, 0, d, 0, 0); x.fillStyle = x.createPattern(grain, 'repeat'); x.globalCompositeOperation = 'overlay'; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'source-over';
+  marks(n); el[n].setAttribute('aria-label', `${n ? 'Today' : DATE[when]}, slice ${v.z} of ${N}. Arrow keys up and down go through the slices`);
+}
+function marks(n) {
+  const svg = el[n].querySelector('svg'), { w, s } = view(n); let h = '';
+  const f = F.find((q) => q.id === on), p = f && lay(f, n);
+  if (f && !mode && Math.abs(p.z - V[n].z) < 3) { const q = toScreen(p, n), mm = measured(f, n), r = Math.max(16, (mm || f.mm[scanOf(n)] || 5) / 2 * s + 9), t = mm === null ? (w < 300 ? '?' : 'Not measured') : mm ? `${mm} mm` : 'Nothing here', tw = t.length * 8.6 + 16, left = q.x + r + 8 + tw > w; h += `<circle cx="${q.x}" cy="${q.y}" r="${r}" ${mm === 0 ? 'stroke-dasharray="5 5"' : ''}/><rect x="${left ? q.x - r - 8 - tw : q.x + r + 8}" y="${q.y - 13}" width="${tw}" height="26" rx="4"/><text x="${left ? q.x - r - 1 - tw : q.x + r + 15}" y="${q.y + 5}">${t}</text>`; }
+  if (mode === 'two' && !n && first) { const q = toScreen(first, 0); h += `<path d="M${q.x - 12} ${q.y}h24M${q.x} ${q.y - 12}v24"/>`; }
+  if (line && line.n === n) { const a = toScreen(line.a, n), b = toScreen(line.b, n); h += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`; }
+  svg.innerHTML = h;
+}
+let due = 0; const soon = () => { due ||= requestAnimationFrame(() => { due = 0; paint(0); paint(1); $('sl').value = V[1].z; $('sln').textContent = `Slice ${V[1].z} of ${N}`; $('zout').disabled = V[1].k <= 1; $('zin').disabled = V[1].k >= 8; }); };
+/* what one does, the other does too. The distance between them stays as it is */
+const both = (n, fn) => { fn(V[n]); if (linked()) fn(V[1 - n]); soon(); };
+const slice = (n, dz) => both(n, (v) => { v.z = clamp(v.z + dz, 1, N); }), zoom = (n, f) => both(n, (v) => { v.k = clamp(v.k * f, 1, 8); if (v.k < 1.02) v.k = 1; });
+/* two centres that show the same spot of the body */
+function lineUp() { const c = { x: 0, y: 0, z: 30 }, a = lay(c, 0), b = lay(c, 1); V[0] = { ...V[1], x: V[1].x + a.x - b.x, y: V[1].y + a.y - b.y, z: clamp(V[1].z + a.z - b.z, 1, N) }; lined[when] = true; }
+function go(id) { on = id; const f = F.find((q) => q.id === id), k = Math.max(V[1].k, 2.6), t = lay(f, 1); if (linked() || lined[when]) { V[1] = { ...t, k }; if (linked()) { const p = lay(f, 0), c = lined[when] ? p : { x: t.x, y: t.y, z: t.z }; V[0] = { x: c.x, y: c.y, z: c.z, k }; } } else V[1] = { ...t, k }; list(); soon(); }
+const growth = (f) => { const a = f.mm[when], b = today[f.id]; return b === null ? null : !a ? 'New' : b === a ? 'Same size' : `${b > a ? '+' : '−'}${Math.abs(b - a)} mm in ${AGO[when]}`; };
+function list() {
+  $('fd').innerHTML = F.map((f) => { const a = f.mm[when], b = today[f.id], c = growth(f); return `<li><button class="go" type="button" data-f="${f.id}" aria-pressed="${on === f.id}"><span>${f.name}</span><span class="sz">${a ? `${a} mm` : 'Not there'} ${ui.icon('arrow-right', 'sm').replace('class="', 'style="display:inline-block;vertical-align:-1px" class="')} ${b === null ? '?' : `${b} mm`}</span><small>${b === null ? 'Not measured today' : a && b > a ? `<b style="color:var(--bad)">${c}</b>` : c}</small></button>${on === f.id && S === 'not-measured' ? `<div class="mm"><button class="ui-btn ui-btn--sm" type="button" data-m aria-pressed="${mode === 'measure'}">${mode === 'measure' ? 'Drag across it' : b === null ? 'Measure' : 'Measure again'}</button><div class="ui-control ui-control--sm"><input class="ui-input ui-input--num" inputmode="numeric" maxlength="2" aria-label="Size today in mm" value="${b ?? ''}"><span class="ui-control__affix">mm</span></div></div>` : ''}</li>`; }).join(''); head();
+}
+function head() { const open = F.filter((f) => today[f.id] === null).length, up = F.filter((f) => f.mm[when] && today[f.id] > f.mm[when]).length, nw = F.filter((f) => !f.mm[when] && today[f.id]).length; $('ttl').textContent = !lined[when] ? 'These two are not lined up yet' : open ? `${open} of 3 not measured today` : [up && `${up} has grown`, nw && `${nw} is new`].filter(Boolean).join(', '); $('put').disabled = !!open; $('line').classList.toggle('ui-btn--primary', !lined[when]); $('put').classList.toggle('ui-btn--primary', lined[when]); $('line').textContent = mode === 'one' || mode === 'two' ? 'Cancel' : lined[when] ? 'Line up again' : 'Line up'; }
+function ask(t0, t1) { [t0, t1].forEach((t, n) => { const a = el[n].querySelector('.ask'); a.hidden = !t; a.textContent = t || ''; el[n].classList.toggle('is-pick', mode === 'one' || mode === 'two'); el[n].classList.toggle('is-measure', mode === 'measure' && n === 1); }); }
+function setMode(m) { mode = m; if (m === 'one') ask('Press a spot that is easy to find, such as where the airway splits'); else if (m === 'two') ask('', 'Now press the same spot here'); else if (m === 'measure') ask('', 'Drag from edge to edge'); else { first = null; ask(); } list(); soon(); }
+$('line').onclick = () => { if (mode === 'one' || mode === 'two') { setMode(''); return; } if (innerWidth < 960) $('scans').scrollIntoView({ block: 'start' }); $('link').checked = false; setMode('one'); el[0].focus({ preventScroll: true }); };
+function pick(p, n) { if (mode === 'one' && n === 0) { first = p; setMode('two'); el[1].focus({ preventScroll: true }); ui.say('Now press the same spot in today’s scan'); } else if (mode === 'two' && n === 1) { /* the picture moves so that both spots stand at the same place */
+    const q = first; V[0] = { x: q.x + V[1].x - p.x, y: q.y + V[1].y - p.y, z: q.z, k: V[1].k }; lined[when] = true; $('link').checked = true; setMode(''); ui.toast('Lined up. Both now move together', { kind: 'good' }); } }
+for (const n of [0, 1]) {
+  const b = el[n]; const fingers = new Map(); let far = 0, rest = 0;
+  b.addEventListener('wheel', (e) => { e.preventDefault(); if (e.ctrlKey || e.metaKey) return zoom(n, e.deltaY < 0 ? 1.12 : 1 / 1.12); rest += e.deltaY; const d = Math.trunc(rest / 30); if (d) { rest -= d * 30; slice(n, clamp(d, -4, 4)); } }, { passive: false });
+  b.addEventListener('pointerdown', (e) => { if (e.button) return; b.setPointerCapture(e.pointerId); fingers.set(e.pointerId, e); far = 0; if (fingers.size === 1) { drag = { x: e.clientX, y: e.clientY, n, went: 0, r: 0 }; if (mode === 'measure' && n === 1) { const p = toScan(e, 1); line = { n: 1, a: p, b: p }; } } else drag = null; });
+  b.addEventListener('pointermove', (e) => { if (!fingers.has(e.pointerId)) return; fingers.set(e.pointerId, e);
+    if (fingers.size === 2) { const [p, q] = [...fingers.values()], d = Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY); if (far) zoom(n, d / far); far = d; return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.went += Math.hypot(dx, dy); drag.x = e.clientX; drag.y = e.clientY;
+    if (line) { line.b = toScan(e, 1); const mm = Math.round(Math.hypot(line.b.x - line.a.x, line.b.y - line.a.y)); el[1].querySelector('.ask').textContent = `${mm} mm`; soon(); return; } if (mode === 'measure') return;
+    if (V[n].k > 1) { const s = view(n).s, c = Math.cos(R()), k = Math.sin(R()); both(n, (v) => { v.x -= (dx * c + dy * k) / s; v.y -= (-dx * k + dy * c) / s; v.x = clamp(v.x, -160, 160); v.y = clamp(v.y, -110, 110); }); } else { drag.r += dy; const d = Math.trunc(drag.r / 8); if (d) { drag.r -= d * 8; slice(n, d); } } });
+  const up = (e) => { fingers.delete(e.pointerId); const dg = drag; if (line) { const mm = Math.round(Math.hypot(line.b.x - line.a.x, line.b.y - line.a.y)); line = null; if (e.type === 'pointerup' && mm > 1) size(mm); else setMode('measure'); } else if (dg && dg.went < 6 && mode && e.type === 'pointerup') pick(toScan(e, n), n); drag = null; };
+  b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+  b.addEventListener('keydown', (e) => { const d = { ArrowUp: -1, ArrowDown: 1, PageUp: -10, PageDown: 10 }[e.key]; if (d) { e.preventDefault(); slice(n, d); ui.say(`Slice ${V[n].z}`); } else if (e.key === '+' || e.key === '=') zoom(n, 1.4); else if (e.key === '-') zoom(n, 1 / 1.4); else if (e.key === 'Enter' && mode && mode !== 'measure') pick({ x: V[n].x, y: V[n].y, z: V[n].z }, n); });
+  new ResizeObserver(soon).observe(b);
+}
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && mode) { line = null; setMode(''); } });
+function size(mm) { today[on] = mm; setMode(''); document.querySelector(`[data-f="${on}"]`).focus({ preventScroll: true }); ui.say(`${mm} mm. ${growth(F.find((f) => f.id === on))}`); }
+$('fd').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.f) { mode = ''; ask(); go(b.dataset.f); $('fd').querySelector(`[data-f="${on}"]`).focus({ preventScroll: true }); } else { if (innerWidth < 960) el[1].scrollIntoView({ block: 'center' }); setMode(mode === 'measure' ? '' : 'measure'); $('fd').querySelector('[data-m]')?.focus({ preventScroll: true }); } });
+$('fd').addEventListener('change', (e) => { const v = +e.target.value.replace(/\D/g, ''); if (v) size(v); });
+$('sl').oninput = () => slice(1, +$('sl').value - V[1].z); $('zin').onclick = () => zoom(1, 1.4); $('zout').onclick = () => zoom(1, 1 / 1.4); $('turn').onclick = () => { turn = (turn + 1) % 4; document.querySelectorAll('.lr').forEach((x) => { x.hidden = turn !== 0; }); soon(); };
+$('soft').onclick = () => { soft = !soft; $('soft').setAttribute('aria-pressed', soft); soon(); };
+$('prior').onchange = () => { when = 1 - $('prior').value; mode = ''; ask(); $('olda').textContent = DATE[when]; $('link').checked = true; lineUp(); go(on); $('rep').hidden = true; };
+$('put').onclick = () => { $('rept').textContent = `Compared with ${DATE[when]}: ` + F.map((f) => { const a = f.mm[when], b = today[f.id], n = f.name.replace('N', 'n'); return !a ? `new ${b} mm ${n}` : a === b ? `${n} unchanged at ${b} mm` : `${n} ${b > a ? 'has grown' : 'has shrunk'} from ${a} to ${b} mm`; }).join('; ') + '.'; $('rep').hidden = false; ui.toast('Added to the findings', { action: 'Undo', onAction() { $('rep').hidden = true; } }); };
+/* ---- demo states ---- */
+$('olda').textContent = DATE[when];
+if (S === 'not-lined-up') { lined[1] = false; $('link').checked = false; V[1] = { x: 0, y: 0, z: 30, k: 1 }; V[0] = { x: 0, y: 0, z: 30, k: 1 }; on = ''; list(); }
+else if (S === 'soft-tissue') { lineUp(); $('soft').click(); V[1] = { x: 0, y: 0, z: 36, k: 1 }; lineUp(); on = ''; list(); }
+else if (S === 'no-older-scan') { el[0].hidden = $('capa').hidden = $('linkrow').hidden = $('put').hidden = true; $('scans').classList.add('is-one'); lineUp(); V[1] = { ...lay(F[0], 1), k: 2.6 }; $('pickf').outerHTML = '<div class="ui-alert ui-alert--info"><i data-ui-icon="info"></i><div class="ui-alert__body"><p class="ui-alert__title">No older CT here</p><p>Mr Lindgren had one at another hospital in 2025.</p></div><button class="ui-btn ui-btn--sm" id="fetch">Ask for it</button></div>'; list(); $('ttl').textContent = 'Nothing to compare with'; $('fd').innerHTML = F.map((f) => `<li><div class="go" style="cursor:default"><span>${f.name}</span><span class="sz">${today[f.id]} mm</span></div></li>`).join(''); ui.enhance?.(document.body); $('fetch').onclick = (e) => { e.target.disabled = true; e.target.textContent = 'Asked today'; }; }
+else { lineUp(); go(S === 'not-measured' ? 'a' : 'a'); }
+if (S === 'in-the-report') $('put').click();
+soon();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 Get a number, an address, details or a need right the first time, with little typing.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-12 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: confirm email, repeat field, match field, serial number field, tracking number field, IMEI field, document sample, split input, slotted text field, inline inputs, personal details, emergency contact, next of kin, contact preferences, barcode field, autofill, form fill, password autofill, saved details, credential suggestions, conditional UI, passkey in autofill, save password prompt, save address prompt, accessibility needs, reasonable adjustments, support needs, interpreter request, alternative format request, large print, IP address field, IP input, CIDR input, subnet field, network address field, NFC tap prompt, tap to scan, hold near to scan, NFC scan sheet, NFC reader, read a tag.
+13 options, most useful first. Usefulness 52 of 100, which is how likely a normal product needs this. Also called: confirm email, repeat field, match field, serial number field, tracking number field, IMEI field, document sample, split input, slotted text field, inline inputs, personal details, emergency contact, next of kin, contact preferences, barcode field, autofill, form fill, password autofill, saved details, credential suggestions, conditional UI, passkey in autofill, save password prompt, save address prompt, accessibility needs, reasonable adjustments, support needs, interpreter request, alternative format request, large print, IP address field, IP input, CIDR input, subnet field, network address field, NFC tap prompt, tap to scan, hold near to scan, NFC scan sheet, NFC reader, read a tag, laser measure input, bluetooth tape measure, digital gauge input, scale reading, bluetooth scale, measurement entry, reading from a device.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -21,6 +21,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If somebody comes to you, or you write to them, and may need an interpreter, large print or a lift: **Support needs question (help or format)** (`help-you-need`). A short list plus their own words, asked once. Next time they only confirm.
 - If an address opens access or sets up a network: **IP address and network field (CIDR)** (`network-address-with-range`). First, last and how many are read before it is saved. A wrong size is seen at once.
 - If the thing carries a tag, and people stand in front of it with a phone: **Hold near a tag (NFC scan)** (`hold-near-a-tag`). No aiming and no light needed. The sheet shows where to hold the phone and says when it is done.
+- If the answer is a length, a weight or a value that a device shows: **Reading from a measuring device** (`reading-from-a-measuring-device`). The reading goes into the marked field with its unit, and the next one is marked.
 
 ## Compare
 
@@ -38,6 +39,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Support needs question (help or format) | Needs that nobody asked about | A few ticks, once | Somebody who arranges it | Good, one column |
 | IP address and network field (CIDR) | Wrong size, impossible numbers | None, a look at the range | Nothing | Good, the range as rows |
 | Hold near a tag (NFC scan) | Nearly all | Hold still for a second | A tag on each thing | Only there |
+| Reading from a measuring device | Misreading, wrong unit, impossible values | Pair once, then none | Bluetooth, a device that sends | Good, some browsers only |
 
 ## Options
 
@@ -101,6 +103,11 @@ Type an address with its size and read the first, the last and how many it cover
 A sheet shows where to hold the phone; the sticker is read without aiming, and the number is in the box. Best for: Registering products, checking equipment in and out, loyalty and staff cards, on a phone and in poor light. Avoid when: The things carry no tag, or people sit at a computer. A printed code costs nothing, a tag does.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/hold-near-a-tag.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/field-helpers/previews/hold-near-a-tag.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/field-helpers/previews/hold-near-a-tag-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/field-helpers/hold-near-a-tag.html)
 
+### 13. Reading from a measuring device (`reading-from-a-measuring-device`)
+
+Press the button on the laser or scale: the number lands in the marked field. Best for: Parcels, rooms, windows, stock on a scale, checks with a gauge: many values, hands full. Avoid when: One value now and then. Typing it is quicker than pairing.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/field-helpers/reading-from-a-measuring-device.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/field-helpers/previews/reading-from-a-measuring-device.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/field-helpers/previews/reading-from-a-measuring-device-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/inputs/field-helpers/reading-from-a-measuring-device.html)
+
 ## Pitfalls
 
 - Asking for everything twice. Keep it for the one answer whose mistake cannot be mended later.
@@ -118,6 +125,7 @@ A sheet shows where to hold the phone; the sticker is read without aiming, and t
 - Asking about help and then not arranging it. Name what happens next beside each answer.
 - Taking 10.24.18.7/16 without a word: it opens 65,536 addresses, not one.
 - Saying "tap the NFC tag". People knock the phone against it and pull it away too early. Say "hold near", name the thing, and say when it is done.
+- A reading that lands in whatever field has the cursor. Mark the field, and check that the unit fits.
 
 ## Often used with it
 

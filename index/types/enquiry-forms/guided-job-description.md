@@ -3,7 +3,7 @@
 
 One question per step with sizes and photos, then the whole text to check before it goes.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/enquiry-forms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Painters, movers, builders, printers of one-off jobs: clients who have never described one

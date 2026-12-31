@@ -3,7 +3,7 @@
  "name": "Medical notes and discharge letters",
  "section": "people-hr",
  "job": "Write down what was found and done, sign it, and pass it on.",
- "summary": "Discharge summary, sign and lock with addenda, dictation by field or into a template, and a signing list.",
+ "summary": "Discharge summary, sign and lock, entered in error, dictation by field, template or typist, and a signing list.",
  "usefulness": 30,
  "aka": [
   "clinical notes",
@@ -20,7 +20,20 @@
   "co-sign",
   "progress note",
   "SOAP note",
-  "chart note"
+  "chart note",
+  "medical transcription",
+  "transcription queue",
+  "dictation typing",
+  "typed reports",
+  "typist",
+  "secretary typing",
+  "entered in error",
+  "mark in error",
+  "wrong patient",
+  "wrong chart",
+  "strike out note",
+  "strikethrough",
+  "retract chart entry"
  ],
  "tags": [
   "health",
@@ -28,7 +41,11 @@
   "clinic",
   "voice",
   "signature",
-  "letters"
+  "letters",
+  "typist",
+  "sound",
+  "error",
+  "wrong patient"
  ],
  "decide": [
   {
@@ -55,6 +72,16 @@
    "if": "The same examination is written many times a day and is mostly normal",
    "use": "voice-template-with-blanks",
    "because": "The normal words are there already. Only what differs is spoken."
+  },
+  {
+   "if": "Somebody else types what the doctor said",
+   "use": "typed-by-someone-else",
+   "because": "The typist marks what is unclear, so the doctor hears three places instead of reading it all."
+  },
+  {
+   "if": "A signed note is in the wrong chart, or should not exist",
+   "use": "entered-in-error",
+   "because": "It is struck out but readable, moved if need be, and those who read it are told."
   }
  ],
  "compare": {
@@ -106,6 +133,22 @@
     "None",
     "Good, stacked rows",
     "Medium, with bought speech"
+   ],
+   "typed-by-someone-else": [
+    "Letters by voice, typed later",
+    "Typist, then the doctor",
+    "Guessed words nobody noticed",
+    "None for the doctor",
+    "Good for the doctor’s part",
+    "Medium: sound, list, marks"
+   ],
+   "entered-in-error": [
+    "Taking a wrong note out",
+    "Whoever signed it",
+    "Care by the wrong note",
+    "None, or a patient’s name",
+    "Good, panel under the note",
+    "Medium: who read it, orders"
    ]
   }
  },
@@ -127,7 +170,9 @@
   "Dictated numbers taken as heard: fifteen and fifty sound alike. Ask",
   "A template that counts as examined what nobody looked at. Normal has to be confirmed",
   "“Sign all” on a list. People sign what they never opened",
-  "Text copied from yesterday that looks like today’s finding"
+  "Text copied from yesterday that looks like today’s finding",
+  "A typist who guesses an unclear side, dose or number. Mark it with the time in the sound.",
+  "A note for the wrong patient that disappears without a trace. Strike it out, and tell whoever read it."
  ],
  "usedIn": [
   "patient-records",
@@ -141,7 +186,8 @@
   "vital-signs",
   "patient-lists",
   "voice-input-fields",
-  "signature-fields"
+  "signature-fields",
+  "transcription"
  ],
  "sources": [
   {
@@ -245,6 +291,30 @@
    "url": "https://www.nhs.uk/medicines/paracetamol-for-adults/how-and-when-to-take-paracetamol-for-adults/",
    "publisher": "NHS",
    "howUsed": "The usual tablets and the daily limit behind the example dose",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "How to transcribe medical dictation",
+   "url": "https://ticnote.com/en/blog/how-to-transcribe-medical-dictation",
+   "publisher": "TicNote",
+   "howUsed": "Ask instead of guessing: the snippet, the time and two likely words; doses, sides and negations always.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Mark a Document as In Error",
+   "url": "https://docs.oracle.com/en/industries/health/oracle-health-ehr/ehrfg/mark-document-error.html",
+   "publisher": "Oracle Health",
+   "howUsed": "That a signed document is marked as in error instead of deleted.",
+   "accessed": "2026-12-31",
+   "verified": true
+  },
+  {
+   "title": "Correcting Documentation Errors for ED and UC Providers",
+   "url": "https://www.munsonhealthcare.org/media/file/Correcting%20Documentation%20Errors%20ED%20and%20UC.pdf",
+   "publisher": "Munson Healthcare",
+   "howUsed": "Two ways: strike text through with an addendum, or mark the whole note In Error with a comment that is required.",
    "accessed": "2026-12-31",
    "verified": true
   }
@@ -484,6 +554,10 @@
      "as": "alternative"
     },
     {
+     "ref": "medical-notes/entered-in-error",
+     "as": "alternative"
+    },
+    {
      "ref": "medical-certificates/sick-note-form",
      "as": "alternative"
     }
@@ -612,7 +686,7 @@
      "as": "alternative"
     },
     {
-     "ref": "radiology-reports/dictated-report",
+     "ref": "medical-notes/typed-by-someone-else",
      "as": "alternative"
     }
    ],
@@ -623,6 +697,121 @@
     706
    ],
    "previewPhone": "web/people-hr/medical-notes/previews/dictate-by-field-phone.jpg"
+  },
+  {
+   "id": "entered-in-error",
+   "name": "Mark a note as entered in error",
+   "usefulness": 29,
+   "idea": "A wrong note is struck out with name and reason, stays readable, or moves to the right patient.",
+   "bestFor": "Every record in which signed notes are kept for good: hospitals, practices, care homes.",
+   "avoidWhen": "Only a word or a value is wrong. Then add a correction to the note.",
+   "tradeoffs": {
+    "gains": [
+     "Nobody treats a patient by a note that is not theirs",
+     "The text and the reason can still be read",
+     "The people who read it are told at once"
+    ],
+    "costs": [
+     "Needs a list of who opened the note",
+     "The right chart gets a copy that has to be signed again"
+    ]
+   },
+   "seenIn": [
+    "Oracle Health (Cerner)"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "The chart with its notes, newest first. Entered in error stands only on your own signed notes",
+     "Panel beside the note: what is wrong with it, four reasons",
+     "For another patient: a field for whose it is, with birth date and bed",
+     "Who may have acted on it: an order made from the note, and each person who read it, with the time",
+     "Strike out and move, Cancel",
+     "A struck note: a red line “Entered in error: belongs to another patient”, by whom, when, and Show the text"
+    ],
+    "flow": [
+     "Press Entered in error on the note. The note stays in sight",
+     "Choose the reason",
+     "Another patient: find them by name or birth date",
+     "Keep or take off the ticks for orders to stop and people to tell",
+     "Strike out and move. The note folds up and stays in its place",
+     "Open the other chart: the copy waits there for your signature"
+    ],
+    "behaviour": [
+     "Nothing is deleted. The struck text opens with one press, crossed out but readable",
+     "The struck note keeps its place by date and is left out of summaries and letters",
+     "“Only a word or a value is wrong” does not strike out: it leads to a correction",
+     "The copy says that it came from another chart, never from whose",
+     "The copy counts only after it is signed there",
+     "Orders made from the note are named first, because they can still be stopped",
+     "Undo for 10 seconds. After that only a second mark, with name and reason, brings it back",
+     "Notes of others: ask the writer or the records office"
+    ],
+    "states": [
+     "default: the panel is open, another patient chosen",
+     "signed-note: before, with the button on the note",
+     "only-a-word: leads to a correction",
+     "struck-out: the result, text shown",
+     "in-the-right-chart: the copy waits for a signature"
+    ],
+    "keyboard": [
+     "Enter on Entered in error: open, focus in the panel",
+     "Arrows: between the reasons",
+     "Escape: close, back to the button"
+    ],
+    "phone": "The panel comes under the notes and scrolls into view. The buttons are full width. A struck note is one block with Show the text under it.",
+    "a11y": [
+     "“Entered in error” is in words before the struck text, as crossing out is not read aloud",
+     "After striking out, the focus is on Show the text",
+     "The message names who was told"
+    ],
+    "copy": [
+     "“Take this note out of use. It is never deleted.”",
+     "“Entered in error: belongs to another patient”",
+     "“Who may have acted on it”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The same steps, one under the other"
+    },
+    {
+     "formFactor": "tablet",
+     "ref": "",
+     "how": "At the bedside: note and panel side by side"
+    },
+    {
+     "formFactor": "print",
+     "ref": "",
+     "how": "A struck note prints crossed out, with the reason"
+    }
+   ],
+   "alternatives": [
+    "medical-notes/sign-and-lock-note",
+    "medical-notes/notes-to-sign"
+   ],
+   "states": [
+    "default",
+    "signed-note",
+    "only-a-word",
+    "struck-out",
+    "in-the-right-chart"
+   ],
+   "height": 800,
+   "width": "container",
+   "apps": [
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/people-hr/medical-notes/entered-in-error.html",
+   "preview": "web/people-hr/medical-notes/previews/entered-in-error.jpg",
+   "previewSize": [
+    904,
+    684
+   ],
+   "previewPhone": "web/people-hr/medical-notes/previews/entered-in-error-phone.jpg"
   },
   {
    "id": "notes-to-sign",
@@ -721,7 +910,16 @@
    "apps": [
     "health"
    ],
-   "linkedFrom": [],
+   "linkedFrom": [
+    {
+     "ref": "medical-notes/entered-in-error",
+     "as": "alternative"
+    },
+    {
+     "ref": "medical-notes/typed-by-someone-else",
+     "as": "alternative"
+    }
+   ],
    "path": "web/people-hr/medical-notes/notes-to-sign.html",
    "preview": "web/people-hr/medical-notes/previews/notes-to-sign.jpg",
    "previewSize": [
@@ -842,6 +1040,123 @@
     667
    ],
    "previewPhone": "web/people-hr/medical-notes/previews/voice-template-with-blanks-phone.jpg"
+  },
+  {
+   "id": "typed-by-someone-else",
+   "name": "Dictation typed by someone else",
+   "usefulness": 23,
+   "idea": "The sound goes to a typist, who marks unclear words. The doctor checks only those and signs.",
+   "bestFor": "Hospitals and practices with typists, many letters, and doctors who do not want to correct text.",
+   "avoidWhen": "The note is needed within minutes. Dictate into the fields instead.",
+   "tradeoffs": {
+    "gains": [
+     "The doctor only talks, and reads a few places",
+     "Unclear words are never guessed",
+     "Letters come out well written"
+    ],
+    "costs": [
+     "Hours pass until the text is there",
+     "Needs people who type"
+    ]
+   },
+   "seenIn": [
+    "Medical transcription services"
+   ],
+   "origin": "sourced",
+   "spec": {
+    "anatomy": [
+     "Typist: a list of recordings with length, what is needed today first",
+     "Player: the sound as bars, Play, Back 3 s, Speed, time",
+     "The letter as one text field, with Mark as unclear above it",
+     "Send with 2 to check, and Sound is too poor to type",
+     "Doctor: the letter with the unclear words marked, and beside it only these places",
+     "Each place: the word, Hear 0:22, a field with what was typed, That is right"
+    ],
+    "flow": [
+     "The typist plays and types without leaving the text field",
+     "A word is unclear: press F4. The place and its time go in, with the marked word as a guess",
+     "Send. The next recording opens",
+     "The doctor hears a place, keeps or corrects the word, Enter goes to the next one",
+     "The last one is checked: Sign letter"
+    ],
+    "behaviour": [
+     "Recordings: today first, then the oldest",
+     "Unclear is written as [word? 0:22] in the text, so it can be typed, moved and undone like text",
+     "The time is where the sound stands at that moment",
+     "The same places are marked in the sound bars",
+     "Signing waits until every place is checked. A letter with none can be signed at once",
+     "A dose, a side or a number that is not clear is always marked, never guessed",
+     "The doctor’s corrections go back to the typist, for names above all",
+     "Send back returns the letter with the text as it is"
+    ],
+    "states": [
+     "default: typist in the middle of a letter, two places marked",
+     "doctor-checks: three places to check",
+     "ready-to-sign: all checked",
+     "signed: sent on its way",
+     "nothing-to-type: empty list"
+    ],
+    "keyboard": [
+     "Escape: play or pause, also while typing",
+     "F2: back 3 seconds",
+     "F4: mark as unclear",
+     "Left and Right on the sound: 3 seconds",
+     "Doctor: Enter in a field: that is right, next place"
+    ],
+    "phone": "The doctor’s part is made for it: letter first, then the places with large buttons. Typing works, but belongs at a desk with a pedal.",
+    "a11y": [
+     "Unclear words have an underline and are announced as unclear",
+     "The number left is read out after each one",
+     "The keys are written on the buttons"
+    ],
+    "copy": [
+     "“Send with 2 to check”",
+     "“Only these places”",
+     "“Sound is too poor to type”"
+    ]
+   },
+   "equivalents": [
+    {
+     "formFactor": "phone",
+     "ref": "",
+     "how": "The doctor records, and later checks the marked places"
+    },
+    {
+     "formFactor": "watch",
+     "ref": "",
+     "how": "Record on the way to the next patient"
+    },
+    {
+     "formFactor": "desktop",
+     "ref": "",
+     "how": "The typist with a foot pedal for play and back"
+    }
+   ],
+   "alternatives": [
+    "medical-notes/dictate-by-field",
+    "medical-notes/notes-to-sign",
+    "transcription"
+   ],
+   "states": [
+    "default",
+    "doctor-checks",
+    "ready-to-sign",
+    "signed",
+    "nothing-to-type"
+   ],
+   "height": 760,
+   "width": "container",
+   "apps": [
+    "health"
+   ],
+   "linkedFrom": [],
+   "path": "web/people-hr/medical-notes/typed-by-someone-else.html",
+   "preview": "web/people-hr/medical-notes/previews/typed-by-someone-else.jpg",
+   "previewSize": [
+    1064,
+    760
+   ],
+   "previewPhone": "web/people-hr/medical-notes/previews/typed-by-someone-else-phone.jpg"
   }
  ],
  "created": "2026-12-31",

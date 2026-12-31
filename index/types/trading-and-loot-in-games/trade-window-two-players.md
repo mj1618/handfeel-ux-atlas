@@ -75,4 +75,4 @@ Both sides stay next to each other with six places, the bag below, Ready at the 
 
 - [Barter screen with scales](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-and-loot-in-games/barter-with-balance.md): Lay your things and his on the scales. When your side is heavy enough, he agrees to the swap.
 - [Auction house (player market)](https://mj1618.github.io/handfeel-ux-atlas/index/types/trading-and-loot-in-games/auction-house.md): Players put things up for sale. Bid and wait, or buy now. Your own sales are one tab away.
-- [Playing a game with friends](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends.md): Get your friends into the same game as you, on one screen or over the internet.
+- [Playing a game with friends](https://mj1618.github.io/handfeel-ux-atlas/index/types/playing-with-friends.md): Get your friends into the same game as you, talk while you play, and stay together as a group.

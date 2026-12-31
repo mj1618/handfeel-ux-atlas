@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internal job market</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1:focus, h2:focus, h3:focus { outline: 0; }
+[hidden] { display: none !important; }
+.wrap { max-width: var(--w, 1120px); margin: 0 auto; padding: var(--sp-8) var(--sp-8) 72px; display: grid; gap: var(--sp-6); }
+.wrap > * { min-width: 0; }
+.h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.018em; overflow-wrap: anywhere; text-wrap: balance; }
+.h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.p { margin: 0; line-height: 21px; text-wrap: pretty; overflow-wrap: anywhere; }
+.quiet { margin: 0; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-wrap: pretty; overflow-wrap: anywhere; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--sp-3) var(--sp-6); }
+.head > div:first-child { flex: 1 1 280px; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); min-width: 0; }
+.stack { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; } .stack > * { min-width: 0; }
+.bad { color: var(--bad); } .warn { color: var(--warn); } .good { color: var(--good); }
+.end { margin: 0; padding: 0 var(--sp-4) var(--sp-8); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; text-align: center; }
+@media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) 72px; gap: var(--sp-5); } .h1 { font-size: 22px; line-height: 29px; } }
+/* ---- this option ---- */
+.wrap { --w: 1120px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) var(--sp-8); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: var(--fw-strong); min-width: 0; } .brand svg { width: 28px; height: 28px; flex: none; } .brand rect { fill: var(--text); } .brand path { fill: none; stroke: var(--surface); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .brand span { font-weight: var(--fw-regular); color: var(--text-muted); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--sp-6) var(--sp-10); align-items: start; } .cols > * { min-width: 0; }
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3) var(--sp-6); padding: var(--sp-5) 0; border-bottom: 1px solid var(--line); }
+.what { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--sp-3); } .kind { font-size: var(--fs-13); font-weight: var(--fw-medium); }
+.sk { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px var(--sp-4); line-height: 20px; } .sk li { display: flex; gap: 6px; align-items: flex-start; } .sk .ui-icon { flex: none; margin-top: 2px; color: var(--text-muted); } .sk .no .ui-icon { color: var(--warn); }
+.fit { text-align: right; line-height: 20px; white-space: nowrap; font-weight: var(--fw-medium); } .act { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); } .act .quiet { flex: 1 1 260px; display: flex; gap: 6px; } .act .quiet .ui-icon { flex: none; margin-top: 2px; }
+.me { display: grid; gap: var(--sp-5); } .toks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--sp-2); } .me hr { margin: 0; }
+.ui-timeline { margin: 0; }
+@media (max-width: 860px) { .top { padding: var(--sp-1) var(--sp-4); } .cols { grid-template-columns: minmax(0, 1fr); } .me { order: 2; } }
+@media (max-width: 560px) { .list > li { grid-template-columns: minmax(0, 1fr); } .fit { text-align: left; order: 1; white-space: normal; } .act { order: 2; } .act .ui-btn { width: 100%; } #kind { width: 100%; } #kind button { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6"/><path d="M14 6v3M9 16l2.500-7h6l2.500 7zM14 16v5M11 21h6"/></svg><b>Tillworth Home <span>for staff</span></b></div><span class="ui-avatar ui-avatar--4" role="img" aria-label="Mira Castellan">MC</span></header>
+<main class="wrap">
+  <header class="head"><div><h1 class="h1">Jobs and projects inside Tillworth</h1><p class="quiet" id="lead" aria-live="polite"></p></div>
+    <span class="ui-segment" role="group" aria-label="Show" id="kind"><button type="button" data-value="all" aria-pressed="true">All</button><button type="button" data-value="project" aria-pressed="false">Projects</button><button type="button" data-value="job" aria-pressed="false">New jobs</button></span></header>
+  <div class="cols"><ul class="list" id="list" aria-label="Open to you"></ul>
+    <aside class="me" aria-label="What you bring"><section><h2 class="h2">Your skills</h2><p class="quiet" id="sknote"></p><div class="toks" id="toks"></div>
+      <div class="ui-field" style="margin-top:12px"><label class="ui-label" for="add">Add a skill</label><div class="ui-combo" data-ui-combo id="addbox"><div class="ui-control"><input class="ui-input" id="add" placeholder="Such as stocktaking"></div><div class="ui-listbox" role="listbox" aria-label="Skills" id="addlist"></div></div></div></section>
+      <hr class="ui-divider"><section><h2 class="h2">Time for projects</h2><p class="p">4 hours a week, agreed with Owen Tate, your manager.</p></section></aside></div>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask" aria-labelledby="ask-t"><button class="ui-sheet__grip" type="button"></button><form method="dialog" id="askf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ask-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div><h3 class="h2" style="margin-bottom:12px">Who hears about it, and when</h3><ol class="ui-timeline" id="who"></ol></div><div class="ui-field"><label class="ui-label" for="why">A line about you <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="why" rows="2" placeholder="I have run our shop window for a year"></textarea></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Not now</button><button class="ui-btn ui-btn--primary" id="go"></button></div></form></dialog>
+<script>
+const $ = (id) => document.getElementById(id), esc = ui.escape, icon = ui.icon, D = ui.date, S = ui.state;
+/* kind, title, where, time, pay or end, needed skills (* = can be learned there), host */
+const L = [
+  ['project', 'Spring window displays', 'Marketing, from Millbrook', '4 hours a week, 11 Jan to 26 Mar', ['Window displays', 'Photos of products', 'Drawing plans*'], 'Clara Voss', 4],
+  ['project', 'Try out the new stock app', 'Technology, from home', '2 hours a week, 4 Jan to 29 Jan', ['Stocktaking', 'Writing clear notes*'], 'Idris Bell', 2],
+  ['job', 'Shop team lead', 'Millbrook shop', '38 hours a week, $33.10 an hour. Closes 13 Jan', ['Serving customers', 'Stocktaking', 'Planning shifts', 'Leading a team*'], 'Hanne Brekke', 38],
+  ['project', 'Teach the till to new starters', 'People team, three shops', '6 hours a week, 1 Feb to 26 Feb', ['Till and returns', 'Serving customers'], 'Paulo Mendes', 6],
+  ['job', 'Visual merchandiser', 'Carrow, 12 km away', '32 hours a week, $34.60 an hour. Closes 20 Jan', ['Window displays', 'Drawing plans', 'Planning budgets'], 'Clara Voss', 32],
+  ['job', 'Customer care adviser', 'From home', '30 hours a week, $32.10 an hour. Closes 15 Jan', ['Serving customers', 'Writing clear notes', 'Till and returns*'], 'Lena Horvat', 30],
+].map(([kind, name, where, time, need, host, h], id) => ({ id, kind, name, where, time, host, h, need: need.map((n) => ({ n: n.replace('*', ''), learn: n.endsWith('*') })) }));
+const ALL = [...new Set(L.flatMap((x) => x.need.map((n) => n.n)))].concat(['Forklift licence', 'Spreadsheets', 'Portuguese']).sort();
+let mine = new Set(S === 'no-skills-yet' ? [] : ['Serving customers', 'Till and returns', 'Stocktaking', 'Window displays', 'Photos of products']), show = S === 'projects-only' ? 'project' : 'all', cur = null;
+const asked = new Set(S === 'asked' ? [0] : []);
+const miss = (x) => x.need.filter((n) => !mine.has(n.n)), hard = (x) => miss(x).filter((n) => !n.learn).length, over = (x) => x.kind === 'project' && x.h > 4;
+const word = (x) => { const m = miss(x); return !m.length ? 'You have every skill' : hard(x) === 0 ? 'Good fit' : `${m.length === 1 ? '1 skill' : m.length + ' skills'} missing`; };
+const boss = (x) => asked.has(x.id) ? (x.kind === 'project' ? `Asked today. Owen says yes or no by Mon 4 Jan, then ${x.host} answers.` : `Sent today. ${x.host} answers by Mon 11 Jan. Owen does not know yet.`)
+  : over(x) ? 'Two hours more than agreed. Owen has to say yes to the extra time.' : x.kind === 'project' ? 'Owen is asked first, because it is in your working time.' : 'Owen hears only if you are invited to a talk.';
+function draw() {
+  const l = L.filter((x) => show === 'all' || x.kind === show).sort((a, b) => hard(a) - hard(b) || over(a) - over(b) || miss(a).length - miss(b).length || a.id - b.id), good = l.filter((x) => !hard(x)).length;
+  $('lead').textContent = mine.size ? `${l.length} open, ${good || 'none'} ${good === 1 ? 'fits' : good ? 'fit' : 'fits fully'}${good ? ' your skills' : ''}. Best fit first.` : `${l.length} open. Add your skills and the ones that fit come first.`;
+  $('list').innerHTML = l.map((x) => { const done = asked.has(x.id); return `<li data-id="${x.id}"><div><div class="what"><h2 class="h2">${x.name}</h2><span class="kind">${x.kind === 'project' ? 'Project beside your job' : 'New job'}</span></div><p class="p">${x.time}</p><p class="quiet">${x.where}</p>
+    <ul class="sk" aria-label="Skills it needs">${x.need.map((n) => !mine.size ? `<li><span>${n.n}</span></li>` : mine.has(n.n) ? `<li>${icon('check', 'sm')}<span>${n.n}</span></li>` : `<li class="${n.learn ? '' : 'no'}">${icon(n.learn ? 'bulb' : 'minus', 'sm')}<span>${n.n}, ${n.learn ? 'you learn it there' : '<b>you lack this</b>'}</span></li>`).join('')}</ul></div>
+    <p class="p fit">${mine.size ? word(x) : ''}</p><div class="act"><p class="quiet">${icon(done ? 'clock' : over(x) ? 'alert' : x.kind === 'job' ? 'lock' : 'user', 'sm')}<span>${boss(x)}</span></p>${done ? `<button type="button" class="ui-btn" data-back="${x.id}">Take it back</button>` : `<button type="button" class="ui-btn" data-ask="${x.id}">${x.kind === 'project' ? 'Ask to join' : 'Show interest'}</button>`}</div></li>`; }).join('');
+  $('toks').innerHTML = [...mine].map((m) => `<span class="ui-token">${m}<button type="button" data-off="${m}" aria-label="Remove ${m}">${icon('x', 'sm')}</button></span>`).join('');
+  $('sknote').textContent = mine.size ? 'From your profile. Change them and the list follows.' : 'None yet. Two or three are enough to start.';
+}
+const fillAdd = () => { $('addlist').innerHTML = ALL.filter((a) => !mine.has(a)).map((a) => `<div class="ui-option" role="option"><span class="ui-option__text">${a}</span></div>`).join(''); $('addbox').uiRefresh?.(); };
+function ask(id, by) {
+  const x = L[id]; cur = id; $('ask-t').textContent = `${x.kind === 'project' ? 'Ask to join' : 'Show interest in'}: ${x.name}`; $('go').textContent = x.kind === 'project' ? 'Send to Owen' : `Send to ${x.host.split(' ')[0]}`; $('why').value = '';
+  const s = x.kind === 'project' ? [['Owen Tate, your manager', `Today. He agrees to ${x.h} hours a week, or says why not`], [`${x.host}, who runs it`, 'After Owen’s yes, by Mon 11 Jan'], ['Your team', 'When you start']] : [[`${x.host}, who hires`, 'Today. She sees your skills and your line'], ['Owen Tate, your manager', 'Only if you are invited to a talk. You are told one day before'], ['Your team', 'When you have signed']];
+  $('who').innerHTML = s.map(([a, b], i) => `<li class="${i ? 'is-next' : 'is-now'}"><b>${a}</b><time>${b}</time></li>`).join(''); ui.open('ask', by);
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.ask) ask(+b.dataset.ask, b);
+  if (b.dataset.back) { const id = +b.dataset.back; asked.delete(id); draw(); document.querySelector(`[data-ask="${id}"]`).focus(); ui.toast('Taken back. Nobody is told', { action: 'Undo', onAction() { asked.add(id); draw(); } }); }
+  if (b.dataset.off) { const m = b.dataset.off; mine.delete(m); draw(); fillAdd(); $('add').focus(); ui.toast(`${m} removed`, { action: 'Undo', onAction() { mine.add(m); draw(); fillAdd(); } }); } });
+$('askf').addEventListener('submit', (e) => { e.preventDefault(); ui.close('ask', 'sent'); });
+$('ask').addEventListener('close', () => { if ($('ask').returnValue !== 'sent') return; $('ask').returnValue = ''; asked.add(cur); draw(); document.querySelector(`[data-back="${cur}"]`).focus({ preventScroll: true }); ui.toast(L[cur].kind === 'project' ? 'Sent to Owen. He answers by Mon 4 Jan' : `Sent to ${L[cur].host}. Owen is not told`, { kind: 'good' }); });
+document.addEventListener('ui:change', (e) => { if (e.target.closest('#kind')) { show = e.detail.value; draw(); } if (e.target.id === 'addbox' && e.detail.value) { mine.add(e.detail.value); draw(); fillAdd(); queueMicrotask(() => $('addbox').uiSet('')); ui.say(`${e.detail.value} added. ${$('lead').textContent}`); } });
+if (show !== 'all') document.querySelectorAll('#kind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === show));
+fillAdd(); draw(); if (S === 'who-hears') addEventListener('load', () => ask(2, document.querySelector('[data-ask="2"]')));
+</script>
+</body>
+</html>

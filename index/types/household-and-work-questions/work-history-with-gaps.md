@@ -3,7 +3,7 @@
 
 A list of jobs under a time bar. Months that nothing covers are marked, with a button to fill them.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/household-and-work-questions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Background checks, licences, visas and care jobs, where each month of 3, 5 or 10 years must be explained

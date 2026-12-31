@@ -3,7 +3,7 @@
 
 Upload a picture, name it, and see it at real size on light and dark before you add it.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team chat and communities with their own logos, stamps and jokes
@@ -82,4 +82,5 @@ One column: picture and name first, the look below. Camera and photo library ope
 - [File upload button](https://mj1618.github.io/handfeel-ux-atlas/index/types/uploads/file-upload-button.md) in File uploads: Press "Choose file"; the file and its actions take the button's place.
 - [Crop, rotate and resize](https://mj1618.github.io/handfeel-ux-atlas/index/types/image-editors/crop-rotate-resize.md) in Image editors: Drag a frame over the photo, turn it straight, and save it at the size you need.
 - [People and avatars](https://mj1618.github.io/handfeel-ux-atlas/index/types/avatars.md): Show who somebody is, and let people get to them.
+- Alternative to [Custom emoji list with free places](https://mj1618.github.io/handfeel-ux-atlas/index/types/emoji-icon-pickers/custom-emoji-list-with-free-places.md): All emoji your group has added: who added each, how often it is used, and places left.
 - Alternative to [Sticker picker with packs](https://mj1618.github.io/handfeel-ux-atlas/index/types/people-and-gif-pickers/sticker-packs.md) in Contact, GIF and sticker pickers: Swipe through your packs and press a sticker to send it; the plus adds more packs.

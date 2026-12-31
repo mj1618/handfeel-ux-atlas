@@ -3,7 +3,7 @@
 
 A filled plus in the middle of the tab bar, the same on every screen.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md
+One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Apps built around making one thing: posts, expenses, orders, scans, bookings.
@@ -78,3 +78,4 @@ This is the phone form.
 - [Bottom tab bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-navigation/bottom-bar.md) in Phone navigation: Three to five main places in a fixed bar at the bottom, always in view.
 - [Floating action button (FAB)](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/floating-action-button.md): One round or rounded button that floats over the bottom right corner of the list.
 - [Speed dial (FAB menu)](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/speed-dial.md): A floating plus that opens three to six named actions above it.
+- Alternative to [Pull the top down for one hand](https://mj1618.github.io/handfeel-ux-atlas/index/types/phone-main-actions/pull-the-top-down.md): A short pull at the bottom edge slides the whole screen down, so the thumb reaches the top.

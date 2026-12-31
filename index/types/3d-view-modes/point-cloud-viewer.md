@@ -78,3 +78,4 @@ The scan stays on top, the panel below it. The two sliders stand side by side an
 
 - [Point cloud cross-section (height profile)](https://mj1618.github.io/handfeel-ux-atlas/index/types/3d-view-modes/point-cloud-cross-section.md): Draw a line across the scan from above. Below, see that thin slice from the side and measure it.
 - [Building model by floors and systems](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers/building-by-floors-and-systems.md) in 3D models and floor plans: A tree with a tick for each floor and system. Tick water only, and the rest goes away.
+- Alternative to [Walk round it for a 3D model](https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos/walk-round-the-object.md) in Passport photos and same-pose photos: Walk round a thing in three rounds. A map shows which sides are still missing.

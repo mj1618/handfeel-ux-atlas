@@ -3,7 +3,7 @@
 
 A strip above the messages shows who is talking in this chat. Press Join to come in.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/voice-rooms.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Team chat, project and customer groups where people write all day and sometimes need two minutes of talk.

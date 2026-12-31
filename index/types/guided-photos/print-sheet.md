@@ -3,7 +3,7 @@
 
 Several photos on one sheet with cutting marks and a 50 mm line to check the print.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/guided-photos.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Offices that want paper, and people with a printer or a photo shop near by.

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watched folder</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); } .ui-page { max-width: 1120px; margin: 0 auto; } [hidden] { display: none !important; }
+  .two { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: var(--sp-8) var(--sp-12); align-items: start; } .ui-pagehead > nav { flex: 1 0 100%; } .ui-crumbs a { padding-block: 4px; } .switch { display: flex; align-items: center; gap: var(--sp-2); }
+  .set h2, .log h2 { margin: 0; font-size: var(--fs-16); line-height: 24px; } .set { display: grid; gap: var(--sp-5); max-width: none; } .set .ui-control .ui-btn { flex: none; }
+  .log__top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; min-height: 36px; } .log ul { margin: 8px 0 0; padding: 0; list-style: none; }
+  .file { border-top: 1px solid var(--line); } .file > button { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 16px; align-items: center; gap: 4px 12px; width: 100%; min-height: 64px; padding: 10px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .file > button:hover { background: var(--wash-1); } .file > button:focus-visible { outline-offset: -2px; } .file .ui-icon { color: var(--text-muted); } .file.is-bad .st, .file.is-bad .st .ui-icon { color: var(--bad); } .file b { display: block; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .file .st { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .file time { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+  .file > button[aria-expanded="true"] .turn { rotate: 180deg; } .more { display: grid; gap: 12px; margin: 0 0 14px 40px; padding: 14px 16px; border-radius: var(--r-md); background: var(--surface-2); } .more p { margin: 0; } .more ol { margin: 0; padding-left: 20px; } .more li { padding: 2px 0; }
+  .file.is-new { background: var(--wash-accent); }
+  .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; border: 1px dashed var(--line-press); border-radius: var(--r-lg); } .try span { flex: 1 1 100%; font-size: var(--fs-13); color: var(--text-muted); } .try .ui-btn--wrap { max-width: 100%; }
+  .none { padding: 24px 0; border-top: 1px solid var(--line); margin-top: 8px; } .none p { margin: 0; }
+  @media (max-width: 899px) { .two { grid-template-columns: minmax(0, 1fr); } .has-log .log { order: -1; } } .ui-pagehead__lead { overflow-wrap: anywhere; } @media (max-width: 639px) { .file time { display: none; } .file > button { grid-template-columns: 24px minmax(0, 1fr) 16px; } .more { margin-left: 0; } .try .ui-btn { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead"><nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#x">Watched folders</a></li></ol></nav><div class="ui-pagehead__title"><h1>New customers</h1></div><div class="ui-pagehead__actions"><label class="switch"><input class="ui-switch" type="checkbox" role="switch" id="on"><span id="on-t"></span></label></div><p class="ui-pagehead__lead" id="lead"></p></header>
+  <div id="alert"></div>
+  <div class="two">
+    <form class="set" id="set">
+      <div class="ui-field"><label class="ui-label" for="dir">Folder to watch</label><div class="ui-control"><i data-ui-icon="folder"></i><input class="ui-input" id="dir" autocomplete="off" aria-describedby="dir-h"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" id="test">Test</button></div><p class="ui-help" id="dir-h" role="status"></p></div>
+      <div class="ui-field"><label class="ui-label" for="only">Which files</label><input class="ui-input" id="only" value="*.csv, *.xlsx" autocomplete="off" aria-describedby="only-h"><p class="ui-help" id="only-h">Others stay where they are.</p></div>
+      <h2>What happens to each file</h2>
+      <div class="ui-field"><label class="ui-label" for="cols">Columns</label><span class="ui-select"><select id="cols"><option>As matched for customers-2026.csv</option><option>By their names</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="dup">If a customer is here already</label><span class="ui-select"><select id="dup"><option value="update">Update them</option><option value="leave">Leave them as they are</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="then">Then the file</label><span class="ui-select"><select id="then"><option value="moves to Done">Moves to the folder Done</option><option value="stays in the folder">Stays, and is not read again</option><option value="is deleted">Is deleted</option></select></span></div>
+      <div class="ui-field"><label class="ui-label" for="bad">If it cannot be read, tell</label><input class="ui-input" id="bad" type="email" value="priya@harrow.example" autocomplete="off" aria-describedby="bad-h"><p class="ui-help" id="bad-h">The file goes to the folder Not taken. Nothing is saved from it.</p></div>
+      <div><button class="ui-btn ui-btn--primary" id="save">Save</button></div>
+    </form>
+    <section class="log" aria-labelledby="log-t"><div class="log__top"><h2 id="log-t">What came in</h2><span class="ui-segment" role="group" aria-label="Which files" id="which"><button type="button" aria-pressed="true" data-value="all">All</button><button type="button" aria-pressed="false" data-value="bad">Not taken</button></span></div>
+      <ul id="log"></ul><div class="none" id="none" hidden><p id="none-t"></p></div>
+      <div class="try" id="try" style="margin-top:20px"><span>For this demo: put a file into the folder</span><button class="ui-btn ui-btn--sm ui-btn--wrap" type="button" data-put="good">web-signups-28-dec.csv</button><button class="ui-btn ui-btn--sm ui-btn--wrap" type="button" data-put="same">The same file again</button><button class="ui-btn ui-btn--sm ui-btn--wrap" type="button" data-put="odd">fair-visitors.xlsx, other columns</button><button class="ui-btn ui-btn--sm ui-btn--wrap" type="button" data-put="photo">stand-photo.jpg</button></div></section>
+  </div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), esc = ui.escape, I = ui.icon;
+const DIR = 'files.harrow.example/new-customers';
+const FIX = 'Say which column holds the email, or rename it in the file.';
+const OLD = () => [
+  { f: 'web-signups-27-dec.csv', at: 'Today, 6:02 am', n: [14, 2] }, { f: 'fair-list-final-v2.xlsx', at: 'Yesterday, 4:48 pm', bad: 'No column named Email', fix: ['The file has: Visitor, Firm, Contact, Stand', FIX] },
+  { f: 'web-signups-26-dec.csv', at: 'Yesterday, 6:01 am', n: [9, 0] }, { f: 'web-signups-25-dec.csv', at: 'Sat 26 Dec, 6:01 am', n: [3, 1], out: 1 }, { f: 'geelong-store-december.csv', at: 'Wed 23 Dec, 2:15 pm', n: [32, 6] }];
+let log = OLD(), open = -1, only = 'all', on = true, busy = false, id = 0, fresh = null; log.forEach((x) => { x.id = ++id; });
+const n = (c, w) => `${c} ${w}`, saved = (x) => [x.n[0] ? n(x.n[0], 'new') : '', x.n[1] ? n(x.n[1], x.left ? 'left as they were' : 'updated') : '', x.out ? n(x.out, 'left out') : ''].filter(Boolean).join(', ');
+const state = (x) => x.busy ? '<span class="ui-spinner ui-spinner--sm" aria-hidden="true"></span>Reading 46 rows' : x.bad ? `${I('alert', 'sm')}Not taken: ${x.bad.replace('No', 'no')}` : x.same ? 'Skipped, the same as web-signups-28-dec.csv' : saved(x);
+function more(x) {
+  if (x.bad) return `<p>${esc(x.fix[0])}</p><p class="ui-muted">${esc(x.fix[1])} Nothing was saved from it.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" type="button" data-do="match">Match columns</button><button class="ui-btn ui-btn--sm" type="button" data-do="get">Download</button></div>`;
+  if (x.same) return '<p>Nothing was read. The file has the same content as one that came in before.</p>';
+  return `<p>${x.out ? `${x.out === 1 ? '1 row has no email and was' : `${x.out} rows have no email and were`} left out. ` : ''}The file ${esc(x.then || 'moves to Done').replace('moves', 'moved')}.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--sm" type="button" data-do="see">See these customers</button><button class="ui-btn ui-btn--sm" type="button" data-do="undo">Undo this file</button></div>`;
+}
+function draw() {
+  const list = log.filter((x) => only === 'all' || x.bad), had = document.activeElement?.dataset?.id;
+  $('#log').innerHTML = list.map((x) => `<li class="file${x.bad ? ' is-bad' : ''}${x.id === fresh ? ' is-new' : ''}"><button type="button" data-id="${x.id}" aria-expanded="${open === x.id}" ${x.busy ? 'aria-disabled="true"' : ''}>${I('file')}<span><b>${esc(x.f)}</b><span class="st">${state(x)}</span></span><time>${x.at}</time><span class="turn">${I('chevron-down', 'sm')}</span></button>${open === x.id && !x.busy ? `<div class="more">${more(x)}</div>` : ''}</li>`).join('');
+  $('#none').hidden = !!list.length; $('#none-t').textContent = log.length ? 'Every file could be read.' : 'Nothing yet. The first file you put into the folder shows here, with what was saved from it.';
+  $('#on').checked = on; $('#on-t').textContent = on ? 'Watching' : log.length ? 'Paused' : 'Off'; $('#lead').textContent = !$('#dir').value ? 'Name a folder. Every file that lands there is taken in by itself.' : on ? `Every file that lands in ${$('#dir').value} is taken in within a minute.` : 'Files wait in the folder until you switch it on.';
+  $('.two').classList.toggle('has-log', !!log.length);
+  if (had) $(`[data-id="${had}"]`)?.focus();
+}
+function put(kind) {
+  if (busy) return ui.toast('One file is being read. The next one waits'); if (kind === 'photo') return ui.toast('stand-photo.jpg stays in the folder. Only .csv and .xlsx are read'); if (!on) return ui.toast('Paused. The file waits in the folder');
+  busy = true; const again = log.some((x) => x.f === 'web-signups-28-dec.csv' && x.n), x = { id: ++id, at: 'Today, 10:25 am', f: kind === 'odd' ? 'fair-visitors.xlsx' : kind === 'same' ? (again ? 'web-signups-28-dec (1).csv' : 'web-signups-28-dec.csv') : again ? 'web-signups-28-dec (1).csv' : 'web-signups-28-dec.csv', busy: true };
+  log.unshift(x); only = 'all'; $('#which').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === 'all')); fresh = x.id; open = -1; draw(); ui.say(`${x.f} is being read`);
+  setTimeout(() => { busy = false; delete x.busy; if (kind === 'odd') { x.bad = 'No column named Email'; x.fix = ['The file has: Name, Company, Contact', FIX]; open = x.id; ui.toast('fair-visitors.xlsx was not taken. Priya gets an email', { kind: 'bad' }); } else if (again) { x.same = true; } else { x.n = [41, 5]; x.left = $('#dup').value === 'leave'; x.then = $('#then').value; } draw(); ui.say(`${x.f}: ${$(`[data-id="${x.id}"] .st`)?.textContent ?? 'done'}`); }, 1400);
+}
+$('#log').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; if (b.dataset.id) { const i = +b.dataset.id; if (log.find((x) => x.id === i).busy) return; open = open === i ? -1 : i; fresh = null; return draw(); }
+  const x = log.find((y) => y.id === open), d = b.dataset.do; if (d === 'get') ui.toast(`${x.f} is downloading`); if (d === 'see') ui.toast(`This would open the ${x.n[0] + x.n[1]} customers`);
+  if (d === 'match') { const was = { ...x }; delete x.bad; x.n = [27, 0]; x.out = 4; draw(); $(`[data-id="${x.id}"]`).focus(); ui.toast('Contact is read as the email from now on. 27 customers saved', { action: 'Undo', onAction() { log[log.indexOf(x)] = was; draw(); } }); }
+  if (d === 'undo') { const i = log.indexOf(x); log.splice(i, 1); open = -1; draw(); ($('#log button') || $('#dir')).focus(); ui.toast(`Taken back: ${saved(x)}`, { action: 'Undo', onAction() { log.splice(i, 0, x); draw(); } }); }
+});
+$('#which').addEventListener('ui:change', (e) => { only = e.detail.value; open = -1; draw(); });
+$('#try').addEventListener('click', (e) => { const b = e.target.closest('[data-put]'); if (b) put(b.dataset.put); });
+$('#on').addEventListener('change', (e) => { if (!$('#dir').value) { e.target.checked = false; $('#dir').focus(); return ui.toast('Name a folder first'); } on = e.target.checked; draw(); ui.toast(on ? 'Watching again. 2 files were waiting' : 'Paused. Files wait in the folder'); });
+const help = (t) => { $('#dir-h').textContent = t; };
+$('#test').onclick = (e) => { const b = e.currentTarget; if (b.ariaBusy === 'true') return; if (!$('#dir').value.trim()) return $('#dir').focus(); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); $('#alert').innerHTML = ''; help('It works. We can read, move and rename files there.'); }, 800); };
+$('#set').onsubmit = (e) => { e.preventDefault(); if (!$('#dir').value.trim()) { $('#dir').focus(); return help('Name a folder first.'); } const first = !log.length && !on; if (first) on = true; draw(); ui.toast(first ? 'Watching. Put a file in to try it' : 'Saved. It counts from the next file on'); };
+function start(s) {
+  log = s === 'first-time' ? [] : OLD(); id = 0; log.forEach((x) => { x.id = ++id; }); open = s === 'not-taken' ? 2 : -1; fresh = null; busy = false; on = s !== 'paused' && s !== 'first-time' && s !== 'folder-gone'; $('#alert').innerHTML = ''; $('#dir').value = s === 'first-time' ? '' : DIR; $('#dir').placeholder = DIR; help(s === 'first-time' ? 'On this computer, a server, or an online drive.' : 'Checked every minute.');
+  if (s === 'folder-gone') { $('#alert').innerHTML = `<div class="ui-alert ui-alert--bad">${I('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">We cannot reach the folder since 6:14 am</p><p>It was moved, or the password changed. Files wait there and nothing is lost.</p></div><button class="ui-btn ui-btn--sm" type="button" id="retry">Try again</button></div>`; $('#retry').onclick = () => { on = true; $('#alert').innerHTML = ''; help('Checked every minute.'); draw(); $('#dir').focus(); ui.toast('The folder is back. Watching again'); }; help('Not reached.'); }
+  draw(); if (s === 'folder-gone') $('#on-t').textContent = 'Stopped'; if (s === 'reading') { put('good'); }
+}
+document.addEventListener('ui:state', () => start(ui.state));
+</script>
+</body>
+</html>

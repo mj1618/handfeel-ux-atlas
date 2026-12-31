@@ -4,7 +4,7 @@
 Find a home, sell yours, or get something done for the home you have.
 
 Read this page, choose, then open "Full behaviour" of the one option you take. Not tested yet.
-7 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: estate agent website, real estate website, realtor website, estate agency site, property agent site, real estate agency site, letting agent website, property website, home valuation website, housing website, new development website, property developer website, off plan, new build homes, single property website, condominium website, apartment selector, floor selector, property management website, property manager website, block management website, tenant portal website, report a repair, landlord website.
+8 options, most useful first. Usefulness 38 of 100, which is how likely a normal product needs this. Also called: estate agent website, real estate website, realtor website, estate agency site, property agent site, real estate agency site, letting agent website, property website, home valuation website, housing website, new development website, property developer website, off plan, new build homes, single property website, condominium website, apartment selector, floor selector, property management website, property manager website, block management website, tenant portal website, report a repair, landlord website, house builder tool, home design in steps, house configurator, home configurator, design your own home, new home options, floor plan options.
 Optional, if your user wants more certainty: [blind tests in the product](https://mj1618.github.io/handfeel-ux-atlas/skills/handfeel-ux-atlas/SKILL.md).
 
 ## Choose
@@ -16,6 +16,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 - If owners compare agents before they call one: **Compare agents by homes sold** (`compare-local-agents`). Each agent is shown by homes like theirs: how many, at what price, how fast.
 - If you sell one new building or project, often before it stands: **New development website: pick a home in the building** (`pick-a-home-in-the-building`). Floor, plan, view and price hang together on one drawing.
 - If you look after rented homes, and most visitors live in one or own one: **Property manager website for tenants and owners** (`already-a-tenant-or-owner`). A repair is reported without signing in, and looking for a home comes second.
+- If you build houses that buyers may change before the work starts: **Build your house: plan, rooms, finish** (`build-your-house-in-steps`). Plan and price answer every choice, and each step says when it closes.
 
 ## Compare
 
@@ -28,6 +29,7 @@ Optional, if your user wants more certainty: [blind tests in the product](https:
 | Local area expert | A map with typical prices | Choose an area | People new to the area | Prices, schools, drawbacks | Local knowledge, kept fresh |
 | Property manager website for tenants and owners | One large button: Report a repair | Say if you rent or own | Tenants, then owners | A day for the repair | Repair diary, email sign-in |
 | Compare agents by homes sold | Agents with figures | Area and kind of home | Owners choosing an agent | Every agent’s sales | Open sales figures, several agents |
+| Build your house: plan, rooms, finish | The house, plan and price | Choose a house and plot | Buyers who build new | Every option with its price | A price for each option |
 
 ## Options
 
@@ -66,6 +68,11 @@ Say if you rent or own. Report a repair, pay rent or see the statement. New home
 Say where and what your home is. Agents are listed by what they sold there, at what price. Best for: Agencies with several agents, and sites that help owners find one. Avoid when: One agent, or figures you would not want to show.
 [Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/compare-local-agents.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/estate-agent-websites/previews/compare-local-agents.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/estate-agent-websites/previews/compare-local-agents-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/estate-agent-websites/compare-local-agents.html)
 
+### 8. Build your house: plan, rooms, finish (`build-your-house-in-steps`)
+
+Choose house and plot, change rooms on the plan, then the finishes. The price grows with every choice. Best for: Builders who sell a few house types that can be changed. Avoid when: Every house is drawn new by an architect, or everything is finished and only sold.
+[Full behaviour](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/build-your-house-in-steps.md), [picture](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/estate-agent-websites/previews/build-your-house-in-steps.jpg), [on a phone](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/estate-agent-websites/previews/build-your-house-in-steps-phone.jpg), [live demo](https://mj1618.github.io/handfeel-ux-atlas/web/marketing/estate-agent-websites/build-your-house-in-steps.html)
+
 ## Pitfalls
 
 - "What is your home worth?" asks for a phone number before it shows anything. People feel tricked. Show the range first.
@@ -79,9 +86,11 @@ Say where and what your home is. Agents are listed by what they sold there, at w
 - Sold homes still shown as if they were for sale.
 - A new building where every home says "price on request". Show prices, and which homes are gone.
 - Tenants must register before they can say that water is running. Repairs need no sign-in, only money and papers do.
+- A price only at the end, after twenty choices. Let it grow with every press.
+- No word on what closes first. A wall cannot move after the foundation is poured.
 
 ## Often used with it
 
-[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Staff profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md)
+[Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md), [Map and list search pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages.md), [Property and rental listings: search and pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/listing-detail-pages.md), [Staff profile pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/staff-profile-pages.md), [Property: homes, rents and repairs](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen.md), [Contact pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/contact-pages.md), [Footers](https://mj1618.github.io/handfeel-ux-atlas/index/types/footers.md), [Testimonials and social proof](https://mj1618.github.io/handfeel-ux-atlas/index/types/proof-sections.md), [Seat, desk and room finders](https://mj1618.github.io/handfeel-ux-atlas/index/types/seat-maps.md), [Client portal pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages.md), [3D models and floor plans](https://mj1618.github.io/handfeel-ux-atlas/index/types/model-and-plan-viewers.md), [Multi-step forms](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=estate-agent-websites. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites.json

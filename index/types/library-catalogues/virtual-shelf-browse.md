@@ -3,7 +3,7 @@
 
 Covers stand in shelf order; go left or right to see what is next to a book.
 
-One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md
+One of 9 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Subjects, hobbies and research, when one good book is known and others like it are wanted.

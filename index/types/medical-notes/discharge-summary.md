@@ -3,7 +3,7 @@
 
 A letter filled from the stay. It lists what is missing, and goes out only when nothing is.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md
+One of 7 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/medical-notes.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Hospitals and clinics that hand a patient back to the family doctor

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table of word forms</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+[hidden] { display: none !important; }
+.page { max-width: 1120px; margin: 0 auto; padding: 32px; } h1 { font-size: 32px; line-height: 40px; margin: 0; letter-spacing: -.02em; } p { margin: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; } .head > div { min-width: 0; }
+.odd { margin: 16px 0 20px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 16px; min-height: 36px; }
+.odd-k { background: var(--wash-accent); box-shadow: inset 0 -2px var(--accent); border-radius: 3px 3px 0 0; padding: 1px 4px; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 16px; font-size: var(--fs-13); color: var(--text-muted); } .key .en { color: var(--accent); font-weight: 600; } .key .odd-k { color: var(--text); }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; } thead th { text-align: left; font-weight: 400; padding: 0 8px 8px; vertical-align: bottom; } thead th b { display: block; font-weight: 600; } thead th small { font-size: var(--fs-13); color: var(--text-muted); }
+thead th:first-child { width: 128px; } tbody th { text-align: left; font-weight: 400; color: var(--text-muted); padding: 0 8px 0 0; font-size: var(--fs-13); } tbody td { padding: 0; height: 48px; } tbody tr { border-top: 1px solid var(--line); }
+.f { font: inherit; color: inherit; background: none; border: 0; padding: 0 4px; min-height: 44px; width: 100%; text-align: left; cursor: pointer; border-radius: var(--r-md); overflow-wrap: anywhere; } .f:hover { background: var(--wash-1); } .f span { padding: 2px 4px; display: inline-block; } td em { font-style: normal; color: var(--accent); font-weight: 600; }
+td .is-odd { padding: 2px 4px; background: var(--wash-accent); box-shadow: inset 0 -2px var(--accent); border-radius: 3px 3px 0 0; }
+td .ui-input { width: calc(100% - 8px); padding-inline: 8px; } .res { display: flex; gap: 4px; align-items: center; padding: 0 8px; min-height: 44px; flex-wrap: wrap; } .res .ui-icon { flex: none; } .res.ok .ui-icon { color: var(--good); } .res.no .ui-icon { color: var(--bad); } .res.near .ui-icon { color: var(--warn); } .res s { color: var(--text-muted); font-size: var(--fs-13); }
+#pt { display: none; }
+@media (max-width: 800px) { .page { padding: 20px 16px 32px; } #pt { display: flex; margin-bottom: 8px; } table, tbody, tr { display: block; } thead { display: none; } tbody tr { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; } tbody td { display: none; height: auto; padding: 4px 0; } tbody th { font-size: var(--fs-14); } table[data-t="0"] td:nth-of-type(1), table[data-t="1"] td:nth-of-type(2), table[data-t="2"] td:nth-of-type(3), table[data-t="3"] td:nth-of-type(4), table[data-t="4"] td:nth-of-type(5), table[data-t="5"] td:nth-of-type(6) { display: block; } .f { font-size: 18px; } .bar .ui-segment { width: 100%; } .bar .ui-segment button { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head"><div><h1 id="h" lang="es"></h1><p class="ui-muted" id="en"></p></div><div class="ui-field"><label class="ui-label" for="verb">Another verb</label><span class="ui-select"><select id="verb" lang="es"></select></span></div></header>
+  <p class="odd" id="odd"></p>
+  <div class="bar"><span class="ui-segment" role="group" aria-label="What to do" id="mode"><button type="button" data-value="read" aria-pressed="true">Look up</button><button type="button" data-value="drill" aria-pressed="false">Practise</button></span>
+    <span class="ui-row ui-row--wrap" id="tools" hidden><span class="ui-select"><select id="hide" aria-label="Hide"><option value="odd">Hide the odd ones</option><option value="tense">Hide one tense</option><option value="some">Hide any 8</option></select></span><span id="score" class="ui-strong" aria-live="polite"></span><button class="ui-btn" id="again" type="button">Start again</button></span></div>
+  <div class="ui-tabs" role="tablist" aria-label="Tense" id="pt"></div>
+  <table id="t" data-t="0"><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table>
+  <div class="key"><span><span class="en">ending</span> the part that changes with the person</span><span><span class="odd-k">odd form</span> not what the rule gives</span></div>
+</main>
+<div class="ui-popover" id="pop" popover aria-label="This form"><div class="ui-stack ui-stack--sm" id="pb"></div></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const WHO = ['yo', 'tú', 'él, ella, usted', 'nosotros', 'vosotros', 'ellos, ustedes'], I = ['I', 'you', 'she', 'we', 'you all', 'they'];
+const T = [['Presente', 'I send'], ['Indefinido', 'I sent'], ['Imperfecto', 'I used to send'], ['Futuro', 'I will send'], ['Condicional', 'I would send'], ['Subjuntivo', 'that I send']];
+const END = { ar: ['o as a amos áis an', 'é aste ó amos asteis aron', 'aba abas aba ábamos abais aban', 0, 0, 'e es e emos éis en'], er: ['o es e emos éis en', 'í iste ió imos isteis ieron', 'ía ías ía íamos íais ían', 0, 0, 'a as a amos áis an'] }, FUT = 'é ás á emos éis án', CON = 'ía ías ía íamos íais ían';
+// only what differs from the rule is written down
+const V = {
+  enviar: { en: ['send', 'sends', 'sent', 'sending'], tip: 'When the stress falls on the i, it gets an accent: envío, but enviamos.', odd: { 0: 'envío envías envía - - envían', 5: 'envíe envíes envíe - - envíen' } },
+  adjuntar: { en: ['attach', 'attaches', 'attached', 'attaching'], tip: 'Follows the rule in every form.', odd: {} },
+  devolver: { en: ['return', 'returns', 'returned', 'returning'], tip: 'The second o turns into ue when it is stressed: devuelvo, but devolvemos.', odd: { 0: 'devuelvo devuelves devuelve - - devuelven', 5: 'devuelva devuelvas devuelva - - devuelvan' } },
+  poder: { en: ['can', 'can', 'could', ''], tip: 'The o turns into ue, and into u in the past: puedo, pude.', odd: { 0: 'puedo puedes puede - - pueden', 1: 'pude pudiste pudo pudimos pudisteis pudieron', 3: 'podré podrás podrá podremos podréis podrán', 4: 'podría podrías podría podríamos podríais podrían', 5: 'pueda puedas pueda - - puedan' } },
+  tener: { en: ['have', 'has', 'had', 'having'], tip: 'Odd in five of six tenses. Learn tengo, tuve and tendré, and the rest follows.', odd: { 0: 'tengo tienes tiene - - tienen', 1: 'tuve tuviste tuvo tuvimos tuvisteis tuvieron', 3: 'tendré tendrás tendrá tendremos tendréis tendrán', 4: 'tendría tendrías tendría tendríamos tendríais tendrían', 5: 'tenga tengas tenga tengamos tengáis tengan' } } };
+let verb, mode, hide, G, blanks, ans, cur;
+const plain = (s) => s.normalize('NFD').replace(/[\u0300\u0301]/g, '').toLowerCase().trim();
+function build() { const end = verb.slice(-2), stem = verb.slice(0, -2); G = T.map((_, t) => { const e = (t === 3 ? FUT : t === 4 ? CON : END[end][t]).split(' '), o = (V[verb].odd[t] || '').split(' '); return e.map((x, p) => { const reg = (t === 3 || t === 4 ? verb : stem) + x, odd = o[p] && o[p] !== '-' ? o[p] : ''; let f = odd || reg, k = 0; const a = plain(f), b = plain(x); while (k < b.length && a[a.length - 1 - k] === b[b.length - 1 - k]) k++; return { f, reg, odd: !!odd, cut: f.length - Math.max(1, k) }; }); }); }
+function english(t, p) { const [a, b, c, g] = V[verb].en, i = I[p], they = p === 2 ? b : a; if (verb === 'poder') return [`${i} can`, `${i} could, managed to`, `${i} could, used to be able to`, `${i} will be able to`, `${i} could, would be able to`, `that ${i} can`][t]; return [`${i} ${they}`, `${i} ${c}`, `${i} used to ${a}`, `${i} will ${a}`, `${i} would ${a}`, `that ${i} ${a}`][t]; }
+const form = (c) => `<span class="${c.odd ? 'is-odd' : ''}">${c.f.slice(0, c.cut)}<em>${c.f.slice(c.cut)}</em></span>`;
+const key = (t, p) => t + '-' + p;
+function cell(t, p) { const c = G[t][p], k = key(t, p); if (mode === 'drill' && blanks.has(k)) { const a = ans[k]; if (!a) return `<input class="ui-input" lang="es" data-k="${k}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${T[t][0]}, ${WHO[p]}">`; return `<div class="res ${a.r}">${ui.icon(a.r === 'ok' ? 'check' : a.r === 'near' ? 'alert' : 'x', 'sm')}${form(c)}${a.r === 'ok' ? '' : `<s>${ui.escape(a.v || 'empty')}</s>`}<span class="ui-sr">${a.r === 'ok' ? 'right' : a.r === 'near' ? 'accent missing' : 'wrong'}</span></div>`; } return `<button type="button" class="f" lang="es" data-k="${k}" aria-label="${c.f}${c.odd ? ', odd form' : ''}. More">${form(c)}</button>`; }
+function pick() { ans = {}; const all = G.flatMap((r, t) => r.map((c, p) => [key(t, p), c.odd])); const odds = all.filter((a) => a[1]).map((a) => a[0]); if (hide === 'tense') blanks = new Set(WHO.map((_, p) => key(cur, p))); else if (hide === 'odd' && odds.length) blanks = new Set(odds); else { const s = [0, 9, 14, 17, 21, 28, 31, 34]; blanks = new Set(s.map((i) => all[i][0])); } }
+function draw() {
+  const n = G.flat().filter((c) => c.odd).length, first = G.findIndex((r) => r.some((c) => c.odd)); $('h').textContent = verb; $('en').textContent = `to ${verb === 'poder' ? 'be able to, can' : V[verb].en[0]}`; $('odd').innerHTML = `<b>${n ? `${n} of 36 forms are odd.` : 'No odd forms.'}</b> ${V[verb].tip}`;
+  $('verb').value = verb; $('hide').value = hide; $('tools').hidden = mode !== 'drill'; $('hide').options[0].disabled = !n; $('mode').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === mode)));
+  $('th').innerHTML = '<th scope="col"><span class="ui-sr">Person</span></th>' + T.map((t, i) => `<th scope="col"><b lang="es">${t[0]}</b><small>${english(i, 0)}</small></th>`).join('');
+  $('tb').innerHTML = WHO.map((w, p) => `<tr><th scope="row" lang="es">${w}</th>${T.map((_, t) => `<td>${cell(t, p)}</td>`).join('')}</tr>`).join(''); score(); tab();
+}
+function tab() { $('t').dataset.t = cur; $('pt').querySelectorAll('.ui-tab').forEach((b, i) => { b.setAttribute('aria-selected', String(i === cur)); b.tabIndex = i === cur ? 0 : -1; if (i === cur) $('pt').scrollLeft = b.offsetLeft - $('pt').offsetLeft - 60; }); }
+function score() { const a = Object.values(ans), ok = a.filter((x) => x.r === 'ok').length, near = a.filter((x) => x.r === 'near').length; $('score').textContent = a.length < blanks.size ? `${a.length} of ${blanks.size} filled in` : `${ok} of ${blanks.size} right` + (near ? `, ${near} with a missing accent` : ''); }
+function check(i, move) { const k = i.dataset.k, v = i.value.trim(); if (!i.isConnected || ans[k] || (!v && !move)) return; const [t, p] = k.split('-').map(Number), f = G[t][p].f; ans[k] = { v, r: v.toLowerCase().normalize('NFC') === f ? 'ok' : plain(v) === plain(f) ? 'near' : 'no' };
+  const all = [...$('tb').querySelectorAll('input')].filter((x) => x !== i), vis = all.filter((x) => x.offsetParent), order = vis.sort((a, b) => a.dataset.k.localeCompare(b.dataset.k)), next = order.find((x) => x.dataset.k > k) || order[0]; i.closest('td').innerHTML = cell(t, p); score(); if (ans[k].r !== 'ok') ui.say(`It is ${f}`);
+  if (move) { if (next) next.focus(); else if (all.length) { cur = +all.sort((a, b) => a.dataset.k.localeCompare(b.dataset.k))[0].dataset.k[0]; tab(); all[0].focus(); } else $('again').focus(); } }
+$('tb').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); check(e.target, true); } const b = e.target.closest('.f'), d = { ArrowDown: [0, 1], ArrowUp: [0, -1], ArrowRight: [1, 0], ArrowLeft: [-1, 0] }[e.key]; if (b && d) { e.preventDefault(); const [t, p] = b.dataset.k.split('-').map(Number); $('tb').querySelector(`[data-k="${t + d[0]}-${p + d[1]}"]`)?.focus(); } });
+$('tb').addEventListener('focusout', (e) => { if (e.target.matches('input')) { const i = e.target; setTimeout(() => { if (document.activeElement !== i) check(i, false); }, 150); } });
+$('tb').addEventListener('click', (e) => { const b = e.target.closest('.f'); if (!b) return; const [t, p] = b.dataset.k.split('-').map(Number), c = G[t][p]; $('pb').innerHTML = `<b lang="es" style="font-size:var(--fs-20)">${c.f}</b><p>${english(t, p)}</p>${c.odd ? `<p class="ui-small ui-muted">The rule would give <span lang="es">${c.reg}</span></p>` : ''}<button class="ui-btn" type="button" id="hear" data-say="${c.f}">${ui.icon('play')}Hear it</button>`; ui.show($('pop'), b, { align: 'start' }); });
+$('pop').addEventListener('click', (e) => { const b = e.target.closest('[data-say]'); if (!b) return; const s = window.speechSynthesis, v = s && s.getVoices().find((v) => v.localService && v.lang.startsWith('es')); if (!v) return ui.toast('This device has no Spanish voice'); s.cancel(); const u = new SpeechSynthesisUtterance(b.dataset.say); u.voice = v; u.lang = v.lang; u.rate = .85; s.speak(u); });
+$('verb').innerHTML = Object.keys(V).map((v) => `<option>${v}</option>`).join(''); $('pt').innerHTML = T.map((t, i) => `<button type="button" class="ui-tab" role="tab" data-value="${i}" aria-selected="${i === 0}" lang="es">${t[0]}</button>`).join('');
+$('pt').addEventListener('ui:change', (e) => { cur = +e.detail.value; tab(); }); $('pt').addEventListener('click', (e) => { const b = e.target.closest('.ui-tab'); if (b) { cur = +b.dataset.value; tab(); } });
+const reset = (f) => { pick(); const b = [...blanks]; if (mode === 'drill' && !b.some((k) => +k[0] === cur)) cur = +b.sort()[0][0]; draw(); if (f && mode === 'drill') [...$('tb').querySelectorAll('input')].filter((x) => x.offsetParent).sort((a, b) => a.dataset.k.localeCompare(b.dataset.k))[0]?.focus(); };
+$('verb').onchange = () => { verb = $('verb').value; build(); if (hide === 'odd' && !Object.keys(V[verb].odd).length) hide = 'some'; reset(); };
+$('mode').addEventListener('ui:change', (e) => { mode = e.detail.value; reset(true); }); $('hide').onchange = () => { hide = $('hide').value; reset(); }; $('again').onclick = () => reset(true);
+function begin() { const s = ui.state; verb = s === 'regular' ? 'adjuntar' : s === 'very-odd' ? 'tener' : 'enviar'; mode = s === 'practise' || s === 'checked' ? 'drill' : 'read'; hide = 'odd'; cur = 0; build(); pick(); if (s === 'checked') Object.assign(ans, Object.fromEntries([...blanks].map((k, i) => { const [t, p] = k.split('-').map(Number), f = G[t][p].f; return [k, i === 1 ? { v: 'envias', r: 'near' } : i === 6 ? { v: 'envia', r: 'no' } : { v: f, r: 'ok' }]; }))); draw(); }
+document.addEventListener('ui:state', begin); begin();
+</script>
+</body>
+</html>

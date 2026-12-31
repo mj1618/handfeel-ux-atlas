@@ -3,7 +3,7 @@
 
 Two columns. Press a word, then what belongs to it, and a line joins them at once.
 
-One of 8 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md
+One of 10 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/practice-exercises.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Terms and meanings, words and translations, parts and names: 4 to 7 pairs at a time.

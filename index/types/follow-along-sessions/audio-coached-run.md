@@ -3,7 +3,7 @@
 
 A coach in your ear says when to speed up and slow down; the screen is only for a glance.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Runs, walks and bike rides with the phone in a pocket or on the arm.
@@ -78,3 +78,4 @@ One column. Pause and Hold to finish stand in a bar at the bottom, 60 px high. T
 
 - [Voice interval timer](https://mj1618.github.io/handfeel-ux-atlas/index/types/timers-and-stopwatches/voice-interval-timer.md) in Timers and stopwatches: A voice says the exercise, halfway and the last seconds; the screen shows the words.
 - [Follow-along workout video](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions/trainer-video-workout.md): Copy the trainer on film, with a huge countdown and the next move shown before it starts.
+- Alternative to [Class video with your heart rate](https://mj1618.github.io/handfeel-ux-atlas/index/types/follow-along-sessions/your-heart-rate-over-the-class.md): Your pulse and effort zone lie over the film, beside the zone the trainer asks for.

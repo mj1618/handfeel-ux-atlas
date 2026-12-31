@@ -3,7 +3,7 @@
 
 After sign-in: what you must do and by when, your applications, letters, payments and details.
 
-One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
+One of 20 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Councils, tax and benefit offices, licensing bodies: anywhere people have something open for weeks
@@ -85,4 +85,5 @@ One column: To do, applications, letters. The tabs scroll sideways. Letters and 
 - [Next step first](https://mj1618.github.io/handfeel-ux-atlas/index/types/client-portal-pages/next-step-first-portal.md) in Client portal pages: The most urgent request is open on the page, ready to answer. The rest waits below.
 - [Account overview with sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/account-overview-with-side-menu.md) in My account pages: A sidebar lists the sections. The overview shows the current order and subscription.
 - Alternative to [Property manager website for tenants and owners](https://mj1618.github.io/handfeel-ux-atlas/index/types/estate-agent-websites/already-a-tenant-or-owner.md) in Estate agent, new building and rental manager websites: Say if you rent or own. Report a repair, pay rent or see the statement. New homes come below.
+- Alternative to [Property tax by address](https://mj1618.github.io/handfeel-ux-atlas/index/types/council-websites/property-tax-by-address.md): Type an address and see what is due, how value times rate makes the bill, and pay it.
 - Alternative to [My loans and reservations](https://mj1618.github.io/handfeel-ux-atlas/index/types/library-catalogues/loans-and-reservations.md) in Library catalogue, card and wishes: What is due, what is ready and what you wait for, with Renew and Deliver later.

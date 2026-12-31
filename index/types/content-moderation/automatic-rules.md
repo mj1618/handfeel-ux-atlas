@@ -3,7 +3,7 @@
 
 Write "if a post has this, then hold it", and see which past posts it would have caught.
 
-One of 11 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
+One of 12 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Communities, shops and comment sections with the same spam, insults or questions every week.
@@ -83,4 +83,5 @@ The list becomes a select with New beside it. If and Then stand above their fiel
 - [Moderation queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/moderation-queue.md): A list of reported posts, each with the reason, the writer’s past, Keep and Remove.
 - [Condition rows with live count](https://mj1618.github.io/handfeel-ux-atlas/index/types/rule-builders/condition-rows.md) in Rule and condition builders: Field, comparison and value in rows, with the number and names that match beside them.
 - [Mail rules, spam and away replies](https://mj1618.github.io/handfeel-ux-atlas/index/types/mail-rules.md): Decide once what happens to mail, and get back what went the wrong way.
+- Alternative to [Fold away comments from newcomers (crowd control)](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-moderation/fold-away-newcomers.md): Choose a level, and comments by people who are new or had posts removed are folded or held.
 - Alternative to [Copies by website, one answer for all](https://mj1618.github.io/handfeel-ux-atlas/index/types/stolen-content-and-likeness/copies-by-website.md) in Stolen work and fake videos of you: Copies are grouped by website. Ask to remove all of them, or allow the website until a date.

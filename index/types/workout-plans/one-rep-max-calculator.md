@@ -3,7 +3,7 @@
 
 Weight and repeats of one set give your strongest single lift and a weight for every number of repeats.
 
-One of 13 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
+One of 16 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/workout-plans.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Strength training with percentages, and coaches who set weights without a maximum test.

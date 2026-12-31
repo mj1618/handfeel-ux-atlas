@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feelings wheel</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: var(--sp-8) var(--sp-8) var(--sp-16); }
+  h1 { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+  h2 { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; } h1:focus, h2:focus { outline: 0; }
+  @media (max-width: 860px) { .wrap { padding: var(--sp-5) var(--sp-4) var(--sp-12); } h1 { font-size: 24px; } }
+  .cols { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: var(--sp-10); align-items: start; margin-top: var(--sp-4); }
+  #wheel { display: block; width: 100%; height: auto; touch-action: manipulation; }
+  .s { --q: var(--c1); cursor: pointer; outline: none; } .s path { fill: color-mix(in oklab, var(--q) var(--mix), var(--surface)); stroke: var(--surface); stroke-width: 2.5; } .s text { fill: var(--text); font-family: var(--font-ui); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .l0 { --mix: 24%; } .l1 { --mix: 18%; } .l2 { --mix: 10%; } .l0 text { font-size: 17px; font-weight: 600; } .l1 text { font-size: 13.5px; font-weight: 500; } .l2 text { font-size: 12.5px; }
+  .s:hover path { fill: color-mix(in oklab, var(--q) calc(var(--mix) + 14%), var(--surface)); } .s.is-way path { fill: color-mix(in oklab, var(--q) 38%, var(--surface)); } .s[aria-pressed="true"] path { fill: var(--strong); } .s[aria-pressed="true"] text { fill: var(--on-strong); font-weight: 600; }
+  .s:focus-visible path { stroke: var(--accent); stroke-width: 4; }
+  .is-zoom .l0 text { font-size: 32px; } .is-zoom .l1 text { font-size: 31px; font-weight: 600; } .is-zoom .l2 text { font-size: 29px; } .hub circle { fill: var(--surface); stroke: var(--line-press); stroke-width: 2.5; } .hub text { font-size: 30px; font-weight: 600; } .hub .sub { font-size: 25px; font-weight: 400; fill: var(--accent); }
+  .hub:focus-visible circle { stroke: var(--accent); stroke-width: 5; }
+  .side { display: grid; gap: var(--sp-4); padding-top: var(--sp-12); } .side p { margin: 0; font-size: 16px; line-height: 1.5; } .side h2 { font-size: 28px; letter-spacing: -.01em; overflow-wrap: anywhere; } .side .none, .path { color: var(--text-muted); } .path { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; font-size: 15px; } .path button { min-height: 32px; }
+  .near { display: flex; flex-wrap: wrap; gap: 8px; } .near > span { flex-basis: 100%; font-weight: 500; } .kept { margin: 0; padding: 0; list-style: none; } .kept li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); } .kept li:last-child { border-bottom: 1px solid var(--line); } .kept b { font-weight: 600; font-size: 17px; } .kept small { display: block; color: var(--text-muted); font-size: 14px; }
+  @media (max-width: 1000px) { .cols { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } .side { padding-top: 0; } #wheel { max-width: 640px; margin-inline: auto; } }
+  @media (max-width: 640px) { .side .ui-btn--primary { width: 100%; } .path button { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>How do you feel?</h1>
+  <div class="cols"><svg id="wheel" viewBox="0 0 640 640" role="group" aria-label="Feelings wheel. Broad words in the middle, exact words at the edge."></svg><section class="side" id="side" aria-live="polite"></section></div>
+</main>
+<footer class="p ui-muted" style="padding:24px 16px;text-align:center">Example data, not medical advice.</footer>
+<script>
+/* broad word > closer word > exact word, each with a meaning in everyday words */
+const TREE = [
+  ['Happy', 'Things are good', 3, [['Cheerful', 'Light and in a good mood', ['Playful', 'Up for a joke'], ['Delighted', 'Something went better than you hoped']], ['Proud', 'Pleased with what you did', ['Confident', 'Sure that you can do it'], ['Valued', 'Others see what you do']], ['Hopeful', 'It may turn out well', ['Eager', 'You cannot wait to start'], ['Inspired', 'Full of ideas']]]],
+  ['Calm', 'Quiet inside', 2, [['Relaxed', 'No pressure right now', ['Rested', 'You slept or paused enough'], ['Carefree', 'Nothing on your mind']], ['Content', 'Happy with how things are', ['Satisfied', 'You got what you needed'], ['Grateful', 'Glad about what you have']], ['Safe', 'Nothing to be afraid of', ['Trusting', 'You can rely on somebody'], ['Loved', 'Somebody cares about you']]]],
+  ['Bad', 'Not good, and hard to say why', 4, [['Stressed', 'Too much at once', ['Rushed', 'Too little time'], ['Swamped', 'More to do than one person can']], ['Tired', 'You need rest', ['Sleepy', 'You need a night of sleep'], ['Worn out', 'Tired for a long time, sleep is not enough']], ['Bored', 'Nothing holds your interest', ['Restless', 'You cannot settle'], ['Fed up', 'The same again and again']]]],
+  ['Sad', 'You lost or miss something', 1, [['Lonely', 'You miss being with people', ['Left out', 'Others did it without you'], ['Homesick', 'You miss a place and its people']], ['Guilty', 'You did something you regret', ['Ashamed', 'You do not want to be seen'], ['Sorry', 'You want to make it good again']], ['Down', 'Everything seems heavy', ['Empty', 'You feel very little'], ['Hopeless', 'It seems nothing will help']]]],
+  ['Scared', 'Something could go wrong', 5, [['Worried', 'You keep thinking about what may happen', ['Nervous', 'Something is about to start'], ['Uneasy', 'Something does not feel right']], ['Insecure', 'You doubt yourself', ['Unsure', 'You do not know what is right'], ['Exposed', 'Others can see your weak side']], ['Shocked', 'You did not see it coming', ['Startled', 'Frightened for a moment'], ['Panicked', 'Sudden, strong fear']]]],
+  ['Angry', 'Something is unfair or in your way', 6, [['Annoyed', 'Bothered by something small', ['Impatient', 'It takes too long'], ['Irritated', 'Every little thing gets to you']], ['Frustrated', 'You try, and it does not work', ['Blocked', 'Somebody or something stops you'], ['Powerless', 'You cannot change it']], ['Hurt', 'Somebody was unkind to you', ['Let down', 'Somebody did not do what they promised'], ['Rejected', 'Somebody does not want you there']]]]];
+const N = []; /* every word: name, meaning, level, parent, place on its ring */
+TREE.forEach(([w, d, c, kids], i) => { const a = { w, d, c, l: 0, i, up: null }; N.push(a); kids.forEach(([w, d, ...xs], j) => { const b = { w, d, c, l: 1, i: i * 3 + j, up: a }; N.push(b); xs.forEach(([w, d], k) => N.push({ w, d, c, l: 2, i: (i * 3 + j) * 2 + k, up: b })); }); });
+const by = w => N.find(n => n.w === w), kids = n => N.filter(x => x.up === n), top0 = n => n.up ? top0(n.up) : n, way = n => n ? [...way(n.up), n] : [];
+const wheel = document.getElementById('wheel'), side = document.getElementById('side'), small = matchMedia('(max-width: 640px)');
+let sel = null, root = null, kept = [], stage = 'pick', at = by('Happy');
+const pt = (r, a) => [320 + r * Math.cos(a * Math.PI / 180), 320 + r * Math.sin(a * Math.PI / 180)].map(x => x.toFixed(1)).join(' ');
+const ring = (r0, r1, a0, a1) => `M${pt(r0, a0)}L${pt(r1, a0)}A${r1} ${r1} 0 0 1 ${pt(r1, a1)}L${pt(r0, a1)}A${r0} ${r0} 0 0 0 ${pt(r0, a0)}Z`;
+function piece(n, r0, r1, a0, a1, turn) { const m = (a0 + a1) / 2, [x, y] = pt((r0 + r1) / 2, m).split(' '), c = ((m % 360) + 360) % 360, t = turn === 'out' ? (c > 90 && c < 270 ? m + 180 : m) : turn === 'round' ? (c > 0 && c < 180 ? m - 90 : m + 90) : 0;
+  return `<g class="s l${n.l}" style="--q:var(--c${n.c})" role="button" tabindex="-1" aria-pressed="false" aria-label="${n.w}${n.up ? `, a kind of ${n.up.w.toLowerCase()}` : ''}" data-w="${n.w}"><path d="${ring(r0, r1, a0, a1)}"/><text transform="translate(${x} ${y}) rotate(${t.toFixed(1)})">${n.w}</text></g>`; }
+function build() {
+  const z = small.matches; wheel.classList.toggle('is-zoom', z); let h = '';
+  if (!z) N.forEach(n => { const step = [60, 20, 10][n.l]; h += piece(n, [50, 146, 236][n.l], [146, 236, 318][n.l], -90 + n.i * step, -90 + (n.i + 1) * step, n.l ? 'out' : ''); });
+  else if (!root) N.filter(n => !n.l).forEach(n => { h += piece(n, 60, 318, -90 + n.i * 60, -30 + n.i * 60, ''); });
+  else { h = kids(root).map((b, j) => piece(b, 92, 204, -120 + j * 120, j * 120, 'round') + kids(b).map((c, k) => piece(c, 204, 318, -120 + (j * 2 + k) * 60, -60 + (j * 2 + k) * 60, 'round')).join('')).join('') + `<g class="s hub" role="button" tabindex="0" id="hub" aria-label="Back to all feelings"><circle cx="320" cy="320" r="90"/><text x="320" y="304">${root.w}</text><text class="sub" x="320" y="342">Back</text></g>`; }
+  wheel.innerHTML = h; paint();
+}
+const el = n => n && wheel.querySelector(`[data-w="${n.w}"]`);
+function paint() { const p = way(sel); let first = null; wheel.querySelectorAll('[data-w]').forEach(g => { const n = by(g.dataset.w); g.setAttribute('aria-pressed', n === sel); g.classList.toggle('is-way', p.includes(n) && n !== sel); g.tabIndex = -1; first ||= g; }); (el(sel) || el(at) || first).setAttribute('tabindex', '0'); }
+function panel() {
+  if (stage === 'saved') { side.innerHTML = `<h2 tabindex="-1" id="done">Saved</h2><ul class="kept">${kept.map((n, i) => `<li><span><b>${n.w}</b><small>${n.up ? way(n.up).map(x => x.w).join(', ') + '. ' : ''}Mon 28 Dec, 6:10 pm</small></span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-rm="${i}" aria-label="Take out ${n.w}">${ui.icon('x')}</button></li>`).join('')}</ul>${kept.some(n => n.w === 'Hopeless' || n.w === 'Empty') ? '<p>If this is too much to carry alone, talk to somebody you trust today, or to a help line.</p>' : ''}<div><button class="ui-btn" type="button" data-more>${ui.icon('plus')}Add another feeling</button></div>`; return; }
+  if (!sel) { side.innerHTML = `<p class="none">${small.matches ? 'Press the word that is closest. Then it opens into more exact ones.' : 'Start in the middle with the word you know. Further out, the words get more exact.'}</p>`; return; }
+  const k = kids(sel), p = way(sel.up);
+  side.innerHTML = `${p.length ? `<div class="path">${p.map(n => `<button class="ui-link" type="button" data-go="${n.w}">${n.w}</button>${ui.icon('chevron-right', 'sm')}`).join('')}</div>` : ''}<h2>${sel.w}</h2><p>${sel.d}.</p>${k.length && !(small.matches && !sel.up) ? `<div class="near"><span>More exact</span>${k.map(n => `<button class="ui-btn" type="button" data-go="${n.w}">${n.w}</button>`).join('')}</div>` : ''}<div><button class="ui-btn ui-btn--primary ui-btn--lg" type="button" data-save>Save “${sel.w}”</button></div>`;
+}
+function choose(n, focus) { sel = at = n; stage = 'pick'; const z = small.matches && root !== top0(n); if (z) { root = top0(n); build(); ui.settle(wheel); } else paint(); panel(); if (focus) (el(n) || document.getElementById('hub'))?.focus({ preventScroll: true }); }
+function up() { const was = root; root = null; sel = null; at = was; build(); panel(); el(was)?.focus({ preventScroll: true }); }
+const act = (g, focus) => g.id === 'hub' ? up() : choose(by(g.dataset.w), focus);
+wheel.addEventListener('click', e => { const g = e.target.closest('.s'); if (g) act(g); });
+wheel.addEventListener('keydown', e => { const g = e.target.closest('.s'); if (!g) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); return act(g, true); } if (g.id === 'hub') { if (e.key.startsWith('Arrow')) { e.preventDefault(); move(kids(root)[0]); } return; }
+  const n = by(g.dataset.w), same = N.filter(x => x.l === n.l && (!small.matches || !root || top0(x) === root)), i = same.indexOf(n), to = { ArrowRight: same[(i + 1) % same.length], ArrowLeft: same[(i - 1 + same.length) % same.length], ArrowUp: kids(n)[0], ArrowDown: n.up }[e.key];
+  if (e.key.startsWith('Arrow')) { e.preventDefault(); if (to && el(to)) move(to); } });
+function move(n) { at = n; wheel.querySelectorAll('[data-w]').forEach(g => { g.setAttribute('tabindex', g.dataset.w === n.w ? 0 : -1); }); el(n).focus({ preventScroll: true }); }
+side.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.go) { choose(by(b.dataset.go)); side.querySelector('[data-save]').focus({ preventScroll: true }); }
+  else if ('save' in b.dataset) { if (!kept.includes(sel)) kept.push(sel); stage = 'saved'; sel = null; root = null; build(); panel(); document.getElementById('done').focus({ preventScroll: true }); ui.settle(side); }
+  else if ('more' in b.dataset) { stage = 'pick'; panel(); wheel.querySelector('[tabindex="0"]').focus({ preventScroll: true }); if (small.matches) scrollTo(0, 0); }
+  else if (b.dataset.rm) { const [n] = kept.splice(+b.dataset.rm, 1); if (kept.length) { panel(); document.getElementById('done').focus(); } else choose(n, true); } });
+small.addEventListener('change', () => { root = small.matches && sel ? top0(sel) : null; build(); });
+function start() { const s = ui.state; kept = []; stage = 'pick'; sel = root = null; at = by('Happy'); if (s === 'broad-word') sel = by('Bad'); if (s === 'exact-word') sel = by('Swamped'); if (s === 'saved') { kept = [by('Swamped')]; stage = 'saved'; } if (sel) { at = sel; root = small.matches ? top0(sel) : null; } build(); panel(); }
+document.addEventListener('ui:state', start); start();
+</script>
+</body>
+</html>

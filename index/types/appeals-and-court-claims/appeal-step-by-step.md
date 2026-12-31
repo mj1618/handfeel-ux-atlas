@@ -3,7 +3,7 @@
 
 The date on the letter gives your last day. Then why, papers and hearing, one question at a time.
 
-One of 5 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims.md
+One of 6 options. How to choose, the others and what usually goes wrong: https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims.md
 Rebuild it with the product's own components. Not tested yet.
 
 - Best for: Decisions of an office, insurer, school or platform, by people who appeal once in their life.
@@ -88,4 +88,5 @@ The same screens, one column, the button over the full width. The camera is offe
 - [Reasons point by point](https://mj1618.github.io/handfeel-ux-atlas/index/types/claims-and-incidents/reasons-point-by-point.md) in Claims, disputes and incident reports: Write one reason at a time, each with its own proof, then order the list and send it.
 - [Appeal case page with the next deadline](https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims/appeal-case-page.md): The title says what to do and by when. Below: the levels, the hearing and both sides’ papers.
 - [One question per page](https://mj1618.github.io/handfeel-ux-atlas/index/types/multi-step-forms/one-question-at-a-time.md) in Multi-step forms: Each page asks one question, and your answer decides the next one.
+- Alternative to [Answer a jury summons](https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims/answer-a-jury-summons.md): Come, move the date or ask to be excused. Each answer shows what the court wants to see and what follows.
 - Alternative to [See the marked work, then choose the check](https://mj1618.github.io/handfeel-ux-atlas/index/types/appeals-and-court-claims/marked-work-then-check.md): Read your marked exam, mark what looks wrong, and get the kind of check that fits.

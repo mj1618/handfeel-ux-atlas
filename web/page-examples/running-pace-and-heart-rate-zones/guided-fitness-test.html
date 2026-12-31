@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided fitness test</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+:root { --z1: color-mix(in oklab, var(--text) 38%, var(--surface)); --z2: var(--info); --z3: var(--good); --z4: var(--warn); --z5: var(--bad); }
+[hidden] { display: none !important; }
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 32px; }
+h1 { font-size: var(--fs-24); line-height: 32px; margin: 0; letter-spacing: -.015em; } p { margin: 0; }
+section { display: grid; gap: 20px; } section > * { min-width: 0; }
+.lead { color: var(--text-muted); margin-top: 4px; }
+.prof { display: flex; align-items: flex-end; gap: 2px; height: 190px; border-bottom: 1px solid var(--line-press); position: relative; }
+.prof i { flex: var(--d) 0 0; min-width: 0; height: var(--h); border-radius: 3px 3px 0 0; background: color-mix(in oklab, var(--accent) 26%, var(--surface)); }
+.prof i.easy { background: color-mix(in oklab, var(--text) 16%, var(--surface)); } .prof i.is-done { background: var(--accent); } .prof i.easy.is-done { background: color-mix(in oklab, var(--text) 50%, var(--surface)); }
+.prof i.open { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--accent) 30%, var(--surface)) 0 4px, var(--surface) 4px 8px); }
+.prof b { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--text); }
+.cap { display: flex; font-size: var(--fs-13); color: var(--text-muted); margin-top: 6px; } .cap span { min-width: 0; } .cap span:nth-child(2) { text-align: center; } .cap span:last-child { text-align: right; }
+.facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; } .facts li { display: flex; gap: 10px; align-items: flex-start; } .facts .ui-icon { flex: none; margin-top: 1px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.live { text-align: center; } .live .prof { height: 120px; text-align: left; }
+.big { font-size: clamp(64px, 16vw, 116px); line-height: 1; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.what { font-size: var(--fs-20); line-height: var(--lh-20); }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; } .three div { display: flex; flex-direction: column-reverse; } .three dd { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: 600; font-variant-numeric: tabular-nums; } .three dt { font-size: var(--fs-13); color: var(--text-muted); }
+.live .acts { justify-content: center; } .live .acts .ui-btn--primary { flex: 0 1 420px; }
+table.z { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .z th { font-weight: 400; font-size: var(--fs-13); color: var(--text-muted); text-align: right; padding: 0 0 8px; } .z th:first-child { text-align: left; }
+.z td { border-top: 1px solid var(--line); height: 52px; text-align: right; padding: 0; } .z td:first-child { text-align: left; font-weight: 600; } .z td:first-child i { display: inline-block; width: 10px; height: 24px; border-radius: 3px; margin-right: 12px; vertical-align: middle; } .z .new { font-weight: 600; font-size: var(--fs-16); } .z .old { color: var(--text-muted); }
+.end { font-size: var(--fs-13); color: var(--text-muted); margin-top: 24px; }
+@media (max-width: 639px) { .wrap { padding: 20px 16px 40px; } h1 { font-size: 22px; line-height: 28px; } .prof { height: 150px; } .acts .ui-btn { flex: 1 1 100%; } .ui-segment { width: 100%; } .ui-segment button { flex: 1; min-width: 0; white-space: normal; } .three dd { font-size: var(--fs-20); } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="choose">
+    <div><h1 tabindex="-1">Fitness test for your zones</h1><p class="lead" id="clead"></p></div>
+    <span class="ui-segment" role="group" aria-label="Kind of test" id="kind" style="justify-self:start"><button type="button" data-value="steps" aria-pressed="true">Faster until you stop</button><button type="button" data-value="flat" aria-pressed="false">20 minutes flat out</button></span>
+    <div><div class="prof" id="p0" role="img"></div><div class="cap" id="c0"></div></div>
+    <ul class="facts"><li><i data-ui-icon="heart"></i><span>Chest strap connected, <b class="ui-num">74 bpm</b></span></li><li><i data-ui-icon="map-pin"></i><span id="where"></span></li><li><i data-ui-icon="alert"></i><span>Not today if you are ill, hurt or slept badly.</span></li></ul>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="start" type="button">Start warm-up</button></div>
+  </section>
+  <section id="live" class="live" hidden>
+    <h1 id="lh" tabindex="-1"></h1>
+    <div><div class="big" id="big"></div><p class="what" id="what"></p></div>
+    <dl class="three"><div><dt>Heart rate</dt><dd id="hr"></dd></div><div><dt>Highest so far</dt><dd id="top"></dd></div><div><dt id="lt">Next step in</dt><dd id="left"></dd></div></dl>
+    <div class="prof" id="p1" aria-hidden="true"></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" id="stop" type="button"></button><button class="ui-btn ui-btn--xl" id="pause" type="button">Pause</button></div>
+  </section>
+  <section id="result" hidden>
+    <div><h1 id="rh" tabindex="-1"></h1><p class="lead" id="rl"></p></div>
+    <table class="z" id="zt"><thead><tr><th scope="col">Zone</th><th scope="col">Now</th><th scope="col">New</th></tr></thead><tbody></tbody></table>
+    <p id="eff"></p>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="use" type="button">Use new zones</button><button class="ui-btn ui-btn--lg" id="keep" type="button">Keep the old ones</button></div>
+  </section>
+  <section id="stay" hidden>
+    <div><h1 id="sh" tabindex="-1"></h1><p class="lead" id="sl"></p></div>
+    <div class="acts"><button class="ui-btn ui-btn--primary ui-btn--lg" id="again" type="button">Back to the test</button></div>
+  </section>
+  <p class="end" id="end"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), OLD = 184, FAST = 20;
+const SHARE = [.5, .6, .7, .8, .9], NAME = ['Very easy', 'Easy', 'Steady', 'Hard', 'All out'];
+// the easy run of the other options: a heart rate every 12 seconds
+const ANCHOR = [[0, 86], [2, 103], [4, 112], [12, 120], [18, 124], [21, 129], [23, 141], [25, 151], [28, 155], [30, 150], [32, 137], [34, 127], [40, 123], [44, 126], [45.4, 131], [47, 126], [48.2, 119]];
+const HR = Array.from({ length: 242 }, (_, k) => { const s = k * 12, m = s / 60, i = Math.max(1, ANCHOR.findIndex((a, j) => j && a[0] >= m)), [a, b] = ANCHOR[i - 1], [c, d] = ANCHOR[i]; return Math.round(b + (d - b) * Math.min(1, (m - a) / (c - a)) + 1.6 * Math.sin(s / 41) + 1.1 * Math.sin(s / 17)); });
+const low = (top) => SHARE.map((p) => Math.round(top * p)), easy = (l) => Math.round(HR.slice(1).filter((h) => h >= l[1] && h < l[2]).length * 12 / 60);
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const STEPS = 14, TEST = {
+  steps: { lead: 'About 27 minutes. The pace goes up every minute until you cannot hold it.', where: 'Treadmill or a flat path without crossings', cap: [['10 min warm-up', 10], ['A little faster every minute, until you stop', 14], ['5 min walk', 5]], segs: [[600, .2, 'warm'], ...Array.from({ length: STEPS }, (_, i) => [60, .3 + i * .7 / 13, 'work']), [300, .14, 'cool']] },
+  flat: { lead: 'About 35 minutes. One long effort, as fast as you can hold to the end.', where: 'Flat path or track, 4 to 5 km without crossings', cap: [['10 min warm-up', 10], ['20 min, same pace to the end', 20], ['5 min walk', 5]], segs: [[600, .2, 'warm'], [1200, .86, 'work'], [300, .14, 'cool']] } };
+let kind = 'steps', mode = 'choose', t = 0, top1 = 0, paused = false, now = OLD, best = 189, seen = false;
+const bars = (n, at) => { let s = 0; const segs = TEST[n].segs, all = segs.reduce((a, x) => a + x[0], 0); return segs.map(([d, h, k], i) => { const done = at >= s + d; s += d; return `<i class="${k === 'work' ? (n === 'steps' && i > 12 ? 'open' : '') : 'easy'} ${at > s - d ? 'is-done' : ''}" style="--d:${d};--h:${h * 100}%"></i>`; }).join('') + (at ? `<b style="left:${Math.min(100, at / all * 100)}%"></b>` : ''); };
+function show(m, focus) { mode = m; ['choose', 'live', 'result', 'stay'].forEach((k) => { $(k).hidden = k !== m; }); $('end').textContent = 'Example data, not medical advice.' + (m === 'live' ? ` The heart rate is made up, and the clock runs ${FAST} times as fast.` : ''); if (focus) { $(m).querySelector('h1').focus(); ui.settle($(m)); scrollTo(0, 0); } }
+function choose() { const x = TEST[kind]; $('clead').textContent = x.lead; $('where').textContent = x.where; $('p0').innerHTML = bars(kind, 0); $('p0').setAttribute('aria-label', x.cap.map((c) => c[0]).join(', then ')); $('c0').innerHTML = x.cap.map(([a, d]) => `<span style="flex:${d} 0 0">${a}</span>`).join(''); $('kind').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === kind))); }
+const beat = () => { const s = (t - 600) / 60; return Math.round(t < 600 ? 78 + 48 * Math.min(1, t / 420) : kind === 'steps' ? Math.min(189, 126 + s * 5.4) : 126 + 63 * (1 - Math.exp(-s / 6))); };
+let said = '';
+function live() {
+  const h = beat(), warm = t < 600, s = t - 600, k = Math.floor(s / 60); top1 = Math.max(top1, h);
+  const set = (id, v) => { if ($(id).textContent !== v) $(id).textContent = v; };
+  set('hr', String(h)); set('top', String(top1));
+  if (warm) { set('lh', 'Warm-up'); set('big', '7:00'); set('what', 'per km or slower. You can still talk.'); set('lt', 'Test starts in'); set('left', mmss(600 - t)); set('stop', 'I am warm, start the test'); }
+  else if (kind === 'steps') { const p = 420 - 15 * k; set('lh', `Step ${k + 1}`); set('big', mmss(p)); set('what', `per km, then ${mmss(p - 15)}`); set('lt', 'Next step in'); set('left', mmss(60 - s % 60)); set('stop', 'I cannot hold it'); }
+  else { set('lh', '20 minutes flat out'); set('big', mmss(1200 - s)); set('what', s < 300 ? 'Start a little slower than you want to' : s < 900 ? 'Hold it. Talking should be hard.' : 'Give what is left'); set('lt', 'Pace now'); set('left', '4:52'); set('stop', 'I cannot hold it'); }
+  $('p1').innerHTML = bars(kind, t);
+  const line = $('lh').textContent + (kind === 'steps' && !warm ? `, ${$('big').textContent} per km` : ''); if (line !== said) { said = line; ui.say(line); }
+  if (!warm && (kind === 'steps' ? s >= 750 : s >= 1200)) finish(true);
+}
+function finish(end) { if (top1 > now) { best = top1; seen = false; result(end); } else stay(); }
+function result(end) {
+  const a = low(now), b = low(best), up = (l, m, i) => `${l[i]} to ${i < 4 ? l[i + 1] - 1 : m}`, x = easy(a), y = easy(b);
+  $('rh').textContent = `Your highest heart rate is ${best}, ${best - now} more than before`;
+  $('rl').textContent = seen ? 'Seen on Thursday 24 December, minute 31 of your hill run. A loose strap can show too much, so only use it if you ran flat out.' : (end && kind === 'steps' ? 'You fell behind the pace for 10 seconds, so the test is over. ' : '') + 'Walk for 5 minutes now. All five zones move up with it.';
+  $('zt').tBodies[0].innerHTML = NAME.map((n, i) => `<tr><td><i style="background:var(--z${i + 1})"></i>${n}</td><td class="old">${up(a, now, i)}</td><td class="new">${up(b, best, i)}</td></tr>`).join('');
+  $('eff').innerHTML = `Your last run would have had <b>${y} easy minutes</b> instead of ${x}.`;
+  $('keep').textContent = seen ? 'Wrong reading, leave it out' : 'Keep the old ones'; show('result', !!end || mode === 'live');
+}
+function stay() { $('sh').textContent = 'Your zones stay as they are'; $('sl').textContent = top1 ? `You reached ${top1}. Your highest so far is ${now}, so this test was not hard enough to change it. Rest for two days before you try again.` : `Your highest heart rate stays ${now}. ${seen ? 'That reading is left out.' : 'The test is kept in your history.'}`; show('stay', mode !== 'choose'); }
+$('kind').addEventListener('ui:change', (e) => { kind = e.detail.value; choose(); });
+$('start').onclick = () => { t = 0; top1 = 0; paused = false; $('pause').textContent = 'Pause'; show('live', true); live(); };
+$('stop').onclick = () => { if (t < 600) { t = 600; if (paused) $('pause').click(); live(); ui.settle($('stop')); } else finish(false); };
+$('pause').onclick = () => { paused = !paused; $('pause').textContent = paused ? 'Go on' : 'Pause'; };
+$('use').onclick = () => { const was = now, n = best; now = n; choose(); show('choose', true); ui.toast('New zones are in use. Earlier runs are counted again', { kind: 'good', action: 'Undo', onAction() { now = was; best = n; result(true); } }); };
+$('keep').onclick = () => { top1 = 0; stay(); };
+$('again').onclick = () => { choose(); show('choose', true); };
+setInterval(() => { if (mode !== 'live' || paused || hf.paused || document.hidden) return; t += .1 * FAST; live(); }, 100);
+function begin() {
+  kind = 'steps'; now = OLD; best = 189; seen = false; top1 = 0; paused = false; choose(); const s = ui.state;
+  if (s === 'testing') { t = 600 + 7 * 60 + 20; show('live'); paused = true; $('pause').textContent = 'Go on'; live(); }
+  else if (s === 'result') result(); else if (s === 'noticed') { seen = true; result(); } else if (s === 'too-easy') { top1 = 158; stay(); } else show('choose');
+}
+document.addEventListener('ui:state', begin); begin();
+</script>
+</body>
+</html>
