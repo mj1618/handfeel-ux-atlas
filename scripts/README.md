@@ -183,7 +183,7 @@ A finding that can pass by itself (low contrast, a missing name, a page that is 
 - kit files loaded with relative paths, no network, no other files, colours that do not come from tokens (warning)
 - at 1280 px: names of controls, duplicate ids, targets under 24 px, contrast in `paper`, `ink`, `blueprint` and `phosphor`
 - at 360, 768, 1280 and 1600 px: no sideways scrolling, names, ids
-- at 360 px once more with the wider letters of Linux: sideways scrolling is a warning here, and a failure on GitHub
+- at every width once more with the wider letters of Linux: sideways scrolling is a warning here, and a failure on GitHub
 - every state after the first in `states`: opens with `?state=`, differs from the default, and passes the same checks
 - console errors, all the way through
 

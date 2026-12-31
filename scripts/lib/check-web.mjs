@@ -201,14 +201,17 @@ export async function inspectVariant({ c: v }, { base, open, timeout }, found) {
     await page.evaluate((k) => hf.setTheme(k), THEMES[0]);
     await still.evaluate((el) => el.remove());
   }
+  // Letters are wider on Linux, where GitHub checks: whatever just fits here overflows there.
+  const wider = async (width) => {
+    const wide = await page.evaluate(() => __hfAudit.wideText());
+    if (wide.x > 1) warn(`${width}px: overflows sideways by ${wide.x}px with slightly wider fonts${wide.widest ? ` (${wide.widest})` : ''}, so it fails on GitHub: let text wrap, no fixed widths, min-width: 0 on flex and grid children`);
+  };
+  await wider(1280);
   listen('1280px');
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 800 });
     await page.evaluate(async () => { await __hfAudit.frames(4); await __hfAudit.settle(800); });
-    if (await structure(`${width}px`) && width < 1000) {
-      const wide = await page.evaluate(() => __hfAudit.wideText());
-      if (wide.x > 1) warn(`${width}px: overflows sideways by ${wide.x}px with slightly wider fonts${wide.widest ? ` (${wide.widest})` : ''}, so it fails on GitHub: let text wrap, no fixed widths, min-width: 0 on flex and grid children`);
-    }
+    if (await structure(`${width}px`)) await wider(width);
     listen(`${width}px`);
   }
   if (states.length || opens) await page.setViewportSize({ width: 1280, height: 800 });
