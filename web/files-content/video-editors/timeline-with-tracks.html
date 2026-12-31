@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline with video and caption tracks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .film { --night: oklch(0.19 0.012 265); --day: oklch(0.98 0.003 265); position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-lg); background: var(--night); color: var(--day); container: film / inline-size; }
+  .film__pic { display: block; width: 100%; height: 100%; }
+  .film__pic text { font-family: var(--font-ui); }
+  .film__play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: var(--night); color: var(--day); cursor: pointer; }
+  .film__play svg { fill: currentColor; }
+  .film__play:focus-visible { outline: 3px solid var(--day); outline-offset: 3px; }
+  .film.is-on .film__play { opacity: 0; }
+  .film.is-on:hover .film__play, .film.is-on .film__play:focus-visible { opacity: 1; }
+  .film__cap { position: absolute; left: 0; right: 0; bottom: 5%; margin: 0; padding: 0 6%; text-align: center; font-weight: 600; font-size: clamp(13px, 3.1cqi, 24px); line-height: 1.4; pointer-events: none; }
+  .film__cap span { padding: 2px 8px; background: oklch(0.12 0 0 / .85); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  .wave { position: relative; height: var(--wave, 168px); border-radius: var(--r-md); background: var(--surface-2); overflow: hidden; touch-action: pan-y; cursor: text; user-select: none; }
+  .wave:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wave > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .rule { position: relative; height: 20px; font-size: var(--fs-12); color: var(--text-muted); font-variant-numeric: tabular-nums; overflow: hidden; } .rule span { position: absolute; translate: -50% 0; } .rule span:first-child { translate: 0 0; } 
+
+  body { padding: 20px 24px; } main { max-width: 1160px; margin: 0 auto; display: grid; gap: 14px; }
+  .top { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .tools .end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .tl { position: relative; user-select: none; -webkit-user-select: none; overflow: hidden; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface-2); touch-action: pan-y; }
+  .tl .rule { height: 24px; padding-top: 3px; cursor: pointer; }
+  .lane { position: relative; height: 60px; border-top: 1px solid var(--line); } .lane--film { height: 88px; }
+  .blk { position: absolute; top: 6px; bottom: 6px; border-radius: var(--r-sm); overflow: hidden; cursor: grab; touch-action: none; } .blk:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; z-index: 4; }
+  .blk--cap { background: var(--surface-raised); border: 1px solid var(--line-field); padding: 3px 8px; font-size: var(--fs-12); line-height: 18px; padding-top: 5px; } .blk--cap span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .blk--film { display: flex; border: 1px solid var(--line-field); background: var(--surface-2); } .blk--film svg { flex: 1 1 0; min-width: 0; height: 100%; pointer-events: none; }
+  .blk.is-on { z-index: 3; border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); } .blk.is-held { z-index: 5; cursor: grabbing; }
+  .grab { position: absolute; z-index: 6; width: 12px; translate: -6px 0; border-radius: 4px; background: var(--primary); cursor: ew-resize; touch-action: none; display: grid; place-items: center; } .grab::before { content: ""; width: 2px; height: 14px; background: var(--on-primary); } .grab::after { content: ""; position: absolute; inset: 0 -10px; }
+  .grab:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .head { position: absolute; z-index: 7; top: 0; bottom: 0; width: 2px; translate: -1px 0; background: var(--text); pointer-events: none; } .head::before { content: ""; position: absolute; top: 0; left: -5px; width: 12px; height: 12px; border-radius: 2px 2px 6px 6px; background: var(--text); }
+  @media (max-width: 859px) { body { padding: 12px 16px; } .top { display: contents; } #side { order: 3; } .tools .end { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Edit the video on a timeline</h1>
+  <div class="top"><div class="film" id="film"><svg class="film__pic" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Priya explains how to send an invoice"></svg><p class="film__cap" hidden></p><button class="film__play" type="button" aria-label="Play"><i data-ui-icon="play"></i></button></div><section id="side" aria-label="Chosen part"></section></div>
+  <div class="tools"><button class="ui-btn ui-btn--icon" data-play="" aria-label="Play"></button><span class="ui-num" id="at" style="min-width:104px"></span>
+    <button class="ui-btn" id="split" data-ui-key="s"><i data-ui-icon="scissors"></i>Split</button><button class="ui-btn" id="del"><i data-ui-icon="trash"></i>Delete</button><button class="ui-btn ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-key="mod+z"><i data-ui-icon="undo"></i></button>
+    <span class="end"><input class="ui-range" type="range" id="pan" min="0" step="0.5" aria-label="Move along the timeline" style="width:110px" hidden><span class="ui-btn-group" role="group" aria-label="Zoom"><button class="ui-btn ui-btn--icon" id="zo" aria-label="Zoom out"><i data-ui-icon="minus"></i></button><button class="ui-btn ui-btn--icon" id="zi" aria-label="Zoom in"><i data-ui-icon="plus"></i></button></span><button class="ui-btn ui-btn--primary" id="save">Save</button></span></div>
+  <div class="tl" id="tl"><div class="rule" id="rule"></div><div class="lane" id="caps" role="group" aria-label="Captions"></div><div class="lane lane--film" id="clips" role="group" aria-label="Video"></div><div class="head" id="head"></div></div>
+</main>
+<script>
+/* ---- the recording: what is said when, and a drawn picture for every moment ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const LEN = 84;
+const SAID = [[1.2, 3.4, 'Is it recording? Okay, yes.'], [6, 9.2, 'Hi everyone, this is how to send an invoice.'], [9.8, 13.4, 'It takes about a minute, and you can do it on your phone.'],
+  [14.2, 18.6, 'First, open Invoices and press New invoice at the top.'], [19.4, 23, 'Um, sorry, that is the wrong button.'], [27.2, 31.6, 'So, press New invoice, and pick the customer.'],
+  [32.2, 36.8, 'The address and the payment terms fill in by themselves.'], [37.6, 42, 'Then add what you sold, one line for each thing.'], [42.8, 46.4, 'Tax is added for you, so type the price without it.'],
+  [47.2, 51, 'Check the total at the bottom before you go on.'], [55.4, 58, 'If it looks right, press Review.'], [58.8, 63.2, 'You see the invoice exactly as the customer will see it.'],
+  [64, 67.6, 'Press Send, and it goes out by email.'], [68.4, 72.4, 'You get a note here when the customer opens it.'], [73.2, 76, 'That is all. Thank you for watching.'], [78, 81.6, 'Right, how do I stop this thing?']];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), r1 = v => Math.round(v * 10) / 10;
+const clock = (s, d = 1) => { s = d ? r1(s) : Math.floor(s + .001); const m = Math.floor(s / 60), r = s - m * 60; return m + ':' + (d ? r.toFixed(1).padStart(4, '0') : String(Math.floor(r)).padStart(2, '0')); };
+const talking = t => SAID.find(s => t >= s[0] && t < s[1]);
+let clipNo = 0;
+function person(t, x, y, k) {
+  const open = talking(t) ? 5 + 9 * Math.abs(Math.sin(t * 9)) : 2, nod = Math.sin(t * 1.7) * 4;
+  return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-170 300c0-120 60-170 170-170s170 50 170 170z" fill="oklch(0.45 0.09 255)"/><path d="M-34 90h68v62q-34 32-68 0z" fill="oklch(0.62 0.07 50)"/><g transform="translate(0 ${nod})"><path d="M-92-6c-6-90 30-128 92-128s98 38 92 128c0 60 6 96 14 120H-106c8-24 14-60 14-120z" fill="oklch(0.27 0.03 40)"/><ellipse cy="10" rx="70" ry="88" fill="oklch(0.69 0.075 55)"/><path d="M-72 0c4-56 30-78 72-78s68 22 72 78c-20-34-50-46-84-46-26 0-48 16-60 46z" fill="oklch(0.27 0.03 40)"/><circle cx="-26" cy="8" r="6" fill="oklch(0.22 0.02 40)"/><circle cx="26" cy="8" r="6" fill="oklch(0.22 0.02 40)"/><ellipse cy="54" rx="19" ry="${open}" fill="oklch(0.42 0.1 25)"/></g></g>`;
+}
+function frame(t, big) {
+  const ink = 'oklch(0.3 0.02 265)', soft = 'oklch(0.86 0.008 265)', pale = 'oklch(0.94 0.005 265)', sheet = 'oklch(0.995 0 0)', lit = 'oklch(0.52 0.15 258)', fine = 'oklch(0.55 0.13 150)';
+  const bar = (x, y, w, h = 14, f = soft) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${h}" rx="${Math.min(7, h / 2)}" fill="${f}"/>`;
+  const say = (x, y, s, w, f = ink) => big ? `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" fill="${f}">${w}</text>` : bar(x, y - s * .7, w.length * s * .5, s * .7, f);
+  if (t < 14 || t >= 72.8) {
+    const title = t >= 6 && t < 14 ? say(110, 330, 62, 'How to send') + say(110, 408, 62, 'an invoice') : '';
+    return `<rect width="1280" height="720" fill="oklch(0.9 0.025 85)"/><rect y="560" width="1280" height="160" fill="oklch(0.82 0.035 75)"/><rect x="90" y="120" width="340" height="12" fill="oklch(0.6 0.05 60)"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${110 + i * 40}" y="${46 + i % 3 * 10}" width="30" height="${74 - i % 3 * 10}" fill="oklch(${.5 + i * .05} .07 ${40 + i * 60})"/>`).join('')}${title}${person(t, title ? 890 : 640, 330, 1.45)}`;
+  }
+  let main;
+  const win = `<rect width="1280" height="720" fill="oklch(0.8 0.035 250)"/><rect x="70" y="50" width="1140" height="620" rx="16" fill="${sheet}"/><rect x="70" y="50" width="200" height="620" rx="16" fill="${pale}"/>${[0, 1, 2, 3, 4].map(i => bar(100, 120 + i * 44, 110 - i % 2 * 24, 14, i === 1 ? lit : soft)).join('')}`;
+  if (t < 27.2) main = say(310, 128, 38, 'Invoices') + `<rect x="960" y="92" width="210" height="50" rx="10" fill="${lit}"/>` + say(988, 125, 24, 'New invoice', sheet) + [0, 1, 2, 3, 4, 5].map(i => bar(310, 200 + i * 66, 240 - i % 3 * 40) + bar(640, 200 + i * 66, 120) + bar(1060 + i % 2 * 24, 200 + i * 66, 110 - i % 2 * 24, 14, ink)).join('');
+  else if (t < 55.4) { const n = clamp(Math.floor((t - 36) / 3), 0, 4), p = clamp((t - 29) / 2, 0, 1); main = say(310, 128, 38, 'New invoice') + `<rect x="310" y="160" width="400" height="54" rx="8" fill="${sheet}" stroke="${ink}" stroke-width="2"/>` + bar(330, 180, 220 * p, 14, ink) + (t > 32 ? bar(310, 236, 200) + bar(310, 260, 150) : '') + [...Array(n)].map((_, i) => bar(310, 330 + i * 52, 340 - i * 40) + bar(960, 330 + i * 52, 90, 14, ink)).join('') + (n ? say(700, 610, 34, 'Total $1,254.00') : ''); }
+  else main = `<rect x="430" y="80" width="520" height="560" fill="${sheet}" stroke="${soft}" stroke-width="3"/>` + say(470, 150, 34, 'Tax invoice') + bar(470, 180, 180) + bar(470, 204, 140) + [0, 1, 2, 3].map(i => bar(470, 290 + i * 50, 250 - i * 30) + bar(830, 290 + i * 50, 80, 14, ink)).join('') + say(700, 560, 30, '$1,254.00') + (t >= 65 ? `<circle cx="690" cy="360" r="86" fill="${fine}"/><path d="M652 362l28 28 50-56" fill="none" stroke="${sheet}" stroke-width="14"/>` : '');
+  const id = 'fc' + (++clipNo);
+  return win + main + `<clipPath id="${id}"><circle cx="1110" cy="570" r="96"/></clipPath><circle cx="1110" cy="570" r="102" fill="${sheet}"/><g clip-path="url(#${id})"><rect x="1010" y="470" width="200" height="200" fill="oklch(0.88 0.03 85)"/>${person(t, 1110, 570, .62)}</g>`;
+}
+const still = t => `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${frame(t)}</svg>`;
+/* a small player: film.to(time), film.toggle(). next(t) may jump over what is cut, or return null at the end */
+function player(root, o = {}) {
+  const pic = $('.film__pic', root), btn = $('.film__play', root), cap = $('.film__cap', root); let last = 0, drawn = 0;
+  const f = { t: 0, on: false,
+    draw() { pic.innerHTML = frame(f.t, true); const w = o.words && o.words(f.t); cap.hidden = !w; if (w) cap.innerHTML = `<span>${ui.escape(w)}</span>`; },
+    to(t, quiet) { f.t = clamp(t, 0, LEN); f.draw(); if (!quiet && o.time) o.time(f.t); },
+    face() { root.classList.toggle('is-on', f.on); btn.innerHTML = ui.icon(f.on ? 'pause' : 'play'); btn.setAttribute('aria-label', f.on ? 'Pause' : 'Play'); $$('[data-play]').forEach(b => { b.innerHTML = ui.icon(f.on ? 'pause' : 'play') + (b.dataset.play || ''); b.setAttribute('aria-label', f.on ? 'Pause' : 'Play'); }); },
+    stop() { f.on = false; f.face(); },
+    play() { if (o.start) f.t = o.start(f.t); else if (f.t >= LEN - .1) f.t = 0; f.on = true; last = performance.now(); f.face(); requestAnimationFrame(run); },
+    toggle() { f.on ? f.stop() : f.play(); } };
+  function run(now) { if (!f.on) return; let t = f.t + (now - last) / 1000; last = now; t = o.next ? o.next(t) : t >= LEN ? null : t; if (t === null) { f.stop(); return; } f.t = t; if (now - drawn > 45) { drawn = now; f.to(t); } requestAnimationFrame(run); }
+  btn.onclick = () => f.toggle();
+  root.addEventListener('click', e => { if (!e.target.closest('button')) f.toggle(); });
+  $$('[data-play]').forEach(b => b.onclick = () => f.toggle());
+  document.addEventListener('keydown', e => { if (e.key === ' ' && !e.target.closest('input, textarea, button, select, dialog, [contenteditable]')) { e.preventDefault(); f.toggle(); } });
+  f.face(); return f;
+}
+
+/* loudness of the sound at a moment, 0 to 1 */
+function loud(t) { const s = talking(t), n = Math.abs(Math.sin(t * 12.9898) * 43758.5453 % 1); if (!s) return .02 + n * .03; const p = (t - s[0]) / (s[1] - s[0]); return clamp((.25 + .6 * Math.abs(Math.sin(t * 5.3) * Math.cos(t * 2.1)) + n * .25) * Math.min(1, p * 8, (1 - p) * 8 + .2), .06, 1); }
+/* what is in view: from second v0, 'zoom' times larger */
+let zoom = 1, v0 = 0; const span = () => Math.max(10, total() * 1.02) / zoom, px = t => (t - v0) / span() * 100 + '%';
+function ruler(el) { const steps = [1, 2, 5, 10, 20, 30], w = el.clientWidth || 600, s = steps.find(x => x / span() * w > 56) || 30; el.innerHTML = [...Array(Math.ceil(span() / s) + 1)].map((_, i) => (Math.ceil(v0 / s) + i) * s).filter(t => t <= v0 + span() - s * .4).map(t => `<span style="left:${px(t)}">${clock(t, 0)}</span>`).join(''); }
+
+/* clips are pieces [a, b] of the recording in play order; captions keep the times of the recording, so they travel with their clip */
+let no = 0, clips = [[5.8, 19.2], [27, 51.4], [55.2, 76.4]].map(([a, b]) => ({ id: 'c' + ++no, a, b }));
+let caps = SAID.slice(1, 15).filter((_, i) => i !== 3).map(([a, b, text]) => ({ id: 't' + ++no, a, b, text }));
+if (ui.state === 'one-clip') { clips = [{ id: 'c1', a: 0, b: LEN }]; caps = []; }
+let on = ui.state === 'one-clip' ? 'c1' : 't8', past = [], p = 0, ci = 0, held = null, live = null; zoom = innerWidth < 640 ? 4 : 2;
+if (ui.state === 'clip-chosen') on = clips[1].id;
+const total = () => clips.reduce((s, c) => s + c.b - c.a, 0);
+const pos = c => { if (held && held[c.id] !== undefined) return held[c.id]; let s = 0; for (const x of clips) { if (x === c) return s; s += x.b - x.a; } return s; };
+const home = k => clips.find(c => (k.a + k.b) / 2 >= c.a && (k.a + k.b) / 2 < c.b);
+const place = k => { const c = home(k); if (!c) return null; const a = Math.max(k.a, c.a), b = Math.min(k.b, c.b); return b - a < .1 ? null : [pos(c) + a - c.a, pos(c) + b - c.a]; };
+const film = player($('#film'), { words: t => { const c = clips[ci], k = c && caps.find(k => t >= k.a && t < k.b && home(k) === c); return k ? k.text : ''; },
+  time: t => { p = pos(clips[ci]) + t - clips[ci].a; if (film.on && (p > v0 + span() * .96 || p < v0)) { v0 = clamp(p - span() * .1, 0, maxV()); draw(); } head(); },
+  start: t => { if (p >= total() - .1) { ci = 0; return clips[0].a; } return t; }, next: t => { if (t < clips[ci].b) return t; if (ci + 1 >= clips.length) return null; ci++; return clips[ci].a; } });
+const maxV = () => Math.max(0, total() * 1.02 - span());
+function go(t) { t = clamp(t, 0, total() - .01); ci = clips.findIndex(c => t < pos(c) + c.b - c.a); if (ci < 0) ci = clips.length - 1; film.to(clips[ci].a + t - pos(clips[ci])); }
+function head() { $('#head').style.left = px(p); $('#at').textContent = `${clock(p)} of ${clock(total(), 0)}`; }
+const wide = (a, b) => `left:${px(a)};width:calc(${(b - a) / span() * 100}% - 2px)`, item = id => clips.find(c => c.id === id) || caps.find(k => k.id === id);
+function grips(id, a, b, lane, lo) { return ['a', 'b'].map((e, i) => `<div class="grab" data-end="${e}" role="slider" tabindex="0" aria-label="${i ? 'End' : 'Start'} of the chosen ${id[0] === 'c' ? 'clip' : 'caption'}" aria-valuemin="0" aria-valuemax="${r1(total())}" aria-valuenow="${r1(i ? b : a)}" aria-valuetext="${clock(i ? b : a)}" style="left:${px(i ? b : a)};top:${lo}px;bottom:${lo}px"></div>`).join(''); }
+function draw() {
+  const f = document.activeElement, key = f && f.closest('#tl') ? (f.dataset.end ? `[data-end="${f.dataset.end}"]` : f.dataset.id ? `[data-id="${f.dataset.id}"]` : null) : null;
+  $('#clips').innerHTML = clips.map((c, i) => { const s = pos(c), w = (c.b - c.a) / span() * ($('#tl').clientWidth || 1100), n = clamp(Math.round(w / 96), 1, 10); return `<div class="blk blk--film${c.id === on ? ' is-on' : ''}${live && live.id === c.id ? ' is-held' : ''}" data-id="${c.id}" tabindex="0" role="button" aria-pressed="${c.id === on}" aria-label="Clip ${i + 1} of ${clips.length}, ${clock(c.b - c.a)} long" style="${wide(s, s + c.b - c.a)}">${[...Array(n)].map((_, j) => still(c.a + (c.b - c.a) * (j + .5) / n)).join('')}</div>`; }).join('') + clips.filter(c => c.id === on).map(c => grips(c.id, pos(c), pos(c) + c.b - c.a, 0, 5)).join('');
+  $('#caps').innerHTML = caps.map(k => { const w = place(k); return w ? `<div class="blk blk--cap${k.id === on ? ' is-on' : ''}${live && live.id === k.id ? ' is-held' : ''}" data-id="${k.id}" tabindex="0" role="button" aria-pressed="${k.id === on}" aria-label="Caption at ${clock(w[0])}: ${ui.escape(k.text)}" style="${wide(...w)}"><span>${ui.escape(k.text)}</span></div>` : ''; }).join('') + caps.filter(k => k.id === on && place(k)).map(k => grips(k.id, ...place(k), 0, 5)).join('');
+  ruler($('#rule')); head(); if (key) { const e = $('#tl ' + key); if (e) e.focus({ preventScroll: true }); }
+  $('#undo').disabled = !past.length; $('#zo').disabled = zoom <= 1; $('#zi').disabled = zoom >= 8; const pan = $('#pan'); pan.hidden = zoom <= 1; pan.max = maxV(); pan.value = v0;
+  $('#del').disabled = !on || (on[0] === 'c' && clips.length === 1); side();
+}
+/* the panel: only redrawn when another part is chosen, so typing keeps its cursor and its undo */
+function side() { const s = $('#side'), x = item(on), k = on || 'none';
+  if (s.dataset.k !== k) { s.dataset.k = k;
+    s.innerHTML = !x ? `<p class="ui-muted">Press a caption or a clip to change it.</p><button class="ui-btn" id="addc"><i data-ui-icon="plus"></i>Caption here</button>` : on[0] === 't' ? `<div class="ui-stack"><div class="ui-field"><label class="ui-label" for="txt">Caption</label><textarea class="ui-textarea" id="txt" rows="3"></textarea></div><p class="ui-num" id="when" style="margin:0"></p><button class="ui-btn ui-btn--ghost" id="addc" style="justify-self:start"><i data-ui-icon="plus"></i>Caption at the line</button></div>` : `<div class="ui-stack"><h2 class="ui-title" id="when"></h2><p class="ui-muted" style="margin:0">Drag its ends to trim. Drag it sideways to change the order.</p><button class="ui-btn" id="addc" style="justify-self:start"><i data-ui-icon="plus"></i>Caption at the line</button></div>`;
+    const t = $('#txt'); if (t) { t.value = x.text; let kept = false; t.oninput = () => { if (!kept) { keep(); kept = true; } x.text = t.value; const b = $(`[data-id="${x.id}"] span`); if (b) b.textContent = t.value; film.draw(); }; }
+    $('#addc').onclick = addCap; }
+  const w = $('#when'); if (w && x) { if (on[0] === 't') { const q = place(x); w.textContent = q ? `${clock(q[0])} to ${clock(q[1])}, on for ${(q[1] - q[0]).toFixed(1)} s` : 'Not in the video any more'; } else w.textContent = `Clip ${clips.indexOf(x) + 1}, ${clock(x.b - x.a)} long`; } }
+const keep = () => past.push(JSON.stringify([clips, caps, on]));
+const choose = id => { on = id; draw(); };
+/* how far an end may go: to its neighbour, and for a clip to the ends of what was recorded */
+function limits(x) { if (x.id[0] === 'c') { const o = clips.filter(c => c !== x); return [Math.max(0, ...o.filter(c => c.b <= x.a + .01).map(c => c.b)), Math.min(LEN, ...o.filter(c => c.a >= x.b - .01).map(c => c.a))]; }
+  const c = home(x), o = caps.filter(k => k !== x && home(k) === c); return [Math.max(c.a, ...o.filter(k => k.b <= x.a + .01).map(k => k.b)), Math.min(c.b, ...o.filter(k => k.a >= x.b - .01).map(k => k.a))]; }
+function end(x, e, v) { const [lo, hi] = limits(x); x[e] = r1(e === 'a' ? clamp(v, lo, x.b - .5) : clamp(v, x.a + .5, hi)); }
+const lane = $('#tl'), sec = dx => dx / lane.clientWidth * span(), at = e => v0 + sec(e.clientX - lane.getBoundingClientRect().left);
+lane.addEventListener('pointerdown', e => { if (e.button) return; film.stop(); const g = e.target.closest('.grab'), b = e.target.closest('.blk'); lane.setPointerCapture(e.pointerId);
+  if (!g && !b) { live = { scrub: true }; return go(at(e)); }
+  const x = item(g ? on : b.dataset.id); live = { id: x.id, x, end: g && g.dataset.end, x0: e.clientX, a: x.a, b: x.b, lim: limits(x), snap: JSON.stringify([clips, caps, on]) }; if (!g && on !== x.id) choose(x.id); e.preventDefault(); const n = $(g ? `[data-end="${g.dataset.end}"]` : `[data-id="${x.id}"]`, lane); n.focus({ preventScroll: true }); });
+lane.addEventListener('pointermove', e => { if (!live) return; if (live.scrub) return go(at(e)); const dx = e.clientX - live.x0; if (!live.go && Math.abs(dx) < 4) return; const x = live.x, isClip = x.id[0] === 'c', d = sec(dx);
+  if (!live.go) { live.go = true; if (isClip) { const h = {}; clips.forEach(c => { h[c.id] = pos(c); }); held = h; live.p0 = h[x.id]; } }
+  if (live.end) { end(x, live.end, live[live.end] + d); if (isClip && live.end === 'a') held[x.id] = live.p0 + x.a - live.a; ci = clips.indexOf(isClip ? x : home(x)); film.to(live.end === 'a' ? x.a : x.b - .05, true); }
+  else if (isClip) held[x.id] = live.p0 + d;
+  else { const w = live.b - live.a; x.a = r1(clamp(live.a + d, live.lim[0], live.lim[1] - w)); x.b = r1(x.a + w); }
+  draw(); });
+const drop = () => { if (!live) return; const l = live; live = null; if (l.go) { past.push(l.snap); if (l.x.id[0] === 'c' && !l.end) { const mid = Object.fromEntries(clips.map(c => [c.id, held[c.id] + (c.b - c.a) / 2])); clips.sort((x, y) => mid[x.id] - mid[y.id]); } held = null; v0 = clamp(v0, 0, maxV()); go(l.x.id[0] === 'c' ? pos(l.x) : place(l.x)[0]); draw(); } };
+lane.addEventListener('pointerup', drop); lane.addEventListener('pointercancel', drop);
+lane.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key], g = e.target.closest('.grab'), b = e.target.closest('.blk'); if ((e.key === 'Enter' || e.key === ' ') && b) { e.preventDefault(); e.stopPropagation(); choose(b.dataset.id); const x = item(on); return go(x.id[0] === 'c' ? pos(x) : place(x)[0]); }
+  if (e.key === 'Delete' || e.key === 'Backspace') { if (b) on = b.dataset.id; e.preventDefault(); return remove(); } if (e.key === 'Escape') return choose(null);
+  if (!d) return; e.preventDefault(); if (!e.repeat) keep(); const step = d * (e.shiftKey ? 1 : .1);
+  if (g) { const x = item(on); end(x, g.dataset.end, x[g.dataset.end] + step); } else if (b) { on = b.dataset.id; const x = item(on);
+    if (x.id[0] === 'c') { const i = clips.indexOf(x), j = clamp(i + d, 0, clips.length - 1); clips.splice(i, 1); clips.splice(j, 0, x); ui.say(`Clip is now number ${j + 1}`); } else { const [lo, hi] = limits(x), w = x.b - x.a; x.a = r1(clamp(x.a + step, lo, hi - w)); x.b = r1(x.a + w); } }
+  const x = item(on); go(x.id[0] === 'c' ? pos(x) : place(x)[0]); draw(); });
+function remove() { const x = item(on); if (!x) return; if (x.id[0] === 'c') { if (clips.length === 1) return; keep(); const i = clips.indexOf(x); clips.splice(i, 1); on = clips[Math.min(i, clips.length - 1)].id; } else { keep(); caps.splice(caps.indexOf(x), 1); on = null; } v0 = clamp(v0, 0, maxV()); go(Math.min(p, total() - .1)); draw(); ui.say('Deleted'); }
+$('#del').onclick = () => { film.stop(); remove(); };
+$('#split').onclick = () => { film.stop(); const c = clips[ci], t = r1(film.t); if (t - c.a < .5 || c.b - t < .5) return ui.toast('Move the line further into a clip, then split'); keep(); clips.splice(ci + 1, 0, { id: 'c' + ++no, a: t, b: c.b }); c.b = t; ci++; on = clips[ci].id; film.to(t); draw(); };
+function addCap() { film.stop(); const t = r1(film.t), c = clips[ci]; if (caps.some(k => t > k.a - .3 && t < k.b && home(k) === c)) return ui.toast('There is a caption here already. Move the line to a gap.'); const nxt = Math.min(c.b, ...caps.filter(k => k.a >= t && home(k) === c).map(k => k.a)); if (nxt - t < .5) return ui.toast('The gap is too short here'); keep(); const k = { id: 't' + ++no, a: t, b: r1(Math.min(nxt, t + 2.5)), text: '' }; caps.push(k); caps.sort((x, y) => x.a - y.a); on = k.id; draw(); $('#txt').focus(); }
+const undo = () => { if (past.length) { [clips, caps, on] = JSON.parse(past.pop()); $('#side').dataset.k = ''; ci = 0; v0 = clamp(v0, 0, maxV()); go(Math.min(p, total() - .1)); draw(); } }; $('#undo').onclick = undo;
+const setZoom = z => { zoom = clamp(z, 1, 8); v0 = clamp(p - span() / 2, 0, maxV()); draw(); }; $('#zi').onclick = () => setZoom(zoom * 2); $('#zo').onclick = () => setZoom(zoom / 2); $('#pan').oninput = e => { v0 = +e.target.value; draw(); };
+$('#save').onclick = e => { const b = e.currentTarget; film.stop(); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast(`Saved, ${clock(total(), 0)} long`, { kind: 'good' }); }, 900); };
+if (ui.state === 'one-clip') go(10.6); else { const x = item(on); go((x.id[0] === 'c' ? pos(x) : place(x)[0]) + 1.2); if (zoom > 1) v0 = clamp(p - span() / 2, 0, maxV()); }
+if (ui.state === 'zoomed') setZoom(4); draw(); new ResizeObserver(() => { if (!live) draw(); }).observe(lane);
+</script>
+</body>
+</html>

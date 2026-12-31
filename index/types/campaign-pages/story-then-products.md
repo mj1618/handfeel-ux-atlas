@@ -73,3 +73,4 @@ Picture, text, products below each other, pictures edge to edge.
 - [Lookbook with prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/campaign-pages/lookbook-with-prices.md): One large picture at a time with a price on each thing. Press a price to add it.
 - [Landing pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/landing-pages.md): Tell a visitor what this is, who it is for and what to do next.
 - [Hero sections](https://mj1618.github.io/handfeel-ux-atlas/index/types/heroes.md): Show visitors in five seconds what this is, whether it suits them and what to do next.
+- Alternative to [Campaign microsite: one story, one action](https://mj1618.github.io/handfeel-ux-atlas/index/types/quiz-and-campaign-pages/one-story-campaign.md) in Quiz and campaign pages: One large promise, four short steps with a picture that changes, and one button that is always near.

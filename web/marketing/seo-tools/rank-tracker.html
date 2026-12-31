@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rank tracker</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .stage { max-width: 960px; margin: 0 auto; padding: 32px; display: grid; gap: 24px; }
+  .stage > * { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .head > :first-child { flex: 1 1 260px; min-width: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  h1:focus, h2:focus { outline: none; }
+  h1:focus-visible, h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+  .ph { display: none; } /* words that replace the table head on a phone */
+  @media (max-width: 671px) { .ph { display: inline; } }
+  /* ---- this option ---- */
+  .stage { max-width: 1120px; }
+  .now { display: grid; gap: 12px; } .now__h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .now__h h2 { font-size: var(--fs-24); line-height: 32px; flex: 1 1 300px; min-width: 0; overflow-wrap: anywhere; } .now svg.c { width: 100%; height: 240px; display: block; overflow: visible; touch-action: pan-y; }
+  .c .g { stroke: var(--line); } .c .g1 { stroke: var(--line-press); } .c text { font-size: 12px; fill: var(--text-muted); font-family: var(--font-ui); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; } .c .us { fill: none; stroke: var(--c1); stroke-width: 2.5; } .c .them { fill: none; stroke: var(--text-muted); stroke-width: 1.5; } .c .dot { fill: var(--c1); } .c .dot2 { fill: var(--text-muted); } .c .note { stroke: var(--line-field); stroke-dasharray: 3 3; } .c .zone { fill: var(--wash-1); }
+  .up { color: var(--good); } .down { color: var(--bad); } .move { display: inline-flex; align-items: center; gap: 4px; } .ui-table tbody tr { cursor: pointer; } .w { border: 0; background: none; font: inherit; color: inherit; padding: 4px 0; text-align: left; cursor: pointer; font-weight: var(--fw-medium); overflow-wrap: anywhere; } #tabs .ui-tab { min-width: 32px; } .place { font-weight: var(--fw-strong); } .spark { width: 96px; height: 24px; display: inline-block; vertical-align: middle; } .spark path { fill: none; stroke: var(--text-muted); stroke-width: 1.5; }
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="head"><h1 id="title" tabindex="-1"></h1><button class="ui-btn" type="button" id="add"><i data-ui-icon="plus sm"></i>Add words</button></header>
+  <section class="now" id="now" aria-labelledby="word"><div class="now__h"><h2 id="word"></h2><button class="ui-btn" type="button" data-ui-menu="rival"><span id="rl" data-ui-label>Compare with nobody</span><i data-ui-icon="chevron-down sm"></i></button></div><div id="chart"></div></section>
+  <div id="tab"><div class="ui-tabs" role="tablist" aria-label="Words" id="tabs"><button class="ui-tab" role="tab" data-value="all" aria-controls="panel">All</button><button class="ui-tab" role="tab" data-value="up" aria-controls="panel">Up</button><button class="ui-tab" role="tab" data-value="down" aria-controls="panel">Down</button><button class="ui-tab" role="tab" data-value="near" aria-controls="panel">Nearly on page one</button></div>
+  <div id="panel" class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Word</th><th class="is-num">Place</th><th>Since 1 December</th><th>12 weeks</th><th class="is-num">Searches a month</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+  <div id="none" hidden></div>
+</main>
+<div class="ui-menu" id="rival" popover><button class="ui-menu__item" role="menuitemradio" aria-checked="true" data-r=""><i data-ui-icon="check"></i><span>Compare with nobody</span></button><button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-r="Table &amp; Clay"><i data-ui-icon="check"></i><span>Compare with Table &amp; Clay</span></button></div>
+<dialog class="ui-dialog" id="dlg" aria-labelledby="dlg-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dlg-t">Add words</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="new">Words people search for</label><textarea class="ui-textarea" id="new" rows="5" aria-describedby="new-h" autofocus></textarea><p class="ui-help" id="new-h">One on each line. We look them up tonight in Google, Australia.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="ok" type="button">Add words</button></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const put = (node, text) => { if (node && node.textContent !== text) node.textContent = text; }; /* only what changed */
+const every = (ms, fn) => setInterval(() => { if (!document.hidden && !(window.hf && hf.paused)) fn(); }, ms);
+const keepFocus = (key, draw) => { const a = document.activeElement, k = a && a.closest && a.closest('[' + key + ']') && a.getAttribute(key); draw(); if (k) { const n = $('[' + key + '="' + k + '"]'); if (n) n.focus({ preventScroll: true }); } };
+/* ---- this option ---- */
+/* 12 weeks, Monday places, last one is today. 101 is not in the first 100 */
+const W = [['stoneware bowls', 2400, [14, 13, 14, 12, 12, 11, 11, 11, 6, 5, 4, 4], 9, 'New title, 3 Dec'], ['olive wood board', 1900, [3, 3, 4, 3, 3, 2, 3, 2, 2, 2, 2, 2], 5], ['cast iron pan 26 cm', 1300, [7, 7, 6, 6, 7, 6, 6, 5, 8, 12, 17, 19], 3], ['linen napkins', 1100, [9, 9, 8, 9, 8, 8, 8, 8, 8, 8, 8, 8], 12], ['serving platter', 880, [22, 21, 19, 18, 18, 16, 15, 14, 13, 12, 12, 11], 6], ['enamel roasting dish', 720, [31, 30, 28, 28, 25, 24, 22, 20, 18, 16, 15, 14], 20], ['how to oil a wooden board', 590, [5, 4, 4, 3, 3, 2, 2, 1, 1, 1, 1, 1], 8], ['glass jug 1 litre', 480, [6, 6, 7, 6, 6, 7, 7, 7, 8, 8, 9, 9], 4], ['handmade ceramic dinnerware set for four people', 210, [101, 101, 101, 101, 64, 58, 51, 48, 44, 40, 38, 36], 2]].map(([w, vol, p, r, note]) => ({ w, vol, p, r: p.map((x, i) => Math.max(1, Math.round(r + Math.sin(i * 1.3) * 1.6))), note }));
+const S = ui.state; let cur = S === 'dropped' ? 2 : 0, show = 'all', rival = S === 'compare' ? 'Table & Clay' : '';
+const DAYS = Array.from({ length: 12 }, (_, i) => ui.date.addDays(ui.date.today(), (i - 11) * 7)), day = (d) => `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`;
+const nth = (n) => n > 100 ? 'not in 100' : n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'), now = (x) => x.p[11], was = (x) => x.p[7], diff = (x) => was(x) - now(x);
+const moved = (x) => x.fresh ? 'First result tonight' : diff(x) ? `<span class="move ${diff(x) > 0 ? 'up' : 'down'}">${icon(diff(x) > 0 ? 'arrow-up' : 'arrow-down', 'sm')}${diff(x) > 0 ? 'Up' : 'Down'} ${Math.abs(diff(x))}</span>` : '<span class="ui-muted">No change</span>';
+function chart() { const x = W[cur], box = el('chart'), wide = Math.max(280, box.clientWidth), H = 240, L = 34, R = 12, T = 12, B = 28; if (x.fresh) { box.innerHTML = '<p class="quiet" style="padding:48px 0">The first place comes tonight, then one each day.</p>'; return; }
+  const all = [...x.p, ...(rival ? x.r : [])].filter((n) => n <= 100), max = Math.max(10, Math.ceil(Math.max(...all) / 10) * 10), X = (i) => L + i * (wide - L - R) / 11, Y = (n) => T + (n - 1) * (H - T - B) / (max - 1), path = (p) => p.map((n, i) => n > 100 ? '' : `${i && p[i - 1] <= 100 ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(n).toFixed(1)}`).join(''), step = wide < 520 ? 4 : 2;
+  const ticks = [1, ...[10, 20, 30, 40, 50, 60, 70].filter((n) => n <= max && (max <= 30 || n % 20 === 0 || n === 10))];
+  box.innerHTML = `<svg class="c" role="img" viewBox="0 0 ${wide} ${H}" aria-label="Place for ${esc(x.w)} over 12 weeks, from ${nth(x.p[0])} to ${nth(now(x))}"><rect class="zone" x="${L}" y="${T}" width="${wide - L - R}" height="${Y(10) - T}"/>${ticks.map((n) => `<line class="g${n === 10 ? ' g1' : ''}" x1="${L}" x2="${wide - R}" y1="${Y(n)}" y2="${Y(n)}"/><text x="${L - 10}" y="${Y(n) + 4}" text-anchor="end">${n}</text>`).join('')}${DAYS.map((d, i) => (11 - i) % step ? '' : `<text x="${X(i)}" y="${H - 6}" text-anchor="${i === 11 ? 'end' : 'middle'}">${i === 11 ? 'Today' : day(d)}</text>`).join('')}${x.note ? `<line class="note" x1="${X(7.4)}" x2="${X(7.4)}" y1="${T}" y2="${H - B}"/><text x="${X(7.4) - 6}" y="${H - B - 8}" text-anchor="end">${x.note}</text>` : ''}${rival ? `<path class="them" d="${path(x.r)}"/><circle class="dot2" cx="${X(11)}" cy="${Y(x.r[11])}" r="4"/>` : ''}<path class="us" d="${path(x.p)}"/><circle class="dot" cx="${X(11)}" cy="${Y(Math.min(now(x), max))}" r="5"/><text x="${L + 8}" y="${Math.max(Y(10) - 8, T + 14)}">Page one</text></svg>${rival ? `<ul class="ui-legend"><li class="ui-s1">You <b>${nth(now(x))}</b></li><li class="ui-s0">${esc(rival)} <b>${nth(x.r[11])}</b></li></ul>` : ''}`; }
+const spark = (x) => x.fresh ? '' : `<svg class="spark" viewBox="0 0 96 24" aria-hidden="true"><path d="${x.p.map((n, i) => { const a = x.p.map((v) => Math.min(v, 70)), lo = Math.min(...a), hi = Math.max(...a, lo + 4); return `${i ? 'L' : 'M'}${(i * 8.5 + 1).toFixed(1)} ${(3 + (a[i] - lo) / (hi - lo) * 18).toFixed(1)}`; }).join('')}"/></svg>`;
+function draw() { const one = W.filter((x) => !x.fresh && now(x) <= 10).length; put(el('title'), `${one} of ${W.length} words are on page one`); const x = W[cur]; put(el('word'), x.fresh ? x.w : `“${x.w}” is ${now(x) > 100 ? 'not in the first 100' : nth(now(x))}${diff(x) ? `, ${diff(x) > 0 ? 'up' : 'down'} from ${nth(was(x))}` : ''}`); chart();
+  const l = W.map((v, i) => [v, i]).filter(([v]) => show === 'all' || (!v.fresh && (show === 'up' ? diff(v) > 0 : show === 'down' ? diff(v) < 0 : now(v) > 10 && now(v) <= 20)));
+  keepFocus('data-k', () => { el('rows').innerHTML = l.map(([v, i]) => `<tr data-i="${i}" aria-selected="${i === cur}"><td data-m="title"><button class="w" type="button" data-k="w${i}" aria-pressed="${i === cur}">${esc(v.w)}</button></td><td class="is-num place" data-m="end">${v.fresh ? '' : nth(now(v))}</td><td data-m="meta">${moved(v)}</td><td>${spark(v)}</td><td class="is-num" data-m="meta-end">${v.vol ? v.vol.toLocaleString('en-AU') + '<span class="ph"> searches</span>' : 'Tonight'}</td></tr>`).join('') || '<tr><td data-m="title" colspan="5">None at the moment</td></tr>'; }); }
+el('rows').addEventListener('click', (e) => { const r = e.target.closest('tr[data-i]'); if (!r) return; cur = +r.dataset.i; draw(); if (el('now').getBoundingClientRect().top < 0) scrollTo({ top: 0 }); ui.say(el('word').textContent); });
+el('tabs').addEventListener('ui:change', (e) => { show = e.detail.value; draw(); });
+el('rival').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) { rival = b.dataset.r; chart(); } });
+el('add').onclick = () => ui.open('dlg', el('add'));
+const empty = (on) => { el('now').hidden = el('tab').hidden = on; el('none').hidden = !on; if (on) { put(el('title'), 'Places in search'); el('none').innerHTML = '<div class="ui-empty"><h3>Which words should people find you with?</h3><p>Add the words your customers would type. You see your place for each, every day.</p></div>'; } };
+el('ok').onclick = () => { const l = el('new').value.split('\n').map((s) => s.trim().toLowerCase()).filter((s, i, a) => s && a.indexOf(s) === i), add = l.filter((s) => !W.some((x) => x.w === s)); if (!l.length) return el('new').focus(); const at = W.length; add.forEach((w) => W.push({ w, vol: 0, fresh: true, p: Array(12).fill(101), r: Array(12).fill(5) })); ui.close('dlg'); el('new').value = ''; empty(false); if (add.length) cur = at; show = 'all'; draw(); const u = W.length; ui.toast(add.length ? `${add.length} ${add.length === 1 ? 'word' : 'words'} added` : 'You follow these already', add.length ? { action: 'Undo', onAction() { W.splice(at, u - at); cur = 0; if (W.length) draw(); else empty(true); } } : {}); };
+if (S === 'empty') { W.length = 0; empty(true); } else draw(); if (S === 'compare') setTimeout(() => { put(el('rl'), 'Compare with Table & Clay'); $$('#rival [data-r]').forEach((b) => b.setAttribute('aria-checked', String(!!b.dataset.r))); }, 0); if (S === 'add-words') setTimeout(() => ui.open('dlg'), 0);
+let ww = innerWidth; addEventListener('resize', () => { if (innerWidth !== ww && W.length) { ww = innerWidth; chart(); } });
+</script>
+</body>
+</html>

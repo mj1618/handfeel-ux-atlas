@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site audit report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .stage { max-width: 960px; margin: 0 auto; padding: 32px; display: grid; gap: 24px; }
+  .stage > * { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .head > :first-child { flex: 1 1 260px; min-width: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  h1:focus, h2:focus { outline: none; }
+  h1:focus-visible, h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+  .ph { display: none; } /* words that replace the table head on a phone */
+  @media (max-width: 671px) { .ph { display: inline; } }
+  /* ---- this option ---- */
+  .top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; } .score { display: flex; align-items: baseline; gap: 8px; } .score b { font-size: 72px; line-height: 72px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .score span { color: var(--text-muted); }
+  .top h1 { font-size: var(--fs-16); line-height: 24px; }
+  .issues { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); } .issues > li + li { border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto 16px; gap: 0 14px; align-items: center; width: 100%; padding: 16px 20px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--r-lg); } .row:hover { background: var(--wash-1); } .row b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .row small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .row > :first-child { color: var(--text-muted); } .is-bad .row > :first-child { color: var(--bad); } .is-warn .row > :first-child { color: var(--warn); } .row > .ui-num { color: var(--text-muted); } .row[aria-expanded="true"] > :last-child { transform: rotate(180deg); }
+  .is-fixed .row b { font-weight: var(--fw-regular); color: var(--text-muted); }
+  .fix { padding: 0 20px 20px 54px; display: grid; gap: 16px; } .fix ul { list-style: none; margin: 0; padding: 0; } .fix li { display: flex; flex-wrap: wrap; gap: 0 16px; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); } .fix li span:first-child { overflow-wrap: anywhere; min-width: 0; }
+  .busy { display: grid; gap: 12px; max-width: 520px; padding: 48px 0; }
+  @media (max-width: 640px) { .top { grid-template-columns: minmax(0, 1fr) auto; } .top > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; } .score b { font-size: 56px; line-height: 60px; } .row { padding: 14px 16px; gap: 0 10px; } .fix { padding: 0 16px 16px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="top" id="top"><div class="score"><b id="score"></b><span>of 100</span></div><div><h1 id="title" tabindex="-1">Site health of northgate.example</h1><p class="quiet" id="since"></p></div><button class="ui-btn" id="again" type="button"><i data-ui-icon="refresh sm"></i>Check again</button></header>
+  <div id="res" class="ui-stack ui-stack--lg"><div class="ui-figs" role="tablist" aria-label="Kind of problem" id="figs"></div><section id="panel"><div class="ui-heading"><h2 id="lt"></h2></div><ul class="issues" id="list"></ul></section></div>
+  <div id="other" hidden></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const put = (node, text) => { if (node && node.textContent !== text) node.textContent = text; }; /* only what changed */
+const every = (ms, fn) => setInterval(() => { if (!document.hidden && !(window.hf && hf.paused)) fn(); }, ms);
+const keepFocus = (key, draw) => { const a = document.activeElement, k = a && a.closest && a.closest('[' + key + ']') && a.getAttribute(key); draw(); if (k) { const n = $('[' + key + '="' + k + '"]'); if (n) n.focus({ preventScroll: true }); } };
+/* ---- this option ---- */
+const I = [
+  { id: 'lost', kind: 'search', tone: 'bad', pts: 7, name: '14 pages cannot be found', sub: 'About 210 people a month land on an error', how: 'Send each old address to the page that replaced it.', pages: [['/shop/bowls-winter', '96 visits'], ['/shop/linen-napkin-grey', '41 visits'], ['/guides/wood-care-2024', '22 visits']], more: 11 },
+  { id: 'slow', kind: 'speed', tone: 'bad', pts: 6, name: '48 product pages need 5.2 seconds to open', sub: 'Aim for under 2.5. The pictures are too large', how: 'Shrink the pictures to 1,600 pixels wide. That alone takes off about 3 seconds.', pages: [['/shop/stoneware-bowl-24', '6.8 seconds'], ['/shop/serving-platter-oval', '6.1 seconds'], ['/shop/cast-iron-pan-26', '5.9 seconds']], more: 45 },
+  { id: 'same', kind: 'search', tone: 'warn', pts: 4, name: '23 pages share the title “Shop”', sub: 'Search engines cannot tell them apart', how: 'Start each title with the product, then the shop: “Stoneware bowl, 24 cm | Northgate Home”.', pages: [['/shop/glass-jug', 'Shop'], ['/shop/tea-towels', 'Shop'], ['/shop/water-glasses', 'Shop']], more: 20 },
+  { id: 'alt', kind: 'access', tone: 'warn', pts: 3, name: '31 pictures have no description', sub: 'People who cannot see them do not know what is shown', how: 'Say in a few words what is in the picture, without “picture of”.', pages: [['/shop/enamel-roasting-dish', '6 pictures'], ['/shop/salad-servers', '4 pictures'], ['/about', '3 pictures']], more: 9 },
+  { id: 'desc', kind: 'search', tone: '', pts: 1, name: '9 pages have no search description', sub: 'Search engines pick a sentence themselves', how: 'Write one or two sentences, up to 155 letters.', pages: [['/shop/gift-cards', 'Empty'], ['/visit', 'Empty']], more: 7 },
+  { id: 'pale', kind: 'access', tone: '', pts: 1, name: 'Pale text on the sale page', sub: 'Hard to read in bright light', how: 'Make the grey darker, to a contrast of at least 4.5 to 1.', pages: [['/sale', 'Contrast 3.1']], more: 0 }];
+let show = 'all', open = null, base = 78, fixed = []; const S = ui.state; if (S === 'issue-open') open = 'lost'; if (S === 'marked-fixed') fixed = ['lost'];
+const KIND = { all: 'Everything', search: 'Found in search', speed: 'Speed', access: 'Accessibility' }, SCORE = { search: 82, speed: 61, access: 88 };
+el('figs').innerHTML = Object.keys(KIND).map((k) => `<button class="ui-fig" role="tab" data-value="${k}" aria-controls="panel"><b></b><span>${KIND[k]}</span></button>`).join('');
+const li = (x) => { const done = fixed.includes(x.id); return `<li class="${done ? 'is-fixed' : x.tone ? 'is-' + x.tone : ''}"><button class="row" type="button" data-k="${x.id}" aria-expanded="${open === x.id}">${icon(done ? 'check' : x.tone === 'bad' ? 'x-circle' : x.tone ? 'alert' : 'info')}<span><b>${x.name}</b><small>${done ? 'You fixed this. The next check makes sure' : x.sub}</small></span><span class="ui-num">${done ? '' : `+${x.pts} ${x.pts === 1 ? 'point' : 'points'}`}</span>${icon('chevron-down', 'sm')}</button>${open === x.id ? `<div class="fix"><p>${x.how}</p><ul>${x.pages.map(([a, b]) => `<li><span>${a}</span><span class="ui-muted ui-num">${b}</span></li>`).join('')}${x.more ? `<li><span class="ui-muted">and ${x.more} more</span></li>` : ''}</ul><div class="btns"><button class="ui-btn" type="button" data-k="f-${x.id}" data-fix="${x.id}">${done ? 'Not fixed yet' : 'Mark as fixed'}</button></div></div>` : ''}</li>`; };
+function draw() { put(el('score'), String(base)); put(el('since'), base === 78 ? '6 better than on 1 December. 214 pages checked today' : `Was 78 this morning. 214 pages checked just now`);
+  const left = I.filter((x) => !x.gone), l = left.filter((x) => show === 'all' || x.kind === show).sort((a, b) => fixed.includes(a.id) - fixed.includes(b.id) || b.pts - a.pts);
+  $$('.ui-fig').forEach((f) => { const k = f.dataset.value; put($('b', f), String(k === 'all' ? left.length : Math.min(100, SCORE[k] + I.filter((x) => x.gone && x.kind === k).reduce((a, x) => a + x.pts * 2, 0)))); if (k === 'all') put($('span', f), 'Things to fix'); });
+  put(el('lt'), show === 'all' ? 'Fix these first' : KIND[show]); keepFocus('data-k', () => { el('list').innerHTML = l.map(li).join('') || '<li style="padding:20px">Nothing to fix here</li>'; }); }
+el('list').addEventListener('click', (e) => { const f = e.target.closest('[data-fix]'), r = e.target.closest('.row'); if (f) { const id = f.dataset.fix; fixed = fixed.includes(id) ? fixed.filter((x) => x !== id) : [...fixed, id]; open = null; draw(); $(`[data-k="${id}"]`).focus({ preventScroll: true }); ui.say(fixed.includes(id) ? 'Marked as fixed' : 'Back on the list'); } else if (r) { open = open === r.dataset.k ? null : r.dataset.k; draw(); } });
+el('figs').addEventListener('ui:change', (e) => { show = e.detail.value; open = null; draw(); });
+const other = (html) => { el('res').hidden = !!html; el('other').hidden = !html; el('other').innerHTML = html || ''; if (html) ui.enhance(el('other')); };
+let n = 0, clock; const check = (from = 0, by = 9) => { n = from; el('again').hidden = true; other(`<div class="busy"><h2>Checking your pages</h2><progress class="ui-progress" max="214" value="${n}" aria-label="Pages checked"></progress><p class="quiet" id="cnt">${n} of 214 pages. You can leave this page</p><div class="btns"><button class="ui-btn" type="button" id="halt">Stop</button></div></div>`); const end = () => { clearInterval(clock); el('again').hidden = false; other(''); }; el('halt').onclick = () => { end(); el('again').focus(); ui.toast('Stopped. You see the last full check'); };
+  clearInterval(clock); clock = every(120, () => { n += by; if (n < 214) { $('progress', el('other')).value = n; put(el('cnt'), `${n} of 214 pages. You can leave this page`); return; } end(); const g = I.filter((x) => fixed.includes(x.id) && !x.gone); g.forEach((x) => { x.gone = true; base += x.pts; }); fixed = []; draw(); el('title').focus({ preventScroll: true }); ui.toast(g.length ? `${g.length === 1 ? 'It is' : 'They are'} fixed. Your score is ${base}` : 'Checked. Nothing has changed', { kind: g.length ? 'good' : 'info' }); }); };
+el('again').onclick = () => check();
+draw(); if (S === 'checking') check(96, 1);
+if (S === 'all-good') { base = 100; I.forEach((x) => { x.gone = true; }); draw(); put(el('since'), '214 pages checked today'); other('<div class="ui-empty"><i data-ui-art="done"></i><h3>Nothing to fix</h3><p>We check again on Monday 4 January and email you if something breaks.</p></div>'); }
+if (S === 'cannot-read') { draw(); $('.score').hidden = true; $('.top').style.gridTemplateColumns = 'minmax(0,1fr) auto'; el('top').children[1].style.gridRow = '1'; el('top').children[1].style.gridColumn = '1'; put(el('since'), 'Last tried at 9:14 am'); other('<div class="ui-alert ui-alert--bad"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">We cannot read your website</p><p>It asks visitors for a password. Search engines cannot get in either. Take the password off, then check again.</p></div></div>'); }
+</script>
+</body>
+</html>

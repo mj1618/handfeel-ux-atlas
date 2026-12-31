@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live check-in dashboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-20); line-height: 32px; letter-spacing: -.012em; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.why { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .why span { color: var(--text-muted); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.rows > li { border-bottom: 1px solid var(--line); }
+.n { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); border-radius: 4px; }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 38px; line-height: 44px; } }
+.big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-4); } .big b { font-size: 72px; line-height: 76px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; } .big span { font-size: var(--fs-20); color: var(--text-muted); }
+.prog { height: 14px; border-radius: 7px; margin-top: var(--sp-3); } .prog i { border-radius: 7px; transition: width var(--dur-3); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8) var(--sp-10); }
+.rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; min-height: 52px; padding: 8px 0; } .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .rows .track { grid-column: 1 / -1; } .rows b { font-variant-numeric: tabular-nums; }
+.arr { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; height: 132px; } .arr div { display: grid; grid-template-rows: 20px minmax(0, 1fr) 22px; text-align: center; font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .arr i { align-self: end; height: calc(var(--v) * 1%); min-height: 2px; background: color-mix(in oklab, var(--c1) 45%, var(--surface)); border-radius: 3px 3px 0 0; } .arr div:last-child i { background: var(--c1); } .arr small { color: var(--text-muted); font-size: var(--fs-12); line-height: 22px; border-top: 1px solid var(--line-press); white-space: nowrap; }
+.find { max-width: 520px; } #res:empty { display: none; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 640px) { .big b { font-size: 60px; line-height: 64px; } .find { max-width: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1>Northgate Health Day</h1><button class="ui-btn ui-btn--sm" id="live"><i data-ui-icon="pause sm"></i>Pause</button></header>
+  <div class="ui-alert ui-alert--warn" id="off" hidden><i data-ui-icon="offline"></i><div class="ui-alert__body"><p class="ui-alert__title">Side door has been offline for 6 minutes</p><p>It goes on scanning. Its guests are added here as soon as it is back, so the real number is higher.</p></div></div>
+  <section aria-label="Inside now"><p class="big"><b id="in"></b><span id="of"></span></p><span class="track prog"><i id="pr"></i></span><p class="why" id="why" style="margin-top:12px"></p></section>
+  <section class="ui-stack ui-stack--sm"><div class="ui-field find"><label class="ui-label" for="q">Find a guest without a ticket in hand</label><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" placeholder="Name or order number" autocomplete="off"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-clear hidden aria-label="Clear"><i data-ui-icon="x sm"></i></button></div></div><ul class="rows find" id="res"></ul></section>
+  <div class="cols"><section><div class="ui-heading"><h2>Doors</h2></div><ul class="rows" id="doors"></ul></section>
+  <section><div class="ui-heading"><h2>Arrivals every 15 minutes</h2></div><div class="arr" id="arr" role="img"></div></section>
+  <section><div class="ui-heading"><h2>Still to come, by ticket</h2></div><ul class="rows" id="kinds"></ul></section>
+  <section><div class="ui-heading"><h2>Just arrived</h2></div><ul class="rows" id="last"></ul></section></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], LDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()], sum = (a, f = x => x) => a.reduce((t, x) => t + f(x), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => '$' + Math.round(n).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// ---- The same invented event in every ticket option: Northgate Health Day, Saturday 30 January 2027, 480 seats, on sale 90 days before.
+const TODAY = D.today(), EVENT = D.fromIso('2027-01-30'), SEATS = 480;
+const TYPES = [{ id: 'early', n: 'Early bird', p: 35, cap: 120 }, { id: 'std', n: 'Standard', p: 49, cap: 260 }, { id: 'stu', n: 'Student', p: 25, cap: 60 }, { id: 'front', n: 'Front rows', p: 79, cap: 40 }];
+// Tickets sold in all, by days left, from 90 down to 0: a rush at the start, calm weeks with better weekends, a rush at the end.
+const curve = (x, s, k = 0) => { const u = (90 - x) / 90, t = u + .008 * Math.sin(u * 80 + k) * (u > 0 && u < 1); return u ? s * (.34 * (1 - Math.exp(-t * 6)) + .4 * t + .26 * t ** 6) : 0; };
+const LAST = x => Math.round(curve(x, 421, 2));
+const DOORS = ['Main door', 'Side door', 'Staff and speakers'], CAP = { early: 118, std: 241, stu: 49, front: 38 }, EXP = 446;
+let G, now, q = '', run = true, mode, late = 0;
+const clock = m => (Math.floor(m / 60) % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + (m < 720 ? ' am' : ' pm');
+function make(count, at) {
+  const r = rnd(90210), A = 'Ailsa Ben Carmen Dev Elena Farid Grace Hugo Ines Jonas Kira Leo Mina Noah Olga Pavel Quinn Ruth Sami Tess Uma Viktor Wanda'.split(' '), B = 'McKinnon Okafor Tanaka Moreau Krause Menon Whitcombe Ashgrove Calloway Marlowe Redfern Thornbury Lindqvist Delgado Adebayo Pellrowe Sorensen Vance Yilmaz Zammit'.split(' ');
+  const kinds = Object.entries(CAP).flatMap(([k, n]) => Array(n).fill(k)); for (let i = kinds.length - 1; i; i--) { const j = Math.floor(r() * (i + 1)); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
+  G = kinds.map((k, i) => ({ k, n: A[i % 23] + ' ' + B[(i * 7 + Math.floor(i / 23)) % 20], o: 'NHD-' + (1204 + i), at: null })); now = at;
+  for (let i = 0; i < count; i++) { const g = G[i]; g.at = Math.round(510 + (at - 510) * (count > 400 ? .72 : 1) * (.18 + .82 * (i / count) ** .75)); g.door = DOORS[r() < .64 ? 0 : r() < .8 ? 1 : 2]; }
+}
+const inside = () => G.filter(g => g.at !== null);
+function draw() {
+  const I = inside(), n = I.length, rest = EXP - n, off = mode === 'door-offline';
+  $('#in').textContent = n; $('#of').textContent = 'inside of ' + EXP + ' expected'; $('#pr').style.setProperty('--v', n / EXP * 100);
+  const five = I.filter(g => g.at > now - 5 && g.at <= now).length;
+  $('#why').innerHTML = !n ? 'Doors open at 8:30 am. <span>It is ' + clock(now) + '.</span>' : rest ? many(rest, 'guest') + ' still to come. <span>' + five + ' came in the last 5 minutes. Opening talk at 10 am, now ' + clock(now) + '.</span>' : 'Everybody is here.';
+  $('#doors').innerHTML = DOORS.map((d, k) => { const x = I.filter(g => g.door === d), f = x.filter(g => g.at > now - 5).length; return '<li><span>' + d + '<small>' + (off && k === 1 ? '<span class="ui-badge ui-badge--warn">Offline since ' + clock(now - 6) + '</span>' : x.length ? f + ' in the last 5 minutes' : 'Nobody yet') + '</small></span><b>' + x.length + '</b></li>'; }).join('');
+  const Q = [510, 525, 540, 555, 570, 585, 600].filter(m => m <= Math.max(now, 510)), c = Q.map(m => I.filter(g => g.at >= m && (g.at < m + 15 || m === 600)).length), hi = Math.max(...c, 1);
+  $('#arr').innerHTML = Q.map((m, i) => '<div><span>' + c[i] + '</span><i style="--v:' + c[i] / hi * 100 + '"></i><small>' + clock(m).slice(0, -3) + '</small></div>').join(''); $('#arr').setAttribute('aria-label', Q.map((m, i) => 'From ' + clock(m) + ': ' + c[i]).join(', '));
+  $('#kinds').innerHTML = TYPES.map(t => { const x = I.filter(g => g.k === t.id).length, l = CAP[t.id] - x; return '<li><span>' + t.n + '<small>' + x + ' of ' + CAP[t.id] + ' inside</small></span><b>' + (l || 'All here') + '</b><span class="track"><i style="--v:' + x / CAP[t.id] * 100 + '"></i></span></li>'; }).join('');
+  $('#last').innerHTML = I.sort((a, b) => b.at - a.at || (b.s || 0) - (a.s || 0)).slice(0, 5).map(g => '<li><span>' + g.n + '<small>' + TYPES.find(t => t.id === g.k).n + ', ' + g.door.toLowerCase() + '</small></span><span class="n ui-muted">' + clock(g.at) + '</span></li>').join('') || '<li><span class="ui-muted">The first guests appear here</span></li>';
+}
+const found = () => { const h = q ? G.filter(g => ui.matches(g.n + ' ' + g.o, q)).sort((a, b) => (a.at !== null) - (b.at !== null)).slice(0, 5) : []; $('#res').innerHTML = !q ? '' : h.map(g => '<li><span>' + ui.mark(g.n, q) + '<small>' + TYPES.find(t => t.id === g.k).n + ', ' + ui.mark(g.o, q) + '</small></span>' + (g.at !== null ? '<span class="ui-status ui-status--done">In since ' + clock(g.at) + '</span>' : '<button class="ui-btn ui-btn--sm" data-o="' + g.o + '" aria-label="Check in ' + g.n + '">Check in</button>') + '</li>').join('') || '<li><span>No guest called “' + esc(q) + '”<small>Try the family name, or the number in the order email.</small></span></li>'; };
+$('#q').oninput = e => { q = e.target.value.trim(); found(); };
+$('#res').onclick = e => { const b = e.target.closest('[data-o]'); if (!b) return; const g = G.find(x => x.o === b.dataset.o); g.at = now; g.door = DOORS[0]; g.s = ++late; found(); draw(); $('#q').focus(); ui.toast(g.n + ' is checked in', { action: 'Undo', onAction: () => { g.at = null; found(); draw(); } }); };
+// While the page is live a guest comes in every two seconds and the clock moves on.
+let beat = 0; setInterval(() => { if (!run || window.hf?.paused || document.hidden || mode === 'before-doors' || mode === 'all-inside') return; const g = G.find(x => x.at === null); if (!g) return; if (++beat % 9 === 0) now++; g.at = now; g.s = ++late; g.door = DOORS[mode === 'door-offline' ? 0 : beat % 5 === 0 ? 2 : beat % 3 === 0 ? 1 : 0]; draw(); if (q && !$('#res').contains(document.activeElement)) found(); }, 2200);
+$('#live').onclick = () => { run = !run; $('#live').innerHTML = ui.icon(run ? 'pause' : 'play', 'sm') + (run ? 'Pause' : 'Go on live'); $('#of').textContent = 'inside of ' + EXP + ' expected'; ui.say(run ? 'Live again' : 'Paused at ' + clock(now)); };
+document.addEventListener('ui:state', () => { mode = ui.state; run = true; late = 0; q = mode === 'find-a-guest' ? 'okafor' : ''; $('#q').value = q; $('#off').hidden = mode !== 'door-offline'; $('#live').hidden = ['before-doors', 'all-inside'].includes(mode); make(...({ 'before-doors': [0, 498], 'all-inside': [446, 611] }[mode] || [312, 582])); draw(); found(); });
+</script>
+</body>
+</html>

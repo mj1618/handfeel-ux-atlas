@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replace a file, keep its link</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pic { display: block; width: 100%; height: 100%; background: var(--surface-2); }
+.p-wall { fill: color-mix(in oklab, var(--c4) 14%, var(--surface)); } .p-table { fill: color-mix(in oklab, var(--c4) 38%, var(--surface)); }
+.p-shade { fill: color-mix(in oklab, var(--c4) 60%, var(--bg)); } .p-pot { fill: var(--c1); } .p-rim { fill: color-mix(in oklab, var(--c1) 70%, var(--surface)); }
+.p-in { fill: color-mix(in oklab, var(--c1) 45%, var(--surface)); } .p-fruit { fill: color-mix(in oklab, var(--c4) 80%, var(--surface)); }
+.p-cloth { fill: color-mix(in oklab, var(--c2) 70%, var(--surface)); } .p-band { fill: color-mix(in oklab, var(--c2) 25%, var(--surface)); }
+.p-page { fill: var(--surface); stroke: var(--line-press); } .p-ink { fill: var(--text-muted); } .p-line { fill: color-mix(in oklab, var(--text-muted) 40%, var(--surface)); } .p-new { fill: var(--c1); }
+body { background: var(--surface); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 40px; align-items: start; }
+.head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .head h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .head > div:first-child { flex: 1; min-width: 0; } .head p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.stage { position: relative; border-radius: var(--r-lg); }
+.stage .shot { height: min(480px, 60vh); border-radius: var(--r-lg); overflow: hidden; }
+.stage .shot img { width: 100%; height: 100%; object-fit: contain; display: block; background: var(--surface-2); }
+.over { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; border: 2px dashed var(--accent); border-radius: var(--r-lg); background: color-mix(in oklab, var(--accent) 12%, var(--surface)); font-size: var(--fs-20); font-weight: var(--fw-strong); pointer-events: none; }
+.over[hidden] { display: none; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .two figure { margin: 0; min-width: 0; } .two .shot { height: 300px; } .two figcaption { margin-top: 8px; font-variant-numeric: tabular-nums; }
+.keep { display: flex; gap: 8px; align-items: flex-start; margin: 20px 0; } .keep .ui-icon { flex: none; margin-top: 2px; color: var(--good); } .keep p { margin: 0; }
+.side section + section { margin-top: 28px; } .side h2 { margin: 0 0 8px; font-size: var(--fs-16); line-height: var(--lh-16); }
+.vers { list-style: none; margin: 0; padding: 0; } .vers li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); } .vers .shot { width: 56px; height: 42px; flex: none; border-radius: var(--r-sm); overflow: hidden; } .vers .shot img { width: 100%; height: 100%; object-fit: cover; } .vers .ui-two { flex: 1; min-width: 0; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 40px; } .stage .shot { height: 260px; } .head > div:first-child { flex-basis: 100%; } .two { gap: 12px; } .two .shot { height: 150px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head"><div><h1>Blue bowl.jpg</h1><p><a class="ui-link" href="#link">harrowstreet.example/f/blue-bowl</a> <span class="ui-muted">1,240 views</span></p></div><button class="ui-btn" data-ui-copy="harrowstreet.example/f/blue-bowl">Copy link</button><button class="ui-btn ui-btn--primary" id="rep" data-ui-menu="pick">Replace file<i data-ui-icon="chevron-down sm"></i></button></div>
+  <div>
+    <div class="ui-alert ui-alert--bad" id="bad" role="alert" hidden style="margin-bottom:16px"><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title" id="badt"></p><p>This page is on 2 product pages that show a picture. Choose a JPG, PNG or WebP file.</p></div></div>
+    <div class="stage" id="stage"><div id="view"></div><div class="over" id="over" hidden>Drop to replace Blue bowl.jpg</div></div>
+  </div>
+  <aside class="side">
+    <section><h2>Versions</h2><ol class="vers" id="vers"></ol></section>
+    <section><h2>3 comments</h2><div class="ui-comment"><span class="ui-avatar ui-avatar--2">MO</span><div class="ui-comment__head"><b>Malik Osei</b><time>16 Dec</time></div><p class="ui-comment__body">Can we get a brighter one before the catalogue is printed?</p></div></section>
+  </aside>
+</main>
+<div class="ui-menu ui-menu--sheet" id="pick" popover>
+  <div class="ui-menu__label">Added lately</div>
+  <button class="ui-menu__item" data-f="good"><i data-ui-icon="image"></i><span>Bowl, new light.jpg</span></button>
+  <button class="ui-menu__item" data-f="doc"><i data-ui-icon="file"></i><span>Order form.docx</span></button>
+  <div class="ui-menu__sep"></div>
+  <button class="ui-menu__item" data-f="own"><i data-ui-icon="upload"></i><span>Choose from this computer</span></button>
+</div>
+<input type="file" id="own" accept="image/*" hidden aria-label="Choose a picture">
+<script>
+// Pictures drawn for the demo. how: turn, blur, dark, cut, bright
+function pic(kind, how = '') {
+  const page = rows => `<rect class="p-page" x="118" y="22" width="164" height="256" rx="4"/><rect class="p-ink" x="136" y="42" width="78" height="10"/>${rows}`;
+  const line = (y, w, c = 'p-line') => `<rect class="${c}" x="136" y="${y}" width="${w}" height="6"/>`;
+  const things = {
+    pdf: () => page([74, 96, 118, 140, 162].map(y => line(y, 70) + `<rect class="p-line" x="236" y="${y}" width="28" height="6"/>`).join('') + (how === 'new' ? [184, 206].map(y => line(y, 70, 'p-new') + `<rect class="p-new" x="236" y="${y}" width="28" height="6"/>`).join('') : '')),
+    doc: () => page([74, 88, 102, 116, 144, 158, 172, 200, 214].map((y, i) => line(y, i % 4 === 3 ? 70 : 128, how === 'new' && y > 190 ? 'p-new' : undefined)).join('')),
+    bowl: () => `<ellipse class="p-shade" cx="212" cy="236" rx="96" ry="12"/><ellipse class="p-rim" cx="200" cy="146" rx="92" ry="24"/><ellipse class="p-in" cx="200" cy="148" rx="80" ry="17"/><circle class="p-fruit" cx="170" cy="140" r="25"/><circle class="p-fruit" cx="224" cy="138" r="27"/><path class="p-rim" d="M108 146A92 24 0 0 0 292 146L280 148A80 17 0 0 1 120 148z"/><path class="p-pot" d="M108 146A92 24 0 0 0 292 146c0 62-44 92-92 92s-92-30-92-92z"/>`,
+    jug: () => `<ellipse class="p-shade" cx="212" cy="244" rx="74" ry="11"/><path d="M252 122c52-14 58 66 4 72" fill="none" stroke="var(--c1)" stroke-width="15"/><path class="p-pot" d="M150 78h92l12 60c12 60-4 106-28 106h-60c-24 0-40-46-28-106z"/><ellipse class="p-in" cx="196" cy="78" rx="46" ry="11"/><path class="p-rim" d="M140 150h114l3 22H137z"/>`,
+    cushion: () => `<ellipse class="p-shade" cx="205" cy="240" rx="110" ry="12"/><path class="p-cloth" d="M108 74c60 12 124 12 184 0-10 56-10 108 0 164-60-10-124-10-184 0 10-56 10-108 0-164z"/><path class="p-band" d="M140 80c10 50 10 100 0 154h20c8-52 8-102 0-151zM240 83c-8 50-8 100 0 151h20c-10-54-10-104 0-154z"/>`,
+  };
+  const paper = kind === 'pdf' || kind === 'doc';
+  const move = { turn: 'rotate(-9 200 150)', cut: 'translate(112 -6) scale(1.12)', far: 'translate(80 72) scale(.6)' }[how] || '';
+  const style = { blur: 'filter:blur(5px)', dark: 'filter:brightness(.5)', bright: 'filter:brightness(1.12)' }[how] || '';
+  return `<svg class="pic" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g style="${style}">${paper ? '' : '<rect class="p-wall" x="-20" y="-20" width="440" height="340"/><rect class="p-table" x="-20" y="196" width="440" height="130"/>'}<g transform="${move}">${things[kind]()}</g></g></svg>`;
+}
+const $ = id => document.getElementById(id);
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const when = s => { const [d, t] = s.split('T'), [, m, day] = d.split('-').map(Number), [h, x] = t.split(':').map(Number); return `${d === '2026-12-28' ? 'Today' : `${day} ${MON[m - 1]}`}, ${h % 12 || 12}:${String(x).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const size = mb => mb < 1 ? `${Math.round(mb * 1000)} KB` : `${mb >= 100 ? Math.round(mb) : mb.toFixed(1)} MB`;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const numbered = (name, taken) => { const i = name.lastIndexOf('.'), a = name.slice(0, i), z = name.slice(i); let n = 1; while (taken.includes(`${a} (${n})${z}`)) n++; return `${a} (${n})${z}`; };
+const START = [{ how: 'dark', at: '2026-12-12T11:20', mb: 3.1, by: 'Malik Osei' }, { how: 'far', at: '2026-11-24T15:02', mb: 2.6, by: 'Priya Raghunathan' }];
+const NEW = { how: '', at: '2026-12-28T09:05', mb: 4.8, by: 'You', name: 'Bowl, new light.jpg' };
+let vers, next;
+const shot = f => f.src ? `<img src="${f.src}" alt="">` : pic('bowl', f.how);
+function draw() {
+  $('bad').hidden = true; $('rep').hidden = !!next;
+  $('view').innerHTML = next ? `<div class="two"><figure><div class="shot">${shot(vers[0])}</div><figcaption><b>Now</b><br>${when(vers[0].at)}, ${size(vers[0].mb)}</figcaption></figure><figure><div class="shot">${shot(next)}</div><figcaption><b>New</b><br>${ui.escape(next.name)}, ${size(next.mb)}</figcaption></figure></div>
+    <div class="keep">${ui.icon('check-circle')}<p><b>The link, 1,240 views and 3 comments stay.</b><br>The 2 product pages show the new picture at once.</p></div>
+    <div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg" id="yes">Replace file</button><button class="ui-btn ui-btn--lg" id="no">Keep the old one</button></div>` : `<div class="shot">${shot(vers[0])}</div>`;
+  $('vers').innerHTML = vers.map((v, i) => `<li><span class="shot">${shot(v)}</span><span class="ui-two ui-two--wrap"><span>${when(v.at)}</span><small>${v.by}, ${size(v.mb)}</small></span>${i ? `<button class="ui-btn ui-btn--sm" data-back="${i}" aria-label="Bring back the version of ${when(v.at)}">Bring back</button>` : '<span class="ui-badge">Current</span>'}</li>`).join('');
+}
+function offer(f) { next = f; draw(); ui.settle($('view')); $('yes').focus({ preventScroll: innerWidth > 860 }); }
+function wrong(name) { next = null; draw(); $('badt').textContent = `${name} is not a picture`; $('bad').hidden = false; }
+const take = file => file && (file.type.startsWith('image/') ? offer({ src: URL.createObjectURL(file), name: file.name, at: '2026-12-28T09:05', mb: file.size / 1e6, by: 'You' }) : wrong(file.name));
+$('pick').addEventListener('click', e => { const f = e.target.closest('[data-f]')?.dataset.f; if (!f) return; ui.hide($('pick')); f === 'own' ? $('own').click() : f === 'doc' ? wrong('Order form.docx') : offer({ ...NEW }); });
+$('own').addEventListener('change', e => { take(e.target.files[0]); e.target.value = ''; });
+$('view').addEventListener('click', e => {
+  if (e.target.closest('#no')) { next = null; draw(); $('rep').focus(); }
+  if (e.target.closest('#yes')) { const was = vers; vers = [next, ...vers]; next = null; draw(); $('rep').focus(); ui.toast('File replaced. The link is the same', { action: 'Undo', ms: 10000, onAction() { vers = was; draw(); } }); }
+});
+$('vers').addEventListener('click', e => { const b = e.target.closest('[data-back]'); if (!b) return; const was = vers, i = +b.dataset.back; next = null; vers = [vers[i], ...vers.filter((_, k) => k !== i)]; draw(); $('rep').focus(); ui.toast(`Back to the version of ${when(vers[0].at)}`, { action: 'Undo', onAction() { vers = was; draw(); } }); });
+let depth = 0; const files = e => [...(e.dataTransfer?.types || [])].includes('Files');
+addEventListener('dragenter', e => { if (files(e)) { depth++; $('over').hidden = false; } }); addEventListener('dragleave', e => { if (files(e) && --depth <= 0) { depth = 0; $('over').hidden = true; } });
+addEventListener('dragover', e => files(e) && e.preventDefault()); addEventListener('drop', e => { if (!files(e)) return; e.preventDefault(); depth = 0; $('over').hidden = true; take(e.dataTransfer.files[0]); });
+document.addEventListener('ui:state', () => {
+  vers = START.map(x => ({ ...x })); next = ['replaced', 'file-page', 'dragging'].includes(ui.state) ? null : { ...NEW }; $('over').hidden = ui.state !== 'dragging'; if (ui.state === 'replaced') vers.unshift({ ...NEW }); draw();
+  if (ui.state === 'wrong-kind') wrong('Order form.docx');
+});
+</script>
+</body>
+</html>

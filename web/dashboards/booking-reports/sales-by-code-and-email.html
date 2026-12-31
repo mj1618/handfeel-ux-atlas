@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales by discount code and email</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-20); line-height: 32px; letter-spacing: -.012em; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.why { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .why span { color: var(--text-muted); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.rows > li { border-bottom: 1px solid var(--line); }
+.n { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); border-radius: 4px; }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 38px; line-height: 44px; } }
+.split { display: flex; height: 16px; gap: 2px; border-radius: 4px; overflow: hidden; margin-top: var(--sp-4); } .split i { width: calc(var(--v) * 1%); background: var(--c1); } .split i:nth-child(2) { background: color-mix(in oklab, var(--c1) 55%, var(--surface)); } .split i:nth-child(3) { background: var(--surface-2); outline: 1px solid var(--line-press); outline-offset: -1px; }
+.key { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px var(--sp-6); margin-top: var(--sp-3); font-variant-numeric: tabular-nums; } .key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c1); margin-right: 6px; } .key li:nth-child(2) i { background: color-mix(in oklab, var(--c1) 55%, var(--surface)); } .key li:nth-child(3) i { background: var(--surface-2); outline: 1px solid var(--line-press); outline-offset: -1px; }
+.ui-table code { font-family: var(--font-mono); font-weight: var(--fw-strong); overflow-wrap: anywhere; } .ui-table .ui-choice { width: max-content; justify-content: flex-start; } .offd { color: var(--text-muted); }
+.ui-table small.sub { display: block; font-size: var(--fs-13); color: var(--text-muted); font-weight: var(--fw-regular); }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1>Where tickets come from</h1><span class="ui-muted">Northgate Health Day, 30 January</span></header>
+  <section><p class="fig" id="fig"></p><p class="why" id="why"></p><div class="split" id="split" aria-hidden="true"></div><ul class="key" id="key"></ul></section>
+  <section><div class="ui-heading"><h2>Discount codes</h2><button class="ui-btn ui-btn--sm" data-ui-dialog="nc"><i data-ui-icon="plus sm"></i>New code</button></div><div id="codes"></div></section>
+  <section><div class="ui-heading"><h2>Emails to guests</h2><button class="ui-btn ui-btn--sm" id="write"><i data-ui-icon="mail sm"></i>Write email</button></div><div id="mails"></div></section>
+</main>
+<dialog class="ui-dialog" id="nc" data-ui-strict><form id="ncf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">New discount code</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="c1">Code</label><input class="ui-input" id="c1" autocapitalize="characters" autocomplete="off" autofocus aria-describedby="c1e"><p class="ui-error" id="c1e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div><div class="ui-field"><label class="ui-label" for="c2">Who gets it</label><input class="ui-input" id="c2" placeholder="Partner, newsletter, staff"></div><div class="ui-field is-half is-keep"><label class="ui-label" for="c3">Discount</label><div class="ui-control"><input class="ui-input ui-input--num" id="c3" inputmode="numeric" value="10"><span class="ui-control__affix">%</span></div></div><div class="ui-field is-half is-keep"><label class="ui-label" for="c4">Tickets at most</label><input class="ui-input ui-input--num" id="c4" inputmode="numeric" value="50"></div></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Create code</button></div></form></dialog>
+<dialog class="ui-dialog" id="ml" data-ui-strict><form id="mlf" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Write to guests</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-fields"><div class="ui-field"><label class="ui-label" for="m1">To</label><span class="ui-select"><select id="m1"><option value="1640">Guests of last year who have no ticket (312)</option><option>Everybody with a ticket (286)</option><option>Newsletter readers (1,640)</option></select></span></div><div class="ui-field"><label class="ui-label" for="m2">Subject</label><input class="ui-input" id="m2" value="Northgate Health Day: 194 seats left"><p class="ui-error" id="m2e" hidden><i data-ui-icon="alert sm"></i><span>Write a subject</span></p></div><div class="ui-field"><label class="ui-label" for="m3">Message</label><textarea class="ui-textarea" id="m3" rows="4">We would love to see you again on Saturday 30 January. Standard tickets are $49.</textarea><p class="ui-help">The ticket link is added below, so that sales from this email are counted.</p></div></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="sendb">Send to 312 people</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], LDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()], sum = (a, f = x => x) => a.reduce((t, x) => t + f(x), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => '$' + Math.round(n).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// ---- The same invented event in every ticket option: Northgate Health Day, Saturday 30 January 2027, 480 seats, on sale 90 days before.
+const TODAY = D.today(), EVENT = D.fromIso('2027-01-30'), SEATS = 480;
+const TYPES = [{ id: 'early', n: 'Early bird', p: 35, cap: 120 }, { id: 'std', n: 'Standard', p: 49, cap: 260 }, { id: 'stu', n: 'Student', p: 25, cap: 60 }, { id: 'front', n: 'Front rows', p: 79, cap: 40 }];
+// Tickets sold in all, by days left, from 90 down to 0: a rush at the start, calm weeks with better weekends, a rush at the end.
+const curve = (x, s, k = 0) => { const u = (90 - x) / 90, t = u + .008 * Math.sin(u * 80 + k) * (u > 0 && u < 1); return u ? s * (.34 * (1 - Math.exp(-t * 6)) + .4 * t + .26 * t ** 6) : 0; };
+const LAST = x => Math.round(curve(x, 421, 2));
+const SOLD = 286, base = () => ({
+  codes: [{ c: 'NEWS10', w: 'Newsletter readers', p: 10, n: 46, max: 100, m: 1926, g: 214 }, { c: 'PARTNER20', w: 'Okafor and Daughters, staff', p: 20, n: 31, max: 40, m: 1192, g: 298 }, { c: 'FRIEND', w: 'Guests who bring somebody', p: 15, n: 14, max: 60, m: 541, g: 95 }, { c: 'RADIO5', w: 'Morning show on 5 December', p: 5, n: 3, max: 200, m: 126, g: 7 }],
+  mails: [{ s: 'Early bird tickets are open', to: 'Last year’s guests', at: '1 November', n: 438, o: 291, k: 72 }, { s: 'The programme is here', to: 'Newsletter readers', at: '24 November', n: 1640, o: 702, k: 39 }, { s: 'Bring a friend for 15% less', to: 'Everybody with a ticket', at: '14 December', n: 251, o: 188, k: 14 }, { s: 'How to get there, and your ticket', to: 'Everybody with a ticket', at: '28 January', plan: 1 }] });
+let X, prev;
+function draw() {
+  const c = sum(X.codes, x => x.n), m = sum(X.mails, x => x.k || 0), both = X.codes.length && X.mails.length ? 60 : 0, onlyC = c, onlyM = Math.max(0, m - both), rest = SOLD - onlyC - onlyM, best = [...X.mails].filter(x => x.k).sort((a, b) => b.k - a.k)[0];
+  $('#fig').textContent = c || m ? Math.round((onlyC + onlyM) / SOLD * 100) + '% came through a code or email' : 'No codes and no emails yet'; $('#why').innerHTML = c || m ? onlyC + onlyM + ' of ' + SOLD + ' tickets. <span>The codes cost you ' + cash(sum(X.codes, x => x.g)) + ' in discounts.</span>' : SOLD + ' tickets sold without them. <span>Give each partner an own code, and you see here what it brings.</span>';
+  const P = [['With a code', onlyC], ['After an email, no code', onlyM], ['Found it themselves', rest]]; $('#split').innerHTML = P.map(p => '<i style="--v:' + p[1] / SOLD * 100 + '"></i>').join(''); $('#key').innerHTML = P.map(p => '<li><i></i>' + p[0] + ' <b>' + p[1] + '</b></li>').join('');
+  $('#codes').innerHTML = !X.codes.length ? '<div class="ui-empty"><h3>No codes yet</h3><p>One code for each partner shows who brings guests.</p></div>' : '<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Code</th><th class="is-num">Tickets</th><th class="is-num">Income</th><th class="is-num">Discount given</th><th>Can be used</th></tr></thead><tbody>' + [...X.codes].sort((a, b) => !!a.off - !!b.off || b.n - a.n).map(x => '<tr' + (x.off ? ' class="offd"' : '') + '><td data-m="title"><code>' + esc(x.c) + '</code> ' + x.p + '% off<small class="sub">' + esc(x.w) + '</small></td><td class="is-num" data-m="end"><b>' + x.n + '</b> of ' + x.max + '</td><td class="is-num" data-m="meta">' + cash(x.m) + '</td><td class="is-num" data-m="meta-end">−' + cash(x.g) + '</td><td data-m="status"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" data-c="' + esc(x.c) + '"' + (x.off ? '' : ' checked') + ' aria-label="' + esc(x.c) + ' can be used"><span>' + (x.off ? 'Off' : 'On') + '</span></label></td></tr>').join('') + '</tbody></table></div>';
+  $('#mails').innerHTML = !X.mails.length ? '<div class="ui-empty"><h3>No emails yet</h3><p>Tickets bought through the link in an email are counted here.</p></div>' : '<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Email</th><th>Sent</th><th class="is-num">People</th><th class="is-num">Opened</th><th class="is-num">Tickets</th></tr></thead><tbody>' + X.mails.map(x => '<tr><td data-m="title">' + esc(x.s) + '<small class="sub">' + esc(x.to) + '</small></td><td data-m="meta">' + (x.plan ? '<span class="ui-status">Goes out ' + x.at + '</span>' : x.at) + '</td><td class="is-num">' + (x.n?.toLocaleString('en-AU') ?? '') + '</td><td class="is-num" data-m="meta-end">' + (x.plan ? '' : x.o ? Math.round(x.o / x.n * 100) + '%<span class="ui-sr"> opened</span>' : '0%') + '</td><td class="is-num" data-m="end">' + (x.plan ? '' : '<b>' + x.k + '</b>' + (x === best ? '<small class="sub">Most</small>' : '')) + '</td></tr>').join('') + '</tbody></table></div>';
+}
+$('#codes').onchange = e => { const x = X.codes.find(c => c.c === e.target.dataset.c); if (!x) return; x.off = !e.target.checked; draw(); $('[data-c="' + CSS.escape(x.c) + '"]').focus({ preventScroll: true }); ui.toast(x.c + (x.off ? ' can no longer be used. Tickets already sold stay valid.' : ' can be used again')); };
+$('#ncf').onsubmit = e => { e.preventDefault(); const v = $('#c1').value.trim().toUpperCase().replace(/\s+/g, ''), er = !v ? 'Write a code, such as SPRING10' : X.codes.some(c => c.c === v) ? v + ' already exists' : +$('#c3').value > 0 && +$('#c3').value <= 100 ? '' : 'p'; $('#c1e').hidden = !er || er === 'p'; $('#c1').setAttribute('aria-invalid', !!er && er !== 'p'); $('#c1e span').textContent = er; $('#c3').setAttribute('aria-invalid', er === 'p'); if (er) return $(er === 'p' ? '#c3' : '#c1').focus();
+  X.codes.push({ c: v, w: $('#c2').value.trim() || 'For anybody', p: +$('#c3').value, n: 0, max: +$('#c4').value || 50, m: 0, g: 0 }); ui.close('nc'); e.target.reset(); draw(); ui.toast(v + ' works from now on'); };
+$('#write').onclick = e => ui.open('ml', e.currentTarget); $('#m1').onchange = () => { $('#sendb').textContent = 'Send to ' + $('#m1').selectedOptions[0].text.match(/\(([\d,]+)\)/)[1] + ' people'; };
+$('#mlf').onsubmit = e => { e.preventDefault(); const s = $('#m2').value.trim(); $('#m2e').hidden = !!s; $('#m2').setAttribute('aria-invalid', !s); if (!s) return $('#m2').focus(); const o = $('#m1').selectedOptions[0].text, n = +o.match(/\(([\d,]+)\)/)[1].replace(',', ''); X.mails.unshift({ s, to: o.replace(/ \(.*/, ''), at: 'Just now', n, o: 0, k: 0 }); ui.close('ml'); draw(); ui.toast('Email sent to ' + n.toLocaleString('en-AU') + ' people'); };
+document.addEventListener('ui:state', () => { X = base(); if (ui.state === 'nothing-yet') X = { codes: [], mails: [] }; if (ui.state === 'code-off') X.codes[1].off = 1; draw(); if (ui.state === 'write-email') queueMicrotask(() => ui.open('ml', $('#write'))); });
+</script>
+</body>
+</html>

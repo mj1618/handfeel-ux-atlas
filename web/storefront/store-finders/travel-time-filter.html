@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel time filter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  .wrap { margin: 0 auto; padding: var(--sp-8) var(--sp-6) 80px; }
+  .km { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  [tabindex="-1"]:focus { outline: none; }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 80px; } }
+  .wrap { max-width: 820px; }
+  .ask { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: flex-start; margin: var(--sp-5) 0 var(--sp-6); } .ask .ui-field { flex: 0 1 240px; } .ask .ui-segment button { white-space: nowrap; }
+  .chart { position: relative; --n: 210px; --e: 76px; }
+  .res li { display: grid; grid-template-columns: var(--n) minmax(0, 1fr) var(--e); align-items: center; min-height: 56px; border-top: 1px solid var(--line); }
+  .res b { font-weight: var(--fw-strong); } .res small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .res .m { text-align: right; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tr { height: 12px; } .tr i { display: block; height: 12px; min-width: 4px; border-radius: 3px; background: var(--accent); }
+  .out b, .out .m { font-weight: var(--fw-regular); color: var(--text-muted); } .out .tr i { background: var(--line-press); }
+  .axis { position: relative; height: 44px; margin: 0 var(--e) 0 var(--n); }
+  .lim { position: absolute; top: 0; z-index: 3; height: 36px; padding: 0 12px; border: 0; border-radius: 18px; background: var(--primary); color: var(--on-primary); font: 600 14px/36px var(--font-ui); font-variant-numeric: tabular-nums; transform: translateX(-50%); cursor: ew-resize; white-space: nowrap; touch-action: none; user-select: none; } .lim:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .line { position: absolute; z-index: 2; top: 36px; bottom: 0; width: 2px; margin-left: -1px; background: var(--primary); pointer-events: none; }
+  .over { position: absolute; inset: 0 var(--e) 0 var(--n); pointer-events: none; }
+  @media (max-width: 640px) { .ask .ui-field { flex: 1 1 100%; } .ask .ui-segment { width: 100%; } .ask .ui-segment button { flex: 1; padding-inline: 4px; } .chart { --n: 0px; --e: 0px; } .axis { margin: 0 26px; } .over { inset: 0 26px; } .res li { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0 12px; gap: 6px 8px; } .tr { grid-column: 1 / -1; grid-row: 2; margin: 0 26px; } .lim { height: 44px; line-height: 44px; border-radius: 22px; } .axis { height: 52px; } .line { display: none; } .tr { position: relative; } .tr::after { content: ''; position: absolute; top: -4px; bottom: -4px; left: var(--lim); width: 2px; margin-left: -1px; background: var(--primary); } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap"><h1 class="ui-title" id="t"></h1>
+  <div class="ask"><div class="ui-field"><label class="ui-label" for="pl">From</label><div class="ui-control"><i data-ui-icon="map-pin"></i><input class="ui-input" id="pl" autocomplete="off" aria-describedby="pl-e"></div><p class="ui-error" id="pl-e" hidden></p></div>
+    <div class="ui-field"><span class="ui-label" id="how-l">By</span><span class="ui-segment" role="group" aria-labelledby="how-l" id="how"><button data-value="car">Car</button><button data-value="transit">Train and tram</button><button data-value="bike">Bike</button><button data-value="walk">Walk</button></span></div></div>
+  <div class="chart"><div class="axis" id="axis"><div class="lim" id="lim" role="slider" tabindex="0" aria-label="Longest trip" aria-valuemin="5" aria-valuemax="60"></div></div><ul class="res" id="res"></ul><div class="over"><div class="line" id="line"></div></div></div><p class="quiet" style="margin-top:12px" id="note"></p></main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same shops, places and kettle in every option of this type; x and y are kilometres east and north of the city centre */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const PLACES = [['Brunswick', '3056', -.5, 5.5], ['Melbourne', '3000', 0, 0], ['Port Melbourne', '3207', -1.9, -2.6], ['Richmond', '3121', 3.2, -1], ['Doncaster', '3108', 13.5, 2.9], ['Geelong', '3220', -55, -38], ['Mildura', '3500', -260, 400]].map(([name, code, x, y]) => ({ name, code, x, y, full: `${name} ${code}` }));
+  const SHOPS = [['Harrow Home', 'Brunswick', '412 Sydney Road', -.6, 6.3, '9 pm', 1], ['Moreland Electrical', 'Coburg', '7 Bell Street', .3, 8, '5:30 pm', 0], ['Fennick Kitchenware', 'Carlton', '88 Rathdowne Street', .6, 2.1, '6 pm', 1], ['Essendon Home Centre', 'Essendon', '230 Mount Alexander Road', -4.6, 7.2, '6 pm', 0], ['Harrow Home', 'Preston', '19 High Street', 3.3, 8.6, '9 pm', 1], ['Harrow Home', 'Footscray', '61 Barkly Street', -5.6, 1.1, '7 pm', 1], ['Lantern and Loaf', 'Richmond', '144 Bridge Road', 3.3, -1.2, '5 pm', 0], ['Fennick Kitchenware', 'South Yarra', '302 Chapel Street', 2.6, -3, '6 pm', 1], ['Harrow Home', 'Hawthorn', '590 Glenferrie Road', 6.4, -1, '9 pm', 1], ['St Kilda Cookshop', 'St Kilda', '25 Acland Street', 1.7, -6, '6 pm', 0], ['Bayside Appliances', 'Williamstown', '9 Ferguson Street', -6.1, -4.9, '5:30 pm', 1], ['Harrow Home', 'Doncaster', '619 Doncaster Road', 13.4, 2.6, '9 pm', 1], ['Harrow Home', 'Geelong', '77 Malop Street', -54, -37, '7 pm', 1]].map(([shop, suburb, street, x, y, until, all], i) => ({ id: i, shop, suburb, street, x, y, until, all }));
+  const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), km = (n) => n < 10 ? `${n.toFixed(1)} km` : `${Math.round(n)} km`;
+  const place = (text) => { const t = text.trim().toLowerCase(); return t && PLACES.find((p) => p.code === t || p.full.toLowerCase() === t || p.name.toLowerCase() === t) || t && PLACES.find((p) => t.length > 2 && (p.name.toLowerCase().startsWith(t) || p.code.startsWith(t))); };
+  const near = (p, list = SHOPS) => list.map((s) => ({ ...s, d: far(p, s) })).sort((a, b) => a.d - b.d);
+  /* a place field: takes a postcode or suburb on Enter or on leaving, keeps what was typed when it is not known */
+  const placeField = (input, set) => { const e = document.getElementById(input.id + '-e'); input._ok = (p) => { input.value = p.full; input.removeAttribute('aria-invalid'); e.hidden = true; };
+    const go = () => { const p = place(input.value); if (p) { input._ok(p); set(p); } else { input.setAttribute('aria-invalid', 'true'); e.innerHTML = `${icon('alert', 'sm')}<span>${input.value.trim() ? 'We do not know that place. Try a suburb or a postcode, such as 3056' : 'Type a suburb or a postcode, such as 3056'}</span>`; e.hidden = false; } };
+    input.addEventListener('change', go); input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); go(); } }); input._go = go; };
+  const kettle = `<svg viewBox="0 0 160 150" role="img" aria-label="Pellrow kettle"><path d="M112 58c22-6 30 8 27 28-2 16-10 28-24 30" fill="none" stroke="var(--k)" stroke-width="9" stroke-linecap="round"/><path d="M44 62 20 50c-3-1-5 2-3 4l25 34z" fill="var(--k)"/><path d="M50 44h56c6 26 12 52 14 82a6 6 0 0 1-6 6H42a6 6 0 0 1-6-6c2-30 8-56 14-82z" fill="var(--k)"/><path d="M50 44c4-14 14-20 28-20s24 6 28 20z" fill="var(--k)"/><path d="M48 46h60" stroke="var(--surface)" stroke-width="2"/><circle cx="78" cy="17" r="7" fill="var(--k2)"/><rect x="34" y="128" width="88" height="10" rx="4" fill="var(--k2)"/><path d="M60 64c-4 18-6 32-7 48" stroke="var(--surface)" stroke-width="4" stroke-linecap="round" opacity=".35"/></svg>`;
+  const MAX = 60, HOW = { car: [2.6, 4, 'by car'], transit: [3.6, 9, 'by train and tram'], bike: [4, 2, 'by bike'], walk: [13, 0, 'on foot'] };
+  let at, how, lim; const el = $('#lim');
+  /* minutes over the roads: whoever has to cross the river mouth drives around it */
+  const mins = (s) => { const [m, start] = HOW[how], round = s.x < -4 && s.y < 0 && at.x > -4 ? 6 : 0; return Math.max(3, Math.round(start + (far(at, s) * 1.15 + round) * m)); };
+  const all = () => SHOPS.map((s) => ({ ...s, d: far(at, s), m: mins(s) })).sort((a, b) => a.m - b.m), time = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
+  const pos = () => { el.style.left = $('#line').style.left = `${lim / MAX * 100}%`; $('#res').style.setProperty('--lim', `${lim / MAX * 100}%`); };
+  const count = () => { const n = all().filter((s) => s.m <= lim).length; $('#t').textContent = `${n || 'No'} ${n === 1 ? 'shop' : 'shops'} within ${lim} min ${HOW[how][2]}`; el.textContent = `${lim} min`; el.setAttribute('aria-valuenow', lim); el.setAttribute('aria-valuetext', `${lim} minutes, ${n} ${n === 1 ? 'shop' : 'shops'}`); $$('#res li').forEach((li) => li.classList.toggle('out', +li.dataset.m > lim)); pos(); return n; };
+  const draw = () => { const l = all(), show = l.filter((s) => s.m <= MAX); $$('#how button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === how));
+    $('#res').innerHTML = show.map((s) => `<li data-m="${s.m}"><span><b>${s.shop}</b><small>${s.suburb}, ${km(s.d)}</small></span><span class="tr"><i style="width:${s.m / MAX * 100}%"></i></span><span class="m">${time(s.m)}</span></li>`).join('') || `<li style="display:block;padding:16px 0">The nearest is ${l[0].shop} in ${l[0].suburb}, ${l[0].m < 600 ? `${time(l[0].m)} ${HOW[how][2]}` : `${km(l[0].d)} away`}.</li>`; $('.chart .over').hidden = $('#axis').hidden = !show.length;
+    const more = l.length - show.length; $('#note').textContent = show.length ? `Leaving now, with today’s traffic.${more ? ` ${more} ${more === 1 ? 'shop is' : 'shops are'} more than an hour away.` : ''}` : ''; if (!show.length) { lim = MAX; } count(); };
+  const set = (m) => { lim = Math.min(MAX, Math.max(5, Math.round(m / 5) * 5)); count(); };
+  el.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); el.focus(); el.setPointerCapture(e.pointerId); const mv = (ev) => { const r = $('#axis').getBoundingClientRect(); set((ev.clientX - r.left) / r.width * MAX); }, up = () => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); ui.say($('#t').textContent); }; el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); });
+  el.addEventListener('keydown', (e) => { const n = { ArrowRight: lim + 5, ArrowUp: lim + 5, ArrowLeft: lim - 5, ArrowDown: lim - 5, PageUp: lim + 15, PageDown: lim - 15, Home: 5, End: MAX }[e.key]; if (n === undefined) return; e.preventDefault(); set(n); });
+  $('#how').addEventListener('ui:change', (e) => { how = e.detail.value; draw(); ui.say($('#t').textContent); });
+  placeField($('#pl'), (p) => { at = p; draw(); ui.say($('#t').textContent); });
+  document.addEventListener('ui:state', () => { const k = ui.state; how = k === 'on-foot' ? 'walk' : k === 'by-train' ? 'transit' : 'car'; at = k === 'across-the-water' ? PLACES[2] : k === 'too-far' ? PLACES[6] : PLACES[0]; lim = k === 'on-foot' ? 5 : 20; $('#pl')._ok(at); draw(); });
+}
+</script>
+</body>
+</html>

@@ -85,6 +85,7 @@ Both columns stay, half the width each, with the label above each row. The two n
 - [Comparison table](https://mj1618.github.io/handfeel-ux-atlas/index/types/comparisons/all-facts-side-by-side.md) in Comparisons: Each thing is a column, each fact is a line; a switch hides what is the same.
 - Alternative to [Convert lead](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling/convert-lead.md) in Leads and new enquiries: One page turns a lead into a contact, a company and a deal, and links what you have already.
 - Alternative to [Merge tickets](https://mj1618.github.io/handfeel-ux-atlas/index/types/lead-handling/merge-tickets.md) in Leads and new enquiries: Tick the tickets that belong together and see the one thread they become before you merge.
+- Alternative to [Merge duplicate tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks/merge-duplicates.md) in Linked, parent and duplicate tasks: Two tasks side by side: choose which one stays. Comments and files move into it.
 
 ## Tested by agents, not by people
 

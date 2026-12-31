@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event sales dashboard</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-20); line-height: 32px; letter-spacing: -.012em; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.why { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .why span { color: var(--text-muted); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.rows > li { border-bottom: 1px solid var(--line); }
+.n { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); border-radius: 4px; }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 38px; line-height: 44px; } }
+.ev { color: var(--text-muted); } .ev b { color: var(--text); font-weight: var(--fw-strong); }
+.chart { position: relative; margin-top: var(--sp-5); } .chart svg { display: block; width: 100%; height: 260px; touch-action: pan-y; }
+.chart .t { fill: var(--text-muted); font-size: 12px; } .chart .g { stroke: var(--line); } .chart .cap { stroke: var(--text-muted); stroke-dasharray: 3 4; } .chart .now { fill: none; stroke: var(--c1); stroke-width: 2.5; stroke-linejoin: round; } .chart .was { fill: none; stroke: var(--text-muted); stroke-width: 1.5; } .chart .ar { fill: color-mix(in oklab, var(--c1) 10%, var(--surface)); } .chart .d { fill: var(--c1); stroke: var(--surface); stroke-width: 2; } .chart .lb { fill: var(--text); font-size: 13px; font-weight: 600; } .chart .cur { stroke: var(--line-field); }
+.tip { position: absolute; top: 0; pointer-events: none; background: var(--strong); color: var(--on-strong); border-radius: var(--r-md); padding: 6px 10px; font-size: var(--fs-13); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kinds { width: 100%; } .rows > li > button { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) 108px 96px; gap: var(--sp-5); align-items: center; width: 100%; min-height: 56px; padding: 8px var(--sp-3); border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; } .rows > li > button:hover { background: var(--wash-1); } .rows [aria-pressed="true"] { background: var(--wash-accent); } .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); } .rows .track { height: 10px; }
+.sumrow { display: flex; flex-wrap: wrap; gap: 4px var(--sp-6); justify-content: space-between; padding: var(--sp-3); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .rows > li > button { grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--sp-3); padding-inline: 0; } .rows .bar { grid-column: 1 / -1; grid-row: 2; } .rows .left { grid-column: 2; grid-row: 1; } .rows .inc { grid-row: 3; grid-column: 1 / -1; text-align: left; font-size: var(--fs-13); } .sumrow { padding-inline: 0; } .chart svg { height: 220px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><div><h1>Northgate Health Day</h1><p class="ev">Saturday 30 January 2027, Town Hall</p></div><span class="ui-segment" role="group" aria-label="Show"><button aria-pressed="true" data-value="n">Tickets</button><button aria-pressed="false" data-value="m">Money</button></span></header>
+  <div class="ui-alert ui-alert--bad" id="fail" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">Sales could not be loaded</p><p>Tickets are still on sale. Only this page is affected.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>
+  <div id="body" class="ui-stack ui-stack--lg"><section><p class="fig" id="fig"></p><p class="why" id="why"></p><div class="chart" id="chart"><svg id="svg" role="img" tabindex="0"></svg><div class="tip" id="tip" hidden></div></div></section>
+  <section><div class="ui-heading"><h2>Seats left by ticket</h2></div><ul class="rows" id="kinds"></ul><p class="sumrow" id="sums"></p></section></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], LDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()], sum = (a, f = x => x) => a.reduce((t, x) => t + f(x), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => '$' + Math.round(n).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// ---- The same invented event in every ticket option: Northgate Health Day, Saturday 30 January 2027, 480 seats, on sale 90 days before.
+const TODAY = D.today(), EVENT = D.fromIso('2027-01-30'), SEATS = 480;
+const TYPES = [{ id: 'early', n: 'Early bird', p: 35, cap: 120 }, { id: 'std', n: 'Standard', p: 49, cap: 260 }, { id: 'stu', n: 'Student', p: 25, cap: 60 }, { id: 'front', n: 'Front rows', p: 79, cap: 40 }];
+// Tickets sold in all, by days left, from 90 down to 0: a rush at the start, calm weeks with better weekends, a rush at the end.
+const curve = (x, s, k = 0) => { const u = (90 - x) / 90, t = u + .008 * Math.sin(u * 80 + k) * (u > 0 && u < 1); return u ? s * (.34 * (1 - Math.exp(-t * 6)) + .4 * t + .26 * t ** 6) : 0; };
+const LAST = x => Math.round(curve(x, 421, 2));
+let left, F, view = 'n', kind = null, S;
+// Sold by kind on every day from 90 days before until now. Early bird is first; the rest share what comes after.
+function make() {
+  S = {}; for (const t of TYPES) S[t.id] = []; const w = { std: .71, stu: .13, front: .16 };
+  for (let x = 90; x >= left; x--) { const all = Math.min(SEATS, Math.round(curve(x, F))), e = Math.min(120, Math.round(all * .78)), r = all - e; let stu = Math.min(60, Math.round(r * w.stu)), fr = Math.min(40, Math.round(r * w.front)), st = r - stu - fr; if (st > 260) { stu += st - 260; st = 260; } S.early.push(e); S.stu.push(stu); S.front.push(fr); S.std.push(st); }
+}
+const at = (id, i) => view === 'n' ? S[id][i] : S[id][i] * TYPES.find(t => t.id === id).p, fmt = v => view === 'n' ? Math.round(v).toLocaleString('en-AU') : cash(v);
+const tot = i => sum(TYPES.filter(t => !kind || t.id === kind), t => at(t.id, i)), was = x => LAST(x) * (view === 'm' ? 42.6 : 1);
+const back = x => D.addDays(EVENT, -x), dl = x => x ? many(x, 'day') + ' before' : 'On the day';
+function draw() {
+  const n = 90 - left, now = tot(n), sold = sum(TYPES, t => S[t.id][n]), k = TYPES.find(t => t.id === kind), diff = sold - LAST(left);
+  $('#fig').textContent = view === 'n' ? now + ' of ' + (k ? k.cap : SEATS) + ' tickets sold' : cash(now) + ' in ticket sales';
+  $('#why').innerHTML = (k ? '<b>' + k.n + '</b>. ' : '') + many(left, 'day') + ' to go.' + (k ? ' <span>' + (k.cap - S[k.id][n] ? many(k.cap - S[k.id][n], 'seat') + ' left.' : 'Sold out.') + '</span>' : sold === SEATS ? ' <span>Sold out. 23 people are on the waiting list.</span>' : ' <span>' + (diff ? Math.abs(diff) + (diff > 0 ? ' more' : ' fewer') + ' than last year at this point.' : 'The same as last year at this point.') + '</span>');
+  $('#kinds').innerHTML = TYPES.map(t => { const s = S[t.id][n], l = t.cap - s; return '<li><button data-k="' + t.id + '" aria-pressed="' + (kind === t.id) + '"><span><b>' + t.n + '</b><small>$' + t.p + '</small></span><span class="bar"><span class="track"><i style="--v:' + s / t.cap * 100 + '"></i></span><small>' + s + ' of ' + t.cap + ' sold</small></span><span class="left n">' + (l ? '<b>' + l + '</b> left' : '<span class="ui-badge">Sold out</span>') + '</span><span class="inc n">' + cash(s * t.p) + '</span></button></li>'; }).join('');
+  const m = sum(TYPES, t => S[t.id][n] * t.p); $('#sums').innerHTML = '<span><b>' + (SEATS - sold) + '</b> seats left</span><span><b>' + cash(m) + '</b> in sales, ' + cash(m - sold * 1.9) + ' after fees</span>';
+  chart(n);
+}
+let hov = null, geo;
+function chart(n) {
+  const el = $('#svg'), W = el.clientWidth, H = el.clientHeight; if (!W) return; const L = view === 'n' ? 34 : 52, R = 8, T = 18, B = 26, k = TYPES.find(t => t.id === kind);
+  const cap = view === 'n' ? (k ? k.cap : SEATS) : 0, top = Math.max(cap, kind ? 0 : was(0), ...S.std.map((_, i) => tot(i))) * 1.06 || 1, X = x => L + (90 - x) / 90 * (W - L - R), Y = v => T + (1 - v / top) * (H - T - B);
+  const step = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000].find(s => top / s <= 5), P = S.std.map((_, i) => [X(90 - i), Y(tot(i))]), pl = a => 'M' + a.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L'); let s = '';
+  for (let v = 0; v <= top; v += step) s += '<line class="g" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text class="t" x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + (view === 'n' ? v : '$' + (v >= 1000 ? v / 1000 + 'k' : v)) + '</text>';
+  for (const x of W < 500 ? [90, 60, 30, 0] : [90, 75, 60, 45, 30, 15, 0]) s += '<text class="t" x="' + X(x) + '" y="' + (H - 6) + '" text-anchor="' + (x === 90 ? 'start' : x ? 'middle' : 'end') + '">' + (x === 0 ? 'Event day' : x + (x === 90 ? ' days left' : '')) + '</text>';
+  if (cap) s += '<line class="cap" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(cap) + '" y2="' + Y(cap) + '"/><text class="t" x="' + (L + 4) + '" y="' + (Y(cap) - 5) + '">All ' + cap + ' seats</text>';
+  let old = ''; if (!kind) { const a = Array.from({ length: 91 }, (_, i) => [X(90 - i), Y(was(90 - i))]); old = '<path class="was" d="' + pl(a) + '"/><text class="t" x="' + (X(8) - 6) + '" y="' + (Y(was(8)) + 24) + '" text-anchor="end">Last year</text>'; }
+  s += '<path class="ar" d="' + pl(P) + 'L' + P.at(-1)[0] + ' ' + Y(0) + 'L' + P[0][0] + ' ' + Y(0) + 'z"/>' + old + '<path class="now" d="' + pl(P) + '"/>';
+  const i = hov ?? n, p = P[Math.min(i, n)]; if (hov !== null) s += '<line class="cur" x1="' + X(90 - i) + '" x2="' + X(90 - i) + '" y1="' + T + '" y2="' + Y(0) + '"/>'; if (i <= n) s += '<circle class="d" cx="' + p[0] + '" cy="' + p[1] + '" r="5"/>'; if (hov === null && left > 1) { s += '<text class="lb" x="' + (p[0] < 90 ? p[0] + 10 : p[0] - 8) + '" y="' + (p[1] - 10) + '" text-anchor="' + (p[0] < 90 ? 'start' : 'end') + '">Today ' + fmt(tot(n)) + '</text>'; }
+  el.innerHTML = s; geo = { L, w: W - L - R, n }; el.setAttribute('aria-label', 'Sales by days left. Now ' + fmt(tot(n)) + (kind ? '' : ', last year at this point ' + fmt(was(left))) + '. Arrow keys move through the days.');
+  const tip = $('#tip'); tip.hidden = hov === null; if (hov !== null) { const x = 90 - hov; tip.innerHTML = '<b>' + dl(x) + '</b>, ' + day(back(x)) + (hov <= n ? '<br>Sold ' + fmt(tot(hov)) : '') + (kind ? '' : '<br>Last year ' + fmt(was(x))); const px = X(x); tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, px < W / 2 ? px + 10 : px - tip.offsetWidth - 10)) + 'px'; }
+}
+const sv = $('#svg'), aim = e => { hov = Math.max(0, Math.min(90, Math.round((e.clientX - sv.getBoundingClientRect().left - geo.L) / geo.w * 90))); chart(geo.n); }, out = () => { hov = null; chart(geo.n); };
+sv.onpointermove = aim; sv.onpointerdown = aim; sv.onpointerleave = out; sv.onblur = out; new ResizeObserver(() => geo && chart(geo.n)).observe($('#chart'));
+sv.onkeydown = e => { const k = { ArrowLeft: -1, ArrowRight: 1, PageUp: -7, PageDown: 7, Home: -99, End: 99 }[e.key]; if (e.key === 'Escape') return out(); if (!k) return; e.preventDefault(); hov = Math.max(0, Math.min(90, (hov ?? geo.n) + k)); chart(geo.n); ui.say($('#tip').innerText); };
+$('.ui-segment').addEventListener('ui:change', e => { view = e.detail.value; draw(); });
+$('#kinds').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; kind = kind === b.dataset.k ? null : b.dataset.k; draw(); $('[data-k="' + b.dataset.k + '"]').focus({ preventScroll: true }); };
+$('#again').onclick = e => { e.target.setAttribute('aria-busy', 'true'); setTimeout(() => { e.target.removeAttribute('aria-busy'); ui.setState('default'); }, 700); };
+document.addEventListener('ui:state', () => { const s = ui.state; $('#fail').hidden = s !== 'not-loaded'; $('#body').hidden = $('.ui-segment').hidden = s === 'not-loaded'; [left, F] = { 'just-on-sale': [86, 475], behind: [33, 330], 'sold-out': [6, 660] }[s] || [33, 473]; kind = s === 'one-ticket' ? 'std' : null; view = 'n'; hov = null; $$('.ui-segment button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'n')); make(); draw(); });
+</script>
+</body>
+</html>

@@ -77,3 +77,4 @@ Two notes beside each other, and groups under each other in one column. The step
 - [Whiteboard](https://mj1618.github.io/handfeel-ux-atlas/index/types/canvas-editors/whiteboard.md): An open surface for sticky notes, boxes and arrows that several people move at once.
 - [Dot voting](https://mj1618.github.io/handfeel-ux-atlas/index/types/polls/dot-voting.md) in Polls and date polls: You get five votes to spread. Put more than one on what you want most.
 - [Select rows, then click where they go](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/pick-up-and-place.md) in Trees and reordering: Tick rows, press Move, then click the gap where they should go. Nothing is dragged.
+- Alternative to [Affinity map](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/affinity-map.md) in Sorting notes into groups: Loose sticky notes on a surface. Drop one on another and they become a group.

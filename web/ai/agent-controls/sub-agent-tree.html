@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sub-agent tree</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .stage { max-width: 960px; margin: 0 auto; padding: 32px; display: grid; gap: 24px; }
+  .stage > * { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .head > :first-child { flex: 1 1 260px; min-width: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  h1:focus, h2:focus { outline: none; }
+  h1:focus-visible, h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+  .ui-spinner { display: block; flex: none; }
+  /* ---- this option ---- */
+  .side h2 { font-size: var(--fs-20); line-height: 28px; }
+  .stage { max-width: 1160px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 40px; align-items: start; }
+  .tree, .tree ul { list-style: none; margin: 0; padding: 0; } .tree ul { margin-left: 21px; padding-left: 19px; border-left: 1.5px solid var(--line-press); }
+  .node { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 10px 12px 10px 10px; border-radius: var(--r-md); cursor: pointer; min-height: 60px; position: relative; } .node:hover { background: var(--wash-1); } .tree ul .node::before { content: ''; position: absolute; left: -20px; width: 16px; border-top: 1.5px solid var(--line-press); top: 30px; }
+  li[aria-selected="true"] > .node { background: var(--wash-accent); } .tree li:focus { outline: none; } .tree li:focus-visible > .node { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .node b { display: block; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .is-top > .node b { font-weight: var(--fw-strong); } .node small { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .node > :first-child { color: var(--text-muted); } .is-bad > .node > :first-child, .is-bad > .node small { color: var(--bad); }
+  .side { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; display: grid; gap: 20px; position: sticky; top: 24px; } .side h3 { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); margin-bottom: 4px; } .side ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .phone { display: none; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: 24px; } .side { position: static; } .tree ul { margin-left: 14px; padding-left: 12px; } .tree ul .node::before { left: -13px; width: 10px; } .node { padding-left: 6px; } .side:not(.is-open) { display: none; } .two.is-open .tree { display: none; } .side { border: 0; padding: 0; } .phone { display: inline-flex; justify-self: start; margin-left: -10px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <h1 class="ui-sr">The assistant and its helpers</h1>
+  <div class="two" id="two"><ul class="tree" role="tree" aria-label="The assistant and its helpers" id="tree"></ul>
+  <section class="side" id="side" aria-labelledby="name"></section></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const put = (node, text) => { if (node && node.textContent !== text) node.textContent = text; }; /* only what changed */
+const every = (ms, fn) => setInterval(() => { if (!document.hidden && !(window.hf && hf.paused)) fn(); }, ms);
+const keepFocus = (key, draw) => { const a = document.activeElement, k = a && a.closest && a.closest('[' + key + ']') && a.getAttribute(key); draw(); if (k) { const n = $('[' + key + '="' + k + '"]'); if (n) n.focus({ preventScroll: true }); } };
+/* ---- this option ---- */
+/* kind: run, wait, done, failed, stopped */
+const N = { top: { name: 'Restock for January', kind: 'run', kids: ['low', 'ask', 'write'], told: 'Order what will run out in January, from the cheapest supplier.', now: 'Waits for prices, then checks every order' },
+  low: { name: 'Count what is low', kind: 'done', told: 'List products that run out before 31 January.', gave: ['16 products are low', 'Stoneware bowls run out first, on 6 January'], took: '40 seconds' },
+  ask: { name: 'Get prices from four suppliers', kind: 'run', kids: ['s1', 's2', 's3', 's4'], told: 'Get a price with freight for all 16 products.', now: 'Compares the lists as they come in' },
+  s1: { name: 'Coast Supply', kind: 'done', told: 'Prices for 16 products, with freight.', gave: ['14 of 16 products, $2,148.00', 'Delivers on Monday 4 January'], took: '2 minutes' },
+  s2: { name: 'Harbour Wholesale', kind: 'run', n: 9, told: 'Prices for 16 products, with freight.', now: 'Reading prices' },
+  s3: { name: 'Table & Clay', kind: 'run', n: 5, told: 'Prices for 16 products, with freight.', now: 'Reading prices' },
+  s4: { name: 'Ridgeway Hospitality Ceramics', kind: 'run', n: 2, told: 'Prices for 16 products, with freight.', now: 'Reading prices' },
+  write: { name: 'Write the purchase orders', kind: 'wait', told: 'One draft order per supplier. Do not send any.', now: 'Starts when the prices are in' } };
+const up = {}; Object.entries(N).forEach(([id, n]) => (n.kids || []).forEach((k) => { up[k] = id; })); const all = (id) => [id, ...(N[id].kids || []).flatMap(all)]; const order = all('top');
+const S = ui.state; let sel = 'top'; if (S === 'helper-open') sel = 's2'; if (S === 'one-failed') { sel = 's3'; Object.assign(N.s3, { kind: 'failed', why: 'The price list asks for a password', n: 0 }); }
+if (S === 'branch-stopped') { sel = 'ask'; ['ask', 's2', 's3', 's4'].forEach((k) => { N[k].kind = 'stopped'; }); N.write.now = 'Goes on with the prices of Coast Supply'; N.write.kind = 'run'; }
+const finish = () => { ['s2', 's3', 's4'].forEach((k) => { if (N[k].kind === 'run') { N[k].kind = 'done'; } }); N.s2.gave = ['16 of 16 products, $2,310.00', 'Delivers on Wednesday 6 January']; N.s3.gave = ['11 of 16 products, $1,702.00', 'Sells in boxes of 12']; N.s4.gave = ['16 of 16 products, $2,655.00', 'Delivers in 3 weeks']; };
+const closeAsk = () => { N.ask.kind = 'done'; N.ask.gave = ['Coast Supply is cheapest for 14 products', 'Harbour Wholesale has the other 2']; };
+const closeAll = () => { N.write.kind = 'done'; N.write.gave = ['2 draft orders, $2,264.00 together', 'Nothing is sent']; N.top.kind = 'done'; N.top.gave = ['2 draft orders are ready, $2,264.00', 'All 16 products are covered']; };
+if (S === 'done') { finish(); closeAsk(); closeAll(); }
+const busy = (id) => all(id).filter((k) => N[k].kind === 'run' && !N[k].kids).length;
+const line = (id) => { const n = N[id]; if (n.kind === 'done') return n.gave[0]; if (n.kind === 'failed') return n.why; if (n.kind === 'stopped') return n.n ? `Stopped after ${n.n} of 16` : 'Stopped'; if (n.kind === 'wait') return n.now; if (n.n !== undefined) return `${n.now}, ${n.n} of 16`; const d = (n.kids || []).filter((k) => N[k].kind === 'done').length; return n.kids ? `${d} of ${n.kids.length} helpers finished` : n.now; };
+const ICON = { run: '<span class="ui-spinner"></span>', wait: icon('clock'), done: icon('check'), failed: icon('alert'), stopped: icon('stop') };
+const li = (id) => `<li role="treeitem" id="n-${id}" data-id="${id}" tabindex="-1" aria-label="${esc(N[id].name)}"${N[id].kids ? ' aria-expanded="true"' : ''}><div class="node"><span class="ic"></span><span><b id="t-${id}">${esc(N[id].name)}</b><small id="l-${id}"></small></span>${icon('chevron-right', 'sm')}</div>${N[id].kids ? `<ul role="group">${N[id].kids.map(li).join('')}</ul>` : ''}</li>`;
+el('tree').innerHTML = li('top');
+function tree() { order.forEach((id) => { const x = el('n-' + id), n = N[id]; x.className = (id === 'top' ? 'is-top ' : '') + (n.kind === 'failed' ? 'is-bad' : ''); if (x.dataset.kind !== n.kind) { x.dataset.kind = n.kind; $('.ic', x).innerHTML = ICON[n.kind]; } put(el('l-' + id), line(id)); const w = `${n.name}, ${({ run: 'working', wait: 'waiting', done: 'finished', failed: 'failed', stopped: 'stopped' })[n.kind]}`; if (x.getAttribute('aria-label') !== w) x.setAttribute('aria-label', w); x.setAttribute('aria-selected', String(id === sel)); x.tabIndex = id === sel ? 0 : -1; }); }
+const B = (act, words, ic, more = '') => `<button class="ui-btn ${more}" type="button" data-k="${act}" data-act="${act}">${ic ? icon(ic, 'sm') : ''}${words}</button>`;
+function side() { const n = N[sel], c = busy(sel); keepFocus('data-k', () => { el('side').innerHTML = `<button class="ui-btn ui-btn--ghost ui-btn--sm phone" type="button" data-act="back">${icon('arrow-left', 'sm')}All helpers</button><h2 id="name" tabindex="-1">${esc(n.name)}</h2><div><h3>${n.gave ? 'What it found' : n.kind === 'failed' ? 'What went wrong' : 'Now'}</h3>${n.gave ? `<ul>${n.gave.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>` : `<p id="now">${esc(line(sel))}</p>`}</div><div><h3>What it was told</h3><p>${esc(n.told)}</p>${(n.said || []).map((s) => `<p>You: ${esc(s)}</p>`).join('')}</div>${n.kind === 'run' && !n.kids ? `<form class="ui-row"><input class="ui-input" style="flex:1;min-width:0" data-k="say" aria-label="Tell this helper something" placeholder="Tell this helper something"><button class="ui-btn ui-btn--lg" data-k="send">Send</button></form>` : ''}${({ run: `<div class="btns">${B('stop', sel === 'top' ? 'Stop everything' : c > 1 ? `Stop this and its ${c} helpers` : 'Stop this helper', 'stop')}</div>`, wait: `<div class="btns">${B('stop', 'Leave this out', '')}</div>`, failed: `<div class="btns">${B('again', 'Try again', 'refresh', 'ui-btn--primary')}${B('skip', 'Go on without it', '')}</div>`, stopped: `<div class="btns">${B('again', 'Start it again', 'play')}</div>`, done: '' })[n.kind]}`; }); el('side').dataset.for = sel + n.kind + c; }
+function draw() { tree(); if (el('side').dataset.for !== sel + N[sel].kind + busy(sel) && !(document.activeElement && document.activeElement.matches('#side input') && document.activeElement.value)) side(); else if (el('now')) put(el('now'), line(sel)); }
+const pick = (id, open) => { sel = id; tree(); side(); if (open) { el('two').classList.add('is-open'); el('side').classList.add('is-open'); if (innerWidth <= 860) { el('name').focus(); scrollTo(0, 0); } } };
+el('tree').addEventListener('click', (e) => { const x = e.target.closest('li'); if (x) { pick(x.dataset.id, true); if (innerWidth > 860) x.focus({ preventScroll: true }); } });
+el('tree').addEventListener('keydown', (e) => { const i = order.indexOf(sel), go = { ArrowDown: order[i + 1], ArrowUp: order[i - 1], ArrowLeft: up[sel], ArrowRight: (N[sel].kids || [])[0], Home: order[0], End: order[order.length - 1] }[e.key]; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(sel, true); } if (/^(Arrow|Home|End|Enter| )/.test(e.key)) e.stopPropagation(); if (go) { e.preventDefault(); pick(go); el('n-' + go).focus(); } });
+const flow = () => { const kids = N.ask.kids.map((k) => N[k].kind); if (N.ask.kind === 'run' && !kids.includes('run') && !kids.includes('failed')) { closeAsk(); if (N.write.kind === 'wait') { N.write.kind = 'run'; N.write.now = 'Writing the draft orders'; N.write.t = 0; } } if (N.write.kind === 'run' && N.top.kind === 'run' && (N.write.t = (N.write.t || 0) + 1) > 4) { closeAll(); ui.say('Restock for January is finished'); } };
+el('side').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act, n = N[sel];
+  if (a === 'back') { el('two').classList.remove('is-open'); el('side').classList.remove('is-open'); el('n-' + sel).focus(); return; }
+  if (a === 'stop') { const was = all(sel).filter((k) => ['run', 'wait'].includes(N[k].kind)).map((k) => [k, N[k].kind]); was.forEach(([k]) => { N[k].kind = 'stopped'; }); if (sel === 'ask' && N.write.kind === 'wait') { N.write.kind = 'run'; N.write.now = 'Goes on with the prices it has'; N.write.t = 0; } ui.toast(was.length > 1 ? `${was.length} stopped. What they found is kept` : 'Stopped. What it found is kept', { action: 'Undo', onAction() { was.forEach(([k, v]) => { N[k].kind = v; }); if (was.some(([k]) => k === 'ask') && N.top.kind === 'run') N.write.kind = 'wait', N.write.now = 'Starts when the prices are in'; draw(); side(); } }); }
+  if (a === 'again') { all(sel).forEach((k) => { if (N[k].kind === 'stopped' || N[k].kind === 'failed') N[k].kind = 'run'; }); if (up[sel] === 'ask' && N.ask.kind === 'stopped') N.ask.kind = 'run'; if (N.top.kind === 'stopped') N.top.kind = 'run'; if (sel === 's3') { n.n = 0; n.now = 'Reading the public price list'; } }
+  if (a === 'skip') { n.kind = 'stopped'; }
+  draw(); side(); ui.settle(el('side')); const f = $('.btns .ui-btn', el('side')); (f || el('name')).focus({ preventScroll: true }); });
+el('side').addEventListener('submit', (e) => { e.preventDefault(); const i = $('.ui-input', e.target), v = i.value.trim(); if (!v) return; (N[sel].said = N[sel].said || []).push(v); i.value = ''; side(); ui.say('Sent. It reads this next'); });
+draw(); side(); setTimeout(tree, 0); let t = 0; every(1000, () => { t++; ['s2', 's3', 's4'].forEach((k, i) => { const n = N[k]; if (n.kind === 'run' && (t + i) % 2 === 0) { n.n = (n.n || 0) + 1; if (n.n >= [16, 11, 16][i]) { const keep = N[k].kind; n.kind = 'done'; const g = { s2: ['16 of 16 products, $2,310.00', 'Delivers on Wednesday 6 January'], s3: ['11 of 16 products, $1,702.00', 'Sells in boxes of 12'], s4: ['16 of 16 products, $2,655.00', 'Delivers in 3 weeks'] }; n.gave = g[k]; } } }); if (N.top.kind === 'run') flow(); draw(); });
+</script>
+</body>
+</html>

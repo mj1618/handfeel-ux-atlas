@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duplicate finder, best copy marked</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pic { display: block; width: 100%; height: 100%; background: var(--surface-2); }
+.p-wall { fill: color-mix(in oklab, var(--c4) 14%, var(--surface)); } .p-table { fill: color-mix(in oklab, var(--c4) 38%, var(--surface)); }
+.p-shade { fill: color-mix(in oklab, var(--c4) 60%, var(--bg)); } .p-pot { fill: var(--c1); } .p-rim { fill: color-mix(in oklab, var(--c1) 70%, var(--surface)); }
+.p-in { fill: color-mix(in oklab, var(--c1) 45%, var(--surface)); } .p-fruit { fill: color-mix(in oklab, var(--c4) 80%, var(--surface)); }
+.p-cloth { fill: color-mix(in oklab, var(--c2) 70%, var(--surface)); } .p-band { fill: color-mix(in oklab, var(--c2) 25%, var(--surface)); }
+.p-page { fill: var(--surface); stroke: var(--line-press); } .p-ink { fill: var(--text-muted); } .p-line { fill: color-mix(in oklab, var(--text-muted) 40%, var(--surface)); } .p-new { fill: var(--c1); }
+h1:focus, h2:focus, h3:focus { outline: none; }
+body { background: var(--surface); }
+.ui-page { max-width: 960px; margin-inline: auto; }
+#found, #found > *, .group { min-width: 0; }
+.group { border-top: 1px solid var(--line-press); padding: 20px 0 8px; }
+.group > header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; } .group .shot { width: 72px; height: 54px; flex: none; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+.group h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); overflow-wrap: anywhere; } .group header p { margin: 0; } .group header > div { flex: 1; min-width: 0; }
+.copies { list-style: none; margin: 0; padding: 0; }
+.copy { display: grid; grid-template-columns: 96px minmax(0, 1fr) 132px 116px; gap: 4px 16px; align-items: center; min-height: 52px; padding: 6px 12px; border-radius: var(--r-md); cursor: pointer; }
+.copy:hover { background: var(--wash-1); } .copy:has(:checked) { background: var(--wash-accent); }
+.copy__in { display: flex; align-items: center; gap: 8px; font-weight: var(--fw-medium); } .copy__out { text-align: end; }
+.copy .ui-two { min-width: 0; }
+.bar { display: none; }
+.many { padding: 20px 0; border-top: 1px solid var(--line); }
+.scan { max-width: 420px; margin: 96px auto; display: grid; gap: 12px; text-align: center; }
+@media (max-width: 640px) {
+  .copy { grid-template-columns: 84px minmax(0, 1fr); padding: 10px 8px; } .copy__when { grid-column: 2; } .copy__out { grid-column: 2; text-align: start; }
+  .bar-top { display: none !important; } .bar { display: block; position: sticky; bottom: 0; background: var(--surface); padding: 12px 0; border-top: 1px solid var(--line-press); z-index: 3; }
+  .ui-page { padding-bottom: 0; }
+}
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <div id="scan" class="scan" hidden><h1 class="ui-title">Looking for identical files</h1><progress class="ui-progress ui-progress--thick" id="pr" max="1840" aria-label="Files compared"></progress><p class="ui-muted ui-num" id="prt"></p><div><button class="ui-btn" id="stop">Stop</button></div></div>
+  <div id="empty" class="ui-empty" hidden><i data-ui-icon="check-circle"></i><h3 id="et" tabindex="-1"></h3><p id="ep"></p><div class="ui-empty__actions"><button class="ui-btn" id="undo">Bring them back</button><button class="ui-btn" id="again">Look again</button></div></div>
+  <div id="found" class="ui-stack ui-stack--lg">
+    <header class="ui-pagehead"><div class="ui-pagehead__title"><h1 id="ttl"></h1></div><div class="ui-pagehead__actions bar-top"><button class="ui-btn ui-btn--primary" data-go></button></div><p class="ui-pagehead__lead">The best one of each stays. Links to a removed copy open the one that stays.</p></header>
+    <div class="ui-row ui-row--wrap"><label for="rule">Best is the one that is</label><span class="ui-select ui-select--sm"><select id="rule"><option value="used">in use</option><option value="new">newest</option><option value="old">oldest</option></select></span></div>
+    <div id="groups"></div>
+    <div class="bar"><button class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" data-go></button></div>
+  </div>
+</main>
+<script>
+// Pictures drawn for the demo. how: turn, blur, dark, cut, bright
+function pic(kind, how = '') {
+  const page = rows => `<rect class="p-page" x="118" y="22" width="164" height="256" rx="4"/><rect class="p-ink" x="136" y="42" width="78" height="10"/>${rows}`;
+  const line = (y, w, c = 'p-line') => `<rect class="${c}" x="136" y="${y}" width="${w}" height="6"/>`;
+  const things = {
+    pdf: () => page([74, 96, 118, 140, 162].map(y => line(y, 70) + `<rect class="p-line" x="236" y="${y}" width="28" height="6"/>`).join('') + (how === 'new' ? [184, 206].map(y => line(y, 70, 'p-new') + `<rect class="p-new" x="236" y="${y}" width="28" height="6"/>`).join('') : '')),
+    doc: () => page([74, 88, 102, 116, 144, 158, 172, 200, 214].map((y, i) => line(y, i % 4 === 3 ? 70 : 128, how === 'new' && y > 190 ? 'p-new' : undefined)).join('')),
+    bowl: () => `<ellipse class="p-shade" cx="212" cy="236" rx="96" ry="12"/><ellipse class="p-rim" cx="200" cy="146" rx="92" ry="24"/><ellipse class="p-in" cx="200" cy="148" rx="80" ry="17"/><circle class="p-fruit" cx="170" cy="140" r="25"/><circle class="p-fruit" cx="224" cy="138" r="27"/><path class="p-rim" d="M108 146A92 24 0 0 0 292 146L280 148A80 17 0 0 1 120 148z"/><path class="p-pot" d="M108 146A92 24 0 0 0 292 146c0 62-44 92-92 92s-92-30-92-92z"/>`,
+    jug: () => `<ellipse class="p-shade" cx="212" cy="244" rx="74" ry="11"/><path d="M252 122c52-14 58 66 4 72" fill="none" stroke="var(--c1)" stroke-width="15"/><path class="p-pot" d="M150 78h92l12 60c12 60-4 106-28 106h-60c-24 0-40-46-28-106z"/><ellipse class="p-in" cx="196" cy="78" rx="46" ry="11"/><path class="p-rim" d="M140 150h114l3 22H137z"/>`,
+    cushion: () => `<ellipse class="p-shade" cx="205" cy="240" rx="110" ry="12"/><path class="p-cloth" d="M108 74c60 12 124 12 184 0-10 56-10 108 0 164-60-10-124-10-184 0 10-56 10-108 0-164z"/><path class="p-band" d="M140 80c10 50 10 100 0 154h20c8-52 8-102 0-151zM240 83c-8 50-8 100 0 151h20c-10-54-10-104 0-154z"/>`,
+  };
+  const paper = kind === 'pdf' || kind === 'doc';
+  const move = { turn: 'rotate(-9 200 150)', cut: 'translate(112 -6) scale(1.12)', far: 'translate(80 72) scale(.6)' }[how] || '';
+  const style = { blur: 'filter:blur(5px)', dark: 'filter:brightness(.5)', bright: 'filter:brightness(1.12)' }[how] || '';
+  return `<svg class="pic" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g style="${style}">${paper ? '' : '<rect class="p-wall" x="-20" y="-20" width="440" height="340"/><rect class="p-table" x="-20" y="196" width="440" height="130"/>'}<g transform="${move}">${things[kind]()}</g></g></svg>`;
+}
+const $ = id => document.getElementById(id);
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const when = s => { const [d, t] = s.split('T'), [, m, day] = d.split('-').map(Number), [h, x] = t.split(':').map(Number); return `${d === '2026-12-28' ? 'Today' : `${day} ${MON[m - 1]}`}, ${h % 12 || 12}:${String(x).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const size = mb => mb < 1 ? `${Math.round(mb * 1000)} KB` : `${mb >= 100 ? Math.round(mb) : mb.toFixed(1)} MB`;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const numbered = (name, taken) => { const i = name.lastIndexOf('.'), a = name.slice(0, i), z = name.slice(i); let n = 1; while (taken.includes(`${a} (${n})${z}`)) n++; return `${a} (${n})${z}`; };
+const FOUND = [
+  { name: 'Showroom film.mp4', kind: 'jug', how: '', mb: 186, c: [['Spring catalogue', '2026-12-14T14:10', 'Plays on the shop home page'], ['Shared by Malik / Films', '2026-12-10T09:20', '']] },
+  { name: 'Blue bowl.jpg', kind: 'bowl', how: '', mb: 4.8, c: [['Spring catalogue', '2026-12-12T11:20', 'On 2 product pages'], ['Spring catalogue / Old', '2026-12-21T10:02', ''], ['Desktop upload 21 December', '2026-12-21T10:03', '']] },
+  { name: 'Price list.pdf', kind: 'pdf', how: 'new', mb: 1.4, c: [['Sales / Current', '2026-12-28T09:05', 'Sent to 14 customers'], ['Spring catalogue', '2026-12-28T09:12', ''], ['Sales / For Bellbird Primary School and other schools', '2026-12-28T09:30', '']] },
+  { name: 'Order form.docx', kind: 'doc', how: '', mb: .42, c: [['Sales / Current', '2026-12-22T16:45', ''], ['Sales / Forms', '2026-12-22T16:44', '']] },
+];
+const BEST = { used: 'In use', new: 'Newest', old: 'Oldest' };
+let groups, limit, timer, was;
+function choose(g) {
+  const by = $('rule').value, t = g.c.map(c => c.at).sort();
+  let b = by === 'used' && g.c.findIndex(c => c.use); if (by === 'new' || b === -1) b = g.c.findIndex(c => c.at === t.at(-1)); if (by === 'old') b = g.c.findIndex(c => c.at === t[0]);
+  g.why = by === 'used' && !g.c[b].use ? 'Newest' : BEST[by]; g.c.forEach((c, i) => { c.best = i === b; c.keep = i === b; });
+}
+const load = list => groups = list.map(g => ({ ...g, c: g.c.map(([at, t, use]) => ({ path: at, at: t, use })) }));
+const out = () => groups.reduce((s, g) => { const n = g.c.filter(c => !c.keep).length; return [s[0] + n, s[1] + n * g.mb]; }, [0, 0]);
+function draw() {
+  $('groups').innerHTML = groups.slice(0, limit).map((g, i) => `<section class="group" data-i="${i}" aria-labelledby="g${i}"><header><span class="shot">${pic(g.kind, g.how)}</span><div><h2 id="g${i}">${ui.escape(g.name)}</h2><p class="ui-muted ui-num">${g.c.length} identical files, ${size(g.mb)} each</p></div><button class="ui-btn ui-btn--sm" data-all aria-label="Keep all copies of ${ui.escape(g.name)}"></button></header><ul class="copies">${g.c.map((c, k) => `<li><label class="copy"><span class="copy__in"><input class="ui-check" type="checkbox" data-k="${k}" ${c.keep ? 'checked' : ''} aria-label="Keep the copy in ${ui.escape(c.path)}">Keep</span><span class="ui-two ui-two--wrap"><span>${ui.escape(c.path)}</span>${c.use ? `<small>${ui.escape(c.use)}</small>` : ''}</span><span class="ui-muted ui-num copy__when">${when(c.at)}</span><span class="copy__out"></span></label></li>`).join('')}</ul></section>`).join('') + (groups.length > limit ? `<p class="many"><button class="ui-btn" id="more">Show ${groups.length - limit} more groups</button></p>` : '');
+  words();
+}
+function words() {
+  const [n] = out(), all = groups.reduce((s, g) => s + g.c.length - 1, 0), take = groups.reduce((s, g) => s + (g.c.length - 1) * g.mb, 0);
+  $('ttl').textContent = `${many(all, 'extra copy', 'extra copies')} take${all === 1 ? 's' : ''} up ${size(take)}`;
+  for (const b of document.querySelectorAll('[data-go]')) { b.textContent = n ? `Move ${many(n, 'copy', 'copies')} to the bin` : 'Nothing to remove'; b.disabled = !n; }
+  for (const s of $('groups').querySelectorAll('.group')) { const g = groups[s.dataset.i], every = g.c.every(c => c.keep); s.querySelector('[data-all]').textContent = every ? 'Keep only the best' : 'Keep all';
+    s.querySelectorAll('.copy__out').forEach((o, k) => o.innerHTML = g.c[k].best ? `<span class="ui-badge ui-badge--accent">Best: ${g.why.toLowerCase()}</span>` : g.c[k].keep ? '' : '<span class="ui-muted">To the bin</span>'); }
+}
+$('groups').addEventListener('change', e => {
+  const g = groups[e.target.closest('.group').dataset.i], c = g.c[e.target.dataset.k]; c.keep = e.target.checked;
+  if (!g.c.some(x => x.keep)) { c.keep = e.target.checked = true; ui.toast('One copy has to stay. Tick another one first', { kind: 'info', replace: 'one' }); }
+  words();
+});
+$('groups').addEventListener('click', e => {
+  if (e.target.closest('#more')) { const at = limit; limit += 20; draw(); $('groups').children[at].querySelector('input').focus(); return; }
+  const b = e.target.closest('[data-all]'); if (!b) return; const s = b.closest('.group'), g = groups[s.dataset.i];
+  if (g.c.every(c => c.keep)) g.c.forEach(c => c.keep = c.best); else g.c.forEach(c => c.keep = true);
+  s.querySelectorAll('input').forEach((x, k) => x.checked = g.c[k].keep); words();
+});
+$('rule').addEventListener('change', () => { groups.forEach(choose); draw(); });
+const show = id => { for (const x of ['scan', 'empty', 'found']) $(x).hidden = x !== id; };
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-go]')) return;
+  const [n, mb] = out(), kept = groups.map(g => ({ ...g, c: g.c.filter(c => c.keep) })).filter(g => g.c.length > 1); was = groups; groups = [];
+  $('et').textContent = `${size(mb)} freed`; $('ep').textContent = `${many(n, 'copy', 'copies')} went to the bin and stay there until 27 January.${kept.length ? ` You kept ${many(kept.length, 'group')} as ${kept.length === 1 ? 'it is' : 'they are'}.` : ''}`; $('undo').hidden = false; show('empty'); ui.settle($('empty')); $('et').focus();
+});
+$('undo').addEventListener('click', () => { groups = was; draw(); show('found'); ui.toast('All copies are back where they were'); });
+function scan(still) {
+  show('scan'); let n = still ? 1120 : 0; clearInterval(timer);
+  const step = () => { $('pr').value = n; $('prt').textContent = `${n.toLocaleString('en')} of 1,840 files, ${Math.round(n / 480)} groups found`; };
+  step(); if (still) return; timer = setInterval(() => { n = Math.min(1840, n + 160); step(); if (n === 1840) { clearInterval(timer); fresh(); show('found'); $('rule').focus(); } }, 110);
+}
+const fresh = () => { load(FOUND); groups.forEach(choose); limit = 20; draw(); };
+$('stop').addEventListener('click', () => { clearInterval(timer); fresh(); groups = groups.slice(0, 2); draw(); show('found'); ui.toast('Stopped. These were found so far', { kind: 'info' }); });
+$('again').addEventListener('click', () => scan());
+document.addEventListener('ui:state', () => {
+  clearInterval(timer); $('rule').value = 'used'; fresh(); show('found');
+  if (ui.state === 'many') { groups = Array.from({ length: 60 }, (_, i) => { const g = FOUND[i % 4], d = g.name.lastIndexOf('.'); return { ...g, name: i < 4 ? g.name : `${g.name.slice(0, d)} ${i + 1}${g.name.slice(d)}` }; }); load(groups); groups.forEach(choose); draw(); }
+  if (ui.state === 'looking') scan(true);
+  if (ui.state === 'none') { show('empty'); $('et').textContent = 'No duplicates'; $('ep').textContent = 'All 1,840 files are different. Similar photos are not counted here.'; $('undo').hidden = true; }
+});
+</script>
+</body>
+</html>

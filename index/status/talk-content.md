@@ -291,7 +291,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Live blog `live-blog` | page | 37 | reviewed | `article-pages` | 1 of 3 | Follow an event minute by minute |
 | Meeting waiting room `meeting-waiting-room` | screen | 37 | built | `meeting-controls` | 2 of 3 | Hold guests until the host lets them in |
 | Merge duplicate contacts `merge-contacts` | flow | 37 | reviewed | `customer-profiles` | 1 of 2 | Join two entries for the same person |
-| Playback speed `playback-speed` | component | 37 | mapped |  | 0 of 4 | Slower or faster, remembered |
+| Playback speed `playback-speed` | component | 37 | built | `music-podcast-players` | 2 of 4 | Slower or faster, remembered |
 | Playlist `playlist` | page | 37 | built | `video-galleries` | 3 of 3 | A list of songs or videos in an order |
 | Podcast page `podcast-show` | page | 37 | reviewed | `video-pages` | 1 of 1 | Read about a show and play its episodes |
 | Publication or report landing page `publication-page` | page | 37 | built | `download-pages` | 1 of 4 | Say what a document is, then give it to read or download |
@@ -331,14 +331,14 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Live question wall `audience-questions` | component | 35 | built | `live-stream-pages` | 1 of 4 | People send questions, others vote them up |
 | People in the call `call-participants` | component | 35 | mapped |  | 0 of 2 | Who is here, who is muted, and add others |
 | Correction note `correction-note` | component | 35 | reviewed | `change-history` | 1 of 3 | Say openly what was wrong and is now fixed |
-| Duplicate finder `duplicate-finder` | screen | 35 | mapped |  | 0 of 2 | Find copies and keep the best one |
+| Duplicate finder `duplicate-finder` | screen | 35 | built | `duplicate-files` | 2 of 2 | Find copies and keep the best one |
 | Test a mail before sending `email-test-send` | component | 35 | mapped |  | 2 of 5 | See it in several mailboxes and send one to yourself |
 | Topic page `event-topic-page` | page | 35 | mapped |  | 0 of 1 | Everything on one running subject |
-| Same name conflict `file-conflict` | component | 35 | mapped |  | 0 of 6 | Two files with one name: keep both, replace or skip |
-| Find friends `find-friends` | flow | 35 | mapped |  | 0 of 6 | Find people you know who already use it |
-| Friend requests `friend-requests` | component | 35 | mapped |  | 0 of 3 | Ask to connect and answer requests |
+| Same name conflict `file-conflict` | component | 35 | built | `duplicate-files` | 3 of 7 | Two files with one name: keep both, replace or skip |
+| Find friends `find-friends` | flow | 35 | built | `add-friends` | 4 of 6 | Find people you know who already use it |
+| Friend requests `friend-requests` | component | 35 | built | `add-friends` | 3 of 3 | Ask to connect and answer requests |
 | Live class `live-class` | screen | 35 | reviewed | `lesson-pages` | 1 of 1 | Teach online with screen, people and questions |
-| Now playing screen `now-playing` | screen | 35 | mapped |  | 0 of 4 | The song in full with cover and controls |
+| Now playing screen `now-playing` | screen | 35 | built | `music-podcast-players` | 2 of 4 | The song in full with cover and controls |
 | Arrange PDF pages `pdf-page-organiser` | screen | 35 | mapped |  | 0 of 2 | Move, turn, delete, join and split pages |
 | Podcast episode page `podcast-episode` | page | 35 | reviewed | `video-pages` | 1 of 1 | One episode with notes and words |
 | Film, book or series page `profile-of-a-work` | page | 35 | reviewed | `video-pages` | 1 of 3 | What it is about, who is in it, where to get it |
@@ -353,7 +353,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Flashcards `flashcards` | component | 34 | reviewed | `quizzes` `study-tape-recall` | 1 of 3 | Recall, turn, and see it again when due |
 | Marking workspace `grading-workspace` | screen | 34 | built | `education-screen` | 4 of 6 | Read work, give points and comments, go on |
 | Outliner `outliner` | screen | 34 | mapped |  | 0 of 4 | Write in short lines under lines, fold them, move them with all below |
-| Replace a file and keep its page `replace-media-keep-page` | flow | 34 | mapped |  | 0 of 3 | Swaps the picture or file while address, comments and counts stay |
+| Replace a file and keep its page `replace-media-keep-page` | flow | 34 | built | `duplicate-files` | 2 of 4 | Swaps the picture or file while address, comments and counts stay |
 | Shareable picture of a result `share-image-maker` | component | 34 | mapped |  | 0 of 3 | Turn a result or quote into a picture worth posting |
 | Show formatting marks `show-formatting-marks` | element | 34 | mapped |  | 0 of 2 | Make spaces, tabs and paragraph ends visible while editing |
 | Special character picker `special-character-picker` | screen | 34 | mapped |  | 0 of 3 | Find and insert letters and signs the keyboard lacks |
@@ -377,7 +377,7 @@ Generated from `map/talk-content.json` and the files. Mapped: we know it exists.
 | Raised hands queue `hand-raise-queue` | component | 33 | mapped |  | 0 of 0 | Give the floor to people in order |
 | Live quiz game `live-quiz` | flow | 33 | built | `quizzes` | 1 of 1 | A host asks, all answer on their phones |
 | Offline downloads `offline-downloads` | screen | 33 | built | `digital-downloads` | 1 of 7 | Keep films, songs or maps for no connection |
-| Podcast player `podcast-player` | component | 33 | mapped |  | 0 of 2 | Speech, with chapters, speed and a list |
+| Podcast player `podcast-player` | component | 33 | built | `music-podcast-players` | 3 of 3 | Speech, with chapters, speed and a list |
 | Black out text `redaction` | screen | 33 | reviewed | `file-viewers` | 1 of 5 | Hide names before a paper is passed on |
 | TV programme guide `tv-programme-guide` | page | 33 | built | `streaming-homes` | 1 of 4 | Grid of channels by time with what is on now |
 | Upgrade guide `upgrade-guide` | page | 33 | reviewed | `changelog-pages` | 1 of 1 | Move from an old version to the new one |

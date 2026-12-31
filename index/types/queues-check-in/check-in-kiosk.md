@@ -80,10 +80,10 @@ The same screens work on a phone behind a code at the door. Buttons go under eac
 - voice: The stand asks aloud and hears the birth date.
 - Equivalent to [Patient registration by link, step by step](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-forms/registration-by-link.md) in Patient registration and requests: One topic per page on your own phone, saved as you go, checked at the end.
 - Equivalent to [Patient search box](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/find-patient.md) in Patient records and visit notes: One box takes a name, birth date, phone or number and warns about namesakes.
-- Equivalent to [Questionnaire, one question per screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/patient-records/questionnaire-one-by-one.md) in Patient records and visit notes: One question, four large answers, then the score and what it means.
 
 ## Also consider
 
 - [I am here button](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/i-am-here-button.md): One press from the car park says you have arrived. The answer tells you where to wait.
 - [Queue number and now serving screen](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/queue-number-and-screen.md): Take a number. A large screen shows which number goes to which desk, and your phone follows.
 - [Online check-in in steps](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/online-check-in-steps.md): Some days before, confirm your details, answer a few questions and sign. You get a code for the door.
+- Alternative to [Ticket scanner with a full-screen yes or no](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/scanner-with-full-screen-answer.md) in Checking guests in: Hold up a ticket: the whole screen turns green, red or amber, with two words and a sound.

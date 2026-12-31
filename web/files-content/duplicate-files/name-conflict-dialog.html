@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replace or keep both dialog</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pic { display: block; width: 100%; height: 100%; background: var(--surface-2); }
+.p-wall { fill: color-mix(in oklab, var(--c4) 14%, var(--surface)); } .p-table { fill: color-mix(in oklab, var(--c4) 38%, var(--surface)); }
+.p-shade { fill: color-mix(in oklab, var(--c4) 60%, var(--bg)); } .p-pot { fill: var(--c1); } .p-rim { fill: color-mix(in oklab, var(--c1) 70%, var(--surface)); }
+.p-in { fill: color-mix(in oklab, var(--c1) 45%, var(--surface)); } .p-fruit { fill: color-mix(in oklab, var(--c4) 80%, var(--surface)); }
+.p-cloth { fill: color-mix(in oklab, var(--c2) 70%, var(--surface)); } .p-band { fill: color-mix(in oklab, var(--c2) 25%, var(--surface)); }
+.p-page { fill: var(--surface); stroke: var(--line-press); } .p-ink { fill: var(--text-muted); } .p-line { fill: color-mix(in oklab, var(--text-muted) 40%, var(--surface)); } .p-new { fill: var(--c1); }
+body { background: var(--surface); }
+.ui-page { max-width: 920px; margin-inline: auto; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pair figure { margin: 0; min-width: 0; }
+.pair .shot { height: 148px; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+.pair figcaption { display: grid; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.pair figcaption b { font-weight: var(--fw-medium); }
+.note { margin: 16px 0 0; }
+.more { margin-top: 16px; }
+.name { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.name .shot { width: 40px; height: 30px; flex: none; border-radius: var(--r-sm); overflow: hidden; }
+tr.is-new td { background: var(--wash-accent); }
+@media (max-width: 480px) { .pair { gap: 12px; } .pair .shot { height: 108px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#files">Files</a></li><li aria-current="page">Spring catalogue</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Spring catalogue</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn ui-btn--primary" data-ui-menu="up" id="upload"><i data-ui-icon="upload"></i>Upload</button></div>
+  </header>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Name</th><th>Changed</th><th class="is-num">Size</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="up" popover>
+  <div class="ui-menu__label">Try it with</div>
+  <button class="ui-menu__item" data-go="one"><i data-ui-icon="file"></i><span>Price list.pdf</span></button>
+  <button class="ui-menu__item" data-go="three"><i data-ui-icon="copy"></i><span>Three names that exist</span></button>
+  <button class="ui-menu__item" data-go="free"><i data-ui-icon="image"></i><span>Linen cushion.jpg, a new name</span></button>
+</div>
+<dialog class="ui-dialog" id="ask" aria-labelledby="ttl">
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ttl"></h2><span class="ui-muted ui-num" id="nth"></span></div>
+  <div class="ui-dialog__body">
+    <div class="pair"><figure><div class="shot" id="pa"></div><figcaption id="ca"></figcaption></figure><figure><div class="shot" id="pb"></div><figcaption id="cb"></figcaption></figure></div>
+    <p class="note" id="note"></p>
+    <label class="ui-choice more" id="more" hidden><input class="ui-check" type="checkbox" id="all"><span id="alltext"></span></label>
+  </div>
+  <div class="ui-dialog__foot" id="foot"><button class="ui-btn ui-btn--ghost is-start" data-do="skip">Skip</button><button class="ui-btn" data-do="both">Keep both</button><button class="ui-btn ui-btn--primary" data-do="replace">Replace</button></div>
+</dialog>
+<script>
+// Pictures drawn for the demo. how: turn, blur, dark, cut, bright
+function pic(kind, how = '') {
+  const page = rows => `<rect class="p-page" x="118" y="22" width="164" height="256" rx="4"/><rect class="p-ink" x="136" y="42" width="78" height="10"/>${rows}`;
+  const line = (y, w, c = 'p-line') => `<rect class="${c}" x="136" y="${y}" width="${w}" height="6"/>`;
+  const things = {
+    pdf: () => page([74, 96, 118, 140, 162].map(y => line(y, 70) + `<rect class="p-line" x="236" y="${y}" width="28" height="6"/>`).join('') + (how === 'new' ? [184, 206].map(y => line(y, 70, 'p-new') + `<rect class="p-new" x="236" y="${y}" width="28" height="6"/>`).join('') : '')),
+    doc: () => page([74, 88, 102, 116, 144, 158, 172, 200, 214].map((y, i) => line(y, i % 4 === 3 ? 70 : 128, how === 'new' && y > 190 ? 'p-new' : undefined)).join('')),
+    bowl: () => `<ellipse class="p-shade" cx="212" cy="236" rx="96" ry="12"/><ellipse class="p-rim" cx="200" cy="146" rx="92" ry="24"/><ellipse class="p-in" cx="200" cy="148" rx="80" ry="17"/><circle class="p-fruit" cx="170" cy="140" r="25"/><circle class="p-fruit" cx="224" cy="138" r="27"/><path class="p-rim" d="M108 146A92 24 0 0 0 292 146L280 148A80 17 0 0 1 120 148z"/><path class="p-pot" d="M108 146A92 24 0 0 0 292 146c0 62-44 92-92 92s-92-30-92-92z"/>`,
+    jug: () => `<ellipse class="p-shade" cx="212" cy="244" rx="74" ry="11"/><path d="M252 122c52-14 58 66 4 72" fill="none" stroke="var(--c1)" stroke-width="15"/><path class="p-pot" d="M150 78h92l12 60c12 60-4 106-28 106h-60c-24 0-40-46-28-106z"/><ellipse class="p-in" cx="196" cy="78" rx="46" ry="11"/><path class="p-rim" d="M140 150h114l3 22H137z"/>`,
+    cushion: () => `<ellipse class="p-shade" cx="205" cy="240" rx="110" ry="12"/><path class="p-cloth" d="M108 74c60 12 124 12 184 0-10 56-10 108 0 164-60-10-124-10-184 0 10-56 10-108 0-164z"/><path class="p-band" d="M140 80c10 50 10 100 0 154h20c8-52 8-102 0-151zM240 83c-8 50-8 100 0 151h20c-10-54-10-104 0-154z"/>`,
+  };
+  const paper = kind === 'pdf' || kind === 'doc';
+  const move = { turn: 'rotate(-9 200 150)', cut: 'translate(112 -6) scale(1.12)', far: 'translate(80 72) scale(.6)' }[how] || '';
+  const style = { blur: 'filter:blur(5px)', dark: 'filter:brightness(.5)', bright: 'filter:brightness(1.12)' }[how] || '';
+  return `<svg class="pic" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g style="${style}">${paper ? '' : '<rect class="p-wall" x="-20" y="-20" width="440" height="340"/><rect class="p-table" x="-20" y="196" width="440" height="130"/>'}<g transform="${move}">${things[kind]()}</g></g></svg>`;
+}
+const $ = id => document.getElementById(id);
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const when = s => { const [d, t] = s.split('T'), [, m, day] = d.split('-').map(Number), [h, x] = t.split(':').map(Number); return `${d === '2026-12-28' ? 'Today' : `${day} ${MON[m - 1]}`}, ${h % 12 || 12}:${String(x).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const size = mb => mb < 1 ? `${Math.round(mb * 1000)} KB` : `${mb >= 100 ? Math.round(mb) : mb.toFixed(1)} MB`;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const numbered = (name, taken) => { const i = name.lastIndexOf('.'), a = name.slice(0, i), z = name.slice(i); let n = 1; while (taken.includes(`${a} (${n})${z}`)) n++; return `${a} (${n})${z}`; };
+const BASE = [
+  { name: 'Blue bowl.jpg', kind: 'bowl', how: 'dark', at: '2026-12-12T11:20', mb: 3.1 },
+  { name: 'Delivery terms.pdf', kind: 'pdf', at: '2026-11-30T09:00', mb: .18 },
+  { name: 'Order form.docx', kind: 'doc', how: 'new', at: '2026-12-22T16:45', mb: .42 },
+  { name: 'Price list.pdf', kind: 'pdf', at: '2026-12-14T14:10', mb: 1.2 },
+  { name: 'Water jug.jpg', kind: 'jug', at: '2026-12-12T11:32', mb: 2.8 },
+];
+const MINE = {
+  price: { name: 'Price list.pdf', kind: 'pdf', how: 'new', at: '2026-12-28T09:05', mb: 1.4 },
+  bowl: { name: 'Blue bowl.jpg', kind: 'bowl', at: '2026-12-21T10:02', mb: 4.8 },
+  form: { name: 'Order form.docx', kind: 'doc', at: '2026-12-09T08:30', mb: .39 },
+  cushion: { name: 'Linen cushion.jpg', kind: 'cushion', at: '2026-12-28T08:55', mb: 3.6 },
+};
+let files, queue, first, before, did, locked;
+function draw() {
+  $('rows').innerHTML = files.toSorted((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true })).map(f => `<tr class="${f.fresh ? 'is-new' : ''}"><td data-m="title"><span class="name"><span class="shot">${pic(f.kind, f.how)}</span><span>${ui.escape(f.name)}</span></span></td><td data-m="meta">${when(f.at)}</td><td class="is-num" data-m="end">${size(f.mb)}</td></tr>`).join('');
+}
+const here = f => files.find(x => x.name === f.name);
+function upload(list) {
+  before = files.map(f => ({ ...f })); files.forEach(f => delete f.fresh); did = { replace: 0, both: 0, skip: 0, added: 0 };
+  queue = list.filter(f => here(f)); first = queue.length;
+  for (const f of list) if (!here(f)) { files.push({ ...f, fresh: true }); did.added++; }
+  draw(); queue.length ? ask() : finish();
+}
+function ask() {
+  const mine = queue[0], old = here(mine), older = old.at > mine.at;
+  $('ttl').textContent = `${mine.name} already exists`;
+  $('nth').textContent = first > 1 ? `${first - queue.length + 1} of ${first}` : '';
+  $('pa').innerHTML = pic(old.kind, old.how); $('pb').innerHTML = pic(mine.kind, mine.how);
+  const cap = (t, f, newer) => `<b>${t}</b><span>${newer ? `<strong>${when(f.at)}</strong>, newer` : when(f.at)}</span><span class="ui-muted">${size(f.mb)}</span>`;
+  $('ca').innerHTML = cap('Already here', old, older); $('cb').innerHTML = cap('Your file', mine, !older);
+  $('note').textContent = (locked ? 'Dana Whitlock approved this file, so only she can replace it. ' : '') + `“Keep both” saves yours as ${numbered(mine.name, files.map(f => f.name))}.`;
+  $('more').hidden = queue.length < 2; $('all').checked = false; $('alltext').textContent = queue.length === 2 ? 'Do the same for the other file' : `Do the same for the other ${queue.length - 1} files`;
+  const by = k => $('foot').querySelector(`[data-do="${k}"]`), safe = older || locked;
+  by('replace').hidden = locked; by('replace').classList.toggle('ui-btn--primary', !safe); by('both').classList.toggle('ui-btn--primary', safe);
+  if (!$('ask').open) ui.open('ask', $('upload')); else { ui.settle($('foot')); ui.say($('ttl').textContent); }
+  by(safe ? 'both' : 'replace').focus();
+}
+function answer(how) {
+  const rest = $('all').checked, fits = f => how !== 'replace' || here(f).at <= f.at; let i = 0; // never replaces a newer file unasked
+  while (i === 0 || (rest && i >= 0)) {
+    const mine = queue.splice(i, 1)[0], old = here(mine); did[how]++;
+    if (how === 'replace') Object.assign(old, mine, { fresh: true });
+    if (how === 'both') files.push({ ...mine, name: numbered(mine.name, files.map(f => f.name)), fresh: true });
+    var name = mine.name;
+    if (!rest) break; i = queue.findIndex(fits);
+  }
+  draw(); queue.length ? ask() : (ui.close('ask'), finish(name));
+}
+function finish(name) {
+  const n = did.replace + did.both + did.skip + did.added, last = files.find(f => f.fresh && f.name.includes('('));
+  const words = [did.added && `${did.added} added`, did.replace && `${did.replace} replaced`, did.both && `${did.both} kept beside the old`, did.skip && `${did.skip} skipped`].filter(Boolean).join(', ');
+  const text = n > 1 ? `${n} files: ${words}` : did.added ? 'Linen cushion.jpg uploaded' : did.replace ? `${name} replaced` : did.both ? `Saved as ${last.name}` : `${name} was not uploaded`;
+  const was = before;
+  if (did.skip === n) ui.toast(text); else ui.toast(text, { action: 'Undo', ms: 10000, onAction() { files = was; draw(); } });
+}
+$('foot').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b) answer(b.dataset.do); });
+$('ask').addEventListener('close', () => { if (queue.length) { did.skip += queue.length; const name = queue[0].name; queue = []; finish(name); } });
+$('up').addEventListener('click', e => { const g = e.target.closest('[data-go]')?.dataset.go; if (!g) return; ui.hide($('up')); locked = false; upload(g === 'one' ? [MINE.price] : g === 'three' ? [MINE.price, MINE.bowl, MINE.form] : [MINE.cushion]); });
+document.addEventListener('ui:state', () => {
+  files = BASE.map(f => ({ ...f })); locked = ui.state === 'cannot-replace'; queue = []; if ($('ask').open) $('ask').close(); draw();
+  upload({ several: [MINE.price, MINE.bowl, MINE.form], 'here-is-newer': [MINE.form] }[ui.state] || [MINE.price]);
+});
+</script>
+</body>
+</html>

@@ -88,6 +88,7 @@ The list fills the screen. A press opens the customer with a wide call button, t
 - [One-at-a-time review](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues/one-at-a-time.md) in Work queues and triage: One case fills the screen with its proof and three answers. Then the next one comes.
 - [Customer profiles and duplicates](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-profiles.md): Know who a customer is and what is going on with them, before you answer.
 - Alternative to [Rent arrears list](https://mj1618.github.io/handfeel-ux-atlas/index/types/property-screen/rent-arrears-list.md) in Property: homes, rents and repairs: Who is late, by how many days, and the one step to take today: text, call, letter or notice.
+- Alternative to [Write off a balance](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit/write-off-a-balance.md) in Customer credit and write-offs: Give up all or part of one debt, with a reason, and see what it does to the books.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type the start and end time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .film { --night: oklch(0.19 0.012 265); --day: oklch(0.98 0.003 265); position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-lg); background: var(--night); color: var(--day); container: film / inline-size; }
+  .film__pic { display: block; width: 100%; height: 100%; }
+  .film__pic text { font-family: var(--font-ui); }
+  .film__play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: var(--night); color: var(--day); cursor: pointer; }
+  .film__play svg { fill: currentColor; }
+  .film__play:focus-visible { outline: 3px solid var(--day); outline-offset: 3px; }
+  .film.is-on .film__play { opacity: 0; }
+  .film.is-on:hover .film__play, .film.is-on .film__play:focus-visible { opacity: 1; }
+  .film__cap { position: absolute; left: 0; right: 0; bottom: 5%; margin: 0; padding: 0 6%; text-align: center; font-weight: 600; font-size: clamp(13px, 3.1cqi, 24px); line-height: 1.4; pointer-events: none; }
+  .film__cap span { padding: 2px 8px; background: oklch(0.12 0 0 / .85); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  body { padding: 24px; } main { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 32px; align-items: start; }
+  .line { position: relative; height: 28px; margin-top: 12px; } .line input { position: absolute; inset: 0; width: 100%; margin: 0; }
+  .marks { position: relative; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .marks span { position: absolute; top: 0; bottom: 0; background: var(--line-field); } .marks .is-now { background: var(--primary); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .two .ui-btn { margin-top: 6px; }
+  .clips { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); } .clips li { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+  .clips .pickit { flex: 1; min-width: 0; display: flex; justify-content: space-between; gap: 12px; padding: 12px 8px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .clips .pickit:hover { background: var(--wash-1); }
+  .clips [aria-current="true"] { background: var(--wash-accent); } .len { margin: 0; font-size: var(--fs-20); font-weight: var(--fw-strong); }
+  @media (max-width: 859px) { body { padding: 16px; } main { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Make clips by time</h1>
+  <section><div class="film" id="film"><svg class="film__pic" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Priya explains how to send an invoice"></svg><p class="film__cap" hidden></p><button class="film__play" type="button" aria-label="Play"><i data-ui-icon="play"></i></button></div>
+    <div class="line"><input class="ui-range" type="range" id="seek" min="0" max="84" step="0.1" aria-label="Position"></div><div class="marks" id="marks" aria-hidden="true"></div>
+    <div class="ui-row" style="margin-top:12px"><button class="ui-btn ui-btn--icon" data-play="" aria-label="Play"></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="-0.1" aria-label="Back 0.1 seconds"><i data-ui-icon="chevron-left"></i></button><b class="ui-num" id="at"></b><button class="ui-btn ui-btn--ghost ui-btn--icon" data-by="0.1" aria-label="On 0.1 seconds"><i data-ui-icon="chevron-right"></i></button></div></section>
+  <section class="ui-stack ui-stack--lg">
+    <div class="ui-field"><label class="ui-label" for="name">Clip name</label><input class="ui-input" id="name"></div>
+    <div class="two"><div class="ui-field"><label class="ui-label" for="a">Start</label><input class="ui-input ui-num" id="a" inputmode="decimal" autocomplete="off" aria-describedby="ea"><p class="ui-error" id="ea" hidden></p><button class="ui-btn ui-btn--sm" id="ina">Set to here</button></div>
+      <div class="ui-field"><label class="ui-label" for="b">End</label><input class="ui-input ui-num" id="b" inputmode="decimal" autocomplete="off" aria-describedby="eb"><p class="ui-error" id="eb" hidden></p><button class="ui-btn ui-btn--sm" id="inb">Set to here</button></div></div>
+    <div class="ui-spread"><p class="len ui-num" id="len"></p><button class="ui-btn ui-btn--ghost" id="hear"><i data-ui-icon="play sm"></i>Play clip</button></div>
+    <div><ul class="clips" id="clips"></ul><button class="ui-btn ui-btn--ghost" id="add" style="margin-top:8px"><i data-ui-icon="plus"></i>Another clip</button></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="save"></button>
+  </section>
+</main>
+<script>
+/* ---- the recording: what is said when, and a drawn picture for every moment ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const LEN = 84;
+const SAID = [[1.2, 3.4, 'Is it recording? Okay, yes.'], [6, 9.2, 'Hi everyone, this is how to send an invoice.'], [9.8, 13.4, 'It takes about a minute, and you can do it on your phone.'],
+  [14.2, 18.6, 'First, open Invoices and press New invoice at the top.'], [19.4, 23, 'Um, sorry, that is the wrong button.'], [27.2, 31.6, 'So, press New invoice, and pick the customer.'],
+  [32.2, 36.8, 'The address and the payment terms fill in by themselves.'], [37.6, 42, 'Then add what you sold, one line for each thing.'], [42.8, 46.4, 'Tax is added for you, so type the price without it.'],
+  [47.2, 51, 'Check the total at the bottom before you go on.'], [55.4, 58, 'If it looks right, press Review.'], [58.8, 63.2, 'You see the invoice exactly as the customer will see it.'],
+  [64, 67.6, 'Press Send, and it goes out by email.'], [68.4, 72.4, 'You get a note here when the customer opens it.'], [73.2, 76, 'That is all. Thank you for watching.'], [78, 81.6, 'Right, how do I stop this thing?']];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), r1 = v => Math.round(v * 10) / 10;
+const clock = (s, d = 1) => { s = d ? r1(s) : Math.floor(s + .001); const m = Math.floor(s / 60), r = s - m * 60; return m + ':' + (d ? r.toFixed(1).padStart(4, '0') : String(Math.floor(r)).padStart(2, '0')); };
+const talking = t => SAID.find(s => t >= s[0] && t < s[1]);
+let clipNo = 0;
+function person(t, x, y, k) {
+  const open = talking(t) ? 5 + 9 * Math.abs(Math.sin(t * 9)) : 2, nod = Math.sin(t * 1.7) * 4;
+  return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-170 300c0-120 60-170 170-170s170 50 170 170z" fill="oklch(0.45 0.09 255)"/><path d="M-34 90h68v62q-34 32-68 0z" fill="oklch(0.62 0.07 50)"/><g transform="translate(0 ${nod})"><path d="M-92-6c-6-90 30-128 92-128s98 38 92 128c0 60 6 96 14 120H-106c8-24 14-60 14-120z" fill="oklch(0.27 0.03 40)"/><ellipse cy="10" rx="70" ry="88" fill="oklch(0.69 0.075 55)"/><path d="M-72 0c4-56 30-78 72-78s68 22 72 78c-20-34-50-46-84-46-26 0-48 16-60 46z" fill="oklch(0.27 0.03 40)"/><circle cx="-26" cy="8" r="6" fill="oklch(0.22 0.02 40)"/><circle cx="26" cy="8" r="6" fill="oklch(0.22 0.02 40)"/><ellipse cy="54" rx="19" ry="${open}" fill="oklch(0.42 0.1 25)"/></g></g>`;
+}
+function frame(t, big) {
+  const ink = 'oklch(0.3 0.02 265)', soft = 'oklch(0.86 0.008 265)', pale = 'oklch(0.94 0.005 265)', sheet = 'oklch(0.995 0 0)', lit = 'oklch(0.52 0.15 258)', fine = 'oklch(0.55 0.13 150)';
+  const bar = (x, y, w, h = 14, f = soft) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${h}" rx="${Math.min(7, h / 2)}" fill="${f}"/>`;
+  const say = (x, y, s, w, f = ink) => big ? `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" fill="${f}">${w}</text>` : bar(x, y - s * .7, w.length * s * .5, s * .7, f);
+  if (t < 14 || t >= 72.8) {
+    const title = t >= 6 && t < 14 ? say(110, 330, 62, 'How to send') + say(110, 408, 62, 'an invoice') : '';
+    return `<rect width="1280" height="720" fill="oklch(0.9 0.025 85)"/><rect y="560" width="1280" height="160" fill="oklch(0.82 0.035 75)"/><rect x="90" y="120" width="340" height="12" fill="oklch(0.6 0.05 60)"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${110 + i * 40}" y="${46 + i % 3 * 10}" width="30" height="${74 - i % 3 * 10}" fill="oklch(${.5 + i * .05} .07 ${40 + i * 60})"/>`).join('')}${title}${person(t, title ? 890 : 640, 330, 1.45)}`;
+  }
+  let main;
+  const win = `<rect width="1280" height="720" fill="oklch(0.8 0.035 250)"/><rect x="70" y="50" width="1140" height="620" rx="16" fill="${sheet}"/><rect x="70" y="50" width="200" height="620" rx="16" fill="${pale}"/>${[0, 1, 2, 3, 4].map(i => bar(100, 120 + i * 44, 110 - i % 2 * 24, 14, i === 1 ? lit : soft)).join('')}`;
+  if (t < 27.2) main = say(310, 128, 38, 'Invoices') + `<rect x="960" y="92" width="210" height="50" rx="10" fill="${lit}"/>` + say(988, 125, 24, 'New invoice', sheet) + [0, 1, 2, 3, 4, 5].map(i => bar(310, 200 + i * 66, 240 - i % 3 * 40) + bar(640, 200 + i * 66, 120) + bar(1060 + i % 2 * 24, 200 + i * 66, 110 - i % 2 * 24, 14, ink)).join('');
+  else if (t < 55.4) { const n = clamp(Math.floor((t - 36) / 3), 0, 4), p = clamp((t - 29) / 2, 0, 1); main = say(310, 128, 38, 'New invoice') + `<rect x="310" y="160" width="400" height="54" rx="8" fill="${sheet}" stroke="${ink}" stroke-width="2"/>` + bar(330, 180, 220 * p, 14, ink) + (t > 32 ? bar(310, 236, 200) + bar(310, 260, 150) : '') + [...Array(n)].map((_, i) => bar(310, 330 + i * 52, 340 - i * 40) + bar(960, 330 + i * 52, 90, 14, ink)).join('') + (n ? say(700, 610, 34, 'Total $1,254.00') : ''); }
+  else main = `<rect x="430" y="80" width="520" height="560" fill="${sheet}" stroke="${soft}" stroke-width="3"/>` + say(470, 150, 34, 'Tax invoice') + bar(470, 180, 180) + bar(470, 204, 140) + [0, 1, 2, 3].map(i => bar(470, 290 + i * 50, 250 - i * 30) + bar(830, 290 + i * 50, 80, 14, ink)).join('') + say(700, 560, 30, '$1,254.00') + (t >= 65 ? `<circle cx="690" cy="360" r="86" fill="${fine}"/><path d="M652 362l28 28 50-56" fill="none" stroke="${sheet}" stroke-width="14"/>` : '');
+  const id = 'fc' + (++clipNo);
+  return win + main + `<clipPath id="${id}"><circle cx="1110" cy="570" r="96"/></clipPath><circle cx="1110" cy="570" r="102" fill="${sheet}"/><g clip-path="url(#${id})"><rect x="1010" y="470" width="200" height="200" fill="oklch(0.88 0.03 85)"/>${person(t, 1110, 570, .62)}</g>`;
+}
+const still = t => `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${frame(t)}</svg>`;
+/* a small player: film.to(time), film.toggle(). next(t) may jump over what is cut, or return null at the end */
+function player(root, o = {}) {
+  const pic = $('.film__pic', root), btn = $('.film__play', root), cap = $('.film__cap', root); let last = 0, drawn = 0;
+  const f = { t: 0, on: false,
+    draw() { pic.innerHTML = frame(f.t, true); const w = o.words && o.words(f.t); cap.hidden = !w; if (w) cap.innerHTML = `<span>${ui.escape(w)}</span>`; },
+    to(t, quiet) { f.t = clamp(t, 0, LEN); f.draw(); if (!quiet && o.time) o.time(f.t); },
+    face() { root.classList.toggle('is-on', f.on); btn.innerHTML = ui.icon(f.on ? 'pause' : 'play'); btn.setAttribute('aria-label', f.on ? 'Pause' : 'Play'); $$('[data-play]').forEach(b => { b.innerHTML = ui.icon(f.on ? 'pause' : 'play') + (b.dataset.play || ''); b.setAttribute('aria-label', f.on ? 'Pause' : 'Play'); }); },
+    stop() { f.on = false; f.face(); },
+    play() { if (o.start) f.t = o.start(f.t); else if (f.t >= LEN - .1) f.t = 0; f.on = true; last = performance.now(); f.face(); requestAnimationFrame(run); },
+    toggle() { f.on ? f.stop() : f.play(); } };
+  function run(now) { if (!f.on) return; let t = f.t + (now - last) / 1000; last = now; t = o.next ? o.next(t) : t >= LEN ? null : t; if (t === null) { f.stop(); return; } f.t = t; if (now - drawn > 45) { drawn = now; f.to(t); } requestAnimationFrame(run); }
+  btn.onclick = () => f.toggle();
+  root.addEventListener('click', e => { if (!e.target.closest('button')) f.toggle(); });
+  $$('[data-play]').forEach(b => b.onclick = () => f.toggle());
+  document.addEventListener('keydown', e => { if (e.key === ' ' && !e.target.closest('input, textarea, button, select, dialog, [contenteditable]')) { e.preventDefault(); f.toggle(); } });
+  f.face(); return f;
+}
+
+/* reads 1:05.5, 65.5, 1.05.5, 105 (as 1:05) and 1m5s; anything else is null */
+function read(txt) { let s = txt.trim().toLowerCase().replace(',', '.').replace(/\s/g, ''); let m;
+  if ((m = s.match(/^(?:(\d+)m)?(\d+(?:\.\d+)?)s?$/)) && (m[1] || !/^\d{3,4}$/.test(s))) return r1((+m[1] || 0) * 60 + +m[2]);
+  if ((m = s.match(/^(\d{1,2})(\d\d)$/))) return +m[1] * 60 + +m[2];
+  if ((m = s.match(/^(\d{1,2})[:.](\d{1,2}(?:\.\d+)?)$/))) return r1(+m[1] * 60 + +m[2]); return null; }
+let clips = [{ name: 'Add what you sold', a: 37.4, b: 51.2 }], cur = 0, only = false;
+if (ui.state === 'several') { clips = [{ name: 'Pick the customer', a: 27, b: 37 }, { name: 'Add what you sold', a: 37.4, b: 51.2 }, { name: 'Review and send', a: 55.2, b: 72.6 }]; cur = 1; }
+if (ui.state === 'empty') clips = [{ name: '', a: 0, b: LEN }];
+const film = player($('#film'), { time: t => { $('#seek').value = t; $('#seek').setAttribute('aria-valuetext', clock(t)); $('#at').textContent = clock(t); }, start: t => { if (only) return clips[cur].a; return t >= LEN - .1 ? 0 : t; }, next: t => { if (t >= (only ? clips[cur].b : LEN)) { only = false; return null; } return t; } });
+const fa = $('#a'), fb = $('#b');
+function fail(f, text) { const e = $('#e' + f.id); f.toggleAttribute('aria-invalid', false); if (text) f.setAttribute('aria-invalid', 'true'); e.hidden = !text; e.textContent = text || ''; }
+const bad = () => fa.getAttribute('aria-invalid') || fb.getAttribute('aria-invalid');
+function show(fields = true) { const c = clips[cur];
+  if (fields) { $('#name').value = c.name; $('#name').placeholder = 'Clip ' + (cur + 1); fa.value = clock(c.a); fb.value = clock(c.b); fail(fa); fail(fb); }
+  $('#len').textContent = clock(c.b - c.a) + ' long';
+  $('#marks').innerHTML = clips.map((x, i) => `<span class="${i === cur ? 'is-now' : ''}" style="left:${x.a / LEN * 100}%;width:${(x.b - x.a) / LEN * 100}%"></span>`).join('');
+  $('#clips').hidden = clips.length < 2;
+  $('#clips').innerHTML = clips.map((x, i) => `<li${i === cur ? ' aria-current="true"' : ''}><button class="pickit" data-i="${i}"><span class="ui-truncate">${ui.escape(x.name || 'Clip ' + (i + 1))}</span><span class="ui-num ui-muted">${clock(x.a, 0)} to ${clock(x.b, 0)}</span></button><button class="ui-btn ui-btn--ghost ui-btn--icon" data-x="${i}" aria-label="Remove ${ui.escape(x.name || 'clip ' + (i + 1))}"><i data-ui-icon="x sm"></i></button></li>`).join('');
+  const l = clips.length > 1 ? `Save ${clips.length} clips` : 'Save clip'; if ($('#save').textContent !== l) $('#save').textContent = l; }
+function check(f) { const c = clips[cur], t = read(f.value), isA = f === fa;
+  if (t === null) return fail(f, 'Write it like 1:05.5');
+  if (t > LEN) return fail(f, `The video ends at ${clock(LEN)}`);
+  const other = isA ? read(fb.value) : read(fa.value); 
+  if (other !== null && (isA ? t >= other : t <= other)) return fail(f, isA ? 'Has to be before the end' : 'Has to be after the start');
+  fail(f); ui.write(f, clock(t)); c[isA ? 'a' : 'b'] = t; if (other !== null && other <= LEN) { const o = isA ? fb : fa; fail(o); c[isA ? 'b' : 'a'] = other; } film.stop(); film.to(isA ? t : Math.max(0, t - .1)); show(false); }
+[fa, fb].forEach(f => { f.addEventListener('change', () => check(f)); f.addEventListener('keydown', e => { const d = { ArrowUp: .1, ArrowDown: -.1 }[e.key]; if (e.key === 'Enter') check(f); if (!d) return; const t = read(f.value); if (t === null) return; e.preventDefault(); ui.write(f, clock(clamp(t + d * (e.shiftKey ? 10 : 1), 0, LEN))); check(f); }); });
+$('#name').addEventListener('input', e => { clips[cur].name = e.target.value; show(false); });
+const here = f => { film.stop(); const t = r1(film.t), c = clips[cur];
+  if (f === fa && t >= c.b) { c.b = Math.min(LEN, r1(t + 10)); fb.value = clock(c.b); } if (f === fb && t <= c.a) { c.a = Math.max(0, r1(t - 10)); fa.value = clock(c.a); } fail(fa); fail(fb); f.value = clock(t); check(f); };
+$('#ina').onclick = () => here(fa); $('#inb').onclick = () => here(fb);
+document.addEventListener('keydown', e => { if (e.target.closest('input:not([type=range]), textarea') || e.metaKey || e.ctrlKey) return; if (e.key === 'i') here(fa); if (e.key === 'o') here(fb); });
+$('#seek').oninput = e => { film.stop(); only = false; film.to(+e.target.value); };
+$$('[data-by]').forEach(b => b.onclick = () => { film.stop(); film.to(r1(film.t + +b.dataset.by)); });
+$('#hear').onclick = () => { film.stop(); only = true; film.play(); };
+$('#add').onclick = () => { if (bad()) return (fa.getAttribute('aria-invalid') ? fa : fb).focus(); const s = clips[cur].b >= LEN - 1 ? 0 : clips[cur].b; clips.push({ name: '', a: s, b: Math.min(LEN, r1(s + 10)) }); cur = clips.length - 1; film.stop(); film.to(s); show(); $('#name').focus(); };
+$('#clips').onclick = e => { const p = e.target.closest('[data-i]'), x = e.target.closest('[data-x]'); if (p) { cur = +p.dataset.i; film.stop(); film.to(clips[cur].a); show(); $(`[data-i="${cur}"]`).focus(); }
+  if (x) { const i = +x.dataset.x, was = clips[i], wc = cur; clips.splice(i, 1); cur = Math.min(cur > i ? cur - 1 : cur, clips.length - 1); show(); $('#name').focus(); ui.toast(`${was.name || 'Clip'} removed`, { action: 'Undo', onAction() { clips.splice(i, 0, was); cur = wc; show(); } }); } };
+$('#save').onclick = e => { if (bad()) return (fa.getAttribute('aria-invalid') ? fa : fb).focus(); const b = e.currentTarget; b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast(clips.length > 1 ? `${clips.length} clips saved next to the video` : 'Clip saved next to the video', { kind: 'good', action: 'Open', onAction() {} }); }, 900); };
+show(); film.to(clips[cur].a + (ui.state === 'empty' ? 7 : 6));
+if (ui.state === 'error') { fb.value = '0:31'; check(fb); }
+</script>
+</body>
+</html>

@@ -90,6 +90,7 @@ Each day becomes a block: date, reason, hours, usual hours, with the menu at the
 - [Team shifts table](https://mj1618.github.io/handfeel-ux-atlas/index/types/working-hours/shifts-by-person.md): People down, days across: press a cell to change a shift, for one day or every week.
 - [Banners and site-wide notices](https://mj1618.github.io/handfeel-ux-atlas/index/types/banners.md): Tell everyone about something that concerns the whole product or account.
 - Alternative to [All-day row, now line and closed hours](https://mj1618.github.io/handfeel-ux-atlas/index/types/calendar-parts/all-day-row-and-now-line.md) in Calendar toolbar, mini calendar and events: Day-long events lie in a row above the hours, a red line marks now, closed time is shaded.
+- Alternative to [Seasons and weekend prices](https://mj1618.github.io/handfeel-ux-atlas/index/types/holiday-rental-hosting/seasons-and-weekend-prices.md) in Hosting a holiday rental: One line per season: dates, weekday price, weekend price. Bars show the year.
 - Alternative to [Profile check-up](https://mj1618.github.io/handfeel-ux-atlas/index/types/business-profiles/profile-check-up.md) in Business profile editors: One fact at a time in large type: is it still right? Yes, change it, or not now.
 
 ## Tested by agents, not by people

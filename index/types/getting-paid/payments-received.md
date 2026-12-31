@@ -94,3 +94,4 @@ The figures scroll sideways. Each payment is a card: customer, invoice and day a
 - [Dispute list by deadline](https://mj1618.github.io/handfeel-ux-atlas/index/types/payment-disputes/dispute-list-by-deadline.md) in Payment disputes and chargebacks: All disputes in one list, the soonest answer date on top, then with the bank, then decided.
 - [Refund by amount](https://mj1618.github.io/handfeel-ux-atlas/index/types/returns-refunds/refund-by-amount.md) in Returns and refunds: Type an amount or pick a common one, give a reason, and see what you keep.
 - [Payouts](https://mj1618.github.io/handfeel-ux-atlas/index/types/payouts.md): See what I earned, what is held back and why, and when it reaches my bank.
+- Alternative to [Unapplied payments list](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit/unapplied-payments-list.md) in Customer credit and write-offs: Money that came in without a clear invoice, each with our best guess and one button.

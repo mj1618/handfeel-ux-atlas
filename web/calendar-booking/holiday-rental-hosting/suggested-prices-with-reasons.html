@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggested prices with a reason</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+h1:focus, h2:focus, h3:focus { outline: none; }
+body { background: var(--surface); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 32px 32px 48px; } .wrap > header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .wrap h1 { margin: 0; font-size: var(--fs-24); line-height: var(--lh-24); } .wrap header > div { flex: 1; min-width: 240px; } .wrap header p { margin: 4px 0 0; }
+.list { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line-press); }
+.s { display: grid; grid-template-columns: minmax(0, 1fr) 64px 20px 116px auto; gap: 4px 12px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.s h2 { margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .s .why { margin: 2px 0 0; } .s .ui-link { display: inline-block; padding-block: 3px; } .s .now { text-align: end; font-size: var(--fs-16); color: var(--text-muted); font-variant-numeric: tabular-nums; } .s .ui-input { font-weight: var(--fw-strong); } .s .do { display: flex; gap: 8px; }
+.s .up { color: var(--text-muted); display: grid; } .facts { grid-column: 1 / -1; margin: 8px 0 4px; padding: 16px; background: var(--bg); border-radius: var(--r-md); } .facts .ui-dl { max-width: 560px; }
+.s.is-done { grid-template-columns: minmax(0, 1fr) auto auto; min-height: 64px; } .lim { margin-top: 32px; display: grid; gap: 16px; max-width: 520px; } .lim h2 { margin: 0; font-size: var(--fs-16); } .lim .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 40px; } .wrap header .ui-btn { width: 100%; } .s { grid-template-columns: 56px 16px minmax(0, 1fr) auto; gap: 10px 8px; } .s > .txt { grid-column: 1 / -1; } .s .ui-link { display: inline-block; padding-block: 3px; } .s .now { text-align: start; } .s .do { gap: 4px; } .s.is-done { grid-template-columns: minmax(0, 1fr) auto; } .s.is-done > .txt { grid-column: 1; } .s.is-done > .ui-status { display: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header><div><h1 id="ttl" tabindex="-1"></h1><p class="ui-muted" id="lead"></p></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="all"></button></header>
+  <ul class="list" id="list"></ul>
+  <section class="lim" aria-labelledby="lt"><h2 id="lt">Your limits</h2><div class="two"><div class="ui-field"><label class="ui-label" for="lo">Never below</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="lo" inputmode="numeric" autocomplete="off"></div></div><div class="ui-field"><label class="ui-label" for="hi">Never above</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="hi" inputmode="numeric" autocomplete="off"></div></div></div><p class="ui-error" id="le" hidden>The lower limit has to be under the upper one</p>
+    <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="auto"><span class="ui-choice__text"><span>Change prices for me, within these limits</span><span class="ui-small ui-muted">You get one email a week with what changed</span></span></label></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const D = ui.date, iso = d => D.iso(d), at = s => D.fromIso(s), add = (s, n) => iso(D.addDays(at(s), n)), dow = s => at(s).getDay();
+const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (s, w = true, m = true) => `${w ? DN[dow(s)] + ' ' : ''}${+s.slice(8)}${m ? ' ' + MN[+s.slice(5, 7) - 1].slice(0, 3) : ''}`;
+const span = (a, b) => a === b ? day(a) : `${day(a, true, a.slice(0, 7) !== b.slice(0, 7))} to ${day(b)}`;
+const usd = n => '$' + Math.round(n).toLocaleString('en');
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const weekend = s => [5, 6].includes(dow(s)), TODAY = '2026-12-28';
+const gap = (a, b) => Math.round((at(b) - at(a)) / 864e5);
+const IDEAS = [
+  { a: '2027-01-05', z: '2027-01-07', now: 320, to: 280, why: 'Next week and still empty. Last-minute guests look for less', facts: [['Days until the first night', '8'], ['People who looked in the last week', '14, nobody booked'], ['What places like yours cost', '$255 to $310']] },
+  { a: '2027-01-22', z: '2027-01-25', now: 390, to: 440, why: 'Australia Day weekend. 8 of 10 places like yours are taken', facts: [['Places like yours still free', '2 of 10'], ['What they cost', '$420 to $495'], ['Your nights booked last year', 'All 4, by 3 January']] },
+  { a: '2027-02-02', z: '2027-02-04', now: 240, to: 215, why: 'Back to school. Weeknights were half empty last February', facts: [['Your weeknights booked last February', '7 of 16'], ['What places like yours cost', '$195 to $230']] },
+  { a: '2027-02-12', z: '2027-02-14', now: 290, to: 350, why: 'Surf carnival in Lorne. Searches are twice as high as usual', facts: [['People looking for these nights', '61, usually 28'], ['Places like yours still free', '5 of 10'], ['What they cost', '$330 to $390']] },
+  { a: '2027-03-26', z: '2027-03-29', now: 380, to: 460, why: 'Easter. You were booked out 7 weeks ahead last year', facts: [['Booked out last year', '7 weeks ahead'], ['Places like yours still free', '6 of 10'], ['What they cost', '$430 to $520']] },
+];
+let list, lo, hi, shown;
+const nights = x => gap(x.a, x.z) + 1, clamp = n => Math.min(hi, Math.max(lo, n)), open = () => list.filter(x => !x.done);
+function draw() {
+  const o = open(), auto = $('auto').checked;
+  $('ttl').textContent = auto ? 'Prices change by themselves' : o.length ? `${many(o.length, 'price')} to look at` : 'Your prices are right';
+  $('lead').textContent = auto ? `Between ${usd(lo)} and ${usd(hi)} for Seaview Cottage. Nights you priced by hand stay as they are.` : o.length ? `Seaview Cottage, next 90 nights. Up to ${usd(Math.max(0, o.reduce((s, x) => s + Math.max(0, x.to - x.now) * nights(x), 0)))} more if the dearer nights are booked.` : 'Seaview Cottage, next 90 nights. We look again every night.';
+  $('all').hidden = auto || o.length < 2; $('all').textContent = `Use all ${o.length}`;
+  $('list').innerHTML = list.map((x, i) => {
+    const t = `<div class="txt"><h2>${span(x.a, x.z)}</h2>`;
+    if (x.done) return `<li class="s is-done" data-i="${i}">${t}<p class="why ui-muted">${x.done === 'keep' ? `You kept ${usd(x.now)}` : `${usd(x.now)} is now ${usd(x.to)}`}</p></div>${x.done === 'keep' ? '' : '<span class="ui-status ui-status--done">Changed</span>'}<button class="ui-btn ui-btn--sm" data-do="undo" aria-label="Undo for ${span(x.a, x.z)}">Undo</button></li>`;
+    return `<li class="s" data-i="${i}">${t}<p class="why">${x.why}. <button class="ui-link" type="button" data-do="why" aria-expanded="${shown === i}">${shown === i ? 'Hide the figures' : 'See the figures'}</button></p>${x.cut ? `<p class="why ui-small ui-muted">Stopped at your limit of ${usd(x.to)}</p>` : ''}</div>
+      <span class="now"><span class="ui-sr">Now </span>${usd(x.now)}</span><span class="up">${ui.icon(x.to >= x.now ? 'arrow-up' : 'arrow-down', 'sm')}</span><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" inputmode="numeric" autocomplete="off" value="${x.to}" aria-label="New price for ${span(x.a, x.z)}"></div>
+      <div class="do"><button class="ui-btn ui-btn--lg" data-do="use" aria-label="Use the new price for ${span(x.a, x.z)}">Use</button><button class="ui-btn ui-btn--ghost ui-btn--lg" data-do="keep" aria-label="Keep ${usd(x.now)} for ${span(x.a, x.z)}">Keep</button></div>${shown === i ? `<div class="facts"><dl class="ui-dl">${x.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>` : ''}</li>`; }).join('');
+}
+const limits = () => list.forEach(x => { if (x.done || x.typed) return; x.to = clamp(x.want); x.cut = x.to !== x.want; });
+const foc = (i, k) => $('list').children[i]?.querySelector(k)?.focus();
+$('list').addEventListener('input', e => { const x = list[e.target.closest('li').dataset.i], n = +e.target.value.replace(/[$,]/g, ''); e.target.removeAttribute('aria-invalid'); x.typed = true; x.bad = !(n >= 10 && n <= 5000); if (!x.bad) x.to = n; });
+function use(i) { const x = list[i]; if (x.bad) { const f = $('list').children[i].querySelector('input'); f.setAttribute('aria-invalid', 'true'); f.focus(); ui.toast('Type a price from $10 to $5,000', { kind: 'bad', replace: 'bad' }); return false; } x.done = 'use'; return true; }
+$('list').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { const i = +e.target.closest('li').dataset.i; if (use(i)) { draw(); foc(i, '[data-do=undo]'); } } });
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('[data-do]'); if (!b) return; const i = +b.closest('li').dataset.i, k = b.dataset.do;
+  if (k === 'why') { shown = shown === i ? null : i; draw(); return foc(i, '[data-do=why]'); }
+  if (k === 'use' && !use(i)) return; if (k === 'keep') { list[i].done = 'keep'; list[i].bad = false; } if (k === 'undo') { list[i].done = ''; $('auto').checked = false; }
+  if (shown === i) shown = null; draw(); if (k !== 'undo') ui.settle($('list').children[i]); foc(i, k === 'undo' ? '[data-do=use]' : '[data-do=undo]'); ui.say(k === 'use' ? `Changed to ${usd(list[i].to)}` : k === 'keep' ? `Kept ${usd(list[i].now)}` : 'Back');
+});
+$('all').addEventListener('click', () => { const o = open(); if (o.some(x => x.bad)) return use(list.findIndex(x => x.bad && !x.done)); o.forEach(x => x.done = 'use'); draw(); $('ttl').focus(); ui.toast(`${many(o.length, 'price')} changed`, { action: 'Undo', onAction() { o.forEach(x => x.done = ''); draw(); } }); });
+for (const k of ['lo', 'hi']) $(k).addEventListener('change', () => { const a = +$('lo').value.replace(/[$,]/g, ''), b = +$('hi').value.replace(/[$,]/g, ''), bad = !(a > 0 && b > a); $('le').hidden = !bad; $(k).setAttribute('aria-invalid', bad); if (bad) return; $('lo').removeAttribute('aria-invalid'); $('hi').removeAttribute('aria-invalid'); lo = a; hi = b; limits(); draw(); });
+$('auto').addEventListener('change', () => { const on = $('auto').checked, o = on ? open().filter(x => !x.bad) : list.filter(x => x.auto); o.forEach(x => { x.auto = on; x.done = on ? 'use' : ''; }); draw(); });
+document.addEventListener('ui:state', () => {
+  lo = 180; hi = ui.state === 'at-your-limit' ? 420 : 480; $('lo').value = lo; $('hi').value = hi; $('le').hidden = true; shown = ui.state === 'figures-open' ? 0 : null; $('auto').checked = ui.state === 'by-itself';
+  list = ui.state === 'nothing-to-change' ? [] : IDEAS.map(x => ({ ...x, want: x.to })); limits(); if (ui.state === 'by-itself') list.forEach(x => { x.auto = true; x.done = 'use'; }); draw();
+});
+</script>
+</body>
+</html>

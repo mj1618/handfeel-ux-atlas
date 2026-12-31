@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic plan as a draft with reasons</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same in every option */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+[tabindex="-1"]:focus { outline: none; }
+.page { box-sizing: border-box; max-width: var(--w, 1000px); margin: 0 auto; padding: 32px 32px 40px; }
+.page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; }
+.lead { margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-strong); }
+.foot { position: sticky; bottom: 0; z-index: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding: 12px 0 16px; border-top: 1px solid var(--line); background: var(--surface); }
+.foot p { flex: 1 1 240px; min-width: 0; margin: 0; line-height: 20px; }
+@media (max-width: 640px) { .page { padding: 20px 16px 0; } .page h1 { font-size: 22px; line-height: 28px; } .lead { font-size: var(--fs-14); line-height: 20px; } .foot { margin: 16px -16px 0; padding: 12px 16px; } .foot .ui-btn { flex: 1 1 auto; } .foot .ui-row { flex: 1 1 100%; } }
+.page { --w: 1080px; }
+.no { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 20px 0 0; padding: 12px 16px; border: 1px solid color-mix(in oklab, var(--bad) 40%, var(--line)); border-radius: var(--r-lg); } .no > .ui-icon { color: var(--bad); } .no p { flex: 1 1 220px; min-width: 0; margin: 0; line-height: 20px; }
+.rows { margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.r { display: grid; grid-template-columns: 160px minmax(0, 1fr) 92px minmax(0, 1.5fr) auto; align-items: center; gap: 0 16px; min-height: 48px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.r .when { font-variant-numeric: tabular-nums; } .r .nm { font-weight: var(--fw-strong); } .r .who { display: flex; align-items: center; gap: 6px; } .r .why { color: var(--text-muted); line-height: 20px; } .r .why b { color: var(--text); font-weight: var(--fw-medium); } .r .late { color: var(--bad); font-weight: var(--fw-medium); }
+.r--b { grid-template-columns: minmax(0, 1fr) 80px 110px; } .r--b .when { color: var(--text-muted); }
+.rules { margin: 16px 0 0; } .rules .ui-choice { width: fit-content; gap: 12px; }
+@media (max-width: 760px) { .r { grid-template-columns: minmax(0, 1fr) auto; padding: 10px 0; gap: 2px 12px; } .r .nm { grid-column: 1; grid-row: 1; } .r .when { grid-column: 1; grid-row: 2; } .r .who { display: none; } .r .why { grid-column: 1; grid-row: 3; font-size: var(--fs-13); } .r > .ui-btn { grid-column: 2; grid-row: 1 / 3; } .r .when i { display: inline; } .r--b .when { grid-column: 2; grid-row: auto; } .r--b .when + .when { display: none; } .r--b { min-height: 44px; } }
+.r .when i { font-style: normal; } @media (min-width: 761px) { .r .when i { display: none; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 id="h"></h1>
+  <p class="lead" id="lead" aria-live="polite"></p>
+  <div class="rules" id="rules"><label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" id="fri"><span>Keep Fridays free</span></label></div>
+  <div class="no" id="no" hidden></div>
+  <ul class="rows" id="rows"></ul>
+  <div class="foot" data-ui-foot><p id="sum"></p><button class="ui-btn" id="away">Throw away</button><button class="ui-btn ui-btn--primary" id="go"></button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="ways" popover></div>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape;
+/* Draw a part again and leave the focus on the same control. */
+function draw(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) el.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true });
+}
+const many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
+/* Days as whole numbers. Working days leave out weekends and two public holidays. */
+const day = s => Date.UTC(...s.split('-').map((x, i) => i === 1 ? x - 1 : +x)) / 864e5;
+const HOLIDAYS = new Set([day('2027-01-01'), day('2027-01-26')]);
+const weekday = n => (n + 4) % 7, isWork = n => weekday(n) % 6 !== 0 && !HOLIDAYS.has(n);
+function add(n, k) { const s = Math.sign(k); for (k = Math.abs(k); k;) { n += s; if (isWork(n)) k--; } return n; }
+const last = (s, len) => add(s, len - 1);
+function between(a, b) { let k = 0; const s = Math.sign(b - a); while (a !== b) { a += s; if (isWork(a)) k += s; } return k; }
+const text = n => { const d = new Date(n * 864e5); return `${ui.date.DAYS[d.getUTCDay()].slice(0, 3)} ${d.getUTCDate()} ${ui.date.MONTHS[d.getUTCMonth()].slice(0, 3)}`; };
+const short = n => text(n).slice(4);
+const later = k => k ? `${many(Math.abs(k), 'day')} ${k > 0 ? 'later' : 'earlier'}` : 'stays';
+/* Two working weeks as ten days: 0 is Mon 4 Jan, 9 is Fri 15 Jan. */
+const START = day('2027-01-04'), dn = i => text(add(START, i)), span = (s, len) => len > 1 ? `${dn(s).replace(/ \w+$/, '')} to ${dn(s + len - 1)}` : dn(s);
+const PEOPLE = [
+  { id: 'priya', name: 'Priya', av: 5, does: ['design'], off: [] },
+  { id: 'sam', name: 'Sam', av: 2, does: ['photos', 'texts'], off: [] },
+  { id: 'ella', name: 'Ella', av: 3, does: ['texts'], off: [] },
+  { id: 'noor', name: 'Noor', av: 4, does: ['build'], off: [3, 4] },
+  { id: 'tom', name: 'Tom', av: 1, does: ['build'], off: [4, 9] },
+];
+const P = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
+const JOBS = [
+  { id: 'home', name: 'Home page design', skill: 'design', len: 3, due: 4 },
+  { id: 'setup', name: 'Set up the shop system', skill: 'build', len: 2, due: 3 },
+  { id: 'cards', name: 'Card payments', skill: 'build', len: 2, due: 6, after: 'setup' },
+  { id: 'prod', name: 'Product page design', skill: 'design', len: 3, due: 7, after: 'home' },
+  { id: 'words', name: 'Texts for 40 products', skill: 'texts', len: 3, due: 7 },
+  { id: 'fees', name: 'Delivery prices', skill: 'build', len: 2, due: 7, after: 'setup' },
+  { id: 'photo', name: 'Product photos', skill: 'photos', len: 4, due: 9 },
+  { id: 'load', name: 'Import 240 products', skill: 'build', len: 2, due: 9, after: 'setup' },
+  { id: 'news', name: 'Newsletter template', skill: 'design', len: 2, due: 9, after: 'home' },
+  { id: 'back', name: 'Returns page', skill: 'texts', len: 1, due: 9 },
+  { id: 'size', name: 'Size guide', skill: 'texts', len: 1, due: 9 },
+  { id: 'check', name: 'Checkout design', skill: 'design', len: 3, due: 9, after: 'prod' },
+];
+const J = Object.fromEntries(JOBS.map(j => [j.id, j]));
+/* All free places for a job. `at` holds what is planned already: { job: { who, s } }. */
+function places(j, at, days = 10) {
+  const from = j.after && at[j.after] ? at[j.after].s + J[j.after].len : 0, out = [];
+  let to = days; for (const k in at) if (J[k].after === j.id) to = Math.min(to, at[k].s);
+  for (const p of PEOPLE) if (p.does.includes(j.skill)) for (let s = from; s + j.len <= to; s++) {
+    let ok = true;
+    for (let d = s; ok && d < s + j.len; d++) if (p.off.includes(d) || Object.keys(at).some(k => k !== j.id && at[k].who === p.id && d >= at[k].s && d < at[k].s + J[k].len)) ok = false;
+    if (ok) out.push({ who: p.id, s });
+  }
+  return out.sort((a, b) => a.s - b.s || P[a.who].does.length - P[b.who].does.length);
+}
+const lateBy = (j, a) => a.s + j.len - 1 - j.due;
+const face = p => `<span class="ui-avatar ui-avatar--xs ui-avatar--${p.av}" aria-hidden="true">${p.name[0]}</span>`;
+let step = 'draft', own = {}, at = {}, miss = [], leave = new Set(), open = null;
+const base = PEOPLE.map(p => p.off.slice());
+const NAMES = { design: 'designs', photos: 'takes photos', texts: 'writes texts', build: 'builds' };
+/* The rules: what was chosen by hand first, then the earliest deadline; the first free days of somebody who can do it. */
+function plan() {
+  at = {}; miss = []; for (const k in own) at[k] = own[k];
+  for (const j of JOBS) { if (at[j.id] || leave.has(j.id)) continue; const o = places(j, at); if (o.length && !(j.after && !at[j.after])) at[j.id] = { ...o[0] }; else miss.push(j); }
+}
+function why(j) {
+  if (own[j.id]) return '<b>You chose this.</b>';
+  const a = at[j.id], p = P[a.who], can = PEOPLE.filter(x => x.does.includes(j.skill)), rest = { ...at }; delete rest[j.id];
+  const other = can.filter(x => x !== p).map(x => ({ x, o: places(j, rest).find(o => o.who === x.id) }))[0];
+  const who = can.length === 1 ? `Only ${p.name} ${NAMES[j.skill]}.` : !other.o ? `${other.x.name} has no room.` : other.o.s > a.s ? `${p.name} is free before ${other.x.name}.` : other.x.does.length > 1 ? `${other.x.name} is needed for photos.` : `${p.name} and ${other.x.name} are both free.`;
+  const pre = j.after && at[j.after], end = pre && pre.s + J[j.after].len;
+  const when = pre && end === a.s ? `Right after “${J[j.after].name}”.` : p.off.includes(a.s - 1) ? 'Back that day.' : '';
+  return `${who} ${when}`;
+}
+function show() {
+  const before = step === 'before', n = JOBS.length - miss.length - leave.size, saved = step === 'saved';
+  if (!before) plan();
+  const planned = JOBS.filter(j => at[j.id]).sort((a, b) => at[a.id].s - at[b.id].s), count = planned.length;
+  $('#h').textContent = before ? `${JOBS.length} tasks have no date` : saved ? 'Plan for 4 to 15 January' : 'Draft plan for 4 to 15 January';
+  $('#lead').innerHTML = before ? 'The draft keeps deadlines, skills and days off in mind. You check it before anybody sees it.' : `<b>${miss.length ? `${count} of ${JOBS.length - leave.size}` : `All ${count}`} tasks</b> have a date${saved ? '' : ', each with the reason. Change what you know better'}.`;
+  $('#rules').hidden = saved; $('#no').hidden = before || !miss.length;
+  if (!before && miss.length) { const j = miss[0], o = places(j, at, 14)[0], blocked = j.after && !at[j.after];
+    draw($('#no'), `${ui.icon('alert')}<p><b>${esc(j.name)} does not fit.</b> ${blocked ? `It waits for “${J[j.after].name}”, which has no date.` : `It needs ${many(j.len, 'day')} in a row before ${dn(j.due)}.`}${miss.length > 1 ? ` ${many(miss.length - 1, 'more task')} ${miss.length === 2 ? 'does' : 'do'} not fit either.` : ''}</p>${o && !blocked ? `<button class="ui-btn" data-k="late" id="late">Finish ${dn(o.s + j.len - 1)}, ${many(lateBy(j, o), 'day')} late</button>` : ''}<button class="ui-btn" data-k="leave" id="leave">Leave it out</button>`);
+    const l = $('#late'); if (l) l.onclick = () => { own[j.id] = o; show(); ui.say(`${j.name} planned, late`); }; $('#leave').onclick = () => { leave.add(j.id); show(); };
+  }
+  draw($('#rows'), before ? JOBS.map(j => `<li class="r r--b"><span class="nm">${esc(j.name)}</span><span class="when">${many(j.len, 'day')}</span><span class="when">by ${dn(j.due)}</span></li>`).join('') : planned.map(j => { const a = at[j.id], l = lateBy(j, a);
+    return `<li class="r"><span class="when">${span(a.s, j.len)}<i>, ${P[a.who].name}</i></span><span class="nm">${esc(j.name)}</span><span class="who">${face(P[a.who])}${P[a.who].name}</span><span class="why">${l > 0 ? `<span class="late">${many(l, 'day')} late.</span> ` : ''}${why(j)}</span>${saved ? '<span></span>' : `<button class="ui-btn ui-btn--sm" data-k="${j.id}" data-ui-menu="ways" data-ui-align="end" data-job="${j.id}" aria-label="Change ${esc(j.name)}">Change</button>`}</li>`; }).join(''));
+  $('#away').hidden = before || saved; $('#go').hidden = saved; $('#go').textContent = before ? 'Make a draft' : `Use this plan`; 
+  $('#sum').textContent = before ? 'Nobody is told yet.' : saved ? 'Saved. Everybody sees their dates now.' : 'Only you see this draft.' + (leave.size ? ` ${many(leave.size, 'task')} left out.` : '');
+}
+/* Change: the other free places for this task, with what each one costs. */
+$('#rows').addEventListener('click', e => { const b = e.target.closest('[data-job]'); if (b) open = b.dataset.job; }, true);
+$('#rows').addEventListener('keydown', e => { const b = e.target.closest('[data-job]'); if (b) open = b.dataset.job; }, true);
+$('#ways').addEventListener('ui:open', fill);
+function fill() {
+  const j = J[open]; if (!j) return; const hold = {}; for (const k in own) if (k !== j.id) hold[k] = own[k]; if (j.after && at[j.after]) hold[j.after] = at[j.after];
+  const o = places(j, hold).filter(x => !(x.who === at[j.id].who && x.s === at[j.id].s)), seen = {}, few = o.filter(x => (seen[x.who] = (seen[x.who] || 0) + 1) <= 3).slice(0, 5);
+  $('#ways').innerHTML = `<div class="ui-menu__label">${esc(j.name)}</div>` + (few.map(x => { const l = lateBy(j, x); return `<button class="ui-menu__item" data-who="${x.who}" data-s="${x.s}"><span>${P[x.who].name}, ${span(x.s, j.len)}</span><span class="ui-menu__end">${l > 0 ? `${many(l, 'day')} late` : 'in time'}</span></button>`; }).join('') || '<p class="ui-menu__none">No other place is free</p>') + (own[j.id] ? '<div class="ui-menu__sep"></div><button class="ui-menu__item" data-auto><span>Let the computer choose</span></button>' : '');
+}
+$('#rows').addEventListener('pointerdown', e => { const b = e.target.closest('[data-job]'); if (b) { open = b.dataset.job; fill(); } });
+$('#rows').addEventListener('focusin', e => { const b = e.target.closest('[data-job]'); if (b && !$('#ways').matches(':popover-open')) { open = b.dataset.job; fill(); } });
+$('#ways').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const was = JSON.stringify(at); ui.hide($('#ways'));
+  'auto' in b.dataset ? delete own[open] : own[open] = { who: b.dataset.who, s: +b.dataset.s }; show();
+  const old = JSON.parse(was), n = JOBS.filter(j => j.id !== open && JSON.stringify(old[j.id]) !== JSON.stringify(at[j.id])).length;
+  $(`[data-job="${open}"]`)?.focus(); ui.toast(n ? `${J[open].name} moved, and ${many(n, 'other task')} with it` : `${J[open].name} moved. Nothing else changed`); });
+$('#fri').addEventListener('change', e => { PEOPLE.forEach((p, i) => p.off = e.target.checked ? [...new Set([...base[i], 4, 9])] : base[i].slice()); own = {}; show(); });
+$('#go').onclick = e => { if (step === 'before') { e.currentTarget.setAttribute('aria-busy', 'true'); setTimeout(() => { $('#go').removeAttribute('aria-busy'); step = 'draft'; show(); ui.settle($('#go')); }, 900); return; }
+  step = 'saved'; show(); ui.toast('Plan saved', { action: 'Undo', ms: 10000, onAction() { step = 'draft'; show(); $('#go').focus(); } }); };
+$('#away').onclick = () => { const keep = [own, leave]; own = {}; leave = new Set(); step = 'before'; show(); $('#go').focus({ preventScroll: true }); ui.toast('Draft thrown away', { action: 'Undo', onAction() { [own, leave] = keep; step = 'draft'; show(); } }); };
+if (ui.state === 'no-dates-yet') step = 'before';
+if (ui.state === 'changed-by-hand') own.back = { who: 'sam', s: 4 };
+if (ui.state === 'fridays-free') { $('#fri').checked = true; PEOPLE.forEach((p, i) => p.off = [...new Set([...base[i], 4, 9])]); }
+if (ui.state === 'all-fits') leave.add('check');
+if (ui.state === 'saved') { leave.add('check'); step = 'saved'; }
+show();
+</script>
+</body>
+</html>

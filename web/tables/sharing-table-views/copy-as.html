@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy as table, text or link</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  .ui-page { gap: var(--sp-4); align-content: start; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .head h1 { font: var(--fw-strong) var(--fs-20)/28px var(--font-display); letter-spacing: -.012em; }
+  .head__n { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .head__end { margin-left: auto; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .bar { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .bar b { font-weight: var(--fw-strong); }
+  .t-late { color: var(--bad); }
+  .none { padding: var(--sp-10) var(--sp-4); text-align: center; color: var(--text-muted); } .none b { display: block; color: var(--text); font-size: var(--fs-16); line-height: 24px; } .none .ui-btn { margin-top: var(--sp-4); }
+  @media (max-width: 640px) { .ui-page { padding-top: var(--sp-4); } }
+  .as { display: grid; gap: var(--sp-4); } .as .ui-tabs { min-width: 0; }
+  .seen { min-height: 252px; max-height: 320px; overflow: auto; padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-md); }
+  .seen table { border-collapse: collapse; font-size: var(--fs-13); line-height: 18px; } .seen :is(th, td) { padding: 5px 10px; border: 1px solid var(--line-press); text-align: left; white-space: nowrap; } .seen th { font-weight: var(--fw-strong); } .seen .is-n { text-align: right; font-variant-numeric: tabular-nums; }
+  .seen pre { margin: 0; font: var(--fs-13)/20px var(--font-mono); white-space: pre; } .seen .msg { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .as__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .as__foot .ui-choice { margin-right: auto; } .as__foot .ui-btn { min-width: 160px; margin-left: auto; }
+  #scope { justify-self: start; }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <div class="head"><h1>Invoices</h1><span class="head__n" id="n" role="status"></span><div class="head__end"><button class="ui-btn" id="open"><i data-ui-icon="copy"></i>Copy as</button></div></div>
+  <div class="bar" id="bar"></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" id="table" aria-label="Invoices"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+</main>
+<div id="menus"></div>
+<dialog class="ui-dialog ui-dialog--lg ui-dialog--sheet" id="as"><button class="ui-sheet__grip" type="button"></button>
+  <div class="ui-dialog__head"><h2 class="ui-dialog__title">Copy as</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body as">
+    <span class="ui-segment" id="scope" role="group" aria-label="Which rows"></span>
+    <div class="ui-tabs" id="tabs" role="tablist" aria-label="Copy as"></div>
+    <div class="seen" id="seen" tabindex="0"></div>
+    <div class="as__foot"><label class="ui-choice" id="head-l"><input class="ui-check" type="checkbox" id="head" checked><span>Column headings</span></label><button class="ui-btn ui-btn--primary" id="copy" autofocus></button></div>
+  </div></dialog>
+<script>
+{
+  /* ---- the same invoices in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, D = ui.date, NOW = D.iso(D.today());
+  const plus = (n, from = NOW) => D.iso(D.addDays(D.fromIso(from), n));
+  const day = (s) => D.text(D.fromIso(s), false);
+  const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+  const OWNER = { priya: 'Priya Nair', marcus: 'Marcus Bell', grace: 'Grace Lin', daniel: 'Daniel Okafor' };
+  const STATUS = { sent: 'Sent', late: 'Late', paid: 'Paid', draft: 'Draft' };
+  const DUE = { week: 'This week', december: 'December', january: 'January' };
+  const ROWS = [
+    ['INV-2061', 'Bellbird Primary School', 'priya', 2, 'sent', 4290], ['INV-2060', 'Northgate Trading', 'marcus', 3, 'sent', 1184.5], ['INV-2059', 'Okafor and Daughters', 'grace', 1, 'sent', 620],
+    ['INV-2058', 'Lindqvist Kitchens', 'priya', 4, 'sent', 8940.75], ['INV-2057', 'Harbour Textiles', 'daniel', 6, 'sent', 2315.2], ['INV-2056', 'Moreau, Whitfield and Partners Conveyancing', 'priya', 5, 'sent', 3150],
+    ['INV-2055', 'Paper Lane', 'grace', 9, 'sent', 480], ['INV-2054', 'Castellano Dental', 'marcus', 11, 'sent', 1960], ['INV-2053', 'Riverside Physio', 'priya', 13, 'sent', 745.3],
+    ['INV-2052', 'Tanaka Electrical', 'daniel', 22, 'sent', 5480], ['INV-2051', 'Greenway Nursery', 'grace', 24, 'draft', 890], ['INV-2050', 'Atlas Freight', 'marcus', 30, 'draft', 12400],
+    ['INV-2049', 'Bellbird Primary School', 'priya', -3, 'late', 1375], ['INV-2048', 'Osei Accounting', 'priya', -5, 'late', 2080], ['INV-2047', 'Sunday Cinema', 'marcus', -6, 'late', 660.4],
+    ['INV-2046', 'Harbour Textiles', 'daniel', -9, 'late', 13777.61], ['INV-2045', 'Riverside Physio', 'priya', -12, 'late', 512], ['INV-2044', 'Paper Lane', 'grace', -14, 'paid', 1290],
+    ['INV-2043', 'Northgate Trading', 'marcus', -14, 'paid', 3405], ['INV-2042', 'Castellano Dental', 'marcus', -16, 'paid', 870], ['INV-2041', 'Lindqvist Kitchens', 'priya', -17, 'paid', 6220],
+    ['INV-2040', 'Tanaka Electrical', 'daniel', -18, 'paid', 1045.9], ['INV-2039', 'Okafor and Daughters', 'grace', -20, 'paid', 330], ['INV-2038', 'Greenway Nursery', 'grace', -21, 'paid', 2760],
+    ['INV-2037', 'Atlas Freight', 'marcus', -23, 'paid', 9150], ['INV-2036', 'Sunday Cinema', 'marcus', -24, 'paid', 415], ['INV-2035', 'Osei Accounting', 'priya', -26, 'paid', 1780], ['INV-2034', 'Bellbird Primary School', 'priya', -27, 'paid', 2640]
+  ].map(([no, customer, owner, due, status, amount]) => ({ no, customer, owner, due: plus(due), status, amount }));
+  const COLS = { no: 'Invoice', customer: 'Customer', owner: 'Owner', due: 'Due', status: 'Status', amount: 'Amount' };
+  const span = (due, today = NOW) => ({ week: [today, plus(6, today)], december: ['2026-12-01', '2026-12-31'], january: ['2027-01-01', '2027-01-31'] })[due];
+  const pickRows = (v, rows = ROWS, today = NOW) => {
+    const [from, to] = span(v.due, today) ?? ['', '9'], by = v.sort.replace('-', ''), way = v.sort[0] === '-' ? -1 : 1;
+    return rows.filter((r) => (!v.status || r.status === v.status) && (!v.owner || r.owner === v.owner) && r.due >= from && r.due <= to)
+      .sort((a, b) => way * (a[by] > b[by] ? 1 : a[by] < b[by] ? -1 : 0) || (a.no < b.no ? 1 : -1));
+  };
+  /* one cell on the screen, and the same cell as it is copied: plain number, ISO date */
+  const M = { no: 'meta', customer: 'title', owner: 'x', due: 'meta-end', status: 'status', amount: 'end' };
+  const shown = { no: (r) => r.no, customer: (r) => h(r.customer), owner: (r) => h(OWNER[r.owner]), due: (r) => day(r.due), status: (r) => (r.status === 'late' ? '<span class="t-late">Late</span>' : STATUS[r.status]), amount: (r) => ui.money(r.amount) };
+  const raw = { ...Object.fromEntries(['no', 'customer', 'due'].map((c) => [c, (r) => r[c]])), owner: (r) => OWNER[r.owner], status: (r) => STATUS[r.status], amount: (r) => r.amount.toFixed(2) };
+  const headHtml = (cols, sort, lead = '') => `<tr>${lead}${cols.map((c) => { const on = sort.replace('-', '') === c; return `<th${c === 'amount' ? ' class="is-num"' : ''} aria-sort="${on ? (sort[0] === '-' ? 'descending' : 'ascending') : 'none'}"><button class="ui-sort" data-sort="${c}">${COLS[c]}${icon('arrow-down')}</button></th>`; }).join('')}</tr>`;
+  const cellsHtml = (r, cols) => cols.map((c) => `<td${c === 'amount' ? ' class="is-num"' : c === 'due' || c === 'no' ? ' class="ui-num"' : ''}${M[c] === 'x' ? '' : ` data-m="${M[c]}"`}>${shown[c](r)}</td>`).join('');
+  const nextSort = (sort, c) => (sort.replace('-', '') !== c ? (c === 'amount' ? '-amount' : c) : sort[0] === '-' ? c : `-${c}`);
+  /* draw again without losing the focus */
+  const keep = (draw) => { const a = document.activeElement?.closest?.('[data-sort]')?.dataset.sort; draw(); if (a) $(`[data-sort="${a}"]`)?.focus({ preventScroll: true }); };
+  /* filter buttons with their menus: <span data-filter="status"></span> */
+  const LISTS = { status: ['Status', STATUS], owner: ['Owner', OWNER], due: ['Due', DUE] };
+  const filterHtml = (k) => `<button class="ui-btn" data-ui-menu="m-${k}"><span>${LISTS[k][0]} <b data-now="${k}"></b></span>${icon('chevron-down', 'sm')}</button>`;
+  const filterMenu = (k) => `<div class="ui-menu ui-menu--sheet" id="m-${k}" popover aria-label="${LISTS[k][0]}">${[['', 'Any'], ...Object.entries(LISTS[k][1])].map(([v, t]) => `<button class="ui-menu__item" role="menuitemradio" data-set="${k}" data-v="${v}" aria-checked="false">${icon('check')}<span>${t}</span></button>`).join('')}</div>`;
+  const showFilters = (v) => { for (const b of $$('[data-now]')) { const k = b.dataset.now; b.textContent = v[k] ? LISTS[k][1][v[k]] : 'any'; } for (const i of $$('[data-set]')) i.setAttribute('aria-checked', String((v[i.dataset.set] ?? '') === i.dataset.v)); };
+  /* put text and a table on the clipboard in one press; what is pasted decides which one is used */
+  let clip = null;
+  const safe = (s) => (/^[=+@]/.test(s) ? `'${s}` : s).replace(/[\t\n]+/g, ' ');
+  const grid = (rows, cols, head) => [...(head ? [cols.map((c) => COLS[c])] : []), ...rows.map((r) => cols.map((c) => safe(raw[c](r))))];
+  const tsv = (g) => g.map((r) => r.join('\t')).join('\n');
+  const asTable = (g, head) => `<table>${g.map((r, i) => `<tr>${r.map((x) => (head && !i ? `<th>${h(x)}</th>` : `<td>${h(x)}</td>`)).join('')}</tr>`).join('')}</table>`;
+  const put = (text, html, g) => {
+    clip = g ?? text.split('\n').map((l) => l.split('\t'));
+    const on = (e) => { e.preventDefault(); e.stopImmediatePropagation(); e.clipboardData.setData('text/plain', text); if (html) e.clipboardData.setData('text/html', html); };
+    document.addEventListener('copy', on, true); let ok = false; try { ok = document.execCommand('copy'); } catch { /* refused */ } document.removeEventListener('copy', on, true);
+    if (!ok) navigator.clipboard?.writeText(text).catch(() => {});
+  };
+  /* a small spreadsheet to paste into */
+  const sheet = (box, least = 4) => {
+    let g = [];
+    const show = () => { const n = Math.max(6, ...g.map((r) => r.length)), m = Math.max(least, g.length + 1); $('.sheet', box).innerHTML = `<table aria-label="Spreadsheet"><thead><tr><th></th>${Array.from({ length: n }, (_, i) => `<th scope="col">${String.fromCharCode(65 + i)}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: m }, (_, r) => `<tr><th scope="row">${r + 1}</th>${Array.from({ length: n }, (_, c) => { const x = g[r]?.[c] ?? ''; return `<td${/^-?\d+\.\d\d$/.test(x) ? ' class="is-n"' : ''}>${h(x)}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`; };
+    box.innerHTML = `<div class="sheet__head"><h2>Your spreadsheet</h2><button class="ui-btn ui-btn--sm" data-paste>Paste here</button></div><div class="sheet" tabindex="0" role="region" aria-label="Your spreadsheet. Press Ctrl or Command V to paste"></div>`;
+    const take = (x) => { if (!x) { toast('Copy something first'); return; } g = x; show(); ui.say(`${many(g.length, 'row')} pasted`); };
+    $('[data-paste]', box).onclick = () => take(clip);
+    $('.sheet', box).addEventListener('paste', (e) => { e.preventDefault(); const d = e.clipboardData, t = d.getData('text/html') && new DOMParser().parseFromString(d.getData('text/html'), 'text/html'), rows = t && $$('tr', t).map((r) => [...r.children].map((c) => c.textContent)); take(rows?.length ? rows : (d.getData('text/plain') || '').split('\n').map((l) => l.split('\t'))); });
+    show();
+  };
+  const SEEN = ['no', 'customer', 'due', 'amount'], v = { status: 'late', owner: '', due: '', sort: '-amount' };
+  const KIND = { table: 'Table', message: 'Message', markdown: 'Markdown', csv: 'CSV', link: 'Link' };
+  const on = new Set(ui.state === 'whole-list' ? [] : ['INV-2046', 'INV-2048', 'INV-2049']);
+  let kind = { message: 'message', markdown: 'markdown', link: 'link' }[ui.state] ?? 'table', scope = on.size ? 'chosen' : 'all';
+  $('#bar').innerHTML = filterHtml('status') + filterHtml('due'); $('#menus').innerHTML = filterMenu('status') + filterMenu('due');
+  $('#tabs').innerHTML = Object.entries(KIND).map(([k, t]) => `<button class="ui-tab" role="tab" data-value="${k}" aria-controls="seen" aria-selected="${k === kind}">${t}</button>`).join('');
+  const chosen = () => pickRows(v).filter((r) => on.has(r.no)), rows = () => (scope === 'chosen' && chosen().length ? chosen() : pickRows(v));
+  const q = (x) => (/[",\n]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x);
+  const link = (r) => `https://harrow.example/invoices/${r.no.slice(4)}`;
+  /* what goes on the clipboard: text, and a table or links where the place it is pasted can use them */
+  const make = () => {
+    const list = rows(), head = $('#head').checked, g = grid(list, SEEN, head), all = scope !== 'chosen' || !chosen().length;
+    if (kind === 'table') return { text: tsv(g), html: asTable(g, head), look: `<table>${g.map((r, i) => `<tr>${r.map((x) => (head && !i ? `<th>${x}</th>` : `<td${/^\d+\.\d\d$/.test(x) ? ' class="is-n"' : ''}>${h(x)}</td>`)).join('')}</tr>`).join('')}</table>` };
+    if (kind === 'message') { const t = `${list.map((r) => `${r.no}, ${r.customer}: ${ui.money(r.amount)}, due ${day(r.due)}`).join('\n')}\nTotal ${ui.money(list.reduce((a, r) => a + r.amount, 0))}`; return { text: t, look: `<p class="msg">${h(t)}</p>` }; }
+    if (kind === 'markdown') { const m = grid(list, SEEN, true).map((r) => r.map((x) => x.replace(/\|/g, '\\|'))), w = m[0].map((_, c) => Math.max(...m.map((r) => r[c].length))), line = (r) => `| ${r.map((x, c) => (c === 3 ? x.padStart(w[c]) : x.padEnd(w[c]))).join(' | ')} |`, t = [line(m[0]), `| ${w.map((n, c) => (c === 3 ? `${'-'.repeat(n - 1)}:` : '-'.repeat(n))).join(' | ')} |`, ...m.slice(1).map(line)].join('\n'); return { text: t, look: `<pre>${h(t)}</pre>` }; }
+    if (kind === 'csv') { const t = g.map((r) => r.map(q).join(',')).join('\n'); return { text: t, look: `<pre>${h(t)}</pre>` }; }
+    if (all) { const u = `https://harrow.example/invoices?${[v.status && `status=${v.status}`, v.due && `due=${v.due}`, `sort=${v.sort}`].filter(Boolean).join('&')}`; return { text: u, look: `<p class="msg">${h(u)}</p>`, n: 1 }; }
+    return { text: list.map((r) => `${r.no} ${r.customer} ${link(r)}`).join('\n'), html: list.map((r) => `<a href="${link(r)}">${r.no} ${h(r.customer)}</a>`).join('<br>'), look: list.map((r) => `<p class="msg"><span class="ui-link">${r.no} ${h(r.customer)}</span></p>`).join(''), n: list.length };
+  };
+  const label = () => { const m = make(); return m.n ? (m.n === 1 ? 'Copy link' : `Copy ${m.n} links`) : `Copy ${many(rows().length, 'row')}`; };
+  const panel = () => {
+    const c = chosen().length, all = pickRows(v).length; $('#scope').hidden = !c; $('#scope').innerHTML = `<button value="chosen" aria-pressed="${scope === 'chosen'}">${c} selected</button><button value="all" aria-pressed="${scope !== 'chosen'}">All ${all}</button>`;
+    $('#seen').innerHTML = make().look; $('#head-l').hidden = !['table', 'csv'].includes(kind); $('#copy').innerHTML = `${icon('copy')}${label()}`;
+  };
+  const bar = () => { const c = chosen().length, n = pickRows(v).length; $('#n').textContent = c ? `${c} of ${n} selected` : many(n, 'invoice'); for (const tr of $$('#tb tr[data-no]')) { const s = on.has(tr.dataset.no); tr.setAttribute('aria-selected', String(s)); $('input', tr).checked = s; } const a = $('#all'); a.checked = !!n && c === n; a.indeterminate = c > 0 && c < n; $('#open').disabled = !n; };
+  const draw = () => keep(() => {
+    const list = pickRows(v); showFilters(v); $('#th').innerHTML = headHtml(SEEN, v.sort, '<th class="is-check"><input class="ui-check" type="checkbox" id="all" aria-label="Select all"></th>');
+    $('#tb').innerHTML = list.map((r) => `<tr data-no="${r.no}"><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" aria-label="Select ${r.no}, ${h(r.customer)}"></td>${cellsHtml(r, SEEN)}</tr>`).join('') || '<tr><td colspan="5" data-m="title" class="none">No invoices fit these filters</td></tr>'; bar();
+  });
+  const start = () => { scope = chosen().length ? 'chosen' : 'all'; panel(); ui.open('as', $('#open')); };
+  $('#table').addEventListener('change', (e) => { if (e.target.id === 'all') for (const r of pickRows(v)) on[e.target.checked ? 'add' : 'delete'](r.no); else on[e.target.checked ? 'add' : 'delete'](e.target.closest('tr').dataset.no); bar(); });
+  $('#tabs').addEventListener('ui:change', (e) => { kind = e.detail.value; panel(); }); $('#scope').addEventListener('ui:change', (e) => { e.stopPropagation(); scope = e.detail.value; panel(); $(`#scope [value="${scope}"]`).focus(); }); $('#head').addEventListener('change', panel);
+  addEventListener('click', (e) => {
+    const b = e.target.closest?.('button'); if (!b) return;
+    if (b.dataset.set) { ui.hide(b.closest('.ui-menu')); v[b.dataset.set] = b.dataset.v; draw(); }
+    else if (b.dataset.sort) { v.sort = nextSort(v.sort, b.dataset.sort); draw(); }
+    else if (b.id === 'open') start();
+    else if (b.id === 'copy') { const m = make(), t = label().replace('Copy', 'Copied'); put(m.text, m.html); ui.close('as'); toast(`${t} as ${{ table: 'a table', message: 'a message', markdown: 'Markdown', csv: 'CSV' }[kind] ?? 'text'}`.replace(/ as text$/, ''), { kind: 'good' }); }
+  });
+  draw(); addEventListener('load', () => setTimeout(start, 60));
+}
+</script>
+</body>
+</html>

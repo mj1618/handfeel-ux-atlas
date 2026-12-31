@@ -81,4 +81,5 @@ The person holding the phone cannot scan its own screen: the link below is the w
 - [Ticket or pass QR code](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/ticket-qr-code.md): A code to show at the door: press it and it fills the screen in white.
 - [Share menu](https://mj1618.github.io/handfeel-ux-atlas/index/types/share-dialogs/share-menu.md) in Sharing and access: Copy the link, send it by email or text, show a QR code, or get the code to embed it.
 - [Label sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/printed-documents/label-sheet.md) in Printed documents and PDFs: Set how many of each, press the first free label on the sheet, and see where every label lands.
+- Alternative to [Ticket scanner with a full-screen yes or no](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/scanner-with-full-screen-answer.md) in Checking guests in: Hold up a ticket: the whole screen turns green, red or amber, with two words and a sound.
 - Alternative to [Barcode](https://mj1618.github.io/handfeel-ux-atlas/index/types/small-marks/barcode.md): Bars for a hand scanner, with the number below to type.

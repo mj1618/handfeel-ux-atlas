@@ -102,6 +102,8 @@ One column: title, goods with the stepper under the name, bill, the three button
 - [Account overview with sidebar](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-account-pages/account-overview-with-side-menu.md): A sidebar lists the sections. The overview shows the current order and subscription.
 - [Next booking first](https://mj1618.github.io/handfeel-ux-atlas/index/types/my-bookings-pages/next-booking-first.md) in My bookings and trips pages: The next booking fills the top with time, place and buttons. Later ones are short rows.
 - Alternative to [Pause a subscription](https://mj1618.github.io/handfeel-ux-atlas/index/types/subscription-changes/pause-subscription.md) in Subscription changes: pause, renew, reactivate, redeem: Choose how long to stop paying, and see each date and what still works before you do.
+- Alternative to [Weekly menu picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/weekly-menu.md) in Subscription boxes and standing orders: This week’s choice as pictures. Fill your box, change it until the cut-off, or skip the week.
+- Alternative to [Change one delivery only](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/change-one-delivery.md) in Subscription boxes and standing orders: Pick a date, change the amounts, and choose: only this day, or every week from now on.
 
 ## Tested by agents, not by people
 

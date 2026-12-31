@@ -89,6 +89,7 @@ One column: title with what is left, then the form, then the lines and the payme
 - [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
 - [Invoice with payment panel](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/invoice-with-pay-panel.md) in Pay an invoice online: The whole invoice on the left, the amount and the ways to pay on the right.
 - Alternative to [Payments received](https://mj1618.github.io/handfeel-ux-atlas/index/types/getting-paid/payments-received.md): A list of all payments with their status. Open one to see its history, the reason and what to do.
+- Alternative to [Use credit on an invoice](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit/use-credit-on-invoice.md) in Customer credit and write-offs: The total offers the credit this customer has. One press takes it off.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card sorting in columns</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+* { box-sizing: border-box; } h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+html, body { height: 100%; } body { background: var(--bg); display: flex; flex-direction: column; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 20px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar h1 { flex: 1 1 140px; min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar h1 small { display: block; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.note { display: grid; align-content: start; width: 100%; min-width: 0; padding: 10px 12px; border: 0; border-radius: 3px; background: color-mix(in oklab, var(--c, var(--c4)) 26%, var(--surface)); box-shadow: 0 1px 2px color-mix(in oklab, var(--text) 18%, transparent); color: var(--text); font: 14px/19px var(--font-ui); text-align: left; overflow-wrap: anywhere; cursor: grab; }
+.note:hover { background: color-mix(in oklab, var(--c, var(--c4)) 34%, var(--surface)); } .note:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .is-lift { opacity: .35; }
+.is-ghost { position: fixed !important; z-index: 50; margin: 0 !important; pointer-events: none; box-shadow: var(--shadow); cursor: grabbing; }
+.is-over { outline: 2px solid var(--accent) !important; outline-offset: 2px; }
+.name { width: 100%; min-width: 0; height: 32px; padding: 0 8px; margin-left: -8px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--text); font: 600 15px/20px var(--font-ui); text-overflow: ellipsis; } .name:hover { border-color: var(--line-press); } .name:focus { border-color: var(--accent); background: var(--surface); outline: 1px solid var(--accent); } .name::placeholder { color: var(--text-muted); font-weight: 400; }
+@media (max-width: 760px) { .bar { padding: 10px 16px; } .name { height: 44px; font-size: 16px; } .note { cursor: pointer; min-height: 44px; } }
+/* This option */
+.cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 320px minmax(0, 1fr); } .left { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--surface); } .left__top { display: grid; gap: 10px; padding: 16px 16px 12px; border-bottom: 1px solid var(--line); } .left__top h2, .left__all { display: flex; align-items: center; gap: 8px; } .left__top h2 { font-size: var(--fs-16); line-height: 24px; }
+.pile { flex: 1; min-height: 0; overflow: auto; padding: 4px 8px 16px; } .pile label { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 9px 8px; border-radius: var(--r-md); cursor: pointer; overflow-wrap: anywhere; } .pile label:hover { background: var(--wash-1); } .pile label:has(:checked) { background: var(--wash-accent); } .pile li + li { border-top: 1px solid var(--line); } .ghost-row { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 9px 8px; border-radius: var(--r-md); background: var(--surface-float); font: 14px/20px var(--font-ui); }
+.right { display: flex; gap: 12px; align-items: flex-start; min-width: 0; overflow: auto; padding: 16px; } .grp, .new { flex: 1 0 210px; max-width: 300px; min-width: 0; border-radius: var(--r-lg); } .grp { padding: 0 10px 10px; background: var(--surface); box-shadow: 0 0 0 1px var(--line-press); } .grp__head { display: flex; align-items: center; gap: 4px; min-height: 48px; } .grp .name { margin-left: 0; } .list { display: grid; gap: 8px; min-height: 64px; } .list:empty { border: 1px dashed var(--line-press); border-radius: var(--r-md); }
+.put { margin-bottom: 10px; } .new { display: grid; place-items: center; min-height: 122px; padding: 10px; border: 1px dashed var(--line-field); } .done { padding: 32px 16px; text-align: center; color: var(--text-muted); } .foot { display: none; }
+@media (max-width: 760px) { body { height: auto; min-height: 100%; } .cols { display: block; } .left { border: 0; border-bottom: 1px solid var(--line); } .pile { overflow: visible; } .right { display: grid; overflow: visible; padding: 16px 16px 96px; } .grp, .new { max-width: none; } .new { min-height: 64px; } .put, .left__all kbd { display: none; } .list { min-height: 48px; } .foot:not([hidden]) { display: flex; align-items: center; gap: 12px; position: fixed; inset: auto 0 0; z-index: 5; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--surface); } .foot b { flex: 1; } }
+</style>
+</head>
+<body>
+<header class="bar"><h1>Why customers cancelled</h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-side="bottom"><i data-ui-icon="undo"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="redo" data-ui-tip="Redo" data-ui-tip-side="bottom"><i data-ui-icon="redo"></i></button></header>
+<main class="cols"><section class="left" aria-label="Not sorted"><div class="left__top"><h2>Not sorted <span class="ui-count" id="n"></span></h2><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" type="search" id="find" placeholder="Find a word" aria-label="Find in the notes"></div><label class="left__all"><input class="ui-check" type="checkbox" id="all"><span id="allText"></span></label></div><ul class="pile" id="pile"></ul></section>
+<div class="right" id="right"></div></main>
+<div class="foot" id="foot" data-ui-foot hidden><b id="footN"></b><button class="ui-btn ui-btn--primary" data-ui-menu="mv">Move to</button></div>
+<div class="ui-menu ui-menu--sheet" id="mv" popover aria-label="Move note to"></div>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const NOTES = { p1: 'Price went up twice this year', p2: 'Too much for a one-person business', p3: 'Paying for seats we don’t use', p4: 'Found a cheaper tool',
+  m1: 'No recurring invoices', m2: 'Can’t put our logo on quotes', m3: 'No way to take a deposit', m4: 'Needs a proper phone app',
+  s1: 'Waited four days for an answer', s2: 'Chat was always offline', s3: 'Sent the same help article three times',
+  h1: 'Gave up importing our customers', h2: 'Bank connection kept failing', h3: 'Nobody showed my team how to use it', h4: 'Too many settings on day one', h5: 'The import stopped at row 212 and never said which customer was wrong',
+  x1: 'Closing the business in January', x2: 'My accountant chose another tool' };
+const COLOUR = [1, 3, 2, 5, 6]; // the fourth is for notes without a group
+let S = { groups: [], loose: [] }, past = [], future = [], serial = 1, render = () => {};
+const colour = (i) => `--c:var(--c${COLOUR[i % 5]})`, copy = () => JSON.stringify(S), groupOf = (id) => S.groups.find((g) => g.notes.includes(id));
+const newGroup = (name, notes, more) => ({ id: 'g' + serial++, name, notes, k: Math.max(-1, ...S.groups.map((g) => g.k)) + 1, ...more });
+const take = (ids) => { S.loose = S.loose.filter((n) => !ids.includes(n)); S.groups.forEach((g) => { g.notes = g.notes.filter((n) => !ids.includes(n)); }); };
+function change(fn, said) { past.push(copy()); future = []; fn(); glide(render); if (said) ui.say(said); }
+function step(from, to) { if (!from.length) return; to.push(copy()); S = JSON.parse(from.pop()); glide(render); }
+const undo = () => step(past, future), redo = () => step(future, past);
+document.addEventListener('keydown', (e) => { const f = e.target.closest('input, textarea'); if (f && (!f.matches('.name') || f.value !== f.defaultValue)) return; if (ui.isKey(e, 'mod+z')) { e.preventDefault(); undo(); } else if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); redo(); } });
+// notes travel from where they were to where they are now
+function glide(draw) {
+  const was = new Map($$('[data-id]').map((n) => [n.dataset.id, n.getBoundingClientRect()])); draw();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  $$('[data-id]').forEach((n) => { const a = was.get(n.dataset.id), b = n.getBoundingClientRect(); if (a && b.width && (a.x !== b.x || a.y !== b.y)) n.animate([{ transform: `translate(${a.x - b.x}px, ${a.y - b.y}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
+}
+const focusNote = (id) => $(`[data-id="${id}"]`)?.focus();
+// drag with a mouse or pen; a finger only where the option allows it, so the page can still scroll
+function drags(root, item, o) {
+  root.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest(item); if (!el || e.button || (e.pointerType === 'touch' && !o.touch?.())) return;
+    const r = el.getBoundingClientRect(), sx = e.clientX, sy = e.clientY; let ghost, over;
+    const mark = (n) => { if (n !== over) { over?.classList.remove('is-over'); over = n; over?.classList.add('is-over'); } };
+    const move = (ev) => {
+      if (!ghost) { if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return; ghost = el.cloneNode(true); ghost.removeAttribute('data-id'); ghost.removeAttribute('id'); ghost.inert = true; ghost.classList.add('is-ghost'); Object.assign(ghost.style, { width: r.width + 'px', height: r.height + 'px' }); o.ghost?.(ghost, el); document.body.append(ghost); el.classList.add('is-lift'); }
+      ghost.style.left = r.left + ev.clientX - sx + 'px'; ghost.style.top = r.top + ev.clientY - sy + 'px';
+      mark(o.target(document.elementFromPoint(ev.clientX, ev.clientY), el));
+    };
+    const end = (ev) => {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); removeEventListener('keydown', key, true); if (!ghost) return;
+      const to = over; mark(null); ghost.remove(); el.classList.remove('is-lift');
+      const stop = (c) => { c.stopPropagation(); c.preventDefault(); }; addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => removeEventListener('click', stop, true));
+      if (ev.type === 'pointerup') o.drop(el, to, { dx: ev.clientX - sx, dy: ev.clientY - sy });
+    };
+    const key = (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); end(ev); } };
+    addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); addEventListener('keydown', key, true);
+  });
+}
+// press a note: a menu with every group
+let picked = [];
+document.addEventListener('click', (e) => { const n = e.target.closest('[data-ui-menu="mv"]'); if (!n) return; picked = n.dataset.id ? [n.dataset.id] : chosen(); const at = n.dataset.id && groupOf(n.dataset.id);
+  $('#mv').innerHTML = `<div class="ui-menu__label">Move to</div>` + S.groups.map((g) => `<button class="ui-menu__item" role="menuitem" data-to="${g.id}" ${g === at ? 'aria-disabled="true"' : ''}><span>${esc(g.name || 'Group without a name')}</span><span class="ui-menu__end">${g === at ? 'Here now' : g.notes.length}</span></button>`).join('') + `<div class="ui-menu__sep"></div><button class="ui-menu__item" role="menuitem" data-to="new"><i data-ui-icon="plus"></i><span>New group</span></button>${at ? '<button class="ui-menu__item" role="menuitem" data-to="out"><i data-ui-icon="x"></i><span>Take out of the group</span></button>' : ''}`; }, true);
+let chosen = () => [], moveTo = (ids, to) => {
+  let g; const n = ids.length === 1 ? 'Note' : ids.length + ' notes';
+  change(() => { const spot = place?.(ids[0]); take(ids); if (to === 'out') S.loose.push(...ids); else { g = to === 'new' ? newGroup('', [], spot) : S.groups.find((x) => x.id === to); if (to === 'new') S.groups.push(g); g.notes.push(...ids); } }, to === 'out' ? `${n} taken out` : `${n} moved`);
+  if (to === 'new') $(`[data-g="${g.id}"] .name`)?.focus(); else if (innerWidth > 760) focusNote(ids[0]); else { (S.loose.length ? $('.note') : $(`[data-id="${ids[0]}"]`))?.focus({ preventScroll: true }); ui.toast(to === 'out' ? n + ' taken out' : `${n} moved to ${g.name || 'the new group'}`, { action: 'Undo', onAction: undo }); }
+}, place = null;
+$('#mv').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b || b.getAttribute('aria-disabled')) return; const ids = picked; ui.hide($('#mv')); moveTo(ids, b.dataset.to); });
+// names of groups: saved while typing, the field is never drawn again
+document.addEventListener('input', (e) => { const g = e.target.matches('.name') && S.groups.find((x) => x.id === e.target.closest('[data-g]').dataset.g); if (g) g.name = e.target.value; });
+document.addEventListener('keydown', (e) => { if (e.target.matches('.name') && e.key === 'Enter') e.target.blur(); });
+
+
+// This option
+let on = new Set(), word = ''; chosen = () => S.loose.filter((n) => on.has(n)); const seen = () => S.loose.filter((n) => ui.matches(NOTES[n], word));
+const start = () => { S = { groups: [], loose: 'h1 m2 x1 p4 h5 m1 h2 s3 m4 h3 x2 m3 h4'.split(' ') }; S.groups.push(newGroup('Too expensive', ['p1', 'p2', 'p3'])); S.groups.push(newGroup('Slow support', ['s1', 's2'])); S.groups.push(newGroup('Missing features', [])); };
+const pile = () => { const l = seen(); $('#pile').innerHTML = l.map((n) => `<li><label data-id="${n}"><input class="ui-check" type="checkbox" value="${n}" ${on.has(n) ? 'checked' : ''}><span>${ui.mark(NOTES[n], word)}</span></label></li>`).join('') || `<li class="done">${S.loose.length ? 'No note has this word' : 'All notes are sorted'}</li>`; $('#n').textContent = S.loose.length; marks(); };
+const marks = () => { const k = chosen().length, l = seen(), t = l.filter((n) => on.has(n)).length; $('#all').checked = !!l.length && t === l.length; $('#all').indeterminate = t > 0 && t < l.length; $('#all').disabled = !l.length; $('#allText').textContent = k ? `${k} ticked` : word ? `Tick all ${l.length} found` : 'Tick all';
+  $$('.put').forEach((b, i) => { b.hidden = !k; b.firstElementChild.textContent = `Put ${k} here`; }); $('#newG').lastChild.textContent = k ? `New group with ${k}` : 'New group'; $('#foot').hidden = !k; $('#footN').textContent = k + (k === 1 ? ' note' : ' notes'); };
+render = () => { $('#right').innerHTML = S.groups.map((g, i) => `<section class="grp" data-g="${g.id}" style="${colour(g.k)}" aria-label="${esc(g.name || 'Group without a name')}"><div class="grp__head"><input class="name" value="${esc(g.name)}" placeholder="Name this group" aria-label="Group name"><span class="ui-count">${g.notes.length}</span></div><button class="ui-btn ui-btn--block put" data-put hidden><span></span>${i < 9 ? `<kbd class="ui-kbd">${i + 1}</kbd>` : ''}</button><div class="list">${g.notes.map((n) => `<button class="note" data-id="${n}" data-ui-menu="mv" aria-label="${esc(NOTES[n])}, move">${esc(NOTES[n])}</button>`).join('')}</div></section>`).join('') + `<div class="new"><button class="ui-btn ui-btn--ghost" id="newG"><i data-ui-icon="plus"></i>New group</button></div>`; pile(); $('#undo').disabled = !past.length; $('#redo').disabled = !future.length; };
+const base = moveTo; moveTo = (ids, to) => { ids.forEach((n) => on.delete(n)); const all = ids.length > 1 || S.loose.includes(ids[0]); base(ids, to); if (all && to !== 'new' && innerWidth > 760) ($('#pile input') || $('#find')).focus({ preventScroll: true }); if (word && !seen().length) { $('#find').value = word = ''; pile(); } };
+$('#pile').addEventListener('change', (e) => { e.target.checked ? on.add(e.target.value) : on.delete(e.target.value); marks(); });
+$('#all').addEventListener('change', (e) => { seen().forEach((n) => e.target.checked ? on.add(n) : on.delete(n)); $$('#pile input').forEach((i) => { i.checked = on.has(i.value); }); marks(); });
+$('#find').addEventListener('input', (e) => { word = e.target.value.trim(); pile(); });
+$('#right').addEventListener('click', (e) => { const p = e.target.closest('[data-put]'); if (p) return moveTo(chosen(), p.closest('.grp').dataset.g); if (e.target.closest('#newG')) moveNew(); });
+const moveNew = () => { const ids = chosen(); if (ids.length) return moveTo(ids, 'new'); let g; change(() => { g = newGroup('', []); S.groups.push(g); }); $(`[data-g="${g.id}"] .name`).focus(); };
+document.addEventListener('keydown', (e) => { if (e.target.closest('input:not([type=checkbox])') || e.metaKey || e.ctrlKey || e.altKey || !chosen().length) return; const g = S.groups[+e.key - 1]; if (/^[1-9]$/.test(e.key) && g) { e.preventDefault(); moveTo(chosen(), g.id); } });
+const target = (at, el) => { const g = at?.closest('.grp, .left, .new'); return g && !g.contains(el) ? g : null; };
+const drop = (el, g) => { if (!g) return; const id = el.dataset.id, ids = on.has(id) ? chosen() : [id]; if (g.matches('.left')) { change(() => { take(ids); S.loose.unshift(...ids); }, 'Taken out'); } else moveTo(ids, g.dataset.g || 'new'); };
+drags($('#pile'), 'label', { target, drop, ghost: (g, el) => { const k = on.has(el.dataset.id) ? chosen().length : 1; g.className = 'ghost-row is-ghost'; if (k > 1) g.lastElementChild.innerHTML += ` <b>+${k - 1}</b>`; } }); drags($('#right'), '.note', { target, drop });
+$('#undo').onclick = undo; $('#redo').onclick = redo;
+document.addEventListener('ui:state', () => { past = []; future = []; on.clear(); word = $('#find').value = ''; start(); const s = ui.state;
+  if (s === 'ticked') on = new Set(['m2', 'm1', 'm4', 'm3']); if (s === 'found') { word = $('#find').value = 'import'; } if (s === 'all-sorted') { const m = { h: 'Hard to set up', x: 'Not about us' }, g = {}; for (const n of S.loose) { const k = n[0]; (g[k] ??= []).push(n); } S.loose = []; S.groups[0].notes.push(...g.p); S.groups[1].notes.push(...g.s); S.groups[2].notes.push(...g.m); ['h', 'x'].forEach((k) => S.groups.push(newGroup(m[k], g[k]))); } render(); });
+
+})();
+</script>
+</body>
+</html>

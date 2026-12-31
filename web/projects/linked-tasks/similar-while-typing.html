@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Similar tasks while typing</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; } ul { margin: 0; padding: 0; list-style: none; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } h1:focus { outline: 0; }
+  .late { color: var(--bad); } .id { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .st { flex: none; display: block; width: 14px; height: 14px; border: 1.5px solid var(--text-muted); border-radius: 50%; padding: 1.5px; background: conic-gradient(var(--text-muted) var(--p, 0%), transparent 0) content-box; } .st--done { display: grid; place-items: center; padding: 0; background: var(--text-muted); color: var(--surface); } .st--done .ui-icon { width: 11px; height: 11px; stroke-width: 2.6; } .st--no { border-style: dashed; }
+  .ui-menu__item > .st { margin-inline: 3px; }
+  .hit { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: pointer; } .hit:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); color: var(--text); }
+  @media (max-width: 640px) { .hit { width: 40px; height: 44px; } }
+
+  .ui-page { margin-inline: auto; }
+  .ui-page { max-width: 1080px; gap: var(--sp-5); align-content: start; padding-bottom: 96px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "title same" "note same" "act same"; grid-template-rows: auto auto 1fr; gap: var(--sp-5) var(--sp-10); } .two > :nth-child(1) { grid-area: title; } .two > :nth-child(2) { grid-area: same; } .two > :nth-child(3) { grid-area: note; } .two > :nth-child(4) { grid-area: act; }
+  .same h2 { font: var(--fw-strong) var(--fs-16)/24px var(--font-ui); } .same__wait { display: flex; align-items: center; gap: var(--sp-2); color: var(--text-muted); padding-top: var(--sp-2); }
+  .hitrow { border-bottom: 1px solid var(--line); } .hitrow__h { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: var(--sp-2); align-items: center; width: 100%; min-height: 60px; padding: var(--sp-2) 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .hitrow__h:hover { background: var(--wash-1); } .hitrow__h > span:nth-child(2) { display: grid; } .hitrow__h small { color: var(--text-muted); font-size: var(--fs-13); line-height: 18px; } .hitrow__h > .ui-icon { color: var(--text-muted); transition: rotate var(--dur-2); } .hitrow__h[aria-expanded="true"] > .ui-icon { rotate: 180deg; } .hitrow mark { font-weight: var(--fw-strong); }
+  .more { display: grid; gap: var(--sp-3); padding: 0 0 var(--sp-4) 28px; } .more .ui-row { flex-wrap: wrap; }
+  .done { display: grid; gap: var(--sp-4); max-width: 620px; } .quote { padding: var(--sp-3) var(--sp-4); background: var(--surface-2); border-radius: var(--r-md); overflow-wrap: anywhere; }
+  @media (max-width: 800px) { .two { grid-template: "title" auto "same" auto "note" auto "act" auto / minmax(0, 1fr); gap: var(--sp-4); } .same:empty { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <h1 id="h" tabindex="-1">New task</h1>
+  <form class="two" id="form">
+    <div class="ui-field"><label class="ui-label" for="title">Title</label><input class="ui-input" id="title" autocomplete="off" aria-describedby="same-n"></div>
+    <section class="same" id="same" aria-label="Similar tasks"></section>
+    <div class="ui-field"><label class="ui-label" for="note">What happens? <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="note" rows="5"></textarea></div>
+    <div class="ui-row"><button class="ui-btn ui-btn--primary" id="create">Create task</button><span class="ui-sr" id="same-n" role="status"></span></div>
+  </form>
+  <section class="done" id="done" hidden></section>
+</main>
+<script>
+{
+  /* ---- the same project in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, D = ui.date, NOW = D.iso(D.today());
+  const plus = (n) => D.iso(D.addDays(D.today(), n));
+  const day = (s) => (s ? D.text(D.fromIso(s), false) : '');
+  const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+  const PEOPLE = { hannah: ['Hannah Reid', 'HR', 1], marcus: ['Marcus Bell', 'MB', 2], daniel: ['Daniel Okafor', 'DO', 3], grace: ['Grace Lin', 'GL', 4], priya: ['Priya Nair', 'PN', 5] };
+  const full = (p) => (p ? PEOPLE[p][0] : 'Nobody');
+  const face = (p, size = 'xs') => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" role="img" aria-label="${full(p)}">${PEOPLE[p][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" role="img" aria-label="Nobody yet">${icon('user', 'sm')}</span>`);
+  const STATUS = { todo: ['To do', 0], doing: ['In progress', 50], review: ['In review', 75], done: ['Done', 100], no: ['Will not do', 0] };
+  const mark = (s) => `<span class="st${s === 'done' ? ' st--done' : s === 'no' ? ' st--no' : ''}" style="--p:${STATUS[s][1]}%" aria-hidden="true">${s === 'done' ? icon('check', 'sm') : ''}</span>`;
+  const over = (t) => t.st === 'done' || t.st === 'no', isLate = (t) => t.due && t.due < NOW && !over(t);
+  const EPICS = { 'WEB-10': ['New checkout', 'priya', 25], 'WEB-20': ['Product pages', 'grace', 18], 'WEB-30': ['Move the old content', 'daniel', 11], 'WEB-40': ['Launch', 'marcus', 39] };
+  const T = Object.fromEntries([
+    ['WEB-11', 'Address form that finds the street', 'done', 'grace', -20, 'WEB-10'], ['WEB-12', 'Delivery prices by region', 'done', 'daniel', -14, 'WEB-10'], ['WEB-13', 'Basket keeps its items for 30 days', 'done', 'grace', -11, 'WEB-10'],
+    ['WEB-14', 'Take card payments', 'doing', 'priya', 4, 'WEB-10'], ['WEB-15', 'Contract with the payment provider', 'review', 'marcus', -4, 'WEB-10'], ['WEB-16', 'Order confirmation email', 'todo', 'hannah', 9, 'WEB-10'],
+    ['WEB-17', 'Discount codes', 'done', 'daniel', -6, 'WEB-10'], ['WEB-18', 'Refund an order from the admin, in full or in part', 'todo', '', 15, 'WEB-10'], ['WEB-19', 'Guest checkout without an account', 'done', 'priya', -2, 'WEB-10'],
+    ['WEB-21', 'Photos that zoom', 'done', 'grace', -9, 'WEB-20'], ['WEB-22', 'Size guide', 'doing', 'hannah', 3, 'WEB-20'], ['WEB-23', 'Show what is in stock', 'todo', 'daniel', 8, 'WEB-20'], ['WEB-24', 'Reviews from customers', 'todo', 'grace', 17, 'WEB-20'],
+    ['WEB-31', 'List all old pages', 'done', 'daniel', -18, 'WEB-30'], ['WEB-32', 'Send old addresses to the new pages', 'doing', 'daniel', -3, 'WEB-30'], ['WEB-33', 'Rewrite the help pages', 'doing', 'hannah', -1, 'WEB-30'],
+    ['WEB-41', 'Test with ten customers', 'todo', 'marcus', 29, 'WEB-40'], ['WEB-42', 'Tell customers about the new shop', 'todo', 'hannah', 35, 'WEB-40'],
+    ['WEB-51', 'Gift cards at checkout', 'todo', '', 0, ''], ['WEB-52', 'Pay button does nothing on iPhone', 'doing', 'grace', 2, ''], ['WEB-53', 'Privacy page needs a new text', 'todo', 'marcus', 12, '']
+  ].map(([id, title, st, who, due, epic]) => [id, { id, title, st, who, due: due ? plus(due) : '', epic }]));
+  /* one status menu for all rows */
+  let cur = '';
+  const stButton = (t) => `<button class="hit" data-st="${t.id}" data-ui-menu="m-st" aria-label="Status of ${h(t.title)}: ${STATUS[t.st][0]}">${mark(t.st)}</button>`;
+  document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="m-st" popover aria-label="Status">${Object.entries(STATUS).map(([k, [t]]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-to="${k}">${mark(k)}<span>${t}</span></button>`).join('')}</div>`);
+  const aim = (e) => { const b = e.target.closest?.('[data-st]'); if (!b) return; cur = b.dataset.st; for (const i of $$('#m-st [data-to]')) i.setAttribute('aria-checked', String(T[cur].st === i.dataset.to)); };
+  addEventListener('focusin', aim); addEventListener('click', aim, true); addEventListener('pointerdown', aim, true);
+  const focusSt = (id) => $(`[data-st="${id}"]`)?.focus({ preventScroll: true });
+  const INFO = { 'WEB-52': ['Reported 2 days ago, 4 comments', 'On an iPhone 15 the Pay button turns grey and nothing happens. It works after the page is loaded again.'], 'WEB-14': ['Started a week ago, 6 comments', 'Visa, Mastercard and Amex, with the code sent by the bank.'], 'WEB-51': ['Added 12 Dec', 'Let people enter a gift card number under the total.'], 'WEB-55': ['Finished 2 Dec', 'The button stayed grey when no delivery was chosen. It now says what is missing.'], 'WEB-19': ['Finished 26 Dec', 'Buy with an email address only.'], 'WEB-17': ['Finished 22 Dec', 'One code for each order.'] };
+  T['WEB-55'] = { id: 'WEB-55', title: 'Order button stays grey on phones', st: 'done', who: 'daniel', due: '', epic: 'WEB-10' };
+  /* words that mean the same count as the same */
+  const SAME = [['pay', 'payment', 'payments', 'checkout', 'order'], ['iphone', 'phone', 'phones', 'mobile', 'ios'], ['nothing', 'broken', 'grey', 'work', 'working', 'stuck'], ['button', 'buttons'], ['photo', 'photos', 'picture', 'pictures', 'image', 'images'], ['discount', 'voucher', 'coupon', 'code', 'codes'], ['card', 'cards']];
+  const SMALL = new Set('a an and at do does for from in is it no not of on or the to with when i my we'.split(' '));
+  const words = (s) => s.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !SMALL.has(w));
+  const fits = (a, b) => (a === b || (a.length > 3 && b.startsWith(a)) || (b.length > 3 && a.startsWith(b)) ? 2 : SAME.some((g) => g.includes(a) && g.includes(b)) ? 1 : 0);
+  const similar = (text) => { const q = words(text); if (q.length < 2) return []; return Object.values(T).map((t) => { const w = words(t.title), hit = new Set(); let n = 0; for (const x of q) { const best = Math.max(0, ...w.map((y) => { const f = fits(x, y); if (f) hit.add(y); return f; })); n += best; } return { t, n: n / (2 * q.length), hit }; }).filter((x) => x.n >= .32 && x.hit.size > 1).sort((a, b) => b.n - a.n).slice(0, 4); };
+  const lit = (title, hit) => title.split(/([A-Za-z0-9]+)/).map((x) => (hit.has(x.toLowerCase()) ? `<mark>${h(x)}</mark>` : h(x))).join('');
+  const title = $('#title'), note = $('#note'), same = $('#same'); let open = '', key = '', timer = 0;
+  const show = () => {
+    const list = similar(title.value), k = list.map((x) => x.t.id).join() + title.value; if (k === key) return; key = k; if (!list.some((x) => x.t.id === open)) open = '';
+    $('#same-n').textContent = list.length ? many(list.length, 'similar task') : '';
+    same.innerHTML = list.length ? `<h2>Already on the list?</h2><ul>${list.map(({ t, hit }) => `<li class="hitrow"><button type="button" class="hitrow__h" data-open="${t.id}" aria-expanded="${open === t.id}">${mark(t.st)}<span><span>${lit(t.title, hit)}</span><small>${STATUS[t.st][0]}, ${full(t.who)}. ${INFO[t.id]?.[0] ?? t.id}</small></span>${icon('chevron-down', 'sm')}</button>${open === t.id ? `<div class="more"><p>${h(INFO[t.id]?.[1] ?? 'No description yet.')}</p><div class="ui-row"><button type="button" class="ui-btn ui-btn--sm" data-use="${t.id}">${t.st === 'done' ? 'It is back: reopen it' : 'Same thing: add my note there'}</button></div></div>` : ''}</li>`).join('')}</ul>`
+      : words(title.value).length > 1 && ui.state === 'nothing-similar' ? '<p class="ui-small ui-muted">Nothing similar on the list.</p>' : '';
+  };
+  const wait = () => { clearTimeout(timer); timer = setTimeout(show, 250); };
+  title.addEventListener('input', wait);
+  const finish = (html) => { $('#form').hidden = true; $('#h').hidden = true; $('#done').hidden = false; $('#done').innerHTML = html; const x = $('#done h1'); x.focus({ preventScroll: true }); };
+  const back = () => { $('#form').hidden = false; $('#h').hidden = false; $('#done').hidden = true; key = ''; show(); title.focus(); };
+  const use = (id) => { const t = T[id], was = t.st, mine = [title.value.trim(), note.value.trim()].filter(Boolean); if (was === 'done') t.st = 'todo'; finish(`<h1 tabindex="-1">${was === 'done' ? 'Reopened' : 'Added to'} ${id}</h1><div class="ui-list__row">${mark(t.st)}<span class="ui-two ui-two--wrap"><span>${h(t.title)}</span><small>${STATUS[t.st][0]}, ${full(t.who)}</small></span></div><p class="quote">${mine.map(h).join('<br>')}</p><p class="ui-muted">Your words are a comment there, and you hear when it is done. No new task was made.</p><div class="ui-row"><button class="ui-btn" id="undo">Undo, make a new task</button></div>`); $('#undo').onclick = () => { t.st = was; back(); }; };
+  addEventListener('click', (e) => { const b = e.target.closest?.('button'); if (!b) return; if (b.dataset.open) { open = open === b.dataset.open ? '' : b.dataset.open; key = ''; show(); $(`[data-open="${b.dataset.open}"]`).focus({ preventScroll: true }); } else if (b.dataset.use) use(b.dataset.use); });
+  $('#form').addEventListener('submit', (e) => {
+    e.preventDefault(); const x = title.value.trim(); if (!x) { title.setAttribute('aria-invalid', 'true'); if (!$('.ui-error')) title.insertAdjacentHTML('afterend', `<p class="ui-error" id="title-e">${icon('alert', 'sm')}<span>Write a title first</span></p>`); title.focus(); return; }
+    finish(`<h1 tabindex="-1">Task created</h1><div class="ui-list__row">${mark('todo')}<span class="ui-two ui-two--wrap"><span>${h(x)}</span><small>WEB-91, nobody yet</small></span></div><div class="ui-row"><button class="ui-btn" id="again">New task</button></div>`); $('#again').onclick = () => { title.value = note.value = ''; back(); };
+  });
+  title.addEventListener('input', () => { title.removeAttribute('aria-invalid'); $('.ui-error')?.remove(); });
+  const S = { default: ['Checkout button does nothing on iPhone', 'I press Pay and nothing happens. iPhone 14, Safari.', 'WEB-52'], empty: ['', '', ''], 'nothing-similar': ['Newsletter sign-up in the footer', '', ''], 'already-done': ['Order button is grey on my phone', 'Happened again this morning.', 'WEB-55'], added: ['Checkout button does nothing on iPhone', 'I press Pay and nothing happens. iPhone 14, Safari.', 'WEB-52'] }[ui.state] ?? ['', '', ''];
+  title.value = S[0]; note.value = S[1]; open = S[2]; show(); if (ui.state === 'added') use('WEB-52');
+}
+</script>
+</body>
+</html>

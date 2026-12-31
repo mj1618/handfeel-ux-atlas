@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change request with cost and date side by side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same in every option */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+[tabindex="-1"]:focus { outline: none; }
+.page { box-sizing: border-box; max-width: var(--w, 1000px); margin: 0 auto; padding: 32px 32px 40px; }
+.page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; }
+.lead { margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-strong); }
+.foot { position: sticky; bottom: 0; z-index: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding: 12px 0 16px; border-top: 1px solid var(--line); background: var(--surface); }
+.foot p { flex: 1 1 240px; min-width: 0; margin: 0; line-height: 20px; }
+@media (max-width: 640px) { .page { padding: 20px 16px 0; } .page h1 { font-size: 22px; line-height: 28px; } .lead { font-size: var(--fs-14); line-height: 20px; } .foot { margin: 16px -16px 0; padding: 12px 16px; } .foot .ui-btn { flex: 1 1 auto; } .foot .ui-row { flex: 1 1 100%; } }
+.page { --w: 860px; }
+.when { margin: 20px 0; }
+.cmp { width: 100%; border-collapse: collapse; table-layout: fixed; } .cmp th, .cmp td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: var(--fw-regular); line-height: 22px; }
+.cmp th:first-child { width: 132px; padding-left: 0; color: var(--text-muted); } .cmp thead th { padding-top: 12px; font-weight: var(--fw-strong); } .cmp .w { background: var(--wash-accent); } .cmp thead .w { border-radius: var(--r-lg) var(--r-lg) 0 0; }
+.cmp .big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; font-variant-numeric: tabular-nums; } .cmp td:not(.w) .big { font-weight: var(--fw-regular); }
+.cmp small { display: block; font-size: var(--fs-14); } .cmp .more { color: var(--bad); font-weight: var(--fw-medium); } .cmp .same { color: var(--text-muted); }
+.est { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.ask { margin-top: 16px; max-width: 560px; }
+@media (max-width: 640px) { .cmp th, .cmp td { padding: 10px; } .cmp th:first-child { display: none; } .cmp .big { font-size: var(--fs-20); line-height: 28px; } .cmp small { font-size: var(--fs-13); line-height: 18px; } .when .ui-segment { width: 100%; } .when .ui-segment button { flex: 1; } .est { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 id="h"></h1>
+  <p class="lead" id="lead"></p>
+  <div class="est" id="est" hidden>
+    <div class="ui-field"><label class="ui-label" for="hrs">Hours</label><input class="ui-input ui-input--num" id="hrs" inputmode="decimal" value="16"></div>
+    <div class="ui-field"><label class="ui-label" for="rate">Price per hour</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="rate" inputmode="decimal" value="115"></div></div>
+    <div class="ui-field"><label class="ui-label" for="dly">Days it adds</label><input class="ui-input ui-input--num" id="dly" inputmode="numeric" value="3"></div>
+  </div>
+  <div class="when" id="when"><span class="ui-segment" role="group" aria-label="When to do it" id="seg"><button aria-pressed="true" data-value="before">Before the launch</button><button aria-pressed="false" data-value="after">After the launch</button></span></div>
+  <table class="cmp"><thead><tr><th><span class="ui-sr">What</span></th><th>Without</th><th class="w" id="th">With gift cards</th></tr></thead><tbody id="tb"></tbody></table>
+  <div class="ask" id="ask" hidden><div class="ui-field"><label class="ui-label" for="msg" id="msg-l"></label><textarea class="ui-textarea" id="msg" rows="3" aria-describedby="msg-e"></textarea><p class="ui-error" id="msg-e" hidden><i data-ui-icon="alert sm"></i><span>Write one sentence, so they can answer</span></p></div></div>
+  <div class="foot" data-ui-foot><p id="sum" aria-live="polite"></p><span class="ui-row ui-row--wrap" id="acts"></span></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape;
+/* Draw a part again and leave the focus on the same control. */
+function draw(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) el.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true });
+}
+const many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
+/* Days as whole numbers. Working days leave out weekends and two public holidays. */
+const day = s => Date.UTC(...s.split('-').map((x, i) => i === 1 ? x - 1 : +x)) / 864e5;
+const HOLIDAYS = new Set([day('2027-01-01'), day('2027-01-26')]);
+const weekday = n => (n + 4) % 7, isWork = n => weekday(n) % 6 !== 0 && !HOLIDAYS.has(n);
+function add(n, k) { const s = Math.sign(k); for (k = Math.abs(k); k;) { n += s; if (isWork(n)) k--; } return n; }
+const last = (s, len) => add(s, len - 1);
+function between(a, b) { let k = 0; const s = Math.sign(b - a); while (a !== b) { a += s; if (isWork(a)) k += s; } return k; }
+const text = n => { const d = new Date(n * 864e5); return `${ui.date.DAYS[d.getUTCDay()].slice(0, 3)} ${d.getUTCDate()} ${ui.date.MONTHS[d.getUTCMonth()].slice(0, 3)}`; };
+const short = n => text(n).slice(4);
+const later = k => k ? `${many(Math.abs(k), 'day')} ${k > 0 ? 'later' : 'earlier'}` : 'stays';
+const NOW = 20450, LAUNCH = day('2027-02-26'); let when = 'before', mode = 'open', hrs = 16, rate = 115, dly = 3;
+const usd = n => ui.money(n).replace('.00', '');
+function show() {
+  const cost = hrs * rate, d = when === 'before' ? dly : 0, l = add(LAUNCH, d), over = mode === 'yes', est = mode === 'estimate';
+  $('#h').textContent = { open: `Add gift cards for ${usd(cost)}?`, ask: `Add gift cards for ${usd(cost)}?`, no: `Add gift cards for ${usd(cost)}?`, yes: 'Agreed: gift cards are in', declined: 'Declined: nothing changes', estimate: 'What do gift cards cost?', asked: 'Your question is with Maja' }[mode];
+  $('#lead').textContent = { yes: `The price is now ${usd(NOW + cost)}. The launch is on ${text(l)}.`, declined: `The price stays ${usd(NOW)} and the launch stays on ${text(LAUNCH)}.`, estimate: 'Asked for by Rosa Lindqvist. She sees the table below.', asked: 'You decide when the answer is here. Nobody starts before that.' }[mode] || 'Customers buy a gift card online and send it by email. Asked for by Rosa Lindqvist.';
+  $('#tb').innerHTML = `<tr><th scope="row">Price</th><td><span class="big">${usd(NOW)}</span></td><td class="w"><span class="big">${usd(NOW + cost)}</span><small class="${cost ? 'more' : 'same'}">${cost ? usd(cost) + ' more' : 'the same'}</small></td></tr>
+  <tr><th scope="row">Launch</th><td><span class="big">${text(LAUNCH)}</span></td><td class="w"><span class="big">${text(l)}</span><small class="${d ? 'more' : 'same'}">${d ? later(d) : 'the same day'}</small></td></tr>
+  <tr><th scope="row">You get</th><td>Shop with 240 products and card payments</td><td class="w">The same, and gift cards by email${when === 'after' ? `, from ${text(add(LAUNCH, 5))}` : ''}</td></tr>`;
+  $('#th').textContent = 'With gift cards'; $('#when').hidden = !['open', 'ask', 'no'].includes(mode); $('#est').hidden = !est; $('#ask').hidden = mode !== 'ask' && mode !== 'no';
+  $('#msg-l').textContent = mode === 'no' ? 'Why not? Rosa reads this' : 'What do you want to know?';
+  $('#sum').textContent = { open: 'Valid until Fri 8 January.', yes: 'Rosa and the team are told.', declined: 'Rosa is told.', estimate: 'Rosa and the client’s lead decide.', asked: '' }[mode] || '';
+  $('#acts').innerHTML = { open: '<button class="ui-btn" data-a="ask">Ask a question</button><button class="ui-btn" data-a="no">Decline</button><button class="ui-btn ui-btn--primary" data-a="yes">Agree</button>', ask: '<button class="ui-btn" data-a="open">Cancel</button><button class="ui-btn ui-btn--primary" data-a="asked">Send question</button>', no: '<button class="ui-btn" data-a="open">Cancel</button><button class="ui-btn ui-btn--primary" data-a="declined">Decline the change</button>', yes: '<button class="ui-btn" data-a="open">Undo</button>', declined: '<button class="ui-btn" data-a="open">Undo</button>', asked: '<button class="ui-btn" data-a="open">Decide now</button>', estimate: '<button class="ui-btn ui-btn--primary" data-a="open">Send for a decision</button>' }[mode];
+}
+$('#seg').addEventListener('ui:change', e => { when = e.detail.value; show(); ui.say(`${$('#h').textContent} Launch ${text(add(LAUNCH, when === 'before' ? dly : 0))}`); });
+$('#acts').addEventListener('click', e => { const a = e.target.closest('button')?.dataset.a; if (!a) return;
+  if ((a === 'asked' || a === 'declined') && $('#msg').value.trim().length < 5) { $('#msg-e').hidden = false; $('#msg').setAttribute('aria-invalid', 'true'); return $('#msg').focus(); }
+  if (mode === 'estimate' && $('#est [aria-invalid]')) return $('#est [aria-invalid]').focus();
+  mode = a; $('#msg-e').hidden = true; $('#msg').removeAttribute('aria-invalid'); show(); ui.settle($('#acts')); if (a === 'ask' || a === 'no') { $('#msg').value = ''; $('#msg').focus(); } else $('#acts button').focus({ preventScroll: true }); });
+$('#est').addEventListener('input', e => { const v = Number(e.target.value.replace(/[$,\s]/g, '')), ok = e.target.value.trim() !== '' && v >= 0 && v < 1e5 && (e.target.id !== 'dly' || (Number.isInteger(v) && v <= 60)); ok ? e.target.removeAttribute('aria-invalid') : e.target.setAttribute('aria-invalid', 'true'); if (!ok) return; ({ hrs: () => hrs = v, rate: () => rate = v, dly: () => dly = v })[e.target.id](); show(); });
+if (ui.state === 'after-the-launch') { when = 'after'; queueMicrotask(() => $$('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === 'after'))); }
+mode = { agreed: 'yes', declined: 'declined', estimate: 'estimate', question: 'ask' }[ui.state] || 'open';
+show();
+</script>
+</body>
+</html>

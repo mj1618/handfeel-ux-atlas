@@ -93,6 +93,7 @@ Each invoice is a card: number, what for and days late at the left, amount left 
 - [Suggested matches side by side](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/suggested-matches.md) in Bank reconciliation: Each bank line sits beside its likely match, and one press on OK accepts it.
 - [Two-list matching](https://mj1618.github.io/handfeel-ux-atlas/index/types/bank-reconciliation/two-list-matching.md) in Bank reconciliation: Tick lines in the bank list and in the books list until the difference is zero.
 - [Statement with several invoices](https://mj1618.github.io/handfeel-ux-atlas/index/types/pay-invoice-pages/statement-pick-invoices.md) in Pay an invoice online: All open invoices with tick boxes. Pay one, some or all of them in one payment.
+- Alternative to [Unapplied payments list](https://mj1618.github.io/handfeel-ux-atlas/index/types/customer-credit/unapplied-payments-list.md) in Customer credit and write-offs: Money that came in without a clear invoice, each with our best guess and one button.
 
 ## Tested by agents, not by people
 

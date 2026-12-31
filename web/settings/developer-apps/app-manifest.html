@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create an app from a manifest</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-20); line-height: 32px; letter-spacing: -.012em; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.why { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .why span { color: var(--text-muted); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.rows > li { border-bottom: 1px solid var(--line); }
+.n { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); border-radius: 4px; }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 38px; line-height: 44px; } }
+.ui-page { max-width: 880px; } .ui-page.w { max-width: 1120px; }
+code, .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+.lead { color: var(--text-muted); text-wrap: pretty; }
+.kv { display: grid; border-top: 1px solid var(--line); } .kv > div { display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; min-height: 56px; padding: 10px 0; border-bottom: 1px solid var(--line); } .kv dt { font-weight: var(--fw-medium); } .kv dd { min-width: 0; overflow-wrap: anywhere; } .kv small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.once { border: 1px solid var(--line-field); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-3); } .once > * { min-width: 0; } .once .val { display: flex; gap: var(--sp-3); align-items: center; } .once .val code { flex: 1; min-width: 0; font-size: var(--fs-14); background: var(--surface-2); border-radius: var(--r-md); padding: 10px 12px; user-select: all; }
+.rights { border-top: 1px solid var(--line); } .rights > div { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: var(--sp-4); align-items: center; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line); } .rights small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .kv > div { grid-template-columns: minmax(0, 1fr) auto; } .kv dt { grid-column: 1 / -1; } .rights > div { grid-template-columns: minmax(0, 1fr) 172px; gap: var(--sp-3); } .once { padding: var(--sp-4); } .once .val { flex-wrap: wrap; } .once .val code { flex-basis: 100%; } .once .val .ui-btn { width: 100%; } }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); align-items: start; } .duo > * { min-width: 0; }
+#src { font-family: var(--font-mono); font-size: var(--fs-13); line-height: 20px; min-height: 420px; white-space: pre; overflow: auto; tab-size: 2; resize: vertical; }
+.sum { border: 1px solid var(--line-press); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-4); } .sum > * { min-width: 0; } .sum h3 { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-muted); } .sum ul { list-style: none; padding: 0; } .sum li { padding: 3px 0; overflow-wrap: anywhere; } .sum .name { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+.plus { color: var(--good); font-weight: var(--fw-strong); } .minus { color: var(--bad); font-weight: var(--fw-strong); }
+.probs { list-style: none; padding: 0; display: grid; gap: var(--sp-3); } .probs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: start; }
+@media (max-width: 860px) { .duo { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); } #src { min-height: 300px; font-size: 16px; line-height: 24px; } }
+</style>
+</head>
+<body>
+<main class="ui-page w" id="make">
+  <header class="top"><div><h1 id="h">Create an app from a manifest</h1><p class="lead" id="ld">Paste the file that describes your app. Check on the right what it will be.</p></div><div class="ui-row ui-row--wrap"><button class="ui-btn" data-ui-menu="ex">Examples<i data-ui-icon="chevron-down sm"></i></button><button class="ui-btn" id="pick"><i data-ui-icon="upload"></i>Open file</button><input type="file" id="file" accept=".json,application/json" hidden aria-label="Manifest file"></div></header>
+  <div class="duo"><div class="ui-field"><label class="ui-label" for="src">Manifest <span class="ui-label__hint">JSON</span></label><textarea class="ui-textarea" id="src" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='{ "name": "Stock Sync" }'></textarea></div>
+  <section aria-label="What this creates" class="ui-stack"><div class="sum" id="sum"></div><button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></section></div>
+</main>
+<main class="ui-page" id="done" hidden><header><h1 class="ui-title" id="dh" tabindex="-1"></h1><p class="lead">Your app can now ask people for access.</p></header><section class="once"><h2 class="ui-strong">Copy the secret now. You cannot see it again.</h2><div class="val"><code id="sec"></code><button class="ui-btn ui-btn--primary" data-ui-copy="#sec"><i data-ui-icon="copy"></i>Copy secret</button></div></section><dl class="kv"><div><dt>Client ID</dt><dd><code id="cid">hs_app_7Kq2vXn4Rb</code></dd><button class="ui-btn ui-btn--sm" data-ui-copy="#cid" aria-label="Copy client ID">Copy</button></div></dl><div><button class="ui-btn" id="again">Change the manifest</button></div></main>
+<div class="ui-menu" id="ex" popover><button class="ui-menu__item" data-x="sync"><span>Reads orders, changes stock</span></button><button class="ui-menu__item" data-x="report"><span>Only reads, for reports</span></button><button class="ui-menu__item" data-x="hook"><span>Gets a message for every order</span></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], LDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()], sum = (a, f = x => x) => a.reduce((t, x) => t + f(x), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => '$' + Math.round(n).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// ---- The same invented shop software in every option. A partner writes "Stock Sync", which reads orders and writes stock.
+const AREAS = [['orders', 'Orders', 'What was bought, by whom'], ['products', 'Products and stock', 'Names, prices, how many are left'], ['customers', 'Customers', 'Names, addresses, emails'], ['invoices', 'Invoices', 'Amounts and due dates']];
+const LEVEL = { '': 'No access', read: 'Read', write: 'Read and change' };
+const key = (pre, seed, n = 32) => { const r = rnd(seed), A = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789'; return pre + Array.from({ length: n }, () => A[Math.floor(r() * A.length)]).join(''); };
+// The address a person is sent back to after saying yes. '' when it is fine, else what to change.
+function badAddress(v) {
+  if (!v) return 'Write the address people come back to'; let u; try { u = new URL(v); } catch { return 'Start with https:// and write the whole address'; }
+  const local = ['localhost', '127.0.0.1'].includes(u.hostname); if (u.protocol !== 'https:' && !(local && u.protocol === 'http:')) return 'Use https://. Plain http:// only works for localhost'; if (v.includes('*')) return 'Write each address in full. A * is not allowed'; if (u.hash || v.endsWith('#')) return 'Take away the part after #'; return !local && !u.hostname.includes('.') ? 'The ending is missing, such as .com' : '';
+}
+// A check on leaving a field waits until the press is over: a message that comes or goes would move the button away from under the pointer.
+let down = false; addEventListener('pointerdown', () => { down = true; }, true); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const calm = f => down ? addEventListener('pointerup', () => setTimeout(f, 30), { once: true, capture: true }) : f();
+const EX = { sync: { name: 'Stock Sync', website: 'https://stocksync.example', return_addresses: ['https://stocksync.example/callback', 'http://localhost:3000/callback'], rights: { orders: 'read', products: 'write' }, events: { send_to: 'https://stocksync.example/events', types: ['order.paid', 'order.refunded'] } },
+  report: { name: 'Monthly Figures', website: 'https://figures.example', return_addresses: ['https://figures.example/callback'], rights: { orders: 'read', invoices: 'read' } }, hook: { name: 'Packing Board', website: 'https://packing.example', return_addresses: ['https://packing.example/callback'], rights: { orders: 'read' }, events: { send_to: 'https://packing.example/events', types: ['order.paid'] } } };
+const EVENTS = { 'order.paid': 'An order is paid', 'order.refunded': 'An order is refunded', 'stock.low': 'Stock runs low' }, FIELDS = ['name', 'website', 'return_addresses', 'rights', 'events'];
+const txt = $('#src'), J = o => JSON.stringify(o, null, 2); let mode = 'new', now = null, P = [];
+const lineOf = i => txt.value.slice(0, i).split('\n').length, near = (w, L) => L.find(x => x.startsWith(w.slice(0, 3)) || x.includes(w) || w.includes(x));
+const spot = s => { const i = txt.value.indexOf(s); return i < 0 ? null : [i, i + s.length]; };
+// Finds the first place where the text stops being JSON, without relying on the wording of the browser.
+function broken(t) {
+  let i = 0; const ws = () => { while (/\s/.test(t[i] || '')) i++; }, bad = m => { throw { i, m }; };
+  const str = () => { const s = i; i++; while (i < t.length && t[i] !== '"') { if (t[i] === '\n') { i = s; bad('A quotation mark is missing at the end'); } i += t[i] === '\\' ? 2 : 1; } if (i >= t.length) { i = s; bad('A quotation mark is missing at the end'); } i++; };
+  const val = () => { ws(); const c = t[i]; if (c === '{' || c === '[') { const end = c === '{' ? '}' : ']'; i++; ws(); if (t[i] === end) return i++; for (;;) { ws(); if (t[i] === end) { i = t.lastIndexOf(',', i); bad('Take away this last comma'); } if (c === '{') { if (t[i] !== '"') bad(i >= t.length ? 'The closing } is missing' : 'Names stand in "quotation marks"'); str(); ws(); if (t[i] !== ':') bad('A colon : is missing here'); i++; } val(); const back = i; ws(); if (t[i] === ',') { i++; continue; } if (t[i] === end) return i++; if (i >= t.length) bad('The closing ' + end + ' is missing'); i = back - 1; bad('A comma is missing at the end of this line'); } }
+    if (c === '"') return str(); const m = /^(true|false|null|-?\d+(\.\d+)?)/.exec(t.slice(i)); if (!m) bad(i >= t.length ? 'The text ends too early' : 'Text stands in "quotation marks"'); i += m[0].length; };
+  try { val(); ws(); if (i < t.length) bad('Nothing may follow the closing }'); } catch (e) { if (e.m) return e; throw e; } return null;
+}
+function read() {
+  P = []; const t = txt.value; if (!t.trim()) return null; const b = broken(t); if (b) { P = [{ l: lineOf(b.i), at: [t.lastIndexOf('\n', b.i - 1) + 1, (t.indexOf('\n', b.i) + t.length + 1) % (t.length + 1) || t.length], m: b.m }]; return null; }
+  const o = JSON.parse(t), no = (m, s) => { const at = s && spot(s); P.push({ m, at, l: at && lineOf(at[0]) }); }; if (!o || typeof o !== 'object' || Array.isArray(o)) { no('Start with { and end with }'); return null; }
+  for (const k of Object.keys(o)) if (!FIELDS.includes(k)) no('“' + k + '” is not known here.' + (near(k, FIELDS) ? ' Did you mean “' + near(k, FIELDS) + '”?' : ''), '"' + k + '"');
+  if (typeof o.name !== 'string' || !o.name.trim()) no('“name” is missing');
+  const A = o.return_addresses; if (!Array.isArray(A) || !A.length) no('“return_addresses” is missing'); else for (const a of A) { const m = badAddress(String(a)); if (m) no(m, '"' + a + '"'); }
+  const R = o.rights; if (!R || typeof R !== 'object' || !Object.keys(R).length) no('“rights” is missing'); else for (const [k, v] of Object.entries(R)) { const L = AREAS.map(a => a[0]); if (!L.includes(k)) no('There is no right “' + k + '”.' + (near(k, L) ? ' Did you mean “' + near(k, L) + '”?' : ''), '"' + k + '"'); else if (!['read', 'write'].includes(v)) no('“' + k + '” can be "read" or "write"', '"' + k + '"'); }
+  for (const e of o.events?.types || []) if (!EVENTS[e]) no('There is no event “' + e + '”', '"' + e + '"'); if (o.events && badAddress(o.events.send_to || '')) no('Events need an address in “send_to”', '"events"');
+  return o;
+}
+const right = ([k, v]) => LEVEL[v] + ' ' + (AREAS.find(a => a[0] === k)?.[1].toLowerCase() || k), part = (h, L) => L.length ? '<div><h3>' + h + '</h3><ul>' + L.map(x => '<li>' + x + '</li>').join('') + '</ul></div>' : '';
+function draw() {
+  const o = read(), S = $('#sum'), go = $('#go'); go.textContent = mode === 'change' ? 'Save changes' : 'Create app'; go.disabled = true;
+  if (!txt.value.trim()) { S.innerHTML = '<p class="ui-strong">Nothing pasted yet</p><p class="lead">Paste your manifest, open a file, or start from an example.</p>'; return; }
+  if (P.length) { S.innerHTML = '<p class="name">' + many(P.length, 'thing') + ' to fix</p><ul class="probs">' + P.slice(0, 6).map((p, i) => '<li><span>' + (p.l ? '<b>Line ' + p.l + '</b><br>' : '') + esc(p.m) + '</span>' + (p.at ? '<button class="ui-btn ui-btn--sm" data-p="' + i + '" aria-label="Show line ' + p.l + '">Show</button>' : '') + '</li>').join('') + '</ul>'; return; }
+  if (mode === 'change') {
+    const a = Object.entries(now.rights), b = Object.entries(o.rights), D2 = [], pl = x => '<span class="plus">Adds</span> ' + x, mi = x => '<span class="minus">Takes away</span> ' + x, set = (x, y, f) => { for (const q of y) if (!x.includes(q)) D2.push(pl(f(q))); for (const q of x) if (!y.includes(q)) D2.push(mi(f(q))); };
+    if (o.name !== now.name) D2.push('Name: ' + esc(now.name) + ' becomes <b>' + esc(o.name) + '</b>'); for (const [k, v] of b) { const w = now.rights[k]; if (!w) D2.push(pl(right([k, v]).toLowerCase())); else if (w !== v) D2.push('<b>' + right([k, v]) + '</b> instead of ' + LEVEL[w].toLowerCase()); } for (const e of a) if (!o.rights[e[0]]) D2.push(mi(right(e).toLowerCase()));
+    set(now.return_addresses, o.return_addresses, x => '<code>' + esc(x) + '</code>'); set(now.events?.types || [], o.events?.types || [], x => 'message: ' + EVENTS[x].toLowerCase()); if (o.website !== now.website) D2.push('Website: ' + esc(o.website || 'none')); if ((o.events?.send_to || '') !== (now.events?.send_to || '')) D2.push('Messages go to <code>' + esc(o.events?.send_to || 'nowhere') + '</code>');
+    const more = b.some(([k, v]) => !now.rights[k] || (v === 'write' && now.rights[k] === 'read')); S.innerHTML = '<p class="name">' + (D2.length ? many(D2.length, 'change') + ' to ' + esc(now.name) : 'No changes yet') + '</p>' + (D2.length ? '<ul>' + D2.map(x => '<li>' + x + '</li>').join('') + '</ul>' : '<p class="lead">Edit the manifest and see here what will be different.</p>') + (more ? '<div class="ui-alert ui-alert--warn"><i data-ui-icon="alert"></i><div class="ui-alert__body"><p>18 shops use this app. They are asked again before the new rights work.</p></div></div>' : ''); go.disabled = !D2.length; return;
+  }
+  S.innerHTML = '<p class="name">' + esc(o.name) + '</p>' + part('It may', Object.entries(o.rights).map(right)) + part('People come back to', o.return_addresses.map(a => '<code>' + esc(a) + '</code>')) + part('It gets a message when', (o.events?.types || []).map(e => EVENTS[e])); go.disabled = false;
+}
+let wait; txt.oninput = () => { clearTimeout(wait); wait = setTimeout(draw, 250); };
+txt.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { draw(); $('#go').click(); } });
+$('#sum').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; const [a, z] = P[b.dataset.p].at; txt.focus(); txt.setSelectionRange(a, z); txt.scrollTop = Math.max(0, (lineOf(a) - 4) * 20); };
+$('#ex').onclick = e => { const b = e.target.closest('[data-x]'); if (b) { ui.write(txt, J(EX[b.dataset.x])); draw(); } }; $('#pick').onclick = () => $('#file').click(); $('#file').onchange = async e => { const f = e.target.files[0]; if (f) { ui.write(txt, await f.text()); draw(); e.target.value = ''; } };
+$('#go').onclick = () => { draw(); if ($('#go').disabled) return; const o = read(); if (mode === 'change') { now = o; draw(); return ui.toast('Changes saved'); } now = o; $('#make').hidden = true; $('#done').hidden = false; $('#dh').textContent = o.name + ' is created'; $('#sec').textContent = key('hs_secret_', 31); $('#dh').focus(); ui.settle($('#done')); };
+$('#again').onclick = () => { mode = 'change'; head(); txt.focus(); };
+const head = () => { $('#make').hidden = false; $('#done').hidden = true; $('#h').textContent = mode === 'change' ? 'Change ' + now.name : 'Create an app from a manifest'; $('#ld').textContent = mode === 'change' ? 'Edit the file. Nothing is saved before you say so.' : 'Paste the file that describes your app. Check on the right what it will be.'; draw(); };
+document.addEventListener('ui:state', () => { const s = ui.state, x = J(EX.sync); mode = s === 'change-an-app' ? 'change' : 'new'; now = EX.sync; txt.value = s === 'empty' ? '' : s === 'syntax-error' ? x.replace('"products": "write"', '"products": "write",') : s === 'unknown-right' ? x.replace('"products"', '"product"').replace('https://stocksync.example/callback', 'http://stocksync.example/callback') : s === 'change-an-app' ? J({ ...EX.sync, rights: { ...EX.sync.rights, customers: 'read' }, return_addresses: ['https://stocksync.example/callback'] }) : x; head(); });
+</script>
+</body>
+</html>

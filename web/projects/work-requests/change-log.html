@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change log with a running total</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same in every option */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+[tabindex="-1"]:focus { outline: none; }
+.page { box-sizing: border-box; max-width: var(--w, 1000px); margin: 0 auto; padding: 32px 32px 40px; }
+.page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; }
+.lead { margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-strong); }
+.foot { position: sticky; bottom: 0; z-index: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding: 12px 0 16px; border-top: 1px solid var(--line); background: var(--surface); }
+.foot p { flex: 1 1 240px; min-width: 0; margin: 0; line-height: 20px; }
+@media (max-width: 640px) { .page { padding: 20px 16px 0; } .page h1 { font-size: 22px; line-height: 28px; } .lead { font-size: var(--fs-14); line-height: 20px; } .foot { margin: 16px -16px 0; padding: 12px 16px; } .foot .ui-btn { flex: 1 1 auto; } .foot .ui-row { flex: 1 1 100%; } }
+.page { --w: 1080px; }
+.figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 20px 0 24px; padding: 16px 0; border-block: 1px solid var(--line); } .figs div + div { padding-left: 24px; border-left: 1px solid var(--line); } .figs dt { color: var(--text-muted); } .figs dd { margin: 0; font-size: var(--fs-24); line-height: 32px; font-variant-numeric: tabular-nums; } .figs .now dd { font-weight: var(--fw-strong); } .figs small { display: block; font-size: var(--fs-13); line-height: 18px; color: var(--text-muted); }
+.hd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.ui-table button.nm { min-height: 28px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: var(--fw-medium); text-align: left; cursor: pointer; } .ui-table button.nm:hover { text-decoration: underline; } .ui-table tr:not(.is-in) .run { color: var(--text-muted); }
+.ui-table tbody tr.is-start td { color: var(--text-muted); }
+.ph { display: none; }
+@media (max-width: 700px) { .ph { display: inline; } }
+@media (max-width: 640px) { .figs { margin: 16px 0; padding: 12px 0; } .figs div + div { padding-left: 12px; } .figs dd { font-size: var(--fs-16); line-height: 24px; } .figs small { font-size: var(--fs-12); } .page { padding-bottom: 32px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="hd"><h1>Changes to the online shop</h1><button class="ui-btn ui-btn--primary" id="add"><i data-ui-icon="plus"></i>New change</button></div>
+  <dl class="figs" id="figs"></dl>
+  <div class="ui-tablewrap" id="tw"><table class="ui-table ui-table--reflow"><thead><tr><th>Change</th><th>State</th><th class="is-num">Days</th><th class="is-num">Cost</th><th class="is-num">Price after it</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="files"></i><h3>No changes yet</h3><p>Write down every extra wish here, also the free ones. The price and the launch follow by themselves.</p></div>
+</main>
+<dialog class="ui-dialog ui-dialog--drawer" id="see" aria-labelledby="see-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="see-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body" id="see-b"></div><div class="ui-dialog__foot" id="see-f"></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="new" data-ui-strict><form method="dialog" novalidate id="nf" style="display:contents"><div class="ui-dialog__head"><h2 class="ui-dialog__title">New change</h2></div><div class="ui-dialog__body"><div class="ui-fields">
+  <div class="ui-field"><label class="ui-label" for="n-t">What changes?</label><input class="ui-input" id="n-t" maxlength="80" autofocus aria-describedby="n-e"><p class="ui-error" id="n-e" hidden><i data-ui-icon="alert sm"></i><span>Say in a few words what changes</span></p></div>
+  <div class="ui-field is-half is-keep"><label class="ui-label" for="n-c">Cost</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="n-c" inputmode="decimal" value="0"></div></div>
+  <div class="ui-field is-half is-keep"><label class="ui-label" for="n-d">Days it adds</label><input class="ui-input ui-input--num" id="n-d" inputmode="numeric" value="0"></div></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Add as waiting</button></div></form></dialog>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape;
+/* Draw a part again and leave the focus on the same control. */
+function draw(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) el.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true });
+}
+const many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
+/* Days as whole numbers. Working days leave out weekends and two public holidays. */
+const day = s => Date.UTC(...s.split('-').map((x, i) => i === 1 ? x - 1 : +x)) / 864e5;
+const HOLIDAYS = new Set([day('2027-01-01'), day('2027-01-26')]);
+const weekday = n => (n + 4) % 7, isWork = n => weekday(n) % 6 !== 0 && !HOLIDAYS.has(n);
+function add(n, k) { const s = Math.sign(k); for (k = Math.abs(k); k;) { n += s; if (isWork(n)) k--; } return n; }
+const last = (s, len) => add(s, len - 1);
+function between(a, b) { let k = 0; const s = Math.sign(b - a); while (a !== b) { a += s; if (isWork(a)) k += s; } return k; }
+const text = n => { const d = new Date(n * 864e5); return `${ui.date.DAYS[d.getUTCDay()].slice(0, 3)} ${d.getUTCDate()} ${ui.date.MONTHS[d.getUTCMonth()].slice(0, 3)}`; };
+const short = n => text(n).slice(4);
+const later = k => k ? `${many(Math.abs(k), 'day')} ${k > 0 ? 'later' : 'earlier'}` : 'stays';
+const START = 18600, FIRST = day('2027-02-24');
+let rows = [
+  { n: 1, t: 'Product pages in a second language', c: 2300, d: 2, s: 'agreed', by: 'Rosa Lindqvist', on: '9 November' },
+  { n: 2, t: 'No printed catalogue', c: -450, d: 0, s: 'agreed', by: 'Rosa Lindqvist', on: '24 November' },
+  { n: 3, t: 'Gift cards in the online shop', c: 1840, d: 3, s: 'waiting', by: 'Rosa Lindqvist', on: '28 December' },
+  { n: 4, t: 'Customers upload a photo with their review', c: 2760, d: 5, s: 'declined', by: 'Ben Achterberg', on: '14 December' },
+  { n: 5, t: 'Different grey for the buttons', c: 0, d: 0, s: 'agreed', by: 'Priya Raman', on: '16 December' },
+];
+if (ui.state === 'empty') rows = [];
+if (ui.state === 'all-answered') rows[2].s = 'agreed';
+const usd = n => (n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-AU'), plus = n => n ? (n > 0 ? '+' : '') + usd(n) : 'free';
+const STATE = { agreed: '<span class="ui-status ui-status--done">Agreed</span>', waiting: '<span class="ui-badge ui-badge--warn">Waiting</span>', declined: '<span class="ui-status ui-status--stopped">Declined</span>' };
+let open = 0;
+function show() {
+  const yes = rows.filter(r => r.s === 'agreed'), wait = rows.filter(r => r.s === 'waiting'), sum = (l, k) => l.reduce((a, r) => a + r[k], 0), price = START + sum(yes, 'c'), days = sum(yes, 'd'), wc = sum(wait, 'c'), wd = sum(wait, 'd');
+  $('#figs').innerHTML = `<div><dt>At the start</dt><dd>${usd(START)}</dd><small>Launch ${text(FIRST)}</small></div><div class="now"><dt>Now</dt><dd>${usd(price)}</dd><small>Launch ${text(add(FIRST, days))}</small></div><div><dt>If all is agreed</dt><dd>${usd(price + wc)}</dd><small>${wait.length ? `Launch ${text(add(FIRST, days + wd))}` : 'Nothing is waiting'}</small></div>`;
+  $('#tw').hidden = !rows.length; $('#none').hidden = !!rows.length;
+  let run = START; draw($('#tb'), rows.map(r => { if (r.s === 'agreed') run += r.c; return `<tr class="${r.s === 'agreed' ? 'is-in' : ''}"><td data-m="title"><button class="nm" data-k="r${r.n}" data-n="${r.n}">${r.n}. ${esc(r.t)}</button></td><td data-m="status">${STATE[r.s]}</td><td class="is-num" data-m="meta">${r.d ? '+' + r.d : '0'}<span class="ph"> days</span></td><td class="is-num" data-m="end">${plus(r.c)}</td><td class="is-num run" data-m="meta-end">${r.s === 'agreed' ? usd(run) : 'not counted'}</td></tr>`; }).join(''));
+}
+function see(n, by) { open = n; const r = rows.find(x => x.n === n); $('#see-t').textContent = `${r.n}. ${r.t}`;
+  $('#see-b').innerHTML = `<dl class="ui-dl ui-dl--rows"><div><dt>State</dt><dd>${STATE[r.s]}</dd></div><div><dt>Cost</dt><dd class="ui-num">${plus(r.c)}</dd></div><div><dt>Days</dt><dd>${r.d ? `${r.d} more` : 'None'}</dd></div><div><dt>Asked for by</dt><dd>${esc(r.by)}</dd></div><div><dt>${r.s === 'waiting' ? 'Waiting since' : 'Answered'}</dt><dd>${r.on}</dd></div></dl>`;
+  $('#see-f').innerHTML = r.s === 'waiting' ? '<button class="ui-btn" data-a="declined">Declined</button><button class="ui-btn ui-btn--primary" data-a="agreed">Client agreed</button>' : '<button class="ui-btn" data-a="waiting">Open it again</button>'; ui.open('see', by); }
+$('#tb').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) see(+b.dataset.n, b); });
+$('#see-f').addEventListener('click', e => { const a = e.target.closest('button')?.dataset.a; if (!a) return; const r = rows.find(x => x.n === open), old = { ...r }; r.s = a; r.on = '28 December'; show(); ui.close('see'); ui.toast(`Change ${r.n}: ${{ agreed: 'agreed', declined: 'declined', waiting: 'waiting again' }[a]}`, { action: 'Undo', ms: 10000, onAction() { Object.assign(r, old); show(); } }); });
+$('#add').onclick = e => { $('#nf').reset(); $('#n-e').hidden = true; $('#n-t').removeAttribute('aria-invalid'); ui.open('new', e.currentTarget); };
+const num = id => Number($(id).value.replace(/[$,\s]/g, '').replace('−', '-'));
+$('#nf').addEventListener('submit', e => { e.preventDefault(); const t = $('#n-t').value.trim(), c = num('#n-c'), d = num('#n-d'); $('#n-e').hidden = !!t; t ? $('#n-t').removeAttribute('aria-invalid') : $('#n-t').setAttribute('aria-invalid', 'true'); for (const [id, ok] of [['#n-c', Number.isFinite(c)], ['#n-d', Number.isInteger(d) && Math.abs(d) < 200]]) ok ? $(id).removeAttribute('aria-invalid') : $(id).setAttribute('aria-invalid', 'true');
+  const b = $('#nf [aria-invalid]'); if (b) return b.focus(); const n = Math.max(0, ...rows.map(r => r.n)) + 1; rows.push({ n, t, c, d, s: 'waiting', by: 'Maja Lind', on: '28 December' }); show(); ui.close('new'); ui.toast(`Change ${n} added`); });
+show();
+addEventListener('load', () => { if (ui.state === 'change-open') see(3); if (ui.state === 'new-change') ui.open('new'); });
+</script>
+</body>
+</html>

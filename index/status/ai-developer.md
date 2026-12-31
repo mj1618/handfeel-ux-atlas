@@ -116,13 +116,13 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Explanation of an automatic decision `automated-decision-explainer` | component | 36 | mapped |  | 0 of 3 | Tell someone how a machine decided and how to object |
 | DNS records editor `dns-records` | screen | 36 | built | `domain-settings` | 3 of 3 | List, check and edit DNS lines |
 | Queued messages to an AI `queued-messages` | component | 36 | built | `ai-run-traces` | 1 of 4 | Write the next requests while it is still busy |
-| Undo log of an agent `agent-undo-log` | component | 35 | mapped |  | 1 of 2 | Take back single things an agent did |
-| AI grouping by meaning `ai-grouping` | component | 35 | mapped |  | 1 of 3 | Sort loose notes, answers or tabs into named groups |
+| Undo log of an agent `agent-undo-log` | component | 35 | built | `agent-controls` | 2 of 2 | Take back single things an agent did |
+| AI grouping by meaning `ai-grouping` | component | 35 | built | `affinity-maps` | 3 of 3 | Sort loose notes, answers or tabs into named groups |
 | Build log `build-log` | component | 35 | reviewed | `log-explorers` | 1 of 3 | Read a run as it happens and find the line that failed |
 | File tree with states `code-file-tree` | component | 35 | reviewed | `trees-reordering` | 1 of 3 | Find a file and see which ones changed |
 | Preview with code `component-preview-code` | component | 35 | mapped |  | 0 of 3 | Live example and its code in one frame |
 | Deploy a project `deploy-project` | flow | 35 | mapped |  | 0 of 2 | From source to a live address |
-| Several agents side by side `parallel-agents` | component | 35 | mapped |  | 0 of 4 | Compare or watch agents that work at the same time |
+| Several agents side by side `parallel-agents` | component | 35 | built | `agent-controls` | 4 of 4 | Compare or watch agents that work at the same time |
 | Private data check before sending `private-data-check` | component | 35 | mapped |  | 0 of 3 | Find names and numbers before they reach an AI |
 | Prompt enhancer `prompt-enhancer` | element | 35 | mapped |  | 0 of 2 | Turn a rough request into a better one before sending |
 | AI text generator `text-generator` | page | 35 | mapped |  | 0 of 3 | Choose kind, tone and length and get a text |
@@ -133,7 +133,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | AI slide maker `ai-slide-maker` | flow | 34 | mapped |  | 0 of 3 | From a topic to an outline to slides |
 | Assistant tone and style settings `assistant-tone-settings` | component | 34 | mapped |  | 0 of 3 | Set how an assistant speaks, with a sample answer |
 | Conversation log of an assistant `bot-conversation-log` | screen | 34 | mapped |  | 1 of 2 | Read what an assistant told people, and find the bad ones |
-| Browser agent view `browser-agent-view` | screen | 34 | mapped |  | 0 of 4 | Watch an AI use web pages, stop it or take over |
+| Browser agent view `browser-agent-view` | screen | 34 | built | `agent-controls` | 2 of 4 | Watch an AI use web pages, stop it or take over |
 | Chatbot flow builder `chatbot-flow-builder` | screen | 34 | mapped |  | 0 of 3 | Draw what a bot asks and says next |
 | Contribution calendar `contribution-calendar` | component | 34 | built | `pattern-charts` | 1 of 2 | A year of activity as small squares |
 | Put a chatbot on a site `embed-chatbot-setup` | flow | 34 | mapped |  | 0 of 3 | Set the look and greeting, copy the code and see it live |
@@ -154,7 +154,7 @@ Generated from `map/ai-developer.json` and the files. Mapped: we know it exists.
 | Stack trace `stack-trace` | component | 34 | reviewed | `log-explorers` | 0 of 2 | Find the own line that led to the fault |
 | Sync connection setup `sync-connection-setup` | flow | 34 | built | `integrations` | 1 of 1 | Choose both ends, tables and how often |
 | Agent picker `agent-picker` | component | 33 | mapped |  | 0 of 3 | Choose which assistant to ask |
-| Agent run controls `agent-run-controls` | component | 33 | mapped |  | 0 of 2 | Pause, resume or end a job that is running |
+| Agent run controls `agent-run-controls` | component | 33 | built | `agent-controls` | 2 of 2 | Pause, resume or end a job that is running |
 | Guardrail settings `ai-guardrail-settings` | screen | 33 | mapped |  | 0 of 3 | Set topics an assistant must not touch and what it says then |
 | Change part of a picture with AI `inpainting` | component | 33 | built | `image-editors` | 1 of 4 | Paint over a spot and say what should be there |
 | Software test results `test-results` | screen | 33 | mapped |  | 0 of 3 | What failed, expected against got |

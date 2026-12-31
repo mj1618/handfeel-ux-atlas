@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box office report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-20); line-height: 32px; letter-spacing: -.012em; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.why { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .why span { color: var(--text-muted); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.rows > li { border-bottom: 1px solid var(--line); }
+.n { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); border-radius: 4px; }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 38px; line-height: 44px; } }
+.ui-table th, .ui-table td { vertical-align: middle; } .nm b { display: block; } .nm small { color: var(--text-muted); font-size: var(--fs-13); } .open { display: inline-flex; gap: var(--sp-2); align-items: center; border: 0; background: none; padding: 6px 0; font: inherit; color: inherit; text-align: left; cursor: pointer; min-height: 44px; } .open svg { flex: none; transition: transform var(--dur-1); } .open[aria-expanded="true"] svg { transform: rotate(90deg); } .open:hover b { text-decoration: underline; }
+.mini { min-width: 110px; } .mini small { font-size: var(--fs-13); color: var(--text-muted); display: block; margin-top: 2px; }
+.bands { font-variant-numeric: tabular-nums; } .bands > div { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: var(--sp-2); padding: 7px 0; border-top: 1px solid var(--line); } .bands > div:first-child { border: 0; padding: 4px 0; color: var(--text-muted); font-size: var(--fs-13); } .in { padding: 0 0 var(--sp-3) 24px; } tr.x > td { background: var(--surface); }
+tfoot td { font-weight: var(--fw-strong); border-top: 2px solid var(--line-field); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .in { padding-left: 0; } tr.x[hidden] { display: none; } .sumtable { display: none; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1>Box office report</h1><div class="ui-row"><button class="ui-btn" id="print"><i data-ui-icon="printer"></i>Print</button><button class="ui-btn" id="csv"><i data-ui-icon="download"></i>Download CSV</button></div></header>
+  <section><p class="fig" id="fig"></p><p class="why" id="why"></p></section>
+  <section class="ui-stack"><div class="ui-spread"><span class="ui-segment" role="group" aria-label="Dates" id="seg"><button aria-pressed="true" data-value="next">Coming up</button><button aria-pressed="false" data-value="past">Past</button><button aria-pressed="false" data-value="all">All</button></span><button class="ui-btn ui-btn--ghost ui-btn--sm" id="ex">Open all prices</button></div>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Date</th><th>Sold</th><th class="is-num">Seats left</th><th class="is-num">Takings</th><th class="is-num">Running total</th></tr></thead><tbody id="tb"></tbody><tfoot id="tf" class="sumtable"></tfoot></table></div>
+  <div class="ui-empty" id="none" hidden><h3>No dates here</h3><p>Dates with tickets on sale are listed with their seats and takings.</p></div></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], LDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()], sum = (a, f = x => x) => a.reduce((t, x) => t + f(x), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => '$' + Math.round(n).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// ---- The same invented event in every ticket option: Northgate Health Day, Saturday 30 January 2027, 480 seats, on sale 90 days before.
+const TODAY = D.today(), EVENT = D.fromIso('2027-01-30'), SEATS = 480;
+const TYPES = [{ id: 'early', n: 'Early bird', p: 35, cap: 120 }, { id: 'std', n: 'Standard', p: 49, cap: 260 }, { id: 'stu', n: 'Student', p: 25, cap: 60 }, { id: 'front', n: 'Front rows', p: 79, cap: 40 }];
+// Tickets sold in all, by days left, from 90 down to 0: a rush at the start, calm weeks with better weekends, a rush at the end.
+const curve = (x, s, k = 0) => { const u = (90 - x) / 90, t = u + .008 * Math.sin(u * 80 + k) * (u > 0 && u < 1); return u ? s * (.34 * (1 - Math.exp(-t * 6)) + .4 * t + .26 * t ** 6) : 0; };
+const LAST = x => Math.round(curve(x, 421, 2));
+// Every date has the same three prices. sold is by price band.
+const BANDS = [['Front rows', 45, 30], ['Middle', 32, 70], ['Back', 22, 50]];
+const base = () => [['2026-11-12', 'Sleep better in winter', 28, 64, 41], ['2026-11-26', 'Back pain: what helps', 30, 70, 50], ['2026-12-10', 'Food for busy weeks', 19, 48, 27], ['2027-01-14', 'Start running without injury', 30, 70, 44], ['2027-01-21', 'Desk work and your neck', 22, 51, 18], ['2027-02-04', 'Sleep better in winter, second evening', 12, 33, 9], ['2027-02-18', 'Healthy feet for people who stand all day at work', 5, 14, 6], ['2027-03-04', 'Strong after sixty', 9, 21, 15], ['2027-03-18', 'Back pain: what helps, second evening', 2, 8, 3]].map(x => ({ d: x[0], n: x[1], s: x.slice(2) }));
+let X, seg, open = new Set(); const sold = x => sum(x.s), took = x => sum(x.s.map((n, i) => n * BANDS[i][1])), CAP = 150, iso = D.iso(TODAY);
+const list = () => X.filter(x => seg === 'all' || (x.d >= iso) === (seg === 'next')), dt = s => { const d = D.fromIso(s); return DAY[d.getDay()] + ' ' + day(d); };
+function draw() {
+  const L = list(); let run = 0; const S = sum(L, sold), T = sum(L, took), left = L.length * CAP - S;
+  $('#fig').textContent = L.length ? (seg === 'past' ? cash(T) + ' taken' : many(left, 'seat') + ' left to sell') : 'Nothing on sale'; $('#why').innerHTML = L.length ? S + ' of ' + (L.length * CAP).toLocaleString('en-AU') + ' sold on ' + many(L.length, 'date') + '. <span>' + (seg === 'past' ? left + ' seats stayed empty.' : cash(T) + ' taken so far.') + '</span>' : '';
+  $('#none').hidden = !!L.length; $('.ui-tablewrap').hidden = $('#ex').hidden = !L.length; for (const b of [$('#print'), $('#csv')]) b.disabled = !L.length;
+  $('#tb').innerHTML = L.map(x => { const s = sold(x), t = took(x), l = CAP - s, o = open.has(x.d); run += t;
+    return '<tr><td data-m="title"><button class="open" data-o="' + x.d + '" aria-expanded="' + o + '" aria-controls="x' + x.d + '">' + ui.icon('chevron-right', 'sm') + '<span class="nm"><b>' + x.n + '</b><small>' + dt(x.d) + '</small></span></button></td><td data-m="status"><div class="mini"><span class="track"><i style="--v:' + s / CAP * 100 + '"></i></span><small>' + s + ' of ' + CAP + '</small></div></td><td class="is-num" data-m="end">' + (l ? '<b>' + l + '</b><span class="ui-muted"> left</span>' : '<span class="ui-badge">Sold out</span>') + '</td><td class="is-num" data-m="status-end">' + ui.money(t) + '</td><td class="is-num ui-muted">' + ui.money(run) + '</td></tr>' +
+      '<tr class="ui-table__expand x" id="x' + x.d + '"' + (o ? '' : ' hidden') + '><td colspan="5" data-m="title"><div class="in"><div class="bands" role="table" aria-label="By price"><div role="row"><span role="columnheader">Price</span><span role="columnheader" class="n">Sold</span><span role="columnheader" class="n">Left</span><span role="columnheader" class="n">Takings</span></div>' + BANDS.map((b, i) => '<div role="row"><span role="cell">' + b[0] + ', $' + b[1] + '</span><span role="cell" class="n">' + x.s[i] + ' of ' + b[2] + '</span><span role="cell" class="n">' + (b[2] - x.s[i] || 'Sold out') + '</span><span role="cell" class="n">' + cash(x.s[i] * b[1]) + '</span></div>').join('') + '</div></div></td></tr>'; }).join('');
+  $('#tf').innerHTML = '<tr><td>Total</td><td>' + S + ' of ' + L.length * CAP + '</td><td class="is-num">' + left + '</td><td class="is-num">' + ui.money(T) + '</td><td></td></tr>'; $('#ex').textContent = L.length && L.every(x => open.has(x.d)) ? 'Close all prices' : 'Open all prices';
+}
+$('#tb').onclick = e => { const b = e.target.closest('[data-o]'); if (!b) return; const d = b.dataset.o; open.has(d) ? open.delete(d) : open.add(d); draw(); $('[data-o="' + d + '"]').focus({ preventScroll: true }); };
+$('#ex').onclick = () => { const L = list(), all = L.every(x => open.has(x.d)); L.forEach(x => all ? open.delete(x.d) : open.add(x.d)); draw(); };
+$('#seg').addEventListener('ui:change', e => { seg = e.detail.value; draw(); }); $('#print').onclick = () => print();
+$('#csv').onclick = () => { const L = list(), rows = [['Date', 'Event', 'Price', 'Sold', 'Left', 'Takings'], ...L.flatMap(x => BANDS.map((b, i) => [x.d, x.n, b[0], x.s[i], b[2] - x.s[i], x.s[i] * b[1]]))], a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(c => /[,"]/.test(c) ? '"' + String(c).replace(/"/g, '""') + '"' : c).join(',')).join('\n')], { type: 'text/csv' })); a.download = 'box-office.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); ui.toast('box-office.csv downloaded, one line for each price'); };
+document.addEventListener('ui:state', () => { const s = ui.state; X = s === 'nothing-on-sale' ? [] : base(); seg = s === 'past' ? 'past' : 'next'; $$('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === seg)); open = new Set(s === 'prices-open' ? ['2027-01-14', '2027-01-21'] : []); draw(); });
+</script>
+</body>
+</html>

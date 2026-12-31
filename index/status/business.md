@@ -253,7 +253,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Contract redline `contract-redline` | screen | 35 | reviewed | `versions-suggestions` | 2 of 4 | Changes in colour, accept or reject |
 | Convert lead `convert-lead` | flow | 35 | built | `lead-handling` | 1 of 1 | Make contact, company and deal from one lead |
 | Proof of delivery `delivery-proof` | component | 35 | reviewed | `logistics-screen` | 1 of 4 | Photo, name or signature that shows where it was left |
-| Deposits, retainers and customer credit `deposits-retainers-and-customer-credit` | screen | 35 | mapped |  | 0 of 0 | Money paid ahead, what is used and what is left to apply |
+| Deposits, retainers and customer credit `deposits-retainers-and-customer-credit` | screen | 35 | built | `customer-credit` | 3 of 3 | Money paid ahead, what is used and what is left to apply |
 | Dish modifier picker `dish-modifier-picker` | component | 35 | built | `food-menus` | 0 of 0 | Add, less, side, cook level |
 | Fleet map `fleet-map` | screen | 35 | reviewed | `maps` `logistics-screen` | 2 of 2 | Where each vehicle is |
 | Maintenance schedule `maintenance-schedule` | screen | 35 | built | `inspections` | 1 of 4 | Service that repeats by date, distance or hours |
@@ -263,14 +263,14 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Reply time targets (SLA policies) `reply-time-targets-sla-policies` | screen | 35 | mapped |  | 0 of 0 | Reply and fix targets by priority and hours |
 | Shipment list for staff `shipment-list-for-staff` | screen | 35 | mapped |  | 0 of 0 | Loads, places and delays |
 | Signature request tracker `signature-request-tracker` | screen | 35 | built | `signature-requests` | 0 of 0 | Who has signed and who has not |
-| Site audit report `site-audit-report` | page | 35 | mapped |  | 0 of 2 | Score with faults, most useful fix first |
+| Site audit report `site-audit-report` | page | 35 | built | `seo-tools` | 2 of 2 | Score with faults, most useful fix first |
 | Someone else is replying warning `someone-else-is-replying-warning` | component | 35 | built | `sync-presence` | 1 of 1 | Tells an agent that a colleague has the ticket open or is typing an answer |
 | Staff availability grid `staff-availability-grid` | component | 35 | reviewed | `working-hours` `availability-paint-heatmap` | 0 of 0 | Paint hours you can or cannot work |
 | Supplier quote comparison `supplier-quote-comparison` | screen | 35 | reviewed | `comparisons` | 1 of 1 | Lines by supplier, best marked |
 | Symptom logger `symptom-logger` | flow | 35 | mapped |  | 0 of 4 | Picks symptoms with how strong and when |
 | Visitor sign-in `visitor-sign-in` | flow | 35 | mapped |  | 0 of 3 | Host, photo, rules, badge |
 | Create shipment `create-shipment` | flow | 34 | built | `shipments` | 1 of 1 | Size, weight, service and label |
-| Credit limit gauge `credit-limit-gauge` | component | 34 | mapped |  | 0 of 0 | Used and free credit for a customer |
+| Credit limit gauge `credit-limit-gauge` | component | 34 | built | `customer-credit` | 1 of 1 | Used and free credit for a customer |
 | Depreciation schedule `depreciation-schedule` | component | 34 | mapped |  | 0 of 3 | Value of an asset falling year by year |
 | Announcement to attendees `event-announcement` | component | 34 | built | `post-composers` | 1 of 1 | All or group, time |
 | Habit tracker `habit-tracker` | component | 34 | mapped |  | 1 of 4 | Ticks by day |
@@ -284,7 +284,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | One-to-one agenda `one-to-one-agenda` | screen | 34 | built | `meeting-notes` | 1 of 1 | Shared talking points and actions |
 | Permit or licence application `permit-or-licence-application` | flow | 34 | built | `document-makers` | 1 of 1 | Kind, place, plans, fee, status |
 | Product configurator for quotes `product-configurator-for-quotes` | screen | 34 | mapped |  | 0 of 3 | Pick options that must fit together, price as you go |
-| Rank tracker `rank-tracker` | screen | 34 | mapped |  | 0 of 0 | Place by word over time |
+| Rank tracker `rank-tracker` | screen | 34 | built | `seo-tools` | 1 of 1 | Place by word over time |
 | Recurring expenses `recurring-expenses` | page | 34 | built | `scheduled-payments` | 1 of 1 | Costs that repeat |
 | Request for a job `request-for-a-job` | flow | 34 | mapped |  | 0 of 0 | Work, place, time and photos |
 | Request for quotation to suppliers `request-for-quotation-to-suppliers` | screen | 34 | mapped |  | 0 of 0 | Ask several, due date, files |
@@ -293,11 +293,11 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Supplier onboarding `supplier-onboarding` | flow | 34 | mapped |  | 0 of 0 | Tax, bank, papers, approve |
 | Support team performance report `support-team-performance-report` | page | 34 | reviewed | `help-desk-screen` | 1 of 1 | Answers, times and scores |
 | Treatment plan consent `treatment-plan-consent` | flow | 34 | mapped |  | 0 of 0 | Explain risks, answer questions and sign |
-| Unapplied payments list `unapplied-payments-list` | screen | 34 | mapped |  | 0 of 0 | Money received but not yet matched to anything |
+| Unapplied payments list `unapplied-payments-list` | screen | 34 | built | `customer-credit` | 1 of 1 | Money received but not yet matched to anything |
 | Upcoming bills list `upcoming-bills-list` | component | 34 | built | `scheduled-payments` | 1 of 5 | What must be paid soon and what is left after |
 | Vital signs entry `vital-signs-entry` | component | 34 | mapped |  | 0 of 3 | Fast entry of pressure, pulse, temperature, oxygen and pain |
 | Water intake tracker `water-intake-tracker` | component | 34 | mapped |  | 0 of 4 | Add drinks toward a daily goal |
-| Write off a balance `write-off-balance` | component | 34 | mapped |  | 0 of 3 | Closes a small or lost amount that a customer still owes, with a reason |
+| Write off a balance `write-off-balance` | component | 34 | built | `customer-credit` | 2 of 3 | Closes a small or lost amount that a customer still owes, with a reason |
 | Account reconciliation sheet `account-reconciliation-sheet` | screen | 33 | mapped |  | 0 of 0 | Prove a balance with supporting items and sign-off |
 | Add a payee `add-a-payee` | flow | 33 | built | `scheduled-payments` | 1 of 5 | Save bank details of someone to pay |
 | Before and after photos `before-and-after-photos` | section | 33 | reviewed | `comparisons` | 1 of 4 | Results of a treatment or a job in pairs |
@@ -312,7 +312,7 @@ Generated from `map/business.json` and the files. Mapped: we know it exists. Bui
 | Feedback themes `feedback-themes` | screen | 33 | built | `form-responses` | 1 of 1 | Topics by size and mood |
 | Health plan compare and choose `health-plan-compare-and-choose` | screen | 33 | built | `insurance-and-loans` | 1 of 1 | Premium, excess, doctors |
 | Insurance claim report `insurance-claim-report` | flow | 33 | mapped |  | 0 of 3 | Safe? what, when, where, photos |
-| Keyword planner `keyword-planner` | screen | 33 | mapped |  | 0 of 0 | Words, volume, price |
+| Keyword planner `keyword-planner` | screen | 33 | built | `seo-tools` | 2 of 2 | Words, volume, price |
 | Liability waiver `liability-waiver` | flow | 33 | mapped |  | 0 of 0 | Text, sign, guardian |
 | Short links `link-shortener` | page | 33 | mapped |  | 0 of 2 | Make a short address and see who used it |
 | Money transfer between accounts `money-transfer-between-accounts` | flow | 33 | built | `banking-screen` | 1 of 1 | Moves money from one account to another |

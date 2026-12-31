@@ -80,6 +80,7 @@ The popover comes up as a sheet from the bottom, so the thumb reaches "Use again
 - [Line charts and trends](https://mj1618.github.io/handfeel-ux-atlas/index/types/trend-charts.md): See how a number changes over time, and read any point exactly.
 - Alternative to [Last confirmed dates](https://mj1618.github.io/handfeel-ux-atlas/index/types/description-lists/last-confirmed.md) in Details and inline editing: Details show when they were last confirmed. Use an old one and it asks if it is still right.
 - Alternative to [Visible corrections](https://mj1618.github.io/handfeel-ux-atlas/index/types/change-history/visible-corrections.md): The wrong figure stays, struck through, beside the new one, with the reason under it.
+- Alternative to [Last-changed note under a setting](https://mj1618.github.io/handfeel-ux-atlas/index/types/setting-changes/last-changed-note.md) in Changes to important settings: Under each setting: who changed it, when, what it was, and a button to put it back.
 
 ## Tested by agents, not by people
 

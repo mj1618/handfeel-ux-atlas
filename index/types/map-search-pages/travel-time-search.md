@@ -91,7 +91,7 @@ The trips are two lines in words: "Central Station, 20 min by train", each with 
 - [Split map and list](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/split-map-and-list.md): List on the left, map on the right. Point at a home and its pin lights up.
 - [Browse by area page](https://mj1618.github.io/handfeel-ux-atlas/index/types/map-search-pages/browse-by-area-page.md): Choose an area first: each has a sentence, usual rent and travel time to the centre.
 - Alternative to [Job search with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/job-search-with-filters.md) in Job board and careers pages: Search by word and town, then tick pay, hours and team to shorten the list.
-- Alternative to [Jobs by weekly availability](https://mj1618.github.io/handfeel-ux-atlas/index/types/job-board-pages/jobs-by-weekly-availability.md) in Job board and careers pages: Tick when you are free, and see each job’s shifts against your week.
+- Alternative to [Travel time filter](https://mj1618.github.io/handfeel-ux-atlas/index/types/store-finders/travel-time-filter.md) in Store finders: Say how you travel and how long. Each shop has a bar for its minutes; pull the limit across.
 
 ## Tested by agents, not by people
 

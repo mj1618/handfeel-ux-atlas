@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit limit gauge</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 32px 24px; } main { max-width: 920px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .g { position: relative; } .g svg { display: block; width: 100%; } .g path { fill: none; stroke-width: 34; } .g .t { stroke: var(--surface-2); } .g .o { stroke: var(--text); } .g .b { stroke: var(--line-field); } .g .n { stroke: var(--primary); } .g .x { stroke: var(--bad); } .g .l { stroke: var(--text); stroke-width: 3; }
+  .g__c { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; } .g__c b { display: block; font-size: 40px; line-height: 48px; }
+  .key { list-style: none; margin: 20px 0 0; padding: 0; } .key li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); } .key i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); } .key small { color: var(--bad); font-size: var(--fs-13); display: block; }
+  .ans { margin: 0; font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+  @media (max-width: 859px) { body { padding: 20px 16px; } main { grid-template-columns: minmax(0, 1fr); gap: 24px; } .g { max-width: 420px; margin: 0 auto; } }
+</style>
+</head>
+<body>
+<main>
+  <section><h1 class="ui-title" id="who" style="margin:0 0 12px">Northside Dental Group</h1><div class="g"><svg viewBox="0 0 400 214" id="arc" role="img"></svg><div class="g__c"><b class="ui-num" id="free"></b><span id="of"></span></div></div><ul class="key" id="key"></ul></section>
+  <section class="ui-stack ui-stack--lg" id="form"><div class="ui-field"><label class="ui-label" for="am">New order</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="am" inputmode="decimal" aria-describedby="am-e"></div><p class="ui-error" id="am-e" hidden></p></div>
+    <p class="ans" id="ans" aria-live="polite"></p><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="What to do" id="ways" hidden>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="part" checked><span class="ui-choice__text"><span id="w1"></span><span class="ui-small ui-muted">The order waits until it arrives</span></span></label>
+      <label class="ui-choice"><input class="ui-radio" type="radio" name="w" value="ask"><span class="ui-choice__text"><span>Ask Malik Osei to allow it</span><span class="ui-small ui-muted">He looks after this customer’s credit</span></span></label></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="go"></button></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const M = ui.money, cents = n => Math.round(n * 100) / 100, amount = t => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(s) ? +s : null; };
+/* writes a label only when it changes: a button whose words are replaced between press and release loses its click */
+function label(el, text) { if (el.textContent !== text) el.textContent = text; }
+function fault(input, text) { const e = document.getElementById(input.id + '-e'); input.toggleAttribute('aria-invalid', false); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; e.textContent = text || ''; return !text; }
+
+const st = ui.state, LIMIT = st === 'no-limit' ? 0 : 20000, OWED = st === 'on-hold' ? 16240 : 13420, LATE = st === 'on-hold' ? 9310 : 2180, ORDERED = 3100; let add = st === 'over' ? 4200 : st === 'near' ? 3000 : st === 'on-hold' ? 500 : 1250, done = false;
+const arc = 'M37 197A163 163 0 0 1 363 197', part = (c, from, to, max) => to - from > 0 ? `<path class="${c}" d="${arc}" pathLength="1000" stroke-dasharray="${Math.max(1, (to - from) / max * 1000 - 3)} 2000" stroke-dashoffset="${-from / max * 1000}"/>` : '';
+function draw() { const used = OWED + ORDERED, all = used + add, over = LIMIT ? cents(Math.max(0, all - LIMIT)) : 0, free = LIMIT - used, max = Math.max(LIMIT || all, all), hold = st === 'on-hold';
+  const a = Math.PI * (1 - LIMIT / max), pt = r => `${(200 + r * Math.cos(a)).toFixed(1)} ${(197 - r * Math.sin(a)).toFixed(1)}`;
+  $('#arc').innerHTML = `<path class="t" d="${arc}"/>` + part('o', 0, OWED, max) + part('b', OWED, used, max) + part('n', used, all - over, max) + part('x', all - over, all, max) + (over ? `<path class="l" d="M${pt(138)}L${pt(188)}"/>` : '');
+  $('#arc').setAttribute('aria-label', LIMIT ? `${M(all)} of ${M(LIMIT)} used with this order` : `${M(all)} open, no limit set`);
+  $('#free').textContent = hold ? 'On hold' : M(over || !LIMIT ? over || all : LIMIT - all); $('#free').style.color = over || hold ? 'var(--bad)' : ''; $('#of').textContent = hold ? 'until late invoices are paid' : !LIMIT ? 'open, no limit set' : over ? `over the ${M(LIMIT).replace('.00', '')} limit` : `free of ${M(LIMIT).replace('.00', '')}`;
+  const row = (c, t, v, s = '') => `<li><i style="--c:${c}"></i><span>${t}${s ? `<small>${s}</small>` : ''}</span><span class="ui-num">${M(v)}</span></li>`;
+  $('#key').innerHTML = row('var(--text)', 'Invoices not paid', OWED, `${M(LATE)} is late`) + row('var(--line-field)', 'Ordered, not billed yet', ORDERED) + row(over ? 'linear-gradient(90deg, var(--primary) 50%, var(--bad) 50%)' : 'var(--primary)', 'This order', add);
+  $('#ans').textContent = hold ? 'No orders on account for now. $9,310.00 has been late for more than 60 days.' : !add ? `They can order for ${M(free)}.` : !LIMIT ? 'This customer may order without a limit.' : over ? `Too much by ${M(over)}` : LIMIT - all < LIMIT * .05 ? `It fits, but only ${M(LIMIT - all)} is left` : 'This order fits.';
+  $('#ways').hidden = !over || hold; $('#w1').textContent = `Ask them to pay ${M(over)} first`; const w = $('input[name="w"]:checked').value;
+  label($('#go'), done ? 'Done' : hold ? 'Ask for the late payment' : over ? (w === 'part' ? 'Send payment request' : 'Ask Malik') : 'Place order'); $('#go').disabled = done || (!add && !hold); }
+$('#am').value = M(add, ''); $('#am').addEventListener('input', e => { const v = e.target.value.trim() ? amount(e.target.value) : 0; done = false; if (fault(e.target, v === null ? 'Write it like 1,250.00' : '')) { add = v; draw(); } });
+$('#am').addEventListener('change', e => { if (!e.target.getAttribute('aria-invalid')) ui.write(e.target, M(add, '')); }); $('#ways').onchange = draw;
+$('#go').onclick = () => { if ($('#am').getAttribute('aria-invalid')) return $('#am').focus(); const over = LIMIT && OWED + ORDERED + add > LIMIT, w = $('input[name="w"]:checked').value; done = true; draw(); ui.toast(st === 'on-hold' ? 'Reminder for $9,310.00 sent' : over ? (w === 'part' ? 'Payment request sent. The order waits.' : 'Malik has been asked. The order waits.') : `Order for ${M(add)} placed on account`, { kind: 'good', action: st === 'on-hold' ? undefined : 'Undo', onAction() { done = false; draw(); } }); };
+draw();
+</script>
+</body>
+</html>

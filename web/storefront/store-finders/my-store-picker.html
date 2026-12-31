@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My store picker in the header</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  .wrap { margin: 0 auto; padding: var(--sp-8) var(--sp-6) 80px; }
+  .km { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  [tabindex="-1"]:focus { outline: none; }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 80px; } }
+  .top { display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-3) var(--sp-6); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .top b { font-size: 18px; letter-spacing: -.01em; } .top .end { margin-left: auto; display: flex; gap: var(--sp-2); align-items: center; }
+  #mine { height: auto; min-height: 48px; padding: 6px var(--sp-3); text-align: left; } #mine .ui-two small { color: var(--text-muted); font-weight: var(--fw-regular); }
+  .wrap { max-width: 1080px; }
+  .items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-6) var(--sp-5); margin-top: var(--sp-5); }
+  .pic { display: grid; place-items: center; height: 150px; border-radius: var(--r-lg); background: var(--surface-2); margin-bottom: var(--sp-3); --k: var(--text); --k2: var(--text-muted); } .pic svg { height: 104px; max-width: 80%; }
+  .items h2 { font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-medium); } .items .price { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; margin: 2px 0; } .price s { color: var(--text-muted); font-weight: var(--fw-regular); margin-left: 6px; }
+  .pick { width: min(420px, calc(100vw - 16px)); padding: var(--sp-5); display: none; gap: var(--sp-4); } .pick:popover-open { display: grid; }
+  .pick h2 { font-size: var(--fs-16); line-height: 24px; }
+  .find { display: flex; gap: var(--sp-2); } .find .ui-control { flex: 1; min-width: 0; }
+  .st { display: grid; max-height: 320px; overflow-y: auto; margin: 0 calc(var(--sp-5) * -1) calc(var(--sp-3) * -1); }
+  .st button { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; width: 100%; padding: 10px var(--sp-5); min-height: 60px; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .st button:hover { background: var(--wash-1); } .st button[aria-pressed="true"] { background: var(--wash-accent); } .st button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .st .ui-icon { color: var(--accent); } .st small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .st b { font-weight: var(--fw-strong); }
+  @media (max-width: 760px) { .top { padding: var(--sp-2) var(--sp-4); flex-wrap: wrap; } .top .end { width: 100%; margin: 0; } #mine { flex: 1; justify-content: flex-start; } #mine > .ui-icon:last-child { margin-left: auto; } .items { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pic { height: 124px; } .pick { width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<header class="top"><b>Harrow Home</b><div class="end"><button class="ui-btn" id="mine" data-ui-popover="pick" data-ui-align="end"></button></div></header>
+<main class="wrap"><div id="warn"></div><h1 class="ui-title">Kettles and kitchen basics</h1><div class="items" id="items"></div></main>
+<div class="ui-popover ui-popover--sheet pick" id="pick" popover role="dialog" aria-labelledby="pick-t"><h2 id="pick-t">Choose your store</h2>
+  <div class="ui-field"><label class="ui-label" for="pl">Suburb or postcode</label><div class="find"><div class="ui-control"><input class="ui-input" id="pl" autocomplete="off" aria-describedby="pl-e"></div><button class="ui-btn ui-btn--lg" type="button" id="loc"><i data-ui-icon="map-pin"></i>Near me</button></div><p class="ui-error" id="pl-e" hidden></p></div>
+  <div class="st" id="st" role="group" aria-label="Stores, nearest first"></div></div>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same shops, places and kettle in every option of this type; x and y are kilometres east and north of the city centre */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const PLACES = [['Brunswick', '3056', -.5, 5.5], ['Melbourne', '3000', 0, 0], ['Port Melbourne', '3207', -1.9, -2.6], ['Richmond', '3121', 3.2, -1], ['Doncaster', '3108', 13.5, 2.9], ['Geelong', '3220', -55, -38], ['Mildura', '3500', -260, 400]].map(([name, code, x, y]) => ({ name, code, x, y, full: `${name} ${code}` }));
+  const SHOPS = [['Harrow Home', 'Brunswick', '412 Sydney Road', -.6, 6.3, '9 pm', 1], ['Moreland Electrical', 'Coburg', '7 Bell Street', .3, 8, '5:30 pm', 0], ['Fennick Kitchenware', 'Carlton', '88 Rathdowne Street', .6, 2.1, '6 pm', 1], ['Essendon Home Centre', 'Essendon', '230 Mount Alexander Road', -4.6, 7.2, '6 pm', 0], ['Harrow Home', 'Preston', '19 High Street', 3.3, 8.6, '9 pm', 1], ['Harrow Home', 'Footscray', '61 Barkly Street', -5.6, 1.1, '7 pm', 1], ['Lantern and Loaf', 'Richmond', '144 Bridge Road', 3.3, -1.2, '5 pm', 0], ['Fennick Kitchenware', 'South Yarra', '302 Chapel Street', 2.6, -3, '6 pm', 1], ['Harrow Home', 'Hawthorn', '590 Glenferrie Road', 6.4, -1, '9 pm', 1], ['St Kilda Cookshop', 'St Kilda', '25 Acland Street', 1.7, -6, '6 pm', 0], ['Bayside Appliances', 'Williamstown', '9 Ferguson Street', -6.1, -4.9, '5:30 pm', 1], ['Harrow Home', 'Doncaster', '619 Doncaster Road', 13.4, 2.6, '9 pm', 1], ['Harrow Home', 'Geelong', '77 Malop Street', -54, -37, '7 pm', 1]].map(([shop, suburb, street, x, y, until, all], i) => ({ id: i, shop, suburb, street, x, y, until, all }));
+  const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), km = (n) => n < 10 ? `${n.toFixed(1)} km` : `${Math.round(n)} km`;
+  const place = (text) => { const t = text.trim().toLowerCase(); return t && PLACES.find((p) => p.code === t || p.full.toLowerCase() === t || p.name.toLowerCase() === t) || t && PLACES.find((p) => t.length > 2 && (p.name.toLowerCase().startsWith(t) || p.code.startsWith(t))); };
+  const near = (p, list = SHOPS) => list.map((s) => ({ ...s, d: far(p, s) })).sort((a, b) => a.d - b.d);
+  /* a place field: takes a postcode or suburb on Enter or on leaving, keeps what was typed when it is not known */
+  const placeField = (input, set) => { const e = document.getElementById(input.id + '-e'); input._ok = (p) => { input.value = p.full; input.removeAttribute('aria-invalid'); e.hidden = true; };
+    const go = () => { const p = place(input.value); if (p) { input._ok(p); set(p); } else { input.setAttribute('aria-invalid', 'true'); e.innerHTML = `${icon('alert', 'sm')}<span>${input.value.trim() ? 'We do not know that place. Try a suburb or a postcode, such as 3056' : 'Type a suburb or a postcode, such as 3056'}</span>`; e.hidden = false; } };
+    input.addEventListener('change', go); input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); go(); } }); input._go = go; };
+  const kettle = `<svg viewBox="0 0 160 150" role="img" aria-label="Pellrow kettle"><path d="M112 58c22-6 30 8 27 28-2 16-10 28-24 30" fill="none" stroke="var(--k)" stroke-width="9" stroke-linecap="round"/><path d="M44 62 20 50c-3-1-5 2-3 4l25 34z" fill="var(--k)"/><path d="M50 44h56c6 26 12 52 14 82a6 6 0 0 1-6 6H42a6 6 0 0 1-6-6c2-30 8-56 14-82z" fill="var(--k)"/><path d="M50 44c4-14 14-20 28-20s24 6 28 20z" fill="var(--k)"/><path d="M48 46h60" stroke="var(--surface)" stroke-width="2"/><circle cx="78" cy="17" r="7" fill="var(--k2)"/><rect x="34" y="128" width="88" height="10" rx="4" fill="var(--k2)"/><path d="M60 64c-4 18-6 32-7 48" stroke="var(--surface)" stroke-width="4" stroke-linecap="round" opacity=".35"/></svg>`;
+  const OURS = SHOPS.filter((s) => s.shop === 'Harrow Home');
+  const other = { toaster: '<svg viewBox="0 0 160 110" aria-hidden="true"><path d="M44 28V12a6 6 0 0 1 6-6h60a6 6 0 0 1 6 6v16z" fill="var(--k2)"/><rect x="20" y="26" width="120" height="70" rx="16" fill="var(--k)"/><rect x="146" y="46" width="8" height="20" rx="3" fill="var(--k2)"/><circle cx="44" cy="74" r="7" fill="var(--k2)"/></svg>', pan: '<svg viewBox="0 0 180 110" aria-hidden="true"><rect x="104" y="42" width="74" height="11" rx="5" fill="var(--k2)"/><path d="M10 40h104v40a18 18 0 0 1-18 18H28a18 18 0 0 1-18-18z" fill="var(--k)"/><rect x="4" y="32" width="116" height="9" rx="4" fill="var(--k)"/><circle cx="62" cy="23" r="7" fill="var(--k2)"/></svg>', mug: '<svg viewBox="0 0 130 110" aria-hidden="true"><path d="M88 34c26-4 28 40-2 42" fill="none" stroke="var(--k)" stroke-width="9"/><path d="M18 14h72v64a18 18 0 0 1-18 18H36a18 18 0 0 1-18-18z" fill="var(--k)"/><path d="M18 34h72" stroke="var(--k2)" stroke-width="6"/></svg>' };
+  /* stock per store in the order Brunswick, Preston, Footscray, Hawthorn, Doncaster, Geelong */
+  const ITEMS = [{ n: 'Pellrow kettle, 1.7 L', p: 129, a: kettle, q: [8, 3, 5, 0, 12, 4] }, { n: 'Pellrow toaster, 2 slices', p: 99, a: other.toaster, q: [6, 0, 2, 9, 7, 5], cut: 4 }, { n: 'Saucepan with lid, 20 cm', p: 74, a: other.pan, q: [0, 6, 4, 2, 8, 0] }, { n: 'Stoneware mug, set of 4', p: 48, a: other.mug, q: [14, 9, 0, 6, 11, 3] }];
+  let mine, at, basket;
+  const idx = () => OURS.findIndex((s) => s.id === mine), store = () => OURS[idx()];
+  const draw = () => { const s = store(), i = idx();
+    $('#mine').innerHTML = s ? `${icon('store')}<span class="ui-two"><span>${s.suburb}</span><small>Open until ${s.until}</small></span>${icon('chevron-down', 'sm')}` : `${icon('store')}<span>Choose your store</span>${icon('chevron-down', 'sm')}`;
+    $('#mine').setAttribute('aria-label', s ? `Your store: ${s.suburb}, open until ${s.until}. Change` : 'Choose your store');
+    $('#items').innerHTML = ITEMS.map((t) => { const q = t.q[i], alt = s && !q && near(s, OURS).find((o) => t.q[OURS.findIndex((z) => z.id === o.id)]), cut = s && t.cut === i;
+      return `<article><div class="pic">${t.a}</div><h2>${t.n}</h2><p class="price">$${cut ? t.p - 20 : t.p}.00${cut ? `<s>$${t.p}.00</s>` : ''}</p><p class="quiet">${!s ? `In ${t.q.filter(Boolean).length} of 6 stores` : q ? `${q} in ${s.suburb}` : `Not in ${s.suburb}. ${alt.suburb} has ${t.q[OURS.findIndex((z) => z.id === alt.id)]}`}</p></article>`; }).join('');
+    const miss = s && basket && !ITEMS[1].q[i];
+    $('#warn').innerHTML = miss ? `<div class="ui-alert ui-alert--warn" style="margin-bottom:24px">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">${s.suburb} does not have the toaster in your basket</p><div class="ui-row ui-row--wrap" style="margin-top:8px"><button class="ui-btn ui-btn--sm" id="send">Have it delivered</button><button class="ui-btn ui-btn--sm" id="back">Go back to Brunswick</button></div></div></div>` : ''; };
+  const list = () => { $('#st').innerHTML = near(at, OURS).map((s) => `<button type="button" data-id="${s.id}" aria-pressed="${s.id === mine}"><span>${s.id === mine ? icon('check') : ''}</span><span><b>${s.suburb}</b><small>${s.street}, open until ${s.until}</small></span><span class="km">${km(s.d)}</span></button>`).join(''); };
+  const choose = (id, quiet) => { const was = mine; mine = id; draw(); list(); if (!quiet) toast(`${store().suburb} is your store`, was === null ? {} : { action: 'Undo', onAction() { choose(was, true); $('#mine').focus(); } }); };
+  const pl = $('#pl'); placeField(pl, (p) => { at = p; list(); ui.say(`Stores near ${p.full}, nearest first`); $('#st').scrollTop = 0; });
+  $('#st').addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (!b) return; ui.hide($('#pick')); if (+b.dataset.id !== mine) choose(+b.dataset.id); $('#mine').focus(); });
+  $('#loc').addEventListener('click', () => { const b = $('#loc'); if (ui.state === 'location-blocked') { $('#pl-e').hidden = false; $('#pl-e').innerHTML = `${icon('alert', 'sm')}<span>Your browser does not share your location. Type a suburb or postcode</span>`; return pl.focus(); } b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); at = PLACES[0]; pl._ok(at); list(); }, 500); });
+  document.addEventListener('click', (e) => { if (e.target.closest('#send')) { basket = false; draw(); $('#mine').focus(); toast('The toaster will be delivered to you'); } if (e.target.closest('#back')) { choose(0, true); $('#mine').focus(); } });
+  document.addEventListener('ui:state', () => { const k = ui.state; at = PLACES[0]; basket = true; toast.clear(); mine = k === 'no-store-yet' ? null : k === 'not-in-this-store' ? 4 : 0; draw(); list(); pl._ok(at); if ($('#pick').matches(':popover-open')) ui.hide($('#pick'));
+    queueMicrotask(() => setTimeout(() => { if (['default', 'location-blocked', 'unknown-place'].includes(k)) $('#mine').click(); if (k === 'location-blocked') $('#loc').click(); if (k === 'unknown-place') { pl.value = '9999'; pl._go(); } }, 40)); });
+}
+</script>
+</body>
+</html>

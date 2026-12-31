@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload as a new version, no question</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+.pic { display: block; width: 100%; height: 100%; background: var(--surface-2); }
+.p-wall { fill: color-mix(in oklab, var(--c4) 14%, var(--surface)); } .p-table { fill: color-mix(in oklab, var(--c4) 38%, var(--surface)); }
+.p-shade { fill: color-mix(in oklab, var(--c4) 60%, var(--bg)); } .p-pot { fill: var(--c1); } .p-rim { fill: color-mix(in oklab, var(--c1) 70%, var(--surface)); }
+.p-in { fill: color-mix(in oklab, var(--c1) 45%, var(--surface)); } .p-fruit { fill: color-mix(in oklab, var(--c4) 80%, var(--surface)); }
+.p-cloth { fill: color-mix(in oklab, var(--c2) 70%, var(--surface)); } .p-band { fill: color-mix(in oklab, var(--c2) 25%, var(--surface)); }
+.p-page { fill: var(--surface); stroke: var(--line-press); } .p-ink { fill: var(--text-muted); } .p-line { fill: color-mix(in oklab, var(--text-muted) 40%, var(--surface)); } .p-new { fill: var(--c1); }
+body { background: var(--surface); }
+.ui-page { max-width: 1000px; margin-inline: auto; padding-bottom: 300px; }
+.name { display: flex; align-items: center; gap: 12px; min-width: 0; } .name .shot { width: 40px; height: 30px; flex: none; border-radius: var(--r-sm); overflow: hidden; }
+.name > span:last-child { overflow-wrap: anywhere; }
+.tray { position: fixed; right: 24px; bottom: 24px; z-index: 5; width: min(440px, calc(100vw - 32px)); background: var(--surface-float); border-radius: var(--r-lg); box-shadow: var(--shadow); }
+.tray h2 { flex: 1; margin: 0; font-size: var(--fs-16); line-height: var(--lh-16); } .tray header { display: flex; align-items: center; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--line); }
+.tray ul { list-style: none; margin: 0; padding: 0 20px; } .tray li { display: flex; align-items: center; gap: 12px; padding: 12px 0; min-height: 64px; } .tray li + li { border-top: 1px solid var(--line); }
+.tray li > .ui-two { flex: 1; min-width: 0; } .tray progress { width: 96px; }
+.vers { list-style: none; margin: 0; padding: 0; } .vers li { display: flex; align-items: center; gap: 12px; padding: 12px 0; } .vers li + li { border-top: 1px solid var(--line); } .vers .shot { width: 64px; height: 48px; flex: none; border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; } .vers .ui-two { flex: 1; min-width: 0; }
+@media (max-width: 640px) { .tray { right: 16px; bottom: 16px; } .tray li { flex-wrap: wrap; gap: 4px 12px; } .tray li > .ui-two { flex-basis: calc(100% - 40px); } .tray li .ui-btn { margin-inline-start: 24px; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="ui-pagehead">
+    <nav aria-label="Breadcrumb"><ol class="ui-crumbs"><li><a href="#files">Files</a></li><li aria-current="page">Spring catalogue</li></ol></nav>
+    <div class="ui-pagehead__title"><h1>Spring catalogue</h1></div>
+    <div class="ui-pagehead__actions"><button class="ui-btn" id="up"><i data-ui-icon="upload"></i>Upload again</button></div>
+  </header>
+  <div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Name</th><th>Versions</th><th>Changed</th><th class="is-num">Size</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<section class="tray" id="tray" aria-label="Uploads"><header><h2 id="th" aria-live="polite"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" id="shut" aria-label="Close"><i data-ui-icon="x"></i></button></header><ul id="items"></ul></section>
+<dialog class="ui-dialog ui-dialog--sheet" id="vers" aria-labelledby="vt"><button class="ui-sheet__grip" type="button"></button><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="vt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><ol class="vers" id="vl"></ol></div></dialog>
+<script>
+// Pictures drawn for the demo. how: turn, blur, dark, cut, bright
+function pic(kind, how = '') {
+  const page = rows => `<rect class="p-page" x="118" y="22" width="164" height="256" rx="4"/><rect class="p-ink" x="136" y="42" width="78" height="10"/>${rows}`;
+  const line = (y, w, c = 'p-line') => `<rect class="${c}" x="136" y="${y}" width="${w}" height="6"/>`;
+  const things = {
+    pdf: () => page([74, 96, 118, 140, 162].map(y => line(y, 70) + `<rect class="p-line" x="236" y="${y}" width="28" height="6"/>`).join('') + (how === 'new' ? [184, 206].map(y => line(y, 70, 'p-new') + `<rect class="p-new" x="236" y="${y}" width="28" height="6"/>`).join('') : '')),
+    doc: () => page([74, 88, 102, 116, 144, 158, 172, 200, 214].map((y, i) => line(y, i % 4 === 3 ? 70 : 128, how === 'new' && y > 190 ? 'p-new' : undefined)).join('')),
+    bowl: () => `<ellipse class="p-shade" cx="212" cy="236" rx="96" ry="12"/><ellipse class="p-rim" cx="200" cy="146" rx="92" ry="24"/><ellipse class="p-in" cx="200" cy="148" rx="80" ry="17"/><circle class="p-fruit" cx="170" cy="140" r="25"/><circle class="p-fruit" cx="224" cy="138" r="27"/><path class="p-rim" d="M108 146A92 24 0 0 0 292 146L280 148A80 17 0 0 1 120 148z"/><path class="p-pot" d="M108 146A92 24 0 0 0 292 146c0 62-44 92-92 92s-92-30-92-92z"/>`,
+    jug: () => `<ellipse class="p-shade" cx="212" cy="244" rx="74" ry="11"/><path d="M252 122c52-14 58 66 4 72" fill="none" stroke="var(--c1)" stroke-width="15"/><path class="p-pot" d="M150 78h92l12 60c12 60-4 106-28 106h-60c-24 0-40-46-28-106z"/><ellipse class="p-in" cx="196" cy="78" rx="46" ry="11"/><path class="p-rim" d="M140 150h114l3 22H137z"/>`,
+    cushion: () => `<ellipse class="p-shade" cx="205" cy="240" rx="110" ry="12"/><path class="p-cloth" d="M108 74c60 12 124 12 184 0-10 56-10 108 0 164-60-10-124-10-184 0 10-56 10-108 0-164z"/><path class="p-band" d="M140 80c10 50 10 100 0 154h20c8-52 8-102 0-151zM240 83c-8 50-8 100 0 151h20c-10-54-10-104 0-154z"/>`,
+  };
+  const paper = kind === 'pdf' || kind === 'doc';
+  const move = { turn: 'rotate(-9 200 150)', cut: 'translate(112 -6) scale(1.12)', far: 'translate(80 72) scale(.6)' }[how] || '';
+  const style = { blur: 'filter:blur(5px)', dark: 'filter:brightness(.5)', bright: 'filter:brightness(1.12)' }[how] || '';
+  return `<svg class="pic" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g style="${style}">${paper ? '' : '<rect class="p-wall" x="-20" y="-20" width="440" height="340"/><rect class="p-table" x="-20" y="196" width="440" height="130"/>'}<g transform="${move}">${things[kind]()}</g></g></svg>`;
+}
+const $ = id => document.getElementById(id);
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const when = s => { const [d, t] = s.split('T'), [, m, day] = d.split('-').map(Number), [h, x] = t.split(':').map(Number); return `${d === '2026-12-28' ? 'Today' : `${day} ${MON[m - 1]}`}, ${h % 12 || 12}:${String(x).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+const size = mb => mb < 1 ? `${Math.round(mb * 1000)} KB` : `${mb >= 100 ? Math.round(mb) : mb.toFixed(1)} MB`;
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const numbered = (name, taken) => { const i = name.lastIndexOf('.'), a = name.slice(0, i), z = name.slice(i); let n = 1; while (taken.includes(`${a} (${n})${z}`)) n++; return `${a} (${n})${z}`; };
+const v = (kind, how, at, mb, by) => ({ kind, how, at, mb, by });
+const start = () => [
+  { name: 'Blue bowl.jpg', v: [v('bowl', 'dark', '2026-12-12T11:20', 3.1, 'Malik Osei')] },
+  { name: 'Delivery terms.pdf', v: [v('pdf', '', '2026-11-30T09:00', .18, 'Dana Whitlock')] },
+  { name: 'Order form.docx', v: [v('doc', '', '2026-12-22T16:45', .42, 'Priya Raghunathan')] },
+  { name: 'Price list.pdf', v: [v('pdf', '', '2026-12-14T14:10', 1.2, 'Malik Osei'), v('pdf', '', '2026-12-02T10:15', 1.1, 'Malik Osei')] },
+];
+const MINE = [['Price list.pdf', v('pdf', 'new', '2026-12-28T09:05', 1.4, 'You')], ['Blue bowl.jpg', v('bowl', '', '2026-12-28T09:05', 4.8, 'You')], ['Linen cushion.jpg', v('cushion', '', '2026-12-28T09:05', 3.6, 'You')]];
+let files, items, timer, open;
+const get = name => files.find(f => f.name === name);
+function draw() {
+  $('rows').innerHTML = files.toSorted((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true })).map(f => `<tr><td data-m="title"><span class="name"><span class="shot">${pic(f.v[0].kind, f.v[0].how)}</span><span>${ui.escape(f.name)}</span></span></td><td data-m="status">${f.v.length > 1 ? `<button class="ui-btn ui-btn--link" data-v="${ui.escape(f.name)}" aria-label="${f.v.length} versions of ${ui.escape(f.name)}">${f.v.length} versions</button>` : ''}</td><td data-m="meta">${when(f.v[0].at)}</td><td class="is-num" data-m="end">${size(f.v[0].mb)}</td></tr>`).join('');
+  $('tray').hidden = !items.length; const busy = items.filter(i => i.pc < 100).length;
+  $('th').textContent = busy ? `Uploading ${many(items.length, 'file')}` : `${many(items.length, 'file')} uploaded`;
+  $('items').innerHTML = items.map((i, n) => `<li>${i.pc < 100 ? ui.icon('file', 'sm') : ui.icon('check', 'sm')}<span class="ui-two ui-two--wrap"><span>${ui.escape(i.as || i.name)}</span><small>${i.pc < 100 ? `${i.pc}%` : i.how === 'version' ? `New version. The old one is kept` : i.how === 'both' ? `Saved beside ${ui.escape(i.name)}` : 'New file'}</small></span>${i.pc < 100 ? `<progress class="ui-progress" max="100" value="${i.pc}" aria-label="${ui.escape(i.name)}"></progress>` : i.how === 'new' ? '' : `<button class="ui-btn ui-btn--sm" data-n="${n}">${i.how === 'version' ? 'Keep both instead' : 'Make it a version'}</button>`}</li>`).join('');
+}
+function land(i) {
+  const f = get(i.name);
+  if (f) { f.v.unshift(i.v); i.how = 'version'; } else { files.push({ name: i.name, v: [i.v] }); i.how = 'new'; }
+}
+function swap(i) {
+  if (i.how === 'version') { const f = get(i.name); f.v.splice(f.v.indexOf(i.v), 1); i.as = numbered(i.name, files.map(x => x.name)); files.push({ name: i.as, v: [i.v] }); i.how = 'both'; ui.say(`Saved as ${i.as}`); }
+  else { files = files.filter(x => x.name !== i.as); get(i.name).v.unshift(i.v); i.as = ''; i.how = 'version'; ui.say(`${i.name}: new version`); }
+}
+function upload(stop) {
+  clearInterval(timer); items = MINE.map(([name, x], n) => ({ name, v: { ...x }, pc: stop ? [64, 38, 12][n] : 0 })); draw();
+  if (stop) return;
+  timer = setInterval(() => { items.forEach((i, n) => { if (i.pc < 100) { i.pc = Math.min(100, i.pc + 34 - n * 8); if (i.pc === 100) land(i); } }); draw(); if (items.every(i => i.pc === 100)) clearInterval(timer); }, 260);
+}
+$('up').addEventListener('click', () => { files = start(); upload(); });
+$('shut').addEventListener('click', () => { clearInterval(timer); items.forEach(i => i.pc < 100 && (i.pc = 100, land(i))); items = []; draw(); $('up').focus(); });
+$('items').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; const n = b.dataset.n; swap(items[n]); draw(); $('items').querySelector(`[data-n="${n}"]`).focus(); });
+function versions(name) {
+  open = name; const f = get(name); $('vt').textContent = `Versions of ${name}`;
+  $('vl').innerHTML = f.v.map((x, n) => `<li><span class="shot">${pic(x.kind, x.how)}</span><span class="ui-two ui-two--wrap"><span>${when(x.at)}</span><small>${x.by}, ${size(x.mb)}</small></span>${n ? `<button class="ui-btn ui-btn--sm" data-b="${n}" aria-label="Bring back the version of ${when(x.at)}">Bring back</button>` : '<span class="ui-badge">Current</span>'}</li>`).join('');
+}
+$('rows').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) { versions(b.dataset.v); ui.open('vers', b); } });
+$('vl').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; const f = get(open), was = [...f.v], [x] = f.v.splice(b.dataset.b, 1), name = open; f.v.unshift(x); draw(); ui.close('vers'); ui.toast(`${name} is back to ${when(x.at)}`, { action: 'Undo', at: 'top', onAction() { get(name).v = was; draw(); } }); });
+document.addEventListener('ui:state', () => {
+  clearInterval(timer); files = start(); if ($('vers').open) $('vers').close();
+  if (ui.state === 'uploading') return upload(true);
+  items = MINE.map(([name, x]) => ({ name, v: { ...x }, pc: 100 })); items.forEach(land);
+  if (ui.state === 'kept-both') swap(items[0]);
+  draw(); if (ui.state === 'versions') { versions('Price list.pdf'); ui.open('vers', $('rows').querySelector('[data-v="Price list.pdf"]')); }
+});
+</script>
+</body>
+</html>

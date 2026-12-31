@@ -62,6 +62,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - stock-dashboards (inventory dashboard; low stock report): stock-control, trend-charts, stat-tiles, collection-editors
 - social-dashboards (creator analytics; influencer dashboard): post-composers, social-posts, campaigns, stat-tiles, trend-charts
 - subscription-metrics (Subscription and sales figures; MRR): stat-tiles, chart-cards, funnel-retention-charts, subscription-changes
+- booking-reports (utilisation report; fill rate): team-schedulers, event-editors, venue-hire, queues-check-in, date-ranges
 
 ## Marketing pages
 
@@ -81,6 +82,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - partner-pages (Partner, sponsor and referral; reseller page): proof-sections, calls-to-action, enquiry-forms
 - visit-pages (Plan your visit; visitor information): timetables, maps, quick-contact-marks, footers
 - school-pages (Course and school websites; online course website): checkers-calculators, footers
+- quiz-and-campaign-pages (find your type; assessment page): quizzes, calls-to-action, proof-sections, countdowns
 
 ## Messaging
 
@@ -95,6 +97,7 @@ Left out below, because nearly every screen needs them: app-shells (for a signed
 - forum-home-pages (discussion board; community page): message-threads, search-boxes
 - community-groups (group page; connections list): post-composers, avatars, content-moderation
 - meeting-controls (Waiting room, screen sharing and webinar controls; lobby): polls, meeting-notes
+- add-friends (Finding and adding friends; friend requests): device-permission-prompts, message-threads
 
 ## Projects
 

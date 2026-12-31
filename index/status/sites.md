@@ -246,10 +246,10 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | Tradesperson website `tradesperson-website` | page | 36 | built | `trades-websites` | 4 of 4 | Whole site for one trade: urgent call, jobs, area, proof |
 | Gym website `gym-website` | page | 35 | mapped |  | 0 of 4 | Whole site: classes, membership, trial |
 | House rules section `house-rules-section` | section | 35 | mapped |  | 0 of 2 | What is allowed, and when, at a place |
-| Quiz landing page `quiz-landing-page` | page | 35 | mapped |  | 0 of 3 | Start a short set of questions that ends in advice or a result |
+| Quiz landing page `quiz-landing-page` | page | 35 | built | `quiz-and-campaign-pages` | 3 of 3 | Start a short set of questions that ends in advice or a result |
 | Sitemap page `sitemap-page` | page | 35 | reviewed | `index-pages` | 1 of 5 | Every page of a site as an ordered list |
 | Student or start-up offer page `special-group-offer-page` | page | 35 | mapped |  | 0 of 2 | Special terms for one group and how to prove you belong |
-| Campaign microsite `campaign-microsite` | page | 34 | mapped |  | 0 of 3 | Short-lived site for one idea or promotion |
+| Campaign microsite `campaign-microsite` | page | 34 | built | `quiz-and-campaign-pages` | 3 of 3 | Short-lived site for one idea or promotion |
 | Reviews beside a price `community-quotes-price-wall` | section | 34 | mapped |  | 0 of 2 | Quotes, stars and counts near an offer that asks for money |
 | Dentist website `dentist-website` | page | 34 | built | `clinic-websites` | 3 of 4 | Whole site: treatments, prices, team, emergency, booking |
 | Car repair garage website `garage-website` | page | 34 | mapped |  | 2 of 3 | Whole site: jobs, prices, booking by plate |
@@ -298,7 +298,7 @@ Generated from `map/sites.json` and the files. Mapped: we know it exists. Built:
 | How to prepare for your procedure `prepare-for-procedure-guide` | page | 32 | mapped |  | 0 of 3 | Tells a patient what to do before, on the day and after an operation |
 | Sustainability section `sustainability-section` | section | 32 | reviewed | `about-pages` | 1 of 4 | What is done for nature, with figures |
 | Wedding website `wedding-website` | page | 32 | mapped |  | 0 of 3 | Day, place, reply, gifts and travel for guests |
-| Where to buy page `where-to-buy-page` | page | 32 | mapped |  | 0 of 2 | Shops and sites that sell a maker's goods |
+| Where to buy page `where-to-buy-page` | page | 32 | built | `store-finders` | 2 of 2 | Shops and sites that sell a maker's goods |
 | Annual report page `annual-report-site` | page | 31 | mapped |  | 1 of 6 | A year in words and figures |
 | Open for work badge `availability-status-badge` | element | 31 | mapped |  | 0 of 2 | Says if a person or studio takes new work, and from when |
 | Bank website `bank-website` | page | 31 | mapped |  | 0 of 3 | Products, rates, sign-in and help |

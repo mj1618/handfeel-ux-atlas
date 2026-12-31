@@ -80,3 +80,4 @@ No dragging. The line with the chosen party stays on top while you scroll to the
 
 - [Guest list with RSVP counts](https://mj1618.github.io/handfeel-ux-atlas/index/types/group-bookings/guest-list-with-counts.md): Large counts for coming, maybe, no answer and not coming. Press one to see and write to them.
 - [Seat map picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/slot-pickers/place-on-a-plan.md) in Booking pages and time slots: Pick a numbered seat, table or desk on a plan of the room, or from a list.
+- Alternative to [Floor plan with the arrivals list](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/floor-plan-with-arrivals.md) in Checking guests in: Choose a party on the left. The tables that fit are outlined, and the best one is filled.

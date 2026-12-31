@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caption list beside the video</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .film { --night: oklch(0.19 0.012 265); --day: oklch(0.98 0.003 265); position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-lg); background: var(--night); color: var(--day); container: film / inline-size; }
+  .film__pic { display: block; width: 100%; height: 100%; }
+  .film__pic text { font-family: var(--font-ui); }
+  .film__play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: var(--night); color: var(--day); cursor: pointer; }
+  .film__play svg { fill: currentColor; }
+  .film__play:focus-visible { outline: 3px solid var(--day); outline-offset: 3px; }
+  .film.is-on .film__play { opacity: 0; }
+  .film.is-on:hover .film__play, .film.is-on .film__play:focus-visible { opacity: 1; }
+  .film__cap { position: absolute; left: 0; right: 0; bottom: 5%; margin: 0; padding: 0 6%; text-align: center; font-weight: 600; font-size: clamp(13px, 3.1cqi, 24px); line-height: 1.4; pointer-events: none; }
+  .film__cap span { padding: 2px 8px; background: oklch(0.12 0 0 / .85); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  body { padding: 24px; } main { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .side { position: sticky; top: 24px; display: grid; gap: 12px; }
+  .list { list-style: none; margin: 0; padding: 0; max-height: 640px; overflow: auto; overscroll-behavior: contain; border-top: 1px solid var(--line); }
+  .cue { position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr) 32px; gap: 4px 12px; padding: 10px 8px; border-bottom: 1px solid var(--line); } .cue.is-now { background: var(--wash-accent); }
+  .cue__t { display: grid; gap: 2px; align-content: start; } .cue__t input { width: 100%; height: 26px; padding: 0 6px; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; color: var(--text-muted); font: inherit; font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .cue__t input:hover, .cue__t input:focus { border-color: var(--line-field); background: var(--surface); color: var(--text); } .cue__t input[aria-invalid="true"] { border-color: var(--bad); color: var(--bad); }
+  .cue textarea { width: 100%; min-height: 54px; padding: 4px 8px; resize: none; border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; color: var(--text); font: inherit; font-size: 15px; line-height: 22px; field-sizing: content; } .cue textarea:hover { border-color: var(--line-field); } .cue textarea:focus { border-color: var(--accent); outline: 1px solid var(--accent); background: var(--surface); }
+  .cue__w { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-left: 8px; font-size: var(--fs-13); color: var(--warn); } .cue__w[hidden] { display: none; }
+  @media (max-width: 859px) { body { padding: 0 16px 16px; } main { grid-template-columns: minmax(0, 1fr); gap: 0; } .side { top: 0; z-index: 2; margin: 0 -16px; padding: 0 16px 12px; background: var(--bg); } .side .film { border-radius: 0; margin: 0 -16px; aspect-ratio: 16 / 8; } .list { max-height: none; } .cue { padding: 10px 0; grid-template-columns: 72px minmax(0, 1fr) 40px; gap: 4px 6px; } .cue__t input { height: 44px; } .cue textarea { font-size: 16px; min-height: 90px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="ui-sr">Captions</h1>
+  <section class="side"><div class="film" id="film"><svg class="film__pic" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Priya explains how to send an invoice"></svg><p class="film__cap" hidden></p><button class="film__play" type="button" aria-label="Play"><i data-ui-icon="play"></i></button></div>
+    <div class="ui-spread"><span class="ui-row"><button class="ui-btn ui-btn--icon" data-play="" aria-label="Play"></button><span class="ui-num" id="at"></span></span><span class="ui-row"><button class="ui-btn ui-btn--ghost" id="check"></button><button class="ui-btn ui-btn--primary" id="pub">Publish</button></span></div></section>
+  <section><ol class="list" id="list" aria-label="Captions"></ol>
+    <div class="ui-empty" id="none" hidden></div></section>
+</main>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item" data-do="split"><i data-ui-icon="scissors"></i><span>Split at the cursor</span><kbd>Enter</kbd></button><button class="ui-menu__item" data-do="join"><i data-ui-icon="arrow-up"></i><span>Join with the one above</span></button><button class="ui-menu__item" data-do="add"><i data-ui-icon="plus"></i><span>Add one below</span></button><div class="ui-menu__sep"></div><button class="ui-menu__item ui-menu__item--danger" data-do="del"><i data-ui-icon="trash"></i><span>Delete</span></button></div>
+<script>
+/* ---- the recording: what is said when, and a drawn picture for every moment ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const LEN = 84;
+const SAID = [[1.2, 3.4, 'Is it recording? Okay, yes.'], [6, 9.2, 'Hi everyone, this is how to send an invoice.'], [9.8, 13.4, 'It takes about a minute, and you can do it on your phone.'],
+  [14.2, 18.6, 'First, open Invoices and press New invoice at the top.'], [19.4, 23, 'Um, sorry, that is the wrong button.'], [27.2, 31.6, 'So, press New invoice, and pick the customer.'],
+  [32.2, 36.8, 'The address and the payment terms fill in by themselves.'], [37.6, 42, 'Then add what you sold, one line for each thing.'], [42.8, 46.4, 'Tax is added for you, so type the price without it.'],
+  [47.2, 51, 'Check the total at the bottom before you go on.'], [55.4, 58, 'If it looks right, press Review.'], [58.8, 63.2, 'You see the invoice exactly as the customer will see it.'],
+  [64, 67.6, 'Press Send, and it goes out by email.'], [68.4, 72.4, 'You get a note here when the customer opens it.'], [73.2, 76, 'That is all. Thank you for watching.'], [78, 81.6, 'Right, how do I stop this thing?']];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), r1 = v => Math.round(v * 10) / 10;
+const clock = (s, d = 1) => { s = d ? r1(s) : Math.floor(s + .001); const m = Math.floor(s / 60), r = s - m * 60; return m + ':' + (d ? r.toFixed(1).padStart(4, '0') : String(Math.floor(r)).padStart(2, '0')); };
+const talking = t => SAID.find(s => t >= s[0] && t < s[1]);
+let clipNo = 0;
+function person(t, x, y, k) {
+  const open = talking(t) ? 5 + 9 * Math.abs(Math.sin(t * 9)) : 2, nod = Math.sin(t * 1.7) * 4;
+  return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-170 300c0-120 60-170 170-170s170 50 170 170z" fill="oklch(0.45 0.09 255)"/><path d="M-34 90h68v62q-34 32-68 0z" fill="oklch(0.62 0.07 50)"/><g transform="translate(0 ${nod})"><path d="M-92-6c-6-90 30-128 92-128s98 38 92 128c0 60 6 96 14 120H-106c8-24 14-60 14-120z" fill="oklch(0.27 0.03 40)"/><ellipse cy="10" rx="70" ry="88" fill="oklch(0.69 0.075 55)"/><path d="M-72 0c4-56 30-78 72-78s68 22 72 78c-20-34-50-46-84-46-26 0-48 16-60 46z" fill="oklch(0.27 0.03 40)"/><circle cx="-26" cy="8" r="6" fill="oklch(0.22 0.02 40)"/><circle cx="26" cy="8" r="6" fill="oklch(0.22 0.02 40)"/><ellipse cy="54" rx="19" ry="${open}" fill="oklch(0.42 0.1 25)"/></g></g>`;
+}
+function frame(t, big) {
+  const ink = 'oklch(0.3 0.02 265)', soft = 'oklch(0.86 0.008 265)', pale = 'oklch(0.94 0.005 265)', sheet = 'oklch(0.995 0 0)', lit = 'oklch(0.52 0.15 258)', fine = 'oklch(0.55 0.13 150)';
+  const bar = (x, y, w, h = 14, f = soft) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${h}" rx="${Math.min(7, h / 2)}" fill="${f}"/>`;
+  const say = (x, y, s, w, f = ink) => big ? `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" fill="${f}">${w}</text>` : bar(x, y - s * .7, w.length * s * .5, s * .7, f);
+  if (t < 14 || t >= 72.8) {
+    const title = t >= 6 && t < 14 ? say(110, 330, 62, 'How to send') + say(110, 408, 62, 'an invoice') : '';
+    return `<rect width="1280" height="720" fill="oklch(0.9 0.025 85)"/><rect y="560" width="1280" height="160" fill="oklch(0.82 0.035 75)"/><rect x="90" y="120" width="340" height="12" fill="oklch(0.6 0.05 60)"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${110 + i * 40}" y="${46 + i % 3 * 10}" width="30" height="${74 - i % 3 * 10}" fill="oklch(${.5 + i * .05} .07 ${40 + i * 60})"/>`).join('')}${title}${person(t, title ? 890 : 640, 330, 1.45)}`;
+  }
+  let main;
+  const win = `<rect width="1280" height="720" fill="oklch(0.8 0.035 250)"/><rect x="70" y="50" width="1140" height="620" rx="16" fill="${sheet}"/><rect x="70" y="50" width="200" height="620" rx="16" fill="${pale}"/>${[0, 1, 2, 3, 4].map(i => bar(100, 120 + i * 44, 110 - i % 2 * 24, 14, i === 1 ? lit : soft)).join('')}`;
+  if (t < 27.2) main = say(310, 128, 38, 'Invoices') + `<rect x="960" y="92" width="210" height="50" rx="10" fill="${lit}"/>` + say(988, 125, 24, 'New invoice', sheet) + [0, 1, 2, 3, 4, 5].map(i => bar(310, 200 + i * 66, 240 - i % 3 * 40) + bar(640, 200 + i * 66, 120) + bar(1060 + i % 2 * 24, 200 + i * 66, 110 - i % 2 * 24, 14, ink)).join('');
+  else if (t < 55.4) { const n = clamp(Math.floor((t - 36) / 3), 0, 4), p = clamp((t - 29) / 2, 0, 1); main = say(310, 128, 38, 'New invoice') + `<rect x="310" y="160" width="400" height="54" rx="8" fill="${sheet}" stroke="${ink}" stroke-width="2"/>` + bar(330, 180, 220 * p, 14, ink) + (t > 32 ? bar(310, 236, 200) + bar(310, 260, 150) : '') + [...Array(n)].map((_, i) => bar(310, 330 + i * 52, 340 - i * 40) + bar(960, 330 + i * 52, 90, 14, ink)).join('') + (n ? say(700, 610, 34, 'Total $1,254.00') : ''); }
+  else main = `<rect x="430" y="80" width="520" height="560" fill="${sheet}" stroke="${soft}" stroke-width="3"/>` + say(470, 150, 34, 'Tax invoice') + bar(470, 180, 180) + bar(470, 204, 140) + [0, 1, 2, 3].map(i => bar(470, 290 + i * 50, 250 - i * 30) + bar(830, 290 + i * 50, 80, 14, ink)).join('') + say(700, 560, 30, '$1,254.00') + (t >= 65 ? `<circle cx="690" cy="360" r="86" fill="${fine}"/><path d="M652 362l28 28 50-56" fill="none" stroke="${sheet}" stroke-width="14"/>` : '');
+  const id = 'fc' + (++clipNo);
+  return win + main + `<clipPath id="${id}"><circle cx="1110" cy="570" r="96"/></clipPath><circle cx="1110" cy="570" r="102" fill="${sheet}"/><g clip-path="url(#${id})"><rect x="1010" y="470" width="200" height="200" fill="oklch(0.88 0.03 85)"/>${person(t, 1110, 570, .62)}</g>`;
+}
+const still = t => `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${frame(t)}</svg>`;
+/* a small player: film.to(time), film.toggle(). next(t) may jump over what is cut, or return null at the end */
+function player(root, o = {}) {
+  const pic = $('.film__pic', root), btn = $('.film__play', root), cap = $('.film__cap', root); let last = 0, drawn = 0;
+  const f = { t: 0, on: false,
+    draw() { pic.innerHTML = frame(f.t, true); const w = o.words && o.words(f.t); cap.hidden = !w; if (w) cap.innerHTML = `<span>${ui.escape(w)}</span>`; },
+    to(t, quiet) { f.t = clamp(t, 0, LEN); f.draw(); if (!quiet && o.time) o.time(f.t); },
+    face() { root.classList.toggle('is-on', f.on); btn.innerHTML = ui.icon(f.on ? 'pause' : 'play'); btn.setAttribute('aria-label', f.on ? 'Pause' : 'Play'); $$('[data-play]').forEach(b => { b.innerHTML = ui.icon(f.on ? 'pause' : 'play') + (b.dataset.play || ''); b.setAttribute('aria-label', f.on ? 'Pause' : 'Play'); }); },
+    stop() { f.on = false; f.face(); },
+    play() { if (o.start) f.t = o.start(f.t); else if (f.t >= LEN - .1) f.t = 0; f.on = true; last = performance.now(); f.face(); requestAnimationFrame(run); },
+    toggle() { f.on ? f.stop() : f.play(); } };
+  function run(now) { if (!f.on) return; let t = f.t + (now - last) / 1000; last = now; t = o.next ? o.next(t) : t >= LEN ? null : t; if (t === null) { f.stop(); return; } f.t = t; if (now - drawn > 45) { drawn = now; f.to(t); } requestAnimationFrame(run); }
+  btn.onclick = () => f.toggle();
+  root.addEventListener('click', e => { if (!e.target.closest('button')) f.toggle(); });
+  $$('[data-play]').forEach(b => b.onclick = () => f.toggle());
+  document.addEventListener('keydown', e => { if (e.key === ' ' && !e.target.closest('input, textarea, button, select, dialog, [contenteditable]')) { e.preventDefault(); f.toggle(); } });
+  f.face(); return f;
+}
+
+let cues = SAID.slice(1, 15).map(([a, b, x]) => ({ a, b, x })), now = -1, target = null, caret = 0;
+cues[7].x = 'Tax is added for you, so always type the price without it, even for trade customers.';
+if (ui.state === 'default') now = 3;
+const list = $('#list'), film = player($('#film'), { words: t => { const c = cues.find(c => t >= c.a && t < c.b); return c ? c.x : ''; }, time: t => { $('#at').textContent = `${clock(t)} of ${clock(LEN, 0)}`; mark(cues.findIndex(c => t >= c.a && t < c.b)); }, start: t => t >= LEN - .1 ? 0 : t });
+function parse(txt) { const m = txt.trim().replace(',', '.').match(/^(?:(\d+)[:.])?(\d{1,2}(?:\.\d+)?)$/); return m ? r1((+m[1] || 0) * 60 + +m[2]) : null; }
+/* 20 letters a second is the most people can read; a line stays at least one second */
+const tight = c => c.x.trim().length / Math.max(.1, c.b - c.a) > 20, room = i => (cues[i + 1] ? cues[i + 1].a : LEN) - cues[i].b;
+function mark(i) { if (i === now || i < 0) return; now = i; $$('.cue', list).forEach((l, j) => l.classList.toggle('is-now', j === i)); const l = list.children[i]; if (l && film.on) { const small = innerWidth < 860; if (small) l.scrollIntoView({ block: 'center' }); else list.scrollTop = l.offsetTop - list.offsetTop - 120; } }
+function warn(i) { const w = $('.cue__w', list.children[i]), c = cues[i], t = tight(c); w.hidden = !t; if (t) { const need = Math.ceil((c.x.trim().length / 20 - (c.b - c.a)) * 10) / 10, can = room(i) >= need - .01, over = Math.ceil(c.x.trim().length - (c.b - c.a + Math.max(0, room(i))) * 20); w.innerHTML = can ? `<span>Too fast to read</span><button class="ui-btn ui-btn--sm" data-fix="${i}">Show ${need.toFixed(1)} s longer</button>` : `<span>Too fast to read. Shorten it by ${Math.max(1, over)} letters.</span>`; }
+  const n = cues.filter(tight).length; $('#check').hidden = !n; $('#check').textContent = n === 1 ? '1 to check' : n + ' to check'; }
+function build(focus, at) { list.innerHTML = cues.map((c, i) => `<li class="cue${i === now ? ' is-now' : ''}" data-i="${i}"><div class="cue__t"><input data-t="a" value="${clock(c.a)}" aria-label="Start of caption ${i + 1}" inputmode="decimal"><input data-t="b" value="${clock(c.b)}" aria-label="End of caption ${i + 1}" inputmode="decimal"></div><textarea rows="2" aria-label="Caption ${i + 1}">${ui.escape(c.x)}</textarea><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More for caption ${i + 1}"><i data-ui-icon="more"></i></button><div class="cue__w" hidden></div></li>`).join(''); cues.forEach((_, i) => warn(i)); if (focus !== undefined && list.children[focus]) { const t = $('textarea', list.children[focus]); t.focus(); t.setSelectionRange(at || 0, at || 0); } film.draw(); }
+const idx = e => +e.target.closest('.cue').dataset.i, copy = () => JSON.stringify(cues), back = (was, say) => ui.toast(say, { action: 'Undo', onAction() { cues = JSON.parse(was); build(); } });
+list.addEventListener('focusin', e => { if (!e.target.closest('textarea, input')) return; const i = idx(e); if (!film.on || i !== now) { film.stop(); film.to(cues[i].a + .05); mark(i); } });
+list.addEventListener('input', e => { if (e.target.matches('textarea')) { const i = idx(e); cues[i].x = e.target.value; warn(i); film.draw(); } });
+function setTime(inp, v) { const i = +inp.closest('.cue').dataset.i, k = inp.dataset.t, c = cues[i]; const lo = k === 'a' ? (cues[i - 1] ? cues[i - 1].b : 0) : c.a + .5, hi = k === 'a' ? c.b - .5 : cues[i + 1] ? cues[i + 1].a : LEN; const t = r1(clamp(v, lo, hi)); c[k] = t; inp.removeAttribute('aria-invalid'); ui.write(inp, clock(t)); warn(i); film.stop(); film.to(k === 'a' ? t : t - .05); if (Math.abs(t - v) > .05) ui.say(k === 'a' ? 'Stops at the caption before' : 'Stops at the next caption'); }
+list.addEventListener('change', e => { if (!e.target.dataset.t) return; const t = parse(e.target.value); if (t === null) { e.target.setAttribute('aria-invalid', 'true'); ui.toast('Write a time like 0:27.5', { kind: 'bad' }); } else setTime(e.target, t); });
+list.addEventListener('keydown', e => { const inp = e.target.dataset.t && e.target, d = { ArrowUp: .1, ArrowDown: -.1 }[e.key];
+  if (inp && d) { e.preventDefault(); setTime(inp, cues[idx(e)][inp.dataset.t] + d * (e.shiftKey ? 10 : 1)); }
+  if (e.target.matches('textarea')) { const i = idx(e), t = e.target; if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); split(i, t.selectionStart); } else if (e.key === 'Backspace' && t.selectionStart === 0 && t.selectionEnd === 0 && i) { e.preventDefault(); join(i); } } });
+function split(i, at) { const c = cues[i], x = c.x; if (!at || at >= x.length || c.b - c.a < 1) return; const was = copy(), m = r1(clamp(c.a + (c.b - c.a) * at / x.length, c.a + .5, c.b - .5)); cues.splice(i, 1, { a: c.a, b: m, x: x.slice(0, at).trim() }, { a: m, b: c.b, x: x.slice(at).trim() }); build(i + 1, 0); back(was, 'Split in two'); }
+function join(i) { if (!i) return; const was = copy(), p = cues[i - 1], c = cues[i], at = p.x.length + 1; cues.splice(i - 1, 2, { a: p.a, b: c.b, x: (p.x + ' ' + c.x).trim() }); build(i - 1, at); back(was, 'Joined'); }
+const mid = x => { const h = x.length / 2; let best = -1; for (let j = 0; j < x.length; j++) if (x[j] === ' ' && Math.abs(j - h) - (x[j - 1] === ',' ? 12 : 0) < Math.abs(best - h) - (x[best - 1] === ',' ? 12 : 0)) best = j; return best; };
+list.addEventListener('click', e => { const f = e.target.closest('[data-fix]'), m = e.target.closest('[data-ui-menu]'); if (m) { target = idx(e); const t = $('textarea', list.children[target]); caret = t.selectionStart; $('[data-do="join"]').disabled = !target; }
+  if (f) { const i = +f.dataset.fix, inp = $('[data-t="b"]', list.children[i]), was = copy(); cues[i].b = r1(Math.min(cues[i].b + room(i), Math.ceil((cues[i].a + cues[i].x.trim().length / 20) * 10) / 10)); inp.value = clock(cues[i].b); warn(i); inp.focus(); back(was, 'Stays on longer'); } });
+$('#more').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; ui.hide($('#more')); const i = target, d = b.dataset.do;
+  if (d === 'split') split(i, caret && caret < cues[i].x.length ? caret : mid(cues[i].x)); if (d === 'join') join(i);
+  if (d === 'del') { const was = copy(); cues.splice(i, 1); build(Math.min(i, cues.length - 1)); back(was, 'Caption deleted'); }
+  if (d === 'add') { if (room(i) < .6) return ui.toast('No room before the next caption. Shorten one of the two first.'); cues.splice(i + 1, 0, { a: cues[i].b, b: r1(Math.min(cues[i].b + 2, cues[i].b + room(i))), x: '' }); build(i + 1); } });
+$('#check').onclick = () => { const i = cues.findIndex(tight), t = $('textarea', list.children[i]); t.focus(); t.scrollIntoView({ block: 'center' }); };
+$('#pub').onclick = e => { const b = e.currentTarget; film.stop(); b.setAttribute('aria-busy', 'true'); setTimeout(() => { b.removeAttribute('aria-busy'); ui.toast('Captions are on the video', { kind: 'good' }); }, 900); };
+if (ui.state === 'checks') { cues[2].b = 16.2; cues[5].x = 'The address, the payment terms, the tax number and the usual discount all fill in by themselves, so you do not have to look them up.'; }
+build(); film.to(ui.state === 'default' ? 20 : ui.state === 'checks' ? 14.6 : 7);
+if (ui.state === 'default') { now = -1; mark(3); }
+if (ui.state === 'empty' || ui.state === 'writing') { cues = []; build(); list.hidden = true; $('#check').hidden = true; $('#pub').disabled = true; $('#none').hidden = false;
+  $('#none').innerHTML = ui.state === 'empty' ? '<h3>No captions yet</h3><p>We can write them from the sound. You then correct names and times.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="auto">Write them for me</button><button class="ui-btn">Upload a file</button></div>' : '<h3>Writing captions</h3><p>About 20 seconds left.</p><progress class="ui-progress" max="100" value="60" aria-label="Writing captions"></progress>';
+  if ($('#auto')) $('#auto').onclick = () => { ui.settle(list); cues = SAID.slice(1, 15).map(([a, b, x]) => ({ a, b, x })); $('#none').hidden = true; list.hidden = false; $('#pub').disabled = false; build(0); }; }
+</script>
+</body>
+</html>

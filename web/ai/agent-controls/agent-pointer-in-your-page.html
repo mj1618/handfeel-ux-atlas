@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI pointer in your own page</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .stage { max-width: 960px; margin: 0 auto; padding: 32px; display: grid; gap: 24px; }
+  .stage > * { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .head > :first-child { flex: 1 1 260px; min-width: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  h1:focus, h2:focus { outline: none; }
+  h1:focus-visible, h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+  .ui-spinner { display: block; flex: none; }
+  /* ---- this option ---- */
+  .stage { max-width: 1040px; padding-bottom: 120px; }
+  body.is-ai::after { content: ''; position: fixed; inset: 0; border: 3px solid var(--accent); pointer-events: none; z-index: 5; }
+  .ui-table td { height: 52px; } .price { width: 110px; flex: none; } .was { font-size: var(--fs-13); color: var(--text-muted); text-decoration: line-through; margin-right: 12px; } td.is-num .ui-row { justify-content: flex-end; flex-wrap: nowrap; }
+  tr.is-new .price { background: var(--wash-accent); } tr.is-at .price { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .hand { position: fixed; left: 0; top: 0; z-index: 6; pointer-events: none; display: flex; align-items: flex-start; transition: transform 600ms var(--ease-out); } .hand svg { width: 26px; height: 26px; flex: none; } .hand path { fill: var(--accent); stroke: var(--on-accent); stroke-width: 1.5; } .hand span { margin: 18px 0 0 -6px; padding: 2px 8px; border-radius: var(--r-md); background: var(--primary); color: var(--on-primary); font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-medium); white-space: nowrap; }
+  .pill { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 7; width: min(600px, calc(100vw - 32px)); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 16px 14px 20px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .pill > div:first-child { flex: 1 1 220px; min-width: 0; } .pill b { font-weight: var(--fw-strong); display: block; }
+  @media (max-width: 640px) { .stage { padding-bottom: 190px; } .hide { display: none; } .ui-table td, .ui-table th { padding-inline: 6px; } .price { width: 92px; } .was { display: none; } .pill { bottom: 12px; } .pill .btns { width: 100%; } .pill .btns .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="head"><h1>Product prices</h1></header>
+  <div class="ui-tablewrap"><table class="ui-table" id="table"><thead><tr><th>Product</th><th class="is-num hide">You pay</th><th class="is-num">Price</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<div class="hand" id="hand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L9 19z"/></svg><span>Assistant</span></div>
+<section class="pill" id="pill" aria-label="Assistant" data-ui-foot><div><b id="t"></b><p class="quiet" id="p"></p></div><div class="btns" id="btns"></div></section>
+<script>
+/* ---- the same in every option of this type ---- */
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const put = (node, text) => { if (node && node.textContent !== text) node.textContent = text; }; /* only what changed */
+const every = (ms, fn) => setInterval(() => { if (!document.hidden && !(window.hf && hf.paused)) fn(); }, ms);
+const keepFocus = (key, draw) => { const a = document.activeElement, k = a && a.closest && a.closest('[' + key + ']') && a.getAttribute(key); draw(); if (k) { const n = $('[' + key + '="' + k + '"]'); if (n) n.focus({ preventScroll: true }); } };
+/* ---- this option ---- */
+const P = [['Stoneware bowl, 24 cm', 11.2, 21, 23.5], ['Olive wood board, large', 29, 54, 58], ['Linen napkins, set of 4', 16.5, 32, 34], ['Glass jug, 1.2 litres', 14.2, 28.5, 29.9], ['Enamel roasting dish', 39, 46, 81], ['Salad servers, acacia', 12.1, 24, 26], ['Cast iron pan, 26 cm', 47, 89, 95], ['Serving platter, oval, speckled white glaze', 33, 62, 66.5]].map((x) => ({ name: x[0], cost: x[1], old: x[2], next: x[3], done: false }));
+const money = (n) => n.toFixed(2); let at = 2, mode = 'run', why = ''; /* run, ask, you, done, back */
+el('rows').innerHTML = P.map((x, i) => `<tr data-i="${i}"><td>${x.name}</td><td class="is-num hide">${money(x.cost)}</td><td class="is-num"><span class="ui-row"><span class="was" hidden>${money(x.old)}</span><input class="ui-input ui-input--sm ui-input--num price" inputmode="decimal" aria-label="Price of ${x.name}" value="${money(x.old)}"></span></td></tr>`).join('');
+const tr = (i) => $(`tr[data-i="${i}"]`), left = () => P.filter((x) => !x.done).length;
+const mark = (i, on, value) => { P[i].done = on; const r = tr(i); $('.price', r).value = value ?? money(on ? P[i].next : P[i].old); const changed = $('.price', r).value !== money(P[i].old); r.classList.toggle('is-new', changed); $('.was', r).hidden = !changed; };
+const B = (act, words, more = '') => `<button class="ui-btn ${more}" type="button" data-act="${act}">${words}</button>`;
+const VIEW = { run: () => ['Assistant is changing prices', `${P.length - left()} of ${P.length}. Press anywhere and it stops`, B('stop', 'Stop')], ask: () => ['Cost went up 70%. Is $81.00 right?', `${P[at].name}, was $${money(P[at].old)}`, B('yes', 'Use $81.00', 'ui-btn--primary') + B('no', 'Keep $46.00')],
+  you: () => [why || 'It has stopped. The page is yours', left() ? `${P.length - left()} of ${P.length} prices are changed` : 'All prices are changed', B('undo', 'Put them back') + B('go', 'Let it go on', 'ui-btn--primary')], done: () => [`${P.length} prices are changed`, 'Not in your shop until you publish', B('undo', 'Put them back') + B('publish', 'Publish', 'ui-btn--primary')], back: () => ['The old prices are back', P.some((x) => x.yours) ? 'The prices you typed yourself stay' : 'Nothing in your shop has changed', B('go', 'Start again')], live: () => ['Published at 9:12 am', 'Your shop shows the new prices', B('undo', 'Put them back')] };
+function point(jump) { const on = mode === 'run' || mode === 'ask'; el('hand').hidden = !on; el('hand').style.display = on ? '' : 'none'; document.body.classList.toggle('is-ai', on); $$('tr.is-at').forEach((r) => r.classList.remove('is-at')); if (!on || !tr(at)) return; tr(at).classList.add('is-at'); const inp = $('.price', tr(at)); let b = inp.getBoundingClientRect(); const foot = el('pill').getBoundingClientRect().top; if (b.bottom > foot - 40 || b.top < 8) { scrollBy(0, b.bottom > foot - 40 ? b.bottom - foot + 90 : b.top - 80); b = inp.getBoundingClientRect(); } if (jump) el('hand').style.transition = 'none'; el('hand').style.transform = `translate(${Math.min(b.left + 14, innerWidth - 104)}px, ${b.top + b.height * .6}px)`; if (jump) requestAnimationFrame(() => { el('hand').style.transition = ''; }); }
+function draw(first) { const [t, p, b] = VIEW[mode](); put(el('t'), t); put(el('p'), p); if (el('btns').dataset.for !== mode) { const had = el('btns').contains(document.activeElement); el('btns').innerHTML = b; el('btns').dataset.for = mode; if (!first) { ui.say(`${t}. ${p}`); ui.settle(el('btns')); } if (had) $('.ui-btn:last-child', el('btns')).focus({ preventScroll: true }); } point(first); }
+const set = (m, words = '') => { mode = m; why = words; draw(); };
+const next = () => { at = P.findIndex((x) => !x.done); set(at < 0 ? 'done' : 'run'); };
+function step() { if (mode !== 'run') return; if (at === 4 && !P[4].asked) { P[4].asked = true; return set('ask'); } mark(at, true); at = P.findIndex((x) => !x.done); if (at < 0) return set('done'); draw(); }
+/* touch the page and it lets go */
+const mine = (e) => { if (!e.isTrusted || el('pill').contains(e.target) || (mode !== 'run' && mode !== 'ask')) return; if (e.type === 'keydown' && (['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key))) return; P[4].asked = P[4].done; set('you'); };
+addEventListener('pointerdown', mine, true); addEventListener('keydown', mine, true);
+el('rows').addEventListener('input', (e) => { const r = e.target.closest('tr'), i = +r.dataset.i, same = +e.target.value === P[i].old; P[i].done = true; P[i].yours = true; r.classList.remove('is-new'); $('.was', r).hidden = same; });
+el('rows').addEventListener('change', (e) => { const n = parseFloat(e.target.value.replace(/[^\d.]/g, '')), i = +e.target.closest('tr').dataset.i; if (!n) { ui.write(e.target, money(P[i].old)); ui.toast('A price has to be a number. The old one is back', { kind: 'warn' }); } else ui.write(e.target, money(n)); });
+el('btns').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act; if (a === 'stop') set('you'); if (a === 'yes') { mark(4, true); next(); } if (a === 'no') { mark(4, true, '46.00'); next(); } if (a === 'go') next(); if (a === 'publish') set('live');
+  if (a === 'undo') { P.forEach((x, i) => { if (!x.yours) { mark(i, false); x.asked = false; } }); set('back'); } });
+const upto = (n) => { for (let i = 0; i < n; i++) mark(i, true); at = n; };
+upto({ asks: 4, 'you-have-control': 3, done: 8 }[ui.state] ?? 2); if (ui.state === 'asks') { P[4].asked = true; mode = 'ask'; } if (ui.state === 'you-have-control') mode = 'you'; if (ui.state === 'done') { at = -1; mode = 'done'; }
+requestAnimationFrame(() => draw(true)); every(1900, step); addEventListener('scroll', () => point(true), { passive: true }); addEventListener('resize', () => point(true));
+</script>
+</body>
+</html>

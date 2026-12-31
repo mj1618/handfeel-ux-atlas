@@ -81,3 +81,4 @@ One picture per row over the full width. The tabs scroll sideways. The large vie
 - [Menu with a section bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/food-menus/menu-with-section-bar.md): One long page of dishes; a bar of sections stays on top, jumps, and follows your reading.
 - [Product grid with filters](https://mj1618.github.io/handfeel-ux-atlas/index/types/product-listings/grid-with-filters.md) in Product lists and shop filters: Pictures in a grid. Tick filters at the side and the grid narrows at once.
 - [Card grids](https://mj1618.github.io/handfeel-ux-atlas/index/types/card-grids.md): Let people find and choose things they recognise by a picture or a few facts.
+- Alternative to [Weekly menu picker](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/weekly-menu.md) in Subscription boxes and standing orders: This week’s choice as pictures. Fill your box, change it until the cut-off, or skip the week.

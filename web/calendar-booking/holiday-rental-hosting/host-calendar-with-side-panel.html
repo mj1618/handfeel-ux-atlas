@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Host calendar, price in every day</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; max-width: 1240px; margin: 0 auto; padding: 24px 32px 32px; align-items: start; }
+.head { display: flex; align-items: center; gap: 4px; margin-bottom: 12px; } .head h1 { margin: 0 auto 0 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+.cal { width: 100%; border-collapse: collapse; table-layout: fixed; user-select: none; -webkit-user-select: none; }
+.cal th { text-align: start; font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); padding: 4px 10px; }
+.cal td { position: relative; height: 96px; padding: 8px 10px; vertical-align: top; border: 1px solid var(--line); cursor: pointer; }
+.cal td:not(.off):hover { background: var(--wash-1); } .cal td.off { cursor: default; color: var(--text-muted); background: var(--bg); } .cal td.pad { background: none; border-color: transparent; cursor: default; }
+.cal .n { display: block; font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; } .cal .now .n { font-weight: var(--fw-strong); color: var(--text); }
+.cal .p { position: absolute; left: 10px; bottom: 10px; font-size: var(--fs-16); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; } .cal .own .p { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.cal .shut { background: repeating-linear-gradient(135deg, var(--surface-2) 0 6px, var(--surface) 6px 12px); } .cal .shut .p { font-size: var(--fs-13); background: var(--surface); padding: 2px 6px; margin: 0 -6px -4px; border-radius: var(--r-sm); }
+.cal .shut .ui-icon { display: none; }
+.cal td.on, .cal td.on:hover { background: var(--wash-accent); box-shadow: inset 0 0 0 2px var(--accent); } .cal td:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; z-index: 2; }
+.bar { position: absolute; z-index: 1; left: 0; bottom: 10px; height: 34px; padding: 0 12px; display: flex; align-items: center; background: color-mix(in oklab, var(--text-muted) 24%, var(--surface)); color: var(--text); font-size: var(--fs-13); overflow: hidden; pointer-events: none; }
+.bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bar.is-a { border-radius: 17px 0 0 17px; margin-left: 6px; } .bar.is-z { border-radius: 0 17px 17px 0; } .bar.is-a.is-z { border-radius: 17px; }
+.panel { position: sticky; top: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; background: var(--surface); }
+.panel h2 { margin: 0; font-size: var(--fs-20); line-height: var(--lh-20); } .panel .ui-stack { margin-top: 16px; } .panel p { margin: 0; } .panel .ui-segment { width: 100%; } .panel .ui-segment button { flex: 1; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .two > * { min-width: 0; }
+.keys { margin: 10px 0 0; }
+@media (max-width: 860px) {
+  .wrap { display: block; padding: 16px 12px 24px; } body.has { padding-bottom: 380px; } .cal td { height: 64px; padding: 4px 5px; } .cal th { padding: 4px 5px; } .cal .p { left: 5px; bottom: 6px; font-size: var(--fs-14); } .cal .shut .p { font-size: var(--fs-12); padding: 0 3px; margin: 0 -3px; }
+  .cal .shut .w { display: none; } .cal .shut .ui-icon { display: block; }
+  .bar { height: 24px; bottom: 6px; padding: 0 8px; font-size: var(--fs-12); } .bar.is-a { margin-left: 3px; } .keys { display: none; }
+  .panel { position: fixed; inset: auto 0 0; top: auto; z-index: 5; border-width: 1px 0 0; border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow); padding: 16px; } .panel.is-idle { position: static; box-shadow: none; border: 0; padding: 16px 4px; } .panel .ui-stack { margin-top: 12px; gap: 12px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div>
+    <div class="head"><h1 id="month" aria-live="polite"></h1><button class="ui-btn ui-btn--ghost" id="today">Today</button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Month before"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Next month"><i data-ui-icon="chevron-right"></i></button></div>
+    <table class="cal" role="grid" aria-label="Seaview Cottage, nights and prices" aria-multiselectable="true"><thead><tr id="dows"></tr></thead><tbody id="grid"></tbody></table>
+    <p class="ui-small ui-muted keys">Drag over nights to select them. An underlined price is one you set yourself.</p>
+  </div>
+  <section class="panel" id="panel" aria-label="Selected nights"></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const D = ui.date, iso = d => D.iso(d), at = s => D.fromIso(s), add = (s, n) => iso(D.addDays(at(s), n)), dow = s => at(s).getDay();
+const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (s, w = true, m = true) => `${w ? DN[dow(s)] + ' ' : ''}${+s.slice(8)}${m ? ' ' + MN[+s.slice(5, 7) - 1].slice(0, 3) : ''}`;
+const span = (a, b) => a === b ? day(a) : `${day(a, true, a.slice(0, 7) !== b.slice(0, 7))} to ${day(b)}`;
+const usd = n => '$' + Math.round(n).toLocaleString('en');
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const weekend = s => [5, 6].includes(dow(s)), TODAY = '2026-12-28';
+const gap = (a, b) => Math.round((at(b) - at(a)) / 864e5);
+const SEASON = { from: '2026-12-19', to: '2027-01-26', wd: 320, we: 370, min: 3 };
+const normal = s => s >= SEASON.from && s <= SEASON.to ? weekend(s) ? SEASON.we : SEASON.wd : weekend(s) ? 290 : 240;
+const stay = s => s >= SEASON.from && s <= SEASON.to ? 3 : 2;
+const TRIPS = [['Dana Whitlock', '2026-12-28', '2027-01-02', 2, 1720], ['Rosa Lindqvist', '2027-01-08', '2027-01-11', 4, 1060], ['Priya Raghunathan', '2027-01-15', '2027-01-19', 3, 1380], ['Tom Oyelaran', '2027-02-05', '2027-02-07', 2, 580]].map(([who, a, z, n, pay]) => ({ who, a, z, n, pay }));
+let own, shut, mins, month, a, z, trip;
+const trips = s => TRIPS.find(t => s >= t.a && s < t.z), price = s => own[s] ?? normal(s), min = s => mins[s] ?? stay(s);
+const picked = () => { if (!a) return []; const [x, y] = a < z ? [a, z] : [z, a], r = []; for (let s = x; s <= y; s = add(s, 1)) r.push(s); return r; };
+const free = () => picked().filter(s => !trips(s));
+$('dows').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(i => `<th scope="col">${DN[i]}</th>`).join('');
+function grid() {
+  const first = month + '-01', lead = (dow(first) + 6) % 7, len = new Date(+month.slice(0, 4), +month.slice(5), 0).getDate(); let h = '';
+  $('month').textContent = `${MN[+month.slice(5) - 1]} ${month.slice(0, 4)}`; $('prev').disabled = month <= '2026-12';
+  for (let i = 0; i < Math.ceil((lead + len) / 7) * 7; i++) {
+    if (i % 7 === 0) h += '<tr>';
+    const n = i - lead + 1;
+    if (n < 1 || n > len) h += '<td class="pad"></td>'; else {
+      const s = `${month}-${String(n).padStart(2, '0')}`, t = trips(s), past = s < TODAY; let bar = '';
+      if (t && (s === t.a || n === 1 || i % 7 === 0)) { const k = Math.min(gap(s, t.z), 7 - i % 7, len - n + 1), end = gap(s, t.z) === k; bar = `<span class="bar ${s === t.a ? 'is-a' : ''} ${end ? 'is-z' : ''}" style="width:calc(${k * 100}% - ${(s === t.a ? 6 : 0) + (end ? 6 : 0)}px)" aria-hidden="true"><span>${t.who}</span></span>`; }
+      h += `<td role="gridcell" data-s="${s}" tabindex="-1" class="${past ? 'off' : ''} ${s === TODAY ? 'now' : ''} ${shut[s] && !t ? 'shut' : ''} ${own[s] && !t ? 'own' : ''}" ${past ? 'aria-disabled="true"' : ''} aria-label="${day(s)}, ${past ? 'past' : t ? 'booked by ' + t.who : shut[s] ? 'blocked' : `${usd(price(s))}${own[s] ? ', your own price' : ''}`}"><span class="n">${n}</span>${bar}${t || past ? '' : `<span class="p">${shut[s] ? `<span class="w">Blocked</span>${ui.icon('lock', 'sm')}` : usd(price(s))}</span>`}</td>`; }
+    if (i % 7 === 6) h += '</tr>';
+  }
+  $('grid').innerHTML = h; paint();
+}
+const cell = s => $('grid').querySelector(`[data-s="${s}"]`);
+function paint() {
+  const on = new Set(picked()); let tab;
+  for (const c of $('grid').querySelectorAll('[data-s]')) { const y = on.has(c.dataset.s) && !trips(c.dataset.s); c.classList.toggle('on', y); c.setAttribute('aria-selected', y); c.tabIndex = -1; if (c.dataset.s === z) tab = c; }
+  (tab || cell(TODAY) || cell(month + '-01')).tabIndex = 0;
+}
+function pick(s, extend) { if (s < TODAY) return; trip = trips(s) && !extend ? trips(s) : null; if (trip) { a = z = null; } else if (extend && a) z = s; else a = z = s; paint(); }
+function panel() {
+  const list = free(), P = $('panel'); document.body.classList.toggle('has', !!(list.length || trip)); P.classList.toggle('is-idle', !list.length && !trip);
+  if (trip) { P.innerHTML = `<h2>${trip.who}</h2><p class="ui-muted">${span(trip.a, trip.z)}, ${many(gap(trip.a, trip.z), 'night')}</p><div class="ui-stack"><dl class="ui-dl"><dt>Guests</dt><dd>${trip.n}</dd><dt>You get</dt><dd class="ui-num">${usd(trip.pay)}</dd></dl><p class="ui-small ui-muted">The price of a booked night stays as agreed.</p><button class="ui-btn ui-btn--lg" id="shutp">Close</button></div>`; $('shutp').onclick = clear; return; }
+  if (!list.length) { P.innerHTML = '<h2>Seaview Cottage</h2><div class="ui-stack"><p class="ui-muted">Select one night or several to change the price, or to block them.</p><dl class="ui-dl"><dt>Normal price</dt><dd>$240</dd><dt>Friday and Saturday</dt><dd>$290</dd><dt>Until 26 January</dt><dd>$320 / $370</dd></dl></div>'; return; }
+  const ps = list.map(price), lo = Math.min(...ps), hi = Math.max(...ps), closed = list.every(s => shut[s]), booked = picked().length - list.length, ms = new Set(list.map(min)), norm = list.some(s => own[s]);
+  P.innerHTML = `<h2>${span(list[0], list.at(-1))}</h2><p class="ui-muted">${many(list.length, 'night')}${booked ? `. ${many(booked, 'booked night')} between them ${booked === 1 ? 'stays' : 'stay'} as ${booked === 1 ? 'it is' : 'they are'}` : ''}</p>
+  <form class="ui-stack" id="f" novalidate><span class="ui-segment" role="group" aria-label="Can guests book?" id="seg"><button type="button" aria-pressed="${!closed}" data-value="open">Open</button><button type="button" aria-pressed="${closed}" data-value="shut">Blocked</button></span>
+  <div class="ui-stack" id="when-open" ${closed ? 'hidden' : ''} style="margin-top:0"><div class="two"><div class="ui-field"><label class="ui-label" for="pr">Price a night</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="pr" inputmode="numeric" autocomplete="off" value="${lo === hi ? lo : ''}" placeholder="${lo === hi ? '' : `${lo} to ${hi}`}" aria-describedby="get"></div></div>
+  <div class="ui-field"><label class="ui-label" for="mi">Shortest stay</label><span class="ui-select"><select id="mi">${ms.size > 1 ? '<option value="">Mixed</option>' : ''}${[1, 2, 3, 4, 5, 7].map(n => `<option value="${n}" ${ms.size === 1 && ms.has(n) ? 'selected' : ''}>${many(n, 'night')}</option>`).join('')}</select></span></div></div><p id="get" class="ui-small ui-num" aria-live="polite"></p>${norm ? '<button class="ui-btn ui-btn--sm" type="button" id="norm" style="justify-self:start">Back to the normal price</button>' : ''}</div>
+  <p class="ui-small ui-muted" id="when-shut" ${closed ? '' : 'hidden'}>Guests cannot book these nights. Your price is kept.</p>
+  <div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg" style="flex:1">Save</button><button class="ui-btn ui-btn--lg" type="button" id="no">Cancel</button></div></form>`;
+  const say = () => { const v = $('pr').value.trim(), n = +v.replace(/[$,]/g, ''), bad = v && !(n >= 10 && n <= 5000); $('pr').setAttribute('aria-invalid', !!bad); const sum = list.reduce((t, s) => t + (v ? n : price(s)), 0); $('get').className = bad ? 'ui-error' : 'ui-small ui-num ui-muted'; $('get').textContent = bad ? 'Type a price from $10 to $5,000' : `You get ${usd(sum * .97)} for ${list.length === 1 ? 'the night' : `all ${list.length}`} after the 3% fee`; return !bad; };
+  say(); $('pr').oninput = say; $('no').onclick = clear;
+  $('seg').addEventListener('ui:change', e => { const s = e.detail.value === 'shut'; $('when-open').hidden = s; $('when-shut').hidden = !s; });
+  if (norm) $('norm').onclick = () => save(() => list.forEach(s => delete own[s]), `${many(list.length, 'night')} back to the normal price`);
+  $('f').onsubmit = e => { e.preventDefault(); const closing = !$('when-shut').hidden; if (!closing && !say()) return $('pr').focus(); const v = +$('pr').value.replace(/[$,]/g, ''), m = +$('mi').value;
+    save(() => list.forEach(s => { if (closing) return shut[s] = true; delete shut[s]; if (v) v === normal(s) ? delete own[s] : own[s] = v; if (m) mins[s] = m; }), closing ? `${many(list.length, 'night')} blocked` : `${many(list.length, 'night')} saved${v ? ` at ${usd(v)}` : ''}`); };
+}
+function save(fn, text) { const was = [{ ...own }, { ...shut }, { ...mins }], back = z; fn(); a = z = null; grid(); panel(); cell(back)?.focus({ preventScroll: true }); ui.toast(text, { action: 'Undo', onAction() { [own, shut, mins] = was; grid(); panel(); } }); }
+function clear() { const s = z || trip?.a; a = z = trip = null; paint(); panel(); if (s) cell(s)?.focus({ preventScroll: true }); }
+let drag = false;
+const near = e => document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-s]')?.dataset.s;
+$('grid').addEventListener('pointerdown', e => { const s = e.target.closest('[data-s]')?.dataset.s; if (!s || e.button || e.pointerType === 'touch') return; e.preventDefault(); pick(s, e.shiftKey); drag = !trip; cell(s).focus({ preventScroll: true }); });
+addEventListener('pointermove', e => { if (!drag) return; const s = near(e); if (s && s !== z && s >= TODAY) { z = s; paint(); } });
+addEventListener('pointerup', () => { if (drag || trip) panel(); drag = false; });
+$('grid').addEventListener('click', e => { if (e.pointerType !== 'touch') return; const s = e.target.closest('[data-s]')?.dataset.s; if (!s) return; pick(s, a && a === z && s !== a); panel(); });
+$('grid').addEventListener('keydown', e => {
+  const s = e.target.dataset?.s, d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; if (!s) return;
+  if (d) { e.preventDefault(); const t = add(s, d); if (t < TODAY) return; if (e.shiftKey) { if (!a) a = s; z = t; trip = null; } if (t.slice(0, 7) !== month) { month = t.slice(0, 7); grid(); } if (e.shiftKey) { paint(); panel(); } cell(t).focus(); }
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (e.shiftKey || !(a && free().includes(s))) { pick(s, e.shiftKey); panel(); } ($('pr') && !$('when-open').hidden ? $('pr') : $('panel').querySelector('button'))?.focus(); }
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && (a || trip)) clear(); });
+const go = n => { const d = at(month + '-01'); month = iso(D.addMonths(d, n)).slice(0, 7); grid(); };
+$('prev').onclick = () => go(-1); $('next').onclick = () => go(1); $('today').onclick = () => { month = TODAY.slice(0, 7); grid(); cell(TODAY).focus(); };
+document.addEventListener('ui:state', () => {
+  own = { '2027-01-22': 410, '2027-01-23': 410, '2027-01-24': 410 }; shut = { '2027-01-27': true, '2027-01-28': true }; mins = {}; month = '2027-01'; a = z = trip = null;
+  if (ui.state === 'default') { a = '2027-01-12'; z = '2027-01-14'; }
+  if (ui.state === 'booked-night') trip = TRIPS[1];
+  if (ui.state === 'booked-nights-between') { a = '2027-01-13'; z = '2027-01-21'; }
+  if (ui.state === 'blocked') { a = '2027-01-27'; z = '2027-01-28'; }
+  grid(); panel();
+});
+</script>
+</body>
+</html>

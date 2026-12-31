@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work request form</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same in every option */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+[tabindex="-1"]:focus { outline: none; }
+.page { box-sizing: border-box; max-width: var(--w, 1000px); margin: 0 auto; padding: 32px 32px 40px; }
+.page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; }
+.lead { margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-strong); }
+.foot { position: sticky; bottom: 0; z-index: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding: 12px 0 16px; border-top: 1px solid var(--line); background: var(--surface); }
+.foot p { flex: 1 1 240px; min-width: 0; margin: 0; line-height: 20px; }
+@media (max-width: 640px) { .page { padding: 20px 16px 0; } .page h1 { font-size: 22px; line-height: 28px; } .lead { font-size: var(--fs-14); line-height: 20px; } .foot { margin: 16px -16px 0; padding: 12px 16px; } .foot .ui-btn { flex: 1 1 auto; } .foot .ui-row { flex: 1 1 100%; } }
+.page { --w: 640px; }
+.ui-fields { margin-top: 24px; } .kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.like { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 8px 0 0; } .like p { flex: 1 1 260px; margin: 0; }
+.send { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .send p { flex: 1 1 260px; margin: 0; }
+.answer { margin-top: 24px; } .answer dl { margin: 0; } .q { margin: 16px 0 0; padding: 12px 16px; border-radius: var(--r-lg); background: var(--surface-2); line-height: 22px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; } .steps { margin-top: 24px; }
+@media (max-width: 640px) { .kinds { grid-template-columns: 1fr; } .send .ui-btn { flex: 1 1 100%; } .page { padding-bottom: 32px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div id="ask">
+    <h1>Ask the shop team for work</h1>
+    <p class="lead">You get a yes or no within two working days.</p>
+    <form novalidate id="form"><div class="ui-fields">
+      <div class="ui-field"><label class="ui-label" for="what">What do you need?</label><input class="ui-input" id="what" maxlength="80" placeholder="Gift cards in the online shop" aria-describedby="what-e"><p class="ui-error" id="what-e" hidden><i data-ui-icon="alert sm"></i><span>Say in a few words what you need</span></p>
+        <div class="like" id="like" hidden></div></div>
+      <fieldset class="ui-field" style="border:0;padding:0;margin:0"><legend class="ui-label">What kind of work is it?</legend><div class="kinds" id="kinds">
+        <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="kind" value="new" checked><span>Something new</span></label>
+        <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="kind" value="change"><span>A change</span></label>
+        <label class="ui-choice ui-choice--card"><input class="ui-radio" type="radio" name="kind" value="fix"><span>Something is broken</span></label></div></fieldset>
+      <div class="ui-field"><label class="ui-label" for="why" id="why-l"></label><textarea class="ui-textarea" id="why" rows="3" aria-describedby="why-e"></textarea><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>
+      <div class="ui-field is-half" id="when-f"><label class="ui-label" for="when">Needed by <span class="ui-label__hint">Optional</span></label><div class="ui-control" data-ui-date id="when-c"><input class="ui-input" id="when" data-min="2026-12-29"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+      <div class="ui-field is-half" id="reason-f" hidden><label class="ui-label" for="reason">What happens on that day?</label><input class="ui-input" id="reason" placeholder="Mother’s Day sale starts"></div>
+      <div class="ui-field"><label class="ui-drop ui-drop--sm"><i data-ui-icon="paperclip"></i><b id="files">Add a picture or file</b><input type="file" multiple aria-label="Add a picture or file"></label></div>
+    </div>
+    <div class="send"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send">Send request</button><p class="ui-small ui-muted">Maja Lind reads it first.</p></div></form>
+  </div>
+  <div id="sent" hidden></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape;
+/* Draw a part again and leave the focus on the same control. */
+function draw(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) el.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true });
+}
+const many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
+const KIND = { new: ['What should people be able to do with it?', 'Customers buy a gift card online and send it by email.', 'Something new'], change: ['What should be different, and where?', 'On the product page, show the delivery day above the price.', 'A change'], fix: ['What happens, and what should happen?', 'The discount code is accepted, but the total stays the same.', 'Something is broken'] };
+const OLD = [{ n: 'REQ-104', t: 'Gift wrapping at checkout', s: 'Planned for February' }, { n: 'REQ-097', t: 'Gift cards for staff', s: 'Not now, answered 12 November' }, { n: 'REQ-111', t: 'Delivery day on the product page', s: 'In progress' }];
+const kind = () => $('[name=kind]:checked').value;
+function kinds() { const k = KIND[kind()]; $('#why-l').textContent = k[0]; $('#why').placeholder = k[1]; $('#when-f').hidden = kind() === 'fix'; if (kind() === 'fix') $('#reason-f').hidden = true; else dated(); }
+function dated() { $('#reason-f').hidden = !$('#when-c').uiValue; }
+function err(id, msg) { const e = $(`#${id}-e`); e.hidden = !msg; if (msg) e.querySelector('span').textContent = msg; msg ? $('#' + id).setAttribute('aria-invalid', 'true') : $('#' + id).removeAttribute('aria-invalid'); return !msg; }
+const okWhat = () => err('what', $('#what').value.trim().length > 2 ? '' : 'Say in a few words what you need'), okWhy = () => err('why', $('#why').value.trim().length > 9 ? '' : 'One sentence is enough');
+/* A request that sounds the same: shown while typing, never in the way. */
+$('#what').addEventListener('input', () => { const w = $('#what').value.toLowerCase().split(/\W+/).filter(x => x.length > 3 && !['need', 'with', 'online', 'shop', 'page', 'have'].includes(x)); const o = OLD.find(r => w.filter(x => r.t.toLowerCase().includes(x)).length >= 1);
+  $('#like').hidden = !o; if (o && $('#like').dataset.n !== o.n) { $('#like').dataset.n = o.n; $('#like').innerHTML = `<p class="ui-small"><b>${esc(o.t)}</b> was asked for before. ${o.s}.</p><button class="ui-btn ui-btn--sm" type="button">Same thing, follow that one</button>`; $('#like button').onclick = () => done(o); }
+  if ($('#what').hasAttribute('aria-invalid')) okWhat(); });
+$('#what').addEventListener('blur', () => $('#what').value && okWhat()); $('#why').addEventListener('blur', () => $('#why').value && okWhy()); $('#why').addEventListener('input', () => $('#why').hasAttribute('aria-invalid') && okWhy());
+$('#kinds').addEventListener('change', kinds); $('#when-c').addEventListener('ui:change', dated);
+document.addEventListener('ui:files', e => { const n = e.detail.files.length; $('#files').textContent = n ? `${many(n, 'file')} added` : 'Add a picture or file'; });
+$('#form').addEventListener('submit', e => { e.preventDefault(); const a = okWhat(), b = okWhy(); if (!a || !b) { $(a ? '#why' : '#what').focus(); return; } if ($('#when').getAttribute('aria-invalid') === 'true') return $('#when').focus();
+  $('#send').setAttribute('aria-busy', 'true'); setTimeout(() => { $('#send').removeAttribute('aria-busy'); done(); }, 700); });
+/* One page follows the request from sent to answered. */
+function done(follow, answer) {
+  const t = follow ? follow.t : $('#what').value.trim(), n = follow ? follow.n : 'REQ-118', d = $('#when-c').uiValue, el = $('#sent');
+  const title = follow ? `You follow “${t}”` : answer === 'yes' ? 'Yes. Gift cards start on Mon 11 January' : answer === 'no' ? 'Not now. Ask again in April' : 'Sent. You hear from us by Wed 30 December';
+  const step = answer ? 3 : 1;
+  el.innerHTML = `<h1 tabindex="-1">${esc(title)}</h1><p class="lead">${follow ? n : answer ? `${n}, asked on Mon 28 December.` : `${n} is now a task on the shop team’s list.`}</p>
+    ${follow ? `<div class="q">${follow.s}. You get the same news as the person who asked.</div>` : `<ol class="ui-steps steps"><li class="is-done">Sent</li><li ${step === 1 ? 'aria-current="step"' : 'class="is-done"'}>Maja reads it</li><li ${step === 3 ? 'aria-current="step"' : ''}>Answer</li></ol>`}
+    ${answer === 'yes' ? '<div class="q">“Good idea before Mother’s Day. Noor builds it, four days of work.” Maja Lind</div>' : answer === 'no' ? '<div class="q">“The team is full until the launch on 26 February. Gift cards are first on the list after that.” Maja Lind</div>' : ''}
+    ${follow ? '' : `<div class="answer"><dl class="ui-dl ui-dl--rows"><div><dt>Request</dt><dd>${esc(t)}</dd></div><div><dt>Kind</dt><dd>${KIND[kind()][2]}</dd></div>${d && kind() !== 'fix' ? `<div><dt>Needed by</dt><dd>${esc(ui.date.text(ui.date.fromIso(d)))}${$('#reason').value ? ', ' + esc($('#reason').value) : ''}</dd></div>` : ''}<div><dt>${answer === 'yes' ? 'Finished by' : 'Details'}</dt><dd>${answer === 'yes' ? 'Thu 14 January' : esc($('#why').value)}</dd></div></dl></div>`}
+    <div class="acts">${answer === 'no' ? '<button class="ui-btn" data-a="remind">Remind me in April</button>' : ''}${answer || follow ? '' : '<button class="ui-btn" data-a="edit">Change it</button><button class="ui-btn ui-btn--danger-quiet" data-a="back">Take it back</button>'}<button class="ui-btn" data-a="new">Ask for something else</button></div>`;
+  $('#ask').hidden = true; el.hidden = false; ui.settle(el); el.querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0);
+}
+const form = clear => { $('#sent').hidden = true; $('#ask').hidden = false; if (clear) { $('#form').reset(); $('#when-c').uiSet(''); $('#like').hidden = true; delete $('#like').dataset.n; kinds(); } $('#what').focus(); };
+$('#sent').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+  if (a === 'edit') form(); if (a === 'new') form(true); if (a === 'remind') { b.innerHTML = ui.icon('check') + 'Reminder set for 1 April'; b.classList.add('ui-btn--done'); b.setAttribute('aria-disabled', 'true'); }
+  if (a === 'back') { form(); ui.toast('Request taken back', { action: 'Send again', onAction: () => done() }); } });
+kinds();
+const fill = () => { $('#what').value = 'Gift cards in the online shop'; $('#why').value = 'Customers buy a gift card online and send it by email. Shop staff can take it at the till.'; $('#when-c').uiSet('2027-04-19'); $('#reason').value = 'Mother’s Day sale starts'; dated(); };
+addEventListener('load', () => { const s = ui.state; if (s === 'default') return; if (s === 'missing') { $('#why').value = ''; okWhat(); okWhy(); return; } if (s === 'broken') { $('[value=fix]').checked = true; return kinds(); }
+  fill(); if (s === 'asked-before') return $('#what').dispatchEvent(new Event('input', { bubbles: true })); if (s === 'sent') done(); if (s === 'yes') done(null, 'yes'); if (s === 'not-now') done(null, 'no'); });
+</script>
+</body>
+</html>

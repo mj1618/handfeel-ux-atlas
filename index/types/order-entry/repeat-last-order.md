@@ -80,3 +80,4 @@ Earlier orders on top, the new order below. "Was 6" stands beside the amount. Th
 - [Order history pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-history-pages.md): Find something I bought, see where it is, send it back or buy it again.
 - [New order form](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/new-order-form.md): Choose the customer, add products line by line, then choose how it is paid.
 - [Order sheet](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-entry/order-sheet.md): All products in one list with an amount box beside each; fill in what you need.
+- Alternative to [Change one delivery only](https://mj1618.github.io/handfeel-ux-atlas/index/types/repeat-deliveries/change-one-delivery.md) in Subscription boxes and standing orders: Pick a date, change the amounts, and choose: only this day, or every week from now on.

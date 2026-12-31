@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser agent live view</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .stage { max-width: 960px; margin: 0 auto; padding: 32px; display: grid; gap: 24px; }
+  .stage > * { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .head > :first-child { flex: 1 1 260px; min-width: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  h1:focus, h2:focus { outline: none; }
+  h1:focus-visible, h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+  .ui-spinner { display: block; flex: none; }
+  /* ---- this option ---- */
+  .stage { max-width: 1200px; gap: 16px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px 32px; align-items: start; }
+  .view { border: 2px solid var(--line-press); border-radius: var(--r-lg); overflow: hidden; min-width: 0; } .view.is-you { border-color: var(--accent); } .view.is-block { border-color: var(--warn); }
+  .url { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--surface-2); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; min-width: 0; } .url span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .url b { color: var(--text); font-weight: var(--fw-medium); flex: none; }
+  .web { position: relative; height: 420px; overflow: hidden; background: var(--surface); } .is-you .web { overflow-y: auto; }
+  .shop { display: flex; align-items: center; gap: 16px; padding: 14px 24px; border-bottom: 1px solid var(--line); } .shop > b { font-size: var(--fs-16); } .shop .ui-input { flex: 1; min-width: 0; max-width: 360px; }
+  .page { padding: 20px 24px; display: grid; gap: 4px; } .page h2 { margin-bottom: 8px; }
+  .item { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto auto; gap: 4px 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); } .item b { font-weight: var(--fw-medium); } .item small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .item svg { width: 56px; height: 44px; }
+  .gate { width: 100%; max-width: 340px; margin: 24px auto; display: grid; gap: 16px; } .person { display: flex; gap: 12px; align-items: center; border: 1px solid var(--line-press); border-radius: var(--r-md); padding: 20px 16px; }
+  .hand { position: absolute; left: 0; top: 0; width: 28px; height: 28px; color: var(--accent); pointer-events: none; transition: transform 700ms var(--ease-out); z-index: 2; } .hand path { fill: var(--accent); stroke: var(--on-accent); stroke-width: 1.5; } .hand.is-press path { transform: scale(.8); }
+  .is-hit { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 20px; border-top: 1px solid var(--line-press); background: var(--bg); } .ctl__text { flex: 1 1 240px; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; min-width: 0; } .ctl__text b { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; } .ctl__text p { grid-column: 2; } .is-block .ctl__text > span { color: var(--warn); } .ctl__text > span { display: grid; height: 24px; align-items: center; }
+  .steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; } .steps li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 10px; color: var(--text-muted); } .steps li.is-now { color: var(--text); font-weight: var(--fw-medium); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .stage { padding: 0 0 24px; } .head, .steps-box { padding: 12px 16px 0; } .view { border-width: 2px 0; border-radius: 0; } .web { height: 380px; } .shop, .page { padding-inline: 16px; } .item { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 10px; } .item svg { display: none; } .gate { margin: 8px auto; } .ctl { padding: 16px; } .ctl .btns { width: 100%; } .ctl .btns .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="head"><h1>Order 40 bowls from <span id="from">Coast Supply</span></h1></header>
+  <div class="two">
+    <section class="view" id="view" aria-label="The browser of the assistant">
+      <div class="url"><i data-ui-icon="lock sm"></i><span id="url"></span><b id="who"></b></div>
+      <div class="web" id="web"><svg class="hand" id="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 9-6.5 1.6L9 19z"/></svg><div id="site"></div></div>
+      <div class="ctl" id="ctl"><div class="ctl__text"><span id="ic"></span><b id="t"></b><p class="quiet" id="p"></p></div><div class="btns" id="btns"></div></div>
+    </section>
+    <section class="steps-box"><h2>What it did</h2><ol class="steps" id="steps"></ol></section>
+  </div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const put = (node, text) => { if (node && node.textContent !== text) node.textContent = text; }; /* only what changed */
+const every = (ms, fn) => setInterval(() => { if (!document.hidden && !(window.hf && hf.paused)) fn(); }, ms);
+const keepFocus = (key, draw) => { const a = document.activeElement, k = a && a.closest && a.closest('[' + key + ']') && a.getAttribute(key); draw(); if (k) { const n = $('[' + key + '="' + k + '"]'); if (n) n.focus({ preventScroll: true }); } };
+/* ---- this option ---- */
+const bowl = (r) => `<svg viewBox="0 0 56 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M${28 - r} 16h${2 * r}c0 12-6 18-${r} 18s-${r}-6-${r}-18z"/><path d="M20 38h16"/></svg>`;
+const shop = (inner) => `<div class="shop"><b>${sup}</b><input class="ui-input ui-input--sm" id="q" type="search" aria-label="Search ${sup}" value="${esc(typed)}"></div><div class="page">${inner}</div>`;
+let sup = 'Coast Supply', typed = 'stoneware bowl 24 cm', added = false, inside = false;
+const PAGES = {
+  results: ['example/search', () => shop(`<h2>3 bowls</h2>${[['Stoneware bowl, 24 cm, speckled', '11.20', 'In stock', 20], ['Stoneware bowl, 24 cm, plain white', '12.40', 'In stock', 20], ['Stoneware bowl, 18 cm, speckled', '8.90', 'Back in 3 weeks', 15]].map((x, i) => `<div class="item">${bowl(x[3])}<span><b>${x[0]}</b><small>${x[2]}</small></span><span class="ui-num">$${x[1]}</span><button class="ui-btn ui-btn--sm" type="button" data-add="${i}" aria-label="Add ${x[0]}">${added && !i ? 'Added' : 'Add'}</button></div>`).join('')}`)],
+  signin: ['example/sign-in', () => `<div class="shop"><b>${sup}</b></div><div class="page"><form class="gate" id="gate"><h2>Sign in to see trade prices</h2><div class="ui-field"><label class="ui-label" for="mail">Email</label><input class="ui-input" id="mail" type="email" autocomplete="off" value="orders@northgate.example"></div><div class="ui-field"><label class="ui-label" for="pw">Password</label><input class="ui-input" id="pw" type="password" autocomplete="off"><p class="ui-error" id="pwe" hidden>Type any word to try it</p></div><button class="ui-btn ui-btn--soft ui-btn--lg">Sign in</button></form></div>`],
+  check: ['example/check', () => `<div class="shop"><b>${sup}</b></div><div class="page"><div class="gate"><h2>One moment</h2><p>Confirm that you are a person to go on.</p><label class="person"><input class="ui-check ui-check--lg" type="checkbox" id="human"><span>I am a person</span></label></div></div>`],
+  basket: ['example/basket', () => shop(`<h2>Your basket</h2><div class="item">${bowl(20)}<span><b>Stoneware bowl, 24 cm, speckled</b><small>Trade price, delivery Monday 4 January</small></span><span class="ui-num" id="qty">40</span><span class="ui-num">$448.00</span></div><div class="ui-spread" style="padding-top:16px"><b>Total $448.00</b><button class="ui-btn" type="button" id="buy">Check out</button></div>`)] };
+/* where the job is: 0 search, 1 compare, 2 add, 3 sign-in, 4 basket, 5 done */
+const STEPS = ['Searched for stoneware bowls', 'Compared 3 bowls', 'Added 40 of the cheapest', 'Got past the sign-in', 'Checked the basket'];
+const NOW = ['Searching for stoneware bowls', 'Comparing 3 bowls', 'Adding 40 of the cheapest', 'Signing in', 'Checking the basket'];
+const TARGET = ['#q', '.item:nth-of-type(2)', '[data-add="0"]', '#mail', '#qty'];
+let at = 1, mode = 'run', page = 'results'; /* mode: run, paused, you, signin, robot, done, stopped */
+const open = (name) => { page = name; put(el('url'), sup.toLowerCase().replace(' ', '') + '.' + PAGES[name][0]); el('site').innerHTML = PAGES[name][1](); el('web').scrollTop = 0; };
+const B = (act, words, more = '') => `<button class="ui-btn ${more}" type="button" data-act="${act}">${words}</button>`, take = () => B('take', 'Take over'), stop = () => B('stop', 'Stop');
+const VIEW = { run: () => ['<span class="ui-spinner"></span>', NOW[at], 'You are watching live', B('pause', 'Pause') + take() + stop()], paused: () => [icon('pause'), 'Paused', 'The page stays as it is', B('go', 'Resume', 'ui-btn--primary') + take() + stop()],
+  you: () => [icon('user'), 'You have control', page === 'signin' ? 'It cannot see what you type here' : inside && page === 'basket' ? 'You are signed in. Give it back and it goes on' : 'Click and type in the page yourself', B('back', 'Give it back', 'ui-btn--primary') + stop()],
+  signin: () => [icon('key'), `${sup} wants you to sign in`, 'It cannot see what you type', B('take', 'Sign in myself', 'ui-btn--primary') + B('stop', 'Stop here')], robot: () => [icon('user'), 'Only a person can pass this check', 'It does not try to get around it', B('take', 'Do the check', 'ui-btn--primary') + B('other', 'Use another supplier') + B('stop', 'Stop here')],
+  done: () => [icon('check-circle'), 'The basket is ready, $448.00', 'Nothing is ordered yet', B('take', 'Check out myself', 'ui-btn--primary') + stop().replace('Stop', 'Leave it')], stopped: () => [icon('stop'), 'Stopped', added ? 'The basket is kept. Nothing is ordered' : 'Nothing is in the basket', B('go', 'Go on', '') ] };
+const WHO = { run: 'Assistant', paused: 'Paused', you: 'You', signin: 'Waits for you', robot: 'Waits for you', done: 'Assistant', stopped: 'Stopped' };
+function point() { const t = $(TARGET[Math.min(at, 4)], el('site')); $$('.is-hit').forEach((x) => x.classList.remove('is-hit')); el('hand').style.display = mode === 'run' || mode === 'paused' ? '' : 'none'; if (!t || el('hand').style.display) return; const a = t.getBoundingClientRect(), w = el('web').getBoundingClientRect(); el('hand').style.transform = `translate(${a.left - w.left + Math.min(a.width * .7, 260)}px, ${a.top - w.top + a.height * .55}px)`; t.classList.add('is-hit'); }
+function draw(first) {
+  const [ic, t, p, btns] = VIEW[mode](), had = el('btns').contains(document.activeElement) || document.activeElement === document.body && !first;
+  el('ic').innerHTML = ic; put(el('t'), t); put(el('p'), p); if (el('btns').dataset.for !== mode) { el('btns').innerHTML = btns; el('btns').dataset.for = mode; if (!first) { ui.settle(el('btns')); ui.say(`${t}. ${p}`); if (had && mode !== 'run') $('.ui-btn', el('btns')).focus({ preventScroll: true }); } }
+  put(el('who'), WHO[mode]); el('view').className = 'view' + (mode === 'you' ? ' is-you' : mode === 'signin' || mode === 'robot' ? ' is-block' : ''); el('site').inert = mode !== 'you';
+  el('steps').innerHTML = STEPS.slice(0, at).map((s) => `<li>${icon('check')}<span>${s}</span></li>`).join('') + (at < 5 ? `<li class="is-now" aria-current="step"><span>${mode === 'run' ? '<span class="ui-spinner"></span>' : icon(mode === 'paused' ? 'pause' : mode === 'stopped' ? 'stop' : 'user')}</span><span>${mode === 'run' ? NOW[at] : t}</span></li>` : ''); point();
+}
+const set = (m) => { mode = m; draw(); };
+function next() { if (mode !== 'run') return; if (at === 2) { added = true; at = 3; if (inside) { at = 4; open('basket'); } else { open('signin'); return set('signin'); } } else if (at === 3) { at = 4; open('basket'); } else if (at === 4) { at = 5; return set('done'); } else at++; draw(); }
+el('btns').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act;
+  if (a === 'pause') set('paused'); if (a === 'stop') set('stopped'); if (a === 'other') { sup = 'Harbour Wholesale'; put(el('from'), sup); ui.toast('It looks at Harbour Wholesale instead', { action: 'Undo', onAction() { sup = 'Coast Supply'; put(el('from'), sup); inside = added = false; at = 1; open('check'); set('robot'); } }); at = 0; typed = 'stoneware bowl 24 cm'; open('results'); set('run'); }
+  if (a === 'take') { set('you'); const f = page === 'signin' ? el('pw') : $('input, button', el('site')); if (f) f.focus({ preventScroll: true }); }
+  if (a === 'go' || a === 'back') { if (page === 'signin' && !inside) return set('signin'); if (page === 'check') return set('robot'); if (inside && page === 'basket' && at === 3) at = 4; if (at > 4) at = 4; if (at < 3) typed = 'stoneware bowl 24 cm'; if (at < 3 && page !== 'results') open('results'); set('run'); } });
+el('site').addEventListener('submit', (e) => { e.preventDefault(); if (!el('pw').value) { el('pwe').hidden = false; el('pw').setAttribute('aria-invalid', 'true'); return el('pw').focus(); } inside = added = true; at = Math.max(at, 3); open('basket'); draw(); $('[data-act="back"]').focus({ preventScroll: true }); });
+el('site').addEventListener('change', (e) => { if (e.target.id === 'human') setTimeout(() => { open('results'); at = 1; draw(); put(el('p'), 'You are through. Give it back and it goes on'); $('[data-act="back"]').focus({ preventScroll: true }); }, 500); });
+el('site').addEventListener('input', (e) => { if (e.target.id === 'q') typed = e.target.value; });
+el('site').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (b) { put(b, 'Added'); added = true; } if (e.target.id === 'buy') ui.toast('This would open the payment page of ' + sup); });
+const S = ui.state; if (S === 'sign-in') { at = 3; added = true; open('signin'); mode = 'signin'; } else if (S === 'robot-check') { open('check'); mode = 'robot'; } else if (S === 'you-have-control') { open('results'); mode = 'you'; } else if (S === 'done') { at = 5; added = inside = true; open('basket'); mode = 'done'; } else { open('results'); if (S === 'paused') mode = 'paused'; }
+draw(true); every(2600, next); addEventListener('resize', point);
+</script>
+</body>
+</html>

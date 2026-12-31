@@ -87,3 +87,4 @@ Tap a figure, then pull the round handle. A swipe still scrolls, and the product
 - [Table with a totals row](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/totals-row.md) in Data tables: Sums and averages stand in a row that stays in view and follows filters and ticked rows.
 - [Dense data grid with keyboard control](https://mj1618.github.io/handfeel-ux-atlas/index/types/data-tables/dense-for-experts.md) in Data tables: A spreadsheet-like grid: small rows, arrow keys move from cell to cell, blocks copy.
 - [Bulk actions](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions.md): Change many records at once, without changing the wrong ones.
+- Alternative to [Copy selected rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-table-views/copy-selected-rows.md) in Sharing rows and views of a table: Tick rows, press Ctrl+C or Copy, and paste them as a table or as links.

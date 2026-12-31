@@ -79,3 +79,4 @@ The list of themes fills the screen. A theme opens as its own page with “All t
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - [Summary by question](https://mj1618.github.io/handfeel-ux-atlas/index/types/form-responses/question-summary.md): One block per question, in the order of the form, each with a chart and who skipped it.
 - [Answer with citations](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-answers/stands-on-its-sources.md) in AI answers and sources: Source names stand in the text. Press one to see the exact words it came from.
+- Alternative to [AI clustering](https://mj1618.github.io/handfeel-ux-atlas/index/types/affinity-maps/ai-clustering.md) in Sorting notes into groups: One press sorts all notes into named groups. You check them, then keep or discard.

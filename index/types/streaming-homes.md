@@ -74,6 +74,6 @@ Your own playlists and albums stay in view. The six you play most lately are one
 
 ## Often used with it
 
-[Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md), [Video galleries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md), [Live stream pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages.md)
+[Content management pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/content-screen.md), [Audio and video players](https://mj1618.github.io/handfeel-ux-atlas/index/types/media-players.md), [Video and audio pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-pages.md), [Video galleries and playlists](https://mj1618.github.io/handfeel-ux-atlas/index/types/video-galleries.md), [Live stream pages](https://mj1618.github.io/handfeel-ux-atlas/index/types/live-stream-pages.md), [Music and podcast players](https://mj1618.github.io/handfeel-ux-atlas/index/types/music-podcast-players.md)
 
 Live, for your user to look at: https://mj1618.github.io/handfeel-ux-atlas/?type=streaming-homes. Small variations and sources: https://mj1618.github.io/handfeel-ux-atlas/index/types/streaming-homes.json

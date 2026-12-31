@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swap a new wish for planned work</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same in every option */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+[tabindex="-1"]:focus { outline: none; }
+.page { box-sizing: border-box; max-width: var(--w, 1000px); margin: 0 auto; padding: 32px 32px 40px; }
+.page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; }
+.lead { margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-strong); }
+.foot { position: sticky; bottom: 0; z-index: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding: 12px 0 16px; border-top: 1px solid var(--line); background: var(--surface); }
+.foot p { flex: 1 1 240px; min-width: 0; margin: 0; line-height: 20px; }
+@media (max-width: 640px) { .page { padding: 20px 16px 0; } .page h1 { font-size: 22px; line-height: 28px; } .lead { font-size: var(--fs-14); line-height: 20px; } .foot { margin: 16px -16px 0; padding: 12px 16px; } .foot .ui-btn { flex: 1 1 auto; } .foot .ui-row { flex: 1 1 100%; } }
+.page { --w: 880px; }
+.bal { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; margin: 24px 0 8px; align-items: end; } .bal b { font-size: var(--fs-20); line-height: 28px; } .bal span { text-align: right; color: var(--text-muted); }
+.pips { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; } .pips i { height: 14px; border: 1.5px dashed var(--line-field); border-radius: 4px; } .pips i.on { border: 1.5px solid var(--primary); background: var(--primary); }
+.out { margin: 20px 0 0; padding: 0; border: 0; border-top: 1px solid var(--line); } .out .r { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 56px; padding: 6px 8px; border-bottom: 1px solid var(--line); cursor: pointer; } .out .r:hover { background: var(--wash-1); } .out .r:has(:checked) { background: var(--wash-accent); }
+.out .days { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .out .r.no { cursor: default; background: none; } .out .r.no .days, .out .r.no .nm { color: var(--text-muted); font-weight: var(--fw-regular); }
+.res { margin-top: 24px; } .res li { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); } .res ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .res span { flex: 1; min-width: 0; }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 id="h"></h1>
+  <p class="lead" id="lead"></p>
+  <div id="pick"><div class="bal"><b id="got" aria-live="polite"></b><span id="need"></span><div class="pips" id="pips" aria-hidden="true"></div></div>
+    <fieldset class="out" id="out"><legend class="ui-sr">Planned work that can wait</legend></fieldset></div>
+  <div class="res" id="res" hidden></div>
+  <div class="foot" data-ui-foot><p id="sum"></p><span class="ui-row ui-row--wrap" id="acts"><button class="ui-btn" id="add">Add days instead</button><button class="ui-btn ui-btn--primary" id="go"></button></span><button class="ui-btn" id="undo" hidden>Undo</button></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape;
+/* Draw a part again and leave the focus on the same control. */
+function draw(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) el.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true });
+}
+const many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
+const NEED = 4, WORK = [
+  { id: 'rev', t: 'Customer reviews', s: 'Not started', d: 3 }, { id: 'news', t: 'Newsletter template', s: 'Not started', d: 2 }, { id: 'size', t: 'Size guide', s: 'Not started', d: 1 }, { id: 'map', t: 'Map with all dealers and their opening hours', s: 'Not started', d: 2 },
+  { id: 'pay', t: 'Card payments', d: 4, no: 'The shop cannot open without it' }, { id: 'photo', t: 'Product photos', d: 4, no: 'Half done' }];
+let on = new Set(ui.state === 'nothing-chosen' ? [] : ui.state === 'enough' || ui.state === 'swapped' ? ['rev', 'size'] : ['rev']), mode = ui.state === 'swapped' ? 'swap' : ui.state === 'days-added' ? 'days' : 'pick';
+$('#out').insertAdjacentHTML('beforeend', WORK.map(w => `<label class="r ${w.no ? 'no' : ''}"><input class="ui-check" type="checkbox" value="${w.id}" ${w.no ? 'disabled' : ''}><span class="ui-two ui-two--wrap"><span class="nm">${w.t}</span><small>${w.no || w.s}</small></span><span class="days">${many(w.d, 'day')}</span></label>`).join(''));
+function show() {
+  const out = WORK.filter(w => on.has(w.id)), got = out.reduce((a, w) => a + w.d, 0), miss = NEED - got;
+  $$('#out input').forEach(i => i.checked = on.has(i.value));
+  $('#h').textContent = { pick: 'What can wait, so gift cards fit in?', swap: 'Gift cards are in. The launch stays on Fri 26 February', days: 'Gift cards are in. The launch moves to Wed 3 March' }[mode];
+  $('#lead').innerHTML = { pick: 'Gift cards need 4 days. The launch stays on <b>Fri 26 February</b> and the price stays <b>$20,450</b>.', swap: 'The price stays $20,450.', days: 'The price is now $22,290. No planned work was taken out.' }[mode];
+  $('#got').textContent = miss > 0 ? `${got} of ${NEED} days found` : miss === 0 ? 'All 4 days found' : `All 4 days found, and ${many(-miss, 'day')} to spare`; $('#need').textContent = miss > 0 ? `${many(miss, 'day')} to go` : '';
+  $('#pips').innerHTML = Array.from({ length: Math.max(NEED, got) }, (_, i) => `<i class="${i < got ? 'on' : ''}"></i>`).join('');
+  $('#pick').hidden = mode !== 'pick'; $('#acts').hidden = mode !== 'pick'; $('#undo').hidden = mode === 'pick'; $('#res').hidden = mode !== 'swap';
+  const g = $('#go'); g.textContent = miss > 0 ? 'Swap' : `Swap for ${out.length === 1 ? 'it' : `these ${out.length}`}`; g.toggleAttribute('disabled', miss > 0);
+  $('#sum').textContent = mode === 'pick' ? miss > 0 ? 'What you take out goes to the list for after the launch.' : `Out: ${out.map(w => w.t).join(', ')}.` : 'The team and Rosa are told.';
+  $('#res').innerHTML = `<ul><li>${ui.icon('plus')}<span><b>Gift cards in the online shop</b></span>4 days</li>${out.map(w => `<li>${ui.icon('clock')}<span>${w.t}, after the launch</span>${many(w.d, 'day')}</li>`).join('')}</ul>`;
+}
+$('#out').addEventListener('change', e => { on[e.target.checked ? 'add' : 'delete'](e.target.value); show(); });
+const end = m => { mode = m; show(); ui.settle($('#undo')); $('#undo').focus({ preventScroll: true }); scrollTo(0, 0); };
+$('#go').onclick = () => end('swap'); $('#add').onclick = () => end('days'); $('#undo').onclick = () => { mode = 'pick'; show(); ui.settle($('#acts')); $($('#go').disabled ? '#add' : '#go').focus({ preventScroll: true }); };
+show();
+</script>
+</body>
+</html>

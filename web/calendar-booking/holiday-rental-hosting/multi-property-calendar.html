@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Many places in one calendar grid</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { padding: 20px 24px 24px; }
+.head { display: flex; align-items: center; gap: 4px; margin-bottom: 12px; } .head h1 { margin: 0 auto 0 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+.scroll { overflow: auto; border: 1px solid var(--line); border-radius: var(--r-lg); max-height: calc(100vh - 150px); }
+.g { border-collapse: separate; border-spacing: 0; user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+.g th, .g td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.g thead th { position: sticky; top: 0; z-index: 3; background: var(--surface); min-width: 68px; height: 48px; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); } .g thead b { display: block; color: var(--text); font-weight: var(--fw-medium); white-space: nowrap; } .g thead .we { background: var(--surface-2); }
+.g th:first-child { position: sticky; left: 0; z-index: 4; width: 208px; min-width: 208px; max-width: 208px; padding: 0 16px; text-align: start; background: var(--surface); border-right-color: var(--line-press); } .g thead th:first-child { z-index: 5; }
+.g tbody th { font-weight: var(--fw-medium); }
+.g td { position: relative; height: 56px; padding: 0; text-align: center; cursor: pointer; } .g td:hover { background: var(--wash-1); } .g td.we { background: var(--bg); } .g td.taken { cursor: default; }
+.g .shut { background: repeating-linear-gradient(135deg, var(--surface-2) 0 6px, var(--surface) 6px 12px); } .g .shut span { background: var(--surface); padding: 2px 3px; border-radius: var(--r-sm); font-size: var(--fs-12); }
+.g .own { font-weight: var(--fw-strong); text-decoration: underline; text-underline-offset: 4px; }
+.g td.on, .g td.on:hover { background: var(--wash-accent); box-shadow: inset 0 0 0 1px var(--accent); } .g td:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.bar { position: absolute; z-index: 1; left: 4px; top: 11px; height: 34px; border-radius: 17px; padding: 0 12px; display: flex; align-items: center; background: color-mix(in oklab, var(--text-muted) 24%, var(--surface)); color: var(--text); font-size: var(--fs-13); pointer-events: none; } .bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.act { position: fixed; z-index: 8; left: 50%; bottom: 20px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); display: flex; align-items: center; gap: 8px; padding: 12px 12px 12px 20px; background: var(--surface-float); border-radius: var(--r-lg); box-shadow: var(--shadow); } .act[hidden] { display: none; } .act p { margin: 0 12px 0 0; } .act .ui-control { width: 112px; } .act .ui-select { width: 132px; }
+.act i.v { width: 1px; height: 24px; background: var(--line-press); margin: 0 4px; }
+@media (max-width: 860px) {
+  .wrap { padding: 16px 0 0; } .head { padding: 0 12px; } .head h1 { font-size: var(--fs-20); } .scroll { border-radius: 0; border-width: 1px 0 0; max-height: none; padding-bottom: 190px; } .g th:first-child { width: 116px; min-width: 116px; max-width: 116px; padding: 0 8px 0 12px; font-size: var(--fs-13); line-height: 1.25; } .g thead th { min-width: 60px; }
+  .act { left: 0; right: 0; bottom: 0; transform: none; width: auto; max-width: none; border-radius: var(--r-lg) var(--r-lg) 0 0; flex-wrap: wrap; padding: 12px 16px 16px; } .act p { flex: 1 1 calc(100% - 60px); margin: 0; order: -2; } .act #x { order: -1; } .act i.v { display: none; } .act .ui-select { flex: 1 1 120px; } .act .ui-control { flex: 1 1 80px; } .act [data-do] { flex: 1; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head"><h1 id="range" aria-live="polite"></h1><button class="ui-btn ui-btn--ghost" id="today">Today</button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="prev" aria-label="Two weeks back"><i data-ui-icon="chevron-left"></i></button><button class="ui-btn ui-btn--ghost ui-btn--icon" id="next" aria-label="Two weeks on"><i data-ui-icon="chevron-right"></i></button></div>
+  <div class="scroll" id="sc"><table class="g" role="grid" aria-multiselectable="true" aria-label="All places, nights and prices"><thead><tr id="hd"></tr></thead><tbody id="bd"></tbody></table></div>
+</main>
+<form class="act" id="act" role="group" aria-label="Change the selected nights" hidden novalidate>
+  <p id="what" aria-live="polite"></p>
+  <span class="ui-select"><select id="how" aria-label="How to change the price"><option value="set">Set price to</option><option value="up">Raise by %</option><option value="down">Lower by %</option></select></span>
+  <div class="ui-control"><span class="ui-control__affix" id="sign">$</span><input class="ui-input ui-input--num" id="val" inputmode="numeric" autocomplete="off" aria-label="Amount"></div>
+  <button class="ui-btn ui-btn--primary ui-btn--lg" data-do="price">Change price</button><i class="v"></i><button class="ui-btn ui-btn--lg" type="button" data-do="flip" id="flip">Block</button>
+  <button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" id="x" aria-label="Clear the selection"><i data-ui-icon="x"></i></button>
+</form>
+<script>
+const $ = id => document.getElementById(id);
+const D = ui.date, iso = d => D.iso(d), at = s => D.fromIso(s), add = (s, n) => iso(D.addDays(at(s), n)), dow = s => at(s).getDay();
+const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (s, w = true, m = true) => `${w ? DN[dow(s)] + ' ' : ''}${+s.slice(8)}${m ? ' ' + MN[+s.slice(5, 7) - 1].slice(0, 3) : ''}`;
+const span = (a, b) => a === b ? day(a) : `${day(a, true, a.slice(0, 7) !== b.slice(0, 7))} to ${day(b)}`;
+const usd = n => '$' + Math.round(n).toLocaleString('en');
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const weekend = s => [5, 6].includes(dow(s)), TODAY = '2026-12-28';
+const gap = (a, b) => Math.round((at(b) - at(a)) / 864e5);
+const UNITS = [['Seaview Cottage', 320], ['Garden Studio', 145], ['Harbour Loft', 260], ['Old Dairy at Pennyroyal Creek Road', 210], ['Pier Street 4A', 180], ['Pier Street 4B', 180], ['Lighthouse House', 540], ['Orchard Cabin', 165], ['Bay View, upper floor', 275], ['Bay View, ground floor', 240]];
+const TRIPS = [[0, 0, 5, 'Dana Whitlock'], [0, 11, 3, 'Rosa Lindqvist'], [0, 18, 4, 'Priya Raghunathan'], [1, 2, 6, 'Margaux Oyelaran'], [1, 12, 2, 'Li Wen'], [2, 0, 3, 'Ailsa McKinnon'], [2, 9, 5, 'Bruno Costa'], [3, 4, 7, 'Okafor family'], [4, 1, 3, 'Sam Pellrowe'], [4, 8, 2, 'Ines Duarte'], [5, 3, 4, 'Jon Aldous'], [6, 0, 9, 'Bellbird Primary School staff'], [7, 5, 2, 'Kit Harrow'], [8, 2, 5, 'Nadia Rahman'], [9, 6, 3, 'Theo Lindqvist'], [9, 13, 4, 'Grace Osei']].map(([u, d, n, who]) => ({ u, a: add(TODAY, d), z: add(TODAY, d + n), who }));
+const N = 28; let from, own, shut, A, Z;
+const key = (u, s) => u + s, trip = (u, s) => TRIPS.find(t => t.u === u && s >= t.a && s < t.z);
+const price = (u, s) => own[key(u, s)] ?? Math.round(UNITS[u][1] * (weekend(s) ? 1.15 : 1) / 5) * 5;
+const cells = () => { if (!A) return []; const [u1, u2] = [A.u, Z.u].sort((x, y) => x - y), [s1, s2] = [A.s, Z.s].sort(), r = []; for (let u = u1; u <= u2; u++) for (let s = s1; s <= s2; s = add(s, 1)) r.push({ u, s }); return r; };
+const free = () => cells().filter(c => !trip(c.u, c.s));
+function draw() {
+  const days = Array.from({ length: N }, (_, i) => add(from, i)), end = days.at(-1); $('prev').disabled = from <= TODAY;
+  $('range').textContent = `${day(from, false)} to ${day(end, false)} ${end.slice(0, 4)}`;
+  $('hd').innerHTML = `<th scope="col">${UNITS.length} places</th>` + days.map(s => `<th scope="col" class="${weekend(s) ? 'we' : ''}">${s === TODAY ? 'Today' : DN[dow(s)]}<b>${day(s, false, s === from || s.endsWith('-01'))}</b></th>`).join('');
+  $('bd').innerHTML = UNITS.map(([name], u) => `<tr><th scope="row">${name}</th>${days.map((s, i) => { const t = trip(u, s), off = shut[key(u, s)]; let b = ''; if (t && (s === t.a || i === 0)) { const k = Math.min(gap(s, t.z), N - i); b = `<span class="bar" style="width:calc(${k * 100}% + ${k - 9}px)" aria-hidden="true"><span>${t.who}</span></span>`; }
+    return `<td role="gridcell" tabindex="-1" data-u="${u}" data-s="${s}" class="${weekend(s) ? 'we' : ''} ${t ? 'taken' : off ? 'shut' : ''}" aria-label="${name}, ${day(s)}, ${t ? 'booked by ' + t.who : off ? 'blocked' : usd(price(u, s))}">${b}${t ? '' : off ? '<span>Blocked</span>' : `<span class="${own[key(u, s)] ? 'own' : ''}">${usd(price(u, s))}</span>`}</td>`; }).join('')}</tr>`).join('');
+  paint(); bar();
+}
+const cell = (u, s) => $('bd').querySelector(`[data-u="${u}"][data-s="${s}"]`);
+function paint() { const on = new Set(free().map(c => key(c.u, c.s))); for (const c of $('bd').querySelectorAll('td')) { const y = on.has(key(c.dataset.u, c.dataset.s)); c.classList.toggle('on', y); c.setAttribute('aria-selected', y); c.tabIndex = -1; } (Z && cell(Z.u, Z.s) || $('bd').querySelector('td')).tabIndex = 0; }
+function bar() {
+  const f = free(); $('act').hidden = !f.length; document.documentElement.style.setProperty('--bar-bottom', f.length ? (innerWidth > 860 ? '96px' : '180px') : '0px'); if (!f.length) return;
+  const p = f.map(c => price(c.u, c.s)), lo = Math.min(...p), hi = Math.max(...p), places = new Set(f.map(c => c.u)).size, booked = cells().length - f.length;
+  $('what').innerHTML = `<b>${many(f.length, 'night')}${places > 1 ? ` in ${places} places` : ''}</b><br><span class="ui-small ui-muted">${lo === hi ? usd(lo) : `${usd(lo)} to ${usd(hi)}`} now${booked ? `, ${booked} booked left out` : ''}</span>`;
+  $('flip').textContent = f.every(c => shut[key(c.u, c.s)]) ? 'Open' : 'Block';
+}
+const move = (c, ext) => { const p = { u: +c.dataset.u, s: c.dataset.s }; if (ext && A) Z = p; else A = Z = p; paint(); };
+const clear = () => { const c = Z; A = Z = null; $('val').value = ''; $('val').removeAttribute('aria-invalid'); paint(); bar(); c && cell(c.u, c.s)?.focus({ preventScroll: true }); };
+function save(fn, text) { const was = [{ ...own }, { ...shut }], c = Z; fn(); A = Z = null; $('val').value = ''; draw(); cell(c.u, c.s)?.focus({ preventScroll: true }); ui.toast.clear(); ui.toast(text, { action: 'Undo', onAction() { [own, shut] = was; draw(); } }); }
+$('act').addEventListener('submit', e => {
+  e.preventDefault(); const n = +$('val').value.replace(/[$,%]/g, ''), how = $('how').value, f = free(), bad = !(n > 0 && n <= (how === 'set' ? 5000 : how === 'up' ? 300 : 90));
+  $('val').setAttribute('aria-invalid', bad); if (bad) { $('val').focus(); return ui.toast(how === 'set' ? 'Type a price from $1 to $5,000' : `Type a percentage from 1 to ${how === 'up' ? 300 : 90}`, { kind: 'bad', replace: 'bad' }); }
+  save(() => f.forEach(c => own[key(c.u, c.s)] = how === 'set' ? n : Math.round(price(c.u, c.s) * (1 + (how === 'up' ? n : -n) / 100))), `${many(f.length, 'price')} changed`);
+});
+$('flip').addEventListener('click', () => { const f = free(), open = f.every(c => shut[key(c.u, c.s)]); save(() => f.forEach(c => open ? delete shut[key(c.u, c.s)] : shut[key(c.u, c.s)] = true), `${many(f.length, 'night')} ${open ? 'open again' : 'blocked'}`); });
+$('how').addEventListener('change', () => { $('sign').textContent = $('how').value === 'set' ? '$' : '%'; }); $('x').addEventListener('click', clear);
+let drag = false;
+$('bd').addEventListener('pointerdown', e => { const c = e.target.closest('td'); if (!c || e.button || e.pointerType === 'touch') return; e.preventDefault(); if (c.classList.contains('taken')) return; move(c, e.shiftKey); drag = true; c.focus({ preventScroll: true }); });
+addEventListener('pointermove', e => { if (!drag) return; const c = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('#bd td'); if (c && (+c.dataset.u !== Z.u || c.dataset.s !== Z.s)) move(c, true); });
+addEventListener('pointerup', () => { if (drag) bar(); drag = false; });
+$('bd').addEventListener('click', e => { if (e.pointerType !== 'touch') return; const c = e.target.closest('td'); if (!c || c.classList.contains('taken')) return; move(c, A && A.u === Z.u && A.s === Z.s && c !== cell(A.u, A.s)); bar(); });
+$('bd').addEventListener('keydown', e => {
+  const c = e.target.closest('td'); if (!c) return; const d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key], u = +c.dataset.u, s = c.dataset.s;
+  if (d) { e.preventDefault(); const n = cell(u + d[0], add(s, d[1])); if (!n) return; if (e.shiftKey) { if (!A) A = { u, s }; move(n, true); bar(); } n.focus(); }
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!free().some(x => x.u === u && x.s === s)) { if (trip(u, s)) return; move(c, false); bar(); } $('val').focus(); }
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && A) clear(); });
+const go = n => { from = add(from, n); if (from < TODAY) from = TODAY; draw(); $('sc').scrollLeft = 0; }; $('prev').onclick = () => go(-14); $('next').onclick = () => go(14); $('today').onclick = () => { from = TODAY; go(0); };
+document.addEventListener('ui:state', () => {
+  from = TODAY; own = { '02027-01-05': 295, '02027-01-06': 295 }; shut = {}; for (let i = 8; i < 15; i++) shut[key(7, add(TODAY, i))] = true; A = Z = null;
+  if (ui.state === 'default') { A = { u: 4, s: add(TODAY, 4) }; Z = { u: 5, s: add(TODAY, 7) }; }
+  if (ui.state === 'blocked') { A = { u: 7, s: add(TODAY, 8) }; Z = { u: 7, s: add(TODAY, 14) }; }
+  if (ui.state === 'whole-weekend') { A = { u: 0, s: add(TODAY, 4) }; Z = { u: 9, s: add(TODAY, 5) }; }
+  draw();
+});
+</script>
+</body>
+</html>

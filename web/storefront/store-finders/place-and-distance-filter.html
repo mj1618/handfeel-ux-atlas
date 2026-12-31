@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Place and distance filter</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  .wrap { margin: 0 auto; padding: var(--sp-8) var(--sp-6) 80px; }
+  .km { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  [tabindex="-1"]:focus { outline: none; }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 80px; } }
+  .wrap { max-width: 960px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--sp-10); align-items: start; }
+  .filter { display: grid; gap: var(--sp-6); padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .within { display: flex; justify-content: space-between; align-items: baseline; } .within b { font-size: 24px; line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .stops { position: relative; height: 32px; margin-top: var(--sp-1); }
+  .stops button { position: absolute; top: 0; left: calc(10px + (100% - 20px) * var(--i) / 5); transform: translateX(-50%); min-width: 40px; height: 32px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); font: inherit; font-size: var(--fs-13); line-height: 20px; cursor: pointer; font-variant-numeric: tabular-nums; } .stops button.is-on { color: var(--text); font-weight: var(--fw-strong); } .stops button:hover { color: var(--text); } .stops button:focus-visible { outline: 2px solid var(--accent); }
+  .res li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; border-top: 1px solid var(--line); min-height: 64px; } .res b { font-weight: var(--fw-strong); } .res small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .res .km { font-weight: var(--fw-medium); }
+  .res { margin-top: var(--sp-4); }
+  @media (max-width: 760px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .filter { gap: var(--sp-4); padding: var(--sp-4); } .stops, .stops button { height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap">
+  <form class="filter" id="f" aria-label="Where" onsubmit="return false">
+    <div class="ui-field"><label class="ui-label" for="pl">Near</label><div class="ui-control"><i data-ui-icon="map-pin"></i><input class="ui-input" id="pl" autocomplete="off" placeholder="Suburb or postcode" aria-describedby="pl-e"></div><p class="ui-error" id="pl-e" hidden></p></div>
+    <div><div class="within"><label class="ui-label" for="r">Within</label><b id="o" aria-hidden="true"></b></div><input class="ui-range" type="range" id="r" min="0" max="5" step="1" value="2"><div class="stops" id="stops"></div></div>
+  </form>
+  <section aria-labelledby="t"><h1 class="ui-title" id="t"></h1><div id="res"></div></section>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same shops, places and kettle in every option of this type; x and y are kilometres east and north of the city centre */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const PLACES = [['Brunswick', '3056', -.5, 5.5], ['Melbourne', '3000', 0, 0], ['Port Melbourne', '3207', -1.9, -2.6], ['Richmond', '3121', 3.2, -1], ['Doncaster', '3108', 13.5, 2.9], ['Geelong', '3220', -55, -38], ['Mildura', '3500', -260, 400]].map(([name, code, x, y]) => ({ name, code, x, y, full: `${name} ${code}` }));
+  const SHOPS = [['Harrow Home', 'Brunswick', '412 Sydney Road', -.6, 6.3, '9 pm', 1], ['Moreland Electrical', 'Coburg', '7 Bell Street', .3, 8, '5:30 pm', 0], ['Fennick Kitchenware', 'Carlton', '88 Rathdowne Street', .6, 2.1, '6 pm', 1], ['Essendon Home Centre', 'Essendon', '230 Mount Alexander Road', -4.6, 7.2, '6 pm', 0], ['Harrow Home', 'Preston', '19 High Street', 3.3, 8.6, '9 pm', 1], ['Harrow Home', 'Footscray', '61 Barkly Street', -5.6, 1.1, '7 pm', 1], ['Lantern and Loaf', 'Richmond', '144 Bridge Road', 3.3, -1.2, '5 pm', 0], ['Fennick Kitchenware', 'South Yarra', '302 Chapel Street', 2.6, -3, '6 pm', 1], ['Harrow Home', 'Hawthorn', '590 Glenferrie Road', 6.4, -1, '9 pm', 1], ['St Kilda Cookshop', 'St Kilda', '25 Acland Street', 1.7, -6, '6 pm', 0], ['Bayside Appliances', 'Williamstown', '9 Ferguson Street', -6.1, -4.9, '5:30 pm', 1], ['Harrow Home', 'Doncaster', '619 Doncaster Road', 13.4, 2.6, '9 pm', 1], ['Harrow Home', 'Geelong', '77 Malop Street', -54, -37, '7 pm', 1]].map(([shop, suburb, street, x, y, until, all], i) => ({ id: i, shop, suburb, street, x, y, until, all }));
+  const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), km = (n) => n < 10 ? `${n.toFixed(1)} km` : `${Math.round(n)} km`;
+  const place = (text) => { const t = text.trim().toLowerCase(); return t && PLACES.find((p) => p.code === t || p.full.toLowerCase() === t || p.name.toLowerCase() === t) || t && PLACES.find((p) => t.length > 2 && (p.name.toLowerCase().startsWith(t) || p.code.startsWith(t))); };
+  const near = (p, list = SHOPS) => list.map((s) => ({ ...s, d: far(p, s) })).sort((a, b) => a.d - b.d);
+  /* a place field: takes a postcode or suburb on Enter or on leaving, keeps what was typed when it is not known */
+  const placeField = (input, set) => { const e = document.getElementById(input.id + '-e'); input._ok = (p) => { input.value = p.full; input.removeAttribute('aria-invalid'); e.hidden = true; };
+    const go = () => { const p = place(input.value); if (p) { input._ok(p); set(p); } else { input.setAttribute('aria-invalid', 'true'); e.innerHTML = `${icon('alert', 'sm')}<span>${input.value.trim() ? 'We do not know that place. Try a suburb or a postcode, such as 3056' : 'Type a suburb or a postcode, such as 3056'}</span>`; e.hidden = false; } };
+    input.addEventListener('change', go); input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); go(); } }); input._go = go; };
+  const kettle = `<svg viewBox="0 0 160 150" role="img" aria-label="Pellrow kettle"><path d="M112 58c22-6 30 8 27 28-2 16-10 28-24 30" fill="none" stroke="var(--k)" stroke-width="9" stroke-linecap="round"/><path d="M44 62 20 50c-3-1-5 2-3 4l25 34z" fill="var(--k)"/><path d="M50 44h56c6 26 12 52 14 82a6 6 0 0 1-6 6H42a6 6 0 0 1-6-6c2-30 8-56 14-82z" fill="var(--k)"/><path d="M50 44c4-14 14-20 28-20s24 6 28 20z" fill="var(--k)"/><path d="M48 46h60" stroke="var(--surface)" stroke-width="2"/><circle cx="78" cy="17" r="7" fill="var(--k2)"/><rect x="34" y="128" width="88" height="10" rx="4" fill="var(--k2)"/><path d="M60 64c-4 18-6 32-7 48" stroke="var(--surface)" stroke-width="4" stroke-linecap="round" opacity=".35"/></svg>`;
+  const STEP = [2, 5, 10, 20, 50, Infinity], r = $('#r'); let at; const word = (v) => v === Infinity ? 'Any distance' : `${v} km`;
+  $('#stops').innerHTML = STEP.map((v, i) => `<button type="button" data-i="${i}" style="--i:${i}" aria-label="${word(v)}">${v === Infinity ? 'Any' : v}</button>`).join('');
+  const draw = () => { const v = STEP[r.value], w = word(v); $('#o').textContent = at ? w : 'Any distance'; r.setAttribute('aria-valuetext', w); r.disabled = !at; $$('#stops button').forEach((b, i) => { b.classList.toggle('is-on', i === +r.value); b.disabled = !at; });
+    const all = at ? near(at) : [...SHOPS].sort((a, b) => a.suburb < b.suburb ? -1 : 1), l = at ? all.filter((s) => s.d <= v) : all, n = l.length;
+    $('#t').textContent = !at ? `${n} shops` : v === Infinity ? `${n} shops, nearest to ${at.name} first` : `${n || 'No'} ${n === 1 ? 'shop' : 'shops'} within ${w} of ${at.name}`;
+    const next = all[0], wide = at && STEP.findIndex((x) => x >= next.d);
+    $('#res').innerHTML = n ? `<ul class="res">${l.map((s) => `<li><div><b>${s.shop}</b><small>${s.street}, ${s.suburb}</small></div>${at ? `<span class="km">${km(s.d)}</span>` : ''}</li>`).join('')}</ul>` : `<div class="ui-stack" style="margin-top:12px"><p>The nearest is ${next.shop} in ${next.suburb}, ${km(next.d)} away.</p><div><button class="ui-btn ui-btn--primary" id="wide" data-i="${wide}">${STEP[wide] === Infinity ? 'Show any distance' : `Widen to ${STEP[wide]} km`}</button></div></div>`; };
+  const set = (i) => { r.value = i; r.dispatchEvent(new Event('input', { bubbles: true })); };
+  r.addEventListener('input', draw); r.addEventListener('change', () => ui.say($('#t').textContent));
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; const w = b.id === 'wide'; set(+b.dataset.i); if (w) r.focus(); ui.say($('#t').textContent); });
+  placeField($('#pl'), (p) => { at = p; draw(); ui.say($('#t').textContent); });
+  document.addEventListener('ui:state', () => { const k = ui.state; at = k === 'no-place-yet' ? null : k === 'nothing-near' ? PLACES[5] : PLACES[0]; r.value = k === 'any-distance' ? 5 : k === 'nothing-near' ? 0 : 1; if (k === 'nothing-near') at = { ...PLACES[4], name: 'Eltham', full: 'Eltham 3095', x: 13, y: 11 }; if (at) $('#pl')._ok(at); else { $('#pl').value = ''; $('#pl-e').hidden = true; } r.dispatchEvent(new Event('input')); });
+}
+</script>
+</body>
+</html>

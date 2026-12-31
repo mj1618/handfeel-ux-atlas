@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No-show report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-20); line-height: 32px; letter-spacing: -.012em; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.why { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .why span { color: var(--text-muted); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.rows > li { border-bottom: 1px solid var(--line); }
+.n { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); border-radius: 4px; }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 38px; line-height: 44px; } }
+.cut { display: grid; gap: var(--sp-1); } .cut button { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) 48px 112px; gap: var(--sp-4); align-items: center; min-height: 44px; border: 0; border-radius: var(--r-md); background: none; color: inherit; font: inherit; text-align: left; padding: 6px var(--sp-3); margin-inline: calc(var(--sp-3) * -1); cursor: pointer; }
+.cut button:hover { background: var(--wash-1); } .cut [aria-pressed="true"] { background: var(--wash-accent); } .cut .track { height: 12px; } .cut b { font-size: var(--fs-16); } .cut small { font-size: var(--fs-13); color: var(--text-muted); }
+#by { justify-self: start; align-self: flex-start; }
+.rows > li { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) 72px 128px; gap: 2px var(--sp-4); align-items: center; min-height: 56px; padding: 6px 0; } .rows small { display: block; font-size: var(--fs-13); color: var(--text-muted); } .rows .act { text-align: right; }
+@media (max-width: 640px) { .cut button { grid-template-columns: minmax(0, 1fr) 48px; gap: 4px var(--sp-3); } .cut .track { grid-row: 2; grid-column: 1; } .cut b { grid-row: 1; grid-column: 2; } .cut .track { grid-row: 3; grid-column: 1 / -1; } .cut small { grid-row: 2; grid-column: 1; text-align: left; } .rows > li { grid-template-columns: minmax(0, 1fr) auto; } .rows .wh { grid-row: 2; grid-column: 1; } .rows .act { grid-row: 2; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1>Missed visits</h1><span class="ui-select"><select id="per" aria-label="Period"><option value="4">Last 4 weeks</option><option value="12">Last 12 weeks</option></select></span></header>
+  <div class="ui-empty" id="none" hidden><i data-ui-icon="check-circle"></i><h3>Nobody missed a visit</h3><p>All 412 visits in the last 4 weeks took place.</p></div>
+  <div id="body" class="ui-stack ui-stack--lg"><section><p class="fig" id="fig"></p><p class="why" id="why"></p></section>
+  <section class="ui-stack"><div class="ui-heading"><h2>Where it happens most</h2></div><span class="ui-segment" role="group" aria-label="Compare by" id="by"><button aria-pressed="true" data-value="told">Reminder</button><button aria-pressed="false" data-value="w">Day</button><button aria-pressed="false" data-value="h">Time</button><button aria-pressed="false" data-value="who">Person</button></span><div class="cut" id="cut" role="group" aria-label="Press one to see only these visits"></div></section>
+  <section><div class="ui-heading"><h2 id="lh"></h2><button class="ui-btn ui-btn--sm" id="clear" hidden>Show everybody</button></div><ul class="rows" id="list"></ul><p id="morep" style="padding-top:12px"><button class="ui-btn" id="more"></button></p></section></div>
+</main>
+<dialog class="ui-dialog" id="msg" data-ui-strict><form method="dialog" id="mf"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="mt"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="mx">Text message</label><textarea class="ui-textarea" id="mx" rows="5" autofocus></textarea><p class="ui-help">The link opens the free times and books straight away.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary">Send text</button></div></form></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], LDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()], sum = (a, f = x => x) => a.reduce((t, x) => t + f(x), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => '$' + Math.round(n).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// ---- The same invented clinic in every booking option. A person works 9 to 5 with an hour for lunch, on Saturday until 1.
+const TODAY = D.today(), CLOSED = { '2026-12-25': 'Christmas Day', '2026-12-26': 'Closed', '2027-01-01': 'New Year’s Day' };
+const PEOPLE = [
+  { id: 'priya', n: 'Priya Raghunathan', job: 'Physiotherapy', p: .8, on: [1, 2, 3, 4, 5], room: () => 'Room 1', does: [['Follow-up physiotherapy', 30, 95], ['First physiotherapy visit', 60, 160]] },
+  { id: 'malik', n: 'Malik Osei', job: 'Physiotherapy', p: .74, on: [2, 3, 4, 5, 6], room: () => 'Room 2', does: [['Follow-up physiotherapy', 30, 95], ['First physiotherapy visit', 60, 160]] },
+  { id: 'imogen', n: 'Imogen Kaur', job: 'Massage', p: .8, on: [1, 3, 5, 6], room: () => 'Room 3', does: [['Massage, 60 minutes', 60, 120], ['Massage, 30 minutes', 30, 70]] },
+  { id: 'seun', n: 'Oluwaseun Adebayo-Fitzgerald', job: 'Podiatry', p: .6, on: [1, 2, 4], room: w => w === 1 ? 'Room 2' : 'Room 4', does: [['Podiatry visit', 30, 88]] },
+  { id: 'rosa', n: 'Rosa Lindqvist', job: 'Dietitian', p: .3, on: [2, 4], room: () => 'Room 3', does: [['Dietitian, first visit', 60, 140], ['Dietitian, follow-up', 30, 75]] },
+  { id: 'tom', n: 'Tom Delgado', job: 'Exercise therapy', p: .46, on: [1, 2, 3, 4, 5], room: () => 'Gym', does: [['Exercise session', 60, 85]] }];
+const ROOMS = ['Room 1', 'Room 2', 'Room 3', 'Room 4', 'Gym'];
+const time = h => h === 12 ? 'noon' : (Math.floor(h) % 12 || 12) + (h % 1 ? ':30' : '') + (h < 12 ? ' am' : ' pm');
+const monday = d => D.addDays(d, -((d.getDay() + 6) % 7));
+const VISITS = (() => {
+  const r = rnd(4711), out = [], A = 'Ailsa Ben Carmen Dev Elena Farid Grace Hugo Ines Jonas Kira Leo Mina Noah Olga Pavel Quinn Ruth Sami Tess'.split(' '), B = 'McKinnon Okafor Tanaka Moreau Krause Menon Whitcombe Ashgrove Calloway Marlowe Redfern Thornbury'.split(' ');
+  for (let d = D.fromIso('2026-10-05'); D.iso(d) <= '2027-01-09'; d = D.addDays(d, 1)) {
+    const w = d.getDay(), iso = D.iso(d); if (!w || CLOSED[iso]) continue;
+    const ahead = d >= TODAY ? Math.max(.25, .8 - (d - TODAY) / 864e5 * .06) : 1;
+    for (const p of PEOPLE) if (p.on.includes(w)) for (const [a, b] of w === 6 ? [[9, 13]] : [[9, 12], [13, 17]]) for (let h = a; h < b;) {
+      const s = p.does[r() < .68 || p.does.length === 1 ? 0 : 1], len = Math.min(s[1] / 60, b - h);
+      if (len < s[1] / 60 || r() > p.p * ahead * [0, .9, 1.04, .88, 1.08, .84, 1.12][w]) { h += .5; continue; }
+      const told = r() < .8, i = Math.floor(r() ** 1.1 * 240), missed = d < TODAY && r() < (told ? .032 : .15) * (h < 10 ? 1.7 : 1) * (i < 14 ? 2.6 : 1);
+      out.push({ d: iso, w, h, len, who: p.id, room: p.room(w), s: s[0], price: s[2], told, missed, c: A[i % 20] + ' ' + B[Math.floor(i / 20)] }); h += len;
+    }
+  }
+  return out;
+})();
+// Open hours and visits of one day, for everybody, one person or one room.
+const hoursOf = w => w === 6 ? 4 : 7, blocks = w => w === 6 ? [[9, 13]] : [[9, 12], [13, 17]];
+function look(d, who, room) {
+  const iso = D.iso(d), w = d.getDay(), closed = CLOSED[iso], on = closed ? [] : PEOPLE.filter(p => p.on.includes(w) && (!who || p.id === who)), v = VISITS.filter(x => x.d === iso && (!who || x.who === who) && (!room || x.room === room));
+  const open = closed ? 0 : room ? hoursOf(w) : on.length * hoursOf(w), full = sum(v, x => x.len), missed = sum(v.filter(x => x.missed), x => x.len);
+  return { d, iso, closed, on, v, open, full, missed, free: open - full, pct: open ? Math.round(full / open * 100) : 0 };
+}
+const gaps = (v, w) => blocks(w).flatMap(([a, b]) => { const g = []; let h = a; for (const x of v.filter(x => x.h >= a && x.h < b).sort((x, y) => x.h - y.h)) { if (x.h > h) g.push([h, x.h]); h = x.h + x.len; } if (h < b) g.push([h, b]); return g; });
+const span = ([a, b]) => ((a < 12) === (b < 12) && a !== 12 ? time(a).slice(0, -3) : time(a)) + ' to ' + time(b);
+const hrs = n => many(n, 'hour'), weekOf = m => [0, 1, 2, 3, 4, 5].map(i => D.addDays(m, i));
+let weeks = 4, by = 'told', pick = null, all = false, sent = new Set(), cur;
+const CUT = { told: [x => x.told ? 'Got a reminder' : 'No reminder', ['No reminder', 'Got a reminder']], w: [x => LDAY[x.w], LDAY.slice(1)], h: [x => x.h < 10 ? 'Before 10 am' : x.h < 12 ? '10 am to noon' : x.h < 15 ? '1 to 3 pm' : 'After 3 pm', ['Before 10 am', '10 am to noon', '1 to 3 pm', 'After 3 pm']], who: [x => PEOPLE.find(p => p.id === x.who).n, PEOPLE.map(p => p.n)] };
+const range = (a, b) => { const f = D.iso(D.addDays(TODAY, -a * 7)), t = D.iso(D.addDays(TODAY, -b * 7)); return VISITS.filter(x => x.d >= f && x.d < t); }, rate = v => v.length ? v.filter(x => x.missed).length / v.length * 100 : 0, pc = n => n.toFixed(1).replace('.0', '') + '%';
+const nth = n => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'), key = x => x.d + x.h + x.who;
+function draw() {
+  const v = range(weeks, 0), m = v.filter(x => x.missed), was = rate(range(8, 4)), r = rate(v), diff = Math.round((r - was) * 10) / 10;
+  $('#fig').textContent = pc(r) + ' did not come'; $('#why').innerHTML = many(m.length, 'missed visit') + ' of ' + v.length + ', ' + cash(sum(m, x => x.price)) + ' not earned.' + (weeks === 4 ? ' <span>' + (diff ? Math.abs(diff) + ' points ' + (diff > 0 ? 'more' : 'less') + ' than' : 'As many as') + ' in the 4 weeks before.</span>' : '');
+  const [f, names] = CUT[by], C = names.map(n => ({ n, v: v.filter(x => f(x) === n) })).filter(c => c.v.length); if (by !== 'w' && by !== 'h') C.sort((a, b) => rate(b.v) - rate(a.v)); const hi = Math.max(...C.map(c => rate(c.v)), 1);
+  $('#cut').innerHTML = C.map(c => '<button data-n="' + c.n + '" aria-pressed="' + (pick === c.n) + '"><span>' + c.n + '</span><span class="track"><i style="--v:' + rate(c.v) / hi * 100 + '"></i></span><b class="n">' + pc(rate(c.v)) + '</b><small class="n">' + c.v.filter(x => x.missed).length + ' of ' + c.v.length + '<span> visits</span></small></button>').join('');
+  const times = x => VISITS.filter(y => y.missed && y.c === x.c && y.d + y.h.toString().padStart(4, '0') <= x.d + x.h.toString().padStart(4, '0')).length, last = {}; for (const x of m) last[x.c] = x;
+  const L = Object.values(last).filter(x => !pick || m.some(y => y.c === x.c && f(y) === pick)).map(x => ({ ...x, t: times(x) })).sort((a, b) => b.t - a.t || b.d.localeCompare(a.d));
+  $('#lh').textContent = many(L.length, 'person', 'people') + (pick ? ': ' + pick : ' to win back'); $('#clear').hidden = !pick;
+  $('#list').innerHTML = L.slice(0, all ? 999 : 6).map(x => '<li><span><b>' + x.c + '</b><small>' + (x.t > 1 ? 'Missed for the ' + nth(x.t) + ' time' : 'First time') + '</small></span><span class="wh">' + x.s + '<small>' + DAY[x.w] + ' ' + day(D.fromIso(x.d)) + ', ' + time(x.h) + '</small></span><span class="n">' + cash(x.price) + '</span><span class="act">' + (sent.has(key(x)) ? '<span class="ui-status ui-status--done">Text sent</span>' : '<button class="ui-btn ui-btn--sm" data-k="' + key(x) + '" aria-label="Offer ' + x.c + ' a new time">Offer new time</button>') + '</span></li>').join('');
+  $('#morep').hidden = all || L.length <= 6; $('#more').textContent = 'Show all ' + L.length;
+}
+$('#by').addEventListener('ui:change', e => { by = e.detail.value; pick = null; draw(); });
+$('#cut').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; pick = pick === b.dataset.n ? null : b.dataset.n; draw(); $('#cut [data-n="' + b.dataset.n + '"]').focus({ preventScroll: true }); ui.say($('#lh').textContent); };
+$('#clear').onclick = () => { const w = pick; pick = null; draw(); $('#cut [data-n="' + w + '"]').focus(); }; $('#more').onclick = () => { all = true; draw(); $$('#list button')[6]?.focus(); };
+$('#per').onchange = e => { weeks = +e.target.value; pick = null; all = false; draw(); };
+$('#list').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; cur = VISITS.find(x => key(x) === b.dataset.k); $('#mt').textContent = 'Offer ' + cur.c + ' a new time'; $('#mx').value = 'Hi ' + cur.c.split(' ')[0] + ', we missed you on ' + LDAY[cur.w] + ' ' + day(D.fromIso(cur.d)) + '. Would you like a new time? Choose one here: northgate.example/book'; ui.open('msg', b); };
+$('#mf').onsubmit = e => { e.preventDefault(); const k = key(cur), c = cur.c; ui.close('msg'); sent.add(k); draw(); $('#lh').tabIndex = -1; $('#lh').focus({ preventScroll: true }); ui.settle($('#list')); ui.toast('Text sent to ' + c); };
+document.addEventListener('ui:state', () => { const s = ui.state; $('#none').hidden = s !== 'nobody-missed'; $('#body').hidden = s === 'nobody-missed'; by = s === 'by-day' ? 'w' : 'told'; pick = s === 'one-group' ? 'No reminder' : null; $$('#by button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === by)); weeks = 4; all = false; sent.clear(); draw(); });
+</script>
+</body>
+</html>

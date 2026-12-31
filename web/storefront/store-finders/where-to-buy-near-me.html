@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where to buy: shops near you</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  .wrap { margin: 0 auto; padding: var(--sp-8) var(--sp-6) 80px; }
+  .km { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  [tabindex="-1"]:focus { outline: none; }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 80px; } }
+  .map { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-2); }
+  .map svg.town { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .map .sea { fill: color-mix(in oklab, var(--info) 20%, var(--surface)); } .map .river { fill: none; stroke: color-mix(in oklab, var(--info) 20%, var(--surface)); stroke-linecap: round; stroke-linejoin: round; }
+  .map .park { fill: color-mix(in oklab, var(--good) 14%, var(--surface-2)); } .map .road { fill: none; stroke: var(--surface); stroke-linecap: round; stroke-linejoin: round; }
+  .map .lab { position: absolute; transform: translate(-50%, -50%); font-size: 12px; line-height: 16px; color: var(--text); text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface); white-space: nowrap; pointer-events: none; }
+  .pin { position: absolute; width: 30px; height: 30px; margin: -30px 0 0 -15px; display: grid; place-items: center; border: 2px solid var(--surface); border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); background: var(--text); color: var(--surface); font: 600 13px/1 var(--font-ui); padding: 0; }
+  .pin span { transform: rotate(45deg); } button.pin { cursor: pointer; } .pin[aria-pressed="true"], .pin.is-on { background: var(--primary); color: var(--on-primary); z-index: 3; scale: 1.2; }
+  .pin:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; z-index: 4; }
+  .me { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--accent); }
+  .wrap { max-width: 1160px; }
+  .ask { display: flex; gap: var(--sp-3); flex-wrap: wrap; align-items: flex-start; margin: var(--sp-5) 0; } .ask .ui-field { flex: 0 1 280px; }
+  .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-6); align-items: start; }
+  .map { height: 560px; position: sticky; top: var(--sp-4); }
+  .res > li { border-top: 1px solid var(--line); }
+  .shop { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 var(--sp-3); width: 100%; padding: var(--sp-3) var(--sp-2); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; align-items: center; min-height: 64px; }
+  .shop:hover { background: var(--wash-1); } .shop[aria-expanded="true"] { background: var(--wash-accent); } .shop:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .no { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--text); color: var(--surface); font-size: 13px; font-weight: 600; } .shop[aria-expanded="true"] .no { background: var(--primary); color: var(--on-primary); }
+  .shop b { font-weight: var(--fw-strong); } .shop small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .more { padding: 0 var(--sp-2) var(--sp-4) 48px; background: var(--wash-accent); display: grid; gap: var(--sp-3); } .more[hidden] { display: none; }
+  .online { padding: var(--sp-5) 0 0; border-top: 1px solid var(--line); margin-top: var(--sp-2); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } .map { height: 240px; position: relative; top: 0; order: -1; } .ask .ui-field { flex: 1 1 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap"><h1 class="ui-title">Where to buy Pellrow</h1>
+  <div class="ask"><div class="ui-field"><label class="ui-label" for="pl">Suburb or postcode</label><div class="ui-control"><i data-ui-icon="map-pin"></i><input class="ui-input" id="pl" autocomplete="off" aria-describedby="pl-e"></div><p class="ui-error" id="pl-e" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="what">Product</label><span class="ui-select"><select id="what"><option value="">Any product</option><option value="kettle">Kettle, 1.7 L</option><option value="toaster">Toaster, 2 slices</option></select></span></div></div>
+  <div class="two"><section aria-labelledby="t"><h2 class="ui-heading" id="t"></h2><ul class="res" id="res"></ul><div class="online"><p id="on"></p></div></section><div class="map" id="map" role="group" aria-label="Map of the shops in the list"></div></div></main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same shops, places and kettle in every option of this type; x and y are kilometres east and north of the city centre */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const PLACES = [['Brunswick', '3056', -.5, 5.5], ['Melbourne', '3000', 0, 0], ['Port Melbourne', '3207', -1.9, -2.6], ['Richmond', '3121', 3.2, -1], ['Doncaster', '3108', 13.5, 2.9], ['Geelong', '3220', -55, -38], ['Mildura', '3500', -260, 400]].map(([name, code, x, y]) => ({ name, code, x, y, full: `${name} ${code}` }));
+  const SHOPS = [['Harrow Home', 'Brunswick', '412 Sydney Road', -.6, 6.3, '9 pm', 1], ['Moreland Electrical', 'Coburg', '7 Bell Street', .3, 8, '5:30 pm', 0], ['Fennick Kitchenware', 'Carlton', '88 Rathdowne Street', .6, 2.1, '6 pm', 1], ['Essendon Home Centre', 'Essendon', '230 Mount Alexander Road', -4.6, 7.2, '6 pm', 0], ['Harrow Home', 'Preston', '19 High Street', 3.3, 8.6, '9 pm', 1], ['Harrow Home', 'Footscray', '61 Barkly Street', -5.6, 1.1, '7 pm', 1], ['Lantern and Loaf', 'Richmond', '144 Bridge Road', 3.3, -1.2, '5 pm', 0], ['Fennick Kitchenware', 'South Yarra', '302 Chapel Street', 2.6, -3, '6 pm', 1], ['Harrow Home', 'Hawthorn', '590 Glenferrie Road', 6.4, -1, '9 pm', 1], ['St Kilda Cookshop', 'St Kilda', '25 Acland Street', 1.7, -6, '6 pm', 0], ['Bayside Appliances', 'Williamstown', '9 Ferguson Street', -6.1, -4.9, '5:30 pm', 1], ['Harrow Home', 'Doncaster', '619 Doncaster Road', 13.4, 2.6, '9 pm', 1], ['Harrow Home', 'Geelong', '77 Malop Street', -54, -37, '7 pm', 1]].map(([shop, suburb, street, x, y, until, all], i) => ({ id: i, shop, suburb, street, x, y, until, all }));
+  const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), km = (n) => n < 10 ? `${n.toFixed(1)} km` : `${Math.round(n)} km`;
+  const place = (text) => { const t = text.trim().toLowerCase(); return t && PLACES.find((p) => p.code === t || p.full.toLowerCase() === t || p.name.toLowerCase() === t) || t && PLACES.find((p) => t.length > 2 && (p.name.toLowerCase().startsWith(t) || p.code.startsWith(t))); };
+  const near = (p, list = SHOPS) => list.map((s) => ({ ...s, d: far(p, s) })).sort((a, b) => a.d - b.d);
+  /* a place field: takes a postcode or suburb on Enter or on leaving, keeps what was typed when it is not known */
+  const placeField = (input, set) => { const e = document.getElementById(input.id + '-e'); input._ok = (p) => { input.value = p.full; input.removeAttribute('aria-invalid'); e.hidden = true; };
+    const go = () => { const p = place(input.value); if (p) { input._ok(p); set(p); } else { input.setAttribute('aria-invalid', 'true'); e.innerHTML = `${icon('alert', 'sm')}<span>${input.value.trim() ? 'We do not know that place. Try a suburb or a postcode, such as 3056' : 'Type a suburb or a postcode, such as 3056'}</span>`; e.hidden = false; } };
+    input.addEventListener('change', go); input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); go(); } }); input._go = go; };
+  const kettle = `<svg viewBox="0 0 160 150" role="img" aria-label="Pellrow kettle"><path d="M112 58c22-6 30 8 27 28-2 16-10 28-24 30" fill="none" stroke="var(--k)" stroke-width="9" stroke-linecap="round"/><path d="M44 62 20 50c-3-1-5 2-3 4l25 34z" fill="var(--k)"/><path d="M50 44h56c6 26 12 52 14 82a6 6 0 0 1-6 6H42a6 6 0 0 1-6-6c2-30 8-56 14-82z" fill="var(--k)"/><path d="M50 44c4-14 14-20 28-20s24 6 28 20z" fill="var(--k)"/><path d="M48 46h60" stroke="var(--surface)" stroke-width="2"/><circle cx="78" cy="17" r="7" fill="var(--k2)"/><rect x="34" y="128" width="88" height="10" rx="4" fill="var(--k2)"/><path d="M60 64c-4 18-6 32-7 48" stroke="var(--surface)" stroke-width="4" stroke-linecap="round" opacity=".35"/></svg>`;
+  /* a drawn map of the bay: the view is a centre and how many kilometres fit in the shorter side */
+  const pts = (a) => a.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${-y}`).join('');
+  const TOWN = `<path class="sea" d="${pts([[-90, -52], [-62, -40], [-50, -40], [-34, -26], [-20, -14], [-10, -9], [-7, -6.4], [-5.6, -5.9], [-5.2, -4.4], [-4.6, -3.2], [-3.6, -3.4], [-2.2, -3.5], [-.6, -4.3], [.6, -5.4], [1.2, -7], [2.4, -9], [4, -13], [8, -24], [10, -60], [-90, -90]])}Z"/><path class="park" d="${pts([[-1.8, 4.6], [-.9, 4.8], [-.8, 2.9], [-1.7, 2.8]])}ZM${pts([[1.2, -1.2], [2.2, -1.4], [2, -2.6], [1, -2.4]]).slice(1)}ZM${pts([[5.2, 4.2], [7.6, 4.8], [8, 3.4], [5.6, 2.6]]).slice(1)}Z"/>
+    <path class="river" stroke-width=".32" d="${pts([[20, 6.6], [14, 5.4], [11, 4], [8.4, 3.2], [6.6, 1.8], [5, 1.2], [4.8, -.4], [3.4, -2], [1.6, -.8], [0, -.7], [-1.8, -.4], [-3.4, -.9], [-4.4, -2.2], [-4.4, -3.6]])}"/>
+    <g class="road"><path stroke-width=".26" d="${pts([[-.6, 20], [-.5, 5], [0, 0], [1.4, -5], [4, -10]])}${pts([[3.6, 20], [3.2, 8], [1, 1.6]])}${pts([[-20, 6], [-5.6, 1.4], [0, .6], [6, .2], [20, .8]])}${pts([[-60, -34], [-14, -4], [-6, -2.4], [-2, -2], [3, -3.4], [20, -9]])}${pts([[5.4, 2], [9, 2.6], [20, 3]])}"/><path stroke-width=".12" d="${pts([[-9, 8.2], [0, 8], [12, 7.4]])}${pts([[-9, 5], [4, 5.2], [14, 7]])}${pts([[-5.4, 12], [-4.6, 6], [-3, 2]])}${pts([[6.4, 4], [6.4, -9]])}${pts([[2.6, 2], [2.6, -8]])}${pts([[-6, 1], [-6.2, -5]])}${pts([[10.5, 8], [10.5, -9]])}${pts([[-9, 1], [-9, 9]])}"/></g>`;
+  const makeMap = (el, draw) => { el.insertAdjacentHTML('afterbegin', `<svg class="town" aria-hidden="true">${TOWN}</svg><div class="lay"></div>`); const svg = $('.town', el), lay = $('.lay', el), m = { x: 0, y: 0, span: 16, el, lay, svg };
+    m.at = (x, y) => [(x - m.x) * m.k + el.clientWidth / 2, (m.y - y) * m.k + el.clientHeight / 2]; m.from = (px, py) => [(px - el.clientWidth / 2) / m.k + m.x, m.y - (py - el.clientHeight / 2) / m.k];
+    m.css = (x, y) => { const [l, t] = m.at(x, y); return `left:${l.toFixed(1)}px;top:${t.toFixed(1)}px`; };
+    m.draw = () => { const w = el.clientWidth, hh = el.clientHeight; if (!w || !m.ready) return; m.k = Math.min(w, hh) / m.span; svg.setAttribute('viewBox', `${m.x - w / 2 / m.k} ${-m.y - hh / 2 / m.k} ${w / m.k} ${hh / m.k}`); draw(m); };
+    m.names = (dx, dy) => m.span > 34 ? '' : SHOPS.map((s) => `<span class="lab" style="${m.css(s.x, s.y)};margin:${dy}px 0 0 ${dx}px">${s.suburb}</span>`).join('');
+    m.look = (x, y, span) => { Object.assign(m, { x, y, span, ready: true }); m.draw(); }; new ResizeObserver(() => m.draw()).observe(el); return m; };
+  let at, open, list = [];
+  const phone = (s) => `(03) 5550 ${1200 + s.id * 37}`;
+  const map = makeMap($('#map'), (m) => { m.lay.innerHTML = `${m.names(0, 10)}${at ? `<span class="me" style="${m.css(at.x, at.y)}"></span>` : ''}${list.map((s, i) => `<button class="pin" type="button" data-id="${s.id}" aria-pressed="${s.id === open}" aria-label="${i + 1}, ${s.shop}, ${s.suburb}" style="${m.css(s.x, s.y)}"><span>${i + 1}</span></button>`).join('')}`; });
+  const fit = () => { const p = [at, ...list], xs = p.map((s) => s.x), ys = p.map((s) => s.y), X = Math.max(...xs), x = Math.min(...xs), Y = Math.max(...ys), y = Math.min(...ys), e = $('#map'), a = e.clientWidth / e.clientHeight; map.look((X + x) / 2, (Y + y) / 2 + .4, Math.max(5, Y - y, (X - x) / Math.max(1, a)) * 1.45); };
+  const draw = (refit) => { const w = $('#what').value, ok = SHOPS.filter((s) => w !== 'toaster' || s.all), all = near(at, ok); list = all.filter((s) => s.d < 100).slice(0, 5); if (!list.some((s) => s.id === open)) open = null;
+    $('#t').textContent = list.length ? `${list.length} nearest shops` : `No shop within 100 km of ${at.name}`;
+    $('#res').innerHTML = list.map((s, i) => `<li><button class="shop" type="button" data-id="${s.id}" aria-expanded="${s.id === open}" aria-controls="m${s.id}"><span class="no">${i + 1}</span><span><b>${s.shop}</b><small>${s.suburb}, ${s.all ? 'has everything we make' : 'has our kettles'}</small></span><span class="km">${km(s.d)}</span></button><div class="more" id="m${s.id}"${s.id === open ? '' : ' hidden'}><p>${s.street}, ${s.suburb}<br>Open today until ${s.until}</p><div class="ui-row ui-row--wrap"><button class="ui-btn" data-ui-copy="${s.street}, ${s.suburb}">Copy address</button><a class="ui-btn" href="tel:${phone(s).replace(/\D/g, '')}">${icon('phone')}${phone(s)}</a></div></div></li>`).join('');
+    $('#on').innerHTML = `${list.length ? 'No time to go there?' : 'These send it to you:'} <a class="ui-link" href="#harrow">Harrow Home online</a>, <a class="ui-link" href="#fennick">Fennick Kitchenware online</a>`; $('#map').hidden = !list.length; if (list.length) refit ? fit() : map.draw(); };
+  const show = (id, from) => { open = open === id && from === 'list' ? null : id; $$('.shop').forEach((b) => { const on = +b.dataset.id === open; b.setAttribute('aria-expanded', on); document.getElementById(`m${b.dataset.id}`).hidden = !on; }); $$('.pin').forEach((p) => p.setAttribute('aria-pressed', +p.dataset.id === open)); if (from === 'pin') $(`.shop[data-id="${id}"]`).scrollIntoView({ block: 'nearest' }); };
+  document.addEventListener('click', (e) => { const p = e.target.closest('.pin'), s = e.target.closest('.shop'); if (p) show(+p.dataset.id, 'pin'); if (s) show(+s.dataset.id, 'list'); });
+  $('#what').addEventListener('change', () => { draw(true); ui.say($('#t').textContent); });
+  placeField($('#pl'), (p) => { at = p; open = null; draw(true); ui.say($('#t').textContent); });
+  document.addEventListener('ui:state', () => { const k = ui.state; at = k === 'no-shop-near' ? PLACES[6] : PLACES[0]; open = null; $('#what').value = k === 'one-product' ? 'toaster' : ''; if (k === 'shop-open') open = 2; $('#pl')._ok(at); draw(true); });
+}
+</script>
+</body>
+</html>

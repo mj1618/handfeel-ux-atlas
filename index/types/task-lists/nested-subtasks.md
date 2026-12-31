@@ -89,6 +89,8 @@ Rebuild it with the product's own components.
 - [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
 - [Tree and pivot tables](https://mj1618.github.io/handfeel-ux-atlas/index/types/tree-tables.md): See a total and what it is made of, as deep as needed.
 - Alternative to [Nested drag-and-drop list](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering/nested-drag.md) in Trees and reordering: Drag up or down to change the order, and right to put a row inside the one above.
+- Alternative to [Epic with a progress bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks/epic-with-progress.md) in Linked, parent and duplicate tasks: One large task: how many of its tasks are done, a bar by status, and the tasks below.
+- Alternative to [Epic list that opens to its tasks](https://mj1618.github.io/handfeel-ux-atlas/index/types/linked-tasks/epics-that-open.md) in Linked, parent and duplicate tasks: A list of large pieces, each with its own bar. Press one and its tasks open below.
 
 ## Tested by agents, not by people
 

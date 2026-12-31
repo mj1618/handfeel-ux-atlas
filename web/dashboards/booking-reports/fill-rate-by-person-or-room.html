@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill rate by person or room</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-20); line-height: 32px; letter-spacing: -.012em; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.why { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .why span { color: var(--text-muted); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.rows > li { border-bottom: 1px solid var(--line); }
+.n { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); border-radius: 4px; }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 38px; line-height: 44px; } }
+.per { display: flex; align-items: center; gap: var(--sp-1); } .per b { min-width: 172px; text-align: center; }
+.grid { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; margin-inline: -3px; }
+.grid th { font-weight: var(--fw-medium); font-size: var(--fs-13); color: var(--text-muted); text-align: center; padding: 4px 0; } .grid th:first-child { width: 30%; }
+.grid tbody th, .grid thead th:first-child { text-align: left; padding-right: var(--sp-3); } .grid tbody th { color: var(--text); font-size: var(--fs-14); overflow-wrap: anywhere; } .grid tbody th small { display: block; font-weight: var(--fw-regular); font-size: var(--fs-13); color: var(--text-muted); }
+.grid td { padding: 0; height: 56px; text-align: center; }
+.cell { width: 100%; height: 56px; border: 0; border-radius: 4px; font: inherit; font-variant-numeric: tabular-nums; color: var(--text); background: color-mix(in oklab, var(--c1) calc(var(--v) * .23%), var(--surface-2)); cursor: pointer; }
+.cell:hover { box-shadow: inset 0 0 0 2px var(--line-field); } .cell.low { box-shadow: inset 0 0 0 1px var(--line-press); background: var(--surface); font-weight: var(--fw-strong); } .cell.low:hover { box-shadow: inset 0 0 0 2px var(--line-field); }
+.off { color: var(--text-muted); font-size: var(--fs-13); } .tot { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.key { font-size: var(--fs-13); color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); align-items: center; } .key i { display: inline-block; width: 22px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; background: color-mix(in oklab, var(--c1) 23%, var(--surface-2)); } .key i.l { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-press); }
+#pop { width: 300px; } #pop ul { list-style: none; padding: 0; } #pop li { padding: 6px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .per { width: 100%; justify-content: space-between; }
+  .grid, .grid tbody { display: block; margin: 0; } .grid thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .grid tr { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; padding-bottom: var(--sp-4); } .grid tbody th { grid-column: 1 / -1; width: auto; } .grid tbody th:first-child { width: auto; } .grid td { height: auto; min-width: 0; font-size: var(--fs-12); } .grid td::before { content: attr(data-l); display: block; font-weight: var(--fw-regular); font-size: var(--fs-12); color: var(--text-muted); } .cell, .grid td > span { height: 44px; font-size: var(--fs-13); } .grid td > span { display: grid; place-items: center; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1>Fill rate</h1><div class="per" role="group" aria-label="Week"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Week before"><i data-ui-icon="chevron-left"></i></button><b id="wk" aria-live="polite"></b><button class="ui-btn ui-btn--icon" id="next" aria-label="Next week"><i data-ui-icon="chevron-right"></i></button></div></header>
+  <section class="ui-stack"><div><p class="ui-title" id="ans"></p><p class="ui-muted" id="sub"></p></div>
+  <div class="ui-spread"><span class="ui-segment" role="group" aria-label="Show"><button aria-pressed="true" data-value="people">People</button><button aria-pressed="false" data-value="rooms">Rooms</button></span><label class="ui-row ui-small"><span id="sl">Order</span><span class="ui-select ui-select--sm"><select id="ord" aria-labelledby="sl"><option value="free">Most free first</option><option value="full">Fullest first</option><option value="name">By name</option></select></span></label></div>
+  <table class="grid" id="g"><caption class="ui-sr" id="cap"></caption><thead id="gh"></thead><tbody id="gb"></tbody></table>
+  <p class="key"><span><i class="l"></i>Under half full</span><span><i></i>Full. The stronger the colour, the fuller</span><span>Press a day for its free times</span></p></section>
+</main>
+<div class="ui-popover ui-popover--sheet" id="pop" popover aria-labelledby="pt"><div class="ui-stack ui-stack--sm"><h2 class="ui-strong" id="pt"></h2><p class="ui-small ui-muted" id="ps"></p><ul id="pl"></ul><button class="ui-btn" id="copy"><i data-ui-icon="copy"></i>Copy free times</button></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], LDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()], sum = (a, f = x => x) => a.reduce((t, x) => t + f(x), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => '$' + Math.round(n).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// ---- The same invented clinic in every booking option. A person works 9 to 5 with an hour for lunch, on Saturday until 1.
+const TODAY = D.today(), CLOSED = { '2026-12-25': 'Christmas Day', '2026-12-26': 'Closed', '2027-01-01': 'New Year’s Day' };
+const PEOPLE = [
+  { id: 'priya', n: 'Priya Raghunathan', job: 'Physiotherapy', p: .8, on: [1, 2, 3, 4, 5], room: () => 'Room 1', does: [['Follow-up physiotherapy', 30, 95], ['First physiotherapy visit', 60, 160]] },
+  { id: 'malik', n: 'Malik Osei', job: 'Physiotherapy', p: .74, on: [2, 3, 4, 5, 6], room: () => 'Room 2', does: [['Follow-up physiotherapy', 30, 95], ['First physiotherapy visit', 60, 160]] },
+  { id: 'imogen', n: 'Imogen Kaur', job: 'Massage', p: .8, on: [1, 3, 5, 6], room: () => 'Room 3', does: [['Massage, 60 minutes', 60, 120], ['Massage, 30 minutes', 30, 70]] },
+  { id: 'seun', n: 'Oluwaseun Adebayo-Fitzgerald', job: 'Podiatry', p: .6, on: [1, 2, 4], room: w => w === 1 ? 'Room 2' : 'Room 4', does: [['Podiatry visit', 30, 88]] },
+  { id: 'rosa', n: 'Rosa Lindqvist', job: 'Dietitian', p: .3, on: [2, 4], room: () => 'Room 3', does: [['Dietitian, first visit', 60, 140], ['Dietitian, follow-up', 30, 75]] },
+  { id: 'tom', n: 'Tom Delgado', job: 'Exercise therapy', p: .46, on: [1, 2, 3, 4, 5], room: () => 'Gym', does: [['Exercise session', 60, 85]] }];
+const ROOMS = ['Room 1', 'Room 2', 'Room 3', 'Room 4', 'Gym'];
+const time = h => h === 12 ? 'noon' : (Math.floor(h) % 12 || 12) + (h % 1 ? ':30' : '') + (h < 12 ? ' am' : ' pm');
+const monday = d => D.addDays(d, -((d.getDay() + 6) % 7));
+const VISITS = (() => {
+  const r = rnd(4711), out = [], A = 'Ailsa Ben Carmen Dev Elena Farid Grace Hugo Ines Jonas Kira Leo Mina Noah Olga Pavel Quinn Ruth Sami Tess'.split(' '), B = 'McKinnon Okafor Tanaka Moreau Krause Menon Whitcombe Ashgrove Calloway Marlowe Redfern Thornbury'.split(' ');
+  for (let d = D.fromIso('2026-10-05'); D.iso(d) <= '2027-01-09'; d = D.addDays(d, 1)) {
+    const w = d.getDay(), iso = D.iso(d); if (!w || CLOSED[iso]) continue;
+    const ahead = d >= TODAY ? Math.max(.25, .8 - (d - TODAY) / 864e5 * .06) : 1;
+    for (const p of PEOPLE) if (p.on.includes(w)) for (const [a, b] of w === 6 ? [[9, 13]] : [[9, 12], [13, 17]]) for (let h = a; h < b;) {
+      const s = p.does[r() < .68 || p.does.length === 1 ? 0 : 1], len = Math.min(s[1] / 60, b - h);
+      if (len < s[1] / 60 || r() > p.p * ahead * [0, .9, 1.04, .88, 1.08, .84, 1.12][w]) { h += .5; continue; }
+      const told = r() < .8, i = Math.floor(r() ** 1.1 * 240), missed = d < TODAY && r() < (told ? .032 : .15) * (h < 10 ? 1.7 : 1) * (i < 14 ? 2.6 : 1);
+      out.push({ d: iso, w, h, len, who: p.id, room: p.room(w), s: s[0], price: s[2], told, missed, c: A[i % 20] + ' ' + B[Math.floor(i / 20)] }); h += len;
+    }
+  }
+  return out;
+})();
+// Open hours and visits of one day, for everybody, one person or one room.
+const hoursOf = w => w === 6 ? 4 : 7, blocks = w => w === 6 ? [[9, 13]] : [[9, 12], [13, 17]];
+function look(d, who, room) {
+  const iso = D.iso(d), w = d.getDay(), closed = CLOSED[iso], on = closed ? [] : PEOPLE.filter(p => p.on.includes(w) && (!who || p.id === who)), v = VISITS.filter(x => x.d === iso && (!who || x.who === who) && (!room || x.room === room));
+  const open = closed ? 0 : room ? hoursOf(w) : on.length * hoursOf(w), full = sum(v, x => x.len), missed = sum(v.filter(x => x.missed), x => x.len);
+  return { d, iso, closed, on, v, open, full, missed, free: open - full, pct: open ? Math.round(full / open * 100) : 0 };
+}
+const gaps = (v, w) => blocks(w).flatMap(([a, b]) => { const g = []; let h = a; for (const x of v.filter(x => x.h >= a && x.h < b).sort((x, y) => x.h - y.h)) { if (x.h > h) g.push([h, x.h]); h = x.h + x.len; } if (h < b) g.push([h, b]); return g; });
+const span = ([a, b]) => ((a < 12) === (b < 12) && a !== 12 ? time(a).slice(0, -3) : time(a)) + ' to ' + time(b);
+const hrs = n => many(n, 'hour'), weekOf = m => [0, 1, 2, 3, 4, 5].map(i => D.addDays(m, i));
+let wk, view = 'people', ord = 'free', text = ''; const FIRST = D.fromIso('2026-10-05'), LAST = D.fromIso('2027-01-04');
+const lines = () => view === 'people' ? PEOPLE.map(p => ({ id: p.id, n: p.n, sub: p.job, get: d => p.on.includes(d.getDay()) ? look(d, p.id) : { closed: CLOSED[D.iso(d)], open: 0, full: 0, free: 0, v: [] } })) : ROOMS.map(r => ({ id: r, n: r, sub: [...new Set(PEOPLE.filter(p => p.on.some(w => p.room(w) === r)).map(p => p.n.split(' ')[0]))].join(', '), get: d => look(d, '', r) }));
+function draw() {
+  const days = weekOf(wk), now = D.iso(wk) === D.iso(monday(TODAY)), later = wk > TODAY;
+  const L = lines().map(l => { const c = days.map(d => l.get(d)), open = sum(c, x => x.open), full = sum(c, x => x.full); return { ...l, c, open, full, free: open - full, pct: open ? Math.round(full / open * 100) : 0 }; });
+  L.sort((a, b) => ord === 'name' ? a.n.localeCompare(b.n) : ord === 'free' ? a.pct - b.pct : b.pct - a.pct);
+  const low = [...L].filter(l => l.open).sort((a, b) => a.pct - b.pct)[0], O = sum(L, l => l.open), F = sum(L, l => l.full), ahead = now || later;
+  $('#wk').textContent = now ? 'This week' : 'Week of ' + day(wk); $('#prev').disabled = wk <= FIRST; $('#next').disabled = wk >= LAST;
+  $('#ans').textContent = low.n + (ahead ? ' is' : ' was') + ' booked least: ' + low.pct + '%'; $('#sub').textContent = (view === 'people' ? 'Everybody together: ' : 'All rooms together: ') + Math.round(F / O * 100) + '%, ' + F + ' of ' + hrs(O) + '.';
+  $('#cap').textContent = 'Share of open hours that ' + (ahead ? 'are' : 'were') + ' booked, ' + (view === 'people' ? 'by person' : 'by room') + ' and day';
+  $('#gh').innerHTML = '<tr><th scope="col">' + (view === 'people' ? 'Person' : 'Room') + '</th>' + days.map(d => '<th scope="col">' + DAY[d.getDay()] + ' ' + d.getDate() + '</th>').join('') + '<th scope="col">Week</th></tr>';
+  $('#gb').innerHTML = L.map(l => '<tr><th scope="row">' + l.n + '<small>' + l.sub + '</small></th>' + l.c.map((c, i) => '<td data-l="' + DAY[days[i].getDay()] + '">' + (c.open ? '<button class="cell' + (c.pct < 50 ? ' low' : '') + '" style="--v:' + c.pct + '" data-ui-popover="pop" data-r="' + l.id + '" data-d="' + c.iso + '" aria-label="' + l.n + ', ' + LDAY[days[i].getDay()] + ', ' + c.pct + '% full">' + c.pct + '%</button>' : '<span class="off">' + (c.closed ? 'Closed' : 'Off') + '</span>') + '</td>').join('') + '<td data-l="Week"><span class="tot">' + (l.open ? l.pct + '%' : '') + '</span></td></tr>').join('');
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return;
+  const d = D.fromIso(b.dataset.d), l = lines().find(x => x.id === b.dataset.r), c = l.get(d), g = gaps(c.v, d.getDay());
+  $('#pt').textContent = l.n + ', ' + LDAY[d.getDay()] + ' ' + day(d); $('#ps').textContent = many(c.v.length, 'visit') + ', ' + c.full + ' of ' + hrs(c.open) + ' booked' + (g.length ? '. Free:' : '. Nothing free.');
+  $('#pl').innerHTML = g.map(x => '<li>' + span(x) + '</li>').join(''); $('#copy').hidden = !g.length; text = l.n + ', ' + LDAY[d.getDay()] + ' ' + day(d) + ': ' + g.map(span).join(', '); }, true);
+$('#copy').onclick = async () => { try { await navigator.clipboard.writeText(text); ui.hide($('#pop')); ui.toast('Free times copied'); } catch { ui.toast('Copying is blocked here. Select the times instead.', { kind: 'warn' }); } };
+$('#gb').onkeydown = e => { const k = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key], b = e.target.closest('.cell'); if (!k || !b) return; e.preventDefault();
+  const R = $$('#gb tr'), y = R.indexOf(b.closest('tr')), x = [...b.closest('tr').children].indexOf(b.parentElement); for (let i = 1; i < 8; i++) { const t = R[y + k[1] * i]?.children[x + k[0] * i]?.querySelector('.cell'); if (t) return t.focus(); } };
+$('.ui-segment').addEventListener('ui:change', e => { view = e.detail.value; draw(); }); $('#ord').onchange = e => { ord = e.target.value; draw(); };
+const go = n => { wk = D.addDays(wk, n * 7); draw(); }; $('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1);
+document.addEventListener('ui:state', () => { const s = ui.state; view = s === 'rooms' ? 'rooms' : 'people'; $$('.ui-segment button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === view)); wk = D.fromIso({ 'next-week': '2027-01-04', 'holiday-week': '2026-12-21' }[s] || '2026-12-14'); draw(); });
+</script>
+</body>
+</html>

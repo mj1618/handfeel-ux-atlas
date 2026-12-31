@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare ways to catch up</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same in every option */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+[tabindex="-1"]:focus { outline: none; }
+.page { box-sizing: border-box; max-width: var(--w, 1000px); margin: 0 auto; padding: 32px 32px 40px; }
+.page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; }
+.lead { margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-strong); }
+.foot { position: sticky; bottom: 0; z-index: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding: 12px 0 16px; border-top: 1px solid var(--line); background: var(--surface); }
+.foot p { flex: 1 1 240px; min-width: 0; margin: 0; line-height: 20px; }
+@media (max-width: 640px) { .page { padding: 20px 16px 0; } .page h1 { font-size: 22px; line-height: 28px; } .lead { font-size: var(--fs-14); line-height: 20px; } .foot { margin: 16px -16px 0; padding: 12px 16px; } .foot .ui-btn { flex: 1 1 auto; } .foot .ui-row { flex: 1 1 100%; } }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 24px 0; }
+.c { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid var(--line-press); border-radius: var(--r-lg); cursor: pointer; }
+.c:hover { background: var(--wash-1); } .c:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+.c .top { display: flex; align-items: center; gap: 8px; font-weight: var(--fw-strong); } 
+.c .big { margin-top: 12px; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; } .c .sub { color: var(--text-muted); }
+.c dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); } .c dt { color: var(--text-muted); } .c dd { margin: 0; text-align: right; }
+#sm { display: list-item; width: fit-content; padding: 4px 0; }
+.late { color: var(--bad) !important; font-weight: var(--fw-medium); }
+.mv { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 40px; } .mv li { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); break-inside: avoid; } .mv span:first-child { flex: 1; min-width: 0; } .mv .o { color: var(--text-muted); white-space: nowrap; } .mv b { font-weight: var(--fw-strong); white-space: nowrap; }
+@media (max-width: 760px) { .three { grid-template-columns: 1fr; gap: 8px; margin: 16px 0; } .c { padding: 12px; } .c .big { margin-top: 2px; font-size: var(--fs-20); line-height: 26px; } .c dl { margin-top: 6px; padding-top: 8px; } .mv { columns: 1; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 id="h"></h1>
+  <p class="lead" id="lead"></p>
+  <div class="three" role="radiogroup" aria-label="Ways to catch up" id="three"></div>
+  <details id="det"><summary class="ui-link" id="sm"></summary><ul class="mv" id="mv"></ul></details>
+  <div class="foot" data-ui-foot><p id="sum" aria-live="polite"></p><button class="ui-btn" id="back" hidden>Undo</button><button class="ui-btn ui-btn--primary" id="go">Use this plan</button></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape;
+/* Draw a part again and leave the focus on the same control. */
+function draw(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) el.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true });
+}
+const many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
+/* Days as whole numbers. Working days leave out weekends and two public holidays. */
+const day = s => Date.UTC(...s.split('-').map((x, i) => i === 1 ? x - 1 : +x)) / 864e5;
+const HOLIDAYS = new Set([day('2027-01-01'), day('2027-01-26')]);
+const weekday = n => (n + 4) % 7, isWork = n => weekday(n) % 6 !== 0 && !HOLIDAYS.has(n);
+function add(n, k) { const s = Math.sign(k); for (k = Math.abs(k); k;) { n += s; if (isWork(n)) k--; } return n; }
+const last = (s, len) => add(s, len - 1);
+function between(a, b) { let k = 0; const s = Math.sign(b - a); while (a !== b) { a += s; if (isWork(a)) k += s; } return k; }
+const text = n => { const d = new Date(n * 864e5); return `${ui.date.DAYS[d.getUTCDay()].slice(0, 3)} ${d.getUTCDate()} ${ui.date.MONTHS[d.getUTCMonth()].slice(0, 3)}`; };
+const short = n => text(n).slice(4);
+const later = k => k ? `${many(Math.abs(k), 'day')} ${k > 0 ? 'later' : 'earlier'}` : 'stays';
+const TASKS = [
+  { id: 'home', name: 'Home page design', who: 'Priya', s: '2027-01-04', len: 5, after: [] },
+  { id: 'prod', name: 'Product page design', who: 'Priya', s: '2027-01-11', len: 4, after: ['home'] },
+  { id: 'photo', name: 'Product photos', who: 'Sam', s: '2027-01-11', len: 6, after: [] },
+  { id: 'words', name: 'Product texts', who: 'Ella', s: '2027-01-11', len: 8, after: [] },
+  { id: 'ok', name: 'Client approves the design', who: 'Rosa', s: '2027-01-18', len: 1, after: ['prod'] },
+  { id: 'bhome', name: 'Build the home page', who: 'Tom', s: '2027-01-19', len: 4, after: ['ok'] },
+  { id: 'bprod', name: 'Build the product pages', who: 'Noor', s: '2027-01-19', len: 7, after: ['ok'] },
+  { id: 'pay', name: 'Card payments', who: 'Tom', s: '2027-01-27', len: 4, after: ['bhome'] },
+  { id: 'load', name: 'Load 240 products', who: 'Ella', s: '2027-02-01', len: 5, after: ['bprod', 'photo', 'words'] },
+  { id: 'test', name: 'Test orders', who: 'Sam', s: '2027-02-09', len: 4, after: ['pay', 'load'] },
+  { id: 'train', name: 'Staff training', who: 'Imogen', s: '2027-02-17', len: 1, after: ['test'], fixed: 'Room is booked' },
+  { id: 'launch', name: 'Launch of the online shop', who: 'Everybody', s: '2027-02-26', len: 1, after: ['train'], fixed: 'Promised to the client' },
+].map(t => ({ ...t, s: day(t.s) }));
+const byId = Object.fromEntries(TASKS.map(t => [t.id, t]));
+const PROMISED = byId.launch.s, slip = ui.state === 'none-keeps-the-date' ? 18 : 12;
+const WAYS = [
+  { id: 'later', name: 'Launch later', len: {}, cost: 0, give: 'The promised date' },
+  { id: 'help', name: 'Add a developer', len: { bprod: 3, pay: 3 }, cost: 4140, give: 'Nothing' },
+  { id: 'half', name: 'Launch with fewer products', len: { load: 3, test: 2 }, cost: 0, give: '120 products wait until March' },
+];
+/* The same tasks with other lengths. Training needs the tests, the launch needs three days after training. */
+for (const w of WAYS) {
+  const at = {};
+  for (const t of TASKS) {
+    let s = t.id === 'prod' ? add(t.s, slip) : t.s;
+    if (t.id === 'home') { at.home = { s, e: add(last(s, t.len), slip) }; continue; }
+    for (const id of t.after) s = Math.max(s, add(at[id].e, t.id === 'launch' ? 4 : 1));
+    at[t.id] = { s, e: last(s, w.len[t.id] || t.len) };
+  }
+  w.at = at; w.launch = at.launch.s; w.by = between(PROMISED, w.launch); w.moves = TASKS.filter(t => at[t.id].s !== t.s);
+}
+let pick = 'half', used = false;
+$('#three').innerHTML = WAYS.map(w => `<label class="c"><span class="top"><input class="ui-radio" type="radio" name="way" value="${w.id}">${w.name}</span><span class="big">${text(w.launch)}</span><span class="sub ${w.by ? 'late' : ''}">${w.by ? later(w.by) + ' than promised' : 'Launch as promised'}</span><dl><dt>Extra cost</dt><dd class="ui-num">${w.cost ? ui.money(w.cost).replace('.00', '') : 'None'}</dd><dt>You give up</dt><dd>${w.give}</dd></dl></label>`).join('');
+function show() {
+  const w = WAYS.find(x => x.id === pick);
+  $$('[name=way]').forEach(i => { i.checked = i.value === pick; i.closest('.c').hidden = used && i.value !== pick; });
+  $('#h').textContent = used ? `The launch is on ${text(w.launch)}` : `The design is ${slip} days late. How do we catch up?`;
+  $('#lead').innerHTML = used ? `${w.name}. ${many(w.moves.length, 'task')} have new dates.` : WAYS.some(x => !x.by) ? `The launch is promised for <b>${text(PROMISED)}</b>.` : `No way keeps the promised <b>${text(PROMISED)}</b>. Tell the client before you choose.`;
+  $('#sm').textContent = `See the ${w.moves.length} dates that move`;
+  $('#mv').innerHTML = w.moves.map(t => `<li><span>${esc(t.name)}</span><span class="o">${short(t.s)}</span><b>${short(w.at[t.id].s)}</b></li>`).join('');
+  $('#sum').textContent = used ? 'Plan saved.' : 'Nothing changes until you choose.'; $('#go').hidden = used; $('#back').hidden = !used;
+}
+$('#three').addEventListener('change', e => { pick = e.target.value; show(); });
+$('#go').onclick = () => { used = true; show(); ui.settle($('#back')); $('#back').focus({ preventScroll: true }); };
+$('#back').onclick = () => { used = false; show(); $('#go').focus({ preventScroll: true }); };
+if (ui.state === 'dates-open') { pick = 'help'; $('#det').open = true; }
+if (ui.state === 'plan-used') used = true;
+if (slip === 18) pick = WAYS.slice().sort((a, b) => a.by - b.by || a.cost - b.cost)[0].id;
+show();
+</script>
+</body>
+</html>

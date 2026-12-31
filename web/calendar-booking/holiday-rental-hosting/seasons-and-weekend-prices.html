@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seasons and weekend prices</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 32px 32px 48px; display: grid; gap: 28px; } .wrap > * { min-width: 0; }
+.head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .head h1 { margin: 0 auto 0 0; font-size: var(--fs-24); line-height: var(--lh-24); }
+.year { display: grid; grid-template-columns: repeat(52, minmax(0, 1fr)); gap: 2px; align-items: end; height: 148px; border-bottom: 1px solid var(--line-press); } .year i { display: block; border-radius: 2px 2px 0 0; background: var(--k); }
+.months { display: grid; grid-template-columns: repeat(12, 1fr); font-size: var(--fs-13); color: var(--text-muted); margin-top: 6px; }
+.check { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .check .ui-control { width: 190px; } .check output { font-size: var(--fs-16); }
+.rows { list-style: none; margin: 0; padding: 0; } .r { display: grid; grid-template-columns: minmax(0, 1fr) 248px 104px 104px 116px 36px; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.r.is-head { padding: 0 0 8px; color: var(--text-muted); font-size: var(--fs-13); border-color: var(--line-press); }
+.nm { display: flex; align-items: center; gap: 10px; min-width: 0; } .nm::before { content: ''; width: 12px; height: 12px; border-radius: 3px; background: var(--k); flex: none; } .nm > * { flex: 1; min-width: 0; }
+.why { grid-column: 1 / -1; margin: -4px 0 0 22px; } .lb { display: none; }
+@media (max-width: 860px) {
+  .wrap { padding: 20px 16px 40px; gap: 24px; } .year { gap: 1px; height: 104px; } .months span:nth-child(even) { visibility: hidden; } .r.is-head { display: none; }
+  .r { grid-template-columns: 1fr 1fr 1fr; padding: 16px 0; } .nm { grid-column: 1 / 3; } .r > .cut { grid-row: 1; grid-column: 3; justify-self: end; } .dates { grid-column: 1 / -1; } .lb { display: block; font-size: var(--fs-13); color: var(--text-muted); margin-bottom: 4px; } .why { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head"><h1>Prices for Seaview Cottage</h1><button class="ui-btn" id="new"><i data-ui-icon="plus"></i>Add a season</button></div>
+  <div><div class="year" id="year" role="img"></div><div class="months" id="mon" aria-hidden="true"></div></div>
+  <form id="f" novalidate>
+    <div class="r is-head" aria-hidden="true"><span>Season</span><span>Nights</span><span>Sun to Thu</span><span>Fri and Sat</span><span>Shortest stay</span><span></span></div>
+    <ul class="rows" id="rows"></ul>
+    <div class="ui-savebar" id="bar" hidden><p id="diff" aria-live="polite"></p><button class="ui-btn" type="button" id="no">Discard</button><button class="ui-btn ui-btn--primary">Save prices</button></div>
+  </form>
+  <div class="check"><label for="ck">What does a guest pay on</label><div class="ui-control" data-ui-date id="ckb"><input class="ui-input" id="ck" data-value="2027-01-23" data-min="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div><output id="ans" for="ck"></output></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const D = ui.date, iso = d => D.iso(d), at = s => D.fromIso(s), add = (s, n) => iso(D.addDays(at(s), n)), dow = s => at(s).getDay();
+const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (s, w = true, m = true) => `${w ? DN[dow(s)] + ' ' : ''}${+s.slice(8)}${m ? ' ' + MN[+s.slice(5, 7) - 1].slice(0, 3) : ''}`;
+const span = (a, b) => a === b ? day(a) : `${day(a, true, a.slice(0, 7) !== b.slice(0, 7))} to ${day(b)}`;
+const usd = n => '$' + Math.round(n).toLocaleString('en');
+const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`;
+const weekend = s => [5, 6].includes(dow(s)), TODAY = '2026-12-28';
+const gap = (a, b) => Math.round((at(b) - at(a)) / 864e5);
+const K = ['color-mix(in oklab, var(--text-muted) 45%, var(--surface))', 'var(--c2)', 'var(--c1)', 'var(--c4)', 'var(--c3)', 'var(--c5)', 'var(--c6)'];
+const START = [
+  { id: 0, name: 'Rest of the year', wd: 240, we: 290, min: 2 },
+  { id: 1, name: 'Summer holidays', a: '2026-12-19', z: '2027-01-26', wd: 320, we: 370, min: 3 },
+  { id: 2, name: 'Australia Day weekend', a: '2027-01-22', z: '2027-01-26', wd: 390, we: 410, min: 3 },
+  { id: 3, name: 'Easter', a: '2027-03-25', z: '2027-04-04', wd: 330, we: 380, min: 3 },
+  { id: 4, name: 'Winter', a: '2027-06-01', z: '2027-08-31', wd: 190, we: 235, min: 2 },
+];
+let rows, saved, id;
+const copy = r => r.map(x => ({ ...x })), len = r => gap(r.a, r.z), whole = r => !r.id || (r.a && r.z && r.wd > 0 && r.we > 0);
+const wins = (list, s) => list.filter(r => r.id && whole(r) && s >= r.a && s <= r.z).sort((x, y) => len(x) - len(y) || (x.a < y.a ? 1 : -1))[0] || list[0];
+const cost = (list, s) => { const r = wins(list, s); return weekend(s) ? r.we : r.wd; };
+const kc = r => K[r.id === 0 ? 0 : (r.id - 1) % 6 + 1];
+function draw() {
+  $('rows').innerHTML = rows.map(r => `<li class="r" data-id="${r.id}" style="--k:${kc(r)}"><div class="nm">${r.id ? `<input class="ui-input" data-k="name" aria-label="Name of the season" value="${ui.escape(r.name)}" placeholder="Name, such as School holidays">` : `<b>${r.name}</b>`}</div>
+    <div class="dates">${r.id ? `<div class="ui-control" data-ui-date="range"><input class="ui-input" data-value="${r.a ? `${r.a}/${r.z}` : ''}" placeholder="First to last night" aria-label="Nights of ${ui.escape(r.name || 'the new season')}"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div>` : '<span class="ui-muted">Every other night</span>'}</div>
+    ${['wd', 'we'].map(k => `<label><span class="lb">${k === 'wd' ? 'Sun to Thu' : 'Fri and Sat'}</span><span class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" data-k="${k}" inputmode="numeric" autocomplete="off" value="${r[k] || ''}" aria-label="${k === 'wd' ? 'Sunday to Thursday' : 'Friday and Saturday'}, ${ui.escape(r.name || 'new season')}"></span></label>`).join('')}
+    <label><span class="lb">Shortest stay</span><span class="ui-select"><select data-k="min" aria-label="Shortest stay, ${ui.escape(r.name || 'new season')}">${[1, 2, 3, 4, 5, 7].map(n => `<option value="${n}" ${n === r.min ? 'selected' : ''}>${many(n, 'night')}</option>`).join('')}</select></span></label>
+    ${r.id ? `<button class="ui-btn ui-btn--ghost ui-btn--icon cut" type="button" data-cut aria-label="Remove ${ui.escape(r.name || 'the new season')}"><i data-ui-icon="trash"></i></button>` : '<span class="cut"></span>'}<p class="ui-small ui-muted why" hidden></p></li>`).join('');
+  live();
+}
+function live() {
+  const top = Math.max(...rows.filter(whole).flatMap(r => [r.wd, r.we])), y = [];
+  for (let w = 0; w < 52; w++) { const c = {}; for (let d = 0; d < 7; d++) { const r = wins(rows, add('2027-01-01', w * 7 + d)); c[r.id] = (c[r.id] || 0) + 1; } const r = rows.find(x => x.id === +Object.entries(c).sort((p, q) => q[1] - p[1])[0][0]); y.push(`<i style="--k:${kc(r)};height:${Math.max(4, r.wd / top * 100)}%"></i>`); }
+  $('year').innerHTML = y.join(''); $('year').setAttribute('aria-label', 'Price on weeknights through 2027. ' + rows.filter(whole).map(r => `${r.name}: ${usd(r.wd)}`).join(', '));
+  for (const li of $('rows').children) { const r = rows.find(x => x.id === +li.dataset.id), p = li.querySelector('.why'), o = r.id && whole(r) && rows.filter(x => x.id && x !== r && whole(x) && x.a <= r.z && x.z >= r.a), win = o && o.filter(x => wins([rows[0], r, x], r.a > x.a ? r.a : x.a) === r); p.hidden = !(win && win.length); if (!p.hidden) p.textContent = `Counts before ${win.map(x => x.name || 'the other season').join(' and ')}, because it is shorter.`; }
+  let n = 0; for (let i = 0; i < 400; i++) { const s = add(TODAY, i), x = wins(rows, s), w = wins(saved, s); if (cost(rows, s) !== cost(saved, s) || x.min !== w.min) n++; }
+  const same = JSON.stringify(rows) === JSON.stringify(saved); $('bar').hidden = same; $('diff').textContent = n ? `${many(n, 'night')} will change. Booked nights keep their price.` : 'You have changes that are not saved'; ask();
+}
+function ask() { const s = $('ckb').uiValue ?? '2027-01-23'; if (!s) { $('ans').textContent = ''; return; } const r = wins(rows, s); $('ans').innerHTML = `<b class="ui-num">${usd(cost(rows, s))}</b> <span class="ui-muted">${r.id ? ui.escape(r.name || 'the new season') : 'rest of the year'}, ${weekend(s) ? 'Friday and Saturday' : 'Sunday to Thursday'}</span>`; }
+$('mon').innerHTML = MN.map(m => `<span>${m.slice(0, 3)}</span>`).join('');
+const row = e => rows.find(r => r.id === +e.target.closest('.r').dataset.id);
+$('rows').addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; row(e)[k] = k === 'name' ? e.target.value : +e.target.value.replace(/[$,]/g, '') || 0; e.target.removeAttribute('aria-invalid'); live(); });
+$('rows').addEventListener('ui:change', e => { if (!e.target.matches('[data-ui-date]')) return; const r = row(e), v = e.detail.value || ''; [r.a, r.z] = v ? v.split('/') : ['', '']; if (v && !r.z) r.z = r.a; live(); });
+$('rows').addEventListener('click', e => { if (!e.target.closest('[data-cut]')) return; const r = row(e), i = rows.indexOf(r); rows.splice(i, 1); draw(); $('rows').children[i - 1].querySelector('input').focus(); ui.toast(`${r.name || 'Season'} removed`, { action: 'Undo', onAction() { rows.splice(i, 0, r); draw(); } }); });
+$('new').addEventListener('click', () => { rows.push({ id: ++id, name: '', a: '', z: '', wd: 0, we: 0, min: 2 }); draw(); const li = $('rows').lastElementChild; li.scrollIntoView({ block: 'nearest' }); li.querySelector('input').focus(); });
+$('no').addEventListener('click', () => { rows = copy(saved); draw(); $('new').focus(); });
+$('f').addEventListener('submit', e => {
+  e.preventDefault(); let first;
+  rows.forEach((r, i) => { const li = $('rows').children[i]; for (const [k, ok] of [['name', !r.id || r.name.trim()], ['', !r.id || r.a], ['wd', r.wd >= 10], ['we', r.we >= 10]]) { const f = li.querySelector(k ? `[data-k="${k}"]` : '.dates input'); if (!f) continue; if (ok) f.removeAttribute('aria-invalid'); else { f.setAttribute('aria-invalid', 'true'); first ||= f; } } });
+  if (first) { first.focus(); return ui.toast('Fill in the marked fields first', { kind: 'bad', replace: 'bad' }); }
+  const was = saved; saved = copy(rows); live(); $('new').focus(); ui.toast.clear(); ui.toast('Prices saved', { action: 'Undo', onAction() { saved = was; rows = copy(was); draw(); } });
+});
+$('ckb').addEventListener('ui:change', ask);
+document.addEventListener('ui:state', () => {
+  saved = copy(ui.state === 'one-price' ? START.slice(0, 1) : START); rows = copy(saved); id = 4;
+  if (ui.state === 'not-saved') { rows[4].wd = 175; rows[4].we = 210; }
+  if (ui.state === 'new-season') rows.push({ id: ++id, name: 'Surf carnival', a: '2027-02-12', z: '2027-02-14', wd: 0, we: 0, min: 2 });
+  draw(); queueMicrotask(ask);
+});
+</script>
+</body>
+</html>

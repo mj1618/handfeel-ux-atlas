@@ -193,7 +193,7 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Password manager `password-vault` | page | 36 | built | `password-vaults` | 6 of 6 | Saved logins with search, sharing and checks |
 | Price change notice `price-change-notice` | component | 36 | built | `costs-and-fees` | 3 of 3 | Prices go up: when, how much for me, and my choices |
 | Profile visibility setting `profile-visibility` | component | 36 | built | `visibility-settings` | 4 of 5 | Who can find me and see my profile |
-| Settings change history `settings-changes` | component | 36 | mapped |  | 0 of 3 | Who changed this setting, and put it back |
+| Settings change history `settings-changes` | component | 36 | built | `setting-changes` | 3 of 3 | Who changed this setting, and put it back |
 | Subscription revenue report `subscription-metrics` | page | 36 | built | `subscription-metrics` | 4 of 5 | New, grown, shrunk and lost income per month |
 | Sync direction and conflict rules `sync-conflict-rules` | component | 36 | mapped |  | 0 of 4 | Which side wins when both changed |
 | System log viewer `system-logs` | page | 36 | reviewed | `log-explorers` | 3 of 3 | Raw lines from the system, with filter |
@@ -203,17 +203,17 @@ Generated from `map/admin.json` and the files. Mapped: we know it exists. Built:
 | Domain name search `domain-search` | component | 35 | mapped |  | 0 of 6 | Find a free web address and buy it |
 | Give credit or extend a trial `manual-credit` | flow | 35 | built | `admin-panels` | 1 of 2 | Help a customer with days, credit or a higher limit, with a reason |
 | Pay by invoice instead of card `pay-by-invoice` | flow | 35 | reviewed | `checkouts` | 2 of 4 | A company pays by transfer, with order number |
-| Register an app `register-app` | flow | 35 | mapped |  | 0 of 4 | Create an OAuth app with name, return address and rights |
+| Register an app `register-app` | flow | 35 | built | `developer-apps` | 4 of 4 | Create an OAuth app with name, return address and rights |
 | Shortcut recorder `shortcut-recorder` | component | 35 | built | `settings-pages` | 1 of 5 | Press the keys you want and they are noted |
 | Claim a company domain `company-domain-claim` | flow | 34 | mapped |  | 1 of 3 | Proves a company owns its mail domain and brings those accounts under its rules |
 | Sample data switch `demo-data` | component | 34 | mapped |  | 0 of 2 | Fill with examples and take them out again |
 | Forwarding address `inbound-email` | component | 34 | mapped |  | 0 of 2 | A mail address that turns messages into records |
 | Rules by customer type and item type `loan-rules-matrix` | screen | 34 | mapped |  | 0 of 2 | Sets limits, periods and fees for each pair of customer and item type |
 | Merge two accounts `merge-accounts` | flow | 34 | mapped |  | 0 of 2 | One person or company has two accounts: join them |
-| Service accounts `service-accounts` | page | 34 | mapped |  | 0 of 2 | Accounts for programs instead of people |
+| Service accounts `service-accounts` | page | 34 | built | `developer-apps` | 2 of 2 | Accounts for programs instead of people |
 | Settings presets `settings-presets` | component | 34 | mapped |  | 0 of 3 | Start from a ready set and change a little |
 | Export and import of settings `settings-transfer` | flow | 34 | mapped |  | 0 of 4 | Move a set-up to another account or device |
-| Two-person approval `two-person-approval` | component | 34 | mapped |  | 0 of 1 | Needs a second person |
+| Two-person approval `two-person-approval` | component | 34 | built | `setting-changes` | 2 of 2 | Needs a second person |
 | Unit switch `unit-switch` | element | 34 | mapped |  | 0 of 3 | Show the same figures in other units or currency |
 | Conditional access rules `conditional-access` | page | 33 | mapped |  | 0 of 3 | If this person, device and place, then allow, ask more or block |
 | Device inventory `device-fleet` | page | 33 | mapped |  | 0 of 3 | Company devices with owner, state and last contact |

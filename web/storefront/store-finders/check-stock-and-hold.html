@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check store stock and hold it for pickup</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  .wrap { margin: 0 auto; padding: var(--sp-8) var(--sp-6) 80px; }
+  .km { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  [tabindex="-1"]:focus { outline: none; }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 80px; } }
+  .wrap { max-width: 960px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sp-10); align-items: start; }
+  .pic { display: grid; place-items: center; aspect-ratio: 1 / .92; border-radius: var(--r-lg); background: var(--surface-2); --k: var(--text); --k2: var(--text-muted); } .pic svg { width: 62%; } .pic.is-cream { --k: color-mix(in oklab, var(--warn) 22%, var(--surface)); }
+  .prod h1 { font-size: var(--fs-20); line-height: 28px; margin-top: var(--sp-4); } .prod .price { font-size: var(--fs-20); font-variant-numeric: tabular-nums; margin: 2px 0 var(--sp-4); }
+  .near h2 { font-size: var(--fs-16); line-height: 24px; margin-bottom: var(--sp-3); }
+  .rows { margin-top: var(--sp-3); } .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; padding: var(--sp-3) 0; min-height: 72px; border-top: 1px solid var(--line); }
+  .rows b { font-weight: var(--fw-strong); } .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .rows .none { color: var(--text-muted); }
+  .held { display: grid; gap: var(--sp-4); padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .code { font: 600 40px/48px var(--font-ui); letter-spacing: .06em; font-variant-numeric: tabular-nums; } .held h2 { margin: 0; }
+  @media (max-width: 760px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .prod { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 var(--sp-4); } .pic { grid-row: 1 / span 3; align-self: start; aspect-ratio: 1; } .prod h1 { margin: 0; font-size: 18px; line-height: 24px; } .prod .price { margin-bottom: var(--sp-2); } .rows .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap">
+  <section class="prod"><div class="pic" id="pic"></div><h1>Pellrow kettle, 1.7 L</h1><p class="price">$129.00</p><span class="ui-segment" role="group" aria-label="Colour" id="col"><button aria-pressed="true" data-value="black">Black</button><button aria-pressed="false" data-value="cream">Cream</button></span></section>
+  <section class="near" id="near"><div id="look"><h2>In our stores near you</h2>
+    <div class="ui-field"><label class="ui-label" for="pl">Suburb or postcode</label><div class="ui-control"><i data-ui-icon="map-pin"></i><input class="ui-input" id="pl" autocomplete="off" aria-describedby="pl-e"></div><p class="ui-error" id="pl-e" hidden></p></div>
+    <ul class="rows" id="rows"></ul></div><div id="held" hidden></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="hold"><form method="dialog" id="f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="hold-t"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div id="gone" class="ui-alert ui-alert--warn" hidden></div><p id="until"></p><div class="ui-field"><label class="ui-label" for="nm">Name</label><input class="ui-input" id="nm" autocomplete="name" autofocus></div>
+    <div class="ui-field"><label class="ui-label" for="mo">Mobile</label><input class="ui-input" id="mo" type="tel" autocomplete="tel" aria-describedby="mo-h"><p class="ui-help" id="mo-h">For one text with your pickup code.</p></div><p class="ui-error" id="f-e" role="alert" hidden></p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit" id="ok">Hold it for me</button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same shops, places and kettle in every option of this type; x and y are kilometres east and north of the city centre */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const PLACES = [['Brunswick', '3056', -.5, 5.5], ['Melbourne', '3000', 0, 0], ['Port Melbourne', '3207', -1.9, -2.6], ['Richmond', '3121', 3.2, -1], ['Doncaster', '3108', 13.5, 2.9], ['Geelong', '3220', -55, -38], ['Mildura', '3500', -260, 400]].map(([name, code, x, y]) => ({ name, code, x, y, full: `${name} ${code}` }));
+  const SHOPS = [['Harrow Home', 'Brunswick', '412 Sydney Road', -.6, 6.3, '9 pm', 1], ['Moreland Electrical', 'Coburg', '7 Bell Street', .3, 8, '5:30 pm', 0], ['Fennick Kitchenware', 'Carlton', '88 Rathdowne Street', .6, 2.1, '6 pm', 1], ['Essendon Home Centre', 'Essendon', '230 Mount Alexander Road', -4.6, 7.2, '6 pm', 0], ['Harrow Home', 'Preston', '19 High Street', 3.3, 8.6, '9 pm', 1], ['Harrow Home', 'Footscray', '61 Barkly Street', -5.6, 1.1, '7 pm', 1], ['Lantern and Loaf', 'Richmond', '144 Bridge Road', 3.3, -1.2, '5 pm', 0], ['Fennick Kitchenware', 'South Yarra', '302 Chapel Street', 2.6, -3, '6 pm', 1], ['Harrow Home', 'Hawthorn', '590 Glenferrie Road', 6.4, -1, '9 pm', 1], ['St Kilda Cookshop', 'St Kilda', '25 Acland Street', 1.7, -6, '6 pm', 0], ['Bayside Appliances', 'Williamstown', '9 Ferguson Street', -6.1, -4.9, '5:30 pm', 1], ['Harrow Home', 'Doncaster', '619 Doncaster Road', 13.4, 2.6, '9 pm', 1], ['Harrow Home', 'Geelong', '77 Malop Street', -54, -37, '7 pm', 1]].map(([shop, suburb, street, x, y, until, all], i) => ({ id: i, shop, suburb, street, x, y, until, all }));
+  const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), km = (n) => n < 10 ? `${n.toFixed(1)} km` : `${Math.round(n)} km`;
+  const place = (text) => { const t = text.trim().toLowerCase(); return t && PLACES.find((p) => p.code === t || p.full.toLowerCase() === t || p.name.toLowerCase() === t) || t && PLACES.find((p) => t.length > 2 && (p.name.toLowerCase().startsWith(t) || p.code.startsWith(t))); };
+  const near = (p, list = SHOPS) => list.map((s) => ({ ...s, d: far(p, s) })).sort((a, b) => a.d - b.d);
+  /* a place field: takes a postcode or suburb on Enter or on leaving, keeps what was typed when it is not known */
+  const placeField = (input, set) => { const e = document.getElementById(input.id + '-e'); input._ok = (p) => { input.value = p.full; input.removeAttribute('aria-invalid'); e.hidden = true; };
+    const go = () => { const p = place(input.value); if (p) { input._ok(p); set(p); } else { input.setAttribute('aria-invalid', 'true'); e.innerHTML = `${icon('alert', 'sm')}<span>${input.value.trim() ? 'We do not know that place. Try a suburb or a postcode, such as 3056' : 'Type a suburb or a postcode, such as 3056'}</span>`; e.hidden = false; } };
+    input.addEventListener('change', go); input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); go(); } }); input._go = go; };
+  const kettle = `<svg viewBox="0 0 160 150" role="img" aria-label="Pellrow kettle"><path d="M112 58c22-6 30 8 27 28-2 16-10 28-24 30" fill="none" stroke="var(--k)" stroke-width="9" stroke-linecap="round"/><path d="M44 62 20 50c-3-1-5 2-3 4l25 34z" fill="var(--k)"/><path d="M50 44h56c6 26 12 52 14 82a6 6 0 0 1-6 6H42a6 6 0 0 1-6-6c2-30 8-56 14-82z" fill="var(--k)"/><path d="M50 44c4-14 14-20 28-20s24 6 28 20z" fill="var(--k)"/><path d="M48 46h60" stroke="var(--surface)" stroke-width="2"/><circle cx="78" cy="17" r="7" fill="var(--k2)"/><rect x="34" y="128" width="88" height="10" rx="4" fill="var(--k2)"/><path d="M60 64c-4 18-6 32-7 48" stroke="var(--surface)" stroke-width="4" stroke-linecap="round" opacity=".35"/></svg>`;
+  const OURS = SHOPS.filter((s) => s.shop === 'Harrow Home'), Q = { black: { 0: 5, 4: 1, 5: 3, 8: 0, 11: 12, 12: 4 }, cream: { 0: 0, 4: 2, 5: 0, 8: 6, 11: 3, 12: 0 } };
+  let at, col, pick, sold; const left = (id) => sold === id && col === 'black' ? 0 : Q[col][id];
+  const rows = () => { const l = near(at, OURS).slice(0, 5), have = l.filter((s) => left(s.id)), none = l.filter((s) => !left(s.id)), n = l[0].d > 100;
+    $('#rows').innerHTML = n ? `<li style="border:0"><p>No store within 100 km of ${h(at.full)}. We deliver there in 3 to 5 days, for $12.</p></li>` : [...have, ...none].map((s) => { const q = left(s.id); return `<li${q ? '' : ' class="none"'}><div><b>${s.suburb}</b> <span class="km quiet">${km(s.d)}</span><small>${q ? `${q === 1 ? 'Last one' : `${q} in stock`}, open until ${s.until}` : 'None left. More on Thursday 31 December'}</small></div>${q ? `<button class="ui-btn" data-id="${s.id}" aria-label="Hold one in ${s.suburb}">Hold for me</button>` : ''}</li>`; }).join(''); };
+  const ask = (id, by) => { pick = OURS.find((s) => s.id === id); $('#hold-t').textContent = `Hold a ${col} kettle in ${pick.suburb}`; $('#until').innerHTML = `We keep it until <b>tomorrow, ${pick.until}</b>. You pay in the store.`; $('#gone').hidden = true; $('#ok').hidden = false; $('#f-e').hidden = true; ui.open('hold', by); };
+  const done = () => { $('#look').hidden = true; const e = $('#held'); e.hidden = false; $('#col').hidden = true; e.innerHTML = `<div class="held"><h2 id="h-t" tabindex="-1">Held for you in ${pick.suburb}</h2><div><p class="quiet">Say this code at the counter</p><p class="code">K7 42</p></div><p>Until <b>tomorrow, ${pick.until}</b>. $129.00, paid in the store.</p><p class="quiet">${pick.street}, ${pick.suburb}. ${km(far(at, pick))} from ${at.name}.</p><div class="ui-row ui-row--wrap"><button class="ui-btn" data-ui-copy="${pick.street}, ${pick.suburb}">Copy address</button><button class="ui-btn ui-btn--ghost" id="cancel">Cancel hold</button></div></div>`; setTimeout(() => $('#h-t').focus({ preventScroll: true }), 0); };
+  const look = () => { $('#look').hidden = false; $('#held').hidden = true; $('#col').hidden = false; $('#pic').className = `pic is-${col}`; $('#pic').innerHTML = kettle; rows(); };
+  placeField($('#pl'), (p) => { at = p; rows(); ui.say(`Stores near ${p.full}`); });
+  $('#col').addEventListener('ui:change', (e) => { col = e.detail.value; look(); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-id]'); if (b && b.closest('#gone')) { $('#gone').hidden = true; pick = null; ask(+b.dataset.id, b); return $('#ok').focus(); } if (b) ask(+b.dataset.id, b);
+    if (e.target.closest('#cancel')) { const p = pick; look(); $(`[data-id="${p.id}"]`)?.focus(); toast('The kettle is no longer held', { action: 'Undo', onAction() { pick = p; done(); } }); } });
+  $('#f').addEventListener('submit', (e) => { e.preventDefault(); const nm = $('#nm'), mo = $('#mo'), bad = !nm.value.trim() ? [nm, 'Add your name'] : mo.value.replace(/\D/g, '').length < 10 ? [mo, 'Add your mobile with 10 numbers'] : null;
+    nm.removeAttribute('aria-invalid'); mo.removeAttribute('aria-invalid'); $('#f-e').hidden = !bad; if (bad) { $('#f-e').innerHTML = `${icon('alert', 'sm')}<span>${bad[1]}</span>`; bad[0].setAttribute('aria-invalid', 'true'); return bad[0].focus(); }
+    if (pick.id === 4 && col === 'black') { $('#ok').hidden = true; sold = 4; rows(); const n = near(at, OURS).find((s) => left(s.id)); $('#gone').hidden = false; $('#gone').innerHTML = `${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">The last one was just sold</p><p>${n.suburb} has ${left(n.id)}, ${km(n.d)} away.</p></div><button class="ui-btn ui-btn--sm" type="button" data-id="${n.id}">Hold there</button>`; return $('#gone button').focus(); }
+    ui.close('hold'); done(); });
+  document.addEventListener('ui:state', () => { const k = ui.state; at = k === 'no-store-near' ? PLACES[6] : PLACES[0]; col = k === 'none-at-nearest' ? 'cream' : 'black'; sold = null; toast.clear(); $('#pl')._ok(at); $$('#col button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === col)); look(); $('#nm').value = 'Rosa Delgado'; $('#mo').value = '0491 570 156';
+    if (k === 'held') { pick = OURS[0]; done(); } if (k === 'just-sold') queueMicrotask(() => setTimeout(() => { ask(4); $('#ok').click(); }, 40)); if (k === 'hold-form') queueMicrotask(() => setTimeout(() => { $('#nm').value = ''; $('#mo').value = ''; ask(0); }, 40)); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request queue with a score</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same in every option */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+[tabindex="-1"]:focus { outline: none; }
+.page { box-sizing: border-box; max-width: var(--w, 1000px); margin: 0 auto; padding: 32px 32px 40px; }
+.page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; }
+.lead { margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-strong); }
+.foot { position: sticky; bottom: 0; z-index: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding: 12px 0 16px; border-top: 1px solid var(--line); background: var(--surface); }
+.foot p { flex: 1 1 240px; min-width: 0; margin: 0; line-height: 20px; }
+@media (max-width: 640px) { .page { padding: 20px 16px 0; } .page h1 { font-size: 22px; line-height: 28px; } .lead { font-size: var(--fs-14); line-height: 20px; } .foot { margin: 16px -16px 0; padding: 12px 16px; } .foot .ui-btn { flex: 1 1 auto; } .foot .ui-row { flex: 1 1 100%; } }
+.page { --w: 1200px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 40px; align-items: start; margin-top: 20px; }
+.q { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.q button.it { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 12px 8px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.q button.it:hover { background: var(--wash-1); } .q button.it[aria-current="true"] { background: var(--wash-accent); }
+.sc { font-size: var(--fs-20); font-weight: var(--fw-strong); text-align: center; font-variant-numeric: tabular-nums; } .q .out .sc { color: var(--text-muted); font-weight: var(--fw-regular); }
+.q .days { color: var(--text-muted); font-size: var(--fs-13); white-space: nowrap; }
+.line { display: flex; align-items: center; gap: 12px; padding: 14px 4px 10px; border-bottom: 1px solid var(--line); font-size: var(--fs-13); font-weight: var(--fw-strong); }
+.one h2 { margin: 0; font-size: var(--fs-20); line-height: 28px; } .one > p { margin: 4px 0 0; line-height: 21px; } .one .by { color: var(--text-muted); }
+.score { margin: 20px 0 0; padding: 0; border: 0; } .score .f { display: grid; grid-template-columns: 120px minmax(0, 1fr) 72px; align-items: center; gap: 12px; min-height: 40px; } .score output { text-align: right; font-variant-numeric: tabular-nums; }
+.tot { display: flex; align-items: baseline; justify-content: space-between; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); } .tot b { font-size: var(--fs-24); line-height: 32px; } 
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; } .back { display: none; margin: 0 0 12px -8px; }
+.reply { margin-top: 20px; } .reply .ui-btn { margin-top: 12px; }
+@media (max-width: 860px) { .two { grid-template-columns: 1fr; } .one { display: none; } .is-open .q, .is-open .hd { display: none; } .is-open .one { display: block; } .is-open .two { margin-top: 0; } .back { display: inline-flex; } .page { padding-bottom: 32px; } .acts .ui-btn { flex: 1 1 auto; } }
+</style>
+</head>
+<body>
+<main class="page" id="page">
+  <div class="hd"><h1 id="h"></h1><p class="lead" id="lead" aria-live="polite"></p></div>
+  <div class="two" id="two"><ol class="q" id="q" aria-label="Requests, highest score first"></ol><section class="one" id="one" aria-label="Request"></section></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="done"></i><h3>No requests are waiting</h3><p>New ones turn up here, best score first.</p></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape;
+/* Draw a part again and leave the focus on the same control. */
+function draw(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) el.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true });
+}
+const many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
+const ALL = [
+  { id: 118, t: 'Gift cards in the online shop', by: 'Rosa Lindqvist, Sales', why: 'Customers ask for them every week. We want them before Mother’s Day.', worth: 5, soon: 4, days: 4 },
+  { id: 115, t: 'Discount codes do not lower the total', by: 'Ben Achterberg, Support', why: 'Eleven customers wrote to us since Friday. We refund the difference by hand.', worth: 4, soon: 5, days: 1 },
+  { id: 112, t: 'Product filter by colour', by: 'Priya Raman, Marketing', why: 'Half of all searches are for a colour.', worth: 4, soon: 2, days: 3 },
+  { id: 116, t: 'Delivery day on the product page', by: 'Ben Achterberg, Support', why: 'It is the most common question before people buy.', worth: 4, soon: 3, days: 5 },
+  { id: 109, t: 'Shop in Danish', by: 'Rosa Lindqvist, Sales', why: 'Two dealers in Aarhus would sell for us.', worth: 4, soon: 2, days: 15 },
+  { id: 117, t: 'New photos on the page about our history and the people behind the workshop', by: 'Ella Novak, Marketing', why: 'The pictures are from 2019.', worth: 2, soon: 1, days: 3 },
+  { id: 110, t: 'Snow on the home page in winter', by: 'Tom Okafor, Warehouse', why: 'It would look nice.', worth: 1, soon: 2, days: 2 },
+];
+const ROOM = 12, small = d => d <= 2 ? 5 : d <= 4 ? 4 : d <= 7 ? 3 : d <= 12 ? 2 : 1, score = r => r.worth * 10 + r.soon * 6 + small(r.days) * 4;
+let list = ALL.slice(), cur = 118, order = [], ask = '';
+const rank = () => { order = list.slice().sort((a, b) => score(b) - score(a) || a.days - b.days).map(r => r.id); };
+const get = id => list.find(r => r.id === id);
+function left() {
+  let used = 0, cut = false; const h = order.map(id => { const r = get(id), fits = !cut && used + r.days <= ROOM; let line = ''; if (fits) used += r.days; else if (!cut) { cut = true; line = `<li class="line">No room in January from here on</li>`; }
+    return `${line}<li><button class="it ${fits ? '' : 'out'}" data-k="r${id}" data-id="${id}" ${id === cur ? 'aria-current="true"' : ''}><span class="sc"><span class="ui-sr">Score </span>${score(r)}</span><span class="ui-two ui-two--wrap"><span>${esc(r.t)}</span><small>${esc(r.by)}</small></span><span class="days">${many(r.days, 'day')}</span></button></li>`; }).join('');
+  draw($('#q'), h); $('#two').hidden = !list.length; $('#none').hidden = !!list.length; $('.hd').hidden = !list.length;
+  $('#h').textContent = `${many(list.length, 'request')} ${list.length === 1 ? 'waits' : 'wait'} for an answer`; $('#lead').textContent = list.length ? `The team has ${ROOM} days free in January. The best ${used ? `${order.length && many(order.filter((_, i) => { let u = 0; for (let k = 0; k <= i; k++) u += get(order[k]).days; return u <= ROOM; }).length, 'request')} fit` : 'one does not fit'}.` : '';
+}
+const HOLD = { yes: ['Say yes', r => `Yes. We start on Mon 11 January, about ${many(r.days, 'day')} of work.`], later: ['Send “Not now”', () => 'Not now. The team is full in January. We look at it again on 1 February.'], no: ['Send the no', () => 'No. '] };
+function right() {
+  const r = get(cur); if (!r) return $('#one').innerHTML = '';
+  $('#one').innerHTML = `<button class="ui-btn ui-btn--ghost back" id="back">${ui.icon('arrow-left')}All requests</button><h2 tabindex="-1">${esc(r.t)}</h2><p class="by">${esc(r.by)}, REQ-${r.id}</p><p>${esc(r.why)}</p>
+  <fieldset class="score"><legend class="ui-sr">Score</legend>
+    <div class="f"><label for="worth">Worth</label><input class="ui-range" type="range" id="worth" min="1" max="5" value="${r.worth}"><output></output></div>
+    <div class="f"><label for="soon">Urgent</label><input class="ui-range" type="range" id="soon" min="1" max="5" value="${r.soon}"><output></output></div>
+    <div class="f"><label for="days">Work</label><input class="ui-range" type="range" id="days" min="1" max="20" value="${r.days}"><output></output></div>
+    <div class="tot"><span>Score <span class="ui-muted">of 100</span></span><b class="ui-num" id="tot"></b></div></fieldset>
+  <div class="acts" id="acts"><button class="ui-btn ui-btn--primary" data-a="yes">Yes, plan it</button><button class="ui-btn" data-a="later">Not now</button><button class="ui-btn" data-a="no">No</button></div><div class="reply" id="reply" hidden></div>`;
+  parts();
+}
+function parts() { const r = get(cur); [['worth', `${r.worth} of 5`], ['soon', `${r.soon} of 5`], ['days', many(r.days, 'day')]].forEach(([k, v]) => $('#' + k).nextElementSibling.textContent = v); $('#tot').textContent = score(r); }
+$('#one').addEventListener('input', e => { const r = get(cur); if (e.target.type === 'range') { r[e.target.id] = +e.target.value; parts(); } });
+$('#one').addEventListener('change', e => { if (e.target.type === 'range') { const w = order.indexOf(cur); rank(); left(); const n = order.indexOf(cur); ui.say(`Score ${score(get(cur))}, place ${n + 1} of ${order.length}`); if (n !== w && innerWidth > 860) ui.toast(`Now number ${n + 1} of ${order.length}`); } });
+function reply(a) { const r = get(cur); ask = a; $('#acts').hidden = true; const el = $('#reply'); el.hidden = false;
+  el.innerHTML = `<div class="ui-field"><label class="ui-label" for="msg">${esc(r.by.split(' ')[0])} will read</label><textarea class="ui-textarea" id="msg" rows="3" aria-describedby="msg-e">${esc(HOLD[a][1](r))}</textarea><p class="ui-error" id="msg-e" hidden>${ui.icon('alert', 'sm')}<span>Give a reason, one sentence is enough</span></p></div><button class="ui-btn ui-btn--primary" id="sendit">${HOLD[a][0]}</button> <button class="ui-btn" id="stop">Cancel</button>`;
+  ui.settle(el); const m = $('#msg'); m.focus({ preventScroll: true }); m.setSelectionRange(m.value.length, m.value.length); el.scrollIntoView({ block: 'nearest' }); }
+$('#one').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.a) reply(b.dataset.a);
+  if (b.id === 'stop') { $('#reply').hidden = true; $('#acts').hidden = false; $(`[data-a="${ask}"]`).focus(); }
+  if (b.id === 'back') { $('#page').classList.remove('is-open'); $(`[data-id="${cur}"]`)?.focus(); }
+  if (b.id === 'sendit') { if (ask === 'no' && $('#msg').value.trim().length < 8) { $('#msg-e').hidden = false; $('#msg').setAttribute('aria-invalid', 'true'); return $('#msg').focus(); }
+    const r = get(cur), keep = list, was = cur, i = order.indexOf(cur); list = list.filter(x => x !== r); rank(); cur = order[Math.min(i, order.length - 1)]; left(); right(); const wide = innerWidth > 860; $('#page').classList.remove('is-open'); $(`[data-id="${cur}"]`)?.focus({ preventScroll: !wide }); ui.settle($('#one'));
+    ui.toast(`${{ yes: 'Planned', later: 'Not now', no: 'No' }[ask]}: ${r.t}. ${r.by.split(' ')[0]} is told`, { action: 'Undo', ms: 10000, onAction() { list = keep; cur = was; rank(); left(); right(); $(`[data-id="${cur}"]`).focus(); } }); } });
+$('#q').addEventListener('click', e => { const b = e.target.closest('.it'); if (!b) return; cur = +b.dataset.id; left(); right(); if (innerWidth <= 860) { $('#page').classList.add('is-open'); scrollTo(0, 0); $('#one h2').focus({ preventScroll: true }); } });
+$('#q').addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = order[order.indexOf(cur) + d]; if (n && innerWidth > 860) { cur = n; left(); right(); $(`[data-id="${cur}"]`).focus(); } });
+if (ui.state === 'empty') list = [];
+rank(); left(); right();
+if (ui.state === 'request-open') { $('#page').classList.add('is-open'); cur = 112; left(); right(); }
+if (ui.state === 'say-no') { $('#page').classList.add('is-open'); cur = 110; left(); right(); reply('no'); }
+if (ui.state === 'say-yes') { $('#page').classList.add('is-open'); reply('yes'); }
+</script>
+</body>
+</html>

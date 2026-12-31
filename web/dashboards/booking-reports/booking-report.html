@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-20); line-height: 32px; letter-spacing: -.012em; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.why { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .why span { color: var(--text-muted); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.rows > li { border-bottom: 1px solid var(--line); }
+.n { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); border-radius: 4px; }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 38px; line-height: 44px; } }
+.per { display: flex; align-items: center; gap: var(--sp-1); } .per b { min-width: 172px; text-align: center; }
+.bars { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-6); }
+.bars button { display: grid; grid-template-rows: 24px 168px auto; gap: 4px; border: 0; padding: 6px; margin: 0; background: none; color: inherit; font: inherit; border-radius: var(--r-md); cursor: pointer; min-width: 0; }
+.bars button:hover:not(:disabled) { background: var(--wash-1); } .bars [aria-pressed="true"] { background: var(--wash-accent); }
+.bars button:disabled { cursor: default; color: var(--text-muted); }
+.bars .pc { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; font-size: var(--fs-16); }
+.bars .box { align-self: end; display: flex; flex-direction: column; justify-content: flex-end; height: calc(var(--h) * 1%); background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.bars .box i { display: block; height: calc(var(--v) * 1%); background: var(--c1); } .bars .box i.m { background: repeating-linear-gradient(135deg, var(--c1) 0 2px, var(--surface) 2px 6px); border-bottom: 1px solid var(--surface); }
+.bars .shut { align-self: end; font-size: var(--fs-13); overflow-wrap: anywhere; } .bars .lab { font-size: var(--fs-13); overflow-wrap: anywhere; } .bars .lab b { display: block; font-size: var(--fs-14); }
+.key { display: flex; flex-wrap: wrap; gap: 4px var(--sp-5); font-size: var(--fs-13); color: var(--text-muted); margin-top: var(--sp-3); padding: 0 6px; } .key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; background: var(--c1); } .key .m { background: repeating-linear-gradient(135deg, var(--c1) 0 2px, var(--surface) 2px 5px); outline: 1px solid var(--c1); outline-offset: -1px; } .key .f { background: var(--surface-2); outline: 1px solid var(--line-press); outline-offset: -1px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--sp-8) var(--sp-10); }
+.rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--sp-4); padding: 10px 0; min-height: 44px; align-items: center; } .rows .track { grid-column: 1 / -1; } .rows small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.sel { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+@media (max-width: 640px) { .per { width: 100%; justify-content: space-between; } .bars { gap: 2px; margin-inline: -6px; } .bars button { padding: 6px 3px; grid-template-rows: 24px 128px auto; } .bars .pc { font-size: var(--fs-13); } .bars .shut { font-size: var(--fs-12); writing-mode: vertical-rl; justify-self: center; } }
+</style>
+</head>
+<body>
+<main class="ui-page">
+  <header class="top"><h1>Booking report</h1><div class="per" role="group" aria-label="Week"><button class="ui-btn ui-btn--icon" id="prev" aria-label="Week before"><i data-ui-icon="chevron-left"></i></button><b id="wk" aria-live="polite"></b><button class="ui-btn ui-btn--icon" id="next" aria-label="Next week"><i data-ui-icon="chevron-right"></i></button></div></header>
+  <div id="load" hidden class="ui-stack ui-stack--lg" aria-busy="true"><span class="ui-sr">Loading figures</span><span class="ui-skel" style="width:220px;height:48px"></span><span class="ui-skel" style="height:200px"></span><span class="ui-skel" style="height:140px"></span></div>
+  <div class="ui-alert ui-alert--bad" id="fail" hidden><i data-ui-icon="x-circle"></i><div class="ui-alert__body"><p class="ui-alert__title">The bookings could not be loaded</p><p>Nothing is lost. The diary itself still works.</p></div><button class="ui-btn ui-btn--sm" id="again">Try again</button></div>
+  <div class="ui-empty" id="none" hidden><i data-ui-art="calendar"></i><h3>No bookings yet</h3><p>After your first day with bookings you see here how full it was, who did not come and what brought most.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" id="diary">Open the diary</button></div></div>
+  <div id="body" class="ui-stack ui-stack--lg">
+    <section aria-label="How full the week is"><p class="fig" id="fig"></p><p class="why" id="why"></p><div class="bars" id="bars" role="group" aria-label="Days. Press one to see only that day"></div>
+    <div class="key"><span><i></i>Booked</span><span><i class="m"></i>Booked, did not come</span><span><i class="f"></i>Free</span></div></section>
+    <div class="sel" id="sel" hidden><h2 class="ui-title" id="dn" tabindex="-1"></h2><button class="ui-btn ui-btn--sm" id="all">Show the whole week</button></div>
+    <div class="two"><section id="frees" hidden><div class="ui-heading"><h2>Still free</h2></div><ul class="rows" id="free"></ul></section>
+    <section><div class="ui-heading"><h2>What brings most</h2></div><ul class="rows" id="best"></ul></section>
+    <section id="missed"><div class="ui-heading"><h2 id="mh"></h2></div><ul class="rows" id="miss"></ul></section></div>
+  </div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], LDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()], sum = (a, f = x => x) => a.reduce((t, x) => t + f(x), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => '$' + Math.round(n).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// ---- The same invented clinic in every booking option. A person works 9 to 5 with an hour for lunch, on Saturday until 1.
+const TODAY = D.today(), CLOSED = { '2026-12-25': 'Christmas Day', '2026-12-26': 'Closed', '2027-01-01': 'New Year’s Day' };
+const PEOPLE = [
+  { id: 'priya', n: 'Priya Raghunathan', job: 'Physiotherapy', p: .8, on: [1, 2, 3, 4, 5], room: () => 'Room 1', does: [['Follow-up physiotherapy', 30, 95], ['First physiotherapy visit', 60, 160]] },
+  { id: 'malik', n: 'Malik Osei', job: 'Physiotherapy', p: .74, on: [2, 3, 4, 5, 6], room: () => 'Room 2', does: [['Follow-up physiotherapy', 30, 95], ['First physiotherapy visit', 60, 160]] },
+  { id: 'imogen', n: 'Imogen Kaur', job: 'Massage', p: .8, on: [1, 3, 5, 6], room: () => 'Room 3', does: [['Massage, 60 minutes', 60, 120], ['Massage, 30 minutes', 30, 70]] },
+  { id: 'seun', n: 'Oluwaseun Adebayo-Fitzgerald', job: 'Podiatry', p: .6, on: [1, 2, 4], room: w => w === 1 ? 'Room 2' : 'Room 4', does: [['Podiatry visit', 30, 88]] },
+  { id: 'rosa', n: 'Rosa Lindqvist', job: 'Dietitian', p: .3, on: [2, 4], room: () => 'Room 3', does: [['Dietitian, first visit', 60, 140], ['Dietitian, follow-up', 30, 75]] },
+  { id: 'tom', n: 'Tom Delgado', job: 'Exercise therapy', p: .46, on: [1, 2, 3, 4, 5], room: () => 'Gym', does: [['Exercise session', 60, 85]] }];
+const ROOMS = ['Room 1', 'Room 2', 'Room 3', 'Room 4', 'Gym'];
+const time = h => h === 12 ? 'noon' : (Math.floor(h) % 12 || 12) + (h % 1 ? ':30' : '') + (h < 12 ? ' am' : ' pm');
+const monday = d => D.addDays(d, -((d.getDay() + 6) % 7));
+const VISITS = (() => {
+  const r = rnd(4711), out = [], A = 'Ailsa Ben Carmen Dev Elena Farid Grace Hugo Ines Jonas Kira Leo Mina Noah Olga Pavel Quinn Ruth Sami Tess'.split(' '), B = 'McKinnon Okafor Tanaka Moreau Krause Menon Whitcombe Ashgrove Calloway Marlowe Redfern Thornbury'.split(' ');
+  for (let d = D.fromIso('2026-10-05'); D.iso(d) <= '2027-01-09'; d = D.addDays(d, 1)) {
+    const w = d.getDay(), iso = D.iso(d); if (!w || CLOSED[iso]) continue;
+    const ahead = d >= TODAY ? Math.max(.25, .8 - (d - TODAY) / 864e5 * .06) : 1;
+    for (const p of PEOPLE) if (p.on.includes(w)) for (const [a, b] of w === 6 ? [[9, 13]] : [[9, 12], [13, 17]]) for (let h = a; h < b;) {
+      const s = p.does[r() < .68 || p.does.length === 1 ? 0 : 1], len = Math.min(s[1] / 60, b - h);
+      if (len < s[1] / 60 || r() > p.p * ahead * [0, .9, 1.04, .88, 1.08, .84, 1.12][w]) { h += .5; continue; }
+      const told = r() < .8, i = Math.floor(r() ** 1.1 * 240), missed = d < TODAY && r() < (told ? .032 : .15) * (h < 10 ? 1.7 : 1) * (i < 14 ? 2.6 : 1);
+      out.push({ d: iso, w, h, len, who: p.id, room: p.room(w), s: s[0], price: s[2], told, missed, c: A[i % 20] + ' ' + B[Math.floor(i / 20)] }); h += len;
+    }
+  }
+  return out;
+})();
+// Open hours and visits of one day, for everybody, one person or one room.
+const hoursOf = w => w === 6 ? 4 : 7, blocks = w => w === 6 ? [[9, 13]] : [[9, 12], [13, 17]];
+function look(d, who, room) {
+  const iso = D.iso(d), w = d.getDay(), closed = CLOSED[iso], on = closed ? [] : PEOPLE.filter(p => p.on.includes(w) && (!who || p.id === who)), v = VISITS.filter(x => x.d === iso && (!who || x.who === who) && (!room || x.room === room));
+  const open = closed ? 0 : room ? hoursOf(w) : on.length * hoursOf(w), full = sum(v, x => x.len), missed = sum(v.filter(x => x.missed), x => x.len);
+  return { d, iso, closed, on, v, open, full, missed, free: open - full, pct: open ? Math.round(full / open * 100) : 0 };
+}
+const gaps = (v, w) => blocks(w).flatMap(([a, b]) => { const g = []; let h = a; for (const x of v.filter(x => x.h >= a && x.h < b).sort((x, y) => x.h - y.h)) { if (x.h > h) g.push([h, x.h]); h = x.h + x.len; } if (h < b) g.push([h, b]); return g; });
+const span = ([a, b]) => ((a < 12) === (b < 12) && a !== 12 ? time(a).slice(0, -3) : time(a)) + ' to ' + time(b);
+const hrs = n => many(n, 'hour'), weekOf = m => [0, 1, 2, 3, 4, 5].map(i => D.addDays(m, i));
+let wk = D.fromIso('2026-12-14'), sel = null; const FIRST = D.fromIso('2026-10-05'), LAST = D.fromIso('2027-01-04');
+function draw() {
+  const days = weekOf(wk).map(d => look(d)), all = { open: sum(days, x => x.open), full: sum(days, x => x.full) }, pct = Math.round(all.full / all.open * 100), prev = weekOf(D.addDays(wk, -7)).map(d => look(d)), pp = Math.round(sum(prev, x => x.full) / (sum(prev, x => x.open) || 1) * 100);
+  const now = D.iso(wk) === D.iso(monday(TODAY)), later = wk > TODAY, diff = pct - pp;
+  $('#wk').textContent = now ? 'This week' : 'Week of ' + day(wk); $('#prev').disabled = wk <= FIRST; $('#next').disabled = wk >= LAST;
+  $('#fig').textContent = pct + '% ' + (now || later ? 'booked so far' : 'full');
+  $('#why').innerHTML = all.full + ' of ' + hrs(all.open) + ' booked. <span>' + (now || later || wk <= FIRST ? many(all.open - all.full, 'hour is', 'hours are') + ' still free.' : diff ? Math.abs(diff) + (Math.abs(diff) === 1 ? ' point ' : ' points ') + (diff > 0 ? 'more' : 'less') + ' than the week before.' : 'The same as the week before.') + '</span>';
+  const top = Math.max(...days.map(x => x.open));
+  $('#bars').innerHTML = days.map(x => '<button data-d="' + x.iso + '" aria-pressed="' + (sel === x.iso) + '"' + (x.closed ? ' disabled' : '') + ' aria-label="' + LDAY[x.d.getDay()] + ' ' + day(x.d) + ', ' + (x.closed || x.pct + '% full, ' + x.free + ' hours free') + '"><span class="pc">' + (x.closed ? '' : x.pct + '%') + '</span>' + (x.closed ? '<span class="shut">' + x.closed + '</span>' : '<span class="box" style="--h:' + x.open / top * 100 + '"><i class="m" style="--v:' + x.missed / x.open * 100 + '"></i><i style="--v:' + (x.full - x.missed) / x.open * 100 + '"></i></span>') + '<span class="lab"><b>' + DAY[x.d.getDay()] + '</b>' + x.d.getDate() + ' ' + MON[x.d.getMonth()].slice(0, 3) + '</span></button>').join('');
+  const one = days.find(x => x.iso === sel), v = one ? one.v : days.flatMap(x => x.v);
+  $('#sel').hidden = $('#frees').hidden = !one;
+  if (one) { $('#dn').textContent = LDAY[one.d.getDay()] + ' ' + day(one.d) + ': ' + hrs(one.free) + ' free';
+    $('#free').innerHTML = one.on.map(p => [p, gaps(one.v.filter(x => x.who === p.id), one.d.getDay())]).sort((a, b) => sum(b[1], g => g[1] - g[0]) - sum(a[1], g => g[1] - g[0])).map(([p, g]) => '<li><span>' + p.n + '<small>' + (g.map(span).join(', ') || 'Fully booked') + '</small></span><b class="n">' + (g.length ? sum(g, x => x[1] - x[0]) + ' h' : '') + '</b></li>').join(''); }
+  const by = {}; for (const x of v) if (!x.missed) { const b = by[x.s] ||= { n: 0, m: 0 }; b.n++; b.m += x.price; }
+  const L = Object.entries(by).sort((a, b) => b[1].m - a[1].m).slice(0, 5), hi = L[0]?.[1].m || 1;
+  $('#best').innerHTML = L.map(([s, b]) => '<li><span>' + s + '<small>' + many(b.n, 'visit') + '</small></span><b class="n">' + cash(b.m) + '</b><span class="track"><i style="--v:' + b.m / hi * 100 + '"></i></span></li>').join('') || '<li><span>Nothing booked</span></li>';
+  const m = v.filter(x => x.missed), past = !(now || later) ; $('#missed').hidden = !past;
+  $('#mh').textContent = m.length ? many(m.length, 'missed visit') + ', ' + cash(sum(m, x => x.price)) + ' not earned' : 'Nobody missed a visit';
+  $('#miss').innerHTML = m.slice(0, 5).map(x => '<li><span>' + x.c + '<small>' + x.s + ' with ' + PEOPLE.find(p => p.id === x.who).n.split(' ')[0] + '</small></span><span class="n ui-muted">' + DAY[x.w] + ' ' + time(x.h) + '</span></li>').join('') + (m.length > 5 ? '<li><button class="ui-btn ui-btn--link" data-more>Show all ' + m.length + '</button></li>' : '');
+  $('#miss [data-more]')?.addEventListener('click', () => { $('#miss').innerHTML = m.map(x => '<li><span>' + x.c + '<small>' + x.s + ' with ' + PEOPLE.find(p => p.id === x.who).n.split(' ')[0] + '</small></span><span class="n ui-muted">' + DAY[x.w] + ' ' + time(x.h) + '</span></li>').join(''); $('#mh').tabIndex = -1; $('#mh').focus(); });
+}
+const go = n => { wk = D.addDays(wk, n * 7); sel = null; draw(); };
+$('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1);
+$('#bars').onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; sel = sel === b.dataset.d ? null : b.dataset.d; draw(); $('[data-d="' + b.dataset.d + '"]').focus({ preventScroll: true }); if (sel) ui.say($('#dn').textContent); };
+$('#bars').onkeydown = e => { const a = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!a) return; e.preventDefault(); const L = $$('#bars button:not(:disabled)'), i = L.indexOf(document.activeElement); L[Math.max(0, Math.min(L.length - 1, i + a))].focus(); };
+$('#all').onclick = () => { const was = sel; sel = null; draw(); $('[data-d="' + was + '"]').focus(); };
+$('#again').onclick = () => { $('#fail').hidden = true; $('#load').hidden = false; setTimeout(() => ui.setState('default'), 700); };
+$('#diary').onclick = () => ui.toast('Opens the diary');
+document.addEventListener('ui:state', () => { const s = ui.state; $('#load').hidden = s !== 'loading'; $('#fail').hidden = s !== 'not-loaded'; $('#none').hidden = s !== 'empty'; const off = ['loading', 'not-loaded', 'empty'].includes(s); $('#body').hidden = off; $('.per').hidden = s === 'empty'; wk = D.fromIso({ 'this-week': '2026-12-28', 'holiday-week': '2026-12-21' }[s] || '2026-12-14'); sel = s === 'one-day' ? '2026-12-16' : null; draw(); });
+</script>
+</body>
+</html>

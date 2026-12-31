@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approval by a second admin</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  .wrap { margin: 0 auto; padding: var(--sp-8) var(--sp-6) 96px; }
+  .was { color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .chg { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .chg ins { text-decoration: none; font-weight: var(--fw-strong); }
+  .chg .ui-icon { display: inline-block; width: 14px; height: 14px; margin: 0 6px; vertical-align: -2px; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } }
+  .wrap { max-width: 1040px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8); align-items: start; }
+  .cap { display: flex; gap: var(--sp-2); align-items: center; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); margin-bottom: var(--sp-3); }
+  .ui-card { padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+  .ui-card h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .val { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); }
+  .val b { font-weight: var(--fw-medium); overflow-wrap: anywhere; }
+  .wait { display: grid; gap: var(--sp-3); padding-top: var(--sp-4); border-top: 1px solid var(--line); }
+  .wait .ui-row, .req .ui-row { flex-wrap: wrap; }
+  .cmp { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 6px var(--sp-3); margin: 0; }
+  .cmp dt { color: var(--text-muted); } .cmp dd { overflow-wrap: anywhere; } .cmp .to { font-weight: var(--fw-strong); font-size: var(--fs-16); }
+  .yes li { display: flex; align-items: center; gap: var(--sp-2); padding: 6px 0; } .yes li > :last-child { margin-left: auto; font-size: var(--fs-13); color: var(--text-muted); }
+  .q { padding-left: var(--sp-3); border-left: 2px solid var(--line-press); color: var(--text); overflow-wrap: anywhere; }
+  #said:focus { outline: none; }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .req .ui-btn, .wait .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap two">
+  <section aria-labelledby="c1"><p class="cap" id="c1"></p><div class="ui-card" id="mine"></div></section>
+  <section aria-labelledby="c2"><p class="cap" id="c2"></p><div class="ui-card req" id="theirs"></div></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask"><form method="dialog" id="ask-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Change the payout account</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="acc">New account</label><span class="ui-select"><select id="acc"><option>Harbour Bank, ending 9026</option><option>Southern Mutual, ending 3380</option></select></span></div>
+    <div class="ui-field"><label class="ui-label" for="why">Why</label><textarea class="ui-textarea" id="why" rows="2" aria-describedby="why-e"></textarea><p class="ui-error" id="why-e" hidden><i data-ui-icon="alert sm"></i><span>Say why, so the other person can decide</span></p></div>
+    <p class="quiet">Malik or Priya must agree. Until then payouts go to the old account.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" type="submit">Ask for approval</button></div></form></dialog>
+<dialog class="ui-dialog ui-dialog--sheet" id="no"><form method="dialog" id="no-f" novalidate><div class="ui-dialog__head"><h2 class="ui-dialog__title">Decline this change</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body"><div class="ui-field"><label class="ui-label" for="nw">What should Tamsin know?</label><textarea class="ui-textarea" id="nw" rows="2" autofocus></textarea></div></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" type="button" data-ui-close>Cancel</button><button class="ui-btn ui-btn--danger" type="submit">Decline</button></div></form></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same people and settings in every option of this type; you are Tamsin */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const WHO = { tamsin: ['Tamsin Ferreira', 'TF', 5, 'Finance manager'], malik: ['Malik Osei', 'MO', 2, 'Owner'], priya: ['Priya Raghunathan', 'PR', 1, 'Operations manager'], owen: ['Owen Bright', 'OB', 3, 'Support lead'] };
+  const face = (id, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${WHO[id][2]}" aria-hidden="true">${WHO[id][1]}</span>`;
+  const chg = (from, to) => `<span class="chg"><span class="ui-sr">from </span><span class="was">${h(from)}</span>${icon('arrow-right', 'sm')}<span class="ui-sr">to </span><ins>${h(to)}</ins></span>`;
+  const OLD = 'Harbour Bank, ending 4471', NEW = 'Harbour Bank, ending 9026';
+  let s;
+  const cap = (id, who, what) => `${face(who, 'xs')}<span>${what}</span>`;
+  const people = () => `<ul class="yes" aria-label="Answers">${s.of === 2 ? `<li>${face('priya', 'xs')}<span>Priya Raghunathan</span><span>Agreed 1:50 pm</span></li>` : ''}<li>${s.of === 2 ? face('malik', 'xs') : `<span class="ui-avatars">${face('malik', 'xs')}${face('priya', 'xs')}</span>`}<span>${s.of === 2 ? 'Malik Osei' : 'Malik Osei or Priya Raghunathan'}</span><span>${s.of === 2 ? 'Not yet' : 'One is enough'}</span></li></ul>`;
+  const draw = () => {
+    $('#c1').innerHTML = cap(1, 'tamsin', 'Your screen'); $('#c2').innerHTML = cap(2, 'malik', 'Malik’s screen');
+    const now = s.is === 'approved' ? s.to : OLD;
+    $('#mine').innerHTML = `<h2>Payouts go to</h2><div class="val"><b>${h(now)}</b>${s.is === 'waiting' ? '' : '<button class="ui-btn" id="change">Change</button>'}</div>${
+      s.is === 'waiting' ? `<div class="wait"><div><span class="ui-badge ui-badge--warn">${s.of === 2 ? '1 of 2 agreed' : 'Waiting for approval'}</span></div><p>New account: <b>${h(s.to)}</b></p>${people()}<p class="quiet">Nothing changes until ${s.of === 2 ? 'both have' : 'one of them has'} agreed. The request ends on 31 December.</p><div class="ui-row"><button class="ui-btn" id="remind"${s.reminded ? ' disabled' : ''}>${s.reminded ? 'Reminded today' : 'Remind'}</button><button class="ui-btn ui-btn--ghost" id="withdraw">Withdraw</button></div></div>`
+      : s.is === 'approved' ? `<p class="quiet">Changed just now. You asked, Malik Osei agreed.</p>` : s.is === 'declined' ? `<div class="ui-alert ui-alert--bad">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">Malik declined the change</p><p>${h(s.no || 'He gave no reason.')}</p></div></div>` : '<p class="quiet">Changing this needs a second person.</p>'}`;
+    $('#theirs').innerHTML = s.is === 'waiting' ? `<h2>Change the payout account?</h2><dl class="cmp"><dt>From</dt><dd class="was">${OLD}</dd><dt>To</dt><dd class="to">${h(s.to)}</dd></dl><p class="q">${h(s.why)}</p><p class="quiet">Asked by Tamsin Ferreira, today ${s.at}. $18,240.00 goes out on Wednesday.</p><div class="ui-row"><button class="ui-btn ui-btn--primary" id="ok">Approve change</button><button class="ui-btn" id="decline">Decline</button></div>`
+      : s.is === 'idle' ? '<h2>Nothing to approve</h2><p class="quiet">Requests from others turn up here and in your email.</p>'
+      : `<h2 id="said" tabindex="-1">${s.is === 'approved' ? 'You approved this' : 'You declined this'}</h2><p>${s.is === 'approved' ? `Payouts go to ${h(s.to)} from now on.` : 'Payouts still go to the old account.'} Tamsin has been told.</p>`;
+  };
+  const go = (is, more) => { Object.assign(s, { is, reminded: false }, more); draw(); };
+  document.addEventListener('click', (e) => { const id = e.target.closest('button')?.id;
+    if (id === 'change') { $('#why').value = ''; $('#why-e').hidden = true; $('#why').removeAttribute('aria-invalid'); ui.open('ask', e.target); }
+    if (id === 'remind') { s.reminded = true; draw(); $('#withdraw').focus(); toast(s.of === 2 ? 'Malik has a new email' : 'Malik and Priya have a new email'); }
+    if (id === 'withdraw') { const b = { ...s }; go('idle'); $('#change').focus(); toast('Request withdrawn', { action: 'Undo', onAction() { s = b; draw(); $('#withdraw').focus(); } }); }
+    if (id === 'ok') { go('approved'); ui.settle($('#theirs')); $('#said').focus(); ui.say('Approved. The payout account has changed.'); }
+    if (id === 'decline') { $('#nw').value = ''; ui.open('no', e.target); }
+  });
+  $('#ask-f').addEventListener('submit', (e) => { if (!$('#why').value.trim()) { e.preventDefault(); $('#why-e').hidden = false; $('#why').setAttribute('aria-invalid', 'true'); return $('#why').focus(); }
+    go('waiting', { to: $('#acc').value, why: $('#why').value.trim(), at: '2:14 pm', of: 1 }); setTimeout(() => $('#remind').focus(), 0); });
+  $('#why').addEventListener('input', () => { $('#why-e').hidden = true; $('#why').removeAttribute('aria-invalid'); });
+  $('#no-f').addEventListener('submit', () => { go('declined', { no: $('#nw').value.trim() }); setTimeout(() => $('#said').focus(), 0); });
+  document.addEventListener('ui:state', () => { const k = ui.state; toast.clear(); s = { is: 'waiting', of: 1, to: NEW, why: 'We closed the old account. The bank letter is in Files.', at: '1:32 pm' };
+    if (k === 'not-asked') s.is = 'idle'; if (k === 'two-must-agree') s.of = 2; if (k === 'approved') s.is = 'approved'; if (k === 'declined') Object.assign(s, { is: 'declined', no: 'The bank letter shows another number. Please check it.' }); draw(); });
+}
+</script>
+</body>
+</html>

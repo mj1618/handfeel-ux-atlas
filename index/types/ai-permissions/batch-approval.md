@@ -94,6 +94,7 @@ Each row is a card: box and name, amount at the right, reason below. Number, sum
 - [Action preview and approval](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/this-act-this-effect.md): You see the finished email or change, edit it in place, then send it or not.
 - [Work queues and triage](https://mj1618.github.io/handfeel-ux-atlas/index/types/triage-queues.md): Work through what is waiting, in the right order, without losing any of it.
 - Alternative to [AI draft approval queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/help-desk-screen/ai-draft-approval-queue.md) in Help desk pages: The AI has written the answers; you check each one beside its message and sources, then send.
+- Alternative to [Undo log of an agent](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls/agent-undo-log.md) in Controls for AI agents: Every change it made is one line with its own Undo. It warns when somebody else changed it since.
 - Alternative to [Autonomy proposal with track record](https://mj1618.github.io/handfeel-ux-atlas/index/types/ai-permissions/judged-by-past-cases.md): It asks to take over a task, and shows what it would have done with your last 23 cases.
 
 ## Tested by agents, not by people

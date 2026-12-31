@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move many dates with a preview</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same in every option */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+[tabindex="-1"]:focus { outline: none; }
+.page { box-sizing: border-box; max-width: var(--w, 1000px); margin: 0 auto; padding: 32px 32px 40px; }
+.page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; }
+.lead { margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-strong); }
+.foot { position: sticky; bottom: 0; z-index: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding: 12px 0 16px; border-top: 1px solid var(--line); background: var(--surface); }
+.foot p { flex: 1 1 240px; min-width: 0; margin: 0; line-height: 20px; }
+@media (max-width: 640px) { .page { padding: 20px 16px 0; } .page h1 { font-size: 22px; line-height: 28px; } .lead { font-size: var(--fs-14); line-height: 20px; } .foot { margin: 16px -16px 0; padding: 12px 16px; } .foot .ui-btn { flex: 1 1 auto; } .foot .ui-row { flex: 1 1 100%; } }
+.say { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 20px 0 8px; font-size: var(--fs-16); }
+.say .ui-stepper { width: 132px; } .say .ui-select { flex: 0 1 280px; min-width: 0; }
+.rows { margin: 0; padding: 0; list-style: none; }
+.r { display: grid; grid-template-columns: 24px minmax(0, 1fr) 90px 150px 190px; align-items: center; gap: 0 12px; min-height: 44px; padding: 4px 8px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.rows .r:hover { background: var(--wash-1); }
+.r--h { min-height: 36px; color: var(--text-muted); font-size: var(--fs-13); cursor: default; }
+.r .who, .r .old { color: var(--text-muted); } .r .old, .r .new { font-variant-numeric: tabular-nums; }
+.r .new b { font-weight: var(--fw-strong); } .r .new { color: var(--text-muted); } .r .new b { color: var(--accent); }
+.r.is-on .old { text-decoration: line-through; text-decoration-color: var(--line-field); }
+.r .why { grid-column: 2 / -1; padding-bottom: 6px; font-size: var(--fs-13); line-height: 18px; color: var(--bad); } .r .why:not([hidden]) { display: flex; gap: 6px; } .r .why .ui-icon { flex: none; margin-top: 1px; }
+@media (max-width: 700px) {
+  .say { gap: 10px; } .say .ui-select { flex: 1 1 100%; }
+  .r { grid-template-columns: 24px minmax(0, 1fr) auto; min-height: 60px; padding: 8px 0; } .r--h, .r .who { display: none; }
+  .r .nm { grid-column: 2 / -1; } .r .old { grid-column: 2; font-size: var(--fs-13); } .r .new { grid-column: 3; grid-row: 2; text-align: right; }
+  .r .ui-check { grid-row: 1 / 3; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Move dates</h1>
+  <div class="say" id="say">
+    <span>Move by</span>
+    <div class="ui-stepper"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="-1" aria-label="One day fewer"><i data-ui-icon="minus sm"></i></button><input class="ui-input" id="by" type="number" min="1" max="60" value="2" aria-label="Working days"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-ui-step="1" aria-label="One day more"><i data-ui-icon="plus sm"></i></button></div>
+    <span>working days</span>
+    <span class="ui-segment" role="group" aria-label="Direction" id="dir"><button aria-pressed="true" data-value="1">Later</button><button aria-pressed="false" data-value="-1">Earlier</button></span>
+    <span>starting with</span>
+    <span class="ui-select"><select id="from" aria-label="Starting with"></select></span>
+  </div>
+  <div class="r r--h" aria-hidden="true"><span></span><span>Task</span><span>Who</span><span>Now</span><span>New</span></div>
+  <ul class="rows" id="rows"></ul>
+  <div class="foot" data-ui-foot><p id="sum" tabindex="-1" aria-live="polite"></p><button class="ui-btn ui-btn--primary" id="go">Move dates</button></div>
+</main>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape;
+/* Draw a part again and leave the focus on the same control. */
+function draw(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) el.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true });
+}
+const many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
+/* Days as whole numbers. Working days leave out weekends and two public holidays. */
+const day = s => Date.UTC(...s.split('-').map((x, i) => i === 1 ? x - 1 : +x)) / 864e5;
+const HOLIDAYS = new Set([day('2027-01-01'), day('2027-01-26')]);
+const weekday = n => (n + 4) % 7, isWork = n => weekday(n) % 6 !== 0 && !HOLIDAYS.has(n);
+function add(n, k) { const s = Math.sign(k); for (k = Math.abs(k); k;) { n += s; if (isWork(n)) k--; } return n; }
+const last = (s, len) => add(s, len - 1);
+function between(a, b) { let k = 0; const s = Math.sign(b - a); while (a !== b) { a += s; if (isWork(a)) k += s; } return k; }
+const text = n => { const d = new Date(n * 864e5); return `${ui.date.DAYS[d.getUTCDay()].slice(0, 3)} ${d.getUTCDate()} ${ui.date.MONTHS[d.getUTCMonth()].slice(0, 3)}`; };
+const short = n => text(n).slice(4);
+const later = k => k ? `${many(Math.abs(k), 'day')} ${k > 0 ? 'later' : 'earlier'}` : 'stays';
+const TASKS = [
+  { id: 'home', name: 'Home page design', who: 'Priya', s: '2027-01-04', len: 5, after: [] },
+  { id: 'prod', name: 'Product page design', who: 'Priya', s: '2027-01-11', len: 4, after: ['home'] },
+  { id: 'photo', name: 'Product photos', who: 'Sam', s: '2027-01-11', len: 6, after: [] },
+  { id: 'words', name: 'Product texts', who: 'Ella', s: '2027-01-11', len: 8, after: [] },
+  { id: 'ok', name: 'Client approves the design', who: 'Rosa', s: '2027-01-18', len: 1, after: ['prod'] },
+  { id: 'bhome', name: 'Build the home page', who: 'Tom', s: '2027-01-19', len: 4, after: ['ok'] },
+  { id: 'bprod', name: 'Build the product pages', who: 'Noor', s: '2027-01-19', len: 7, after: ['ok'] },
+  { id: 'pay', name: 'Card payments', who: 'Tom', s: '2027-01-27', len: 4, after: ['bhome'] },
+  { id: 'load', name: 'Load 240 products', who: 'Ella', s: '2027-02-01', len: 5, after: ['bprod', 'photo', 'words'] },
+  { id: 'test', name: 'Test orders', who: 'Sam', s: '2027-02-09', len: 4, after: ['pay', 'load'] },
+  { id: 'train', name: 'Staff training', who: 'Imogen', s: '2027-02-17', len: 1, after: ['test'], fixed: 'Room is booked' },
+  { id: 'launch', name: 'Launch of the online shop', who: 'Everybody', s: '2027-02-26', len: 1, after: ['train'], fixed: 'Promised to the client' },
+].map(t => ({ ...t, s: day(t.s) }));
+const byId = Object.fromEntries(TASKS.map(t => [t.id, t]));
+const by = $('#by');
+let dir = 1, on = new Set(), done = false;
+$('#from').innerHTML = TASKS.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join('');
+$('#from').value = 'prod';
+function tickFrom() { const s = byId[$('#from').value]; on = new Set(TASKS.filter(t => !t.fixed && (t === s || t.s > s.s || (t.s === s.s && TASKS.indexOf(t) > TASKS.indexOf(s)))).map(t => t.id)); }
+const size = () => { const n = Math.round(+by.value); return n >= 1 && n <= 60 ? n * dir : 0; };
+const newStart = t => on.has(t.id) ? add(t.s, size()) : t.s;
+/* What goes wrong with these dates? One sentence, or nothing. */
+function trouble(t) {
+  const s = newStart(t);
+  if (on.has(t.id) && s < day('2026-12-28')) return 'This is in the past.';
+  for (const id of t.after) { const d = byId[id], e = last(newStart(d), d.len); if (e >= s) return `“${d.name}” is not done until ${text(e)}.`; }
+}
+/* Rows are made once; only their words change, so ticks and focus stay. */
+$('#rows').innerHTML = TASKS.map(t => `<li><label class="r" id="r-${t.id}"><input class="ui-check" type="checkbox" value="${t.id}"><span class="nm">${esc(t.name)}</span><span class="who">${t.who}</span><span class="old"></span><span class="new"></span><span class="why" hidden></span></label></li>`).join('');
+function show() {
+  let bad = 0; const k = size();
+  for (const t of TASKS) {
+    const r = $('#r-' + t.id), is = on.has(t.id) && k !== 0, w = trouble(t);
+    r.classList.toggle('is-on', is); r.querySelector('input').checked = on.has(t.id);
+    r.querySelector('.old').textContent = text(t.s);
+    r.querySelector('.new').innerHTML = is ? `<b>${text(newStart(t))}</b>` : t.fixed ? t.fixed : 'stays';
+    const y = r.querySelector('.why'); y.hidden = !w; y.innerHTML = w ? `${ui.icon('alert', 'sm')}<span>${esc(w)}</span>` : ''; if (w) bad++;
+  }
+  const n = k ? on.size : 0, l = byId.launch, b = $('#go');
+  b.textContent = n ? `Move ${many(n, 'date')}` : 'Move dates'; b.classList.toggle('ui-btn--primary', !!n); b.toggleAttribute('disabled', !n);
+  $('#sum').innerHTML = !k ? 'Write 1 to 60 days.' : !n ? 'Tick the tasks to move.' : (bad ? `<b>${many(bad, 'clash', 'clashes')}</b>, marked in red. ` : '') + (on.has('launch') ? `Launch moves to <b>${text(newStart(l))}</b>.` : `Launch stays on <b>${text(l.s)}</b>.`);
+}
+$('#rows').addEventListener('change', e => { on[e.target.checked ? 'add' : 'delete'](e.target.value); show(); });
+by.addEventListener('input', show); by.addEventListener('change', show);
+$('#dir').addEventListener('ui:change', e => { dir = +e.detail.value; show(); });
+$('#from').addEventListener('change', () => { tickFrom(); show(); });
+function move() {
+  const old = TASKS.map(t => t.s), was = new Set(on), n = on.size, l = last(newStart(byId.launch), 1);
+  TASKS.forEach(t => t.s = newStart(t)); on = new Set(); show();
+  $('#sum').innerHTML = `Moved ${many(n, 'date')}. Launch is on <b>${text(l)}</b>.`;
+  $('#sum').focus({ preventScroll: true });
+  ui.toast(`Moved ${many(n, 'date')}`, { action: 'Undo', ms: 10000, onAction() { TASKS.forEach((t, i) => t.s = old[i]); on = was; show(); $('#go').focus(); } });
+}
+$('#go').addEventListener('click', move);
+tickFrom();
+if (ui.state === 'clash') by.value = 3;
+if (ui.state === 'earlier') { dir = -1; queueMicrotask(() => $$('#dir button').forEach(b => b.setAttribute('aria-pressed', b.dataset.value === '-1'))); }
+if (ui.state === 'nothing-ticked') on = new Set();
+show();
+if (ui.state === 'moved') addEventListener('load', move);
+</script>
+</body>
+</html>

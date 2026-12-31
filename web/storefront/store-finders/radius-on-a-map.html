@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radius drawn on a map</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  .wrap { margin: 0 auto; padding: var(--sp-8) var(--sp-6) 80px; }
+  .km { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  [tabindex="-1"]:focus { outline: none; }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 80px; } }
+  .map { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface-2); }
+  .map svg.town { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .map .sea { fill: color-mix(in oklab, var(--info) 20%, var(--surface)); } .map .river { fill: none; stroke: color-mix(in oklab, var(--info) 20%, var(--surface)); stroke-linecap: round; stroke-linejoin: round; }
+  .map .park { fill: color-mix(in oklab, var(--good) 14%, var(--surface-2)); } .map .road { fill: none; stroke: var(--surface); stroke-linecap: round; stroke-linejoin: round; }
+  .map .lab { position: absolute; transform: translate(-50%, -50%); font-size: 12px; line-height: 16px; color: var(--text); text-shadow: 0 0 3px var(--surface), 0 0 3px var(--surface); white-space: nowrap; pointer-events: none; }
+  .pin { position: absolute; width: 30px; height: 30px; margin: -30px 0 0 -15px; display: grid; place-items: center; border: 2px solid var(--surface); border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); background: var(--text); color: var(--surface); font: 600 13px/1 var(--font-ui); padding: 0; }
+  .pin span { transform: rotate(45deg); } button.pin { cursor: pointer; } .pin[aria-pressed="true"], .pin.is-on { background: var(--primary); color: var(--on-primary); z-index: 3; scale: 1.2; }
+  .pin:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; z-index: 4; }
+  .me { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--accent); }
+  .wrap { max-width: 1160px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--sp-6); align-items: start; padding-top: var(--sp-6); }
+  .map { height: 620px; touch-action: none; }
+  .circ { position: absolute; border-radius: 50%; border: 2px solid var(--accent); background: color-mix(in oklab, var(--accent) 12%, transparent); pointer-events: none; }
+  .grab { position: absolute; z-index: 5; height: 36px; min-width: 76px; padding: 0 12px; border: 2px solid var(--surface); border-radius: 18px; background: var(--primary); color: var(--on-primary); font: 600 14px/1 var(--font-ui); font-variant-numeric: tabular-nums; transform: translate(-50%, -50%); cursor: ew-resize; display: flex; align-items: center; justify-content: center; gap: 4px; touch-action: none; user-select: none; white-space: nowrap; }
+  .grab:focus-visible, .home:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  .home { position: absolute; z-index: 4; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: move; display: grid; place-items: center; touch-action: none; } .home i { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); border: 4px solid var(--surface); box-shadow: 0 0 0 1.5px var(--accent); }
+  .dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--surface); border: 2px solid var(--text-muted); } .dot.is-in { background: var(--text); border-color: var(--surface); width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+  .res li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 10px 0; border-top: 1px solid var(--line); min-height: 56px; align-items: center; } .res b { font-weight: var(--fw-strong); } .res small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .res { margin-top: var(--sp-4); }
+  .quick { margin-top: var(--sp-4); }
+  @media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); padding-top: var(--sp-4); } .map { height: 380px; } .grab { height: 44px; border-radius: 22px; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap"><div class="map" id="map" role="group" aria-label="Map with your search circle"><button class="home" id="home" type="button"><i></i></button><div class="grab" id="grab" role="slider" tabindex="0" aria-label="Distance" aria-valuemin="1" aria-valuemax="50"></div></div>
+  <section><h1 class="ui-title" id="t"></h1><div class="quick"><span class="ui-segment" role="group" aria-label="Distance" id="q"><button data-value="2">2 km</button><button data-value="5">5 km</button><button data-value="10">10 km</button><button data-value="20">20 km</button></span></div><div id="res"></div></section></main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same shops, places and kettle in every option of this type; x and y are kilometres east and north of the city centre */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const PLACES = [['Brunswick', '3056', -.5, 5.5], ['Melbourne', '3000', 0, 0], ['Port Melbourne', '3207', -1.9, -2.6], ['Richmond', '3121', 3.2, -1], ['Doncaster', '3108', 13.5, 2.9], ['Geelong', '3220', -55, -38], ['Mildura', '3500', -260, 400]].map(([name, code, x, y]) => ({ name, code, x, y, full: `${name} ${code}` }));
+  const SHOPS = [['Harrow Home', 'Brunswick', '412 Sydney Road', -.6, 6.3, '9 pm', 1], ['Moreland Electrical', 'Coburg', '7 Bell Street', .3, 8, '5:30 pm', 0], ['Fennick Kitchenware', 'Carlton', '88 Rathdowne Street', .6, 2.1, '6 pm', 1], ['Essendon Home Centre', 'Essendon', '230 Mount Alexander Road', -4.6, 7.2, '6 pm', 0], ['Harrow Home', 'Preston', '19 High Street', 3.3, 8.6, '9 pm', 1], ['Harrow Home', 'Footscray', '61 Barkly Street', -5.6, 1.1, '7 pm', 1], ['Lantern and Loaf', 'Richmond', '144 Bridge Road', 3.3, -1.2, '5 pm', 0], ['Fennick Kitchenware', 'South Yarra', '302 Chapel Street', 2.6, -3, '6 pm', 1], ['Harrow Home', 'Hawthorn', '590 Glenferrie Road', 6.4, -1, '9 pm', 1], ['St Kilda Cookshop', 'St Kilda', '25 Acland Street', 1.7, -6, '6 pm', 0], ['Bayside Appliances', 'Williamstown', '9 Ferguson Street', -6.1, -4.9, '5:30 pm', 1], ['Harrow Home', 'Doncaster', '619 Doncaster Road', 13.4, 2.6, '9 pm', 1], ['Harrow Home', 'Geelong', '77 Malop Street', -54, -37, '7 pm', 1]].map(([shop, suburb, street, x, y, until, all], i) => ({ id: i, shop, suburb, street, x, y, until, all }));
+  const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), km = (n) => n < 10 ? `${n.toFixed(1)} km` : `${Math.round(n)} km`;
+  const place = (text) => { const t = text.trim().toLowerCase(); return t && PLACES.find((p) => p.code === t || p.full.toLowerCase() === t || p.name.toLowerCase() === t) || t && PLACES.find((p) => t.length > 2 && (p.name.toLowerCase().startsWith(t) || p.code.startsWith(t))); };
+  const near = (p, list = SHOPS) => list.map((s) => ({ ...s, d: far(p, s) })).sort((a, b) => a.d - b.d);
+  /* a place field: takes a postcode or suburb on Enter or on leaving, keeps what was typed when it is not known */
+  const placeField = (input, set) => { const e = document.getElementById(input.id + '-e'); input._ok = (p) => { input.value = p.full; input.removeAttribute('aria-invalid'); e.hidden = true; };
+    const go = () => { const p = place(input.value); if (p) { input._ok(p); set(p); } else { input.setAttribute('aria-invalid', 'true'); e.innerHTML = `${icon('alert', 'sm')}<span>${input.value.trim() ? 'We do not know that place. Try a suburb or a postcode, such as 3056' : 'Type a suburb or a postcode, such as 3056'}</span>`; e.hidden = false; } };
+    input.addEventListener('change', go); input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); go(); } }); input._go = go; };
+  const kettle = `<svg viewBox="0 0 160 150" role="img" aria-label="Pellrow kettle"><path d="M112 58c22-6 30 8 27 28-2 16-10 28-24 30" fill="none" stroke="var(--k)" stroke-width="9" stroke-linecap="round"/><path d="M44 62 20 50c-3-1-5 2-3 4l25 34z" fill="var(--k)"/><path d="M50 44h56c6 26 12 52 14 82a6 6 0 0 1-6 6H42a6 6 0 0 1-6-6c2-30 8-56 14-82z" fill="var(--k)"/><path d="M50 44c4-14 14-20 28-20s24 6 28 20z" fill="var(--k)"/><path d="M48 46h60" stroke="var(--surface)" stroke-width="2"/><circle cx="78" cy="17" r="7" fill="var(--k2)"/><rect x="34" y="128" width="88" height="10" rx="4" fill="var(--k2)"/><path d="M60 64c-4 18-6 32-7 48" stroke="var(--surface)" stroke-width="4" stroke-linecap="round" opacity=".35"/></svg>`;
+  /* a drawn map of the bay: the view is a centre and how many kilometres fit in the shorter side */
+  const pts = (a) => a.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${-y}`).join('');
+  const TOWN = `<path class="sea" d="${pts([[-90, -52], [-62, -40], [-50, -40], [-34, -26], [-20, -14], [-10, -9], [-7, -6.4], [-5.6, -5.9], [-5.2, -4.4], [-4.6, -3.2], [-3.6, -3.4], [-2.2, -3.5], [-.6, -4.3], [.6, -5.4], [1.2, -7], [2.4, -9], [4, -13], [8, -24], [10, -60], [-90, -90]])}Z"/><path class="park" d="${pts([[-1.8, 4.6], [-.9, 4.8], [-.8, 2.9], [-1.7, 2.8]])}ZM${pts([[1.2, -1.2], [2.2, -1.4], [2, -2.6], [1, -2.4]]).slice(1)}ZM${pts([[5.2, 4.2], [7.6, 4.8], [8, 3.4], [5.6, 2.6]]).slice(1)}Z"/>
+    <path class="river" stroke-width=".32" d="${pts([[20, 6.6], [14, 5.4], [11, 4], [8.4, 3.2], [6.6, 1.8], [5, 1.2], [4.8, -.4], [3.4, -2], [1.6, -.8], [0, -.7], [-1.8, -.4], [-3.4, -.9], [-4.4, -2.2], [-4.4, -3.6]])}"/>
+    <g class="road"><path stroke-width=".26" d="${pts([[-.6, 20], [-.5, 5], [0, 0], [1.4, -5], [4, -10]])}${pts([[3.6, 20], [3.2, 8], [1, 1.6]])}${pts([[-20, 6], [-5.6, 1.4], [0, .6], [6, .2], [20, .8]])}${pts([[-60, -34], [-14, -4], [-6, -2.4], [-2, -2], [3, -3.4], [20, -9]])}${pts([[5.4, 2], [9, 2.6], [20, 3]])}"/><path stroke-width=".12" d="${pts([[-9, 8.2], [0, 8], [12, 7.4]])}${pts([[-9, 5], [4, 5.2], [14, 7]])}${pts([[-5.4, 12], [-4.6, 6], [-3, 2]])}${pts([[6.4, 4], [6.4, -9]])}${pts([[2.6, 2], [2.6, -8]])}${pts([[-6, 1], [-6.2, -5]])}${pts([[10.5, 8], [10.5, -9]])}${pts([[-9, 1], [-9, 9]])}"/></g>`;
+  const makeMap = (el, draw) => { el.insertAdjacentHTML('afterbegin', `<svg class="town" aria-hidden="true">${TOWN}</svg><div class="lay"></div>`); const svg = $('.town', el), lay = $('.lay', el), m = { x: 0, y: 0, span: 16, el, lay, svg };
+    m.at = (x, y) => [(x - m.x) * m.k + el.clientWidth / 2, (m.y - y) * m.k + el.clientHeight / 2]; m.from = (px, py) => [(px - el.clientWidth / 2) / m.k + m.x, m.y - (py - el.clientHeight / 2) / m.k];
+    m.css = (x, y) => { const [l, t] = m.at(x, y); return `left:${l.toFixed(1)}px;top:${t.toFixed(1)}px`; };
+    m.draw = () => { const w = el.clientWidth, hh = el.clientHeight; if (!w || !m.ready) return; m.k = Math.min(w, hh) / m.span; svg.setAttribute('viewBox', `${m.x - w / 2 / m.k} ${-m.y - hh / 2 / m.k} ${w / m.k} ${hh / m.k}`); draw(m); };
+    m.names = (dx, dy) => m.span > 34 ? '' : SHOPS.map((s) => `<span class="lab" style="${m.css(s.x, s.y)};margin:${dy}px 0 0 ${dx}px">${s.suburb}</span>`).join('');
+    m.look = (x, y, span) => { Object.assign(m, { x, y, span, ready: true }); m.draw(); }; new ResizeObserver(() => m.draw()).observe(el); return m; };
+  let at, R; const grab = $('#grab'), home = $('#home'), circ = document.createElement('div'); circ.className = 'circ';
+  const step = (r) => r < 10 ? Math.round(r * 2) / 2 : r < 20 ? Math.round(r) : Math.round(r / 5) * 5, clamp = (r) => Math.min(50, Math.max(1, step(r)));
+  const map = makeMap($('#map'), (m) => { const [x, y] = m.at(at.x, at.y), r = R * m.k; Object.assign(circ.style, { left: `${x - r}px`, top: `${y - r}px`, width: `${2 * r}px`, height: `${2 * r}px` }); home.style.left = `${x}px`; home.style.top = `${y}px`; grab.style.left = `${x + r}px`; grab.style.top = `${y}px`;
+    m.lay.innerHTML = m.names(0, 18) + SHOPS.map((s) => `<span class="dot${far(at, s) <= R ? ' is-in' : ''}" style="${m.css(s.x, s.y)}"></span>`).join(''); m.lay.append(circ); });
+  const near5 = () => PLACES.slice(0, 6).map((p) => [far(at, p), p]).sort((a, b) => a[0] - b[0])[0];
+  const text = () => { const l = near(at).filter((s) => s.d <= R), n = l.length, [d, p] = near5(), where = d < .3 ? p.name : 'this point', all = near(at);
+    $('#t').textContent = `${n || 'No'} ${n === 1 ? 'shop' : 'shops'} within ${R} km of ${where}`; grab.innerHTML = `${R} km`; grab.setAttribute('aria-valuenow', R); grab.setAttribute('aria-valuetext', `${R} kilometres, ${n} ${n === 1 ? 'shop' : 'shops'}`); home.setAttribute('aria-label', `Middle of the circle: ${where}. Arrow keys move it`);
+    $$('#q button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.value === R));
+    $('#res').innerHTML = n ? `<ul class="res">${l.map((s) => `<li><span><b>${s.shop}</b><small>${s.street}, ${s.suburb}</small></span><span class="km">${km(s.d)}</span></li>`).join('')}</ul>` : `<div class="ui-stack" style="margin-top:16px"><p>The nearest is ${all[0].shop} in ${all[0].suburb}, ${km(all[0].d)} away.</p><div><button class="ui-btn ui-btn--primary" id="wide">Widen to ${clamp(Math.ceil(all[0].d))} km</button></div></div>`; };
+  const frame = () => map.look(at.x, at.y, R * 2.7); /* the circle always fills three quarters of the map */
+  const set = (r, still) => { R = clamp(r); text(); still ? map.draw() : frame(); };
+  const drag = (el, move, end) => el.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); el.focus(); el.setPointerCapture(e.pointerId); const box = $('#map').getBoundingClientRect(), mv = (ev) => move(...map.from(ev.clientX - box.left, ev.clientY - box.top)); const up = () => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); end(); }; el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); });
+  const said = () => { frame(); ui.say($('#t').textContent); };
+  drag(grab, (x, y) => set(Math.hypot(x - at.x, y - at.y), true), said); drag(home, (x, y) => { at = { x, y }; set(R, true); }, said);
+  grab.addEventListener('keydown', (e) => { const by = R < 10 ? .5 : R < 20 ? 1 : 5, n = { ArrowRight: R + by, ArrowUp: R + by, ArrowLeft: R - (R <= 10 ? .5 : R <= 20 ? 1 : 5), ArrowDown: R - (R <= 10 ? .5 : R <= 20 ? 1 : 5), PageUp: R * 2, PageDown: R / 2, Home: 1, End: 50 }[e.key]; if (n === undefined) return; e.preventDefault(); set(n); });
+  home.addEventListener('keydown', (e) => { const d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!d) return; e.preventDefault(); const s = Math.max(.25, R / 20); at = { x: at.x + d[0] * s, y: at.y + d[1] * s }; set(R); });
+  $('#q').addEventListener('ui:change', (e) => { set(+e.detail.value); ui.say($('#t').textContent); });
+  document.addEventListener('click', (e) => { if (e.target.closest('#wide')) { set(Math.ceil(near(at)[0].d)); grab.focus(); ui.say($('#t').textContent); } });
+  document.addEventListener('ui:state', () => { const k = ui.state; at = k === 'nothing-inside' ? { x: 6.6, y: 8.9 } : k === 'moved' ? { x: 3.9, y: -2 } : PLACES[0]; set(k === 'nothing-inside' ? 3 : k === 'wide' ? 20 : 5); });
+}
+</script>
+</body>
+</html>

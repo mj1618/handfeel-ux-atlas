@@ -56,11 +56,11 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Tool options bar `tool-options-bar` | component | 37 | reviewed | `toolbars` | 1 of 4 | Settings of the active tool, changing with the tool |
 | Waveform player `waveform-player` | component | 37 | mapped |  | 0 of 3 | Click the shape of the sound to play from there |
 | Zoomable picture `zoomable-picture` | component | 37 | reviewed | `file-viewers` `product-zoom` | 2 of 7 | Move deep into a very large image |
-| Affinity map `affinity-map` | component | 36 | mapped |  | 0 of 0 | Notes into themes |
+| Affinity map `affinity-map` | component | 36 | built | `affinity-maps` | 3 of 3 | Notes into themes |
 | Selection box with handles `selection-box-with-handles` | component | 36 | mapped |  | 0 of 3 | Box with grips to move, size and turn the chosen thing |
-| Caption editor `caption-editor` | component | 35 | mapped |  | 0 of 4 | Words with times beside the film |
+| Caption editor `caption-editor` | component | 35 | built | `video-editors` | 2 of 4 | Words with times beside the film |
 | Connector lines `connector-lines` | component | 35 | built | `diagram-editors` | 1 of 5 | A line that stays joined to two things |
-| Export progress and share `export-progress-and-share` | flow | 35 | mapped |  | 0 of 0 | How far it is, then where to send it |
+| Export progress and share `export-progress-and-share` | flow | 35 | built | `video-editors` | 1 of 1 | How far it is, then where to send it |
 | Floating toolbar `floating-toolbar` | component | 35 | reviewed | `toolbars` | 0 of 4 | A bar of tools you can move out of the way or dock |
 | Full-page map `full-page-map` | page | 35 | reviewed | `map-search-pages` | 1 of 3 | A map that fills the screen with tools on it |
 | Palette generator `palette-generator` | component | 35 | reviewed | `colour-pickers` | 1 of 4 | Make a set of colours that fit, lock the ones you like |
@@ -71,7 +71,7 @@ Generated from `map/creative-maps-games.json` and the files. Mapped: we know it 
 | Blur or censor areas `blur-or-censor-areas` | component | 33 | reviewed | `file-viewers` `image-editors` | 2 of 5 | Hide faces, names or numbers in a picture or film |
 | Canvas grid settings `canvas-grid-settings` | component | 33 | mapped |  | 0 of 4 | Show a grid, set its size and whether things stick to it |
 | Canvas minimap `canvas-minimap` | component | 33 | built | `pan-and-zoom` | 1 of 3 | A tiny copy of a big board; drag the frame to move there |
-| Clip trimmer `clip-trimmer` | component | 33 | mapped |  | 0 of 3 | Pull in the start and end of a clip |
+| Clip trimmer `clip-trimmer` | component | 33 | built | `video-editors` | 4 of 4 | Pull in the start and end of a clip |
 | Edit a picture by words `edit-a-picture-by-words` | component | 33 | built | `image-editors` | 1 of 1 | Write what should change and choose among the results |
 | Game main menu `game-main-menu` | screen | 33 | reviewed | `app-shells-on-console` | 0 of 4 | Play, options and quit |
 | Game settings `game-settings` | screen | 33 | reviewed | `settings-pages-on-console` | 0 of 0 | Picture, sound and controls of a game |

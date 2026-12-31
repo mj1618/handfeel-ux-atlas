@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last-changed note under a setting</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  .wrap { margin: 0 auto; padding: var(--sp-8) var(--sp-6) 96px; }
+  .was { color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .chg { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .chg ins { text-decoration: none; font-weight: var(--fw-strong); }
+  .chg .ui-icon { display: inline-block; width: 14px; height: 14px; margin: 0 6px; vertical-align: -2px; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } }
+  .wrap { max-width: 640px; }
+  .set { display: grid; gap: var(--sp-8); margin-top: var(--sp-6); }
+  .set .ui-field { gap: var(--sp-2); }
+  .set .ui-control, .set .ui-select { width: 100%; max-width: 280px; }
+  .note { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 0 var(--sp-3); align-items: center; padding: 10px 10px 10px var(--sp-3); border-radius: var(--r-md); background: var(--surface-2); font-size: var(--fs-13); line-height: 20px; }
+  .note b { font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .note p { overflow-wrap: anywhere; }
+  .note--old { display: block; padding: 0; background: none; color: var(--text-muted); }
+  .lock { font-size: var(--fs-13); color: var(--text-muted); }
+  @media (max-width: 640px) { .note { grid-template-columns: 24px minmax(0, 1fr); padding: 12px; align-items: start; } .note .ui-btn { grid-column: 2; justify-self: start; margin-top: var(--sp-2); min-height: 44px; } .note .lock { grid-column: 2; } .note--old { padding: 0; } .set .ui-control, .set .ui-select { max-width: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap">
+  <h1 class="ui-title">Payments and refunds</h1>
+  <form id="f" novalidate>
+    <div class="set" id="set">
+      <div class="ui-field" data-k="refund"><label class="ui-label" for="refund">Staff can refund up to</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input" id="refund" inputmode="decimal" autocomplete="off" aria-describedby="n-refund"></div><p class="ui-error" id="e-refund" hidden></p><div id="n-refund"></div></div>
+      <div class="ui-field" data-k="terms"><label class="ui-label" for="terms">Customers pay within</label><span class="ui-select"><select id="terms" aria-describedby="n-terms"><option>7 days</option><option>14 days</option><option>30 days</option><option>60 days</option></select></span><div id="n-terms"></div></div>
+      <div class="ui-field" data-k="fee"><label class="ui-label" for="fee">Card surcharge</label><div class="ui-control"><input class="ui-input" id="fee" inputmode="decimal" autocomplete="off" aria-describedby="n-fee"><span class="ui-control__affix">%</span></div><p class="ui-error" id="e-fee" hidden></p><div id="n-fee"></div></div>
+      <div class="ui-field" data-k="payout"><label class="ui-label" for="payout">Payouts go to</label><div class="ui-control"><input class="ui-input" id="payout" readonly aria-describedby="n-payout"></div><div id="n-payout"></div></div>
+    </div>
+    <div class="ui-savebar" id="bar" hidden style="margin-top:32px"><p>You have changes that are not saved</p><button class="ui-btn" type="button" id="drop">Discard</button><button class="ui-btn ui-btn--primary">Save</button></div>
+  </form>
+</main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same people and settings in every option of this type; you are Tamsin */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const WHO = { tamsin: ['Tamsin Ferreira', 'TF', 5, 'Finance manager'], malik: ['Malik Osei', 'MO', 2, 'Owner'], priya: ['Priya Raghunathan', 'PR', 1, 'Operations manager'], owen: ['Owen Bright', 'OB', 3, 'Support lead'] };
+  const face = (id, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${WHO[id][2]}" aria-hidden="true">${WHO[id][1]}</span>`;
+  const chg = (from, to) => `<span class="chg"><span class="ui-sr">from </span><span class="was">${h(from)}</span>${icon('arrow-right', 'sm')}<span class="ui-sr">to </span><ins>${h(to)}</ins></span>`;
+  const FIRST = { refund: { v: '500', was: '200', by: 'priya', at: 'today, 10:42 am' }, terms: { v: '30 days', was: '14 days', by: 'malik', at: 'on 22 December' }, fee: { v: '1.2', by: 'tamsin', at: '4 March 2026', old: true }, payout: { v: 'Harbour Bank, ending 4471', was: 'ending 9026', by: 'malik', at: 'on 14 December', locked: true } };
+  const show = { refund: (v) => `$${v}`, fee: (v) => `${v}%`, terms: (v) => v, payout: (v) => v };
+  const LABEL = { refund: 'Refund limit', terms: 'Payment terms', fee: 'Card surcharge', payout: 'Payout account' };
+  let S; const inp = (k) => document.getElementById(k), EDIT = ['refund', 'terms', 'fee'];
+  const clean = (k) => k === 'terms' ? inp(k).value : inp(k).value.replace(/[$%,\s]/g, '');
+  const bad = (k) => k !== 'terms' && !(/^\d+(\.\d{1,2})?$/.test(clean(k)) && (k !== 'fee' || +clean(k) <= 10));
+  const view = () => ui.state === 'view-only';
+  const note = (k) => { const s = S[k], you = s.by === 'tamsin', name = you ? 'You' : WHO[s.by][0], box = $(`#n-${k}`);
+    if (s.old) { box.innerHTML = `<p class="note note--old">Set by ${you ? 'you' : h(name)}, ${s.at}</p>`; return; }
+    box.innerHTML = `<div class="note">${face(s.by, 'xs')}<p><b>${h(name)}</b> ${s.back ? 'put this back' : 'changed this'} ${s.at}. It was <b>${h(show[k](s.was))}</b>.</p>${s.locked || view() ? (s.locked ? '<span class="lock">Only an owner can change it</span>' : '') : `<button class="ui-btn ui-btn--sm" type="button" data-back="${k}">Put back ${h(show[k](s.was))}</button>`}</div>`; };
+  const fill = (k) => { inp(k).value = S[k].v; note(k); err(k, false); };
+  const err = (k, on) => { const e = $(`#e-${k}`); if (!e) return; e.hidden = !on; if (on) { e.innerHTML = `${icon('alert', 'sm')}<span>${k === 'fee' ? 'Write a number from 0 to 10, such as 1.2' : 'Write an amount, such as 200'}</span>`; inp(k).setAttribute('aria-invalid', 'true'); } else inp(k).removeAttribute('aria-invalid'); };
+  const dirty = () => EDIT.filter((k) => clean(k) !== S[k].v);
+  const bar = () => { $('#bar').hidden = !dirty().length; };
+  const put = (changes, back) => { const before = structuredClone(S);
+    for (const [k, v] of Object.entries(changes)) S[k] = { v, was: S[k].v, by: 'tamsin', at: 'just now', back };
+    Object.keys(changes).forEach(fill); bar(); const ks = Object.keys(changes);
+    toast(ks.length === 1 ? `${LABEL[ks[0]]} is ${show[ks[0]](S[ks[0]].v)}${back ? ' again' : ''}` : `${ks.length} settings saved`, { action: 'Undo', onAction() { S = before; ks.forEach(fill); bar(); inp(ks[0]).focus(); } }); };
+  $('#set').addEventListener('click', (e) => { const b = e.target.closest('[data-back]'); if (!b) return; const k = b.dataset.back; put({ [k]: S[k].was }, true); $(`[data-back="${k}"]`).focus(); });
+  $('#f').addEventListener('input', bar);
+  $('#f').addEventListener('change', (e) => { const k = e.target.id; if (EDIT.includes(k)) err(k, bad(k)); bar(); });
+  $('#f').addEventListener('submit', (e) => { e.preventDefault(); const d = dirty(), wrong = d.filter(bad); wrong.forEach((k) => err(k, true)); if (wrong.length) return inp(wrong[0]).focus(); if (d.length) { put(Object.fromEntries(d.map((k) => [k, clean(k)]))); inp(d[0]).focus(); } });
+  $('#drop').addEventListener('click', () => { EDIT.forEach(fill); bar(); inp('refund').focus(); });
+  document.addEventListener('ui:state', () => { S = structuredClone(FIRST); toast.clear();
+    if (ui.state === 'put-back') S.refund = { v: '200', was: '500', by: 'tamsin', at: 'just now', back: true };
+    if (ui.state === 'not-changed') for (const [k, by, at] of [['refund', 'priya', '9 February 2026'], ['terms', 'malik', '4 March 2026'], ['payout', 'malik', '4 March 2026']]) Object.assign(S[k], { by, at, old: true });
+    Object.keys(S).forEach(fill); inp('refund').readOnly = inp('fee').readOnly = view(); inp('terms').disabled = view(); bar(); });
+}
+</script>
+</body>
+</html>

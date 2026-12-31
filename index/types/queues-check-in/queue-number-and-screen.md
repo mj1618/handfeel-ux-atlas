@@ -77,3 +77,4 @@ Your number comes first, the screen of the waiting area below it.
 
 - [My place in the queue](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/queue-status-page.md): A page with your place, the minutes left and when to be back. A text comes when you are next.
 - [Check-in at a stand on site](https://mj1618.github.io/handfeel-ux-atlas/index/types/queues-check-in/check-in-kiosk.md): Large buttons at the entrance. Type your birth date and one letter, and it says where to sit.
+- Alternative to [Walk-in waitlist with quoted times](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/walk-in-waitlist.md) in Checking guests in: Press how many people: it says what time to quote. When a table is ready, one press texts them.

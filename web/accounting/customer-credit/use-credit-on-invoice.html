@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use customer credit on an invoice</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 32px 24px; } main { max-width: 760px; margin: 0 auto; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-bottom: 20px; } .head h1 { margin: 0; } .head p { margin: 0; }
+  .sum { display: grid; gap: 0; margin: 16px 0 0 auto; max-width: 440px; } .sum > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 36px; }
+  .offer { margin: 8px -16px; padding: 12px 16px; border: 1px solid var(--accent); border-radius: var(--r-lg); background: var(--wash-accent); display: flex; align-items: center; gap: 12px; } .offer .ui-two { flex: 1; min-width: 0; } .offer .ui-two > * { white-space: normal; }
+  .pay { border-top: 1px solid var(--text); margin-top: 8px; padding-top: 8px; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); }
+  .amt { width: 132px; } .done { display: flex; justify-content: flex-end; margin-top: 20px; }
+  @media (max-width: 639px) { body { padding: 20px 16px; } .sum { max-width: none; } .offer { margin-inline: 0; } .done .ui-btn { width: 100%; } .hide-s { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="head"><div><h1 class="ui-title">Invoice INV-2051</h1><p class="ui-muted">Okafor and Daughters, due 20 January</p></div></div>
+  <table class="ui-table"><thead><tr><th>Item</th><th class="is-num hide-s">Quantity</th><th class="is-num">Amount</th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="sum" id="sum"></div>
+  <div class="done"><button class="ui-btn ui-btn--primary ui-btn--lg" id="send"></button></div>
+</main>
+<div class="ui-popover ui-popover--sheet" id="which" popover><div class="ui-stack ui-stack--sm"><b>Where the credit comes from</b><dl class="ui-dl"><dt>Deposit, 3 Nov</dt><dd class="ui-num">$750.00</dd><dt>Paid twice, 24 Nov</dt><dd class="ui-num">$800.00</dd><dt>Credit note CN-118</dt><dd class="ui-num">$300.00</dd></dl><p class="ui-small ui-muted" style="margin:0">The oldest is used first.</p></div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const M = ui.money, cents = n => Math.round(n * 100) / 100, amount = t => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(s) ? +s : null; };
+/* writes a label only when it changes: a button whose words are replaced between press and release loses its click */
+function label(el, text) { if (el.textContent !== text) el.textContent = text; }
+function fault(input, text) { const e = document.getElementById(input.id + '-e'); input.toggleAttribute('aria-invalid', false); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; e.textContent = text || ''; return !text; }
+
+const small = ui.state === 'covers-all', items = small ? [['Desk lamp, white', 6, 540]] : [['Office chair, grey', 6, 1770], ['Desk lamp, white', 4, 360], ['Delivery and set-up', 1, 270]];
+const sub = items.reduce((n, i) => n + i[2], 0), total = cents(sub * 1.1), has = ui.state === 'none' ? 0 : 1850; let used = 0, sent = false;
+$('#rows').innerHTML = items.map(i => `<tr><td>${i[0]}</td><td class="is-num hide-s">${i[1]}</td><td class="is-num">${M(i[2])}</td></tr>`).join('');
+function draw() { const pay = cents(total - used), most = Math.min(has, total);
+  $('#sum').innerHTML = `<div><span>Subtotal</span><span class="ui-num">${M(sub)}</span></div><div><span>GST 10%</span><span class="ui-num">${M(total - sub)}</span></div><div><b>Total</b><b class="ui-num">${M(total)}</b></div>`
+    + (!has || (sent && !used) ? '' : used ? `<div id="line"><span class="ui-row"><label for="amt">Credit used</label>${sent ? '' : '<button class="ui-btn ui-btn--ghost ui-btn--sm" id="off">Remove</button>'}</span>${sent ? `<span class="ui-num">−${M(used)}</span>` : `<span class="ui-control amt"><span class="ui-control__affix">−$</span><input class="ui-input ui-input--num" id="amt" inputmode="decimal" value="${M(used, '')}" aria-describedby="amt-e"></span>`}</div><p class="ui-error" id="amt-e" hidden></p><p class="ui-small ui-muted" id="rest" style="margin:0"></p>`
+      : `<div class="offer"><span class="ui-two"><b>${M(has)} credit to use</b><small>${has > total ? 'It covers the whole invoice' : 'Paid ahead by this customer'}. <button class="ui-link" style="line-height:24px;min-height:24px" data-ui-popover="which">Where from</button></small></span><button class="ui-btn" id="on">Use ${M(most)}</button></div>`)
+    + `<div class="pay"><span>Left to pay</span><span class="ui-num" id="pay">${M(pay)}</span></div>`;
+  $('#send').textContent = sent ? 'Sent' : pay ? 'Send invoice' : 'Send as paid'; $('#send').toggleAttribute('disabled', sent); rest();
+  if ($('#on')) $('#on').onclick = () => { used = most; draw(); $('#amt').focus(); ui.say(`Credit used. ${M(cents(total - used))} left to pay`); };
+  if ($('#off')) $('#off').onclick = () => { used = 0; draw(); $('#on').focus(); };
+  if ($('#amt')) { const a = $('#amt'); a.oninput = () => { const v = a.value.trim() ? amount(a.value) : 0, ok = fault(a, v === null ? 'Write it like 250.00' : v > has ? `They have ${M(has)}` : v > total ? `The invoice is only ${M(total)}` : ''); if (ok) { used = v; $('#pay').textContent = M(cents(total - v)); label($('#send'), total - v ? 'Send invoice' : 'Send as paid'); rest(); } else $('#rest').textContent = ''; }; a.onchange = () => { if (a.getAttribute('aria-invalid')) return; if (!used) { draw(); return; } ui.write(a, M(used, '')); }; } }
+function rest() { const r = $('#rest'); if (r) r.textContent = has - used > .004 ? `${M(cents(has - used))} credit stays for later` : 'Their credit is then used up'; }
+$('#send').onclick = () => { const a = $('#amt'); if (a && a.getAttribute('aria-invalid')) return a.focus(); sent = true; draw(); ui.toast(used ? `Sent, with ${M(used)} credit taken off` : has ? `Sent. ${M(has)} credit was not used.` : 'Invoice sent', { kind: 'good', action: 'Undo', onAction() { sent = false; draw(); }, ms: 10000 }); };
+if (ui.state === 'used') used = 1850; if (ui.state === 'part') used = 1000;
+draw(); if (ui.state === 'too-much') { used = 1850; draw(); $('#amt').value = '2,400.00'; $('#amt').oninput(); }
+</script>
+</body>
+</html>

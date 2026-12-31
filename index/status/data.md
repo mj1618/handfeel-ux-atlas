@@ -130,7 +130,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Labels and badges `label-sheet` | component | 39 | reviewed | `printed-documents` | 1 of 1 | Print names, addresses or codes on a sheet |
 | Take an item from a shared list `claim-item` | component | 38 | reviewed | `triage-queues` | 1 of 2 | Puts a name on it so that two people do not do the same |
 | Reopen something closed `reopen-closed-record` | component | 38 | mapped |  | 0 of 4 | Bring a closed case, deal or task back to life, with a reason and the step it returns to |
-| Link to this view `shareable-view-link` | element | 38 | mapped |  | 0 of 2 | The address keeps filters, order and columns, so it can be sent |
+| Link to this view `shareable-view-link` | element | 38 | built | `sharing-table-views` | 2 of 2 | The address keeps filters, order and columns, so it can be sent |
 | Delete a choice and move its records `delete-value-and-move-records` | component | 37 | built | `project-settings` | 2 of 4 | A category or stage still in use is deleted: choose where its records go |
 | Ranked picks list `listicle` | page | 37 | reviewed | `comparisons` | 1 of 3 | A numbered list of the best choices with a reason for each |
 | Report viewer `report-viewer` | screen | 37 | built | `file-viewers` | 0 of 3 | Read, page through, print and export a finished report |
@@ -142,7 +142,7 @@ Generated from `map/data.json` and the files. Mapped: we know it exists. Built: 
 | Alert on a saved view `view-alerts` | component | 36 | mapped |  | 0 of 3 | Get a message when something enters or leaves a saved list |
 | Weather now `weather-now` | component | 35 | mapped |  | 0 of 3 | Temperature and sky now, and what comes next |
 | Are these details still right? `confirm-details-current` | component | 34 | reviewed | `description-lists` | 1 of 4 | From time to time asks to confirm or change known facts, and stamps the day |
-| Copy rows or a table `copy-table` | flow | 34 | mapped |  | 0 of 3 | Take rows to a spreadsheet or mail with one press |
+| Copy rows or a table `copy-table` | flow | 34 | built | `sharing-table-views` | 3 of 3 | Take rows to a spreadsheet or mail with one press |
 | Dismiss with a scope `dismiss-suggestion` | component | 34 | reviewed | `triage-queues` | 1 of 2 | Say no to a suggestion: now, for a while or for good |
 | Change with a start date `future-dated-change` | component | 34 | mapped |  | 0 of 4 | Enter a new value now that takes over on a chosen day, with the old one until then |
 | List with the newest at the bottom `newest-at-bottom` | component | 34 | reviewed | `log-explorers` `message-threads` `scroll-areas` | 3 of 3 | New lines come at the end; the view follows until you scroll up |

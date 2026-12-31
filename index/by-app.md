@@ -21,7 +21,7 @@ For somebody starting a product. These types have options made for that kind of 
 ## Help desk: inbox, tickets, help centre
 
 - Screens: help-centres, customer-profiles, support-inboxes, team-wiki-pages, help-desk-screen, content-screen, forum-home-pages, community-groups
-- Parts: kanban, text-editors, triage-queues, returns-refunds, working-hours, automation-builders, content-moderation, payment-disputes
+- Parts: kanban, triage-queues, returns-refunds, working-hours, automation-builders, content-moderation, payment-disputes, linked-tasks
 
 ## Projects: tasks, boards, plans
 
@@ -30,8 +30,8 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Booking: appointments, reservations, calendars
 
-- Screens: checkouts, baskets, slot-pickers, my-bookings-pages, page-builders, rewards-referrals, point-of-sale, availability-results-pages
-- Parts: working-hours, payouts, travel-search-forms, ticket-pickers, seat-maps, traveller-details, queues-check-in, fraud-reviews
+- Screens: checkouts, baskets, slot-pickers, my-bookings-pages, rewards-referrals, point-of-sale, availability-results-pages, booking-reports
+- Parts: working-hours, payouts, travel-search-forms, seat-maps, traveller-details, queues-check-in, fraud-reviews, guest-check-in
 
 ## Banking: accounts, payments, cards
 
@@ -50,8 +50,8 @@ For somebody starting a product. These types have options made for that kind of 
 
 ## Content: articles, pages, media
 
-- Screens: social-feeds, content-screen, page-builders, site-settings, draft-previews, event-discovery-pages, streaming-homes, recipe-pages
-- Parts: text-editors, toolbars, share-dialogs, comments, carousels, content-moderation, gantt, video-galleries
+- Screens: social-feeds, content-screen, page-builders, site-settings, draft-previews, streaming-homes, recipe-pages, quiz-and-campaign-pages
+- Parts: text-editors, share-dialogs, comments, content-moderation, gantt, video-galleries, music-podcast-players, seo-tools
 
 ## Health: patients, records, appointments
 
@@ -71,4 +71,4 @@ For somebody starting a product. These types have options made for that kind of 
 ## Logistics: shipments, routes, warehouse
 
 - Screens: product-pages, order-handling, shop-orders-screen, my-bookings-pages, availability-results-pages, hr-screen, stock-dashboards, logistics-screen
-- Parts: data-tables, address-fields, status-trackers, rates-zones, stock-control, purchase-requests, order-entry, inspections
+- Parts: data-tables, address-fields, rates-zones, stock-control, purchase-requests, order-entry, inspections, repeat-deliveries

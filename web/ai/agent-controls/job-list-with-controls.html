@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job list with pause and stop</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .stage { max-width: 960px; margin: 0 auto; padding: 32px; display: grid; gap: 24px; }
+  .stage > * { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .head > :first-child { flex: 1 1 260px; min-width: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  h1:focus, h2:focus { outline: none; }
+  h1:focus-visible, h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+  .ui-spinner { display: block; flex: none; }
+  /* ---- this option ---- */
+  .stage { max-width: 1120px; }
+  .jobs { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); }
+  .job { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 20px; min-width: 0; } .jobs > .job + .job { border-top: 1px solid var(--line); }
+  .job__main { flex: 1 1 320px; min-width: 0; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; } .job__main b { font-weight: var(--fw-strong); overflow-wrap: anywhere; } .job__main p { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; }
+  .job__ic { color: var(--text-muted); } .is-ask .job__ic { color: var(--warn); } .is-done b, .is-wait b { font-weight: var(--fw-regular); }
+  .job .ui-progress { grid-column: 2; margin-top: 8px; max-width: 320px; }
+  .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; } .col { display: grid; gap: 8px; min-width: 0; } .col h2 { font-size: var(--fs-14); display: flex; gap: 8px; align-items: center; min-height: 28px; } .col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .col .job { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; } .col .job__main { flex-basis: 100%; } .col .none { color: var(--text-muted); font-size: var(--fs-13); padding: 16px; border: 1px dashed var(--line-press); border-radius: var(--r-lg); }
+  @media (max-width: 860px) { .board { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -16px; padding: 4px 16px 12px; scroll-padding: 16px; } .col { flex: 0 0 80%; scroll-snap-align: start; } }
+  @media (max-width: 640px) { .job { padding: 16px; } .job > .btns { padding-left: 32px; width: 100%; } .col .job > .btns { padding-left: 0; } .job > .btns .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="head"><h1 tabindex="-1" id="title">Assistant jobs</h1><span class="ui-segment" role="group" aria-label="View" id="view"><button aria-pressed="true" data-value="list">List</button><button aria-pressed="false" data-value="board">Board</button></span><button class="ui-btn" id="all" type="button"></button></header>
+  <div id="out"></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const put = (node, text) => { if (node && node.textContent !== text) node.textContent = text; }; /* only what changed */
+const every = (ms, fn) => setInterval(() => { if (!document.hidden && !(window.hf && hf.paused)) fn(); }, ms);
+const keepFocus = (key, draw) => { const a = document.activeElement, k = a && a.closest && a.closest('[' + key + ']') && a.getAttribute(key); draw(); if (k) { const n = $('[' + key + '="' + k + '"]'); if (n) n.focus({ preventScroll: true }); } };
+/* ---- this option ---- */
+/* kind: ask, run, paused, wait, stopped, done */
+const JOBS = [
+  { id: 'order', name: 'Order low stock from four suppliers', kind: 'ask', n: 11, of: 16, unit: 'products', ask: 'Coast Supply has 24 bowls, not 40. Order 24?', ways: ['Order 24', 'Leave them out'] },
+  { id: 'price', name: 'Update prices from the supplier list', kind: 'run', n: 36, of: 120, unit: 'products' },
+  { id: 'text', name: 'Write descriptions for the autumn range', kind: 'run', n: 22, of: 48, unit: 'products' },
+  { id: 'late', name: 'Write reminders for overdue invoices', kind: 'paused', n: 2, of: 6, unit: 'invoices' },
+  { id: 'count', name: 'Compare stock with the warehouse sheet', kind: 'wait', n: 0, of: 260, unit: 'products' },
+  { id: 'bills', name: 'Enter the December supplier bills', kind: 'done', n: 84, of: 84, unit: 'bills' }];
+let jobs = JOBS.map((j) => ({ ...j })), view = 'list', held = []; const RANK = ['ask', 'run', 'paused', 'stopped', 'wait', 'done'];
+const line = (j) => ({ ask: j.ask, run: `${j.n} of ${j.of} ${j.unit}`, paused: `Paused at ${j.n} of ${j.of} ${j.unit}`, stopped: `Stopped at ${j.n} of ${j.of} ${j.unit}. They are kept`, wait: 'Waits for a free place. Two run at a time', done: `${j.n} ${j.unit}, finished 8:52 am` })[j.kind];
+const ICON = { ask: 'help', paused: 'pause', stopped: 'stop', wait: 'clock', done: 'check' };
+const b = (j, act, words, ic, more = '') => `<button class="ui-btn ${more}" type="button" data-k="${j.id}-${act}" data-id="${j.id}" data-act="${act}" aria-label="${esc(words)}: ${esc(j.name)}">${ic ? icon(ic, 'sm') : ''}${esc(words)}</button>`;
+const btns = (j) => ({ ask: () => b(j, 'yes', j.ways[0], '', 'ui-btn--primary') + b(j, 'no', j.ways[1]), run: () => b(j, 'pause', 'Pause', 'pause') + b(j, 'stop', 'Stop', 'stop'), paused: () => b(j, 'go', 'Resume', 'play') + b(j, 'stop', 'Stop', 'stop'), stopped: () => b(j, 'go', 'Go on', 'play'), wait: () => b(j, 'now', 'Start now', '') + b(j, 'stop', 'Remove', ''), done: () => '' })[j.kind]();
+const row = (j) => `<li class="job is-${j.kind}" data-job="${j.id}"><div class="job__main"><span class="job__ic">${j.kind === 'run' ? '<span class="ui-spinner"></span>' : icon(ICON[j.kind])}</span><b>${esc(j.name)}</b><p>${esc(line(j))}</p>${['run', 'paused'].includes(j.kind) ? `<progress class="ui-progress" max="${j.of}" value="${j.n}" aria-label="${esc(j.name)}"></progress>` : ''}</div>${j.kind === 'done' ? '' : `<div class="btns">${btns(j)}</div>`}</li>`;
+const COLS = [['Needs you', ['ask']], ['Working', ['run', 'paused', 'stopped']], ['Waiting', ['wait']], ['Done', ['done']]];
+function draw() {
+  const running = jobs.filter((j) => j.kind === 'run').length; el('view').hidden = !jobs.length;
+  keepFocus('data-k', () => {
+    if (!jobs.length) el('out').innerHTML = `<div class="ui-empty"><i data-ui-art="done"></i><h3>No jobs</h3><p>Ask the assistant for something and the job shows up here, with its pause and stop buttons.</p></div>`;
+    else if (view === 'list') el('out').innerHTML = `<ul class="jobs">${[...jobs].sort((x, y) => RANK.indexOf(x.kind) - RANK.indexOf(y.kind)).map(row).join('')}</ul>`;
+    else el('out').innerHTML = `<div class="board">${COLS.map(([name, kinds]) => { const mine = jobs.filter((j) => kinds.includes(j.kind)); return `<section class="col" aria-label="${name}"><h2>${name} <span class="ui-count">${mine.length}</span></h2>${mine.length ? `<ul>${mine.map(row).join('')}</ul>` : '<p class="none">Nothing here</p>'}</section>`; }).join('')}</div>`;
+  });
+  ui.enhance(el('out')); el('all').hidden = !running && !held.length; el('all').innerHTML = held.length ? icon('play', 'sm') + 'Resume all' : icon('pause', 'sm') + 'Pause all';
+}
+const change = (j, kind) => { j.kind = kind; draw(); ui.say(`${j.name}. ${line(j)}`); const li = $(`[data-job="${j.id}"]`); if (li) { ui.settle(li); if (document.activeElement === document.body) (li.querySelector('.ui-btn') || el('title')).focus({ preventScroll: true }); } };
+el('out').addEventListener('click', (e) => { const x = e.target.closest('[data-act]'); if (!x) return; const j = jobs.find((k) => k.id === x.dataset.id), a = x.dataset.act;
+  if (a === 'pause') change(j, 'paused'); if (a === 'go' || a === 'now' || a === 'yes' || a === 'no') { held = held.filter((h) => h !== j.id); change(j, 'run'); }
+  if (a === 'stop' && j.kind === 'wait') { const at = jobs.indexOf(j); jobs.splice(at, 1); draw(); el('title').focus({ preventScroll: true }); ui.toast('Job removed before it began', { action: 'Undo', onAction() { jobs.splice(at, 0, j); draw(); } }); } else if (a === 'stop') { held = held.filter((h) => h !== j.id); change(j, 'stopped'); } });
+const pauseAll = () => { held = jobs.filter((j) => j.kind === 'run').map((j) => j.id); jobs.forEach((j) => { if (j.kind === 'run') j.kind = 'paused'; }); draw(); };
+el('all').addEventListener('click', () => { if (held.length) { jobs.forEach((j) => { if (held.includes(j.id)) j.kind = 'run'; }); held = []; draw(); ui.say('Jobs go on'); } else { pauseAll(); ui.say(`${held.length} jobs paused`); } });
+el('view').addEventListener('ui:change', (e) => { view = e.detail.value; draw(); });
+every(1300, () => jobs.forEach((j) => { if (j.kind !== 'run') return; j.n++; if (j.n >= j.of) { j.n = j.of; j.kind = 'done'; return draw(); } const li = $(`[data-job="${j.id}"]`); put(li.querySelector('p'), line(j)); li.querySelector('progress').value = j.n; }));
+if (ui.state === 'board') { view = 'board'; $$('#view button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.value === 'board'))); }
+if (ui.state === 'empty') jobs = []; if (ui.state === 'all-paused') pauseAll(); if (ui.state === 'stopped') { jobs[1].kind = 'stopped'; } draw();
+</script>
+</body>
+</html>

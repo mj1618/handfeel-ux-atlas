@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI clustering</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+* { box-sizing: border-box; } h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; } [hidden] { display: none !important; }
+html, body { height: 100%; } body { background: var(--bg); display: flex; flex-direction: column; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 20px; border-bottom: 1px solid var(--line); background: var(--surface); } .bar h1 { flex: 1 1 140px; min-width: 0; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); } .bar h1 small { display: block; font-size: var(--fs-13); line-height: 20px; font-weight: var(--fw-regular); color: var(--text-muted); }
+.note { display: grid; align-content: start; width: 100%; min-width: 0; padding: 10px 12px; border: 0; border-radius: 3px; background: color-mix(in oklab, var(--c, var(--c4)) 26%, var(--surface)); box-shadow: 0 1px 2px color-mix(in oklab, var(--text) 18%, transparent); color: var(--text); font: 14px/19px var(--font-ui); text-align: left; overflow-wrap: anywhere; cursor: grab; }
+.note:hover { background: color-mix(in oklab, var(--c, var(--c4)) 34%, var(--surface)); } .note:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .is-lift { opacity: .35; }
+.is-ghost { position: fixed !important; z-index: 50; margin: 0 !important; pointer-events: none; box-shadow: var(--shadow); cursor: grabbing; }
+.is-over { outline: 2px solid var(--accent) !important; outline-offset: 2px; }
+.name { width: 100%; min-width: 0; height: 32px; padding: 0 8px; margin-left: -8px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--text); font: 600 15px/20px var(--font-ui); text-overflow: ellipsis; } .name:hover { border-color: var(--line-press); } .name:focus { border-color: var(--accent); background: var(--surface); outline: 1px solid var(--accent); } .name::placeholder { color: var(--text-muted); font-weight: 400; }
+@media (max-width: 760px) { .bar { padding: 10px 16px; } .name { height: 44px; font-size: 16px; } .note { cursor: pointer; min-height: 44px; } }
+/* This option */
+.wrap { flex: 1; min-height: 0; overflow: auto; padding: 20px 20px 104px; background-image: radial-gradient(circle, color-mix(in oklab, var(--text-muted) 34%, transparent) 1px, transparent 1.4px); background-size: 24px 24px; }
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; align-items: start; max-width: 1360px; margin-inline: auto; } .groups:empty { display: none; }
+.grp { min-width: 0; padding: 0 12px 12px; border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line-press); } .is-new .grp { box-shadow: none; outline: 1.5px dashed var(--accent); } .grp__head { display: flex; align-items: center; gap: 4px; min-height: 48px; } .grp .name { margin-left: 0; }
+.list { display: grid; gap: 8px; min-height: 40px; } .out { max-width: 1360px; margin: 24px auto 0; } .out h2 { margin-bottom: 10px; font-size: var(--fs-14); line-height: 20px; font-weight: var(--fw-strong); } .out ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 10px; min-height: 48px; } .is-raw .out { margin-top: 0; } .is-raw .note { min-height: 92px; }
+.note small { display: flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 12px; line-height: 16px; font-weight: var(--fw-strong); }
+.dock { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; width: max-content; max-width: calc(100vw - 32px); padding: 10px 10px 10px 18px; border-radius: var(--r-lg); background: var(--surface-float); box-shadow: var(--shadow); } .dock > span:first-child { flex: 1 1 auto; } .count { display: flex; align-items: center; gap: 2px; } .count b { min-width: 72px; text-align: center; }
+@media (max-width: 760px) { .wrap { background-image: none; padding: 16px 16px 176px; } .dock { left: 16px; right: 16px; width: auto; transform: none; padding: 12px; } .dock .ui-btn:not(.ui-btn--icon) { flex: 1 1 100px; } .out ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header class="bar"><h1>Why customers cancelled <small id="left"></small></h1><button class="ui-btn ui-btn--ghost ui-btn--icon" id="undo" data-ui-tip="Undo" data-ui-tip-side="bottom"><i data-ui-icon="undo"></i></button></header>
+<main class="wrap" id="wrap"><div class="groups" id="groups"></div><section class="out" id="out" data-g="out"><h2 id="outH"></h2><ul id="outList"></ul></section></main>
+<div class="dock" id="dock" data-ui-foot role="region" aria-label="AI clustering"></div>
+<div class="ui-menu ui-menu--sheet" id="mv" popover aria-label="Move note to"></div>
+<script>
+(() => {
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape;
+const NOTES = { p1: 'Price went up twice this year', p2: 'Too much for a one-person business', p3: 'Paying for seats we don’t use', p4: 'Found a cheaper tool',
+  m1: 'No recurring invoices', m2: 'Can’t put our logo on quotes', m3: 'No way to take a deposit', m4: 'Needs a proper phone app',
+  s1: 'Waited four days for an answer', s2: 'Chat was always offline', s3: 'Sent the same help article three times',
+  h1: 'Gave up importing our customers', h2: 'Bank connection kept failing', h3: 'Nobody showed my team how to use it', h4: 'Too many settings on day one', h5: 'The import stopped at row 212 and never said which customer was wrong',
+  x1: 'Closing the business in January', x2: 'My accountant chose another tool' };
+const COLOUR = [1, 3, 2, 5, 6]; // the fourth is for notes without a group
+let S = { groups: [], loose: [] }, past = [], future = [], serial = 1, render = () => {};
+const colour = (i) => `--c:var(--c${COLOUR[i % 5]})`, copy = () => JSON.stringify(S), groupOf = (id) => S.groups.find((g) => g.notes.includes(id));
+const newGroup = (name, notes, more) => ({ id: 'g' + serial++, name, notes, k: Math.max(-1, ...S.groups.map((g) => g.k)) + 1, ...more });
+const take = (ids) => { S.loose = S.loose.filter((n) => !ids.includes(n)); S.groups.forEach((g) => { g.notes = g.notes.filter((n) => !ids.includes(n)); }); };
+function change(fn, said) { past.push(copy()); future = []; fn(); glide(render); if (said) ui.say(said); }
+function step(from, to) { if (!from.length) return; to.push(copy()); S = JSON.parse(from.pop()); glide(render); }
+const undo = () => step(past, future), redo = () => step(future, past);
+document.addEventListener('keydown', (e) => { const f = e.target.closest('input, textarea'); if (f && (!f.matches('.name') || f.value !== f.defaultValue)) return; if (ui.isKey(e, 'mod+z')) { e.preventDefault(); undo(); } else if (ui.isKey(e, 'mod+shift+z')) { e.preventDefault(); redo(); } });
+// notes travel from where they were to where they are now
+function glide(draw) {
+  const was = new Map($$('[data-id]').map((n) => [n.dataset.id, n.getBoundingClientRect()])); draw();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  $$('[data-id]').forEach((n) => { const a = was.get(n.dataset.id), b = n.getBoundingClientRect(); if (a && b.width && (a.x !== b.x || a.y !== b.y)) n.animate([{ transform: `translate(${a.x - b.x}px, ${a.y - b.y}px)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); });
+}
+const focusNote = (id) => $(`[data-id="${id}"]`)?.focus();
+// drag with a mouse or pen; a finger only where the option allows it, so the page can still scroll
+function drags(root, item, o) {
+  root.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest(item); if (!el || e.button || (e.pointerType === 'touch' && !o.touch?.())) return;
+    const r = el.getBoundingClientRect(), sx = e.clientX, sy = e.clientY; let ghost, over;
+    const mark = (n) => { if (n !== over) { over?.classList.remove('is-over'); over = n; over?.classList.add('is-over'); } };
+    const move = (ev) => {
+      if (!ghost) { if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return; ghost = el.cloneNode(true); ghost.removeAttribute('data-id'); ghost.removeAttribute('id'); ghost.inert = true; ghost.classList.add('is-ghost'); Object.assign(ghost.style, { width: r.width + 'px', height: r.height + 'px' }); o.ghost?.(ghost, el); document.body.append(ghost); el.classList.add('is-lift'); }
+      ghost.style.left = r.left + ev.clientX - sx + 'px'; ghost.style.top = r.top + ev.clientY - sy + 'px';
+      mark(o.target(document.elementFromPoint(ev.clientX, ev.clientY), el));
+    };
+    const end = (ev) => {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); removeEventListener('keydown', key, true); if (!ghost) return;
+      const to = over; mark(null); ghost.remove(); el.classList.remove('is-lift');
+      const stop = (c) => { c.stopPropagation(); c.preventDefault(); }; addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => removeEventListener('click', stop, true));
+      if (ev.type === 'pointerup') o.drop(el, to, { dx: ev.clientX - sx, dy: ev.clientY - sy });
+    };
+    const key = (ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); end(ev); } };
+    addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); addEventListener('keydown', key, true);
+  });
+}
+// press a note: a menu with every group
+let picked = [];
+document.addEventListener('click', (e) => { const n = e.target.closest('[data-ui-menu="mv"]'); if (!n) return; picked = n.dataset.id ? [n.dataset.id] : chosen(); const at = n.dataset.id && groupOf(n.dataset.id);
+  $('#mv').innerHTML = `<div class="ui-menu__label">Move to</div>` + S.groups.map((g) => `<button class="ui-menu__item" role="menuitem" data-to="${g.id}" ${g === at ? 'aria-disabled="true"' : ''}><span>${esc(g.name || 'Group without a name')}</span><span class="ui-menu__end">${g === at ? 'Here now' : g.notes.length}</span></button>`).join('') + `<div class="ui-menu__sep"></div><button class="ui-menu__item" role="menuitem" data-to="new"><i data-ui-icon="plus"></i><span>New group</span></button>${at ? '<button class="ui-menu__item" role="menuitem" data-to="out"><i data-ui-icon="x"></i><span>Take out of the group</span></button>' : ''}`; }, true);
+let chosen = () => [], moveTo = (ids, to) => {
+  let g; const n = ids.length === 1 ? 'Note' : ids.length + ' notes';
+  change(() => { const spot = place?.(ids[0]); take(ids); if (to === 'out') S.loose.push(...ids); else { g = to === 'new' ? newGroup('', [], spot) : S.groups.find((x) => x.id === to); if (to === 'new') S.groups.push(g); g.notes.push(...ids); } }, to === 'out' ? `${n} taken out` : `${n} moved`);
+  if (to === 'new') $(`[data-g="${g.id}"] .name`)?.focus(); else if (innerWidth > 760) focusNote(ids[0]); else { (S.loose.length ? $('.note') : $(`[data-id="${ids[0]}"]`))?.focus({ preventScroll: true }); ui.toast(to === 'out' ? n + ' taken out' : `${n} moved to ${g.name || 'the new group'}`, { action: 'Undo', onAction: undo }); }
+}, place = null;
+$('#mv').addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b || b.getAttribute('aria-disabled')) return; const ids = picked; ui.hide($('#mv')); moveTo(ids, b.dataset.to); });
+// names of groups: saved while typing, the field is never drawn again
+document.addEventListener('input', (e) => { const g = e.target.matches('.name') && S.groups.find((x) => x.id === e.target.closest('[data-g]').dataset.g); if (g) g.name = e.target.value; });
+document.addEventListener('keydown', (e) => { if (e.target.matches('.name') && e.key === 'Enter') e.target.blur(); });
+
+
+// This option
+// what the clustering answers for 3, 4 and 5 groups; "check" marks notes that nearly went elsewhere
+const ANSWER = { 3: [['Price and value', 'p1 p2 p3 p4'], ['Missing features', 'm1 m2 m3 m4'], ['Hard to start, no help', 'h1 h5 h2 h3 h4 s1 s2 s3']], 4: [['Too expensive', 'p1 p2 p3 p4'], ['Missing features', 'm1 m2 m3 m4'], ['Hard to set up', 'h1 h5 h2 h3 h4'], ['Slow support', 's1 s2 s3']], 5: [['Too expensive', 'p1 p2 p3 p4'], ['Missing features', 'm1 m2 m3 m4'], ['Importing and connecting', 'h1 h5 h2'], ['No guidance', 'h3 h4'], ['Slow support', 's1 s2 s3']] };
+const ORDER = 'h1 m2 x1 p4 h5 m1 h2 s3 p1 m4 h3 x2 s1 m3 h4 p2 s2 p3'.split(' '); let mode = 'raw', n = 4, doubt = new Set(), gone, before = '';
+const suggest = (k) => { n = k; mode = 'new'; doubt = new Set(k === 3 ? ['h3'] : ['h3', 'p3']); S = { groups: [], loose: ['x1', 'x2'] }; ANSWER[k].forEach(([name, l]) => S.groups.push(newGroup(name, l.split(' ')))); };
+const note = (id) => `<button class="note" data-id="${id}" data-ui-menu="mv" aria-label="${esc(NOTES[id])}${doubt.has(id) && groupOf(id) ? ', please check' : ''}, move">${esc(NOTES[id])}${doubt.has(id) && groupOf(id) && mode === 'new' ? `<small>${ui.icon('help', 'sm')}Not sure, please check</small>` : ''}</button>`;
+render = () => { const w = $('#wrap'); w.className = 'wrap is-' + mode;
+  $('#groups').innerHTML = S.groups.map((g) => `<section class="grp" data-g="${g.id}" style="${colour(g.k)}" aria-label="${esc(g.name || 'Group without a name')}"><div class="grp__head"><input class="name" value="${esc(g.name)}" placeholder="Name this group" aria-label="Group name"><span class="ui-count">${g.notes.length}</span></div><div class="list">${g.notes.map(note).join('')}</div></section>`).join('');
+  $('#outH').hidden = mode === 'raw' || mode === 'busy'; $('#outH').textContent = S.loose.length ? `${S.loose.length} left out, they fit nowhere` : 'Nothing left out'; $('#outList').innerHTML = S.loose.map((id) => `<li>${note(id)}</li>`).join('');
+  $('#left').textContent = mode === 'new' ? 'Groups suggested by AI, nothing is saved yet' : mode === 'kept' ? `${S.groups.length} groups, 18 notes` : '18 notes, not sorted'; $('#undo').disabled = !past.length; };
+const dock = () => { $('#dock').innerHTML = { raw: '<span>18 loose notes</span><button class="ui-btn ui-btn--primary" id="go"><i data-ui-icon="sparkle"></i>Group by meaning</button>', busy: '<span class="ui-row" role="status"><span class="ui-spinner"></span>Reading 18 notes</span><button class="ui-btn" id="stop">Stop</button>',
+  new: `<span class="count" role="group" aria-label="How many groups"><button class="ui-btn ui-btn--ghost ui-btn--icon" id="less" aria-label="Fewer groups" ${n < 4 ? 'disabled' : ''}><i data-ui-icon="minus"></i></button><b class="ui-num" role="status">${n} groups</b><button class="ui-btn ui-btn--ghost ui-btn--icon" id="more" aria-label="More groups" ${n > 4 ? 'disabled' : ''}><i data-ui-icon="plus"></i></button></span><button class="ui-btn" id="no">Discard</button><button class="ui-btn ui-btn--primary" id="yes">Keep groups</button>`,
+  failed: '<span role="alert"><b>The notes could not be grouped.</b> They are as you left them.</span><button class="ui-btn ui-btn--primary" id="go">Try again</button>', kept: '' }[mode]; $('#dock').hidden = mode === 'kept'; };
+const to = (m, fn) => { mode = m; fn?.(); glide(render); dock(); };
+const raw = () => { S = { groups: [], loose: [...ORDER] }; doubt.clear(); };
+$('#dock').addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (!id) return;
+  if (id === 'go') { to('busy'); $('#stop').focus(); gone = setTimeout(() => { to('new', () => suggest(4)); ui.settle($('#dock')); $('#yes').focus(); ui.say('4 groups suggested, 2 notes left out'); }, 1400); }
+  if (id === 'stop') { clearTimeout(gone); to('raw'); $('#go').focus(); }
+  if (id === 'less' || id === 'more') { past = []; to('new', () => suggest(n + (id === 'more' ? 1 : -1))); ($('#' + id).disabled ? $(id === 'more' ? '#less' : '#more') : $('#' + id)).focus(); }
+  if (id === 'no') { before = copy(); const k = n, d = [...doubt]; past = []; to('raw', raw); $('#go').focus(); ui.toast('Suggestion discarded', { action: 'Undo', onAction: () => { n = k; doubt = new Set(d); to('new', () => { S = JSON.parse(before); }); } }); }
+  if (id === 'yes') { past = []; to('kept'); $(innerWidth > 760 ? '.name' : '.note').focus({ preventScroll: true }); ui.toast(`${S.groups.length} groups kept`, { kind: 'good', action: 'Undo', onAction: () => to('new') }); } });
+const base = moveTo; moveTo = (ids, t) => { ids.forEach((i) => doubt.delete(i)); if (mode === 'raw') mode = 'kept'; base(ids, t); dock(); };
+drags($('#wrap'), '.note', { target: (at, el) => { const g = at?.closest('[data-g]'); return g && !g.contains(el) && mode !== 'raw' && mode !== 'busy' ? g : null; }, drop: (el, g) => { if (g) moveTo([el.dataset.id], g.dataset.g); } });
+$('#undo').onclick = undo;
+document.addEventListener('ui:state', () => { clearTimeout(gone); past = []; future = []; const s = ui.state;
+  if (s === 'not-sorted' || s === 'grouping' || s === 'failed') { raw(); mode = { 'not-sorted': 'raw', grouping: 'busy', failed: 'failed' }[s]; } else suggest(4);
+  if (s === 'kept') { mode = 'kept'; } render(); if (mode === 'failed') $('#outH').hidden = true; dock(); });
+
+})();
+</script>
+</body>
+</html>

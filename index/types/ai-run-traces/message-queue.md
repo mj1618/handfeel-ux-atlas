@@ -83,3 +83,4 @@ Rebuild it with the product's own components. Not tested yet.
 - [Interrupt and redirect](https://mj1618.github.io/handfeel-ux-atlas/index/types/prompt-boxes/steer-while-it-works.md) in Prompt boxes: Type while it works to change what comes next, or stop it and keep what is done.
 - [Agent task list](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-work/all-that-is-running.md) in Agents at work: All jobs on one page: those that need you on top, then those at work, then the finished ones.
 - [Trees and reordering](https://mj1618.github.io/handfeel-ux-atlas/index/types/trees-reordering.md): Let someone find things inside one another, and put things in order.
+- Alternative to [Pause, stop and steer bar](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls/pause-stop-steer-bar.md) in Controls for AI agents: One bar at the bottom says what it does now, with Pause, Stop and a box to tell it something.

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge duplicate tasks</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; } ul { margin: 0; padding: 0; list-style: none; }
+  h1 { font: var(--fw-strong) var(--fs-24)/32px var(--font-display); letter-spacing: -.018em; } h1:focus { outline: 0; }
+  .late { color: var(--bad); } .id { color: var(--text-muted); font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .st { flex: none; display: block; width: 14px; height: 14px; border: 1.5px solid var(--text-muted); border-radius: 50%; padding: 1.5px; background: conic-gradient(var(--text-muted) var(--p, 0%), transparent 0) content-box; } .st--done { display: grid; place-items: center; padding: 0; background: var(--text-muted); color: var(--surface); } .st--done .ui-icon { width: 11px; height: 11px; stroke-width: 2.6; } .st--no { border-style: dashed; }
+  .ui-menu__item > .st { margin-inline: 3px; }
+  .hit { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: var(--text-muted); cursor: pointer; } .hit:is(:hover, [aria-expanded="true"]) { background: var(--wash-2); color: var(--text); }
+  @media (max-width: 640px) { .hit { width: 40px; height: 44px; } }
+
+  .ui-page { margin-inline: auto; }
+  .ui-page { max-width: 960px; gap: var(--sp-5); align-content: start; padding-bottom: 96px; }
+  .cmp { display: grid; grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--sp-3); }
+  .cmp > * { min-width: 0; } .cmp .k { padding: 14px 0; color: var(--text-muted); border-bottom: 1px solid var(--line); } .cmp .v { display: flex; align-items: flex-start; gap: var(--sp-2); padding: 14px var(--sp-4); border: solid var(--line); border-width: 0 1px 1px; background: transparent; }
+  label.v { cursor: pointer; } label.v:hover { background: var(--wash-1); } .v .ui-radio { margin-top: 1px; } .v:has(:checked) { font-weight: var(--fw-medium); }
+  .card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-1) var(--sp-3); padding: var(--sp-4); border: 1px solid var(--line-press); border-radius: var(--r-lg) var(--r-lg) 0 0; cursor: pointer; align-content: start; } .card:has(:checked) { background: var(--wash-accent); border-color: var(--accent); } .card:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; } .card b { font-size: var(--fs-16); line-height: 24px; overflow-wrap: anywhere; } .card span { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); } .card .stay { color: var(--text); font-weight: var(--fw-medium); }
+  .both { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 0 var(--sp-2); padding: 14px var(--sp-4); border: solid var(--line); border-width: 0 1px 1px; } .both span { color: var(--text-muted); }
+  .end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); } .end p { flex: 1 1 320px; }
+  .ui-comment .from { color: var(--text-muted); font-size: var(--fs-13); font-weight: var(--fw-regular); }
+  @media (max-width: 640px) { .cmp { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--sp-2); } .cmp .k { grid-column: 1 / 3; padding: var(--sp-3) 0 var(--sp-1); border: 0; font-size: var(--fs-13); } .cmp .k:empty { display: none; } .cmp .v, .both { border-width: 1px; border-radius: var(--r-md); padding: 11px var(--sp-3); } .both { grid-column: 1 / 3; } .card { border-radius: var(--r-md); padding: var(--sp-3); gap: var(--sp-1) var(--sp-2); } .card b { font-size: var(--fs-14); line-height: 20px; } .end .ui-btn { flex: 1 1 100%; } .end p { flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<main class="ui-page"><h1 id="h" tabindex="-1">Merge two tasks into one</h1><div id="out"></div></main>
+<script>
+{
+  /* ---- the same project in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, D = ui.date, NOW = D.iso(D.today());
+  const plus = (n) => D.iso(D.addDays(D.today(), n));
+  const day = (s) => (s ? D.text(D.fromIso(s), false) : '');
+  const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+  const PEOPLE = { hannah: ['Hannah Reid', 'HR', 1], marcus: ['Marcus Bell', 'MB', 2], daniel: ['Daniel Okafor', 'DO', 3], grace: ['Grace Lin', 'GL', 4], priya: ['Priya Nair', 'PN', 5] };
+  const full = (p) => (p ? PEOPLE[p][0] : 'Nobody');
+  const face = (p, size = 'xs') => (p ? `<span class="ui-avatar ui-avatar--${size} ui-avatar--${PEOPLE[p][2]}" role="img" aria-label="${full(p)}">${PEOPLE[p][1]}</span>` : `<span class="ui-avatar ui-avatar--${size} ui-avatar--none" role="img" aria-label="Nobody yet">${icon('user', 'sm')}</span>`);
+  const STATUS = { todo: ['To do', 0], doing: ['In progress', 50], review: ['In review', 75], done: ['Done', 100], no: ['Will not do', 0] };
+  const mark = (s) => `<span class="st${s === 'done' ? ' st--done' : s === 'no' ? ' st--no' : ''}" style="--p:${STATUS[s][1]}%" aria-hidden="true">${s === 'done' ? icon('check', 'sm') : ''}</span>`;
+  const over = (t) => t.st === 'done' || t.st === 'no', isLate = (t) => t.due && t.due < NOW && !over(t);
+  const EPICS = { 'WEB-10': ['New checkout', 'priya', 25], 'WEB-20': ['Product pages', 'grace', 18], 'WEB-30': ['Move the old content', 'daniel', 11], 'WEB-40': ['Launch', 'marcus', 39] };
+  const T = Object.fromEntries([
+    ['WEB-11', 'Address form that finds the street', 'done', 'grace', -20, 'WEB-10'], ['WEB-12', 'Delivery prices by region', 'done', 'daniel', -14, 'WEB-10'], ['WEB-13', 'Basket keeps its items for 30 days', 'done', 'grace', -11, 'WEB-10'],
+    ['WEB-14', 'Take card payments', 'doing', 'priya', 4, 'WEB-10'], ['WEB-15', 'Contract with the payment provider', 'review', 'marcus', -4, 'WEB-10'], ['WEB-16', 'Order confirmation email', 'todo', 'hannah', 9, 'WEB-10'],
+    ['WEB-17', 'Discount codes', 'done', 'daniel', -6, 'WEB-10'], ['WEB-18', 'Refund an order from the admin, in full or in part', 'todo', '', 15, 'WEB-10'], ['WEB-19', 'Guest checkout without an account', 'done', 'priya', -2, 'WEB-10'],
+    ['WEB-21', 'Photos that zoom', 'done', 'grace', -9, 'WEB-20'], ['WEB-22', 'Size guide', 'doing', 'hannah', 3, 'WEB-20'], ['WEB-23', 'Show what is in stock', 'todo', 'daniel', 8, 'WEB-20'], ['WEB-24', 'Reviews from customers', 'todo', 'grace', 17, 'WEB-20'],
+    ['WEB-31', 'List all old pages', 'done', 'daniel', -18, 'WEB-30'], ['WEB-32', 'Send old addresses to the new pages', 'doing', 'daniel', -3, 'WEB-30'], ['WEB-33', 'Rewrite the help pages', 'doing', 'hannah', -1, 'WEB-30'],
+    ['WEB-41', 'Test with ten customers', 'todo', 'marcus', 29, 'WEB-40'], ['WEB-42', 'Tell customers about the new shop', 'todo', 'hannah', 35, 'WEB-40'],
+    ['WEB-51', 'Gift cards at checkout', 'todo', '', 0, ''], ['WEB-52', 'Pay button does nothing on iPhone', 'doing', 'grace', 2, ''], ['WEB-53', 'Privacy page needs a new text', 'todo', 'marcus', 12, '']
+  ].map(([id, title, st, who, due, epic]) => [id, { id, title, st, who, due: due ? plus(due) : '', epic }]));
+  /* one status menu for all rows */
+  let cur = '';
+  const stButton = (t) => `<button class="hit" data-st="${t.id}" data-ui-menu="m-st" aria-label="Status of ${h(t.title)}: ${STATUS[t.st][0]}">${mark(t.st)}</button>`;
+  document.body.insertAdjacentHTML('beforeend', `<div class="ui-menu ui-menu--sheet" id="m-st" popover aria-label="Status">${Object.entries(STATUS).map(([k, [t]]) => `<button class="ui-menu__item" role="menuitemradio" aria-checked="false" data-to="${k}">${mark(k)}<span>${t}</span></button>`).join('')}</div>`);
+  const aim = (e) => { const b = e.target.closest?.('[data-st]'); if (!b) return; cur = b.dataset.st; for (const i of $$('#m-st [data-to]')) i.setAttribute('aria-checked', String(T[cur].st === i.dataset.to)); };
+  addEventListener('focusin', aim); addEventListener('click', aim, true); addEventListener('pointerdown', aim, true);
+  const focusSt = (id) => $(`[data-st="${id}"]`)?.focus({ preventScroll: true });
+  const X = {
+    'WEB-52': { title: 'Pay button does nothing on iPhone', made: 'Grace Lin, 26 Dec', status: 'In progress', who: 'Grace Lin', due: '30 Dec', prio: 'High', comments: [['grace', '26 Dec', 'On an iPhone 15 the Pay button turns grey and nothing happens.'], ['daniel', '27 Dec', 'It works after loading the page again.'], ['grace', '27 Dec', 'I can repeat it. Looking into it now.']], files: 1, follow: 3 },
+    'WEB-57': { title: 'Customers cannot pay on their phone', made: 'Marcus Bell, 28 Dec', status: 'To do', who: 'Priya Nair', due: '29 Dec', prio: 'Urgent', comments: [['marcus', 'Today, 9:12 am', 'Three customers wrote about this since Friday.'], ['priya', 'Today, 9:40 am', 'All three have an iPhone.']], files: 2, follow: 2 }
+  };
+  const FIELDS = { status: 'Status', who: 'Assigned to', due: 'Due', prio: 'Priority' }, IDS = Object.keys(X), rest = (id) => IDS.find((x) => x !== id);
+  if (ui.state === 'nothing-differs') for (const k of Object.keys(FIELDS)) X['WEB-57'][k] = X['WEB-52'][k];
+  let stay = ui.state === 'keep-the-newer' ? 'WEB-57' : 'WEB-52', pick = {};
+  const reset = () => { for (const k of Object.keys(FIELDS)) pick[k] = stay; }; reset();
+  const cell = (k, id) => `<label class="v"><input class="ui-radio" type="radio" name="${k}" value="${id}"${pick[k] === id ? ' checked' : ''} aria-label="${FIELDS[k]}: ${X[id][k]}"><span>${X[id][k]}</span></label>`;
+  const blocked = ui.state === 'not-allowed';
+  const ask = () => {
+    $('#h').textContent = 'Merge two tasks into one';
+    const diff = Object.keys(FIELDS).filter((k) => X[IDS[0]][k] !== X[IDS[1]][k]), sum = (k) => X[IDS[0]][k] + X[IDS[1]][k];
+    $('#out').innerHTML = `<div class="ui-stack ui-stack--lg">${blocked ? `<div class="ui-alert ui-alert--warn">${icon('lock')}<div class="ui-alert__body"><p class="ui-alert__title">You cannot merge these two</p><p>WEB-57 is in a project where you can only read. Ask Marcus Bell to merge them, or link them as duplicates.</p></div></div>` : ''}
+      <div class="cmp"><div class="k">Keep</div>${IDS.map((id) => `<label class="card"><input class="ui-radio" type="radio" name="stay" value="${id}"${stay === id ? ' checked' : ''}><b>${h(X[id].title)}</b><span>${id}, ${X[id].made}</span><span class="stay" data-stay="${id}"></span></label>`).join('')}
+      ${diff.map((k) => `<div class="k">${FIELDS[k]}</div>${IDS.map((id) => cell(k, id)).join('')}`).join('')}
+      <div class="k">Moves across</div><div class="both"><b>All ${X[IDS[0]].comments.length + X[IDS[1]].comments.length} comments, ${sum('files')} files and ${sum('follow')} followers</b> <span>from both tasks</span></div></div>
+      ${diff.length ? '' : '<p class="ui-muted">Status, person, date and priority are the same in both.</p>'}
+      <div class="end"><button class="ui-btn ui-btn--primary" id="go"${blocked ? ' disabled' : ''}></button><p class="ui-small ui-muted" id="says"></p></div></div>`; tell();
+  };
+  const tell = () => { for (const s of $$('[data-stay]')) s.textContent = s.dataset.stay === stay ? 'Stays open' : 'Closes as a duplicate'; $('#go').textContent = `Merge into ${stay}`; $('#says').textContent = `Whoever opens ${rest(stay)} later is taken to ${stay}.`; };
+  const merged = () => {
+    const a = X[stay], b = X[rest(stay)], all = [...X['WEB-52'].comments.map((c) => [...c, 'WEB-52']), ...X['WEB-57'].comments.map((c) => [...c, 'WEB-57'])];
+    $('#h').textContent = a.title;
+    $('#out').innerHTML = `<div class="ui-stack ui-stack--lg"><div class="ui-alert ui-alert--good">${icon('check-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${rest(stay)} was merged into ${stay}</p><p>“${h(b.title)}” is closed as a duplicate.</p></div><button class="ui-btn ui-btn--sm" id="undo">Undo</button></div>
+      <dl class="ui-dl ui-dl--start">${Object.entries(FIELDS).map(([k, t]) => `<dt>${t}</dt><dd>${X[pick[k]][k]}</dd>`).join('')}<dt>Files</dt><dd>${a.files + b.files}</dd><dt>Followers</dt><dd>${a.follow + b.follow}</dd></dl>
+      <section class="ui-stack"><h2 class="ui-heading">${all.length} comments</h2>${all.map(([p, t, x, id]) => `<div class="ui-comment">${face(p, 'sm')}<div class="ui-comment__head"><b>${full(p)}</b><time>${t}</time>${id === stay ? '' : `<span class="from">from ${id}</span>`}</div><p class="ui-comment__body">${h(x)}</p></div>`).join('')}</section></div>`;
+    $('#undo').onclick = () => { ask(); $('#go').focus({ preventScroll: true }); toast(`${IDS.join(' and ')} are separate again`); };
+  };
+  $('#out').addEventListener('change', (e) => { const { name, value } = e.target; if (name === 'stay') { stay = value; reset(); for (const r of $$('#out .v input')) r.checked = r.value === stay; tell(); } else pick[name] = value; });
+  $('#out').addEventListener('click', (e) => { if (e.target.closest('#go')) { merged(); $('#h').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle($('#out')); } });
+  ask(); if (ui.state === 'merged') { pick.prio = 'WEB-57'; pick.due = 'WEB-57'; merged(); }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where to buy: online shops first</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  .wrap { margin: 0 auto; padding: var(--sp-8) var(--sp-6) 80px; }
+  .km { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  [tabindex="-1"]:focus { outline: none; }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 80px; } }
+  .wrap { max-width: 860px; }
+  .prod { display: flex; gap: var(--sp-4); align-items: center; margin-bottom: var(--sp-6); } .pic { flex: none; display: grid; place-items: center; width: 88px; height: 88px; border-radius: var(--r-lg); background: var(--surface-2); --k: var(--text); --k2: var(--text-muted); } .pic svg { width: 62px; }
+  .bar { display: flex; justify-content: space-between; gap: var(--sp-3); align-items: end; flex-wrap: wrap; margin-bottom: var(--sp-2); } .bar .ui-heading { margin: 0; }
+  .res li { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.3fr) 110px 150px; gap: var(--sp-4); align-items: center; padding: var(--sp-3) 0; min-height: 76px; border-top: 1px solid var(--line); }
+  .res b { font-weight: var(--fw-strong); } .res small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .res .p { text-align: right; font-variant-numeric: tabular-nums; } .res .p b { font-size: var(--fs-16); line-height: 24px; } .res .out { color: var(--text-muted); } .res .ui-btn { width: 100%; }
+  .stores { margin-top: var(--sp-10); } .stores li { display: flex; justify-content: space-between; gap: var(--sp-3); padding: 10px 0; border-top: 1px solid var(--line); } .stores ul { margin-top: var(--sp-3); } .stores .ui-field { max-width: 280px; margin-top: var(--sp-3); }
+  @media (max-width: 700px) { .res li { grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--sp-3); padding: var(--sp-4) 0; } .res .d { grid-row: 2; } .res .p { grid-row: 1 / span 2; grid-column: 2; align-self: start; } .res .ui-btn { grid-column: 1 / -1; min-height: 44px; margin-top: var(--sp-2); } .stores .ui-field { max-width: none; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap"><div class="prod"><div class="pic" id="pic"></div><div><h1 class="ui-title">Where to buy the Pellrow kettle, 1.7 L</h1><p class="quiet">We do not sell it ourselves. These shops do.</p></div></div>
+  <section aria-labelledby="t"><div class="bar"><h2 class="ui-heading" id="t">Buy online</h2><span class="ui-segment" role="group" aria-label="Order" id="by"><button aria-pressed="true" data-value="price">Cheapest</button><button aria-pressed="false" data-value="day">Soonest</button></span></div><div id="res"></div></section>
+  <section class="stores"><h2 class="ui-heading">Or pick it up today</h2><div class="ui-field"><label class="ui-label" for="pl">Suburb or postcode</label><div class="ui-control"><i data-ui-icon="map-pin"></i><input class="ui-input" id="pl" autocomplete="off" aria-describedby="pl-e"></div><p class="ui-error" id="pl-e" hidden></p></div><ul id="st"></ul></section></main>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same shops, places and kettle in every option of this type; x and y are kilometres east and north of the city centre */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const PLACES = [['Brunswick', '3056', -.5, 5.5], ['Melbourne', '3000', 0, 0], ['Port Melbourne', '3207', -1.9, -2.6], ['Richmond', '3121', 3.2, -1], ['Doncaster', '3108', 13.5, 2.9], ['Geelong', '3220', -55, -38], ['Mildura', '3500', -260, 400]].map(([name, code, x, y]) => ({ name, code, x, y, full: `${name} ${code}` }));
+  const SHOPS = [['Harrow Home', 'Brunswick', '412 Sydney Road', -.6, 6.3, '9 pm', 1], ['Moreland Electrical', 'Coburg', '7 Bell Street', .3, 8, '5:30 pm', 0], ['Fennick Kitchenware', 'Carlton', '88 Rathdowne Street', .6, 2.1, '6 pm', 1], ['Essendon Home Centre', 'Essendon', '230 Mount Alexander Road', -4.6, 7.2, '6 pm', 0], ['Harrow Home', 'Preston', '19 High Street', 3.3, 8.6, '9 pm', 1], ['Harrow Home', 'Footscray', '61 Barkly Street', -5.6, 1.1, '7 pm', 1], ['Lantern and Loaf', 'Richmond', '144 Bridge Road', 3.3, -1.2, '5 pm', 0], ['Fennick Kitchenware', 'South Yarra', '302 Chapel Street', 2.6, -3, '6 pm', 1], ['Harrow Home', 'Hawthorn', '590 Glenferrie Road', 6.4, -1, '9 pm', 1], ['St Kilda Cookshop', 'St Kilda', '25 Acland Street', 1.7, -6, '6 pm', 0], ['Bayside Appliances', 'Williamstown', '9 Ferguson Street', -6.1, -4.9, '5:30 pm', 1], ['Harrow Home', 'Doncaster', '619 Doncaster Road', 13.4, 2.6, '9 pm', 1], ['Harrow Home', 'Geelong', '77 Malop Street', -54, -37, '7 pm', 1]].map(([shop, suburb, street, x, y, until, all], i) => ({ id: i, shop, suburb, street, x, y, until, all }));
+  const far = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), km = (n) => n < 10 ? `${n.toFixed(1)} km` : `${Math.round(n)} km`;
+  const place = (text) => { const t = text.trim().toLowerCase(); return t && PLACES.find((p) => p.code === t || p.full.toLowerCase() === t || p.name.toLowerCase() === t) || t && PLACES.find((p) => t.length > 2 && (p.name.toLowerCase().startsWith(t) || p.code.startsWith(t))); };
+  const near = (p, list = SHOPS) => list.map((s) => ({ ...s, d: far(p, s) })).sort((a, b) => a.d - b.d);
+  /* a place field: takes a postcode or suburb on Enter or on leaving, keeps what was typed when it is not known */
+  const placeField = (input, set) => { const e = document.getElementById(input.id + '-e'); input._ok = (p) => { input.value = p.full; input.removeAttribute('aria-invalid'); e.hidden = true; };
+    const go = () => { const p = place(input.value); if (p) { input._ok(p); set(p); } else { input.setAttribute('aria-invalid', 'true'); e.innerHTML = `${icon('alert', 'sm')}<span>${input.value.trim() ? 'We do not know that place. Try a suburb or a postcode, such as 3056' : 'Type a suburb or a postcode, such as 3056'}</span>`; e.hidden = false; } };
+    input.addEventListener('change', go); input.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); go(); } }); input._go = go; };
+  const kettle = `<svg viewBox="0 0 160 150" role="img" aria-label="Pellrow kettle"><path d="M112 58c22-6 30 8 27 28-2 16-10 28-24 30" fill="none" stroke="var(--k)" stroke-width="9" stroke-linecap="round"/><path d="M44 62 20 50c-3-1-5 2-3 4l25 34z" fill="var(--k)"/><path d="M50 44h56c6 26 12 52 14 82a6 6 0 0 1-6 6H42a6 6 0 0 1-6-6c2-30 8-56 14-82z" fill="var(--k)"/><path d="M50 44c4-14 14-20 28-20s24 6 28 20z" fill="var(--k)"/><path d="M48 46h60" stroke="var(--surface)" stroke-width="2"/><circle cx="78" cy="17" r="7" fill="var(--k2)"/><rect x="34" y="128" width="88" height="10" rx="4" fill="var(--k2)"/><path d="M60 64c-4 18-6 32-7 48" stroke="var(--surface)" stroke-width="4" stroke-linecap="round" opacity=".35"/></svg>`;
+  const ON = [{ n: 'Harrow Home', p: 129, s: 0, day: 2, when: 'Wed 30 Dec' }, { n: 'Fennick Kitchenware', p: 124, s: 9.5, day: 3, when: 'Thu 31 Dec' }, { n: 'Marlow and Finch Department Store', p: 135, s: 0, day: 1, when: 'Tomorrow' }, { n: 'Kitchen Corner Direct', p: 119, s: 8.9, day: 8, when: 'Tue 5 Jan' }, { n: 'Lantern and Loaf', p: 129, s: 7, day: 0, out: true }];
+  let by, at; $('#pic').innerHTML = kettle; const sum = (o) => o.p + o.s;
+  const draw = () => { const none = ui.state === 'sold-out', l = ON.map((o) => none ? { ...o, out: true } : o).sort((a, b) => !!a.out - !!b.out || (by === 'day' ? a.day - b.day : sum(a) - sum(b)));
+    $('.bar .ui-segment').hidden = none;
+    $('#res').innerHTML = `${none ? `<form id="tell" class="ui-stack" novalidate style="margin-bottom:24px"><p>No online shop has it right now. More are on the way in January.</p><div class="ui-field" style="max-width:420px"><label class="ui-label" for="em">Email me when it is back</label><div class="ui-row"><input class="ui-input" id="em" type="email" autocomplete="email" aria-describedby="em-e"><button class="ui-btn ui-btn--primary ui-btn--lg">Tell me</button></div><p class="ui-error" id="em-e" hidden>${icon('alert', 'sm')}<span>Write an email address, such as rosa@mail.example</span></p></div></form>` : ''}<ul class="res">${l.map((o) => `<li${o.out ? ' class="out"' : ''}><div class="n"><b>${o.n}</b></div><div class="d">${o.out ? 'Sold out' : o.when}<small>${o.out ? '' : o.s ? `Delivery ${ui.money(o.s)}` : 'Free delivery'}</small></div><div class="p">${o.out ? '' : `<b>${ui.money(sum(o))}</b><small>delivered</small>`}</div>${o.out ? '<span></span>' : `<a class="ui-btn" href="#shop" data-shop="${h(o.n)}" aria-label="Go to ${h(o.n)}, opens in a new tab">Go to shop${icon('external', 'sm')}</a>`}</li>`).join('')}</ul><p class="quiet" style="margin-top:8px">Prices checked 12 minutes ago. The shop’s own page counts.</p>`; };
+  const shops = () => { const l = near(at).slice(0, 3); $('#st').innerHTML = l[0].d > 100 ? `<li>No shop within 100 km of ${at.name}</li>` : l.map((s) => `<li><span><b class="ui-strong">${s.shop}</b> <span class="quiet">${s.suburb}, open until ${s.until}</span></span><span class="km">${km(s.d)}</span></li>`).join(''); };
+  $('#by').addEventListener('ui:change', (e) => { by = e.detail.value; draw(); ui.say(by === 'day' ? 'Soonest first' : 'Cheapest first'); });
+  document.addEventListener('click', (e) => { const a = e.target.closest('[data-shop]'); if (a) { e.preventDefault(); toast(`${a.dataset.shop} would open in a new tab, at this kettle`); } });
+  document.addEventListener('submit', (e) => { if (e.target.id !== 'tell') return; e.preventDefault(); const v = $('#em').value.trim(), ok = /^\S+@\S+\.\S+$/.test(v); $('#em-e').hidden = ok; if (!ok) { $('#em').setAttribute('aria-invalid', 'true'); return $('#em').focus(); } $('#tell').innerHTML = `<p tabindex="-1" id="told">We will write to <b>${h(v)}</b> once, when a shop has it.</p>`; $('#told').focus(); });
+  placeField($('#pl'), (p) => { at = p; shops(); ui.say(`Shops near ${p.full}`); });
+  document.addEventListener('ui:state', () => { const k = ui.state; by = k === 'soonest' ? 'day' : 'price'; $$('#by button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.value === by)); at = k === 'no-shop-near' ? PLACES[6] : PLACES[0]; $('#pl')._ok(at); draw(); shops(); });
+}
+</script>
+</body>
+</html>

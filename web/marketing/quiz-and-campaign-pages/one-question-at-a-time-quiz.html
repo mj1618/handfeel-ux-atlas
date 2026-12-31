@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz landing page, one question at a time</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); } h1, h2, h3, p, ul, ol, dl, dd, fieldset, figure { margin: 0; } ul, ol { padding: 0; list-style: none; } fieldset { padding: 0; border: 0; min-width: 0; } legend { padding: 0; } h1:focus, h2:focus { outline: 0; }
+.wrap { width: min(1080px, 100% - 64px); margin-inline: auto; } .brand { padding-block: 20px; font: var(--fw-strong) 16px/24px var(--font-display); }
+.huge { font: var(--fw-strong) 44px/50px var(--font-display); letter-spacing: -.025em; text-wrap: balance; } .lead { font-size: 18px; line-height: 28px; color: var(--text-muted); text-wrap: pretty; } .fine { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.f-a { fill: var(--accent); } .f-b { fill: var(--accent-2); } .f-at { fill: color-mix(in oklab, var(--accent) 26%, var(--surface)); } .f-bt { fill: color-mix(in oklab, var(--accent-2) 32%, var(--surface)); } .f-s { fill: var(--surface); } .f-x { fill: var(--text); } .f-y { fill: color-mix(in oklab, var(--c4) 62%, var(--surface)); } .f-l { fill: color-mix(in oklab, var(--text) 14%, var(--surface)); } .ln { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 720px) { .wrap { width: calc(100% - 32px); } .brand { padding-block: 14px; } .huge { font-size: 32px; line-height: 38px; } .lead { font-size: 16px; line-height: 24px; } }
+.wrap { max-width: 920px; padding-bottom: 32px; } .intro { margin-block: 12px 28px; } .intro .lead { margin-top: 8px; }
+.prog { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; } .prog progress { flex: 1; } .q { font: var(--fw-strong) 26px/34px var(--font-display); letter-spacing: -.015em; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 20px; }
+.opt { display: grid; justify-items: start; align-content: space-between; gap: 16px; min-width: 0; min-height: 190px; padding: 18px; border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: var(--fw-medium) 16px/22px var(--font-ui); text-align: start; cursor: pointer; } .opt svg { height: 92px; width: auto; max-width: 100%; } .opt:hover { background: var(--wash-1); border-color: var(--line-field); } .opt[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--wash-accent); }
+.foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; min-height: 40px; }
+.res { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 56px; align-items: center; margin-top: 16px; } .pack { display: grid; place-items: center; padding: 36px 24px; border-radius: 16px; background: color-mix(in oklab, var(--accent) 9%, var(--surface)); } .pack svg { height: 290px; max-width: 100%; }
+.why { margin-top: 20px; } .why li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 0; } .why li > svg { color: var(--accent); } .buy { margin-top: 24px; } .also { margin-top: 32px; }
+.also h2 { font: var(--fw-strong) 16px/24px var(--font-ui); margin-bottom: 4px; }
+@media (max-width: 720px) { .intro { margin-block: 4px 20px; } .q { font-size: 21px; line-height: 28px; } .opts { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 14px; } .opt { min-height: 76px; padding: 10px 16px; grid-template-columns: 64px minmax(0, 1fr); align-items: center; justify-items: stretch; } .opt svg { height: 54px; width: 64px; } .opt.is-plain { grid-template-columns: minmax(0, 1fr); min-height: 60px; } .res { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 0; } .pack { padding: 16px; } .pack svg { height: 150px; } }
+</style>
+</head>
+<body>
+<main class="wrap"><p class="brand">Fernhill Coffee</p><div id="view"></div></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], esc = ui.escape, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg = (w, h, inner, cls = '') => `<svg viewBox="0 0 ${w} ${h}" class="${cls}" aria-hidden="true">${inner}</svg>`;
+const BAG = (body, label, name) => `<path class="${body}" d="M22 40h116l8 166q0 8-8 8H22q-8 0-8-8z"/><path class="f-x" d="M22 14q0-4 4-4h108q4 0 4 4v26H22z" opacity=".88"/><rect class="${label}" x="34" y="76" width="92" height="92" rx="4"/><text x="80" y="118" text-anchor="middle" font-size="15" font-weight="600" class="f-x">${name[0]}</text><text x="80" y="138" text-anchor="middle" font-size="13" class="f-x">${name[1]}</text>`;
+const I = {
+  espresso: svg(110, 92, '<rect class="f-l" x="6" y="78" width="98" height="8" rx="4"/><path class="f-a" d="M26 40h48v20q0 16-16 16H42q-16 0-16-16z"/><path class="ln" d="M74 46h6q9 0 9 9t-9 9h-7"/><path class="ln" d="M42 28q-5-6 0-11t0-11M58 28q-5-6 0-11t0-11"/>'),
+  stove: svg(110, 92, '<path class="f-x" d="M50 4h10v9H50z"/><path class="f-at" d="M34 13h42l6 30H28z"/><path class="f-a" d="M30 48h50l8 38H22z"/><path class="ln" d="M80 20h14v28"/>'),
+  press: svg(110, 92, '<path class="ln" d="M52 4v26M40 5h24"/><rect class="f-at" x="26" y="24" width="52" height="62" rx="5"/><path class="f-b" d="M26 48h52v33q0 5-5 5H31q-5 0-5-5z"/><path class="ln" d="M78 36h15v34H78"/>'),
+  cold: svg(110, 92, '<path class="f-at" d="M30 16h50l-6 65q-.500 5-5.500 5h-27q-5 0-5.500-5z"/><path class="f-b" d="M32.500 42h45l-3.700 39q-.500 5-5.300 5h-27q-4.800 0-5.300-5z"/><rect class="f-s" x="42" y="50" width="13" height="13" rx="3" opacity=".75"/><rect class="f-s" x="57" y="60" width="12" height="12" rx="3" opacity=".75"/><path class="ln" d="M62 40 70 4"/>') };
+const mug = (cls) => svg(110, 92, `<path class="f-at" d="M22 14h56v56q0 16-16 16H38q-16 0-16-16z"/><ellipse class="${cls}" cx="50" cy="16" rx="28" ry="9"/><path class="ln" d="M78 28h6q11 0 11 13t-11 13h-6"/>`);
+const Q = [
+  ['make', 'How do you make coffee at home?', [['espresso', 'Espresso machine', I.espresso, 'You have an espresso machine'], ['stove', 'Stovetop pot', I.stove, 'You use a stovetop pot'], ['press', 'Filter or plunger', I.press, 'You use a filter or plunger'], ['cold', 'Cold brew', I.cold, 'You make cold brew']]],
+  ['milk', 'How do you drink it?', [['black', 'Black', mug('f-x'), 'You drink it black'], ['some', 'With a little milk', mug('f-b'), 'You add a little milk'], ['lots', 'Mostly milk', mug('f-bt'), 'You like plenty of milk']]],
+  ['taste', 'Which taste sounds best?', [['choc', 'Chocolate and nuts', '', 'You like chocolate and nuts'], ['caramel', 'Caramel', '', 'You like caramel'], ['fruit', 'Berries and citrus', '', 'You like berries and citrus']]],
+  ['strong', 'How strong do you like it?', [['mild', 'Mild', '', 'You like it mild'], ['medium', 'In the middle', '', 'You like medium strength'], ['strong', 'Strong', '', 'You like it strong']]],
+  ['caf', 'With or without caffeine?', [['yes', 'With caffeine', '', 'You want caffeine'], ['no', 'Decaf only', '', 'You drink decaf']]]];
+const P = [
+  { id: 'house', name: 'House Blend', two: ['House', 'Blend'], note: 'Chocolate and hazelnut, medium roast', price: 18, c: 'f-b', likes: { make: ['espresso', 'stove'], milk: ['some', 'lots'], taste: ['choc'], strong: ['medium'], caf: ['yes'] } },
+  { id: 'huila', name: 'Huila, Colombia', two: ['Huila', 'Colombia'], note: 'Caramel and red apple, medium roast', price: 21, c: 'f-a', likes: { make: ['press', 'stove'], milk: ['black', 'some'], taste: ['caramel'], strong: ['medium', 'mild'], caf: ['yes'] } },
+  { id: 'guji', name: 'Guji, Ethiopia', two: ['Guji', 'Ethiopia'], note: 'Blueberry and lemon, light roast', price: 23, c: 'f-at', likes: { make: ['press', 'cold'], milk: ['black'], taste: ['fruit'], strong: ['mild'], caf: ['yes'] } },
+  { id: 'dark', name: 'Southern Dark', two: ['Southern', 'Dark'], note: 'Dark chocolate and smoke, dark roast', price: 18, c: 'f-x', likes: { make: ['espresso', 'cold'], milk: ['lots', 'black'], taste: ['choc'], strong: ['strong'], caf: ['yes'] } },
+  { id: 'decaf', name: 'Evening Decaf', two: ['Evening', 'Decaf'], note: 'Caramel and malt, water process', price: 20, c: 'f-bt', likes: { make: ['espresso', 'stove', 'press'], milk: ['some', 'lots', 'black'], taste: ['caramel', 'choc'], strong: ['medium'], caf: ['no'] } }];
+let a = {}, at = 0, fix = false; const view = $('#view');
+const ask = (focus) => { const [key, text, opts] = Q[at], plain = !opts[0][2];
+  view.innerHTML = `${at === 0 && !fix ? '<div class="intro"><h1 class="huge">Find the coffee you will like</h1><p class="lead">Five questions, one minute. No email needed.</p></div>' : ''}
+  <div class="prog"><progress class="ui-progress" max="5" value="${at + 1}" aria-label="Question ${at + 1} of 5"></progress><span class="fine ui-num">${at + 1} of 5</span></div>
+  <h2 class="q" id="q" tabindex="-1">${text}</h2>
+  <div class="opts" role="group" aria-labelledby="q">${opts.map(([v, t, art]) => `<button class="opt ${plain ? 'is-plain' : ''}" type="button" data-v="${v}" aria-pressed="${a[key] === v}" ${plain ? 'style="min-height:96px;align-content:center"' : ''}>${art}<span>${t}</span></button>`).join('')}</div>
+  <div class="foot">${at || fix ? `<button class="ui-btn ui-btn--ghost" type="button" id="back">${ui.icon('arrow-left')}Back</button>` : '<span></span>'}<button class="ui-btn ui-btn--ghost" type="button" id="skip">Not sure, skip</button></div>`;
+  if (focus) { $('#q').focus({ preventScroll: true }); scrollTo(0, 0); ui.settle(view, 350); } };
+const next = () => { if (fix || at === 4) { fix = false; result(true); } else { at++; ask(true); } };
+const rank = () => P.map((p) => ({ p, hit: Q.filter(([k]) => p.likes[k].includes(a[k])).length, bad: (a.caf === 'no') !== (p.id === 'decaf') && a.caf })).sort((x, y) => (x.bad ? 1 : 0) - (y.bad ? 1 : 0) || y.hit - x.hit);
+const result = (focus) => { const r = rank(), top = r[0].p, miss = a.make === 'cold' && a.caf === 'no', reasons = Q.filter(([k]) => a[k]).map(([k, , o], i) => ({ i: Q.findIndex((x) => x[0] === k), ok: top.likes[k].includes(a[k]), t: o.find((x) => x[0] === a[k])[3] }));
+  view.innerHTML = `<div class="res"><div class="pack">${svg(160, 224, BAG(top.c, 'f-s', top.two))}</div><div>
+    <p class="lead">${miss ? 'We have no decaf made for cold brew. The closest is' : 'Your coffee is'}</p><h1 class="huge" tabindex="-1">${top.name}</h1><p style="margin-top:6px">${top.note}</p>
+    ${reasons.length ? `<ul class="why">${reasons.map((x) => `<li>${ui.icon(x.ok ? 'check' : 'minus')}<span>${x.t}${x.ok ? '' : ' <span class="ui-muted">(not a perfect fit)</span>'}</span><button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-fix="${x.i}" aria-label="Change: ${x.t}">Change</button></li>`).join('')}</ul>` : '<p class="fine" style="margin-top:16px">You skipped every question, so this is the one most people start with.</p>'}
+    <div class="acts buy"><button class="ui-btn ui-btn--primary ui-btn--xl" type="button" id="add">Add to basket, ${ui.money(top.price)}</button><span class="fine">250 g, ground for ${{ espresso: 'espresso', stove: 'a stovetop pot', press: 'filter', cold: 'cold brew' }[a.make] || 'filter'}</span></div></div></div>
+    <section class="also"><h2>Also close to your answers</h2><ul class="ui-list ui-list--flush">${r.filter((x) => !x.bad && x.p !== top).concat(r.filter((x) => x.bad)).slice(0, 2).map(({ p }) => `<li><div class="ui-list__row"><span class="ui-two ui-two--wrap ui-list__main"><span>${p.name}</span><small>${p.note}</small></span><span class="ui-list__end"><span class="ui-num">${ui.money(p.price)}</span><button class="ui-btn ui-btn--sm" type="button" data-add="${p.name}" aria-label="Add ${p.name}">Add</button></span></div></li>`).join('')}</ul></section>
+    <div class="acts" style="margin-top:16px"><button class="ui-btn ui-btn--ghost" type="button" id="again">${ui.icon('refresh')}Start again</button></div>`;
+  if (focus) { $('h1', view).focus({ preventScroll: true }); scrollTo(0, 0); ui.settle(view); } };
+view.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.v) { if (view.dataset.wait) return; a[Q[at][0]] = b.dataset.v; $$('.opt').forEach((o) => o.setAttribute('aria-pressed', o === b)); view.dataset.wait = 1; setTimeout(() => { delete view.dataset.wait; next(); }, 260); }
+  if (b.id === 'skip') { delete a[Q[at][0]]; next(); } if (b.id === 'back') { if (fix) { fix = false; result(true); } else { at--; ask(true); } }
+  if (b.dataset.fix) { at = +b.dataset.fix; fix = true; ask(true); } if (b.id === 'again') { a = {}; at = 0; ask(true); }
+  if (b.id === 'add' || b.dataset.add) ui.toast(`${b.dataset.add || rank()[0].p.name} is in your basket`, { action: 'Undo', onAction() { ui.toast('Taken out again'); } });
+  if (b.id === 'go') { at = 2; ask(true); } });
+addEventListener('keydown', (e) => { if (/^[1-4]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) $$('.opt')[e.key - 1]?.click(); });
+const full = { make: 'press', milk: 'some', taste: 'caramel', strong: 'medium', caf: 'yes' }, S = ui.state;
+if (S === 'question') { a = { make: 'press' }; at = 1; ask(); } else if (S === 'result') { a = full; result(); } else if (S === 'no-match') { a = { ...full, make: 'cold', caf: 'no' }; result(); }
+else if (S === 'resume') { a = { make: 'press', milk: 'some' }; view.innerHTML = `<div class="intro"><h1 class="huge" tabindex="-1">Carry on where you stopped?</h1><p class="lead">You answered 2 of 5 questions yesterday.</p></div><div class="acts"><button class="ui-btn ui-btn--primary ui-btn--xl" id="go" type="button">Go to question 3</button><button class="ui-btn ui-btn--xl" id="again" type="button">Start again</button></div>`; }
+else ask();
+</script>
+</body>
+</html>

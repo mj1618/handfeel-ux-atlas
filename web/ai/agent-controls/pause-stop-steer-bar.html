@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pause, stop and steer bar</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .stage { max-width: 960px; margin: 0 auto; padding: 32px; display: grid; gap: 24px; }
+  .stage > * { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .head > :first-child { flex: 1 1 260px; min-width: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  h1:focus, h2:focus { outline: none; }
+  h1:focus-visible, h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+  .ui-spinner { display: block; flex: none; }
+  /* ---- this option ---- */
+  .live { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+  .live ul { list-style: none; margin: 0; padding: 12px 24px; height: 152px; overflow: hidden; display: grid; align-content: end; }
+  .live li { display: flex; gap: 16px; justify-content: space-between; padding: 8px 0; color: var(--text-muted); }
+  .live li b { font-weight: var(--fw-regular); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .live li:last-child { color: var(--text); }
+  .bar { border: 1px solid var(--line-press); border-radius: var(--r-lg); background: var(--surface); padding: 16px; display: grid; gap: 12px; container-type: inline-size; }
+  .live .bar { border-width: 1px 0 0; border-radius: 0; padding: 20px 24px; background: var(--bg); }
+  .bar__top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .bar__text { flex: 1 1 210px; min-width: 0; display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0 12px; align-items: center; }
+  .bar__text b { font-weight: var(--fw-strong); font-size: var(--fs-16); line-height: 24px; }
+  .bar__text p { grid-column: 2; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; font-variant-numeric: tabular-nums; }
+  .bar.is-warn .bar__ic, .bar.is-ask .bar__ic { color: var(--warn); }
+  .bar form { display: flex; gap: 8px; } .bar form .ui-input { flex: 1; min-width: 0; }
+  .bar__note { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; } .bar__note span { color: var(--text-muted); }
+  .others { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 24px; align-items: start; }
+  .others figure { margin: 0; display: grid; gap: 8px; min-width: 0; } .others figcaption { font-size: var(--fs-13); font-weight: var(--fw-medium); }
+  @container (max-width: 380px) { .btns { width: 100%; } .btns .ui-btn { flex: 1; } }
+  @media (max-width: 640px) { .live ul { padding: 8px 16px; } .live .bar { padding: 16px; } .live .btns { width: 100%; } .live .btns .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <h1 class="ui-sr">Update prices from the supplier list</h1>
+  <section class="live" aria-label="Price update"><ul id="feed" aria-label="Last prices changed"></ul><div id="main"></div></section>
+  <section class="others" id="others" aria-label="The same bar in other states"></section>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const put = (node, text) => { if (node && node.textContent !== text) node.textContent = text; }; /* only what changed */
+const every = (ms, fn) => setInterval(() => { if (!document.hidden && !(window.hf && hf.paused)) fn(); }, ms);
+const keepFocus = (key, draw) => { const a = document.activeElement, k = a && a.closest && a.closest('[' + key + ']') && a.getAttribute(key); draw(); if (k) { const n = $('[' + key + '="' + k + '"]'); if (n) n.focus({ preventScroll: true }); } };
+/* ---- this option ---- */
+const GOODS = [['Stoneware bowl, 24 cm', 21, 23.5], ['Olive wood board, large', 54, 58], ['Linen napkins, set of 4', 32, 34], ['Glass jug, 1.2 litres', 28.5, 29.9], ['Enamel roasting dish', 46, 49], ['Salad servers, acacia', 24, 26], ['Cast iron pan, 26 cm', 89, 95], ['Tea towels, set of 3', 19.5, 21], ['Serving platter, oval, speckled white glaze', 62, 66.5], ['Water glasses, set of 6', 36, 38]];
+const good = (n) => GOODS[n % GOODS.length];
+const feed = (n) => { el('feed').innerHTML = [n - 3, n - 2, n - 1].filter((i) => i >= 0).map((i) => `<li><b>${good(i)[0]}</b><span class="ui-num">${ui.money(good(i)[1])} to ${ui.money(good(i)[2])}</span></li>`).join(''); };
+/* one bar. kind: run, pausing, paused, ask, stopped, back, done */
+function Bar(root, start, on = {}) {
+  const s = { kind: 'run', n: 36, of: 120, note: null, ...start };
+  root.className = 'bar'; root.setAttribute('role', 'group'); root.setAttribute('aria-label', 'Controls of the price update');
+  root.innerHTML = `<div class="bar__top"><div class="bar__text"><span class="bar__ic"></span><b></b><p></p></div><div class="btns"></div></div><progress class="ui-progress" aria-label="Prices changed" max="${s.of}"></progress><p class="bar__note" hidden>${icon('chat', 'sm')}<span></span></p><form><input class="ui-input" aria-label="Tell it something" placeholder="Tell it something, such as: skip sale items"><button class="ui-btn ui-btn--lg">Send</button></form>`;
+  const box = (q) => root.querySelector(q), left = () => Math.max(1, Math.ceil((s.of - s.n) / 40));
+  const WORDS = {
+    run: () => ['Changing prices', `${s.n} of ${s.of}. About ${left()} ${left() === 1 ? 'minute' : 'minutes'} left`], pausing: () => ['Pausing', `Finishing ${good(s.n)[0]} first`],
+    paused: () => ['Paused', `${s.n} of ${s.of} changed. Nothing happens until you resume`], ask: () => ['3 products have no new price. Keep the old one?', `It goes on with the other ${s.of - s.n} meanwhile`],
+    stopped: () => ['Stopped', `${s.n} prices are changed, ${s.of - s.n} are not`], back: () => ['The old prices are back', `All ${s.n} changes are undone`], done: () => [`${s.of} prices changed`, s.kept || 'Finished in 3 minutes'] };
+  const ICON = { pausing: '<span class="ui-spinner"></span>', run: '<span class="ui-spinner"></span>', paused: icon('pause'), ask: icon('help'), stopped: icon('stop'), back: icon('undo'), done: icon('check-circle') };
+  const B = (act, words, ic, more = '') => `<button class="ui-btn ${more}" type="button" data-act="${act}">${ic ? icon(ic, 'sm') : ''}${words}</button>`;
+  const BTN = { run: () => B('pause', 'Pause', 'pause') + B('stop', 'Stop', 'stop'), pausing: () => B('pause', 'Pause', 'pause').replace('data-act', 'aria-busy="true" data-act') + B('stop', 'Stop', 'stop'), paused: () => B('resume', 'Resume', 'play', 'ui-btn--primary') + B('stop', 'Stop', 'stop'),
+    ask: () => B('keep', 'Keep old prices', '', 'ui-btn--primary') + B('leave', 'Leave them for me', ''), stopped: () => B('resume', 'Go on from here', 'play') + B('undo', `Put ${s.n} back`, 'undo'), back: () => B('again', 'Start again', ''), done: () => B('undo', 'Put them back', 'undo') };
+  const tick = () => { const [t, p] = WORDS[s.kind](); put(box('b'), t); put(box('.bar__text p'), p); box('progress').value = s.kind === 'back' ? 0 : s.n; };
+  const go = (kind, quiet) => { const had = root.querySelector('.btns').contains(document.activeElement); s.kind = kind; root.className = 'bar is-' + kind; box('.bar__ic').innerHTML = ICON[kind]; box('.btns').innerHTML = on.small ? BTN[kind]().replaceAll('ui-btn--primary', '') : BTN[kind](); tick();
+    const live = ['run', 'pausing', 'paused', 'ask'].includes(kind); box('form').hidden = !live; box('progress').hidden = kind === 'back' || kind === 'done'; if (!live) { s.note = null; box('.bar__note').hidden = true; }
+    if (!quiet) { ui.say(WORDS[kind]().join('. ')); if (had) box('.btns .ui-btn').focus(); if (kind !== 'pausing') ui.settle(box('.btns')); } if (on.change) on.change(s); };
+  const tell = (text) => { put(box('.bar__note span'), text); box('.bar__note').hidden = !text; };
+  const ACT = { pause: () => { go('pausing'); setTimeout(() => { if (s.kind === 'pausing') { s.n++; go('paused'); } }, 1400); }, resume: () => { go('run'); if (s.note) read(); }, stop: () => go('stopped'), undo: () => go('back'), again: () => { s.n = 0; go('run'); },
+    keep: () => { s.kept = '3 kept their old price'; go('run'); }, leave: () => { s.kept = '3 without a price are left for you'; go('run'); } };
+  const read = () => { const said = s.note; setTimeout(() => { if (s.note === said && s.kind === 'run') { tell(`“${said}” It has read this and goes by it from here on.`); s.note = null; ui.say('It has read your message'); } }, 1800); };
+  root.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (b && b.getAttribute('aria-busy') !== 'true') ACT[b.dataset.act](); });
+  box('form').addEventListener('submit', (e) => { e.preventDefault(); const i = box('input'), v = i.value.trim(); if (!v) return i.focus(); s.note = v; i.value = ''; tell(`“${v}” ${s.kind === 'paused' ? 'It reads this when you resume.' : 'It reads this after the product it is on.'}`); if (s.kind === 'run') read(); });
+  every(1100, () => { if (s.kind !== 'run' && s.kind !== 'ask') return; if (s.kind === 'ask' && s.n >= s.of - 3) return; s.n++; if (s.n >= s.of) { s.n = s.of; go('done'); } else { tick(); if (on.change) on.change(s); } });
+  go(s.kind, true);
+}
+const START = { default: { kind: 'run' }, paused: { kind: 'paused', n: 37 }, asks: { kind: 'ask', n: 84 }, stopped: { kind: 'stopped', n: 37 }, done: { kind: 'done', n: 120 } };
+let shown; Bar(el('main'), START[ui.state] || START.default, { change: (s) => { const n = s.kind === 'back' ? 0 : s.n; if (n !== shown) feed(shown = n); el('feed').hidden = n === 0; } });
+if (ui.state === 'default') [['Paused', START.paused], ['Has a question', START.asks], ['Stopped', START.stopped], ['Finished', START.done]].forEach(([name, s]) => { const f = document.createElement('figure'); f.innerHTML = `<figcaption>${name}</figcaption><div></div>`; el('others').append(f); Bar(f.lastChild, s, { small: true }); });
+else el('others').hidden = true;
+</script>
+</body>
+</html>

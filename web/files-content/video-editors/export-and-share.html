@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export progress, then share</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .film { --night: oklch(0.19 0.012 265); --day: oklch(0.98 0.003 265); position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--r-lg); background: var(--night); color: var(--day); container: film / inline-size; }
+  .film__pic { display: block; width: 100%; height: 100%; }
+  .film__pic text { font-family: var(--font-ui); }
+  .film__play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: var(--night); color: var(--day); cursor: pointer; }
+  .film__play svg { fill: currentColor; }
+  .film__play:focus-visible { outline: 3px solid var(--day); outline-offset: 3px; }
+  .film.is-on .film__play { opacity: 0; }
+  .film.is-on:hover .film__play, .film.is-on .film__play:focus-visible { opacity: 1; }
+  .film__cap { position: absolute; left: 0; right: 0; bottom: 5%; margin: 0; padding: 0 6%; text-align: center; font-weight: 600; font-size: clamp(13px, 3.1cqi, 24px); line-height: 1.4; pointer-events: none; }
+  .film__cap span { padding: 2px 8px; background: oklch(0.12 0 0 / .85); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  body { padding: 24px; } main { max-width: 960px; margin: 24px auto 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .film.is-busy .film__pic { opacity: .3; } .film.is-busy .film__pic text { display: none; } .film.is-busy .film__play { display: none; }
+  .pct { position: absolute; inset: 0; display: grid; place-content: center; font-size: 56px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; } .pct[hidden] { display: none; }
+  .film .ui-progress { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; border-radius: 0; }
+  .ways { list-style: none; margin: 0; padding: 0; } .ways li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); } .ways li:last-child { border-bottom: 1px solid var(--line); }
+  .ways .ui-two small { white-space: normal; } .say { min-height: 28px; margin: 0; }
+  @media (max-width: 859px) { body { padding: 16px; } main { margin: 0; grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="ui-stack"><div class="film" id="film"><svg class="film__pic" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Priya explains how to send an invoice"></svg><p class="film__cap" hidden></p><span class="pct" id="pct" hidden></span><progress class="ui-progress ui-progress--thick" id="prog" max="100" value="0" aria-label="Exporting the film" hidden></progress><button class="film__play" type="button" aria-label="Play"><i data-ui-icon="play"></i></button></div>
+    <div class="ui-spread"><div class="ui-two ui-two--wrap"><b>How to send an invoice</b><small id="facts"></small></div><button class="ui-btn ui-btn--ghost" id="stop">Cancel</button></div></section>
+  <section class="ui-stack" id="right"></section>
+</main>
+<dialog class="ui-dialog ui-dialog--sheet" id="mail"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Send the film</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="to">To</label><input class="ui-input" id="to" type="email" placeholder="name@company.example" autofocus aria-describedby="toe"><p class="ui-error" id="toe" hidden></p></div><div class="ui-field"><label class="ui-label" for="msg">Message <span class="ui-label__hint">Optional</span></label><textarea class="ui-textarea" id="msg" rows="3"></textarea></div></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="send"></button></div></dialog>
+<script>
+/* ---- the recording: what is said when, and a drawn picture for every moment ---- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const LEN = 84;
+const SAID = [[1.2, 3.4, 'Is it recording? Okay, yes.'], [6, 9.2, 'Hi everyone, this is how to send an invoice.'], [9.8, 13.4, 'It takes about a minute, and you can do it on your phone.'],
+  [14.2, 18.6, 'First, open Invoices and press New invoice at the top.'], [19.4, 23, 'Um, sorry, that is the wrong button.'], [27.2, 31.6, 'So, press New invoice, and pick the customer.'],
+  [32.2, 36.8, 'The address and the payment terms fill in by themselves.'], [37.6, 42, 'Then add what you sold, one line for each thing.'], [42.8, 46.4, 'Tax is added for you, so type the price without it.'],
+  [47.2, 51, 'Check the total at the bottom before you go on.'], [55.4, 58, 'If it looks right, press Review.'], [58.8, 63.2, 'You see the invoice exactly as the customer will see it.'],
+  [64, 67.6, 'Press Send, and it goes out by email.'], [68.4, 72.4, 'You get a note here when the customer opens it.'], [73.2, 76, 'That is all. Thank you for watching.'], [78, 81.6, 'Right, how do I stop this thing?']];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), r1 = v => Math.round(v * 10) / 10;
+const clock = (s, d = 1) => { s = d ? r1(s) : Math.floor(s + .001); const m = Math.floor(s / 60), r = s - m * 60; return m + ':' + (d ? r.toFixed(1).padStart(4, '0') : String(Math.floor(r)).padStart(2, '0')); };
+const talking = t => SAID.find(s => t >= s[0] && t < s[1]);
+let clipNo = 0;
+function person(t, x, y, k) {
+  const open = talking(t) ? 5 + 9 * Math.abs(Math.sin(t * 9)) : 2, nod = Math.sin(t * 1.7) * 4;
+  return `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-170 300c0-120 60-170 170-170s170 50 170 170z" fill="oklch(0.45 0.09 255)"/><path d="M-34 90h68v62q-34 32-68 0z" fill="oklch(0.62 0.07 50)"/><g transform="translate(0 ${nod})"><path d="M-92-6c-6-90 30-128 92-128s98 38 92 128c0 60 6 96 14 120H-106c8-24 14-60 14-120z" fill="oklch(0.27 0.03 40)"/><ellipse cy="10" rx="70" ry="88" fill="oklch(0.69 0.075 55)"/><path d="M-72 0c4-56 30-78 72-78s68 22 72 78c-20-34-50-46-84-46-26 0-48 16-60 46z" fill="oklch(0.27 0.03 40)"/><circle cx="-26" cy="8" r="6" fill="oklch(0.22 0.02 40)"/><circle cx="26" cy="8" r="6" fill="oklch(0.22 0.02 40)"/><ellipse cy="54" rx="19" ry="${open}" fill="oklch(0.42 0.1 25)"/></g></g>`;
+}
+function frame(t, big) {
+  const ink = 'oklch(0.3 0.02 265)', soft = 'oklch(0.86 0.008 265)', pale = 'oklch(0.94 0.005 265)', sheet = 'oklch(0.995 0 0)', lit = 'oklch(0.52 0.15 258)', fine = 'oklch(0.55 0.13 150)';
+  const bar = (x, y, w, h = 14, f = soft) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${h}" rx="${Math.min(7, h / 2)}" fill="${f}"/>`;
+  const say = (x, y, s, w, f = ink) => big ? `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" fill="${f}">${w}</text>` : bar(x, y - s * .7, w.length * s * .5, s * .7, f);
+  if (t < 14 || t >= 72.8) {
+    const title = t >= 6 && t < 14 ? say(110, 330, 62, 'How to send') + say(110, 408, 62, 'an invoice') : '';
+    return `<rect width="1280" height="720" fill="oklch(0.9 0.025 85)"/><rect y="560" width="1280" height="160" fill="oklch(0.82 0.035 75)"/><rect x="90" y="120" width="340" height="12" fill="oklch(0.6 0.05 60)"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${110 + i * 40}" y="${46 + i % 3 * 10}" width="30" height="${74 - i % 3 * 10}" fill="oklch(${.5 + i * .05} .07 ${40 + i * 60})"/>`).join('')}${title}${person(t, title ? 890 : 640, 330, 1.45)}`;
+  }
+  let main;
+  const win = `<rect width="1280" height="720" fill="oklch(0.8 0.035 250)"/><rect x="70" y="50" width="1140" height="620" rx="16" fill="${sheet}"/><rect x="70" y="50" width="200" height="620" rx="16" fill="${pale}"/>${[0, 1, 2, 3, 4].map(i => bar(100, 120 + i * 44, 110 - i % 2 * 24, 14, i === 1 ? lit : soft)).join('')}`;
+  if (t < 27.2) main = say(310, 128, 38, 'Invoices') + `<rect x="960" y="92" width="210" height="50" rx="10" fill="${lit}"/>` + say(988, 125, 24, 'New invoice', sheet) + [0, 1, 2, 3, 4, 5].map(i => bar(310, 200 + i * 66, 240 - i % 3 * 40) + bar(640, 200 + i * 66, 120) + bar(1060 + i % 2 * 24, 200 + i * 66, 110 - i % 2 * 24, 14, ink)).join('');
+  else if (t < 55.4) { const n = clamp(Math.floor((t - 36) / 3), 0, 4), p = clamp((t - 29) / 2, 0, 1); main = say(310, 128, 38, 'New invoice') + `<rect x="310" y="160" width="400" height="54" rx="8" fill="${sheet}" stroke="${ink}" stroke-width="2"/>` + bar(330, 180, 220 * p, 14, ink) + (t > 32 ? bar(310, 236, 200) + bar(310, 260, 150) : '') + [...Array(n)].map((_, i) => bar(310, 330 + i * 52, 340 - i * 40) + bar(960, 330 + i * 52, 90, 14, ink)).join('') + (n ? say(700, 610, 34, 'Total $1,254.00') : ''); }
+  else main = `<rect x="430" y="80" width="520" height="560" fill="${sheet}" stroke="${soft}" stroke-width="3"/>` + say(470, 150, 34, 'Tax invoice') + bar(470, 180, 180) + bar(470, 204, 140) + [0, 1, 2, 3].map(i => bar(470, 290 + i * 50, 250 - i * 30) + bar(830, 290 + i * 50, 80, 14, ink)).join('') + say(700, 560, 30, '$1,254.00') + (t >= 65 ? `<circle cx="690" cy="360" r="86" fill="${fine}"/><path d="M652 362l28 28 50-56" fill="none" stroke="${sheet}" stroke-width="14"/>` : '');
+  const id = 'fc' + (++clipNo);
+  return win + main + `<clipPath id="${id}"><circle cx="1110" cy="570" r="96"/></clipPath><circle cx="1110" cy="570" r="102" fill="${sheet}"/><g clip-path="url(#${id})"><rect x="1010" y="470" width="200" height="200" fill="oklch(0.88 0.03 85)"/>${person(t, 1110, 570, .62)}</g>`;
+}
+const still = t => `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${frame(t)}</svg>`;
+/* a small player: film.to(time), film.toggle(). next(t) may jump over what is cut, or return null at the end */
+function player(root, o = {}) {
+  const pic = $('.film__pic', root), btn = $('.film__play', root), cap = $('.film__cap', root); let last = 0, drawn = 0;
+  const f = { t: 0, on: false,
+    draw() { pic.innerHTML = frame(f.t, true); const w = o.words && o.words(f.t); cap.hidden = !w; if (w) cap.innerHTML = `<span>${ui.escape(w)}</span>`; },
+    to(t, quiet) { f.t = clamp(t, 0, LEN); f.draw(); if (!quiet && o.time) o.time(f.t); },
+    face() { root.classList.toggle('is-on', f.on); btn.innerHTML = ui.icon(f.on ? 'pause' : 'play'); btn.setAttribute('aria-label', f.on ? 'Pause' : 'Play'); $$('[data-play]').forEach(b => { b.innerHTML = ui.icon(f.on ? 'pause' : 'play') + (b.dataset.play || ''); b.setAttribute('aria-label', f.on ? 'Pause' : 'Play'); }); },
+    stop() { f.on = false; f.face(); },
+    play() { if (o.start) f.t = o.start(f.t); else if (f.t >= LEN - .1) f.t = 0; f.on = true; last = performance.now(); f.face(); requestAnimationFrame(run); },
+    toggle() { f.on ? f.stop() : f.play(); } };
+  function run(now) { if (!f.on) return; let t = f.t + (now - last) / 1000; last = now; t = o.next ? o.next(t) : t >= LEN ? null : t; if (t === null) { f.stop(); return; } f.t = t; if (now - drawn > 45) { drawn = now; f.to(t); } requestAnimationFrame(run); }
+  btn.onclick = () => f.toggle();
+  root.addEventListener('click', e => { if (!e.target.closest('button')) f.toggle(); });
+  $$('[data-play]').forEach(b => b.onclick = () => f.toggle());
+  document.addEventListener('keydown', e => { if (e.key === ' ' && !e.target.closest('input, textarea, button, select, dialog, [contenteditable]')) { e.preventDefault(); f.toggle(); } });
+  f.face(); return f;
+}
+
+let phase = { default: 'run', setup: 'setup', done: 'done', failed: 'failed', slow: 'run' }[ui.state] || 'run', pct = ui.state === 'slow' ? 8 : 62, size = '1080', sent = '', timer = 0, rate = ui.state === 'slow' ? .4 : 3.2;
+const SIZE = { 720: ['HD, 720p', 96, 'Small file, fine for email'], 1080: ['Full HD, 1080p', 212, 'Best for most uses'], 2160: ['4K, 2160p', 860, 'For a large screen'] };
+const film = player($('#film'), {}); film.to(8.2);
+const left = () => { const s = Math.ceil((100 - pct) / rate); return s > 90 ? `About ${Math.round(s / 60)} minutes left` : s > 5 ? `About ${Math.ceil(s / 5) * 5} seconds left` : 'Almost done'; };
+function tick() { $('#pct').textContent = Math.floor(pct) + '%'; $('#prog').value = pct; const h = $('#left'); if (h && h.textContent !== left()) h.textContent = left(); }
+function draw() { const busy = phase === 'run' || phase === 'failed', r = $('#right'); if (busy) film.stop(); $('#film').classList.toggle('is-busy', busy); $('#pct').hidden = $('#prog').hidden = !busy; $('#prog').classList.toggle('ui-progress--bad', phase === 'failed'); tick();
+  $('#facts').textContent = `1:10, ${SIZE[size][0]}, ${phase === 'done' ? '' : 'about '}${SIZE[size][1]} MB`; $('#stop').hidden = phase !== 'run';
+  if (phase === 'setup') r.innerHTML = `<h1 class="ui-title">Export the film</h1><div class="ui-choices ui-choices--list" role="radiogroup" aria-label="Size">${Object.entries(SIZE).map(([k, s]) => `<label class="ui-choice"><input class="ui-radio" type="radio" name="size" value="${k}"${k === size ? ' checked' : ''}><span class="ui-choice__text"><span>${s[0]}</span><span class="ui-small ui-muted">${s[2]}, about ${s[1]} MB</span></span></label>`).join('')}</div><label class="ui-choice"><input class="ui-check" type="checkbox" checked><span>Captions as part of the picture</span></label><button class="ui-btn ui-btn--primary ui-btn--lg" id="go">Export</button>`;
+  else if (phase === 'failed') r.innerHTML = `<h1 class="ui-title">The export stopped at ${Math.floor(pct)}%</h1><p style="margin:0">The connection to the server was lost. What is finished was kept.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="again">Carry on from ${Math.floor(pct)}%</button><button class="ui-btn" id="smaller">Start again in 720p</button></div>`;
+  else { const done = phase === 'done'; r.innerHTML = `<h1 class="ui-title" id="left">${done ? 'Your film is ready' : left()}</h1><p class="say ui-muted">${done ? (sent ? `Sent to ${ui.escape(sent)}` : 'Send it on, or keep the file.') : sent ? `Goes to ${ui.escape(sent)} when it is ready.` : 'You can close this page. We email you when it is ready.'}</p><ul class="ways">
+    <li><i data-ui-icon="link"></i><span class="ui-two"><span>Link</span><small>${done ? 'Anyone with it can watch' : 'Works as soon as the film is ready'}</small></span><button class="ui-btn${done ? ' ui-btn--primary' : ''}" data-ui-copy="https://film.harrow.example/v/8k2m">Copy link</button></li>
+    <li><i data-ui-icon="mail"></i><span class="ui-two"><span>Email</span><small>${done ? 'Sends the link with a picture' : 'Leaves when the film is ready'}</small></span><button class="ui-btn" data-ui-dialog="mail">Send</button></li>
+    <li><i data-ui-icon="download"></i><span class="ui-two"><span>File</span><small>${done ? `MP4, ${SIZE[size][1]} MB` : 'MP4, when it is ready'}</small></span><button class="ui-btn" id="down"${done ? '' : ' disabled'}>Download</button></li></ul>${done ? '<button class="ui-btn ui-btn--ghost" id="other" style="justify-self:start">Export in another size</button>' : ''}`; } 
+  const on = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = f; };
+  on('go', () => { size = $('input[name="size"]:checked').value; pct = 0; phase = 'run'; rate = size === '2160' ? 4 : 9; draw(); ui.settle(r); run(); }); on('again', () => { phase = 'run'; draw(); run(); }); on('smaller', () => { size = '720'; pct = 0; rate = 9; phase = 'run'; draw(); run(); });
+  on('other', () => { phase = 'setup'; sent = ''; draw(); }); on('down', () => ui.toast(`How to send an invoice.mp4 is in your downloads`, { kind: 'good' })); }
+function run() { clearInterval(timer); timer = setInterval(() => { if (phase !== 'run') return clearInterval(timer); pct = Math.min(100, pct + rate / 5); if (pct >= 100) { clearInterval(timer); phase = 'done'; const f = document.activeElement, k = f && f.dataset.uiCopy ? '[data-ui-copy]' : f && f.dataset.uiDialog ? '[data-ui-dialog]' : null; draw(); if (k) $(k).focus(); ui.say('Your film is ready'); if ($('#mail').open) label(); } else tick(); }, 200); }
+$('#stop').onclick = () => { const was = pct; clearInterval(timer); phase = 'setup'; draw(); $('#go').focus(); ui.settle($('#right')); ui.toast('Export cancelled', { action: 'Carry on', onAction() { pct = was; phase = 'run'; draw(); run(); } }); };
+const label = () => { $('#send').textContent = phase === 'done' ? 'Send' : 'Send when ready'; }; $('#mail').addEventListener('ui:open', label);
+$('#send').onclick = () => { const v = $('#to').value.trim(), e = $('#toe'), ok = /^\S+@\S+\.\S+$/.test(v); e.hidden = ok; $('#to').toggleAttribute('aria-invalid', false); if (!ok) { $('#to').setAttribute('aria-invalid', 'true'); e.textContent = v ? 'Write it like name@company.example' : 'Who should get it?'; return $('#to').focus(); } sent = v; ui.close('mail'); draw(); ui.toast(phase === 'done' ? `Sent to ${v}` : `Goes to ${v} when it is ready`, { kind: 'good' }); };
+if (phase === 'failed') pct = 62; draw(); if (phase === 'run') setTimeout(run, 1200);
+</script>
+</body>
+</html>

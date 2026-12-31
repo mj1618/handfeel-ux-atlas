@@ -180,18 +180,18 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Burndown and burn-up chart `burndown-chart` | component | 36 | built | `sales-targets` | 3 of 5 | Work left or done by day against the end date |
 | Passes and class packs `class-packs` | page | 36 | built | `group-bookings` | 1 of 3 | Buy visits ahead and see how many are left |
 | Create a board `create-board` | flow | 36 | built | `task-project-creation` | 1 of 3 | Name, columns and who may see it |
-| Epic with its tasks `epic-progress` | component | 36 | mapped |  | 1 of 2 | A large piece of work with the parts below and how far it is |
+| Epic with its tasks `epic-progress` | component | 36 | built | `linked-tasks` | 2 of 2 | A large piece of work with the parts below and how far it is |
 | Event type and colour picker `event-colours` | component | 36 | built | `calendar-helpers` | 1 of 2 | Mark an event by kind, such as focus, travel or private |
-| Move many dates at once `move-dates` | flow | 36 | mapped |  | 1 of 3 | Shift the rest of a plan when one date slips, seeing what changes |
+| Move many dates at once `move-dates` | flow | 36 | built | `reschedule-a-plan` | 4 of 4 | Shift the rest of a plan when one date slips, seeing what changes |
 | Book person, room and equipment together `multi-resource-booking` | component | 36 | built | `venue-hire` | 2 of 2 | Offers a time only when all that is needed is free |
 | Out of office and focus time `out-of-office-event` | component | 36 | built | `calendar-helpers` | 1 of 2 | Blocks time and turns down invitations with a message |
-| Project request form `project-intake` | flow | 36 | mapped |  | 0 of 2 | People ask for work; the team scores it and says yes or no |
-| Related and duplicate tasks `related-tasks` | component | 36 | mapped |  | 0 of 2 | Link pieces of work and close doubles into one |
+| Project request form `project-intake` | flow | 36 | built | `work-requests` | 2 of 2 | People ask for work; the team scores it and says yes or no |
+| Related and duplicate tasks `related-tasks` | component | 36 | built | `linked-tasks` | 3 of 3 | Link pieces of work and close doubles into one |
 | Double booking warning `schedule-conflicts` | component | 36 | built | `calendar-helpers` | 2 of 3 | Shows what a new time clashes with and what else is possible |
 | Venue hire request `venue-hire` | flow | 36 | built | `venue-hire` | 4 of 4 | Ask for a hall, room or pitch for an event with set-up and price |
 | Who is the booking for `who-is-it-for` | component | 36 | built | `booking-forms` | 1 of 2 | Book for yourself, a child or somebody else |
 | Work in progress limit `wip-limit` | component | 36 | reviewed | `kanban` `wip-limit-kanban` | 1 of 3 | A column warns when it holds too much |
-| Booking report `booking-figures` | page | 35 | mapped |  | 0 of 5 | How full the diary is, missed visits and what brings most |
+| Booking report `booking-figures` | page | 35 | built | `booking-reports` | 3 of 6 | How full the diary is, missed visits and what brings most |
 | Search in a calendar `calendar-search` | component | 35 | mapped |  | 0 of 2 | Find an event by word, person or place, past or coming |
 | Equipment booking `equipment-booking` | flow | 35 | mapped |  | 0 of 3 | Reserve a tool or machine and bring it back |
 | Booking for a group `group-booking` | flow | 35 | mapped |  | 0 of 3 | One person books for many, with names and needs later |
@@ -201,11 +201,11 @@ Generated from `map/work.json` and the files. Mapped: we know it exists. Built: 
 | Morning brief `day-summary` | component | 34 | reviewed | `dashboards` | 1 of 3 | Weather, meetings and tasks of today in one glance |
 | Effort estimate field `estimate-field` | component | 34 | mapped |  | 0 of 3 | Say how big a task is in points, sizes or hours, and see the total |
 | Countdown to an event `event-countdown` | component | 34 | built | `countdowns` | 1 of 3 | Days left to a date that matters |
-| Event sales and check-in overview `event-organiser-dashboard` | page | 34 | mapped |  | 0 of 8 | Tickets sold, money and people inside for the organiser |
+| Event sales and check-in overview `event-organiser-dashboard` | page | 34 | built | `booking-reports` | 4 of 8 | Tickets sold, money and people inside for the organiser |
 | Room chart for hotels `hotel-tape-chart` | screen | 34 | built | `team-schedulers` | 2 of 6 | Rooms down, nights across, stays as bars to drag, with what is free |
 | Inspection plan and report `inspection-schedule` | page | 34 | built | `inspections` | 2 of 2 | What was checked, what is due and what was wrong |
-| Automatic planning `auto-schedule` | component | 33 | mapped |  | 0 of 3 | The computer fills the plan by rules; people correct it |
-| Change request `change-request` | flow | 33 | mapped |  | 0 of 2 | A wish outside the plan with its cost and days, to agree or not |
+| Automatic planning `auto-schedule` | component | 33 | built | `reschedule-a-plan` | 3 of 3 | The computer fills the plan by rules; people correct it |
+| Change request `change-request` | flow | 33 | built | `work-requests` | 4 of 4 | A wish outside the plan with its cost and days, to agree or not |
 | Fix what an inspection found `corrective-action` | flow | 33 | built | `inspections` | 1 of 4 | A failed check becomes a job with owner, date and proof |
 | Next visit prompt `rebook-prompt` | component | 33 | mapped |  | 0 of 2 | Suggests the next appointment while the customer pays |
 | Courts by the hour `court-grid` | component | 32 | mapped |  | 0 of 3 | Free hours of courts, lanes or pitches side by side |

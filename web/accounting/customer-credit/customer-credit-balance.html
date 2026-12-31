@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer credit balance</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 32px 24px; } main { max-width: 860px; margin: 0 auto; }
+  .top { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 24px; margin-bottom: 28px; } .top > div:first-child { flex: 1 1 280px; min-width: 0; } .top p { margin: 0; }
+  .big { font-size: clamp(32px, 9.5vw, 44px); line-height: 1.2; white-space: normal; font-weight: var(--fw-strong); letter-spacing: -.01em; }
+  .bar { display: block; width: 100%; min-width: 72px; margin-top: 8px; } .uses { margin: 0; padding: 0; list-style: none; } .uses li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+  .pick { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 4px 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); } .pick .ui-error { grid-column: 1 / -1; }
+  .left { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--text); font-weight: var(--fw-strong); }
+  @media (max-width: 639px) { body { padding: 20px 16px; } .top .ui-row { width: 100%; } .top .ui-btn--primary { flex: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div><p>Okafor and Daughters can still use</p><h1 class="big ui-num" id="sum" style="margin:0"></h1><p class="ui-muted" id="sub"></p></div>
+    <div class="ui-row"><button class="ui-btn ui-btn--primary ui-btn--lg" data-ui-dialog="use" id="useb">Use on an invoice</button><button class="ui-btn ui-btn--lg ui-btn--icon" data-ui-menu="more" data-ui-align="end" aria-label="More"><i data-ui-icon="more"></i></button></div></div>
+  <div id="list"></div>
+</main>
+<div class="ui-menu" id="more" popover><button class="ui-menu__item" data-ui-dialog="dep"><i data-ui-icon="plus"></i><span>Add a deposit</span></button><button class="ui-menu__item" data-ui-dialog="ref" id="refb"><i data-ui-icon="undo"></i><span>Pay it back</span></button></div>
+<dialog class="ui-dialog ui-dialog--sheet" id="use"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Use the credit</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div id="inv"></div><p class="left"><span>Credit left after this</span><span class="ui-num" id="after"></span></p></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="usego"></button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="dep"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Add a deposit</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-stack">
+  <div class="ui-field"><label class="ui-label" for="d-am">Amount received</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="d-am" inputmode="decimal" autofocus aria-describedby="d-am-e"></div><p class="ui-error" id="d-am-e" hidden></p></div>
+  <div class="ui-field"><label class="ui-label" for="d-dt">Received on</label><div class="ui-control" data-ui-date id="d-box"><input class="ui-input" id="d-dt" data-value="2026-12-28"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Open calendar"><i data-ui-icon="calendar"></i></button></div></div>
+  <div class="ui-field"><label class="ui-label" for="d-for">What for <span class="ui-label__hint">Optional</span></label><input class="ui-input" id="d-for" placeholder="Order 4182"></div></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="depgo">Add deposit</button></div></dialog>
+<dialog class="ui-dialog ui-dialog--sheet ui-dialog--sm" id="ref"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Pay credit back</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-stack"><div class="ui-field"><label class="ui-label" for="r-am">Amount</label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="r-am" inputmode="decimal" autofocus aria-describedby="r-am-e"></div><p class="ui-error" id="r-am-e" hidden></p></div><p class="ui-muted" style="margin:0">This writes the payment in the books. Make the bank transfer to account ending 4471 yourself.</p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="refgo">Record it</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const M = ui.money, cents = n => Math.round(n * 100) / 100, amount = t => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(s) ? +s : null; };
+/* writes a label only when it changes: a button whose words are replaced between press and release loses its click */
+function label(el, text) { if (el.textContent !== text) el.textContent = text; }
+function fault(input, text) { const e = document.getElementById(input.id + '-e'); input.toggleAttribute('aria-invalid', false); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; e.textContent = text || ''; return !text; }
+
+let src = [{ what: 'Deposit', when: '3 Nov 2026', note: 'Bank transfer', in: 2000, uses: [['INV-1998', '14 Nov', 850], ['INV-2017', '2 Dec', 400]] }, { what: 'Paid too much', when: '24 Nov 2026', note: 'INV-2009 was paid twice', in: 800, uses: [] }, { what: 'Credit note CN-118', when: '9 Dec 2026', note: '4 chairs sent back', in: 300, uses: [] }];
+const old = { what: 'Deposit', when: '2 Sep 2026', note: 'Card', in: 1500, uses: [['INV-1902', '20 Sep', 1500]] };
+let inv = [{ no: 'INV-2046', due: 'Due 12 Jan', owes: 1240 }, { no: 'INV-2051', due: 'Due 20 Jan', owes: 2310.5 }], past = null;
+if (ui.state === 'used-up') src = [{ ...src[0], uses: [...src[0].uses, ['INV-2030', '18 Dec', 750]] }, old];
+if (ui.state === 'empty') src = [];
+if (ui.state === 'reserved') src[0].held = 'Order 4182';
+const left = s => cents(s.in - s.uses.reduce((n, u) => n + u[2], 0)), free = () => cents(src.filter(s => !s.held).reduce((n, s) => n + left(s), 0));
+function draw() { const f = free(), held = src.filter(s => s.held), owes = inv.reduce((n, i) => n + i.owes, 0);
+  $('#sum').textContent = M(f); $('#sub').textContent = held.length ? `${M(left(held[0]))} more is kept for ${held[0].held.toLowerCase()}` : f ? owes ? `They owe ${M(owes)} on ${inv.filter(i => i.owes).length} invoices` : 'No open invoice at the moment' : src.length ? 'Everything they paid ahead is used' : 'Nothing paid ahead';
+  $('#useb').disabled = !f || !owes; $('#refb').disabled = !f;
+  $('#list').innerHTML = src.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow src"><thead><tr><th>Came from</th><th class="is-num">Amount</th><th class="is-num">Used</th><th class="is-num">Left</th><th><span class="ui-sr">Show use</span></th></tr></thead><tbody>${src.map((s, i) => `<tr><td data-m="title"><span class="ui-two ui-two--wrap"><span>${ui.escape(s.what)}</span><small>${s.when}, ${ui.escape(s.note)}${s.held ? `. Kept for ${s.held.toLowerCase()}` : ''}</small></span></td><td class="is-num">${M(s.in)}</td><td class="is-num">${s.in - left(s) ? M(s.in - left(s)) : ''}</td><td class="is-num" data-m="end"><b>${M(left(s))}</b></td><td data-m="status-end" style="text-align:right">${s.uses.length ? `<button class="ui-btn ui-btn--ghost ui-btn--sm" data-ui-toggle="u${i}">Used on ${s.uses.length}</button>` : ''}</td></tr>${s.uses.length ? `<tr class="ui-table__expand" id="u${i}" hidden><td colspan="5" data-m="title" style="grid-column:1/-1"><ul class="uses">${s.uses.map(u => `<li><span>${u[0]}, ${u[1]}</span><span class="ui-num">${M(u[2])}</span></li>`).join('')}</ul></td></tr>` : ''}`).join('')}</tbody></table></div>`
+    : `<div class="ui-empty"><i data-ui-art="money"></i><h3>No deposits or credit</h3><p>Money they pay ahead, pay twice or get back as a credit note stands here until it is used.</p><div class="ui-empty__actions"><button class="ui-btn ui-btn--primary" data-ui-dialog="dep">Add a deposit</button></div></div>`;
+  $('.top .ui-row').hidden = !src.length; }
+const boxes = () => $$('#inv input');
+function count() { let sum = 0, ok = true; boxes().forEach(b => { const v = b.value.trim() ? amount(b.value) : 0, i = inv.find(x => x.no === b.dataset.no); ok = fault(b, v === null ? 'Write it like 250.00' : v > i.owes ? `Only ${M(i.owes)} is open` : '') && ok; sum = cents(sum + (v || 0)); });
+  const rest = cents(free() - sum); $('#after').textContent = rest < 0 ? `${M(-rest)} too much` : M(rest); $('#after').style.color = rest < 0 ? 'var(--bad)' : ''; label($('#usego'), `Use ${M(Math.min(sum, free()))}`); $('#usego').disabled = !ok || rest < 0 || !sum; return sum; }
+$('#use').addEventListener('ui:open', e => { if (e.target.id !== 'use') return; let f = free(); $('#inv').innerHTML = inv.filter(i => i.owes).map(i => { const v = Math.min(f, i.owes); f = cents(f - v); return `<div class="pick"><label class="ui-two" for="${i.no}"><span>${i.no}</span><small>${i.due}, ${M(i.owes)} open</small></label><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="${i.no}" data-no="${i.no}" inputmode="decimal" value="${v ? M(v, '') : ''}" placeholder="0.00" aria-describedby="${i.no}-e"></div><p class="ui-error" id="${i.no}-e" hidden></p></div>`; }).join(''); count(); });
+$('#inv').addEventListener('input', count);
+const keep = () => { past = JSON.stringify([src, inv]); }, undo = () => { [src, inv] = JSON.parse(past); draw(); };
+/* the oldest money is used first */
+$('#usego').onclick = () => { keep(); boxes().forEach(b => { let v = amount(b.value) || 0; const i = inv.find(x => x.no === b.dataset.no); i.owes = cents(i.owes - v); src.filter(s => !s.held).forEach(s => { const u = Math.min(v, left(s)); if (u > 0) { s.uses.push([i.no, '28 Dec', u]); v = cents(v - u); } }); }); const n = inv.filter(i => !i.owes).map(i => i.no); ui.close('use'); draw(); ui.toast(n.length ? `Credit used. ${n.join(' and ')} is paid.` : 'Credit used', { kind: 'good', action: 'Undo', onAction: undo, ms: 10000 }); };
+$('#depgo').onclick = () => { const v = amount($('#d-am').value); if (!fault($('#d-am'), v ? '' : 'Enter what came in, such as 500.00')) return $('#d-am').focus(); if ($('#d-dt').getAttribute('aria-invalid') === 'true') return $('#d-dt').focus(); keep(); const d = ui.date.fromIso($('#d-box').uiValue || '2026-12-28'), n = $('#d-for').value.trim(); src.push({ what: 'Deposit', when: `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`, note: n ? 'For ' + n : 'Bank transfer', in: v, uses: [] }); ui.close('dep'); $('#d-am').value = $('#d-for').value = ''; draw(); ui.toast(`Deposit of ${M(v)} added`, { kind: 'good', action: 'Undo', onAction: undo }); };
+$('#ref').addEventListener('ui:open', () => { $('#r-am').value = M(free(), ''); fault($('#r-am')); });
+$('#refgo').onclick = () => { let v = amount($('#r-am').value); const all = v; if (!fault($('#r-am'), !v ? 'Enter an amount' : v > free() ? `They have ${M(free())}` : '')) return $('#r-am').focus(); keep(); src.filter(s => !s.held).forEach(s => { const u = Math.min(v, left(s)); if (u > 0) { s.uses.push(['Paid back', '28 Dec', u]); v = cents(v - u); } }); ui.close('ref'); draw(); ui.toast(`${M(all)} recorded as paid back`, { action: 'Undo', onAction: undo }); };
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synced lyrics</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  .solid svg { fill: currentColor; } .t { font-size: var(--fs-13); color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .seek { --at: 0%; --track: linear-gradient(to right, var(--accent) var(--at), var(--line-field) var(--at)); appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 24px; margin: 0; background: transparent; cursor: pointer; border-radius: 4px; }
+  .seek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--track); } .seek::-moz-range-track { height: 4px; border-radius: 2px; background: var(--track); }
+  .seek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border: 0; border-radius: 50%; background: var(--accent); } .seek::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--accent); }
+  .ends { display: flex; justify-content: space-between; margin-top: -2px; }
+  .cover { display: block; flex: none; aspect-ratio: 1; border-radius: var(--r-md); overflow: hidden; } .cover svg { display: block; width: 100%; height: 100%; }
+  .play { border-radius: 50% !important; } .play .ui-icon { width: 24px; height: 24px; } .skip .ui-icon { width: 26px; height: 26px; } .skip text { font: 700 6.500px var(--font-ui); fill: currentColor; stroke: none; }
+  .is-lift { position: relative; z-index: 2; background: var(--surface-float); box-shadow: var(--shadow); border-radius: var(--r-md); } .grip { cursor: grab; touch-action: none; color: var(--text-muted); }
+  body { background: var(--surface); } .ly { box-sizing: border-box; height: 100vh; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); max-width: 960px; margin: 0 auto; padding: 0 32px; }
+  .words { position: relative; overflow: auto; overflow-anchor: none; overscroll-behavior: contain; scrollbar-width: none; mask-image: linear-gradient(transparent, var(--text) 12%, var(--text) 86%, transparent); -webkit-mask-image: linear-gradient(transparent, var(--text) 12%, var(--text) 86%, transparent); } .words ol { margin: 0; padding: 34vh 0 40vh; list-style: none; }
+  .words button { display: block; width: 100%; padding: 7px 12px; margin-left: -12px; border: 0; border-radius: var(--r-md); background: none; color: var(--text-muted); font: 600 var(--size, 30px)/1.300 var(--font-ui); letter-spacing: -.01em; text-align: left; text-wrap: balance; cursor: pointer; transition: color var(--dur-2); } .words button:hover { background: var(--wash-1); } .words button[aria-current] { color: var(--text); } .words button:focus-visible { outline-offset: -3px; }
+  .words .gap { margin-top: 28px; } .dots { display: flex; gap: 10px; align-items: center; min-height: 40px; } .dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--line-field); } .dots i.on { background: var(--text); }
+  .plain button { cursor: text; font-size: var(--fs-20); font-weight: 400; color: var(--text); padding-block: 3px; } .plain p { margin: 0; padding: 3px 0; font-size: var(--fs-20); line-height: 30px; } .plain .note { margin: 0 0 24px; font-size: var(--fs-13); color: var(--text-muted); } .plain ol { padding: 72px 0 96px; }
+  .back { position: absolute; z-index: 1; left: 50%; transform: translateX(-50%); bottom: calc(100% + 12px); box-shadow: var(--shadow); }
+  .bar { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; padding: 16px 0 20px; border-top: 1px solid var(--line); } .bar .line { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; } .song { display: flex; align-items: center; gap: 12px; min-width: 0; } .song .cover { width: 52px; } .btns { display: flex; align-items: center; gap: 4px; } .btns .play { width: 48px; height: 48px; } .btns .big { width: 44px; height: 44px; }
+  .none { display: grid; place-content: center; justify-items: center; text-align: center; gap: 4px; } .none .cover { width: min(60vw, 36vh); margin-bottom: 16px; }
+  @media (max-width: 639px) { .ly { padding: 0 20px; } .words button { --size: 25px; } .song .cover { width: 44px; } .bar { padding: 12px 0 16px; } #size { display: none; } }
+</style>
+</head>
+<body>
+<main class="ly">
+  <div class="words" id="words" tabindex="-1"><ol id="ol"></ol></div>
+  <div class="bar"><button class="ui-btn back" id="back" hidden><i data-ui-icon="arrow-down sm"></i>Back to the current line</button>
+    <div class="song"><span class="cover" id="cover"></span><span class="ui-two"><span class="ui-strong">Leave the light on</span><small>Nina Marsh</small></span></div>
+    <div class="btns"><button class="ui-btn ui-btn--ghost" id="size" aria-label="Larger words" data-ui-tip="Larger words" aria-pressed="false">Aa</button><button class="ui-btn ui-btn--primary ui-btn--icon play" id="play"></button></div>
+    <div class="line"><span class="t" id="at"></span><input class="seek" id="seek" type="range" min="0" aria-label="Position in the song"><span class="t" id="left"></span></div></div>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const own = (d) => `<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const IC = { play: own('<path d="M6 3.500v13l10.500-6.500z" fill="currentColor"/>'), pause: own('<path d="M6.500 4v12M13.500 4v12" stroke-width="3.200"/>'),
+  next: own('<path d="M4.500 4.500v11L13 10z" fill="currentColor"/><path d="M15.500 4.500v11"/>'), prev: own('<path d="M15.500 4.500v11L7 10z" fill="currentColor"/><path d="M4.500 4.500v11"/>'),
+  back: own('<path d="M10 3a7.200 7.200 0 1 1-6.700 4.600M10 .8 7.500 3 10 5.200"/><text x="10" y="12.700" text-anchor="middle">15</text>'), fwd: own('<path d="M10 3a7.200 7.200 0 1 0 6.700 4.600M10 .8 12.500 3 10 5.200"/><text x="10" y="12.700" text-anchor="middle">30</text>'),
+  shuffle: own('<path d="M2.500 6h2.800c4 0 5.400 8 9.400 8h2.300M2.500 14h2.800c1.400 0 2.400-1 3.200-2.300M11.300 8.200C12.200 7 13.200 6 14.700 6H17M15 3.800 17.300 6 15 8.200M15 11.800l2.300 2.200-2.300 2.200"/>'), repeat: own('<path d="M4 9V7.500A2.500 2.500 0 0 1 6.500 5H16M13.800 2.800 16 5l-2.200 2.200M16 11v1.500a2.500 2.500 0 0 1-2.500 2.500H4M6.200 17.200 4 15l2.200-2.200"/>'),
+  sound: own('<path d="M3 7.500v5h3l4 3.500V4L6 7.500z"/><path d="M13 7.500a3.500 3.500 0 0 1 0 5M15.300 5a7 7 0 0 1 0 10"/>'), mute: own('<path d="M3 7.500v5h3l4 3.500V4L6 7.500zM13.500 8l4 4M17.500 8l-4 4"/>') };
+const clock = (t) => { t = Math.max(0, Math.floor(t + .001)); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = String(t % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`; };
+const spoken = (t) => { t = Math.floor(t); const m = Math.floor(t / 60); return `${m ? `${m} minute${m > 1 ? 's' : ''} ` : ''}${t % 60} seconds`; };
+const mins = (s) => { const m = Math.max(1, Math.round(s / 60)); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`; };
+/* one player: position, speed, sound. `paint` draws, `end` runs at the end */
+const AC = window.AudioContext || window.webkitAudioContext; let ac = null, last = 0;
+const RIFF = [[220, 261.600, 329.600, 440], [174.600, 220, 261.600, 349.200], [130.800, 261.600, 329.600, 392], [196, 246.900, 293.700, 392]], STEPS = [0, 2, 1, 3, 2, 1, 2, 3];
+const note = (p, step) => { if (!ac || !p.music || !p.vol || ac.state !== 'running') return; const c = RIFF[Math.floor(step / 8) % 4], f = c[STEPS[step % 8]] * (p.key || 1), t = ac.currentTime, len = .55 / p.rate;
+  for (const [hz, v] of step % 8 ? [[f, .12]] : [[f, .12], [c[0] / 2, .16]]) { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = hz; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * p.vol, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len); } };
+const player = (o) => { const p = { t: 0, len: 1, rate: 1, on: false, busy: false, vol: .7, paint() {}, end() { p.pause(); }, ...o,
+  play() { if (p.on) return; p.on = true; last = performance.now(); if (p.music && AC && navigator.userActivation?.hasBeenActive) { ac ??= new AC(); ac.resume(); } p.paint(); requestAnimationFrame(tick); }, pause() { p.on = false; p.paint(); }, toggle() { p.on ? p.pause() : p.play(); }, seek(t) { p.t = Math.min(p.len - .200, Math.max(0, t)); p.paint(); } };
+  let run = 0; const tick = (n) => { if (!p.on || run === n) return; run = n; const step = .300, was = Math.floor(p.t / step); if (!p.busy && !(window.hf && hf.paused)) { p.t += Math.min(1, Math.max(0, n - last) / 1000) * p.rate; const is = Math.floor(p.t / step); if (is !== was) note(p, is); } last = n; if (p.t >= p.len) { p.t = p.len; p.end(); } p.paint(); if (p.on) requestAnimationFrame(tick); };
+  return p; };
+const paintSeek = (s, p, name) => { s.max = p.len; if (s.step !== '1') s.step = 1; s.value = p.t; s.style.setProperty('--at', p.t / p.len * 100 + '%'); s.setAttribute('aria-valuetext', `${spoken(p.t)} of ${spoken(p.len)}${name ? `, ${name}` : ''}`); };
+const paintPlay = (b, p, name) => { const face = `${p.on}${p.busy}${name}`; if (b.dataset.face === face) return; b.dataset.face = face; b.innerHTML = p.on ? IC.pause : IC.play; b.setAttribute('aria-label', `${p.on ? 'Pause' : 'Play'} ${name}`); p.busy && p.on ? b.setAttribute('aria-busy', 'true') : b.removeAttribute('aria-busy'); };
+const text = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+/* Space plays, left and right jump, wherever the focus is not already using the key */
+const keys = (p, back = 5, on = 5, more = () => false) => document.addEventListener('keydown', (e) => { const f = e.target; if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || f.closest?.('.ui-menu, dialog, [role=tablist], [role=radiogroup], input:not(#seek), textarea, select')) return;
+  if (more(e)) return e.preventDefault(); if (e.key === ' ' && !f.closest('button, a')) p.toggle(); else if (e.key === 'ArrowLeft') p.seek(p.t - back); else if (e.key === 'ArrowRight') p.seek(p.t + on); else return; e.preventDefault(); });
+/* drag a row by its handle, or move it with the arrow keys on the handle; the row itself never leaves the page, its neighbours do */
+const sortable = (list, moved) => { const say = (li) => ui.say(`${li.dataset.name}, place ${[...list.children].indexOf(li) + 1} of ${list.children.length}`);
+  list.addEventListener('keydown', (e) => { const g = e.target.closest('.grip'); if (!g || !/^Arrow(Up|Down)$/.test(e.key)) return; e.preventDefault(); const li = g.closest('li'), o = e.key === 'ArrowUp' ? li.previousElementSibling : li.nextElementSibling; if (!o) return; e.key === 'ArrowUp' ? li.after(o) : li.before(o); moved(); say(li); });
+  list.addEventListener('pointerdown', (e) => { const g = e.target.closest('.grip'); if (!g || e.button) return; e.preventDefault(); g.focus({ preventScroll: true }); const li = g.closest('li'); let y0 = e.clientY; li.classList.add('is-lift');
+    const move = (v) => { if (v.pointerId !== e.pointerId) return; let d = v.clientY - y0; const up = li.previousElementSibling, dn = li.nextElementSibling; if (dn && d > dn.offsetHeight / 2) { const h = dn.offsetHeight; li.before(dn); y0 += h; d -= h; } else if (up && d < -up.offsetHeight / 2) { const h = up.offsetHeight; li.after(up); y0 -= h; d += h; } li.style.transform = `translateY(${d}px)`; };
+    const stop = () => { li.classList.remove('is-lift'); li.style.transform = ''; for (const [t, f] of [['pointermove', move], ['pointerup', stop], ['pointercancel', stop]]) document.removeEventListener(t, f); moved(); say(li); };
+    document.addEventListener('pointermove', move); document.addEventListener('pointerup', stop); document.addEventListener('pointercancel', stop); }); };
+/* covers, drawn for this demo: flat shapes, one idea each */
+const art = (d, bg) => `<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="400" fill="${bg}"/>${d}</svg>`, C = (l, c, h) => `oklch(${l} ${c} ${h})`;
+const COVER = {
+  ferry: () => art(`<g class="sun"><circle cx="200" cy="196" r="92" fill="${C(.74, .16, 42)}"/></g><path d="M0 214q60-34 120-8t110-10 90 4 80-12v60H0z" fill="${C(.52, .07, 300)}"/><rect y="226" width="400" height="174" fill="${C(.33, .07, 262)}"/><g class="glow" fill="${C(.74, .15, 45)}">${[[150, 240, 100], [128, 258, 144], [160, 276, 80], [140, 296, 120], [172, 318, 56], [158, 342, 84], [184, 368, 32]].map(([x, y, w]) => `<rect x="${x}" y="${y}" width="${w}" height="7" rx="3.500"/>`).join('')}</g><g class="boat"><path d="M226 214h112l-14 24h-86z" fill="${C(.24, .05, 262)}"/><path d="M246 214v-18h70v18zM262 196v-14h34v14zM286 182v-16h10v16z" fill="${C(.95, .02, 80)}"/><g fill="${C(.8, .14, 75)}"><rect x="252" y="202" width="8" height="6"/><rect x="266" y="202" width="8" height="6"/><rect x="280" y="202" width="8" height="6"/><rect x="294" y="202" width="8" height="6"/></g></g>`, C(.86, .07, 62)),
+  rain: () => art(`<rect x="90" y="60" width="220" height="280" rx="110" fill="${C(.9, .07, 95)}"/><g stroke="${C(.36, .08, 230)}" stroke-width="9" stroke-linecap="round">${[[60, 80], [130, 40], [200, 100], [270, 50], [340, 110], [90, 200], [160, 160], [235, 220], [310, 190], [60, 310], [130, 290], [200, 340], [280, 310], [350, 290]].map(([x, y]) => `<path d="M${x} ${y}l-14 46"/>`).join('')}</g>`, C(.62, .09, 225)),
+  hills: () => art(`<circle cx="290" cy="110" r="44" fill="${C(.95, .06, 95)}"/><path d="M0 240q90-90 190-20t210-50v230H0z" fill="${C(.6, .1, 150)}"/><path d="M0 300q120-70 220-10t180-30v140H0z" fill="${C(.42, .08, 155)}"/>`, C(.83, .07, 190)),
+  lamp: () => art(`<path d="M200 0v96" stroke="${C(.95, .03, 90)}" stroke-width="7"/><path d="M118 186a82 82 0 0 1 164 0z" fill="${C(.68, .17, 32)}"/><path d="M118 186h164l70 214H48z" fill="${C(.88, .11, 92)}"/>`, C(.3, .06, 310)),
+  steps: () => art([0, 1, 2, 3, 4].map((i) => `<rect x="${i * 80}" y="${320 - i * 64}" width="${400 - i * 80}" height="64" fill="${C(.44 + i * .100, .11, 20 + i * 12)}"/>`).join(''), C(.94, .03, 80)),
+  hour: () => art([[60, 80], [117, 170], [174, 260], [231, 140], [288, 200]].map(([x, h]) => `<rect x="${x}" y="${200 - h / 2}" width="42" height="${h}" rx="21" fill="${C(.86, .09, 80)}"/>`).join(''), C(.42, .09, 255)),
+  floor: () => art(`<path d="M60 170h280v170H60z" fill="${C(.95, .02, 90)}"/><path d="M40 90h320l20 80H20z" fill="${C(.62, .17, 28)}"/><path d="M110 90h54l-8 80H86zM236 90h54l24 80h-70z" fill="${C(.95, .02, 90)}"/><rect x="170" y="220" width="60" height="120" fill="${C(.4, .07, 190)}"/>`, C(.72, .09, 180)),
+  monday: () => art(`<rect x="70" y="84" width="260" height="246" rx="20" fill="${C(.97, .01, 90)}"/><rect x="70" y="84" width="260" height="62" rx="20" fill="${C(.5, .13, 290)}"/><g fill="${C(.5, .13, 290)}"><rect x="104" y="250" width="34" height="50"/><rect x="154" y="220" width="34" height="80"/><rect x="204" y="236" width="34" height="64"/><rect x="254" y="182" width="34" height="118"/></g>`, C(.82, .09, 300)),
+  repair: () => art(`<circle cx="200" cy="200" r="120" fill="none" stroke="${C(.95, .03, 90)}" stroke-width="40" stroke-dasharray="58 36.250"/><circle cx="200" cy="200" r="92" fill="${C(.95, .03, 90)}"/><circle cx="200" cy="200" r="38" fill="${C(.45, .1, 150)}"/>`, C(.45, .1, 150)),
+  table: () => art(`<circle cx="200" cy="200" r="128" fill="${C(.97, .01, 90)}"/><circle cx="200" cy="200" r="84" fill="none" stroke="${C(.8, .1, 70)}" stroke-width="8"/><path d="M42 90v84q0 22 16 24v116M74 90v84q0 22-16 24M58 90v90M348 314V92q-30 26-30 118h30" fill="none" stroke="${C(.97, .01, 90)}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`, C(.66, .15, 50)) };
+/* [second, line]; an empty line is a part without singing, a * starts a verse */
+const LINES = [[0, ''], [14, '*The last boat leaves at quarter past'], [19, 'I count the windows sliding by'], [24, 'You said the evenings never last'], [29, 'The way they do in late July'], [35, '*So leave the light on in the hall'], [40, 'I’m nearly there, I’m nearly home'], [45, 'There’s salt still drying on the wall'], [50, 'And nobody should sleep alone'], [56, ''], [68, '*The kettle hums, the radio’s low'], [73, 'Your coat still hanging on the door'], [78, 'There’s every place we meant to go'], [83, 'And one more road we took before'], [89, '*So leave the light on in the hall'], [94, 'I’m nearly there, I’m nearly home'], [99, 'There’s salt still drying on the wall'], [104, 'And nobody should sleep alone'], [110, ''], [134, '*If I am late, then let me be'], [139, 'The tide will bring me round again'], [145, 'Just leave a lamp where I can see'], [151, 'Just leave a word, and I’ll come in'], [160, '*Leave the light on'], [168, 'Leave the light on'], [176, '']];
+let mode = 'timed', at = -1, follow = true, ours = 0; const P = player({ music: true, len: 204, paint: () => paint(), end() { P.t = 0; P.pause(); } }), box = $('#words');
+$('#cover').innerHTML = COVER.ferry();
+const build = () => { box.className = `words${mode === 'plain' ? ' plain' : ''}`; box.tabIndex = mode === 'plain' ? 0 : -1; at = -1;
+  if (mode === 'none') { box.classList.add('none'); box.innerHTML = `<div class="cover">${COVER.ferry()}</div><h2 class="ui-heading">No lyrics for this song</h2><p class="ui-muted">Nobody has sent them in yet.</p>`; return; }
+  box.innerHTML = `<ol id="ol">${mode === 'plain' ? '<li class="note">These lyrics are not timed, so they do not move with the song.</li>' : ''}${LINES.map(([s, w], i) => { const v = w[0] === '*', x = w.replace('*', ''); if (mode === 'plain') return x ? `<li${v ? ' class="gap"' : ''}><p>${x}</p></li>` : ''; return `<li${v || !x ? ' class="gap"' : ''}><button data-i="${i}" ${x ? '' : 'aria-label="Part without singing"'}>${x || '<span class="dots"><i></i><i></i><i></i></span>'}</button></li>`; }).join('')}</ol>`; };
+const centre = (smooth) => { const b = $('[aria-current]', box); if (!b) return; ours = performance.now() + 700; box.scrollTo({ top: b.offsetTop - box.clientHeight * .38, behavior: smooth && !(window.hf && hf.reducedMotion) ? 'smooth' : 'instant' }); };
+const setFollow = (on) => { follow = on; $('#back').hidden = on || mode !== 'timed'; };
+const paint = () => { paintSeek($('#seek'), P); text($('#at'), clock(P.t)); text($('#left'), `-${clock(P.len - P.t)}`); paintPlay($('#play'), P, 'Leave the light on'); if (mode !== 'timed') return;
+  let i = LINES.length - 1; while (i && LINES[i][0] > P.t) i--; if (i !== at) { const first = at < 0; $('[aria-current]', box)?.removeAttribute('aria-current'); $(`[data-i="${i}"]`, box).setAttribute('aria-current', 'true'); at = i; if (follow) centre(!first); }
+  const d = $$(`[data-i="${i}"] .dots i`, box); if (d.length) { const end = LINES[i + 1]?.[0] ?? P.len, part = (P.t - LINES[i][0]) / (end - LINES[i][0]); d.forEach((x, n) => x.classList.toggle('on', part > n / 3)); } };
+box.addEventListener('scroll', () => { if (performance.now() > ours && mode === 'timed') setFollow(false); }, { passive: true }); for (const t of ['wheel', 'touchmove']) box.addEventListener(t, () => { ours = 0; }, { passive: true });
+box.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; setFollow(true); P.seek(LINES[+b.dataset.i][0] + .010); centre(true); });
+box.addEventListener('keydown', (e) => { const b = e.target.closest('[data-i]'), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!b || !d) return; e.preventDefault(); const to = $(`[data-i="${+b.dataset.i + d}"]`, box); if (to) { setFollow(false); to.focus({ preventScroll: true }); to.scrollIntoView({ block: 'nearest' }); } });
+$('#back').onclick = () => { setFollow(true); centre(true); $('#play').focus({ preventScroll: true }); }; $('#play').onclick = () => P.toggle(); $('#seek').oninput = (e) => { setFollow(true); P.seek(+e.target.value); };
+$('#size').onclick = () => { const on = $('#size').getAttribute('aria-pressed') !== 'true'; $('#size').setAttribute('aria-pressed', on); ours = performance.now() + 500; box.style.setProperty('--size', on ? '40px' : '30px'); if (follow) requestAnimationFrame(() => centre()); };
+keys(P, 5, 5, (e) => e.key === 'l' && !$('#back').hidden ? ($('#back').click(), true) : false); addEventListener('resize', () => follow && centre());
+const go = (s) => { mode = { 'not-timed': 'plain', 'no-lyrics': 'none' }[s] || 'timed'; P.on = false; build(); setFollow(true); P.seek(s === 'instrumental' ? 63 : 41.500); if (mode === 'timed') centre(); if (s === 'scrolled-away') { box.scrollTop += 420; setFollow(false); ours = performance.now() + 300; } };
+document.addEventListener('ui:state', () => go(ui.state)); addEventListener('load', () => go(ui.state)); go(ui.state);
+</script>
+</body>
+</html>

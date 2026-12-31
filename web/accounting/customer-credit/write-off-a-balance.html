@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write off a balance</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 32px 24px; } main { max-width: 880px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .wide { grid-column: 1 / -1; } .wide h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .wide p { margin: 4px 0 0; }
+  .how { display: grid; gap: 0; } .part { padding: 0 0 12px 32px; } .part .ui-control { max-width: 180px; }
+  .fx h2 { margin: 0 0 8px; font-size: var(--fs-16); } .fx .ui-totals { width: 100%; }
+  @media (max-width: 859px) { body { padding: 20px 16px; } main { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="wide"><h1 id="h"></h1><p class="ui-muted">INV-1987, Northside Dental Group, 26 days late. 4 reminders sent.</p></div>
+  <form class="ui-stack ui-stack--lg" id="f" novalidate>
+    <div class="ui-field"><span class="ui-label" id="hl">How much?</span><div class="ui-choices ui-choices--list how" role="radiogroup" aria-labelledby="hl"><label class="ui-choice"><input class="ui-radio" type="radio" name="h" value="all" checked><span id="alll"></span></label><label class="ui-choice"><input class="ui-radio" type="radio" name="h" value="part"><span>Part of it</span></label><div class="part" id="part" hidden><div class="ui-control"><span class="ui-control__affix">$</span><input class="ui-input ui-input--num" id="am" inputmode="decimal" aria-label="Amount to write off" aria-describedby="am-e"></div><p class="ui-error" id="am-e" hidden></p></div></div></div>
+    <div class="ui-field"><label class="ui-label" for="why">Reason</label><span class="ui-select"><select id="why" aria-describedby="why-e"><option value="">Choose a reason</option><option>Customer cannot pay</option><option>Too small to chase</option><option>We agreed on less</option><option>Our mistake</option><option>Other</option></select></span><p class="ui-error" id="why-e" hidden></p></div>
+    <div class="ui-field"><label class="ui-label" for="note">Note <span class="ui-label__hint" id="noteh">Only your team sees it</span></label><textarea class="ui-textarea" id="note" rows="2" aria-describedby="note-e"></textarea><p class="ui-error" id="note-e" hidden></p></div>
+    <button class="ui-btn ui-btn--primary ui-btn--lg" id="go" style="justify-self:start"></button><p class="ui-small ui-muted" id="lim" style="margin:0" hidden>You may write off up to $200.00 yourself. Malik Osei decides on more.</p></form>
+  <section class="fx"><h2>What this changes</h2><dl class="ui-totals" id="fx"></dl><p class="ui-small ui-muted">The invoice stays in the books. If they pay after all, the write-off is taken back.</p></section>
+</main>
+<div id="after" hidden></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const M = ui.money, cents = n => Math.round(n * 100) / 100, amount = t => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(s) ? +s : null; };
+/* writes a label only when it changes: a button whose words are replaced between press and release loses its click */
+function label(el, text) { if (el.textContent !== text) el.textContent = text; }
+function fault(input, text) { const e = document.getElementById(input.id + '-e'); input.toggleAttribute('aria-invalid', false); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; e.textContent = text || ''; return !text; }
+
+const OWES = 412.5, ME = ui.state === 'needs-approval' ? 200 : 1000; let done = null; const f = $('#f');
+const all = () => $('[name="h"]:checked').value === 'all', off = () => all() ? OWES : amount($('#am').value) || 0;
+function draw() { const v = Math.min(off(), OWES), tax = cents(v / 11), ask = v > ME; $('#h').textContent = `Write off a balance of ${M(OWES)}`; $('#alll').textContent = `All of it, ${M(OWES)}`; $('#part').hidden = all();
+  $('#fx').innerHTML = `<dt>Still owed</dt><dd>${M(OWES, '')}</dd><dt>Written off</dt><dd>${v ? '−' + M(v, '') : '0.00'}</dd><div class="ui-totals__sum"><dt>They then owe</dt><dd>${M(cents(OWES - v), '')}</dd></div><dt>Your loss, bad debts</dt><dd>${M(cents(v - tax), '')}</dd><dt>GST you get back</dt><dd>${M(tax, '')}</dd>`;
+  label($('#go'), (ask ? 'Ask to write off ' : 'Write off ') + M(v)); $('#go').disabled = !v; $('#lim').hidden = !ask; const other = $('#why').value === 'Other'; $('#noteh').textContent = other ? 'Say what happened' : 'Only your team sees it'; }
+f.addEventListener('change', e => { if (e.target.name === 'h' && !all()) { $('#am').value = $('#am').value || ''; draw(); return $('#am').focus(); } if (e.target.id === 'why') fault($('#why')); if (e.target.id === 'am') check(); draw(); }); f.addEventListener('input', e => { if (e.target.id === 'am') { fault($('#am')); draw(); } if (e.target.id === 'note') fault($('#note')); });
+function check() { const v = amount($('#am').value), ok = all() || fault($('#am'), !v ? 'Enter an amount, such as 100.00' : v > OWES ? `They only owe ${M(OWES)}` : ''); if (ok && !all()) ui.write($('#am'), M(v, '')); return ok; }
+f.onsubmit = e => { e.preventDefault(); if (!check()) return $('#am').focus(); if (!fault($('#why'), $('#why').value ? '' : 'Choose a reason. It goes into the books.')) return $('#why').focus(); if (!fault($('#note'), $('#why').value === 'Other' && !$('#note').value.trim() ? 'Write one sentence, so it is clear next year' : '')) return $('#note').focus(); finish(off(), $('#why').value); };
+function finish(v, why, paid) { const ask = v > ME, m = $('main'), a = $('#after'), rest = cents(OWES - v); m.hidden = true; a.hidden = false; done = v;
+  a.innerHTML = `<main style="display:block;max-width:640px"><h1 class="ui-title" id="dh" tabindex="-1" style="outline:none">${paid ? `They paid ${M(paid)} after all` : ask ? `Malik has been asked` : rest ? `${M(v)} written off, ${M(rest)} still owed` : `${M(v)} written off`}</h1><p>${paid ? 'The write-off from 28 December was taken back, and the invoice is paid.' : ask ? 'INV-1987 stays open until he answers.' : rest ? 'INV-1987 stays open for the rest. Reminders go on.' : 'INV-1987 is closed. No more reminders go out.'}</p><ol class="ui-timeline"><li class="is-done"><span>4 reminders sent</span><time>2 to 21 Dec</time></li><li class="is-done"><span>${ask ? 'Asked to write off' : 'Written off'} ${M(v)}, ${ui.escape(why.toLowerCase())}</span><time>28 Dec, by you</time></li>${paid ? `<li class="is-done"><b>Paid ${M(paid)}</b><time>14 Jan, bank transfer</time></li>` : ''}</ol>${paid ? '' : `<button class="ui-btn" id="back" style="margin-top:20px">${ask ? 'Withdraw' : 'Take back the write-off'}</button>`}</main>`;
+  const b = $('#back'); if (b) { ui.settle(a); b.onclick = () => { a.hidden = true; m.hidden = false; draw(); $('#go').focus(); ui.toast(ask ? 'Request withdrawn' : 'Write-off taken back. They owe the amount again.'); }; $('#dh').focus({ preventScroll: true }); } }
+if (ui.state === 'part') { $('[value="part"]').checked = true; $('#am').value = '100.00'; $('#why').value = 'We agreed on less'; }
+if (ui.state === 'needs-approval') $('#why').value = 'Customer cannot pay';
+draw(); if (ui.state === 'missing') f.requestSubmit(); if (ui.state === 'written-off') finish(OWES, 'Customer cannot pay'); if (ui.state === 'paid-later') finish(OWES, 'Customer cannot pay', OWES);
+</script>
+</body>
+</html>

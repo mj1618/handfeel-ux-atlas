@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up an app in steps with a test sign-in</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+body { background: var(--surface); }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+[tabindex="-1"]:focus { outline: 0; }
+.ui-page { max-width: 1120px; margin-inline: auto; }
+.ui-page > *, .ui-stack > * { min-width: 0; }
+h1 { font-size: var(--fs-20); line-height: 32px; letter-spacing: -.012em; }
+.top { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); align-items: center; justify-content: space-between; }
+.fig { font-size: 44px; line-height: 52px; font-weight: var(--fw-strong); letter-spacing: -.03em; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.why { font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .why span { color: var(--text-muted); }
+.rows { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.rows > li { border-bottom: 1px solid var(--line); }
+.n { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--c1); border-radius: 4px; }
+@media (max-width: 640px) { .ui-page { padding-bottom: 96px; } .fig { font-size: 38px; line-height: 44px; } }
+.ui-page { max-width: 880px; } .ui-page.w { max-width: 1120px; }
+code, .mono { font-family: var(--font-mono); font-size: var(--fs-13); overflow-wrap: anywhere; }
+.lead { color: var(--text-muted); text-wrap: pretty; }
+.kv { display: grid; border-top: 1px solid var(--line); } .kv > div { display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; gap: 4px var(--sp-4); align-items: center; min-height: 56px; padding: 10px 0; border-bottom: 1px solid var(--line); } .kv dt { font-weight: var(--fw-medium); } .kv dd { min-width: 0; overflow-wrap: anywhere; } .kv small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+.once { border: 1px solid var(--line-field); border-radius: var(--r-lg); padding: var(--sp-5); display: grid; gap: var(--sp-3); } .once > * { min-width: 0; } .once .val { display: flex; gap: var(--sp-3); align-items: center; } .once .val code { flex: 1; min-width: 0; font-size: var(--fs-14); background: var(--surface-2); border-radius: var(--r-md); padding: 10px 12px; user-select: all; }
+.rights { border-top: 1px solid var(--line); } .rights > div { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: var(--sp-4); align-items: center; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line); } .rights small { display: block; color: var(--text-muted); font-size: var(--fs-13); }
+@media (max-width: 640px) { .kv > div { grid-template-columns: minmax(0, 1fr) auto; } .kv dt { grid-column: 1 / -1; } .rights > div { grid-template-columns: minmax(0, 1fr) 172px; gap: var(--sp-3); } .once { padding: var(--sp-4); } .once .val { flex-wrap: wrap; } .once .val code { flex-basis: 100%; } .once .val .ui-btn { width: 100%; } }
+.step { border-top: 1px solid var(--line-press); padding: var(--sp-5) 0; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 var(--sp-4); } .step > .no { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-field); font-weight: var(--fw-strong); font-size: var(--fs-13); font-variant-numeric: tabular-nums; } .step.ok > .no { background: var(--surface-2); border-color: transparent; } .step.now > .no { background: var(--primary); color: var(--on-primary); border-color: transparent; }
+.step h2 { font-size: var(--fs-16); line-height: 28px; } .step .hd { display: flex; gap: var(--sp-3); justify-content: space-between; align-items: center; min-height: 28px; } .step .got { color: var(--text-muted); overflow-wrap: anywhere; } .step .in { padding-top: var(--sp-3); display: grid; gap: var(--sp-4); max-width: 600px; } .step .in > * { min-width: 0; } .step.later h2 { color: var(--text-muted); font-weight: var(--fw-regular); }
+.chk { list-style: none; padding: 0; } .chk li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--sp-2); padding: 7px 0; } .chk .ui-icon { margin-top: 1px; } .chk .y > .ui-icon { color: var(--good); } .chk .x > .ui-icon { color: var(--bad); } .chk .w { color: var(--text-muted); } .chk small { display: block; color: var(--text-muted); font-size: var(--fs-13); overflow-wrap: anywhere; } .cmp { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--sp-3); margin-top: 4px; } .cmp mark { background: color-mix(in oklab, var(--bad) 18%, var(--surface)); color: inherit; border-radius: 2px; }
+.ok2 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); }
+</style>
+</head>
+<body>
+<main class="ui-page"><header><h1 class="ui-title" id="h">Set up Stock Sync</h1><p class="lead" id="ld"></p></header><div id="steps"></div></main>
+<dialog class="ui-dialog ui-dialog--sm" id="ask" data-ui-strict aria-labelledby="qt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="qt"></h2></div><div class="ui-dialog__body ui-stack ui-stack--sm"><p class="ui-small ui-muted">This is what people see. You are signed in as the test shop, so no real data is used.</p><p>It will be able to:</p><ul id="ql" style="padding-left:20px"></ul></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close="no">Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes" autofocus>Allow</button></div></dialog>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = ui.escape, D = ui.date;
+const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], LDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = d => d.getDate() + ' ' + MON[d.getMonth()], sum = (a, f = x => x) => a.reduce((t, x) => t + f(x), 0), many = (n, w, p) => n.toLocaleString('en-AU') + ' ' + (n === 1 ? w : p || w + 's');
+const cash = n => '$' + Math.round(n).toLocaleString('en-AU'), rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// ---- The same invented shop software in every option. A partner writes "Stock Sync", which reads orders and writes stock.
+const AREAS = [['orders', 'Orders', 'What was bought, by whom'], ['products', 'Products and stock', 'Names, prices, how many are left'], ['customers', 'Customers', 'Names, addresses, emails'], ['invoices', 'Invoices', 'Amounts and due dates']];
+const LEVEL = { '': 'No access', read: 'Read', write: 'Read and change' };
+const key = (pre, seed, n = 32) => { const r = rnd(seed), A = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789'; return pre + Array.from({ length: n }, () => A[Math.floor(r() * A.length)]).join(''); };
+// The address a person is sent back to after saying yes. '' when it is fine, else what to change.
+function badAddress(v) {
+  if (!v) return 'Write the address people come back to'; let u; try { u = new URL(v); } catch { return 'Start with https:// and write the whole address'; }
+  const local = ['localhost', '127.0.0.1'].includes(u.hostname); if (u.protocol !== 'https:' && !(local && u.protocol === 'http:')) return 'Use https://. Plain http:// only works for localhost'; if (v.includes('*')) return 'Write each address in full. A * is not allowed'; if (u.hash || v.endsWith('#')) return 'Take away the part after #'; return !local && !u.hostname.includes('.') ? 'The ending is missing, such as .com' : '';
+}
+// A check on leaving a field waits until the press is over: a message that comes or goes would move the button away from under the pointer.
+let down = false; addEventListener('pointerdown', () => { down = true; }, true); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => { down = false; }, true);
+const calm = f => down ? addEventListener('pointerup', () => setTimeout(f, 30), { once: true, capture: true }) : f();
+const T = ['Name', 'Return address', 'What it may use', 'Keys', 'Test sign-in']; let A, cur, res, busy; const SENT = 'https://stocksync.example/callback/';
+const got = i => [A.n, A.adr, AREAS.filter(a => A.r[a[0]]).map(a => a[1] + ' (' + LEVEL[A.r[a[0]]].toLowerCase() + ')').join(', '), 'Secret made, ends in ' + key('', 31).slice(-4), 'Passed'][i];
+const body = [
+  () => '<div class="ui-field"><label class="ui-label" for="v">App name</label><input class="ui-input" id="v" value="' + esc(A.n) + '" aria-describedby="ve"><p class="ui-error" id="ve" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>',
+  () => '<div class="ui-field"><label class="ui-label" for="v">Where should people land after they say yes?</label><input class="ui-input" id="v" type="url" placeholder="https://stocksync.example/callback" value="' + esc(A.adr) + '" aria-describedby="vh ve"><p class="ui-help" id="vh">It has to be the same in your code, letter by letter.</p><p class="ui-error" id="ve" hidden><i data-ui-icon="alert sm"></i><span></span></p></div>',
+  () => '<div class="rights">' + AREAS.map(a => '<div><label for="r-' + a[0] + '">' + a[1] + '<small>' + a[2] + '</small></label><span class="ui-select"><select id="r-' + a[0] + '">' + Object.entries(LEVEL).map(l => '<option value="' + l[0] + '"' + ((A.r[a[0]] || '') === l[0] ? ' selected' : '') + '>' + l[1] + '</option>').join('') + '</select></span></div>').join('') + '</div><p class="ui-error" id="ve" hidden><i data-ui-icon="alert sm"></i><span></span></p>',
+  () => '<div class="once"><p class="ui-strong">Copy the secret now. You cannot see it again.</p><div class="val"><code id="sec">' + key('hs_secret_', 31) + '</code><button class="ui-btn" data-ui-copy="#sec"><i data-ui-icon="copy"></i>Copy secret</button></div><p class="ui-small">Client ID <code id="cid">hs_app_7Kq2vXn4Rb</code> <button class="ui-btn ui-btn--link" data-ui-copy="#cid" aria-label="Copy client ID">Copy</button></p></div>',
+  () => res ? result() : '<p>Sign in once like a customer. You see each step your app takes, and where it stops if something is wrong.</p><div><button class="ui-btn ui-btn--primary" id="run">Run test sign-in</button></div>'];
+const diff = (a, b) => { let i = 0; while (a[i] && a[i] === b[i]) i++; return [esc(a.slice(0, i)) + (a.slice(i) ? '<mark>' + esc(a.slice(i)) + '</mark>' : ''), esc(b.slice(0, i)) + (b.slice(i) ? '<mark>' + esc(b.slice(i)) + '</mark>' : '')]; };
+function result() {
+  const n = res.at, L = [['Sign-in page opened', ''], ['You said yes', 'As the test shop'], ['Came back to your app', A.adr], ['Secret accepted', 'Your app got its access'], ['First request answered', 'It read 3 orders of the test shop']], dead = res.fail;
+  let bad = ''; if (dead === 2) { const [x, y] = diff(A.adr, SENT); bad = '<b>The return address is not the same</b><span class="cmp"><small>Here</small><code>' + x + '</code><small>Your app sent</small><code>' + y + '</code></span>'; } if (dead === 1) bad = '<b>You pressed Cancel</b><small>Your app should then go back to its own page and say that nothing was connected.</small>';
+  return '<ol class="chk" aria-live="polite">' + L.map(([t, s], i) => i === dead ? '<li class="x">' + ui.icon('x-circle') + '<span>' + bad + '</span></li>' : i < n ? '<li class="y">' + ui.icon('check-circle') + '<span>' + t + (s ? '<small>' + esc(s) + '</small>' : '') + '</span></li>' : dead !== undefined ? '' : '<li class="w">' + (i === n ? '<span class="ui-spinner" role="img" aria-label="Working"></span>' : ui.icon('circle')) + '<span>' + t + '</span></li>').join('') + '</ol>' +
+    (dead === 2 ? '<div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="fix">Use the address from your app</button><button class="ui-btn" id="run">Test again</button></div>' : dead === 1 ? '<div><button class="ui-btn ui-btn--primary" id="run">Test again</button></div>' : n === 5 ? '<p class="ok2" id="fin" tabindex="-1">It works. Stock Sync is ready.</p><div class="ui-row ui-row--wrap"><button class="ui-btn ui-btn--primary" id="end">Finish</button><button class="ui-btn" id="run">Test again</button></div>' : '');
+}
+function draw(f) {
+  $('#ld').textContent = res?.at === 5 ? 'All five steps are done.' : 'Step ' + (cur + 1) + ' of 5. You can stop and go on later.'; $('#h').textContent = 'Set up ' + (A.n || 'an app');
+  $('#steps').innerHTML = T.map((t, i) => { const ok = i < cur || (i === 4 && res?.at === 5), on = i === cur; return '<section class="step ' + (on ? 'now' : ok ? 'ok' : 'later') + '" aria-label="Step ' + (i + 1) + ', ' + t + (ok ? ', done' : '') + '"' + (on ? ' aria-current="step"' : '') + '><span class="no" aria-hidden="true">' + (ok && !on ? ui.icon('check', 'sm') : i + 1) + '</span><div><div class="hd"><h2>' + t + '</h2>' + (ok && !on && i !== 3 ? '<button class="ui-btn ui-btn--sm ui-btn--ghost" data-e="' + i + '" aria-label="Change ' + t.toLowerCase() + '">Change</button>' : '') + '</div>' + (ok && !on ? '<p class="got">' + esc(got(i)) + '</p>' : on ? '<form class="in" novalidate>' + body[i]() + (i < 4 ? '<div><button class="ui-btn ui-btn--primary">' + (i === 3 ? 'I have copied it' : 'Next') + '</button></div>' : '') + '</form>' : '') + '</div></section>'; }).join('');
+  if (f) { const x = $(f === true ? '#v, .now select, .now .once button, .now #run' : f); x?.focus(); }
+}
+const bad = t => { const e = $('#ve'); e.hidden = false; $('span', e).textContent = t; $('#v')?.setAttribute('aria-invalid', 'true'); ($('#v') || $('.now select')).focus(); }; let hop = 0;
+$('#steps').addEventListener('submit', e => { e.preventDefault(); const v = $('#v')?.value.trim(); if (cur === 0) { if (!v) return bad('Give your app a name'); A.n = v; } if (cur === 1) { const m = badAddress(v); if (m) return bad(m); A.adr = v; res = null; } if (cur === 2) { A.r = Object.fromEntries(AREAS.map(a => [a[0], $('#r-' + a[0]).value]).filter(x => x[1])); if (!Object.keys(A.r).length) return bad('Choose at least one'); } if (cur === 4) return; cur = Math.max(cur + 1, hop); hop = 0; draw(true); ui.settle($('.now')); });
+$('#steps').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.e) { hop = Math.max(cur, 0); cur = +b.dataset.e; res = null; draw(true); }
+  if (b.id === 'run') { e.preventDefault(); $('#qt').textContent = A.n + ' wants to use your shop'; $('#ql').innerHTML = AREAS.filter(a => A.r[a[0]]).map(a => '<li>' + LEVEL[A.r[a[0]]] + ' ' + a[1].toLowerCase() + '</li>').join(''); ui.open('ask', b); }
+  if (b.id === 'fix') { e.preventDefault(); A.adr = SENT; ui.toast('Return address changed. Testing again.'); go(); } if (b.id === 'end') { e.preventDefault(); ui.toast(A.n + ' is ready to use'); } });
+function go() { clearTimeout(busy); res = { at: 2 }; const tick = () => { if (res.at === 2 && A.adr !== SENT) { res.fail = 2; draw('#fix'); return ui.say('The test stopped. The return address is not the same.'); } res.at++; draw(res.at === 5 ? '#fin' : 0); if (res.at < 5) busy = setTimeout(tick, 650); }; draw(); busy = setTimeout(tick, 650); }
+$('#ask').addEventListener('close', () => { if ($('#ask').returnValue === 'yes') go(); else { res = { at: 1, fail: 1 }; draw('#run'); } });
+document.addEventListener('ui:state', () => { clearTimeout(busy); hop = 0; const s = ui.state; A = { n: 'Stock Sync', adr: 'https://stocksync.example/callback', r: { orders: 'read', products: 'write' } }; res = null; cur = { start: 0, keys: 3 }[s] ?? 4; if (s === 'start') A = { n: '', adr: '', r: {} }; if (s === 'default') res = { at: 2, fail: 2 }; if (s === 'test-passed') { A.adr = SENT; res = { at: 5 }; } draw(); });
+</script>
+</body>
+</html>

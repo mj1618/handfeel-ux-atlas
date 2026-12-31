@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search performance report</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .stage { max-width: 960px; margin: 0 auto; padding: 32px; display: grid; gap: 24px; }
+  .stage > * { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .head > :first-child { flex: 1 1 260px; min-width: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  h1:focus, h2:focus { outline: none; }
+  h1:focus-visible, h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+  .ph { display: none; } /* words that replace the table head on a phone */
+  @media (max-width: 671px) { .ph { display: inline; } }
+  /* ---- this option ---- */
+  .stage { max-width: 1120px; }
+  .m { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .m button { border: 0; border-left: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; padding: 16px 20px; cursor: pointer; min-width: 0; box-shadow: inset 0 -3px 0 transparent; } .m button:first-child { border-left: 0; } .m button:hover { background: var(--wash-1); } .m button:focus-visible { outline-offset: -3px; } .m button[aria-pressed="true"] { box-shadow: inset 0 -3px 0 var(--accent); } .m span { display: block; font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .m b { display: block; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+  .row { border: 0; background: none; font: inherit; color: inherit; text-align: left; padding: 4px 0; cursor: pointer; font-weight: var(--fw-medium); overflow-wrap: anywhere; } .row:hover { text-decoration: underline; }
+  .was { color: var(--text-muted); font-size: var(--fs-13); display: block; }
+  @media (max-width: 640px) { .m { grid-template-columns: repeat(2, minmax(0, 1fr)); } .m button:nth-child(3) { border-left: 0; } .m button:nth-child(n+3) { border-top: 1px solid var(--line); } .m button { padding: 12px 16px; } .m b { font-size: var(--fs-24); line-height: 32px; } .head .btns { width: 100%; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="head"><h1 id="title" tabindex="-1">How people find you in search</h1><div class="btns"><span class="ui-select"><select id="span" aria-label="Period"><option value="28">Last 28 days</option><option value="7">Last 7 days</option></select></span><button class="ui-btn ui-btn--toggle" type="button" id="cmp" aria-pressed="false">Compare with before</button></div></header>
+  <div id="chips" hidden></div>
+  <div id="res" class="ui-stack ui-stack--lg"><div class="m" role="group" aria-label="Show in the chart" id="m"></div><figure class="ui-chart" id="chart" style="margin:0"></figure>
+  <div><div class="ui-tabs" role="tablist" aria-label="Group by" id="tabs"><button class="ui-tab" role="tab" data-value="words" aria-controls="panel">Searches</button><button class="ui-tab" role="tab" data-value="pages" aria-controls="panel">Pages</button><button class="ui-tab" role="tab" data-value="places" aria-controls="panel">Countries</button><button class="ui-tab" role="tab" data-value="kinds" aria-controls="panel">Devices</button></div><div class="ui-tablewrap" id="panel"><table class="ui-table ui-table--reflow" id="table"></table></div></div></div>
+  <div id="none" hidden></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const put = (node, text) => { if (node && node.textContent !== text) node.textContent = text; }; /* only what changed */
+const every = (ms, fn) => setInterval(() => { if (!document.hidden && !(window.hf && hf.paused)) fn(); }, ms);
+const keepFocus = (key, draw) => { const a = document.activeElement, k = a && a.closest && a.closest('[' + key + ']') && a.getAttribute(key); draw(); if (k) { const n = $('[' + key + '="' + k + '"]'); if (n) n.focus({ preventScroll: true }); } };
+/* ---- this option ---- */
+const R = { words: ['Search', [['northgate home', 612, 1310, 1.1, 580], ['stoneware bowls', 486, 14200, 4.3, 170], ['how to oil a wooden board', 402, 5900, 1.2, 380], ['olive wood board', 318, 9100, 2.4, 305], ['linen napkins', 141, 7800, 8.1, 150], ['cast iron pan 26 cm', 58, 6400, 18.6, 212], ['serving platter', 44, 5200, 11.4, 21]]], pages: ['Page', [['/', 804, 4300, 2.2, 760], ['/shop/stoneware-bowl-24', 520, 15100, 4.6, 190], ['/guides/wood-care', 498, 8800, 1.6, 470], ['/shop/olive-wood-board', 331, 9600, 2.7, 316], ['/shop/linen-napkins', 150, 8100, 8.4, 161]]], places: ['Country', [['Australia', 2210, 52800, 5.9, 1990], ['New Zealand', 260, 8100, 9.3, 240], ['United Kingdom', 38, 6200, 24.1, 41]]], kinds: ['Device', [['Phone', 1690, 44100, 7.2, 1520], ['Computer', 742, 19800, 6.4, 690], ['Tablet', 81, 3200, 7.9, 74]]] };
+const S = ui.state; let by = 'words', metric = 'clicks', cmp = S === 'compare', pick = S === 'one-search' ? 'stoneware bowls' : '', days = 28;
+const total = () => { if (pick) { const r = Object.values(R).flatMap((x) => x[1]).find((x) => x[0] === pick); return { clicks: r[1], seen: r[2], place: r[3], was: r[4] }; } return { clicks: 2513, seen: 67100, place: 7.1, was: 2284 }; };
+const f = () => days / 28, num = (n) => Math.round(n).toLocaleString('en-AU'), pct = (n) => n.toFixed(1) + '%';
+const NAME = { clicks: 'Clicks', seen: 'Times shown', rate: 'Click rate', place: 'Average place' };
+const val = (k, t) => k === 'clicks' ? num(t.clicks * f()) : k === 'seen' ? num(t.seen * f()) : k === 'rate' ? pct(t.clicks / t.seen * 100) : t.place.toFixed(1);
+el('m').innerHTML = Object.keys(NAME).map((k) => `<button type="button" data-m="${k}" aria-pressed="false"><span>${NAME[k]}</span><b></b><span class="w"></span></button>`).join('');
+function draw() { const t = total(), grow = t.clicks / t.was, old = { clicks: t.was, seen: t.seen / (1 + (grow - 1) * .6), place: t.place * (1 + (grow - 1) * .3) };
+  $$('#m button').forEach((b) => { const k = b.dataset.m; b.setAttribute('aria-pressed', String(k === metric)); put($('b', b), val(k, t)); put($('.w', b), cmp ? `${val(k, old)} before` : ''); $('.w', b).hidden = !cmp; });
+  const wave = (i, seed) => 1 + Math.sin(i * .9 + seed) * .09 + ([5, 6].includes((i + 1) % 7) ? -.18 : .05), per = (o, i, seed, rise) => { const g = 1 + (i / days - .5) * rise; return metric === 'clicks' ? Math.round(o.clicks / 28 * wave(i, seed) * g) : metric === 'seen' ? Math.round(o.seen / 28 * wave(i, seed + 1) * g) : metric === 'rate' ? +(o.clicks / o.seen * 100 * (1 + Math.sin(i + seed) * .06)).toFixed(1) : +(o.place * (1 - (i / days - .5) * rise * .4 + Math.sin(i * 1.7) * .03)).toFixed(1); };
+  const labels = Array.from({ length: days }, (_, i) => { const d = ui.date.addDays(ui.date.today(), i - days + 1); return `${d.getDate()} ${ui.date.MONTHS[d.getMonth()].slice(0, 3)}`; });
+  el('chart').innerHTML = `<figcaption>${NAME[metric]} a day${pick ? ` for ${esc(pick)}` : ''}. The last 2 days are not complete</figcaption>`; ui.chart(el('chart'), { type: 'line', height: 220, ahead: 2, format: metric === 'rate' ? 'percent' : 'number', labels, series: [{ name: NAME[metric], values: labels.map((_, i) => per(t, i, 0, Math.min(.8, Math.max(-.8, grow - 1)))), colour: 1 }, ...(cmp ? [{ name: `The ${days} days before`, values: labels.map((_, i) => per(old, i, 2, 0)), colour: 3 }] : [])] });
+  const [h, rows] = R[by]; const k = pick ? total().clicks / 2513 : 1; keepFocus('data-k', () => { el('table').innerHTML = `<thead><tr><th>${h}</th><th class="is-num">Clicks</th><th class="is-num">Times shown</th><th class="is-num">Click rate</th><th class="is-num">Place</th></tr></thead><tbody>${rows.filter((r) => !pick || r[0] === pick || !R[by][1].some((x) => x[0] === pick)).map((r) => { const m = pick && r[0] !== pick ? k : 1; return `<tr><td data-m="title"><button class="row" type="button" data-k="${esc(r[0])}">${esc(r[0])}</button></td><td class="is-num" data-m="end">${num(r[1] * f() * m)}<span class="ph"> clicks</span>${cmp ? `<span class="was">${num(r[4] * f() * m)} before</span>` : ''}</td><td class="is-num" data-m="meta"><span class="ph">Shown </span>${num(r[2] * f() * m)}<span class="ph"> times</span></td><td class="is-num">${pct(r[1] / r[2] * 100)}</td><td class="is-num" data-m="meta-end"><span class="ph">Place </span>${r[3].toFixed(1)}</td></tr>`; }).join('')}</tbody>`; });
+  el('chips').hidden = !pick; el('chips').innerHTML = pick ? `<span class="ui-chip"><button type="button" id="chip">Only <b>${esc(pick)}</b></button><button type="button" id="clear" aria-label="Show everything again">${icon('x', 'sm')}</button></span>` : ''; }
+el('m').onclick = (e) => { const b = e.target.closest('[data-m]'); if (b) { metric = b.dataset.m; draw(); } };
+el('cmp').onclick = () => { cmp = !cmp; el('cmp').setAttribute('aria-pressed', String(cmp)); draw(); }; el('span').onchange = (e) => { days = +e.target.value; draw(); };
+el('tabs').addEventListener('ui:change', (e) => { by = e.detail.value; draw(); });
+el('table').addEventListener('click', (e) => { const b = e.target.closest('.row'); if (!b) return; pick = pick === b.dataset.k ? '' : b.dataset.k; draw(); ui.say(pick ? `Only ${pick}` : 'Everything'); if (pick) { scrollTo({ top: 0 }); el('clear').focus({ preventScroll: true }); } });
+el('chips').addEventListener('click', () => { pick = ''; draw(); el('title').focus({ preventScroll: true }); });
+if (S === 'no-data') { el('res').hidden = true; $('.head .btns').hidden = true; el('none').hidden = false; el('none').innerHTML = '<div class="ui-empty"><i data-ui-art="search"></i><h3>No numbers yet</h3><p>Your site was connected today. The first searches show up in 2 to 3 days.</p></div>'; } else { el('cmp').setAttribute('aria-pressed', String(cmp)); draw(); }
+</script>
+</body>
+</html>

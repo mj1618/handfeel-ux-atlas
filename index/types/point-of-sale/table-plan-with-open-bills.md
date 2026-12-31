@@ -92,6 +92,7 @@ The list replaces the plan, with tables that wait on top. A table opens over the
 - [Product tiles with cart](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/product-tiles-with-cart.md): Press a product tile to add it; the cart grows beside the tiles, with Pay and the total below.
 - [Live order board](https://mj1618.github.io/handfeel-ux-atlas/index/types/order-handling/live-order-board.md) in Orders and dispatch: Orders move across four columns as the team packs them, live on every screen.
 - [Payment screen with change](https://mj1618.github.io/handfeel-ux-atlas/index/types/point-of-sale/payment-with-change.md): Card is one button; cash has one button per likely note, each showing the change to give.
+- Alternative to [Floor plan with the arrivals list](https://mj1618.github.io/handfeel-ux-atlas/index/types/guest-check-in/floor-plan-with-arrivals.md) in Checking guests in: Choose a party on the left. The tables that fit are outlined, and the best one is filled.
 
 ## Tested by agents, not by people
 

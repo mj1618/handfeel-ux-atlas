@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent lanes side by side</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .stage { max-width: 960px; margin: 0 auto; padding: 32px; display: grid; gap: 24px; }
+  .stage > * { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .head > :first-child { flex: 1 1 260px; min-width: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  h1:focus, h2:focus { outline: none; }
+  h1:focus-visible, h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+  .ui-spinner { display: block; flex: none; }
+  /* ---- this option ---- */
+  .stage { max-width: 1360px; }
+  .lanes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; } .lanes.has-wide { grid-template-columns: repeat(4, minmax(0, 1fr)); } .lanes.has-wide .lane.is-wide { grid-column: span 2; } .lanes.has-wide { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .lane { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; } .lane.is-ask { border-color: var(--warn); }
+  .lane__head { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; padding: 12px 8px 12px 16px; border-bottom: 1px solid var(--line); } .lane__head h2 { font-size: var(--fs-14); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .is-ask .lane__ic { color: var(--warn); }
+  .lane ol { list-style: none; margin: 16px; padding: 0; height: 236px; overflow: hidden; display: flex; flex-direction: column; gap: 10px; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .lane.is-wide ol { overflow-y: auto; } .lane ol li:last-child { color: var(--text); } .lane ol li.me { color: var(--text); font-weight: var(--fw-medium); }
+  .lane__foot { padding: 14px 16px; border-top: 1px solid var(--line); display: grid; gap: 10px; min-height: 100px; align-content: center; background: var(--bg); } .big { font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .lane__foot form { display: flex; gap: 8px; } .lane__foot form .ui-input { flex: 1; min-width: 0; }
+  .best { color: var(--good); font-weight: var(--fw-medium); font-size: var(--fs-13); line-height: 20px; }
+  @media (max-width: 1040px) { .lanes, .lanes.has-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lane ol { height: 170px; } }
+  @media (max-width: 640px) { .lanes, .lanes.has-wide { grid-template-columns: minmax(0, 1fr); gap: 12px; } .lanes.has-wide .lane.is-wide { grid-column: auto; } .lane ol { height: 50px; margin-block: 10px; } .lane.is-wide ol { height: 230px; } .lane__head { padding-block: 6px; } .lane__foot { min-height: 0; padding-block: 12px; } .lane__foot .btns .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="head"><div><h1 id="title" tabindex="-1">Best price for 40 stoneware bowls</h1><p class="quiet" id="sum"></p></div><button class="ui-btn" type="button" id="all"></button></header>
+  <div class="lanes" id="lanes"></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const put = (node, text) => { if (node && node.textContent !== text) node.textContent = text; }; /* only what changed */
+const every = (ms, fn) => setInterval(() => { if (!document.hidden && !(window.hf && hf.paused)) fn(); }, ms);
+const keepFocus = (key, draw) => { const a = document.activeElement, k = a && a.closest && a.closest('[' + key + ']') && a.getAttribute(key); draw(); if (k) { const n = $('[' + key + '="' + k + '"]'); if (n) n.focus({ preventScroll: true }); } };
+/* ---- this option ---- */
+const LANES = [
+  { name: 'Coast Supply', log: ['Opened the trade price list', 'Found 4 bowls of 24 cm', 'Two are speckled, as you asked', 'Price from 40 pieces: $11.20', 'Checked delivery: Monday 4 January', 'Added freight, $18.00'], price: 11.65, more: 'each with freight, Mon 4 Jan' },
+  { name: 'Harbour Wholesale', log: ['Searched for stoneware bowls', 'Found 11, read all of them', 'Left out 8 that are not 24 cm', 'Compared the 3 others', 'Price from 36 pieces: $12.10', 'Freight is free from $400'], price: 12.1, more: 'each with freight, Wed 6 Jan' },
+  { name: 'Table & Clay', log: ['Opened the winter catalogue', 'Found the speckled bowl', 'Sold only in boxes of 12'], ask: 'Boxes of 12 only. Take 48 bowls?', yes: 'Take 48', no: 'Leave it out', tail: ['Price for 48 pieces: $10.90', 'Added freight, $32.00'], price: 11.57, more: 'each with freight, for 48' },
+  { name: 'Ridgeway Hospitality Ceramics', log: ['Opened the price list, 212 pages', 'Reading page 80', 'Reading page 140', 'Found the bowl on page 151', 'Price from 24 pieces: $13.40', 'Checked delivery: 3 weeks'], price: 13.4, more: 'each with freight, 3 weeks' }];
+let lanes = LANES.map((l, i) => ({ ...l, id: i, lines: [...l.log], n: [4, 3, 3, 2][i], kind: 'run', said: [] })), wide = -1; /* run, paused, ask, done, stopped, out */
+const S = ui.state; if (S !== 'default') { lanes[2].n = 3; lanes[2].kind = 'ask'; } if (S === 'paused') lanes.forEach((l) => { if (l.kind === 'run') l.kind = 'paused'; }); if (S === 'one-open') wide = 1;
+if (S === 'done') lanes.forEach((l) => { l.lines = [...l.log, ...(l.tail || [])]; l.n = l.lines.length; l.kind = 'done'; });
+const B = (l, act, words, ic, more = '') => `<button class="ui-btn ${more}" type="button" data-k="${l.id}-${act}" data-i="${l.id}" data-act="${act}" aria-label="${words}: ${esc(l.name)}">${ic ? icon(ic, 'sm') : ''}${words}</button>`;
+const ICON = { paused: icon('pause'), ask: icon('help'), done: icon('check'), stopped: icon('stop'), out: icon('x'), run: '<span class="ui-spinner"></span>' };
+const cheapest = () => { const d = lanes.filter((l) => l.kind === 'done'); return d.length > 1 && lanes.every((l) => ['done', 'stopped', 'out'].includes(l.kind)) ? d.reduce((a, b) => b.price < a.price ? b : a) : null; };
+const foot = (l) => (({ run: () => `<div class="btns">${B(l, 'pause', 'Pause', 'pause')}${B(l, 'stop', 'Stop', 'stop')}</div>`, paused: () => `<div class="btns">${B(l, 'go', 'Resume', 'play')}${B(l, 'stop', 'Stop', 'stop')}</div>`, ask: () => `<b>${l.ask}</b><div class="btns">${B(l, 'yes', l.yes, '', 'ui-btn--primary')}${B(l, 'no', l.no)}</div>`,
+  done: () => `<div><span class="big">${ui.money(l.price)}</span>${cheapest() === l ? ' <span class="best">Cheapest</span>' : ''}<p class="quiet">${l.more}</p></div>`, stopped: () => `<p class="quiet">Stopped. No price yet</p><div class="btns">${B(l, 'go', 'Go on', 'play')}</div>`, out: () => '<p class="quiet">Left out, only sells boxes of 12</p>' })[l.kind]());
+const items = (l) => l.lines.slice(0, l.n).map((t) => t.startsWith('>') ? `<li class="me">You: ${esc(t.slice(1))}</li>` : `<li>${esc(t)}</li>`).join('');
+const live = () => lanes.filter((l) => l.kind === 'run').length;
+function head() { const c = cheapest(), a = lanes.filter((l) => l.kind === 'ask').length, d = lanes.filter((l) => l.kind === 'done').length, h = lanes.filter((l) => l.kind === 'paused').length; put(el('sum'), c ? `${c.name} is cheapest: ${ui.money(c.price)} ${c.more}` : [live() && `${live()} working`, h && `${h} paused`, a && `${a} asks you something`, d && `${d} finished`].filter(Boolean).join(', ') || 'All stopped'); el('all').hidden = !live() && !h; const w = live() ? 'Pause all' : 'Resume all'; if (el('all').textContent !== w) el('all').innerHTML = icon(live() ? 'pause' : 'play', 'sm') + w; }
+el('lanes').innerHTML = lanes.map((l) => `<section class="lane" data-lane="${l.id}" aria-labelledby="n${l.id}"><header class="lane__head"><span class="lane__ic"></span><h2 id="n${l.id}">${esc(l.name)}</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-k="${l.id}-wide" data-i="${l.id}" data-act="wide" aria-label="Open wide: ${esc(l.name)}" aria-expanded="false">${icon('maximize', 'sm')}</button></header><ol></ol><footer class="lane__foot"><form hidden><input class="ui-input" aria-label="Tell ${esc(l.name)} helper something" placeholder="Tell this one something"><button class="ui-btn ui-btn--lg">Send</button></form><div class="act" style="display:grid;gap:10px"></div></footer></section>`).join('');
+const node = (l) => $(`[data-lane="${l.id}"]`);
+function log(l) { const o = $('ol', node(l)); while (o.children.length < l.n) { o.insertAdjacentHTML('beforeend', items({ lines: l.lines.slice(o.children.length, o.children.length + 1), n: 1 })); } o.scrollTop = o.scrollHeight; if (l.id === wide) o.tabIndex = 0; else o.removeAttribute('tabindex'); }
+function draw(l) { const s = node(l); s.className = `lane is-${l.kind}${wide === l.id ? ' is-wide' : ''}`; $('.lane__ic', s).innerHTML = ICON[l.kind]; const had = s.contains(document.activeElement) && document.activeElement.closest('.act'); keepFocus('data-k', () => { $('.act', s).innerHTML = foot(l); }); if (had && document.activeElement === document.body) ($('.act .ui-btn', s) || $('[data-act="wide"]', s)).focus({ preventScroll: true }); $('form', s).hidden = wide !== l.id || !['run', 'paused', 'ask'].includes(l.kind); const w = $('[data-act="wide"]', s); w.setAttribute('aria-expanded', String(wide === l.id)); w.innerHTML = icon(wide === l.id ? 'x' : 'maximize', 'sm'); w.setAttribute('aria-label', `${wide === l.id ? 'Make narrow' : 'Open wide'}: ${l.name}`); log(l); head(); }
+const all = () => { el('lanes').classList.toggle('has-wide', wide >= 0); lanes.forEach(draw); };
+const set = (l, kind) => { l.kind = kind; draw(l); if (cheapest()) lanes.forEach(draw); if (kind === 'ask') ui.say(`${l.name}: ${l.ask}`); if (kind === 'done') ui.say(`${l.name}: ${ui.money(l.price)}`); ui.settle($('.act', node(l))); };
+el('lanes').addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; const l = lanes[+b.dataset.i], a = b.dataset.act; if (a === 'wide') { wide = wide === l.id ? -1 : l.id; all(); if (wide >= 0) { const i = $('form .ui-input', node(l)); if (!i.closest('form').hidden) i.focus({ preventScroll: true }); } return; }
+  if (a === 'pause') set(l, 'paused'); if (a === 'go') set(l, 'run'); if (a === 'stop') set(l, 'stopped'); if (a === 'yes') { l.ask2 = true; l.lines = [...l.lines.slice(0, l.n), '>Take 48', ...l.tail]; l.n++; set(l, 'run'); } if (a === 'no') set(l, 'out'); });
+el('lanes').addEventListener('submit', (e) => { e.preventDefault(); const i = $('.ui-input', e.target), v = i.value.trim(), l = lanes[+e.target.closest('.lane').dataset.lane]; if (!v) return; l.lines = [...l.lines.slice(0, l.n), '>' + v, 'Read. It goes by this from now on', ...l.lines.slice(l.n)]; l.n++; i.value = ''; log(l); });
+el('all').addEventListener('click', () => { const p = live(); lanes.forEach((l) => { if (l.kind === (p ? 'run' : 'paused')) l.kind = p ? 'paused' : 'run'; }); all(); ui.say(p ? `${p} paused` : 'They go on'); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && wide >= 0) { const l = lanes[wide]; wide = -1; all(); $('[data-act="wide"]', node(l)).focus({ preventScroll: true }); } });
+all(); let turn = 0; every(850, () => { const l = lanes[turn++ % 4]; if (l.kind !== 'run') return; if (l.n < l.lines.length) { l.n++; log(l); } else if (l.ask && !l.ask2) set(l, 'ask'); else set(l, 'done'); });
+</script>
+</body>
+</html>

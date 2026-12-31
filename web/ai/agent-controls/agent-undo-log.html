@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undo log of an agent</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .stage { max-width: 960px; margin: 0 auto; padding: 32px; display: grid; gap: 24px; }
+  .stage > * { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .head > :first-child { flex: 1 1 260px; min-width: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  h1:focus, h2:focus { outline: none; }
+  h1:focus-visible, h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+  .ui-spinner { display: block; flex: none; }
+  /* ---- this option ---- */
+  .log { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); } .log > li + li { border-top: 1px solid var(--line); }
+  .act { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 16px 20px; } .act time { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; white-space: nowrap; align-self: start; padding-top: 1px; } .act b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .act p { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; overflow-wrap: anywhere; } .act del { margin-right: 2px; } .act ins { text-decoration: none; color: var(--text); }
+  .is-undone b { font-weight: var(--fw-regular); color: var(--text-muted); text-decoration: line-through; } .is-undone ins { color: inherit; }
+  .why { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 8px; padding: 12px 16px; border-radius: var(--r-md); background: var(--surface-2); } .why p { flex: 1 1 260px; color: var(--text); font-size: var(--fs-14); }
+  @media (max-width: 640px) { .act { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 16px; gap: 2px 12px; } .act time { grid-column: 1 / -1; } .why { grid-column: 1 / -1; } .why .btns { width: 100%; } .why .btns .ui-btn { flex: 1; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <header class="head"><div><h1 id="title" tabindex="-1">What the assistant did today</h1><p class="quiet" id="sum"></p></div><span class="ui-segment" role="group" aria-label="Show" id="show"><button aria-pressed="true" data-value="all">All</button><button aria-pressed="false" data-value="can">Can be undone</button><button aria-pressed="false" data-value="undone">Undone</button></span></header>
+  <div id="out"></div>
+</main>
+<script>
+/* ---- the same in every option of this type ---- */
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const put = (node, text) => { if (node && node.textContent !== text) node.textContent = text; }; /* only what changed */
+const every = (ms, fn) => setInterval(() => { if (!document.hidden && !(window.hf && hf.paused)) fn(); }, ms);
+const keepFocus = (key, draw) => { const a = document.activeElement, k = a && a.closest && a.closest('[' + key + ']') && a.getAttribute(key); draw(); if (k) { const n = $('[' + key + '="' + k + '"]'); if (n) n.focus({ preventScroll: true }); } };
+/* ---- this option ---- */
+/* needs: acts that rest on this one. yours: somebody changed it since. never: it cannot come back */
+const A = [
+  { id: 'mail', at: '9:41 am', name: 'Emailed the order to Coast Supply', sub: 'orders@coastsupply.example', never: 'A sent email cannot be taken back.', fix: 'Write a correction' },
+  { id: 'po', at: '9:40 am', name: 'Made purchase order PO-318', sub: '40 stoneware bowls, $448.00', back: 'PO-318 is deleted' },
+  { id: 'price', at: '9:26 am', name: 'Changed the price of Stoneware bowl, 24 cm', was: '$21.00', is: '$23.50', yours: 'Priya changed it to $22.90 at 9:58 am.', back: 'The price is $21.00 again' },
+  { id: 'dish', at: '9:26 am', name: 'Changed the price of Enamel roasting dish', was: '$46.00', is: '$81.00', back: 'The price is $46.00 again' },
+  { id: 'sup', at: '9:18 am', name: 'Added the supplier Coast Supply', sub: 'Contact, payment terms and bank details', needs: ['po'], back: 'The supplier is removed' },
+  { id: 'hide', at: '9:12 am', name: 'Hid 3 products from the shop', sub: 'Water glasses, Tea towels, Salad servers', back: 'The 3 products are in the shop again' },
+  { id: 'text', at: '9:05 am', name: 'Rewrote the description of Olive wood board', was: 'Nice board made of wood.', is: 'Olive wood, oiled by hand. 38 by 22 cm.', back: 'The old description is back' }];
+let show = 'all', ask = null; const by = (id) => A.find((a) => a.id === id); const S = ui.state;
+if (S === 'undone') { by('dish').gone = by('hide').gone = true; } if (S === 'changed-since') ask = 'price'; if (S === 'others-depend') ask = 'sup'; if (S === 'cannot-undo') ask = 'mail';
+const list = () => S === 'empty' ? [] : A.filter((a) => show === 'all' || (show === 'can' ? !a.gone && !a.never : a.gone));
+const btn = (a) => a.gone ? `<button class="ui-btn ui-btn--ghost" type="button" data-k="${a.id}" data-redo="${a.id}" aria-label="Do again: ${esc(a.name)}">Do again</button>` : a.never ? `<button class="ui-btn ui-btn--ghost" type="button" data-k="${a.id}" data-ask="${a.id}" aria-expanded="${ask === a.id}" aria-label="Why ${esc(a.name)} cannot be undone">Cannot undo</button>` : `<button class="ui-btn" type="button" data-k="${a.id}" data-undo="${a.id}"${a.yours || (a.needs || []).some((n) => !by(n).gone) ? ` aria-expanded="${ask === a.id}"` : ''} aria-label="Undo: ${esc(a.name)}">${icon('undo', 'sm')}Undo</button>`;
+const why = (a) => ask !== a.id ? '' : `<div class="why" role="group" aria-label="Before you undo">${a.never ? `<p>${a.never}</p><div class="btns"><button class="ui-btn" type="button" data-k="fix" data-fix="${a.id}">${a.fix}</button></div>` : a.yours ? `<p>${a.yours} Which price do you want?</p><div class="btns"><button class="ui-btn" type="button" data-k="keep" data-keep>Keep $22.90</button><button class="ui-btn" type="button" data-k="sure" data-sure="${a.id}">Back to $21.00</button></div>` : `<p>PO-318 is made out to this supplier. It has to go too.</p><div class="btns"><button class="ui-btn" type="button" data-k="keep" data-keep>Keep both</button><button class="ui-btn" type="button" data-k="sure" data-sure="${a.id}">Undo both</button></div>`}</div>`;
+function draw() { const l = list(), g = A.filter((a) => a.gone).length; put(el('sum'), S === 'empty' ? 'Nothing yet' : `${A.length} things, ${g ? `${g} undone` : '6 of them can be undone'}`); el('show').hidden = S === 'empty';
+  keepFocus('data-k', () => { el('out').innerHTML = l.length ? `<ol class="log">${l.map((a) => `<li class="act${a.gone ? ' is-undone' : ''}" data-act="${a.id}"><time>${a.at}</time><div><b>${esc(a.name)}</b><p>${a.gone ? `${a.back}. Undone by you` : a.was ? `<del>${a.was}</del> <ins>${a.is}</ins>` : esc(a.sub)}</p></div>${btn(a)}${why(a)}</li>`).join('')}</ol>` : `<div class="ui-empty"><h3>${S === 'empty' ? 'The assistant has not changed anything today' : show === 'undone' ? 'Nothing is undone' : 'Nothing left to undo'}</h3><p>${S === 'empty' ? 'Everything it changes is listed here, each with its own Undo.' : 'Choose All to see everything it did.'}</p></div>`; }); }
+const focusOn = (id) => { const b = $(`[data-k="${id}"]`); (b || el('title')).focus({ preventScroll: true }); };
+const undo = (ids) => { ask = null; ids.forEach((i) => { by(i).gone = true; }); draw(); ui.toast(ids.map((i) => by(i).back).join('. '), { action: 'Do again', onAction() { ids.forEach((i) => { by(i).gone = false; }); draw(); } }); focusOn(ids[0]); };
+el('out').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.undo) { const a = by(d.undo), rest = (a.needs || []).filter((n) => !by(n).gone); if (a.yours || rest.length) { ask = ask === a.id ? null : a.id; draw(); if (ask) { const w = $('.why'); ui.settle(w); w.querySelector('.ui-btn').focus({ preventScroll: true }); ui.say($('.why p').textContent); } } else undo([a.id]); }
+  if (d.ask) { ask = ask === d.ask ? null : d.ask; draw(); } if ('keep' in d) { const id = ask; ask = null; draw(); focusOn(id); } if (d.sure) undo([d.sure, ...(by(d.sure).needs || []).filter((n) => !by(n).gone)]);
+  if (d.redo) { const a = by(d.redo), base = d.redo === 'po' && by('sup').gone ? ['sup', 'po'] : [d.redo]; base.forEach((i) => { by(i).gone = false; }); draw(); ui.toast(base.length > 1 ? 'The supplier and PO-318 are back' : `Done again: ${a.name}`); focusOn(a.id); }
+  if (d.fix) { ui.open('fix', b); } });
+el('show').addEventListener('ui:change', (e) => { show = e.detail.value; ask = null; draw(); });
+draw(); if (S === 'undone') { show = 'all'; }
+</script>
+<dialog class="ui-dialog" id="fix" aria-labelledby="fix-t"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="fix-t">Write a correction</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack"><p class="quiet">To orders@coastsupply.example</p><div class="ui-field"><label class="ui-label" for="msg">Message</label><textarea class="ui-textarea" id="msg" rows="5" autofocus>Please do not act on our order PO-318 of 9:41 am. It was sent by mistake. We will send a new one.</textarea></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="send" onclick="setTimeout(() => ui.toast('Correction sent to Coast Supply'), 50)">Send correction</button></div></dialog>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyword planner</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .stage { max-width: 960px; margin: 0 auto; padding: 32px; display: grid; gap: 24px; }
+  .stage > * { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .head > :first-child { flex: 1 1 260px; min-width: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  h1:focus, h2:focus { outline: none; }
+  h1:focus-visible, h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+  .ph { display: none; } /* words that replace the table head on a phone */
+  @media (max-width: 671px) { .ph { display: inline; } }
+  /* ---- this option ---- */
+  .stage { max-width: 1120px; padding-bottom: 112px; }
+  .find { display: flex; gap: 8px; max-width: 560px; } .find .ui-control { flex: 1; min-width: 0; }
+  .vol { display: inline-grid; grid-template-columns: 96px 56px; gap: 12px; align-items: center; } .vol i { display: block; height: 8px; border-radius: 4px; background: var(--c1); min-width: 3px; justify-self: end; }
+  .plan { position: fixed; inset: auto 0 0 0; border-top: 1px solid var(--line-press); background: var(--surface); z-index: 3; } .plan > div { max-width: 1120px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; } .plan p { flex: 1 1 200px; } .est { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .est b { display: block; font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; } .mine { list-style: none; margin: 0; padding: 0; } .mine li { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); min-height: 48px; } .mine li span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { .vol { display: inline; } .vol i { display: none; } .plan > div { padding: 12px 16px; } }
+</style>
+</head>
+<body>
+<main class="stage">
+  <h1 id="title" tabindex="-1">What do people search for?</h1>
+  <form class="find" id="find" role="search"><div class="ui-control"><i data-ui-icon="search"></i><input class="ui-input" id="q" type="search" aria-label="A word, or your web address" placeholder="A word, or your web address" autocomplete="off"></div><button class="ui-btn ui-btn--lg">Find words</button></form>
+  <div id="out"></div>
+</main>
+<section class="plan" id="bar" aria-label="Your plan" data-ui-foot hidden><div><p id="sum"></p><button class="ui-btn ui-btn--primary" type="button" id="see" data-ui-dialog="dlg">See the plan</button></div></section>
+<dialog class="ui-dialog ui-dialog--drawer" id="dlg" aria-labelledby="dt"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="dt">Your plan</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body ui-stack ui-stack--lg"><div class="est"><div><b id="e1"></b><span class="quiet">visits a month, about</span></div><div><b id="e2"></b><span class="quiet">cost a month, at most</span></div></div><div class="ui-field"><label class="ui-label" for="money">Adverts a day <output for="money" class="ui-label__hint" data-text="${}"></output></label><input class="ui-range" type="range" id="money" min="0" max="60" step="5" value="5"><p class="ui-help" id="mh"></p></div><ul class="mine" id="mine"></ul></div><div class="ui-dialog__foot"><button class="ui-btn ui-btn--primary" type="button" id="copy">Copy the words</button></div></dialog>
+<script>
+/* ---- the same in every option of this type ---- */
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const put = (node, text) => { if (node && node.textContent !== text) node.textContent = text; }; /* only what changed */
+const every = (ms, fn) => setInterval(() => { if (!document.hidden && !(window.hf && hf.paused)) fn(); }, ms);
+const keepFocus = (key, draw) => { const a = document.activeElement, k = a && a.closest && a.closest('[' + key + ']') && a.getAttribute(key); draw(); if (k) { const n = $('[' + key + '="' + k + '"]'); if (n) n.focus({ preventScroll: true }); } };
+/* ---- this option ---- */
+/* word, searches a month, how hard (0 to 100), advert price low, high */
+const ALL = [['stoneware bowls', 2400, 34, .9, 2.1], ['serving bowl', 1900, 58, 1.1, 2.8], ['pasta bowls', 1600, 41, .8, 1.9], ['ceramic bowls australia', 1300, 29, .9, 2.2], ['large salad bowl', 1100, 38, .7, 1.8], ['handmade bowls', 720, 18, .5, 1.4], ['speckled stoneware bowl', 480, 12, .6, 1.5], ['bowls for soup with handles and a lid', 260, 9, .4, 1.1], ['wooden board', 2100, 61, .8, 2], ['olive wood board', 1900, 33, .7, 1.7], ['cheese board', 5400, 77, 1.2, 3.4], ['how to oil a wooden board', 590, 14, .2, .6]].map(([w, v, h, lo, hi]) => ({ w, v, h, lo, hi }));
+const S = ui.state; let q = S === 'start' ? '' : S === 'nothing-found' ? 'bowlz with holz' : 'bowls', plan = S === 'plan-open' || S === 'picked' ? ['stoneware bowls', 'handmade bowls', 'speckled stoneware bowl'] : [], sort = 'v', dir = -1;
+const hard = (h) => h < 25 ? 'Easy' : h < 50 ? 'Medium' : 'Hard', stem = (s) => s.toLowerCase().replace(/s\b/g, ''), by = (w) => ALL.find((x) => x.w === w), num = (n) => Math.round(n).toLocaleString('en-AU');
+const hits = () => /northgate|\./.test(q) ? ALL.filter((x) => x.h < 45) : ALL.filter((x) => stem(q).split(/\s+/).every((p) => stem(x.w).includes(p)));
+const th = (k, t, c = '') => `<th class="${c}" aria-sort="${sort === k ? (dir < 0 ? 'descending' : 'ascending') : 'none'}"><button class="ui-sort" type="button" data-k="s-${k}" data-sort="${k}">${t}${icon('arrow-down')}</button></th>`;
+function draw() { const l = hits().sort((a, b) => (sort === 'w' ? a.w.localeCompare(b.w) : a[sort] - b[sort]) * dir); el('title').textContent = 'What do people search for?';
+  keepFocus('data-k', () => { el('out').innerHTML = !q ? '<div class="ui-empty"><i data-ui-art="search"></i><h3>Start with what you sell</h3><p>Type a word such as bowls, or your web address. You see what people really type, how often, and how hard it is to be found.</p></div>' : !l.length ? `<div class="ui-empty"><h3>Too few people search for “${esc(q)}”</h3><p>Try a shorter or more common word.</p><div class="ui-empty__actions"><button class="ui-btn" type="button" id="try">Try bowls</button></div></div>` : `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th class="is-check"><span class="ui-sr">In the plan</span></th>${th('w', 'Word')}${th('v', 'Searches a month', 'is-num')}${th('h', 'Difficulty')}${th('hi', 'Advert, per click', 'is-num')}</tr></thead><tbody>${l.map((x) => `<tr><td class="is-check" data-m="check"><input class="ui-check" type="checkbox" data-k="${esc(x.w)}" data-w="${esc(x.w)}"${plan.includes(x.w) ? ' checked' : ''} aria-label="Plan ${esc(x.w)}"></td><td data-m="title"><b style="font-weight:var(--fw-medium)">${esc(x.w)}</b></td><td class="is-num" data-m="end"><span class="vol"><i style="width:${x.v / 5400 * 100}%"></i><span>${num(x.v)}</span></span><span class="ph"> a month</span></td><td data-m="meta"><span class="ph">Difficulty: </span>${hard(x.h)}</td><td class="is-num" data-m="meta-end">${ui.money(x.lo)} to ${ui.money(x.hi)}<span class="ph"> a click</span></td></tr>`).join('')}</tbody></table></div><p class="quiet" style="margin-top:12px">Google, Australia. Average of the last 12 months, rounded.</p>`; }); ui.enhance(el('out')); foot(); }
+function foot() { const p = plan.map(by), v = p.reduce((a, x) => a + x.v, 0); el('bar').hidden = !p.length; put(el('sum'), `${p.length} ${p.length === 1 ? 'word' : 'words'}, ${num(v)} searches a month`);
+  const day = +el('money').value, price = p.length ? p.reduce((a, x) => a + (x.lo + x.hi) / 2 * x.v, 0) / v : 1, free = p.reduce((a, x) => a + x.v * (x.h < 25 ? .1 : x.h < 50 ? .04 : .01), 0), most = v * .06, paid = Math.min(day * 30 / price, most); put(el('e1'), num(Math.round((free + paid) / 10) * 10)); put(el('e2'), '$' + num(Math.min(day * 30, most * price))); put(el('mh'), !day ? 'Without adverts, only from good pages. That takes 3 to 6 months.' : day * 30 / price > most ? `More than $${Math.ceil(most * price / 30)} a day brings no more visits.` : 'An estimate from the last 12 months, not a promise.');
+  if (el('mine').dataset.for !== plan.join()) { el('mine').dataset.for = plan.join(); el('mine').innerHTML = p.map((x) => `<li><span>${esc(x.w)}</span><span class="ui-num ui-muted">${num(x.v)}</span><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" data-off="${esc(x.w)}" aria-label="Take ${esc(x.w)} out">${icon('x', 'sm')}</button></li>`).join(''); } }
+el('find').addEventListener('submit', (e) => { e.preventDefault(); q = el('q').value.trim(); draw(); ui.say(q ? `${hits().length} words` : ''); });
+el('out').addEventListener('change', (e) => { const w = e.target.dataset.w; if (w) { plan = e.target.checked ? [...plan, w] : plan.filter((x) => x !== w); foot(); } });
+el('out').addEventListener('click', (e) => { const s = e.target.closest('[data-sort]'); if (s) { e.stopPropagation(); const k = s.dataset.sort; dir = sort === k ? -dir : k === 'v' || k === 'hi' ? -1 : 1; sort = k; draw(); } if (e.target.id === 'try') { q = 'bowls'; el('q').value = q; draw(); el('q').focus(); } });
+el('money').addEventListener('input', foot);
+el('mine').addEventListener('click', (e) => { const b = e.target.closest('[data-off]'); if (!b) return; plan = plan.filter((x) => x !== b.dataset.off); draw(); if (!plan.length) ui.close('dlg'); else $('[data-off]', el('mine')).focus(); });
+el('copy').onclick = () => { try { navigator.clipboard.writeText(plan.join('\n')).catch(() => {}); } catch {} ui.close('dlg'); ui.toast(`${plan.length} words copied`); };
+el('q').value = q; draw(); if (S === 'plan-open') setTimeout(() => ui.open('dlg'), 0);
+</script>
+</body>
+</html>

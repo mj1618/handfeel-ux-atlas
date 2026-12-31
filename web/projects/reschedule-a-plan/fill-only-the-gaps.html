@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fill only the gaps in a plan</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+/* The same in every option */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--surface); }
+[tabindex="-1"]:focus { outline: none; }
+.page { box-sizing: border-box; max-width: var(--w, 1000px); margin: 0 auto; padding: 32px 32px 40px; }
+.page h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; font-weight: var(--fw-strong); letter-spacing: -.014em; text-wrap: balance; }
+.lead { margin: 4px 0 0; color: var(--text-muted); font-size: var(--fs-16); line-height: 24px; text-wrap: pretty; } .lead b { color: var(--text); font-weight: var(--fw-strong); }
+.foot { position: sticky; bottom: 0; z-index: 8; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; padding: 12px 0 16px; border-top: 1px solid var(--line); background: var(--surface); }
+.foot p { flex: 1 1 240px; min-width: 0; margin: 0; line-height: 20px; }
+@media (max-width: 640px) { .page { padding: 20px 16px 0; } .page h1 { font-size: 22px; line-height: 28px; } .lead { font-size: var(--fs-14); line-height: 20px; } .foot { margin: 16px -16px 0; padding: 12px 16px; } .foot .ui-btn { flex: 1 1 auto; } .foot .ui-row { flex: 1 1 100%; } }
+.page { --w: 1240px; }
+.board { border-top: 1px solid var(--line); }
+.bh, .p { display: grid; grid-template-columns: 92px minmax(0, 1fr); }
+.bh { height: 32px; align-items: center; color: var(--text-muted); font-size: var(--fs-12); } .bh div { grid-column: 2; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); } .bh span { padding-left: 8px; }
+.p { border-top: 1px solid var(--line); } .p__n { display: flex; align-items: center; gap: 8px; font-weight: var(--fw-medium); }
+.lane { position: relative; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-auto-rows: 60px; background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 10%); }
+.lane::after { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: var(--line-press); }
+.lane > * { grid-row: 1; z-index: 1; min-width: 0; }
+.off { display: grid; place-items: center; background: repeating-linear-gradient(135deg, var(--wash-3) 0 3px, transparent 3px 9px); } .off span { padding: 0 4px; border-radius: 3px; background: var(--surface); color: var(--text-muted); font-size: var(--fs-12); }
+.j { display: flex; align-items: center; gap: 4px; margin: 4px 3px 4px 4px; padding: 4px 8px; border: 1px solid transparent; border-radius: var(--r-md); background: linear-gradient(var(--wash-2), var(--wash-2)), var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); line-height: 17px; text-align: left; }
+.j .w { flex: 1; min-width: 0; overflow-wrap: break-word; } .j small { display: block; font-size: var(--fs-12); } .j .d { display: none; }
+@media (max-width: 760px) {
+  .bh { display: none; } .p { grid-template-columns: 1fr; padding: 10px 0; } .p__n { margin-bottom: 4px; }
+  .lane { display: flex; flex-direction: column; gap: 4px; background: none; } .lane::after { display: none; }
+  .j { margin: 0; min-height: 48px; padding: 6px 12px; font-size: var(--fs-14); } .j .d { display: block; color: var(--text-muted); font-size: var(--fs-13); } .off { place-items: center start; min-height: 32px; padding-left: 8px; border-radius: var(--r-md); }
+}
+.two { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; margin-top: 20px; align-items: start; }
+.todo { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); } .todo li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.todo .ui-choice { min-width: 0; } .todo .no { color: var(--bad); }
+.j.is-new { border: 1.5px dashed var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)), var(--surface); font-weight: var(--fw-medium); cursor: pointer; } .j.is-hot { border-style: solid; box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 35%, transparent); } .j.is-in { border: 1.5px solid var(--accent); background: linear-gradient(var(--wash-accent), var(--wash-accent)), var(--surface); }
+@media (max-width: 1000px) { .two { grid-template-columns: 1fr; gap: 24px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1 id="h"></h1>
+  <p class="lead" id="lead" aria-live="polite"></p>
+  <div class="two">
+    <ul class="todo" id="todo" aria-label="Tasks without a date"></ul>
+    <div class="board" id="board"></div>
+  </div>
+  <div class="foot" data-ui-foot><p id="sum"></p><button class="ui-btn ui-btn--primary" id="go"></button></div>
+</main>
+<div class="ui-menu ui-menu--sheet" id="gaps" popover></div>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], esc = ui.escape;
+/* Draw a part again and leave the focus on the same control. */
+function draw(el, html) {
+  const a = document.activeElement, k = el.contains(a) && a.dataset.k;
+  el.innerHTML = html;
+  if (k) el.querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true });
+}
+const many = (n, one, more) => `${n} ${n === 1 ? one : more || one + 's'}`;
+/* Days as whole numbers. Working days leave out weekends and two public holidays. */
+const day = s => Date.UTC(...s.split('-').map((x, i) => i === 1 ? x - 1 : +x)) / 864e5;
+const HOLIDAYS = new Set([day('2027-01-01'), day('2027-01-26')]);
+const weekday = n => (n + 4) % 7, isWork = n => weekday(n) % 6 !== 0 && !HOLIDAYS.has(n);
+function add(n, k) { const s = Math.sign(k); for (k = Math.abs(k); k;) { n += s; if (isWork(n)) k--; } return n; }
+const last = (s, len) => add(s, len - 1);
+function between(a, b) { let k = 0; const s = Math.sign(b - a); while (a !== b) { a += s; if (isWork(a)) k += s; } return k; }
+const text = n => { const d = new Date(n * 864e5); return `${ui.date.DAYS[d.getUTCDay()].slice(0, 3)} ${d.getUTCDate()} ${ui.date.MONTHS[d.getUTCMonth()].slice(0, 3)}`; };
+const short = n => text(n).slice(4);
+const later = k => k ? `${many(Math.abs(k), 'day')} ${k > 0 ? 'later' : 'earlier'}` : 'stays';
+/* Two working weeks as ten days: 0 is Mon 4 Jan, 9 is Fri 15 Jan. */
+const START = day('2027-01-04'), dn = i => text(add(START, i)), span = (s, len) => len > 1 ? `${dn(s).replace(/ \w+$/, '')} to ${dn(s + len - 1)}` : dn(s);
+const PEOPLE = [
+  { id: 'priya', name: 'Priya', av: 5, does: ['design'], off: [] },
+  { id: 'sam', name: 'Sam', av: 2, does: ['photos', 'texts'], off: [] },
+  { id: 'ella', name: 'Ella', av: 3, does: ['texts'], off: [] },
+  { id: 'noor', name: 'Noor', av: 4, does: ['build'], off: [3, 4] },
+  { id: 'tom', name: 'Tom', av: 1, does: ['build'], off: [4, 9] },
+];
+const P = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
+const JOBS = [
+  { id: 'home', name: 'Home page design', skill: 'design', len: 3, due: 4 },
+  { id: 'setup', name: 'Set up the shop system', skill: 'build', len: 2, due: 3 },
+  { id: 'cards', name: 'Card payments', skill: 'build', len: 2, due: 6, after: 'setup' },
+  { id: 'prod', name: 'Product page design', skill: 'design', len: 3, due: 7, after: 'home' },
+  { id: 'words', name: 'Texts for 40 products', skill: 'texts', len: 3, due: 7 },
+  { id: 'fees', name: 'Delivery prices', skill: 'build', len: 2, due: 7, after: 'setup' },
+  { id: 'photo', name: 'Product photos', skill: 'photos', len: 4, due: 9 },
+  { id: 'load', name: 'Import 240 products', skill: 'build', len: 2, due: 9, after: 'setup' },
+  { id: 'news', name: 'Newsletter template', skill: 'design', len: 2, due: 9, after: 'home' },
+  { id: 'back', name: 'Returns page', skill: 'texts', len: 1, due: 9 },
+  { id: 'size', name: 'Size guide', skill: 'texts', len: 1, due: 9 },
+  { id: 'check', name: 'Checkout design', skill: 'design', len: 3, due: 9, after: 'prod' },
+];
+const J = Object.fromEntries(JOBS.map(j => [j.id, j]));
+/* All free places for a job. `at` holds what is planned already: { job: { who, s } }. */
+function places(j, at, days = 10) {
+  const from = j.after && at[j.after] ? at[j.after].s + J[j.after].len : 0, out = [];
+  let to = days; for (const k in at) if (J[k].after === j.id) to = Math.min(to, at[k].s);
+  for (const p of PEOPLE) if (p.does.includes(j.skill)) for (let s = from; s + j.len <= to; s++) {
+    let ok = true;
+    for (let d = s; ok && d < s + j.len; d++) if (p.off.includes(d) || Object.keys(at).some(k => k !== j.id && at[k].who === p.id && d >= at[k].s && d < at[k].s + J[k].len)) ok = false;
+    if (ok) out.push({ who: p.id, s });
+  }
+  return out.sort((a, b) => a.s - b.s || P[a.who].does.length - P[b.who].does.length);
+}
+const lateBy = (j, a) => a.s + j.len - 1 - j.due;
+const face = p => `<span class="ui-avatar ui-avatar--xs ui-avatar--${p.av}" aria-hidden="true">${p.name[0]}</span>`;
+/* Runs of days off become one block: [{ s, len }]. */
+const offRuns = p => p.off.slice().sort((a, b) => a - b).reduce((o, d) => { const l = o.at(-1); l && l.s + l.len === d ? l.len++ : o.push({ s: d, len: 1 }); return o; }, []);
+/* One lane per person; the option says how a job looks. */
+function board(at, job) {
+  return `<div class="bh" aria-hidden="true"><div>${Array.from({ length: 10 }, (_, i) => `<span>${dn(i).replace(/ \w+$/, '')}</span>`).join('')}</div></div>` + PEOPLE.map(p => {
+    const all = [...offRuns(p).map(o => ({ s: o.s, h: `<div class="off" style="grid-column:${o.s + 1}/span ${o.len}"><span>Away<span class="ui-sr"> ${span(o.s, o.len)}</span></span></div>` })), ...JOBS.filter(j => at[j.id]?.who === p.id).map(j => ({ s: at[j.id].s, h: job(j, at[j.id], `grid-column:${at[j.id].s + 1}/span ${j.len}`) }))];
+    return `<section class="p" aria-label="${p.name}"><div class="p__n">${face(p)}${p.name}</div><div class="lane">${all.sort((a, b) => a.s - b.s).map(x => x.h).join('')}</div></section>`;
+  }).join('');
+}
+/* Planned by people. Nothing in here is ever moved. */
+let fixed = { home: { who: 'priya', s: 0 }, setup: { who: 'noor', s: 0 }, cards: { who: 'tom', s: 2 }, prod: { who: 'priya', s: 4 }, photo: { who: 'sam', s: 1 }, words: { who: 'ella', s: 3 } };
+if (ui.state === 'no-gaps') fixed = { ...fixed, check: { who: 'priya', s: 7 }, fees: { who: 'noor', s: 5 }, load: { who: 'tom', s: 5 }, back: { who: 'ella', s: 0 }, size: { who: 'sam', s: 0 } };
+const free = JOBS.filter(j => !fixed[j.id]);
+let sug = {}, off = new Set(), hot = null, done = false, open = null;
+function suggest() { sug = {}; for (const j of free) { const o = places(j, { ...fixed, ...sug })[0]; if (o) sug[j.id] = o; } }
+suggest();
+const live = () => Object.fromEntries(Object.entries(sug).filter(([k]) => !off.has(k)));
+function show() {
+  const l = live(), n = Object.keys(l).length, fit = Object.keys(sug).length;
+  $('#h').textContent = done ? `${many(n, 'task')} added to the plan` : fit ? `${fit} of ${free.length} open tasks fit in the gaps` : `${free.length === 1 ? `“${free[0].name}” does` : `${free.length} open tasks do`} not fit in any gap`;
+  $('#lead').textContent = done ? 'Everything that was planned before is still where it was.' : 'Grey is planned already and does not move. Dashed is a suggestion.';
+  draw($('#todo'), free.map(j => { const a = sug[j.id]; return `<li data-job="${j.id}">${a ? `<label class="ui-choice"><input class="ui-check" type="checkbox" data-k="c-${j.id}" value="${j.id}" ${off.has(j.id) ? '' : 'checked'} ${done ? 'disabled' : ''}><span class="ui-choice__text"><span>${esc(j.name)}</span><span class="ui-small ui-muted">${off.has(j.id) ? `${many(j.len, 'day')}, stays open` : `${P[a.who].name}, ${span(a.s, j.len)}`}</span></span></label>${done || off.has(j.id) ? '' : `<button class="ui-btn ui-btn--sm" data-k="g-${j.id}" data-gap="${j.id}" data-ui-menu="gaps" aria-label="Other gap for ${esc(j.name)}">Other gap</button>`}` : `<span class="ui-choice__text"><span>${esc(j.name)}</span><span class="ui-small no">No gap of ${many(j.len, 'day')} ${j.skill === 'design' ? 'for Priya' : 'left'}</span></span>`}</li>`; }).join(''));
+  draw($('#board'), board({ ...fixed, ...l }, (j, a, st) => fixed[j.id] ? `<div class="j" style="${st}"><span class="w">${esc(j.name)}<span class="d">${span(a.s, j.len)}</span></span></div>` : done ? `<div class="j is-in" style="${st}"><span class="w">${esc(j.name)}<span class="d">${span(a.s, j.len)}</span></span></div>` : `<button class="j is-new ${hot === j.id ? 'is-hot' : ''}" style="${st}" data-k="b-${j.id}" data-gap="${j.id}" data-ui-menu="gaps" aria-label="${esc(j.name)}, suggested, ${P[a.who].name}, ${span(a.s, j.len)}. Other gap"><span class="w">${esc(j.name)}<span class="d">${span(a.s, j.len)}</span></span></button>`));
+  $('#go').hidden = done || !fit; $('#go').textContent = `Add ${many(n, 'task')}`; $('#go').toggleAttribute('disabled', !n);
+  $('#sum').textContent = done ? '' : fit ? 'Nobody is told until you add them.' : 'Give a task more time, or free somebody first.'; 
+}
+const target = e => { const b = e.target.closest?.('[data-gap]'); if (b && !$('#gaps').matches(':popover-open')) { open = b.dataset.gap; fill(); } };
+function fill() { const j = J[open], rest = { ...fixed, ...live() }; delete rest[j.id]; const a = sug[j.id], o = places(j, rest).filter(x => x.who !== a.who || x.s !== a.s).slice(0, 6);
+  $('#gaps').innerHTML = `<div class="ui-menu__label">Free for ${esc(j.name)}</div>` + (o.map(x => `<button class="ui-menu__item" data-who="${x.who}" data-s="${x.s}"><span>${P[x.who].name}, ${span(x.s, j.len)}</span>${lateBy(j, x) > 0 ? `<span class="ui-menu__end">${many(lateBy(j, x), 'day')} late</span>` : ''}</button>`).join('') || '<p class="ui-menu__none">This is the only gap</p>'); }
+document.addEventListener('pointerdown', target); document.addEventListener('focusin', target);
+$('#gaps').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ui.hide($('#gaps')); sug[open] = { who: b.dataset.who, s: +b.dataset.s }; hot = open; show(); $(`[data-k="g-${open}"]`)?.focus({ preventScroll: true }); ui.say(`${J[open].name} now ${P[b.dataset.who].name}, ${span(+b.dataset.s, J[open].len)}`); });
+$('#todo').addEventListener('change', e => { const id = e.target.value; if (!e.target.checked) off.add(id); else { off.delete(id); const rest = { ...fixed, ...live() }; delete rest[id]; const o = places(J[id], rest); if (!o.some(x => x.who === sug[id].who && x.s === sug[id].s)) o.length ? sug[id] = o[0] : (off.add(id), ui.toast('Another suggestion has taken the last gap')); } show(); });
+$('#todo').addEventListener('pointerover', e => { const id = e.target.closest('li')?.dataset.job; if (id !== hot) { hot = id; $$('.j.is-new').forEach(b => b.classList.toggle('is-hot', b.dataset.gap === id)); } });
+$('#todo').addEventListener('pointerleave', () => { hot = null; $$('.is-hot').forEach(b => b.classList.remove('is-hot')); });
+$('#go').onclick = () => { done = true; hot = null; show(); ui.toast(`Added ${many(Object.keys(live()).length, 'task')}`, { action: 'Undo', ms: 10000, onAction() { done = false; show(); $('#go').focus(); } }); };
+if (ui.state === 'one-left-open') off.add('load');
+if (ui.state === 'added') done = true;
+show();
+</script>
+</body>
+</html>

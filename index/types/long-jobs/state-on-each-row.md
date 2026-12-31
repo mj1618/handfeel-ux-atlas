@@ -104,6 +104,7 @@ Each row is a card: name and amount, below it the state with its button. The hea
 - [Bulk action bar with select all](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/bar-over-the-list.md) in Bulk actions: Tick rows, and the table head turns into a bar: the count, Select all 230, and the actions.
 - Alternative to [Loading overlay on a table](https://mj1618.github.io/handfeel-ux-atlas/index/types/loading/cover-over-the-table.md) in Loading states: A pale cover locks the rows, and a box on it says what runs and how far.
 - Alternative to [Many files at once (batch converter)](https://mj1618.github.io/handfeel-ux-atlas/index/types/free-tool-pages/batch-converter.md) in Free tool pages: Drop a pile of files; each has its own row, its own state and its own download.
+- Alternative to [Job list with pause and stop](https://mj1618.github.io/handfeel-ux-atlas/index/types/agent-controls/job-list-with-controls.md) in Controls for AI agents: All jobs in one list, each with its own Pause and Stop. One button pauses them all.
 
 ## Tested by agents, not by people
 

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page-by-page audit</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  /* ---- the same in every option of this type ---- */
+body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: var(--fs-20); line-height: 28px; font-weight: var(--fw-strong); overflow-wrap: anywhere; }
+  h2 { font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-strong); }
+  .quiet { color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .stage { max-width: 960px; margin: 0 auto; padding: 32px; display: grid; gap: 24px; }
+  .stage > * { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+  .head > :first-child { flex: 1 1 260px; min-width: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  h1:focus, h2:focus { outline: none; }
+  h1:focus-visible, h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  @media (max-width: 640px) { .stage { padding: 16px; } }
+  .ph { display: none; } /* words that replace the table head on a phone */
+  @media (max-width: 671px) { .ph { display: inline; } }
+  /* ---- this option ---- */
+  .two { display: grid; grid-template-columns: 380px minmax(0, 1fr); min-height: 100dvh; } .list { border-right: 1px solid var(--line); padding: 24px 12px; background: var(--bg); min-width: 0; } .list h1 { padding: 0 12px 12px; } .list ul { list-style: none; margin: 0; padding: 0; } .list .ui-segment { margin: 0 12px 12px; }
+  .p { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: center; width: 100%; padding: 12px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; min-height: 60px; } .p:hover { background: var(--wash-1); } .p[aria-current] { background: var(--wash-accent); } .p b { font-weight: var(--fw-medium); overflow-wrap: anywhere; } .p small { display: block; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; } .p .n { font-size: var(--fs-13); font-variant-numeric: tabular-nums; white-space: nowrap; } .p .n.is-ok { color: var(--text-muted); }
+  .one { padding: 32px 40px; min-width: 0; } .in { max-width: 640px; display: grid; gap: 28px; } .one h2 { font-size: var(--fs-20); line-height: 28px; } .in h3 { font-size: var(--fs-14); font-weight: var(--fw-strong); margin-bottom: 8px; }
+  .hit { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px 24px; overflow-wrap: anywhere; } .hit p { font-size: var(--fs-13); line-height: 20px; color: var(--text-muted); } .hit strong { display: block; font-size: 20px; line-height: 28px; font-weight: var(--fw-regular); color: var(--accent); }
+  .checks { list-style: none; margin: 0; padding: 0; } .checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; min-height: 48px; padding: 6px 0; border-top: 1px solid var(--line); } .checks .is-no > svg { color: var(--warn); } .checks .is-ok { color: var(--text-muted); }
+  .back { display: none; }
+  @media (max-width: 860px) { .two { display: block; } .list { border: 0; padding: 16px 4px; min-height: 100dvh; background: none; } .one { display: none; padding: 8px 16px 32px; } .is-open .list { display: none; } .is-open .one { display: block; } .back { display: inline-flex; margin: 0 0 4px -10px; } .hit { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="two" id="two"><section class="list" aria-label="Pages"><h1 id="title" tabindex="-1">Pages</h1><span class="ui-segment" role="group" aria-label="Show" id="show"><button aria-pressed="true" data-value="bad">To improve</button><button aria-pressed="false" data-value="all">All pages</button></span><ul id="list"></ul></section>
+<section class="one" aria-labelledby="name"><button class="ui-btn ui-btn--ghost ui-btn--sm back" id="back" type="button"><i data-ui-icon="arrow-left sm"></i>All pages</button><div class="in">
+  <div><h2 id="name" tabindex="-1"></h2><p class="quiet" id="where"></p></div>
+  <div><h3>In search results</h3><div class="hit"><p id="h-url"></p><strong id="h-title"></strong><p id="h-desc"></p></div></div>
+  <form class="ui-fields" id="form"><div class="ui-field"><label class="ui-label" for="t">Title <span class="ui-label__hint" id="t-n"></span></label><input class="ui-input" id="t" autocomplete="off"></div><div class="ui-field"><label class="ui-label" for="d">Description <span class="ui-label__hint" id="d-n"></span></label><textarea class="ui-textarea" id="d" rows="3"></textarea></div></form>
+  <div><h3 id="c-t"></h3><ul class="checks" id="checks"></ul></div>
+  <div class="btns"><button class="ui-btn ui-btn--primary" id="save" type="submit" form="form">Save and next page</button></div>
+</div></section></main>
+<script>
+/* ---- the same in every option of this type ---- */
+const el = (id) => document.getElementById(id), $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], { icon, escape: esc } = ui;
+const put = (node, text) => { if (node && node.textContent !== text) node.textContent = text; }; /* only what changed */
+const every = (ms, fn) => setInterval(() => { if (!document.hidden && !(window.hf && hf.paused)) fn(); }, ms);
+const keepFocus = (key, draw) => { const a = document.activeElement, k = a && a.closest && a.closest('[' + key + ']') && a.getAttribute(key); draw(); if (k) { const n = $('[' + key + '="' + k + '"]'); if (n) n.focus({ preventScroll: true }); } };
+/* ---- this option ---- */
+const PAGES = [
+  { id: 'bowl', name: 'Stoneware bowl, 24 cm', url: '/shop/stoneware-bowl-24', word: 'stoneware bowl', visits: 940, t: 'Shop', d: '', sec: 6.8, pics: 6 },
+  { id: 'pan', name: 'Cast iron pan, 26 cm', url: '/shop/cast-iron-pan-26', word: 'cast iron pan', visits: 710, t: 'Cast iron pan, 26 cm | Northgate Home', d: 'Heavy pan.', sec: 5.9, pics: 0 },
+  { id: 'care', name: 'How to look after wooden boards', url: '/guides/wood-care', word: 'wooden board', visits: 630, t: 'Everything you ever wanted to know about oiling, washing and storing wooden boards at home', d: 'Oil a wooden board once a month, wash it by hand and let it dry standing up. Here is how, step by step.', sec: 1.9, pics: 2 },
+  { id: 'nap', name: 'Linen napkins, set of 4', url: '/shop/linen-napkins', word: 'linen napkins', visits: 380, t: 'Shop', d: 'Washed linen napkins, 45 by 45 cm, in sand, olive and ink. Set of 4.', sec: 2.2, pics: 0 },
+  { id: 'jug', name: 'Glass jug, 1.2 litres', url: '/shop/glass-jug', word: 'glass jug', visits: 210, t: 'Glass jug, 1.2 litres | Northgate Home', d: '', sec: 2.4, pics: 0 },
+  { id: 'home', name: 'Home', url: '/', word: 'kitchen', visits: 4120, t: 'Kitchen and table, made to last | Northgate Home', d: 'Bowls, boards, pans and linen that last for years. Free delivery from $80 across Australia.', sec: 1.8, pics: 0 },
+  { id: 'ship', name: 'Delivery and returns', url: '/delivery', word: 'delivery', visits: 460, t: 'Delivery and returns | Northgate Home', d: 'We send every weekday at 3 pm. Send anything back within 30 days, free of charge.', sec: 1.2, pics: 0 }];
+let show = 'bad', cur = 'bowl'; const by = (id) => PAGES.find((p) => p.id === id); const S = ui.state;
+const checks = (p, t = p.t, d = p.d) => [
+  [t.length >= 15 && t.length <= 60, t.length > 60 ? 'The title is cut off after 60 letters' : t.length < 15 ? 'The title says too little' : 'The title has a good length'],
+  [ui.matches(t, p.word), ui.matches(t, p.word) ? `The title has “${p.word}”` : `The title does not say “${p.word}”`],
+  [d.length >= 50 && d.length <= 155, !d ? 'There is no description' : d.length < 50 ? 'The description is short' : d.length > 155 ? 'The description is cut off after 155 letters' : 'The description has a good length'],
+  [p.sec <= 2.5, p.sec <= 2.5 ? `Opens in ${p.sec} seconds` : `Opens in ${p.sec} seconds, the pictures are too large`, 'Shrink pictures', 'sec'],
+  [!p.pics, p.pics ? `${p.pics} pictures have no description` : 'All pictures have a description', 'Suggest texts', 'pics']];
+const bad = (p, t, d) => checks(p, t, d).filter((c) => !c[0]).length;
+function list() { const l = PAGES.filter((p) => show === 'all' || bad(p) || p.id === cur).sort((a, b) => !!bad(b) - !!bad(a) || b.visits - a.visits); keepFocus('data-k', () => { el('list').innerHTML = l.map((p) => `<li><button class="p" type="button" data-k="${p.id}"${p.id === cur ? ' aria-current="true"' : ''}><span><b>${p.name}</b><small>${p.visits.toLocaleString('en-AU')} visits a month</small></span><span class="n${bad(p) ? '' : ' is-ok'}">${bad(p) ? `${bad(p)} to fix` : icon('check', 'sm') + '<span class="ui-sr">Good</span>'}</span></button></li>`).join(''); }); }
+function live() { const p = by(cur), t = el('t').value.trim(), d = el('d').value.trim(), c = checks(p, t, d), n = c.filter((x) => !x[0]).length; put(el('h-url'), 'northgate.example' + p.url.replace(/\//g, ' › ').trimEnd()); put(el('h-title'), t ? (t.length > 60 ? t.slice(0, 58).trimEnd() + '…' : t) : p.name); put(el('h-desc'), d ? (d.length > 155 ? d.slice(0, 153).trimEnd() + '…' : d) : 'Search engines pick a sentence from the page.'); put(el('t-n'), `${t.length} of 60`); put(el('d-n'), `${d.length} of 155`);
+  put(el('c-t'), n ? `${n} to fix` : 'Nothing to fix'); keepFocus('data-k', () => { el('checks').innerHTML = [...c].sort((a, b) => a[0] - b[0]).map((x) => `<li class="${x[0] ? 'is-ok' : 'is-no'}">${icon(x[0] ? 'check' : 'alert')}<span>${x[1]}</span>${!x[0] && x[2] ? `<button class="ui-btn ui-btn--sm" type="button" data-k="${x[3]}" data-do="${x[3]}">${x[2]}</button>` : ''}</li>`).join(''); }); }
+function open(id, go) { cur = id; const p = by(id); put(el('name'), p.name); put(el('where'), `People should find it with “${p.word}”`); el('t').value = p.t; el('d').value = p.d; live(); list(); if (go) { el('two').classList.add('is-open'); if (innerWidth <= 860) { el('name').focus(); } scrollTo(0, 0); } }
+const keep = () => { const p = by(cur); p.t = el('t').value.trim(); p.d = el('d').value.trim(); };
+el('list').addEventListener('click', (e) => { const b = e.target.closest('.p'); if (!b) return; const p = by(cur); if (p.t !== el('t').value.trim() || p.d !== el('d').value.trim()) { keep(); ui.toast(`${p.name} is saved`); } open(b.dataset.k, true); });
+el('form').addEventListener('input', live);
+el('checks').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (!b) return; const p = by(cur), k = b.dataset.do, was = p[k]; p[k] = k === 'sec' ? 2.1 : 0; live(); list(); el('c-t').tabIndex = -1; el('c-t').focus({ preventScroll: true }); ui.toast(k === 'sec' ? 'Pictures are smaller. The page opens in 2.1 seconds' : `${was} descriptions are written`, { action: 'Undo', onAction() { p[k] = was; open(p.id); } }); });
+el('form').addEventListener('submit', (e) => { e.preventDefault(); const p = by(cur), old = { t: p.t, d: p.d }; keep(); const next = PAGES.filter((x) => bad(x) && x.id !== cur).sort((a, b) => b.visits - a.visits); const n = bad(p); ui.toast(`${p.name} is saved${n ? `, ${n} left to fix` : ''}`, { action: 'Undo', onAction() { Object.assign(p, old); open(p.id, true); } }); if (next[0]) open(next[0].id, true); else { live(); list(); } el('name').focus({ preventScroll: true }); });
+el('show').addEventListener('ui:change', (e) => { show = e.detail.value; list(); }); el('back').onclick = () => { el('two').classList.remove('is-open'); $(`[data-k="${cur}"]`).focus(); };
+if (S === 'nothing-to-fix') { PAGES.forEach((p) => { Object.assign(p, { t: `${p.name} | Northgate Home`.slice(0, 60), sec: 1.9, pics: 0, d: p.d.length > 49 ? p.d : 'Made to last, sent every weekday at 3 pm, and free to send back within 30 days.' }); if (!ui.matches(p.t, p.word)) p.word = p.name.split(' ').pop().toLowerCase(); }); show = 'all'; cur = 'home'; $$('#show button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === 'all'))); }
+open(S === 'title-too-long' ? 'care' : cur); if (S === 'title-too-long' || S === 'page-open') el('two').classList.add('is-open'); if (S === 'page-open') { open('nap'); }
+</script>
+</body>
+</html>

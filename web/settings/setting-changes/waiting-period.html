@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waiting period that anyone can stop</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  .wrap { margin: 0 auto; padding: var(--sp-8) var(--sp-6) 96px; }
+  .was { color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .chg { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .chg ins { text-decoration: none; font-weight: var(--fw-strong); }
+  .chg .ui-icon { display: inline-block; width: 14px; height: 14px; margin: 0 6px; vertical-align: -2px; color: var(--text-muted); }
+  @media (max-width: 640px) { .wrap { padding: var(--sp-5) var(--sp-4) 96px; } }
+  .wrap { max-width: 600px; }
+  .box { border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--sp-6); display: grid; gap: var(--sp-5); background: var(--surface); }
+  .val { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
+  .lab { font-weight: var(--fw-regular); color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .big { font-size: 28px; line-height: 36px; font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .pend { display: grid; gap: var(--sp-4); padding-top: var(--sp-5); border-top: 1px solid var(--line); }
+  .told { display: flex; gap: var(--sp-3); align-items: center; color: var(--text-muted); font-size: var(--fs-13); line-height: 20px; }
+  .bar { display: grid; gap: 6px; } .bar p { display: flex; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-13); color: var(--text-muted); }
+  .demo { margin-top: var(--sp-3); text-align: center; }
+  @media (max-width: 640px) { .box { padding: var(--sp-4); } .big { font-size: 24px; line-height: 32px; } .pend .ui-btn { min-height: 48px; width: 100%; } }
+</style>
+</head>
+<body>
+<!-- handfeel:component:start -->
+<main class="wrap"><section class="box" id="box"></section><p class="demo"><button class="ui-btn ui-btn--ghost ui-btn--sm" id="skip">Try it: skip the two days</button></p></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="ask"><div class="ui-dialog__head"><h2 class="ui-dialog__title">Change the payout account</h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div>
+  <div class="ui-dialog__body ui-stack"><div class="ui-field"><label class="ui-label" for="acc">New account</label><span class="ui-select"><select id="acc"><option>Harbour Bank, ending 9026</option><option>Southern Mutual, ending 3380</option></select></span></div><p>It changes on <b>Wednesday 30 December, 2:14 pm</b>. Malik, Priya and Owen are told now, and each of them can stop it.</p></div>
+  <div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" data-ui-close="yes">Start the two days</button></div></dialog>
+<!-- handfeel:component:end -->
+<script>
+{
+  /* the same people and settings in every option of this type; you are Tamsin */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape;
+  const WHO = { tamsin: ['Tamsin Ferreira', 'TF', 5, 'Finance manager'], malik: ['Malik Osei', 'MO', 2, 'Owner'], priya: ['Priya Raghunathan', 'PR', 1, 'Operations manager'], owen: ['Owen Bright', 'OB', 3, 'Support lead'] };
+  const face = (id, size = 'sm') => `<span class="ui-avatar ui-avatar--${size} ui-avatar--${WHO[id][2]}" aria-hidden="true">${WHO[id][1]}</span>`;
+  const chg = (from, to) => `<span class="chg"><span class="ui-sr">from </span><span class="was">${h(from)}</span>${icon('arrow-right', 'sm')}<span class="ui-sr">to </span><ins>${h(to)}</ins></span>`;
+  const OLD = 'Harbour Bank, ending 4471'; let s;
+  const draw = () => { $('#skip').parentNode.hidden = s.is !== 'waiting';
+    $('#box').innerHTML = `<div class="val"><div><h1 class="lab">Payouts go to</h1><p class="ui-strong">${h(s.is === 'done' ? s.to : OLD)}</p></div>${s.is === 'waiting' ? '' : '<button class="ui-btn" id="change">Change</button>'}</div>${
+      s.is === 'waiting' ? `<div class="pend"><div><p class="lab">Changes to ${h(s.to)} on</p><p class="big">${s.soon ? 'Today, 3:14 pm' : `Wed 30 December, ${s.at}`}</p></div><div class="bar"><progress class="ui-progress${s.soon ? ' ui-progress--warn' : ''}" max="48" value="${s.soon ? 47 : s.fresh ? 0 : 3}" aria-label="Waiting period"></progress><p><span>${s.soon ? 'Asked on Saturday' : `Asked today, ${s.at}`}</span><span>${s.soon ? '1 hour left' : s.fresh ? '2 days left' : '1 day 21 hours left'}</span></p></div>
+          <div class="told"><span class="ui-avatars">${face('malik')}${face('priya')}${face('owen')}</span><span>Malik, Priya and Owen were told. Each can stop it.</span></div><div><button class="ui-btn ui-btn--danger" id="stop">Stop this change</button></div></div>`
+      : s.is === 'stopped' ? `<div class="ui-alert">${icon('x-circle')}<div class="ui-alert__body"><p class="ui-alert__title">${s.by === 'malik' ? 'Malik stopped the change' : 'You stopped the change'}</p><p>Payouts stay with ${OLD}. Everybody was told.</p></div></div>`
+      : s.is === 'done' ? '<p class="lab">Changed by you. Everybody had two days to stop it, and nobody did.</p>' : '<p class="lab">A change here takes two days, so somebody can still stop it.</p>'}`; };
+  const go = (is, more, focus) => { Object.assign(s, { is }, more); draw(); ui.settle($('#box')); $(focus)?.focus(); };
+  document.addEventListener('click', (e) => { const id = e.target.closest('button')?.id; if (id === 'change') ui.open('ask', e.target); if (id === 'stop') { go('stopped', { by: 'you' }, '#change'); ui.say('Stopped. Nothing changes'); } if (id === 'skip') { go('done', {}, '#change'); ui.say('Two days later: the account has changed'); } });
+  $('#ask').addEventListener('close', () => { if ($('#ask').returnValue === 'yes') { go('waiting', { to: $('#acc').value, soon: false, fresh: true, at: '2:14 pm' }); setTimeout(() => $('#stop').focus(), 0); } });
+  document.addEventListener('ui:state', () => { const k = ui.state; s = { is: { 'not-started': 'idle', stopped: 'stopped', done: 'done' }[k] || 'waiting', by: 'malik', at: '11:14 am', to: 'Harbour Bank, ending 9026', soon: k === 'last-hour' }; draw(); });
+}
+</script>
+</body>
+</html>

@@ -111,6 +111,7 @@ A table has no paste key there, so "Paste a list" opens a box; the result comes 
 - [Paste a list to select rows](https://mj1618.github.io/handfeel-ux-atlas/index/types/bulk-actions/paste-a-list.md) in Bulk actions: Paste order numbers from an email: matching rows are ticked, missing ones are named.
 - [Column mapping import](https://mj1618.github.io/handfeel-ux-atlas/index/types/imports-exports/match-check-import.md) in Imports and exports: Each column of the file gets a dropdown for its field; then you fix the bad rows.
 - [Bulk add line items](https://mj1618.github.io/handfeel-ux-atlas/index/types/line-items/paste-or-scan-many.md) in Repeating rows and line items: Paste or scan many codes at once, then fix only the rows it could not match.
+- Alternative to [Copy table button](https://mj1618.github.io/handfeel-ux-atlas/index/types/sharing-table-views/copy-table-button.md) in Sharing rows and views of a table: One button copies the whole table, every page of it, ready for a spreadsheet.
 
 ## Tested by agents, not by people
 

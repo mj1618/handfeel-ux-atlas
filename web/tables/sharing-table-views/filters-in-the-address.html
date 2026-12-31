@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filters in the address</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { background: var(--surface); }
+  h1, h2, h3, p { margin: 0; text-wrap: pretty; }
+  .ui-page { gap: var(--sp-4); align-content: start; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+  .head h1 { font: var(--fw-strong) var(--fs-20)/28px var(--font-display); letter-spacing: -.012em; }
+  .head__n { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .head__end { margin-left: auto; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .bar { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .bar b { font-weight: var(--fw-strong); }
+  .t-late { color: var(--bad); }
+  .none { padding: var(--sp-10) var(--sp-4); text-align: center; color: var(--text-muted); } .none b { display: block; color: var(--text); font-size: var(--fs-16); line-height: 24px; } .none .ui-btn { margin-top: var(--sp-4); }
+  @media (max-width: 640px) { .ui-page { padding-top: var(--sp-4); } }
+  #who { justify-self: start; }
+  .win { border: 1px solid var(--line-press); border-radius: var(--r-lg); overflow: clip; }
+  .win__bar { display: flex; align-items: center; gap: var(--sp-1); padding: var(--sp-2); background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  .addr { flex: 1; min-width: 0; position: relative; }
+  .addr button { display: block; width: 100%; min-height: 36px; padding: 7px 12px; border: 1px solid var(--line-press); border-radius: var(--r-md); background: var(--surface); color: var(--text-muted); font: var(--fs-14)/20px var(--font-mono); text-align: left; overflow-wrap: anywhere; cursor: text; }
+  .addr b { color: var(--text); font-weight: var(--fw-strong); border-radius: 3px; } .addr b.is-new { background: var(--wash-accent); box-shadow: 0 0 0 3px var(--wash-accent); }
+  .addr .ui-input { font-family: var(--font-mono); }
+  .win__page { display: grid; gap: var(--sp-4); padding: var(--sp-5) var(--sp-5) var(--sp-3); min-width: 0; }
+  @media (max-width: 640px) { .win__page { padding: var(--sp-4); } .win__bar { flex-wrap: wrap; } .addr { order: 3; flex: 1 0 100%; } .win__bar .copy { margin-left: auto; } }
+</style>
+</head>
+<body>
+<main class="ui-page ui-page--wide">
+  <span class="ui-segment" id="who" role="group" aria-label="Whose window"><button value="you" aria-pressed="true">Your window</button><button value="priya" aria-pressed="false">Priya opens your link</button></span>
+  <section class="win" aria-label="Browser window">
+    <div class="win__bar">
+      <button class="ui-btn ui-btn--ghost ui-btn--icon" id="back" aria-label="Back"><i data-ui-icon="arrow-left"></i></button>
+      <button class="ui-btn ui-btn--ghost ui-btn--icon" id="fwd" aria-label="Forward"><i data-ui-icon="arrow-right"></i></button>
+      <div class="addr"><button id="addr" aria-describedby="addr-h"></button><input class="ui-input" id="edit" aria-label="Address" spellcheck="false" autocomplete="off" hidden></div><span class="ui-sr" id="addr-h">Press to edit or copy the address</span>
+      <button class="ui-btn copy" id="copy"><i data-ui-icon="copy"></i>Copy</button>
+    </div>
+    <div class="win__page">
+      <div id="note"></div>
+      <div class="head"><h1>Invoices</h1><span class="head__n" id="n" role="status"></span></div>
+      <div class="bar" id="bar"></div>
+      <div class="ui-tablewrap"><table class="ui-table ui-table--reflow" aria-label="Invoices"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+      <div class="none" id="none" hidden><b>No invoices fit these filters</b><span id="none-t"></span><br><button class="ui-btn" id="clear">Clear filters</button></div>
+    </div>
+  </section>
+</main>
+<div id="menus"></div>
+<script>
+{
+  /* ---- the same invoices in every option of this type ---- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const { icon, toast } = ui, h = ui.escape, D = ui.date, NOW = D.iso(D.today());
+  const plus = (n, from = NOW) => D.iso(D.addDays(D.fromIso(from), n));
+  const day = (s) => D.text(D.fromIso(s), false);
+  const many = (n, one, more = `${one}s`) => `${n.toLocaleString('en-AU')} ${n === 1 ? one : more}`;
+  const OWNER = { priya: 'Priya Nair', marcus: 'Marcus Bell', grace: 'Grace Lin', daniel: 'Daniel Okafor' };
+  const STATUS = { sent: 'Sent', late: 'Late', paid: 'Paid', draft: 'Draft' };
+  const DUE = { week: 'This week', december: 'December', january: 'January' };
+  const ROWS = [
+    ['INV-2061', 'Bellbird Primary School', 'priya', 2, 'sent', 4290], ['INV-2060', 'Northgate Trading', 'marcus', 3, 'sent', 1184.5], ['INV-2059', 'Okafor and Daughters', 'grace', 1, 'sent', 620],
+    ['INV-2058', 'Lindqvist Kitchens', 'priya', 4, 'sent', 8940.75], ['INV-2057', 'Harbour Textiles', 'daniel', 6, 'sent', 2315.2], ['INV-2056', 'Moreau, Whitfield and Partners Conveyancing', 'priya', 5, 'sent', 3150],
+    ['INV-2055', 'Paper Lane', 'grace', 9, 'sent', 480], ['INV-2054', 'Castellano Dental', 'marcus', 11, 'sent', 1960], ['INV-2053', 'Riverside Physio', 'priya', 13, 'sent', 745.3],
+    ['INV-2052', 'Tanaka Electrical', 'daniel', 22, 'sent', 5480], ['INV-2051', 'Greenway Nursery', 'grace', 24, 'draft', 890], ['INV-2050', 'Atlas Freight', 'marcus', 30, 'draft', 12400],
+    ['INV-2049', 'Bellbird Primary School', 'priya', -3, 'late', 1375], ['INV-2048', 'Osei Accounting', 'priya', -5, 'late', 2080], ['INV-2047', 'Sunday Cinema', 'marcus', -6, 'late', 660.4],
+    ['INV-2046', 'Harbour Textiles', 'daniel', -9, 'late', 13777.61], ['INV-2045', 'Riverside Physio', 'priya', -12, 'late', 512], ['INV-2044', 'Paper Lane', 'grace', -14, 'paid', 1290],
+    ['INV-2043', 'Northgate Trading', 'marcus', -14, 'paid', 3405], ['INV-2042', 'Castellano Dental', 'marcus', -16, 'paid', 870], ['INV-2041', 'Lindqvist Kitchens', 'priya', -17, 'paid', 6220],
+    ['INV-2040', 'Tanaka Electrical', 'daniel', -18, 'paid', 1045.9], ['INV-2039', 'Okafor and Daughters', 'grace', -20, 'paid', 330], ['INV-2038', 'Greenway Nursery', 'grace', -21, 'paid', 2760],
+    ['INV-2037', 'Atlas Freight', 'marcus', -23, 'paid', 9150], ['INV-2036', 'Sunday Cinema', 'marcus', -24, 'paid', 415], ['INV-2035', 'Osei Accounting', 'priya', -26, 'paid', 1780], ['INV-2034', 'Bellbird Primary School', 'priya', -27, 'paid', 2640]
+  ].map(([no, customer, owner, due, status, amount]) => ({ no, customer, owner, due: plus(due), status, amount }));
+  const COLS = { no: 'Invoice', customer: 'Customer', owner: 'Owner', due: 'Due', status: 'Status', amount: 'Amount' };
+  const span = (due, today = NOW) => ({ week: [today, plus(6, today)], december: ['2026-12-01', '2026-12-31'], january: ['2027-01-01', '2027-01-31'] })[due];
+  const pickRows = (v, rows = ROWS, today = NOW) => {
+    const [from, to] = span(v.due, today) ?? ['', '9'], by = v.sort.replace('-', ''), way = v.sort[0] === '-' ? -1 : 1;
+    return rows.filter((r) => (!v.status || r.status === v.status) && (!v.owner || r.owner === v.owner) && r.due >= from && r.due <= to)
+      .sort((a, b) => way * (a[by] > b[by] ? 1 : a[by] < b[by] ? -1 : 0) || (a.no < b.no ? 1 : -1));
+  };
+  /* one cell on the screen, and the same cell as it is copied: plain number, ISO date */
+  const M = { no: 'meta', customer: 'title', owner: 'x', due: 'meta-end', status: 'status', amount: 'end' };
+  const shown = { no: (r) => r.no, customer: (r) => h(r.customer), owner: (r) => h(OWNER[r.owner]), due: (r) => day(r.due), status: (r) => (r.status === 'late' ? '<span class="t-late">Late</span>' : STATUS[r.status]), amount: (r) => ui.money(r.amount) };
+  const raw = { ...Object.fromEntries(['no', 'customer', 'due'].map((c) => [c, (r) => r[c]])), owner: (r) => OWNER[r.owner], status: (r) => STATUS[r.status], amount: (r) => r.amount.toFixed(2) };
+  const headHtml = (cols, sort, lead = '') => `<tr>${lead}${cols.map((c) => { const on = sort.replace('-', '') === c; return `<th${c === 'amount' ? ' class="is-num"' : ''} aria-sort="${on ? (sort[0] === '-' ? 'descending' : 'ascending') : 'none'}"><button class="ui-sort" data-sort="${c}">${COLS[c]}${icon('arrow-down')}</button></th>`; }).join('')}</tr>`;
+  const cellsHtml = (r, cols) => cols.map((c) => `<td${c === 'amount' ? ' class="is-num"' : c === 'due' || c === 'no' ? ' class="ui-num"' : ''}${M[c] === 'x' ? '' : ` data-m="${M[c]}"`}>${shown[c](r)}</td>`).join('');
+  const nextSort = (sort, c) => (sort.replace('-', '') !== c ? (c === 'amount' ? '-amount' : c) : sort[0] === '-' ? c : `-${c}`);
+  /* draw again without losing the focus */
+  const keep = (draw) => { const a = document.activeElement?.closest?.('[data-sort]')?.dataset.sort; draw(); if (a) $(`[data-sort="${a}"]`)?.focus({ preventScroll: true }); };
+  /* filter buttons with their menus: <span data-filter="status"></span> */
+  const LISTS = { status: ['Status', STATUS], owner: ['Owner', OWNER], due: ['Due', DUE] };
+  const filterHtml = (k) => `<button class="ui-btn" data-ui-menu="m-${k}"><span>${LISTS[k][0]} <b data-now="${k}"></b></span>${icon('chevron-down', 'sm')}</button>`;
+  const filterMenu = (k) => `<div class="ui-menu ui-menu--sheet" id="m-${k}" popover aria-label="${LISTS[k][0]}">${[['', 'Any'], ...Object.entries(LISTS[k][1])].map(([v, t]) => `<button class="ui-menu__item" role="menuitemradio" data-set="${k}" data-v="${v}" aria-checked="false">${icon('check')}<span>${t}</span></button>`).join('')}</div>`;
+  const showFilters = (v) => { for (const b of $$('[data-now]')) { const k = b.dataset.now; b.textContent = v[k] ? LISTS[k][1][v[k]] : 'any'; } for (const i of $$('[data-set]')) i.setAttribute('aria-checked', String((v[i.dataset.set] ?? '') === i.dataset.v)); };
+  const HOST = 'harrow.example/invoices', EXTRA = ['owner', 'due', 'status', 'amount'], ALL = Object.keys(COLS);
+  const PLAIN = { status: '', owner: '', due: '', sort: 'due', hide: [] };
+  /* the view as an address: only what differs from the plain list, always in the same order */
+  const write = (v) => { const p = []; for (const k of ['status', 'owner', 'due']) if (v[k]) p.push([k, v[k]]); if (v.sort !== PLAIN.sort) p.push(['sort', v.sort]); if (v.hide.length) p.push(['hide', v.hide.join(',')]); return p; };
+  const text = (v) => { const p = write(v); return HOST + (p.length ? `?${p.map((x) => x.join('=')).join('&')}` : ''); };
+  const read = (address) => {
+    const v = structuredClone(PLAIN), bad = [], q = address.split('?')[1] ?? '';
+    for (const [k, x] of new URLSearchParams(q)) {
+      if (LISTS[k]?.[1][x]) v[k] = x;
+      else if (k === 'sort' && COLS[x.replace('-', '')]) v.sort = x;
+      else if (k === 'hide') v.hide = EXTRA.filter((c) => x.split(',').includes(c));
+      else bad.push(`${k}=${x}`);
+    }
+    return { v, bad };
+  };
+  const START = {
+    default: `${HOST}?status=sent&sort=-amount`, received: `${HOST}?status=sent&sort=-amount`, plain: HOST,
+    'no-match': `${HOST}?status=draft&owner=priya`, 'old-link': `${HOST}?status=overdue&owner=priya&sort=-amount`
+  };
+  let who = 'you', past = [], ahead = [], fresh = '', now = read(START[ui.state] ?? START.default);
+  $('#bar').innerHTML = `${filterHtml('status')}${filterHtml('owner')}${filterHtml('due')}<button class="ui-btn" data-ui-menu="m-cols">${icon('columns')}Columns</button>`;
+  $('#menus').innerHTML = ['status', 'owner', 'due'].map(filterMenu).join('') + `<div class="ui-menu ui-menu--sheet" id="m-cols" popover aria-label="Columns">${EXTRA.map((c) => `<button class="ui-menu__item" role="menuitemcheckbox" data-col="${c}" aria-checked="true">${icon('check')}<span>${COLS[c]}</span></button>`).join('')}</div>`;
+  const draw = () => keep(() => {
+    const { v, bad } = now, rows = pickRows(v), cols = ALL.filter((c) => !v.hide.includes(c)), p = write(v);
+    $('#addr').innerHTML = `${HOST}${p.length ? '?' : ''}${p.map(([k, x]) => `<b${fresh === k ? ' class="is-new"' : ''}>${k}=${h(x)}</b>`).join('<wbr>&amp;')}`;
+    showFilters(v); for (const b of $$('[data-col]')) b.setAttribute('aria-checked', String(!v.hide.includes(b.dataset.col)));
+    $('#n').textContent = many(rows.length, 'invoice'); $('#th').innerHTML = headHtml(cols, v.sort); $('#tb').innerHTML = rows.map((r) => `<tr>${cellsHtml(r, cols)}</tr>`).join('');
+    $('.ui-tablewrap').hidden = !rows.length; $('#none').hidden = !!rows.length; $('#none-t').textContent = [v.status && STATUS[v.status], v.owner && OWNER[v.owner], v.due && DUE[v.due]].filter(Boolean).join(', ');
+    $('#back').setAttribute('aria-disabled', String(!past.length)); $('#fwd').setAttribute('aria-disabled', String(!ahead.length));
+    $('#note').innerHTML = bad.length ? `<div class="ui-alert ui-alert--warn">${icon('alert')}<div class="ui-alert__body"><p class="ui-alert__title">One filter in this link no longer exists</p><p>“${h(bad.join(', '))}” was left out, so there may be more rows than the sender saw.</p></div></div>`
+      : who === 'priya' && p.length ? `<div class="ui-alert ui-alert--info">${icon('link')}<div class="ui-alert__body"><p>This view came with the link. Your own filters are unchanged.</p></div><button class="ui-btn ui-btn--sm" id="mine">Go to my view</button></div>` : '';
+    $('#note').hidden = !$('#note').innerHTML;
+    for (const b of $$('#who button')) b.setAttribute('aria-pressed', String(b.value === who));
+  });
+  const go = (v, key) => { past.push(text(now.v)); ahead = []; now = { v, bad: [] }; fresh = key; draw(); };
+  const step = (from, to) => { if (!from.length) return; to.push(text(now.v)); now = read(from.pop()); fresh = ''; draw(); };
+  const doCopy = async () => { const t = `https://${text(now.v)}`; try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); $('#copy').focus({ preventScroll: true }); } $('#copy').innerHTML = `${icon('check')}Copied`; ui.say('Address copied'); clearTimeout(doCopy.t); doCopy.t = setTimeout(() => { $('#copy').innerHTML = `${icon('copy')}Copy`; }, 2000); };
+  addEventListener('click', (e) => {
+    const b = e.target.closest?.('button'); if (!b) return; const v = structuredClone(now.v);
+    if (b.dataset.set) { ui.hide(b.closest('.ui-menu')); if (v[b.dataset.set] !== b.dataset.v) { v[b.dataset.set] = b.dataset.v; go(v, b.dataset.set); } }
+    else if (b.dataset.col) { const c = b.dataset.col; v.hide = EXTRA.filter((x) => (x === c ? !v.hide.includes(c) : v.hide.includes(x))); if (v.sort.replace('-', '') === c) v.sort = PLAIN.sort; go(v, 'hide'); }
+    else if (b.dataset.sort) { v.sort = nextSort(v.sort, b.dataset.sort); go(v, 'sort'); }
+    else if (b.id === 'clear' || b.id === 'mine') { go(b.id === 'mine' ? { ...structuredClone(PLAIN), owner: 'priya' } : structuredClone(PLAIN), ''); $('#addr').focus({ preventScroll: true }); }
+    else if (b.id === 'back') step(past, ahead); else if (b.id === 'fwd') step(ahead, past); else if (b.id === 'copy') doCopy();
+    else if (b.id === 'addr') { const i = $('#edit'); i.value = text(now.v); b.hidden = true; i.hidden = false; i.focus(); i.select(); }
+  });
+  $('#who').addEventListener('ui:change', (e) => { who = e.detail.value; past = []; ahead = []; fresh = ''; draw(); });
+  const shut = (use) => { const i = $('#edit'); if (i.hidden) return; const t = i.value.trim(); i.hidden = true; $('#addr').hidden = false; if (use && t !== text(now.v)) { past.push(text(now.v)); ahead = []; now = read(t); fresh = ''; draw(); } };
+  $('#edit').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); shut(e.key === 'Enter'); $('#addr').focus(); } });
+  $('#edit').addEventListener('blur', () => shut(false));
+  if (ui.state === 'received') who = 'priya';
+  draw();
+}
+</script>
+</body>
+</html>

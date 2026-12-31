@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU" data-theme="plain" data-today="2026-12-28">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unapplied payments</title>
+<link rel="stylesheet" href="../../../kit/tokens.css">
+<link rel="stylesheet" href="../../../kit/themes.css">
+<link rel="stylesheet" href="../../../kit/ui.css">
+<script src="../../../kit/demo.js"></script>
+<script src="../../../kit/ui.js"></script>
+<style>
+  body { padding: 32px 24px; } main { max-width: 1080px; margin: 0 auto; }
+  .top { margin-bottom: 20px; } .top h1 { margin: 0; font-size: var(--fs-24); line-height: 32px; } .top p { margin: 4px 0 0; }
+  .ui-table td.act { text-align: right; } .foot { display: flex; justify-content: center; padding: 16px; }
+  .pick { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); cursor: pointer; }
+  .left { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; margin: 0; border-top: 1px solid var(--text); font-weight: var(--fw-strong); }
+  @media (max-width: 639px) { body { padding: 20px 16px; } .ui-table td.act { text-align: left; } .ui-table td.act .ui-btn { min-height: 44px; } }
+</style>
+</head>
+<body>
+<main><div class="top"><h1 id="h"></h1><p class="ui-muted" id="s"></p></div><div id="list"></div></main>
+<dialog class="ui-dialog ui-dialog--sheet" id="find"><div class="ui-dialog__head"><h2 class="ui-dialog__title" id="ft"></h2><button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="Close"><i data-ui-icon="x"></i></button></div><div class="ui-dialog__body"><div class="ui-stack"><p class="ui-muted" id="fr" style="margin:0"></p>
+  <div class="ui-field" id="custf"><label class="ui-label" for="cust">Who paid?</label><div class="ui-combo" data-ui-combo id="combo"><div class="ui-control"><input class="ui-input" id="cust" placeholder="Find a customer"><button class="ui-btn ui-btn--ghost ui-btn--icon" type="button" tabindex="-1" aria-label="Show customers"><i data-ui-icon="up-down sm"></i></button></div><div class="ui-listbox" role="listbox" aria-label="Customers" id="opts"></div></div></div>
+  <div id="inv"></div><p class="left" id="restl" hidden><span id="restt"></span><span class="ui-num" id="rest"></span></p></div></div><div class="ui-dialog__foot"><button class="ui-btn" data-ui-close>Cancel</button><button class="ui-btn ui-btn--primary" id="go"></button></div></dialog>
+<div class="ui-menu ui-menu--sheet" id="more" popover><button class="ui-menu__item" data-do="find"><i data-ui-icon="search"></i><span>Choose the invoice</span></button><button class="ui-menu__item" data-do="credit"><i data-ui-icon="wallet"></i><span>Keep as credit</span></button><button class="ui-menu__item" data-do="back"><i data-ui-icon="undo"></i><span>Pay it back</span></button></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const M = ui.money, cents = n => Math.round(n * 100) / 100, amount = t => { const s = String(t).replace(/[$,\s]/g, ''); return /^\d+(\.\d{1,2})?$/.test(s) ? +s : null; };
+/* writes a label only when it changes: a button whose words are replaced between press and release loses its click */
+function label(el, text) { if (el.textContent !== text) el.textContent = text; }
+function fault(input, text) { const e = document.getElementById(input.id + '-e'); input.toggleAttribute('aria-invalid', false); if (text) input.setAttribute('aria-invalid', 'true'); e.hidden = !text; e.textContent = text || ''; return !text; }
+
+const OPEN = { 'Okafor and Daughters': [['INV-2046', 'due 12 Jan', 1240], ['INV-2051', 'due 20 Jan', 2640]], 'Bellbird Primary School': [['INV-2038', 'due 4 Jan', 4290]], 'Northside Dental Group': [['INV-1987', 'late since 2 Dec', 412.5], ['INV-2040', 'due 6 Jan', 1767.5], ['INV-2049', 'due 18 Jan', 3100]], 'Marlow Street Dental and Orthodontics Pty Ltd': [['INV-2044', 'due 10 Jan', 986]], 'Tamsin Reyes': [] };
+let rows = [{ d: '28 Dec', who: 'Bellbird Primary School', ref: 'INV-2038', am: 4290, hit: ['INV-2038'], why: 'Same number and amount' }, { d: '27 Dec', who: 'Northside Dental Group', ref: 'December', am: 2180, hit: ['INV-1987', 'INV-2040'], why: 'Two invoices add up to it' }, { d: '23 Dec', who: 'Okafor and Daughters', ref: 'Chairs', am: 1500, hit: null, why: 'No invoice has this amount' }, { d: '18 Dec', who: '', bank: 'M D HOLDINGS', ref: 'Payment 0091', am: 986, hit: null, why: 'We do not know who paid' }, { d: '30 Nov', who: 'Tamsin Reyes', ref: 'Deposit desk', am: 250, hit: null, why: 'No open invoice' }];
+if (ui.state === 'many') rows = [...rows, ...Array.from({ length: 45 }, (_, i) => ({ d: `${29 - i % 28} Nov`, who: Object.keys(OPEN)[i % 4], ref: 'Transfer ' + (4100 + i), am: 80 + i * 37.5, hit: null, why: 'No invoice has this amount' }))]; if (ui.state === 'done') rows = [];
+let shown = 12, cur = null, who = '';
+const day = r => ui.date.parse(r.d + ' 2026'), wait = r => Math.round((ui.date.today() - day(r)) / 864e5);
+function draw() { const sum = cents(rows.reduce((n, r) => n + r.am, 0)), old = rows.filter(r => wait(r) > 21).length;
+  $('#h').textContent = rows.length ? `${M(sum)} not matched yet` : 'Every payment is matched'; $('#s').textContent = rows.length ? `${rows.length} ${rows.length === 1 ? 'payment' : 'payments'}${old ? `, ${old} older than three weeks` : ''}` : 'New payments that fit no invoice will stand here.';
+  $('#list').innerHTML = rows.length ? `<div class="ui-tablewrap"><table class="ui-table ui-table--reflow"><thead><tr><th>Received</th><th>From</th><th>What we found</th><th class="is-num">Amount</th><th><span class="ui-sr">Action</span></th></tr></thead><tbody>${rows.slice(0, shown).map((r, i) => `<tr><td data-m="meta"><span class="ui-num">${r.d}</span></td><td data-m="title"><span class="ui-two ui-two--wrap"><span>${ui.escape(r.who || r.bank)}</span><small>“${ui.escape(r.ref)}”</small></span></td><td data-m="status">${r.hit ? `<b>${r.hit.join(' and ')}</b><br><span class="ui-small ui-muted">${r.why}</span>` : `<span class="ui-muted">${r.why}</span>`}</td><td class="is-num" data-m="end">${M(r.am)}</td><td class="act" data-m="status-end"><span class="ui-row" style="justify-content:flex-end">${r.hit ? `<button class="ui-btn" data-ok="${i}">Match</button>` : `<button class="ui-btn" data-find="${i}">${!r.who ? 'Find who paid' : OPEN[r.who].length ? 'Choose invoice' : 'Keep as credit'}</button>`}<button class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-menu="more" data-ui-align="end" data-row="${i}" aria-label="More for ${M(r.am)} from ${ui.escape(r.who || r.bank)}"><i data-ui-icon="more"></i></button></span></td></tr>`).join('')}</tbody></table></div>${rows.length > shown ? `<div class="foot"><button class="ui-btn" id="all">Show ${rows.length - shown} more</button></div>` : ''}` : '<div class="ui-empty"><i data-ui-art="done"></i><h3>Nothing left to match</h3></div>';
+  if ($('#all')) $('#all').onclick = () => { shown = rows.length; draw(); }; }
+function take(r, text) { const i = rows.indexOf(r); rows.splice(i, 1); draw(); ui.settle($('#list')); const n = $$('.act .ui-btn:first-child')[Math.min(i, rows.length - 1)]; if (n) n.focus({ preventScroll: true }); ui.toast(text, { kind: 'good', action: 'Undo', onAction() { rows.splice(i, 0, r); draw(); }, ms: 10000 }); }
+$('#list').addEventListener('click', e => { const ok = e.target.closest('[data-ok]'), f = e.target.closest('[data-find]'), m = e.target.closest('[data-row]'); if (m) { cur = rows[m.dataset.row]; $('[data-do="credit"]').disabled = !cur.who; }
+  if (ok) { const r = rows[ok.dataset.ok]; take(r, `Matched to ${r.hit.join(' and ')}`); } if (f) { const r = rows[f.dataset.find]; if (r.who && !OPEN[r.who].length) return credit(r); search(r, f); } });
+const credit = r => take(r, `${M(r.am)} kept as credit for ${r.who}`);
+$('#more').addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (!b) return; ui.hide($('#more')); const r = cur; if (b.dataset.do === 'credit') credit(r); if (b.dataset.do === 'back') take(r, `Marked to pay back ${M(r.am)}`); if (b.dataset.do === 'find') search(r); });
+$('#opts').innerHTML = Object.keys(OPEN).map(n => `<div class="ui-option" role="option" data-value="${n}"><span class="ui-option__text">${n}</span></div>`).join('');
+function search(r, by) { cur = r; who = r.who; $('#ft').textContent = who ? `Match ${M(r.am)}` : `Who paid ${M(r.am)}?`; $('#fr').textContent = `${r.who || r.bank}, ${r.d}, “${r.ref}”`; $('#custf').hidden = !!who; $('#combo').uiSet && $('#combo').uiSet(''); list(); ui.open('find', by); }
+$('#combo').addEventListener('ui:change', e => { who = e.detail.value || ''; list(); });
+function list() { const l = who ? OPEN[who] : [], best = l.find(i => i[2] === cur.am) || l.find(i => i[2] > cur.am) || l[0]; $('#inv').innerHTML = !who ? '' : l.length ? l.map(i => `<label class="pick"><input class="ui-check" type="checkbox" value="${i[0]}"${i === best ? ' checked' : ''}><span class="ui-two"><span>${i[0]}</span><small>${i[1]}${i[2] === cur.am ? ', same amount' : ''}</small></span><span class="ui-num">${M(i[2])}</span></label>`).join('') : '<p style="margin:0">No open invoice. The money can stay as credit.</p>'; total(); }
+function total() { const on = $$('#inv input:checked').map(c => OPEN[who].find(i => i[0] === c.value)), sum = cents(on.reduce((n, i) => n + i[2], 0)), d = cents(cur.am - sum), l = $('#restl'); l.hidden = !who; $('#restt').textContent = d > 0 ? 'Kept as credit' : d < 0 ? 'Still open afterwards' : 'Fits exactly'; $('#rest').textContent = d ? M(Math.abs(d)) : ''; $('#go').textContent = on.length || !who ? 'Match' : 'Keep as credit'; $('#go').disabled = !who; $('#go').dataset.to = on.map(i => i[0]).join(' and '); }
+$('#inv').addEventListener('change', total);
+$('#go').onclick = () => { const to = $('#go').dataset.to, r = cur; r.who = r.who || who; ui.close('find'); setTimeout(() => take(r, to ? `Matched to ${to}` : `${M(r.am)} kept as credit for ${r.who}`)); };
+if (ui.state === 'loading') { $('#h').textContent = 'Payments not matched yet'; $('#s').textContent = 'Reading the bank account'; $('#list').innerHTML = [70, 55, 64, 48].map(w => `<p style="padding:14px 0;margin:0;border-bottom:1px solid var(--line)"><span class="ui-skel" style="width:${w}%"></span></p>`).join(''); } else draw();
+</script>
+</body>
+</html>
